@@ -1,0 +1,295 @@
+% Technical details of the main argument
+\appendixpage{A}{The equivalent proof requirements}{app:tests}
+\running{Appendix A\enspace /\enspace The recovery conditions}
+Number the statements from 0 to 16. Each arrow derives the statement on
+the right from the ones on the left. The proof version of \sectref{sec:repairs}{3} uses
+\[
+ \{1,2,3,4,5\}\longrightarrow 15,\qquad
+ \{16\}\longrightarrow 1,\qquad
+ \{0,1,2,3,4,5,6,7\}\longrightarrow 14 .
+\]
+A \emph{repair} restores a true record in one step from other true
+records. Each conclusion has just one instruction. All its premises
+must therefore hold. For instance, we may restore record 1 from the
+stronger record 16. We may never use record 1 as its own premise.
+
+\topic{The meanings of the numbers}
+Use grid notation for constructions, even before their existence and
+uniqueness have been proved. A match on a radial means agreement of
+the two rows at every point on it.
+
+{\small\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}r L@{}}
+\toprule
+\thead{No.} & \thead{Geometric test}\\
+\midrule
+0 & Distinct labels cannot have identical nonempty rows.\\
+1 & Every point has grid labels. A point at height zero equals its column
+label. If $Q(x,a)$ and $a$ is on the first axis, then $Q(a,x)$. For $(a,b),(c,d)$
+incident in that order, swapping both coordinate pairs preserves incidence
+if $b,c$ or $d$ is zero. If $x,z$ are incident with $y$ and one is on
+the first axis, each constructed $x+\lambda(z-x)$ is incident with $y$.\\
+2 & Every diagonal match determines one height in any requested column.
+Transposing the two labels of a matched point preserves the match.\\
+3 & A common vertical motion takes zero to one, is available at every
+height and preserves diagonal matches.\\
+4 & The shear $(a,b)\mapsto(a,a+b)$ takes points on a ray through $(1,t)$
+to points on a common ray. Addition here means diagonal transfer.\\
+5 & A bijection preserving and reflecting incidence fixes $e,f$, takes
+$\imark$ to its opposite and satisfies the axis test of Section 8.\\
+6 & A ray specified by a grid point gives a unique height in each
+requested column. The exception is a point in column zero on the
+second radial.\\
+7 & Rapid drawings have arbitrarily late adjacent pairs converging
+together to a common limit. Sums and products pass to limits. At least
+one end of each first-axis incidence is reached.\\
+8--13 & In order, the tests for rays, finite drawings, unit steps,
+clusters, integer steps and full point limits.\\
+14, 15 & No rectangle, and existence of a fork, respectively.\\
+16 & The full point conditions combine 1, 9, 10, 13 and 14.\\
+\bottomrule
+\end{tabularx}\par}
+
+\topic{Why this is equivalent to Section 3}
+The three repairs imply the three conditions by keeping only the needed
+premises. In reverse, Section 4 supplies the grid, its motions, reflection,
+projection and the limit tests. These imply the drawing rules, separation
+and the sparse tests, so all three instructions can run.
+
+\topic{Can we drop any one repair?}
+Inequality on four points fails only repair 15. The empty relation on
+four points fails only repair 14. Duplicating the corner of the coordinate
+plane fails only repair 1. These are tests of the three repair rules as
+listed above. They leave open the possibility of a shorter formulation.
+
+\appendixpage{B}{Measuring the change in a triangle}{app:triangle}
+\running{Appendix B\enspace /\enspace The observation tests}
+The determinant in \sectref{sec:cube}{10} has a finite geometric test.
+It compares a triangle with its projected image. This explains the
+measurement rule without putting a power into the test.
+
+\topic{Make the triangle on the first axis}
+On the first axis, the unique point incident with $1$ is $-1$. Choose $t\ne-1$ and
+place $p$ on the other side of this point at the same displacement.
+The midpoint condition gives $t+p=-2$. Write $r=1+t$, so $1+p=-r$.
+Use the vertices $(t,0),(p,0),(p,1)$. Twice the oriented area is
+$d=p-t$, the base times a unit height. In complex coordinates we
+keep the determinant, including its phase.
+
+Project each $(u,v)$ to $(u,v)/(1+u)$. The new base runs from
+$t/(1+t)$ to $p/(1+p)$. Its vertical edge has height $1/(1+p)$.
+Twice the new oriented area is
+\[
+ A=\left(\frac{p}{1+p}-\frac{t}{1+t}\right)\frac{1}{1+p}
+   =\frac{p-t}{(1+p)^2(1+t)}=\frac{d}{r^3}.
+\]
+For example $t=1$ gives $p=-3$, $d=-4$, a projected base of $1$
+and height $-1/2$. The ratio $d/A$ is $8$, the value obtained by
+the two-column calculation.
+
+\topic{Which question does an observation answer?}
+For the positive sign take $t=h(x,y)$ and ask for $z$ with $Az=d$.
+For the negative sign take $t=-h(x,y)$ and ask for $z$ with $dz=A$.
+The answers are $r^3$ and $r^{-3}$ respectively, with the corresponding
+$r$. Exchanging $t$ and $p$ changes $r$ to $-r$. Requiring opposite
+answers at the two ends lets us test just one orientation of each chord.
+
+An observation $k$ takes two points and returns a point on the first
+axis. The slide test lets one input move to a marked axis if its
+answers on the other input's radial stay the same. If the other input
+is the origin, the move is unrestricted. A sequence of such moves gives
+\[
+                     k(x,y)=k\bigl((h(x,y),0),e\bigr).
+\]
+This is why the triangle test on one axis determines a two-input rule.
+
+\topic{What happens at the missing value?}
+At $t=-1$ the chord collapses and the projection is undefined. The pair
+of observations is tested in successive frames and must exhibit a common
+incidence. The test for incidence uses the whole operation. It asks
+whether an output has a constant row, with a reflection for the negative
+sign. It requires more information than one sampled number.
+
+Lean shows that the shared incidence forces the missing output to be
+the origin. Changing that output in the second operation can preserve
+every open triangle test while losing all its incidences. This explains
+both the extra condition and the algebraic convention at the pole.
+
+\appendixpage{C}{Reproducing kernels and opposite curvature}{app:analysis}
+\running{Appendix C\enspace /\enspace Analytic checks}
+These are analytic checks on the formulas after the chart and its
+domains have been identified. They use ordinary complex analysis.
+
+\topic{Integrating over an intermediate point}
+Use the following measures, with $\dd^4 x$ ordinary four-dimensional
+volume. The ball has normalized volume and the projective chart has
+the weight appropriate to cubic polynomials.
+\[
+ \dd\mu_-=\frac{2}{\pi^2}\dd^4x\quad(\norm x<1),\qquad
+ \dd\mu_+=\frac{20}{\pi^2(1+\norm x^2)^6}\dd^4x\quad(x\in\C^2).
+\]
+For $\alpha=(a,b)$ write $x^\alpha=x_1^a x_2^b$ and $k=a+b$.
+Separate rotations of the two coordinates make different monomials
+orthogonal. Put $t=|x_1|^2$ and $u=|x_2|^2$. Integrating out the
+angles gives $\pi^2\,\dd t\,\dd u$. On the chart use $r=t+u$ and
+$v=t/r$. The squared norms of the monomials are
+\[
+\begin{aligned}
+ m^-_\alpha&=2\int_0^1 t^a\int_0^{1-t}u^b\,\dd u\,\dd t
+       =\frac{2 a!b!}{(k+2)!},\\
+ m^+_\alpha&=20\int_0^1 v^a(1-v)^b\,\dd v
+    \int_0^\infty\frac{r^{k+1}\,\dd r}{(1+r)^6}
+       =\frac{a!b!(3-k)!}{6}\quad(k\le3).
+\end{aligned}
+\]
+The last integral reduces to a polynomial integral by $r/(1+r)$.
+In each kernel the coefficient of $z^\alpha\overline{w^\alpha}$ is
+$1/m^\pm_\alpha$ on its stated range. Integrating a product of two
+kernels kills every unmatched pair and changes each matched coefficient
+from $1/m^2$ to $m/m^2$. Thus
+\[
+          \int K_\pm(z,x)K_\pm(x,w)\,\dd\mu_\pm(x)=K_\pm(z,w).
+\]
+The compact sum is finite. On the ball the series converge absolutely
+and uniformly in $x$ for fixed interior $z,w$, since
+$\sum_j|z_j\bar x_j|\le\norm z<1$ and likewise for $w$.
+
+\topic{Equal scale and opposite curvature}
+The normalized squared overlap $|K(x,y)|^2/[K(x,x)K(y,y)]$ is
+$t_+^3$ on the chart and $t_-^{-3}$ on the ball. For sign
+$\eps=\pm1$, put $d=1+\eps\norm z^2$. The mixed derivatives of the
+logarithm of the diagonal kernel give the metric
+\[
+ g_{a\bar b}=\partial_{z_a}\partial_{\bar z_b}(3\eps\log d)
+       =3\left(\frac{\delta_{ab}}d-\frac{\eps\,\bar z_a z_b}{d^2}\right).
+\]
+At the origin $g=3I$ and its first derivatives vanish. With the
+convention $R_{a\bar b c\bar d}(0)=-\partial_{z_c}\partial_{\bar z_d}
+g_{a\bar b}(0)$ the result is
+\[
+         R_{a\bar b c\bar d}(0)
+         =3\eps(\delta_{ab}\delta_{cd}+\delta_{ad}\delta_{cb}).
+\]
+A normalized representative of any line of the relevant type extends
+to an orthogonal frame for its form. Changing frames preserves the
+overlap and takes that line to the reference line. This carries the
+comparison to every point.
+
+In the form $\operatorname{diag}(1,1,\eps)$ an infinitesimal motion of the
+reference line has matrix
+$X_\eps(v)=\left(\begin{smallmatrix}0&v\\-\eps v^\dagger&0\end{smallmatrix}\right)$.
+The stabilizing block diagonal matrices are the same for both signs.
+In the complexified algebra $\ord X_-(v)=X_+(\ord v)$. This is the compact
+dual construction. Multiplying both motions by $\ord$ reverses their
+commutator.
+
+\appendixpage{D}{Why the earlier proof needed two lists}{app:records}
+\running{Appendix D\enspace /\enspace Earlier recovery proof and storage}
+Imagine a list of statements with one or more rules for each conclusion.
+Write $V(n)$ for the truth of statement $n$. A rule supports $n$ if it
+concludes $n$ and all its premises are true. The \emph{support equation}
+says that a statement is true exactly when some rule supports it.
+For a list in which every rule has a premise, setting every statement
+to false solves this abstract equation.
+
+\topic{How the two lists constrain each other}
+The earlier incidence proof uses two lists with 35 and 18 statements,
+called $U$ and $V$. Both use the same points, relation and marks. For
+these particular rule tables, the support equations imply that a list
+with any true entry is full. Three entries connect the lists.
+
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}l L@{}}
+\toprule
+\thead{Entry} & \thead{Meaning}\\
+\midrule
+$V(16)$ & The first list satisfies its equation and has at least one true entry.\\
+$U(29)$ & Every complex realization of the relation has dimension two.\\
+$V(17)$ & Incidence with a point on the first radial can be reversed.\\
+\bottomrule
+\end{tabularx}\par}
+
+Suppose someone presents a complex realization of any dimension.
+Conjugate symmetry gives $V(17)$. This fills the second list, so
+$V(16)$ holds and the first list fills. In particular $U(29)$ holds,
+which forces the dimension of the proposed realization to be two.
+
+Since this works for an arbitrary realization, we have proved $U(29)$.
+Even if there were no realization at all, the universal statement would
+hold. Either way the first list now has a true entry. It fills, and
+$U(19)$ supplies an actual realization in dimension two.
+
+The proof in Section 4 avoids this detour. None of the seventeen new
+statements refers to a candidate dimension or asserts the existence
+of complex coordinates. The three geometric conditions in Section 3
+suffice even before we introduce the formal rules for restoring records.
+
+\topic{What passes from one event to the next?}
+The stored history keeps the older proofs available. Four lists with
+30, 35, 18 and 17 entries use respectively 67, 77, 39 and 37 registers,
+or 220 in all. The lists overlap in meaning. They record the rules,
+questions and sequences of proof instructions as codes read in the
+moving frame. Lean supplies the meanings and proves the rules valid.
+
+Three later conclusions extend the last list to twenty statements.
+They give simultaneous witnesses for finite requests, equality from
+agreement on the marked radial, and a representation of incidence rows
+by pairs of labels. They follow from earlier entries. The selected
+geometries and the number of stored registers therefore stay the same.
+
+\appendixpage{D}{Can we recover the rules as well?}{app:feedback}
+\running{Appendix D\enspace /\enspace The rules of recovery}
+The preceding page explains how the state can carry a record of a
+proof. There is a further question. Can the geometry itself express
+what it means for the instructions in that record to work?
+
+\topic{Draw the two truth values}
+Ask for an axis point $x$ whose product with itself gives $x$. The
+origin works. If $x$ is nonzero, cancellation in $x x=x\,1$ gives
+$x=1$. Thus the diagram $x^2=x$ singles out exactly two points.
+Use them as the values false and true.
+
+Now take two such points $x,y$ and draw the unique $z$ satisfying
+$xy+z=1$. The four possibilities are
+\[
+\begin{array}{cc|c@{\qquad}cc|c@{\qquad}cc|c@{\qquad}cc|c}
+ x&y&z&x&y&z&x&y&z&x&y&z\\\hline
+ 0&0&1&0&1&1&1&0&1&1&1&0
+\end{array}
+\]
+This is the logical operation NAND. Feeding the same value into both
+inputs gives negation. Negating the output gives AND. In this way
+point constructions can represent a statement built from finite
+logical operations.
+
+\topic{Check an instruction}
+Suppose we know $A$ and we have the instructions $A\Rightarrow B$
+and $B\Rightarrow C$. We can derive $C$ in two steps. Now erase the
+second instruction. Assigning true to $A$ and $B$ and false to $C$
+obeys every remaining rule. This assignment shows why $C$ no longer
+follows from $A$.
+
+For any finite table of instructions and any such question, Lean
+gives either a derivation or a counterassignment. A derivation exists
+exactly when every assignment obeying the rules satisfies the requested
+implication. The point diagrams give the same test.
+
+\topic{Let the next stage justify the preceding one}
+Start with the twenty statements described on the preceding page.
+Add a new statement, numbered 20, asserting that the initial rules
+and their interpretation pass the stated checks. Its instruction uses
+entries 0 through 19. Now add statement 21 for the enlarged list.
+Repeat for any finite number of steps.
+
+Every stage admits exactly the same marked solutions. In the union of
+all stages, every listed statement has a finite repair and every listed
+instruction has a finite justification. Each stage's certificate is
+recorded at the next stage. The support equation for this whole list,
+with these meanings, is equivalent to the three conditions of Section 3.
+
+\topic{Where the argument stops}
+Removing a conclusion from the available facts still leaves its
+instruction. Removing that instruction can destroy the proof. The
+construction requires other true facts to work from. No single stage
+certifies its own entire verification, and Lean still supplies the
+definitions and checks the mathematical argument.

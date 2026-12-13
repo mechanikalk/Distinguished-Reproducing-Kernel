@@ -1,0 +1,109 @@
+% Sections 12 and 13. Distinguish a fixed signed rule from a point state.
+\paperpage{12}{Reproduction}{Can the next state do it again?}{sec:cycle}
+We began with a rule that must survive a change of state. The grid now
+gives us a particular change. Exchange the two labels and take the
+opposite of the old first label,
+\[
+                 J(a,b)=(b,-a),\qquad (e,f)\longmapsto(-f,e).
+\]
+This is the turn used in the observation test. It is uniquely defined
+in the recovered frame. Direct substitution gives
+$(Jy)^\dagger(Jx)=y^\dagger x$. Thus it preserves incidence and both
+scalar comparisons.
+
+\figureline{frame-cycle}{Figure 4. The green and orange arrows are the
+ordered marks in a real slice of the plane. Each successor uses its own
+marks to calculate the next quarter turn.}
+
+\topic{The successor has what it needs}
+In the new frame a vector $a(-f)+b e$ goes to $b(-f)-a e$.
+This is exactly what the old $J$ does to that vector. The successor
+therefore regenerates the same map. Two turns give $-I$ and four give $I$.
+
+The formal state also carries functions from points to points. For
+one stored function $F$, move both its argument and its value,
+\[
+              F'(Jx)=J(F(x)),\qquad F'=J\circ F\circ J^{-1}.
+\]
+After four steps every such function returns. This holds for ordinary
+content and for the records used to recover the proofs. The same cycle
+supplies a predecessor for every state.
+
+\topic{Return to the datum}
+The observation $k$ returns a point on the first axis. In the initial
+frame its value is $(K_\sigma(x,y),0)$. In the turned frame the same
+label now sits on $-f$. For a fixed sign the new operation therefore
+satisfies $k'(Jx,Jy)=J(k(x,y))$.
+
+Let $\Sigma$ retain a fixed sign $\sigma$, the frame and the stored functions. The scalar
+rule can be returned by the event
+\[
+ T_{K_\sigma}(\Sigma)=
+ \bigl((x,y)\mapsto K_\sigma(Jx,Jy),\,\Sigma'\bigr)
+                      =(K_\sigma,\Sigma').
+\]
+Here $\Sigma'$ carries the turned frame and transported functions.
+This gives the fixed-sign reading of the initial datum. The more general
+history theorem also allows separate choices of sign for two consecutive
+observations.
+
+\conclusion{The comparisons can return at each event while the frame
+and every stored function are back in place after four events.}
+
+\paperpage{13}{Uniqueness}{Could another solution be different?}{sec:unique}
+Imagine two people constructing tables independently. They give the points
+different names. They agree on the three recovery requirements and identify
+which three marks correspond. Is there any further choice in how to match
+their points?
+
+\topic{The marked plane is unique}
+\textbf{There exists a solution. Between any two solutions there is
+exactly one bijection preserving the three marks and all yes and no
+entries.}
+
+For existence, take the table $1+y^\dagger x=0$ on $\C^2$ with the marks
+of Section 8. The converse part of the construction verifies all three
+conditions. To match two solutions, draw the same two coordinate labels
+in both. Use the same limiting sequences for labels that require them.
+This gives a point in the second table for every point in the first.
+
+Why is the matching forced? A map preserving the relation and the marks
+preserves every finite drawing and the tests for its limit. It must
+send a point to the point with the same two labels. Those labels identify
+a single point. No other map can disagree with it anywhere.
+
+There is a useful check on the role of point names. If we weaken the
+conditions to allow duplicate names, we can give the corner two names
+with exactly the same row. Swapping them is invisible to the table.
+For the weaker conditions in Lean, identifying equal rows gives back
+the marked plane.
+
+\topic{How much freedom remains?}
+{\small\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}p{.32\linewidth}L@{}}
+\toprule
+\thead{What is fixed} & \thead{What the theorem determines}\\
+\midrule
+The ordered marks $e,f$ & Two choices for the imaginary mark remain.
+Conjugation exchanges them.\\
+All three marks and the conditions & The entire incidence table up to a
+unique matching of the points.\\
+The marked solution and the two signs & Exactly one pair of observations
+satisfying the stated tests. All four ordered sign pairs are allowed.\\
+An accepted pair of observations, the initial stored functions and the prescribed
+proof generator & The two observed signs and a unique stored history
+with four-step recurrence. Later signs remain free.\\
+\bottomrule
+\end{tabularx}\par}
+
+\topic{The open question}
+Exact return by itself allowed our reversal example in every dimension.
+The marked geometry can also represent its own recovery rules.
+Each stage of the construction justifies the preceding list of rules, as \appref{app:feedback}{D} explains. The open
+question is why the primitive datum should supply these marks and
+these particular three conditions. The tests that determine the
+observations also need their own motivation.
+
+\conclusion{The recovery conditions characterize one marked plane.
+Its incidence patterns fix the dimension, the prescribed area comparison
+gives the cubic, and the turn returns the rule.}

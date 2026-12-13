@@ -1,0 +1,58 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-point-checker/NativeCheckerSteps.lean:46:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  includes xs r.fst
+in the target expression
+  (match
+      match some r with
+      | none => none
+      | some r => if includes (xs, ys).fst r.fst = true then run T (r.snd :: (xs, ys).fst) p else none with
+    | none => false
+    | some ys_1 => includes ys_1 (xs, ys).snd) =
+    true
+
+case mp.some.false
+T : Table
+k : Nat
+xs ys p : List Nat
+r : Rule
+ok :
+  (match
+      match some r with
+      | none => none
+      | some r => if includes (xs, ys).fst r.fst = true then run T (r.snd :: (xs, ys).fst) p else none with
+    | none => false
+    | some ys_1 => includes ys_1 (xs, ys).snd) =
+    true
+tab : fetch T k = some r
+ready : includes xs r.fst = false
+⊢ ∃ r_1, some r = some r_1 ∧ includes xs r_1.fst = true ∧ check T (r_1.snd :: xs, ys) p = true
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-point-checker/NativeCheckerSteps.lean:47:20: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  includes xs r.fst
+in the target expression
+  (match
+      match some r with
+      | none => none
+      | some r => if includes (xs, ys).fst r.fst = true then run T (r.snd :: (xs, ys).fst) p else none with
+    | none => false
+    | some ys_1 => includes ys_1 (xs, ys).snd) =
+    true
+
+case mp.some.true
+T : Table
+k : Nat
+xs ys p : List Nat
+r : Rule
+ok :
+  (match
+      match some r with
+      | none => none
+      | some r => if includes (xs, ys).fst r.fst = true then run T (r.snd :: (xs, ys).fst) p else none with
+    | none => false
+    | some ys_1 => includes ys_1 (xs, ys).snd) =
+    true
+tab : fetch T k = some r
+ready : includes xs r.fst = true
+⊢ ∃ r_1, some r = some r_1 ∧ includes xs r_1.fst = true ∧ check T (r_1.snd :: xs, ys) p = true
+'Concise.NativeIncidenceDiagram.LocalBook.PointCheck.final_test' does not depend on any axioms
+'Concise.NativeIncidenceDiagram.LocalBook.PointCheck.next_test' does not depend on any axioms
+'Concise.NativeIncidenceDiagram.LocalBook.PointCheck.numbered_step' depends on axioms: [sorryAx]
+'Concise.NativeIncidenceDiagram.LocalBook.PointCheck.code_line' does not depend on any axioms

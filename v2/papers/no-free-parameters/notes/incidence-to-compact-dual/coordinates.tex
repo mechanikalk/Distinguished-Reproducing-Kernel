@@ -1,0 +1,141 @@
+% Sections 6 through 8. The diagrams are real slices of the eventual chart.
+\paperpage{6}{Coordinates}{How do we find two coordinates?}{sec:grid}
+Put the numbers aside for a moment. We need a way to ask about a
+point's horizontal position without knowing its height, and vice versa.
+
+\topic{The empty row and the axes}
+An \emph{origin} is a point whose row has no yes entries. The reflection
+test supplies one. The grid conditions force it to be unique. Call it $o$.
+
+Say that two points are on a common line through the origin if they
+are equal or have no common neighbor. This is the \emph{radial} test.
+For example, the origin passes it with every point. For a nonzero
+mark $e$, the set of points passing it with $e$ is our first axis.
+The mark $f$ specifies the other axis.
+
+\topic{Read one coordinate at a time}
+Look only at columns on the first axis. Call two rows a match there
+if they agree at every one of those columns. For a point $P$, find
+the point $a$ on the first axis with that same restricted row.
+This gives the first label.
+
+We want the second label on the same scale. Find the corner that
+matches $e$ on the first axis and $f$ on the second. Its radial gives
+the diagonal. Find a point $D$ on that diagonal matching $P$ on the
+second axis. The first label of $D$ is our second label $b$.
+
+\figureline{grid}{Figure 2. A real slice of the grid. The point $P$ has
+the same column as $a$ and the same height as $D$. Following $D$ down
+to the first axis reads off $b$. Both labels are now on one axis.}
+
+\topic{Why the test reads a coordinate}
+In the model of Section 5, a probe $(t,0)$ gives a yes for $(a,b)$
+precisely when $1+\bar t a=0$. This ignores $b$. If $a\ne0$ the only
+yes is at $t=-1/\bar a$. The absence of any yes gives $a=0$. This
+explains why matching an entire restricted row can carry a number.
+
+The grid test supplies coverage. The motion and projection tests let
+us construct a point for every pair of labels. The remaining tests
+ensure that the labels distinguish points.
+
+\conclusion{A coordinate is a pattern of answers to a restricted set of
+questions. Transferring a height through the diagonal lets us compare
+both coordinates on one scale.}
+
+\paperpage{7}{Arithmetic}{Can a drawing perform arithmetic?}{sec:arithmetic}
+Call the origin $0$ and the first mark $1$. A pair $(a,b)$ means a
+point in column $a$ at height $b$. A drawing will tell us how to
+combine its two labels.
+
+\figureline{arithmetic}{Figure 3. On the left, the descending line through
+$(2,3)$ reaches the first axis at $5$. On the right, the ray through
+$(1,3)$ reaches column $2$ at height $6$. The two constructions use
+the same input labels.}
+
+\topic{Addition by matching diagonal readings}
+Take the point $(a,b)$. Find the first-axis point $(c,0)$ whose row
+matches it on the radial through the corner $(1,1)$. We write $a+b=c$.
+In the coordinate picture this match means that the two points lie on
+the same descending line. Each such line meets each column at exactly
+one height. This is the diagonal crossing test of Section 3.
+
+Run the construction backward from $(c,0)$ to column $a$. The height
+you obtain solves $a+b=c$ for $b$. This gives subtraction. The common
+rise taking height zero to height one and preserving these matches
+must send every height $b$ to $b+1$.
+
+\topic{Multiplication by following a ray}
+Start at $(1,b)$. Follow its radial to column $a$ and read the height
+$c$. We write $ab=c$. The projection test gives a single height for
+the requested column. In the completed coordinates this is the familiar
+line of slope $b$.
+
+To divide by a nonzero $a$, look instead at $(a,c)$ and follow its
+radial to column one. In particular, $(a,1)$ gives the inverse of
+$a$. The proof uses projections and cancellation to check that this
+inverse works on both sides.
+
+\topic{Where the laws come from}
+The diagonal test lets us exchange two labels, so $a+b=b+a$.
+The shear raises each height by its column label. It takes the ray
+through $(1,b)$ and $(a,ab)$ to one through $(1,b+1)$ and $(a,a+ab)$.
+Reading this new ray gives $a(b+1)=a+ab$. Proving $ab=ba$ also
+uses reflection and the uniqueness of limits.
+
+\conclusion{We can locate a sum, a product or a quotient by asking for
+a point with specified incidence properties. The tests make each of
+these answers unique wherever the operation is defined.}
+
+\paperpage{8}{Completion}{How much of the axis can we reach?}{sec:completion}
+A finite drawing can produce $1/2$ and $3/4$. It cannot produce every
+real number by rational arithmetic. Two questions remain. Where does
+the imaginary direction come from? What fills the gaps between finite
+drawings?
+
+\topic{The third mark fixes an orientation}
+The reflection test gives an incidence-preserving bijection that fixes
+$e$ and $f$ and takes $\imark$ to its opposite. On the first axis the
+reflection of $a$, denoted $\bar a$, is characterized by
+\[
+                  Q(w,a)\quad\Longleftrightarrow\quad
+                  w\bar a=-1 \qquad\text{for every axis point }w .
+\]
+The drawing and sequence rules give precisely two admissible third
+marks for a fixed ordered frame. They are opposites, and they are
+exactly the two roots of $x^2=-1$. Choose the name $\ord$ for the
+specified one. Reflection then acts as complex conjugation.
+
+Starting with $0,1,\ord$ and using the arithmetic constructions, the
+finite labels are the Gaussian rationals $a+\ord b$ with $a,b$ rational.
+
+\topic{From finite drawings to limits}
+Consider successive decimal approximations to $\sqrt{2}$. Each is
+rational. Their eventual agreement to any desired precision describes
+a point beyond the finite drawings. The formal construction uses pairs
+of rational approximations and tests that can be checked after clearing
+denominators. One rate used for a sequence $z_0,z_1,\ldots$ is
+\[
+              |z_r-z_s|^2<\frac{1}{n+1}\qquad (r,s\ge n).
+\]
+Condition 2 of Section 3 now does real work. It requires each such
+rapid drawing to have a limit. If rapid drawings satisfy a sum,
+product or conjugation relation at each step, their limits must
+satisfy that same relation. At least one endpoint of every incidence
+on the first axis must be reachable as a limit.
+
+That last condition prevents extra parts of the axis from escaping the
+construction. On a nonzero axis point, its incident partner determines
+it by reflection and inversion. The proof extends the finite labels by
+limits, identifies equivalent sequences, and shows that they cover
+the axis. This is the completion of the Gaussian rationals.
+
+\topic{The existence step}
+Applying the two labels of Section 6 now gives a bijection between the
+points and $\C^2$. It carries the marks to $(1,0),(0,1),(\ord,0)$
+and incidence to $1+z^\dagger x=0$. Conversely this marked coordinate
+model satisfies all three conditions. The proof uses the full grid and
+limit conditions, including the tests described in \appref{app:tests}{A}.
+
+\conclusion{Section 5 established the only possible dimension. The
+construction of the marked chart establishes that the dimension is
+actually realized.}

@@ -1,0 +1,45 @@
+{
+  "status": "Independent rechart geometry and measurement review passed",
+  "unresolved": [],
+  "findings": [
+    "Product keeps the two factors in order. Given Spine and Anchor, a row chart at the first displacement and a sum of displacements suffice for the compact form product law. The second factor need not be nonzero. Under Spine, shifting the second input back to the origin identifies the opposite form with the compact form evaluated at that reverse displacement.",
+    "Factor assigns the pivot to an origin row, the origin to a contact, and otherwise reads a scale that carries the shifted row back to its source. Spine gives an explicit split on whether each point is an origin using its coordinates. With Anchor, the displaced row of a nonorigin source cannot be an origin, so its multiplier is determined. The resulting RowFactor agrees with the compact projective form.",
+    "PointBalance uses four factor values, the ordered diagonal product d and crossed product c, and requires d to be nonzero. It solves t d = c and t + q = e by point scales and a shift. It projects q as quadrance and t as spread. The comparison with ReadGram requires Spine, radial factor outputs and agreement of the compared graphs. Radiality of the complement follows from the shift.",
+    "Under ChartSample the compact measurements agree with the projective metric and have a unique complementary pair at every input pair. Reversing the second shift gives the other sign. OppositeMeasure agrees with its signed projective metric and gives unique values exactly on FreePair, where neither point is a ContactUnit. No further restriction to a chosen component of that domain is asserted.",
+    "RowGraph requires agreement with an entire quadrance or spread graph. FromRows also asks for a unique constant row and label and a ChartTest on the contact incidence. With ChartTest, each full graph recovers both measurements and ChartArithmetic. Both graphs are distinct as relations. This does not imply that their values differ at every point pair.",
+    "Repeat establishes pointwise invariance of ChartProjects, the folded operations and inverse under Recharted, hence idempotence. Uniqueness is relative to a common projected graph and exact rebuilding of the competing table. Recharted is occupied exactly when some projection exists. A table with no readings is also fixed, so idempotence alone does not establish a live realization."
+  ],
+  "verification": {
+    "mode": "Read the six named modules and checked their latest strict receipts. Queried the existing compiled constants through read-only Lean stdin without rebuilding modules.",
+    "modules": 6,
+    "theorems": 26,
+    "definitions": 9,
+    "structures": 0,
+    "empty_axiom_reports": 35,
+    "strict_log_axiom_reports": 35,
+    "direct_dependency_hashes_including_Init": 13,
+    "distinct_direct_dependencies": 8,
+    "checks": [
+      "Matched compiler digest, warnings-as-errors command, search paths, source and archived snapshot hashes, input and log digests, exact direct dependency lists and hashes, empty dependency stderr, unchanged inputs, successful exits and active and archived artifact hashes.",
+      "All 35 explicit axiom reports were empty. Lean collectAxioms also returned empty for each of the 36 compiled declarations belonging to these modules.",
+      "The 35 explicit declarations jointly reach 2572 names. No Classical, propext, Quot, Quotient, sorryAx, Mathlib, Drk, Real, Rat, Nat, Int, List, Three, Uniform, Cover, Settled, Walk or Mask appeared. Boolean values occur in signed comparisons.",
+      "RowMeasure reaches 29 names. RowQuadrance, RowSpread and OppositeMeasure each reach 30. These definitions use PointScale and PointShift without Grid, Plus, Times, pairing, metric, Bool, Spine, Anchor, Commute or Abelian. rows_projective reaches 773 names, row_values 830, opposite_values 828 and opposite_unique 829 without Commute or Abelian. rows_arithmetic and both_rows do reach seed_commute through ChartTest."
+    ],
+    "latest_attempts": {
+      "NativeRechartProduct.lean": "0001",
+      "NativeRechartRepeat.lean": "0001",
+      "NativeRechartFactor.lean": "0001",
+      "NativeRechartMeasure.lean": "0003",
+      "NativeRechartGeometry.lean": "0002",
+      "NativeRechartOpposite.lean": "0001"
+    }
+  },
+  "reviewed_files": {
+    "NativeRechartProduct.lean": "d87a179411118fb603acf6ecf99d58e509ee82a58fc20a239823285e18eceeda",
+    "NativeRechartRepeat.lean": "7c88d71b2405fe643250824c5d073d45104967476923ace7cd216d461e4c4bff",
+    "NativeRechartFactor.lean": "ba033434fda622561734955624dc1fd9e4becfebb3931389c0512a0aafea5a46",
+    "NativeRechartMeasure.lean": "8579e1347cb23fecfdf306a1439f2f6a8264a66ed8603c1a76d1456b4298a1e1",
+    "NativeRechartGeometry.lean": "4d44bdbc6eae116aaf94349d7ec5280b5bad03eb2e449971b8469ebf48a05b56",
+    "NativeRechartOpposite.lean": "e39523db65c42b936e764da931e0dc11d48a6e03af2bee0afa330a57d4464bf4"
+  }
+}

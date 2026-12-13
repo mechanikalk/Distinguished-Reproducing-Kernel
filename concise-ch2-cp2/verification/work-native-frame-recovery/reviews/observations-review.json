@@ -1,0 +1,104 @@
+{
+  "checks": {
+    "audit": "Checked source, snapshot, compiler, inputs, direct dependencies, log, build output and installed artifact hashes. Re-elaborated each source via standard input under its recorded working directory and LEAN_PATH with warnings as errors. Compared the original output to the passing receipt and appended axiom checks for private theorems. Separately imported all reviewed modules in this group and checked each explicitly declared public definition, theorem, abbreviation and structure. All axiom lists were empty.",
+    "dependency_artifacts": 14,
+    "fresh_private_theorem_axiom_reports": 29,
+    "fresh_public_axiom_reports": 118,
+    "latest_strict_receipts": {
+      "NativeFrameCubic.lean": {
+        "build": "0001",
+        "printed_checks": 4,
+        "private_theorems": 2,
+        "receipt_sha256": "d0f7e4882e7c75377b509911badf66c3bb8f9d7bf141a1ba1c9949a69db28910"
+      },
+      "NativeFrameObservation.lean": {
+        "build": "0001",
+        "printed_checks": 5,
+        "private_theorems": 0,
+        "receipt_sha256": "12ff974dffb169e374eb2f2d657e1c27ad1260f254c1aafe069fac55018f62c9"
+      },
+      "NativeFrameOperators.lean": {
+        "build": "0001",
+        "printed_checks": 5,
+        "private_theorems": 11,
+        "receipt_sha256": "91055937d75fe620835ce1499c3e96904b9a5948db0d314e15110ff19c0356dc"
+      },
+      "NativeFrameProbe.lean": {
+        "build": "0001",
+        "printed_checks": 6,
+        "private_theorems": 1,
+        "receipt_sha256": "179c1ccd65528fd52ef049e2f85432f5303c978baabc2884f29e505780b41bdd"
+      },
+      "NativeFrameRays.lean": {
+        "build": "0001",
+        "printed_checks": 4,
+        "private_theorems": 1,
+        "receipt_sha256": "e61e458541dd60656dfb5be5b246babd6f4dd5474ef20d7feefe0e1fdfc580a8"
+      },
+      "NativeFrameSamples.lean": {
+        "build": "0003",
+        "printed_checks": 2,
+        "private_theorems": 0,
+        "receipt_sha256": "d8e56ad9e83dc09278703fcd01f1eb9b70157aa986b68eb804663bd4fc23ee10"
+      },
+      "NativeFrameSymmetry.lean": {
+        "build": "0001",
+        "printed_checks": 17,
+        "private_theorems": 1,
+        "receipt_sha256": "c5b0b8ad35e3d5e2deac000d8113b43253d9bffb2f354ac3fa00c19bf26b6acb"
+      },
+      "NativeFrameTable.lean": {
+        "build": "0003",
+        "printed_checks": 5,
+        "private_theorems": 0,
+        "receipt_sha256": "2514f4bef0c654f6950cb6002ffc1d60e632d5049482576e5531e83ad604cfd9"
+      },
+      "NativeFrameTilt.lean": {
+        "build": "0001",
+        "printed_checks": 4,
+        "private_theorems": 5,
+        "receipt_sha256": "1030de5621c24afc071223eea6dee4d6e9ca969767a566357f2bf89d8d5e1480"
+      },
+      "NativeFrameTranslate.lean": {
+        "build": "0001",
+        "printed_checks": 4,
+        "private_theorems": 1,
+        "receipt_sha256": "eb1475c43f2809ac8d7329b19b58b44ca88f67a7bd668d2c56b18de47401442f"
+      },
+      "NativeFrameTranslateProbe.lean": {
+        "build": "0001",
+        "printed_checks": 7,
+        "private_theorems": 7,
+        "receipt_sha256": "0fb34531e63b8519326b6355c7d923b63ec068ba12a52249c0f3620ddd6a8fe5"
+      }
+    },
+    "printed_axiom_reports": 63,
+    "sources_and_snapshots": 11
+  },
+  "findings": [
+    "Probe and Rays derive equality of pairing values from radial observations under Three. The converse for a general pole requires that the pole is not the origin. The argument handles a vertical pole separately and uses projection uniqueness in the other case.",
+    "Tilt proves both directions between the two origin addition diagrams and Auxiliary under Three with a designated origin. The horizontal case is included. These diagrams calibrate the second direction relative to the existing first axis.",
+    "TranslateProbe defines a relation using just incidence, totality, the two zero laws and compatibility with all nonorigin probes. Under Three it agrees precisely with AddPoint. The comparison proves uniqueness of the output row. Literal equality of arbitrary representatives is unnecessary. Translate transports the intrinsic relation through a two-sided covering Bridge by local existential witnesses.",
+    "Observation defines candidates from the input table. The proof that they exist, identify the first unit and yield equivalent auxiliary frames requires Based. RealizesKernel supplies this for the compact table. RealizesMeasures additionally uses AllDiagonals. Agreement of readings requires invariance under the frame change and does not choose an orientation.",
+    "Operators proves graph equivalences using Based and Readback. This includes both signed metrics and their domains, logic gates, scalar and point operations and the motion tests. Graph recovery does not assert that inverses or metrics exist off their domains. Formula, Nat and Bool are explicit indexing or syntax types.",
+    "Symmetry preserves raw edge tests with labels held fixed. Realization recovers incidence, and surjectivity suffices to fix the origin. PairAction transports both signed kernels and metric graphs. Cubic separates opposite markings at a fixed first unit. Table characterizes the compact stabilizer within incidence relabelings fixing that unit. This does not select a preferred marking without further information.",
+    "Samples proves existence of three readings at a point, its additive inverse and its double under kernel realization, and their transport along a label-preserving Bridge. No interpolation theorem or claim of global injectivity is used in this scope.",
+    "The checked declarations have empty Lean axiom reports. The realization, coverage and geometry hypotheses remain explicit. No circular use of the recovered conclusion was found.",
+    "Table build 0003 proves direct_edges using the realized kernel and the constant row characterization. Correspondence and row transport now derive incidence directly. The change adds one public theorem without changing hypotheses or adding private lemmas. Samples build 0003 uses the updated table artifact with unchanged source."
+  ],
+  "reviewed_files": {
+    "NativeFrameCubic.lean": "c39beb7d6bbeaf44ee8fce829ec17525359201dbd7c92adb54e31f2680972cba",
+    "NativeFrameObservation.lean": "d61a1dbe097ae508ea4c25c99dd08054a200358602e81e17626b8f540d6f840a",
+    "NativeFrameOperators.lean": "54fc158314cb6d99bfae1a0bc510eb687baacffb750280b3c4eddebb941b3d05",
+    "NativeFrameProbe.lean": "7142f7209afc3af6a0b964bc0cdc3c45bd01380645e9f007c2360d307406e6e8",
+    "NativeFrameRays.lean": "844532c1051e8e5e051c64c3448aa79ea3217fc733563ed3daf7d079477b448a",
+    "NativeFrameSamples.lean": "f233196743846af75f51cc603034f773c0c93cca90dbd1b6149a9681bc65d82c",
+    "NativeFrameSymmetry.lean": "e07ffdbb8f57138f0a3c39eebda91720a1066cc12712a2c773d8a33bc8147777",
+    "NativeFrameTable.lean": "ea4c28a2089ead3312eb480dc61e3783a9d4848a6ff2f1e1b56a6d98e8592d72",
+    "NativeFrameTilt.lean": "f82c3472f9a0294d268d4401fd37b1966d46652917e4f52f1ecd29402a4b8ef8",
+    "NativeFrameTranslate.lean": "720c82ffdf5357da75577fa1c272dc432176a24cd3881b8cf127ecda4dfb61cb",
+    "NativeFrameTranslateProbe.lean": "8226eac5d1308fbe4c3876bb7faf551757a7d3b24e43b19402dc4fbf2b2dcb12"
+  },
+  "status": "frame-observations-review-passed",
+  "unresolved": []
+}

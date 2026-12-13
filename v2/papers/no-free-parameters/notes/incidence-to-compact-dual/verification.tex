@@ -1,0 +1,57 @@
+\appendixpage{G}{What Lean checks}{app:verification}
+\running{Appendix G\enspace /\enspace Proof guide}
+The accompanying file \checkname{Check.lean} starts with a type of points,
+a binary relation, three marks and the conditions of Section 3. The central result
+of Sections 4--8 can be stated as a single equivalence,
+\[
+ \boxed{\ \text{A bijection preserving and reflecting incidence
+ between }Q_m\text{ and }Q\text{ exists}\ \iff\ m=2.\ }
+\]
+Here $Q_m$ is the relation in~\eqref{eq:incidence} on the full complex
+coordinate space. The proof deliberately separates the two directions.
+
+\topic{How to follow the proof}
+In the table, short names in the first five rows refer to the paper's
+companion. The others refer to results in the underlying Lean development.
+
+{\small\renewcommand{\arraystretch}{1.32}
+\begin{tabularx}{\linewidth}{@{}l L@{}}
+\toprule
+\thead{Declaration} & \thead{Conclusion and scope}\\
+\midrule
+\checkname{recovery} & The three geometric conditions are equivalent
+to the joint repair and countable support requirements.\\
+\checkname{shape}, \checkname{dimension} & The conditions give a fork and
+exclude a rectangle. Any complex realization must have dimension two.\\
+\checkname{chart}, \checkname{incidence} & The point conditions give a
+marked chart. Its incidence is exactly $1+a\bar c+b\bar d=0$.\\
+\checkname{realization}, \checkname{exactDimension} & The chart supplies
+the missing existence direction of the equivalence above.\\
+\checkname{observedFormula} & With the extra observation tests, the
+first point output carries the signed cubic or total reciprocal.\\
+\checkname{feedback} & The extended system recovers its finite
+certificates, the logic on points and the compact bounds on finite rows.\\
+\checkname{Three.direct} & Arithmetic, inverses, incidence from pairing,
+normalized readings on their domains and two possible imaginary marks.\\
+\checkname{three_chart}, \checkname{Three.rigidity} & The chart criterion
+works in both directions. Any two solutions have one marked isomorphism.\\
+\checkname{Three.readouts}, \checkname{solution} & For given signs, a
+unique tested pair. For accepted observations and initial data, the
+history with the specified proof generator.\\
+\checkname{bootstrap} & A marked solution exists. Its unique comparison
+with another solution transports both observations for the same signs.\\
+\bottomrule
+\end{tabularx}\par}
+
+\topic{What the dependency check means}
+Lean 4.29.1 checked the companion and reported dependencies for 30
+declarations. Eleven, including \checkname{shape}, \checkname{recovery},
+\checkname{feedback} and \checkname{Three.direct}, have empty axiom lists. The others use only \checkname{propext},
+\checkname{Classical.choice} and \checkname{Quot.sound}. The hypotheses
+and definitions remain part of every statement.
+
+The source guide identifies the four checkpoints in the concise
+project and gives the check command. The analytic argument in
+\appref{app:analysis}{C}, the fixed-sign interpretation of the event
+and the explanatory examples are mathematical exposition. The formal
+checks do not derive the recovery conditions from~\eqref{eq:datum}.

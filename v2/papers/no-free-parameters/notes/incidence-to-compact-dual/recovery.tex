@@ -1,0 +1,260 @@
+% Sections 1–5. Recoverability is a stated restriction on the model.
+\running{1\enspace /\enspace The datum}
+\anchorpage{1. What must reproduce itself?}{sec:datum}
+{\sffamily\bfseries\fontsize{26}{29}\selectfont\thetitle\par}
+{\sffamily\fontsize{17}{20}\selectfont\color{sea}The recovery of geometry from incidence\par}
+{\sffamily\color{slate}Karl J. Kreder III\enspace\textperiodcentered\enspace
+Working paper\enspace\textperiodcentered\enspace December 11, 2026\par}
+\vspace{5pt}
+
+\topic{What must reproduce itself?}
+Why should a rule that reproduces itself lead to the complex projective
+plane $\CP^2$? The question has two parts. What forces two complex
+coordinates? What turns those coordinates into a compact space?
+
+Imagine a state $\Sigma$ that carries a rule $K$ for comparing pairs
+of inputs. We call the whole rule a \emph{kernel}. One event, written
+$T_K$, must return the rule and a successor state that carries it.
+Our starting requirement, the \emph{datum}, is
+\begin{equation}\label{eq:datum}
+                 \boxed{\displaystyle T_K(\Sigma)=(K,\Sigma'),\qquad K\ne0.}
+\end{equation}
+Equality in the first output means agreement on every pair of inputs.
+For a continuing history, each admitted state must come from an exact
+event and be able to produce another one.
+
+\topic{Why this leaves the geometry open}
+Compare two real arrows by their dot product. Reverse both at every step.
+The two changes of sign cancel,
+\[
+                   K(-x,-y)=(-x)\cdot(-y)=x\cdot y.
+\]
+A state carrying an arrow $u$ alternates between $u$ and $-u$. Every
+state has a predecessor and a successor. This works in any positive
+dimension. To learn anything about dimension we need to know more about
+what the state must recover.
+
+\topic{A question we can answer}
+Suppose we erase one fact about the comparisons a state can make.
+Can the state reconstruct that fact from the others?
+
+We study one precise version of this question. Give the state a table
+of yes-or-no comparisons and three marked points. We impose three
+conditions on the table. They tell us what the state must be able to
+reconstruct when it sees certain patterns. These conditions add
+information to~\eqref{eq:datum}.
+
+The first surprise is how little we need to draw to see the dimension.
+Two different points must sometimes have a common neighbor. They can
+never have two. The harder part is to show that the table carries enough
+information to construct coordinates and do arithmetic.
+
+\conclusion{With the recovery conditions stated in this paper, the marked
+table determines the two-dimensional complex space $\C^2$. Its projective
+completion is $\CP^2$. A further rule for measuring a change of area
+gives the cubic comparison and its reciprocal partner.}
+
+\par\smallskip
+\captiontext{For a short reading, follow the
+\pglink{sec:fork}{two diagrams}, the \pglink{sec:force}{argument by contradiction},
+the \pglink{sec:dimension}{dimension test}, the \pglink{sec:cube}{cubic},
+the \pglink{sec:dual}{compact dual} and
+the \pglink{sec:unique}{statement of uniqueness}. The main text ends on
+page~\pageref{sec:unique}.}
+
+\paperpage{2}{Distinction}{What can a yes or a no tell us?}{sec:fork}
+Imagine a table whose rows and columns have the same set of labels.
+Each entry answers just one question. Does the point naming this row
+have a specified relation to the point naming this column?
+
+Write $Q(x,z)$ for a yes in row $x$, column $z$. We say that $x$ is
+\emph{incident} with $z$, or that $z$ is a \emph{neighbor} of $x$.
+At this stage we do not assume that the table is symmetric. We read
+from rows to columns.
+
+\topic{Two patterns in the table}
+Pick two different rows $x$ and $y$. If both have a yes in column $z$,
+we have a \emph{fork}. If they also have a yes in a different column
+$w$, we have a \emph{rectangle}.
+
+\figureline{patterns}{Figure 1. Each line connects a row to a column with a
+yes. The rectangle adds a second shared column. Other entries in the table
+can have either value.}
+
+A rectangle always contains a fork. We can see this by covering the
+second shared column. The reverse implication fails. A table could
+have only one shared column.
+
+\topic{Three marks give us a reference}
+Choose three labels in the table and call them $e$, $f$ and $\imark$.
+These marks let us refer to the same points in different constructions.
+Eventually $e$ and $f$ will serve as unit directions, and $\imark$ will
+specify which square root of $-1$ we call $\ord$. We have yet to
+construct a number system in which those descriptions make sense.
+
+Even now we can distinguish points by their rows. To test whether
+$x$ and $y$ give the same answers, ask whether
+\[
+                  Q(x,z)\ \Longleftrightarrow\ Q(y,z)
+                         \qquad\text{for every column }z.
+\]
+Two different names could in principle give identical answers. We will
+see exactly when the geometry rules this out.
+
+\conclusion{We start with a relation and three marks. A fork and a
+rectangle are questions we can ask without assigning coordinates,
+distances or angles to any point.}
+
+\paperpage{3}{Recovery}{What must the table let us recover?}{sec:repairs}
+A fork is a very small piece of information. It says that two rows
+agree on at least one yes. Suppose we require that whenever this
+happens the table gives us a way to locate \emph{every} point.
+
+\topic{What does it mean to locate a point?}
+Think of finding a square on a chessboard. One question locates
+the column and a second locates the row. For our table both answers
+must come from comparisons with the marks. We call the answers the
+\emph{column} and \emph{height} of the point.
+
+There is more to a grid than names for squares. Reading the row at height zero
+should return the column labels. Certain exchanges of column and
+height should preserve incidence. The full grid tests make these and
+other compatibility requirements precise. We give them in
+\appref{app:tests}{A} and draw the grid in \sectref{sec:grid}{6}.
+
+\topic{Three conditions on one marked table}
+Each row below is a requirement. It says what else must hold if the
+observation on the left is true. We impose all three at once.
+
+{\renewcommand{\arraystretch}{1.38}
+\begin{tabularx}{\linewidth}{@{}l p{.30\linewidth} L@{}}
+\toprule
+ & \thead{If this holds} & \thead{Then we require}\\
+\midrule
+\rname{1} & A fork exists. & The grid tests hold on the entire table.\\
+\rname{2} & The grid tests hold. & There are no rectangles, and the
+limit tests hold.\\
+\rname{3} & There are no rectangles. & The grid tests hold, along with
+diagonal crossing, rise, shear, reflection and projection.\\
+\bottomrule
+\end{tabularx}\par}
+
+The third condition lets us move around the grid and construct new
+points. These moves will give us arithmetic. The second lets us take
+limits of increasingly accurate drawings. It will give us points that
+no finite sequence of arithmetic steps can reach.
+
+\topic{How does this relate to recovery?}
+Imagine keeping a record of what is true about the table. If we erase
+the entry saying a fork exists, the grid and its motions let us draw
+another fork. We recover the erased fact by constructing a witness.
+
+The Lean proof shows that the three conditions above select exactly
+the tables on which three specified facts can each be restored from
+other true records. We can therefore follow the geometric argument
+first. \appref{app:tests}{A} gives the equivalent proof requirements.
+
+\conclusion{We have assumed three implications. Can we establish any
+of the facts on the left without having to assume one of them first?}
+
+\paperpage{4}{The first restriction}{Why must a fork exist without a rectangle?}{sec:force}
+Start with just the table and the three conditions. Try to put a
+rectangle in the table and follow the consequences.
+
+\topic{Suppose a rectangle exists}
+Two distinct rows have two common neighbors. Ignore one of those
+neighbors. This leaves a fork, so condition 1 gives the grid.
+Condition 2 then excludes every rectangle, including the one we
+started with.
+\[
+ \underbrace{\text{rectangle}\ \Longrightarrow\ \text{fork}}_{\text{look at one column}}
+ \ \overset{1}{\Longrightarrow}\ \text{grid tests}
+ \ \overset{2}{\Longrightarrow}\ \text{no rectangle}.
+\]
+We have a contradiction. There is no rectangle. This is our first
+definite fact about the geometry.
+
+\topic{Use the fact we have just proved}
+Since there are no rectangles, condition 3 applies. We now have the grid
+and all the moves listed in that condition. Condition 2 applies again,
+this time giving the limit tests. Both the finite constructions and
+the means of completing them are available.
+
+\topic{Construct a fork}
+Find the opposite of the first unit on its axis. By reflection it
+is incident with the first unit. Raise this point by one row, keeping
+its column fixed. The two heights are different. The first-axis
+comparisons depend only on the column, so the lifted point is still
+incident with the first unit.
+
+Here is that construction in the coordinates we will recover. Both
+rows have a yes in column $e$.
+\[
+                 (-1,0)\ \longrightarrow\ e\
+                      \longleftarrow\ (-1,1).
+\]
+The first fork appeared inside an argument by contradiction. This
+second fork exists in the table itself.
+
+\topic{Why an empty table fails}
+An empty table would have no rectangle. Condition 3 would therefore
+give the tests that produce a fork. A fork needs two yes entries,
+which is impossible in an empty table. At the other extreme, imagine four points with yes in every
+entry. Any two rows and two columns form a rectangle. The first two
+conditions exclude this table.
+
+\conclusion{Some pair of distinct rows has a common neighbor. Every pair
+of distinct rows has at most one. The next question is how many
+coordinates could give exactly these two properties.}
+
+\paperpage{5}{Dimension}{Which dimension fits those two facts?}{sec:dimension}
+We can recognize a dimension before we have constructed coordinates.
+Ask a conditional question. If the labels correspond bijectively to \emph{all} of $\C^m$,
+with every yes and no preserved, what can $m$ be?
+
+\topic{A model against which to check the patterns}
+For points $x,z$ with $m$ complex coordinates, consider the relation
+\begin{equation}\label{eq:incidence}
+        Q_m(x,z)\quad\Longleftrightarrow\quad
+        1+z^\dagger x=0,\qquad z^\dagger x=\sum_{j=1}^m\bar z_j x_j .
+\end{equation}
+The bar denotes complex conjugation. This is a comparison model. Section 8
+will explain why the recovery conditions actually yield such coordinates.
+
+\textbf{One coordinate.} A shared neighbor $z$ of $x$ and $y$ would give
+$\bar z x=\bar z y=-1$. Then $z\ne0$ and division gives $x=y$. A fork is
+impossible. With zero coordinates there is no yes entry at all.
+
+\textbf{Two coordinates.} Take $x=(1,0)$ and $y=(0,1)$. A common neighbor
+must have both coordinates equal to $-1$. The point $(-1,-1)$ works.
+
+Could some other distinct pair have two common neighbors? If $y$ were
+a multiple of $x$, the two readings of $-1$ would force that multiple
+to be one. Thus a distinct pair with a common neighbor is independent.
+Its two linear equations determine both coordinates of $\bar z$ uniquely.
+
+\textbf{Three or more coordinates.} Keep the same first two axes.
+Now $(-1,-1,0)$ and $(-1,-1,1)$ both work. The first two readings
+cannot detect the third coordinate. Adding zeros gives the same rectangle
+in every higher dimension.
+
+{\small\renewcommand{\arraystretch}{1.21}
+\begin{tabularx}{\linewidth}{@{}L c c l@{}}
+\toprule
+\thead{Complex coordinates} & \thead{Fork} & \thead{Rectangle} & \thead{Result}\\
+\midrule
+Zero or one & No & No & Too few neighbors\\
+\textbf{Two} & \textbf{Yes} & \textbf{No} & \textbf{Both conditions hold}\\
+Three or more & Yes & Yes & A second shared neighbor\\
+\bottomrule
+\end{tabularx}\par}
+
+\topic{Why we still need a construction}
+Take three points in a path $x$---$z$---$y$, with yes entries in
+both directions along each edge. Only $x$ and $y$ share a neighbor.
+This table passes both tests. Three points cannot cover $\C^2$. The two patterns tell us
+the only possible dimension of a complex realization. The remaining tests have
+to produce the realization.
+
+\conclusion{If the table can be written in the form~\eqref{eq:incidence},
+then $m=2$. We now return to the table to construct its coordinates.}

@@ -1,0 +1,50 @@
+{
+  "status": "Independent ray spread triangle review passed",
+  "unresolved": [],
+  "findings": [
+    "Under Spine, ray_triangle composes the displacements from x to y and y to z into the displacement from x to z using IntrinsicSum. Opposite traversals give HalfTurn, Aligned and Radial, including the zero case. side_reverse preserves quadrance by negating both pairing arguments.",
+    "SideQuadrance is the diagonal pairing of a displacement. Under Spine it is independent of the chosen displacement and gives one radial value for every pair. It vanishes exactly when the endpoints have the same incidence row. Equality of the labels is not required. With Anchor, side_norm also gives a product of a scalar with its adjoint.",
+    "For a nonorigin y, ray_same gives spread o and overlap e on y paired with itself. For an existing RayReading of x and y, ray_zero_iff requires Spine, Anchor and Abelian. Zero spread is equivalent to Aligned Q y x, which allows a point on the ray of y having the same row as x.",
+    "Under Spine, a reading at x exists precisely when the row of x differs from each of the rows of y and z. The two latter rows may coincide. With Abelian, vertex_read permits any representatives of both displacements, vertex_single proves equality of both outputs and vertex_origin recovers the ray reading.",
+    "Under Spine and Abelian, ray_shear transports the same additive Gram gap from the pair (x,z) to (x,y) when x plus z gives y. The proof expands both pairing slots and uses distributivity. ray_first extracts radiality of the spread directly. ray_remainder uses Spine and identifies the gap with the spread times the product of the two diagonals.",
+    "The spread law cancels the nonzero diagonal of the common direction, so a zero spread is allowed. For readings at x and y with spreads s and u and side quadrances b on xz and d on yz, vertex_spread_law gives a common product h with s b = h and u d = h. Spine and Abelian suffice. The readings already exclude zero legs. Collinear triples with the required readings are included.",
+    "Under Spine, vertex_pythagoras assumes unit spread at x and the three side readings. Reversing the first leg preserves its quadrance and its zero pairing with the second leg. Projection then gives the sum of the quadrances on xy and xz as the quadrance on yz. This implication requires neither Anchor nor Abelian and makes no converse claim."
+  ],
+  "verification": {
+    "mode": "Read the six assigned mathematical sources and checked recorded builds, inventories and replay evidence without rebuilding.",
+    "modules": 6,
+    "theorems": 21,
+    "definitions": 2,
+    "generated_matchers": 1,
+    "owned_declarations": 24,
+    "empty_axiom_reports": 23,
+    "strict_log_axiom_reports": 23,
+    "fresh_log_axiom_reports": 23,
+    "direct_dependency_hashes_including_Init": 20,
+    "distinct_direct_dependencies": 9,
+    "local_supplier_receipts": 10,
+    "latest_attempts": {
+      "NativeRayLaw.lean": "0002",
+      "NativeRayRight.lean": "0001",
+      "NativeRayShear.lean": "0001",
+      "NativeRayShift.lean": "0001",
+      "NativeRaySide.lean": "0001",
+      "NativeRayVertex.lean": "0001"
+    },
+    "intrinsic_dependency_union": 570,
+    "checks": [
+      "Checked the predecessor checkpoint and its review digests and the NativeNormBook source, artifact and receipt. For the six assigned builds, four local suppliers and both collectors, checked the strict Lean command, compiler, search order, snapshots, dependency resolution, input and output hashes, successful status and agreement of active and archived artifacts.",
+      "NativeRayLaw attempt 0001 failed on product association. Attempt 0002 has the corrected order and passed with no axiom dependencies. All 23 explicit declarations have empty axiom reports in the matching strict logs and the recorded fresh compilation. All 24 owned declarations, including the generated matcher for ray_reverse_radial, have empty axiom lists. All 21 theorem names, files, source lines and statements agree with the inventory and owner records. No Mathlib or Drk import appears.",
+      "Each recorded replay starts empty with zero imports and trust level zero. Checked roots, submitted dependency unions, inductives, extra recursors and final sizes against the inventories and kernel log. The initial replay has 10 roots, 39 submissions and 8 additional recursors. It includes SideQuadrance and VertexReading with 26 and 31 dependencies respectively, counting each root. The intrinsic and full replays include all 21 reviewed theorems and respectively report 68 and 73 roots, 4981 and 10680 submissions, and 90 and 230 additional recursors.",
+      "All 21 proof closures include IntrinsicSum. Their 570 distinct declarations include no axioms, opaque declarations or quotient primitives and exclude Nat, Int, List, Bool, Classical, propext, sorryAx, Datum, Turning, Mobile, UnitCoverage, NormComparison, WholeComparison, DualTests, Cover and Settled."
+    ]
+  },
+  "reviewed_files": {
+    "NativeRayLaw.lean": "3d36b171b1797cb22d83e7295995f1036d378e2da365da9848adc0e2c1b6a36b",
+    "NativeRayRight.lean": "58d7870bd3003d4b40e04ffbe99facae0b2c5f05e9d0a3dcca035daef0b6094b",
+    "NativeRayShear.lean": "93af65a9da9b96a4bcd5b8685bacf2bcf15bc69de13aec31464ff6e5d9604783",
+    "NativeRayShift.lean": "ab32dbe72b55d742e1b321d2eda664155b584e438c0367e0cbcb4195b91ec298",
+    "NativeRaySide.lean": "cbe418555bcb7a15e2f596a90c728f8acc13a6d8d81276ecb6e5882272081f38",
+    "NativeRayVertex.lean": "47b0e5aa721364e122051b811e4f01e4021d16bd0c91ae13f7b97988cbd6e0b6"
+  }
+}

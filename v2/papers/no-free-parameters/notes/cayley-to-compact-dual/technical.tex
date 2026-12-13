@@ -1,0 +1,188 @@
+% Technical details of the main argument
+\appendixpage{A}{The equivalent proof requirements}{app:tests}
+\running{Appendix A\enspace /\enspace The recovery conditions}
+Number the statements from 0 to 16. Each arrow derives the statement on
+the right from the ones on the left. The proof version of \sectref{sec:repairs}{2} uses
+\[
+ \{1,2,3,4,5\}\longrightarrow 15,\qquad
+ \{16\}\longrightarrow 1,\qquad
+ \{0,1,2,3,4,5,6,7\}\longrightarrow 14 .
+\]
+A \emph{repair} restores a true record in one step from other true
+records. Each conclusion has just one instruction. All its premises
+must therefore hold. For instance, we may restore record 1 from the
+stronger record 16. We may never use record 1 as its own premise.
+
+\topic{The meanings of the numbers}
+Use grid notation for constructions, even before their existence and
+uniqueness have been proved. A match on a radial means agreement of
+the two rows at every point on it.
+
+{\small\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}r L@{}}
+\toprule
+\thead{No.} & \thead{Geometric test}\\
+\midrule
+0 & Distinct labels cannot have identical nonempty rows.\\
+1 & Every point has grid labels. A point at height zero equals its column
+label. If $Q(x,a)$ and $a$ is on the first axis, then $Q(a,x)$. For $(a,b),(c,d)$
+incident in that order, swapping both coordinate pairs preserves incidence
+if $b,c$ or $d$ is zero. If $x,z$ are incident with $y$ and one is on
+the first axis, each constructed $x+\lambda(z-x)$ is incident with $y$.\\
+2 & Every diagonal match determines one height in any requested column.
+Transposing the two labels of a matched point preserves the match.\\
+3 & A common vertical motion takes zero to one, is available at every
+height and preserves diagonal matches.\\
+4 & The shear $(a,b)\mapsto(a,a+b)$ takes points on a ray through $(1,t)$
+to points on a common ray. Addition here means diagonal transfer.\\
+5 & A bijection preserving and reflecting incidence fixes $e,f$, takes
+$\imark$ to its opposite and satisfies the axis test of Section 7.\\
+6 & A ray specified by a grid point gives a unique height in each
+requested column. The exception is a point in column zero on the
+second radial.\\
+7 & Rapid drawings have arbitrarily late adjacent pairs converging
+together to a common limit. Sums and products pass to limits. At least
+one end of each first-axis incidence is reached.\\
+8--13 & In order, the tests for rays, finite drawings, unit steps,
+clusters, integer steps and full point limits.\\
+14, 15 & No rectangle, and existence of a fork, respectively.\\
+16 & The full point conditions combine 1, 9, 10, 13 and 14.\\
+\bottomrule
+\end{tabularx}\par}
+
+\topic{Why this is equivalent to Section 2}
+The three repairs imply the three conditions by keeping only the needed
+premises. In reverse, Section 3 supplies the grid, its motions, reflection,
+projection and the limit tests. These imply the drawing rules, separation
+and the sparse tests, so all three instructions can run.
+
+\topic{Can we drop any one repair?}
+Inequality on four points fails only repair 15. The empty relation on
+four points fails only repair 14. Duplicating the corner of the coordinate
+plane fails only repair 1. These are tests of the three repair rules as
+listed above. They leave open the possibility of a shorter formulation.
+
+\appendixpage{B}{From an edge to an area measurement}{app:triangle}
+\running{Appendix B\enspace /\enspace Pairing and observation}
+Two calculations connect the pictures in the main argument. The first
+asks which entries in a column are filled. The second determines the
+numerical answers that can be written there.
+
+\topic{Why the two products add}
+Fix a column $y=(c,d)$ with $c,d\ne0$. The first-axis comparison and
+its vertical counterpart give two incident points,
+\[
+      L=(-1/\bar c,0),\qquad N=(0,-1/\bar d).
+\]
+The chord rule in \appref{app:tests}{A} gives an edge at every
+constructed point $x=(1-\lambda)L+\lambda N$. Its pairing is
+$-(1-\lambda)-\lambda=-1$. As $\lambda$ varies, its first label
+runs through the entire axis.
+
+Could a second height at that same first label also meet $y$?
+For nonzero label $a$ both rows would meet the probe
+$(-1/\bar a,0)$ as well as at $y$. That is a rectangle. At column
+zero the vertical-axis test gives $N$. Conversely the equation
+$a\bar c+b\bar d=-1$ has a unique solution for $b$ at each $a$.
+It therefore picks out exactly this chord. If $c$ or $d$ is zero,
+the single-axis tests suffice. The origin has no neighbors.
+
+For $w$ on page 1 the intercepts are $(5,0)$ and $(0,5)$.
+Taking $\lambda=3/5$ gives $P=(2,3)$. This is the very line we used
+to add 2 and 3.
+
+\topic{How one axis determines the observation}
+An observation is an operation on points. A permitted move replaces
+one input by a point on a marked axis while preserving the answers
+on the radial of the other input. If the other input is the origin,
+the move is unrestricted. The rule requires the output to be unchanged
+in either argument. The proof chains these moves to obtain
+\[
+                     k(x,y)=k\bigl((h(x,y),0),e\bigr).
+\]
+On this axis use the triangle of \pglink{sec:cube}{Section 10}. For the positive sign set
+$s=h(x,y)$ and take the original determinant divided by the projected
+one. For the negative sign set $s=-h(x,y)$ and reverse the ratio.
+The two ends of the chord must give opposite answers. Testing one
+orientation of each noncollapsed chord suffices.
+
+\topic{The missing entry}
+At $s=-1$ the chord collapses. The tests use two observations in
+successive frames which must exhibit a common incidence. Recovering
+incidence tests whether an output itself has a constant row, with a
+reflection for the negative case. This is a property of the whole
+operation. It requires more information than one sampled value.
+
+The common incidence forces the missing output to be the origin.
+Changing that value in the second operation can preserve the open
+triangle tests while destroying all its incidences. This is why the
+extra test matters at the pole.
+
+\appendixpage{C}{Reproducing kernels and opposite curvature}{app:analysis}
+\running{Appendix C\enspace /\enspace Analytic checks}
+These are analytic checks on the formulas after the chart and its
+domains have been identified. They use ordinary complex analysis.
+
+\topic{Integrating over an intermediate point}
+Use the following measures, with $\dd^4 x$ ordinary four-dimensional
+volume. The ball has normalized volume and the projective chart has
+the weight appropriate to cubic polynomials.
+\[
+ \dd\mu_-=\frac{2}{\pi^2}\dd^4x\quad(\norm x<1),\qquad
+ \dd\mu_+=\frac{20}{\pi^2(1+\norm x^2)^6}\dd^4x\quad(x\in\C^2).
+\]
+For $\alpha=(a,b)$ write $x^\alpha=x_1^a x_2^b$ and $k=a+b$.
+Separate rotations of the two coordinates make different monomials
+orthogonal. Put $t=|x_1|^2$ and $u=|x_2|^2$. Integrating out the
+angles gives $\pi^2\,\dd t\,\dd u$. On the chart use $r=t+u$ and
+$v=t/r$. The squared norms of the monomials are
+\[
+\begin{aligned}
+ m^-_\alpha&=2\int_0^1 t^a\int_0^{1-t}u^b\,\dd u\,\dd t
+       =\frac{2 a!b!}{(k+2)!},\\
+ m^+_\alpha&=20\int_0^1 v^a(1-v)^b\,\dd v
+    \int_0^\infty\frac{r^{k+1}\,\dd r}{(1+r)^6}
+       =\frac{a!b!(3-k)!}{6}\quad(k\le3).
+\end{aligned}
+\]
+The last integral reduces to a polynomial integral by $r/(1+r)$.
+In each kernel the coefficient of $z^\alpha\overline{w^\alpha}$ is
+$1/m^\pm_\alpha$ on its stated range. Integrating a product of two
+kernels kills every unmatched pair and changes each matched coefficient
+from $1/m^2$ to $m/m^2$. Thus
+\[
+          \int K_\pm(z,x)K_\pm(x,w)\,\dd\mu_\pm(x)=K_\pm(z,w).
+\]
+The compact sum is finite. On the ball the series converge absolutely
+and uniformly in $x$ for fixed interior $z,w$, since
+$\sum_j|z_j\bar x_j|\le\norm z<1$ and likewise for $w$.
+
+\topic{Equal scale and opposite curvature}
+For $H_\pm=1\pm h$, put $t_\pm=|H_\pm(x,y)|^2/[H_\pm(x,x)H_\pm(y,y)]$.
+This is the spread, with quadrance $1-t_\pm$. The normalized overlap
+$|K(x,y)|^2/[K(x,x)K(y,y)]$ is $t_+^3$ on the chart and $t_-^{-3}$
+on the ball. For $\eps=\pm1$ put $d=1+\eps\norm z^2$.
+The logarithm of the diagonal kernel gives the metric
+\[
+ g_{a\bar b}=\partial_{z_a}\partial_{\bar z_b}(3\eps\log d)
+       =3\left(\frac{\delta_{ab}}d-\frac{\eps\,\bar z_a z_b}{d^2}\right).
+\]
+At the origin $g=3I$ and its first derivatives vanish. With the
+convention $R_{a\bar b c\bar d}(0)=-\partial_{z_c}\partial_{\bar z_d}
+g_{a\bar b}(0)$ the result is
+\[
+         R_{a\bar b c\bar d}(0)
+         =3\eps(\delta_{ab}\delta_{cd}+\delta_{ad}\delta_{cb}).
+\]
+A normalized representative of any line of the relevant type extends
+to an orthogonal frame for its form. Changing frames preserves the
+overlap and takes that line to the reference line. This carries the
+comparison to every point.
+
+In the form $\operatorname{diag}(1,1,\eps)$ an infinitesimal motion of the
+reference line has matrix
+$X_\eps(v)=\left(\begin{smallmatrix}0&v\\-\eps v^\dagger&0\end{smallmatrix}\right)$.
+The stabilizing block diagonal matrices are the same for both signs.
+In the complexified algebra $\ord X_-(v)=X_+(\ord v)$. This is the compact
+dual construction. Multiplying both motions by $\ord$ reverses their
+commutator.

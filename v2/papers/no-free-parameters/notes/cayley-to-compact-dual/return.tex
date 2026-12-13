@@ -1,0 +1,102 @@
+% Returning the operation and stating exactly what is unique
+\paperpage{13}{Return}{Can the next state rebuild the same table?}{sec:cycle}
+We have concentrated on what can be read from a table. The datum
+on page 1 also asks what survives a change of state. Let us move the
+row headings, the column headings and the entries together.
+
+\topic{Turn the frame}
+The observation tests use two successive frames. To get the second
+one, exchange the grid labels and negate the old first label,
+\[
+          J(a,b)=(b,-a),\qquad (e,f)\longmapsto(-f,e).
+\]
+This can be done using the arithmetic we recovered. The same
+instruction in the new frame gives the same map. Indeed, applied to
+$a(-f)+be$ it gives $b(-f)-ae$, exactly what $J$ gives.
+
+\figureline{frame-cycle}{Figure 11. Each step turns both reference
+directions. Two turns reverse them. Four turns restore them. The
+drawing shows the real plane spanned by the two marks.}
+
+\topic{Watch the highlighted square turn}
+The point $P=(2,3)$ goes to $(3,-2)$ and $e$ goes to $(0,-1)$.
+Their new pairing is $3\cdot0+(-2)(-1)=2$. The positive comparison
+is still 27. Its carrier was $(27,0)$ and is now $(0,-27)$.
+The answer still has label 27 on the new first axis. Meanwhile
+$u$ goes to $(0,1/2)$, so $h(JP,Ju)=-1$. That edge survives.
+
+The same calculation works in every square. For $x=(a,b)$ and
+$y=(c,d)$ we have $h(Jx,Jy)=b\bar d+(-a)(-\bar c)=h(x,y)$.
+For a fixed sign $\sigma$, writing $k'_\sigma$ for the operation
+in the new frame, we therefore have
+\[
+       K_\sigma(Jx,Jy)=K_\sigma(x,y),\qquad
+       k'_\sigma(Jx,Jy)=J\bigl(k_\sigma(x,y)\bigr).
+\]
+
+\topic{Return the rule and pass on the state}
+Let the state retain its sign, its frame and its stored functions.
+Transport a stored function $F$ by $F'(Jx)=J(F(x))$. The new state
+$\Sigma'$ can carry out the next turn. The event on the scalar rule
+has exactly the form we asked for,
+\[
+ T_{K_\sigma}(\Sigma)=
+ \bigl((x,y)\mapsto K_\sigma(Jx,Jy),\,\Sigma'\bigr)
+                     =(K_\sigma,\Sigma').
+\]
+Four turns restore every stored function. This cycle also gives each
+state a predecessor. Keeping the sign fixed realizes the datum.
+The formal history allows the two observed signs to be chosen separately.
+
+\conclusion{The scalar comparison returns at each step. The points
+that name the rows, columns and outputs return after four steps.}
+
+\paperpage{14}{Uniqueness}{How much did the table determine?}{sec:unique}
+Let the next state use the turned headings and the positive point
+operation. Fill a circle wherever the output is the origin.
+What comes back?
+
+\figureline{restored}{Figure 12. The left side repeats Figure 1. On
+the right each letter travels with its point, so the cell labeled
+$(P,e)$ is now tested at $(JP,Je)$. The same eight edges reappear.}
+
+Here are the two pairs we started with, in the original frame.
+
+{\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l c c c c c c@{}}
+\toprule
+\thead{Pair} & \thead{Mark} & \thead{Statement $Q$} &
+\thead{Indicator $I$} & \thead{Pairing $h$} & \thead{$K_+$} & \thead{Point $k_+$}\\
+\midrule
+$(P,u)$ & $\bullet$ & True & 1 & $-1$ & 0 & $(0,0)$\\
+$(P,e)$ & $\circ$ & False & 0 & $2$ & 27 & $(27,0)$\\
+\bottomrule
+\end{tabular*}\par}
+
+\topic{The uniqueness theorem}
+\textbf{There exists a marked table satisfying the three requirements
+on page 2. Any two such tables admit exactly one bijection preserving
+the three marks and all entries.}
+
+The coordinate model gives existence. Any matching must preserve
+every finite construction from the marks. The limit tests fix the
+remaining labels. Each pair of labels then fixes a single point.
+
+\topic{What choices remain?}
+With only $e,f$ fixed, conjugation exchanges the two imaginary marks.
+Fixing the third mark removes that ambiguity. For each of the four
+ordered pairs of signs, the observation tests determine a unique
+pair of point operations in successive frames.
+
+The accepted observations fix their two signs. Given the initial
+stored functions and the prescribed way of generating proof records,
+the stored history is determined. Later signs remain free.
+
+\topic{What remains open?}
+The datum alone permits a state simply to copy a rule. We still need
+to explain why it should supply three marks, impose the three geometric
+requirements and select this particular area ratio.
+
+\conclusion{The stated conditions let us build arithmetic and a marked plane from
+the table. Projective completion gives the compact dual. The zeros of $K_+$
+recover the original edges.}

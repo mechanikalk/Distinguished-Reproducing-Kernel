@@ -25,6 +25,12 @@ def main():
                         help="Use reduced polynomial batches for signed decimal integers")
     parser.add_argument("--gaussian-numbers", type=int, nargs="+",
                         help="Use the verified Gaussian period decision for signed decimal integers")
+    parser.add_argument("--mode-numbers", type=int, nargs="+",
+                        help="Use the cubic screen, one-shift Kummer test and general fallback")
+    parser.add_argument("--trace-numbers", type=int, nargs="+",
+                        help="Run the bounded harmonic tests and report unresolved inputs")
+    parser.add_argument("--fourier-numbers", type=int, nargs="+",
+                        help="Use the third-index filter and recursive higher-mode search")
     args = parser.parse_args()
     modules = [
         "CompactPrimeJacobian", "GaussianPrimePowerTail", "RamifiedGaussianWindow",
@@ -83,6 +89,31 @@ def main():
         "PrimePeriodResidue", "PrimePeriodBasis", "PrimePeriodSeparation", "PrimePeriodRotation",
         "PrimePeriodOrbit", "PrimePeriodCriterion", "PrimePeriodReplacement", "PrimePeriodAlgorithm",
         "PrimePeriodFourier", "PrimePeriodCompute", "PrimeGaussianKernel", "PrimeGaussianDecision",
+        "PrimeKummerDegree", "PrimeKummerEuler", "PrimeKummerOrbit", "PrimeKummerPack",
+        "PrimeKummerCompute", "PrimeKummerDecision", "PrimeKummerPowers", "PrimeKummerKaratsuba",
+        "PrimeKummerGrowth", "PrimeKummerLimits", "PrimeCubicModes", "PrimeCubicCertificate",
+        "PrimeCubicSeeds", "PrimeCubicSeedCount", "PrimeCubicHarmonic", "PrimeCubicExtra",
+        "PrimeCubicScreen", "PrimeCubicLimits",
+        "PrimeModeDecision", "PrimeModeWork", "PrimeModeLimits", "PrimeMinusThreeTangent",
+        "PrimeMinusThreeP256", "PrimeMinusThreeLimits",
+        "PrimeMinusThreePreimage", "PrimeMinusThreeExample", "PrimeHarmonicGrid",
+        "PrimeHarmonicP256", "PrimeGeneratorHarmonics",
+        "PrimeTraceLadder", "PrimeTraceKernel", "PrimeTraceSigns", "PrimeTraceOrder",
+        "PrimeTraceP256", "PrimeTraceEscape", "PrimeTraceRelations", "PrimeTraceGuard",
+        "PrimeTraceEcho", "PrimeTraceProgression", "PrimeTraceJoint", "PrimeTraceJointCheck",
+        "PrimeTraceSmooth", "PrimeTraceBranch", "PrimeTraceBranchWork", "PrimeTraceDescent",
+        "PrimeTraceDescentWork", "PrimeTraceMiss", "PrimeTraceCases", "PrimeTraceSearch",
+        "PrimeTraceVerify", "PrimeTraceRecursion", "PrimeTraceTight", "PrimeTraceDecision",
+        "PrimeTraceBoundary", "PrimeTraceCubicAvoid", "PrimeTraceProgressionGuard",
+        "PrimeTraceWorst",
+        "PrimeTraceThirdEcho", "PrimeTraceThirdCollision", "PrimeTraceRadix",
+        "PrimeTraceStrip", "PrimeTraceGrow", "PrimeTraceSeedSize", "PrimeTraceSeedCount",
+        "PrimeTraceWitness", "PrimeTraceShort", "PrimeTraceSeedBudget", "PrimeTraceFresh",
+        "PrimeTraceDiscovery",
+        "PrimeTraceDiscoveryWork", "PrimeTraceCascade", "PrimeTraceCascadeBudget",
+        "PrimeTraceLarge", "PrimeTraceAdaptive", "PrimeTraceThirdGuard",
+        "PrimeTraceTreeBudget", "PrimeTraceSplitModes", "PrimeTraceTreeNode",
+        "PrimeTraceTree", "PrimeTraceCoverage", "PrimeTraceTreeExamples", "PrimeTraceFreshP256",
     ]
     if args.aks_only:
         modules = [
@@ -123,6 +154,19 @@ def main():
             subprocess.run([*run, str(directory / "PrimePairedTests.lean")], cwd=project, check=True)
             subprocess.run([*run, str(directory / "PrimePeriodComputeTests.lean")], cwd=project, check=True)
             subprocess.run([*run, str(directory / "PrimeGaussianTests.lean")], cwd=project, check=True)
+            subprocess.run([*run, str(directory / "PrimeKummerTests.lean")], cwd=project, check=True)
+            subprocess.run([*run, str(directory / "PrimeModeTests.lean")], cwd=project, check=True)
+            subprocess.run([*run, str(directory / "PrimeTraceTests.lean")], cwd=project, check=True)
+            subprocess.run([*run, str(directory / "PrimeFourierTests.lean")], cwd=project, check=True)
+        if args.fourier_numbers:
+            subprocess.run([*run, str(directory / "PrimeFourierRun.lean"), *map(str, args.fourier_numbers)],
+                           cwd=project, check=True)
+        if args.trace_numbers:
+            subprocess.run([*run, str(directory / "PrimeTraceRun.lean"), *map(str, args.trace_numbers)],
+                           cwd=project, check=True)
+        if args.mode_numbers:
+            subprocess.run([*run, str(directory / "PrimeModeRun.lean"), *map(str, args.mode_numbers)],
+                           cwd=project, check=True)
         if args.gaussian_numbers:
             subprocess.run([*run, str(directory / "PrimeGaussianRun.lean"), *map(str, args.gaussian_numbers)],
                            cwd=project, check=True)

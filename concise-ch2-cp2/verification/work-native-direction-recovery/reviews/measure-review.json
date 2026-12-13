@@ -1,0 +1,97 @@
+{
+  "status": "Independent direction measurement, interpolation and motion review passed",
+  "unresolved": [],
+  "reviewed_files": {
+    "NativeDirectionRangeGap.lean": "492706d9492f2d1c3e708fd08d345e5c3d9107f6c4889ce2675a92aad045cbd2",
+    "NativeDirectionRangeRow.lean": "b44ffae5f11357f016f28cd1f709f1c868a6ad57907cec7bf0113010685b0a4f",
+    "NativeDirectionRange.lean": "e7fc6bb758a369c1ec28b63ae5712e4f743a85e0c13af46a7f1ab1c7dc3587ba",
+    "NativeDirectionCube.lean": "aac7ddfb1f96479e34501e2bebe91897ff508c1dc6ca3cc440846be1293d8c4b",
+    "NativeDirectionClear.lean": "1b7e05af561dcdf7cbd5b8727662adc4226eda0926ad36ae179dc055af93e5c7",
+    "NativeDirectionInterpolate.lean": "73a5bff396d52d399d7b7f761f9fcf3adf8087cf9a35241cb427d26a17a15bb0",
+    "NativeDirectionPhaseScale.lean": "b74bbd38c50ea2e0f42b172f208df51ce1ea4a266329b4ecba6e54ad3fac0b5d",
+    "NativeDirectionPhase.lean": "3cce81323df3cd96b64662ec75435c5059963c58280cbe9e47ff6476c123997e",
+    "NativeDirectionMotions.lean": "c1c55d4a8f29e89151d7d1f76b746a2ec7060338da487d6d3504362948cad921"
+  },
+  "findings": [
+    "RangeGap expresses the compact denominator minus the mixed norm as a represented norm for an axial first input. The calculation expands the scalar difference and adds the product of the first diagonal with the second coordinate norm. The required norm-sum closure is an explicit hypothesis. The argument needs no denominator inversion.",
+    "RangeRow uses no self-incidence and norm-sum closure to realize a prescribed ratio on an axial row. The converse calculation gap_ratio cancels only after the nonzero spread hypothesis has supplied a nonzero numerator. Range uses the centered test and pairing actions to pass to arbitrary rows. It proves repeatability for nonincident measurements and characterizes pairs attained on every row by the origin row and the ratio condition. This does not assert that the omitted zero spread occurs on the origin row.",
+    "Cube derives a vanishing three-square relation from distinct equal-cube inputs. The injectivity statements concern points fixed by conjugation, with either three-coordinate definiteness or a turning plus absence of radial loops. Clear derives the radial exclusion from a turning and the absence of loops in the first column using the norm of the unit plus the imaginary point.",
+    "Interpolate requires equality of cubes at three corresponding arguments separated by unit steps. Consecutive collisions force a zero sum and would force the second mark to be the origin. NoReturn excludes the second and third mark degeneracies. The theorem interpolate obtains this premise from absence of self-incidence. No claim of injectivity of a single unrestricted cube is used.",
+    "PhaseScale reads the two coordinates from pairings and constructs the action of a radial scalar of unit self-pairing, with its conjugate providing the inverse. Phase uses the mirror and nonincidence of the unit with itself to place the image of the first basis point on the scalar axis. Under global absence of loops, alignment of basis points identifies each central action with its phase relation. The symmetry statements are about correspondences preserving incidence rows.",
+    "Motions treats tables agreeing with the corresponding signed dual. Column motions, all-point motions and simultaneous variants are equivalent to centering under the reciprocal panel. In the simultaneous construction, each source point admits a common action on both tables. A single action sending all points to the scalar axis is not asserted. Equality of the entire action classes uses NoReturn. No circular appeal to a completed model or a limit condition was found."
+  ],
+  "verification": {
+    "modules": {
+      "NativeDirectionRangeGap": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 8,
+        "receipt_sha256": "bf4c4a6c79b23647a16f5d534e70157bc0d71e99e4278bc9106ea51a83b55796",
+        "artifact_sha256": "20ccfda067c921491712893b718ccc6d4c17b68c63a1125dd5088645e36bf10e"
+      },
+      "NativeDirectionRangeRow": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 2,
+        "receipt_sha256": "64a6c50dd3c5e1d45f8e4905fc1cb08c97088d3d23ede31756c8b4ddf0345fa9",
+        "artifact_sha256": "dd6c5765f9c951dcd56065850a4601c31ec43b4c6bb959862d9d72e48c554440"
+      },
+      "NativeDirectionRange": {
+        "build": "0001",
+        "direct_dependencies_including_init": 3,
+        "empty_axiom_reports": 5,
+        "receipt_sha256": "d2f3c5ca15fb8411c722c869c9a32aa0239de2aaf4872bfd0f29bd26417f68e6",
+        "artifact_sha256": "933fcb99583069410bfa720616cc4cdc129f813c58e77b5a372ad2029492d013"
+      },
+      "NativeDirectionCube": {
+        "build": "0002",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 6,
+        "receipt_sha256": "8b986d5d78b57b47a598d5eefaaa64656058049afbb7ed4a1dec52a34d51edbb",
+        "artifact_sha256": "82e98a32bc75f4a1414c9fe694a03cf84ac2528222946e1170de20135c17f5f0"
+      },
+      "NativeDirectionClear": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 3,
+        "receipt_sha256": "4b33347a0e58013e1ef55c41d4b9bc48520952d1d32005d80e362d32b4e13404",
+        "artifact_sha256": "cad0f0c747b8e7d665011b5a69b5c8188743d71b6ea8852c0377f2318a50cac5"
+      },
+      "NativeDirectionInterpolate": {
+        "build": "0002",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 6,
+        "receipt_sha256": "32f28e6d7d5fc497a5fa43baea4e50e112631c65be8d586abb4882305fd6bfca",
+        "artifact_sha256": "28661fdf36d838de48d419aa86426a7b91c881c5fd133529e7f3b3e5286b9a0b"
+      },
+      "NativeDirectionPhaseScale": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 10,
+        "receipt_sha256": "6584d79789a9343f7430febfdd917faa28a33e87b9a29d038436c477b50d57aa",
+        "artifact_sha256": "2001ae29fb970aaf02b7ca6ec15c22d66df52d9ad63984ccc7d98c662a5c2f65"
+      },
+      "NativeDirectionPhase": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 7,
+        "receipt_sha256": "a45d95c7385f9bab6a983080de9057d6e5ab8add54f86cf3b642dc3699e4b09a",
+        "artifact_sha256": "dabf1883dac627073d671a614d5540eb9e557c2a51b804fb1627890fbb7f35fb"
+      },
+      "NativeDirectionMotions": {
+        "build": "0001",
+        "direct_dependencies_including_init": 3,
+        "empty_axiom_reports": 6,
+        "receipt_sha256": "94ed9f137295e863996678fccc4522702fdcde2f0a3705f676dce6648a5d9a65",
+        "artifact_sha256": "f285f6c7832888b16748af0daf9fc8b9da1c62d4cb1c79a4d9bf3bce51ae2176"
+      }
+    },
+    "receipts": "All latest receipts passed with warnings treated as errors. Checked compiler, inputs, snapshots, sources, logs, dependency lists and current direct dependency hashes, archived and published artifacts and unchanged inputs. The local import graph is acyclic.",
+    "independent_elaboration": "Independent Lean elaboration through standard input reproduced all nine output logs exactly. A separate Lean probe enumerated every declaration by owning module and found no axiom dependencies, including in the two private theorems.",
+    "printed_axiom_reports": 53,
+    "owned_declarations": 61,
+    "owned_theorems": 55,
+    "combined_closure": 805,
+    "exclusions": "CollectAxioms visited sets and used-constant traversal of all 61 roots found no axiom, quotient primitive, opaque, partial or unsafe declaration. No Nat, Int, List, Float, Rat, Three, Basic, GaussianCode, pressure, coverage, initial checker, rapid or limit test, uniform realization, reached step, completion, model selection, Mathlib or Drk dependency appeared. The claims refer to proof dependencies, not every declaration imported by the source environment."
+  }
+}

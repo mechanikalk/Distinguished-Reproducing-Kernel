@@ -1,0 +1,186 @@
+% Sections 4–7. The first operation table appears only after a single entry is constructed.
+\paperpage{4}{Reading a row}{How can a point acquire two labels?}{sec:grid}
+Return to the letters in Figure 1. We want a pair of labels for $P$.
+Start by asking where to look for them in the table.
+
+\topic{Find the axes}
+An \emph{origin} is a point whose row has no neighbors at all. The reflection
+condition supplies one and the grid tests make it unique. Call it $o$.
+
+To test whether two points lie on the same line through the origin,
+ask whether they coincide or have \emph{no} common neighbor. This is the
+\emph{radial} test. The first axis consists of the points that pass
+it with $e$. The second consists of those that pass it with $f$.
+Both include $o$.
+
+\topic{Compare selected parts of two rows}
+Two rows \emph{match on an axis} if their answers agree at every column
+on that axis. Recall the path $A$--$u$--$P$. It tells us that $P$ and
+$A$ agree at $u$. In the full table they agree on the entire first
+axis, and $A$ lies on that axis. So $A$ is the first label of $P$.
+
+To read the height on the same scale, find the corner matching $e$
+on the first axis and $f$ on the second. Its line through $o$ is the
+diagonal. Find $D$ on the diagonal matching $P$ on the second axis.
+Now read the first label of $D$. It is $B$.
+
+\figureline{labels}{Figure 3. The drawing shows a real slice of the
+eventual grid. Each arrow connects rows that agree on a whole axis.
+The positions on the page illustrate those comparisons.}
+
+Trace $P$--$v$--$D$--$t$--$B$ in \pglink{sec:datum}{Figure 1}.
+The graph shows one common neighbor for each pair of rows. An arrow
+in Figure 3 says more. It records agreement at \emph{every} column
+on the relevant axis, including the ones outside our window.
+
+A table column asks a question. A grid column collects points with
+a common first label. The grid tests give every point two labels.
+The motion and projection tests let us build a point for every pair.
+The full conditions ensure that no two distinct points have the same pair.
+
+\conclusion{Both labels of $P$ are themselves points on the first axis.
+We can use $A$ and $B$ as the row and column headings of a new table.}
+
+\paperpage{5}{Addition}{What belongs in the new square?}{sec:add}
+Draw a fresh table. Use the points of the first axis for both the row
+and column headings. Find row $A$ and column $B$. We already know how
+to locate the grid point with these labels. It is $P$. We still need
+an entry to write in the square.
+
+\topic{Use the diagonal to find an answer}
+Look at all the table columns on the diagonal. Find the point on the
+first axis whose answers there agree with those of $P$. In our example
+it is $S$. The path $P$--$w$--$S$ on page 1 shows one such agreement.
+
+Write $S$ at row $A$, column $B$. Repeat this instruction for every
+pair of labels. The grid and diagonal crossing tests give an answer
+and make it unique. We call this operation \emph{addition} and write
+\[
+                                A+B=S .
+\]
+
+\topic{Give the labels familiar names}
+Call the origin $0$ and the first mark $e$ the unit $1$. The rise
+test supplies a common motion taking height $0$ to height $1$.
+Preserving diagonal matches forces it to add one at every height.
+Call $1+1$ the label $2$, then $2+1$ the label $3$. In our example
+$A$ and $B$ are precisely these two labels. Thus $P=(2,3)$.
+
+\figureline{addition}{Figure 4. Matching on the diagonal takes $(2,3)$
+to $(5,0)$. We write 5 in the outlined square. The green square
+exchanges the inputs. The table continues in both directions.}
+
+\topic{We have built a Cayley table}
+A \emph{Cayley table} records the result of combining two elements
+of a set. The row and column give the inputs. The entry is another
+element of that same set. The name is familiar from groups. We will
+also use it for a binary operation before asking which group laws hold.
+
+The picture shows only a few rows and columns. The entry 5 belongs
+to the same axis as 2 and 3, even though its own row is outside this
+window. Exchanging the two labels preserves a diagonal match, which
+explains why the green square and the outlined one agree.
+
+\conclusion{We began by asking whether two points are related. The
+new table answers a different question. Which point is their sum?}
+
+\paperpage{6}{Multiplication}{Can the same headings give another operation?}{sec:multiply}
+Keep row $2$ and column $3$. Change just the instruction for finding
+the entry. Start at height $3$ in the unit column. Follow the line
+through that point and the origin until you reach column $2$.
+Read off the height.
+
+\figureline{multiplication}{Figure 5. The ray through $(1,3)$ reaches
+column 2 at height 6. This time we write 6 in the outlined square.
+The green square gives the product in the opposite order.}
+
+\topic{One rule for every pair}
+For row $a$ and column $b$, follow the radial through $(1,b)$ to
+column $a$. The projection test gives exactly one height $c$. Write
+$ab=c$. This makes a second Cayley table on the same axis.
+
+We can read a table backward. To solve $ab=c$ when $a\ne0$, start
+at $(a,c)$, go back along its radial to column $1$, and read $b$.
+Doing this at height $c=1$ gives the inverse of $a$. The proof checks
+that the inverse works on both sides. The zero row explains why we
+must exclude $a=0$ from division.
+
+\topic{Why the two tables fit together}
+A shear raises the height of a point by its column label. It takes
+$(1,b)$ to $(1,b+1)$ and $(a,ab)$ to $(a,a+ab)$. The shear test
+requires the new points to stay on one radial. Reading it gives
+\[
+                     a(b+1)=a+ab .
+\]
+For example the table gives $2\cdot 3=2+2\cdot 2=6$. Even this
+small calculation uses a condition connecting the two drawings.
+
+\topic{Why we could not begin with a group table}
+A group lets us cancel a common right factor. In any one column,
+$a\star z=b\star z$ implies $a=b$. If we marked every occurrence
+of one fixed result, each column would have just one mark. A fork
+needs two different rows marked in the same column.
+
+\conclusion{The whole axis will form a group under addition. The
+nonzero labels will form a group under multiplication. Neither group
+can give the original pattern by marking one fixed result.}
+
+\paperpage{7}{Completion}{Which labels belong in the tables?}{sec:completion}
+We can now ask for the label that solves $2x=1$, or the one that solves
+$x+3=0$. These give a fraction and a negative number. How do we reach
+the rest of the axis?
+
+\topic{Look for a square equal to the opposite unit}
+The diagonal entries in the multiplication table are squares. The
+proof shows that exactly two points have square $-1$. They are opposites.
+They are also exactly the two choices allowed for the third mark when
+the ordered pair $e,f$ is fixed. Call the specified one $\ord$.
+
+The reflection in requirement 3 fixes $e,f$ and takes $\imark$ to its
+opposite. On the first axis it sends $a$ to a point written $\bar a$
+with the following property for every first-axis point $w$,
+\[
+                       Q(w,a)\quad\Longleftrightarrow\quad
+                       w\bar a=-1.
+\]
+In complex coordinates this is conjugation. We can now fill in
+a small part of the multiplication table that did not appear on page 6,
+\[
+ \begin{array}{c|rr}
+ \times&\ord&-\ord\\\hline
+ \ord&-1&1\\
+ -\ord&1&-1
+ \end{array}
+\]
+Finite arithmetic starting from $0,1,\ord$ gives the Gaussian rationals,
+the numbers $a+\ord b$ with $a,b$ rational.
+
+\topic{A row beyond the finite drawings}
+Consider the successive approximations $1.4,1.41,1.414,\ldots$ to
+$\sqrt{2}$. Each belongs to the finite arithmetic. Their limit does
+not. The same issue arises for each part of a complex number.
+
+Requirement 2 supplies a limit for every sufficiently rapid sequence
+of finite drawings. Written in familiar coordinates, the rate used in
+the proof is
+\[
+               |z_r-z_s|^2<\frac{1}{n+1}\qquad(r,s\ge n).
+\]
+The actual tests compare finite drawings after clearing denominators.
+If rapid sequences satisfy an addition, multiplication or conjugation
+relation at each step, their limits must satisfy the same relation.
+
+\topic{Could the axis have extra labels?}
+At least one endpoint of each first-axis incidence must be reachable
+by such a limit. This is part of the limit conditions. For nonzero $a$,
+the other endpoint in the displayed equation determines $a$ by inversion,
+negation and reflection. The proof uses this fact to cover the axis and
+identifies sequences giving the same limit.
+
+The resulting arithmetic is the completion of the Gaussian rationals,
+$\C$. The operation laws require proof too. For example, commutativity
+of multiplication uses reflection and the uniqueness of limits.
+
+\conclusion{The arithmetic tables now have every complex number as
+a heading. Which two headings should we use to record the two kinds
+of circles on page 1?}

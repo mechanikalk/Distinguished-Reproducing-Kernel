@@ -1,0 +1,73 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-limits/NativeFlowBoundsPair.lean:25:77: error: unsolved goals
+s t : IntegerTerm
+b : Nat
+ht : integer_pair t = (b, 0)
+⊢ ((integer_pair s).fst * (b, 0).fst + (integer_pair s).snd * (b, 0).snd, (integer_pair s).snd * b) =
+    ((integer_pair s).fst * b, (integer_pair s).snd * b)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-limits/NativeFlowBoundsPair.lean:66:7: error: unexpected token 'calc'; expected '(', ':=', '|', '}' or structInstFieldDecl
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-limits/NativeFlowBoundsPair.lean:66:7: error: Missing cases:
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-limits/NativeFlowBoundsPair.lean:57:71: error: unsolved goals
+X : Type
+Q : X → X → Prop
+e f i : X
+h : Three Q e f i
+c d : GaussianCode
+n : Nat
+s : IntegerTerm := (IntegerTerm.denominator c).mul (IntegerTerm.denominator d)
+ds : integer_pair s = (c.den.succ * d.den.succ, 0)
+sq : integer_pair (s.mul s) = (c.den.succ * d.den.succ * (c.den.succ * d.den.succ), 0)
+lhs :
+  integer_pair
+      ((((((IntegerTerm.lit c.re).mul (IntegerTerm.denominator d)).sub
+                    ((IntegerTerm.lit d.re).mul (IntegerTerm.denominator c))).mul
+                (((IntegerTerm.lit c.re).mul (IntegerTerm.denominator d)).sub
+                  ((IntegerTerm.lit d.re).mul (IntegerTerm.denominator c)))).add
+            ((((IntegerTerm.lit c.im).mul (IntegerTerm.denominator d)).sub
+                  ((IntegerTerm.lit d.im).mul (IntegerTerm.denominator c))).mul
+              (((IntegerTerm.lit c.im).mul (IntegerTerm.denominator d)).sub
+                ((IntegerTerm.lit d.im).mul (IntegerTerm.denominator c))))).mul
+        ((IntegerTerm.nat n).add IntegerTerm.one)) =
+    ((direct (offset c.re d.re c.den.succ d.den.succ) + direct (offset c.im d.im c.den.succ d.den.succ)) * n.succ,
+      (crossed (offset c.re d.re c.den.succ d.den.succ) + crossed (offset c.im d.im c.den.succ d.den.succ)) * n.succ)
+⊢ (integer_pair
+          ((((IntegerTerm.denominator c).mul (IntegerTerm.denominator d)).mul
+                ((IntegerTerm.denominator c).mul (IntegerTerm.denominator d))).sub
+            ((((((IntegerTerm.lit c.re).mul (IntegerTerm.denominator d)).sub
+                          ((IntegerTerm.lit d.re).mul (IntegerTerm.denominator c))).mul
+                      (((IntegerTerm.lit c.re).mul (IntegerTerm.denominator d)).sub
+                        ((IntegerTerm.lit d.re).mul (IntegerTerm.denominator c)))).add
+                  ((((IntegerTerm.lit c.im).mul (IntegerTerm.denominator d)).sub
+                        ((IntegerTerm.lit d.im).mul (IntegerTerm.denominator c))).mul
+                    (((IntegerTerm.lit c.im).mul (IntegerTerm.denominator d)).sub
+                      ((IntegerTerm.lit d.im).mul (IntegerTerm.denominator c))))).mul
+              ((IntegerTerm.nat n).add IntegerTerm.one)))).snd <
+      (integer_pair
+          ((((IntegerTerm.denominator c).mul (IntegerTerm.denominator d)).mul
+                ((IntegerTerm.denominator c).mul (IntegerTerm.denominator d))).sub
+            ((((((IntegerTerm.lit c.re).mul (IntegerTerm.denominator d)).sub
+                          ((IntegerTerm.lit d.re).mul (IntegerTerm.denominator c))).mul
+                      (((IntegerTerm.lit c.re).mul (IntegerTerm.denominator d)).sub
+                        ((IntegerTerm.lit d.re).mul (IntegerTerm.denominator c)))).add
+                  ((((IntegerTerm.lit c.im).mul (IntegerTerm.denominator d)).sub
+                        ((IntegerTerm.lit d.im).mul (IntegerTerm.denominator c))).mul
+                    (((IntegerTerm.lit c.im).mul (IntegerTerm.denominator d)).sub
+                      ((IntegerTerm.lit d.im).mul (IntegerTerm.denominator c))))).mul
+              ((IntegerTerm.nat n).add IntegerTerm.one)))).fst ↔
+    (direct (offset c.re d.re c.den.succ d.den.succ) + direct (offset c.im d.im c.den.succ d.den.succ)) * n.succ <
+      c.den.succ * d.den.succ * (c.den.succ * d.den.succ) +
+        (crossed (offset c.re d.re c.den.succ d.den.succ) + crossed (offset c.im d.im c.den.succ d.den.succ)) * n.succ
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-limits/NativeFlowBoundsPair.lean:93:31: error(lean.invalidField): Invalid field `mp`: The environment does not contain `Function.mp`, so it is not possible to project the field `mp` from an expression
+  near_iff h ?m.16 ?m.17 ?m.18
+of type
+  ∀ (n : Nat), PointNear Q e f ?m.17 ?m.18 n ↔ PointNear ?m.9 ?m.13 ?m.14 ?m.17 ?m.18 n
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-limits/NativeFlowBoundsPair.lean:92:51: error: unsolved goals
+X : Type
+Q : X → X → Prop
+e f i : X
+c d : GaussianCode
+n : Nat
+h : Three Q e f i
+a : PointNear Q e f c d n
+⊢ PointNear Q e f (starCode c) (starCode d) n
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.Flow.Bounds.near_iff' depends on axioms: [propext, sorryAx]
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.Flow.star_near' depends on axioms: [sorryAx]

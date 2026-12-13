@@ -1,0 +1,47 @@
+% Section 8. The two arithmetic labels and the convention for truth.
+\paperpage{8}{Truth values}{When can a mark stand for a number?}{sec:truth}
+Consider the statement “There is an edge from row $P$ to column $u$.”
+It is \emph{true}. Replace $u$ by $e$ and the statement is \emph{false}.
+We could always have printed two symbols for these answers. Now we can
+find two points on the axis that the arithmetic itself singles out.
+
+\topic{Look down the diagonal of the multiplication table}
+Ask which headings have a square equal to themselves. Both $0$ and $1$
+work. Could any other heading work? For $x\ne0$ we can cancel $x$.
+\[
+              x^2=x \quad\Longrightarrow\quad xx=x\cdot1
+                  \quad\Longrightarrow\quad x=1 .
+\]
+The arithmetic has picked out exactly two headings. We
+choose $1$ for true and $0$ for false. Call the resulting entry
+$I(x,y)$, the \emph{indicator} of the comparison $Q(x,y)$.
+
+\figureline{truth}{Figure 6. A filled circle becomes 1 and an open
+circle becomes 0. For example, $I(P,u)=1$ and $I(P,e)=0$. The graph
+still has the same eight edges.}
+
+\topic{A whole Cayley table that fits on the page}
+We can now combine the answers to two questions. For inputs $x,y$
+chosen from these two headings, find the entry $z$ that solves
+\[
+            xy+z=1.
+            \qquad\qquad
+            \begin{array}{c|cc}
+            \mathsf{NAND}&0&1\\\hline
+            0&1&1\\
+            1&1&0
+            \end{array}
+\]
+For example, $P$ meets both $u$ and $w$. The inputs are $1,1$, so
+$z=0$. Replace $w$ by $e$. The inputs are now $1,0$, so $z=1$.
+This operation is called \emph{NAND}. It asks “Did at least one
+test fail?” The answer is false only when both inputs are true. \appref{app:logic}{D}
+uses it to check a sequence of instructions.
+
+\topic{What the indicator leaves out}
+Look at the two zeros at the end of row $P$. Neither $t$ nor $e$ is
+a neighbor. Will the two pairs give the same numerical reading when
+we use both coordinates?
+
+\conclusion{The indicator tells us whether an edge exists. The headings
+let us measure the pair.}

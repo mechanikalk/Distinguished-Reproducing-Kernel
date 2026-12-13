@@ -1,0 +1,62 @@
+\appendixpage{E}{What the formal checks establish}{app:verification}
+\running{Appendix E\enspace /\enspace Guide to the proofs}
+The paper's Lean companion starts with a relation on a type of points,
+three marks and the conditions on page 2. It uses a separate observation
+hypothesis for the entries of the final operation table.
+
+\topic{From the first table to the last}
+The following declarations are checked by \checkname{Check.lean}.
+A realization is a bijection with a model $Q_m$ of~\eqref{eq:incidence}
+that preserves both filled and open circles.
+
+{\small\renewcommand{\arraystretch}{1.34}
+\begin{tabularx}{\linewidth}{@{}l L@{}}
+\toprule
+\thead{Declaration} & \thead{What it checks}\\
+\midrule
+\checkname{recovery}, \checkname{shape} & The conditions are equivalent
+to the joint repair and support requirements. They force a fork and
+exclude rectangles.\\
+\checkname{fourCycle_iff_box}, \checkname{noFourCycle} & A four-edge
+cycle is equivalent to a filled rectangle. The three requirements
+exclude every such cycle.\\
+\checkname{fixedValueNoFork} & In a table with right cancellation, marking
+one fixed output cannot give a fork.\\
+\checkname{dimension}, \checkname{exactDimension} & Any complex realization
+has dimension two. Together with the chart construction this gives
+existence exactly at dimension two.\\
+\checkname{chart}, \checkname{incidence} & The marked chart exists and its
+incidence test is $1+a\bar c+b\bar d=0$.\\
+\checkname{Three.idempotent_iff}, \checkname{Three.gate} & The only
+solutions of $x^2=x$ are the origin and unit. The equation $xy+z=1$
+implements NAND on them.\\
+\checkname{observedFormula} & The first operation in a tested pair returns
+the signed scalar comparison on its first axis.\\
+\checkname{positiveZero}, \checkname{negativeZero} & Marking the origin in
+the positive table recovers $Q$. In the negative table one first
+negates the row point and uses the total inverse.\\
+\checkname{observedCollision} & For either sign two distinct rows of
+the point operation return the same point in some column.\\
+\bottomrule
+\end{tabularx}\par}
+
+\topic{Results used from the underlying development}
+\checkname{Three.direct} supplies the arithmetic, incidence from pairing
+and the two imaginary marks. \mbox{\checkname{Three.rigidity}} gives the unique
+marked correspondence. \checkname{Three.readouts} and \checkname{solution}
+describe the observations and the stored history. The point checker's
+\checkname{point_iff}, \checkname{fixed_iff} and \checkname{feedback}
+give the direct proof criterion and its role in the extended recovery
+system.
+
+\topic{Limits of verification}
+Lean 4.29.1 checked the companion. Of 42 dependency reports, 20 have
+empty axiom lists. The rest use \checkname{propext},
+\checkname{Classical.choice} and \checkname{Quot.sound}. The reports
+concern proofs with their hypotheses in place. Deriving the geometric
+requirements from the primitive datum remains open.
+
+The file \checkname{check_examples.py} checks the 25 displayed entries,
+the graph, the NAND table, the area calculation and the turn using exact fractions. The projective
+completion, analytic calculations in \appref{app:analysis}{C} and the
+fixed-sign realization of~\eqref{eq:datum} are explanations on paper.

@@ -1,0 +1,148 @@
+{
+  "status": "independent-projective-review-passed",
+  "unresolved": [],
+  "reviewed_files": {
+    "NativeFrameDilation.lean": "e28bea602b5c4e87edae091d2ea4e01ebd60f386b9e90df7f104fbb1c52beb7f",
+    "NativeFrameProjectivePair.lean": "d5256f6021368d847651bdddd2ffe16e913f46692e8037aedc4ff0be851eccc3",
+    "NativeFrameProjective.lean": "03299e62d685d0164eb01c86e8ecc52e96357d5e77f119be8b015775b984b4fc",
+    "NativeFrameRecognition.lean": "6d6a7b78ce92df0e6de55a5a88ed2c136ab618577336e847986782f31a362540"
+  },
+  "verification": {
+    "modules": 4,
+    "explicit_theorems": 23,
+    "private_written_theorems": 2,
+    "owned_constants": 44,
+    "owned_theorem_constants": 26,
+    "transitive_names_checked": 2890,
+    "direct_dependency_entries": 11,
+    "printed_axiom_reports": 21,
+    "axiom_dependencies": [],
+    "mathlib_or_drk_imports": [],
+    "method": [
+      "Read the four source modules and checked definitions and import directions. Checked final strict receipts against the compiler, command and path, source and snapshot hashes, logs, dependency hashes, build inputs and compiled artifacts. No source was rebuilt.",
+      "Loaded the recorded toolchain with the installed artifacts in memory, verified metadata ownership and traversed every owned declaration including private and generated declarations using Lean.collectAxioms. Checked the exact project names reachable from the incidence definitions against a restricted list. Verified that the direct projective equivalences avoid observation decoding and that recognition does not rely on downstream recovery or interpolation."
+    ],
+    "dependency_path_checks": {
+      "projective_times": [
+        "Dilation.product",
+        "Dilation.second",
+        "scale_dilation",
+        "probe_multiple",
+        "vertical_cross_value"
+      ],
+      "projective_scale": [
+        "Dilation.coordinates",
+        "Dilation.scale",
+        "Dilation.product",
+        "scale_dilation",
+        "probe_multiple"
+      ],
+      "projective_pairing": [
+        "projective_scale",
+        "probe_multiple",
+        "probe_test"
+      ],
+      "projective_plus": [
+        "intrinsic_sum"
+      ],
+      "Observation.projective_agreement": [
+        "Observation.projective_decoded",
+        "Observation.decoded_self",
+        "projective_plus",
+        "intrinsic_sum"
+      ],
+      "unit_not_invariant": [
+        "unit_images",
+        "phase_unit",
+        "two_phases"
+      ],
+      "Observation.certified_iff": [
+        "supported_report"
+      ],
+      "Observation.recognize_kernel": [
+        "Observation.certified_iff",
+        "Observation.cubic_based",
+        "Observation.decoded_self"
+      ],
+      "Observation.recognize_measures": [
+        "Observation.certified_iff",
+        "Observation.measured_based",
+        "measurement_return",
+        "Observation.decoded_self"
+      ],
+      "Observation.oriented": [
+        "Observation.certified_iff",
+        "select_and_recover",
+        "supported_report"
+      ],
+      "Observation.table_recovery": [
+        "Observation.recognize_kernel",
+        "Observation.oriented",
+        "RealizesKernel.selected",
+        "RealizesKernel.extract",
+        "RealizesKernel.direct_edges"
+      ],
+      "Observation.interpolate": [
+        "Observation.interpolated",
+        "Observation.Based.interpret",
+        "RealizesKernel.extract",
+        "RealizesKernel.fit",
+        "samples_exist"
+      ]
+    },
+    "receipts": {
+      "NativeFrameDilation.lean": {
+        "receipt": "builds/NativeFrameDilation/0001/result.json",
+        "receipt_sha256": "1ba7244b2e08cdca83b894452ddbf4cc76c037ab60fba6041f8a30fa69d8ed5b",
+        "artifact_sha256": "1effb01ce601956a1d98c1bd493b6c6f9f91184601c47d8f2a1da8bf6565cad9",
+        "dependency_count": 3,
+        "printed_axiom_reports": 7,
+        "explicit_theorems": 7,
+        "owned_constants": 17,
+        "private_theorems": 2,
+        "owned_theorem_constants": 10
+      },
+      "NativeFrameProjectivePair.lean": {
+        "receipt": "builds/NativeFrameProjectivePair/0001/result.json",
+        "receipt_sha256": "ea8efadecaa70f90c70af38d2173f7bedea22abdaff0b09b254205f9e952ce86",
+        "artifact_sha256": "46f4ea43b763c1153abbe24717f916079f49754c6413b4206b42b573d7141d69",
+        "dependency_count": 2,
+        "printed_axiom_reports": 6,
+        "explicit_theorems": 4,
+        "owned_constants": 6,
+        "private_theorems": 0,
+        "owned_theorem_constants": 4
+      },
+      "NativeFrameProjective.lean": {
+        "receipt": "builds/NativeFrameProjective/0001/result.json",
+        "receipt_sha256": "baea4a206de325c145886554641ff65b2789b4085396243a31c4ac7fb41cca3d",
+        "artifact_sha256": "9346c0348f9a6e3bc730632bc83b66ebba11da91fb5180fb9b276158e108944b",
+        "dependency_count": 3,
+        "printed_axiom_reports": 4,
+        "explicit_theorems": 6,
+        "owned_constants": 8,
+        "private_theorems": 0,
+        "owned_theorem_constants": 6
+      },
+      "NativeFrameRecognition.lean": {
+        "receipt": "builds/NativeFrameRecognition/0003/result.json",
+        "receipt_sha256": "6b7340c60281185c36f69952a86f6282e303822559a6263977521664417864f7",
+        "artifact_sha256": "88f06f31e4ec06d40410cbb09bd8218237ef98cd5ad0f32bfb17b4756f60da8f",
+        "dependency_count": 3,
+        "printed_axiom_reports": 4,
+        "explicit_theorems": 6,
+        "owned_constants": 13,
+        "private_theorems": 0,
+        "owned_theorem_constants": 6
+      }
+    }
+  },
+  "findings": [
+    "The dilation relation requires a witness at every point, radial output and preservation of the specified tests in nonzero directions. It has no prescribed product, inverse or function. Under Three, comparison at (1,1) determines the second-axis image and comparison at (1,conjugate y) forces the product. Conversely the radial instances of scale form a dilation by the pairing tests. The incidence definition of multiplication uses one marked point.",
+    "Dilation.coordinates determines the first coordinate through a zero-height image and the second through the image of (1,b). ProjectiveScale allows every representative of the image row. Row labels transfer the result, and product uniqueness identifies the reverse witness. ProjectivePairing compares all scaled second arguments. Probe existence and strip equality make these tests sufficient under Three. No additional stable equality assumption occurs.",
+    "ProjectivePlus restricts the intrinsic point sum to the marked axis. Its identification with Plus uses point labels in a Three geometry. The projective observation supplies an incidence relation and an origin-to-unit label. Its decoder is checked by decoded_self, independently of the direct multiplication and pairing proofs. Unit invariance fails in the stated sense that any predicate closed under all pair actions and containing e must contain the two distinct rows reached by the opposite phases. This concerns input sites and leaves the fixed output labels intact.",
+    "Certified is equivalent to existence of a Based witness and hence retains a geometric Three witness. Reproduction also requires pointwise agreement with the decoded compact table. Kernel recognition characterizes the existence of a realizing geometry. For measurements the forward direction obtains diagonal coverage by measurement_return on the measured edges, and the reverse direction uses this coverage. These are logical characterizations with existential tests. They supply no unconditional existence theorem or decision procedure.",
+    "A selected motion determines the recovered orientation through its unit image under certification. Table recovery assumes kernel reproduction. Interpolation also uses this assumption, the samples at x, its opposite and its double, and independence of the fit under the choice of candidate frame. No sign is preferred without an orientation and no injectivity of a single cubic probe is needed.",
+    "The direct projective equivalences avoid Nat.add, Nat.mul and Nat.le. Table recovery now uses RealizesKernel.direct_edges through RealizesKernel.selected. The broader observation theorems for recognition, recovery and interpolation still reach all three arithmetic names and the observation decoder. The transitive Lean axiom check was empty for every declaration in the four modules."
+  ]
+}

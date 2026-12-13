@@ -1,0 +1,229 @@
+{
+  "status": "independent-review-passed",
+  "unresolved": [],
+  "reviewed_files": {
+    "NativeProfileArithmetic.lean": "93d454246c43cc2d8d33aff1c03328270e16be355df74f87400797cb451b3aa8",
+    "NativeProfileBound.lean": "b2e46439aabd6cf5912e781f03e250cccae688933c07566708e5bf000296a1da",
+    "NativeProfileBoundFinite.lean": "66f9346913ef8e25a0ab2c85ded6061aed0c41cb8e6a08ed4650eda5ff807291",
+    "NativeProfileBoundPath.lean": "be585fe451db6ceeaf39306164c2e69056efcaec25b4ef95745f1ec5a78a4b58",
+    "NativeProfileBoundRapid.lean": "b206fc2fe8a595ef10b792667e345140eb08af41c33ef15352bcc978d82396da",
+    "NativeProfileInteger.lean": "98fa9effe6a34b2a5c9ab8a6f7b573eaad56a81825d46e86629d63a0d092efc4",
+    "NativeProfileMetric.lean": "65b69b516008692e921c9e62c916a4c134b87aa32d56b168621ad87ea183308b",
+    "NativeProfilePath.lean": "b381dea42f80b6ff19a4e9707e6183d96e828416b34a43aba9de10062b2aa8be",
+    "NativeProfilePathBalance.lean": "a609ab1db1185970637068e52f1effb95fa0b19251961b9cba2e8bc9d8113fb6",
+    "NativeProfilePathLanguage.lean": "6f8453fc6075d4d345fcdb52261156b5de52b8cc1bfc3633b1b29395e5fc7ded",
+    "NativeProfilePathRatio.lean": "c0baaf7f80c85195c9b81c283aa16e450eb7e6daee1a95d94ed06faa5d3e1aa5"
+  },
+  "findings": [
+    "The path criterion is exact under Three. Norm multiplication, polarity and the reached-endpoint disjunction orient each pair of squared lengths. The zero branch avoids division. A two-step path exists in every orientation of a triple. Nontriviality excludes a zero first length before cancellation. Reverse reconstruction requires only the grid with labels u and uv, so it does not assume uv is reached.",
+    "The finite bound uses the earlier positivity theorem for drawn scalar norms. A drawn pair gives a positive path sum and a unique positive reciprocal y with a nonnegative complementary ratio c satisfying y+c=1. Every index of a rapid input pair has these witnesses. These are finite statements and neither assumes nor proves positivity for arbitrary limiting values.",
+    "Finite coverage quantifies over each requested length separately. Witnesses agree pointwise on overlap and extend without arbitrary countable selection. The equivalence family_iff starts from one function choosing lifts at every length, a stronger premise than separate existential witnesses. It yields a simultaneous valid sequence and by itself supplies no rapidity evidence.",
+    "RapidPath requires two rapid input streams with prescribed limits and eight synchronized rapid witness streams, including a reciprocal. The point completion and graph tests give the inverse at the limit using the constant unit stream. The proof uses this inverse and the nonzero unit to exclude a zero path sum. It does not import global self-incidence exclusion or any limit positivity theorem.",
+    "Obstruction includes an actual vanishing path sum. Its equivalence to a loop does not identify loops with arbitrary failure to construct a rapid path. WeakLifts asks for double-negated existence of a synchronized rapid path for every reached pair, allowing the input streams to vary. It is a sufficient hypothesis. Neither finite coverage nor Three alone is shown here to imply WeakLifts.",
+    "The global row laws, triple definiteness and anisotropy are conditional on Three and WeakLifts. For the original representatives, metric_iff_stable isolates StableEquality as the remaining condition. None of these results provides a marked geometry or a proof of stable equality on an arbitrary carrier.",
+    "For two Three geometries ScalarMap requires a relation total on the source radial line, with unit, axes, origin equivalence and preservation of xy+x on related triples. Its functionality follows from x times zero plus x. Successors and predecessor shifts then give multiplication, and division with an explicit zero branch gives addition. Existing arithmetic of each geometry is used to prove preservation across the relation.",
+    "Every IntegerTerm gets a radial drawing by induction. Under one-sided Covers, source and target drawings are linked and uniqueness works in each carrier. Equality and positive-gap strict order, hence point numeral order, agree both ways. This conclusion concerns interpreted integer syntax and does not posit a reverse table inclusion, a global selection function, or an external integer-ring evaluation."
+  ],
+  "verification": {
+    "scope": "Source review of exactly the eleven requested modules. Checked strict build receipts, source snapshots, compiler, direct dependencies, logs and installed and saved artifacts. Inspected the existing compiled modules with Lean over standard input without rebuilding the sources.",
+    "transitive_scan": "All owned constants including generated declarations were checked with Lean.collectAxioms. Dependency closures were inspected for earlier global shortcuts, completed scalar or chart proofs and classical principles. Required proof paths were checked separately. Neither finite_coverage nor loop_iff_obstruction depends on WeakLifts. The proof of irreflexive uses WeakLifts directly and does not use finite_coverage as a substitute.",
+    "explicit_theorems": 60,
+    "empty_print_axioms_reports": 75,
+    "owned_constants": 108,
+    "owned_theorem_entries": 66,
+    "direct_dependency_entries": 25,
+    "transitive_constants": 1157,
+    "transitive_axioms": [],
+    "mathlib_or_drk_imports": [],
+    "blocked_dependencies_found": [],
+    "checked_profile_paths": {
+      "path_of_loop": [
+        "ratio_cases",
+        "reached_or_reciprocal",
+        "path_of_steps",
+        "path_of_balance",
+        "edge_norms"
+      ],
+      "finite_coverage": [
+        "finite_lift",
+        "finite_agree",
+        "finite_extend",
+        "sample_at",
+        "bound",
+        "certificate_unique"
+      ],
+      "rapid_path_nonzero": [
+        "rapid_path_inverse",
+        "rapid_path_limits",
+        "path_single"
+      ],
+      "loop_iff_obstruction": [
+        "finite_coverage",
+        "path_of_loop",
+        "loop_of_sum",
+        "rapid_path_nonzero"
+      ],
+      "irreflexive": [
+        "WeakLifts",
+        "no_loop_iff_path",
+        "rapid_path_nonzero"
+      ],
+      "row_laws": [
+        "irreflexive",
+        "WeakLifts"
+      ],
+      "metric_iff_stable": [
+        "irreflexive",
+        "WeakLifts"
+      ],
+      "triple_definite": [
+        "irreflexive",
+        "WeakLifts"
+      ],
+      "anisotropy": [
+        "irreflexive",
+        "WeakLifts"
+      ],
+      "ScalarMap.plus": [
+        "ScalarMap.single",
+        "ScalarMap.times",
+        "step_shift",
+        "step_unit"
+      ],
+      "Covers.int_equal": [
+        "int_exists",
+        "Covers.int_link",
+        "Link.flip",
+        "Link.unique",
+        "Covers.scalar"
+      ],
+      "Covers.nat_le": [
+        "Covers.int_equal",
+        "Covers.int_less"
+      ]
+    },
+    "receipts": {
+      "NativeProfileArithmetic.lean": {
+        "source": "93d454246c43cc2d8d33aff1c03328270e16be355df74f87400797cb451b3aa8",
+        "receipt": "builds/NativeProfileArithmetic/0001/result.json",
+        "receipt_sha256": "9c8f2c809e275a3368a6e17c013b3441c6be172ad15f3b70bd639baf386dbbca",
+        "artifact_sha256": "bb00636c4e7eb820db89c3c89a3759c5abdf4ec394cb72c484229ba78a457f11",
+        "dependency_count": 2,
+        "printed_axiom_reports": 8,
+        "explicit_theorems": 6,
+        "owned_constants": 19,
+        "owned_theorem_entries": 11
+      },
+      "NativeProfileBound.lean": {
+        "source": "b2e46439aabd6cf5912e781f03e250cccae688933c07566708e5bf000296a1da",
+        "receipt": "builds/NativeProfileBound/0001/result.json",
+        "receipt_sha256": "8fedd34ae45a90ec59cc12d7cb5b70884fa2331d04955201359cf97d0e245b77",
+        "artifact_sha256": "44a54f96bf6d989f13e195c762321f6a52509f90aa762cc97449a71a1a561235",
+        "dependency_count": 2,
+        "printed_axiom_reports": 5,
+        "explicit_theorems": 4,
+        "owned_constants": 5,
+        "owned_theorem_entries": 4
+      },
+      "NativeProfileBoundFinite.lean": {
+        "source": "66f9346913ef8e25a0ab2c85ded6061aed0c41cb8e6a08ed4650eda5ff807291",
+        "receipt": "builds/NativeProfileBoundFinite/0001/result.json",
+        "receipt_sha256": "8cfab085e53afa09e0c846fae96535ab6e2449ef8e3031d2cb8ea589bf6a3ec3",
+        "artifact_sha256": "34345246e90a93e2b38b5f25538afaad667337007e95444626764a9b2052297b",
+        "dependency_count": 2,
+        "printed_axiom_reports": 8,
+        "explicit_theorems": 5,
+        "owned_constants": 28,
+        "owned_theorem_entries": 6
+      },
+      "NativeProfileBoundPath.lean": {
+        "source": "be585fe451db6ceeaf39306164c2e69056efcaec25b4ef95745f1ec5a78a4b58",
+        "receipt": "builds/NativeProfileBoundPath/0001/result.json",
+        "receipt_sha256": "3a62414a31c4ddb963a924d1d2376f9b68cf1e7f6eb9a6e430130bdd616f4109",
+        "artifact_sha256": "29112fc5ab2c56043108d54e8f7a859f95b04818bc772770ecb53e88368e1182",
+        "dependency_count": 3,
+        "printed_axiom_reports": 6,
+        "explicit_theorems": 6,
+        "owned_constants": 6,
+        "owned_theorem_entries": 6
+      },
+      "NativeProfileBoundRapid.lean": {
+        "source": "b206fc2fe8a595ef10b792667e345140eb08af41c33ef15352bcc978d82396da",
+        "receipt": "builds/NativeProfileBoundRapid/0001/result.json",
+        "receipt_sha256": "32412f9cf4975188225294e7aa161d36c3ea16e2a85eaa1a39eb1102437e48d3",
+        "artifact_sha256": "ea2554ad083eb3294ad72ee4d691370d6486a9f2e82709b2e41d176d88322e44",
+        "dependency_count": 2,
+        "printed_axiom_reports": 7,
+        "explicit_theorems": 5,
+        "owned_constants": 7,
+        "owned_theorem_entries": 5
+      },
+      "NativeProfileInteger.lean": {
+        "source": "98fa9effe6a34b2a5c9ab8a6f7b573eaad56a81825d46e86629d63a0d092efc4",
+        "receipt": "builds/NativeProfileInteger/0001/result.json",
+        "receipt_sha256": "25de4f1c50b861ecd510e2fff3660962964fdf7d9747252a45522bf5f9166b84",
+        "artifact_sha256": "47bc1faf2e462ed221a4d3152669676242c23dcbbee29a95dd2646f6a3547d94",
+        "dependency_count": 2,
+        "printed_axiom_reports": 10,
+        "explicit_theorems": 10,
+        "owned_constants": 10,
+        "owned_theorem_entries": 10
+      },
+      "NativeProfileMetric.lean": {
+        "source": "65b69b516008692e921c9e62c916a4c134b87aa32d56b168621ad87ea183308b",
+        "receipt": "builds/NativeProfileMetric/0001/result.json",
+        "receipt_sha256": "09c7d7c279d8d1fa6250085652b3a07cf671bd9a854b3045c6452fa0ee8b3eff",
+        "artifact_sha256": "01456d2588fc90c7b85e50bf6a0d4f7df34b8850604f614591cec30dcb34c7bd",
+        "dependency_count": 4,
+        "printed_axiom_reports": 10,
+        "explicit_theorems": 7,
+        "owned_constants": 10,
+        "owned_theorem_entries": 7
+      },
+      "NativeProfilePath.lean": {
+        "source": "b381dea42f80b6ff19a4e9707e6183d96e828416b34a43aba9de10062b2aa8be",
+        "receipt": "builds/NativeProfilePath/0001/result.json",
+        "receipt_sha256": "c5649b81a4b6473e602727a565349348a8ecb6ef378ce19a7b64326e3ad0b26f",
+        "artifact_sha256": "6efeaa4f6624aea44ef9764e2ae443543755c17aff4368058ad92b2fdd57ff0a",
+        "dependency_count": 2,
+        "printed_axiom_reports": 4,
+        "explicit_theorems": 4,
+        "owned_constants": 6,
+        "owned_theorem_entries": 4
+      },
+      "NativeProfilePathBalance.lean": {
+        "source": "a609ab1db1185970637068e52f1effb95fa0b19251961b9cba2e8bc9d8113fb6",
+        "receipt": "builds/NativeProfilePathBalance/0001/result.json",
+        "receipt_sha256": "21273b15a7d382af8cce1bf977d5dca65661f6820638c409426b9728fde45925",
+        "artifact_sha256": "ace18a66336e6debc4d24bfe7d0bfef4a25eb47496012214f478d8f10dd4eee0",
+        "dependency_count": 2,
+        "printed_axiom_reports": 8,
+        "explicit_theorems": 6,
+        "owned_constants": 8,
+        "owned_theorem_entries": 6
+      },
+      "NativeProfilePathLanguage.lean": {
+        "source": "6f8453fc6075d4d345fcdb52261156b5de52b8cc1bfc3633b1b29395e5fc7ded",
+        "receipt": "builds/NativeProfilePathLanguage/0001/result.json",
+        "receipt_sha256": "6f5d87d061c5042e6872da3d6ecb188d12973b934a537fbca3cd6574db601e45",
+        "artifact_sha256": "fa19e06606ff74c975677ee91e7043f737f1d7eff0f838e2f3cd242d5161eb74",
+        "dependency_count": 2,
+        "printed_axiom_reports": 2,
+        "explicit_theorems": 0,
+        "owned_constants": 2,
+        "owned_theorem_entries": 0
+      },
+      "NativeProfilePathRatio.lean": {
+        "source": "c0baaf7f80c85195c9b81c283aa16e450eb7e6daee1a95d94ed06faa5d3e1aa5",
+        "receipt": "builds/NativeProfilePathRatio/0001/result.json",
+        "receipt_sha256": "69bced12c9d1302b148828735dd5e47fe949b348a31571a99c29d85c1db66953",
+        "artifact_sha256": "a0024c968d0bec2c787359ac36965147cd1fec72c8651a655bc577f4e9e0500c",
+        "dependency_count": 2,
+        "printed_axiom_reports": 7,
+        "explicit_theorems": 7,
+        "owned_constants": 7,
+        "owned_theorem_entries": 7
+      }
+    }
+  }
+}

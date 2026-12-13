@@ -1,0 +1,109 @@
+{
+  "status": "Independent direction geometry and incidence review passed",
+  "unresolved": [],
+  "reviewed_files": {
+    "NativeDirectionIncidence.lean": "60dca26422a250687a30292af100ebb7777a868b66d8306d50bacd909ff6c28a",
+    "NativeDirectionRay.lean": "70ca6b677198997a6d91db72411f410d41880913ef0a4f6fbabc6055ae5c117b",
+    "NativeDirectionAlign.lean": "15e9df694a8719a7d2f2d1a77b8e5cffcfb1daa8e457fe688199c4f405166a3b",
+    "NativeDirectionCover.lean": "35991829a1f62d31997d27c51f90b10f4ae701cad2e4044f2617f57e0ef4c177",
+    "NativeDirectionPanel.lean": "614796649677fa01815bfdbd7b4fba06599b0163b9f2c47cc4de153d6130ea29",
+    "NativeDirectionPlane.lean": "66cab559689a53eebc2ac1358171c6c9635d22d3ba982d18ac6d777a28751e7e",
+    "NativeDirectionLabels.lean": "87f75f8dddeb6247edf3b2eff16d4e91e4cbd7c28de2bfe6774f6324cb88d4e6",
+    "NativeDirectionExtract.lean": "ea5b21d67699a3c76d5eba038a9bd6b3e4627f85f4620adda558ead685bd4d84",
+    "NativeDirectionDiagonal.lean": "b03c12c2f00c954011a1e80517d69e2d221c4c4e6dffb37bfc075556abe6b82a"
+  },
+  "findings": [
+    "NativeDirectionIncidence transports normalized points using the incidence correspondence and intrinsic sums. The direction and sweep hypotheses give a correspondence and a radial target separately for each point in scope. They do not assume a global family of chosen rotations or literal bijections of point representatives.",
+    "NativeDirectionRay proves that scaling a normalized point produces a self-pairing equal to the norm of its coefficient, with the zero test preserved. Arbitrary scaling gives a radial representative of the same row. The stronger universal radiality statement for the given representative is explicitly characterized by StableEquality. Nonunit scale has its own direct proof.",
+    "NativeDirectionAlign splits rows by the two grid labels, avoiding any case split on arbitrary point equality. No self-incidence on the distinguished ray suffices for the nonzero slopes in the unequal-row alignment. The converse orbit classification preserves self-pairing. Reaching a radial representative in each orbit uses centering.",
+    "NativeDirectionCover obtains norm increment and its nonvanishing from column rays. This excludes loops using diagonal representation, then yields norm sums and triple definiteness. The converse uses established centering and alignment. The sweep and full direction tests here mean movement onto the line. They do not claim arbitrary pairs can be interchanged.",
+    "NativeDirectionPanel derives symmetry and absence of a rectangle from the specified incidence tests, motions, reflection, directions, and thinness. Thinness gives double-negated equality for matching rows. It suffices to contradict explicit distinctness in the rectangle proof. The argument uses a displacement and the common-neighbor tests without taking a reciprocal panel as input.",
+    "NativeDirectionPlane recovers thinness from the selected fiber condition and grid tests. PlaneData still requires the incidence and movement laws, a compatible mirror and a homogeneous direction condition. It constructs Mobile with the origin in the reflection slot, so plane_iff and the arithmetic bootstrap do not assert the existence of an imaginary unit with square minus one.",
+    "NativeDirectionLabels handles the two signed tables by distinguishing table edges from kernel edges and uses the opposite column for the reciprocal label. A pairing action induces a table action under the reciprocal panel and exact signed-table agreement. The converse in NativeDirectionExtract uses NoReturn, also available from global absence of loops. The proof transports a unit probe and point sums, reverses the shifted readings for the reciprocal sign and applies three-sample interpolation. It treats the origin separately.",
+    "NativeDirectionDiagonal characterizes table orbits by diagonal agreement assuming triple definiteness. The weaker axial-label criterion retains both a turning and exclusion of self-incidence on the column. The selection equivalence transfers the universal centrality and period-four requirements at the level of rows. It does not on its own assert the existence or uniqueness of a selected action.",
+    "These are implications and equivalences under geometric hypotheses. They do not prove joint satisfiability, universal existence of a carrier or a completed analytic model."
+  ],
+  "verification": {
+    "strict_receipts": "For the latest available strict build of each module checked successful exit, warning-as-error flag, unchanged inputs, source and snapshot, compiler, input record, current direct dependency hashes, output log and archived and published object hashes. All printed axiom reports were empty.",
+    "independent_probe": "An independent Lean probe via standard input imported the nine objects, enumerated declarations by owning module, including private and generated declarations, and verified an empty collectAxioms result for each. Scanned the union of their transitive dependency closures for native Nat, Int, Float, List, Rat, Classical, Quot, propext, sorryAx, Mathlib and Drk names as well as Three, Pressure, PointTests, Limits, SelectedLimits, TableLimits, Uniform, GraphClosed, Continuity, WeakLifts, PointRapid, PointTends, PointReached, ReachedStep, Basis.Basic, LocalCheck, MarkedChart, AxisData and the checked global solution theorems. No excluded dependencies appeared.",
+    "declarations": 113,
+    "theorems": 87,
+    "transitive_dependency_union": 967,
+    "excluded_dependencies": [],
+    "printed_axiom_reports": 61,
+    "modules": {
+      "NativeDirectionIncidence": {
+        "strict_result": "builds/NativeDirectionIncidence/0001/result.json",
+        "receipt_sha256": "d8be016f84b251a4caf4f579414ddf2d1a3cc7b0eb2d697a3f0a461567b2895f",
+        "artifact_sha256": "4f7b7a1380e3be556ff18f9be7d6c891f98525cf8f29f2b093030aaa9c47efcc",
+        "axiom_reports": 6,
+        "declarations": 20,
+        "theorems": 12
+      },
+      "NativeDirectionRay": {
+        "strict_result": "builds/NativeDirectionRay/0001/result.json",
+        "receipt_sha256": "6a5ef660fa64e63c334acfa3a473a7d7620cfdddf4643fdbb2ad48f2e482eb00",
+        "artifact_sha256": "6c164e21d1f61926e90daaef4026623541e3dfcd76c905e35dd32b926e5a5f56",
+        "axiom_reports": 7,
+        "declarations": 7,
+        "theorems": 7
+      },
+      "NativeDirectionAlign": {
+        "strict_result": "builds/NativeDirectionAlign/0001/result.json",
+        "receipt_sha256": "22b62a63bf4003162bc039e920746e68abb38f331edaf907a74e3398a787a2ef",
+        "artifact_sha256": "eea6678cd446eae231895b666a2fd6a057f46c1180551151802bb452f1eb38c0",
+        "axiom_reports": 7,
+        "declarations": 7,
+        "theorems": 7
+      },
+      "NativeDirectionCover": {
+        "strict_result": "builds/NativeDirectionCover/0001/result.json",
+        "receipt_sha256": "0924e4afb68a49e72ef4875649b2620f68a262ae2350b536cd2fb61e4d5cc520",
+        "artifact_sha256": "1357055f76ec7f92b1c62f4fd7a647d57f36810475ff9b01817028a8c83a7ba8",
+        "axiom_reports": 6,
+        "declarations": 14,
+        "theorems": 14
+      },
+      "NativeDirectionPanel": {
+        "strict_result": "builds/NativeDirectionPanel/0001/result.json",
+        "receipt_sha256": "db74b128c633f99abd08e42dfff8fb5292e94d08da2264c635d7c9f7877a975c",
+        "artifact_sha256": "1e46a9ca56bc205b490d00a6277a5535683311fb873f4b55089dbc6c9519446f",
+        "axiom_reports": 8,
+        "declarations": 18,
+        "theorems": 11
+      },
+      "NativeDirectionPlane": {
+        "strict_result": "builds/NativeDirectionPlane/0001/result.json",
+        "receipt_sha256": "00092d3a62d0c84b00acd407a2bd7c984a270058b1369855da8767f4ee7789f4",
+        "artifact_sha256": "e701775e0bfee77bba3821abbbaaf46465aae92d1c9899ab5d10503e4d9cb4ee",
+        "axiom_reports": 4,
+        "declarations": 24,
+        "theorems": 15
+      },
+      "NativeDirectionLabels": {
+        "strict_result": "builds/NativeDirectionLabels/0001/result.json",
+        "receipt_sha256": "652f580709107bd75be307fa472f551616902865474e226942a995659dab8968",
+        "artifact_sha256": "c4e19032ed4805b9b1cbfe5628f9d42ab0ea1278dcc46ee4614b06b0c46a49dc",
+        "axiom_reports": 6,
+        "declarations": 6,
+        "theorems": 6
+      },
+      "NativeDirectionExtract": {
+        "strict_result": "builds/NativeDirectionExtract/0001/result.json",
+        "receipt_sha256": "a19e85709fbda77be276a8ebaef91cb3017f9f7022072186930a4f0a6379ded5",
+        "artifact_sha256": "b9d522bf6ed159f57cef20f7aea6ca367cd3f563b893b99b8d764e406ed2a2fb",
+        "axiom_reports": 9,
+        "declarations": 9,
+        "theorems": 9
+      },
+      "NativeDirectionDiagonal": {
+        "strict_result": "builds/NativeDirectionDiagonal/0001/result.json",
+        "receipt_sha256": "d6b4a2c1006524c9446db9e2c54b8d365f768f465117da1f2ef5cf8e54f5976b",
+        "artifact_sha256": "9b55f571330e696937f39a3dc6ce5c6642f3f9c7a48a6313e5b73d5c2133c2ae",
+        "axiom_reports": 8,
+        "declarations": 8,
+        "theorems": 6
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "status": "independent-table-review-passed",
+  "unresolved": [],
+  "reviewed_files": {
+    "NativeCodeCounter.lean": "e99dd5f995d8e8ad5e660f85871ea207a0db0579235af608b3d739aaa5d245a5",
+    "NativeCodeCounterGrid.lean": "1f772ffd9ac5f0b1b9caff5fee5707d57b2d3c564492800b12c30b7fa631f0fb",
+    "NativeCodeEvolution.lean": "4e1e43434d54973c917687d5923eaa51da0f5472cb0c95533ad39772c701e038",
+    "NativeCodeInfinite.lean": "9d489c076121fb656e50fc3c549af61b88a599f5a48b24d93e535ffdd26dc84f",
+    "NativeCodeInfiniteGrid.lean": "7f3358adb9e9fbaa3c91e001f6f957d73b86af8751ce27650b1b2b108f4fbb9b",
+    "NativeCodeInfiniteRows.lean": "87cd3e42e528ca7b724b9d96cb00ce38c55229f8419009b8b2852640d44a167e",
+    "NativeCodeInfiniteValue.lean": "164054ae6dfb0f3b39c1b87f309dff503359ec34273f855bba18fb99c08d33aa",
+    "NativeCodeOrbit.lean": "e3f1c92ac72aaf84037115d0e49dcf93c353d1d6f3ec2e41f111aae88d19c2fd",
+    "NativeCodeOrbitGroup.lean": "b3e054760cf6b9a12eda7234af35e9df88b2e5653a649d6f1b552e978b0b78a0",
+    "NativeCodeOrbitPairs.lean": "3749f6ed722a3ed6d265fa1bf3e22e1678a3609e4285f660f4185a35e107571d",
+    "NativeCodeOrbitValue.lean": "fb428e9af0ced5823777d658fab81fc5b7605a395a3a6623294e8cfa7c1faeba",
+    "NativeCodeTable.lean": "5722eac579d21a2e65a479883e06f2b1b30c69ee8bc636722c2ce0776f87749a",
+    "NativeCodeWhole.lean": "693a7fb01421eecf8d4032d454fa1bf3e497166a660204a0b879d6daa40b2f2c"
+  },
+  "findings": [
+    "Whole treats return as equality of the extracted data. Injectivity of extraction would force pointwise stationarity. Predicate descent uses completeness for the specified relation and builds an existential test over a fiber. It grants neither a decision procedure nor completeness for arbitrary state properties. The symmetry and recoding statements explicitly require the relevant preservation or injectivity hypotheses.",
+    "Orbit defines nine points, nine value labels, the directed table and its chosen orientation. OrbitGroup derives the four pointwise possibilities for any preserving endomap from one image, a diagonal and one reference row. The proof does not assume the endomap is already a permutation. The turn test uses the specified rotation of the value labels. A unique intrinsic choice of this rotation among all possible rules is outside the result.",
+    "OrbitPairs proves completeness of two diagonal entries and the directed entry for simultaneous ordered-pair orbits. The proof constructs the alignment by a turn power, including the origin case. Descent covers propositions invariant for that orbit relation. A single directed entry cannot even distinguish equality from inequality on all pairs.",
+    "OrbitValue checks exact values of the two affine polynomials and their cubes on the displayed coordinates using Lean integer pairs. Its inner product conjugates the first argument. The incidence-plane pairing in the geometric development conjugates the second. The conventions correspond by reversing slots. Cubing is injective on the nine listed kernel values. The proof makes no claim of injectivity on arbitrary complex values, or of an analytic metric or domain theorem for the dual polynomial.",
+    "Table states consist of all nine site positions with explicit propositional evidence that the position map has a two-sided inverse. The kernel is recomputed entry by entry. Equality of the finite arrays follows by their fields. Completeness constructs a symmetry from the position inverse and matching arrays. Its hypotheses and proof do not depend on the later step construction.",
+    "Evolution proves that the chosen directional rule selects the successor position relative to the current state. State completeness and preservation by the turn give exact table return. The fourth iterate returns the state, while the first and second change it. Classification proves each extraction fiber is precisely one four-step orbit. Distinct tables exist. An extracted table alone does not determine an absolute state or unique fixed state.",
+    "Counter and CounterGrid concern the zero relation of this finite kernel. They verify separation of rows, a unique isolated origin, symmetry, irreflexivity, a fork and absence of boxes. Coverage forces the two pencil marks to collapse to the origin, and the resulting coincident labels contradict PencilMoves. Consequently no marks realize Three or ConditionalBook.",
+    "Infinite, InfiniteRows and InfiniteGrid repeat the blocks at natural-number indices with a common origin. Their off-block kernel is the unit. The turn acts within blocks and commutes with all kernel symmetries by the same local rule. The index injection gives infinitely many distinct rows. The two local probes obstruct pencils except for collapsed marks, again ruling out the geometric book. The proof does not classify all symmetries of the infinite structure.",
+    "InfiniteValue uses orthogonal blocks and the same finite value alphabet. The cubic preservation and symmetry equivalences follow from exact values on this restricted alphabet. Both examples establish limitations of the listed kernel and symmetry tests as selection criteria. They do not supply countermodels to the simultaneous Three hypotheses. No circular dependency was found."
+  ],
+  "verification": {
+    "modules": 13,
+    "explicit_theorems": 137,
+    "private_written_theorems": 24,
+    "owned_constants": 378,
+    "owned_theorem_constants": 182,
+    "transitive_theorem_dependencies": 610,
+    "transitive_constants": 1314,
+    "direct_dependency_entries": 31,
+    "printed_axiom_reports": 96,
+    "axiom_dependencies": [],
+    "mathlib_or_drk_imports": [],
+    "method": [
+      "Read all thirteen sources and checked their hypotheses and import directions. Compared the latest successful strict receipts with the compiler, command, source and snapshot hashes, build inputs, compiled artifacts, direct dependencies and logs. Previous attempts were excluded.",
+      "Queried the recorded Lean toolchain in memory against installed artifacts. Lean.collectAxioms returned an empty list for each of the 378 owned declarations. A traversal from the 182 owned theorem constants reached 1314 constants including 610 theorem constants. No Mathlib or Drk module appeared in the traversed graph. Lean Int and Nat arithmetic appears in this graph. No independent rebuild was performed.",
+      "Separately reconstructed the nine integer-coordinate points in memory, checked all 81 ordered pairs, verified the 21 simultaneous pair orbits and the nine distinct cube values, checked row degrees and the absence of boxes, and enumerated all 362880 permutations. Exactly the four simultaneous phase rotations preserved all entries."
+    ],
+    "receipts": {
+      "NativeCodeCounter.lean": {
+        "receipt": "builds/NativeCodeCounter/0001/result.json",
+        "receipt_sha256": "0b8aa9e0a24e39f55c99d9230b9d166b5f2cdcc439e53aab18bb22332e5f9814",
+        "artifact_sha256": "8ad850cc9bddd16dc562db37b2a6c7c159c8bfad8511ca0160351987beea2671",
+        "dependencies": 2,
+        "printed_axiom_results": 12,
+        "explicit_theorems": 20,
+        "private_theorems": 2
+      },
+      "NativeCodeCounterGrid.lean": {
+        "receipt": "builds/NativeCodeCounterGrid/0001/result.json",
+        "receipt_sha256": "6e3e302275218df9a5e842f3b5908c06cf389728fc89ba4ab7be3fd7725a4f5c",
+        "artifact_sha256": "b3e046865d1b015057e6034505e9913204804544ce93eb7020731736d5427773",
+        "dependencies": 2,
+        "printed_axiom_results": 4,
+        "explicit_theorems": 11,
+        "private_theorems": 7
+      },
+      "NativeCodeEvolution.lean": {
+        "receipt": "builds/NativeCodeEvolution/0002/result.json",
+        "receipt_sha256": "d7b86b8d2c9d010c601916b48408b149be7c99d8d371472437d07456dcfc20ab",
+        "artifact_sha256": "cc2c510f2bae6c2ff33dfb11b90310a0ee8d24a3f643faa4712a9df8c8fb85db",
+        "dependencies": 2,
+        "printed_axiom_results": 5,
+        "explicit_theorems": 13,
+        "private_theorems": 0
+      },
+      "NativeCodeInfinite.lean": {
+        "receipt": "builds/NativeCodeInfinite/0001/result.json",
+        "receipt_sha256": "711af8c8a3051d8499e4ef5eb2d6fdb8399a5cfb9561aba1acc1fd676e676a16",
+        "artifact_sha256": "623fb8357fef8a78798d00f2efa374244d325aff0d8d7a697350539cae87e8d5",
+        "dependencies": 4,
+        "printed_axiom_results": 10,
+        "explicit_theorems": 13,
+        "private_theorems": 1
+      },
+      "NativeCodeInfiniteGrid.lean": {
+        "receipt": "builds/NativeCodeInfiniteGrid/0001/result.json",
+        "receipt_sha256": "9a8b568c1a23e4eb59bd85fd44bd801cbfcaa49948dca667bd1efd5a308ce4a4",
+        "artifact_sha256": "8799a7b4faeedd0bb58721da505f70ef7d29bc9a3466c4169e64be5c816a08b1",
+        "dependencies": 2,
+        "printed_axiom_results": 4,
+        "explicit_theorems": 11,
+        "private_theorems": 7
+      },
+      "NativeCodeInfiniteRows.lean": {
+        "receipt": "builds/NativeCodeInfiniteRows/0001/result.json",
+        "receipt_sha256": "34ca1277c29f47fb730ea0f5c3154ae198b7afb4bc6403fda1f03784c8fd8dfa",
+        "artifact_sha256": "0acd8a348c30f7790a5044f1ab67f214059c2a6ece2a42d7b03663eafe2d2bed",
+        "dependencies": 2,
+        "printed_axiom_results": 12,
+        "explicit_theorems": 13,
+        "private_theorems": 0
+      },
+      "NativeCodeInfiniteValue.lean": {
+        "receipt": "builds/NativeCodeInfiniteValue/0001/result.json",
+        "receipt_sha256": "07208a3115d7cc22f3f14d7f546011f825f22adf79fbf45f54ee68a91d9c337b",
+        "artifact_sha256": "18ef943a71fce0d67ee586bdf83b82baffc06283aa7a99d800427d16ed675394",
+        "dependencies": 3,
+        "printed_axiom_results": 8,
+        "explicit_theorems": 7,
+        "private_theorems": 0
+      },
+      "NativeCodeOrbit.lean": {
+        "receipt": "builds/NativeCodeOrbit/0001/result.json",
+        "receipt_sha256": "4602bcd0a674c68135522dc0d8fe7142f5f92f36df7ac1a482a84ba9e1053f36",
+        "artifact_sha256": "d49bb430fe8660dfcde93494c240a8a921eab0cbe88f7653ac4a14c430aac7a0",
+        "dependencies": 2,
+        "printed_axiom_results": 7,
+        "explicit_theorems": 0,
+        "private_theorems": 0
+      },
+      "NativeCodeOrbitGroup.lean": {
+        "receipt": "builds/NativeCodeOrbitGroup/0003/result.json",
+        "receipt_sha256": "ec9252364fc2a57b286e7093965e7da111da5b2bb7f9e601191465256f0aa137",
+        "artifact_sha256": "5fc40e275af9d12a061aacc9f76e9ae854a869e6304d63a36e1660b1eabecff0",
+        "dependencies": 2,
+        "printed_axiom_results": 9,
+        "explicit_theorems": 11,
+        "private_theorems": 2
+      },
+      "NativeCodeOrbitPairs.lean": {
+        "receipt": "builds/NativeCodeOrbitPairs/0002/result.json",
+        "receipt_sha256": "5f144ec6a02d6670277cac1623bd00a94e05b1083040b32209c2a5b7a6da3fec",
+        "artifact_sha256": "51917cf3501f7a12bc039166347b0d94d7488c9f0a2504b0712296759bf69cf4",
+        "dependencies": 3,
+        "printed_axiom_results": 5,
+        "explicit_theorems": 10,
+        "private_theorems": 5
+      },
+      "NativeCodeOrbitValue.lean": {
+        "receipt": "builds/NativeCodeOrbitValue/0001/result.json",
+        "receipt_sha256": "7f257b9eff43a100ba7218519db6ce04859764e8c3d7451846eb75af7136381d",
+        "artifact_sha256": "9b378e37a573ae65cb82db971eee920f00e84cf6a2f151badf1982cc27284659",
+        "dependencies": 2,
+        "printed_axiom_results": 12,
+        "explicit_theorems": 12,
+        "private_theorems": 0
+      },
+      "NativeCodeTable.lean": {
+        "receipt": "builds/NativeCodeTable/0002/result.json",
+        "receipt_sha256": "cb3365d52780560ac0d58f3aec5ae22f468260be7bc4d4a66551b6886b869708",
+        "artifact_sha256": "3492df2017726c5e185fbfa5ab07d9adc82ab648111d5cd9a4e2aca94b7d2a86",
+        "dependencies": 3,
+        "printed_axiom_results": 3,
+        "explicit_theorems": 8,
+        "private_theorems": 0
+      },
+      "NativeCodeWhole.lean": {
+        "receipt": "builds/NativeCodeWhole/0001/result.json",
+        "receipt_sha256": "afef4a287cc1cad5217eac430c5abd940f3a4aa46b674a5fde7317516f89eaec",
+        "artifact_sha256": "899c2efe77d5aced6bc5247f43c3029414371f48a090dd40463529d2e85093e5",
+        "dependencies": 2,
+        "printed_axiom_results": 5,
+        "explicit_theorems": 8,
+        "private_theorems": 0
+      }
+    }
+  }
+}

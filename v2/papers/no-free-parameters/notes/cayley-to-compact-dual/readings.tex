@@ -1,0 +1,182 @@
+% The opening window, before and after the additional observation rule
+\paperpage{9}{The pairing}{What did the first table measure?}{sec:pair}
+The construction gives a one-to-one correspondence between the points
+and \emph{all} of $\C^2$. The marks become $(1,0),(0,1),(\ord,0)$.
+The grid, arithmetic and limit tests give exactly the edge rule of
+\pglink{sec:dimension}{Section 3}. Conversely this marked coordinate model
+passes all three requirements.
+
+\topic{Compute the number behind each answer}
+Take row $x=(a,b)$ and column $y=(c,d)$. Reflect both labels of $y$.
+Use the multiplication table twice and the addition table once.
+This gives a number called the \emph{Hermitian pairing},
+\begin{equation}\label{eq:pair}
+        h(x,y)=a\bar c+b\bar d,\qquad
+        Q(x,y)\ \Longleftrightarrow\ h(x,y)=-1 .
+\end{equation}
+Think of a column as a \emph{probe}. The probe $(s,0)$ asks whether
+$a\bar s=-1$. Its answer ignores $b$. For $a\ne0$ the only neighbor on that axis is at $s=-1/\bar a$.
+For $a=0$ there is none. This explains how a row restricted to one
+axis can carry the entire first coordinate.
+For a probe off the axes, the grid tests give the line through its
+two axis intercepts. \appref{app:triangle}{B} shows why this gives
+the sum in~\eqref{eq:pair}.
+
+\topic{Return to our five rows}
+In the order printed below the rows are $(2,3),(2,0),(3,3),(3,0),(5,0)$.
+The five columns are
+\[
+ u=(-\tfrac12,0),\qquad v=(0,-\tfrac13),\qquad
+ w=(-\tfrac15,-\tfrac15),\qquad t=(-\tfrac13,0),\qquad e=(1,0).
+\]
+\figureline{pairing}{Figure 7. The same window as Figure 1. Compare
+columns $u$ and $w$. The first reads the first label alone. The second
+reads the sum of the two labels, scaled by $-1/5$.}
+
+The diagonal match in Section 5 is now easy to check. For $P$ at $w$
+the value is $-(2+3)/5=-1$. For $S$ at $w$ it is $-5/5=-1$.
+Every diagonal probe $(s,s)$ compares the same sum for those two rows.
+
+Now compare the two zeros from \pglink{sec:truth}{Figure 6}.
+We get $h(P,t)=2(-1/3)=-2/3$, while $h(P,e)=2\cdot1+3\cdot0=2$.
+Both circles were open because neither value equals $-1$.
+Conjugating $h(x,y)$ gives $h(y,x)$, so incidence is symmetric.
+
+\conclusion{Both $1+h$ and $(1+h)^3$ vanish at exactly the filled
+circles. To distinguish these two rules we must specify what the
+observation measures.}
+
+\paperpage{10}{The observation}{Why does the entry become 27?}{sec:cube}
+We now add an observation rule. Construct a triangle, project its
+three vertices and compare the original oriented area with the new
+one. For the positive observation take the original divided by the
+new. Work through our outlined square first.
+
+\topic{Start with the reading 2}
+Place one vertex at $2$ on the first axis. The point on this axis
+incident with $1$ is $-1$. Use it as the midpoint of the base. The
+second vertex must be three steps to its left, at $-4$. Place the
+third vertex one unit above $-4$. The signed base is $-6$ and the height is $1$.
+
+Project a vertex by dividing both coordinates by one plus its first
+coordinate. Thus $(a,b)$ goes to $(a/(1+a),b/(1+a))$.
+\figureline{triangle}{Figure 8. The two drawings use different scales.
+Project just the three vertices, then join the new vertices. The
+original base crosses $-1$, where the projection is undefined.}
+
+The projected base runs from $2/3$ to $4/3$, so its signed length is
+$2/3$. The height is now $-1/3$. The factors of one half in the two
+areas cancel. The comparison is
+\[
+        \frac{\text{original oriented area}}{\text{new oriented area}}
+              =\frac{(-6)(1)}{(2/3)(-1/3)}
+              =\frac{-6}{-2/9}=\boxed{27}.
+\]
+
+\topic{Where do the three factors come from?}
+Let the original reading be $s$, its partner $p=-2-s$, and
+$r=1+s\ne0$. Then $1+p=-r$. The change of the base supplies two
+denominators and the change of height supplies one more,
+\[
+ \underbrace{\left(\frac{p}{1+p}-\frac{s}{1+s}\right)}_{\text{new base}}
+ \underbrace{\frac{1}{1+p}}_{\text{new height}}
+       =\frac{p-s}{(1+p)^2(1+s)}=\frac{p-s}{r^3}.
+\]
+Dividing the original base times height, $p-s$, by this result gives
+$r^3$. In complex coordinates the determinant keeps the phase of the
+answer. \appref{app:triangle}{B} explains how the axis measurement
+extends to a general pair, including the missing value at $s=-1$.
+
+\conclusion{The observation specifies an area ratio. The third power
+comes out of that calculation. In the cell we chose on page 1, the
+pairing is 2 and the positive observation is $(1+2)^3=27$.}
+
+\paperpage{11}{The operation on points}{Do we now have a table on the original points?}{sec:operation}
+The arithmetic tables used points on a single axis. For a Cayley table
+on the whole plane we need two points as inputs and a point as output.
+
+\topic{Put the result on the first axis}
+Use $K_+$ for the scalar answer and $k_+$ for the point carrying it.
+In the initial frame the rule is
+\begin{equation}\label{eq:positive}
+        K_+(x,y)=(1+h(x,y))^3,\qquad k_+(x,y)=(K_+(x,y),0).
+\end{equation}
+The point returned at $(P,e)$ is therefore $(27,0)$. For legibility
+the table below prints only the first label of each answer.
+
+\figureline{cubic}{Figure 9. Every displayed number stands for a point
+on the first axis. Mark every output equal to the origin. Those marks
+reproduce the eight edges on page 1.}
+
+\topic{Read the table backward}
+Write $o=(0,0)$. A complex cube is zero exactly when its base is
+zero. Hence
+\[
+      I(x,y)=1\quad\Longleftrightarrow\quad K_+(x,y)=0
+              \quad\Longleftrightarrow\quad k_+(x,y)=o.
+\]
+At $(P,u)$ the indicator is \emph{one} precisely because the measured
+value is \emph{zero}. At $(P,e)$ the indicator is zero and the value
+is 27. Row $A$ returns the same two outputs as $P$ in these columns.
+The point operation fails the cancellation law of Section 6.
+
+\topic{Read the ratio the other way}
+For the other sign, replace $x$ by $-x$ and reverse the ratio.
+\begin{equation}\label{eq:negative}
+           K_-(x,y)=\frac{1}{(1-h(x,y))^3}
+                \qquad\bigl(h(x,y)\ne1\bigr).
+\end{equation}
+In our cell $K_-(P,e)=1/(1-2)^3=-1$. In the full chart Lean
+also sets the inverse of zero to zero. With $k_-=(K_-,0)$ in this
+frame, $Q(x,y)$ is equivalent to $k_-(-x,y)=o$. The minus matters.
+Without it a zero output tests $h=1$.
+
+\conclusion{The larger operation returns a point, and from it we can
+recover every yes and no. This works for either sign on the full
+algebraic chart, using the appropriate test.}
+
+\paperpage{12}{The compact dual}{Where is the compact space in the table?}{sec:dual}
+Why does $1+h$ keep appearing? Add one coordinate to each heading.
+Represent $x=(a,b)$ by $X=(a,b,1)$ and $y=(c,d)$ by $Y=(c,d,1)$.
+Their ordinary Hermitian product in $\C^3$ is
+\[
+                 Y^\dagger X=a\bar c+b\bar d+1=1+h(x,y).
+\]
+A filled circle means that the complex lines spanned by $X$ and $Y$
+are perpendicular. Rescaling either vector preserves this zero test.
+
+\topic{Which lines are missing?}
+When $X_3\ne0$, divide $X$ by $X_3$. This gives the unique point
+on its line at height 1. The line through $(1,0,0)$ never reaches
+that height. The missing directions $(a,b,0)$ with $(a,b)\ne(0,0)$
+form the \emph{line at infinity}.
+
+\figureline{projective}{Figure 10. A real slice with $X_2=0$. On the
+left the horizontal line through $O$ is the one missing direction in
+this slice. On the right the green interval is one diameter of the open ball.}
+
+Adding the missing directions gives all complex lines through the
+origin in $\C^3$, the projective plane $\CP^2$. It is compact because
+the compact unit sphere maps continuously onto it by sending each
+unit vector to the line it spans.
+
+\topic{Change one sign}
+If $|X_1|^2+|X_2|^2-|X_3|^2$ is negative, then $X_3\ne0$.
+At height 1 this condition becomes
+\[
+                          |a|^2+|b|^2<1 .
+\]
+These lines form the ball model of the complex hyperbolic plane
+$\CH^2$. The two spaces have the same tangent scale at the origin
+and opposite curvature signs. The compact dual of $\CH^2$ is $\CP^2$.
+\appref{app:analysis}{C} gives the comparison.
+
+\topic{Why the order matters}
+Inside the ball, $|h(x,y)|\le\norm x\,\norm y<1$. The reciprocal
+in~\eqref{eq:negative} is ordinary division there. But $h=-1$ is also
+impossible. If both headings had been restricted to the ball at the
+start, the graph would have had no edges. Even $P=(2,3)$ lies outside it.
+
+\conclusion{First recover the full chart. Including all directions
+gives the compact plane. Selecting the negative lines for the second
+form gives its hyperbolic dual.}

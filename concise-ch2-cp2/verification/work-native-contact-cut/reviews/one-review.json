@@ -1,0 +1,37 @@
+{
+  "status": "Independent contact overlap and decoder review passed",
+  "unresolved": [],
+  "findings": [
+    "cut_overlap compares two factor geometries on the same carrier realizing the same complete measurement graph. One pair incident in both gives a common cut, hence pointwise equivalent incidences and equality of the unit and origin. The graph may be presented as either compact projection. Equality of the transverse marks is not asserted.",
+    "Flow.Missing means a label occurs somewhere but is absent from every cell of at least one row. SingleMissing says there is at most one such label. FactorGeometry supplies a contact via Anchor. RowGraph gives the endpoint label at that contact and proves that it is missed on the origin row. Together these give existence independently of SingleMissing.",
+    "Under FactorGeometry and RowGraph, every incidence induces a detected contact. SingleMissing is equivalent to exact recovery of incidence from those detected contacts. The forward proof identifies each detected label with the endpoint label. The reverse proof uses the occurrence witness for each missing label and the common projection to equate their values. These modules establish the criterion, leaving its satisfaction as a condition.",
+    "missing_unit identifies the unit via the diagonal and the contact label together with the nonorigin test. one_arithmetic gives a contact witness and valid cut arithmetic at every detected contact. one_unique obtains the overlap needed to compare geometries without an externally marked pair. It retains the common graph and SingleMissing assumptions.",
+    "ReadOne, InvertOne and OppositeOne quantify existentially over detected pairs and cut frames. one_decoder proves their pointwise agreement by using every witness in one direction and one existing witness in the other. Its reverse implication projects the incidence clause of OneArithmetic. The opposite measurement keeps its existing domain, powers use marked exponents, logical operations use bits and inverse existence and uniqueness are restricted to nonorigin axial inputs. These are relational results conditional on FactorGeometry and RowGraph. They do not choose a global function, construct an inhabited model unconditionally or assert scalar commutation."
+  ],
+  "verification": {
+    "mode": "Read the three specified modules, checked existing strict receipts, and inspected compiled declarations via read-only Lean stdin. No module builds or changes to sources or receipts.",
+    "modules": 3,
+    "theorems": 8,
+    "definitions": 4,
+    "structures": 1,
+    "empty_axiom_reports": 13,
+    "strict_log_axiom_reports": 13,
+    "direct_dependency_hashes_including_Init": 6,
+    "distinct_direct_dependencies": 4,
+    "checks": [
+      "Verified latest successful source and archived snapshot hashes, compiler digest, strict warning-as-error command and search path, inputs and output log hashes, active and archived olean hashes, direct dependency lists and hashes, unchanged inputs and successful exit flags. All 13 logged axiom reports exactly match the named declarations.",
+      "All 34 compiled declarations including generated auxiliaries have empty axiom sets. None is opaque, partial or unsafe. The joint dependency closure has 1124 constants. No Nat, Int, List, Mathlib, Drk, Real, Rat, Classical, quotient, propext, Three, Uniform, Walk, Mask, Cover, Settled, Commute, Abelian, Start or Dual dependency was found. Projective measurement comparisons use Bool.",
+      "SingleMissing reaches 10 constants, ReadOne 46, InvertOne 53, OppositeOne 54 and OneArithmetic 74. These definitions exclude Plus, Times, Projective.metric, PlaneArithmetic, Spine and Anchor. The readers use the geometric CutFrame predicate. The compiled one_decoder proof reaches 1106 constants and invokes the established geometry and arithmetic comparison theorems."
+    ],
+    "latest_attempts": {
+      "NativeContactOverlap.lean": "0001",
+      "NativeContactSingle.lean": "0001",
+      "NativeContactOne.lean": "0001"
+    }
+  },
+  "reviewed_files": {
+    "NativeContactOverlap.lean": "8944a1e6fd620f5dae46c4572a542ad62a1a1bb23b00223a7a71eb7852cc951c",
+    "NativeContactSingle.lean": "89b2ab56265ed45428ad17a42ae3de012ae6cc1715ca85cf991e3a8825070dc9",
+    "NativeContactOne.lean": "865426b3696ed259cdf7530f0b612ed58a1602004c78e8360fd44c21207d025d"
+  }
+}

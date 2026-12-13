@@ -40,28 +40,27 @@ private theorem shift_transport {K : Type*} [Field K] {n p q d : ℕ} [CharP K p
   change g 0 ^ (q ^ i * p ^ j) = g _
   rw [pow_mul, period_iterate hqg, zero_add, period_iterate hpg]
 
-/-- There is no composite, non-prime-power input with a period orbit
-satisfying all the shortened shift tests. The shift at zero is included. -/
-theorem period_orbit_contradiction {K : Type*} [Field K] {n p q d : ℕ} [NeZero d]
+/-- The counting argument only needs distinct prime-field shifts. They
+can be represented by an arbitrary sequence of natural numbers. -/
+theorem period_orbit_contradiction_of_reps {K : Type*} [Field K] {n p q d : ℕ} [NeZero d]
     [CharP K p] (hn : 1 < n) (h32 : 32 ≤ aksBits n) (hd : (aksBits n - 1) ^ 2 < 3 * d)
     (hp : p.Prime) (hnq : n = p * q) (hpow : ¬ ∃ k : ℕ, n = p ^ k)
-    (hsmall : d < p) (f : ZMod d → K) (hinj : Function.Injective f)
+    (rep : ℕ → ℕ)
+    (hrep : Set.InjOn (fun i => (rep i : K)) (Set.Iio (periodChecks (aksBits n) d)))
+    (f : ZMod d → K) (hinj : Function.Injective f)
     (t : ZMod d) (hf : ∀ x, (f x) ^ p = f (x + t))
     (hs : ∀ a : ℕ, a < periodChecks (aksBits n) d → ∀ x,
-      (f x + a) ^ n = f (x + 1) + a) : False := by
+      (f x + rep a) ^ n = f (x + 1) + rep a) : False := by
   classical
   let k := periodChecks (aksBits n) d
   have hL : n < 2 ^ aksBits n := Nat.lt_log2_self
   obtain ⟨hdeg, hbig⟩ := period_budget hn hL h32 hd
-  have hk : k < p := by unfold k; omega
   have hq : 0 < q := Nat.pos_of_ne_zero (fun h => by simp [h] at hnq; omega)
-  let A := (Finset.range k).image (fun a : ℕ => (a : K))
+  let A := (Finset.range k).image (fun a : ℕ => (rep a : K))
   have hA : A.card = k := by
     rw [show A = _ from rfl, Finset.card_image_of_injOn, Finset.card_range]
     intro i hi j hj he
-    rwa [CharP.cast_eq_iff_mod_eq K p,
-      Nat.mod_eq_of_lt ((Finset.mem_range.mp hi).trans hk),
-      Nat.mod_eq_of_lt ((Finset.mem_range.mp hj).trans hk)] at he
+    exact hrep (Finset.mem_range.mp hi) (Finset.mem_range.mp hj) he
   let S := Finset.univ.image f
   have hS : S.card = d := by
     unfold S
@@ -72,7 +71,7 @@ theorem period_orbit_contradiction {K : Type*} [Field K] {n p q d : ℕ} [NeZero
     refine ⟨n ^ i.val, ?_⟩
     intro a ha
     obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp ha
-    have h := period_iterate (g := fun x => f x + (b : K)) (s := 1)
+    have h := period_iterate (g := fun x => f x + (rep b : K)) (s := 1)
       (hs b (Finset.mem_range.mp hb)) 0 i.val
     simpa only [ZMod.natCast_zmod_val, mul_one, zero_add] using h
   obtain ⟨u, v, huv, hv, i, j, i', j', hu', hv', he⟩ := period_collision hp hnq hq hpow
@@ -80,7 +79,7 @@ theorem period_orbit_contradiction {K : Type*} [Field K] {n p q d : ℕ} [NeZero
   have hcol : ∀ a ∈ A, (f 0 + a) ^ u = (f 0 + a) ^ v := by
     intro a ha
     obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp ha
-    have h := shift_transport hp hnq f t hf b (hs b (Finset.mem_range.mp hb))
+    have h := shift_transport hp hnq f t hf (rep b) (hs b (Finset.mem_range.mp hb))
     rw [hu', hv', h, h, he]
   have h := digit_products_bound (show 3 * A.card < 2 * S.card by
     rw [hA, hS]; exact hdeg) huv hcol hpoints
@@ -88,6 +87,25 @@ theorem period_orbit_contradiction {K : Type*} [Field K] {n p q d : ℕ} [NeZero
   exact hbig.not_ge ((Nat.pow_le_pow_left h 2).trans (by
     rw [mul_pow]; exact Nat.mul_le_mul_left 4 hv))
 
+/-- There is no composite, non-prime-power input with a period orbit
+satisfying all the shortened shift tests. The shift at zero is included. -/
+theorem period_orbit_contradiction {K : Type*} [Field K] {n p q d : ℕ} [NeZero d]
+    [CharP K p] (hn : 1 < n) (h32 : 32 ≤ aksBits n) (hd : (aksBits n - 1) ^ 2 < 3 * d)
+    (hp : p.Prime) (hnq : n = p * q) (hpow : ¬ ∃ k : ℕ, n = p ^ k)
+    (hsmall : d < p) (f : ZMod d → K) (hinj : Function.Injective f)
+    (t : ZMod d) (hf : ∀ x, (f x) ^ p = f (x + t))
+    (hs : ∀ a : ℕ, a < periodChecks (aksBits n) d → ∀ x,
+      (f x + a) ^ n = f (x + 1) + a) : False := by
+  refine period_orbit_contradiction_of_reps hn h32 hd hp hnq hpow id ?_ f hinj t hf hs
+  have hL : n < 2 ^ aksBits n := Nat.lt_log2_self
+  have hdeg := (period_budget hn hL h32 hd).1
+  have hk : periodChecks (aksBits n) d < p := by omega
+  intro i hi j hj he
+  change (i : K) = j at he
+  rwa [CharP.cast_eq_iff_mod_eq K p, Nat.mod_eq_of_lt ((Set.mem_Iio.mp hi).trans hk),
+    Nat.mod_eq_of_lt ((Set.mem_Iio.mp hj).trans hk)] at he
+
 end CompactDualSpectrum
 
+#print axioms CompactDualSpectrum.period_orbit_contradiction_of_reps
 #print axioms CompactDualSpectrum.period_orbit_contradiction

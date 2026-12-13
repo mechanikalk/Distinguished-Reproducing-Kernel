@@ -17,7 +17,7 @@ include h
 
 /-- The two equations for the projection coefficient use the
 nonzero second diagonal and equality of the Gram products. -/
-private theorem ratios (fyy : SignedForm Q e f true y y b) (fxy : SignedForm Q e f true x y c)
+theorem gram_ratios (fyy : SignedForm Q e f true y y b) (fxy : SignedForm Q e f true x y c)
     (cc : Conjugate Q e f c d) (ab : Times Q e f a b j) (cd : Times Q e f c d j)
     (nb : ¬ Origin Q b) :
     ∃ t, Radial Q e t ∧ Times Q e f t b c ∧ Times Q e f t d a := by
@@ -31,7 +31,7 @@ private theorem ratios (fyy : SignedForm Q e f true y y b) (fxy : SignedForm Q e
 
 /-- Both tests on z read w. After reflection and subtraction,
 the diagonal pairing of z is the opposite of the norm of w. -/
-private theorem residual_zero (m : Scale Q e f t y v) (a : AddPoint Q e f v z x)
+theorem gram_residual_zero (m : Scale Q e f t y v) (a : AddPoint Q e f v z x)
     (one : Plus Q e f e w t) (zx : Pairing Q e f z x w) (zy : Pairing Q e f z y w) :
     ∃ b c o, Pairing Q e f z z b ∧ NormGraph Q e f w c ∧ Plus Q e f b c o ∧ Origin Q o := by
   obtain ⟨_,p,r,s,_⟩ := h.ground
@@ -59,7 +59,7 @@ private theorem residual_trivial (clean : ∀ u, ¬ Q u u)
     ⟨_,cb,h.drawing_comm mb⟩ nw s sum ho
   exact ⟨(p.grid.strip _ _ _ zb g).symm ▸ za,zw⟩
 
-private theorem projected_row (m : Scale Q e f t y v) (a : AddPoint Q e f v z x)
+theorem gram_projected_row (m : Scale Q e f t y v) (a : AddPoint Q e f v z x)
     (one : Plus Q e f e w t) (hz : Origin Q z) (hw : Origin Q w) : SameRow Q x y := by
   obtain ⟨_,p,r,s,_⟩ := h.ground
   have te := p.single hw one (p.plus_zero (.inl rfl) hw)
@@ -77,15 +77,15 @@ theorem row_of_quadrance_zero (clean : ∀ u, ¬ Q u u) (hq : Quadrance Q e f tr
   obtain ⟨_,_,⟨_,fxx,_,fyy,ab⟩,_,inv,_,fxy,_,cc,_,cd,_⟩ := copy
   have eq := (h.gram_equal ⟨_,fxx,_,fyy,ab⟩ fxy cc cd hq).mp hz
   have nb := (p.factors_nonzero r s ab (p.factors_nonzero r s inv (p.unit_from_reflection r)).1).2
-  obtain ⟨t,ht,bc,da⟩ := h.ratios fyy fxy cc ab (eq ▸ cd) nb
+  obtain ⟨t,ht,bc,da⟩ := h.gram_ratios fyy fxy cc ab (eq ▸ cd) nb
   obtain ⟨v,m⟩ := p.gram_multiple r s ht y
   obtain ⟨z,a⟩ := p.point_solve r v x
   obtain ⟨w,one⟩ := p.solve hz (.inl rfl) ht
   have zx := p.gram_residual r s h.no_box m a one fxx (h.signed_hermitian fxy cc) da
   have zy := p.gram_residual r s h.no_box m a one fxy fyy bc
-  obtain ⟨_,_,_,zz,nw,sum,ho⟩ := h.residual_zero m a one zx zy
+  obtain ⟨_,_,_,zz,nw,sum,ho⟩ := h.gram_residual_zero m a one zx zy
   obtain ⟨oz,ow⟩ := h.residual_trivial clean zz nw sum ho
-  exact h.projected_row m a one oz ow
+  exact h.gram_projected_row m a one oz ow
 
 theorem quadrance_row (clean : ∀ u, ¬ Q u u) (hq : Quadrance Q e f true x y q) :
     Origin Q q ↔ SameRow Q x y :=
@@ -104,10 +104,10 @@ theorem metric_iff_clean_stable :
   obtain ⟨rfl,rfl⟩ := (p.row_labels r s h.no_box ga gb).mp (h.row_of_quadrance_zero clean hc hz)
   exact p.grid_not_distinct r s h.no_box ga gb
 
-#print axioms ratios
-#print axioms residual_zero
+#print axioms gram_ratios
+#print axioms gram_residual_zero
 #print axioms residual_trivial
-#print axioms projected_row
+#print axioms gram_projected_row
 #print axioms row_of_quadrance_zero
 #print axioms quadrance_row
 #print axioms metric_iff_clean_stable

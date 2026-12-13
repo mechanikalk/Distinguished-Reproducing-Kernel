@@ -1,0 +1,157 @@
+% Sections 1–3. The first table contains no operation or number system.
+\running{1\enspace /\enspace The datum}
+\anchorpage{1. Can we read a number from a no?}{sec:datum}
+{\sffamily\bfseries\fontsize{26}{29}\selectfont\thetitle\par}
+{\sffamily\fontsize{16.4}{20}\selectfont\color{sea}How arithmetic and geometry emerge from a table of comparisons\par}
+{\sffamily\color{slate}Karl J. Kreder III\enspace\textperiodcentered\enspace
+Working paper\enspace\textperiodcentered\enspace December 11, 2026\par}
+\vspace{4pt}
+
+\topic{Can we read a number from a no?}
+A filled circle ($\bullet$) means yes. An open circle ($\circ$) means
+no. Row $P$ says yes at $u$ and no at $e$. What else can we learn
+about these two pairs from the pattern of answers around them?
+
+\figureline{answers}{Figure 1. A window into a larger table. Each
+square in the graph represents a row, each round vertex a column.
+Draw an edge for each filled circle. The eight edges record all eight yeses.}
+
+Trace the three edges from $P$ to $u,v,w$. No row shown meets $e$,
+though other rows do. In the full table each point has both a row
+and a column. Keeping the two roles separate gives us a
+\emph{bipartite graph}.
+
+\topic{What must a state pass on?}
+A state $\Sigma$ must pass a comparison rule, or \emph{kernel} $K$,
+to its successor. The successor must be able to compare \emph{any}
+pair, even one never tried before. Write $T_K$ for one event.
+The starting requirement, or \emph{datum}, is
+\begin{equation}\label{eq:datum}
+                 \boxed{T_K(\Sigma)=(K,\Sigma'),\qquad K\ne0.}
+\end{equation}
+The first output agrees with the old rule on every pair. The second
+is a new state that carries it. In a continuing history each state
+has a predecessor and a successor.
+
+\topic{What does the datum leave open?}
+A state could just copy any nonzero rule. Suppose instead it stores
+a comparison table $Q$ like the one above, three marked points and
+rules for recovering facts about them. Can it build \pglink{sec:add}{arithmetic}
+from that information and use it to \pglink{sec:operation}{calculate $K$}?
+
+\conclusion{Under the conditions that follow, the full table determines
+two complex coordinates. Completing their chart by adding the
+directions at infinity gives the compact dual, $\CP^2$.}
+
+\paperpage{2}{Restrictions}{Which patterns can survive?}{sec:repairs}
+Write $Q(x,z)$ when the circle at $(x,z)$ is filled. We say that $x$
+is \emph{incident} with $z$. In the graph, column $z$ is a
+\emph{neighbor} of row $x$. Whether $Q(z,x)$ follows from $Q(x,z)$
+is a question we will settle later.
+
+\topic{Change one answer}
+Follow the path $A$--$u$--$P$ in Figure 1. Two different rows share
+a neighbor. Call this a \emph{fork}. Now follow the next edge to $w$.
+What would happen if we filled the open circle at $(A,w)$?
+
+\figureline{patterns}{Figure 2. The new edge closes the path
+$A$--$u$--$P$--$w$ back to $A$. A cycle of four edges is exactly a
+rectangle of filled entries in two distinct rows and two distinct columns.}
+
+\topic{Three requirements on the full table}
+Mark three points $e,f,\imark$. The first two will locate points and
+the third will distinguish two orientations. We impose three extra
+conditions. Each row below gives one implication.
+
+{\renewcommand{\arraystretch}{1.27}
+\begin{tabularx}{\linewidth}{@{}l p{.29\linewidth} L@{}}
+\toprule
+ & \thead{If this holds} & \thead{What must follow}\\
+\midrule
+\rname{1} & A fork anywhere & All the grid tests hold throughout the table.\\
+\rname{2} & The grid tests hold & There are no rectangles, and the
+tests for limits hold.\\
+\rname{3} & No rectangle anywhere & The grid, diagonal crossing, rise, shear,
+reflection and projection tests hold.\\
+\bottomrule
+\end{tabularx}\par}
+
+A grid gives each point two labels, a column and a height. The tests
+specify which comparisons must survive when we exchange labels or
+move points along certain lines. The limit tests say when increasingly
+accurate constructions determine a point. \appref{app:tests}{A} spells out the conditions.
+
+\topic{Why the change fails}
+Suppose there were a rectangle anywhere. Focus on one of its columns.
+We still have a fork, so requirement 1 gives a grid. Requirement 2
+now forbids the rectangle we started with.
+\[
+ \text{rectangle}\ \Longrightarrow\ \text{fork}
+ \ \overset{1}{\Longrightarrow}\ \text{grid}
+ \ \overset{2}{\Longrightarrow}\ \text{no rectangle}.
+\]
+
+\conclusion{The circle at $(A,w)$ must stay open. In the graph, two
+different rows can share at most one neighbor.}
+
+\paperpage{3}{Dimension}{What can two rows tell us about dimension?}{sec:dimension}
+Since there is no rectangle, requirement 3 gives the grid and its
+motions. Requirement 2 then supplies the limit tests. We can now construct a fork without
+using the example on page~1.
+
+\topic{Make a fork}
+Take the opposite of the first mark $e$ on its axis. The reflection
+test makes this point incident with $e$. Lift the point by one row
+while keeping its grid column fixed. Its height changes, but every
+comparison with the first axis stays the same. Both rows therefore have an edge to $e$. They form a fork.
+
+This rules out the empty graph. It has no four-edge cycle, so it would
+have to supply the moves that produce these two edges.
+
+\topic{Try a coordinate description}
+Here is a way to see why the number two will matter. Suppose for a
+moment that we could label the points by \emph{all} of $\C^m$, once
+each. Draw an edge exactly when the following test succeeds.
+\begin{equation}\label{eq:incidence}
+ Q_m(x,z)\quad\Longleftrightarrow\quad
+ z^\dagger x=\bar z_1 x_1+\cdots+\bar z_m x_m=-1 .
+\end{equation}
+A bar means complex conjugation. This is a test of a possible
+description. The next four pages explain how the labels are obtained.
+
+\textbf{One coordinate is too few.} A shared neighbor would give
+$\bar z x=\bar z y=-1$. Dividing by $\bar z\ne0$ gives $x=y$.
+So a fork is impossible. With no coordinates there are no edges.
+
+\textbf{Two coordinates work.} Rows $(1,0)$ and $(0,1)$ share the
+neighbor $(-1,-1)$. Could some pair of different rows share two? If one
+were a multiple of the other, their common reading of $-1$ would
+force the multiple to be one. Thus two different rows with a common
+neighbor are independent. Their two equations determine both entries
+of $\bar z$ uniquely.
+
+\textbf{A third coordinate is too many.} Use rows $(1,0,0)$ and
+$(0,1,0)$. Both meet $(-1,-1,0)$ and $(-1,-1,1)$. This is
+a rectangle. Varying the last entry gives infinitely many common
+neighbors. Append zeros to get the same result in every higher dimension.
+
+{\small\renewcommand{\arraystretch}{1.19}
+\begin{tabularx}{\linewidth}{@{}l L l@{}}
+\toprule
+\thead{Complex coordinates} & \thead{Maximum number of shared neighbors}
+ & \thead{Result}\\
+\midrule
+Zero or one & None & No fork\\
+\textbf{Two} & \textbf{One} & \textbf{Both tests pass}\\
+Three or more & Infinitely many & Four-edge cycles\\
+\bottomrule
+\end{tabularx}\par}
+
+\topic{Why there is still work to do}
+A three-point table with just two filled entries, both in one column, passes both
+pattern tests. It cannot cover $\C^2$. The other requirements must
+supply the full coordinate description.
+
+\conclusion{If a description of the form~\eqref{eq:incidence} exists,
+its dimension must be two. We still have to construct the coordinates
+and prove that every point has exactly one pair.}

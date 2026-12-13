@@ -1,0 +1,49 @@
+{
+  "status": "Independent ray spread directions review passed",
+  "unresolved": [],
+  "findings": [
+    "RayReading uses the unshifted pairing. For diagonal product d and cross product h, ray_balance recovers a live denominator, t d = h and t + s = e in the recovered arithmetic. The first output s is the spread and t is the normalized overlap. RaySpread hides t. With Spine, ray_live, ray_total and ray_domain give precisely the pairs of nonorigin inputs. ray_single fixes both outputs by right cancellation and additive cancellation.",
+    "With Spine and Abelian, ray_flip exchanges the two inputs. ray_change replaces the first input x by a nonorigin z with Aligned Q x z. The proof multiplies the cross product and denominator by the same scalar norm and checks that the new denominator is live. Flipping permits the corresponding change of the second input. No equality of aligned labels is required.",
+    "With Spine alone, ray_perpendicular identifies unit spread with zero overlap and with Silent Q x y, which excludes incidence of x with every point radial to y. Under Anchor and Abelian as well, ray_range represents each output as a scalar times its adjoint, and the two sum to the unit. This describes represented norms without assuming a total order.",
+    "At zero spread, Spine, Anchor and Abelian give a unique scalar a satisfying ProjectiveScale Q e a y x. The scaled image of y has the same incidence row as x. ray_aligned yields Aligned Q y x. For this reading, ray_radial_iff makes Radial Q y x equivalent to the implication from SameRow Q y x to y = x. The axis hypothesis Radial Q e y suffices for radiality. Without that extra identification, ray_radial_stable gives double negation of radiality.",
+    "With Spine and Abelian, ray_quotient represents the quotient n satisfying n t = s for two represented norms with t live. With Anchor also, ray_from_norm uses a perpendicular displacement of squared norm n to realize a complementary pair on rays starting at e. ray_interval supplies the zero-overlap endpoint separately and characterizes all pairs realized with first direction e.",
+    "With Spine, Anchor and Abelian, ray_from_compact and ray_compact_iff relate output pairs existentially. A compact metric reading from the origin o has the same two values as some ray reading with first direction e and live overlap, and every such pair occurs. The witnesses may differ. The perpendicular endpoint belongs only to the ray range."
+  ],
+  "verification": {
+    "mode": "Read the six assigned sources and the recorded build, axiom and replay evidence. No rebuild was performed for this review.",
+    "modules": 6,
+    "theorems": 19,
+    "definitions": 2,
+    "structures": 0,
+    "generated_matchers": 4,
+    "empty_owner_axiom_lists": 25,
+    "strict_log_axiom_reports": 21,
+    "fresh_log_axiom_reports": 21,
+    "direct_dependency_hashes_including_Init": 13,
+    "distinct_direct_dependencies": 5,
+    "latest_attempts": {
+      "NativeRayBase.lean": "0001",
+      "NativeRayBridge.lean": "0002",
+      "NativeRayChange.lean": "0003",
+      "NativeRayImage.lean": "0001",
+      "NativeRayValue.lean": "0002",
+      "NativeRayZero.lean": "0002"
+    },
+    "intrinsic_dependency_union": 2496,
+    "checks": [
+      "Matched NativeNormBook source, artifact and receipt to the prior checkpoint and verified the prior review and checkpoint digests. Verified the latest successful receipts for the six modules and both collectors, including compiler digest, strict command, ordered Lean path, source snapshots, dependency resolution and hashes, log digests, and archived and active artifacts.",
+      "Matched every explicit theorem to its source line, owner, public name, elaborated statement and empty axiom list. The failed first attempts for NativeRayValue and NativeRayBridge recorded sorryAx after elaboration errors. Both current second attempts pass. All 21 explicit declarations have empty axiom reports in the current strict logs and the recorded fresh run. All 25 owned declarations including generated matchers have empty axiom lists. The recorded imports exclude Mathlib and Drk.",
+      "The RayReading definition depends on 30 declarations including itself, and RaySpread adds just its own definition. Their dependency lists agree with the boundary inventory. The union over all 10 measurement definitions matches the initial kernel submission. For all 19 reviewed theorem roots the required dependencies, exclusions and closure sizes agree with the boundary inventory. In particular, ray_change avoids Anchor, SquareValue and Projective.metric.",
+      "Confirmed zero starting size, zero imports and trust level zero for all three kernel replays. Both reviewed definitions occur among the 10 initial roots with 39 submitted declarations and 8 additional recursors. All 19 theorems occur among both the 68 intrinsic and 73 full proof roots. Their respective submissions of 4,981 and 10,680 declarations match the reported dependency unions. Checked inductive sets, 90 and 230 additional recursors, final sizes and matching fresh inventory and replay logs.",
+      "The 2,496 dependencies including the assigned proof roots contain no axiom, opaque declaration, quotient primitive, Nat, Int, List, Classical, sorryAx, propext, UnitCoverage, NormComparison, WholeComparison, DualTests, Cover or Settled. Bool and Polar.Datum occur transitively only in ray_from_compact and ray_compact_iff. Neither statement requires a Datum premise."
+    ]
+  },
+  "reviewed_files": {
+    "NativeRayBase.lean": "1984646385d6f0e27500011085cb75f9eb548a21ac5e4d3251c9af1b3ee2ef4d",
+    "NativeRayBridge.lean": "beb2b13fc4bbc20bccc64037efddf2e1225173c756b7ca2aaf12f882951b7b67",
+    "NativeRayChange.lean": "f2f1bab196fc873a2c7e07f3005e8e6e22e68402b53580d91acd72840497bb90",
+    "NativeRayImage.lean": "7fa3e75283ff088c3376e1e8bce7230623663bb4376af8a0afae4876fd7ef7dc",
+    "NativeRayValue.lean": "a123d89004468459b2fc1b698456c43e4f0cfb80eabbe4852909b595cd955741",
+    "NativeRayZero.lean": "834fbf556257cbf244ba3f39eb84e5b308c05d08dfb3ccb98d6bfd819da47afa"
+  }
+}

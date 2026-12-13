@@ -1,0 +1,64 @@
+{
+  "status": "Independent direction arithmetic and geometry review passed",
+  "unresolved": [],
+  "reviewed_files": {
+    "NativeDirectionPower.lean": "11e41c9ac9ac0306b28bb1b453dd323dd60467af8b161bfa86cf67ada5739e92",
+    "NativeDirectionCount.lean": "1232944238def4119bf4836d4cb3b29d7c23574b7143cf567a7ecedac5a4041c",
+    "NativeDirectionHalf.lean": "4707e447bf4639f76a8341b38d4106b3c60c6ac147ec020d6081cffd5e82ffe4",
+    "NativeDirectionArithmetic.lean": "181530c394c254220ebedca5d13cfd93f93a2c82c24e41a0f815e6d43187336e",
+    "NativeDirectionGeometry.lean": "70ad6b9a4720e278f01505b1d9816c5bbc9fd742a49a3b2a44f064d75f8702db"
+  },
+  "findings": [
+    "Power uses induction on projective unit-step paths. Ring laws suffice for the forward addition and multiplication identities on exponent graphs, including the zero-step base case. The reverse directions use uniqueness under NoReturn on a reciprocal panel. The multiplicative exponent law requires that the outer exponent be marked.",
+    "Count defines the successor by the recovered unit and addition. The countable points are those lying in every predicate on points closed under successor and containing the origin. The induction rule follows from this definition. Observed.counting derives a distinct origin and unit, total and injective successor on counted inputs, absence of a return to zero, a predecessor decomposition and unique counted values for addition, multiplication and exponentiation.",
+    "Half compares the two compact readings at an origin. Under a reciprocal panel, equal values at a target characterize normalization by cancellation against a nonzero spread. At the unit, the common label uniquely solves doubling to one and is a two-sided inverse of the double unit. The observed version recovers these witnesses and identities from either channel.",
+    "Arithmetic derives its operations from Observed, which includes totality, plane conditions on contact and a uniform channel description. The inverse criterion is for recovered scalars and includes nonzero, two-sided, uniqueness and cancellation conditions. Subtraction is characterized by the addition graph. The truth tables apply to the zero and unit inputs, with subtraction from the unit giving their complement. Powers are indexed by point-based counts. These conclusions are stated for relations on the point carrier.",
+    "Geometry requires PlaneData, combining incidence, movement, mirror and homogeneity conditions. The two compact readings are constructed separately and their paired reconstructions agree pointwise. Under a reciprocal panel, geometry_iff gives the equivalence with Sweep. The reverse implication uses the Bootstrap field of Geometry. Raw.recover starts with a total table, plane data, projection and scalar calibration. It returns the sign, graph recomputation and orbit test. No circular proof of the starting conditions or assertion of an unconditional model was found."
+  ],
+  "verification": {
+    "modules": {
+      "NativeDirectionPower": {
+        "build": "0002",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 7,
+        "receipt_sha256": "6153064ea381fdcf766f6ac7f13fab06d0600635178ef8229ed83f29e5cadb61",
+        "artifact_sha256": "19fad5219ec06743922cf8067d4b0507c2594da2142dd026efc63305dec2a605"
+      },
+      "NativeDirectionCount": {
+        "build": "0002",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 4,
+        "receipt_sha256": "a09a8828aa32f23e9d26f0a1b56fa3e28c2f29cfc6289bbe03f1fa05f6e97c77",
+        "artifact_sha256": "4329f7bfea75b8552d550470c00f468839360dae46b62114ec35c1418c3fefca"
+      },
+      "NativeDirectionHalf": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 6,
+        "receipt_sha256": "df3792435c1c63a6ed3a1ade529642843b73864fcd372c11911a6ae460808c99",
+        "artifact_sha256": "8241dec8a3514e7717fe96dc7d31c21f5659ee19e45f1d89b4bb49b726473a83"
+      },
+      "NativeDirectionArithmetic": {
+        "build": "0001",
+        "direct_dependencies_including_init": 4,
+        "empty_axiom_reports": 1,
+        "receipt_sha256": "32c80520ebd8a561633d5f5e9a97a85f4f6de7afb2ba04ee452e373c5ab4fde6",
+        "artifact_sha256": "aec1273be7464b859651ea840d18486b723ac635bb9fc54c41eaa1ec02922b74"
+      },
+      "NativeDirectionGeometry": {
+        "build": "0001",
+        "direct_dependencies_including_init": 5,
+        "empty_axiom_reports": 4,
+        "receipt_sha256": "61be2afaf2c4e113435e6624324a03257c973ed7b2e011aede98c6486f88a2fd",
+        "artifact_sha256": "53c12ad0057e9f5d3e5ebec0c56d9015c2f048089f2f126295664e68fce4febe"
+      }
+    },
+    "receipts": "All latest receipts passed with warnings treated as errors. Checked compiler, inputs, snapshots, sources, logs, dependency lists and current direct dependency hashes, archived and published artifacts and unchanged inputs. The local import graph is acyclic.",
+    "independent_elaboration": "Independent Lean elaboration through standard input reproduced all five output logs exactly. A separate Lean probe enumerated every declaration by owning module and found no axiom dependencies.",
+    "printed_axiom_reports": 22,
+    "owned_declarations": 77,
+    "owned_theorems": 49,
+    "combined_closure": 1091,
+    "exclusions": "CollectAxioms visited sets and used-constant traversal of all 77 roots found no axiom, quotient primitive, opaque, partial or unsafe declaration. No Nat, Int, List, Float, Rat, Three, Basic, GaussianCode, pressure, coverage, initial checker, rapid or limit test, uniform realization, reached step, completion, model selection, Mathlib or Drk dependency appeared. This analysis concerns the transitive dependencies of declarations and proofs in the five modules."
+  }
+}

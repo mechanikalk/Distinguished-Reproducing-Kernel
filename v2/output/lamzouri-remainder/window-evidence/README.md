@@ -2,6 +2,24 @@
 
 ## December 11, 2026
 
+The [higher harmonic witness search](FOURIER_DISCOVERY.md) proves a
+quadratic bound on the interval of fresh seeds, combines their orders
+and uses third and higher modes to split residual factors. The automatic
+test has a fifth-power work model and reports unresolved inputs.
+[Standalone Lean project and audit](FourierDiscovery.zip).
+
+The [recursive harmonic proofs](TRACE_PRIMALITY.md) certify the P-256
+field prime, combine the orders of two projected seeds and give a
+complete primality decision. Lean also proves a lower bound on this
+decision's final search and identifies the limits of the two sign tests.
+[Standalone Lean sources, regression tests and audit](TracePrimality.zip).
+
+The [cubic orbit and one-shift Kummer test](CUBIC_KUMMER.md) include the
+horizontal-tangent calculation at \(a=-3\), the P-256 check and a deterministic
+primality decision. The sub-sixth-power work estimate covers the early
+attempt. Arbitrarily large primes require the fallback.
+[Standalone Lean sources, tests and audit](KummerPrimality.zip).
+
 The [Gaussian-period test](GAUSSIAN_PRIMALITY.md) shortens Step 6 of Lenstra–Pomerance
 on the same pseudofield. It also supplies a standalone two-frequency decision
 with a verified fallback. [Lean sources, tests and measurements](GaussianPeriodPrimality.zip).

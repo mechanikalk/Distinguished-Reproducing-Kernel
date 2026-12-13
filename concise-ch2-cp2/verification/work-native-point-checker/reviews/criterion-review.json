@@ -1,0 +1,86 @@
+{
+  "status": "independent-review-passed",
+  "unresolved": [],
+  "reviewed_files": {
+    "NativeCheckerReach.lean": "598d444794d0b297121cbe3b78e2991d9f65dbc4454f54272e1f919686be49d2",
+    "NativeCheckerSolution.lean": "854cc58d1b8081a3b4b26ec6d1c73778c34c38e9d8cd7e8f8ef4b33e1c0d12f8"
+  },
+  "verification": {
+    "receipt_checks": "Verified build 0001 for both modules against the source, snapshot, compiler, inputs, diagnostics, direct dependencies, saved artifact and installed artifact SHA256 hashes. Both report unchanged inputs, warnings treated as errors and zero exit status.",
+    "fresh_check": "Fresh Lean --deps and strict in-memory elaboration used each receipt environment. All dependency sets and diagnostics matched.",
+    "direct_dependency_entries": 5,
+    "all_direct_dependency_hashes_current": true,
+    "empty_print_axioms_reports": 20,
+    "nonempty_print_axioms_reports": 0,
+    "explicit_theorems": 19,
+    "kernel_dependencies": "A separate Lean introspection process checked collectAxioms on every constant owned by either module, including generated declarations.",
+    "owned_constants": 26,
+    "owned_theorem_entries": 19,
+    "owned_axiom_declarations": [],
+    "empty_owned_axiom_reports": 26,
+    "transitive_axioms": {},
+    "mathlib_or_drk_imports": [],
+    "checker_independence": {
+      "theorem": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.point_iff",
+      "type_and_value_closure_size": 219,
+      "proof_dependencies": "The proof goes through sound_of_gates, pencil_gates, Reached, gathering and replay. No dependency on LocalCheck, NativeClosureProof, the numeral encoding, Three, Pressure, finite numbered verification or the support equation appears in this traversal.",
+      "source_modules_outside_Init": [
+        "NativeCheckerGates",
+        "NativeCheckerLanguage",
+        "NativeCheckerReach",
+        "NativeCheckerSound",
+        "NativeDiagramTransport",
+        "NativeIncidenceGrid",
+        "NativeLocalInverse",
+        "NativePlaneArithmetic",
+        "NativePlanePowers",
+        "NativePolarEdge",
+        "NativePolarProduct",
+        "NativePolarStability",
+        "NativeRadial",
+        "NativeReplayPencil",
+        "NativeReplaySeparation",
+        "NativeStepMark",
+        "NativeStepRay",
+        "NativeStepReflection",
+        "NativeStepTransfer",
+        "NativeStepUnits"
+      ],
+      "primitive_scope": "No Nat.add dependency in point_iff. Lean uses natural and Boolean primitives, including Nat.beq through noConfusion_of_Nat in generated impossible-case elimination for empty-list membership."
+    },
+    "arithmetic_scan": "The combined closure has 1319 declarations. The numbered level comparison in Solution retains Nat.add, including through levels, readings, Nat.decLt, Nat.decLe, Nat.le_of_ble_eq_true, Nat.succ_le_succ and instAddNat. No Nat.sub, Nat.mul, Nat.pow, Nat.div, Nat.mod, Int.add, Int.sub, Int.mul or Int.pow appeared in the named dependency scan.",
+    "receipts": {
+      "NativeCheckerReach.lean": {
+        "source": "598d444794d0b297121cbe3b78e2991d9f65dbc4454f54272e1f919686be49d2",
+        "receipt": "builds/NativeCheckerReach/0001/result.json",
+        "receipt_sha256": "345f490d0fcd2ccf047826a89b3b1fb8f563daec8c80aea55e427f685cbf0b11",
+        "artifact_sha256": "41ea2a65fe708573f0c529084b5068b935028aeae2e3959712312cfe409c8082",
+        "dependency_count": 2,
+        "printed_axiom_reports": 14,
+        "explicit_theorems": 11,
+        "owned_constants": 15,
+        "owned_theorem_entries": 11
+      },
+      "NativeCheckerSolution.lean": {
+        "source": "854cc58d1b8081a3b4b26ec6d1c73778c34c38e9d8cd7e8f8ef4b33e1c0d12f8",
+        "receipt": "builds/NativeCheckerSolution/0001/result.json",
+        "receipt_sha256": "5d927c1ef7f3cbd455df0eb349a2fcb6ee9ec1c3fe38e0dca729bd384daf3809",
+        "artifact_sha256": "5b1f2949235583bdc0a040f8de4aee4bfa7efdda6d818502c0e08e32807feaba",
+        "dependency_count": 3,
+        "printed_axiom_reports": 6,
+        "explicit_theorems": 8,
+        "owned_constants": 11,
+        "owned_theorem_entries": 8
+      }
+    }
+  },
+  "scope": {
+    "NativeCheckerReach.lean": "PencilMoves, Reflection and Projection suffice for point_iff when all rules and inputs are radial. Targets can be arbitrary points. Soundness follows from the high-output laws. For completeness, finite script reachability contains the inputs, is closed under the supplied rules and combines finite witness lists using replay weakening and concatenation. Point_iff quantifies over all Prop-valued interpretations respecting the supplied rules and inputs.",
+    "NativeCheckerSolution.lean": "Pressure gives the point criterion. Adding this criterion at checker addresses preserves each interpretation by logical equivalence, and the fixed equation remains equivalent to Pressure. At each finite level, the new address expresses the prior assertion, verification and the criterion. Fold uses all earlier addresses to justify the repair. Feedback assumes the resulting equation and covers all listed instructions."
+  },
+  "limits": [
+    "The criterion is an equivalence of propositions. It gives no general algorithm deciding equality or proof search on unrestricted point inputs.",
+    "The existence of a closed interpretation and unconditional validity of the geometric premises are separate from the conditional feedback result.",
+    "Independence from the numbered checker concerns the dependencies of point_iff. The comparison and recovery proofs in Solution intentionally use the numbered levels and scripts."
+  ]
+}

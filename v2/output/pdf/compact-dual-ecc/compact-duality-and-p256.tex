@@ -1,0 +1,805 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[width=6.34in,height=8.77in,top=1.12in,headheight=23pt,headsep=18pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newpxtext,newpxmath}
+\usepackage[scaled=.94]{sourcesanspro}
+\usepackage{microtype,booktabs,array,tabularx,graphicx,fancyhdr,titlesec}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\definecolor{ink}{HTML}{182B40}
+\definecolor{accent}{HTML}{006A69}
+\definecolor{mute}{HTML}{475D71}
+\definecolor{rust}{HTML}{9A4622}
+\definecolor{rulec}{HTML}{B6CBCE}
+\definecolor{wash}{HTML}{EDF6F5}
+\usepackage[pdfencoding=auto,psdextra,colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
+pdftitle={Compact duality and the arithmetic of P-256},pdfsubject={An exploratory study of elliptic symmetries, torsion and Fourier coordinates}]{hyperref}
+\usepackage{bookmark}
+\usepackage{enumitem}
+\setlist{itemsep=3pt,topsep=3pt,leftmargin=1.6em}
+\setlength\parindent{0pt}
+\setlength\parskip{5.2pt plus .5pt minus .5pt}
+\linespread{1.025}
+\setlength\emergencystretch{1em}
+\setlength\tabcolsep{5pt}
+\renewcommand\arraystretch{1.17}
+\renewcommand\thefootnote{\fnsymbol{footnote}}
+\newcommand{\runhead}{Exploratory paper}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}Compact duality and P-256}
+\fancyhead[R]{\sffamily\small\color{accent}\runhead}
+\fancyfoot[L]{\sffamily\footnotesize\color{mute}Research draft\enspace\textperiodcentered\enspace 12 December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height .5pt\hfill}}
+\fancypagestyle{opening}{\fancyhead[L]{}\fancyhead[R]{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\fontsize{21}{23}\selectfont}{\color{accent}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{7pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{accent}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{1pt}
+\newcommand{\partpage}[2]{\clearpage\renewcommand{\runhead}{#1}\section{#2}}
+\newcommand{\sh}[1]{\subsection*{#1}}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\lean}[1]{\textsf{\color{accent}#1}}
+\newcommand{\lab}[1]{{\small\sffamily\bfseries\color{accent}\MakeUppercase{#1}}}
+\newcommand{\ev}[2]{\par\vfill\begingroup\setlength{\parskip}{2pt}\noindent{\color{rulec}\rule{\linewidth}{.55pt}}\par
+\noindent{\sffamily\fontsize{9.5}{11.7}\selectfont\raggedright\color{mute}{\bfseries\color{accent}#1}\quad #2\par}\endgroup}
+\newcommand{\note}[2]{\par\vspace{3pt}\begingroup\setlength{\fboxsep}{9pt}\noindent
+\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\sffamily\textbf{\color{accent}#1}\enspace #2}}\par\endgroup}
+\newcommand{\fcap}[2]{\par{\sffamily\small\color{mute}\textbf{\color{accent}Figure #1.}\enspace #2\par}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\CH}{\mathbb{CH}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ord}{\operatorname{ord}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\hra}{\hookrightarrow}
+\newcommand{\fp}{\F_p}
+\newcommand{\zz}{\zeta}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\cyc}{\mathcal C}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\cc}[1]{\overline{#1}}
+\newcommand{\vf}{\mathbf v}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\smalltab}{\small\sffamily}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\tikzset{>={Stealth[length=2mm,width=1.45mm]},edge/.style={-Stealth,thick,draw=accent},
+lbl/.style={font=\sffamily\small,text=mute,align=center},pt/.style={circle,fill=accent,inner sep=2.2pt}}
+\newtheoremstyle{study}{6pt}{3pt}{\normalfont}{}{\sffamily\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{study}
+\newtheorem{prop}{Proposition}
+\newtheorem{thm}[prop]{Theorem}
+\newtheorem{lem}[prop]{Lemma}
+\renewcommand{\proofname}{\textsf{\color{accent}Proof}}
+\renewcommand{\qedsymbol}{\textcolor{accent}{\ensuremath{\square}}}
+\AtBeginDocument{\setlength\abovedisplayskip{7pt plus 1pt minus 2pt}\setlength\belowdisplayskip{7pt plus 1pt minus 2pt}
+\setlength\abovedisplayshortskip{4pt}\setlength\belowdisplayshortskip{5pt}}
+\begin{document}
+\color{ink}\raggedbottom
+\thispagestyle{opening}
+\pdfbookmark[1]{Abstract and principal findings}{start}
+\lab{Exploratory paper}\hfill{\sffamily\small\color{mute}Arithmetic geometry\enspace / \enspace Formal mathematics}
+\par\vspace{3pt}{\color{accent}\rule{\linewidth}{1.25pt}}\par\vspace{4pt}
+{\fontsize{30}{33}\selectfont\bfseries Compact duality and the\\arithmetic of P-256\par}
+\vspace{3pt}
+{\sffamily\fontsize{15}{18}\selectfont\color{mute}From oriented chords to torsion and Fourier coordinates\par}
+\vspace{10pt}
+\hd{Abstract.}
+Can a symmetry visible in a larger space become a simple operation on one elliptic curve?
+We follow this question from the coefficient $-3$ in P-256 to three different constructions.
+A reciprocal cubic organizes horizontal chords and predicts when the difference of two chord partners lands on the quadratic twist.
+Cyclically ordered chords lead to a K3 surface whose horizontal fiber is the Hessian companion of the original curve.
+On the $3$-adic Tate module, the full family of order-three operators carries a Frobenius action with eighteen persistent angular classes in each fixed nonzero norm fiber of a marked chart.
+
+A second line of inquiry uses the complex hyperbolic ball $\CH^2$ and its compact dual $\CP^2$ to encode the finite point set. The seventy-mode construction has an exact inverse for its signed parameter using only two modes. We prove a general rigidity statement for rational moment coordinates and give degree bounds for two kinds of scalar readout. These results distinguish preservation of information from preservation of the group law and from the cost of inverting an encoding.
+\par\vspace{8pt}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node (a) at (0,0) {$k\bmod n$};
+\node (b) at (3,0) {$P=[k]G$};
+\node (c) at (6.5,0) {$t(P)\in\Q$};
+\node (d) at (10.2,0) {$[V(P)]\in\CP^{69}$};
+\draw[edge] (a)--node[above,lbl]{group law}(b);
+\draw[edge] (b)--node[above,lbl]{signed probe}(c);
+\draw[edge] (c)--node[above,lbl]{moments, DFT}(d);
+\draw[->,thick,rust] (d.south) to[out=-125,in=-55] node[midway,below,lbl,text=rust]{two modes recover $t$} (c.south);
+\end{tikzpicture}
+\end{center}
+\fcap{1}{All arrows to the right are injective. The reverse arrow shown here ends at the signed parameter. Recovering the index $k$ remains the discrete logarithm problem.}
+\vspace{6pt}
+
+\hd{Guide to the paper.}
+Sections~\ref{sec:duality}--\ref{sec:period} develop the geometry of the order-three symmetry.
+Sections~\ref{sec:pencil}--\ref{sec:metric} examine what a tower of torsion operators retains.
+Sections~\ref{sec:ball}--\ref{sec:degree} study the complex encodings and their inverses.
+The closing sections give open problems, proof status and a reproducibility guide.
+\ev{Scope}{This is an exploratory synthesis. The text separates cited geometry, arguments proved here, Lean declarations and finite experimental checks. It makes no priority claim or claim of a faster discrete logarithm algorithm.}
+
+\partpage{I \enspace Chords and covers}{What compact duality means here}\label{sec:duality}
+A useful way to begin is with a line in $\C^3$. Choose a representative $(1,u_1,u_2)$ and pair it with $(1,v_1,v_2)$. The positive definite and indefinite Hermitian forms give the two expressions
+\[
+ 1+\langle u,v\rangle,\qquad 1-\langle u,v\rangle,\qquad
+ \langle u,v\rangle=u_1\bar v_1+u_2\bar v_2.
+\]
+The first form is positive on every nonzero vector along the diagonal. The second selects the ball $\|u\|<1$ by positivity. Reversing the overall sign gives the equivalent negative-line convention. Complex hyperbolic two-space with this ball model and the projective plane with its Fubini--Study metric form a noncompact and compact symmetric pair \cite{dual,parker}.
+
+\sh{Why a cubic response?}
+The Bergman kernel on the complex unit ball of dimension $d$, normalized at the origin, is $(1-\langle u,v\rangle)^{-(d+1)}$ \cite{berg}. In dimension two this motivates our chart functions $K_\pm(u,v)=(1\pm\langle u,v\rangle)^{-3}$. They obey the elementary exchange law $K_+(u,-v)=K_-(u,v)$ wherever defined.
+
+\begin{center}
+\begin{tikzpicture}[x=7.25cm,y=.39cm]
+\foreach \y in {1,4,8}{\draw[rulec,thin] (-.5,\y)--(.5,\y);
+\node[lbl,left] at (-.5,\y){$\y$};}
+\draw[->,mute] (-.5,0)--(.553,0) node[right,lbl]{$c$};
+\draw[mute,thin] (0,0)--(0,8.25);
+\foreach \x/\t in {-.5/{-\frac12},0/0,.5/{\frac12}}{
+\draw[mute] (\x,0)--(\x,-.17) node[below,lbl]{$\t$};}
+\draw[accent,very thick,domain=-.5:.5,samples=95] plot (\x,{1/(1+\x)^3});
+\draw[rust,very thick,dashed,domain=-.5:.5,samples=95] plot (\x,{1/(1-\x)^3});
+\node[lbl,text=accent,right] at (-.466,7.35){$(1+c)^{-3}$};
+\node[lbl,text=rust,left] at (.466,7.35){$(1-c)^{-3}$};
+\fill[ink] (0,1) circle[radius=1.8pt];
+\end{tikzpicture}
+\end{center}
+\fcap{2}{On the real slice $c=\langle u,v\rangle\in[-1/2,1/2]$, changing the sign of $c$ exchanges the two responses. The vertical axis records the response value. This plot shows the probe functions, independent of any sampling of elliptic points.}
+
+\sh{Three planes to keep distinct}
+The \emph{ambient compact dual} holds the lifted cubic and its ball chart. The \emph{projective dual plane} parametrizes lines cutting the original cubic. Its sextic is a locus of tangent lines. The \emph{period plane} comes from a rank-three quadratic space attached to a marked complex K3 family. Its compact period domain is a conic. These constructions answer different questions even when each is written with three homogeneous coordinates.
+
+None of the three automatically specifies an addition law on the labels. Our recurring test will be whether a proposed operation commutes with the map that produced the labels.
+\ev{Convention}{The exponent three comes from the ball dimension. The shared numeral in the third reciprocal harmonic and the order of the chord rotation requires a separate algebraic explanation. The plus sign defines a chart response wherever its denominator is nonzero.}
+
+\partpage{I \enspace Chords and covers}{The coefficient that started the inquiry}\label{sec:start}
+On an elliptic curve $y^2=x^3+ax+b$, the tangent numerator is $3x^2+a$. For $a=-3$ it factors at once. The same cubic occurs in the third harmonic of a reciprocal pair. It is tempting to identify these two recurrences. The first test is to ask which abscissas actually lift to points.
+
+\sh{The curve and the three moduli}
+Throughout, $E$ is the NIST P-256 curve with the standard generator $G$ and coefficient $b$ \cite{nist}. We write
+\[
+ \begin{gathered}
+ E:\ y^2=f(x)=x^3-3x+b,\qquad p=2^{256}-2^{224}+2^{192}+2^{96}-1,\\
+ \A=E(\fp)=\langle G\rangle,\quad |\A|=n,\quad
+ \tau=p+1-n=89188191154553853111372247798585809583.
+ \end{gathered}
+\]
+The field modulus $p$ governs coordinates. The prime $n$ governs multiples of $G$. Later, $3^r$ will govern torsion operators. Here $p\equiv7\bmod12$ and $n\equiv1\bmod3$. We reserve $O$ for the identity and $\pi$ for arithmetic Frobenius acting by $p$th powers on points.
+
+\sh{A critical point need not be a rational point}
+For $2y\ne0$, the slope and the doubled abscissa are
+\[
+ m_P=\frac{3(x^2-1)}{2y},\qquad x([2]P)=m_P^2-2x.
+\]
+At a critical abscissa $x=\pm1$, doubling would send $x$ to $-2x$.
+But $f(1)=b-2$ and $f(-1)=b+2$ are both nonsquares. In fact, with $\chi$ the quadratic character of $\fp$ extended by $\chi(0)=0$, the same signs occur at the generator abscissa $x_G$.
+\[
+ \chi(b-2)=\chi(b+2)=\chi(x_G-2)=\chi(x_G+2)=-1.
+\]
+Define the Dickson polynomials by $D_0=2$, $D_1=X$ and $D_{j+1}=XD_j-D_{j-1}$. Then
+\[
+ D_j(z+z^{-1})=z^j+z^{-j},\quad D_2=X^2-2,\quad D_3=X^3-3X .
+\]
+Neither $b$ nor $x_G$ lies in the image of $D_2$ over $\fp$. The abscissa $x([2]G)$ does, but its preimages differ from $\pm x_G$. At $x=8$ there is an even simpler test. A rational point exists above $8$, while $D_3(8)=488$ has no ordinate on $E$.
+
+\hd{A second reading of the matching signs.}
+For either $u=b$ or $x_G$, the product $(u-2)(u+2)$ is a square. Thus the equation $z+z^{-1}=u$ splits. The same two signs that obstruct a second harmonic preimage permit a reciprocal lift. The latter observation leads to a different operation on the curve.
+\ev{Lean evidence}{PrimeMinusThreeP256, PrimeHarmonicP256, PrimeEndomorphismP256 and PrimeTransportCard. In particular, \texttt{card\_points} and \texttt{base\_generates} connect the order to the nonsingular point group.}
+
+\partpage{I \enspace Chords and covers}{A sign law for the curve and its twist}\label{sec:twist}
+Set $e(x)=\chi(f(x))$ and $s(x)=\chi(x^2-4)$. Because $\A$ has odd order, the cubic $f$ has no rational root. Since $-1$ is a nonsquare, every abscissa belongs to exactly one of $E$ and the quadratic twist $E^-:\,-y^2=f(x)$. The sign $e$ records this choice. The other sign, $s$, records how the horizontal chord splits.
+
+Take $P=(x,y)$ on $E$. The other two intersections $Q=(u,y)$ and $R=(v,y)$ satisfy
+\[
+ f(X)-f(x)=(X-x)(X^2+xX+x^2-3),\quad
+ u,v=\frac{-x\pm\sqrt{3(4-x^2)}}2 .
+\]
+The chord law gives $Q+R=-P$. For $x\ne\pm2$, the difference $Q-R$ changes sign when the partners are interchanged, but its abscissa does not. By the slope formula,
+\[
+ L(x)=x(Q-R)=x+\frac{4f(x)}{3(4-x^2)}
+                 =\frac{x^3+4b}{3(4-x^2)} .
+\]
+\begin{prop}[Twist transition]\label{prop:twist}
+For every $x\in\fp\setminus\{-2,2\}$, one has $e(L(x))=s(x)e(x)$. Exactly $(p-1)/2$ of these inputs change sides and $(p-3)/2$ stay on their initial side.
+\end{prop}
+\begin{proof}
+Expansion gives $3(4-x^2)f(L(x))=(2L(x)+x)^2 f(x)$. The factors $f(x)$ and $f(L(x))$ are nonzero, and $-3$ is a square. Taking characters proves the identity on both sides. The curve $v^2=x^2-4$ has $p-1$ affine solutions by $(x-v)(x+v)=4$. Hence $\sum_x s(x)=-1$. Removing the two zeros gives the stated counts.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[draw=accent,rounded corners=3pt,minimum width=2.3cm,minimum height=.92cm,fill=wash] (p) at (0,0) {$E\ (e=+1)$};
+\node[draw=rust,rounded corners=3pt,minimum width=2.3cm,minimum height=.92cm] (t) at (6.4,0) {$E^-\ (e=-1)$};
+\draw[edge] (p.north east) to[bend left=16] node[lbl,above] {$s=-1$, e.g.\ $x=8$}(t.north west);
+\draw[edge,rust] (t.south west) to[bend left=16] node[lbl,below] {$s=-1$, e.g.\ $x=488$}(p.south east);
+\draw[edge] (p) to[out=145,in=215,looseness=6] node[lbl,left] {$s=+1$\\$x=6$} (p);
+\draw[edge,rust] (t) to[out=35,in=-35,looseness=6] node[lbl,right] {$s=+1$\\$x=3$} (t);
+\end{tikzpicture}
+\end{center}
+\fcap{3}{Four independent sample inputs to $L$. The value $488$ is $D_3(8)$ and differs from $L(8)$. The counts in Proposition~\ref{prop:twist} refer to inputs across the two curves.}
+On any pole-free segment $x_{i+1}=L(x_i)$, the product of the signs $s(x_i)$ records the total change. Every closed segment switches an even number of times. This is a recurrence of abscissas. In particular the failure to find an ordinate on $E$ has a geometric interpretation on the twist.
+\ev{Lean and finite checks}{PrimeP256NoRoot proves root exclusion independently of the group order. PrimeTwistTransition and PrimeTransitionCount prove the sign and count identities. Small-field tests covered 894 eligible curves and 292,674 nonpole inputs.}
+
+\partpage{I \enspace Chords and covers}{Where the order-three action lives}\label{sec:jac}
+Ordering the three intersections restores a symmetry that the abscissa forgets. On $E^2$ define
+\[
+ R(P,Q)=(Q,-P-Q),\qquad R^2+R+I=0.
+\]
+This identity holds in any abelian group. The special contribution of $x^3-3x$ is an explicit curve on which the rotation cycles horizontal partners. A rule selecting one partner would have to commute with doubling to be additive. At $G$ and $[2]G$ the verified candidate sets already violate that requirement.
+
+\sh{A genus-three cover and two elliptic quotients}
+Let $\xi\in\fp$ be a primitive cube root of unity. On the smooth completion of
+\[
+ C:\ w^2=z^7+bz^4+z,\qquad
+ \rho(z,w)=(\xi z,\xi^2w),
+\]
+consider the maps, displayed on the open set $z\ne0$,
+\[
+ f_i(z,w)=\left(\xi^iz+(\xi^iz)^{-1},\frac{w}{z^2}\right),\qquad
+ h(z,w)=(z^3,zw),\qquad B:\ v^2=u^3+bu^2+u.
+\]
+Here $f_i$ maps to $E$, and $h$ maps to $B$. The squarefree degree-seven polynomial gives genus three. The companion $B$ has full rational two-torsion because $b^2-4$ is a nonzero square. This distinguishes $B$ from both odd-order curves $E$ and $E^-$. The decomposition $\Jac(C)\sim_{\fp}E^2\times B$ is an isogeny statement \cite{nov}.
+
+Put $q_i=(f_i)_*$ and $\iota_i=f_i^*$. The horizontal chord gives $q_0+q_1+q_2=0$. The degree-two cover $f_0$ has involution $(z,w)\mapsto(1/z,w/z^4)$ interchanging $f_1,f_2$. Applying its two-element orbit sum to divisor classes gives
+\[
+ (q_i\iota_j)_{0\le i,j\le1}=
+ \begin{pmatrix}2&-1\\-1&2\end{pmatrix},
+ \qquad q_0\rho=q_1,\qquad q_1\rho=-q_0-q_1 .
+\]
+Indeed $q_1\iota_0q_0=q_1+q_2=-q_0$, and $q_0$ is surjective. The determinant three records the shared torsion between the factors.
+
+\sh{The two finite projections}
+For $q_r=q_0-[r]q_1$ the obstruction to commuting is given by the identity
+\[
+ q_r\rho-[r]q_r=[r^2+r+1]q_1.
+\]
+On rational points it vanishes for the two roots modulo $n$. These are inverse automorphisms with identical three-point orbits in opposite orders. The pairing is invertible modulo $n$. The companion contributes no map to $\A$ because its order is even and below $2n$ by Hasse's bound. Thus these two rows exhaust the nonzero finite directions up to scale.
+\ev{Scope}{PrimeReciprocalCover checks the affine maps. PrimeHorizontalSelector and PrimeJacobianClassification address the selector and finite row arguments. The Jacobian interpretation uses the cited geometry and pushforward and pullback identities.}
+
+\partpage{I \enspace Chords and covers}{The difference between a row and a return}\label{sec:norm}
+The finite row calculation raises a natural question. Does another projection, or a different lift to the Jacobian, give an order-three map of the original algebraic curve? Three tests give complementary answers.
+
+\sh{A field obstruction}
+P-256 is ordinary since $p\nmid\tau$. Its geometric rational endomorphism algebra is the imaginary quadratic field $\Q(\pi)=\Q(\sqrt{-D})$ with $D=4p-\tau^2>0$ \cite{suth,sil}. In this example $D\equiv15\bmod25$, so $3D$ is not a square. The field cannot contain $\sqrt{-3}$, and therefore cannot contain a primitive cube root of unity.
+
+For a nonzero row $a q_0+c q_1$ with coefficients in this field, descent of the rotation to an endomorphism $\phi$ would require $(-c,a-c)=\phi(a,c)$. The nonsingular pairing lets us compare coefficients. Applying $R^2+R+I=0$ forces $\phi^2+\phi+1=0$. The same obstruction follows for any proposed algebraic return of exact order three. An origin-preserving automorphism of this curve is a sign, since $j(E)\ne0,1728$.
+
+\sh{A sharp norm in the Frobenius order}
+For $\alpha=u+v\pi$ with $u,v\in\Z$, the degree is the norm
+\[
+ N(\alpha)=u^2+\tau uv+pv^2,\qquad
+ 4N(\alpha)=(2u+\tau v)^2+Dv^2.
+\]
+If $|v|=1$, the square is odd. For $|v|\ge2$, the second term alone exceeds $D+1$. The sharp minimum for $v\ne0$ is therefore $M=(D+1)/4$, attained by $\omega=\pi-(\tau-1)/2$. We state this in $\Z[\pi]$ so no maximal-order test is needed. On $\A$, $\pi$ fixes every point and $\alpha$ acts as $[u+v]$. A high degree can coexist with a trivial action.
+
+\sh{A return through the polarized dual}
+For $q=a q_0+c q_1$ define $q^\dagger=\iota_0\bar a+\iota_1\bar c$, $d=qq^\dagger$ and $S=q\rho q^\dagger$. The pairing gives
+\[
+ d=N(a)+N(c)+N(a-c),\qquad
+ S=-N(a)-N(c)+2a\bar c-c\bar a .
+\]
+For integer rows this gives $S=-(a^2-ac+c^2)$ and $S/d=-1/2$. In general,
+\[
+ d^2-N(S)=3N(a^2-ac+c^2)>0
+\]
+for nonzero rows, by the same field obstruction. Thus the normalized return cannot have order three. For the row $(1,-1)$ the unnormalized return is $[-3]$. This value appears again in the geometry of oriented chords.
+\ev{Lean evidence}{PrimeEndomorphismP256 proves the norm minimum. PrimeJacobianCM, PrimeJacobianCompression and PrimeJacobianSharp treat the row identities. The endomorphism-algebra interpretation is external. Algebraic degree alone supplies no running-time estimate.}
+
+\partpage{I \enspace Chords and covers}{The gluing hidden by the isogeny}\label{sec:glue}
+The symbol $\sim$ in $\Jac(C)\sim E^2\times B$ suppresses a small kernel. Recovering it clarifies why $3$-torsion keeps appearing even though $\A$ has no nonzero points of order three.
+
+\sh{The graph of a torsion identification}
+Work over the algebraic closure. Write $j=h^*$, $g=h_*$ and $J=\Jac(C)$. Then $gj=[3]$, $jg=1+\rho+\rho^2$ and $q_i j=0$. The last identity follows from $q_i jg=q_0+q_1+q_2=0$ and surjectivity of $g$. For the addition map
+\[
+ \Phi:E^2\times B\to J,\qquad
+ (X,Y,Z)\longmapsto\iota_0 X+\iota_1 Y+jZ ,
+\]
+the polarized composite $\Phi^\dagger\Phi$ is block diagonal with the matrix from Section~\ref{sec:jac} and $[3]$ on $B$. Its degree is $3^2\cdot3^2$. Thus $\Phi$ is a separable isogeny of degree nine, using the usual duality of pullback and norm \cite{milne}.
+
+To see that $j$ is injective, suppose $h^*D_0=\operatorname{div}(F_0)$. The quotient $\rho^*F_0/F_0$ is constant. At the totally ramified point $(0,0)$, the uniformizer $w$ is multiplied by $\xi^2$ and the valuation of $F_0$ is a multiple of three. Thus the constant is one. The function descends to $B$, making $D_0$ principal. Applying $q_0,q_1$ to any kernel element now forces $Y=-X$ and $3X=0$. Counting the nine elements gives
+\[
+ \ker\Phi=\{(T,-T,\theta T):T\in E[3]\},\qquad
+ j\theta T=\iota_1T-\iota_0T .
+\]
+In fact $\theta$ is injective. If the two pullbacks agree, the common class is fixed by $\rho$. Every fixed class comes from $j(B)$. To see this, take a divisor representing it. Its difference with its rotate is principal. Normalize the defining function to have norm one and apply cyclic Hilbert 90 to choose an invariant representative. Free orbits are pullbacks. The only remaining degree-zero class is a multiple of $(0,0)-\infty$, whose double is principal by $z$ and whose triple is pulled back. Thus $q_1$ kills the common class, giving $-T=0$.
+
+\sh{A separate test on finite actions}
+For either finite root $r$ in Section~\ref{sec:jac}, every integer representative $a$ satisfies $a^2+a+1=jn$ for some $j>0$. The values $4jn-3$ for $j=1,2,3$ are certified nonsquares, so $|a|>2^{128}$. A fixed binary group expression of depth $h$ with constants and free signs has form $[a]P+P_0$ with $|a|\le2^h$. Agreement with $[r]P$ at two distinct inputs forces $a\equiv r\bmod n$ by subtraction. Such an expression needs depth at least 129.
+\ev{Scope}{PrimeJacobianGluing checks the kernel algebra with explicit pairing hypotheses. The geometric argument here supplies the interpretation. PrimeProjectionDepth verifies the depth claim in its binary group model.}
+
+\partpage{I \enspace Chords and covers}{The dual sextic and its K3 surface}\label{sec:k3}
+A point of the projective dual plane represents a line. A general line meets $E$ in three distinct points. Forgetting their order in two stages produces the surface that relates the original curve, its dual sextic and the companion \cite{vl,kuw}.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\t/\s in {0/{E\times E}/{ordered triple},4.7/{X=E^2/\langle R\rangle}/{cyclic order},9.55/{(\PP^2)^\vee}/{underlying line}}{
+\node at (\x,0) {$\t$};
+\node[lbl] at (\x,-.55) {\s};}
+\draw[edge] (.98,0)--node[above,lbl]{degree 3} (3.08,0);
+\draw[edge] (6.32,0)--node[above,lbl]{degree 2} (8.67,0);
+\draw[rulec,thick] (0,-.86)--(0,-1.27) (4.7,-.86)--(4.7,-1.27) (9.55,-.86)--(9.55,-1.27);
+\node at (0,-1.59) {$C_m$};
+\node at (4.7,-1.59) {$B_m$};
+\node at (9.55,-1.59) {$\PP^1_c$};
+\draw[edge] (.65,-1.59)--(4.1,-1.59);
+\draw[edge] (5.29,-1.59)--(8.95,-1.59);
+\end{tikzpicture}
+\end{center}
+\fcap{4}{The lower row restricts to a good finite slope $m$ and takes smooth models. The intercept $c$ varies. The respective genera are three, one and zero.}
+
+Substitution of $y=mx+c$ gives $g_{m,c}(x)=x^3-m^2x^2-(3+2mc)x+b-c^2$.
+The product of the three root differences changes sign under a transposition. Keeping this alternating product $d$ gives $X$ the affine equation $d^2=\disc_x(g_{m,c})$. Its branch curve is the dual sextic of tangent lines. The nine flex tangents give cusps. Upstairs $R$ fixes exactly $(T,T)$ with $T\in E[3]$. Resolving the nine resulting $A_2$ singularities gives a K3 surface $Y$.
+
+\sh{Two fibers of the same pencil}
+For $m=0$, $d^2=-27((c^2-b)^2-4)$. Choose $\sigma^2=-3$ in $\fp$ and set
+\[
+ u=(c^2-b+d/(3\sigma))/2,\qquad v=cu .
+\]
+Then $u+u^{-1}=c^2-b$ and $v^2=u^3+bu^2+u$. Thus $B_0=B$. The vertical triple $(P,O,-P)$ identifies the normalized vertical fiber $B_\infty$ with $E$.
+
+Write $F=Y^2Z-X^3+3XZ^2-bZ^3$ in homogeneous variables and $H=\det(\tfrac12\operatorname{Hess} F)$. The identity
+\[
+ H(-W,\sigma V,U)=9(V^2W-U^3-bU^2W-UW^2)
+\]
+identifies $B$ with the Hessian. More generally, comparing the binary quartic invariants with the Hesse pencil $H+\lambda F$ gives $\lambda=-m^2$ for the Jacobian of the slope fiber \cite{fish,att}. The leading quartic coefficient $-27=(3\sigma)^2$ supplies an origin.
+
+\hd{A surviving action.} Rotation itself disappears on cyclic orbits. Its skew part $R-R^2$ commutes with $R$ and squares to $-3I$. Writing $q$ for the orbit map, the induced step takes $q(P,O)$ to $q(P,P)$ and then to $q(-3P,O)$.
+\ev{Scope}{PrimeK3Quotient, PrimeK3Hesse, PrimeK3Pencil and PrimeK3Return verify equations and orbit identities. Interpreting the quotient, resolution and fibration uses algebraic geometry. A rational orbit need not have a rational ordered lift.}
+
+\partpage{I \enspace Chords and covers}{Counting lines and locating the compact dual}\label{sec:period}
+The same surface has two useful descriptions. Counting its rational points gives a constraint on the whole pencil. Varying a complex surface with the same lattice marking produces a disk and its compact dual. The two constructions use different base fields.
+
+\sh{A trace identity over the finite field}
+The discriminant of a finite slope member has the factor
+\[
+ D(m)=m^8-54m^4+108bm^2-243=27\psi_3(m^2/3),
+ \qquad\psi_3(x)=3x^4-18x^2+12bx-9.
+\]
+A zero of $D(m)$ has $m\ne0$ and yields a flex with coordinates $(m^2/3,(m^4-9)/(6m))$. Since $3\nmid n$, the only rational flex is $O$. Consequently all rational slopes, including the vertical one, give smooth elliptic fibers.
+
+For a rational line $L$, let $r_L$ count distinct rational intersections with $E$, and let $\epsilon_L$ indicate tangency. The number above $L$ on $X$ is $r_L^2-3r_L+2+\epsilon_L$. A transverse line has zero, one or three rational intersections. Frobenius preserves both cyclic orderings in the first and third cases and exchanges them in the second. A tangent contributes one. Counting incident points, ordered pairs and tangents gives
+\[
+ \sum_L r_L=n(p+1),\qquad \sum_L r_L^2=n(n+p),\qquad \sum_L\epsilon_L=n.
+\]
+Hence $\#X(\fp)=p^2+1+\tau^2$. The single rational singularity has a split pair of exceptional lines since $\mu_3\subset\fp$. Resolution adds $2p$. Writing $\tau_m=p+1-\#B_m(\fp)$ gives
+\[
+ \boxed{\#Y(\fp)=(p+1)^2+\tau^2,\qquad
+ \sum_{m\in\PP^1(\fp)}\tau_m=-\tau^2.}
+\]
+This aggregate identity leaves the individual companion trace undetermined.
+
+\sh{A conic in the complex period plane}
+For the analogous complex family, mark the nine negative $A_2$ blocks of exceptional curves and the pullback of a line of square two. Their rank-19 span has signature $(1,18)$, leaving signature $(2,1)$ in the K3 lattice \cite{vl,dolg}. A component of the period domain is a disk with compact dual a conic in $\CP^2$. In suitable coordinates put
+\[
+ \Omega(z)=(1+z^2,\,i(1-z^2),\,2z),\qquad X^2+Y^2-Z^2=0 .
+\]
+For the Hermitian forms of signs $(+,+,\pm)$, direct expansion gives
+$h_\pm(\Omega(z),\Omega(w))=2(1\pm z\bar w)^2$.
+The minus form on the diagonal vanishes on $|z|=1$. This realizes the pair $\CH^1,\CP^1$. Its parameter varies periods, while $m$ varies lines on one surface.
+\ev{Lean and geometry}{PrimeK3Count proves the trace calculation with incidence and resolution hypotheses. PrimeK3Conic verifies the pairings. The lattice interpretation uses the cited theory. The period plane and the dual plane of chord lines play different roles.}
+
+\partpage{II \enspace The torsion tower}{What persists across the Hesse pencil?}\label{sec:pencil}
+All smooth members of the Hesse pencil have the same nine geometric flexes. Choosing the common origin identifies their $3$-torsion, including its Weil pairing and Galois action \cite{att,ad}. A shared finite group is therefore available before any choice of paths between fibers.
+
+\sh{A symmetry that moves the curve}
+The Frobenius equation is $\pi^2-\tau\pi+p=0$. Since $p\equiv\tau\equiv1\bmod3$, the eigenvalue on $E[3]$ is $-1$ with multiplicity two. The determinant $\det(\pi+I)=p+1+\tau\equiv3\bmod9$ excludes the scalar matrix $-I$ modulo three. Thus
+\[
+ U=-\pi|_{E[3]},\qquad (U-I)^2=0,\qquad U\ne I,\qquad U^3=I .
+\]
+The flex extension theorem \cite[Props.~6.1--7.1]{att} gives a plane projectivity $A$ acting as $U$. Four flexes form a projective frame, so uniqueness implies descent to $\fp$ and $A^3=1$. It cannot preserve $E$ because the only origin-preserving automorphisms of $E$ are the two signs. Instead, $E,A(E),A^2(E)$ are three isomorphic members. Their three-step return is the identity.
+
+The ambiguity of extrapolating from the flexes is concrete. On $E[3]$ one has $\pi^2=\pi-I$. On $\A$ the left side is the identity and the right side vanishes.
+
+\sh{The obstruction at nine}
+Consider a single endomorphism of the $9$-torsion over the identity of the smooth base. It must commute with geometric monodromy. Over algebraically closed constants use the Hesse form $X^3+Y^3+Z^3=3zXYZ$ with origin $O=(1:-1:0)$. The tangent ratio $L_T/L_O$ at a flex $T$ has divisor $3(T-O)$. Pullback by $[3]$ makes this a cube up to a constant, since $[3]^*$ annihilates the class of $T-O$ in $\operatorname{Pic}^0$. Evaluating ratios at two flexes cancels the constant.
+
+For example, the tangent ratio $(X+zY+Z)/(X+Y+zZ)$, evaluated at $(1:-\xi^j:0)$ and $(0:1:-1)$, gives cube roots of $1-\xi^j z$ up to constants for $j=1,2$. The ratio with numerator $X+\xi^2Y+\xi zZ$ similarly supplies a cube root of $(1-\xi z)/(1-z)$. Distinct simple zeros make the three linear factors independent modulo cubes. This gives degree at least 27. The Weil pairing bounds the image by $I+3\mathfrak{sl}_2(\F_3)$ of order 27, hence equality.
+
+Commuting with $I+3E_{12}$ and $I+3E_{21}$ forces scalar reduction modulo three. The nonscalar $U$ fails this test. A parameter-moving projectivity and an endomorphism over a fixed base are therefore different possibilities.
+\ev{Scope}{PrimeHesseNine checks the matrix implication. The tangent-ratio argument and the identification of geometric monodromy are mathematical arguments here. PrimeHesseCycle handles algebraic consequences of a three-cycle.}
+
+\partpage{II \enspace The torsion tower}{Nine children, three fixed, one continuing}\label{sec:branch}
+Fix the original fiber. On its Tate module $T_3E=\varprojlim E[3^r]$, the obstruction from variation in the pencil no longer applies. Put $D=4p-\tau^2$ as before. Since $D/3\equiv1\bmod3$, there is a unique $s_0\in\Z_3$ with $s_0^2=D/3$ and $s_0\equiv1\bmod3$. Set
+\[
+ C_*=\frac{\tau-s_0-2\pi}{2s_0},\qquad
+ C_*^2+C_*+I=0,\qquad \pi=\frac{\tau-s_0}{2}I-s_0 C_*.
+\]
+This local operator commutes with $\pi$ and reduces to $U$. Choose a cyclic basis, then change to the equivalent matrix $C_*=\left(\begin{smallmatrix}1&-1\\3&-2\end{smallmatrix}\right)$.
+
+\sh{The nine lifts of the distinguished matrix}
+At level $3^r$, fix the reduction $U$ and impose $M^2+M+I=0$. Every such matrix has trace $-1$, determinant $1$ and a cyclic vector modulo three. The top right entry is a unit. The first row determines the second, giving $9^{r-1}$ matrices. The nine lifts of the distinguished matrix modulo $3^{r+1}$ are
+\[
+ C_*+3^r\begin{pmatrix}a&b'\\0&-a\end{pmatrix},
+ \quad a,b'\in\F_3,\qquad
+ \pi M\pi^{-1}:\ (a,b')\longmapsto(a,b'+2a).
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \r/\x in {0/0,1/4.4,2/8.8}{
+\node[lbl] at (\x,.57) {$a=\r$};
+\foreach \i in {0,1,2}{
+\node[circle,inner sep=2.5pt,minimum size=18pt,draw=accent,fill=wash,font=\small] (n\r\i) at (\x+\i-1,0) {$\i$};}}
+\foreach \i in {0,1,2}{\draw[edge] (n0\i) to[out=235,in=305,looseness=4.5] (n0\i);}
+\draw[edge] (n12)--(n11);\draw[edge] (n11)--(n10);\draw[edge] (n10) to[bend right=32] (n12);
+\draw[edge] (n20)--(n21);\draw[edge] (n21)--(n22);\draw[edge] (n22) to[bend left=32] (n20);
+\draw[rust,very thick] (n00) circle[radius=11pt];
+\end{tikzpicture}
+\end{center}
+\fcap{5}{Frobenius on the digit $b'$. All three children with $a=0$ are fixed. Only the circled child has a fixed descendant at the next level.}
+
+Indeed a commuting matrix must commute with $C_*$, whose centralizer consists of linear polynomials in $C_*$. With trace and determinant fixed it is $(-I+u(2C_*+I))/2$ with $3(u^2-1)=0\bmod 3^r$ and $u\equiv1\bmod3$. For $r\ge2$, this forces $u\equiv1\bmod3^{r-1}$. There are three finite choices, all reducing to the central choice one level below. Exactly one compatible fixed branch survives for this orientation. Inversion gives the other orientation.
+
+Changing the fiber at every level by the projectivity $A$ gives $A^rE[3^r]$ with transitions $A^{-1}[3]$. Applying $A^{-r}$ at level $r$ identifies the resulting tower with the original one. Its local symmetry remains a symmetry of torsion.
+\ev{Lean evidence}{PrimeTowerOrbit and PrimeTowerFixed supply \texttt{orbit\_card}, \texttt{child\_shear}, \texttt{three\_fixed} and \texttt{unique\_branch}. The count concerns cyclotomic lifts of one specified reduction. Isolated finite solutions of $M^3=I$ require separate treatment.}
+
+\partpage{II \enspace The torsion tower}{The full family and its eighteen angles}\label{sec:angles}
+The single continuing branch is only the center of a larger family. Change basis to $1,\delta$ in $\OO=\Z_3[\delta]$, $\delta^2=-3$, with conjugation $\bar\delta=-\delta$. Then $C_*$ acts by $(\delta-1)/2$ and $\pi$ by $(\tau-s_0\delta)/2$. Write $\lambda=\pi/\bar\pi$, so $N(\lambda)=1$ and $\lambda\equiv13+4\delta\bmod27$.
+
+\sh{Eight reductions and two distinguished charts}
+For a conjugate $M$ put $J=2M+I=\left(\begin{smallmatrix}a&b'\\c&-a\end{smallmatrix}\right)$, so $a^2+b'c=-3$. The eight nonzero nilpotent reductions of $J$ modulo three each have $9^{r-1}$ lifts at level $r$. The full family has $8\cdot9^{r-1}$ members. Direct multiplication gives
+\[
+ H=3c-b',\quad Z=3c+b'-2a\delta,\quad N(Z)=H^2-36,\qquad
+ \pi M\pi^{-1}:\ (H,Z)\longmapsto (H,\lambda Z).
+\]
+Two reductions are fixed and six form two triples. The inverse formula for $c$ divides by six, so finite precision requires care. On one fixed reduction use conjugation $S$ of $\OO$ and put
+\[
+ G_w=I+\delta wS,\quad d_w=\det G_w=1-3N(w),\qquad C_w=G_w C_*G_w^{-1}.
+\]
+All $d_w$ are units. Expanding $\operatorname{adj}(G_v)(C_w-C_v)G_w=3(w-v)S$, with ring elements acting by multiplication, shows that $w\bmod 3^{r-1}$ parametrizes this reduction bijectively modulo $3^r$. Frobenius carries $C_w$ to $C_{\lambda w}$. Inverting the operators supplies the second chart.
+
+\sh{Why eighteen labels persist}
+Let $T_r$ denote norm-one units modulo $3^r$. There are $2\cdot3^r$ of them. For each coefficient $b'$ of $\delta$, the equation $a^2=1-3b'^2$ has two simple roots. The P-256 trace gives $v_3(\tau^2-p)=3$. Writing $\pi^{3^k}=a_k+b_k\pi$, cubing gives
+\[
+ b_{k+1}=b_k\big(3a_k^2+3\tau a_kb_k+(\tau^2-p)b_k^2\big).
+\]
+For $k\ge1$, $a_k$ is a unit and $v_3(b_k)=k+2$ by induction. Since $\pi-\bar\pi=-s_0\delta$, the order of $\lambda$ modulo $3^r$ is $3^{r-2}$ for $r\ge3$. Therefore $|T_r/\langle\lambda\rangle|=18$ at every such level. Reduction is surjective, hence bijective on these quotients.
+
+For two coordinates of the same nonzero norm, their quotient is a norm-one unit. They lie in the same orbit closure exactly when this quotient reduces to $1$, $13+4\delta$ or $13+23\delta$ modulo 27. The exponent reaching a neighborhood may depend on its precision.
+
+\hd{Example.} Take $w=1$ and $w'=(1+9\delta)/(1-9\delta)$. Both have norm one and agree modulo nine. Yet $w'\equiv1+18\delta\bmod27$ misses all three listed residues. The operators first separate at level 81. Equal norm leaves a genuine angular distinction.
+\ev{Lean evidence}{PrimeFamilyFull, PrimeFamilyChart, PrimeTowerFrobenius and PrimeFamilyP256 prove the identities and finite reachability used here. The orbit-closure interpretation uses the inverse-limit topology. Eighteen is a count per nonzero represented norm in one chart.}
+
+\partpage{II \enspace The torsion tower}{How much of a point can a label retain?}\label{sec:metric}
+Frobenius conjugation acts on torsion operators. The generator acts by translation on rational points. To compare them we need a map that intertwines the actions. Cardinality alone cannot provide one.
+
+\sh{The Solinas modulus and the trace}
+Writing $x=2^{32}$ gives $p=x^8-x^7+x^6+x^3-1$. For P-256, $\tau^2-p\equiv54\bmod81$. The following computation holds the modulus fixed and varies the trace in the local model. Entries count cycles of primitive directions modulo $3^r$, with unit multiples identified.
+
+\begin{center}\smalltab
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Trace $T$ & $v_3(T^2-p)$ & $3$ & $9$ & $27$ & $81$ & $243$ & $729$ & $2187$\\\midrule
+$\tau+18$ & 2 & 2 & 4 & 6 & 6 & 6 & 6 & 6\\
+\color{accent}\bfseries P-256, $\tau$ & 3 & 2 & 4 & 12 & 18 & 18 & 18 & 18\\
+$\tau+54$ & 4 & 2 & 4 & 12 & 36 & 54 & 54 & 54\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Here eighteen counts all projective cycles, a different quotient from Section~\ref{sec:angles}. The twist gives a second test. Replacing $\pi$ by $-\pi$ preserves conjugation and projective action but changes the group order to $p+1+\tau$. And on $\A$ the cubic identity for $\pi$ reduces to
+\[
+ [\tau^2-p-p\tau-1]P=[-(\tau+1)n]P=O
+\]
+for every $P$. It distinguishes no scalar.
+
+\sh{Two tests of a proposed distance}
+The determinant of the chart difference is
+$\det(C_w-C_v)=-9N(w-v)/(d_w d_v)$.
+Its valuation gives an ultrametric after exponentiation. Any ultrametric triangle has two equal sides. But $O,G,[3]G$ have shortest undirected generator distances $1,2,3$. No common relabeling of the ultrametric can produce all three.
+
+Even the full determinant, if invariant under simultaneous translation of the input points, must be constant. Divisibility of the norm difference by three tests equality of the first digits of the real coordinates. Invariance partitions $\A$ into at most three cosets, hence just one since $n$ is prime. Strip that digit and use $N(3a+b'\delta)=3N(b'+a\delta)$. Iteration forces both coordinates to be constant.
+
+\sh{A test of recursive compression}
+On a fixed coordinate line, complete Frobenius-orbit labels separate distinct multiples $mw$ before projectivization. Projectivization forgets unit factors. Now suppose a label at each precision determines its successor under $P\mapsto P+G$. A collision propagates around a prime cycle, so each level is constant or injective. The first nonconstant refinement would need $n$ children of one parent. Nine coordinate children or three directional children cannot suffice.
+\ev{Scope}{PrimeScalarLine, PrimeCompressedAction, PrimeQuadraticDistance and PrimeFrobeniusFixed address these particular transfer rules. The table is an enumeration for three local trace polynomials. It does not assert that the comparison curves have prime order.}
+
+\partpage{III \enspace Complex coordinates}{The finite cubic in the complex ball}\label{sec:ball}
+The projective equation $Y^2Z=X^3-3XZ^2+bZ^3$ over $\fp$ includes $O=[0:1:0]$ and carries the entire elliptic group law. A unital ring map $\fp\to\C$ would send $p\cdot1=0$ to a contradiction. A simultaneous picture in $\CH^2$ and $\CP^2$ therefore begins with a choice of lift.
+
+\sh{A signed real placement}
+Take the positive standard integer representative of $b$ and consider the same equation over $\C$. For affine points take the least nonnegative representatives $x,y$. Set
+\[
+ \epsilon(y)=
+ \begin{cases}1& y<p-y,\\-1& y>p-y,\end{cases}
+ \qquad B(x)=x^3-3x+b,\qquad Y_P=\epsilon(y)\sqrt{B(x)}.
+\]
+No tie occurs, since $E(\fp)$ has no nontrivial two-torsion. Send $P$ to $[x:Y_P:1]$ and $O$ to $[0:1:0]$. In the negative-line model of complex hyperbolic space \cite{parker}, use the Hermitian form $|X|^2-|Y|^2+|Z|^2$. Its ball chart is
+\[
+ u(P)=(x/Y_P,1/Y_P),\qquad u(O)=(0,0),\qquad
+ \|u(P)\|^2=\frac{x^2+1}{B(x)}<1
+\]
+for finite $P$. Indeed $B(x)>x^2+1$ for $x\ge0$ by separating $0\le x\le3$ from $x>3$. The ratio of the coordinates recovers $x$ and the second coordinate preserves the ordinate sign. Negation sends $u$ to $-u$.
+
+\sh{What the compact dual contributes}
+The compact dual of the ball is the projective plane. On the chosen chart compare the two reciprocal cubic responses
+\[
+ K_\pm(u,v)=(1\pm\langle u,v\rangle)^{-3},\qquad
+ \langle u,v\rangle=u_1\bar v_1+u_2\bar v_2 .
+\]
+For either sign, probing at $(1/2,0)$ and $(0,1/2)$ separates the selected points. Each denominator lies on the positive real axis, where the reciprocal cube is injective. This use of the compact sign is chart dependent. It asserts no globally defined scalar kernel on all pairs of projective lines.
+
+\sh{Why the choice matters}
+There is a rational point with $x=0$. On the complex lift the doubled abscissa is $9/(4b)$ by the tangent formula. This lies strictly between zero and one, while every lifted finite abscissa is integral. Hence the placement cannot preserve doubling. A fixed projective matrix cannot implement the finite doubling permutation either. It would fix $O$ and induce a two-coordinate projective action on the directions $[x:1]$ through $O$, excluded by the period test of Section~\ref{sec:fields}. The whole complex cubic also contains points with $Y=0$ outside the chart. More generally, every holomorphic map from a compact connected complex curve into the ball is constant by the maximum principle applied to its coordinates.
+\ev{Lean evidence}{PrimeSeventyFinite, PrimeSeventyWhole, PrimeSeventyBall, PrimeSeventyProbes, PrimeSeventyProjection and PrimeSeventyLift establish the model-specific claims. PrimeSeventyHolomorphic proves the general analytic statement under explicit manifold hypotheses.}
+
+\partpage{III \enspace Complex coordinates}{Which group actions become linear?}\label{sec:dimension}
+A lossless encoding $D$ always transports addition to its image by
+$D(P)\boxplus D(Q)=D(P+Q)$. Requiring one matrix to perform a prescribed operation on every encoded point is much stronger. Allowing a different nonzero scale for each point still leaves a meaningful test.
+
+\sh{A projective line and a conic}
+The packed directions $D(O)=[1:0]$, $D(x,y)=[x+py:1]$ in $\PP^1(\Q_3)$ retain every bit of both coordinates, even modulo $3^{324}>p^2$. For this packing, an invertible matrix realizes only the identity scalar. Across all injective choices of directions over $\Q_3$, exactly the two signs are possible.
+
+Over $\C$ there is more freedom. Use $[1:z:z^2]$ on the conic $XZ=Y^2$. If $z$ is a faithful additive character of $\A$, translations act diagonally. Alternatively label the nonzero indices by a faithful multiplicative character of $\F_n^\times$ and assign $z(O)=0$. Then all nonzero scalar multiplications act diagonally. Each choice presupposes a labeling of the cyclic group. Neither gives an efficient evaluation of that label from affine coordinates.
+
+For the additive choice, the compact conic probe $K(z)=(1+z+z^2)^{-3}$ actually separates the $n$th roots. Conjugation gives $\overline{K(z)}=z^6K(z)$, and $\gcd(n,6)=1$ rules out poles and ambiguity. Taking only its magnitude loses the sign.
+
+\begin{thm}[Joint action]\label{thm:joint}
+The least number $d$ of complex homogeneous coordinates for a nonconstant encoding admitting both translation by $G$ and doubling by fixed projectivities is
+\[
+ d=\Ord_n(2)=(n-1)/2 .
+\]
+\end{thm}
+\begin{proof}
+Normalize a translation matrix $A$ so that $A^n v=v$ for a representative $v$ of $O$. For a doubling matrix $B$, write $BA^iv=b_iA^{2i}v$ with $b_i\ne0$. For $u^n=1$ set $F_u=\sum_{i=0}^{n-1}u^i A^i$. Choose $r^n=1$ with $\sum_i r^i b_i\ne0$ by Fourier inversion. Reindexing gives
+\[
+ F_u B F_{ru^2}v=\left(\sum_i r^i b_i\right)F_u v .
+\]
+Thus a nonzero mode $u$ forces $ru^2$. Some nonzero mode satisfies $ru\ne1$, since otherwise $Av=rv$ and the image would be constant. Multiplying the successive frequencies by $r$ turns the recurrence into squaring. The initial $ru$ has order $n$. The resulting $\Ord_n(2)$ distinct modes give independent eigenvectors of $A$ with eigenvalues $u^{-1}$. The order equality is certified for P-256.
+
+For the converse let $z([k]G)=e^{2\pi i k/n}$ and take $z^{2^i}$ for $0\le i<\Ord_n(2)$. The ratio of the first two coordinates determines $z$. Translation acts diagonally and doubling rotates the entries.
+\end{proof}
+For comparison, modulo seven the exponents $1,2,4$ already close under doubling. Three homogeneous coordinates suffice in that example.
+\ev{Lean evidence}{PrimeTransportClassification, PrimePlaneKernel, PrimePlane, PrimePlanePeriod and PrimePlaneSharp. The theorem counts vector entries. A projective space with $d$ homogeneous coordinates has dimension $d-1$.}
+
+\partpage{III \enspace Complex coordinates}{Why three, four, five and seventy differ}\label{sec:fields}
+A dimension claim must specify the permitted coordinate field and the required actions. The coefficient field of a matrix may be larger than the field containing the input representatives. Write $\zz_m=e^{2\pi i/m}$ and put
+\[
+ \mathcal H=\bigcup_{\substack{m>0\\m\ {\rm odd}}}\Q(\zz_{4m}),\qquad
+ K=\Q(\zz_{140pn})\ \subset\ \mathcal H .
+\]
+\begin{center}\smalltab
+\begin{tabularx}{\linewidth}{@{}lYl@{}}
+\toprule
+Coordinates & Action on a separating encoding & Dimension result\\\midrule
+$\C$ & Translation by $G$ and doubling & $(n-1)/2$ homogeneous\\
+$\mathcal H$ & All nonzero scalars, abstract labels & 4 affine or 5 homogeneous\\
+$K$ & Doubling alone, with the identity included & At least $q$ homogeneous\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Here $q=2624747550333869278416773953$ is a certified prime divisor of $(n-1)/2$. The last restriction permits arbitrary complex matrix entries.
+
+\sh{An abstract model in four entries}
+Put $N=n-1=16m$ with $m$ odd, and let $\eta$ have order $N/4$. The weighted shift
+\[
+ T(x_0,x_1,x_2,x_3)=(\eta x_3,x_0,x_1,x_2),\qquad T^4=\eta I,
+\]
+has an orbit of length $N$ on the first basis vector. Label the nonzero points by that orbit using an abstract multiplicative identification, and send $O$ to zero. Prepending $1$ gives the five-entry homogeneous model. The matching lower bounds use a sixteen-cycle. In the minimal affine model its fourth iterate acts about the origin of the encoding by a common sign of $i$.
+
+\sh{Encodings obtained directly from a point}
+Take $A_j(x)=(1+x+x^j)^{-3}$ on canonical integer inputs. The three-entry experiments Fourier-transform $(A_2,\epsilon A_3,A_4)$ or the projective tuple $(1,A_2+\zz_3 A_4,\zz_3\epsilon A_3)$. The four-entry experiment transforms $\epsilon(A_2,A_3,A_4,A_5)$, and the five-entry version prepends $1$ to its output. Responses vanish at $O$ before adjoining a constant. All separate points and respect negation. None realizes doubling by a fixed affine or projective map in its stated model.
+
+\sh{The fixed line matters}
+For a prime $\ell$ dividing the doubling period with $\Phi_\ell$ irreducible over the coordinate field, a suitable iterate has an $\ell$-cycle. Descending its projective equations to that field yields a cyclotomic contribution of at least $\ell-1$ dimensions. The fixed line at $O$ forces one further dimension. Thus $\ell=71$ already excludes seventy entries over $K$. The larger factor $q$ strengthens the same bound. The argument does not apply to all of $\mathcal H$.
+\ev{Lean evidence}{PrimeThree, PrimeTight, PrimeSeventyFixed and PrimeSeventyPeriod. The second row is a sharp existence theorem with abstract labels. The last row uses the specified cyclotomic coordinate field.}
+
+\partpage{III \enspace Complex coordinates}{The exact two-mode inverse}\label{sec:inverse}
+The previous experiments used several readings of one point. We now fix a single signed reading and retain all its powers through degree 69. This makes it possible to answer exactly which quantity is recovered when we undo the Fourier transform.
+
+\sh{The parameter is evaluated before the Fourier transform}
+In the compact affine chart take the input $(x,x^2)$ and probe $(1,1)$ in $K_+$. These are ordinary integer lifts and generally lie outside the ball. With the ordinate sign from Section~\ref{sec:ball}, set
+\[
+ t(O)=0,\qquad t(P)=\frac{\epsilon(y)}{(1+x+x^2)^3},\qquad
+ V_j(P)=\sum_{r=0}^{69}t(P)^r\,\zz_{70}^{jr},\quad 0\le j<70 .
+\]
+The denominator is strictly increasing for nonnegative integer $x$. The sign distinguishes the two ordinates. Thus $t$ separates all points and $t(-P)=-t(P)$.
+The Fourier matrix changes basis on the moment vector $(1,t,\ldots,t^{69})$. Its projective image lies on a rational normal curve. Any seventy distinct inputs give independent representatives by the Vandermonde determinant. Negation shifts the modes by 35 since $\zz_{70}^{35}=-1$.
+
+\begin{thm}[Two opposite modes]\label{thm:pair}
+For every $P\in\A$ and every representative $v=cV(P)$ with $c\ne0$, the sum $v_0+v_{35}$ is nonzero and
+\[
+ \boxed{\displaystyle t(P)=\frac{v_0-v_{35}}{v_0+v_{35}}.}
+\]
+\end{thm}
+\begin{proof}
+Pair powers $2i,2i+1$. For $S=\sum_{i=0}^{34}t^{2i}$ the two entries are $v_0=c(1+t)S$ and $v_{35}=c(1-t)S$. As $t$ is real, $S\ge1$. Their sum is $2cS$ and their difference is $2ctS$. This includes $t=0$ and $t=\pm1$.
+\end{proof}
+\hd{Example.} Above $x=8$ the two values are $t=\pm1/389017$ since $1+8+8^2=73$. For the negative sign $v_{35}$ exceeds $v_0$ in the canonical real scaling. Negation exchanges the two readings. The identity has the all-ones tuple and returns zero.
+
+\note{What is inverted.}{One subtraction, one addition and one division recover $t(P)$ in exact arithmetic. The Fourier index enumerates powers of $t$, while the scalar $k$ enumerates multiples of $G$. Fourier inversion answers the former question.}
+
+The pairing proof works for every even length $2m\ge2$, with modes $0,m$. Thus the choice of seventy entries increases the span without increasing the number of exact modes needed to read this parameter.
+\ev{Lean evidence}{PrimeSeventyMoments, PrimeSeventyFourier, PrimeSeventyCode and PrimeReadoutPair. Theorems \texttt{two\_modes} and \texttt{tag\_formula} certify arbitrary nonzero rescaling and the depth-two formula at length 70. The even-length extension is proved in the text.}
+
+\partpage{III \enspace Complex coordinates}{A rigidity theorem for rational moments}\label{sec:rigid}
+The field bound in Section~\ref{sec:fields} applies to many possible encodings. The actual seventy-mode model has more structure. A short argument determines \emph{every} nonzero scalar it realizes projectively, even after an arbitrary complex change of basis.
+
+\begin{thm}[Rational moment rigidity]\label{thm:rigid}
+Let $A$ be cyclic of odd prime order $n$, and let $t:A\to\Q$ be injective with $t(-P)=-t(P)$. Fix $d\ge1$ with $n>2d$. Encode $P$ by the direction of
+\[
+ m_d(t(P))=(1,t(P),\ldots,t(P)^d)^{\mathsf T}.
+\]
+For $k\in\F_n^\times$, a single complex matrix sends each of these directions to the one indexed by $[k]P$ if and only if $k=\pm1$. The matrix must be nonzero on each represented vector.
+\end{thm}
+\begin{proof}
+Write $Tm_d(X)=(A_0(X),\ldots,A_d(X))^{\mathsf T}$. Each polynomial has degree at most $d$, and $A_0$ never vanishes on the sample since the image has first coordinate one after normalization. For $2\le j\le d$,
+\[
+ A_0 A_j-A_1 A_{j-1}=0
+\]
+on all $n$ distinct parameters. Degree at most $2d$ makes these polynomial identities. Hence $A_j=A_0f^j$ in $\C(X)$ with $f=A_1/A_0$. The action permutes the samples, so $f$ is nonconstant.
+
+Write $f=P_1/Q_1$ in lowest terms. From $A_dQ_1^d=A_0P_1^d$ we have $Q_1^d\mid A_0$ and $P_1^d\mid A_d$. Both $P_1$ and $Q_1$ have degree at most one. Since $f(0)=0$, write $f(X)=aX/(1+bX)$ with $a\ne0$. At any nonzero sample $x$, the relation $f(-x)=-f(x)$ forces $b=0$. The ratio $a=f(x)/x$ is rational. Permuting the finite sample forces $a$ to be a root of unity, hence $a=\pm1$. Injectivity gives the same sign for $k$. Conversely, the identity and the diagonal matrix with entries $(-1)^j$ realize both signs.
+\end{proof}
+Taking $d=69$ and conjugating by the Fourier matrix proves the classification for $V$. The proof also covers the conic at $d=2$. It allows point-dependent projective scales throughout.
+
+\sh{Exact distinctness and a shared approximation}
+For the unscaled tuple, $|t(G)|\le2^{-1524}$ and $|V_j(P)-1|\le70|t(P)|$ when $|t(P)|\le1$. Thus the all-ones tuple lies within $2^{-1517}$ in each entry of both $V(G)$ and $V(-G)$. Under this absolute error allowance no deterministic rule is correct for every admissible observation, even if $O$ is excluded. This example concerns a particular normalization and error model.
+\ev{Proof status}{Theorem~\ref{thm:rigid} is a paper proof. PrimeDirectSigns proves the conic case in Lean. PrimeSeventyCode separately excludes doubling for the seventy-mode model. PrimeReadoutPrecision and PrimeReadout prove the stated absolute-error obstruction.}
+
+\partpage{III \enspace Complex coordinates}{The cost of a scalar formula}\label{sec:degree}
+Let $u(k)\in\{0,\ldots,n-1\}\subset\C$ be the ordinary representative of a residue and let $\xi_n$ be a primitive complex $n$th root. Consider a single quotient $A(V)/B(V)$ of polynomials in the seventy canonical coordinates, with denominator nonzero on its required domain. Set $d=\max(\deg A,\deg B)$ using total degree.
+\begin{prop}[Two readout bounds]\label{prop:cost}
+An exact quotient for $u(k)$ on all $k$ satisfies $138d\ge n-1$. For a polynomial the bound is $69d\ge n-1$. An exact quotient for $\xi_n^{u(k)}$ on all nonzero $k$ satisfies $207d\ge n-1$.
+\end{prop}
+\begin{proof}
+Each $V_j$ is a polynomial of degree at most 69 in $t$. Substitution yields univariate polynomials $P,Q$ of degrees at most $69d$. Opposite nonzero integer representatives sum to $n$, so
+\[
+ P(X)Q(-X)+P(-X)Q(X)-nQ(X)Q(-X)
+\]
+has $n-1$ distinct roots. At zero it equals $-nQ(0)^2\ne0$. Its degree is at most $138d$ and at most $69d$ for $Q=1$.
+
+For phases, reduce $P/Q$ to coprime terms. Since $n$ is odd, the cyclotomic automorphism $\xi_n\mapsto\xi_n^2$ extends to a field automorphism $\sigma$ of $\C$ over $\Q$. One can extend first to $\overline{\Q}$, fix a transcendence basis and extend again to an algebraic closure. Continuity is unnecessary. The inputs $t$ are rational, so applying $\sigma$ to the values squares each phase while leaving the inputs fixed. Consequently
+\[
+ \sigma(P)Q^2-\sigma(Q)P^2
+\]
+vanishes at all $n-1$ required parameters. Here $\sigma$ acts on coefficients. An identity would imply $P^2\mid\sigma(P)$ and $Q^2\mid\sigma(Q)$ by coprimality. Degrees force both to be constant, contrary to variation of the phase. The degree is at most $207d$.
+\end{proof}
+The integer proof uses $O$. If $O$ is treated separately and $138d<n-1$, the same argument forces $Q(0)=0$ or $P(0)/Q(0)=n/2$. It does not rule out this case. The phase proof continues to work off the identity.
+
+\sh{Formula trees and programs}
+Consider a binary tree of $+,-,\times,/$ with arbitrary complex constants and all divisions defined. If $L$ counts input occurrences, clearing denominators by induction gives $d\le L\le2^h$ for depth $h$. Both targets above require $L>2^{248}$ and $h\ge249$ on their stated domains. A program can share intermediates. Repeated squaring attains degree $2^h$ in $h$ multiplications. The tree estimate therefore gives no comparable lower bound on the size of general programs.
+\ev{Lean evidence}{PrimeReadoutInteger, PrimeReadoutParity, PrimeReadoutDegree, PrimeReadoutConjugate, PrimeReadoutPhase, PrimeReadoutFormula and PrimeReadoutDepth. The final statements are \texttt{integer\_tree\_size} and \texttt{phase\_tree\_size} in PrimeReadout.}
+
+\partpage{IV \enspace Synthesis}{What the different constructions explain}\label{sec:outlook}
+The coefficient $-3$ led us to three operations of order three. Their common polynomial $X^2+X+1$ is useful precisely because its interpretation changes with the space on which it acts.
+
+\begin{center}\smalltab
+\begin{tabularx}{\linewidth}{@{}p{.245\linewidth}YY@{}}
+\toprule
+Setting & What survives & What limits the inference\\\midrule
+Ordered chords on $E^2$ & Rotation and a two-step return by $[-3]$ on the quotient & Forgetting the ordering destroys the rotation itself.\\[2pt]
+Finite group $\A$ & Two inverse scalar actions of order three & Each traverses exactly the same triples. The scalar is built into the projection.\\[2pt]
+Tate module $T_3E$ & Two distinguished compatible orientations & A local endomorphism need not be an algebraic endomorphism of $E$.\\[2pt]
+Complex K3 periods & A disk and a compact conic & The period parameter varies a marked complex family.\\[2pt]
+Signed moment curve & Unique point labels and a half-period shift for negation & Only the two signs occur as fixed matrix scalar actions.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\sh{How much does negation determine?}
+There is a direct way to isolate the information in this symmetry. Exchange the labels $2$ and $3$ and simultaneously exchange $-2$ and $-3$. Keep all other labels, including $0$ and $1$. The modified map stays injective, has the same image and still realizes negation by shifting the Fourier vector by 35. Yet it fails to respect addition since $1+1=2$. This proves that a bijection, two anchors and negation alone cannot specify the group labeling. For the original fixed encoding each input still has exactly one scalar.
+
+\sh{Questions for a journal version}
+\hd{Identify the gluing map.} The Jacobian pairing has determinant three and the pencil supplies a flex identification. Compare the induced identification of the two factors' $3$-torsion in the polarized isogeny with that flex map, including the signs and Weil pairings. Equality of the two identifications requires proof.
+
+\hd{Separate the intrinsic geometry from the chart.} Determine which separation and conditioning estimates survive a change of projective frame or a change of normalization. The two-mode ratio is scale invariant. The numerical error bound in Section~\ref{sec:rigid} depends on a chosen representative.
+
+\hd{Sharpen the algebraic bounds.} Determine the minimal interpolation degrees in Proposition~\ref{prop:cost}, especially for ordinary representatives with the identity omitted. The obstruction from parity and the one from field automorphisms apply to different targets.
+\ev{Conclusion}{Compact duality supplies explicit probes, a useful conic and a way to compare symmetry across models. The present results establish neither efficient inversion of the complete composition nor a general computational lower bound. No improvement over Pollard's rho follows.}
+
+\partpage{IV \enspace Synthesis}{Verification and replication}\label{sec:audit}
+The companion project collects 222 local Lean modules from eighteen earlier builds. The combined project was built with Lean and mathlib 4.29.1 with warnings treated as errors. Its 1,063 axiom reports list only propositional extensionality, classical choice and quotient soundness when axioms are used. These are checks of the displayed Lean declarations. They do not certify the mathematical interpretation of a hypothesis supplied to a theorem.
+
+\sh{Reading the evidence}
+Module names in the page notes refer to files with extension \texttt{.lean}. These are starting points for checking the precise hypotheses.
+\begin{center}\smalltab\renewcommand\arraystretch{1.04}
+\begin{tabularx}{\linewidth}{@{}p{.248\linewidth}YY@{}}
+\toprule
+Claim & Module or declaration & Scope\\\midrule
+Generator and cardinality & PrimeTransportGenerator, PrimeTransportCard & Actual nonsingular point group over the stated field.\\
+Twist count and chord selection & PrimeTransitionCount, PrimeHorizontalSelector & Character sums and the two-point obstruction.\\
+Jacobian factors and K3 & PrimeJacobianGluing, PrimeK3Count & Algebraic implications given the geometric input.\\
+Marked operators & PrimeTowerFixed, PrimeFamilyP256 & Matrices, valuations and reachability at finite precision.\\
+Dimension thresholds & PrimePlane, PrimeTight, PrimeSeventyPeriod & Each theorem has its own action and coordinate field.\\
+Exact parameter & PrimeReadoutPair, \texttt{two\_modes} & All points, all nonzero scales, fixed length 70.\\
+Scalar expressions & PrimeReadout, \texttt{integer\_tree\_size}, \texttt{phase\_tree\_size} & Regular expression trees on canonical tuples.\\
+Rational moment rigidity & Theorem~\ref{thm:rigid} of this paper & General argument on paper. Only special cases are formalized.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\sh{Independent finite checks}
+Eight Python programs use integer or finite-ring arithmetic. The twist check covers 24 small fields. The K3 check covers 21,600 fibers in 330 eligible pencils over 11 fields, and separately matches 452 bad directions with flexes in excluded pencils. The full marked family at $3^6$ has 472,392 matrices. In one distinguished reduction, its 59,049 operators split into 3 fixed points, 728 cycles of length 3, 1,944 of length 9 and 1,458 of length 27. This tests the formulas at finite levels.
+
+\hd{Replication.} In the extracted archive, run \texttt{lake exe cache get} and \texttt{lake build} from \texttt{Proofs}. The scripts in \texttt{Checks} run with Python 3.10 or later. Their recorded outputs, the Lean build log and checksums are included. The manuscript is a single \LaTeX{} file with inline vector drawings and bibliography. Compile it twice with pdf\LaTeX{}.
+\ev{Reading convention}{Finite tests record coverage. The K3 resolution, Jacobian geometry and monodromy argument are outside the scope of the Lean build.}
+
+\clearpage\renewcommand{\runhead}{Sources and notation}
+\pdfbookmark[1]{References and notation}{references}
+\renewcommand{\refname}{References}
+\begingroup
+\setlength{\parskip}{2pt}
+\begin{thebibliography}{12}
+\setlength{\itemsep}{2.6pt}
+\fontsize{9.6}{11.3}\selectfont
+\bibitem{nist} L. Chen, D. Moody, A. Regenscheid, A. Robinson and K. Randall.
+\emph{Recommendations for Discrete Logarithm-Based Cryptography: Elliptic Curve Domain Parameters}.
+NIST SP 800-186 (2023), \S3.2.1.3. \href{https://csrc.nist.gov/pubs/sp/800/186/final}{Official publication and parameter tables}.
+
+\bibitem{sil} J. H. Silverman. \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Graduate Texts in Mathematics 106, Springer (2009), Chapters III and V.
+\href{https://doi.org/10.1007/978-0-387-09494-6}{DOI 10.1007/978-0-387-09494-6}.
+
+\bibitem{suth} A. V. Sutherland. \emph{Ordinary and supersingular elliptic curves}.
+MIT 18.783, Lecture 13 (2021), especially Theorem 13.6.
+\href{https://math.mit.edu/classes/18.783/2021/LectureNotes13.pdf}{Lecture notes}.
+
+\bibitem{nov} S. Novoselov. \emph{Counting points on hyperelliptic curves of type
+$y^2=x^{2g+1}+ax^{g+1}+bx$}. \emph{Finite Fields and Their Applications} (2020), article 101757.
+\href{https://arxiv.org/abs/1902.05992}{arXiv:1902.05992}, \S1.
+
+\bibitem{milne} J. S. Milne. \emph{Jacobian Varieties}. In \emph{Arithmetic Geometry}, Cornell and Silverman, eds., Springer (1986), Chapter VII, 167--212.
+\href{https://www.jmilne.org/math/articles/1986c.pdf}{Author's text}.
+
+\bibitem{vl} R. van Luijk. \emph{Cubic points on cubic curves and the Brauer--Manin obstruction on K3 surfaces}.
+\href{https://arxiv.org/abs/0708.2752}{arXiv:0708.2752}, especially \S\S2--3.
+
+\bibitem{kuw} M. Kuwata. \emph{Points defined over cyclic cubic extensions on an elliptic curve and generalized Kummer surfaces}. \S4.
+\href{https://www.kuwata.r.chuo-u.ac.jp/2010-11/PDFs/generalized_Kummer_deg3.pdf}{Author's manuscript}.
+
+\bibitem{fish} T. Fisher. \emph{On binary quartics and the Cassels--Tate pairing}.
+\href{https://arxiv.org/abs/2208.14977}{arXiv:2208.14977}, \S2.
+
+\bibitem{att} A. S. I. Anema, J. Top and A. Tuijp.
+\emph{Hesse Pencils and 3-Torsion Structures}. SIGMA \textbf{14} (2018), 102, 13 pp.
+\href{https://doi.org/10.3842/SIGMA.2018.102}{DOI 10.3842/SIGMA.2018.102}.
+
+\bibitem{ad} M. Artebani and I. Dolgachev. \emph{The Hesse pencil of plane cubic curves}.
+\href{https://arxiv.org/abs/math/0611590}{arXiv:math/0611590}.
+
+\bibitem{dolg} I. V. Dolgachev. \emph{Mirror symmetry for lattice polarized K3 surfaces}.
+\href{https://arxiv.org/abs/alg-geom/9502005}{arXiv:alg-geom/9502005}, \S3.
+
+\bibitem{dual} I. Biswas and S. Dumitrescu. \emph{Holomorphic projective connections on compact complex threefolds}.\newline
+\href{https://arxiv.org/abs/2005.08272}{See p.~6 of arXiv:2005.08272} for the ball embedding and compact dual.
+
+\bibitem{berg} Z. B{\l}ocki. \emph{The Bergman Kernel and Metric}, Jagiellonian University (2010), p.~3.
+\href{https://gamma.im.uj.edu.pl/~blocki/publ/ln/bergman.pdf}{Course notes}.
+
+\bibitem{parker} J. R. Parker. \emph{Notes on Complex Hyperbolic Geometry} (2003).
+\href{https://www.maths.dur.ac.uk/users/j.r.parker/img/NCHG.pdf}{Negative lines and the ball model}.
+\end{thebibliography}
+\endgroup
+\sh{Notation at a glance}
+\begin{center}\smalltab\renewcommand\arraystretch{1.08}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+$\fp,\ \A,\ \F_n$ & Coordinate field, rational point group and scalar field.\\
+$\tau,\ \pi,\ D$ & Frobenius trace, Frobenius endomorphism and $4p-\tau^2$.\\
+$E^-,\ B,\ C$ & Quadratic twist, Hessian companion and horizontal genus-three cover.\\
+$X,\ Y,\ B_m$ & Cyclic quotient, its K3 resolution and the slope fiber.\\
+$\delta,\ w,\ \lambda$ & Ramified uniformizer, operator coordinate and Frobenius multiplier.\\
+$t(P),\ V(P),\ u(k)$ & Signed parameter, Fourier representative and ordinary integer label.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\sh{Domain constants}
+{\small Canonical hexadecimal integers from NIST P-256 \cite{nist}. The cofactor is one.}
+\par\smallskip
+{\renewcommand{\arraystretch}{1.08}\fontsize{9.5}{11}\selectfont
+\begin{tabular}{@{}r@{\qquad}l@{}}
+$p$ & \texttt{FFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFF}\\
+$n$ & \texttt{FFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551}\\
+$b$ & \texttt{5AC635D8AA3A93E7B3EBBD55769886BC651D06B0CC53B0F63BCE3C3E27D2604B}\\
+$x_G$ & \texttt{6B17D1F2E12C4247F8BCE6E563A440F277037D812DEB33A0F4A13945D898C296}\\
+$y_G$ & \texttt{4FE342E2FE1A7F9B8EE7EB4A7C0F9E162BCE33576B315ECECBB6406837BF51F5}
+\end{tabular}\par}
+\end{document}

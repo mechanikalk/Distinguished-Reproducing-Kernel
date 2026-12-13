@@ -1,0 +1,2539 @@
+{
+  "scope": "Explicit theorem declarations in the 37 native mathematical sources. Statements use Lean's pretty printer. The core inventory includes generated declarations.",
+  "source_theorems": 314,
+  "private": 30,
+  "axiom_distribution": {
+    "none": 310,
+    "propext, Classical.choice, Quot.sound": 4
+  },
+  "theorems": [
+    {
+      "file": "NativePositiveBits.lean",
+      "line": 20,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.signal_inj",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i o : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Origin Q o →\n      ∀ {a b : Bool},\n        Concise.NativeIncidenceDiagram.LocalBook.signal o e a =\n            Concise.NativeIncidenceDiagram.LocalBook.signal o e b →\n          a = b",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveBits.lean",
+      "line": 29,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.bit_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i o : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Origin Q o →\n      ∀ (z : X),\n        Concise.NativeIncidencePlane.Bit Q e z ↔\n          ∃ a, z = Concise.NativeIncidenceDiagram.LocalBook.signal o e a",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveBits.lean",
+      "line": 40,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.bit_and",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i o : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Origin Q o →\n      ∀ (a b : Bool) (z : X),\n        Concise.NativeIncidencePlane.Both Q e f (Concise.NativeIncidenceDiagram.LocalBook.signal o e a)\n            (Concise.NativeIncidenceDiagram.LocalBook.signal o e b) z ↔\n          z = Concise.NativeIncidenceDiagram.LocalBook.signal o e (a && b)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveBits.lean",
+      "line": 49,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.bit_or",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i o : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Origin Q o →\n      ∀ (a b : Bool) (z : X),\n        Concise.NativeIncidencePlane.EitherBit Q e f (Concise.NativeIncidenceDiagram.LocalBook.signal o e a)\n            (Concise.NativeIncidenceDiagram.LocalBook.signal o e b) z ↔\n          z = Concise.NativeIncidenceDiagram.LocalBook.signal o e (a || b)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveBits.lean",
+      "line": 58,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.bit_not",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i o : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Origin Q o →\n      ∀ (a : Bool) (z : X),\n        Concise.NativeIncidencePlane.Difference Q e f e\n            (Concise.NativeIncidenceDiagram.LocalBook.signal o e a) z ↔\n          z = Concise.NativeIncidenceDiagram.LocalBook.signal o e !a",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveCanonical.lean",
+      "line": 13,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.row_laws_iff_total",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    (Concise.NativeIncidenceDiagram.RowPoint.MetricLaws Q e f ↔\n      ∀ (x y : X), Concise.NativeIncidenceDiagram.MetricDomain Q e f true x y)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveCanonical.lean",
+      "line": 17,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.metric_iff_rows_stable",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    (Concise.NativeIncidenceDiagram.MetricLaws Q e f ↔\n      Concise.NativeIncidenceDiagram.RowPoint.MetricLaws Q e f ∧\n        Concise.NativeIncidenceDiagram.StableEquality X)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveCanonical.lean",
+      "line": 22,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.row_laws",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.RowPoint.MetricLaws Q e f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePositiveCanonical.lean",
+      "line": 25,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.metric_iff_stable",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    (Concise.NativeIncidenceDiagram.MetricLaws Q e f ↔ Concise.NativeIncidenceDiagram.StableEquality X)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePositiveCompile.lean",
+      "line": 36,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Formula.eval_unit",
+      "statement": "∀ (v : Nat → Bool),\n  Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v\n      Concise.NativeIncidenceDiagram.LocalBook.Formula.unit =\n    true",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveCompile.lean",
+      "line": 40,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Formula.eval_flip",
+      "statement": "∀ (v : Nat → Bool) (a : Concise.NativeIncidenceDiagram.LocalBook.Formula),\n  Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v a.flip =\n    !Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v a",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveCompile.lean",
+      "line": 45,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Formula.eval_both",
+      "statement": "∀ (v : Nat → Bool) (a b : Concise.NativeIncidenceDiagram.LocalBook.Formula),\n  Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v (a.both b) = true ↔\n    Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v a = true ∧\n      Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v b = true",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveCompile.lean",
+      "line": 52,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Formula.eval_imply",
+      "statement": "∀ (v : Nat → Bool) (a b : Concise.NativeIncidenceDiagram.LocalBook.Formula),\n  Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v (a.imply b) = true ↔\n    Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v a = true →\n      Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v b = true",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveCompile.lean",
+      "line": 58,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Formula.eval_wires",
+      "statement": "∀ (v : Nat → Bool) (ns : List Nat),\n  Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v\n        (Concise.NativeIncidenceDiagram.LocalBook.Formula.wiresOn ns) =\n      true ↔\n    Concise.NativeClosureProof.Holds (Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth v) ns",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveCompile.lean",
+      "line": 71,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Formula.eval_instruction",
+      "statement": "∀ (v : Nat → Bool) (r : Concise.NativeClosureProof.Rule),\n  Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v\n        (Concise.NativeIncidenceDiagram.LocalBook.Formula.instruction r) =\n      true ↔\n    Concise.NativeClosureProof.Valid (Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth v) r",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveCompile.lean",
+      "line": 76,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Formula.eval_manual",
+      "statement": "∀ (v : Nat → Bool) (T : Concise.NativeClosureProof.Table),\n  Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v\n        (Concise.NativeIncidenceDiagram.LocalBook.Formula.manual T) =\n      true ↔\n    Concise.NativeClosureProof.Models (Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth v) T",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveCompile.lean",
+      "line": 89,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Formula.eval_question",
+      "statement": "∀ (v : Nat → Bool) (q : Concise.NativeClosureProof.Question),\n  Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v\n        (Concise.NativeIncidenceDiagram.LocalBook.Formula.question q) =\n      true ↔\n    Concise.NativeClosureProof.Holds (Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth v) q.fst →\n      Concise.NativeClosureProof.Holds (Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth v) q.snd",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveCompile.lean",
+      "line": 95,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Formula.eval_consequence",
+      "statement": "∀ (v : Nat → Bool) (T : Concise.NativeClosureProof.Table) (q : Concise.NativeClosureProof.Question),\n  Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v\n        (Concise.NativeIncidenceDiagram.LocalBook.Formula.consequence T q) =\n      true ↔\n    Concise.NativeClosureProof.Models (Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth v) T →\n      Concise.NativeClosureProof.Holds (Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth v) q.fst →\n        Concise.NativeClosureProof.Holds (Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth v) q.snd",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveCompile.lean",
+      "line": 106,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.proof_iff_check",
+      "statement": "∀ (T : Concise.NativeClosureProof.Table) (q : Concise.NativeClosureProof.Question),\n  Concise.NativeIncidenceDiagram.LocalBook.Provable\n      (Concise.NativeIncidenceDiagram.LocalBook.Formula.consequence T q) ↔\n    ∃ p, Concise.NativeIncidenceDiagram.LocalCheck.check T q p = true",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveCompile.lean",
+      "line": 117,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.forced_check",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ (T : Concise.NativeClosureProof.Table) (q : Concise.NativeClosureProof.Question),\n      Concise.NativeIncidenceDiagram.LocalBook.Forced Q e f\n          (Concise.NativeIncidenceDiagram.LocalBook.Formula.consequence T q) ↔\n        ∃ p, Concise.NativeIncidenceDiagram.LocalCheck.check T q p = true",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveCompile.lean",
+      "line": 121,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.forced_entails",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ (T : Concise.NativeClosureProof.Table) (q : Concise.NativeClosureProof.Question),\n      Concise.NativeIncidenceDiagram.LocalBook.Forced Q e f\n          (Concise.NativeIncidenceDiagram.LocalBook.Formula.consequence T q) ↔\n        Concise.NativeClosureProof.Entails T q",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveCompile.lean",
+      "line": 125,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.countermodel",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ (T : Concise.NativeClosureProof.Table) (q : Concise.NativeClosureProof.Question),\n      (∃ p, Concise.NativeIncidenceDiagram.LocalCheck.check T q p = true) ∨\n        ∃ o w,\n          Concise.NativeIncidencePlane.Origin Q o ∧\n            Concise.NativeIncidenceDiagram.LocalBook.Pins Q e f w ∧\n              Concise.NativeIncidenceDiagram.LocalBook.Formula.Draw Q e f w\n                  (Concise.NativeIncidenceDiagram.LocalBook.Formula.manual T) e ∧\n                Concise.NativeIncidenceDiagram.LocalBook.Formula.Draw Q e f w\n                    (Concise.NativeIncidenceDiagram.LocalBook.Formula.wiresOn q.fst) e ∧\n                  Concise.NativeIncidenceDiagram.LocalBook.Formula.Draw Q e f w\n                    (Concise.NativeIncidenceDiagram.LocalBook.Formula.wiresOn q.snd) o",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveControl.lean",
+      "line": 25,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.without_head",
+      "statement": "∀ {T : Concise.NativeClosureProof.Table} {a : Concise.NativeClosureProof.Rule} {n : Nat},\n  a ∈ Concise.NativeIncidenceDiagram.LocalBook.WithoutHead n T ↔ a ∈ T ∧ a.snd ≠ n",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveControl.lean",
+      "line": 54,
+      "private": true,
+      "name": "_private.NativePositiveControl.0.Concise.NativeIncidenceDiagram.LocalBook.extended_lookup",
+      "statement": "∀ {r : Concise.NativeClosureProof.Rule},\n  r ∈ Concise.NativeIncidenceDiagram.LocalBook.extended →\n    Concise.NativeIncidenceDiagram.LocalCheck.fetch Concise.NativeIncidenceDiagram.LocalBook.extended r.snd =\n      some r",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveControl.lean",
+      "line": 59,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.extended_single_head",
+      "statement": "∀ {r a : Concise.NativeClosureProof.Rule},\n  r ∈ Concise.NativeIncidenceDiagram.LocalBook.extended →\n    a ∈ Concise.NativeIncidenceDiagram.LocalBook.extended → a.snd = r.snd → a = r",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveControl.lean",
+      "line": 63,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.erase_exact",
+      "statement": "∀ {r a : Concise.NativeClosureProof.Rule},\n  r ∈ Concise.NativeIncidenceDiagram.LocalBook.extended →\n    (a ∈\n        Concise.NativeIncidenceDiagram.LocalBook.WithoutHead r.snd\n          Concise.NativeIncidenceDiagram.LocalBook.extended ↔\n      a ∈ Concise.NativeIncidenceDiagram.LocalBook.extended ∧ a ≠ r)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveControl.lean",
+      "line": 69,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.missing_iff",
+      "statement": "∀ {j n : Nat},\n  Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth\n      (Concise.NativeIncidenceDiagram.LocalBook.Missing n) j ↔\n    j ≠ n",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveControl.lean",
+      "line": 77,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.missing_model",
+      "statement": "∀ {r : Concise.NativeClosureProof.Rule} (T : Concise.NativeClosureProof.Table),\n  ¬r.snd ∈ r.fst →\n    Concise.NativeClosureProof.Models\n        (Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth\n          (Concise.NativeIncidenceDiagram.LocalBook.Missing r.snd))\n        (Concise.NativeIncidenceDiagram.LocalBook.WithoutHead r.snd T) ∧\n      Concise.NativeClosureProof.Holds\n          (Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth\n            (Concise.NativeIncidenceDiagram.LocalBook.Missing r.snd))\n          (Concise.NativeIncidenceDiagram.LocalBook.TestRule r).fst ∧\n        ¬Concise.NativeClosureProof.Holds\n            (Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth\n              (Concise.NativeIncidenceDiagram.LocalBook.Missing r.snd))\n            (Concise.NativeIncidenceDiagram.LocalBook.TestRule r).snd",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveControl.lean",
+      "line": 84,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.missing_rejects",
+      "statement": "∀ {r : Concise.NativeClosureProof.Rule} (T : Concise.NativeClosureProof.Table),\n  ¬r.snd ∈ r.fst →\n    ¬∃ p,\n        Concise.NativeIncidenceDiagram.LocalCheck.check\n            (Concise.NativeIncidenceDiagram.LocalBook.WithoutHead r.snd T)\n            (Concise.NativeIncidenceDiagram.LocalBook.TestRule r) p =\n          true",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveControl.lean",
+      "line": 90,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.extended_dark",
+      "statement": "Concise.NativeIncidenceDiagram.LocalBook.Formula.eval (fun x => false)\n    (Concise.NativeIncidenceDiagram.LocalBook.Formula.manual\n      Concise.NativeIncidenceDiagram.LocalBook.extended) =\n  true",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveControl.lean",
+      "line": 100,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.extended_only_sixteen",
+      "statement": "Concise.NativeIncidenceDiagram.LocalBook.Formula.eval (fun j => decide (j = 16))\n    (Concise.NativeIncidenceDiagram.LocalBook.Formula.manual\n      Concise.NativeIncidenceDiagram.LocalBook.extended) =\n  false",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveControl.lean",
+      "line": 117,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.nontrivial",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ (n : Nat),\n      ¬Concise.NativeIncidenceDiagram.LocalBook.Forced Q e f\n            (Concise.NativeIncidenceDiagram.LocalBook.Formula.atom n) ∧\n        Concise.NativeIncidenceDiagram.LocalBook.Forced Q e f\n            ((Concise.NativeIncidenceDiagram.LocalBook.Formula.atom n).imply\n              (Concise.NativeIncidenceDiagram.LocalBook.Formula.atom n)) ∧\n          ¬∀ (a : Concise.NativeIncidenceDiagram.LocalBook.Formula),\n              Concise.NativeIncidenceDiagram.LocalBook.Forced Q e f a",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveControl.lean",
+      "line": 125,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.manual_control",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    (∀ (n : Nat),\n        Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth (fun j => decide (j < 20)) n ↔\n          Concise.NativeIncidenceDiagram.LocalBook.readings Q e f i n) ∧\n      Concise.NativeIncidenceDiagram.LocalBook.Formula.eval (fun j => decide (j < 20))\n            (Concise.NativeIncidenceDiagram.LocalBook.Formula.manual\n              Concise.NativeIncidenceDiagram.LocalBook.extended) =\n          true ∧\n        Concise.NativeIncidenceDiagram.LocalBook.Formula.eval (fun x => false)\n              (Concise.NativeIncidenceDiagram.LocalBook.Formula.manual\n                Concise.NativeIncidenceDiagram.LocalBook.extended) =\n            true ∧\n          (¬∀ (n : Nat),\n                Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth (fun x => false) n ↔\n                  Concise.NativeIncidenceDiagram.LocalBook.readings Q e f i n) ∧\n            Concise.NativeIncidenceDiagram.LocalBook.Formula.eval (fun j => decide (j = 16))\n                  (Concise.NativeIncidenceDiagram.LocalBook.Formula.manual\n                    Concise.NativeIncidenceDiagram.LocalBook.extended) =\n                false ∧\n              ¬Concise.NativeIncidenceDiagram.LocalBook.Forced Q e f\n                  (Concise.NativeIncidenceDiagram.LocalBook.Formula.manual\n                    Concise.NativeIncidenceDiagram.LocalBook.extended)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveControl.lean",
+      "line": 144,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.rule_control",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {T : Concise.NativeClosureProof.Table}\n  {r : Concise.NativeClosureProof.Rule},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    r ∈ T →\n      ¬r.snd ∈ r.fst →\n        Concise.NativeIncidenceDiagram.LocalBook.Forced Q e f\n            (Concise.NativeIncidenceDiagram.LocalBook.Formula.consequence T\n              (Concise.NativeIncidenceDiagram.LocalBook.TestRule r)) ∧\n          ¬Concise.NativeIncidenceDiagram.LocalBook.Forced Q e f\n                (Concise.NativeIncidenceDiagram.LocalBook.Formula.instruction r) ∧\n            ¬Concise.NativeIncidenceDiagram.LocalBook.Forced Q e f\n                  (Concise.NativeIncidenceDiagram.LocalBook.Formula.consequence\n                    (Concise.NativeIncidenceDiagram.LocalBook.WithoutHead r.snd T)\n                    (Concise.NativeIncidenceDiagram.LocalBook.TestRule r)) ∧\n              (¬∃ p,\n                    Concise.NativeIncidenceDiagram.LocalCheck.check\n                        (Concise.NativeIncidenceDiagram.LocalBook.WithoutHead r.snd T)\n                        (Concise.NativeIncidenceDiagram.LocalBook.TestRule r) p =\n                      true) ∧\n                ∃ o w,\n                  Concise.NativeIncidencePlane.Origin Q o ∧\n                    Concise.NativeIncidenceDiagram.LocalBook.Pins Q e f w ∧\n                      Concise.NativeIncidenceDiagram.LocalBook.Formula.Draw Q e f w\n                          (Concise.NativeIncidenceDiagram.LocalBook.Formula.manual\n                            (Concise.NativeIncidenceDiagram.LocalBook.WithoutHead r.snd T))\n                          e ∧\n                        Concise.NativeIncidenceDiagram.LocalBook.Formula.Draw Q e f w\n                            (Concise.NativeIncidenceDiagram.LocalBook.Formula.wiresOn r.fst) e ∧\n                          Concise.NativeIncidenceDiagram.LocalBook.Formula.Draw Q e f w\n                            (Concise.NativeIncidenceDiagram.LocalBook.Formula.wiresOn [r.snd]) o",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveControl.lean",
+      "line": 162,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.rule_independent",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {r : Concise.NativeClosureProof.Rule},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    r ∈ Concise.NativeIncidenceDiagram.LocalBook.extended →\n      (∀ (a : Concise.NativeClosureProof.Rule),\n          a ∈\n              Concise.NativeIncidenceDiagram.LocalBook.WithoutHead r.snd\n                Concise.NativeIncidenceDiagram.LocalBook.extended ↔\n            a ∈ Concise.NativeIncidenceDiagram.LocalBook.extended ∧ a ≠ r) ∧\n        Concise.NativeIncidenceDiagram.LocalBook.Forced Q e f\n            (Concise.NativeIncidenceDiagram.LocalBook.Formula.consequence\n              Concise.NativeIncidenceDiagram.LocalBook.extended\n              (Concise.NativeIncidenceDiagram.LocalBook.TestRule r)) ∧\n          ¬Concise.NativeIncidenceDiagram.LocalBook.Forced Q e f\n                (Concise.NativeIncidenceDiagram.LocalBook.Formula.instruction r) ∧\n            ¬Concise.NativeIncidenceDiagram.LocalBook.Forced Q e f\n                  (Concise.NativeIncidenceDiagram.LocalBook.Formula.consequence\n                    (Concise.NativeIncidenceDiagram.LocalBook.WithoutHead r.snd\n                      Concise.NativeIncidenceDiagram.LocalBook.extended)\n                    (Concise.NativeIncidenceDiagram.LocalBook.TestRule r)) ∧\n              (¬∃ p,\n                    Concise.NativeIncidenceDiagram.LocalCheck.check\n                        (Concise.NativeIncidenceDiagram.LocalBook.WithoutHead r.snd\n                          Concise.NativeIncidenceDiagram.LocalBook.extended)\n                        (Concise.NativeIncidenceDiagram.LocalBook.TestRule r) p =\n                      true) ∧\n                ∃ o w,\n                  Concise.NativeIncidencePlane.Origin Q o ∧\n                    Concise.NativeIncidenceDiagram.LocalBook.Pins Q e f w ∧\n                      Concise.NativeIncidenceDiagram.LocalBook.Formula.Draw Q e f w\n                          (Concise.NativeIncidenceDiagram.LocalBook.Formula.manual\n                            (Concise.NativeIncidenceDiagram.LocalBook.WithoutHead r.snd\n                              Concise.NativeIncidenceDiagram.LocalBook.extended))\n                          e ∧\n                        Concise.NativeIncidenceDiagram.LocalBook.Formula.Draw Q e f w\n                            (Concise.NativeIncidenceDiagram.LocalBook.Formula.wiresOn r.fst) e ∧\n                          Concise.NativeIncidenceDiagram.LocalBook.Formula.Draw Q e f w\n                            (Concise.NativeIncidenceDiagram.LocalBook.Formula.wiresOn [r.snd]) o",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveDecision.lean",
+      "line": 12,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.split_of_principles",
+      "statement": "Concise.NativeIncidenceDiagram.LocalBook.PropEquality →\n  Concise.NativeIncidenceDiagram.LocalBook.RelatedQuotients →\n    Concise.NativeIncidenceDiagram.LocalBook.ChoiceWitness → ∀ (P : Prop), P ∨ ¬P",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveDecision.lean",
+      "line": 38,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation.split_of_representations",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n      (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i) →\n    (∃ j,\n        Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i j ↔\n          Concise.NativeIncidenceDiagram.LocalBook.PropEquality) →\n      (∃ k,\n          Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i k ↔\n            Concise.NativeIncidenceDiagram.LocalBook.RelatedQuotients) →\n        (∃ m,\n            Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i m ↔\n              Concise.NativeIncidenceDiagram.LocalBook.ChoiceWitness) →\n          ∀ (P : Prop), P ∨ ¬P",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteAxis.lean",
+      "line": 24,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.numeral_radial",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f x : X} {n : Nat},\n  Concise.NativeIncidencePlane.Numeral Q e f n x → Concise.NativeIncidencePlane.Radial Q e x",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteAxis.lean",
+      "line": 33,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.PositiveMark.axis",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f x : X},\n  Concise.NativeIncidenceDiagram.PositiveMark Q e f x → Concise.NativeIncidencePlane.Radial Q e x",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteAxis.lean",
+      "line": 37,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.PositiveMark.literal",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f x : X},\n  Concise.NativeIncidenceDiagram.PositiveMark Q e f x → Concise.NativeIncidenceDiagram.LiteralPoint Q e f x",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteAxis.lean",
+      "line": 41,
+      "private": true,
+      "name": "_private.NativePositiveFiniteAxis.0.Concise.NativeIncidenceDiagram.PositiveMark.advance",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f x y : X} {n : Nat},\n  Concise.NativeIncidencePlane.Numeral Q e f n x →\n    Concise.NativeIncidencePlane.Plus Q e f x e y → Concise.NativeIncidencePlane.Numeral Q e f n.succ y",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteAxis.lean",
+      "line": 44,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.PositiveMark.step",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f x y : X},\n  Concise.NativeIncidenceDiagram.PositiveMark Q e f x →\n    Concise.NativeIncidencePlane.Plus Q e f x e y → Concise.NativeIncidenceDiagram.PositiveMark Q e f y",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteAxis.lean",
+      "line": 54,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.positive_unit",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i → Concise.NativeIncidenceDiagram.PositiveMark Q e f e",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteAxis.lean",
+      "line": 59,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.mark_nonzero",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.PositiveMark Q e f x → ¬Concise.NativeIncidencePlane.Origin Q x",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteAxis.lean",
+      "line": 78,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.mark_sum",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.PositiveMark Q e f x →\n      Concise.NativeIncidenceDiagram.PositiveMark Q e f y →\n        Concise.NativeIncidencePlane.Plus Q e f x y z → Concise.NativeIncidenceDiagram.PositiveMark Q e f z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteAxis.lean",
+      "line": 94,
+      "private": true,
+      "name": "_private.NativePositiveFiniteAxis.0.Concise.NativeIncidenceDiagram.LocalBook.Three.previous_mark",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f x : X} {m : Nat},\n  Concise.NativeIncidencePlane.Numeral Q e f m.succ x →\n    ∃ v, Concise.NativeIncidencePlane.Numeral Q e f m v ∧ Concise.NativeIncidencePlane.Plus Q e f v e x",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteAxis.lean",
+      "line": 97,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.mark_product",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.PositiveMark Q e f x →\n      Concise.NativeIncidenceDiagram.PositiveMark Q e f y →\n        Concise.NativeIncidencePlane.Times Q e f x y z → Concise.NativeIncidenceDiagram.PositiveMark Q e f z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteAxis.lean",
+      "line": 113,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.mark_conj",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.PositiveMark Q e f x → Concise.NativeIncidencePlane.Conjugate Q e f x x",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteAxis.lean",
+      "line": 124,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.ratio_unit",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.PositiveRatio Q e f e",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteAxis.lean",
+      "line": 128,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.ratio_nonzero",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.PositiveRatio Q e f x → ¬Concise.NativeIncidencePlane.Origin Q x",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteAxis.lean",
+      "line": 133,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.real_one",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i → Concise.NativeIncidenceDiagram.FiniteReal Q e f e",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteAxis.lean",
+      "line": 137,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.real_zero",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i o : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Origin Q o → Concise.NativeIncidenceDiagram.FiniteReal Q e f o",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteAxis.lean",
+      "line": 140,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.real_axis",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteReal Q e f x → Concise.NativeIncidencePlane.Radial Q e x",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteBounds.lean",
+      "line": 17,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.nonneg_divide",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.PositiveRatio Q e f x →\n      Concise.NativeIncidenceDiagram.NonnegRatio Q e f z →\n        Concise.NativeIncidencePlane.Times Q e f x y z → Concise.NativeIncidenceDiagram.NonnegRatio Q e f y",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteBounds.lean",
+      "line": 32,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.gram_scaled",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i v a b c d j n t l u : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Times Q e f a b j →\n      Concise.NativeIncidencePlane.Inverse Q e f j v →\n        Concise.NativeIncidencePlane.Times Q e f c d n →\n          Concise.NativeIncidencePlane.Times Q e f n v t →\n            Concise.NativeIncidencePlane.Times Q e f b l c →\n              Concise.NativeIncidencePlane.Times Q e f a t u →\n                ¬Concise.NativeIncidencePlane.Origin Q b → Concise.NativeIncidencePlane.Times Q e f l d u",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteBounds.lean",
+      "line": 51,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.gram_deficit",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z v w a d k l u : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.Scale Q e f l y v →\n      Concise.NativeIncidencePlane.AddPoint Q e f v z x →\n        Concise.NativeIncidencePlane.Plus Q e f e w l →\n          Concise.NativeIncidenceDiagram.SignedForm Q e f true x x a →\n            Concise.NativeIncidenceDiagram.SignedForm Q e f true y x d →\n              Concise.NativeIncidencePlane.Times Q e f l d u →\n                Concise.NativeIncidencePlane.Plus Q e f u k a →\n                  ∃ j,\n                    Concise.NativeIncidencePlane.Pairing Q e f z x j ∧\n                      Concise.NativeIncidencePlane.Plus Q e f w k j",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteBounds.lean",
+      "line": 74,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.gram_energy",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z v w j k l : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.Scale Q e f l y v →\n      Concise.NativeIncidencePlane.AddPoint Q e f v z x →\n        Concise.NativeIncidencePlane.Plus Q e f e w l →\n          Concise.NativeIncidencePlane.Pairing Q e f z x j →\n            Concise.NativeIncidencePlane.Pairing Q e f z y w →\n              Concise.NativeIncidencePlane.Plus Q e f w k j →\n                Concise.NativeIncidencePlane.Conjugate Q e f k k →\n                  ∃ b c,\n                    Concise.NativeIncidencePlane.Pairing Q e f z z b ∧\n                      Concise.NativeIncidenceDiagram.NormGraph Q e f w c ∧\n                        Concise.NativeIncidencePlane.Plus Q e f b c k",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteBounds.lean",
+      "line": 92,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.drawn_bounds",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y t q : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.DrawnPoint Q e f i x →\n      Concise.NativeIncidenceDiagram.DrawnPoint Q e f i y →\n        Concise.NativeIncidenceDiagram.Metric Q e f true x y q t →\n          Concise.NativeIncidenceDiagram.NonnegRatio Q e f q ∧\n            Concise.NativeIncidenceDiagram.NonnegRatio Q e f t",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteBounds.lean",
+      "line": 123,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.strict_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.NonnegRatio Q e f z →\n      (Concise.NativeIncidenceDiagram.PositiveRatio Q e f z ↔ ¬Concise.NativeIncidencePlane.Origin Q z)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteBounds.lean",
+      "line": 129,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.finite_row_bounds",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i t q : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ {a' b' : Concise.NativeIncidenceDiagram.RowPoint Q e},\n      Concise.NativeIncidenceDiagram.RowPoint.FiniteDrawing f i a' →\n        Concise.NativeIncidenceDiagram.RowPoint.FiniteDrawing f i b' →\n          Concise.NativeIncidenceDiagram.RowPoint.Value f true a' b' q t →\n            Concise.NativeIncidenceDiagram.NonnegRatio Q e f q ∧\n              Concise.NativeIncidenceDiagram.NonnegRatio Q e f t ∧\n                Concise.NativeIncidencePlane.Plus Q e f q t e ∧\n                  (Concise.NativeIncidenceDiagram.PositiveRatio Q e f q ↔ a' ≠ b') ∧\n                    (Concise.NativeIncidenceDiagram.PositiveRatio Q e f t ↔\n                      ¬Concise.NativeIncidenceDiagram.RowPoint.Edge f a' b')",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteClosure.lean",
+      "line": 12,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Drawn.sum",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.Drawn Q e f i x →\n    Concise.NativeIncidenceDiagram.Drawn Q e f i y →\n      Concise.NativeIncidencePlane.Plus Q e f x y z → Concise.NativeIncidenceDiagram.Drawn Q e f i z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteClosure.lean",
+      "line": 18,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Drawn.product",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.Drawn Q e f i x →\n    Concise.NativeIncidenceDiagram.Drawn Q e f i y →\n      Concise.NativeIncidencePlane.Times Q e f x y z → Concise.NativeIncidenceDiagram.Drawn Q e f i z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteClosure.lean",
+      "line": 28,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.drawn_star",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.Drawn Q e f i x →\n      Concise.NativeIncidencePlane.Conjugate Q e f x y → Concise.NativeIncidenceDiagram.Drawn Q e f i y",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteClosure.lean",
+      "line": 31,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.drawn_difference",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.Drawn Q e f i x →\n      Concise.NativeIncidenceDiagram.Drawn Q e f i y →\n        Concise.NativeIncidencePlane.Plus Q e f y z x → Concise.NativeIncidenceDiagram.Drawn Q e f i z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteClosure.lean",
+      "line": 40,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.drawn_division",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.Drawn Q e f i x →\n      Concise.NativeIncidenceDiagram.Drawn Q e f i y →\n        ¬Concise.NativeIncidencePlane.Origin Q y →\n          Concise.NativeIncidencePlane.Times Q e f z y x → Concise.NativeIncidenceDiagram.Drawn Q e f i z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteClosure.lean",
+      "line": 49,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.drawn_pairing",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.DrawnPoint Q e f i x →\n      Concise.NativeIncidenceDiagram.DrawnPoint Q e f i y →\n        Concise.NativeIncidencePlane.Pairing Q e f x y z → Concise.NativeIncidenceDiagram.Drawn Q e f i z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteClosure.lean",
+      "line": 56,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.drawn_form",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X} {s : Bool},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.DrawnPoint Q e f i x →\n      Concise.NativeIncidenceDiagram.DrawnPoint Q e f i y →\n        Concise.NativeIncidenceDiagram.SignedForm Q e f s x y z →\n          Concise.NativeIncidenceDiagram.Drawn Q e f i z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteClosure.lean",
+      "line": 64,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.drawn_scale",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y t : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.Drawn Q e f i t →\n      Concise.NativeIncidenceDiagram.DrawnPoint Q e f i x →\n        Concise.NativeIncidenceDiagram.Scale Q e f t x y → Concise.NativeIncidenceDiagram.DrawnPoint Q e f i y",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteClosure.lean",
+      "line": 70,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.drawn_residual",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.DrawnPoint Q e f i x →\n      Concise.NativeIncidenceDiagram.DrawnPoint Q e f i y →\n        Concise.NativeIncidencePlane.AddPoint Q e f y z x →\n          Concise.NativeIncidenceDiagram.DrawnPoint Q e f i z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteClosure.lean",
+      "line": 77,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.drawn_readings",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y t q : X} {s : Bool},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.DrawnPoint Q e f i x →\n      Concise.NativeIncidenceDiagram.DrawnPoint Q e f i y →\n        Concise.NativeIncidenceDiagram.Metric Q e f s x y q t →\n          Concise.NativeIncidenceDiagram.FiniteReal Q e f q ∧\n            Concise.NativeIncidenceDiagram.FiniteReal Q e f t",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteGaussian.lean",
+      "line": 22,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.gaussian_real",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteReal Q e f x →\n      Concise.NativeIncidenceDiagram.FiniteGaussian Q e f i x",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteGaussian.lean",
+      "line": 29,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.gaussian_imag",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteGaussian Q e f i i",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteGaussian.lean",
+      "line": 35,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.gaussian_add",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteGaussian Q e f i x →\n      Concise.NativeIncidenceDiagram.FiniteGaussian Q e f i y →\n        Concise.NativeIncidencePlane.Plus Q e f x y z →\n          Concise.NativeIncidenceDiagram.FiniteGaussian Q e f i z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteGaussian.lean",
+      "line": 54,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.gaussian_scale",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteGaussian Q e f i x →\n      Concise.NativeIncidenceDiagram.FiniteReal Q e f y →\n        Concise.NativeIncidencePlane.Times Q e f x y z →\n          Concise.NativeIncidenceDiagram.FiniteGaussian Q e f i z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteGaussian.lean",
+      "line": 67,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.gaussian_turn",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteGaussian Q e f i x →\n      Concise.NativeIncidencePlane.Times Q e f i x z → Concise.NativeIncidenceDiagram.FiniteGaussian Q e f i z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteGaussian.lean",
+      "line": 82,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.gaussian_mul",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteGaussian Q e f i x →\n      Concise.NativeIncidenceDiagram.FiniteGaussian Q e f i y →\n        Concise.NativeIncidencePlane.Times Q e f x y z →\n          Concise.NativeIncidenceDiagram.FiniteGaussian Q e f i z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteGaussian.lean",
+      "line": 97,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.gaussian_neg",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteGaussian Q e f i x →\n      Concise.NativeIncidencePlane.Opposite Q e f x z →\n        Concise.NativeIncidenceDiagram.FiniteGaussian Q e f i z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteGaussian.lean",
+      "line": 107,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.gaussian_conj",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteGaussian Q e f i x →\n      Concise.NativeIncidencePlane.Conjugate Q e f x z →\n        Concise.NativeIncidenceDiagram.FiniteGaussian Q e f i z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteGaussian.lean",
+      "line": 118,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.gaussian_inv",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteGaussian Q e f i x →\n      Concise.NativeIncidencePlane.Inverse Q e f x z → Concise.NativeIncidenceDiagram.FiniteGaussian Q e f i z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteGaussian.lean",
+      "line": 141,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.finite_gaussian",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.Drawn Q e f i z →\n      ∃ a b c,\n        Concise.NativeIncidenceDiagram.FiniteReal Q e f a ∧\n          Concise.NativeIncidenceDiagram.FiniteReal Q e f b ∧\n            Concise.NativeIncidencePlane.Times Q e f i b c ∧ Concise.NativeIncidencePlane.Plus Q e f a c z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteGram.lean",
+      "line": 21,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.drawn_quadrance_row",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y q : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.DrawnPoint Q e f i x →\n      Concise.NativeIncidenceDiagram.DrawnPoint Q e f i y →\n        Concise.NativeIncidenceDiagram.Quadrance Q e f true x y q →\n          (Concise.NativeIncidencePlane.Origin Q q ↔ Concise.NativeIncidenceDiagram.LocalBook.SameRow Q x y)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteGram.lean",
+      "line": 46,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.drawn_row_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X} {u : Concise.NativeIncidenceDiagram.RowPoint Q e},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.RowPoint.Rep f u x →\n      (Concise.NativeIncidenceDiagram.RowPoint.FiniteDrawing f i u ↔\n        Concise.NativeIncidenceDiagram.DrawnPoint Q e f i x)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteGram.lean",
+      "line": 49,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.finite_row_no_loop",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {u : Concise.NativeIncidenceDiagram.RowPoint Q e},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.RowPoint.FiniteDrawing f i u →\n      ¬Concise.NativeIncidenceDiagram.RowPoint.Edge f u u",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteGram.lean",
+      "line": 53,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.finite_row_definite",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i z : X} {u : Concise.NativeIncidenceDiagram.RowPoint Q e},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.RowPoint.FiniteDrawing f i u →\n      Concise.NativeIncidenceDiagram.RowPoint.Pair f u u z →\n        (Concise.NativeIncidencePlane.Origin Q z ↔ u.Zero)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteGram.lean",
+      "line": 59,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.finite_row_compact",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {u v : Concise.NativeIncidenceDiagram.RowPoint Q e},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.RowPoint.FiniteDrawing f i u →\n      Concise.NativeIncidenceDiagram.RowPoint.FiniteDrawing f i v →\n        Concise.NativeIncidenceDiagram.RowPoint.Domain f true u v",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteGram.lean",
+      "line": 66,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.finite_row_quadrance",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i q : X} {u v : Concise.NativeIncidenceDiagram.RowPoint Q e},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.RowPoint.FiniteDrawing f i u →\n      Concise.NativeIncidenceDiagram.RowPoint.FiniteDrawing f i v →\n        Concise.NativeIncidenceDiagram.RowPoint.Quad f true u v q →\n          (Concise.NativeIncidencePlane.Origin Q q ↔ u = v)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteGram.lean",
+      "line": 73,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.finite_row_readings",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i q t : X} {s : Bool}\n  {u v : Concise.NativeIncidenceDiagram.RowPoint Q e},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.RowPoint.FiniteDrawing f i u →\n      Concise.NativeIncidenceDiagram.RowPoint.FiniteDrawing f i v →\n        Concise.NativeIncidenceDiagram.RowPoint.Value f s u v q t →\n          Concise.NativeIncidenceDiagram.FiniteReal Q e f q ∧\n            Concise.NativeIncidenceDiagram.FiniteReal Q e f t",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteLabels.lean",
+      "line": 14,
+      "private": true,
+      "name": "_private.NativePositiveFiniteLabels.0.Concise.NativeIncidenceDiagram.LocalBook.Three.numeral_term",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X} {n : Nat},\n  Concise.NativeIncidencePlane.Numeral Q e f n x → Concise.NativeIncidenceDiagram.Drawn Q e f i x",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteLabels.lean",
+      "line": 21,
+      "private": true,
+      "name": "_private.NativePositiveFiniteLabels.0.Concise.NativeIncidenceDiagram.LocalBook.Three.literal_term",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X},\n  Concise.NativeIncidenceDiagram.LiteralPoint Q e f x → Concise.NativeIncidenceDiagram.Drawn Q e f i x",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteLabels.lean",
+      "line": 33,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.real_drawn",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteReal Q e f x → Concise.NativeIncidenceDiagram.Drawn Q e f i x",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteLabels.lean",
+      "line": 43,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.drawn_iff_gaussian",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    (Concise.NativeIncidenceDiagram.Drawn Q e f i x ↔ Concise.NativeIncidenceDiagram.FiniteGaussian Q e f i x)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteLabels.lean",
+      "line": 50,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.real_trace",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i a b c d x z w : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Conjugate Q e f a a →\n      Concise.NativeIncidencePlane.Conjugate Q e f b b →\n        Concise.NativeIncidencePlane.Times Q e f i b c →\n          Concise.NativeIncidencePlane.Plus Q e f a c x →\n            Concise.NativeIncidencePlane.Conjugate Q e f x z →\n              Concise.NativeIncidencePlane.Plus Q e f z x w →\n                Concise.NativeIncidencePlane.Plus Q e f e e d → Concise.NativeIncidencePlane.Times Q e f d a w",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteLabels.lean",
+      "line": 64,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.gaussian_unique",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i a b c d u v x : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteReal Q e f a →\n      Concise.NativeIncidenceDiagram.FiniteReal Q e f b →\n        Concise.NativeIncidencePlane.Times Q e f i b c →\n          Concise.NativeIncidencePlane.Plus Q e f a c x →\n            Concise.NativeIncidenceDiagram.FiniteReal Q e f u →\n              Concise.NativeIncidenceDiagram.FiniteReal Q e f v →\n                Concise.NativeIncidencePlane.Times Q e f i v d →\n                  Concise.NativeIncidencePlane.Plus Q e f u d x → a = u ∧ b = v",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteLabels.lean",
+      "line": 79,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.real_iff_fixed_drawing",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    (Concise.NativeIncidenceDiagram.FiniteReal Q e f x ↔\n      Concise.NativeIncidenceDiagram.Drawn Q e f i x ∧ Concise.NativeIncidencePlane.Conjugate Q e f x x)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteLiteral.lean",
+      "line": 13,
+      "private": true,
+      "name": "_private.NativePositiveFiniteLiteral.0.Concise.NativeIncidenceDiagram.LocalBook.Three.zero_prod",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f x o : X},\n  Concise.NativeIncidenceDiagram.PencilMoves Q e f →\n    Concise.NativeIncidencePlane.Radial Q e x →\n      Concise.NativeIncidencePlane.Origin Q o → Concise.NativeIncidencePlane.Times Q e f x o o",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteLiteral.lean",
+      "line": 19,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.signed_cases",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LiteralPoint Q e f x →\n      Concise.NativeIncidencePlane.Origin Q x ∨\n        Concise.NativeIncidenceDiagram.PositiveMark Q e f x ∨\n          ∃ y,\n            Concise.NativeIncidenceDiagram.PositiveMark Q e f y ∧\n              Concise.NativeIncidencePlane.Opposite Q e f x y",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteLiteral.lean",
+      "line": 31,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.signed_axis",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LiteralPoint Q e f x → Concise.NativeIncidencePlane.Radial Q e x",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteLiteral.lean",
+      "line": 37,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.signed_fixed",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LiteralPoint Q e f x → Concise.NativeIncidencePlane.Conjugate Q e f x x",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteLiteral.lean",
+      "line": 47,
+      "private": true,
+      "name": "_private.NativePositiveFiniteLiteral.0.Concise.NativeIncidenceDiagram.LocalBook.Three.negative_reading",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ {n : Nat},\n      Concise.NativeIncidencePlane.Numeral Q e f n x →\n        Concise.NativeIncidencePlane.Opposite Q e f x y → Concise.NativeIncidenceDiagram.LiteralPoint Q e f y",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteLiteral.lean",
+      "line": 57,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.signed_opp",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LiteralPoint Q e f x →\n      Concise.NativeIncidencePlane.Opposite Q e f x y → Concise.NativeIncidenceDiagram.LiteralPoint Q e f y",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteLiteral.lean",
+      "line": 67,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.signed_step",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LiteralPoint Q e f x →\n      Concise.NativeIncidencePlane.Plus Q e f x e y → Concise.NativeIncidenceDiagram.LiteralPoint Q e f y",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteLiteral.lean",
+      "line": 79,
+      "private": true,
+      "name": "_private.NativePositiveFiniteLiteral.0.Concise.NativeIncidenceDiagram.LocalBook.Three.add_numeral",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ {n : Nat},\n      Concise.NativeIncidenceDiagram.LiteralPoint Q e f x →\n        Concise.NativeIncidencePlane.Numeral Q e f n y →\n          Concise.NativeIncidencePlane.Plus Q e f x y z → Concise.NativeIncidenceDiagram.LiteralPoint Q e f z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteLiteral.lean",
+      "line": 93,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.signed_sum",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LiteralPoint Q e f x →\n      Concise.NativeIncidenceDiagram.LiteralPoint Q e f y →\n        Concise.NativeIncidencePlane.Plus Q e f x y z → Concise.NativeIncidenceDiagram.LiteralPoint Q e f z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteLiteral.lean",
+      "line": 108,
+      "private": true,
+      "name": "_private.NativePositiveFiniteLiteral.0.Concise.NativeIncidenceDiagram.LocalBook.Three.mul_numeral",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ {n : Nat},\n      Concise.NativeIncidenceDiagram.LiteralPoint Q e f x →\n        Concise.NativeIncidencePlane.Numeral Q e f n y →\n          Concise.NativeIncidencePlane.Times Q e f x y z → Concise.NativeIncidenceDiagram.LiteralPoint Q e f z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteLiteral.lean",
+      "line": 122,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.signed_product",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LiteralPoint Q e f x →\n      Concise.NativeIncidenceDiagram.LiteralPoint Q e f y →\n        Concise.NativeIncidencePlane.Times Q e f x y z → Concise.NativeIncidenceDiagram.LiteralPoint Q e f z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteLiteral.lean",
+      "line": 135,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.signed_square",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LiteralPoint Q e f x →\n      Concise.NativeIncidencePlane.Times Q e f x x z →\n        Concise.NativeIncidencePlane.Origin Q z ∨ Concise.NativeIncidenceDiagram.PositiveMark Q e f z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteNorm.lean",
+      "line": 13,
+      "private": true,
+      "name": "_private.NativePositiveFiniteNorm.0.Concise.NativeIncidenceDiagram.LocalBook.Three.times_zero",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f a x : X},\n  Concise.NativeIncidenceDiagram.PencilMoves Q e f →\n    Concise.NativeIncidencePlane.Radial Q e x →\n      Concise.NativeIncidencePlane.Origin Q a → Concise.NativeIncidencePlane.Times Q e f x a a",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteNorm.lean",
+      "line": 19,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.imag_unit",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∃ j,\n      Concise.NativeIncidencePlane.Conjugate Q e f i j ∧\n        Concise.NativeIncidencePlane.Opposite Q e f i j ∧ Concise.NativeIncidencePlane.Times Q e f i j e",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteNorm.lean",
+      "line": 28,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.imag_term",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i b c v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Conjugate Q e f b b →\n      Concise.NativeIncidencePlane.Times Q e f i b c →\n        Concise.NativeIncidencePlane.Times Q e f b b v →\n          ∃ d,\n            Concise.NativeIncidencePlane.Conjugate Q e f c d ∧\n              Concise.NativeIncidencePlane.Opposite Q e f c d ∧ Concise.NativeIncidencePlane.Times Q e f c d v",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteNorm.lean",
+      "line": 41,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.real_plus_skew",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i a c d x u v w : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Conjugate Q e f a a →\n      Concise.NativeIncidencePlane.Conjugate Q e f c d →\n        Concise.NativeIncidencePlane.Opposite Q e f c d →\n          Concise.NativeIncidencePlane.Plus Q e f a c x →\n            Concise.NativeIncidencePlane.Times Q e f a a u →\n              Concise.NativeIncidencePlane.Times Q e f c d v →\n                Concise.NativeIncidencePlane.Plus Q e f u v w →\n                  Concise.NativeIncidenceDiagram.NormGraph Q e f x w",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteNorm.lean",
+      "line": 64,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.imag_norm",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i a b c x u v w : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Conjugate Q e f a a →\n      Concise.NativeIncidencePlane.Conjugate Q e f b b →\n        Concise.NativeIncidencePlane.Times Q e f i b c →\n          Concise.NativeIncidencePlane.Plus Q e f a c x →\n            Concise.NativeIncidencePlane.Times Q e f a a u →\n              Concise.NativeIncidencePlane.Times Q e f b b v →\n                Concise.NativeIncidencePlane.Plus Q e f u v w →\n                  Concise.NativeIncidenceDiagram.NormGraph Q e f x w",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFinitePlane.lean",
+      "line": 21,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.drawn_labels",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x a b : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.DrawnPoint Q e f i x →\n      Concise.NativeIncidencePlane.Grid Q e f a b x →\n        Concise.NativeIncidenceDiagram.Drawn Q e f i a ∧ Concise.NativeIncidenceDiagram.Drawn Q e f i b",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFinitePlane.lean",
+      "line": 28,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.drawn_norm_nonnegative",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i a u : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.Drawn Q e f i a →\n      Concise.NativeIncidenceDiagram.NormGraph Q e f a u → Concise.NativeIncidenceDiagram.NonnegRatio Q e f u",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFinitePlane.lean",
+      "line": 41,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.nonneg_vanish",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i u v j : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.NonnegRatio Q e f u →\n      Concise.NativeIncidenceDiagram.NonnegRatio Q e f v →\n        Concise.NativeIncidencePlane.Plus Q e f u v j →\n          Concise.NativeIncidencePlane.Origin Q j →\n            Concise.NativeIncidencePlane.Origin Q u ∧ Concise.NativeIncidencePlane.Origin Q v",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFinitePlane.lean",
+      "line": 49,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.drawn_diagonal",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.DrawnPoint Q e f i x →\n      Concise.NativeIncidencePlane.Pairing Q e f x x z → Concise.NativeIncidenceDiagram.NonnegRatio Q e f z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFinitePlane.lean",
+      "line": 58,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.drawn_definite",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.DrawnPoint Q e f i x →\n      Concise.NativeIncidencePlane.Pairing Q e f x x z →\n        (Concise.NativeIncidencePlane.Origin Q z ↔ Concise.NativeIncidencePlane.Origin Q x)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFinitePlane.lean",
+      "line": 72,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.drawn_positive",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.DrawnPoint Q e f i x →\n      Concise.NativeIncidenceDiagram.SignedForm Q e f true x x z →\n        Concise.NativeIncidenceDiagram.PositiveRatio Q e f z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFinitePlane.lean",
+      "line": 77,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.drawn_no_loop",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.DrawnPoint Q e f i x → ¬Q x x",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFinitePlane.lean",
+      "line": 82,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.drawn_compact",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.DrawnPoint Q e f i x →\n      Concise.NativeIncidenceDiagram.DrawnPoint Q e f i y →\n        Concise.NativeIncidenceDiagram.MetricDomain Q e f true x y",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteRatio.lean",
+      "line": 15,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.clear_sum",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i a b c x y z t u v w o : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Times Q e f a x u →\n      Concise.NativeIncidencePlane.Times Q e f b y v →\n        Concise.NativeIncidencePlane.Plus Q e f x y z →\n          Concise.NativeIncidencePlane.Times Q e f a b c →\n            Concise.NativeIncidencePlane.Times Q e f b u t →\n              Concise.NativeIncidencePlane.Times Q e f a v w →\n                Concise.NativeIncidencePlane.Plus Q e f t w o → Concise.NativeIncidencePlane.Times Q e f c z o",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteRatio.lean",
+      "line": 28,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.clear_product",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i a b c x y z u v w : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Times Q e f a x u →\n      Concise.NativeIncidencePlane.Times Q e f b y v →\n        Concise.NativeIncidencePlane.Times Q e f x y z →\n          Concise.NativeIncidencePlane.Times Q e f a b c →\n            Concise.NativeIncidencePlane.Times Q e f u v w → Concise.NativeIncidencePlane.Times Q e f c z w",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteRatio.lean",
+      "line": 45,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.ratio_axis",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.PositiveRatio Q e f x → Concise.NativeIncidencePlane.Radial Q e x",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteRatio.lean",
+      "line": 49,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.ratio_sum",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.PositiveRatio Q e f x →\n      Concise.NativeIncidenceDiagram.PositiveRatio Q e f y →\n        Concise.NativeIncidencePlane.Plus Q e f x y z → Concise.NativeIncidenceDiagram.PositiveRatio Q e f z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteRatio.lean",
+      "line": 63,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.ratio_product",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.PositiveRatio Q e f x →\n      Concise.NativeIncidenceDiagram.PositiveRatio Q e f y →\n        Concise.NativeIncidencePlane.Times Q e f x y z → Concise.NativeIncidenceDiagram.PositiveRatio Q e f z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteRatio.lean",
+      "line": 72,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.positive_sum",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.PositiveRatio Q e f x →\n      Concise.NativeIncidenceDiagram.NonnegRatio Q e f y →\n        Concise.NativeIncidencePlane.Plus Q e f x y z → Concise.NativeIncidenceDiagram.PositiveRatio Q e f z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteRatio.lean",
+      "line": 79,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.nonneg_sum",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.NonnegRatio Q e f x →\n      Concise.NativeIncidenceDiagram.NonnegRatio Q e f y →\n        Concise.NativeIncidencePlane.Plus Q e f x y z → Concise.NativeIncidenceDiagram.NonnegRatio Q e f z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteReal.lean",
+      "line": 16,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.real_conj",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteReal Q e f x → Concise.NativeIncidencePlane.Conjugate Q e f x x",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteReal.lean",
+      "line": 23,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.real_add",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteReal Q e f x →\n      Concise.NativeIncidenceDiagram.FiniteReal Q e f y →\n        Concise.NativeIncidencePlane.Plus Q e f x y z → Concise.NativeIncidenceDiagram.FiniteReal Q e f z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteReal.lean",
+      "line": 37,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.real_mul",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteReal Q e f x →\n      Concise.NativeIncidenceDiagram.FiniteReal Q e f y →\n        Concise.NativeIncidencePlane.Times Q e f x y z → Concise.NativeIncidenceDiagram.FiniteReal Q e f z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteReal.lean",
+      "line": 46,
+      "private": true,
+      "name": "_private.NativePositiveFiniteReal.0.Concise.NativeIncidenceDiagram.LocalBook.Three.scaled_opp",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Opposite Q e f x y →\n      Concise.NativeIncidencePlane.Times Q e f z x u →\n        Concise.NativeIncidencePlane.Times Q e f z y v → Concise.NativeIncidencePlane.Opposite Q e f u v",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteReal.lean",
+      "line": 54,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.real_neg",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteReal Q e f x →\n      Concise.NativeIncidencePlane.Opposite Q e f x y → Concise.NativeIncidenceDiagram.FiniteReal Q e f y",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteReal.lean",
+      "line": 64,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.real_inv",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteReal Q e f x →\n      Concise.NativeIncidencePlane.Inverse Q e f x y → Concise.NativeIncidenceDiagram.FiniteReal Q e f y",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFiniteReal.lean",
+      "line": 78,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.real_square",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteReal Q e f x →\n      Concise.NativeIncidencePlane.Times Q e f x x z → Concise.NativeIncidenceDiagram.NonnegRatio Q e f z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFixed.lean",
+      "line": 15,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.listed_iff",
+      "statement": "∀ {X : Type} {r : Concise.NativeClosureProof.Rule} (Q : X → X → Prop) (e f i : X),\n  Concise.NativeIncidenceDiagram.LocalBook.Listed r ↔\n    ∃ n, r ∈ (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n).table",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFixed.lean",
+      "line": 29,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.union_inhabited",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n      (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i) →\n    Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i 0",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFixed.lean",
+      "line": 39,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.geometric_fixed_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n      (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i) ↔\n    Concise.NativeIncidenceDiagram.LocalBook.Pressure Q e f i",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFixed.lean",
+      "line": 45,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.solution_projects",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n      (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i) ↔\n    Concise.NativeIncidenceDiagram.LocalBook.Membership Q e f i",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFixed.lean",
+      "line": 49,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation.geometry",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n      (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i) →\n    Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFixed.lean",
+      "line": 54,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation.finite_recovery",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n      (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i) →\n    ∀ (j : Nat),\n      ∃ n xs k,\n        have s := Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n;\n        j < s.count ∧\n          ¬j ∈ xs ∧\n            Concise.NativeClosureProof.Holds (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i)\n                xs ∧\n              Concise.NativeIncidenceDiagram.LocalCheck.check s.table (xs, [j]) [k] = true ∧\n                Concise.NativeIncidenceDiagram.LocalBook.Provable\n                    (Concise.NativeIncidenceDiagram.LocalBook.Formula.consequence s.table (xs, [j])) ∧\n                  Concise.NativeIncidenceDiagram.LocalBook.Forced Q e f\n                      (Concise.NativeIncidenceDiagram.LocalBook.Formula.consequence s.table (xs, [j])) ∧\n                    Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i s.count ∧\n                      s.assertion Q e f i",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFixed.lean",
+      "line": 72,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation.rule_recovery",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {r : Concise.NativeClosureProof.Rule},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n      (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i) →\n    Concise.NativeIncidenceDiagram.LocalBook.Listed r →\n      ¬r.snd ∈ r.fst ∧\n        Concise.NativeClosureProof.Valid (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i) r ∧\n          ∃ n w k,\n            have s := Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n;\n            r ∈ s.table ∧\n              Concise.NativeIncidenceDiagram.LocalBook.OnPoints Q e f s.table s.value w ∧\n                Concise.NativeIncidenceDiagram.LocalBook.Formula.Draw Q e f w\n                    (Concise.NativeIncidenceDiagram.LocalBook.Formula.instruction r) e ∧\n                  Concise.NativeIncidenceDiagram.LocalCheck.check s.table (r.fst, [r.snd]) [k] = true ∧\n                    Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i s.count ∧\n                      s.assertion Q e f i",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFixed.lean",
+      "line": 87,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation.unique_values",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n      (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i) →\n    ∀ {V : Concise.NativeClosureProof.Interpretation},\n      Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation V →\n        (∃ j, V j) → ∀ (j : Nat), V j ↔ Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i j",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFold.lean",
+      "line": 39,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Level.previous",
+      "statement": "∀ {X : Type} {j : Nat} (s : Concise.NativeIncidenceDiagram.LocalBook.Level) (Q : X → X → Prop) (e f i : X),\n  j < s.count → ((s.extend Q e f i).value j ↔ s.value j)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFold.lean",
+      "line": 44,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Level.new_claim",
+      "statement": "∀ {X : Type} (s : Concise.NativeIncidenceDiagram.LocalBook.Level) (Q : X → X → Prop) (e f i : X),\n  (s.extend Q e f i).value s.count ↔ s.assertion Q e f i",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFold.lean",
+      "line": 53,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Adequate.interpret",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {s : Concise.NativeIncidenceDiagram.LocalBook.Level},\n  Concise.NativeIncidenceDiagram.LocalBook.Adequate Q e f i s →\n    Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n      ∀ (n : Nat),\n        Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth\n            (fun j =>\n              Concise.NativeIncidenceDiagram.LocalCheck.present j\n                (Concise.NativeIncidenceDiagram.LocalBook.Before s.count))\n            n ↔\n          s.value n",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFold.lean",
+      "line": 57,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Adequate.equation",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {s : Concise.NativeIncidenceDiagram.LocalBook.Level},\n  Concise.NativeIncidenceDiagram.LocalBook.Adequate Q e f i s →\n    Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n      Concise.NativeIncidenceDiagram.LocalBook.SupportedExactly s.table s.value",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFold.lean",
+      "line": 66,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Adequate.justified",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {s : Concise.NativeIncidenceDiagram.LocalBook.Level},\n  Concise.NativeIncidenceDiagram.LocalBook.Adequate Q e f i s →\n    Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i → s.assertion Q e f i",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFold.lean",
+      "line": 71,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Adequate.extension_rule",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {s : Concise.NativeIncidenceDiagram.LocalBook.Level},\n  Concise.NativeIncidenceDiagram.LocalBook.Adequate Q e f i s →\n    Concise.NativeClosureProof.Valid (s.extend Q e f i).value\n      (Concise.NativeIncidenceDiagram.LocalBook.Before s.count, s.count)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFold.lean",
+      "line": 78,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Adequate.project",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {s : Concise.NativeIncidenceDiagram.LocalBook.Level},\n  Concise.NativeIncidenceDiagram.LocalBook.Adequate Q e f i s →\n    Concise.NativeIncidenceDiagram.LocalCheck.Supported (s.extend Q e f i).table (s.extend Q e f i).value →\n      Concise.NativeIncidenceDiagram.LocalCheck.Supported s.table s.value",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFold.lean",
+      "line": 89,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Adequate.next",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {s : Concise.NativeIncidenceDiagram.LocalBook.Level},\n  Concise.NativeIncidenceDiagram.LocalBook.Adequate Q e f i s →\n    Concise.NativeIncidenceDiagram.LocalBook.Adequate Q e f i (s.extend Q e f i)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFold.lean",
+      "line": 105,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Adequate.exact_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {s : Concise.NativeIncidenceDiagram.LocalBook.Level},\n  Concise.NativeIncidenceDiagram.LocalBook.Adequate Q e f i s →\n    (Concise.NativeIncidenceDiagram.LocalBook.SupportedExactly s.table s.value ↔\n      Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFold.lean",
+      "line": 108,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Adequate.single_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {s : Concise.NativeIncidenceDiagram.LocalBook.Level},\n  Concise.NativeIncidenceDiagram.LocalBook.Adequate Q e f i s →\n    (Concise.NativeIncidenceDiagram.LocalCheck.Single s.table s.value ↔\n      Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFold.lean",
+      "line": 112,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Adequate.new_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {s : Concise.NativeIncidenceDiagram.LocalBook.Level},\n  Concise.NativeIncidenceDiagram.LocalBook.Adequate Q e f i s →\n    ((s.extend Q e f i).value s.count ↔ Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFold.lean",
+      "line": 117,
+      "private": true,
+      "name": "_private.NativePositiveFold.0.Concise.NativeIncidenceDiagram.LocalBook.initial_bound",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} (n : Nat),\n  Concise.NativeIncidenceDiagram.LocalBook.readings Q e f i n → n < 20",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFold.lean",
+      "line": 129,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.adequate",
+      "statement": "∀ {X : Type} (Q : X → X → Prop) (e f i : X) (n : Nat),\n  Concise.NativeIncidenceDiagram.LocalBook.Adequate Q e f i\n    (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFold.lean",
+      "line": 139,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.folded_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} (n : Nat),\n  (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n.succ).value\n      (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n).count ↔\n    Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFold.lean",
+      "line": 143,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.solution_unchanged",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} (n : Nat),\n  have s := Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n;\n  (Concise.NativeIncidenceDiagram.LocalBook.SupportedExactly s.table s.value ↔\n      Concise.NativeIncidenceDiagram.LocalBook.Membership Q e f i) ∧\n    (Concise.NativeIncidenceDiagram.LocalCheck.Single s.table s.value ↔\n      Concise.NativeIncidenceDiagram.LocalBook.Membership Q e f i)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveFold.lean",
+      "line": 152,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.fold_back",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ (n : Nat),\n      have s := Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n;\n      have t := Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n.succ;\n      s.assertion Q e f i ∧\n        t.value s.count ∧\n          ¬s.count ∈ Concise.NativeIncidenceDiagram.LocalBook.Before s.count ∧\n            Concise.NativeClosureProof.Holds t.value\n                (Concise.NativeIncidenceDiagram.LocalBook.Before s.count) ∧\n              ∃ k,\n                Concise.NativeIncidenceDiagram.LocalCheck.check t.table\n                      (Concise.NativeIncidenceDiagram.LocalBook.Before s.count, [s.count]) [k] =\n                    true ∧\n                  Concise.NativeIncidenceDiagram.LocalBook.Provable\n                      (Concise.NativeIncidenceDiagram.LocalBook.Formula.consequence t.table\n                        (Concise.NativeIncidenceDiagram.LocalBook.Before s.count, [s.count])) ∧\n                    Concise.NativeIncidenceDiagram.LocalBook.Forced Q e f\n                      (Concise.NativeIncidenceDiagram.LocalBook.Formula.consequence t.table\n                        (Concise.NativeIncidenceDiagram.LocalBook.Before s.count, [s.count]))",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGate.lean",
+      "line": 32,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Formula.keep",
+      "statement": "∀ (p : Concise.NativeIncidenceDiagram.LocalBook.Formula) {l : List Nat} {n : Nat}, n ∈ l → n ∈ p.wires l",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGate.lean",
+      "line": 42,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.idempotent_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ (x : X),\n      Concise.NativeIncidenceDiagram.LocalBook.Idempotent Q e f x ↔ Concise.NativeIncidencePlane.Bit Q e x",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGate.lean",
+      "line": 57,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.pins_signal",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i o : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Origin Q o →\n      ∀ (v : Nat → Bool),\n        Concise.NativeIncidenceDiagram.LocalBook.Pins Q e f fun n =>\n          Concise.NativeIncidenceDiagram.LocalBook.signal o e (v n)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGate.lean",
+      "line": 60,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.gate",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i o : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Origin Q o →\n      ∀ (a b : Bool) (z : X),\n        Concise.NativeIncidenceDiagram.LocalBook.Stroke Q e f\n            (Concise.NativeIncidenceDiagram.LocalBook.signal o e a)\n            (Concise.NativeIncidenceDiagram.LocalBook.signal o e b) z ↔\n          z = Concise.NativeIncidenceDiagram.LocalBook.signal o e !(a && b)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGate.lean",
+      "line": 72,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.read_matching",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i o : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Origin Q o →\n      ∀ (a : Concise.NativeIncidenceDiagram.LocalBook.Formula) (w : Nat → X) (v : Nat → Bool) {l : List Nat},\n        (∀ (n : Nat), n ∈ a.wires l → w n = Concise.NativeIncidenceDiagram.LocalBook.signal o e (v n)) →\n          ∀ (z : X),\n            Concise.NativeIncidenceDiagram.LocalBook.Formula.Draw Q e f w a z ↔\n              z =\n                Concise.NativeIncidenceDiagram.LocalBook.signal o e\n                  (Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v a)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGate.lean",
+      "line": 90,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.encode_pins",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i o : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Origin Q o →\n      ∀ {w : Nat → X},\n        Concise.NativeIncidenceDiagram.LocalBook.Pins Q e f w →\n          ∀ (l : List Nat),\n            ∃ v, ∀ (n : Nat), n ∈ l → w n = Concise.NativeIncidenceDiagram.LocalBook.signal o e (v n)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGate.lean",
+      "line": 106,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.draw_signal",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i o : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Origin Q o →\n      ∀ (a : Concise.NativeIncidenceDiagram.LocalBook.Formula) (v : Nat → Bool) (z : X),\n        Concise.NativeIncidenceDiagram.LocalBook.Formula.Draw Q e f\n            (fun n => Concise.NativeIncidenceDiagram.LocalBook.signal o e (v n)) a z ↔\n          z =\n            Concise.NativeIncidenceDiagram.LocalBook.signal o e\n              (Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v a)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGate.lean",
+      "line": 111,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.gate_output",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Idempotent Q e f x →\n      Concise.NativeIncidenceDiagram.LocalBook.Idempotent Q e f y →\n        ∃ z,\n          Concise.NativeIncidenceDiagram.LocalBook.Idempotent Q e f z ∧\n            ∀ (u : X), Concise.NativeIncidenceDiagram.LocalBook.Stroke Q e f x y u ↔ u = z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGate.lean",
+      "line": 119,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.draw_unique",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ (a : Concise.NativeIncidenceDiagram.LocalBook.Formula) {w : Nat → X},\n      Concise.NativeIncidenceDiagram.LocalBook.Pins Q e f w →\n        ∃ z,\n          Concise.NativeIncidenceDiagram.LocalBook.Idempotent Q e f z ∧\n            ∀ (y : X), Concise.NativeIncidenceDiagram.LocalBook.Formula.Draw Q e f w a y ↔ y = z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGate.lean",
+      "line": 126,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.forced_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ (a : Concise.NativeIncidenceDiagram.LocalBook.Formula),\n      Concise.NativeIncidenceDiagram.LocalBook.Forced Q e f a ↔\n        Concise.NativeIncidenceDiagram.LocalBook.Provable a",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGate.lean",
+      "line": 140,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.refute_or_prove",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ (a : Concise.NativeIncidenceDiagram.LocalBook.Formula),\n      Concise.NativeIncidenceDiagram.LocalBook.Provable a ∨\n        ∃ w z,\n          Concise.NativeIncidenceDiagram.LocalBook.Pins Q e f w ∧\n            Concise.NativeIncidencePlane.Origin Q z ∧\n              Concise.NativeIncidenceDiagram.LocalBook.Formula.Draw Q e f w a z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGram.lean",
+      "line": 20,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.gram_ratios",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y a b c d j : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.SignedForm Q e f true y y b →\n      Concise.NativeIncidenceDiagram.SignedForm Q e f true x y c →\n        Concise.NativeIncidencePlane.Conjugate Q e f c d →\n          Concise.NativeIncidencePlane.Times Q e f a b j →\n            Concise.NativeIncidencePlane.Times Q e f c d j →\n              ¬Concise.NativeIncidencePlane.Origin Q b →\n                ∃ t,\n                  Concise.NativeIncidencePlane.Radial Q e t ∧\n                    Concise.NativeIncidencePlane.Times Q e f t b c ∧\n                      Concise.NativeIncidencePlane.Times Q e f t d a",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGram.lean",
+      "line": 34,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.gram_residual_zero",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z t v w : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.Scale Q e f t y v →\n      Concise.NativeIncidencePlane.AddPoint Q e f v z x →\n        Concise.NativeIncidencePlane.Plus Q e f e w t →\n          Concise.NativeIncidencePlane.Pairing Q e f z x w →\n            Concise.NativeIncidencePlane.Pairing Q e f z y w →\n              ∃ b c o,\n                Concise.NativeIncidencePlane.Pairing Q e f z z b ∧\n                  Concise.NativeIncidenceDiagram.NormGraph Q e f w c ∧\n                    Concise.NativeIncidencePlane.Plus Q e f b c o ∧ Concise.NativeIncidencePlane.Origin Q o",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGram.lean",
+      "line": 52,
+      "private": true,
+      "name": "_private.NativePositiveGram.0.Concise.NativeIncidenceDiagram.LocalBook.Three.residual_trivial",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i z w b c d : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    (∀ (u : X), ¬Q u u) →\n      Concise.NativeIncidencePlane.Pairing Q e f z z b →\n        Concise.NativeIncidenceDiagram.NormGraph Q e f w c →\n          Concise.NativeIncidencePlane.Plus Q e f b c d →\n            Concise.NativeIncidencePlane.Origin Q d →\n              Concise.NativeIncidencePlane.Origin Q z ∧ Concise.NativeIncidencePlane.Origin Q w",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGram.lean",
+      "line": 62,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.gram_projected_row",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z t v w : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.Scale Q e f t y v →\n      Concise.NativeIncidencePlane.AddPoint Q e f v z x →\n        Concise.NativeIncidencePlane.Plus Q e f e w t →\n          Concise.NativeIncidencePlane.Origin Q z →\n            Concise.NativeIncidencePlane.Origin Q w → Concise.NativeIncidenceDiagram.LocalBook.SameRow Q x y",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGram.lean",
+      "line": 73,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.row_of_quadrance_zero",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y q : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    (∀ (u : X), ¬Q u u) →\n      Concise.NativeIncidenceDiagram.Quadrance Q e f true x y q →\n        Concise.NativeIncidencePlane.Origin Q q → Concise.NativeIncidenceDiagram.LocalBook.SameRow Q x y",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGram.lean",
+      "line": 90,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.quadrance_row",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y q : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    (∀ (u : X), ¬Q u u) →\n      Concise.NativeIncidenceDiagram.Quadrance Q e f true x y q →\n        (Concise.NativeIncidencePlane.Origin Q q ↔ Concise.NativeIncidenceDiagram.LocalBook.SameRow Q x y)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGram.lean",
+      "line": 94,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.metric_iff_clean_stable",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    (Concise.NativeIncidenceDiagram.MetricLaws Q e f ↔\n      (∀ (u : X), ¬Q u u) ∧ Concise.NativeIncidenceDiagram.StableEquality X)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGramLinearity.lean",
+      "line": 13,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.PencilMoves.gram_axis",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f x y z : X},\n  Concise.NativeIncidencePlane.Pairing Q e f x y z → Concise.NativeIncidencePlane.Radial Q e z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGramLinearity.lean",
+      "line": 19,
+      "private": true,
+      "name": "_private.NativePositiveGramLinearity.0.Concise.NativeIncidenceDiagram.PencilMoves.interchange",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i a b c d x y t u v : X},\n  Concise.NativeIncidenceDiagram.PencilMoves Q e f →\n    Concise.NativeIncidenceDiagram.Reflection Q e f i →\n      Concise.NativeIncidenceDiagram.Projection Q e f →\n        ¬Concise.NativeIncidenceDiagram.Box Q →\n          Concise.NativeIncidencePlane.Plus Q e f a b u →\n            Concise.NativeIncidencePlane.Plus Q e f c d v →\n              Concise.NativeIncidencePlane.Plus Q e f a c x →\n                Concise.NativeIncidencePlane.Plus Q e f b d y →\n                  Concise.NativeIncidencePlane.Plus Q e f x y t →\n                    Concise.NativeIncidencePlane.Plus Q e f u v t",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGramLinearity.lean",
+      "line": 29,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.PencilMoves.gram_add",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z k u v w : X},\n  Concise.NativeIncidenceDiagram.PencilMoves Q e f →\n    Concise.NativeIncidenceDiagram.Reflection Q e f i →\n      Concise.NativeIncidenceDiagram.Projection Q e f →\n        ¬Concise.NativeIncidenceDiagram.Box Q →\n          Concise.NativeIncidencePlane.AddPoint Q e f x y z →\n            Concise.NativeIncidencePlane.Pairing Q e f x k u →\n              Concise.NativeIncidencePlane.Pairing Q e f y k v →\n                Concise.NativeIncidencePlane.Pairing Q e f z k w →\n                  Concise.NativeIncidencePlane.Plus Q e f u v w",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGramLinearity.lean",
+      "line": 49,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.PencilMoves.gram_multiple",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i t : X},\n  Concise.NativeIncidenceDiagram.PencilMoves Q e f →\n    Concise.NativeIncidenceDiagram.Reflection Q e f i →\n      Concise.NativeIncidenceDiagram.Projection Q e f →\n        Concise.NativeIncidencePlane.Radial Q e t →\n          ∀ (x : X), ∃ y, Concise.NativeIncidenceDiagram.Scale Q e f t x y",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGramLinearity.lean",
+      "line": 56,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.PencilMoves.gram_scale",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y t k u v : X},\n  Concise.NativeIncidenceDiagram.PencilMoves Q e f →\n    Concise.NativeIncidenceDiagram.Reflection Q e f i →\n      Concise.NativeIncidenceDiagram.Projection Q e f →\n        ¬Concise.NativeIncidenceDiagram.Box Q →\n          Concise.NativeIncidenceDiagram.Scale Q e f t x y →\n            Concise.NativeIncidencePlane.Pairing Q e f x k u →\n              Concise.NativeIncidencePlane.Pairing Q e f y k v →\n                Concise.NativeIncidencePlane.Times Q e f t u v",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveGramLinearity.lean",
+      "line": 76,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.PencilMoves.gram_residual",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i b c x y z t k v w : X},\n  Concise.NativeIncidenceDiagram.PencilMoves Q e f →\n    Concise.NativeIncidenceDiagram.Reflection Q e f i →\n      Concise.NativeIncidenceDiagram.Projection Q e f →\n        ¬Concise.NativeIncidenceDiagram.Box Q →\n          Concise.NativeIncidenceDiagram.Scale Q e f t y v →\n            Concise.NativeIncidencePlane.AddPoint Q e f v z x →\n              Concise.NativeIncidencePlane.Plus Q e f e w t →\n                Concise.NativeIncidenceDiagram.SignedForm Q e f true x k b →\n                  Concise.NativeIncidenceDiagram.SignedForm Q e f true y k c →\n                    Concise.NativeIncidencePlane.Times Q e f t c b →\n                      Concise.NativeIncidencePlane.Pairing Q e f z k w",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveInfinite.lean",
+      "line": 18,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.listed_proper",
+      "statement": "∀ {r : Concise.NativeClosureProof.Rule}, Concise.NativeIncidenceDiagram.LocalBook.Listed r → ¬r.snd ∈ r.fst",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveInfinite.lean",
+      "line": 23,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.listed_cover",
+      "statement": "∀ (n : Nat), ∃ r, Concise.NativeIncidenceDiagram.LocalBook.Listed r ∧ r.snd = n",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveInfinite.lean",
+      "line": 29,
+      "private": true,
+      "name": "_private.NativePositiveInfinite.0.Concise.NativeIncidenceDiagram.LocalBook.first_bounds",
+      "statement": "∀ {r : Concise.NativeClosureProof.Rule},\n  r ∈ Concise.NativeIncidenceDiagram.LocalBook.rules → (∃ j, j ∈ r.fst) ∧ ∀ (j : Nat), j ∈ r.fst → j < 17",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveInfinite.lean",
+      "line": 37,
+      "private": true,
+      "name": "_private.NativePositiveInfinite.0.Concise.NativeIncidenceDiagram.LocalBook.listed_split",
+      "statement": "∀ {r : Concise.NativeClosureProof.Rule},\n  Concise.NativeIncidenceDiagram.LocalBook.Listed r →\n    r ∈ Concise.NativeIncidenceDiagram.LocalBook.rules ∨\n      17 ≤ r.snd ∧ (∃ j, j ∈ r.fst) ∧ ∀ (j : Nat), j ∈ r.fst → j < r.snd",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveInfinite.lean",
+      "line": 59,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.listed_nonempty",
+      "statement": "∀ {r : Concise.NativeClosureProof.Rule}, Concise.NativeIncidenceDiagram.LocalBook.Listed r → ∃ j, j ∈ r.fst",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveInfinite.lean",
+      "line": 62,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation.first",
+      "statement": "∀ {V : Concise.NativeClosureProof.Interpretation},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation V →\n    Concise.NativeIncidenceDiagram.LocalBook.Equation fun j => V j ∧ j < 17",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveInfinite.lean",
+      "line": 74,
+      "private": true,
+      "name": "_private.NativePositiveInfinite.0.Concise.NativeIncidenceDiagram.LocalBook.infinite_equivalent",
+      "statement": "∀ {V : Concise.NativeClosureProof.Interpretation},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation V → ∀ (n : Nat), V n ↔ V 16",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveInfinite.lean",
+      "line": 94,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.infinite_iff",
+      "statement": "∀ {V : Concise.NativeClosureProof.Interpretation},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation V ↔ ∀ (j : Nat), V j ↔ V 16",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveInfinite.lean",
+      "line": 104,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.infinite_nonempty_iff",
+      "statement": "∀ {V : Concise.NativeClosureProof.Interpretation},\n  (Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation V ∧ ∃ n, V n) ↔ ∀ (n : Nat), V n",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveInfinite.lean",
+      "line": 111,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.unique_infinite",
+      "statement": "∀ {V W : Concise.NativeClosureProof.Interpretation},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation V →\n    (∃ n, V n) →\n      Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation W → (∃ n, W n) → ∀ (n : Nat), V n ↔ W n",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveInfiniteControl.lean",
+      "line": 18,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.constant_equation",
+      "statement": "∀ (P : Prop), Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation fun x => P",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveInfiniteControl.lean",
+      "line": 21,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation.represented",
+      "statement": "∀ {V : Concise.NativeClosureProof.Interpretation},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation V →\n    ∀ {P : Prop} {n : Nat}, (V n ↔ P) → ((∃ j, V j) ↔ P)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveInfiniteControl.lean",
+      "line": 26,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.constant_nonempty",
+      "statement": "∀ (P : Prop), ((Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation fun x => P) ∧ ∃ x, P) ↔ P",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveInfiniteControl.lean",
+      "line": 31,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.equation_does_not_force",
+      "statement": "∀ (n : Nat),\n  ¬∀ (V : Concise.NativeClosureProof.Interpretation),\n      Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation V → V n",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveInfiniteControl.lean",
+      "line": 34,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.support_reflection_iff",
+      "statement": "∀ (n : Nat) (P : Prop),\n  (∀ (V : Concise.NativeClosureProof.Interpretation),\n      Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation V → (V n ↔ P) → ∃ j, V j) ↔\n    P",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveInfiniteControl.lean",
+      "line": 40,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.listed_single_head",
+      "statement": "∀ {r a : Concise.NativeClosureProof.Rule},\n  Concise.NativeIncidenceDiagram.LocalBook.Listed r →\n    Concise.NativeIncidenceDiagram.LocalBook.Listed a → a.snd = r.snd → a = r",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveInfiniteControl.lean",
+      "line": 50,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.listed_erasure",
+      "statement": "∀ {r : Concise.NativeClosureProof.Rule},\n  Concise.NativeIncidenceDiagram.LocalBook.Listed r →\n    (∀ (a : Concise.NativeClosureProof.Rule),\n        Concise.NativeIncidenceDiagram.LocalBook.Listed a →\n          a ≠ r →\n            Concise.NativeClosureProof.Holds\n                (Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth\n                  (Concise.NativeIncidenceDiagram.LocalBook.Missing r.snd))\n                a.fst →\n              Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth\n                (Concise.NativeIncidenceDiagram.LocalBook.Missing r.snd) a.snd) ∧\n      Concise.NativeClosureProof.Holds\n          (Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth\n            (Concise.NativeIncidenceDiagram.LocalBook.Missing r.snd))\n          r.fst ∧\n        ¬Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth\n            (Concise.NativeIncidenceDiagram.LocalBook.Missing r.snd) r.snd",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveInfiniteControl.lean",
+      "line": 56,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.listed_independent",
+      "statement": "∀ {T : Concise.NativeClosureProof.Table} {r : Concise.NativeClosureProof.Rule},\n  Concise.NativeIncidenceDiagram.LocalBook.Listed r →\n    (∀ (a : Concise.NativeClosureProof.Rule),\n        a ∈ T → Concise.NativeIncidenceDiagram.LocalBook.Listed a ∧ a ≠ r) →\n      ¬∃ p,\n          Concise.NativeIncidenceDiagram.LocalCheck.check T\n              (Concise.NativeIncidenceDiagram.LocalBook.TestRule r) p =\n            true",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveInfiniteControl.lean",
+      "line": 64,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.listed_countermodel",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {T : Concise.NativeClosureProof.Table}\n  {r : Concise.NativeClosureProof.Rule},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Listed r →\n      (∀ (a : Concise.NativeClosureProof.Rule),\n          a ∈ T → Concise.NativeIncidenceDiagram.LocalBook.Listed a ∧ a ≠ r) →\n        ¬Concise.NativeIncidenceDiagram.LocalBook.Forced Q e f\n              (Concise.NativeIncidenceDiagram.LocalBook.Formula.consequence T\n                (Concise.NativeIncidenceDiagram.LocalBook.TestRule r)) ∧\n          ∃ o w,\n            Concise.NativeIncidencePlane.Origin Q o ∧\n              Concise.NativeIncidenceDiagram.LocalBook.Pins Q e f w ∧\n                Concise.NativeIncidenceDiagram.LocalBook.Formula.Draw Q e f w\n                    (Concise.NativeIncidenceDiagram.LocalBook.Formula.manual T) e ∧\n                  Concise.NativeIncidenceDiagram.LocalBook.Formula.Draw Q e f w\n                      (Concise.NativeIncidenceDiagram.LocalBook.Formula.wiresOn r.fst) e ∧\n                    Concise.NativeIncidenceDiagram.LocalBook.Formula.Draw Q e f w\n                      (Concise.NativeIncidenceDiagram.LocalBook.Formula.wiresOn [r.snd]) o",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveLogic.lean",
+      "line": 42,
+      "private": true,
+      "name": "_private.NativePositiveLogic.0.Concise.NativeIncidenceDiagram.LocalBook.Conflict.push",
+      "statement": "∀ {t : List Nat} {n : Nat} {v : Nat → Bool} {x : Bool},\n  v n = x → (∀ (j : Nat), j ∈ t → v j = x) → ∀ (j : Nat), j ∈ n :: t → v j = x",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveLogic.lean",
+      "line": 49,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Conflict.sound",
+      "statement": "∀ {t f : List Nat} {s : List Concise.NativeIncidenceDiagram.LocalBook.Demand},\n  Concise.NativeIncidenceDiagram.LocalBook.Conflict t f s →\n    ∀ (v : Nat → Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Conflict.Matches v t f →\n        Concise.NativeIncidenceDiagram.LocalBook.Conflict.Meets v s → False",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveLogic.lean",
+      "line": 85,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Conflict.assigned",
+      "statement": "∀ (l : List Nat) (k : Nat), Concise.NativeIncidenceDiagram.LocalBook.Conflict.assign l k = true ↔ k ∈ l",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveLogic.lean",
+      "line": 103,
+      "private": true,
+      "name": "_private.NativePositiveLogic.0.Concise.NativeIncidenceDiagram.LocalBook.Conflict.leaves",
+      "statement": "∀ (t f : List Nat),\n  Concise.NativeIncidenceDiagram.LocalBook.Conflict t f [] ∨\n    ∀ (j : Nat), j ∈ f → Concise.NativeIncidenceDiagram.LocalBook.Conflict.assign t j = false",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveLogic.lean",
+      "line": 119,
+      "private": true,
+      "name": "_private.NativePositiveLogic.0.Concise.NativeIncidenceDiagram.LocalBook.Conflict.atoms",
+      "statement": "∀ {s : List Concise.NativeIncidenceDiagram.LocalBook.Demand} (n : Nat),\n  Concise.NativeIncidenceDiagram.LocalBook.Conflict.Resolves s →\n    Concise.NativeIncidenceDiagram.LocalBook.Conflict.Resolves\n        (Concise.NativeIncidenceDiagram.LocalBook.Demand.on\n            (Concise.NativeIncidenceDiagram.LocalBook.Formula.atom n) ::\n          s) ∧\n      Concise.NativeIncidenceDiagram.LocalBook.Conflict.Resolves\n        (Concise.NativeIncidenceDiagram.LocalBook.Demand.off\n            (Concise.NativeIncidenceDiagram.LocalBook.Formula.atom n) ::\n          s)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveLogic.lean",
+      "line": 131,
+      "private": true,
+      "name": "_private.NativePositiveLogic.0.Concise.NativeIncidenceDiagram.LocalBook.Conflict.prepend",
+      "statement": "∀ (p : Concise.NativeIncidenceDiagram.LocalBook.Formula)\n  (s : List Concise.NativeIncidenceDiagram.LocalBook.Demand),\n  Concise.NativeIncidenceDiagram.LocalBook.Conflict.Resolves s →\n    Concise.NativeIncidenceDiagram.LocalBook.Conflict.Resolves\n        (Concise.NativeIncidenceDiagram.LocalBook.Demand.on p :: s) ∧\n      Concise.NativeIncidenceDiagram.LocalBook.Conflict.Resolves\n        (Concise.NativeIncidenceDiagram.LocalBook.Demand.off p :: s)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveLogic.lean",
+      "line": 157,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Conflict.resolve",
+      "statement": "∀ (s : List Concise.NativeIncidenceDiagram.LocalBook.Demand),\n  Concise.NativeIncidenceDiagram.LocalBook.Conflict.Resolves s",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveLogic.lean",
+      "line": 171,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.proof_or_counterexample",
+      "statement": "∀ (p : Concise.NativeIncidenceDiagram.LocalBook.Formula),\n  Concise.NativeIncidenceDiagram.LocalBook.Provable p ∨\n    ∃ v, Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v p = false",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveLogic.lean",
+      "line": 177,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.proof_iff",
+      "statement": "∀ (p : Concise.NativeIncidenceDiagram.LocalBook.Formula),\n  Concise.NativeIncidenceDiagram.LocalBook.Provable p ↔\n    ∀ (v : Nat → Bool), Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v p = true",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveMetric.lean",
+      "line": 30,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.SignedMetricLaws.complete",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X},\n  Concise.NativeIncidenceDiagram.SignedMetricLaws Q e f →\n    (∀ (x z : X),\n        Concise.NativeIncidencePlane.Pairing Q e f x x z →\n          (Concise.NativeIncidencePlane.Origin Q z ↔ Concise.NativeIncidencePlane.Origin Q x)) →\n      (∀ (x y : X), Concise.NativeIncidenceDiagram.MetricDomain Q e f true x y) →\n        (∀ (x y q : X),\n            Concise.NativeIncidenceDiagram.Quadrance Q e f true x y q →\n              (Concise.NativeIncidencePlane.Origin Q q ↔ x = y)) →\n          Concise.NativeIncidenceDiagram.MetricLaws Q e f",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveMetric.lean",
+      "line": 42,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.reverse_denominator",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X} {s : Bool},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.Denominator Q e f s x y z →\n      Concise.NativeIncidenceDiagram.Denominator Q e f s y x z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveMetric.lean",
+      "line": 47,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.reverse_metric",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y q t : X} {s : Bool},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.Metric Q e f s x y q t →\n      Concise.NativeIncidenceDiagram.Metric Q e f s y x q t",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveMetric.lean",
+      "line": 53,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.negative_spread",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y t : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.Spread Q e f false x y t →\n      (Concise.NativeIncidencePlane.Origin Q t ↔ Concise.NativeIncidencePlane.Pairing Q e f x y e)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveMetric.lean",
+      "line": 67,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.mixed_metric",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.SignedMetricLaws Q e f",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveMetric.lean",
+      "line": 94,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.spread_unit",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y q t : X} {s : Bool},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.Metric Q e f s x y q t → (Concise.NativeIncidencePlane.Origin Q q ↔ t = e)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveMetric.lean",
+      "line": 104,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.gram_equal",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z q u v w : X} {s : Bool},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.Denominator Q e f s x y z →\n      Concise.NativeIncidenceDiagram.SignedForm Q e f s x y u →\n        Concise.NativeIncidencePlane.Conjugate Q e f u v →\n          Concise.NativeIncidencePlane.Times Q e f u v w →\n            Concise.NativeIncidenceDiagram.Quadrance Q e f s x y q →\n              (Concise.NativeIncidencePlane.Origin Q q ↔ w = z)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveMetric.lean",
+      "line": 122,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.zero_diagonal",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x q : X} {s : Bool},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.Quadrance Q e f s x x q → Concise.NativeIncidencePlane.Origin Q q",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveMetric.lean",
+      "line": 129,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.zero_of_agreement",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y q : X} {s : Bool},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.Quadrance Q e f s x y q → ¬x ≠ y → Concise.NativeIncidencePlane.Origin Q q",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveMetric.lean",
+      "line": 136,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.zero_of_row",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y q : X} {s : Bool},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.Quadrance Q e f s x y q →\n      Concise.NativeIncidenceDiagram.LocalBook.SameRow Q x y → Concise.NativeIncidencePlane.Origin Q q",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveMetric.lean",
+      "line": 144,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.stable_of_metric",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.MetricLaws Q e f → Concise.NativeIncidenceDiagram.StableEquality X",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveNull.lean",
+      "line": 16,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.radial_iff_definite",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ((∀ (x : X), Concise.NativeIncidencePlane.Radial Q e x → ¬Q x x) ↔\n      ∀ (x z : X),\n        Concise.NativeIncidencePlane.Pairing Q e f x x z →\n          (Concise.NativeIncidencePlane.Origin Q z ↔ Concise.NativeIncidencePlane.Origin Q x))",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveNull.lean",
+      "line": 31,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.definite_of_no_loop",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    (∀ (x : X), ¬Q x x) →\n      Concise.NativeIncidencePlane.Pairing Q e f x x z →\n        (Concise.NativeIncidencePlane.Origin Q z ↔ Concise.NativeIncidencePlane.Origin Q x)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveNull.lean",
+      "line": 35,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.compact_zero_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.SignedForm Q e f true x x z →\n      (Concise.NativeIncidencePlane.Origin Q z ↔ Q x x)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveNull.lean",
+      "line": 43,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.compact_domain",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ (x y : X), Concise.NativeIncidenceDiagram.MetricDomain Q e f true x y ↔ ¬Q x x ∧ ¬Q y y",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveNull.lean",
+      "line": 57,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.no_loop_of_compact",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    (∀ (x y : X), Concise.NativeIncidenceDiagram.MetricDomain Q e f true x y) → ∀ (x : X), ¬Q x x",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveNull.lean",
+      "line": 60,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.compact_of_no_loop",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    (∀ (x : X), ¬Q x x) → ∀ (x y : X), Concise.NativeIncidenceDiagram.MetricDomain Q e f true x y",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveNull.lean",
+      "line": 63,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.no_loop_iff_compact",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ((∀ (x : X), ¬Q x x) ↔ ∀ (x y : X), Concise.NativeIncidenceDiagram.MetricDomain Q e f true x y)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveNull.lean",
+      "line": 67,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.norm_pairing",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x a b u v j : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Grid Q e f a b x →\n      Concise.NativeIncidenceDiagram.NormGraph Q e f a u →\n        Concise.NativeIncidenceDiagram.NormGraph Q e f b v →\n          Concise.NativeIncidencePlane.Plus Q e f u v j → Concise.NativeIncidencePlane.Pairing Q e f x x j",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveNull.lean",
+      "line": 73,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.two_norm_zero",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i a b u v j : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    (∀ (x : X), Concise.NativeIncidencePlane.Radial Q e x → ¬Q x x) →\n      Concise.NativeIncidenceDiagram.NormGraph Q e f a u →\n        Concise.NativeIncidenceDiagram.NormGraph Q e f b v →\n          Concise.NativeIncidencePlane.Plus Q e f u v j →\n            Concise.NativeIncidencePlane.Origin Q j →\n              Concise.NativeIncidencePlane.Origin Q a ∧ Concise.NativeIncidencePlane.Origin Q b",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveNull.lean",
+      "line": 87,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.norm_ratio",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i a c u w : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.NormGraph Q e f c w →\n      ¬Concise.NativeIncidencePlane.Origin Q c →\n        Concise.NativeIncidenceDiagram.NormGraph Q e f a u →\n          ∃ x v,\n            Concise.NativeIncidencePlane.Radial Q e x ∧\n              Concise.NativeIncidenceDiagram.NormGraph Q e f x v ∧\n                Concise.NativeIncidencePlane.Radial Q e v ∧ Concise.NativeIncidencePlane.Times Q e f w v u",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveNull.lean",
+      "line": 100,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.three_norm_zero",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i a b c u v w j o : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    (∀ (x : X), ¬Q x x) →\n      Concise.NativeIncidenceDiagram.NormGraph Q e f a u →\n        Concise.NativeIncidenceDiagram.NormGraph Q e f b v →\n          Concise.NativeIncidenceDiagram.NormGraph Q e f c w →\n            Concise.NativeIncidencePlane.Plus Q e f u v j →\n              Concise.NativeIncidencePlane.Plus Q e f j w o →\n                Concise.NativeIncidencePlane.Origin Q o →\n                  Concise.NativeIncidencePlane.Origin Q a ∧\n                    Concise.NativeIncidencePlane.Origin Q b ∧ Concise.NativeIncidencePlane.Origin Q c",
+      "axioms": []
+    },
+    {
+      "file": "NativePositivePressure.lean",
+      "line": 23,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Pressure.no_box",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Pressure Q e f i → ¬Concise.NativeIncidenceDiagram.Box Q",
+      "axioms": []
+    },
+    {
+      "file": "NativePositivePressure.lean",
+      "line": 26,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Pressure.moves",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Pressure Q e f i → Concise.NativeIncidenceDiagram.PencilMoves Q e f",
+      "axioms": []
+    },
+    {
+      "file": "NativePositivePressure.lean",
+      "line": 28,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Pressure.reflection",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Pressure Q e f i →\n    Concise.NativeIncidenceDiagram.Reflection Q e f i",
+      "axioms": []
+    },
+    {
+      "file": "NativePositivePressure.lean",
+      "line": 30,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Pressure.projection",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Pressure Q e f i → Concise.NativeIncidenceDiagram.Projection Q e f",
+      "axioms": []
+    },
+    {
+      "file": "NativePositivePressure.lean",
+      "line": 32,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Pressure.limits",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Pressure Q e f i →\n    Concise.NativeIncidenceDiagram.PointTests Q e f i",
+      "axioms": []
+    },
+    {
+      "file": "NativePositivePressure.lean",
+      "line": 34,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Pressure.separation",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Pressure Q e f i → Concise.NativeIncidenceDiagram.RowSeparation Q",
+      "axioms": []
+    },
+    {
+      "file": "NativePositivePressure.lean",
+      "line": 41,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Pressure.point",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Pressure Q e f i →\n    Concise.NativeIncidenceDiagram.PointGround Q e f i",
+      "axioms": []
+    },
+    {
+      "file": "NativePositivePressure.lean",
+      "line": 46,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Pressure.step",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Pressure Q e f i →\n    ∀ {m n : Nat},\n      Concise.NativeIncidenceDiagram.PointNatLE Q e f m n →\n        Concise.NativeIncidenceDiagram.PointNatLE Q e f m n.succ",
+      "axioms": []
+    },
+    {
+      "file": "NativePositivePressure.lean",
+      "line": 62,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Pressure.sparse",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Pressure Q e f i →\n    Concise.NativeIncidenceDiagram.SparseTests Q e f i",
+      "axioms": []
+    },
+    {
+      "file": "NativePositivePressure.lean",
+      "line": 74,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Pressure.ground",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Pressure Q e f i →\n    Concise.NativeIncidenceDiagram.LocalGround Q e f i",
+      "axioms": []
+    },
+    {
+      "file": "NativePositivePressure.lean",
+      "line": 80,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Pressure.twenty",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Pressure Q e f i →\n    ∀ (n : Nat), n < 20 → Concise.NativeIncidenceDiagram.LocalBook.readings Q e f i n",
+      "axioms": []
+    },
+    {
+      "file": "NativePositivePressure.lean",
+      "line": 100,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Pressure.valid",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Pressure Q e f i →\n    Concise.NativeClosureProof.Models (Concise.NativeIncidenceDiagram.LocalBook.readings Q e f i)\n      Concise.NativeIncidenceDiagram.LocalBook.extended",
+      "axioms": []
+    },
+    {
+      "file": "NativePositivePressure.lean",
+      "line": 106,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Pressure.three",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Pressure Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i",
+      "axioms": []
+    },
+    {
+      "file": "NativePositivePressure.lean",
+      "line": 120,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.pressure_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Pressure Q e f i ↔\n    Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i",
+      "axioms": []
+    },
+    {
+      "file": "NativePositivePrinciples.lean",
+      "line": 28,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.ChoiceWitness.use_iff",
+      "statement": "∀ (P : Prop),\n  Concise.NativeIncidenceDiagram.LocalBook.ChoiceWitness → P ↔ ∀ (a : {α : Sort u} → Nonempty α → α), P",
+      "axioms": []
+    },
+    {
+      "file": "NativePositivePrinciples.lean",
+      "line": 34,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.propositional_instances",
+      "statement": "Concise.NativeIncidenceDiagram.LocalBook.ChoiceWitness ∧\n  Concise.NativeIncidenceDiagram.LocalBook.RelatedQuotients",
+      "axioms": []
+    },
+    {
+      "file": "NativePositivePrinciples.lean",
+      "line": 44,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation.address_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n      (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i) →\n    ∀ (j : Nat) (P : Prop), (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i j ↔ P) ↔ P",
+      "axioms": []
+    },
+    {
+      "file": "NativePositivePrinciples.lean",
+      "line": 49,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation.representation_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n      (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i) →\n    ∀ (P : Prop), (∃ j, Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i j ↔ P) ↔ P",
+      "axioms": []
+    },
+    {
+      "file": "NativePositivePrinciples.lean",
+      "line": 54,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation.principles_at",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n      (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i) →\n    ∀ (j k m : Nat),\n      ((Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i j ↔\n            Concise.NativeIncidenceDiagram.LocalBook.PropEquality) ↔\n          Concise.NativeIncidenceDiagram.LocalBook.PropEquality) ∧\n        ((Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i k ↔\n              Concise.NativeIncidenceDiagram.LocalBook.RelatedQuotients) ↔\n            Concise.NativeIncidenceDiagram.LocalBook.RelatedQuotients) ∧\n          ((Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i m ↔\n              Concise.NativeIncidenceDiagram.LocalBook.ChoiceWitness) ↔\n            Concise.NativeIncidenceDiagram.LocalBook.ChoiceWitness)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositivePrinciples.lean",
+      "line": 60,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation.principles_somewhere",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n      (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i) →\n    (((∃ j,\n          Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i j ↔\n            Concise.NativeIncidenceDiagram.LocalBook.PropEquality) ∧\n        (∃ k,\n            Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i k ↔\n              Concise.NativeIncidenceDiagram.LocalBook.RelatedQuotients) ∧\n          ∃ m,\n            Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i m ↔\n              Concise.NativeIncidenceDiagram.LocalBook.ChoiceWitness) ↔\n      Concise.NativeIncidenceDiagram.LocalBook.PropEquality ∧\n        Concise.NativeIncidenceDiagram.LocalBook.RelatedQuotients ∧\n          Concise.NativeIncidenceDiagram.LocalBook.ChoiceWitness)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositivePrinciples.lean",
+      "line": 68,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation.not_all_represented",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n      (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i) →\n    ¬∀ (P : Prop), ∃ j, Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i j ↔ P",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveReflection.lean",
+      "line": 53,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.SupportedExactly.models",
+      "statement": "∀ {T : Concise.NativeClosureProof.Table} {V : Concise.NativeClosureProof.Interpretation},\n  Concise.NativeIncidenceDiagram.LocalBook.SupportedExactly T V → Concise.NativeClosureProof.Models V T",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveReflection.lean",
+      "line": 56,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.SupportedExactly.single",
+      "statement": "∀ {T : Concise.NativeClosureProof.Table} {V : Concise.NativeClosureProof.Interpretation},\n  Concise.NativeIncidenceDiagram.LocalBook.SupportedExactly T V →\n    (∀ (r : Concise.NativeClosureProof.Rule), r ∈ T → ¬r.snd ∈ r.fst) →\n      Concise.NativeIncidenceDiagram.LocalCheck.Single T V",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveReflection.lean",
+      "line": 60,
+      "private": true,
+      "name": "_private.NativePositiveReflection.0.Concise.NativeIncidenceDiagram.LocalBook.premise_iff",
+      "statement": "∀ {V : Concise.NativeClosureProof.Interpretation} {v : Nat → Bool},\n  (∀ (n : Nat), Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth v n ↔ V n) →\n    ∀ (xs : List Nat),\n      Concise.NativeClosureProof.Holds (Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth v) xs ↔\n        Concise.NativeClosureProof.Holds V xs",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveReflection.lean",
+      "line": 64,
+      "private": true,
+      "name": "_private.NativePositiveReflection.0.Concise.NativeIncidenceDiagram.LocalBook.rule_iff",
+      "statement": "∀ {V : Concise.NativeClosureProof.Interpretation} {v : Nat → Bool},\n  (∀ (n : Nat), Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth v n ↔ V n) →\n    ∀ (r : Concise.NativeClosureProof.Rule),\n      Concise.NativeClosureProof.Valid (Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth v) r ↔\n        Concise.NativeClosureProof.Valid V r",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveReflection.lean",
+      "line": 69,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.on_points",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i o : X} {T : Concise.NativeClosureProof.Table}\n  {V : Concise.NativeClosureProof.Interpretation} {v : Nat → Bool},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Origin Q o →\n      (∀ (n : Nat), Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth v n ↔ V n) →\n        Concise.NativeClosureProof.Models V T →\n          Concise.NativeIncidenceDiagram.LocalBook.OnPoints Q e f T V fun n =>\n            Concise.NativeIncidenceDiagram.LocalBook.signal o e (v n)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveReflection.lean",
+      "line": 90,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.certificate",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {T : Concise.NativeClosureProof.Table}\n  {V : Concise.NativeClosureProof.Interpretation} {v : Nat → Bool},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.SupportedExactly T V →\n      (∀ (r : Concise.NativeClosureProof.Rule), r ∈ T → ¬r.snd ∈ r.fst) →\n        (∀ (n : Nat), Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth v n ↔ V n) →\n          Concise.NativeIncidenceDiagram.LocalBook.Certificate Q e f i T V",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveReflection.lean",
+      "line": 101,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Certificate.recover",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {T : Concise.NativeClosureProof.Table}\n  {V : Concise.NativeClosureProof.Interpretation},\n  Concise.NativeIncidenceDiagram.LocalBook.Certificate Q e f i T V →\n    ∀ (n : Nat),\n      V n →\n        ∃ xs k,\n          ¬n ∈ xs ∧\n            Concise.NativeClosureProof.Holds V xs ∧\n              Concise.NativeIncidenceDiagram.LocalCheck.check T (xs, [n]) [k] = true ∧\n                Concise.NativeIncidenceDiagram.LocalBook.Forced Q e f\n                    (Concise.NativeIncidenceDiagram.LocalBook.Formula.consequence T (xs, [n])) ∧\n                  Concise.NativeIncidenceDiagram.LocalBook.Provable\n                    (Concise.NativeIncidenceDiagram.LocalBook.Formula.consequence T (xs, [n]))",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRows.lean",
+      "line": 42,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.RowPoint.equal",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e : X} {u v : Concise.NativeIncidenceDiagram.RowPoint Q e},\n  u.first = v.first → u.second = v.second → u = v",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRows.lean",
+      "line": 81,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.row_name",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ (x : X),\n      ∃ u,\n        Concise.NativeIncidenceDiagram.RowPoint.Rep f u x ∧\n          ∀ (v : Concise.NativeIncidenceDiagram.RowPoint Q e),\n            Concise.NativeIncidenceDiagram.RowPoint.Rep f v x → v = u",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRows.lean",
+      "line": 89,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.row_onto",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ (u : Concise.NativeIncidenceDiagram.RowPoint Q e),\n      ∃ x, Concise.NativeIncidenceDiagram.RowPoint.Rep f u x",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRows.lean",
+      "line": 92,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.row_alternative",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ (u v : Concise.NativeIncidenceDiagram.RowPoint Q e), u = v ∨ u ≠ v",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRows.lean",
+      "line": 100,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.row_stable",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.StableEquality (Concise.NativeIncidenceDiagram.RowPoint Q e)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRows.lean",
+      "line": 103,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.row_equal",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X} {u v : Concise.NativeIncidenceDiagram.RowPoint Q e},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.RowPoint.Rep f u x →\n      Concise.NativeIncidenceDiagram.RowPoint.Rep f v y →\n        (Concise.NativeIncidenceDiagram.LocalBook.SameRow Q x y ↔ u = v)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRows.lean",
+      "line": 109,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.row_edge",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X} {u v : Concise.NativeIncidenceDiagram.RowPoint Q e},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.RowPoint.Rep f u x →\n      Concise.NativeIncidenceDiagram.RowPoint.Rep f v y →\n        (Concise.NativeIncidenceDiagram.RowPoint.Edge f u v ↔ Q x y)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRows.lean",
+      "line": 116,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.row_extensional",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ (u v : Concise.NativeIncidenceDiagram.RowPoint Q e),\n      (∀ (w : Concise.NativeIncidenceDiagram.RowPoint Q e),\n          Concise.NativeIncidenceDiagram.RowPoint.Edge f u w ↔\n            Concise.NativeIncidenceDiagram.RowPoint.Edge f v w) ↔\n        u = v",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRows.lean",
+      "line": 126,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.row_zero",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X} {u : Concise.NativeIncidenceDiagram.RowPoint Q e},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.RowPoint.Rep f u x → (u.Zero ↔ Concise.NativeIncidencePlane.Origin Q x)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRows.lean",
+      "line": 135,
+      "private": true,
+      "name": "_private.NativePositiveRows.0.Concise.NativeIncidenceDiagram.LocalBook.Three.change_pair",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z a b : X} {u v : Concise.NativeIncidenceDiagram.RowPoint Q e},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.RowPoint.Rep f u x →\n      Concise.NativeIncidenceDiagram.RowPoint.Rep f v y →\n        Concise.NativeIncidenceDiagram.RowPoint.Rep f u a →\n          Concise.NativeIncidenceDiagram.RowPoint.Rep f v b →\n            Concise.NativeIncidencePlane.Pairing Q e f x y z →\n              Concise.NativeIncidencePlane.Pairing Q e f a b z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRows.lean",
+      "line": 143,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.row_pair",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X} {u v : Concise.NativeIncidenceDiagram.RowPoint Q e},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.RowPoint.Rep f u x →\n      Concise.NativeIncidenceDiagram.RowPoint.Rep f v y →\n        (Concise.NativeIncidenceDiagram.RowPoint.Pair f u v z ↔\n          Concise.NativeIncidencePlane.Pairing Q e f x y z)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRows.lean",
+      "line": 146,
+      "private": true,
+      "name": "_private.NativePositiveRows.0.Concise.NativeIncidenceDiagram.LocalBook.Three.change_form",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z a b : X} {s : Bool}\n  {u v : Concise.NativeIncidenceDiagram.RowPoint Q e},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.RowPoint.Rep f u x →\n      Concise.NativeIncidenceDiagram.RowPoint.Rep f v y →\n        Concise.NativeIncidenceDiagram.RowPoint.Rep f u a →\n          Concise.NativeIncidenceDiagram.RowPoint.Rep f v b →\n            Concise.NativeIncidenceDiagram.SignedForm Q e f s x y z →\n              Concise.NativeIncidenceDiagram.SignedForm Q e f s a b z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRows.lean",
+      "line": 152,
+      "private": true,
+      "name": "_private.NativePositiveRows.0.Concise.NativeIncidenceDiagram.LocalBook.Three.change_denom",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z a b : X} {s : Bool}\n  {u v : Concise.NativeIncidenceDiagram.RowPoint Q e},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.RowPoint.Rep f u x →\n      Concise.NativeIncidenceDiagram.RowPoint.Rep f v y →\n        Concise.NativeIncidenceDiagram.RowPoint.Rep f u a →\n          Concise.NativeIncidenceDiagram.RowPoint.Rep f v b →\n            Concise.NativeIncidenceDiagram.Denominator Q e f s x y z →\n              Concise.NativeIncidenceDiagram.Denominator Q e f s a b z",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRows.lean",
+      "line": 158,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.row_domain",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X} {s : Bool}\n  {u v : Concise.NativeIncidenceDiagram.RowPoint Q e},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.RowPoint.Rep f u x →\n      Concise.NativeIncidenceDiagram.RowPoint.Rep f v y →\n        (Concise.NativeIncidenceDiagram.RowPoint.Domain f s u v ↔\n          Concise.NativeIncidenceDiagram.MetricDomain Q e f s x y)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRows.lean",
+      "line": 164,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.row_value",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y q t : X} {s : Bool}\n  {u v : Concise.NativeIncidenceDiagram.RowPoint Q e},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.RowPoint.Rep f u x →\n      Concise.NativeIncidenceDiagram.RowPoint.Rep f v y →\n        (Concise.NativeIncidenceDiagram.RowPoint.Value f s u v q t ↔\n          Concise.NativeIncidenceDiagram.Metric Q e f s x y q t)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRows.lean",
+      "line": 170,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.row_quadrance",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y q : X} {s : Bool}\n  {u v : Concise.NativeIncidenceDiagram.RowPoint Q e},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.RowPoint.Rep f u x →\n      Concise.NativeIncidenceDiagram.RowPoint.Rep f v y →\n        (Concise.NativeIncidenceDiagram.RowPoint.Quad f s u v q ↔\n          Concise.NativeIncidenceDiagram.Quadrance Q e f s x y q)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRows.lean",
+      "line": 174,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.row_spread",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y t : X} {s : Bool}\n  {u v : Concise.NativeIncidenceDiagram.RowPoint Q e},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.RowPoint.Rep f u x →\n      Concise.NativeIncidenceDiagram.RowPoint.Rep f v y →\n        (Concise.NativeIncidenceDiagram.RowPoint.Spr f s u v t ↔\n          Concise.NativeIncidenceDiagram.Spread Q e f s x y t)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRows.lean",
+      "line": 178,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.row_laws_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    (Concise.NativeIncidenceDiagram.RowPoint.MetricLaws Q e f ↔ ∀ (x : X), ¬Q x x)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRules.lean",
+      "line": 30,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Formula.eval_negative",
+      "statement": "∀ (v : Nat → Bool) (p : Concise.NativeIncidenceDiagram.LocalBook.Formula),\n  Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v p.flip = true ↔\n    Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v p = false",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRules.lean",
+      "line": 34,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Formula.eval_wiresOff",
+      "statement": "∀ (v : Nat → Bool) (ns : List Nat),\n  Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v\n        (Concise.NativeIncidenceDiagram.LocalBook.Formula.wiresOff ns) =\n      true ↔\n    ∀ (n : Nat), n ∈ ns → v n = false",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRules.lean",
+      "line": 48,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Formula.eval_requests",
+      "statement": "∀ (v : Nat → Bool) (s : List Concise.NativeIncidenceDiagram.LocalBook.Demand),\n  Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v\n        (Concise.NativeIncidenceDiagram.LocalBook.Formula.requests s) =\n      true ↔\n    Concise.NativeIncidenceDiagram.LocalBook.Conflict.Meets v s",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRules.lean",
+      "line": 57,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Formula.eval_sequent",
+      "statement": "∀ (v : Nat → Bool) (t f : List Nat) (s : List Concise.NativeIncidenceDiagram.LocalBook.Demand),\n  Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v\n        (Concise.NativeIncidenceDiagram.LocalBook.Formula.sequent t f s) =\n      true ↔\n    Concise.NativeIncidenceDiagram.LocalBook.Conflict.Matches v t f →\n      Concise.NativeIncidenceDiagram.LocalBook.Conflict.Meets v s → False",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRules.lean",
+      "line": 77,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Formula.eval_exchange",
+      "statement": "∀ (v : Nat → Bool) (a b : Concise.NativeIncidenceDiagram.LocalBook.Formula),\n  Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v (a.exchange b) = true ↔\n    (Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v a = true ↔\n      Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v b = true)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRules.lean",
+      "line": 102,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.sequent_iff",
+      "statement": "∀ (t f : List Nat) (s : List Concise.NativeIncidenceDiagram.LocalBook.Demand),\n  Concise.NativeIncidenceDiagram.LocalBook.Provable\n      (Concise.NativeIncidenceDiagram.LocalBook.Formula.sequent t f s) ↔\n    Concise.NativeIncidenceDiagram.LocalBook.Conflict t f s",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRules.lean",
+      "line": 112,
+      "private": true,
+      "name": "_private.NativePositiveRules.0.Concise.NativeIncidenceDiagram.LocalBook.push_wire",
+      "statement": "∀ {v : Nat → Bool} {n : Nat} {t : List Nat} {b : Bool},\n  v n = b → (∀ (j : Nat), j ∈ t → v j = b) → ∀ (j : Nat), j ∈ n :: t → v j = b",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRules.lean",
+      "line": 119,
+      "private": true,
+      "name": "_private.NativePositiveRules.0.Concise.NativeIncidenceDiagram.LocalBook.compare",
+      "statement": "∀ (v : Nat → Bool) {p q : Concise.NativeIncidenceDiagram.LocalBook.Formula} {S T : Prop},\n  (Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v p = true ↔ S) →\n    (Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v q = true ↔ T) →\n      (S ↔ T) → Concise.NativeIncidenceDiagram.LocalBook.Formula.eval v (p.exchange q) = true",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRules.lean",
+      "line": 124,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.rule_provable",
+      "statement": "∀ {a : Concise.NativeIncidenceDiagram.LocalBook.Formula},\n  Concise.NativeIncidenceDiagram.LocalBook.SequentRule a → Concise.NativeIncidenceDiagram.LocalBook.Provable a",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRules.lean",
+      "line": 189,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.rule_laws",
+      "statement": "Concise.NativeIncidenceDiagram.LocalBook.RuleLaws Concise.NativeIncidenceDiagram.LocalBook.Provable",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveRules.lean",
+      "line": 192,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.forced_rules",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.RuleLaws (Concise.NativeIncidenceDiagram.LocalBook.Forced Q e f)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveSaturate.lean",
+      "line": 18,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.concatenate",
+      "statement": "∀ {T : Concise.NativeClosureProof.Table} {xs ys zs : List Nat} {p q : Concise.NativeClosureProof.Proof},\n  Concise.NativeIncidenceDiagram.LocalCheck.run T xs p = some ys →\n    Concise.NativeIncidenceDiagram.LocalCheck.run T ys q = some zs →\n      Concise.NativeIncidenceDiagram.LocalCheck.run T xs (p ++ q) = some zs",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveSaturate.lean",
+      "line": 39,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.saturate",
+      "statement": "∀ (T R : Concise.NativeClosureProof.Table),\n  (∀ (r : Concise.NativeClosureProof.Rule), r ∈ R → r ∈ T) →\n    ∀ (xs : List Nat),\n      ∃ p ys,\n        Concise.NativeIncidenceDiagram.LocalCheck.run T xs p = some ys ∧\n          Concise.NativeClosureProof.Holds (fun n => n ∈ ys) xs ∧\n            Concise.NativeClosureProof.Models (fun n => n ∈ ys) R",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveSaturate.lean",
+      "line": 69,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.proof_or_failure",
+      "statement": "∀ (T : Concise.NativeClosureProof.Table) (w : Concise.NativeClosureProof.Question),\n  (∃ p, Concise.NativeIncidenceDiagram.LocalCheck.check T w p = true) ∨\n    ∃ v,\n      Concise.NativeClosureProof.Models (Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth v) T ∧\n        Concise.NativeClosureProof.Holds (Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth v)\n            w.fst ∧\n          ¬Concise.NativeClosureProof.Holds (Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.Truth v)\n              w.snd",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveSaturate.lean",
+      "line": 90,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.carry",
+      "statement": "∀ {T : Concise.NativeClosureProof.Table} {V : Concise.NativeClosureProof.Interpretation} {xs ys : List Nat}\n  {p : Concise.NativeClosureProof.Proof},\n  Concise.NativeClosureProof.Models V T →\n    Concise.NativeClosureProof.Holds V xs →\n      Concise.NativeIncidenceDiagram.LocalCheck.run T xs p = some ys → Concise.NativeClosureProof.Holds V ys",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveSaturate.lean",
+      "line": 114,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.valid",
+      "statement": "∀ {T : Concise.NativeClosureProof.Table} {p : Concise.NativeClosureProof.Proof}\n  {w : Concise.NativeClosureProof.Question},\n  Concise.NativeIncidenceDiagram.LocalCheck.check T w p = true → Concise.NativeClosureProof.Entails T w",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveSaturate.lean",
+      "line": 123,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.check_iff",
+      "statement": "∀ (T : Concise.NativeClosureProof.Table) (w : Concise.NativeClosureProof.Question),\n  (∃ p, Concise.NativeIncidenceDiagram.LocalCheck.check T w p = true) ↔ Concise.NativeClosureProof.Entails T w",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveSolution.lean",
+      "line": 16,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.feedback",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n      (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i) ↔\n    Concise.NativeIncidenceDiagram.LocalBook.Pressure Q e f i ∧\n      (∀ (j : Nat), Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i j) ∧\n        (∀ (n : Nat), (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n).assertion Q e f i) ∧\n          (∀ (a : Concise.NativeIncidenceDiagram.LocalBook.Formula),\n              Concise.NativeIncidenceDiagram.LocalBook.Forced Q e f a ↔\n                Concise.NativeIncidenceDiagram.LocalBook.Provable a) ∧\n            Concise.NativeIncidenceDiagram.LocalBook.RuleLaws\n                (Concise.NativeIncidenceDiagram.LocalBook.Forced Q e f) ∧\n              Concise.NativeIncidenceDiagram.SignedMetricLaws Q e f ∧\n                (Concise.NativeIncidenceDiagram.RowPoint.MetricLaws Q e f ↔\n                    Concise.NativeIncidenceDiagram.LocalBook.TripleDefinite Q e f) ∧\n                  (Concise.NativeIncidenceDiagram.MetricLaws Q e f ↔\n                      Concise.NativeIncidenceDiagram.LocalBook.TripleDefinite Q e f ∧\n                        Concise.NativeIncidenceDiagram.StableEquality X) ∧\n                    (∀ (x : X), Concise.NativeIncidenceDiagram.DrawnPoint Q e f i x → ¬Q x x) ∧\n                      ∀ (x y : Concise.NativeIncidenceDiagram.RowPoint Q e),\n                        Concise.NativeIncidenceDiagram.RowPoint.FiniteDrawing f i x →\n                          Concise.NativeIncidenceDiagram.RowPoint.FiniteDrawing f i y →\n                            ∀ (q t : X),\n                              Concise.NativeIncidenceDiagram.RowPoint.Value f true x y q t →\n                                Concise.NativeIncidenceDiagram.NonnegRatio Q e f q ∧\n                                  Concise.NativeIncidenceDiagram.NonnegRatio Q e f t ∧\n                                    Concise.NativeIncidencePlane.Plus Q e f q t e ∧\n                                      (Concise.NativeIncidenceDiagram.PositiveRatio Q e f q ↔ x ≠ y) ∧\n                                        (Concise.NativeIncidenceDiagram.PositiveRatio Q e f t ↔\n                                          ¬Concise.NativeIncidenceDiagram.RowPoint.Edge f x y)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveSolution.lean",
+      "line": 37,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.solution_exists",
+      "statement": "∃ X Q e f i,\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n    (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePositiveSolution.lean",
+      "line": 42,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.solution_isomorphism",
+      "statement": "∀ {X Y : Type} {Q : X → X → Prop} {e f i : X} {R : Y → Y → Prop} {a b c : Y},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n      (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i) →\n    Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n        (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning R a b c) →\n      ∃ g,\n        g.send e = a ∧\n          g.send f = b ∧\n            g.send i = c ∧\n              ∀ (k : Concise.NativeIncidenceDiagram.Relabel Q R),\n                k.send e = a → k.send f = b → k.send i = c → k.send = g.send",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePositiveTable.lean",
+      "line": 15,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.before_iff",
+      "statement": "∀ {n j : Nat}, j ∈ Concise.NativeIncidenceDiagram.LocalBook.Before n ↔ j < n",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveTable.lean",
+      "line": 38,
+      "private": true,
+      "name": "_private.NativePositiveTable.0.Concise.NativeIncidenceDiagram.LocalBook.from_outputs",
+      "statement": "∀ {T : Concise.NativeClosureProof.Table} {n : Nat}, n ∈ List.map Prod.snd T → ∃ r, r ∈ T ∧ r.snd = n",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveTable.lean",
+      "line": 50,
+      "private": true,
+      "name": "_private.NativePositiveTable.0.Concise.NativeIncidenceDiagram.LocalBook.extended_bounds",
+      "statement": "∀ (r : Concise.NativeClosureProof.Rule),\n  r ∈ Concise.NativeIncidenceDiagram.LocalBook.extended → r.snd < 20 ∧ ∀ (n : Nat), n ∈ r.fst → n < 20",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveTable.lean",
+      "line": 58,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.extended_indexed",
+      "statement": "Concise.NativeIncidenceDiagram.LocalBook.Indexed Concise.NativeIncidenceDiagram.LocalBook.extended 20",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveTable.lean",
+      "line": 64,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.split_table",
+      "statement": "∀ {T : Concise.NativeClosureProof.Table} {r a : Concise.NativeClosureProof.Rule}, r ∈ T ++ [a] → r ∈ T ∨ r = a",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveTable.lean",
+      "line": 76,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Indexed.next",
+      "statement": "∀ {T : Concise.NativeClosureProof.Table} {k : Nat},\n  Concise.NativeIncidenceDiagram.LocalBook.Indexed T k →\n    Concise.NativeIncidenceDiagram.LocalBook.Indexed\n      (T ++ [(Concise.NativeIncidenceDiagram.LocalBook.Before k, k)]) k.succ",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveTriple.lean",
+      "line": 16,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.no_loop_iff_triple",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ((∀ (x : X), ¬Q x x) ↔ Concise.NativeIncidenceDiagram.LocalBook.TripleDefinite Q e f)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveTriple.lean",
+      "line": 30,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Three.triple_iff_compact",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    (Concise.NativeIncidenceDiagram.LocalBook.TripleDefinite Q e f ↔\n      ∀ (x y : X), Concise.NativeIncidenceDiagram.MetricDomain Q e f true x y)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveUnion.lean",
+      "line": 16,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.count_lower",
+      "statement": "∀ {X : Type} (Q : X → X → Prop) (e f i : X) (n : Nat),\n  20 ≤ (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n).count ∧\n    n < (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n).count",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveUnion.lean",
+      "line": 22,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.level_monotone",
+      "statement": "∀ {X : Type} {k n : Nat} (Q : X → X → Prop) (e f i : X),\n  k ≤ n →\n    (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i k).count ≤\n      (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n).count",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveUnion.lean",
+      "line": 28,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.level_agree",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {j k n : Nat},\n  k ≤ n →\n    j < (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i k).count →\n      ((Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n).value j ↔\n        (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i k).value j)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveUnion.lean",
+      "line": 36,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.union_agree",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {j k : Nat},\n  j < (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i k).count →\n    (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i j ↔\n      (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i k).value j)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveUnion.lean",
+      "line": 44,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.union_initial",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {j : Nat},\n  j < 20 →\n    (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i j ↔\n      Concise.NativeIncidenceDiagram.LocalBook.readings Q e f i j)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveUnion.lean",
+      "line": 48,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.union_original",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {j : Nat},\n  j < 17 →\n    (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i j ↔\n      Concise.NativeIncidenceDiagram.LocalBook.meaning Q e f i j)",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveUnion.lean",
+      "line": 52,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.union_certificate",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} (n : Nat),\n  Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i\n      (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n).count ↔\n    (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n).assertion Q e f i",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveUnion.lean",
+      "line": 56,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.union_complete",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  (∀ (j : Nat), Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i j) ↔\n    Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i",
+      "axioms": []
+    },
+    {
+      "file": "NativePositiveUnion.lean",
+      "line": 63,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.level_tables",
+      "statement": "∀ {X : Type} (Q : X → X → Prop) (e f i : X) (n : Nat) {r : Concise.NativeClosureProof.Rule},\n  r ∈ (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n).table ↔\n    r ∈ Concise.NativeIncidenceDiagram.LocalBook.extended ∨\n      ∃ j,\n        20 ≤ j ∧\n          j < (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n).count ∧\n            r = (Concise.NativeIncidenceDiagram.LocalBook.Before j, j)",
+      "axioms": []
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "status": "Independent norm comparison bounds review passed",
+  "unresolved": [],
+  "findings": [
+    "Given Mobile and a Turning, a Visits witness supplies a finite point and a RatioPair sample at each supplied positive squared radius. The live map provides an actual sample in a tail. For a finite multiplier, norm_sample chooses the radius so the squared norm of the scaled error is bounded by a positive half of the unit. This is an existence result for each radius.",
+    "With Spine and Anchor, represented norms yield SquareValue witnesses. The bound conversion also uses Abelian to reorder a product. The trace of a RatioPair is a SignedRatio by cancellation of its skew terms under Mobile and Turning. For complementary u and w, norm_trace uses the identity N(w) + u + u* = 1 + N(u). A bound on N(w) by a live represented half of the unit gives a nonzero represented trace. Anisotropy supplies nonvanishing in the sum argument.",
+    "NormSign allows either a represented norm or an opposite that is a represented norm. Zero satisfies the first alternative. The proof of norm_bounded_sign assumes Spine, Anchor, Abelian, Mobile, Turning, a self-adjoint finite scalar, an inverse and a visit to that inverse. The trace argument removes a signed ratio multiplier after obtaining a nonzero represented product. This result alone does not give an unconditional order decision for every scalar.",
+    "For self-adjoint k equal to x + d, norm_gap uses k times the trace of x plus N(d) equal to N(k) + N(x). When N(d) is bounded by a nonzero represented b with twice b below N(x), the product with the trace is a nonzero represented norm. The lower bound proof independently compares N(x) to twice the sum of the error bound and N(k), then cancels the doubled bound and the factor two.",
+    "At a positive squared radius r the visited-point dichotomy samples with error bound r divided by eight. A comparison of the sample norm to r divided by four gives either the required bound or a witnessed positive gap over twice the error bound. The scale proof uses a separate sample with error bound r divided by two and threshold three times r. It proves N(k) below or equal to eight times r, or r below or equal to N(k). Those alternatives can overlap.",
+    "Only norm_global among the reviewed results depends on Basis.Coverage. It treats zero directly and constructs an incident point of reciprocal squared norm for a live scalar. Coverage supplies a visit at one endpoint, and reciprocal comparison transfers the scale estimate to the other. This retains Mobile, Turning, Spine and Anchor. The independent offset theorem needs Spine, Anchor and Mobile. For each positive offset it gives a positive squared radius on which every self-adjoint error leaves a nonzero represented difference."
+  ],
+  "verification": {
+    "mode": "Source and proof review with independent checks of recorded compilations, declaration inventories and kernel submissions. No recompilation.",
+    "modules": 10,
+    "theorems": 25,
+    "definitions": 1,
+    "structures": 0,
+    "strict_log_axiom_reports": 26,
+    "direct_dependency_hashes_including_Init": 23,
+    "distinct_direct_dependencies": 9,
+    "checks": [
+      "Matched the assigned filenames to the bounds group in check_entrypoint.py. Verified the previous checkpoint, review hashes and NativeUnitBook source, receipt and artifact. Checked the latest successful strict compiler commands, ordered search paths, input and output hashes, current sources, snapshots, artifacts and dependency hashes for all ten files.",
+      "All 26 explicit declarations have empty axiom reports in the strict logs and owner inventory. The 25 theorem names, statements and source locations agree with the theorem inventory. No Mathlib or Drk import occurs.",
+      "Verified zero initial size, imports and trust level in each of the three kernel records. The initial family of six drawing definitions uses 87 submitted declarations and 11 generated recursors. The 78 intrinsic proofs use 5,188 and 92 respectively, and the 83 public proofs use 10,590 and 230. The two proof submissions match their dependency unions and include all reviewed theorems.",
+      "The 1,265 names reachable from the reviewed proofs include Bool, IntrinsicSum and earlier scalar operations. They exclude Nat, Int, List, Quot, Classical, propext, sorryAx, axioms, opaque declarations, Cover, Settled, SelectedLimits, NormComparison and UnitCoverage. Checked paths through sampling, trace, sign, the two scale tests, reciprocal transfer and the offset proof. Basis.Coverage occurs only in the dependency set of norm_global."
+    ],
+    "local_supplier_receipts": 10,
+    "latest_attempts": {
+      "NativeNormDichotomy.lean": "0001",
+      "NativeNormGap.lean": "0001",
+      "NativeNormGlobal.lean": "0002",
+      "NativeNormLower.lean": "0001",
+      "NativeNormOffset.lean": "0001",
+      "NativeNormRatio.lean": "0001",
+      "NativeNormSample.lean": "0001",
+      "NativeNormScale.lean": "0001",
+      "NativeNormSign.lean": "0002",
+      "NativeNormTrace.lean": "0001"
+    },
+    "empty_axiom_reports": 26,
+    "intrinsic_dependency_union": 1265
+  },
+  "reviewed_files": {
+    "NativeNormDichotomy.lean": "2db80c6ceadc872bf89560a047d3991b6de8662c27ee882ea4cacca3bc721c1a",
+    "NativeNormGap.lean": "3a61cc60f3b38b40ff55d92f37ea3e5705c9bf4566f62baaba9345cf408ab584",
+    "NativeNormGlobal.lean": "79059c176de4a7d8c14785ed6fa8a4b75ca4504f97bccd8fd46bb533960d23e8",
+    "NativeNormLower.lean": "9f8218a7ab312fa972619ca751e194cd16e7096f9951d5fd41fec342d9c8abba",
+    "NativeNormOffset.lean": "96b5ff5aa8010514512593558d61b63913c6f6478398db6d997213274ca3e812",
+    "NativeNormRatio.lean": "e047adfb7a4a5fc4430181b334e555f526d1b963ce68ed65085d9b9440403a4e",
+    "NativeNormSample.lean": "c13ad4a772bd4b0596b2eed85b683460502e7e9ca04a796e5cef9092bc177136",
+    "NativeNormScale.lean": "80a8303af3ff8fafc844ac97ba6d4127b938c9a1a936926d10e69ee0d4b210fc",
+    "NativeNormSign.lean": "b4806a8abc4edc0fb48879fa2d95d5a20eee40bc3bbb41d8beeb34d06d57ea85",
+    "NativeNormTrace.lean": "12a0db2750d83599ff0752d9306c2b1120fe100a6b82d61fffaf9862a4ecd924"
+  }
+}

@@ -1,0 +1,58 @@
+\appendixpage{D}{How can points check an instruction?}{app:logic}
+\running{Appendix D\enspace /\enspace Checking the rules}
+A rule may require several facts at once. To check whether the rule
+can run, ask about each fact separately and combine the answers. The
+two headings of \pglink{sec:truth}{Section 8} suffice.
+
+\topic{Combine two tests}
+Call the output of $xy+z=1$ on the two headings $N(x,y)$. This is
+the NAND operation. Applying it twice gives a test for “both”.
+\[
+ \begin{aligned}
+  \mathsf{NOT}(x)&=N(x,x),\\
+  \mathsf{AND}(x,y)&=N\bigl(N(x,y),N(x,y)\bigr).
+ \end{aligned}
+ \qquad
+ \begin{array}{c|cc}
+ \mathsf{AND}&0&1\\\hline
+ 0&0&0\\
+ 1&0&1
+ \end{array}
+\]
+Suppose a rule requires a row to meet both $u$ and $w$. Row $P$
+gives $1,1$, so the test returns $1$. Row $A$ gives $1,0$, so the
+test returns $0$. Checking one more condition just means combining
+the answer so far with the next answer.
+
+\topic{Use points to check a short proof}
+Start with a fact $F$. Give two instructions the keys $0$ and $1$.
+Use distinct axis points for the three facts $F,G,H$.
+
+{\renewcommand{\arraystretch}{1.23}
+\begin{tabularx}{\linewidth}{@{}l l L l@{}}
+\toprule
+\thead{Key} & \thead{Instruction} & \thead{Question before the step} &
+\thead{Available afterward}\\
+\midrule
+$0$ & $F\Rightarrow G$ & Is $F$ available? & $F,G$\\
+$1$ & $G\Rightarrow H$ & Is $G$ available? & $F,G,H$\\
+\bottomrule
+\end{tabularx}\par}
+
+The script $[0,1]$ reaches $H$. Reversing it fails at the first step.
+The point checker locates instructions by unit additions, tests whether
+a point occurs in a list, and combines the answers to check that every
+premise is available. An accepted step adds its output to the list.
+
+\topic{What the proof establishes}
+For finite programs with rule symbols and initial facts on the first
+axis, a script reaches the requested targets exactly when every assignment
+respecting the rules and initial facts makes all those targets true.
+The key to the converse is to assign true to exactly the reachable points.
+This assignment respects the rules, since one can concatenate scripts
+for their premises and then apply the instruction.
+
+The extended recovery system can record the justification of each
+finite stage at the next stage. This preserves the same marked solutions.
+A repair keeps the instruction and omits its conclusion from the inputs.
+The construction still uses Lean's definitions of a proof and its meaning.

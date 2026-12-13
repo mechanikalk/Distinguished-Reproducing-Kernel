@@ -1,0 +1,270 @@
+{
+  "status": "Independent projective area geometry review passed",
+  "unresolved": [],
+  "reviewed_files": {
+    "NativeAreaBase.lean": "8885ae28fd96b0ee5d3aa4ef30b6f7c6c6ba8bfaab6637b409f1f31ee31b0322",
+    "NativeAreaChart.lean": "afcadc4d286db71a63e54125fa6b7b58cf962d72f666c9c1cb6f81016eb3d550",
+    "NativeAreaCompute.lean": "bba78bfc8b833daa5abe1a425a4eeb47901df484f78b5a7fbc9df332cdea3572",
+    "NativeAreaComputeArithmetic.lean": "3db033c4e04ba76fd6a56b0529dbdb024d04c9dab010d71ebc14102a78e5d6b6",
+    "NativeAreaCross.lean": "3baa47c94022847587208569ff46b9d2c2bf7461937c56851e864bc02e60501f",
+    "NativeAreaDomain.lean": "1a0284417fee6126b954121014897efa043694beb7dd0fb705d1f3830668090a",
+    "NativeAreaFinite.lean": "04bedbd21c778e494bb274d077f913cd3710cdf1a031f3fca6a68af7a59153e2",
+    "NativeAreaGram.lean": "833a2d86ecada9ea92fede56706a1d3aad717c0afdf2a1c48a166e219753923a",
+    "NativeAreaMeasure.lean": "2b551f535c06c3e9defc96641759cc00a52b380fbd9f30e7c18f9c514b74eee2",
+    "NativeAreaMetric.lean": "1fde5f00b9df1fccebbc27af795df132d4b3c6f86cfced7b685ce103c61702a1",
+    "NativeAreaPower.lean": "e605bb7b5a29d2baf8efbf35aa92bf5d17e9af6d06d8af2c47b52364aa7a3064",
+    "NativeAreaRatio.lean": "da5664d1783307d1e6bd97f456d3e3cdebfe0182f4f4b2806208e27e0760c583",
+    "NativeAreaSample.lean": "406c8564ec559290467678c569f4e2830c0fcbb3d1000b317b5afc6ee473610b",
+    "NativeAreaSecant.lean": "9bea353936317a3b85dec107b73cece709aae5b1365f9d40b431d17c480bd1d3",
+    "NativeAreaSlope.lean": "4ffef8827e8499ada56a1830de692a23d809cfb1e27877efe61b2980140c01c6",
+    "NativeAreaStep.lean": "4fd4c6d0cb2e6a8cf6bb1ed68ab46f7eeb4681b2faf92c15a00d05728b4a00b7",
+    "NativeAreaStretch.lean": "04a153d4fdab1765a9e5699d97a1bb557a2961b4f75a2259a40a7f11d9c716f5",
+    "NativeAreaUnique.lean": "0c8f6dcb6b0be7e6a6007cbf99cb0f71ab13b97f9054675080b75ae174667ee3",
+    "NativeAreaWedge.lean": "3e87a6ea342d099a8d8568a70b449b0b62b08abbe3d072240a145dc10934d6de",
+    "NativeAreaWedgeBilinear.lean": "3c8967b5a22dd16a7243293437530ef00b94bccf53923f481a3fbdf15e7146c9",
+    "NativeAreaWedgeLinear.lean": "13975472f6d4d0d5412acdbc612feeb5577eceac4e67403559754f3665e94839",
+    "NativeAreaWedgeVector.lean": "fa7fb37453421c746a567a59f5c9c966c13af9137baaa9f3eac10de4739e7fad"
+  },
+  "findings": [
+    "Base and Chart define the affine chart by division by the shifted pairing. Under a reciprocal panel the shift is unique, vanishes exactly at an incident pair, and the chart has a representative precisely off that locus. The argument uses equality of grid labels and incidence rows where applicable. It requires no choice of a point-valued chart function.",
+    "Slope, Stretch and Unique prove an implicit equation tested against all pairing columns. Testing first against the pole direction determines the unknown pairing, then comparison against every column gives row agreement. This suffices to recover the explicit stretch graph by replacing a scaled output in its row. The uniqueness here concerns rows and does not identify arbitrary representatives.",
+    "Cross, Sample and Secant convert a nonzero finite step between regular charts to the column equation by distributivity and cancellation. For any such sample the final scale test is equivalent to Stretch. Step and Domain construct an admissible step on a regular base by trying the unit, then its double. The assumption that the unit is not self-incident excludes zero for the double. Secant is consequently equivalent to Stretch together with nonincidence on this domain. The proof requires neither a differentiability hypothesis nor a limiting process.",
+    "The four Wedge modules establish totality and uniqueness of the scalar determinant, alternation, bilinearity, preservation of linear combinations by Stretch and the determinant scaling identity. The last identity remains valid when the input area vanishes. Recovering a ratio by cancellation requires nonzero input area.",
+    "Ratio and Measure prove that every admissible nondegenerate pair yields the same scalar. The total Ratio graph assigns an origin when the chart is absent. The negative signed branch uses the opposite first input and a reciprocal relation allowing zero at zero. Equivalence to the signed dual and unique radial output use the reciprocal panel and the unit nonincidence assumption. The measurements themselves do not refer to Volume, Stretch, Cube or Dual.",
+    "Finite omits the fallback at a missing chart and uses a genuine inverse in the reciprocal branch. Soundness for either sign follows from the panel. Completeness as stated requires a nonzero signed form and unit nonincidence. These statements concern finite configurations of probes.",
+    "ComputeArithmetic and Compute recover the scalar operation graphs from special area configurations and show existence and uniqueness on the radial line. The inverse theorem requires a nonzero radial argument and gives both orders, uniqueness and cancellation. The idempotents are exactly the origin and unit, and the two gate truth tables follow. The primitive Area predicate itself expands through the existing incidence-defined product and difference graphs, so this result identifies equivalent configurations within that geometry.",
+    "Gram and Metric recover both metric readings by normalizing the determinant and the crossed product against a common nonzero diagonal rectangle. Their complement follows from the two products by cancellation. Both signs retain the exact metric domain, with no totality claim at a vanishing denominator. GramAreas uses the signed projective forms and does not presuppose the metric graph.",
+    "Power uses least closure under point increments and multiplication. Existence holds for a radial base and a marked exponent. Global uniqueness for these inputs is equivalent to NoReturn. The addition and product rules are relational implications valid before uniqueness. The comparison with operations read from a table takes Flow.Arithmetic for that table explicitly."
+  ],
+  "verification": {
+    "modules": {
+      "NativeAreaBase": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 6,
+        "receipt_sha256": "d4b18e42b48b3da1ab5b2c533c138aa2439d9345c227dc03d772e670454a5b75",
+        "artifact_sha256": "142f9021ea533dc6d437bb7ec19cdd75c898cad82f7b79762fa466f6de293163",
+        "owned_declarations": 2,
+        "owned_theorems": 0,
+        "closure_size": 27
+      },
+      "NativeAreaChart": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 7,
+        "receipt_sha256": "f1da99dce003e2a57f19767cccbe6e5f01c3fae8fddc529b60025efb52695864",
+        "artifact_sha256": "f0f002417370a6ea7237448c50ef85c58a63ed754599ab63e161d490098ade8f",
+        "owned_declarations": 9,
+        "owned_theorems": 7,
+        "closure_size": 337
+      },
+      "NativeAreaCompute": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 12,
+        "receipt_sha256": "de64000a117ab2401afa41f4aab42fe7b9099db1f69e6709f3f1ba4c530a9305",
+        "artifact_sha256": "e73394a5b551ba79a9fde9b4556d9ec2bea720dd99ce4c8e2b5092e46dc9e94a",
+        "owned_declarations": 12,
+        "owned_theorems": 8,
+        "closure_size": 203
+      },
+      "NativeAreaComputeArithmetic": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 8,
+        "receipt_sha256": "6affead1cfe1021ee1c778f86d65d98e303b43079267f91fffed35485ce5917b",
+        "artifact_sha256": "fa4699994a901a77f67a8d0bb4702a8de4c46067718ee35bd51641339c3630db",
+        "owned_declarations": 8,
+        "owned_theorems": 5,
+        "closure_size": 176
+      },
+      "NativeAreaCross": {
+        "build": "0002",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 1,
+        "receipt_sha256": "1ed69810e9721e9fb2782d8b268e20cc7c0e291d4aa1e1507483bd1b336e9de0",
+        "artifact_sha256": "3d5f7871d5e91257ebc52364ba6feb873c304f0d29d8c9324c515044b8408093",
+        "owned_declarations": 1,
+        "owned_theorems": 1,
+        "closure_size": 164
+      },
+      "NativeAreaDomain": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 3,
+        "receipt_sha256": "974836d78df432e3e162f95dfeea3a560ebea6a2c56e1678e6af6f0001d382e8",
+        "artifact_sha256": "a8e591e66be9a2fe1f7ee7506dd3606466799251c469d27193629756a854b0d1",
+        "owned_declarations": 3,
+        "owned_theorems": 3,
+        "closure_size": 366
+      },
+      "NativeAreaFinite": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 3,
+        "receipt_sha256": "bd74581d2fc9fe8b6b22273339942fc3c140fa476abad264a63b1a89e504f9c8",
+        "artifact_sha256": "d032dade3b1e12c82b636dac22a7d8ebebc513bef0fa54ce9d41083fb49ea62a",
+        "owned_declarations": 3,
+        "owned_theorems": 2,
+        "closure_size": 487
+      },
+      "NativeAreaGram": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 4,
+        "receipt_sha256": "f07ffc0be56d7119358cee77d5e8335c7bad92b18eb42dd6ec29c46f8388a60b",
+        "artifact_sha256": "cd14c3c2fc84a35e8e22d953ae63627491f9f2461c4c892ba23f087028ca4a0b",
+        "owned_declarations": 4,
+        "owned_theorems": 1,
+        "closure_size": 202
+      },
+      "NativeAreaMeasure": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 4,
+        "receipt_sha256": "9f9d0314cf978b785a1f0f67141e9014988cf5c338a1e03ca81824aca266bcd9",
+        "artifact_sha256": "147ea3e729ea573e455c197178303ef514f0d35fa080d50b6b86ee9586d52644",
+        "owned_declarations": 4,
+        "owned_theorems": 3,
+        "closure_size": 495
+      },
+      "NativeAreaMetric": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 4,
+        "receipt_sha256": "9a02506462e3aa19d17cf979c5530c56e394f50283741fe9d42cdbb2d9fb3369",
+        "artifact_sha256": "c8881914512c0019af7744319af6be00bb0e16af443c1c14706b86d7e78b9d96",
+        "owned_declarations": 4,
+        "owned_theorems": 4,
+        "closure_size": 413
+      },
+      "NativeAreaPower": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 19,
+        "receipt_sha256": "93587feb2f8dfddba5d4bfc6a4f4715fe48a49c3ff17cbd7a7c1be3a44c2422e",
+        "artifact_sha256": "eeb13d8294b193af89c8e851d00a65bcc74705db6bdfaaad8e1b7864122bf417",
+        "owned_declarations": 24,
+        "owned_theorems": 17,
+        "closure_size": 484
+      },
+      "NativeAreaRatio": {
+        "build": "0001",
+        "direct_dependencies_including_init": 4,
+        "empty_axiom_reports": 6,
+        "receipt_sha256": "c66e0cba0ebcdd94bce42e293353a9bf3aa15c4fbb3d7550365445dbe52d03b4",
+        "artifact_sha256": "753631705a5e6ad895b37432227cbcace993e982b316df13f96a55ac4d022329",
+        "owned_declarations": 6,
+        "owned_theorems": 4,
+        "closure_size": 462
+      },
+      "NativeAreaSample": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 2,
+        "receipt_sha256": "8836b3f97a6678ca74b4cf4fa5874cd0dcd2ac7e9560ca348a92110b0e597f8c",
+        "artifact_sha256": "2284fa77b1f83b5a0d6baf4827760d8ff43b22be928c7f9e8751ea94b7368962",
+        "owned_declarations": 12,
+        "owned_theorems": 6,
+        "closure_size": 191
+      },
+      "NativeAreaSecant": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 3,
+        "receipt_sha256": "9df5497b54244901dd2a3d755155839d273a9fa75637ae921588dede5f5bd395",
+        "artifact_sha256": "799b0a90d9457ad132b7f23488c147ef5d2f393a457243c6ab1e487f8c0fdc94",
+        "owned_declarations": 3,
+        "owned_theorems": 2,
+        "closure_size": 352
+      },
+      "NativeAreaSlope": {
+        "build": "0002",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 5,
+        "receipt_sha256": "3ad019d122635b6563dc74ab4ac807625a1fd09aa223c03912e8f7bfd4bf7a17",
+        "artifact_sha256": "41e0f771613e2122896b82e07f7ed2fdf2060cafa36a8fe5a8e8ed56c16ed937",
+        "owned_declarations": 5,
+        "owned_theorems": 4,
+        "closure_size": 230
+      },
+      "NativeAreaStep": {
+        "build": "0002",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 1,
+        "receipt_sha256": "f643ab7788856a67f1348db4ad54ee6928d10678bcfe19f9a0999169103bb506",
+        "artifact_sha256": "fbacc6d94bac2aa69f0d5b35b43ee7c62bb91ba3123775295ba3e50e0781f794",
+        "owned_declarations": 1,
+        "owned_theorems": 1,
+        "closure_size": 266
+      },
+      "NativeAreaStretch": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 3,
+        "receipt_sha256": "943d0ce18228e3f77d346a02f5ba2bb30644d3fb373a82871b9de4dd09d11ef7",
+        "artifact_sha256": "a99ed5ee352dd421cae5fdf0f28d71cbf3dfc5532a090dc10cb21eec1df72cee",
+        "owned_declarations": 3,
+        "owned_theorems": 3,
+        "closure_size": 261
+      },
+      "NativeAreaUnique": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 2,
+        "receipt_sha256": "04ec5cc2ff5ef3933edb47ece66ff33d2514a32edf36fc52963a188d901d2291",
+        "artifact_sha256": "4fbf234e117bc3ca2f1e23f145694b8fdb3448637b742614eb0ae9b0023c5012",
+        "owned_declarations": 2,
+        "owned_theorems": 2,
+        "closure_size": 340
+      },
+      "NativeAreaWedge": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 4,
+        "receipt_sha256": "1697b5b46677395c26fb8eef00082caaf29731a3fae721297e8e22b78f011308",
+        "artifact_sha256": "9c0978889d588ae29a7e1edfbd6e4c90e3b4cf006d298625761d7a1b49fa6fad",
+        "owned_declarations": 4,
+        "owned_theorems": 4,
+        "closure_size": 253
+      },
+      "NativeAreaWedgeBilinear": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 8,
+        "receipt_sha256": "64a439982933d32643850b804c5578e06ef7aba27e599c1fa7167f7290bc1004",
+        "artifact_sha256": "16aa5f10bf482bcc86d0ad7e058c300c84258102bdf7ba578903f2c53de829be",
+        "owned_declarations": 8,
+        "owned_theorems": 8,
+        "closure_size": 238
+      },
+      "NativeAreaWedgeLinear": {
+        "build": "0001",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 8,
+        "receipt_sha256": "eeed08ec1c0c9161d7d9bf27bd953e90eca7d3e0ff36e95db8dc37cb5613ee97",
+        "artifact_sha256": "a9835f7c82b235f14d4f4c22406c77a450dea242a7c0fcb97288696e4745524c",
+        "owned_declarations": 8,
+        "owned_theorems": 7,
+        "closure_size": 175
+      },
+      "NativeAreaWedgeVector": {
+        "build": "0002",
+        "direct_dependencies_including_init": 2,
+        "empty_axiom_reports": 9,
+        "receipt_sha256": "1dc28e7806987f6f2dc170057857ad6d5a6b39b9233c9b695f8ecf8dddd5dd85",
+        "artifact_sha256": "4ccebdd31d04200bc95a4a9a52869e4ef94d5a9ffea267a0a57bdc62fea60888",
+        "owned_declarations": 9,
+        "owned_theorems": 8,
+        "closure_size": 237
+      }
+    },
+    "receipts": "Checked the latest attempts for all eight sources. Source snapshots and current source hashes agree. Checked strict compiler command, binary hash, recorded inputs, unchanged flag, direct dependency hashes, logs, receipt and both archived and published artifacts. Lean --deps reproduced the recorded inventories.",
+    "independent_elaboration": "Re-elaborated all twenty-two through Lean standard input using the recorded toolchain and search path with warnings as errors. All logs matched byte for byte. Checked module ownership and transitive Lean CollectAxioms results over all compiled constants, including private and generated declarations. All axiom sets were empty and no visited constant was unsafe.",
+    "dependency_scope": "Traversed the compiled declaration closures for all reviewed modules. No Nat, Int, Rat, Real, Classical, Quot or Quotient root and no Three, Basic, Turning, limits, model, ChartMap, CompletedScalar, GaussianTerm, GaussianCode, PointTests, Mathlib or Drk dependency was found. This audit concerns proof and declaration dependencies rather than every name available through the imported environment.",
+    "definition_checks": "Separately inspected the closures of Area, AreaProduct, AreaSum, AreaDifference, AreaPower, Sample, Secant, Measured, Ratio, SignedRatio, FiniteRatio and GramAreas. In particular, the finite measurements use existing point-incidence arithmetic and the shift. The metric comparison and the cube comparison enter in proofs. Four of the six Base log entries concern inherited declarations.",
+    "printed_axiom_reports": 122,
+    "owned_declarations": 135,
+    "owned_theorems": 100
+  }
+}
