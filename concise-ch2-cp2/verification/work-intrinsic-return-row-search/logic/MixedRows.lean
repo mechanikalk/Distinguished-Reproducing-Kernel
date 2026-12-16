@@ -26,7 +26,6 @@ variable
   (insert : ∀ {A : Type} {p q : A → Prop} {a : A},
     (∀ x, x=a ∨ q x → p x) = (p a ∧ ∀ x, q x → p x))
   (casesP : ∀ P : Prop, P ∨ ¬P)
-  (empty : ∀ (A : Type) (f : A → Bool), (true=true) = (∀ x : A, x ∈ ([] : List A) → f x=true))
   (maps : ∀ {A : Type} {B : A → Type} (f : ∀ a, B a), (f=f) = (∀ a, f a=f a))
 
 theorem failed {P : Prop} {T : Type} {t : T} (lab : P = (t=t) ∨ P = False)
@@ -105,31 +104,18 @@ theorem cofinite {A : Type} (q : A → Prop) (a : A) (hit : q a)
     ((covered proof small ext insert casesP (fun _ => False) q xs cov).symm.trans
       (@small False A ⟨a⟩))
 
-/- The tail guarded by success itself is one diagonal. On failure the
-    lifted proof type is empty. No choice of a decision function is needed. -/
-include proof small ext insert empty maps in
+/- On the passing entries we can substitute the section's own labels.
+    At a failure the guard is refuted, so its consequent is immaterial. -/
+include ext in
 theorem positiveTail {A : Type} {B : A → Type} (s : ∀ x, B x) (p : A → Prop)
     (lab : ∀ x, p x = (s x = s x) ∨ p x = False) :
-    (∀ x, p x → p x) =
-      ((fun (x : A) (_ : PLift (p x)) => s x) = (fun (x : A) (_ : PLift (p x)) => s x)) := by
-  refine Eq.trans ?_ (maps (fun (x : A) (_ : PLift (p x)) => s x)).symm
+    (∀ x, p x → p x) = (∀ x, p x → s x = s x) := by
   apply congrArg (fun f : A → Prop => ∀ x, f x)
   apply ext
   intro x
-  refine Eq.trans ?_ (maps (fun _ : PLift (p x) => s x)).symm
   cases lab x with
-  | inl yes =>
-    have h : p x := Eq.mpr yes rfl
-    exact (@proof (p x) (p x) ⟨h⟩).trans (yes.trans (@small _ (PLift (p x)) ⟨⟨h⟩⟩).symm)
-  | inr bad =>
-    have no : ¬p x := fun h => Eq.mp bad h
-    refine (FiniteRules.absent proof small ext insert no _).trans ?_
-    refine (FiniteRules.emptyRow proof small ext insert empty
-      (fun _ : PLift (p x) => s x = s x)).symm.trans ?_
-    apply congrArg (fun f : PLift (p x) → Prop => ∀ u, f u)
-    apply ext
-    intro u
-    exact (no u.down).elim
+  | inl yes => exact congrArg (fun Q => p x → Q) yes
+  | inr bad => exact FiniteRules.vacant ext (fun h => Eq.mp bad h) _ _
 
 /- A finite list of pairs misses both observations at some index. -/
 theorem fresh (xs : List (Nat × Bool)) : ∃ n : Nat, ∀ b : Bool, (n,b) ∉ xs := by
@@ -175,15 +161,54 @@ theorem repeatFalse : (False ∧ False) = False :=
   (congrArg (And False) (@proof False True ⟨trivial⟩).symm).trans
     (FiniteRules.single proof small insert False True).symm
 
-include proof small ext insert casesP empty in
+/- Insert three points directly. The residual row has a refuted guard
+    on an inhabited domain, so the rule for an empty list is unnecessary. -/
+include proof small ext insert in
+theorem associate {P Q R : Prop} : ((P ∧ Q) ∧ R) = (P ∧ (Q ∧ R)) := by
+  let p : Option Bool → Prop
+    | none => P
+    | some false => Q
+    | some true => R
+  have tail : (∀ x, False → p x) = (¬False) := by
+    refine Eq.trans ?_ (@small (¬False) (Option Bool) ⟨none⟩)
+    apply congrArg (fun f : Option Bool → Prop => ∀ x, f x)
+    apply ext
+    intro x
+    exact FiniteRules.vacant ext (fun h => h) _ _
+  have three (a b c : Option Bool) (cov : ∀ x, x=a ∨ x=b ∨ x=c ∨ False) :
+      (∀ x, p x) = (p a ∧ (p b ∧ p c)) := by
+    refine Eq.trans ?_ ((@insert _ p (fun x => x=b ∨ x=c ∨ False) a).trans ?_)
+    · apply congrArg (fun f : Option Bool → Prop => ∀ x, f x)
+      apply ext
+      intro x
+      exact (@proof (p x) _ ⟨cov x⟩).symm
+    apply congrArg (And (p a))
+    refine (@insert _ p (fun x => x=c ∨ False) b).trans ?_
+    apply congrArg (And (p b))
+    exact (@insert _ p (fun _ => False) c).trans
+      ((congrArg (And (p c)) tail).trans (FiniteRules.unitRight proof small ext insert _))
+  refine (FiniteRules.exchange proof small ext insert _ _).trans
+    ((three (some true) none (some false) ?_).symm.trans (three none (some false) (some true) ?_))
+  · rintro (_|(_|_))
+    · exact .inr (.inl rfl)
+    · exact .inr (.inr (.inl rfl))
+    exact .inl rfl
+  rintro (_|(_|_))
+  · exact .inl rfl
+  · exact .inr (.inl rfl)
+  exact .inr (.inr (.inl rfl))
+
+/- In the presence of a failed entry every finite prefix can be erased.
+    No assumption about the value of the remaining row is required. -/
+include proof small ext insert in
 theorem foldAbsorb
     (ab : ∀ {T : Type} (t : T), ((t=t) ∧ False) = False)
     {A : Type} {B : A → Type} (s : ∀ x, B x) (p : A → Prop)
     (lab : ∀ x, p x = (s x = s x) ∨ p x = False)
-    (q : Prop) (base : (q ∧ False) = False) (xs : List A) :
-    (xs.foldr (fun x r => p x ∧ r) q ∧ False) = False := by
+    (q : Prop) (xs : List A) :
+    (xs.foldr (fun x r => p x ∧ r) q ∧ False) = (q ∧ False) := by
   induction xs with
-  | nil => exact base
+  | nil => rfl
   | cons a xs ih =>
     have step : (p a ∧ False) = False := by
       cases lab a with
@@ -191,8 +216,9 @@ theorem foldAbsorb
       | inr bad =>
         refine (congrArg (fun P => P ∧ False) bad).trans ?_
         exact repeatFalse proof small insert
-    refine Eq.trans (FiniteRules.associate proof small ext insert casesP empty) ?_
-    exact (congrArg (And (p a)) ih).trans step
+    let t := xs.foldr (fun x r => p x ∧ r) q
+    refine (congrArg (fun v => v ∧ False) (FiniteRules.exchange proof small ext insert (p a) t)).trans ?_
+    exact (associate proof small ext insert).trans ((congrArg (And t) step).trans ih)
 
 /- With a failing entry, appending False preserves the universal.
     Rotate the conjunction once to expose that factor. -/
@@ -203,7 +229,7 @@ theorem expose {A : Type} (p : A → Prop) (b : A) (bad : p b = False) :
     ((congrArg (fun P => P ∧ ∀ x, p x) bad).trans
       (FiniteRules.exchange proof small ext insert _ _))
 
-include proof small ext insert casesP empty in
+include proof small ext insert casesP in
 theorem restore
     (ab : ∀ {T : Type} (t : T), ((t=t) ∧ False) = False)
     {A : Type} {B : A → Type} (s : ∀ x, B x) (p : A → Prop)
@@ -213,21 +239,26 @@ theorem restore
     (∀ x, p x) = False := by
   exact (expose proof small ext insert p b bad).trans
     ((congrArg (fun P => P ∧ False) (covered proof small ext insert casesP p q xs cov)).trans
-      (foldAbsorb proof small ext insert casesP empty ab s p lab _ base xs))
+      ((foldAbsorb proof small ext insert ab s p lab _ xs).trans base))
 
-include proof small ext insert casesP empty maps in
+/- Restore the all-diagonal row using exactly the same finite cover.
+    Its full universal is the diagonal of the original section. -/
+include proof small ext insert casesP maps in
 theorem finiteFailures
     (ab : ∀ {T : Type} (t : T), ((t=t) ∧ False) = False)
     {A : Type} {B : A → Type} (s : ∀ x, B x) (p : A → Prop)
     (lab : ∀ x, p x = (s x = s x) ∨ p x = False)
     (b : A) (bad : p b = False) (xs : List A) (cov : ∀ x, x ∈ xs ∨ p x) :
     (∀ x, p x) = False := by
-  have eq := positiveTail proof small ext insert empty maps s p lab
-  have base : ((∀ x, p x → p x) ∧ False) = False :=
-    (congrArg (fun P => P ∧ False) eq).trans (ab (fun (x : A) (_ : PLift (p x)) => s x))
-  exact restore proof small ext insert casesP empty ab s p lab b bad xs p cov base
+  let d := fun x => s x = s x
+  have eq := covered proof small ext insert casesP d p xs cov
+  have drop := foldAbsorb proof small ext insert ab s d (fun _ => .inl rfl)
+    (∀ x, p x → d x) xs
+  refine restore proof small ext insert casesP ab s p lab b bad xs p cov ?_
+  refine (congrArg (fun v => v ∧ False) (positiveTail ext s p lab)).trans ?_
+  exact drop.symm.trans ((congrArg (fun v => v ∧ False) (eq.symm.trans (maps s).symm)).trans (ab s))
 
-include proof small ext insert casesP empty in
+include proof small ext insert casesP in
 theorem finiteSuccesses
     (ab : ∀ {T : Type} (t : T), ((t=t) ∧ False) = False)
     {A : Type} {B : A → Type} (s : ∀ x, B x) (p : A → Prop)
@@ -245,7 +276,7 @@ theorem finiteSuccesses
     | inr no => exact congrArg (fun P => ¬p x → P) (failed (lab x) no)
   have base : ((∀ x, ¬p x → p x) ∧ False) = False :=
     (congrArg (fun P => P ∧ False) tail).trans (repeatFalse proof small insert)
-  exact restore proof small ext insert casesP empty ab s p lab b bad xs (fun x => ¬p x) cov base
+  exact restore proof small ext insert casesP ab s p lab b bad xs (fun x => ¬p x) cov base
 
 /- When neither side fits in a finite list, both occur beyond every list. -/
 include casesP in
@@ -273,7 +304,7 @@ theorem outside {A : Type} {p : A → Prop}
   exact ⟨⟨a,ha,yes⟩,miss nf xs⟩
 
 /- The reverse implication, including the all-failed case. -/
-include proof small ext insert casesP empty maps in
+include proof small ext insert casesP maps in
 theorem recover (test : tailTest) {A : Type} {B : A → Type}
     (s : ∀ x, B x) (p : A → Prop) (lab : ∀ x, p x = (s x = s x) ∨ p x = False)
     (b : A) (bad : p b = False) : (∀ x, p x) = False := by
@@ -282,15 +313,15 @@ theorem recover (test : tailTest) {A : Type} {B : A → Type}
   cases casesP (∃ xs : List A, ∀ x, x ∈ xs ∨ p x) with
   | inl f =>
     obtain ⟨xs,cov⟩ := f
-    exact finiteFailures proof small ext insert casesP empty maps ab s p lab b bad xs cov
+    exact finiteFailures proof small ext insert casesP maps ab s p lab b bad xs cov
   | inr nf =>
     cases casesP (∃ xs : List A, ∀ x, x ∈ xs ∨ ¬p x) with
     | inl u =>
       obtain ⟨xs,cov⟩ := u
-      exact finiteSuccesses proof small ext insert casesP empty ab s p lab b bad xs cov
+      exact finiteSuccesses proof small ext insert casesP ab s p lab b bad xs cov
     | inr ns =>
       obtain ⟨xs,z⟩ := test s p lab (outside casesP nf ns)
-      exact restore proof small ext insert casesP empty ab s p lab b bad xs
+      exact restore proof small ext insert casesP ab s p lab b bad xs
         (fun x => x ∉ xs) (fun x => casesP (x ∈ xs))
         ((congrArg (fun P => P ∧ False) z).trans (repeatFalse proof small insert))
 
@@ -326,6 +357,7 @@ theorem tailIff {A : Type} {p : A → Prop} (both : persistent p) (xs : List A) 
 #print axioms fresh
 #print axioms absorbOfTail
 #print axioms repeatFalse
+#print axioms associate
 #print axioms foldAbsorb
 #print axioms expose
 #print axioms restore

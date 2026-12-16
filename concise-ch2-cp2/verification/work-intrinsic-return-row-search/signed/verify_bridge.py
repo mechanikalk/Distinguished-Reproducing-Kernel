@@ -8,12 +8,12 @@ import resource
 import shutil
 import sys
 import tempfile
-import time
 import hashlib
 from pathlib import Path
 from verify_exact import SOURCES, EXTENSIONS, HERE, ROOT, LEAN, NS, budget, digest, guard, make_source, require
 
 from core import replay_inputs
+from fold import inputs as fold_inputs
 
 OLD = ROOT.parent / 'work-intrinsic-return-row-orbit'
 OUT = HERE / 'standalone'
@@ -41,21 +41,37 @@ def signed_providers(*targets):
 MODS = signed_providers('SignedExactReport')
 require(set(MODS)|PORTABLE=={p.stem for p in HERE.glob('*.lean')},'incomplete signed graph')
 EXE = LEAN/'bin/lean'
-ALLOC, RSS = 2048, 2560
+# Lean.Shell multiplies -M by 1024^2. Use the largest whole MiB below 10 GB.
+ALLOC = RSS = 10_000_000_000 // (1024 * 1024)
+ARCHIVED_LIMITS = (2048, 2560)
 START_STEPS = '-- BEGIN STREAMED INPUT\n'
 END_STEPS = '-- END STREAMED INPUT\n'
 
 SUPPORT = ['SignedFlipMotion','SignedFlipGrid','SignedFlipReturn','SignedExactBits']
 
-def split_stream(source, search_only=False):
+SENTENCE = 'SignedExactSentence'
+NEXT = {
+    SENTENCE: ['SignedExactReport','SignedPointReport'],
+    'SignedExactScale': [SENTENCE,'SignedReciprocal'],
+}
+
+def modules(search_only=False,sentence=False):
+    require(not (sentence and search_only),'sentence needs the full geometry')
+    return SUPPORT if search_only else MODS + (list(NEXT) if sentence else [])
+
+def split_stream(source, search_only=False, sentence=False, fold=False):
     """Keep line numbers stable while feeding just the proof body to Lean's command elaborator."""
     require(source.count(START_STEPS)==source.count(END_STEPS)==1,'ambiguous stream delimiters')
     first,rest=source.split(START_STEPS)
     body,last=rest.split(END_STEPS)
-    require(body.startswith('-- begin Signed') and body.count('-- begin Signed')==len(SUPPORT if search_only else MODS),
+    require(body.startswith('-- begin Signed') and
+            re.findall(r'^-- begin (Signed\w+)$',body,re.M)==modules(search_only,sentence),
             'incomplete streamed proof body')
-    require(re.findall(r'^-- search (\w+)$',body,re.M) == list(replay_inputs.MODULES),
+    require(re.findall(r'^-- search (\w+)$',body,re.M) == list(replay_inputs.modules(extended=search_only or sentence)),
             'incomplete search input')
+    require((not fold or sentence) and
+            re.findall(r'^-- fold (\w+)$',body,re.M)==(fold_inputs.ORDER if fold else []),
+            'incomplete fold input')
     return first+last, '\n'*(first.count('\n')+1)+body
 
 def check_files():
@@ -91,7 +107,8 @@ def field_tactic():
             +src[src.index('namespace RingNF'):src.index('section Tests')]
             +'end Concise.ClaudeModel\n')
 
-def assemble(search_only=False):
+def assemble(search_only=False, sentence=False, fold=False):
+    require(not fold or sentence,'fold needs the extended replay')
     if search_only:
         # Fast diagnostic that exercises the same proof checker with only
         # the signed lemmas needed for the two-table recording rule.
@@ -101,9 +118,13 @@ def assemble(search_only=False):
         require((OUT/'Exact.lean').read_text()==exact,'stale standalone source')
     sections=[]
     local={}
-    selected = SUPPORT if search_only else MODS
+    selected = modules(search_only,sentence)
     for m in selected:
-        src=(HERE/(m+'.lean')).read_text()
+        base = HERE/'next' if m in NEXT else HERE
+        src=(base/(m+'.lean')).read_text()
+        if m in NEXT:
+            require(re.findall(r'^import (\w+)$',src,re.M)==NEXT[m] and
+                    set(NEXT[m]) <= set(selected[:selected.index(m)]),'unexpected imports in '+m)
         if search_only and m=='SignedExactBits':
             src = (src[:src.index('/-- On the marked axis')] +
                    src[src.index('theorem hs_exact_verified '):src.index('/-- The names for false')] +
@@ -128,11 +149,17 @@ def assemble(search_only=False):
         # Avoid repeating the full dependency traversal for every statement.
         src=re.sub(r'^#print axioms (\w+)$',r'-- audited \1',src,flags=re.M)
         sections.append('-- begin '+m+'\n'+src)
-    search,inputs = replay_inputs.material()
+    search,inputs = replay_inputs.material(extended=search_only or sentence)
     sections.extend(search)
     for n,(m,_,_,_) in inputs.items():
         local[n]=m
         expected.append(n)
+    if fold:
+        blocks,additions=fold_inputs.material()
+        sections.extend(blocks)
+        for n,(m,_,_) in additions.items():
+            local[n]=m
+            expected.append(n)
     body='\n'.join(sections)
     require(len(set(expected))==len(expected),'duplicate roots')
     require(not re.search(r'\b(?:sorry|admit|axiom|unsafe|native_decide|run_cmd|extern|partial|implemented_by|import)\b|#(?:eval|reduce)',body),'unexpected command')
@@ -160,7 +187,9 @@ def assemble(search_only=False):
     stream=(HERE/'bridge-stream.txt').read_text()
     tactic='' if search_only else field_tactic()
     source=exact.replace('import Init\n',''.join('import '+m+'\n' for m in imports),1)+'\n'+header+tactic+'\n'+stream+START_STEPS+body+'\n'+END_STEPS+footer
-    require(len(source.encode())<2000000 and re.findall('^import (.*)',source,re.M)==imports,'not standalone')
+    # The additional geometry proofs extend the source text beyond 2 MiB.
+    # This bounds the combined source file only. Worker and RSS limits are independent.
+    require(len(source.encode())<(2_359_296 if fold else 2000000) and re.findall('^import (.*)',source,re.M)==imports,'not standalone')
     # Choose only the dependency closure of providers used by this comparison.
     with gzip.open(OLD/'audit.json.gz') as f:
         entries={n:(m,k,d) for n,m,k,s,d in json.load(f)['entries']}
@@ -184,7 +213,7 @@ def assemble(search_only=False):
     require(len(done)<=14313,'unexpected archive closure')
     return source,expected,local,sorted(done)
 
-def run(source,expected,load,search_only=False):
+def run(source,expected,load,search_only=False,sentence=False,fold=False):
     budget()
     guard.check(os.getpid())
     guard.LEAN_MB,guard.RSS_MB=ALLOC,RSS
@@ -193,7 +222,7 @@ def run(source,expected,load,search_only=False):
         tmp=Path(t)
         with gzip.open(OLD/'kernel-terms.gz','rb') as a,(tmp/'proofs').open('wb') as b:
             shutil.copyfileobj(a,b)
-        driver,steps=split_stream(source,search_only)
+        driver,steps=split_stream(source,search_only,sentence,fold)
         (tmp/'Bridge.lean').write_text(driver)
         (tmp/'Steps.lean').write_text(steps)
         (tmp/'load').write_text('\n'.join(load))
@@ -201,7 +230,7 @@ def run(source,expected,load,search_only=False):
         saved=Path.cwd()
         try:
             os.chdir(tmp)
-            print('Normal preflight. Starting monitored standalone check.',flush=True)
+            print(f'Starting one Lean worker, -M{ALLOC}, RSS stop {RSS} MiB.',flush=True)
             with tempfile.TemporaryFile('w+b') as log:
                 out=os.dup(1)
                 try:
@@ -232,11 +261,16 @@ def run(source,expected,load,search_only=False):
 
 def main(args=None):
     args=sys.argv[1:] if args is None else args
-    search_only=args==['--run','--wait-normal','--search']
-    require(search_only or args in [[],['--run'],['--source'],['--run','--wait-normal']],'use --run [--wait-normal], --source or no option')
+    fold = args[-1:]==['--fold']
+    sentence = fold or args[-1:]==['--sentence']
+    if sentence:
+        args = args[:-1]
+    search_only = not sentence and args==['--run','--search']
+    require(search_only or args in [[],['--run'],['--source']],
+            'use --run, --source or no option, optionally followed by --sentence or --fold, or --run --search')
     pins=check_files()
-    source,expected,local,load=assemble(search_only)
-    driver,steps=split_stream(source,search_only)
+    source,expected,local,load=assemble(search_only,sentence,fold)
+    driver,steps=split_stream(source,search_only,sentence,fold)
     key={'source':digest(source.encode()),'driver':digest(driver.encode()),'steps':digest(steps.encode()),
          'archived_terms':pins['kernel-terms.gz'],
          'loaded':digest('\n'.join(load).encode()),'roots':expected,'compiler':digest(EXE.read_bytes()),
@@ -245,31 +279,20 @@ def main(args=None):
     if '--source' in args:
         return
     write='--run' in args
-    path=OUT/'bridge-receipt.json'
+    prefix='fold' if fold else 'sentence' if sentence else 'bridge'
+    path=OUT/(prefix+'-receipt.json')
     if write:
-        if '--wait-normal' in args:
-            # Only wait BEFORE any Lean launch. Never restart after a guard stop.
-            ready=0
-            for _ in range(60):
-                try:
-                    guard.check(os.getpid())
-                    ready+=1
-                except guard.Stopped as exc:
-                    if 'pressure is elevated' not in str(exc):
-                        raise
-                    ready=0
-                if ready>=11:
-                    break
-                time.sleep(2)
-            else:
-                raise guard.Stopped('No sustained normal pressure in 120 seconds. No launch.')
-        result,peak=run(source,expected,load,search_only)
+        result,peak=run(source,expected,load,search_only,sentence,fold)
         receipt={'input':key,'peak_mib':round(peak,1),'result':result}
     else:
         receipt=json.loads(path.read_text())
+        # Previously verified receipts retain their original, smaller guard.
+        # Validate their original limits too. Never relabel a saved run.
+        if not sentence and receipt['input'].get('allocation_mib')==ARCHIVED_LIMITS[0]:
+            key['allocation_mib'],key['rss_guard_mib']=ARCHIVED_LIMITS
         require(receipt['input']==key,'stale bridge receipt')
         result=receipt['result']
-    require(0<receipt['peak_mib']<RSS,'missing peak or guard threshold exceeded')
+    require(0<receipt['peak_mib']<key['rss_guard_mib'],'missing peak or guard threshold exceeded')
     total,extra,registered,bit_count,reached,used_proofs,delta,records=result
     require(total==14313+len(delta) and registered==11278+sum(k=='theorem' for _,k,_ in delta),
             'incomplete archive or new proof inventory')
@@ -283,15 +306,18 @@ def main(args=None):
     for n,kind,binders in records:
         premises=[x[0] for x in binders if x[1]]
         inventory.append('\t'.join([n,kind,str(len(binders)),str(len(premises)),','.join(premises),'[]']))
-        if n.endswith(('.hs_exact_witness','.hs_exact_selected_model','.hs_exact_joint_model','.hs_exact_geometry_model','.hs_exact_common_model','.hs_exact_recorded_model')):
+        if n.endswith(('.hs_exact_witness','.hs_exact_selected_model','.hs_exact_joint_model','.hs_exact_geometry_model','.hs_exact_common_model','.hs_exact_recorded_model','.hs_exact_sentence_model','.hs_exact_scale_model','.sr_fold_model','.sr_fold_unit_model','.scFold_single','.scFold_zero')):
             require(not binders and kind=='theorem',n)
+        if n==NS+'.hs_one_datum':
+            require(kind=='theorem' and [b[1:] for b in binders]==
+                    [[False,'sort',[]],[False,'forall',[]]],'expected just a carrier and a relation')
         if n.endswith(('.hs_exact_select','.hs_exact_datum','.hs_exact_joint_selection','.hs_exact_arithmetic','.hs_exact_geometry','.hs_exact_separate','.hs_exact_expansion')):
             require([x[2] for x in binders if x[1]]==['Concise.ContactInput.datum'],n)
     if search_only:
         print('Search diagnostic only.',len(expected),'roots.',registered,'theorems. No receipt replaced.')
         return result
     files={path:json.dumps(receipt,sort_keys=True,separators=(',',':'))+'\n',
-           OUT/'bridge-premises.tsv':'\n'.join(inventory)+'\n'}
+           OUT/(prefix+'-premises.tsv'):'\n'.join(inventory)+'\n'}
     for p,data in files.items():
         if write:
             p.write_text(data)

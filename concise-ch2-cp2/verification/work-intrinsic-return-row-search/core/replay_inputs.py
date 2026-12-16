@@ -12,25 +12,34 @@ ARITHMETIC = ('SearchCore','ExactChecker','CubicData','Certificate')
 CORE = ARITHMETIC + ('RowProduct','RowMeaning','RowSearch','RowFixed','RowCircuit',
                      'RowCertificates','RowExample','Contact')
 MODULES = PROBES + CORE
+# The arithmetic experiments have their own diagnostic. Keep the archived
+# replay reproducible and flag any dependency from its roots into a draft.
+EXTRA_ARITHMETIC = ('Positive','SearchExtremes')
+EXTENSIONS = EXTRA_ARITHMETIC + ('RowRatio','RowPositive','RowMotion','RowRecovery')
+
+
+def modules(extended=False):
+    return MODULES + (EXTENSIONS if extended else ())
 SYNTAX = 'Drk.Logicality.NativeArithmetic'
 LOCAL = 'Concise.ReplayArithmetic'
 
 
-def material():
+def material(extended=False):
     """Restrict relocation to the local arithmetic syntax in the Init-only file.
 
     Its source namespace is also used in historical external libraries, whose
     entire namespace is barred by the archive checker. Keep that ban intact.
     """
     require(set(PROBES) == {p.stem for p in ROOT.glob('*.lean')},'probe coverage')
-    require(set(CORE) == {p.stem for p in HERE.glob('*.lean')},'arithmetic coverage')
+    require(set(CORE+EXTENSIONS) == {p.stem for p in HERE.glob('*.lean')},'arithmetic coverage')
     sections, names, seen = [], {}, set()
-    for m in MODULES:
+    for m in modules(extended):
         p = (ROOT if m in PROBES else HERE) / (m + '.lean')
         original = p.read_text()
         imports = re.findall(r'^import (\w+)$',original,re.M)
-        require(set(imports) & set(MODULES) <= seen,'module order '+m)
-        require(m not in ARITHMETIC or set(imports) <= set(ARITHMETIC)|{'Init'},m)
+        require(set(imports) & set(modules(True)) <= seen,'module order '+m)
+        arithmetic = ARITHMETIC + EXTRA_ARITHMETIC
+        require(m not in arithmetic or set(imports) <= set(arithmetic)|{'Init'},m)
         require(m!='SearchCore' or imports==['Init'],m)
         code = re.sub(r'\A(?:import [\w.]+\n)+','',original)
         require(LOCAL not in code and not re.search(r'^(?:private|opaque|unsafe) ',code,re.M),m)
@@ -47,7 +56,7 @@ def material():
                               code,re.M),m+' unexpected source command')
         sections.append('-- search '+m+'\n'+code)
         seen.add(m)
-    require(sum(m in PROBES for m,_,_,_ in names.values())==51 and len(names)==355,
+    require(sum(m in PROBES for m,_,_,_ in names.values())==51 and len(names)==(405 if extended else 355),
             'unexpected number of search inputs')
     return sections, names
 

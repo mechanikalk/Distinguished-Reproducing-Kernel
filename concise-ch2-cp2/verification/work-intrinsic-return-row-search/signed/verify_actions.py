@@ -51,7 +51,7 @@ def main():
               'compiler sha256 ' + digest((LEAN/'bin/lean').read_bytes())]
     run = '--run' in sys.argv
     if run:
-        # A change of pressure or competing Lean job aborts this check.
+        # Excess RSS or a competing Lean job aborts this check.
         for _ in range(10):
             guard.check(os.getpid())
             time.sleep(1)
