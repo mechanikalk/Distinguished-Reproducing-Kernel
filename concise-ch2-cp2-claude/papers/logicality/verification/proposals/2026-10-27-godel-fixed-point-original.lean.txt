@@ -1,0 +1,320 @@
+import Drk.Papers.Logicality.UniformProofTrace
+
+/-!
+Quantified formula coding, non-recursive register-0 numeral substitution,
+internal quantified proof checking, the Carnap-Godel diagonal fixed-point
+theorem, and the native Godel unprovability / reproductive-authority bridge.
+
+All formulas use the existing `NFormula` syntax without adding checker,
+substitution, or provability atoms.
+-/
+
+namespace Drk.Logicality.NativeArithmetic
+
+open NativeEquations
+
+/-- Five-tag reversible Godel coding of the quantified formula grammar `NFormula`.
+Tag 0 encodes atomic equations `a = b` as `5 * encodeEquation (a, b)`. -/
+def encodeNFormula : NFormula → ℕ
+  | .equal a b => 5 * encodeEquation (a, b)
+  | .conj a b => 5 * Nat.pair (encodeNFormula a) (encodeNFormula b) + 1
+  | .disj a b => 5 * Nat.pair (encodeNFormula a) (encodeNFormula b) + 2
+  | .neg a => 5 * encodeNFormula a + 3
+  | .existsReg i body => 5 * Nat.pair i (encodeNFormula body) + 4
+
+def decodeNFormula (n : ℕ) : Option NFormula :=
+  if n % 5 = 0 then do
+    let e ← decodeEquation (n / 5)
+    return .equal e.1 e.2
+  else if n % 5 = 1 then do
+    let a ← decodeNFormula (Nat.unpair (n / 5)).1
+    let b ← decodeNFormula (Nat.unpair (n / 5)).2
+    return .conj a b
+  else if n % 5 = 2 then do
+    let a ← decodeNFormula (Nat.unpair (n / 5)).1
+    let b ← decodeNFormula (Nat.unpair (n / 5)).2
+    return .disj a b
+  else if n % 5 = 3 then do
+    let a ← decodeNFormula (n / 5)
+    return .neg a
+  else if n % 5 = 4 then do
+    let body ← decodeNFormula (Nat.unpair (n / 5)).2
+    return .existsReg (Nat.unpair (n / 5)).1 body
+  else none
+termination_by n
+decreasing_by
+  all_goals have hl := Nat.unpair_left_le (n / 5)
+  all_goals have hr := Nat.unpair_right_le (n / 5)
+  all_goals omega
+
+theorem decode_encodeNFormula (φ : NFormula) :
+    decodeNFormula (encodeNFormula φ) = some φ := by
+  induction φ with
+  | equal a b =>
+    rw [encodeNFormula, decodeNFormula]
+    simp [decode_encodeEquation]
+  | conj a b ha hb =>
+    rw [encodeNFormula, decodeNFormula]
+    simp [Nat.add_mod, Nat.mul_add_div, ha, hb]
+  | disj a b ha hb =>
+    rw [encodeNFormula, decodeNFormula]
+    simp [Nat.add_mod, Nat.mul_add_div, ha, hb]
+  | neg a ha =>
+    rw [encodeNFormula, decodeNFormula]
+    simp [Nat.add_mod, Nat.mul_add_div, ha]
+  | existsReg i body ih =>
+    rw [encodeNFormula, decodeNFormula]
+    simp [Nat.add_mod, Nat.mul_add_div, ih]
+
+theorem encodeNFormula_injective : Function.Injective encodeNFormula := by
+  intro φ ψ h
+  simpa only [decode_encodeNFormula, Option.some.injEq] using congrArg decodeNFormula h
+
+theorem encodeNFormula_surjective : Function.Surjective encodeNFormula := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    have hd := Nat.mod_add_div n 5
+    have hm := Nat.mod_lt n (by decide : 0 < 5)
+    by_cases h0 : n % 5 = 0
+    · obtain ⟨e, he⟩ := encodeEquation_surjective (n / 5)
+      exact ⟨.equal e.1 e.2, by simp only [encodeNFormula, he]; omega⟩
+    have hdiv : n / 5 < n := by omega
+    have hl : (Nat.unpair (n / 5)).1 < n := lt_of_le_of_lt (Nat.unpair_left_le _) hdiv
+    have hr : (Nat.unpair (n / 5)).2 < n := lt_of_le_of_lt (Nat.unpair_right_le _) hdiv
+    by_cases h1 : n % 5 = 1
+    · obtain ⟨a, ha⟩ := ih _ hl
+      obtain ⟨b, hb⟩ := ih _ hr
+      refine ⟨.conj a b, ?_⟩
+      rw [encodeNFormula, ha, hb, Nat.pair_unpair]
+      omega
+    by_cases h2 : n % 5 = 2
+    · obtain ⟨a, ha⟩ := ih _ hl
+      obtain ⟨b, hb⟩ := ih _ hr
+      refine ⟨.disj a b, ?_⟩
+      rw [encodeNFormula, ha, hb, Nat.pair_unpair]
+      omega
+    by_cases h3 : n % 5 = 3
+    · obtain ⟨a, ha⟩ := ih _ hdiv
+      refine ⟨.neg a, ?_⟩
+      rw [encodeNFormula, ha]
+      omega
+    · obtain ⟨body, hb⟩ := ih _ hr
+      refine ⟨.existsReg (Nat.unpair (n / 5)).1 body, ?_⟩
+      rw [encodeNFormula, hb, Nat.pair_unpair]
+      omega
+
+/-- Substitution of numeral `n` into free register `0` of `φ : NFormula`
+via existential register binding. -/
+def substZeroFormula (n : ℕ) (φ : NFormula) : NFormula :=
+  .existsReg 0 (.conj (.equal (.ref 0) (.lit n)) φ)
+
+theorem number_substZeroFormula (ρ : ℕ → ℕ) (n : ℕ) (φ : NFormula) :
+    numberFormula ρ (substZeroFormula n φ) ↔
+      numberFormula (Function.update ρ 0 n) φ := by
+  simp [substZeroFormula, numberFormula, evalNumber]
+
+/-- Closed-form polynomial code of `substZeroFormula n φ` as a function of
+`n` and `c = encodeNFormula φ`. -/
+def diagCode (n c : ℕ) : ℕ :=
+  let eqCode := 5 * Nat.pair 1 (4 * n)
+  let conjCode := 5 * Nat.pair eqCode c + 1
+  5 * Nat.pair 0 conjCode + 4
+
+theorem encode_substZeroFormula (n : ℕ) (φ : NFormula) :
+    encodeNFormula (substZeroFormula n φ) = diagCode n (encodeNFormula φ) := rfl
+
+/-- Diagonal code `diagCode c c` for self-substitution `substZeroFormula c φ`. -/
+def selfDiagCode (c : ℕ) : ℕ := diagCode c c
+
+theorem encode_selfSubstZeroFormula (φ : NFormula) :
+    encodeNFormula (substZeroFormula (encodeNFormula φ) φ) =
+      selfDiagCode (encodeNFormula φ) := rfl
+
+/-- Pure `NFormula` arithmetic graph for `ρ 1 = selfDiagCode (ρ 0)`.
+Uses local registers 20..24 so registers 0..19 remain untouched. -/
+def selfDiagFormula : NFormula :=
+  .existsReg 20 (.existsReg 21 (.existsReg 22 (.existsReg 23
+    (.conj (pairFormula (.lit 1) (.times (.lit 4) (.ref 0)) (.ref 20))
+      (.conj (.equal (.ref 21) (.times (.lit 5) (.ref 20)))
+        (.conj (pairFormula (.ref 21) (.ref 0) (.ref 22))
+          (.conj (.equal (.ref 23) (.plus (.times (.lit 5) (.ref 22)) (.lit 1)))
+            (.existsReg 24
+              (.conj (pairFormula (.lit 0) (.ref 23) (.ref 24))
+                (.equal (.ref 1) (.plus (.times (.lit 5) (.ref 24)) (.lit 4))))))))))))
+
+theorem number_selfDiagFormula (ρ : ℕ → ℕ) :
+    numberFormula ρ selfDiagFormula ↔ ρ 1 = selfDiagCode (ρ 0) := by
+  simp only [selfDiagFormula, numberFormula, number_pairFormula, evalNumber,
+    Function.update_apply]
+  simp only [show (0 : ℕ) ≠ 24 by decide, show (0 : ℕ) ≠ 23 by decide,
+    show (0 : ℕ) ≠ 22 by decide, show (0 : ℕ) ≠ 21 by decide,
+    show (0 : ℕ) ≠ 20 by decide, show (1 : ℕ) ≠ 24 by decide,
+    show (1 : ℕ) ≠ 23 by decide, show (1 : ℕ) ≠ 22 by decide,
+    show (1 : ℕ) ≠ 21 by decide, show (1 : ℕ) ≠ 20 by decide,
+    show (20 : ℕ) ≠ 24 by decide, show (20 : ℕ) ≠ 23 by decide,
+    show (20 : ℕ) ≠ 22 by decide, show (20 : ℕ) ≠ 21 by decide,
+    show (21 : ℕ) ≠ 24 by decide, show (21 : ℕ) ≠ 23 by decide,
+    show (21 : ℕ) ≠ 22 by decide, show (22 : ℕ) ≠ 24 by decide,
+    show (22 : ℕ) ≠ 23 by decide, show (23 : ℕ) ≠ 24 by decide,
+    if_false, if_true, exists_eq_left]
+  rfl
+
+/-- Diagonal template for any target formula `Ψ` with free input in register 1
+(and not using registers 20..24). -/
+def diagonalTemplate (Ψ : NFormula) : NFormula :=
+  .existsReg 1 (.conj selfDiagFormula Ψ)
+
+/-- The Carnap-Godel fixed-point sentence associated to `Ψ`. -/
+def diagonalFixedPoint (Ψ : NFormula) : NFormula :=
+  let D := diagonalTemplate Ψ
+  substZeroFormula (encodeNFormula D) D
+
+/-- Exact numerical Carnap-Godel diagonal lemma: `diagonalFixedPoint Ψ` holds in `ρ`
+if and only if `Ψ` holds when register 1 contains `encodeNFormula (diagonalFixedPoint Ψ)`. -/
+-- Review role: MAIN | Logicality.NativeArithmetic.number_godel_diagonal
+theorem number_godel_diagonal (ρ : ℕ → ℕ) (Ψ : NFormula) :
+    numberFormula ρ (diagonalFixedPoint Ψ) ↔
+      numberFormula
+        (Function.update (Function.update ρ 0 (encodeNFormula (diagonalTemplate Ψ)))
+          1 (encodeNFormula (diagonalFixedPoint Ψ))) Ψ := by
+  unfold diagonalFixedPoint
+  rw [number_substZeroFormula]
+  simp only [diagonalTemplate, numberFormula, number_selfDiagFormula,
+    Function.update_self, encode_selfSubstZeroFormula, exists_eq_left]
+
+/-- Executable proof checker on `NFormula` codes induced by the verified
+equational proof checker `checkArithmeticProof`. -/
+def checkQProof (pCode φCode : ℕ) : Bool :=
+  (φCode % 5 == 0) && checkArithmeticProof pCode (φCode / 5)
+
+theorem checkQProof_iff (pCode φCode : ℕ) :
+    checkQProof pCode φCode = true ↔
+      ∃ eCode, φCode = 5 * eCode ∧ checkArithmeticProof pCode eCode = true := by
+  simp only [checkQProof, Bool.and_eq_true, beq_iff_eq]
+  constructor
+  · rintro ⟨hmod, hcheck⟩
+    exact ⟨φCode / 5, by omega, hcheck⟩
+  · rintro ⟨eCode, rfl, hcheck⟩
+    simp [hcheck]
+
+/-- Soundness of `checkQProof` on `NFormula` codes: any accepted proof code
+certifies a decoded `NFormula` that holds in every prepared native state. -/
+-- Review role: MAIN | Logicality.NativeArithmetic.checkQProof_sound
+theorem checkQProof_sound (compact : Bool) (pCode φCode : ℕ)
+    (h : checkQProof pCode φCode = true) :
+    ∃ φ, decodeNFormula φCode = some φ ∧
+      ∀ (s : (datum compact).State) (ρ : ℕ → ℕ),
+        NativeFormula (prepareRegisters s ρ) φ := by
+  obtain ⟨eCode, rfl, hcheck⟩ := (checkQProof_iff pCode φCode).1 h
+  obtain ⟨e, he, hsound⟩ := checkArithmeticProof_sound compact pCode eCode hcheck
+  refine ⟨.equal e.1 e.2, ?_, ?_⟩
+  · rw [decodeNFormula]
+    simp [he]
+  · intro s ρ
+    exact hsound (registerView (prepareRegisters s ρ))
+
+/-- Uniform `NFormula` trace graph for `checkQProof (ρ 0) (ρ 1) = true`.
+Uses local register 17 to pass the equation code `eCode` into `uniformProofTraceFormula`. -/
+def quantifiedProofTraceFormula : NFormula :=
+  .existsReg 17 (.conj (.equal (.ref 1) (.times (.lit 5) (.ref 17)))
+    (.existsReg 1 (.conj (.equal (.ref 1) (.ref 17)) uniformProofTraceFormula)))
+
+-- Review role: MAIN | Logicality.NativeArithmetic.number_quantifiedProofTraceFormula
+theorem number_quantifiedProofTraceFormula (ρ : ℕ → ℕ) :
+    numberFormula ρ quantifiedProofTraceFormula ↔
+      checkQProof (ρ 0) (ρ 1) = true := by
+  simp only [quantifiedProofTraceFormula, numberFormula,
+    number_uniformProofTraceFormula, evalNumber, Function.update_apply,
+    show (0 : ℕ) ≠ 1 by decide, show (0 : ℕ) ≠ 17 by decide,
+    show (1 : ℕ) ≠ 17 by decide, if_false, if_true, exists_eq_left]
+  exact (checkQProof_iff (ρ 0) (ρ 1)).symm
+
+/-- Internal unprovability formula in `NFormula` (with target formula code in register 1). -/
+def unprovableFormula : NFormula :=
+  .neg (.existsReg 0 quantifiedProofTraceFormula)
+
+theorem number_unprovableFormula (ρ : ℕ → ℕ) :
+    numberFormula ρ unprovableFormula ↔
+      ¬ ∃ pCode, checkQProof pCode (ρ 1) = true := by
+  simp only [unprovableFormula, numberFormula,
+    number_quantifiedProofTraceFormula, Function.update_apply,
+    show (1 : ℕ) ≠ 0 by decide, if_false, if_true]
+
+/-- The constructed Godel sentence asserting its own unprovability in `checkQProof`. -/
+def godelSentence : NFormula :=
+  diagonalFixedPoint unprovableFormula
+
+/-- Fixed-point theorem for `godelSentence`: it holds in `ρ` iff no proof code
+is accepted by `checkQProof` for `encodeNFormula godelSentence`. -/
+-- Review role: MAIN | Logicality.NativeArithmetic.number_godelSentence_iff
+theorem number_godelSentence_iff (ρ : ℕ → ℕ) :
+    numberFormula ρ godelSentence ↔
+      ¬ ∃ pCode, checkQProof pCode (encodeNFormula godelSentence) = true := by
+  unfold godelSentence
+  rw [number_godel_diagonal, number_unprovableFormula]
+  simp only [Function.update_self]
+
+/-- Unconditional unprovability and truth of `godelSentence`:
+no proof code is accepted for `encodeNFormula godelSentence`, and `godelSentence`
+holds in every environment `ρ`. -/
+-- Review role: MAIN | Logicality.NativeArithmetic.godelSentence_true_and_unprovable
+theorem godelSentence_true_and_unprovable (ρ : ℕ → ℕ) :
+    (¬ ∃ pCode, checkQProof pCode (encodeNFormula godelSentence) = true) ∧
+      numberFormula ρ godelSentence := by
+  have hunprov : ¬ ∃ pCode, checkQProof pCode (encodeNFormula godelSentence) = true := by
+    rintro ⟨pCode, hp⟩
+    obtain ⟨eCode, heq, _⟩ := (checkQProof_iff pCode (encodeNFormula godelSentence)).1 hp
+    have hmod : encodeNFormula godelSentence % 5 = 4 := rfl
+    omega
+  exact ⟨hunprov, (number_godelSentence_iff ρ).2 hunprov⟩
+
+noncomputable section
+
+-- Review role: MAIN | Logicality.NativeArithmetic.native_godelSentence_iff
+theorem native_godelSentence_iff {compact : Bool} (s : (datum compact).State)
+    (ρ : ℕ → ℕ) :
+    NativeFormula (prepareRegisters s ρ) godelSentence ↔
+      ¬ ∃ pCode, checkQProof pCode (encodeNFormula godelSentence) = true :=
+  (nativeFormula_prepare s ρ _).trans (number_godelSentence_iff ρ)
+
+/-- In every prepared native state, `godelSentence` is natively true, yet no
+proof code is accepted for its Godel number. -/
+-- Review role: MAIN | Logicality.NativeArithmetic.native_godel_true_and_unprovable
+theorem native_godel_true_and_unprovable {compact : Bool} (s : (datum compact).State)
+    (ρ : ℕ → ℕ) :
+    (¬ ∃ pCode, checkQProof pCode (encodeNFormula godelSentence) = true) ∧
+      NativeFormula (prepareRegisters s ρ) godelSentence := by
+  obtain ⟨hunprov, hnum⟩ := godelSentence_true_and_unprovable ρ
+  exact ⟨hunprov, (nativeFormula_prepare s ρ godelSentence).2 hnum⟩
+
+/-- Full reproductive witness for the Godel sentence: in any admitted state `s`,
+the prepared state carrying `godelSentence` undergoes a full reproductive event
+returning the exact basis `K`, with `godelSentence` natively true at both endpoints
+and across the entire 4-cycle orbit, while remaining unprovable in `checkQProof`. -/
+-- Review role: MAIN | Logicality.NativeArithmetic.godel_reproductive_witness
+theorem godel_reproductive_witness {compact : Bool} (s : (datum compact).State)
+    (hs : (datum compact).Admissible s) (ρ : ℕ → ℕ) :
+    (executionDatum compact).Event (prepareRegisters s ρ)
+      (prepareRegisters ((datum compact).successor s) ρ) ∧
+    NativeFormula (prepareRegisters s ρ) godelSentence ∧
+    NativeFormula (prepareRegisters ((datum compact).successor s) ρ) godelSentence ∧
+    ¬ ∃ pCode, checkQProof pCode (encodeNFormula godelSentence) = true := by
+  obtain ⟨hunprov, hnum⟩ := godelSentence_true_and_unprovable ρ
+  obtain ⟨hevent, hleft, hright⟩ := preparedFormula_reproduction s hs ρ godelSentence hnum
+  exact ⟨hevent, hleft, hright, hunprov⟩
+
+/-- Authority reflection under diagonalization: carrying or iterating the Godel
+fixed-point state never manufactures admissibility from an unadmitted base state
+and never alters the required reproductive kernel. -/
+-- Review role: MAIN | Logicality.NativeArithmetic.godel_orbit_admissible_iff
+theorem godel_orbit_admissible_iff {compact : Bool} (s : (datum compact).State)
+    (ρ : ℕ → ℕ) (n : ℕ) :
+    (executionDatum compact).Admissible
+      ((executionDatum compact).orbit n (prepareRegisters s ρ)) ↔
+      (datum compact).Admissible s := by
+  rw [(executionDatum compact).orbit_admissible_iff, prepareRegisters_admissible_iff]
+
+end
+end Drk.Logicality.NativeArithmetic
+

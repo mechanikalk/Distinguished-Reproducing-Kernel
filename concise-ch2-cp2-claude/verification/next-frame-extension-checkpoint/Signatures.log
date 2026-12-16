@@ -1,0 +1,178 @@
+Concise.FrameCompletionExtensionDraft.replace (r t v : Concise.ProjectiveArithmetic.H) : Concise.ProjectiveArithmetic.H
+Concise.FrameCompletionExtensionDraft.replaceLinear (r t : Concise.ProjectiveArithmetic.H) :
+  Concise.ProjectiveArithmetic.H →ₗ[ℂ] Concise.ProjectiveArithmetic.H
+Concise.FrameCompletionExtensionDraft.replace_height (r t v : Concise.ProjectiveArithmetic.H) (hr : r 2 ≠ 0) :
+  Concise.FrameCompletionExtensionDraft.replace r t v 2 = v 2 * t 2 / r 2
+Concise.FrameCompletionExtensionDraft.replace_inverse (r t v : Concise.ProjectiveArithmetic.H) (hr : r 2 ≠ 0)
+  (ht : t 2 ≠ 0) :
+  Concise.FrameCompletionExtensionDraft.replace t r (Concise.FrameCompletionExtensionDraft.replace r t v) = v
+Concise.FrameCompletionExtensionDraft.extension (r t : Concise.ProjectiveArithmetic.H) (hr : r 2 ≠ 0) (ht : t 2 ≠ 0) :
+  Concise.ProjectiveArithmetic.H ≃ₗ[ℂ] Concise.ProjectiveArithmetic.H
+Concise.FrameCompletionExtensionDraft.extension_apply (r t : Concise.ProjectiveArithmetic.H) (hr : r 2 ≠ 0)
+  (ht : t 2 ≠ 0) (v : Concise.ProjectiveArithmetic.H) :
+  (Concise.FrameCompletionExtensionDraft.extension r t hr ht) v = v + (v 2 / r 2) • (t - r)
+Concise.FrameCompletionExtensionDraft.numberLine_incident_iff (v : Concise.ProjectiveArithmetic.H) :
+  Concise.ProjectiveArithmetic.Incident v Concise.FrameCompletion.numberLine ↔ v 2 = 0
+Concise.FrameCompletionExtensionDraft.extension_fixes_numberLine (r t : Concise.ProjectiveArithmetic.H) (hr : r 2 ≠ 0)
+  (ht : t 2 ≠ 0) (v : Concise.ProjectiveArithmetic.H)
+  (hv : Concise.ProjectiveArithmetic.Incident v Concise.FrameCompletion.numberLine) :
+  (Concise.FrameCompletionExtensionDraft.extension r t hr ht) v = v
+Concise.FrameCompletionExtensionDraft.extension_sends_auxiliary (r t : Concise.ProjectiveArithmetic.H) (hr : r 2 ≠ 0)
+  (ht : t 2 ≠ 0) : (Concise.FrameCompletionExtensionDraft.extension r t hr ht) r = t
+Concise.FrameCompletionExtensionDraft.extension_exists (r t : Concise.ProjectiveArithmetic.H)
+  (hr : ¬Concise.ProjectiveArithmetic.Incident r Concise.FrameCompletion.numberLine)
+  (ht : ¬Concise.ProjectiveArithmetic.Incident t Concise.FrameCompletion.numberLine) :
+  ∃ E,
+    (∀ (v : Concise.ProjectiveArithmetic.H),
+        Concise.ProjectiveArithmetic.Incident v Concise.FrameCompletion.numberLine → E v = v) ∧
+      E r = t
+Concise.FrameCompletionExtensionDraft.auxiliaryFrame (r p q : Concise.ProjectiveArithmetic.H) :
+  Concise.ProjectiveArithmetic.Atom → Concise.ProjectiveArithmetic.H
+Concise.FrameCompletionExtensionDraft.auxiliaryFrame_standard (p q : Concise.ProjectiveArithmetic.H) :
+  Concise.FrameCompletionExtensionDraft.auxiliaryFrame ![0, 0, 1] p q = Concise.ProjectiveArithmetic.frame p q
+Concise.FrameCompletionExtensionDraft.auxiliaryFrame_general_position (r p q : Concise.ProjectiveArithmetic.H)
+  (hr : r 2 ≠ 0) :
+  ¬Concise.ProjectiveArithmetic.Incident
+        (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q Concise.ProjectiveArithmetic.Atom.origin)
+        ((crossProduct
+            (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q Concise.ProjectiveArithmetic.Atom.xInfinity))
+          (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q Concise.ProjectiveArithmetic.Atom.yInfinity)) ∧
+    ¬Concise.ProjectiveArithmetic.Incident
+          (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q Concise.ProjectiveArithmetic.Atom.origin)
+          ((crossProduct
+              (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q Concise.ProjectiveArithmetic.Atom.xInfinity))
+            (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q
+              Concise.ProjectiveArithmetic.Atom.calibration)) ∧
+      ¬Concise.ProjectiveArithmetic.Incident
+            (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q Concise.ProjectiveArithmetic.Atom.origin)
+            ((crossProduct
+                (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q
+                  Concise.ProjectiveArithmetic.Atom.yInfinity))
+              (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q
+                Concise.ProjectiveArithmetic.Atom.calibration)) ∧
+        ¬Concise.ProjectiveArithmetic.Incident
+            (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q Concise.ProjectiveArithmetic.Atom.xInfinity)
+            ((crossProduct
+                (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q
+                  Concise.ProjectiveArithmetic.Atom.yInfinity))
+              (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q
+                Concise.ProjectiveArithmetic.Atom.calibration))
+Concise.FrameCompletionExtensionDraft.auxiliaryFrame_transport (r t : Concise.ProjectiveArithmetic.H) (hr : r 2 ≠ 0)
+  (ht : t 2 ≠ 0) (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (a : Concise.ProjectiveArithmetic.Atom) :
+  (Concise.FrameCompletionExtensionDraft.extension r t hr ht)
+      (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q a) =
+    Concise.FrameCompletionExtensionDraft.auxiliaryFrame t p q a
+Concise.FrameCompletionExtensionDraft.auxiliary_equivalence_exists (r t : Concise.ProjectiveArithmetic.H) (hr : r 2 ≠ 0)
+  (ht : t 2 ≠ 0) (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine) :
+  ∃ E,
+    (∀ (v : Concise.ProjectiveArithmetic.H),
+        Concise.ProjectiveArithmetic.Incident v Concise.FrameCompletion.numberLine → E v = v) ∧
+      ∀ (a : Concise.ProjectiveArithmetic.Atom),
+        E (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q a) =
+          Concise.FrameCompletionExtensionDraft.auxiliaryFrame t p q a
+Concise.FrameCompletionExtensionDraft.auxiliary_construction_independent (r t : Concise.ProjectiveArithmetic.H)
+  (hr : r 2 ≠ 0) (ht : t 2 ≠ 0) (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (e : Concise.ProjectiveArithmetic.Construction Concise.ProjectiveArithmetic.Kind.point)
+  (hv : Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q) e)
+  (hout :
+    Concise.ProjectiveArithmetic.Incident
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q) e)
+      Concise.FrameCompletion.numberLine) :
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtensionDraft.auxiliaryFrame t p q) e ∧
+    Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q) e)
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtensionDraft.auxiliaryFrame t p q) e)
+Concise.FrameCompletionExtensionDraft.auxiliary_meet_axis_left (r p q : Concise.ProjectiveArithmetic.H)
+  (l : Concise.ProjectiveArithmetic.Construction Concise.ProjectiveArithmetic.Kind.line) :
+  Concise.ProjectiveArithmetic.Incident
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q)
+      (Concise.ProjectiveArithmetic.xAxis.meet l))
+    Concise.FrameCompletion.numberLine
+Concise.FrameCompletionExtensionDraft.auxiliary_meet_axis_right (r p q : Concise.ProjectiveArithmetic.H)
+  (l : Concise.ProjectiveArithmetic.Construction Concise.ProjectiveArithmetic.Kind.line) :
+  Concise.ProjectiveArithmetic.Incident
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q)
+      (l.meet Concise.ProjectiveArithmetic.xAxis))
+    Concise.FrameCompletion.numberLine
+Concise.FrameCompletionExtensionDraft.add_auxiliary_independent (r t : Concise.ProjectiveArithmetic.H) (hr : r 2 ≠ 0)
+  (ht : t 2 ≠ 0) (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (hv :
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q)
+      Concise.ProjectiveArithmetic.addConstruction) :
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtensionDraft.auxiliaryFrame t p q)
+      Concise.ProjectiveArithmetic.addConstruction ∧
+    Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q)
+        Concise.ProjectiveArithmetic.addConstruction)
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtensionDraft.auxiliaryFrame t p q)
+        Concise.ProjectiveArithmetic.addConstruction)
+Concise.FrameCompletionExtensionDraft.neg_auxiliary_independent (r t : Concise.ProjectiveArithmetic.H) (hr : r 2 ≠ 0)
+  (ht : t 2 ≠ 0) (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (hv :
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q)
+      Concise.ProjectiveArithmetic.negConstruction) :
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtensionDraft.auxiliaryFrame t p q)
+      Concise.ProjectiveArithmetic.negConstruction ∧
+    Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q)
+        Concise.ProjectiveArithmetic.negConstruction)
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtensionDraft.auxiliaryFrame t p q)
+        Concise.ProjectiveArithmetic.negConstruction)
+Concise.FrameCompletionExtensionDraft.sub_auxiliary_independent (r t : Concise.ProjectiveArithmetic.H) (hr : r 2 ≠ 0)
+  (ht : t 2 ≠ 0) (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (hv :
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q)
+      Concise.ProjectiveArithmetic.subConstruction) :
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtensionDraft.auxiliaryFrame t p q)
+      Concise.ProjectiveArithmetic.subConstruction ∧
+    Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q)
+        Concise.ProjectiveArithmetic.subConstruction)
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtensionDraft.auxiliaryFrame t p q)
+        Concise.ProjectiveArithmetic.subConstruction)
+Concise.FrameCompletionExtensionDraft.mul_auxiliary_independent (r t : Concise.ProjectiveArithmetic.H) (hr : r 2 ≠ 0)
+  (ht : t 2 ≠ 0) (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (hv :
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q)
+      Concise.ProjectiveArithmetic.mulConstruction) :
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtensionDraft.auxiliaryFrame t p q)
+      Concise.ProjectiveArithmetic.mulConstruction ∧
+    Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q)
+        Concise.ProjectiveArithmetic.mulConstruction)
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtensionDraft.auxiliaryFrame t p q)
+        Concise.ProjectiveArithmetic.mulConstruction)
+Concise.FrameCompletionExtensionDraft.auxiliary_power_returns_to_axis (r p q : Concise.ProjectiveArithmetic.H) (n : ℕ) :
+  Concise.ProjectiveArithmetic.Incident
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q)
+      (Concise.PowerCertificateSemantics.powerConstruction n))
+    Concise.FrameCompletion.numberLine
+Concise.FrameCompletionExtensionDraft.power_auxiliary_independent (r t : Concise.ProjectiveArithmetic.H) (hr : r 2 ≠ 0)
+  (ht : t 2 ≠ 0) (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine) (n : ℕ)
+  (hv :
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q)
+      (Concise.PowerCertificateSemantics.powerConstruction n)) :
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtensionDraft.auxiliaryFrame t p q)
+      (Concise.PowerCertificateSemantics.powerConstruction n) ∧
+    Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtensionDraft.auxiliaryFrame r p q)
+        (Concise.PowerCertificateSemantics.powerConstruction n))
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtensionDraft.auxiliaryFrame t p q)
+        (Concise.PowerCertificateSemantics.powerConstruction n))

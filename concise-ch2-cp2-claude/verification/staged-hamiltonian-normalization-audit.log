@@ -1,0 +1,134 @@
+All 29 owned declarations standard-axiom-only; builtin/memo exact; 7 scalar/counterexample/scope routes passed
+Concise.HamiltonianNormalizationDraft.normalized_scalar_ratio : ∀ (ε s a d : Complex),
+  Eq.{1} (HPow.hPow.{0, 0, 0} ε 2) 1 →
+    Eq.{1} (HMul.hMul.{0, 0, 0} s d) ε →
+      Eq.{1} (HDiv.hDiv.{0, 0, 0} a d) (HMul.hMul.{0, 0, 0} ε (HMul.hMul.{0, 0, 0} s a))
+@Concise.HamiltonianNormalizationDraft.normalized_lift_ratio.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V]
+  [inst_1 : Module.{0, u_1} Complex V] (h : V → V → Complex),
+  (∀ (c : Complex) (x y : V),
+      Eq.{1} (h (HSMul.hSMul.{0, u_1, u_1} c x) (HSMul.hSMul.{0, u_1, u_1} c y))
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} c (star.{0} c)) (h x y))) →
+    ∀ (A : LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} Complex) V V) (ε c : Complex) (z n : V),
+      Eq.{1} (HPow.hPow.{0, 0, 0} ε 2) 1 →
+        Eq.{u_1 + 1} n (HSMul.hSMul.{0, u_1, u_1} c z) →
+          Eq.{1} (h n n) ε → Eq.{1} (HDiv.hDiv.{0, 0, 0} (h (A z) z) (h z z)) (HMul.hMul.{0, 0, 0} ε (h (A n) n))
+Concise.HamiltonianNormalizationDraft.sign : Bool → Complex
+Concise.HamiltonianNormalizationDraft.sourceForm : Bool →
+  Concise.HermitianCycles.Homogeneous → Concise.HermitianCycles.Homogeneous → Complex
+Concise.HamiltonianNormalizationDraft.sign_sq : ∀ (compact : Bool),
+  Eq.{1} (HPow.hPow.{0, 0, 0} (Concise.HamiltonianNormalizationDraft.sign compact) 2) 1
+Concise.HamiltonianNormalizationDraft.sourceForm_coordinates : ∀ (compact : Bool)
+  (x y : Concise.HermitianCycles.Homogeneous),
+  Eq.{1} (Concise.HamiltonianNormalizationDraft.sourceForm compact x y)
+    (HAdd.hAdd.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0}
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Concise.HamiltonianNormalizationDraft.sign compact) (x 0))
+          (star.{0} (y 0)))
+        (HMul.hMul.{0, 0, 0} (x 1) (star.{0} (y 1))))
+      (HMul.hMul.{0, 0, 0} (x 2) (star.{0} (y 2))))
+Concise.HamiltonianNormalizationDraft.sourceForm_affine : ∀ (compact : Bool) (u v : Concise.HermitianCycles.Affine),
+  Eq.{1}
+    (Concise.HamiltonianNormalizationDraft.sourceForm compact (Concise.HermitianCycles.affineLift u)
+      (Concise.HermitianCycles.affineLift v))
+    (HMul.hMul.{0, 0, 0} (Concise.HamiltonianNormalizationDraft.sign compact)
+      (Concise.HermitianCycles.signedDenominator compact u v))
+Concise.HamiltonianNormalizationDraft.sourceForm_smul : ∀ (compact : Bool) (a b : Complex)
+  (x y : Concise.HermitianCycles.Homogeneous),
+  Eq.{1}
+    (Concise.HamiltonianNormalizationDraft.sourceForm compact (HSMul.hSMul.{0, 0, 0} a x) (HSMul.hSMul.{0, 0, 0} b y))
+    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} a (star.{0} b))
+      (Concise.HamiltonianNormalizationDraft.sourceForm compact x y))
+Concise.HamiltonianNormalizationDraft.source_normalized_lift_ratio : ∀ (compact : Bool)
+  (A :
+    LinearMap.{0, 0, 0, 0} (RingHom.id.{0} Complex) Concise.HermitianCycles.Homogeneous
+      Concise.HermitianCycles.Homogeneous)
+  (c : Complex) (z n : Concise.HermitianCycles.Homogeneous),
+  Eq.{1} n (HSMul.hSMul.{0, 0, 0} c z) →
+    Eq.{1} (Concise.HamiltonianNormalizationDraft.sourceForm compact n n)
+        (Concise.HamiltonianNormalizationDraft.sign compact) →
+      Eq.{1}
+        (HDiv.hDiv.{0, 0, 0} (Concise.HamiltonianNormalizationDraft.sourceForm compact (A z) z)
+          (Concise.HamiltonianNormalizationDraft.sourceForm compact z z))
+        (HMul.hMul.{0, 0, 0} (Concise.HamiltonianNormalizationDraft.sign compact)
+          (Concise.HamiltonianNormalizationDraft.sourceForm compact (A n) n))
+Concise.HamiltonianNormalizationDraft.SourceSkewAdjoint : Bool →
+  LinearMap.{0, 0, 0, 0} (RingHom.id.{0} Complex) Concise.HermitianCycles.Homogeneous
+      Concise.HermitianCycles.Homogeneous →
+    Prop
+Concise.HamiltonianNormalizationDraft.central : LinearMap.{0, 0, 0, 0} (RingHom.id.{0} Complex)
+  Concise.HermitianCycles.Homogeneous Concise.HermitianCycles.Homogeneous
+Concise.HamiltonianNormalizationDraft.central_vertical : ∀ (x : Concise.HermitianCycles.Homogeneous),
+  Eq.{1} (Concise.HamiltonianNormalizationDraft.central x) (HSMul.hSMul.{0, 0, 0} Complex.I x)
+Concise.HamiltonianNormalizationDraft.central_left_pairing : ∀ (compact : Bool)
+  (x y : Concise.HermitianCycles.Homogeneous),
+  Eq.{1} (Concise.HamiltonianNormalizationDraft.sourceForm compact (Concise.HamiltonianNormalizationDraft.central x) y)
+    (HMul.hMul.{0, 0, 0} Complex.I (Concise.HamiltonianNormalizationDraft.sourceForm compact x y))
+Concise.HamiltonianNormalizationDraft.central_skewAdjoint : ∀ (compact : Bool),
+  Concise.HamiltonianNormalizationDraft.SourceSkewAdjoint compact Concise.HamiltonianNormalizationDraft.central
+Concise.HamiltonianNormalizationDraft.central_residual_zero : ∀ (compact : Bool)
+  (x : Concise.HermitianCycles.Homogeneous),
+  Ne.{1} (Concise.HamiltonianNormalizationDraft.sourceForm compact x x) 0 →
+    Eq.{1}
+      (HSub.hSub.{0, 0, 0} (Concise.HamiltonianNormalizationDraft.central x)
+        (HSMul.hSMul.{0, 0, 0}
+          (HDiv.hDiv.{0, 0, 0}
+            (Concise.HamiltonianNormalizationDraft.sourceForm compact (Concise.HamiltonianNormalizationDraft.central x)
+              x)
+            (Concise.HamiltonianNormalizationDraft.sourceForm compact x x))
+          x))
+      0
+Concise.HamiltonianNormalizationDraft.base : Concise.HermitianCycles.Homogeneous
+Concise.HamiltonianNormalizationDraft.base_affine : Eq.{1} Concise.HamiltonianNormalizationDraft.base
+  (Concise.HermitianCycles.affineLift 0)
+Concise.HamiltonianNormalizationDraft.base_denominator : Eq.{1} (Concise.HermitianCycles.signedDenominator false 0 0) 1
+Concise.HamiltonianNormalizationDraft.base_is_normalized_lift : Eq.{1} Concise.HamiltonianNormalizationDraft.base
+  (HSMul.hSMul.{0, 0, 0} (↑(Inv.inv.{0} (Real.sqrt (Complex.re (Concise.HermitianCycles.signedDenominator false 0 0)))))
+    (Concise.HermitianCycles.affineLift 0))
+Concise.HamiltonianNormalizationDraft.base_legal : LT.lt.{0} 0
+  (Complex.re (Concise.HermitianCycles.signedDenominator false 0 0))
+Concise.HamiltonianNormalizationDraft.base_normalized : Eq.{1}
+  (Concise.HamiltonianNormalizationDraft.sourceForm false Concise.HamiltonianNormalizationDraft.base
+    Concise.HamiltonianNormalizationDraft.base)
+  (-1)
+Concise.HamiltonianNormalizationDraft.base_pairing : Eq.{1}
+  (Concise.HamiltonianNormalizationDraft.sourceForm false
+    (Concise.HamiltonianNormalizationDraft.central Concise.HamiltonianNormalizationDraft.base)
+    Concise.HamiltonianNormalizationDraft.base)
+  (Neg.neg.{0} Complex.I)
+Concise.HamiltonianNormalizationDraft.base_ratio : Eq.{1}
+  (HDiv.hDiv.{0, 0, 0}
+    (Concise.HamiltonianNormalizationDraft.sourceForm false
+      (Concise.HamiltonianNormalizationDraft.central Concise.HamiltonianNormalizationDraft.base)
+      Concise.HamiltonianNormalizationDraft.base)
+    (Concise.HamiltonianNormalizationDraft.sourceForm false Concise.HamiltonianNormalizationDraft.base
+      Concise.HamiltonianNormalizationDraft.base))
+  Complex.I
+Concise.HamiltonianNormalizationDraft.printed_scalar_equality_false : Ne.{1}
+  (Concise.HamiltonianNormalizationDraft.sourceForm false
+    (Concise.HamiltonianNormalizationDraft.central Concise.HamiltonianNormalizationDraft.base)
+    Concise.HamiltonianNormalizationDraft.base)
+  (HDiv.hDiv.{0, 0, 0}
+    (Concise.HamiltonianNormalizationDraft.sourceForm false
+      (Concise.HamiltonianNormalizationDraft.central Concise.HamiltonianNormalizationDraft.base)
+      Concise.HamiltonianNormalizationDraft.base)
+    (Concise.HamiltonianNormalizationDraft.sourceForm false Concise.HamiltonianNormalizationDraft.base
+      Concise.HamiltonianNormalizationDraft.base))
+Concise.HamiltonianNormalizationDraft.normalized_counterexample : And
+  (Concise.HamiltonianNormalizationDraft.SourceSkewAdjoint false Concise.HamiltonianNormalizationDraft.central)
+  (And (Eq.{1} Concise.HamiltonianNormalizationDraft.base (Concise.HermitianCycles.affineLift 0))
+    (And (LT.lt.{0} 0 (Complex.re (Concise.HermitianCycles.signedDenominator false 0 0)))
+      (And
+        (Eq.{1}
+          (Concise.HamiltonianNormalizationDraft.sourceForm false Concise.HamiltonianNormalizationDraft.base
+            Concise.HamiltonianNormalizationDraft.base)
+          (Concise.HamiltonianNormalizationDraft.sign false))
+        (Ne.{1}
+          (Concise.HamiltonianNormalizationDraft.sourceForm false
+            (Concise.HamiltonianNormalizationDraft.central Concise.HamiltonianNormalizationDraft.base)
+            Concise.HamiltonianNormalizationDraft.base)
+          (HDiv.hDiv.{0, 0, 0}
+            (Concise.HamiltonianNormalizationDraft.sourceForm false
+              (Concise.HamiltonianNormalizationDraft.central Concise.HamiltonianNormalizationDraft.base)
+              Concise.HamiltonianNormalizationDraft.base)
+            (Concise.HamiltonianNormalizationDraft.sourceForm false Concise.HamiltonianNormalizationDraft.base
+              Concise.HamiltonianNormalizationDraft.base))))))

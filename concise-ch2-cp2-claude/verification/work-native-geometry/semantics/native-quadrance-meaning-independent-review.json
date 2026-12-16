@@ -1,0 +1,36 @@
+{
+  "status": "passed-independent-source-scope-review",
+  "unresolved": [],
+  "reviewed_files_sha256": {
+    "core/NativeGeometryCore.lean": "30d72a17a3d3fc6f2201c926d5e132f89953d9ddafa392bc1e9752f0e10bf819",
+    "core/NativeQuadranceCore.lean": "f77d0092efe6e757906f9cbbbb3f3aa170c38f38dd84ab93aebbde19b4097f46",
+    "semantics/NativeGeometryMeaning.lean": "34f67b9ee5fe997becd303b7b64200f7f8ec06a1ff386b72ea6ed0ae9a89edbb",
+    "semantics/NativeGeometrySemantics.lean": "407a2a25ce01bc4a1879753836d0a4ff47029e6452888b8a7e194dfb177a2485",
+    "semantics/NativeQuadranceMeaning.lean": "cba62757a5cebf86a74b552533458208784bda0d9908cd0633bb3197296307fd",
+    "semantics/NativeQuadranceMeaning-compile-2-result.json": "63c3a8e47896e6ed550eb3e0bd9c04e6f0c8fb35c3dcbc4d19216bad59508e77"
+  },
+  "original_geometry_source": {
+    "path": "Concise/QuadranceSpread.lean",
+    "sha256": "a6f7504a6917da00d94244ad15404fd5a2070d6f866066fb40566c46061a072f"
+  },
+  "scope": "Independent source/mathematical review of the exact full-sentence interpretation bridge and recorded strict compile result. The new full-import closure audit is separately pending; no fresh axiom/closure audit is claimed by this review.",
+  "checked_properties": [
+    "The core statement encodes every scalar operation appearing in the geometric identity: signed sesquilinear pairing, conjugation, nonzero self-pairing guards, division, retained projection, discarded vector, normalized quadrance and spread.",
+    "The retained vector is x minus (B(x,p)/B(p,p)) times p; discarded is literally x minus retained. The expression is not replaced by an already-proved simplification.",
+    "All six coordinate variables0..5 are universally quantified in the encoded Formula; meaning quantifies each over every complex scalar, and named updates preserve the intended six independent coordinates.",
+    "PairDomain is exactly B(x,x)\u22600 and B(p,p)\u22600. Both inverse denominators retain their guards for both signs; no null or positivity restriction is silently removed or added.",
+    "pairing_meaning, retained_meaning, discarded_meaning, quadrance_meaning and spread_meaning connect recursively interpreted expressions to existing geometric definitions only.",
+    "sentence_iff proves both directions of the complete universally quantified geometric sentence. Its forward direction constructs a valuation for arbitrary homogeneous x,p; its reverse direction interprets any valuation as those vectors.",
+    "holds_all_iff is valid because Holds already universally quantifies every valuation: evaluating a quantified register at its existing value recovers the arbitrary original valuation. This does not replace the stored six quantifiers or assert completeness.",
+    "quadrance_spread_of_accepted accepts an arbitrary native Proof/check hypothesis, invokes generic check_sound, and applies the exact statement equivalence. It does not invoke the fixed accepted target proof.",
+    "The final discarded_meaning uses definitional change instead of the old generated discarded.eq_1 theorem; its statement and mathematical meaning are unchanged."
+  ],
+  "scope_limits": [
+    "The identity concerns the explicit nonnull signed homogeneous domain. It is not a claim that all noncompact ratios are positive or that all null projections are defined.",
+    "The bridge imports Mathlib complex and existing geometry definitions. Full scalar/Lean foundation elimination remains open.",
+    "Actual stored code membership and reproductive packet history are separate from this interpretation theorem.",
+    "This review does not claim a general native theorem prover, unrestricted completeness, or primitive fixed-point uniqueness."
+  ],
+  "main_files_written": false,
+  "original_files_written": false
+}

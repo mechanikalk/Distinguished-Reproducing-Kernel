@@ -1,0 +1,156 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionSemantics.lean:85:8: error: Tactic `subst` failed: did not find equation for eliminating 'a'
+
+case case4.some.some
+Scalar Index : Type u
+ops : ScalarOps Scalar
+Γ : List Ty
+I : ComplexInterpretation ops
+ρ : Env Scalar Index Γ
+atoms : List (ScalarTerm Γ)
+s t : TypedTerm Γ Ty.scalar
+ihs :
+  ∀ (a : ArithmeticTerm),
+    reify atoms s = some a → NativeGeometrySemantics.evalTerm (valuation I ρ atoms) a = I.readout (evalTerm ops s ρ)
+iht :
+  ∀ (a : ArithmeticTerm),
+    reify atoms t = some a → NativeGeometrySemantics.evalTerm (valuation I ρ atoms) a = I.readout (evalTerm ops t ρ)
+a b : ArithmeticTerm
+hs : reify atoms s = some b
+c : ArithmeticTerm
+ht : reify atoms t = some c
+h :
+  (do
+      let __do_lift ← some b
+      let __do_lift_1 ← some c
+      pure (NativeGeometryCore.Term.add __do_lift __do_lift_1)) =
+    some a
+⊢ NativeGeometrySemantics.evalTerm (valuation I ρ atoms) a = I.readout (evalTerm ops (s.add t) ρ)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionSemantics.lean:96:8: error: Tactic `subst` failed: did not find equation for eliminating 'a'
+
+case case5.some.some
+Scalar Index : Type u
+ops : ScalarOps Scalar
+Γ : List Ty
+I : ComplexInterpretation ops
+ρ : Env Scalar Index Γ
+atoms : List (ScalarTerm Γ)
+s t : TypedTerm Γ Ty.scalar
+ihs :
+  ∀ (a : ArithmeticTerm),
+    reify atoms s = some a → NativeGeometrySemantics.evalTerm (valuation I ρ atoms) a = I.readout (evalTerm ops s ρ)
+iht :
+  ∀ (a : ArithmeticTerm),
+    reify atoms t = some a → NativeGeometrySemantics.evalTerm (valuation I ρ atoms) a = I.readout (evalTerm ops t ρ)
+a b : ArithmeticTerm
+hs : reify atoms s = some b
+c : ArithmeticTerm
+ht : reify atoms t = some c
+h :
+  (do
+      let __do_lift ← some b
+      let __do_lift_1 ← some c
+      pure (NativeGeometryCore.Term.mul __do_lift __do_lift_1)) =
+    some a
+⊢ NativeGeometrySemantics.evalTerm (valuation I ρ atoms) a = I.readout (evalTerm ops (s.mul t) ρ)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionSemantics.lean:116:91: error: unsolved goals
+case neg
+Scalar Index : Type u
+ops : ScalarOps Scalar
+Γ : List Ty
+I : ComplexInterpretation ops
+ρ : Env Scalar Index Γ
+atoms : List (ScalarTerm Γ)
+a : ArithmeticTerm
+a✝ : TypedTerm Γ Ty.scalar
+hn : ∀ (t : TypedTerm Γ Ty.scalar), ¬a✝.neg = t.neg
+h : ∃ a_1, reify atoms a✝ = some a_1 ∧ a_1.neg = a
+⊢ Option.map NativeGeometryCore.Term.neg (reify atoms a✝) =
+    Option.map NativeGeometryCore.Term.var (atomIndex a✝.neg atoms)
+
+case add
+Scalar Index : Type u
+ops : ScalarOps Scalar
+Γ : List Ty
+I : ComplexInterpretation ops
+ρ : Env Scalar Index Γ
+atoms : List (ScalarTerm Γ)
+a : ArithmeticTerm
+a✝¹ a✝ : TypedTerm Γ Ty.scalar
+ha : ∀ (s t : TypedTerm Γ Ty.scalar), ¬a✝¹.add a✝ = s.add t
+h :
+  ((reify atoms a✝¹).bind fun __do_lift =>
+      (reify atoms a✝).bind fun __do_lift_1 => some (NativeGeometryCore.Term.add __do_lift __do_lift_1)) =
+    some a
+⊢ ∃ a_1, atomIndex (a✝¹.add a✝) atoms = some a_1 ∧ NativeGeometryCore.Term.var a_1 = a
+
+case mul
+Scalar Index : Type u
+ops : ScalarOps Scalar
+Γ : List Ty
+I : ComplexInterpretation ops
+ρ : Env Scalar Index Γ
+atoms : List (ScalarTerm Γ)
+a : ArithmeticTerm
+a✝¹ a✝ : TypedTerm Γ Ty.scalar
+hm : ∀ (s t : TypedTerm Γ Ty.scalar), ¬a✝¹.mul a✝ = s.mul t
+h :
+  ((reify atoms a✝¹).bind fun __do_lift =>
+      (reify atoms a✝).bind fun __do_lift_1 => some (NativeGeometryCore.Term.mul __do_lift __do_lift_1)) =
+    some a
+⊢ ∃ a_1, atomIndex (a✝¹.mul a✝) atoms = some a_1 ∧ NativeGeometryCore.Term.var a_1 = a
+
+case inv
+Scalar Index : Type u
+ops : ScalarOps Scalar
+Γ : List Ty
+I : ComplexInterpretation ops
+ρ : Env Scalar Index Γ
+atoms : List (ScalarTerm Γ)
+a : ArithmeticTerm
+a✝ : TypedTerm Γ Ty.scalar
+hi : ∀ (t : TypedTerm Γ Ty.scalar), ¬a✝.inv = t.inv
+h : ∃ a_1, reify atoms a✝ = some a_1 ∧ a_1.inv = a
+⊢ Option.map NativeGeometryCore.Term.inv (reify atoms a✝) =
+    Option.map NativeGeometryCore.Term.var (atomIndex a✝.inv atoms)
+
+case star
+Scalar Index : Type u
+ops : ScalarOps Scalar
+Γ : List Ty
+I : ComplexInterpretation ops
+ρ : Env Scalar Index Γ
+atoms : List (ScalarTerm Γ)
+a : ArithmeticTerm
+a✝ : TypedTerm Γ Ty.scalar
+hs : ∀ (t : TypedTerm Γ Ty.scalar), ¬a✝.star = t.star
+h : ∃ a_1, reify atoms a✝ = some a_1 ∧ a_1.conj = a
+⊢ Option.map NativeGeometryCore.Term.conj (reify atoms a✝) =
+    Option.map NativeGeometryCore.Term.var (atomIndex a✝.star atoms)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionSemantics.lean:84:34: error: This simp argument is unused:
+  Option.bind_some
+
+Hint: Omit it from the simp argument list.
+  simp only [reify, hs, ht, O̵p̵t̵i̵o̵n̵.̵b̵i̵n̵d̵_̵s̵o̵m̵e̵,̵ ̵Option.some.injEq] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionSemantics.lean:84:52: error: This simp argument is unused:
+  Option.some.injEq
+
+Hint: Omit it from the simp argument list.
+  simp only [reify, hs, ht, Option.bind_some,̵ ̵O̵p̵t̵i̵o̵n̵.̵s̵o̵m̵e̵.̵i̵n̵j̵E̵q̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionSemantics.lean:95:34: error: This simp argument is unused:
+  Option.bind_some
+
+Hint: Omit it from the simp argument list.
+  simp only [reify, hs, ht, O̵p̵t̵i̵o̵n̵.̵b̵i̵n̵d̵_̵s̵o̵m̵e̵,̵ ̵Option.some.injEq] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionSemantics.lean:95:52: error: This simp argument is unused:
+  Option.some.injEq
+
+Hint: Omit it from the simp argument list.
+  simp only [reify, hs, ht, Option.bind_some,̵ ̵O̵p̵t̵i̵o̵n̵.̵s̵o̵m̵e̵.̵i̵n̵j̵E̵q̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

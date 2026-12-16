@@ -1,0 +1,24 @@
+{
+  "status": "passed-independent-source-scope-review",
+  "unresolved": [],
+  "review_helper_sha256": "ce1b13ed3e61d9108f5805b343bd04180116047d9b8d1b9ce9c2308b08014e19",
+  "modules": {
+    "NativeJointComputationRules": {
+      "source_sha256": "a5cc8b2dcf6def4b433f9a290b34d185220ec822650c63f742ab3f15acc83185",
+      "artifact_sha256": "604ba73874554c0a39c1c3874294a1bb42d8cd6272928faa19e703a1687bccd3",
+      "strict_result": "verification/work-native-joint-specification/logic/computation-build-1/result.json",
+      "result_sha256": "a1a7564771165cde31be03db1346b1f9d9a9d32db45fcf138e41a170e608bd84",
+      "inputs_sha256": "6e0c652c5068de50837620e50451640dc6ef7f24de3c1620c6447637398b8721",
+      "historical_nonproof_input_changes": [],
+      "seconds": 2.224764791997586
+    }
+  },
+  "findings": [
+    "Map and sum base/step equalities follow actual List.map/foldr and capture-safe single substitution under arbitrary ScalarOps.",
+    "Boolean cases cover both values of actual ULift Bool; no Boolean-to-scalar identification is assumed.",
+    "List induction uses outer head binder then inner tail binder, giving context [list a,a] ++ \u0393; tailSubstitution maps list0 to bound0 and old \u0393 variables to succ(succ v).",
+    "consSubstitution maps list0 to cons(bound1,bound0), preserving old variables with the same double shift.",
+    "Generic substitution soundness handles all nested binders; induction ranges over all actual finite lists, including empty Index and arbitrary element types."
+  ],
+  "remaining_boundary": "Semantic validity rules only. They are not proof tags or accepted certificates in the fixed logical checker; scalar laws remain separate model-specific work."
+}

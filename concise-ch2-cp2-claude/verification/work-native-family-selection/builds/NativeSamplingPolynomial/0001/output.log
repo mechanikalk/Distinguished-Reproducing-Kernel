@@ -1,0 +1,37 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-family-selection/NativeSamplingPolynomial.lean:47:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  f t
+in the target expression
+  (fun t i => c i + (a i + t * b i) * f t i) t i =
+    (fun t i => c i + (a i + t * b i) * f t i) s i + (t - s) * (fun x i => b i * f s i) t i
+
+case zero
+ι : Type u
+a b c : ι → Scalar
+f : Scalar → ι → Scalar
+hf : Degree 0 f
+s t : Scalar
+i : ι
+⊢ (fun t i => c i + (a i + t * b i) * f t i) t i =
+    (fun t i => c i + (a i + t * b i) * f t i) s i + (t - s) * (fun x i => b i * f s i) t i
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-family-selection/NativeSamplingPolynomial.lean:54:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  f t i
+in the target expression
+  (fun t i => c i + (a i + t * b i) * f t i) t i =
+    (fun t i => c i + (a i + t * b i) * f t i) s i + (t - s) * ((fun i => b i * f s i) i + (a i + t * b i) * g t i)
+
+case succ
+ι : Type u
+a b : ι → Scalar
+n : Nat
+ih : ∀ (c : ι → Scalar) {f : Scalar → ι → Scalar}, Degree n f → Degree (n + 1) fun t i => c i + (a i + t * b i) * f t i
+c : ι → Scalar
+f : Scalar → ι → Scalar
+hf : Degree (n + 1) f
+s : Scalar
+g : Scalar → ι → Scalar
+hg : Degree n g
+he : ∀ (t : Scalar) (i : ι), f t i = f s i + (t - s) * g t i
+t : Scalar
+i : ι
+⊢ (fun t i => c i + (a i + t * b i) * f t i) t i =
+    (fun t i => c i + (a i + t * b i) * f t i) s i + (t - s) * ((fun i => b i * f s i) i + (a i + t * b i) * g t i)

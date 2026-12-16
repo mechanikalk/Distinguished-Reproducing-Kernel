@@ -1,0 +1,24 @@
+--- canonical/Concise/ConstructiveScopeCompleteness.lean
++++ future/Concise/ConstructiveScopeCompleteness.lean
+@@ -313,6 +313,21 @@
+     change (decide (ConstructiveTraceChecker.infer p = some (substituteNFormula i start row)) &&
+       ConstructiveTraceChecker.checkChildren i row (start+1) ps) = true
+     exact (congrArg (fun v => v && ConstructiveTraceChecker.checkChildren i row (start+1) ps) hd).trans hps
++
++/-- A constructive transitivity supplier for the unchanged natural comparison.
++This replaces the inherited generic-order proof's incidental double negation. -/
++private abbrev constructiveNatTransOrd : Std.TransOrd Nat where
++  eq_swap {x y} := (Nat.compare_swap y x).symm
++  isLE_trans {_x _y _z} hxy hyz :=
++    Nat.isLE_compare.mpr (Nat.le_trans (Nat.isLE_compare.mp hxy) (Nat.isLE_compare.mp hyz))
++
++private abbrev constructiveNatLawfulBCmp : Std.LawfulBCmp (compare (α := Nat)) where
++  toTransCmp := constructiveNatTransOrd
++  compare_eq_iff_beq := Nat.compare_eq_eq.trans beq_iff_eq.symm
++  eq_lt_iff_lt := Nat.compare_eq_lt
++  isLE_iff_le := Nat.isLE_compare
++
++attribute [local instance] constructiveNatTransOrd constructiveNatLawfulBCmp
+ 
+ theorem derivation (φ : NFormula) (hs : Supported φ)
+     (hclosed : formulaRegisters φ = []) (ρ : ℕ → ℕ) (htrue : numberFormula ρ φ) :

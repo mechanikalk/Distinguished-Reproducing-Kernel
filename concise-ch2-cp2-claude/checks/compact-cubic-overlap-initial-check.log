@@ -1,0 +1,65 @@
+python3 scripts/verify_sources.py
+Verified 76 imported files and all three publication checksums.
+lake build
+✔ [3757/3763] Built Drk.Papers.NoFreeParameters.QuaternionicCircleContraction (8.3s)
+✔ [3758/3763] Built Drk.Papers.NoFreeParameters.CubicTransitionNoExtension (4.4s)
+✔ [3759/3763] Built Drk.Papers.NoFreeParameters.OctonionicCircleContraction (3.5s)
+✔ [3760/3763] Built Drk.Papers.NoFreeParameters.CompactCubicOverlapObstruction (10s)
+✔ [3761/3763] Built Drk.Papers.NoFreeParameters (3.2s)
+✔ [3762/3763] Built Drk (2.7s)
+Build completed successfully (3763 jobs).
+python3 scripts/check_lean_axioms.py
+Lean checks: 239 targets; 4 Lake worker threads; incremental build.
+ℹ [3905/3911] Built checks.ClosureChecks (19s)
+error: checks/CubicTransitionNoExtensionChecks.lean:52:57: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+error: checks/CubicTransitionNoExtensionChecks.lean:52:71: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+error: checks/CubicTransitionNoExtensionChecks.lean:58:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+error: checks/CubicTransitionNoExtensionChecks.lean:58:57: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+error: Lean exited with code 1
+ℹ [3907/3971] Built checks.QuaternionicCircleContractionChecks (24s)
+ℹ [3999/4001] Built checks.SelectionChecks (28s)
+ℹ [4000/4001] Built checks.CompactCubicOverlapObstructionChecks (12s)
+ℹ [4001/4001] Built checks.OctonionicCircleContractionChecks (19s)
+error: build failed
+Lake build failed (exit 1); log: /Users/socrates/projects/physics/fpl/v2/.lake/check-audit/lake-build.log
+info: checks/SelectionChecks.lean:45:0: 'Drk.FPL.BallNormalization.cutoffPrimitive_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:46:0: 'Drk.FPL.BallNormalization.cutoffPrimitive_at_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:47:0: 'Drk.FPL.BallNormalization.raw_radial_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:48:0: 'Drk.FPL.BallNormalization.raw_radial_cutoff_tendsto_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4000/4001] Built checks.CompactCubicOverlapObstructionChecks (12s)
+info: checks/CompactCubicOverlapObstructionChecks.lean:49:0: 'Drk.FPL.CompactCubicOverlapObstruction.origin_section_identification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: checks/CompactCubicOverlapObstructionChecks.lean:50:0: 'Drk.FPL.CompactCubicOverlapObstruction.origin_section_charts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: checks/CompactCubicOverlapObstructionChecks.lean:51:0: 'Drk.FPL.CompactCubicOverlapObstruction.no_real_transition_for_origin_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: checks/CompactCubicOverlapObstructionChecks.lean:52:0: 'Drk.FPL.CompactCubicOverlapObstruction.no_octonionic_real_transition_for_origin_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [4001/4001] Built checks.OctonionicCircleContractionChecks (19s)
+info: checks/OctonionicCircleContractionChecks.lean:51:0: 'Drk.FPL.OctonionicCircleContraction.quaternionSlice_eq_slice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: checks/OctonionicCircleContractionChecks.lean:52:0: 'Drk.FPL.OctonionicCircleContraction.quaternionSlice_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: checks/OctonionicCircleContractionChecks.lean:53:0: 'Drk.FPL.OctonionicCircleContraction.quaternionSlice_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: checks/OctonionicCircleContractionChecks.lean:54:0: 'Drk.FPL.OctonionicCircleContraction.quaternionSlice_unit_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: checks/OctonionicCircleContractionChecks.lean:55:0: 'Drk.FPL.OctonionicCircleContraction.embedding_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/OctonionicCircleContractionChecks.lean:56:0: 'Drk.FPL.OctonionicCircleContraction.embedding_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/OctonionicCircleContractionChecks.lean:57:0: 'Drk.FPL.OctonionicCircleContraction.contraction_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/OctonionicCircleContractionChecks.lean:58:0: 'Drk.FPL.OctonionicCircleContraction.contraction_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/OctonionicCircleContractionChecks.lean:59:0: 'Drk.FPL.OctonionicCircleContraction.no_nonzero_circle_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- checks.CubicTransitionNoExtensionChecks
+error: build failed
+make: *** [lean] Error 1

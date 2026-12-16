@@ -1,0 +1,79 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-integration/main-application-plan/validation-3/Ownership.lean:12:129: error: Tactic `decide` failed for proposition
+  (nativeModules.all fun n =>
+      LeanLibConfig.isLocalModule n NativeJoint.config && LeanLibConfig.isBuildableModule n NativeJoint.config) =
+    true
+because its `Decidable` instance
+  instDecidableEqBool
+    (nativeModules.all fun n =>
+      LeanLibConfig.isLocalModule n NativeJoint.config && LeanLibConfig.isBuildableModule n NativeJoint.config)
+    true
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqBool`, `Bool.decEq`, and `Nat.decLe`, reduction got stuck at the `Decidable` instance
+  match
+    nativeModules.all fun n =>
+      LeanLibConfig.isLocalModule n NativeJoint.config && LeanLibConfig.isBuildableModule n NativeJoint.config,
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-integration/main-application-plan/validation-3/Ownership.lean:13:153: error: Tactic `decide` failed for proposition
+  (nativeModules.all fun n =>
+      !(LeanLibConfig.isLocalModule n Concise.config || LeanLibConfig.isLocalModule n Drk.config ||
+          LeanLibConfig.isLocalModule n CheckSuite.config)) =
+    true
+because its `Decidable` instance
+  instDecidableEqBool
+    (nativeModules.all fun n =>
+      !(LeanLibConfig.isLocalModule n Concise.config || LeanLibConfig.isLocalModule n Drk.config ||
+          LeanLibConfig.isLocalModule n CheckSuite.config))
+    true
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqBool`, `Bool.decEq`, and `Nat.decLe`, reduction got stuck at the `Decidable` instance
+  match
+    nativeModules.all fun n =>
+      !(LeanLibConfig.isLocalModule n Concise.config || LeanLibConfig.isLocalModule n Drk.config ||
+          LeanLibConfig.isLocalModule n CheckSuite.config),
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-integration/main-application-plan/validation-3/Ownership.lean:14:94: error: Tactic `decide` failed for proposition
+  (dependencyModules.all fun n => !LeanLibConfig.isLocalModule n NativeJoint.config) = true
+because its `Decidable` instance
+  instDecidableEqBool (dependencyModules.all fun n => !LeanLibConfig.isLocalModule n NativeJoint.config) true
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqBool`, `Bool.decEq`, and `Nat.decLe`, reduction got stuck at the `Decidable` instance
+  match dependencyModules.all fun n => !LeanLibConfig.isLocalModule n NativeJoint.config, true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-integration/main-application-plan/validation-3/Ownership.lean:15:157: error: Tactic `decide` failed for proposition
+  (dependencyModules.all fun n =>
+      (LeanLibConfig.isLocalModule n Concise.config || LeanLibConfig.isLocalModule n Drk.config) &&
+        !LeanLibConfig.isLocalModule n CheckSuite.config) =
+    true
+because its `Decidable` instance
+  instDecidableEqBool
+    (dependencyModules.all fun n =>
+      (LeanLibConfig.isLocalModule n Concise.config || LeanLibConfig.isLocalModule n Drk.config) &&
+        !LeanLibConfig.isLocalModule n CheckSuite.config)
+    true
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqBool`, `Bool.decEq`, and `Nat.decLe`, reduction got stuck at the `Decidable` instance
+  match
+    dependencyModules.all fun n =>
+      (LeanLibConfig.isLocalModule n Concise.config || LeanLibConfig.isLocalModule n Drk.config) &&
+        !LeanLibConfig.isLocalModule n CheckSuite.config,
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+PASS: all 121 new modules are uniquely buildable by NativeJoint; existing dependency owners, Concise default, and CheckSuite preserved.

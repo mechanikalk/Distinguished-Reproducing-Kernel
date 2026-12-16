@@ -1,0 +1,259 @@
+CRITICAL REVIEW — 21 OCTOBER 2026
+A Compact-Dual Realization of the Distinguished Reproducing Kernel
+
+Source reviewed: main.tex in this directory, including its appendices.
+Evidence: active Lean selection statements and proof suppliers; the recorded
+October 21 Lean verification; independent mathematical, selection, and
+editorial reviews. Recommendations below concern the revised saved source.
+
+OVERALL ASSESSMENT
+
+The paper has a coherent mathematical argument: selection in explicitly
+specified construction families, an exact recurrent realization on both
+compact-dual signs, and geometry calculated from the same reproducing kernel.
+The current scoped selection theorem agrees with the active Lean certificate.
+The degree-general real exclusion is now correctly stated for every natural
+degree p >= 2, including p = n+1 in n+1 homogeneous coordinates.
+
+No error was found in the displayed kernel expansions, monomial norms,
+reproducing measures, return identities, real metric tensors, curvature
+normalization, or phase connection. The main deficiencies are the motivation
+and exposition of the compared families, the compressed quaternionic proof,
+and the explanation of the scientific contribution. I recommend a substantive
+expository revision before submission, while retaining the current mathematics.
+
+The strongest contribution to foreground is the combination of selection,
+carried-frame reconstruction, and exact recursive section transport. The
+Bergman, projective, and Chern geometry provides a recognizable analytic
+setting and explicit consequences of that construction.
+
+UPDATES ALREADY MADE IN THIS PASS
+
+1. Made the degree-general real result explicit in the introduction and
+   stated that its coefficient contradiction uses linearity alone.
+2. Simplified the complex dimension argument using existing trace balance:
+      0 = tr Q = (n+1) tr A, hence Q=A;
+      Q is unitary and range A lies in span{u,v}, hence n <= 2.
+   This is supported by CommutatorSelection.balanced_generator_eq_pairBlock.
+   The stronger trace-shifted quadratic lemma remains an auxiliary appendix.
+3. Displayed the recovered companion and phase:
+      v_tilde = -Qu, delta = det[u,v_tilde], |delta|=1.
+4. Changed the event-count index from n to N, reserving n for dimension.
+5. Qualified the radial-line metric eigenspace statement at z != 0 and stated
+   the origin value separately.
+6. Added the trace-balanced pair-reduction theorem to the Lean correspondence.
+
+PRIORITY 1 — MAKE THE LOGICAL STATEMENT INDEPENDENTLY READABLE
+
+A. Define admission precisely.
+Location: main.tex, subsection “The reproductive requirement,” line 124.
+
+The prose describes the conditions correctly but makes readers reconstruct
+the quantifiers. Add one compact mathematical definition using a state space,
+a proper-carriage relation, a partial pair-valued action, and an admitted set.
+For every admitted state, state well-definedness, carriage, and existence of
+an admitted predecessor with exact return. Define a reproductive branch by
+nonemptiness and forward exact return within that same admitted set.
+
+Retain the displayed datum, as requested. Explain explicitly that the proper
+inclusion symbol denotes the carriage relation in this paper. This avoids
+reading it literally as set inclusion between a function and a state tuple.
+Closure.lean:21–26,66–71,98–100 already gives the exact formal structure.
+
+B. Explain why these kernel-and-return families are being compared.
+Location: “The search and its exact-return conditions,” line 157.
+
+The theorem accurately names its search class. Its presentation still moves
+too quickly from the abstract datum to particular profiles and action laws.
+The noncomplex cases use common point convolution, while the complex family
+uses the pair-generated pullback. A referee will need to understand the
+reproductive role of each operation and the reason for this comparison.
+
+Add a table with: scalar carrier; profile; evaluation operation; carried
+conditions; exact-return consequence. Explain the unit anchor and same-Q trace
+condition at their first appearance. Distinguish the variable real/complex
+degree n+1 from the fixed H/O norm-cubic profiles. These are the definitions
+used by the existing certificate; present their provenance positively and
+explicitly rather than relying on readers' familiarity with prior papers.
+
+This is a recommendation to explain the established selection statement.
+It does not call for reopening its exclusions or adding hypotheses.
+
+C. Separate selection from uniqueness of the specified dynamics.
+Locations: four-family theorem, line 218; complete event, line 438.
+
+The current theorem correctly qualifies uniqueness by the complete generating
+specification, but it combines three distinct results in one paragraph.
+Use two named statements:
+  - Four-family selection: noncomplex empty admission; complex admission
+    exists exactly at n=2.
+  - Exact recursive realization: both selected signs admit the specified
+    carried-frame and section return, with unique specified histories.
+
+This makes it clear what dimension selection proves and what the constructed
+successor adds. Preserve the actual distinction in Lean: selection identifies
+the carrier generator and section action; arbitrary unrelated whole-state
+updates are not equated by that result.
+
+PRIORITY 2 — COMPLETE THE NONCOMPLEX PROOFS ON THE PAGE
+
+D. Expand the quaternionic weighted-probe calculation.
+Location: Appendix B, “Quaternionic norm-cubic,” line 878.
+
+The real appendix now provides an excellent complete contradiction. The H
+appendix still jumps from a vanishing weighted excess to the number 65/64.
+Add the two-coordinate factorization, the weight, and the diagonal identity.
+For a projected sample pair, write
+  (x_i,x_j) = s(1,q) or s(0,1),    w=|s|^6 >= 0.
+The zero pair has zero weight. Define the four probes 0, 1/2, -1/2, infinity
+and their section products P_ab(q). Then display
+  e(q)=Re P_01(q)+Re P_02(q)-2 Re P_00(q),
+  integral w e = 0,
+  w e=0 => w Re P_11 = w Re P_00 + (1/64) w Re P_infinity,infinity.
+Integrating the final equality gives 65/64 from the two unit diagonal returns,
+in conflict with 125/64. State that the original measure and all sample
+coordinates are retained.
+
+These are existing calculations in QuaternionicCompactFrameRestriction and
+QuaternionicCompactNormCubic, not a proposed new argument. Showing them makes
+the proof assessable without requiring a reader to translate Lean.
+
+E. Display the octonionic origin equations explicitly.
+Location: Appendix B, “Octonionic norm-cubic,” line 902.
+
+The argument is almost complete. Write the three origin-row reproduction
+equations, including integral 1 = 1. Their sum/difference forces the excess
+integral to vanish, hence labels vanish almost everywhere. Then write the
+marker diagonal as integral 1 = 1 versus (5/4)^3 = 125/64. This will make the
+role of each probe and positivity visible, with multiplication order retained.
+
+PRIORITY 3 — SHARPEN THE CONTRIBUTION AND ITS PHYSICS PRESENTATION
+
+F. Add a specific scientific question after the selection-led opening.
+Location: introduction, line 63.
+
+Suggested question in prose: Can a state-comparison kernel support a
+repeatable unitary update whose output reconstructs the same rule, while
+the comparison metric and phase connection are obtained from that kernel?
+
+Answer it with the proved construction. This gives a physics reader a reason
+to care about the closure condition beyond the formal theorem. Explain how
+the result relates to RKHS/coherent-state geometry and recurrent unitary
+dynamics, and identify the present advance over those established ingredients.
+Keep the detailed selection result first, as requested.
+
+G. State the dynamical content of the four-cycle plainly.
+Location: “A concrete event and its recurrence,” line 519.
+
+Different initial frames determine different generators, while the generator
+is conserved along each constructed history: Q_{Sigma'}=Q_Sigma. The entire
+carried state returns after four events. Add this interpretation immediately
+after the recurrence formula. The distinction between the discrete event
+count and the associated continuous interpolation is already correct.
+
+A useful explicit consequence, suitable for a short equation and plot, is
+the normalized marker overlap. For 0<r<1 and w(t)=r exp(tQ)u,
+  P_epsilon(t)=|Khat_epsilon(w(t),ru)|^2
+              =[(1+epsilon r^2 cos t)/(1+epsilon r^2)]^(6 epsilon).
+At a quarter event this is (1-r^2)^6 for CH2 and (1+r^2)^(-6) for CP2;
+at a full cycle it is one. This directly connects return, compact duality,
+and state distinguishability. The formula follows from the displayed kernel
+and is an internal prediction of the constructed model; t remains the
+associated unitary interpolation parameter.
+
+H. Give compact duality a definite operational role.
+Locations: compact-dual states, line 301; consequences section.
+
+State what the two realizations share: the carried-frame return algebra,
+complex tangent dimension, and kernel-based comparison construction. State
+what the sign changes: global domain, curvature, and section-space dimension.
+Both are independently active realizations. The paper specifies two related
+realizations, not an additional coupled evolution between the two bases.
+
+Preserve the current correct covariance distinction: the kernel has full
+homogeneous projective covariance; the anchored complete event is shown
+U(2)-covariant. The section multiplier is essential outside diag(Q,1).
+
+PRIORITY 4 — REPRODUCIBILITY AND PRESENTATION
+
+I. Replace repository-local provenance with an immutable public release.
+Location: formal verification, line 939; bibliography, line 984.
+
+Provide a permanent archive/repository identifier, a commit or release hash,
+the Lean toolchain and dependency lock, the verification command, and its
+report. Working-paper citations should resolve to identifiable versions.
+Keep the existing distinction between Lean-verified selection/transport and
+the analytic geometry calculations derived in the manuscript. The theorem
+counts are audit metadata, not the mathematical reason the conclusions hold.
+
+J. Improve the reading path and notation.
+
+Keep the present high-level order: selection; selected kernels and pairings;
+complete event; metric and connection; consequences; unified conclusion.
+The current order defines the Hilbert spaces before using their operators.
+Keep detailed proofs and normalization integrals in the appendices.
+
+Add a small carrier legend: complex tangent dimension 2; homogeneous
+coordinates 3; real tangent dimension 4; compact cubic section modes 10.
+Distinguish the finite matrix Q from the Hilbert-space operator U_Q. Remove
+the repeated carriage display in the main text while retaining it in the
+abstract and one precise definition. Trim repeated summaries across the
+introduction, consequences, and conclusion. Consider placing the explicit
+overlap plot next to the event example instead of adding another diagram
+that merely repeats the logical flow.
+
+K. Treat APS preparation as the final presentation step.
+
+My assessment is that the key submission work is the contribution/context
+and self-contained proof exposition, before typography. APS's Physical
+Review Research guidance asks for broad accessibility and context in the
+related literature. It provides REVTeX templates but accepts a PDF for
+review; changing the document class is not the central issue.
+
+Official guidance consulted October 21, 2026:
+https://journals.aps.org/prresearch/authors
+
+After the scientific revision, format for the chosen journal and visually
+inspect every page, especially the real metric matrices, wide return formula,
+and theorem-name table. The current pass checks source mathematics and TeX
+diagnostics; it does not claim a visual review of a final exported PDF.
+
+RECOMMENDED NEXT REVISION
+
+First make admission and the comparison class explicit, expand the H/O probe
+proofs, and separate selection from specified-history uniqueness. Then add
+the scientific question and concrete overlap consequence, tighten repeated
+prose, and prepare an immutable verification release. These steps improve
+the paper's clarity and assessability without changing its proved scope.
+
+IMPLEMENTATION RECORD — SUBSEQUENT REVISION, 21 OCTOBER 2026
+
+Completed in the existing main.tex, in recommendation order:
+  1. Exact admission and branch definition, with proper carriage explained.
+  2. Family comparison table, pairing/transport roles, and trace-correction
+     interpretation tied to the existing construction.
+  3. Complete H/O factorization, weights, probes, integrals, and contradictions.
+  4. Separate Four-family selection and Exact recursive realization theorems.
+  5. Scientific question and contribution in the introduction; clearer
+     compact-dual role and conserved-generator interpretation.
+  6. Marker-overlap formula, event values, native plot, and the local quadratic
+     coefficient's equality with the kernel metric along the orbit.
+  7. Carrier legend and removal of the redundant carriage display.
+  8. Reproducibility appendix with pinned versions, commands, and a citation to
+     the exact content-addressed local source archive.
+
+The source archive is
+output/lean-freeze/2026-10-21-fixed-point-law/
+fixed-point-law-selection-fac63e71e12e788d.tar.gz
+Source ID: fac63e71e12e788dcc888df297bd40d805ddbcee7615f18b65b3330e172262c5.
+It is prepared locally; it has not been publicly deposited. A DOI or public
+release URL can replace the local-archive reference when publication occurs.
+Journal-specific formatting remains tied to the eventual journal choice.
+
+The saved manuscript compiles with the built-in editor compiler. Independent
+read-only reviews checked the new admission/family/history statements, expanded
+H/O proofs, overlap formula, and archive metadata. No new Lean hypotheses were
+introduced and no active Lean theorem source was edited in this revision.
+The built-in document-control tool reported no connected document session for
+preview inspection; no final-PDF visual review is claimed. Draft-mode TeX and
+cross-reference diagnostics are recorded in the adjacent verification.json.

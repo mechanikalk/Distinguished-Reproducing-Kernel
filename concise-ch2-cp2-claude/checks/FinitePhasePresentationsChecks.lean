@@ -1,0 +1,9 @@
+import Drk.Papers.NoFreeParameters.FinitePhasePresentations
+
+#print axioms Drk.FPL.FinitePhasePresentations.evaluation_transport_of_presentations
+#print axioms Drk.FPL.FinitePhasePresentations.cross_evaluation_tendsto
+#print axioms Drk.FPL.FinitePhasePresentations.cross_evaluation_eq_of_limit
+#print axioms Drk.FPL.FinitePhasePresentations.scalar_presentations_cross_evaluation_zero
+#print axioms Drk.FPL.FinitePhasePresentations.actual_section_phase_covariant
+#print axioms Drk.FPL.FinitePhasePresentations.dimension_two_of_presentation_witness
+#print axioms Drk.FPL.FinitePhasePresentations.dimension_two_of_presentation_limit

@@ -1,0 +1,36 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometric-recovery/selection-bridge/NativeSelectedFamily.lean:60:50: error: unsolved goals
+I : Type
+f : Geometry.Family I
+compact : Bool
+s : Source compact I
+⊢ (toNativeKernel (f.1 compact), toNative (f.2 compact s)) = (toNativeKernel (f.1 compact), toNative (f.2 compact s))
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometric-recovery/selection-bridge/NativeSelectedFamily.lean:82:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((transportFamily ?f).1 ?compact, (transportFamily ?f).2 ?compact (nativeInput ?s))
+in the target expression
+  NativeJointGenericSentence.Relation scalarOps compact ↑(nativeInput s)
+    ((transportFamily f).1 compact, (transportFamily f).2 compact (nativeInput s))
+
+case mp
+I : Type
+f : Geometry.Family I
+h : Specified I (transportFamily f)
+compact : Bool
+s : { s // GluedAdmitted compact I s }
+he :
+  NativeJointGenericSentence.Relation scalarOps compact ↑(nativeInput s)
+    ((transportFamily f).1 compact, (transportFamily f).2 compact (nativeInput s))
+⊢ ReproductiveSpecificationSymmetry.Specification ↑s (f.1 compact, f.2 compact s)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometric-recovery/selection-bridge/NativeSelectedFamily.lean:90:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((transportFamily ?f).1 ?compact, (transportFamily ?f).2 ?compact (nativeInput ?s))
+in the target expression
+  NativeJointGenericSentence.Relation scalarOps compact ↑(nativeInput s)
+    ((transportFamily f).1 compact, (transportFamily f).2 compact (nativeInput s))
+
+case mpr
+I : Type
+f : Geometry.Family I
+h : SpecifiedFamily I f
+compact : Bool
+s : Source compact I
+⊢ NativeJointGenericSentence.Relation scalarOps compact ↑(nativeInput s)
+    ((transportFamily f).1 compact, (transportFamily f).2 compact (nativeInput s))

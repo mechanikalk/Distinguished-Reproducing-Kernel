@@ -1,0 +1,362 @@
+--- README.md
++++ preview/README.md
+@@ -290,35 +290,37 @@
+ fail the check. Even an empty printed axiom set would retain Lean's kernel,
+ type-formation and inference rules as the checking foundation.
+ 
+-Current verified checkpoint: `make check` passes with 2,661 public-namespace
+-theorem reports and an exhaustive module audit covering 3,928 declarations,
+-including 2,812 theorems. `make foundation` independently checks 549
++Current verified checkpoint: `make check` passes with <<fresh counts['public_theorems']>> public-namespace
++theorem reports and an exhaustive module audit covering <<fresh counts['owned_declarations']>> declarations,
++including <<fresh counts['owned_theorems']>> theorems. `make foundation` independently checks 549
+ declarations in eleven constructive modules, including 186 theorems; every
+-axiom set is empty. All 122 certificate-route and 198 construction-route
++axiom set is empty. All <<fresh counts['certificate_routes']>> certificate-route and <<fresh counts['construction_routes']>> construction-route
+ checks pass, alongside 27 empty-axiom executable checker routes and 26
+ universal checker-equivalence routes. The actual membership implementation
+ has three definition-route checks and five unconditional equivalence checks,
+ plus seventeen direct structural completeness/membership routes.
+-The construction audit includes fifteen domain/frame routes.
++The construction audit retains fifteen domain/frame routes and adds twelve
++frame-extension/bisector routes. A separate eighteen-route group includes those
++twelve and six constructive-scope routes.
+ Ten actual witness-code generators also have empty axiom sets, with ten
+ exact-bridge and seven witness-consumer routes checked separately.
+-The full report retains the three audited Lean axioms listed above. Its 5,844-module compiled import inventory contains no ZFC module;
++The full report retains the three audited Lean axioms listed above. Its <<fresh r['import_report']['module_count']>>-module compiled import inventory contains no ZFC module;
+ this is not a consistency-strength comparison.
+ 
+ All 1,830 original snapshot files and all 461 copied Drk source files match
+-their hashes. The local dependency map identifies 4,261 reachable theorem
+-constants in 203 local modules; external library bodies are outside that map's
+-scope. Thirty-two of the 198 named manuscript assertions now have full checked
+-correspondences: thirty CDI assertions and two FPL assertions, including the
++their hashes. The local dependency map identifies <<fresh r['dependency_summary']['reachable_local_theorems']>> reachable theorem
++constants in <<fresh r['dependency_summary']['reachable_local_modules']>> local modules; external library bodies are outside that map's
++scope. Thirty-three of the 198 named manuscript assertions now have full checked
++correspondences: thirty-one CDI assertions and two FPL assertions, including the
+ full specified four-family selection theorem. All 695 exact source records,
+-32 whole mappings, 133 component records and three separate correction records
++33 whole mappings, 134 component records and three separate correction records
+ pass the source-ledger check.
+ The projective factor, incidence, projection-reduction, compatible-expression
+ and finite power-plan components have internal certificates; the complete
+ geometric statements and other foundational obligations remain open. The goal
+ is active.
+ 
+-The 80 historical drafts with integrated successors under `staging/` retain their original hashes
++The 84 historical drafts with integrated successors under `staging/` retain their original hashes
+ and direct-check manifests. Their integrated successors are the main modules
+ listed above; `verification/staged-drafts.json` links the two without counting
+ historical drafts twice. Later integration checks, including preserved public
+@@ -354,7 +356,7 @@
+ via the global ball chart. Independent Riemannian tensor/path-length comparison
+ and whole-geometric internal certification remain separate.
+ 
+-All 80 historical staging records now have integrated successors. The complete
++All 84 historical staging records now have integrated successors. The complete
+ Trace/list structural encoders supply actual certificate-code generators and the
+ supported-membership existence witness. Exact-code theorems preserve the previous
+ syntax and code values for every input; soundness and semantic bridges retain
+@@ -415,7 +417,7 @@
+ axioms retained by semantic completeness, geometric semantics and whole internal
+ geometric certification remain separate.
+ 
+-All 80 historical staging records have integrated successors; drafts are never
++All 84 historical staging records have integrated successors; drafts are never
+ counted as additional main declarations. Current replacement evidence is in
+ `verification/integration-empty-formula-inverse.json` and
+ `verification/integration-direct-witness.json`. Prior formula, witness and
+@@ -518,7 +520,47 @@
+ of an equality using totalized `Real.log 0`, and no unstated extended-real
+ logarithm convention is supplied. The whole assertion remains open with two
+ proved components and no internal certificate. Current source totals are
+-32 whole assertions, 133 component records and three separately checked
++33 whole assertions, 134 component records and three separately checked
+ correction records. Evidence is preserved in
+ `verification/integration-kernel-modulus.json` and
+ `verification/integration-kernel-modulus-source-scope.md`.
++
++`ConstructiveScope` supplies list-based free-register data and the exact inherited
++Trace-fragment recognizer. All 35 owned core declarations have empty axiom sets;
++the seven executable definitions include the original accepted and rejected
++syntax shapes and binder capture guards. `ConstructiveScopeBridge` proves
++unconditional agreement with the existing Finset/recognizer interfaces and
++retains their measured axiom dependencies. The existing completeness,
++`SolutionMembership`, raw-code checker and proof language are unchanged. This
++is not an additional Mathlib-free foundation module, all-language completeness,
++or removal of bounded semantic double negation. Evidence is in
++`verification/integration-constructive-scope.json`.
++
++`FrameCompletionExtension` constructs the previously supplied identification
++for the explicit transverse vector-calibrated families `O,X,r,O+X+r` and
++`O,X,t,O+X+t`, with `r₂ ≠ 0` and `t₂ ≠ 0`. Its map fixes every number-line vector
++and sends `r` to `t`. Literal addition, negation, subtraction, multiplication
++and external Nat-indexed finite-power recipes retain validity of every node;
++their outputs agree projectively. The general `FrameCompletion` theorem still
++retains its supplied-map premise. Arbitrarily rescaled projective calibrations,
++Hermitian isometry, ball closure and elimination of the complex field/module
++substrate are separate. Evidence is in
++`verification/integration-frame-completion-extension.json`.
++
++`BisectorDescent.projective_descent` proves the complete signed bisector descent
++assertion CDI3995–3998, with one source-clause component. The literal signed
++Hermitian polynomial acquires the proved positive common factor under three
++independent nonzero representative scales. Its zero locus is an actual set of
++projective rays depending only on both focus rays and the test ray. The original
++nonnull focus domain is retained; test points need only be nonzero, so isotropic
++test rays and zero off-diagonal pairings remain allowed. Equal-pair-modulus
++characterization, unitary covariance and metric interpretation are separate
++assertions. Whole internal `ProofMember` certification remains not-certified.
++Evidence and exact scope are in `verification/integration-bisector-descent.json`
++and `verification/integration-bisector-descent-source-scope.md`.
++
++The current source checker validates 33 whole named assertions, 134 component
++records and three separately checked corrections. The unqualified all-pairs
++ordinary-log assertion remains open with its two non-log components; its domain
++clarification is not a refutation of totalized `Real.log`. All 84 historical
++staging records have integrated successors; their raw bytes remain preserved.
+--- docs/foundations-audit.md
++++ preview/docs/foundations-audit.md
+@@ -122,7 +122,7 @@
+ in the compiled entry. This import inventory is not a theorem-dependency or
+ consistency-strength calculation.
+ 
+-The verified checkpoint records 5,844 imported modules, including audit tooling,
++The verified checkpoint records <<fresh r['import_report']['module_count']>> imported modules, including audit tooling,
+ and no `Mathlib.SetTheory.ZFC` module. The complete development still imports
+ Mathlib for real/complex numbers, matrices, geometry, analysis and the inherited
+ checker bridge. The eleven constructive core modules are Mathlib-free:
+@@ -497,7 +497,7 @@
+ axioms retained by semantic completeness, geometric semantics and whole internal
+ geometric certification remain separate.
+ 
+-All 80 historical staging records have integrated successors; drafts are never
++All 84 historical staging records have integrated successors; drafts are never
+ counted as additional main declarations. Current replacement evidence is in
+ `verification/integration-empty-formula-inverse.json` and
+ `verification/integration-direct-witness.json`. Prior formula, witness and
+@@ -591,7 +591,47 @@
+ of an equality using totalized `Real.log 0`, and no unstated extended-real
+ logarithm convention is supplied. The whole assertion remains open with two
+ proved components and no internal certificate. Current source totals are
+-32 whole assertions, 133 component records and three separately checked
++33 whole assertions, 134 component records and three separately checked
+ correction records. Evidence is preserved in
+ `verification/integration-kernel-modulus.json` and
+ `verification/integration-kernel-modulus-source-scope.md`.
++
++`ConstructiveScope` supplies list-based free-register data and the exact inherited
++Trace-fragment recognizer. All 35 owned core declarations have empty axiom sets;
++the seven executable definitions include the original accepted and rejected
++syntax shapes and binder capture guards. `ConstructiveScopeBridge` proves
++unconditional agreement with the existing Finset/recognizer interfaces and
++retains their measured axiom dependencies. The existing completeness,
++`SolutionMembership`, raw-code checker and proof language are unchanged. This
++is not an additional Mathlib-free foundation module, all-language completeness,
++or removal of bounded semantic double negation. Evidence is in
++`verification/integration-constructive-scope.json`.
++
++`FrameCompletionExtension` constructs the previously supplied identification
++for the explicit transverse vector-calibrated families `O,X,r,O+X+r` and
++`O,X,t,O+X+t`, with `r₂ ≠ 0` and `t₂ ≠ 0`. Its map fixes every number-line vector
++and sends `r` to `t`. Literal addition, negation, subtraction, multiplication
++and external Nat-indexed finite-power recipes retain validity of every node;
++their outputs agree projectively. The general `FrameCompletion` theorem still
++retains its supplied-map premise. Arbitrarily rescaled projective calibrations,
++Hermitian isometry, ball closure and elimination of the complex field/module
++substrate are separate. Evidence is in
++`verification/integration-frame-completion-extension.json`.
++
++`BisectorDescent.projective_descent` proves the complete signed bisector descent
++assertion CDI3995–3998, with one source-clause component. The literal signed
++Hermitian polynomial acquires the proved positive common factor under three
++independent nonzero representative scales. Its zero locus is an actual set of
++projective rays depending only on both focus rays and the test ray. The original
++nonnull focus domain is retained; test points need only be nonzero, so isotropic
++test rays and zero off-diagonal pairings remain allowed. Equal-pair-modulus
++characterization, unitary covariance and metric interpretation are separate
++assertions. Whole internal `ProofMember` certification remains not-certified.
++Evidence and exact scope are in `verification/integration-bisector-descent.json`
++and `verification/integration-bisector-descent-source-scope.md`.
++
++The current source checker validates 33 whole named assertions, 134 component
++records and three separately checked corrections. The unqualified all-pairs
++ordinary-log assertion remains open with its two non-log components; its domain
++clarification is not a refutation of totalized `Real.log`. All 84 historical
++staging records have integrated successors; their raw bytes remain preserved.
+--- docs/concise-obligations.md
++++ preview/docs/concise-obligations.md
+@@ -83,7 +83,7 @@
+ 
+ | ID | Remaining obligation | Required evidence |
+ | --- | --- | --- |
+-| O01 | Exhaustive proposition inventory | The source ledger inventories 198 named assertions and 107 definitions in the two selected manuscripts, with thirty-two full checked assertion mappings. A further 89 FPL and 301 CDI unnumbered items are inventoried. Every CDI display outside named/proof environments is covered; prose coverage remains nonexhaustive. Preserve assumptions, domains and the recorded source-convention issues. |
++| O01 | Exhaustive proposition inventory | The source ledger inventories 198 named assertions and 107 definitions in the two selected manuscripts, with thirty-three full checked assertion mappings. A further 89 FPL and 301 CDI unnumbered items are inventoried. Every CDI display outside named/proof environments is covered; prose coverage remains nonexhaustive. Preserve assumptions, domains and the recorded source-convention issues. |
+ | O02 | Coverage beyond the implemented specification | Derive the specification/actual-output identities for the full intended datum, or delimit the class precisely. `ActualReturnJetCoverage` supplies conditional finite first-jet reductions, not arbitrary coverage. |
+ | O03 | Selection inputs from the same intended datum | Derive unit-anchor, trace or alternative lower-bound suppliers where needed for arbitrary candidates. Do not add them silently as selection axioms. |
+ | O04 | Global compact/noncompact geometric interpretation | The angular compact metric and positive-ray hyperbolic metric, their natural quotient/subspace topologies and the global noncompact ball chart pass the full audit. Both local pair-distance readouts (CDI300–310) and the complete normalized compact-distance/noncompact-residual corollary are mapped. Global line-bundle, independently specified Riemannian tensor/path-length compatibility, and Fubini–Study integration remain separate where target propositions require them. The homogeneous polynomial model alone does not prove these. |
+@@ -193,3 +193,43 @@
+ and projective-incidence foundations remain; this is not a whole internal
+ geometric certificate. Evidence is in
+ `verification/integration-frame-completion.json`.
++
++`ConstructiveScope` supplies list-based free-register data and the exact inherited
++Trace-fragment recognizer. All 35 owned core declarations have empty axiom sets;
++the seven executable definitions include the original accepted and rejected
++syntax shapes and binder capture guards. `ConstructiveScopeBridge` proves
++unconditional agreement with the existing Finset/recognizer interfaces and
++retains their measured axiom dependencies. The existing completeness,
++`SolutionMembership`, raw-code checker and proof language are unchanged. This
++is not an additional Mathlib-free foundation module, all-language completeness,
++or removal of bounded semantic double negation. Evidence is in
++`verification/integration-constructive-scope.json`.
++
++`FrameCompletionExtension` constructs the previously supplied identification
++for the explicit transverse vector-calibrated families `O,X,r,O+X+r` and
++`O,X,t,O+X+t`, with `r₂ ≠ 0` and `t₂ ≠ 0`. Its map fixes every number-line vector
++and sends `r` to `t`. Literal addition, negation, subtraction, multiplication
++and external Nat-indexed finite-power recipes retain validity of every node;
++their outputs agree projectively. The general `FrameCompletion` theorem still
++retains its supplied-map premise. Arbitrarily rescaled projective calibrations,
++Hermitian isometry, ball closure and elimination of the complex field/module
++substrate are separate. Evidence is in
++`verification/integration-frame-completion-extension.json`.
++
++`BisectorDescent.projective_descent` proves the complete signed bisector descent
++assertion CDI3995–3998, with one source-clause component. The literal signed
++Hermitian polynomial acquires the proved positive common factor under three
++independent nonzero representative scales. Its zero locus is an actual set of
++projective rays depending only on both focus rays and the test ray. The original
++nonnull focus domain is retained; test points need only be nonzero, so isotropic
++test rays and zero off-diagonal pairings remain allowed. Equal-pair-modulus
++characterization, unitary covariance and metric interpretation are separate
++assertions. Whole internal `ProofMember` certification remains not-certified.
++Evidence and exact scope are in `verification/integration-bisector-descent.json`
++and `verification/integration-bisector-descent-source-scope.md`.
++
++The current source checker validates 33 whole named assertions, 134 component
++records and three separately checked corrections. The unqualified all-pairs
++ordinary-log assertion remains open with its two non-log components; its domain
++clarification is not a refutation of totalized `Real.log`. All 84 historical
++staging records have integrated successors; their raw bytes remain preserved.
+--- docs/compact-dual-source-ledger.md
++++ preview/docs/compact-dual-source-ledger.md
+@@ -259,9 +259,9 @@
+ 
+ Complete the remaining FPL return/recursive-realization mappings, including Hilbert extensions and all-power section formulas. Then audit CDI families in dependency order: Hermitian/projective pair algebra; normalization/automorphy and cycles; Gram/projector/Schur/finite spectral algebra; differential/measure geometry; representation theory; finite-field specialization. For each stable ID, record its precise Lean statement, retained hypotheses, supplier and axiom report before changing `open-to-map` to a proved status. Continue the inventory outside the reviewed FPL analytic ranges and complete the remaining CDI prose/inline scope; align the historical UHC stages with the same objects. Resolve the recorded source conventions before mapping their affected formulas. The foundational axiom audit and arithmetic completeness boundary remain separate from this source-coverage obligation.
+ 
+-Verification update: thirty CDI assertions and the FPL nonsingularity and
++Verification update: thirty-one CDI assertions and the FPL nonsingularity and
+ full four-family selection assertions have complete checked correspondences,
+-giving thirty-two proved named assertions. This includes the local signed
++giving thirty-three proved named assertions. This includes the local signed
+ metric-readout proposition, five contextual exterior-packet propositions and
+ arbitrary-carrier exterior/polar corollary. Projector descent, pair modulus as
+ projector trace and arbitrary nonempty closed-cycle trace now also have complete
+@@ -270,7 +270,7 @@
+ thirteen scoped components and its universal-fiber wording issue.
+ `scripts/check_source_ledger.py` passed on all 695 exact source records, full CDI
+ display coverage, and current report/source hashes and compiled locators for
+-all 32 whole mappings, 133 component records and the separate cross-pole,
++all 33 whole mappings, 134 component records and the separate cross-pole,
+ Hamiltonian scalar and ordinary-log domain-clarification records. Whole-geometric internal certification remains open;
+ finite factor, incidence, projection, compatible-expression and power-plan
+ claims are certified separately.
+@@ -349,7 +349,25 @@
+ of an equality using totalized `Real.log 0`, and no unstated extended-real
+ logarithm convention is supplied. The whole assertion remains open with two
+ proved components and no internal certificate. Current source totals are
+-32 whole assertions, 133 component records and three separately checked
++33 whole assertions, 134 component records and three separately checked
+ correction records. Evidence is preserved in
+ `verification/integration-kernel-modulus.json` and
+ `verification/integration-kernel-modulus-source-scope.md`.
++
++`BisectorDescent.projective_descent` proves the complete signed bisector descent
++assertion CDI3995–3998, with one source-clause component. The literal signed
++Hermitian polynomial acquires the proved positive common factor under three
++independent nonzero representative scales. Its zero locus is an actual set of
++projective rays depending only on both focus rays and the test ray. The original
++nonnull focus domain is retained; test points need only be nonzero, so isotropic
++test rays and zero off-diagonal pairings remain allowed. Equal-pair-modulus
++characterization, unitary covariance and metric interpretation are separate
++assertions. Whole internal `ProofMember` certification remains not-certified.
++Evidence and exact scope are in `verification/integration-bisector-descent.json`
++and `verification/integration-bisector-descent-source-scope.md`.
++
++The current source checker validates 33 whole named assertions, 134 component
++records and three separately checked corrections. The unqualified all-pairs
++ordinary-log assertion remains open with its two non-log components; its domain
++clarification is not a refutation of totalized `Real.log`. All 84 historical
++staging records have integrated successors; their raw bytes remain preserved.
+--- docs/next-algebraic-mappings.md
++++ preview/docs/next-algebraic-mappings.md
+@@ -294,7 +294,7 @@
+ 17 empty axiom sets, two empty-axiom executable roots and exact old-code
+ equalities for every tree/list. Its canonical successor and actual witness
+ callers now pass the combined audit, with ten empty-axiom code generators.
+-All 80 historical staging records have integrated successors. These implementation
++All 84 historical staging records have integrated successors. These implementation
+ changes do not encode the entire geometric source language internally.
+ 
+ `HamiltonianNormalization` is included in the full audit. It proves the
+@@ -337,7 +337,7 @@
+ axioms retained by semantic completeness, geometric semantics and whole internal
+ geometric certification remain separate.
+ 
+-All 80 historical staging records have integrated successors; drafts are never
++All 84 historical staging records have integrated successors; drafts are never
+ counted as additional main declarations. Current replacement evidence is in
+ `verification/integration-empty-formula-inverse.json` and
+ `verification/integration-direct-witness.json`. Prior formula, witness and
+@@ -440,7 +440,47 @@
+ of an equality using totalized `Real.log 0`, and no unstated extended-real
+ logarithm convention is supplied. The whole assertion remains open with two
+ proved components and no internal certificate. Current source totals are
+-32 whole assertions, 133 component records and three separately checked
++33 whole assertions, 134 component records and three separately checked
+ correction records. Evidence is preserved in
+ `verification/integration-kernel-modulus.json` and
+ `verification/integration-kernel-modulus-source-scope.md`.
++
++`ConstructiveScope` supplies list-based free-register data and the exact inherited
++Trace-fragment recognizer. All 35 owned core declarations have empty axiom sets;
++the seven executable definitions include the original accepted and rejected
++syntax shapes and binder capture guards. `ConstructiveScopeBridge` proves
++unconditional agreement with the existing Finset/recognizer interfaces and
++retains their measured axiom dependencies. The existing completeness,
++`SolutionMembership`, raw-code checker and proof language are unchanged. This
++is not an additional Mathlib-free foundation module, all-language completeness,
++or removal of bounded semantic double negation. Evidence is in
++`verification/integration-constructive-scope.json`.
++
++`FrameCompletionExtension` constructs the previously supplied identification
++for the explicit transverse vector-calibrated families `O,X,r,O+X+r` and
++`O,X,t,O+X+t`, with `r₂ ≠ 0` and `t₂ ≠ 0`. Its map fixes every number-line vector
++and sends `r` to `t`. Literal addition, negation, subtraction, multiplication
++and external Nat-indexed finite-power recipes retain validity of every node;
++their outputs agree projectively. The general `FrameCompletion` theorem still
++retains its supplied-map premise. Arbitrarily rescaled projective calibrations,
++Hermitian isometry, ball closure and elimination of the complex field/module
++substrate are separate. Evidence is in
++`verification/integration-frame-completion-extension.json`.
++
++`BisectorDescent.projective_descent` proves the complete signed bisector descent
++assertion CDI3995–3998, with one source-clause component. The literal signed
++Hermitian polynomial acquires the proved positive common factor under three
++independent nonzero representative scales. Its zero locus is an actual set of
++projective rays depending only on both focus rays and the test ray. The original
++nonnull focus domain is retained; test points need only be nonzero, so isotropic
++test rays and zero off-diagonal pairings remain allowed. Equal-pair-modulus
++characterization, unitary covariance and metric interpretation are separate
++assertions. Whole internal `ProofMember` certification remains not-certified.
++Evidence and exact scope are in `verification/integration-bisector-descent.json`
++and `verification/integration-bisector-descent-source-scope.md`.
++
++The current source checker validates 33 whole named assertions, 134 component
++records and three separately checked corrections. The unqualified all-pairs
++ordinary-log assertion remains open with its two non-log components; its domain
++clarification is not a refutation of totalized `Real.log`. All 84 historical
++staging records have integrated successors; their raw bytes remain preserved.

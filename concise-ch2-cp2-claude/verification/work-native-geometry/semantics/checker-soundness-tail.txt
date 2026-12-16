@@ -1,0 +1,123 @@
+
+theorem member_sound (ρ : Nat → ℂ) (Γ : Context) (hΓ : ContextHolds ρ Γ)
+    (a : Term) (h : member a Γ = true) : evalTerm ρ a ≠ 0 := by
+  induction Γ with
+  | nil => simp [member] at h
+  | cons b Γ ih =>
+    simp only [member,Bool.or_eq_true,decide_eq_true_eq] at h
+    rcases h with h | h
+    · subst b; exact hΓ a (by simp)
+    · exact ih (fun t ht => hΓ t (List.mem_cons_of_mem _ ht)) h
+
+theorem covers_sound (ρ : Nat → ℂ) (Γ Δ : Context) (hΓ : ContextHolds ρ Γ)
+    (h : covers Γ Δ = true) : ContextHolds ρ Δ := by
+  induction Δ with
+  | nil => intro a ha; cases ha
+  | cons a Δ ih =>
+    simp only [covers,Bool.and_eq_true] at h
+    intro b hb
+    rcases List.mem_cons.mp hb with hb | hb
+    · subst b; exact member_sound ρ Γ hΓ a h.1
+    · exact ih h.2 b hb
+
+theorem checkEq_sound (ρ : Nat → ℂ) (Γ : Context) (a b : Term)
+    (hΓ : ContextHolds ρ Γ) (h : checkEq Γ a b = true) : evalTerm ρ a = evalTerm ρ b := by
+  simp only [checkEq,Bool.and_eq_true,decide_eq_true_eq] at h
+  have hg := covers_sound ρ Γ _ hΓ h.1
+  obtain ⟨ha,hb⟩ := (context_append _ _ _).mp hg
+  obtain ⟨hda,hea⟩ := normalize_sound ρ a ha
+  obtain ⟨hdb,heb⟩ := normalize_sound ρ b hb
+  have hc := congrArg (evalPolynomial ρ) h.2
+  rw [eval_polyMul,eval_polyMul] at hc
+  rw [hea,heb]
+  exact (div_eq_div_iff hda hdb).2 hc
+
+theorem evalTerm_update_of_not_occurs (ρ : Nat → ℂ) (i : Nat) (c : ℂ) (t : Term)
+    (h : occurs i t = false) : evalTerm (Function.update ρ i c) t = evalTerm ρ t := by
+  induction t with
+  | var j =>
+    have hij : j ≠ i := by
+      intro he; subst j; simp [occurs] at h
+    exact Function.update_of_ne hij _ _
+  | zero => rfl
+  | one => rfl
+  | neg a ih => exact congrArg Neg.neg (ih h)
+  | inv a ih => exact congrArg Inv.inv (ih h)
+  | conj a ih => exact congrArg star (ih h)
+  | add a b iha ihb =>
+    simp only [occurs,Bool.or_eq_false_iff] at h
+    exact congrArg₂ HAdd.hAdd (iha h.1) (ihb h.2)
+  | mul a b iha ihb =>
+    simp only [occurs,Bool.or_eq_false_iff] at h
+    exact congrArg₂ HMul.hMul (iha h.1) (ihb h.2)
+
+theorem independent_sound (ρ : Nat → ℂ) (Γ : Context) (i : Nat) (c : ℂ)
+    (hΓ : ContextHolds ρ Γ) (h : independent i Γ = true) :
+    ContextHolds (Function.update ρ i c) Γ := by
+  induction Γ with
+  | nil => intro a ha; cases ha
+  | cons a Γ ih =>
+    simp only [independent,Bool.and_eq_true,Bool.not_eq_true] at h
+    intro b hb
+    rcases List.mem_cons.mp hb with hb | hb
+    · subst b
+      rw [evalTerm_update_of_not_occurs ρ i c a h.1]
+      exact hΓ a (by simp)
+    · exact ih (fun t ht => hΓ t (List.mem_cons_of_mem _ ht)) h.2 b hb
+
+theorem nonzeroPremises_sound (ρ : Nat → ℂ) (f : Formula) (Γ : Context)
+    (h : nonzeroPremises f = some Γ) (hf : evalFormula ρ f) : ContextHolds ρ Γ := by
+  induction f generalizing Γ with
+  | nonzero a =>
+    cases h
+    intro b hb
+    have hb : b = a := by simpa only [List.mem_singleton] using hb
+    subst b; exact hf
+  | conj a b iha ihb =>
+    cases ha : nonzeroPremises a with
+    | none => simp [nonzeroPremises,ha] at h
+    | some Δ =>
+      cases hb : nonzeroPremises b with
+      | none => simp [nonzeroPremises,ha,hb] at h
+      | some Θ =>
+        simp only [nonzeroPremises,ha,hb,Option.bind_some,Option.some.injEq] at h
+        subst Γ
+        exact (context_append _ _ _).mpr ⟨iha _ ha hf.1,ihb _ hb hf.2⟩
+  | eq a b => simp [nonzeroPremises] at h
+  | imp a b iha ihb => simp [nonzeroPremises] at h
+  | all i body ih => simp [nonzeroPremises] at h
+
+/-- Soundness covers arbitrary accepted syntax, including every binder and its
+capture check. Nonzero premises are obtained from the interpreted antecedent. -/
+theorem checkFormula_sound (Γ : Context) (f : Formula)
+    (h : checkFormula Γ f = true) (ρ : Nat → ℂ) (hΓ : ContextHolds ρ Γ) :
+    evalFormula ρ f := by
+  induction f generalizing Γ ρ with
+  | eq a b => exact checkEq_sound ρ Γ a b hΓ h
+  | nonzero a => exact member_sound ρ Γ hΓ a h
+  | conj a b iha ihb =>
+    simp only [checkFormula,Bool.and_eq_true] at h
+    exact ⟨iha _ h.1 _ hΓ,ihb _ h.2 _ hΓ⟩
+  | imp a b iha ihb =>
+    cases hp : nonzeroPremises a with
+    | none => simp [checkFormula,hp] at h
+    | some Δ =>
+      simp only [checkFormula,hp] at h
+      intro ha
+      exact ihb _ h _ ((context_append _ _ _).mpr ⟨nonzeroPremises_sound ρ a Δ hp ha,hΓ⟩)
+  | all i body ih =>
+    simp only [checkFormula,Bool.and_eq_true] at h
+    intro c
+    exact ih Γ h.2 _ (independent_sound ρ Γ i c hΓ h.1)
+
+/-- Any checker-accepted proof establishes the whole scalar formula. -/
+theorem check_sound (p : Proof) (f : Formula) (h : check p f = true) : Holds f := by
+  cases p with
+  | normalize g =>
+    simp only [check,decide_eq_true_eq,infer] at h
+    split at h
+    · rename_i hg
+      cases h
+      intro ρ
+      exact checkFormula_sound [] g hg ρ (by intro t ht; cases ht)
+    · cases h

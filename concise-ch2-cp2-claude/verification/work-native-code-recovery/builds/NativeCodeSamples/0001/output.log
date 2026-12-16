@@ -1,0 +1,63 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-code-recovery/NativeCodeSamples.lean:28:37: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  cstar h ?z
+in the target expression
+  (have p := cmul k z w;
+    have l := cstar k z;
+    have r := cstar h p;
+    have m := cmul h l z;
+    have n := cmul h r p;
+    have j := cadd h m n;
+    have d := cadd h { re := 1, im := 0, den := 0 } j;
+    { product := p, firstStar := l, productStar := r, firstNorm := m, productNorm := n, increment := j,
+      denominator := d, reciprocal := cinv h d }) =
+    have p := cmul k z w;
+    have l := cstar k z;
+    have r := cstar k p;
+    have m := cmul k l z;
+    have n := cmul k r p;
+    have j := cadd k m n;
+    have d := cadd k { re := 1, im := 0, den := 0 } j;
+    { product := p, firstStar := l, productStar := r, firstNorm := m, productNorm := n, increment := j,
+      denominator := d, reciprocal := cinv k d }
+
+X Y : Type
+Q : X → X → Prop
+R : Y → Y → Prop
+e f i : X
+a b c : Y
+h : Three Q e f i
+k : Three R a b c
+z w : GaussianCode
+⊢ (have p := cmul k z w;
+    have l := cstar k z;
+    have r := cstar h p;
+    have m := cmul h l z;
+    have n := cmul h r p;
+    have j := cadd h m n;
+    have d := cadd h { re := 1, im := 0, den := 0 } j;
+    { product := p, firstStar := l, productStar := r, firstNorm := m, productNorm := n, increment := j,
+      denominator := d, reciprocal := cinv h d }) =
+    have p := cmul k z w;
+    have l := cstar k z;
+    have r := cstar k p;
+    have m := cmul k l z;
+    have n := cmul k r p;
+    have j := cadd k m n;
+    have d := cadd k { re := 1, im := 0, den := 0 } j;
+    { product := p, firstStar := l, productStar := r, firstNorm := m, productNorm := n, increment := j,
+      denominator := d, reciprocal := cinv k d }
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-code-recovery/NativeCodeSamples.lean:88:8: error: invalid `▸` notation, expected result type of cast is 
+  SampleValues.Valid Q e f i (U n) (V n) ((fun n => SampleValues.realize F (sample_codes h (Z n) (W n))) n)
+however, the equality 
+  SampleValues.Encoded.realized h F realizes (encoded_sample h (hz n) (hw n) g)
+of type 
+  s = SampleValues.realize F (sample_codes h (Z n) (W n))
+does not contain the expected result type on either the left or the right hand side
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.sample_codes' does not depend on any axioms
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.sample_codes_agree' depends on axioms: [sorryAx]
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.SampleValues.Encoded' does not depend on any axioms
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.encoded_sample' does not depend on any axioms
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.SampleValues.realize' does not depend on any axioms
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.SampleValues.Encoded.realized' does not depend on any axioms
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.all_samples' depends on axioms: [sorryAx]
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.all_finite_samples' depends on axioms: [sorryAx]

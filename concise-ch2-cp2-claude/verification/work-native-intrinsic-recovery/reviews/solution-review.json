@@ -1,0 +1,149 @@
+{
+  "status": "independent-solution-review-passed",
+  "reviewer": "span",
+  "time_utc": "2026-12-12T01:08:19.274192+00:00",
+  "scope": "Independent review of the solution, independence and selection modules. The reviewer contributed earlier storage, syntax and radial helper proofs. The three reviewed sources were written by others. The direct prerequisite was checked against attempt 0003.",
+  "modules": [
+    "NativeLocalIndependence",
+    "NativeLocalSelection",
+    "NativeLocalSolution"
+  ],
+  "strict_attempts": {
+    "NativeLocalSelection": "0002",
+    "NativeLocalIndependence": "0004",
+    "NativeLocalSolution": "0003"
+  },
+  "reviewed_files": {
+    "NativeLocalDirect.lean": "a20aec072e65a3bd7715e00bd25ea0f37062787a99fadf928a44f13246793001",
+    "NativeLocalDirect.olean": "391f20101c2c944594ad8d4aa7f1a3f4475467597da3f109b0920859968a4d22",
+    "NativeLocalIndependence.lean": "91ec94c95548be399ca3630d7d4cefa7e9c71ceffba305e8a90bd3fa856ef6c8",
+    "NativeLocalIndependence.olean": "5f0bf417c55e4724b7a4fcec3ba7e8f590834ad743aec88a0db3125f0e824faf",
+    "NativeLocalSelection.lean": "490003830a9213664e90e697369da5eab000b776b6476b573f4d39726573770d",
+    "NativeLocalSelection.olean": "32ee5ec1d66b8c99ded1b04f685578814ff3193538f375aa23bd280938413190",
+    "NativeLocalSolution.lean": "ea4da9e40e40bb1a43dd7ed25ba1fe4094daad0cda362ccff89e0393ddadbc96",
+    "NativeLocalSolution.olean": "65d28cd34f4200684a96f98f3c94a601f3ed0d880885ccb10e5da6476b4ff3b1",
+    "builds/NativeLocalDirect/0003/result.json": "5a1c617446f117499bbbe01dd707562790f2a3cd4a05420bae5dd6747d48050a",
+    "builds/NativeLocalIndependence/0004/NativeLocalIndependence.lean": "91ec94c95548be399ca3630d7d4cefa7e9c71ceffba305e8a90bd3fa856ef6c8",
+    "builds/NativeLocalIndependence/0004/NativeLocalIndependence.olean": "5f0bf417c55e4724b7a4fcec3ba7e8f590834ad743aec88a0db3125f0e824faf",
+    "builds/NativeLocalIndependence/0004/inputs.json": "74ce6ee81ac7d6540b957019e7d8fe1b0220ae6f353807635c3afcaa53d1bded",
+    "builds/NativeLocalIndependence/0004/output.log": "2b4e5bd80725c42c29fbbe3d85db4b58eb96fe10bcd0905e4225252382f31be8",
+    "builds/NativeLocalIndependence/0004/result.json": "7a61fe6b3a4eea2dee41641b5c3b4e92d074692ad4a8c1f533e24a1af8b46776",
+    "builds/NativeLocalSelection/0002/NativeLocalSelection.lean": "490003830a9213664e90e697369da5eab000b776b6476b573f4d39726573770d",
+    "builds/NativeLocalSelection/0002/NativeLocalSelection.olean": "32ee5ec1d66b8c99ded1b04f685578814ff3193538f375aa23bd280938413190",
+    "builds/NativeLocalSelection/0002/inputs.json": "2c794e3301d9354cc01570f22ef404942f39fb7de75361987e1efe48d26e564f",
+    "builds/NativeLocalSelection/0002/output.log": "0a1f7fc166f53ad434d13ce1bef4e23e2611dbb2c3b87811fed09e743f358880",
+    "builds/NativeLocalSelection/0002/result.json": "41682f6f9a85b25bb7c609db19bc56fc807ffd495b14e051d6b764ea120a5c4f",
+    "builds/NativeLocalSolution/0003/NativeLocalSolution.lean": "ea4da9e40e40bb1a43dd7ed25ba1fe4094daad0cda362ccff89e0393ddadbc96",
+    "builds/NativeLocalSolution/0003/NativeLocalSolution.olean": "65d28cd34f4200684a96f98f3c94a601f3ed0d880885ccb10e5da6476b4ff3b1",
+    "builds/NativeLocalSolution/0003/inputs.json": "8c5b800cfd7ccc5ede77687eb066349994a696841db77c432ae347da7d8014f8",
+    "builds/NativeLocalSolution/0003/output.log": "915b653a373144e4368c0d797bf701acf17d8835cfdf21913720996cee96603a",
+    "builds/NativeLocalSolution/0003/result.json": "de48e2de52c80cef24c23090785091e7c6f970268f5e01f4def0e7491a554619"
+  },
+  "unresolved": [],
+  "method": "Verified compiler, direct dependency hashes, object files, snapshots and logs against the latest strict receipts. Re-elaborated the three sources with warnings as errors and matched their logs exactly. Rechecked all named public theorems with #print axioms. The dependency query records the constants tested. Separate Lean stdin checks combined sign recovery with history and determined which retained antecedents must be false in each deletion control.",
+  "typecheck": "import NativeLocalSolution\nnamespace Concise.NativeIncidenceDiagram.LocalBook\nopen NativeClosureProof (Interpretation Holds)\nopen NativeFourFamilySearch (Search Candidate)\nvariable {X : Type} {Q : X → X → Prop} {e f i : X}\nuniverse u\nexample (c : Candidate) : Search.{u} Admits c ↔ c=.complex 2 := selection c\nexample (h : Three Q e f i) (s t : Bool) :\n    ∃ k j, TransferBook.Observes Q e f s t k j ∧\n      (Negative k ↔ s=false) ∧ (Negative j ↔ t=false) ∧\n      ∀ (I : Type) (cells : I → X → X), History k j Q s t cells := by\n  obtain ⟨k,j,ho,_,_,unique,_,history⟩ := h.readouts s t\n  obtain ⟨v,w,hv,_,_,hs,ht,_⟩ := h.joint.unique_pair s t\n  obtain ⟨rfl,rfl⟩ := unique v w hv\n  exact ⟨_,_,ho,hs,ht,history⟩\nprivate theorem inspected {V : Interpretation} (n : Nat) (xs : List Nat)\n    (tab : LocalCheck.fetch rules n=some (xs,n))\n    (h : Restore V n) (hv : V n) : Holds V xs := by\n  obtain ⟨ys,_,hy,hp⟩ := h hv\n  unfold LocalCheck.check at hp\n  rw [LocalCheck.run,tab] at hp\n  cases ht : LocalCheck.includes ys xs with\n  | false =>\n    change (match (if LocalCheck.includes ys xs then some (n :: ys) else none) with\n      | none => false | some zs => LocalCheck.includes zs [n])=true at hp\n    rw [ht] at hp\n    exact Bool.noConfusion hp\n  | true => exact fun j hj => hy j (LocalCheck.includes_iff.mp ht j hj)\nlocal notation \"V\" => meaning Q e f i\nprivate theorem grid_live (g : Restore V 1) (v : V 1) : Three Q e f i := by\n  have p : PointGround Q e f i := inspected 1 [16] rfl g v 16 (.head _)\n  exact three_chart.mpr p.to_ground.chart\nprivate theorem exclusion_live (a : Restore V 14) (v : V 14) : Three Q e f i :=\n  three_chart.mpr (local_chart.mp (basis_iff.mp (inspected 14 basis rfl a v)))\nprivate theorem activated (f' : Restore V 15) (v : V 15) : V 1 :=\n  inspected 15 [1,2,3,4,5] rfl f' v 1 (.head _)\nexample (g : Restore V 1) (a : Restore V 14) (bad : ¬ Restore V 15) :\n    ¬ V 1 ∧ ¬ V 14 ∧ ¬¬ V 15 :=\n  ⟨fun v => bad (grid_live g v).1,fun v => bad (exclusion_live a v).1,\n    fun hn => bad (fun v => False.elim (hn v))⟩\nexample (_b : Restore V 15) (a : Restore V 14) (bad : ¬ Restore V 1) :\n    ¬¬ V 15 ∧ ¬ V 14 ∧ ¬¬ V 1 := by\n  have no : ¬ V 14 := fun v => bad (exclusion_live a v).2.1\n  exact ⟨fun hf => no (fun box => hf (box_fork box)),no,\n    fun hn => bad (fun v => False.elim (hn v))⟩\nexample (b : Restore V 15) (g : Restore V 1) (bad : ¬ Restore V 14) :\n    ¬ V 15 ∧ ¬ V 1 ∧ V 14 := by\n  have ng : ¬ V 1 := fun v => bad (grid_live g v).2.2\n  have nf : ¬ V 15 := fun v => ng (activated b v)\n  exact ⟨nf,ng,fun box => nf (box_fork box)⟩\nend Concise.NativeIncidenceDiagram.LocalBook\n",
+  "dependency_query": "import NativeLocalSolution\nimport Lean\nopen Lean Elab Command in\nrun_cmd do\n  let env ← getEnv\n  unless env.header.moduleNames.all (fun m => !(m.toString.startsWith \"Mathlib\" || m.toString.startsWith \"Drk\")) do\n    throwError \"Unexpected import\"\n  let roots := [`Concise.NativeIncidenceDiagram.LocalBook.bootstrap,\n    `Concise.NativeIncidenceDiagram.LocalBook.solution,\n    `Concise.NativeIncidenceDiagram.LocalBook.selection,\n    `Concise.NativeIncidenceDiagram.LocalBook.independent]\n  let watch := [`Concise.NativeFourFamilySearch.Search, `Concise.NativeFourFamilySearch.only_complex,\n    `Concise.NativeIncidenceDiagram.TransferBook.exists_joint,\n    `Concise.NativeIncidenceDiagram.TransferBook.Joint.rigid,\n    `Concise.NativeIncidenceDiagram.LocalBook.selection,\n    `Concise.NativeIncidenceDiagram.LocalBook.Three,\n    `Concise.NativeIncidenceDiagram.LocalBook.History,\n    `Concise.NativeIncidenceDiagram.LocalBook.unique_cover,\n    `Concise.NativeIncidenceDiagram.Clone.counterexample]\n  for n in roots ++ watch do\n    unless (env.checked.get.find? n).isSome do throwError \"Missing {n}\"\n  let mut out : Array Json := #[]\n  for n in roots do\n    let (_, deps) := ((CollectAxioms.collect n).run env).run {}\n    out := out.push <| Json.mkObj [(\"name\",toJson n.toString),\n      (\"hits\", toJson ((watch.filter (fun d => deps.visited.contains d)).map Name.toString))]\n  IO.println (Json.arr out).compress\n",
+  "public_axioms": {
+    "Concise.NativeIncidenceDiagram.LocalBook.missing_fork": [],
+    "Concise.NativeIncidenceDiagram.LocalBook.missing_grid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Concise.NativeIncidenceDiagram.LocalBook.missing_exclusion": [],
+    "Concise.NativeIncidenceDiagram.LocalBook.independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Concise.NativeIncidenceDiagram.LocalBook.Three.joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Concise.NativeIncidenceDiagram.LocalBook.Three.foundations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Concise.NativeIncidenceDiagram.LocalBook.Three.dimension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Concise.NativeIncidenceDiagram.LocalBook.row_dimension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Concise.NativeIncidenceDiagram.LocalBook.admits_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Concise.NativeIncidenceDiagram.LocalBook.dimension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Concise.NativeIncidenceDiagram.LocalBook.selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Concise.NativeIncidenceDiagram.LocalBook.solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Concise.NativeIncidenceDiagram.LocalBook.Three.readouts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Concise.NativeIncidenceDiagram.LocalBook.bootstrap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "dependency_matches": {
+    "Concise.NativeIncidenceDiagram.LocalBook.bootstrap": [
+      "Concise.NativeIncidenceDiagram.TransferBook.exists_joint",
+      "Concise.NativeIncidenceDiagram.TransferBook.Joint.rigid",
+      "Concise.NativeIncidenceDiagram.LocalBook.Three",
+      "Concise.NativeIncidenceDiagram.LocalBook.History",
+      "Concise.NativeIncidenceDiagram.LocalBook.unique_cover"
+    ],
+    "Concise.NativeIncidenceDiagram.LocalBook.solution": [
+      "Concise.NativeIncidenceDiagram.LocalBook.History"
+    ],
+    "Concise.NativeIncidenceDiagram.LocalBook.selection": [
+      "Concise.NativeFourFamilySearch.Search",
+      "Concise.NativeFourFamilySearch.only_complex",
+      "Concise.NativeIncidenceDiagram.LocalBook.selection",
+      "Concise.NativeIncidenceDiagram.LocalBook.Three"
+    ],
+    "Concise.NativeIncidenceDiagram.LocalBook.independent": [
+      "Concise.NativeIncidenceDiagram.LocalBook.Three",
+      "Concise.NativeIncidenceDiagram.Clone.counterexample"
+    ]
+  },
+  "findings": [
+    "The existence proof takes an earlier marked joint realization. It gives one incidence structure with all seventeen local addresses, their repairs and the earlier foundational laws. It constructs a unique surjective map preserving and reflecting incidence from every LocalData presentation when all three marks are matched. Its fibres are exactly equal rows. A presentation satisfying Three instead has a unique mark-preserving incidence isomorphism, with uniqueness stated for its underlying function.",
+    "The chosen isomorphism intertwines both observed binary operations for matching signs. For fixed marks and any ordered pair of Boolean signs there is a unique observed pair of operations. Both signs are independent parameters, including equal signs. For an accepted pair the Negative predicate on each operation recovers exactly whether its sign is false. No single sign pair is selected by the geometry.",
+    "For fixed observations and initial cells, History includes uniqueness of the stored relation, both signs and the sequence of states. FourBooks is required at every natural time for an exhibited relabeling. The theorem does not require a unique unmarked relabeling, imaginary orientation or initial cell assignment. The history statement is conditional on ReturnPair, and the marked existence theorem produces such pairs.",
+    "Three.dimension applies to an incidence relation satisfying the three conditional repairs and identifies dimension two among the completed complex orthogonality models. With only LocalData, row_dimension applies to the realized row relation. These two statements distinguish raw point presentations from their row images.",
+    "The selection theorem quantifies over Candidate in Search.{u}. Real n and quaternionic n use n+2 homogeneous coordinates for n a natural number. The real kernel degree is n+2. Complex m ranges over all natural affine dimensions including zero. The octonionic branch is the single specified Fano profile. Noncomplex branches require an admitted carried convolution with the specified kernel, a label map and a common sampler on some type in universe u. Evaluation can be partial, single valued, additive, scalar linear and positive on the specified cone. Finite support is not required.",
+    "The complex branch uses Admits m, requiring two readouts with Three and JointSecants on Incidence k, with Incidence k equal to the specified orthogonality relation in dimension m. This is equivalent to the earlier motion return. The proof transfers the earlier four-family classification. The selected candidate is precisely complex 2 in this search. The dependency check shows the earlier noncomplex exclusion in selection, with no dependency on Search or its exclusion theorem in bootstrap.",
+    "Restore V n is a conditional one-step repair from true premises omitting n, using instruction n. The three clauses refer to 15 for Fork, 1 for LeanPencils and 14 for rectangle exclusion. The independence theorem gives three separate marked relations. In each one, two of the implications hold and the third fails.",
+    "For missing_fork the loopless complete relation on four points has no grid and has a rectangle, so both retained implications are vacuous. For missing_grid the doubled corner keeps a genuine fork repair and has a rectangle, so only the retained exclusion repair is vacuous. For missing_exclusion the empty relation on four points has no fork and no grid, making both retained implications vacuous. The finite examples use the same three distinct marked points.",
+    "Vacuity here is forced by the semantics. A valid grid repair together with a true grid gives PointGround and hence all three repairs. A valid exclusion repair with true exclusion likewise gives all three via the eight tests. The additional Lean checks show that every witness dropping the fork or exclusion repair has both retained antecedents false. For a witness dropping the grid repair, the exclusion antecedent is false and the fork holds under double negation. The concrete clone has an actual fork.",
+    "The two finite controls have empty axiom lists. The remaining twelve public theorems, including the clone control and the aggregate independence statement, use propext, Quot.sound and Classical.choice. No Mathlib or Drk import was detected."
+  ],
+  "limits": [
+    "Irredundancy concerns these three conditional repairs over marked relations. It gives neither independence of the eight input tests nor all Boolean combinations of three unconditional geometric propositions. It does not prove that no shorter alternative criterion exists.",
+    "The four-family result classifies the candidates and branch obligations defined in Search. It does not exhaust arbitrary geometries, sampling laws or kernels. Noncomplex branches do not use the complex incidence test.",
+    "The existence result uses earlier completed scalar and incidence realizations. Its scope is the stated finite interpretations and marked geometry. It does not eliminate the Lean foundations or prove that every mathematical sentence is recoverable."
+  ]
+}

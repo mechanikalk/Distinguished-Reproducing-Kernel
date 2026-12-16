@@ -1,0 +1,12 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:57:4: error: Type mismatch
+  dependent_isSome fun q hq => castProof_isSome inferRule p q (Derivation.rule code hq)
+has type
+  (match hv : inferRule Γ Δ code with
+      | none => none
+      | some a => NativeJointExtensible.castProof inferRule p a (Derivation.rule code hv)).isSome =
+    provided (inferRule Γ Δ code) fun q => decide (q = p)
+but is expected to have type
+  (match hi : inferRule Γ Δ code with
+      | none => none
+      | some q => NativeJointExtensible.castProof inferRule p q (Derivation.rule code hi)).isSome =
+    provided (inferRule Γ Δ code) fun q => decide (q = p)

@@ -1,0 +1,49 @@
+import Concise.ProjectiveFrameCalibration
+#check Concise.ProjectiveFrameCalibration.unitPoint
+#print axioms Concise.ProjectiveFrameCalibration.unitPoint
+#check Concise.ProjectiveFrameCalibration.Calibrated
+#print axioms Concise.ProjectiveFrameCalibration.Calibrated
+#check Concise.ProjectiveFrameCalibration.heightCoefficient
+#print axioms Concise.ProjectiveFrameCalibration.heightCoefficient
+#check Concise.ProjectiveFrameCalibration.unitCoefficient
+#print axioms Concise.ProjectiveFrameCalibration.unitCoefficient
+#check Concise.ProjectiveFrameCalibration.normalizedAuxiliary
+#print axioms Concise.ProjectiveFrameCalibration.normalizedAuxiliary
+#check Concise.ProjectiveFrameCalibration.transverse_coordinates
+#print axioms Concise.ProjectiveFrameCalibration.transverse_coordinates
+#check Concise.ProjectiveFrameCalibration.calibration_decomposition
+#print axioms Concise.ProjectiveFrameCalibration.calibration_decomposition
+#check Concise.ProjectiveFrameCalibration.coefficients_nonzero
+#print axioms Concise.ProjectiveFrameCalibration.coefficients_nonzero
+#check Concise.ProjectiveFrameCalibration.normalized_transverse
+#print axioms Concise.ProjectiveFrameCalibration.normalized_transverse
+#check Concise.ProjectiveFrameCalibration.normalize_fourth_point
+#print axioms Concise.ProjectiveFrameCalibration.normalize_fourth_point
+#check Concise.ProjectiveFrameCalibration.calibrated_iff_of_equivalent
+#print axioms Concise.ProjectiveFrameCalibration.calibrated_iff_of_equivalent
+#check Concise.ProjectiveFrameCalibration.projectiveFrame
+#print axioms Concise.ProjectiveFrameCalibration.projectiveFrame
+#check Concise.ProjectiveFrameCalibration.normalization_atoms
+#print axioms Concise.ProjectiveFrameCalibration.normalization_atoms
+#check Concise.ProjectiveFrameCalibration.linear_equivalent
+#print axioms Concise.ProjectiveFrameCalibration.linear_equivalent
+#check Concise.ProjectiveFrameCalibration.calibrated_equivalence_exists
+#print axioms Concise.ProjectiveFrameCalibration.calibrated_equivalence_exists
+#check Concise.ProjectiveFrameCalibration.construction_independent
+#print axioms Concise.ProjectiveFrameCalibration.construction_independent
+#check Concise.ProjectiveFrameCalibration.meet_axis_left
+#print axioms Concise.ProjectiveFrameCalibration.meet_axis_left
+#check Concise.ProjectiveFrameCalibration.meet_axis_right
+#print axioms Concise.ProjectiveFrameCalibration.meet_axis_right
+#check Concise.ProjectiveFrameCalibration.add_independent
+#print axioms Concise.ProjectiveFrameCalibration.add_independent
+#check Concise.ProjectiveFrameCalibration.neg_independent
+#print axioms Concise.ProjectiveFrameCalibration.neg_independent
+#check Concise.ProjectiveFrameCalibration.sub_independent
+#print axioms Concise.ProjectiveFrameCalibration.sub_independent
+#check Concise.ProjectiveFrameCalibration.mul_independent
+#print axioms Concise.ProjectiveFrameCalibration.mul_independent
+#check Concise.ProjectiveFrameCalibration.power_returns_to_axis
+#print axioms Concise.ProjectiveFrameCalibration.power_returns_to_axis
+#check Concise.ProjectiveFrameCalibration.power_independent
+#print axioms Concise.ProjectiveFrameCalibration.power_independent

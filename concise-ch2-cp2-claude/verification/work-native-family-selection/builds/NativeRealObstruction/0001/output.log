@@ -1,0 +1,47 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-family-selection/NativeRealObstruction.lean:60:39: error: `grind` failed
+case grind
+Ω : Type u
+S : Sampling Ω
+n : Nat
+a b c : Ω → Scalar
+h : ∀ (s : Scalar), star s = s → S.eval (fun x => (a x + s * b x) ^ (n + 1) * c x) s
+f : Scalar → Option Ω → Scalar := fun t => paired (fun x => quotientPower (a x) (b x) (c x) (n + 1) t) 1
+hd : Degree (n + 1) f
+x : Ω
+h_1 : ¬(a x + 0) ^ (n + 1) * c x = a x ^ (n + 1) * c x
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ∀ (s : NativeCauchyScalars.CompletedScalar),
+          NativeCauchyScalars.star s = s → S.eval (fun x => (a x + s * b x) ^ (n + 1) * c x) s
+    [prop] Degree (n + 1) fun t => paired (fun x => quotientPower (a x) (b x) (c x) (n + 1) t) 1
+    [prop] ¬(a x + 0) ^ (n + 1) * c x = a x ^ (n + 1) * c x
+  [eqc] True propositions
+    [prop] Degree (n + 1) fun t => paired (fun x => quotientPower (a x) (b x) (c x) (n + 1) t) 1
+    [prop] ∀ (s : NativeCauchyScalars.CompletedScalar),
+          NativeCauchyScalars.star s = s → S.eval (fun x => (a x + s * b x) ^ (n + 1) * c x) s
+  [eqc] False propositions
+    [prop] (a x + 0) ^ (n + 1) * c x = a x ^ (n + 1) * c x
+  [eqc] Equivalence classes
+    [eqc] {1, ((a x + 0) ^ (n + 1) * c x - a x ^ (n + 1) * c x) * ((a x + 0) ^ (n + 1) * c x - a x ^ (n + 1) * c x)⁻¹}
+    [eqc] {a x ^ n * a x, a x ^ (n + 1)}
+    [eqc] {(a x + 0) ^ n * (a x + 0), (a x + 0) ^ (n + 1)}
+  [ematch] E-matching patterns
+    [thm] h: [star #1]
+    [thm] h: [@Sampling.eval `[Ω] `[S] _ #1]
+    [thm] h: [NativeCauchyScalars.star #1]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] n := 0
+  [ring] Ring `NativeCauchyScalars.CompletedScalar`
+    [basis] Basis
+      [_] (a x + 0) ^ n * c x * a x ^ (n + 1) * ((a x + 0) ^ (n + 1) * c x - a x ^ (n + 1) * c x)⁻¹ +
+                -1 * (c x * a x ^ n * a x ^ (n + 1) * ((a x + 0) ^ (n + 1) * c x - a x ^ (n + 1) * c x)⁻¹) +
+              -1 * a x ^ n =
+            0
+      [_] (a x + 0) ^ (n + 1) * c x * ((a x + 0) ^ (n + 1) * c x - a x ^ (n + 1) * c x)⁻¹ +
+                -1 * (c x * a x ^ (n + 1) * ((a x + 0) ^ (n + 1) * c x - a x ^ (n + 1) * c x)⁻¹) +
+              -1 =
+            0
+      [_] (a x + 0) ^ n * a x + -1 * (a x + 0) ^ (n + 1) = 0
+      [_] a x * a x ^ n + -1 * a x ^ (n + 1) = 0
+      [_] (a x + 0) ^ (n + 1) * a x ^ n + -1 * ((a x + 0) ^ n * a x ^ (n + 1)) = 0

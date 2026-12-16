@@ -1,0 +1,11 @@
+# Canonical direct formula roundtrip
+
+The canonical file is an explicit two-module merge, not a namespace-only integration: concatenate both frozen bodies, remove the internal `import PairingRoundtripDraft`, retain both base imports, and replace `Concise.ConstructiveRoundtripDraft` with `Concise.ConstructiveRoundtrip`. Every one of the 58 compiled owned declarations has exactly the same normalized type, body, universes, kind and axiom set; only namespace/module metadata changes.
+
+The public endpoint `decodeNFormula_encode (φ : NFormula)` proves the actual constructive decoder of the unchanged inherited `encodeNFormula φ` returns `some φ`, unconditionally. Term and equation endpoints are equally unconditional. All original syntax and arbitrary binder/reference indices remain. The internal fuel-size premises are discharged by the wrappers. Thirty runtime checks exercised all tags, binder shadowing, references and pairing boundaries on the frozen draft; canonical proof/statement preservation is exact.
+
+All 58 owned closures exclude every listed legacy decoder/equivalence/roundtrip, inherited pair/sqrt correctness, Classical.choice and sorryAx. Axiom union is exactly propext and Quot.sound, and the 20 public axiom queries independently confirm this. The final endpoint reaches these through Omega proof terms; the actual sqrt iteration equation also reaches Quot.sound through funext, while several arithmetic library lemmas use propext. These are current proof dependencies, not an irreducibility claim.
+
+A concrete next investigation is pointwise unfolding of actual Nat.sqrt.iter / WellFounded.fix without the general funext-based equation theorem, followed by constructive division/tag/log2 facts and replacement of tactic-generated dependencies. The existing encoders/decoders, Nat, Lean kernel, original syntax and imported library remain explicit. Root may use this endpoint with the separately verified raw_sound theorem to prove encoded-formula soundness and rewire actual membership soundness. This file itself changes no membership/caller or geometric interpretation.
+
+Only the one assigned new canonical source was written. All compilation output and evidence is private; the coherent main cache and original v2 are read-only. The private Concise overlay contains symlinks, not copied dependency trees.

@@ -1,0 +1,218 @@
+Concise.RoundtripReductionDraft.newtonBody : Nat → (guess : Nat) → ((y : Nat) → LT.lt.{0} y guess → Nat) → Nat
+'Concise.RoundtripReductionDraft.newtonBody' does not depend on any axioms
+Concise.RoundtripReductionDraft.newton_go_congr : ∀ (n guess fuel₁ fuel₂ : Nat) (h₁ : LT.lt.{0} guess fuel₁)
+  (h₂ : LT.lt.{0} guess fuel₂),
+  Eq.{1} (WellFounded.Nat.fix.go.{1, 1} (fun x => x) (Concise.RoundtripReductionDraft.newtonBody n) fuel₁ guess h₁)
+    (WellFounded.Nat.fix.go.{1, 1} (fun x => x) (Concise.RoundtripReductionDraft.newtonBody n) fuel₂ guess h₂)
+'Concise.RoundtripReductionDraft.newton_go_congr' does not depend on any axioms
+Concise.RoundtripReductionDraft.newton_go_eq_iter : ∀ (n guess fuel : Nat) (h : LT.lt.{0} guess fuel),
+  Eq.{1} (WellFounded.Nat.fix.go.{1, 1} (fun x => x) (Concise.RoundtripReductionDraft.newtonBody n) fuel guess h)
+    (Nat.sqrt.iter n guess)
+'Concise.RoundtripReductionDraft.newton_go_eq_iter' does not depend on any axioms
+Concise.RoundtripReductionDraft.sqrt_iter_unroll : ∀ (n guess : Nat),
+  Eq.{1} (Nat.sqrt.iter n guess)
+    (have next := HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} guess (HDiv.hDiv.{0, 0, 0} n guess)) 2;
+    if _h : LT.lt.{0} next guess then Nat.sqrt.iter n next else guess)
+'Concise.RoundtripReductionDraft.sqrt_iter_unroll' does not depend on any axioms
+Concise.RoundtripReductionDraft.sub_added_right : ∀ (a b : Nat),
+  Eq.{1} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} a b) b) a
+'Concise.RoundtripReductionDraft.sub_added_right' does not depend on any axioms
+Concise.RoundtripReductionDraft.div_go_congr : ∀ (y : Nat) (hy : LT.lt.{0} 0 y) (fuel₁ fuel₂ x : Nat)
+  (h₁ : LT.lt.{0} x fuel₁) (h₂ : LT.lt.{0} x fuel₂), Eq.{1} (Nat.div.go y hy fuel₁ x h₁) (Nat.div.go y hy fuel₂ x h₂)
+'Concise.RoundtripReductionDraft.div_go_congr' does not depend on any axioms
+Concise.RoundtripReductionDraft.div_unroll : ∀ (x y : Nat),
+  LT.lt.{0} 0 y →
+    Eq.{1} (HDiv.hDiv.{0, 0, 0} x y)
+      (ite.{1} (LE.le.{0} y x) (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} x y) y) 1) 0)
+'Concise.RoundtripReductionDraft.div_unroll' does not depend on any axioms
+Concise.RoundtripReductionDraft.div_small : ∀ (x y : Nat), LT.lt.{0} x y → Eq.{1} (HDiv.hDiv.{0, 0, 0} x y) 0
+'Concise.RoundtripReductionDraft.div_small' does not depend on any axioms
+Concise.RoundtripReductionDraft.mod_go_congr : ∀ (y : Nat) (hy : LT.lt.{0} 0 y) (fuel₁ fuel₂ x : Nat)
+  (h₁ : LT.lt.{0} x fuel₁) (h₂ : LT.lt.{0} x fuel₂),
+  Eq.{1} (Nat.modCore.go y hy fuel₁ x h₁) (Nat.modCore.go y hy fuel₂ x h₂)
+'Concise.RoundtripReductionDraft.mod_go_congr' does not depend on any axioms
+Concise.RoundtripReductionDraft.modcore_unroll : ∀ (x y : Nat),
+  LT.lt.{0} 0 y → Eq.{1} (Nat.modCore x y) (ite.{1} (LE.le.{0} y x) (Nat.modCore (HSub.hSub.{0, 0, 0} x y) y) x)
+'Concise.RoundtripReductionDraft.modcore_unroll' does not depend on any axioms
+Concise.RoundtripReductionDraft.modcore_small : ∀ (x y : Nat), LT.lt.{0} x y → Eq.{1} (Nat.modCore x y) x
+'Concise.RoundtripReductionDraft.modcore_small' does not depend on any axioms
+Concise.RoundtripReductionDraft.modcore_eq_mod : ∀ (x y : Nat),
+  LT.lt.{0} 0 y → Eq.{1} (Nat.modCore x y) (HMod.hMod.{0, 0, 0} x y)
+'Concise.RoundtripReductionDraft.modcore_eq_mod' does not depend on any axioms
+Concise.RoundtripReductionDraft.mod_unroll : ∀ (x y : Nat),
+  LT.lt.{0} 0 y →
+    Eq.{1} (HMod.hMod.{0, 0, 0} x y) (ite.{1} (LE.le.{0} y x) (HMod.hMod.{0, 0, 0} (HSub.hSub.{0, 0, 0} x y) y) x)
+'Concise.RoundtripReductionDraft.mod_unroll' does not depend on any axioms
+Concise.RoundtripReductionDraft.mod_small : ∀ (x y : Nat), LT.lt.{0} x y → Eq.{1} (HMod.hMod.{0, 0, 0} x y) x
+'Concise.RoundtripReductionDraft.mod_small' does not depend on any axioms
+Concise.RoundtripReductionDraft.tagged_div : ∀ (k n r : Nat),
+  LT.lt.{0} 0 k → LT.lt.{0} r k → Eq.{1} (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} k n) r) k) n
+'Concise.RoundtripReductionDraft.tagged_div' does not depend on any axioms
+Concise.RoundtripReductionDraft.tagged_mod : ∀ (k n r : Nat),
+  LT.lt.{0} r k → Eq.{1} (HMod.hMod.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} k n) r) k) r
+'Concise.RoundtripReductionDraft.tagged_mod' does not depend on any axioms
+Concise.RoundtripReductionDraft.add_mul : ∀ (a b c : Nat),
+  Eq.{1} (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} a b) c)
+    (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} a c) (HMul.hMul.{0, 0, 0} b c))
+'Concise.RoundtripReductionDraft.add_mul' does not depend on any axioms
+Concise.RoundtripReductionDraft.mul_assoc : ∀ (a b c : Nat),
+  Eq.{1} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} a b) c) (HMul.hMul.{0, 0, 0} a (HMul.hMul.{0, 0, 0} b c))
+'Concise.RoundtripReductionDraft.mul_assoc' does not depend on any axioms
+Concise.RoundtripReductionDraft.pow_add : ∀ (a b c : Nat),
+  Eq.{1} (HPow.hPow.{0, 0, 0} a (HAdd.hAdd.{0, 0, 0} b c))
+    (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} a b) (HPow.hPow.{0, 0, 0} a c))
+'Concise.RoundtripReductionDraft.pow_add' does not depend on any axioms
+@Concise.RoundtripReductionDraft.le_add_witness : ∀ {m n : Nat}, LE.le.{0} m n → ∃ k, Eq.{1} n (HAdd.hAdd.{0, 0, 0} m k)
+'Concise.RoundtripReductionDraft.le_add_witness' does not depend on any axioms
+Concise.RoundtripReductionDraft.sub_add_of_le : ∀ (a b : Nat),
+  LE.le.{0} b a → Eq.{1} (HAdd.hAdd.{0, 0, 0} (HSub.hSub.{0, 0, 0} a b) b) a
+'Concise.RoundtripReductionDraft.sub_add_of_le' does not depend on any axioms
+Concise.RoundtripReductionDraft.division_decomposition : ∀ (n g : Nat),
+  LT.lt.{0} 0 g →
+    Eq.{1} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} g (HDiv.hDiv.{0, 0, 0} n g)) (HMod.hMod.{0, 0, 0} n g)) n
+'Concise.RoundtripReductionDraft.division_decomposition' does not depend on any axioms
+Concise.RoundtripReductionDraft.mul_le_from_div : ∀ (g n : Nat),
+  LE.le.{0} g (HDiv.hDiv.{0, 0, 0} n g) → LE.le.{0} (HMul.hMul.{0, 0, 0} g g) n
+'Concise.RoundtripReductionDraft.mul_le_from_div' does not depend on any axioms
+Concise.RoundtripReductionDraft.amgm_left_expand : ∀ (a b : Nat),
+  Eq.{1} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 (HAdd.hAdd.{0, 0, 0} a 1)) (HAdd.hAdd.{0, 0, 0} b 1))
+    (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 a) b)
+      (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 a) (HMul.hMul.{0, 0, 0} 4 b)) 4))
+'Concise.RoundtripReductionDraft.amgm_left_expand' does not depend on any axioms
+Concise.RoundtripReductionDraft.square_add_two : ∀ (x : Nat),
+  Eq.{1} (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} x 2) (HAdd.hAdd.{0, 0, 0} x 2))
+    (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} x x) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 x) 4))
+'Concise.RoundtripReductionDraft.square_add_two' does not depend on any axioms
+Concise.RoundtripReductionDraft.amgm_right_expand : ∀ (a b : Nat),
+  Eq.{1}
+    (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} a 1) (HAdd.hAdd.{0, 0, 0} b 1))
+      (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} a 1) (HAdd.hAdd.{0, 0, 0} b 1)))
+    (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} a b) (HAdd.hAdd.{0, 0, 0} a b))
+      (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 a) (HMul.hMul.{0, 0, 0} 4 b)) 4))
+'Concise.RoundtripReductionDraft.amgm_right_expand' does not depend on any axioms
+Concise.RoundtripReductionDraft.arithmetic_amgm : ∀ (a b : Nat),
+  LE.le.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 a) b)
+    (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} a b) (HAdd.hAdd.{0, 0, 0} a b))
+'Concise.RoundtripReductionDraft.arithmetic_amgm' does not depend on any axioms
+Concise.RoundtripReductionDraft.quotient_upper : ∀ (n g : Nat),
+  LT.lt.{0} 0 g → LT.lt.{0} n (HMul.hMul.{0, 0, 0} g (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} n g) 1))
+'Concise.RoundtripReductionDraft.quotient_upper' does not depend on any axioms
+Concise.RoundtripReductionDraft.half_upper : ∀ (s : Nat),
+  LE.le.{0} (HAdd.hAdd.{0, 0, 0} s 1) (HMul.hMul.{0, 0, 0} 2 (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} s 2) 1))
+'Concise.RoundtripReductionDraft.half_upper' does not depend on any axioms
+@Concise.RoundtripReductionDraft.mul_self_strict : ∀ {a b : Nat},
+  LT.lt.{0} a b → LT.lt.{0} (HMul.hMul.{0, 0, 0} a a) (HMul.hMul.{0, 0, 0} b b)
+'Concise.RoundtripReductionDraft.mul_self_strict' does not depend on any axioms
+Concise.RoundtripReductionDraft.square_mul : ∀ (a b : Nat),
+  Eq.{1} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} a b) (HMul.hMul.{0, 0, 0} a b))
+    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} a a) (HMul.hMul.{0, 0, 0} b b))
+'Concise.RoundtripReductionDraft.square_mul' does not depend on any axioms
+Concise.RoundtripReductionDraft.newton_upper : ∀ (n g : Nat),
+  LT.lt.{0} 0 g →
+    LT.lt.{0} n
+      (HMul.hMul.{0, 0, 0}
+        (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} g (HDiv.hDiv.{0, 0, 0} n g)) 2) 1)
+        (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} g (HDiv.hDiv.{0, 0, 0} n g)) 2) 1))
+'Concise.RoundtripReductionDraft.newton_upper' does not depend on any axioms
+Concise.RoundtripReductionDraft.two_mul : ∀ (g : Nat), Eq.{1} (HMul.hMul.{0, 0, 0} 2 g) (HAdd.hAdd.{0, 0, 0} g g)
+'Concise.RoundtripReductionDraft.two_mul' does not depend on any axioms
+Concise.RoundtripReductionDraft.sqrt_iter_lower : ∀ (n g : Nat),
+  LE.le.{0} (HMul.hMul.{0, 0, 0} (Nat.sqrt.iter n g) (Nat.sqrt.iter n g)) n
+'Concise.RoundtripReductionDraft.sqrt_iter_lower' does not depend on any axioms
+Concise.RoundtripReductionDraft.sqrt_iter_upper : ∀ (n g : Nat),
+  LT.lt.{0} n (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} g 1) (HAdd.hAdd.{0, 0, 0} g 1)) →
+    LT.lt.{0} n
+      (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (Nat.sqrt.iter n g) 1) (HAdd.hAdd.{0, 0, 0} (Nat.sqrt.iter n g) 1))
+'Concise.RoundtripReductionDraft.sqrt_iter_upper' does not depend on any axioms
+Concise.RoundtripReductionDraft.sqrt_lower : ∀ (n : Nat), LE.le.{0} (HMul.hMul.{0, 0, 0} (Nat.sqrt n) (Nat.sqrt n)) n
+'Concise.RoundtripReductionDraft.sqrt_lower' does not depend on any axioms
+Concise.RoundtripReductionDraft.sqrt_upper_of_initial : ∀ (n : Nat),
+  LT.lt.{0} n
+      (HMul.hMul.{0, 0, 0}
+        (HAdd.hAdd.{0, 0, 0}
+          (HShiftLeft.hShiftLeft.{0, 0, 0} 1 (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (Nat.log2 n) 2) 1)) 1)
+        (HAdd.hAdd.{0, 0, 0}
+          (HShiftLeft.hShiftLeft.{0, 0, 0} 1 (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (Nat.log2 n) 2) 1)) 1)) →
+    LT.lt.{0} n (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (Nat.sqrt n) 1) (HAdd.hAdd.{0, 0, 0} (Nat.sqrt n) 1))
+'Concise.RoundtripReductionDraft.sqrt_upper_of_initial' does not depend on any axioms
+Concise.RoundtripReductionDraft.sqrt_unique_of_upper : ∀ (n q : Nat),
+  LT.lt.{0} n (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (Nat.sqrt n) 1) (HAdd.hAdd.{0, 0, 0} (Nat.sqrt n) 1)) →
+    LE.le.{0} (HMul.hMul.{0, 0, 0} q q) n →
+      LT.lt.{0} n (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} q 1) (HAdd.hAdd.{0, 0, 0} q 1)) → Eq.{1} (Nat.sqrt n) q
+'Concise.RoundtripReductionDraft.sqrt_unique_of_upper' does not depend on any axioms
+Concise.RoundtripReductionDraft.shift_left_eq : ∀ (a b : Nat),
+  Eq.{1} (HShiftLeft.hShiftLeft.{0, 0, 0} a b) (HMul.hMul.{0, 0, 0} a (HPow.hPow.{0, 0, 0} 2 b))
+'Concise.RoundtripReductionDraft.shift_left_eq' does not depend on any axioms
+Concise.RoundtripReductionDraft.one_shiftLeft : ∀ (b : Nat),
+  Eq.{1} (HShiftLeft.hShiftLeft.{0, 0, 0} 1 b) (HPow.hPow.{0, 0, 0} 2 b)
+'Concise.RoundtripReductionDraft.one_shiftLeft' does not depend on any axioms
+Concise.RoundtripReductionDraft.logFuel : Nat → Nat → Nat
+'Concise.RoundtripReductionDraft.logFuel' does not depend on any axioms
+Concise.RoundtripReductionDraft.half_lt : ∀ (n : Nat), LE.le.{0} 2 n → LT.lt.{0} (HDiv.hDiv.{0, 0, 0} n 2) n
+'Concise.RoundtripReductionDraft.half_lt' does not depend on any axioms
+Concise.RoundtripReductionDraft.log_fuel_upper : ∀ (fuel n : Nat),
+  LE.le.{0} n fuel →
+    LT.lt.{0} n (HPow.hPow.{0, 0, 0} 2 (HAdd.hAdd.{0, 0, 0} (Concise.RoundtripReductionDraft.logFuel fuel n) 1))
+'Concise.RoundtripReductionDraft.log_fuel_upper' does not depend on any axioms
+Concise.RoundtripReductionDraft.log2_upper : ∀ (n : Nat),
+  LT.lt.{0} n (HPow.hPow.{0, 0, 0} 2 (HAdd.hAdd.{0, 0, 0} (Nat.log2 n) 1))
+'Concise.RoundtripReductionDraft.log2_upper' does not depend on any axioms
+Concise.RoundtripReductionDraft.initial_sqrt_guess_upper : ∀ (n : Nat),
+  LT.lt.{0} n
+    (HMul.hMul.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0}
+        (HShiftLeft.hShiftLeft.{0, 0, 0} 1 (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (Nat.log2 n) 2) 1)) 1)
+      (HAdd.hAdd.{0, 0, 0}
+        (HShiftLeft.hShiftLeft.{0, 0, 0} 1 (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (Nat.log2 n) 2) 1)) 1))
+'Concise.RoundtripReductionDraft.initial_sqrt_guess_upper' does not depend on any axioms
+Concise.RoundtripReductionDraft.pair_left_le : ∀ (a b : Nat), LE.le.{0} a (Nat.pair a b)
+'Concise.RoundtripReductionDraft.pair_left_le' does not depend on any axioms
+Concise.RoundtripReductionDraft.self_le_square : ∀ (n : Nat), LE.le.{0} n (HMul.hMul.{0, 0, 0} n n)
+'Concise.RoundtripReductionDraft.self_le_square' does not depend on any axioms
+Concise.RoundtripReductionDraft.pair_right_le : ∀ (a b : Nat), LE.le.{0} b (Nat.pair a b)
+'Concise.RoundtripReductionDraft.pair_right_le' does not depend on any axioms
+@Concise.RoundtripReductionDraft.code_child_lt : ∀ {x p fuel k r : Nat},
+  LE.le.{0} x p →
+    LT.lt.{0} 0 k →
+      LT.lt.{0} 0 r →
+        LT.lt.{0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} k p) r) (HAdd.hAdd.{0, 0, 0} fuel 1) → LT.lt.{0} x fuel
+'Concise.RoundtripReductionDraft.code_child_lt' does not depend on any axioms
+Concise.RoundtripReductionDraft.square_add_one : ∀ (q : Nat),
+  Eq.{1} (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} q 1) (HAdd.hAdd.{0, 0, 0} q 1))
+    (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} q q) (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} q q) 1))
+'Concise.RoundtripReductionDraft.square_add_one' does not depend on any axioms
+Concise.RoundtripReductionDraft.sqrt_upper : ∀ (n : Nat),
+  LT.lt.{0} n (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (Nat.sqrt n) 1) (HAdd.hAdd.{0, 0, 0} (Nat.sqrt n) 1))
+'Concise.RoundtripReductionDraft.sqrt_upper' does not depend on any axioms
+Concise.RoundtripReductionDraft.sqrt_unique : ∀ (n q : Nat),
+  LE.le.{0} (HMul.hMul.{0, 0, 0} q q) n →
+    LT.lt.{0} n (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} q 1) (HAdd.hAdd.{0, 0, 0} q 1)) → Eq.{1} (Nat.sqrt n) q
+'Concise.RoundtripReductionDraft.sqrt_unique' does not depend on any axioms
+Concise.RoundtripReductionDraft.sqrt_square_band : ∀ (q a : Nat),
+  LE.le.{0} a (HAdd.hAdd.{0, 0, 0} q q) → Eq.{1} (Nat.sqrt (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} q q) a)) q
+'Concise.RoundtripReductionDraft.sqrt_square_band' does not depend on any axioms
+Concise.RoundtripReductionDraft.sub_added_left : ∀ (a b : Nat),
+  Eq.{1} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} a b) a) b
+'Concise.RoundtripReductionDraft.sub_added_left' does not depend on any axioms
+Concise.RoundtripReductionDraft.unpair_pair : ∀ (a b : Nat), Eq.{1} (Nat.unpair (Nat.pair a b)) (Prod.mk.{0, 0} a b)
+'Concise.RoundtripReductionDraft.unpair_pair' does not depend on any axioms
+Concise.RoundtripReductionDraft.decodeATermFuel_encode : ∀ (a : Drk.Logicality.NativeArithmetic.ATerm) (fuel : Nat),
+  LT.lt.{0} (Drk.Logicality.NativeArithmetic.encodeATerm a) fuel →
+    Eq.{1} (Concise.ConstructiveCodecs.decodeATermFuel fuel (Drk.Logicality.NativeArithmetic.encodeATerm a))
+      (some.{0} a)
+'Concise.RoundtripReductionDraft.decodeATermFuel_encode' does not depend on any axioms
+Concise.RoundtripReductionDraft.decodeATerm_encode : ∀ (a : Drk.Logicality.NativeArithmetic.ATerm),
+  Eq.{1} (Concise.ConstructiveCodecs.decodeATerm (Drk.Logicality.NativeArithmetic.encodeATerm a)) (some.{0} a)
+'Concise.RoundtripReductionDraft.decodeATerm_encode' does not depend on any axioms
+Concise.RoundtripReductionDraft.decodeEquation_encode : ∀ (e : Drk.Logicality.NativeArithmetic.Equation),
+  Eq.{1} (Concise.ConstructiveCodecs.decodeEquation (Drk.Logicality.NativeArithmetic.encodeEquation e)) (some.{0} e)
+'Concise.RoundtripReductionDraft.decodeEquation_encode' does not depend on any axioms
+Concise.RoundtripReductionDraft.decodeNFormulaFuel_encode : ∀ (φ : Drk.Logicality.NativeArithmetic.NFormula)
+  (fuel : Nat),
+  LT.lt.{0} (Drk.Logicality.NativeArithmetic.encodeNFormula φ) fuel →
+    Eq.{1} (Concise.ConstructiveCodecs.decodeNFormulaFuel fuel (Drk.Logicality.NativeArithmetic.encodeNFormula φ))
+      (some.{0} φ)
+'Concise.RoundtripReductionDraft.decodeNFormulaFuel_encode' does not depend on any axioms
+Concise.RoundtripReductionDraft.decodeNFormula_encode : ∀ (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Eq.{1} (Concise.ConstructiveCodecs.decodeNFormula (Drk.Logicality.NativeArithmetic.encodeNFormula φ)) (some.{0} φ)
+'Concise.RoundtripReductionDraft.decodeNFormula_encode' does not depend on any axioms

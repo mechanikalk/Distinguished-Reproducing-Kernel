@@ -1,0 +1,77 @@
+All 24 owned declarations standard-three-only; builtin/memo exact; 6 routes passed
+Concise.LogDomainDraft.overlap_log_domain_iff : ∀ (compact : Bool) (u v : Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMoment.Physical compact u →
+    Concise.AffineStabilizerMoment.Physical compact v →
+      Iff (LT.lt.{0} 0 (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap compact u v)))
+        (Ne.{1} (Concise.HermitianCycles.signedDenominator compact u v) 0)
+Concise.LogDomainDraft.pairModulus : Bool → Concise.HermitianCycles.Affine → Concise.HermitianCycles.Affine → Real
+Concise.LogDomainDraft.pairModulus_eq_actual : ∀ (compact : Bool) (u v : Concise.HermitianCycles.Affine),
+  Eq.{1} (↑(Concise.LogDomainDraft.pairModulus compact u v)) (Concise.SignedMetricReadout.affineModulus compact u v)
+Concise.LogDomainDraft.pair_log_domain_iff : ∀ (compact : Bool) (u v : Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMoment.Physical compact u →
+    Concise.AffineStabilizerMoment.Physical compact v →
+      Iff (LT.lt.{0} 0 (Concise.LogDomainDraft.pairModulus compact u v))
+        (Ne.{1} (Concise.HermitianCycles.signedDenominator compact u v) 0)
+Concise.LogDomainDraft.ordinary_log_domains_iff : ∀ (compact : Bool) (u v : Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMoment.Physical compact u →
+    Concise.AffineStabilizerMoment.Physical compact v →
+      Iff
+        (And (LT.lt.{0} 0 (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap compact u v)))
+          (LT.lt.{0} 0 (Concise.LogDomainDraft.pairModulus compact u v)))
+        (Ne.{1} (Concise.HermitianCycles.signedDenominator compact u v) 0)
+Concise.LogDomainDraft.left : Concise.HermitianCycles.Affine
+Concise.LogDomainDraft.right : Concise.HermitianCycles.Affine
+Concise.LogDomainDraft.left_physical : Concise.AffineStabilizerMoment.Physical true Concise.LogDomainDraft.left
+Concise.LogDomainDraft.right_physical : Concise.AffineStabilizerMoment.Physical true Concise.LogDomainDraft.right
+Concise.LogDomainDraft.compact_pair_values : And
+  (Eq.{1} (Concise.HermitianCycles.signedDenominator true Concise.LogDomainDraft.left Concise.LogDomainDraft.right) 0)
+  (And
+    (Eq.{1} (Concise.HermitianCycles.signedDenominator true Concise.LogDomainDraft.left Concise.LogDomainDraft.left) 2)
+    (Eq.{1} (Concise.HermitianCycles.signedDenominator true Concise.LogDomainDraft.right Concise.LogDomainDraft.right)
+      2))
+Concise.LogDomainDraft.compact_pair_orthogonal : Eq.{1}
+  (Concise.HermitianCycles.signedHermitian true (Concise.HermitianCycles.affineLift Concise.LogDomainDraft.left)
+    (Concise.HermitianCycles.affineLift Concise.LogDomainDraft.right))
+  0
+Concise.LogDomainDraft.compact_kernel_values : And
+  (Eq.{1} (Concise.RadialLogReadouts.rawKernel true Concise.LogDomainDraft.left Concise.LogDomainDraft.right) 0)
+  (And (Eq.{1} (Concise.RadialLogReadouts.rawKernel true Concise.LogDomainDraft.left Concise.LogDomainDraft.left) 8)
+    (Eq.{1} (Concise.RadialLogReadouts.rawKernel true Concise.LogDomainDraft.right Concise.LogDomainDraft.right) 8))
+Concise.LogDomainDraft.compact_normalizer_value : Eq.{1}
+  (Real.sqrt
+    (HMul.hMul.{0, 0, 0}
+      (Complex.re (Concise.RadialLogReadouts.rawKernel true Concise.LogDomainDraft.left Concise.LogDomainDraft.left))
+      (Complex.re
+        (Concise.RadialLogReadouts.rawKernel true Concise.LogDomainDraft.right Concise.LogDomainDraft.right))))
+  8
+Concise.LogDomainDraft.compact_points_distinct : Ne.{1}
+  (Concise.SignedMetricReadout.compactPoint Concise.LogDomainDraft.left)
+  (Concise.SignedMetricReadout.compactPoint Concise.LogDomainDraft.right)
+Concise.LogDomainDraft.compact_zero_overlap : Eq.{1}
+  (Concise.RadialLogReadouts.normalizedOverlap true Concise.LogDomainDraft.left Concise.LogDomainDraft.right) 0
+Concise.LogDomainDraft.compact_zero_pair_modulus : Eq.{1}
+  (Concise.SignedMetricReadout.affineModulus true Concise.LogDomainDraft.left Concise.LogDomainDraft.right) 0
+Concise.LogDomainDraft.compact_zero_pair_real : Eq.{1}
+  (Concise.LogDomainDraft.pairModulus true Concise.LogDomainDraft.left Concise.LogDomainDraft.right) 0
+Concise.LogDomainDraft.compact_missing_log_guard : And
+  (Concise.AffineStabilizerMoment.Physical true Concise.LogDomainDraft.left)
+  (And (Concise.AffineStabilizerMoment.Physical true Concise.LogDomainDraft.right)
+    (And
+      (Eq.{1}
+        (Concise.RadialLogReadouts.normalizedOverlap true Concise.LogDomainDraft.left Concise.LogDomainDraft.right) 0)
+      (And
+        (Eq.{1}
+          (Concise.SignedMetricReadout.affineModulus true Concise.LogDomainDraft.left Concise.LogDomainDraft.right) 0)
+        (Not
+          (And
+            (LT.lt.{0} 0
+              (norm.{0}
+                (Concise.RadialLogReadouts.normalizedOverlap true Concise.LogDomainDraft.left
+                  Concise.LogDomainDraft.right)))
+            (LT.lt.{0} 0
+              (Concise.LogDomainDraft.pairModulus true Concise.LogDomainDraft.left Concise.LogDomainDraft.right)))))))
+Concise.LogDomainDraft.noncompact_denominator_nonzero : ∀ (u v : Concise.SignedMetricReadout.Ball),
+  Ne.{1} (Concise.HermitianCycles.signedDenominator false ↑u ↑v) 0
+Concise.LogDomainDraft.noncompact_log_domains : ∀ (u v : Concise.SignedMetricReadout.Ball),
+  And (LT.lt.{0} 0 (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap false ↑u ↑v)))
+    (LT.lt.{0} 0 (Concise.LogDomainDraft.pairModulus false ↑u ↑v))

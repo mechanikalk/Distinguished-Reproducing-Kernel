@@ -1,0 +1,247 @@
+Audited 86 owned declarations
+Concise.PowerCertificateCore.unitOutput :
+  Concise.IncidenceCertificateCore.Triple Concise.IncidenceCertificateCore.SignedPolynomial
+Concise.PowerCertificateCore.unitTarget :
+  Concise.IncidenceCertificateCore.Triple Concise.IncidenceCertificateCore.SignedPolynomial
+Concise.PowerCertificateCore.unitFormula : Concise.CubicCheckerCore.Formula
+Concise.PowerCertificateCore.unitCertificate : Concise.CubicCheckerCore.Proof
+Concise.PowerCertificateCore.unit_accepted :
+  Concise.CubicCheckerCore.check Concise.PowerCertificateCore.unitCertificate Concise.PowerCertificateCore.unitFormula =
+    true
+Concise.PowerCertificateCore.formula : ℕ → Concise.CubicCheckerCore.Formula
+Concise.PowerCertificateCore.certificate : ℕ → Concise.CubicCheckerCore.Proof
+Concise.PowerCertificateCore.certificate_infers (n : ℕ) :
+  Concise.CubicCheckerCore.infer (Concise.PowerCertificateCore.certificate n) =
+    some (Concise.PowerCertificateCore.formula n)
+Concise.PowerCertificateCore.accepted (n : ℕ) :
+  Concise.CubicCheckerCore.check (Concise.PowerCertificateCore.certificate n) (Concise.PowerCertificateCore.formula n) =
+    true
+Concise.PowerCertificateCore.wrong_exponent_rejected :
+  Concise.CubicCheckerCore.check (Concise.PowerCertificateCore.certificate 0) (Concise.PowerCertificateCore.formula 1) =
+    false
+Concise.PowerCertificateCore.unit_of_formula.{u} {α : Type u} (J : Concise.PolynomialSemanticsCore.Interpretation α)
+  (x y : α) (h : Concise.CubicCheckerCore.Holds Concise.PowerCertificateCore.unitFormula) :
+  Concise.IncidenceCertificateCore.Balanced J x y Concise.PowerCertificateCore.unitOutput.1
+      Concise.PowerCertificateCore.unitTarget.1 ∧
+    Concise.IncidenceCertificateCore.Balanced J x y Concise.PowerCertificateCore.unitOutput.2.1
+        Concise.PowerCertificateCore.unitTarget.2.1 ∧
+      Concise.IncidenceCertificateCore.Balanced J x y Concise.PowerCertificateCore.unitOutput.2.2
+        Concise.PowerCertificateCore.unitTarget.2.2
+Concise.PowerCertificateCore.formulaSize : Concise.CubicCheckerCore.Formula → ℕ
+Concise.PowerCertificateCore.formula_size (n : ℕ) :
+  Concise.PowerCertificateCore.formulaSize (Concise.PowerCertificateCore.formula n) =
+    Concise.PowerCertificateCore.formulaSize Concise.PowerCertificateCore.unitFormula +
+      n * (Concise.PowerCertificateCore.formulaSize Concise.IncidenceCertificateCore.multiplicationFormula + 1)
+Concise.PowerCertificateSemantics.powerConstruction :
+  ℕ → Concise.ProjectiveArithmetic.Construction Concise.ProjectiveArithmetic.Kind.point
+Concise.PowerCertificateSemantics.unit_exact_syntax :
+  Concise.IncidenceCoordinates.geometryConstruction Concise.IncidenceCertificateCore.I = Concise.ProjectiveArithmetic.I
+Concise.PowerCertificateSemantics.unit_of_formula (x y : ℂ)
+  (h : Concise.CubicCheckerCore.Holds Concise.PowerCertificateCore.unitFormula) :
+  Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.coordinates x y)
+      Concise.ProjectiveArithmetic.I =
+    Concise.ProjectiveArithmetic.numberPoint 1
+Concise.PowerCertificateSemantics.eval_mulRecipe (p q : Concise.ProjectiveArithmetic.H)
+  (e : Concise.ProjectiveArithmetic.Construction Concise.ProjectiveArithmetic.Kind.point) :
+  Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.frame p q)
+      (Concise.ProjectiveArithmetic.mulRecipe e Concise.ProjectiveArithmetic.A) =
+    Concise.ProjectiveArithmetic.Construction.eval
+      (Concise.ProjectiveArithmetic.frame
+        (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.frame p q) e) p)
+      Concise.ProjectiveArithmetic.mulConstruction
+Concise.PowerCertificateSemantics.valid_mulRecipe (p q : Concise.ProjectiveArithmetic.H)
+  (e : Concise.ProjectiveArithmetic.Construction Concise.ProjectiveArithmetic.Kind.point)
+  (he : Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.frame p q) e)
+  (hm :
+    Concise.ProjectiveArithmetic.Construction.Valid
+      (Concise.ProjectiveArithmetic.frame
+        (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.frame p q) e) p)
+      Concise.ProjectiveArithmetic.mulConstruction) :
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.frame p q)
+    (Concise.ProjectiveArithmetic.mulRecipe e Concise.ProjectiveArithmetic.A)
+Concise.PowerCertificateSemantics.power_of_formula (n : ℕ) (x y : ℂ)
+  (h : Concise.CubicCheckerCore.Holds (Concise.PowerCertificateCore.formula n)) :
+  Concise.ProjectiveArithmetic.Construction.eval
+      (Concise.ProjectiveArithmetic.frame (Concise.ProjectiveArithmetic.numberPoint x)
+        (Concise.ProjectiveArithmetic.numberPoint y))
+      (Concise.PowerCertificateSemantics.powerConstruction n) =
+    Concise.ProjectiveArithmetic.numberPoint (x ^ n)
+Concise.PowerCertificateSemantics.power_valid_of_formula (n : ℕ) (x y : ℂ)
+  (h : Concise.CubicCheckerCore.Holds (Concise.PowerCertificateCore.formula n)) :
+  Concise.ProjectiveArithmetic.Construction.Valid
+    (Concise.ProjectiveArithmetic.frame (Concise.ProjectiveArithmetic.numberPoint x)
+      (Concise.ProjectiveArithmetic.numberPoint y))
+    (Concise.PowerCertificateSemantics.powerConstruction n)
+Concise.PowerCertificateSemantics.power_representatives_of_formula (p q : Concise.ProjectiveArithmetic.Number) (n : ℕ)
+  (h : Concise.CubicCheckerCore.Holds (Concise.PowerCertificateCore.formula n)) :
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.frame ↑p ↑q)
+      (Concise.PowerCertificateSemantics.powerConstruction n) ∧
+    Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.numberPoint (Concise.ProjectiveArithmetic.readout p ^ n))
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.frame ↑p ↑q)
+        (Concise.PowerCertificateSemantics.powerConstruction n))
+Concise.PowerCertificateSemantics.power_data (p : Concise.ProjectiveArithmetic.Number) (n : ℕ) :
+  Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.frame ↑p ↑p)
+      (Concise.PowerCertificateSemantics.powerConstruction n) =
+    ↑(Concise.ProjectiveArithmetic.power p n)
+Concise.PowerCertificateSemantics.statePower.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s) (p : Concise.ProjectiveArithmetic.H) (n : ℕ) :
+  Concise.ProjectiveArithmetic.H
+Concise.PowerCertificateSemantics.carried_power_of_formula.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s) (x : ℂ) (n : ℕ)
+  (h : Concise.CubicCheckerCore.Holds (Concise.PowerCertificateCore.formula n)) :
+  Concise.ProjectiveArithmetic.Construction.Valid
+      (Concise.CarriedArithmetic.stateFrame s hs
+        ((Concise.CarriedArithmetic.stateEquiv s hs) (Concise.ProjectiveArithmetic.numberPoint x))
+        ((Concise.CarriedArithmetic.stateEquiv s hs) (Concise.ProjectiveArithmetic.numberPoint x)))
+      (Concise.PowerCertificateSemantics.powerConstruction n) ∧
+    Concise.ProjectiveArithmetic.Equivalent
+      ((Concise.CarriedArithmetic.stateEquiv s hs) (Concise.ProjectiveArithmetic.numberPoint (x ^ n)))
+      (Concise.PowerCertificateSemantics.statePower s hs
+        ((Concise.CarriedArithmetic.stateEquiv s hs) (Concise.ProjectiveArithmetic.numberPoint x)) n)
+Concise.PowerCertificateSemantics.representativePower.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s)
+  (p : Concise.CarriedInterpretation.Representative s hs) : ℕ → Concise.CarriedInterpretation.Representative s hs
+Concise.PowerCertificateSemantics.state_eval_mulRecipe.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s) (p : Concise.ProjectiveArithmetic.H)
+  (e : Concise.ProjectiveArithmetic.Construction Concise.ProjectiveArithmetic.Kind.point) :
+  Concise.ProjectiveArithmetic.Construction.eval (Concise.CarriedArithmetic.stateFrame s hs p p)
+      (Concise.ProjectiveArithmetic.mulRecipe e Concise.ProjectiveArithmetic.A) =
+    Concise.CarriedArithmetic.stateMul s hs
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.CarriedArithmetic.stateFrame s hs p p) e) p
+Concise.PowerCertificateSemantics.representativePower_data.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s)
+  (p : Concise.CarriedInterpretation.Representative s hs) (n : ℕ) :
+  Concise.PowerCertificateSemantics.statePower s hs (↑p) n =
+    ↑(Concise.PowerCertificateSemantics.representativePower s hs p n)
+Concise.PowerCertificateSemantics.formula (n : ℕ) : NFormula
+Concise.PowerCertificateSemantics.code (n : ℕ) : ℕ
+Concise.PowerCertificateSemantics.code_accepted (n : ℕ) :
+  checkTraceProofCode (Concise.PowerCertificateSemantics.code n)
+      (encodeNFormula (Concise.PowerCertificateSemantics.formula n)) =
+    true
+Concise.PowerCertificateSemantics.formula_of_accepted (n q : ℕ)
+  (h : checkTraceProofCode q (encodeNFormula (Concise.PowerCertificateSemantics.formula n)) = true) :
+  Concise.CubicCheckerCore.Holds (Concise.PowerCertificateCore.formula n)
+Concise.PowerCertificateSemantics.carried_power_of_accepted.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s) (x : ℂ) (n q : ℕ)
+  (h : checkTraceProofCode q (encodeNFormula (Concise.PowerCertificateSemantics.formula n)) = true) :
+  Concise.ProjectiveArithmetic.Construction.Valid
+      (Concise.CarriedArithmetic.stateFrame s hs
+        ((Concise.CarriedArithmetic.stateEquiv s hs) (Concise.ProjectiveArithmetic.numberPoint x))
+        ((Concise.CarriedArithmetic.stateEquiv s hs) (Concise.ProjectiveArithmetic.numberPoint x)))
+      (Concise.PowerCertificateSemantics.powerConstruction n) ∧
+    Concise.ProjectiveArithmetic.Equivalent
+      ((Concise.CarriedArithmetic.stateEquiv s hs) (Concise.ProjectiveArithmetic.numberPoint (x ^ n)))
+      (Concise.PowerCertificateSemantics.statePower s hs
+        ((Concise.CarriedArithmetic.stateEquiv s hs) (Concise.ProjectiveArithmetic.numberPoint x)) n)
+Concise.PowerCertificateSemantics.carried_power_finite_of_formula.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s) (x : ℂ) (n : ℕ)
+  (h : Concise.CubicCheckerCore.Holds (Concise.PowerCertificateCore.formula n)) :
+  (Concise.CarriedArithmetic.stateEquiv s hs).symm
+        (Concise.PowerCertificateSemantics.statePower s hs
+          ((Concise.CarriedArithmetic.stateEquiv s hs) (Concise.ProjectiveArithmetic.numberPoint x)) n)
+        0 ≠
+      0 ∧
+    (Concise.CarriedArithmetic.stateEquiv s hs).symm
+        (Concise.PowerCertificateSemantics.statePower s hs
+          ((Concise.CarriedArithmetic.stateEquiv s hs) (Concise.ProjectiveArithmetic.numberPoint x)) n)
+        2 =
+      0
+Concise.PowerCertificateSemantics.checkedRepresentative.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s) (x : ℂ) (n : ℕ)
+  (h : Concise.CubicCheckerCore.Holds (Concise.PowerCertificateCore.formula n)) :
+  Concise.CarriedInterpretation.Representative s hs
+Concise.PowerCertificateSemantics.checkedRepresentative_readout.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s) (x : ℂ) (n : ℕ)
+  (h : Concise.CubicCheckerCore.Holds (Concise.PowerCertificateCore.formula n)) :
+  Concise.CarriedInterpretation.readout s hs
+      (Concise.CarriedInterpretation.classOf s hs
+        (Concise.PowerCertificateSemantics.checkedRepresentative s hs x n h)) =
+    x ^ n
+Concise.PowerCertificateSolution.pointPower.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s) (p : Concise.CarriedInterpretation.Point s hs) :
+  ℕ → Concise.CarriedInterpretation.Point s hs
+Concise.PowerCertificateSolution.representativePower_classOf.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s)
+  (p : Concise.CarriedInterpretation.Representative s hs) (n : ℕ) :
+  Concise.CarriedInterpretation.classOf s hs (Concise.PowerCertificateSemantics.representativePower s hs p n) =
+    Concise.PowerCertificateSolution.pointPower s hs (Concise.CarriedInterpretation.classOf s hs p) n
+Concise.PowerCertificateSolution.checked_pointPower.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s) (x : ℂ) (n : ℕ)
+  (h : Concise.CubicCheckerCore.Holds (Concise.PowerCertificateCore.formula n)) :
+  Concise.CarriedInterpretation.classOf s hs (Concise.PowerCertificateSemantics.checkedRepresentative s hs x n h) =
+    Concise.PowerCertificateSolution.pointPower s hs
+      (Concise.CarriedInterpretation.classOf s hs
+        (Concise.CarriedInterpretation.fromNumber s hs ⟨Concise.ProjectiveArithmetic.numberPoint x, ⋯⟩))
+      n
+Concise.PowerCertificateSolution.storedCoordinate {compact : Bool} {source : (datum compact).State} {ρ : ℕ → ℕ}
+  {q n : ℕ} (h : Concise.SolutionMembership.ProofMember source ρ q (Concise.PowerCertificateSemantics.formula n))
+  (j : ℕ) : ℂ
+Concise.PowerCertificateSolution.stored_origin {compact : Bool} {source : (datum compact).State} {ρ : ℕ → ℕ} {q n : ℕ}
+  (h : Concise.SolutionMembership.ProofMember source ρ q (Concise.PowerCertificateSemantics.formula n)) (j : ℕ) :
+  Concise.PowerCertificateSolution.storedCoordinate h j =
+    readOrigin ((Concise.CarriedCertificate.packetState h).content (Sum.inr (j + 2)))
+Concise.PowerCertificateSolution.stored_nat {compact : Bool} {source : (datum compact).State} {ρ : ℕ → ℕ} {q n : ℕ}
+  (h : Concise.SolutionMembership.ProofMember source ρ q (Concise.PowerCertificateSemantics.formula n)) (j : ℕ) :
+  Concise.PowerCertificateSolution.storedCoordinate h j = ↑(ρ j)
+Concise.PowerCertificateSolution.stored_section {compact : Bool} {source : (datum compact).State} {ρ : ℕ → ℕ} {q n : ℕ}
+  (h : Concise.SolutionMembership.ProofMember source ρ q (Concise.PowerCertificateSemantics.formula n)) (j : ℕ) :
+  (Concise.CarriedCertificate.packetState h).content (Sum.inr (j + 2)) = naturalSection compact (ρ j)
+Concise.PowerCertificateSolution.stored_point_class {compact : Bool} {source : (datum compact).State} {ρ : ℕ → ℕ}
+  {q n : ℕ} (h : Concise.SolutionMembership.ProofMember source ρ q (Concise.PowerCertificateSemantics.formula n))
+  (j : ℕ) :
+  Concise.CarriedInterpretation.classOf (Concise.CarriedCertificate.packetState h) ⋯
+      (Concise.CarriedInterpretation.fromNumber (Concise.CarriedCertificate.packetState h) ⋯
+        ⟨Concise.ProjectiveArithmetic.numberPoint (Concise.PowerCertificateSolution.storedCoordinate h j), ⋯⟩) =
+    Concise.StoredFactorTransport.packetValues h j
+Concise.PowerCertificateSolution.power_of_member {compact : Bool} {source : (datum compact).State} {ρ : ℕ → ℕ} {q n : ℕ}
+  (h : Concise.SolutionMembership.ProofMember source ρ q (Concise.PowerCertificateSemantics.formula n)) (j : ℕ) :
+  Concise.CarriedInterpretation.readout (Concise.CarriedCertificate.packetState h) ⋯
+      (Concise.CarriedInterpretation.classOf (Concise.CarriedCertificate.packetState h) ⋯
+        (Concise.PowerCertificateSemantics.checkedRepresentative (Concise.CarriedCertificate.packetState h) ⋯
+          (Concise.PowerCertificateSolution.storedCoordinate h j) n ⋯)) =
+    ↑(ρ j) ^ n
+Concise.PowerCertificateSolution.power_member_data {compact : Bool} {source : (datum compact).State} {ρ : ℕ → ℕ}
+  {q n : ℕ} (h : Concise.SolutionMembership.ProofMember source ρ q (Concise.PowerCertificateSemantics.formula n))
+  (j : ℕ) :
+  Concise.CarriedInterpretation.classOf (Concise.CarriedCertificate.packetState h) ⋯
+      (Concise.PowerCertificateSemantics.checkedRepresentative (Concise.CarriedCertificate.packetState h) ⋯
+        (Concise.PowerCertificateSolution.storedCoordinate h j) n ⋯) =
+    Concise.PowerCertificateSolution.pointPower (Concise.CarriedCertificate.packetState h) ⋯
+      (Concise.StoredFactorTransport.packetValues h j) n
+Concise.PowerCertificateSolution.HistoryPower {compact : Bool} {source : (datum compact).State} {ρ : ℕ → ℕ} {q n : ℕ}
+  (h : Concise.SolutionMembership.ProofMember source ρ q (Concise.PowerCertificateSemantics.formula n)) (t j : ℕ) : Prop
+Concise.PowerCertificateSolution.power_in_history {compact : Bool} {source : (datum compact).State} {ρ : ℕ → ℕ}
+  {q n : ℕ} (h : Concise.SolutionMembership.ProofMember source ρ q (Concise.PowerCertificateSemantics.formula n))
+  (t j : ℕ) : Concise.PowerCertificateSolution.HistoryPower h t j
+Concise.PowerCertificateSolution.solution_member (compact : Bool) (ρ : ℕ → ℕ) (n : ℕ) :
+  ∃ source,
+    Concise.SolutionMembership.ProofMember source ρ (Concise.PowerCertificateSemantics.code n)
+      (Concise.PowerCertificateSemantics.formula n)
+Concise.PowerCertificateSolution.solution_member_history (compact : Bool) (ρ : ℕ → ℕ) (n : ℕ) :
+  ∃ source,
+    ∃ (h :
+      Concise.SolutionMembership.ProofMember source ρ (Concise.PowerCertificateSemantics.code n)
+        (Concise.PowerCertificateSemantics.formula n)),
+      Concise.Geometry.History
+          (traceCertificatePacket source ρ (Concise.PowerCertificateSemantics.code n)
+            (Concise.PowerCertificateSemantics.formula n))
+          (fun t =>
+            (executionDatum compact).orbit t
+              (traceCertificatePacket source ρ (Concise.PowerCertificateSemantics.code n)
+                (Concise.PowerCertificateSemantics.formula n)),
+            fun x => (↑(Concise.Geometry.solution (ℕ ⊕ ℕ))).1 compact) ∧
+        ∀ (t j : ℕ), Concise.PowerCertificateSolution.HistoryPower h t j

@@ -1,0 +1,34 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometric-recovery/selection-bridge/NativeSelectedCoverage.lean:51:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  List.map toNativeRow (List.map originalRow ?rs)
+in the target expression
+  readout
+      (NativeJointGenericSentence.rowsSection scalarOps compact (List.map toNativeRow (List.map originalRow rs))
+        (pointFromComplex z)) =
+    NativeSectionRows.evalRows compact (List.map originalRow rs) (pointReadout (pointFromComplex z))
+
+case h
+compact : Bool
+Index : Type
+t : NState Index
+hg : NativeJointGenericSentence.Generated scalarOps compact t
+i : Index
+rs : List NativeJointGenericSentence.Row
+hr : t.2.2.2 i = NativeJointGenericSentence.rowsSection scalarOps compact rs
+z : Vec
+h :
+  readout
+      (NativeJointGenericSentence.rowsSection scalarOps compact (List.map toNativeRow (List.map originalRow rs))
+        (pointFromComplex z)) =
+    NativeSectionRows.evalRows compact (List.map originalRow rs) (pointReadout (pointFromComplex z))
+⊢ NativeSectionRows.evalRows compact (List.map originalRow rs) z =
+    readout (NativeJointGenericSentence.rowsSection scalarOps compact rs (pointFromComplex z))
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometric-recovery/selection-bridge/NativeSelectedCoverage.lean:128:87: error: don't know how to synthesize placeholder for argument `hg`
+context:
+compact : Bool
+Index : Type
+t : NState Index
+hg : NativeJointGenericSentence.Generated scalarOps compact t
+y : NOutput Index
+h : NativeJointGenericSentence.Relation scalarOps compact t y
+z : Kernel × State compact Index := ⋯
+⊢ NativeJointGenericSentence.Generated scalarOps compact y.2

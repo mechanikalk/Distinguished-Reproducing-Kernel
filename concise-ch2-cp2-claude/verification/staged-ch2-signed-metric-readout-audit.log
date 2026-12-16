@@ -1,0 +1,47 @@
+Concise.SignedMetricReadoutDraft.Ball : Type
+'Concise.SignedMetricReadoutDraft.Ball' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.SignedMetricReadoutDraft.affineModulus : Bool →
+  Concise.HermitianCycles.Affine → Concise.HermitianCycles.Affine → Complex
+'Concise.SignedMetricReadoutDraft.affineModulus' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.SignedMetricReadoutDraft.affineModulus_eq_pair : ∀ (compact : Bool) (u v : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.SignedMetricReadoutDraft.affineModulus compact u v)
+    (Concise.GramTriangle.pairEta compact (Concise.HermitianCycles.affineLift u) (Concise.HermitianCycles.affineLift v))
+'Concise.SignedMetricReadoutDraft.affineModulus_eq_pair' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Concise.SignedMetricReadoutDraft.affineLift_nonzero : ∀ (u : Concise.HermitianCycles.Affine),
+  Ne.{1} (Concise.HermitianCycles.affineLift u) 0
+'Concise.SignedMetricReadoutDraft.affineLift_nonzero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.SignedMetricReadoutDraft.compactPoint : Concise.HermitianCycles.Affine → Concise.CompactProjectionOptimality.Ray
+'Concise.SignedMetricReadoutDraft.compactPoint' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.SignedMetricReadoutDraft.compactDistance : Concise.HermitianCycles.Affine →
+  Concise.HermitianCycles.Affine → Real
+'Concise.SignedMetricReadoutDraft.compactDistance' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.SignedMetricReadoutDraft.noncompactDistance : Concise.SignedMetricReadoutDraft.Ball →
+  Concise.SignedMetricReadoutDraft.Ball → Real
+'Concise.SignedMetricReadoutDraft.noncompactDistance' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.SignedMetricReadoutDraft.compact_metric_readout : ∀ (u v : Concise.HermitianCycles.Affine),
+  Eq.{1} (↑(HPow.hPow.{0, 0, 0} (Real.cos (Concise.SignedMetricReadoutDraft.compactDistance u v)) 2))
+    (Concise.SignedMetricReadoutDraft.affineModulus true u v)
+'Concise.SignedMetricReadoutDraft.compact_metric_readout' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Concise.SignedMetricReadoutDraft.noncompact_metric_readout : ∀ (u v : Concise.SignedMetricReadoutDraft.Ball),
+  Eq.{1}
+    (↑(HPow.hPow.{0, 0, 0} (Real.cosh (HDiv.hDiv.{0, 0, 0} (Concise.SignedMetricReadoutDraft.noncompactDistance u v) 2))
+        2))
+    (Concise.SignedMetricReadoutDraft.affineModulus false ↑u ↑v)
+'Concise.SignedMetricReadoutDraft.noncompact_metric_readout' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Concise.SignedMetricReadoutDraft.metric_readout : And
+  (∀ (u v : Concise.SignedMetricReadoutDraft.Ball),
+    Eq.{1}
+      (↑(HPow.hPow.{0, 0, 0}
+          (Real.cosh (HDiv.hDiv.{0, 0, 0} (Concise.SignedMetricReadoutDraft.noncompactDistance u v) 2)) 2))
+      (Concise.SignedMetricReadoutDraft.affineModulus false ↑u ↑v))
+  (∀ (u v : Concise.HermitianCycles.Affine),
+    Eq.{1} (↑(HPow.hPow.{0, 0, 0} (Real.cos (Concise.SignedMetricReadoutDraft.compactDistance u v)) 2))
+      (Concise.SignedMetricReadoutDraft.affineModulus true u v))
+'Concise.SignedMetricReadoutDraft.metric_readout' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Exported 7594 local declaration rows; all 13 module-owned declarations axiom audited

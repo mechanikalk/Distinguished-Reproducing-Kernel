@@ -1,0 +1,80 @@
+import Concise.IncidenceNegSubCore
+import Concise.IncidenceCoordinates
+
+/-!
+The actual existing negation/subtraction join/meet syntax is interpreted through
+the generic signed-polynomial semantics. Coefficient truth is an explicit input
+at the generic boundary; the concrete endpoints supply it by checked finite
+certificates. Complex subtraction and the calibrated geometric frame remain
+external interpretations. Nondegeneracy is proved separately for every node.
+-/
+noncomputable section
+namespace Concise.IncidenceNegSubCoordinates
+
+open IncidenceCertificateCore IncidenceCoordinates
+
+theorem negation_exact_syntax : geometryConstruction negConstruction =
+    ProjectiveArithmetic.negConstruction := rfl
+
+theorem subtraction_exact_syntax : geometryConstruction subConstruction =
+    ProjectiveArithmetic.subConstruction := rfl
+
+theorem negation_of_formula (x y : ℂ)
+    (h : CubicCheckerCore.Holds IncidenceNegSubCore.negationFormula) :
+    ProjectiveArithmetic.Construction.eval (ProjectiveArithmetic.coordinates x y)
+      ProjectiveArithmetic.negConstruction = ProjectiveArithmetic.numberPoint (-x) := by
+  have ht := IncidenceNegSubCore.negation_of_formula
+    KernelFromCore.complexInterpretation x y h
+  have hv := vector_of_balanced x y IncidenceNegSubCore.negationOutput
+    IncidenceNegSubCore.negationTarget ht
+  change vectorValue x y (eval symbolicFrame negConstruction) = _ at hv
+  rw [construction_meaning, negation_exact_syntax] at hv
+  exact hv.trans (by simp [vectorValue, IncidenceNegSubCore.negationTarget,
+    ProjectiveArithmetic.numberPoint, value_one, value_sub, value_zero, value_x])
+
+theorem subtraction_of_formula (x y : ℂ)
+    (h : CubicCheckerCore.Holds IncidenceNegSubCore.subtractionFormula) :
+    ProjectiveArithmetic.Construction.eval (ProjectiveArithmetic.coordinates x y)
+      ProjectiveArithmetic.subConstruction = ProjectiveArithmetic.numberPoint (x - y) := by
+  have ht := IncidenceNegSubCore.subtraction_of_formula
+    KernelFromCore.complexInterpretation x y h
+  have hv := vector_of_balanced x y IncidenceNegSubCore.subtractionOutput
+    IncidenceNegSubCore.subtractionTarget ht
+  change vectorValue x y (eval symbolicFrame subConstruction) = _ at hv
+  rw [construction_meaning, subtraction_exact_syntax] at hv
+  exact hv.trans (by simp [vectorValue, IncidenceNegSubCore.subtractionTarget,
+    ProjectiveArithmetic.numberPoint, value_one, value_sub, value_zero, value_x, value_y])
+
+theorem negation_of_accepted (x y : ℂ) (certificate : CubicCheckerCore.Proof)
+    (h : CubicCheckerCore.check certificate IncidenceNegSubCore.negationFormula = true) :
+    ProjectiveArithmetic.Construction.eval (ProjectiveArithmetic.coordinates x y)
+      ProjectiveArithmetic.negConstruction = ProjectiveArithmetic.numberPoint (-x) :=
+  negation_of_formula x y
+    (CubicCheckerCore.check_sound certificate IncidenceNegSubCore.negationFormula h)
+
+theorem subtraction_of_accepted (x y : ℂ) (certificate : CubicCheckerCore.Proof)
+    (h : CubicCheckerCore.check certificate IncidenceNegSubCore.subtractionFormula = true) :
+    ProjectiveArithmetic.Construction.eval (ProjectiveArithmetic.coordinates x y)
+      ProjectiveArithmetic.subConstruction = ProjectiveArithmetic.numberPoint (x - y) :=
+  subtraction_of_formula x y
+    (CubicCheckerCore.check_sound certificate IncidenceNegSubCore.subtractionFormula h)
+
+theorem negation_certified (x y : ℂ) :
+    ProjectiveArithmetic.Construction.Valid (ProjectiveArithmetic.coordinates x y)
+      ProjectiveArithmetic.negConstruction ∧
+    ProjectiveArithmetic.Construction.eval (ProjectiveArithmetic.coordinates x y)
+      ProjectiveArithmetic.negConstruction = ProjectiveArithmetic.numberPoint (-x) :=
+  ⟨ProjectiveArithmetic.neg_valid x y,
+    negation_of_accepted x y IncidenceNegSubCore.negationCertificate
+      IncidenceNegSubCore.negation_accepted⟩
+
+theorem subtraction_certified (x y : ℂ) :
+    ProjectiveArithmetic.Construction.Valid (ProjectiveArithmetic.coordinates x y)
+      ProjectiveArithmetic.subConstruction ∧
+    ProjectiveArithmetic.Construction.eval (ProjectiveArithmetic.coordinates x y)
+      ProjectiveArithmetic.subConstruction = ProjectiveArithmetic.numberPoint (x - y) :=
+  ⟨ProjectiveArithmetic.sub_valid x y,
+    subtraction_of_accepted x y IncidenceNegSubCore.subtractionCertificate
+      IncidenceNegSubCore.subtraction_accepted⟩
+
+end Concise.IncidenceNegSubCoordinates

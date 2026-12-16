@@ -1,0 +1,193 @@
+All8 required/forbidden route checks passed
+Concise.CompatibleCertificateDraft.Mask : Type
+Concise.CompatibleCertificateDraft.Expr : Type
+Concise.CompatibleCertificateDraft.bit : Concise.CompatibleCertificateDraft.Expr → Fin 3 → Bool
+Concise.CompatibleCertificateDraft.support (e : Concise.CompatibleCertificateDraft.Expr) : Set (Fin 3)
+Concise.CompatibleCertificateDraft.geometric.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s) :
+  Concise.CompatibleCertificateDraft.Expr → Submodule ℂ Concise.CompatibleLogic.Carrier
+Concise.CompatibleCertificateDraft.geometric_support.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s) (e : Concise.CompatibleCertificateDraft.Expr) :
+  Concise.CompatibleCertificateDraft.geometric s hs e =
+    Concise.LogicTransport.stateSubspace s hs (Concise.CompatibleCertificateDraft.support e)
+Concise.CompatibleCertificateDraft.atom_readout.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s) (e : Concise.CompatibleCertificateDraft.Expr)
+  (i : Fin 3) :
+  Concise.LogicTransport.stateAtom s hs i ≤ Concise.CompatibleCertificateDraft.geometric s hs e ↔
+    Concise.CompatibleCertificateDraft.bit e i = true
+Concise.CompatibleCertificateDraft.geometric_eq_iff_bits.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s) (a b : Concise.CompatibleCertificateDraft.Expr) :
+  Concise.CompatibleCertificateDraft.geometric s hs a = Concise.CompatibleCertificateDraft.geometric s hs b ↔
+    ∀ (i : Fin 3), Concise.CompatibleCertificateDraft.bit a i = Concise.CompatibleCertificateDraft.bit b i
+Concise.CompatibleCertificateDraft.polarity :
+  Concise.CompatibleCertificateDraft.Expr → Fin 3 → Bool → Drk.Logicality.NativeArithmetic.NFormula
+Concise.CompatibleCertificateDraft.polarity_meaning (e : Concise.CompatibleCertificateDraft.Expr) (i : Fin 3) (b : Bool)
+  (ρ : ℕ → ℕ) :
+  Drk.Logicality.NativeArithmetic.numberFormula ρ (Concise.CompatibleCertificateDraft.polarity e i b) ↔
+    Concise.CompatibleCertificateDraft.bit e i = b
+Concise.CompatibleCertificateDraft.positive_geometric_meaning.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s) (e : Concise.CompatibleCertificateDraft.Expr)
+  (i : Fin 3) (ρ : ℕ → ℕ) :
+  Drk.Logicality.NativeArithmetic.numberFormula ρ (Concise.CompatibleCertificateDraft.polarity e i true) ↔
+    Concise.LogicTransport.stateAtom s hs i ≤ Concise.CompatibleCertificateDraft.geometric s hs e
+Concise.CompatibleCertificateDraft.witness (e : Concise.CompatibleCertificateDraft.Expr) (i : Fin 3) :
+  Drk.Logicality.NativeArithmetic.NProof
+Concise.CompatibleCertificateDraft.witness_infers (e : Concise.CompatibleCertificateDraft.Expr) (i : Fin 3) :
+  Drk.Logicality.NativeArithmetic.inferNProof (Concise.CompatibleCertificateDraft.witness e i) =
+    some (Concise.CompatibleCertificateDraft.polarity e i (Concise.CompatibleCertificateDraft.bit e i))
+Concise.CompatibleCertificateDraft.atomEquality (a b : Concise.CompatibleCertificateDraft.Expr) (i : Fin 3) :
+  Drk.Logicality.NativeArithmetic.NFormula
+Concise.CompatibleCertificateDraft.atomCertificate (a b : Concise.CompatibleCertificateDraft.Expr) (i : Fin 3) :
+  Drk.Logicality.NativeArithmetic.NProof
+Concise.CompatibleCertificateDraft.atomCertificate_infers (a b : Concise.CompatibleCertificateDraft.Expr) (i : Fin 3)
+  (h : Concise.CompatibleCertificateDraft.bit a i = Concise.CompatibleCertificateDraft.bit b i) :
+  Drk.Logicality.NativeArithmetic.inferNProof (Concise.CompatibleCertificateDraft.atomCertificate a b i) =
+    some (Concise.CompatibleCertificateDraft.atomEquality a b i)
+Concise.CompatibleCertificateDraft.atomEquality_meaning (a b : Concise.CompatibleCertificateDraft.Expr) (i : Fin 3)
+  (ρ : ℕ → ℕ) :
+  Drk.Logicality.NativeArithmetic.numberFormula ρ (Concise.CompatibleCertificateDraft.atomEquality a b i) ↔
+    Concise.CompatibleCertificateDraft.bit a i = Concise.CompatibleCertificateDraft.bit b i
+Concise.CompatibleCertificateDraft.equalityFormula (a b : Concise.CompatibleCertificateDraft.Expr) :
+  Drk.Logicality.NativeArithmetic.NFormula
+Concise.CompatibleCertificateDraft.certificate (a b : Concise.CompatibleCertificateDraft.Expr) :
+  Drk.Logicality.NativeArithmetic.TraceProof
+Concise.CompatibleCertificateDraft.code (a b : Concise.CompatibleCertificateDraft.Expr) : ℕ
+Concise.CompatibleCertificateDraft.certificate_infers (a b : Concise.CompatibleCertificateDraft.Expr)
+  (h : ∀ (i : Fin 3), Concise.CompatibleCertificateDraft.bit a i = Concise.CompatibleCertificateDraft.bit b i) :
+  Drk.Logicality.NativeArithmetic.inferTraceProof (Concise.CompatibleCertificateDraft.certificate a b) =
+    some (Concise.CompatibleCertificateDraft.equalityFormula a b)
+Concise.CompatibleCertificateDraft.equalityFormula_meaning.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s) (a b : Concise.CompatibleCertificateDraft.Expr)
+  (ρ : ℕ → ℕ) :
+  Drk.Logicality.NativeArithmetic.numberFormula ρ (Concise.CompatibleCertificateDraft.equalityFormula a b) ↔
+    Concise.CompatibleCertificateDraft.geometric s hs a = Concise.CompatibleCertificateDraft.geometric s hs b
+Concise.CompatibleCertificateDraft.represents_compatible.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s) {P : Submodule ℂ Concise.CompatibleLogic.Carrier}
+  (hP : Concise.LogicTransport.StateCompatible s hs P) : ∃ e, Concise.CompatibleCertificateDraft.geometric s hs e = P
+Concise.CompatibleCertificateDraft.geometric_of_accepted.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s) (a b : Concise.CompatibleCertificateDraft.Expr)
+  (q : ℕ)
+  (hq :
+    Drk.Logicality.NativeArithmetic.checkTraceProofCode q
+        (Drk.Logicality.NativeArithmetic.encodeNFormula (Concise.CompatibleCertificateDraft.equalityFormula a b)) =
+      true) :
+  Concise.CompatibleCertificateDraft.geometric s hs a = Concise.CompatibleCertificateDraft.geometric s hs b
+Concise.CompatibleCertificateDraft.generated_code_accepted_iff.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s) (a b : Concise.CompatibleCertificateDraft.Expr) :
+  Drk.Logicality.NativeArithmetic.checkTraceProofCode (Concise.CompatibleCertificateDraft.code a b)
+        (Drk.Logicality.NativeArithmetic.encodeNFormula (Concise.CompatibleCertificateDraft.equalityFormula a b)) =
+      true ↔
+    Concise.CompatibleCertificateDraft.geometric s hs a = Concise.CompatibleCertificateDraft.geometric s hs b
+Concise.CompatibleCertificateDraft.distributeLeft (a b c : Concise.CompatibleCertificateDraft.Expr) :
+  Concise.CompatibleCertificateDraft.Expr
+Concise.CompatibleCertificateDraft.distributeRight (a b c : Concise.CompatibleCertificateDraft.Expr) :
+  Concise.CompatibleCertificateDraft.Expr
+Concise.CompatibleCertificateDraft.distributivity_accepted (a b c : Concise.CompatibleCertificateDraft.Expr) :
+  Drk.Logicality.NativeArithmetic.checkTraceProofCode
+      (Concise.CompatibleCertificateDraft.code (Concise.CompatibleCertificateDraft.distributeLeft a b c)
+        (Concise.CompatibleCertificateDraft.distributeRight a b c))
+      (Drk.Logicality.NativeArithmetic.encodeNFormula
+        (Concise.CompatibleCertificateDraft.equalityFormula (Concise.CompatibleCertificateDraft.distributeLeft a b c)
+          (Concise.CompatibleCertificateDraft.distributeRight a b c))) =
+    true
+Concise.CompatibleCertificateDraft.dualLeft (a b c : Concise.CompatibleCertificateDraft.Expr) :
+  Concise.CompatibleCertificateDraft.Expr
+Concise.CompatibleCertificateDraft.dualRight (a b c : Concise.CompatibleCertificateDraft.Expr) :
+  Concise.CompatibleCertificateDraft.Expr
+Concise.CompatibleCertificateDraft.dual_distributivity_accepted (a b c : Concise.CompatibleCertificateDraft.Expr) :
+  Drk.Logicality.NativeArithmetic.checkTraceProofCode
+      (Concise.CompatibleCertificateDraft.code (Concise.CompatibleCertificateDraft.dualLeft a b c)
+        (Concise.CompatibleCertificateDraft.dualRight a b c))
+      (Drk.Logicality.NativeArithmetic.encodeNFormula
+        (Concise.CompatibleCertificateDraft.equalityFormula (Concise.CompatibleCertificateDraft.dualLeft a b c)
+          (Concise.CompatibleCertificateDraft.dualRight a b c))) =
+    true
+Concise.CompatibleCertificateDraft.corrupt_rejected :
+  Drk.Logicality.NativeArithmetic.checkTraceProof
+      (Concise.CompatibleCertificateDraft.certificate (Concise.CompatibleCertificateDraft.Expr.select fun x => false)
+        (Concise.CompatibleCertificateDraft.Expr.select fun x => true))
+      (Concise.CompatibleCertificateDraft.equalityFormula
+        (Concise.CompatibleCertificateDraft.Expr.select fun x => false)
+        (Concise.CompatibleCertificateDraft.Expr.select fun x => true)) =
+    false
+Concise.CompatibleCertificateDraft.geometric_of_member {compact : Bool}
+  {source : (Drk.Logicality.NativeEquations.datum compact).State} {ρ : ℕ → ℕ} {q : ℕ}
+  (a b : Concise.CompatibleCertificateDraft.Expr)
+  (h : Concise.SolutionMembership.ProofMember source ρ q (Concise.CompatibleCertificateDraft.equalityFormula a b)) :
+  Concise.CompatibleCertificateDraft.geometric (Concise.CarriedCertificate.packetState h) ⋯ a =
+    Concise.CompatibleCertificateDraft.geometric (Concise.CarriedCertificate.packetState h) ⋯ b
+Concise.CompatibleCertificateDraft.member_history {compact : Bool}
+  {source : (Drk.Logicality.NativeEquations.datum compact).State} {ρ : ℕ → ℕ} {q : ℕ}
+  (a b : Concise.CompatibleCertificateDraft.Expr)
+  (h : Concise.SolutionMembership.ProofMember source ρ q (Concise.CompatibleCertificateDraft.equalityFormula a b))
+  (n : ℕ) :
+  Concise.CarriedCertificate.packetState ⋯ =
+      (Drk.Logicality.NativeArithmetic.executionDatum compact).orbit n (Concise.CarriedCertificate.packetState h) ∧
+    Concise.CompatibleCertificateDraft.geometric (Concise.CarriedCertificate.packetState ⋯) ⋯ a =
+      Concise.CompatibleCertificateDraft.geometric (Concise.CarriedCertificate.packetState ⋯) ⋯ b
+Concise.CompatibleCertificateDraft.distributivity_solution_member (compact : Bool) (ρ : ℕ → ℕ)
+  (a b c : Concise.CompatibleCertificateDraft.Expr) :
+  ∃ source,
+    Concise.SolutionMembership.ProofMember source ρ
+      (Concise.CompatibleCertificateDraft.code (Concise.CompatibleCertificateDraft.distributeLeft a b c)
+        (Concise.CompatibleCertificateDraft.distributeRight a b c))
+      (Concise.CompatibleCertificateDraft.equalityFormula (Concise.CompatibleCertificateDraft.distributeLeft a b c)
+        (Concise.CompatibleCertificateDraft.distributeRight a b c))
+Concise.CompatibleCertificateDraft.geometric_event.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s) (e : Concise.CompatibleCertificateDraft.Expr) :
+  Submodule.map (Concise.LogicTransport.eventLinear s) (Concise.CompatibleCertificateDraft.geometric s hs e) =
+    Concise.CompatibleCertificateDraft.geometric (Concise.LogicTransport.next s) ⋯ e
+'Concise.CompatibleCertificateDraft.Mask' does not depend on any axioms
+'Concise.CompatibleCertificateDraft.Expr' does not depend on any axioms
+'Concise.CompatibleCertificateDraft.bit' does not depend on any axioms
+'Concise.CompatibleCertificateDraft.support' does not depend on any axioms
+'Concise.CompatibleCertificateDraft.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concise.CompatibleCertificateDraft.geometric_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concise.CompatibleCertificateDraft.atom_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concise.CompatibleCertificateDraft.geometric_eq_iff_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concise.CompatibleCertificateDraft.polarity' does not depend on any axioms
+'Concise.CompatibleCertificateDraft.polarity_meaning' depends on axioms: [propext]
+'Concise.CompatibleCertificateDraft.positive_geometric_meaning' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Concise.CompatibleCertificateDraft.witness' does not depend on any axioms
+'Concise.CompatibleCertificateDraft.witness_infers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concise.CompatibleCertificateDraft.atomEquality' does not depend on any axioms
+'Concise.CompatibleCertificateDraft.atomCertificate' does not depend on any axioms
+'Concise.CompatibleCertificateDraft.atomCertificate_infers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concise.CompatibleCertificateDraft.atomEquality_meaning' depends on axioms: [propext]
+'Concise.CompatibleCertificateDraft.equalityFormula' depends on axioms: [propext]
+'Concise.CompatibleCertificateDraft.certificate' depends on axioms: [propext]
+'Concise.CompatibleCertificateDraft.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concise.CompatibleCertificateDraft.certificate_infers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concise.CompatibleCertificateDraft.equalityFormula_meaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concise.CompatibleCertificateDraft.represents_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concise.CompatibleCertificateDraft.geometric_of_accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concise.CompatibleCertificateDraft.generated_code_accepted_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Concise.CompatibleCertificateDraft.distributeLeft' does not depend on any axioms
+'Concise.CompatibleCertificateDraft.distributeRight' does not depend on any axioms
+'Concise.CompatibleCertificateDraft.distributivity_accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concise.CompatibleCertificateDraft.dualLeft' does not depend on any axioms
+'Concise.CompatibleCertificateDraft.dualRight' does not depend on any axioms
+'Concise.CompatibleCertificateDraft.dual_distributivity_accepted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Concise.CompatibleCertificateDraft.corrupt_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concise.CompatibleCertificateDraft.geometric_of_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concise.CompatibleCertificateDraft.member_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concise.CompatibleCertificateDraft.distributivity_solution_member' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Concise.CompatibleCertificateDraft.geometric_event' depends on axioms: [propext, Classical.choice, Quot.sound]

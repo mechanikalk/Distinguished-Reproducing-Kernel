@@ -1,0 +1,42 @@
+{
+  "status": "private-exploratory-candidate",
+  "split_owners": 11,
+  "unchanged_public_names": true,
+  "proof_bodies_changed": [
+    "Concise.ProjectiveArithmetic.arithmetic_valid",
+    "Concise.CarriedArithmetic.state_add_model",
+    "Concise.CarriedArithmetic.state_mul_model",
+    "Concise.CarriedArithmetic.state_neg_model",
+    "Concise.CarriedArithmetic.state_sub_model",
+    "Concise.CarriedArithmetic.state_arithmetic_valid"
+  ],
+  "carried_replacements": [
+    {
+      "before": "(add_valid a b)",
+      "after": "(IncidenceValidity.addition_of_accepted a b\n      IncidenceCertificateCore.additionCertificate IncidenceCertificateCore.addition_accepted)",
+      "count": 2
+    },
+    {
+      "before": "(mul_valid a b)",
+      "after": "(IncidenceValidity.multiplication_of_accepted a b\n      IncidenceCertificateCore.multiplicationCertificate IncidenceCertificateCore.multiplication_accepted)",
+      "count": 2
+    },
+    {
+      "before": "(neg_valid a a)",
+      "after": "(IncidenceValidity.negation_of_accepted a a\n      IncidenceNegSubCore.negationCertificate IncidenceNegSubCore.negation_accepted)",
+      "count": 2
+    },
+    {
+      "before": "(sub_valid a b)",
+      "after": "(IncidenceValidity.subtraction_of_accepted a b\n      IncidenceNegSubCore.subtractionCertificate IncidenceNegSubCore.subtraction_accepted)",
+      "count": 2
+    }
+  ],
+  "source_sha256": {
+    "Concise/IncidenceValidityBase.lean": "424c341136397f64f76179d2c8093f9c5cabf4aac40d01455a890cd7811e65dc",
+    "Concise/IncidenceValidity.lean": "91acb960e9e2e7c1fc25c46ba78e0946431568d038cc9395b0b6c8312a8c0a6a",
+    "Concise/ProjectiveArithmetic.lean": "ea6806825f633342259765ada460a8c423369f0d2bfd99a65f63a68b5f1d79fe",
+    "Concise/CarriedArithmetic.lean": "042338c1fcb5d2f247b60a5b07c8f2a88e5a3ca5f44ae136cfc27bdeaaf2d685"
+  },
+  "scope": "Removes old operation-specific validity proof suppliers. Fixed coefficient certificates remain explicit in unconditional data construction. No main edits."
+}

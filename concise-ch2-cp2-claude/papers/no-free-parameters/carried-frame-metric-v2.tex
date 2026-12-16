@@ -1,0 +1,2733 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\CH}{\mathbb{CH}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\diag}{\operatorname{diag}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}[proposition]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\title{Geometry and Field Structures of the\\
+\texorpdfstring{$\CH^2/\CP^2$}{CH2/CP2} Compact Dual}
+\author{Karl J. Kreder III}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the $\CH^2/\CP^2$ compact dual in Hilbert space. A common
+coherent-state construction realizes its two faces through a signed
+reproducing kernel. The logarithmic Hessian gives an explicit
+four-dimensional metric, and the associated frame geometry supplies
+the connection, curvature, and covariant operators. We calculate the
+frame metric and its Ricci tensor, the self-dual abelian and
+anti-self-dual nonabelian curvatures, and the decomposition of scalar
+curvature into base, fiber, and gauge terms. On the compact face the
+faithful left--right symmetry is
+$(SU(3)\times SU(2)\times U(1))/\mathbb Z_6$, and the kinetic operator
+decomposes into commuting Casimirs. Evaluating kernel sections under the
+carried quarter-turn gives a complete discrete state evolution,
+whose content transport is unitary on each kernel Hilbert space and
+whose fourth iterate restores the carried state. On the noncompact face,
+we realize this entire update as canonical holonomy around a loop of
+signed area $2\pi$ in the totally real plane selected by the carried frame.
+The contracted Lorentz connection has an exact half-angle transport
+along the corresponding horizontal carried lift. The ten compact kernel states are
+zero modes of a kernel-twisted spin$^c$ Dirac operator and admit an
+explicit $SU(2)$-equivariant comparison with the first ten noncompact modes.
+The same frame representations yield a Lorentzian determinant form.
+We derive its canonical transport from the full kernel action and
+compare it with an explicit carried Lorentz coframe. The induced
+transport and a family of contracted connections have torsion
+obstructions; the coframe instead determines a Levi--Civita connection
+whose rotational and boost coefficients we calculate explicitly.
+We also derive the discrete and continuous scalar spectra, the
+noncompact Gamma-function density, and a compact spectral zeta identity.
+These results develop the geometric, representation-theoretic, and
+field structures of the compact dual from its Hilbert-space kernel.
+\end{abstract}
+
+\section{Introduction}
+We study the $\CH^2/\CP^2$ compact dual in Hilbert space. Its coherent
+states provide a direct route from a reproducing kernel to a metric,
+and from that metric to frame transport, curvature, and operators on
+states. The purpose of this paper is to carry out that development
+explicitly and to examine the resulting field structures.
+
+The calculation starts with one signed kernel construction. Its compact
+realization is the cubic coherent-state embedding of $\CP^2$; its
+noncompact realization is the Bergman embedding of $\CH^2$. Both are
+represented by rays in a common Hilbert space. Their metric tensors
+are the two realizations of one $4\times4$ formula. Carrying the
+natural complex frame then exposes the $U(2)$ connection and its
+trace and traceless curvatures. This gives the progression
+\[
+ \text{Hilbert-space kernel}\longrightarrow\text{metric}
+ \longrightarrow\text{frame geometry}
+ \longrightarrow\text{operators and states}.
+\]
+
+Several explicit results organize the development. The kernel Chern
+connection agrees with a character of the carried-frame connection.
+The lifted metric has a scalar curvature containing the base curvature
+and quadratic $SU(2)$ and $U(1)$ curvature terms. On the compact face,
+its Laplacian separates into three commuting Casimirs. The holomorphic
+kernel states have covariant Laplacian eigenvalue $3$ and Dirac
+eigenvalue $0$, related by an explicit curvature identity. A unitary
+map compares these ten states with the low-degree sector of the
+noncompact kernel and intertwines the finite frame return.
+We calculate that return as a complete kernel-and-state update: the
+carried frame determines the section-label transport, all finite
+section presentations give the same output, and Hilbert completion
+gives a unitary content operator. The resulting discrete evolution
+preserves the kernel and metric on either face.
+On the noncompact face, the retained frame selects a totally real
+hyperbolic plane of curvature $-1/4$. We calculate the canonical
+holonomy of an arbitrary based loop in that plane and exhibit a loop
+whose holonomy implements the full frame-and-content return. A
+restricted spin-covering calculation then relates this transport to
+the contracted Lorentz connection, including its dependence on the
+unwrapped signed area.
+
+The representation theory gives further consequences of the same
+geometry. The faithful left--right action on the compact frame bundle
+has the $\mathbb Z_6$ quotient and an associated charge compatibility
+rule. The Hermitian square of a rank-two fiber carries a determinant
+form of signature $(1,3)$. The global completions of the two faces
+also lead to a discrete scalar spectrum on $\CP^2$ and a continuous
+spectrum on $\CH^2$. Their spectral transforms display the Gamma and
+zeta functions in explicit normalizations.
+
+The full homogeneous transport retains its projective line multipliers
+and induces the torsion-free tangent connection on each Riemannian face.
+On the Hermitian fibers its induced connection preserves a timelike
+section. Comparing this transport and a carried contraction with a
+concrete Lorentz coframe gives explicit torsion obstructions. We then
+solve the torsion-free equations for that coframe: both the boost and
+rotational corrections are fixed by the covariant derivative of the
+carried direction, without an independent connection field.
+
+Related calculations provide useful context. Connection metrics on
+$SU(3)$ and their curvature are developed in \cite{baptista}; canonical
+gauge backgrounds on $\CP^2$ appear in \cite{dolan}. Spin$^c$ operators
+and their complex-geometric realization are treated in
+\cite{dai,dolan-nash-spinc}, and the relevant charge representations
+are discussed in \cite{baez-huerta}. We derive the structures here in
+the conventions of the common kernel, keeping the Hilbert-space
+construction as the starting point throughout.
+
+Section~\ref{sec:common-kernel} constructs the Hilbert realizations and
+derives the metric and its two faces. Section~\ref{sec:frame-transport}
+develops frame transport and curvature. Section~\ref{sec:compact-operator}
+derives the kinetic and spinorial operators and their action on kernel
+states, including the complete discrete evolution.
+Section~\ref{sec:charged-representations} develops the symmetry
+representations and Lorentzian fiber form. Sections~\ref{sec:spectral-consequences}
+and~\ref{sec:fields} give spectral and field consequences. Exact
+algebraic verification and source provenance are recorded in the appendices.
+
+\section{The compact dual in Hilbert space}
+\label{sec:common-kernel}
+\subsection{Coherent states and the common kernel}
+Let $\mathscr H=\ell^2(\mathbb N^2)$, with inner product linear in its
+first argument. For a multi-index $\alpha=(\alpha_1,\alpha_2)$, write
+$k=|\alpha|$, $\alpha!=\alpha_1!\alpha_2!$, and
+$z^\alpha=z_1^{\alpha_1}z_2^{\alpha_2}$. Define
+\begin{equation}
+ c_{\epsilon,\alpha}=\frac1{\alpha!}
+       \prod_{r=0}^{k-1}(3-r\epsilon),\qquad
+ \Psi_\epsilon(z)=\bigl(\sqrt{c_{\epsilon,\alpha}}z^\alpha\bigr)_\alpha,
+ \qquad \epsilon\in\{+1,-1\},
+ \label{eq:feature-map}
+\end{equation}
+where the empty product is $1$. The compact coefficients vanish for
+$k>3$; the noncompact series converges for $|z|<1$.
+
+\begin{proposition}[Hilbert realization of the common kernel]
+The feature vectors \eqref{eq:feature-map} satisfy
+\begin{equation}
+ \boxed{\langle\Psi_\epsilon(z),\Psi_\epsilon(w)\rangle
+ =K_\epsilon(z,w)=(1+\epsilon z\cdot\bar w)^{3\epsilon}.}
+ \label{eq:common-kernel}
+\end{equation}
+The compact feature rays extend to the cubic Veronese embedding
+$\CP^2\longrightarrow\CP^9\subset\mathbb P(\mathscr H)$.
+The noncompact rays give the Bergman coherent-state embedding of the
+unit ball $\mathbb B^2$, representing $\CH^2$.
+\end{proposition}
+\begin{proof}
+For $\epsilon=+1$ the nonzero coefficients are
+$3!/[\alpha!(3-k)!]$, so the multinomial theorem gives
+$(1+z\cdot\bar w)^3$. Homogenizing the monomials gives all degree-three
+monomials in three variables, which define the stated projective
+embedding. For $\epsilon=-1$ the coefficients are
+$(k+2)!/(2\alpha!)$. Expanding $(1-u)^{-3}$ and then $u^k$, with
+$u=z\cdot\bar w$, gives the noncompact kernel. In the projective chart
+with constant coordinate $1$, the linear coordinates are
+$\sqrt3z_1,\sqrt3z_2$; they recover $z$ continuously and holomorphically,
+proving that the feature-ray map is an embedding.
+\end{proof}
+
+The corresponding reproducing Hilbert spaces are
+$\mathcal H_+=H^0(\CP^2,\mathcal O(3))$, represented locally by
+polynomials of total degree at most three, and the holomorphic Bergman
+space $\mathcal H_-$ on $\mathbb B^2$. Their orthogonal monomial norms are
+\begin{equation}
+ \|z^\alpha\|_+^2=\frac{\alpha!(3-k)!}{6}\quad(k\leq3),\qquad
+ \|z^\alpha\|_-^2=\frac{2\alpha!}{(k+2)!}.
+ \label{eq:monomial-norms}
+\end{equation}
+In particular, $\dim_\C\mathcal H_+=1+2+3+4=10$, whereas
+$\mathcal H_-$ contains every homogeneous degree. With
+$K_{\epsilon,w}(z)=K_\epsilon(z,w)$, the reproducing identity is
+$f(w)=\langle f,K_{\epsilon,w}\rangle_{\mathcal H_\epsilon}$.
+Equivalently, the norms are
+\begin{equation}
+ \|f\|_+^2=\frac{20}{\pi^2}\int_{\C^2}
+       \frac{|f(z)|^2}{(1+|z|^2)^6}\,\dd^4z,\qquad
+ \|f\|_-^2=\frac2{\pi^2}\int_{\mathbb B^2}|f(z)|^2\,\dd^4z.
+ \label{eq:hilbert-integrals}
+\end{equation}
+The first integral is the affine expression for the norm on global
+$\mathcal O(3)$ sections.
+
+Write $X_+=\CP^2$, $X_-=\CH^2$, and
+\begin{equation}
+ B=1+\epsilon z^\dagger z,\qquad
+ \Phi_\epsilon=\log\|\Psi_\epsilon(z)\|^2
+              =\log K_\epsilon(z,z)=3\epsilon\log B.
+ \label{eq:common-potential}
+\end{equation}
+The pullback of the Fubini--Study metric on projective Hilbert space is
+\begin{equation}
+ \dd s_{K,\epsilon}^2
+ =\frac{\|\dd\Psi_\epsilon\|^2}{\|\Psi_\epsilon\|^2}
+ -\frac{|\langle\dd\Psi_\epsilon,\Psi_\epsilon\rangle|^2}
+       {\|\Psi_\epsilon\|^4}
+ =\sum_{i,j}\partial_i\partial_{\bar j}\Phi_\epsilon\,
+                  \dd z_i\,\dd\bar z_j.
+ \label{eq:hilbert-metric}
+\end{equation}
+Thus the line element measures changes of coherent-state rays.
+
+\subsection{The two real forms}
+The compact-dual structure has a common stabilizer
+$\mathfrak h=\mathfrak u(2)$ and decompositions
+\begin{equation}
+ \mathfrak{su}(2,1)=\mathfrak h\oplus\mathfrak p,\qquad
+ \mathfrak{su}(3)=\mathfrak h\oplus i\mathfrak p,\qquad
+ \mathfrak g_\pm\otimes_{\mathbb R}\C\simeq\mathfrak{sl}_3(\C).
+\end{equation}
+Multiplication by $i$ on the tangent summand reverses its bracket into
+$\mathfrak h$. The sign $\epsilon$ records these real-form realizations
+of the common construction. Each has four real base directions. The
+frame bundle introduced below adds the four directions of its $U(2)$
+fiber over either face.
+
+\subsection{The shared four-dimensional metric tensor}
+\label{sec:shared-metric}
+Differentiate the logarithmic diagonal of the kernel:
+\begin{equation}
+ h_{i\bar j}=\partial_i\partial_{\bar j}\Phi_\epsilon
+ =3\left(\frac{\delta_{ij}}B-\frac{\epsilon\bar z_i z_j}{B^2}\right).
+\end{equation}
+Write $g^K_\epsilon=\operatorname{Re}h$ for the kernel normalization.
+For the frame calculation use $g_\epsilon=\tfrac43g^K_\epsilon$,
+which has holomorphic sectional curvature $\epsilon$.
+
+Set
+\[
+ z_j=x_j+iy_j,\quad a=|z_1|^2,\quad b=|z_2|^2,\quad
+ c+id=\bar z_1z_2,\quad s=a+b,\quad c^2+d^2=ab.
+\]
+In coordinate order $(x_1,y_1,x_2,y_2)$, the complete common matrix is
+\begin{equation}
+ \boxed{\mathbf G^K_\epsilon=\frac3{[1+\epsilon(a+b)]^2}
+ \begin{pmatrix}
+ 1+\epsilon b&0&-\epsilon c&-\epsilon d\\
+ 0&1+\epsilon b&\epsilon d&-\epsilon c\\
+ -\epsilon c&\epsilon d&1+\epsilon a&0\\
+ -\epsilon d&-\epsilon c&0&1+\epsilon a
+ \end{pmatrix}.}
+ \label{eq:shared-real-matrix}
+\end{equation}
+This is the $4\times4$ tensor from which the two face matrices will be
+read. In these coordinates $\dd s_{K,\epsilon}^2=\dd X^t\mathbf
+G^K_\epsilon\dd X$, with $X=(x_1,y_1,x_2,y_2)^t$. Equivalently,
+\begin{equation}
+ \boxed{\dd s_{K,\epsilon}^2
+ =3\frac{(1+\epsilon|z|^2)\,\dd z^\dagger\dd z
+             -\epsilon|z^\dagger\dd z|^2}
+            {(1+\epsilon|z|^2)^2}.}
+\end{equation}
+At this curvature normalization the line element becomes
+\begin{equation}
+ g_\epsilon=\frac43\operatorname{Re}h,\qquad
+ \boxed{\dd s_X^2=4\frac{B\,\dd z^\dagger\dd z
+                  -\epsilon|z^\dagger\dd z|^2}{B^2}.}
+ \label{eq:base}
+\end{equation}
+Thus the holomorphic sectional curvature is $\epsilon$,
+$\Ric_X=\frac32\epsilon g_\epsilon$, and $R_X=6\epsilon$.
+Both real metrics are positive definite on their respective domains.
+
+\subsubsection{Eigenvalues, volume, and curvature}
+The following real-matrix identity gives its eigenvalues directly.
+Let $X=(x_1,y_1,x_2,y_2)^t$ and
+$JX=(-y_1,x_1,-y_2,x_2)^t$. Then
+\begin{equation}
+ P=XX^t+(JX)(JX)^t,\quad P^2=sP,\qquad
+ \mathbf G^K_\epsilon=\frac3{B^2}(BI_4-\epsilon P).
+\end{equation}
+Thus the eigenvalues are $3/B^2$ on the radial complex line and
+$3/B$ on its orthogonal complement, each with real multiplicity two.
+In particular,
+\begin{equation}
+ \det\mathbf G^K_\epsilon=\frac{81}{B^6},\qquad
+ \dd V^K_\epsilon=\frac9{B^3}\,\dd^4x,\qquad
+ \Ric(g^K_\epsilon)=2\epsilon g^K_\epsilon,\quad R^K_\epsilon=8\epsilon.
+\end{equation}
+The corresponding holomorphic sectional curvature is
+$4\epsilon/3$. All these constants rescale to those of
+\eqref{eq:base} under the factor $4/3$.
+
+The Ricci constants can also be read directly from the complex
+determinant. Since $\det(h)=9B^{-3}$, its Ricci form is
+\[
+ \rho=-i\partial\bar\partial\log\det(h)
+      =2\epsilon\omega_K,\qquad
+ \omega_K=\frac{i}{2}h_{i\bar j}\,\dd z_i\wedge\dd\bar z_j.
+\]
+This gives $\Ric(g^K_\epsilon)=2\epsilon g^K_\epsilon$ and its
+four-dimensional trace $R^K_\epsilon=8\epsilon$.
+
+\subsection{The compact and noncompact metric faces}
+\label{sec:two-faces}
+The signed formula now separates into two concrete geometries. Each
+retains four real coordinate directions, the complex structure, and a
+$U(2)$ stabilizer. Their curvature sign and global completions differ.
+
+Specializing \eqref{eq:shared-real-matrix} in the same coordinate order gives
+\begin{align}
+ \boxed{\mathbf G^K_+=\frac3{(1+a+b)^2}
+ \begin{pmatrix}
+ 1+b&0&-c&-d\\
+ 0&1+b&d&-c\\
+ -c&d&1+a&0\\
+ -d&-c&0&1+a
+ \end{pmatrix}}&\qquad (X_+=\CP^2),\label{eq:compact-face}\\[1ex]
+ \boxed{\mathbf G^K_-=\frac3{(1-a-b)^2}
+ \begin{pmatrix}
+ 1-b&0&c&d\\
+ 0&1-b&-d&c\\
+ c&-d&1-a&0\\
+ d&c&0&1-a
+ \end{pmatrix}}&\qquad (X_-=\CH^2,\ s<1).
+ \label{eq:noncompact-face}
+\end{align}
+The compact expression covers an affine $\C^2$ chart; its projective
+completion supplies the remaining points. Both give
+$\mathbf G^K_\pm(0)=3I_4$, but their curvatures have opposite signs.
+
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+Property & Noncompact face & Compact face\\
+\midrule
+Space & $SU(2,1)/U(2)$ & $SU(3)/U(2)$\\
+Connected effective isometries & $PU(2,1)$ & $PU(3)$\\
+Real dimension; holonomy & $4$; $U(2)$ & $4$; $U(2)$\\
+Sectional curvatures of $g^K$ & $[-4/3,-1/3]$ & $[1/3,4/3]$\\
+Volume; diameter & infinite; infinite & finite; finite\\
+Scalar $L^2$ spectrum & continuous & discrete\\
+Holomorphic kernel space & infinite-dimensional & dimension $10$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both spaces and both isometry groups are continuous. The spectral row
+refers specifically to the complete spaces and their scalar Laplacians
+with geometric volume. Section~\ref{sec:spectral-consequences} derives these spectra and
+distinguishes the scalar operator from the holomorphic kernel representation.
+
+The effective connected holomorphic isometry group of each base is
+listed in the table. The larger joint action considered in
+Section~\ref{sec:compact-operator} acts on the carried frame geometry.
+Its symmetry directions should therefore be read on that larger space,
+not as additional isometries of the $4\times4$ base tensor.
+
+\section{Frame geometry, connection, and curvature}
+\label{sec:frame-transport}
+The metric on either face supplies a natural adapted-carrier bundle.
+Its connection compares neighboring coherent-state carriers and their
+complex frames. We calculate this transport directly from the kernel
+and the homogeneous-space geometry.
+
+\subsection{The adapted carrier over either face}
+The intrinsic principal bundle is
+\begin{equation}
+ U(2)\longrightarrow P_\epsilon=G_\epsilon\longrightarrow X_\epsilon,
+ \qquad G_+=SU(3),\quad G_-=SU(2,1),
+ \label{eq:bundle}
+\end{equation}
+where $U\in U(2)$ embeds as $\diag(U,\det U^{-1})$.
+This is the adapted-carrier frame bundle. The tangent isotropy action is
+$\rho(U)=(\det U)U$, with kernel $\mathbb Z_3$; consequently the actual
+unitary tangent frame bundle is $P_\epsilon/\mathbb Z_3$.
+
+\subsection{Transport directly from the kernel}
+The kernel fixes the line metric and its Chern connection directly.
+In a local holomorphic frame,
+\begin{equation}
+ h_K=K_\epsilon(z,z)^{-1},\qquad
+ A_K=h_K^{-1}\partial h_K=-\partial\log K_\epsilon(z,z),\qquad
+ F_K=\bar\partial A_K.
+ \label{eq:kernel-chern}
+\end{equation}
+
+This potential is calculated from the given kernel. In a unitary
+frame, changing the frame by $u$ gives
+$A'=u^{-1}Au+u^{-1}\dd u$, the usual local gauge transformation law.
+The same line connection will appear as a component of the adapted
+frame transport.
+
+The unitary coefficient can also be obtained directly from real
+directional derivatives of the two-point kernel. For a real tangent
+vector $v$, let $\partial_{1,v}K(z,z)$ and $\partial_{2,v}K(z,z)$
+denote differentiation along $z+tv$ in the first and second slots,
+respectively. On either regular chart,
+\begin{equation}
+ \boxed{A_K^{\rm u}(z)[v]
+ =\frac{\partial_{2,v}K_\epsilon(z,z)
+              -\partial_{1,v}K_\epsilon(z,z)}{2K_\epsilon(z,z)}
+ =-\frac3{2B}(z^\dagger v-v^\dagger z).}
+ \label{eq:kernel-slot-connection}
+\end{equation}
+Indeed, the two derivatives are $3B^{3\epsilon-1}z^\dagger v$
+and $3B^{3\epsilon-1}v^\dagger z$. Their difference gives the
+displayed purely imaginary coefficient. Thus the same kernel that
+defines the metric also calculates the local phase transport.
+
+\subsubsection{Finite transport on the full homogeneous carrier}
+For $g\in G_\epsilon$, write $\widehat z=(z,1)^t$ and define
+the affine denominator $j(g,z)$ and projective action by
+\[
+ g\widehat z=j(g,z)\widehat{g\cdot z}.
+\]
+Preservation of the signed Hermitian carrier form gives, wherever the
+denominators are nonzero,
+\[
+ 1+\epsilon(g\cdot z)\cdot\overline{g\cdot w}
+ =\frac{1+\epsilon z\cdot\bar w}{j(g,z)\overline{j(g,w)}}.
+\]
+Consequently the section multiplier and kernel transport are
+\begin{equation}
+ \begin{gathered}
+ m_\epsilon(g,z)=j(g,z)^{3\epsilon},\\
+ \boxed{m_\epsilon(g,z)\overline{m_\epsilon(g,w)}\,
+ K_\epsilon(g\cdot z,g\cdot w)=K_\epsilon(z,w).}
+ \end{gathered}
+ \label{eq:full-carrier-kernel-transport}
+\end{equation}
+The homogeneous action also gives
+$j(g_1g_2,z)=j(g_1,g_2\cdot z)j(g_2,z)$, so the multipliers
+obey the same cocycle law. The section action is therefore
+$\pi_\epsilon(g)f(z)=m_\epsilon(g^{-1},z)f(g^{-1}\cdot z)$.
+
+An explicit noncompact one-parameter subgroup is
+\begin{equation}
+ g_\chi=\begin{pmatrix}
+ \cosh\chi&0&\sinh\chi\\
+ 0&1&0\\
+ \sinh\chi&0&\cosh\chi
+ \end{pmatrix},\qquad
+ j(g_\chi,z)=\sinh\chi\,z_1+\cosh\chi.
+ \label{eq:full-carrier-boost}
+\end{equation}
+It preserves the noncompact carrier form, has determinant one, and
+satisfies $g_\chi g_\psi=g_{\chi+\psi}$. At the origin,
+$K_-(g_\chi\cdot0,g_\chi\cdot0)=\cosh^6\chi$;
+the squared modulus of its section multiplier is $\cosh^{-6}\chi$.
+Equation~\eqref{eq:full-carrier-kernel-transport} retains both factors.
+These are transformations of the three-component $SU(2,1)$ carrier.
+Their role is distinct from the $SL(2,\C)$ action on Hermitian
+rank-two fibers studied in Section~\ref{sec:charged-representations}.
+
+\subsection{The frame connection and its curvatures}
+Write the Maurer--Cartan form in blocks:
+\begin{equation}
+ \Theta=g^{-1}\dd g=
+ \begin{pmatrix}
+   W+ibI_2&e\\-\epsilon e^\dagger&-2ib
+ \end{pmatrix},\qquad W\in\su(2),\quad b\text{ real},
+ \qquad \dd s_X^2=4e^\dagger e.
+ \label{eq:cartan}
+\end{equation}
+Here $e$ is a complex two-component soldering form. The upper-left block
+is the $U(2)$ connection. The trace and traceless parts describe local
+$U(1)$ and $SU(2)$ connections; globally they belong to
+$U(2)=(SU(2)\times U(1))/\mathbb Z_2$ and need not lift to separate
+principal factors.
+
+The induced tangent action retains the contribution of the distinguished
+line. To see this at the matrix level, set
+\[
+ P_\epsilon(u)=\begin{pmatrix}0&u\\-\epsilon u^\dagger&0\end{pmatrix},
+ \qquad H(A)=\diag(A,-\tr A),\qquad A^\dagger=-A.
+\]
+Direct multiplication gives
+\begin{align}
+ [P_\epsilon(u),P_\epsilon(v)]
+ &=H\bigl(-\epsilon(uv^\dagger-vu^\dagger)\bigr),\\
+ [H(A),P_\epsilon(x)]
+ &=P_\epsilon\bigl((A+\tr(A)I_2)x\bigr).
+ \label{eq:full-tangent-action}
+\end{align}
+Thus the tangent representation differentiates to
+$A\mapsto A+\tr(A)I_2$. Applied to $A=W+ibI_2$, it gives
+$W+3ibI_2$, fixing the central coefficient in the tangent connection.
+
+For an explicit chart, set $s=\sqrt B$. A local section is
+\begin{equation}
+ s_\epsilon(z)=
+ \begin{pmatrix}
+ I_2-\dfrac{\epsilon zz^\dagger}{s(s+1)}&z/s\\
+ -\epsilon z^\dagger/s&1/s
+ \end{pmatrix}.
+\end{equation}
+Computing $s_\epsilon^{-1}\dd s_\epsilon$ gives
+\begin{equation}
+ e=\frac{\dd z}s-\frac{\epsilon z(z^\dagger\dd z)}{s^2(s+1)},
+ \qquad b=\frac{i\epsilon}{4B}
+       (z^\dagger\dd z-\dd z^\dagger z).
+\end{equation}
+The equation $\dd\Theta+\Theta\wedge\Theta=0$ now yields, block by block,
+\begin{align}
+ \dd e+W\wedge e+3ib\wedge e&=0,\label{eq:torsion}\\
+ F_W:=\dd W+W\wedge W
+ &=\epsilon\left(e\wedge e^\dagger
+       -\frac12\tr(e\wedge e^\dagger)I_2\right),\label{eq:fw}\\
+ i f:=i\dd b&=\frac\epsilon2\tr(e\wedge e^\dagger).
+ \label{eq:f}
+\end{align}
+Equation \eqref{eq:torsion} is the torsion-free equation for the tangent
+connection $W+3ibI_2$ on the original Riemannian base. This is the
+connection induced by the full tangent action
+\eqref{eq:full-tangent-action}. The full Cartan form is flat, but its projected
+$U(2)$ connection is curved. Standard compact canonical connections of
+this type are also discussed in \cite{dolan}.
+
+Let $E^1,\ldots,E^4$ be an orthonormal real coframe, with
+$e^1=(E^1+iE^2)/2$ and $e^2=(E^3+iE^4)/2$. Write $E^{ab}=E^a\wedge E^b$,
+and use $T_a=i\sigma_a$, so $-\tr(T_aT_b)=2\delta_{ab}$.
+Then $F_W=\sum_a T_a F^a$, where
+\begin{align}
+ F^1&=\frac\epsilon4(E^{23}-E^{14}),&
+ F^2&=\frac\epsilon4(E^{13}+E^{24}),\\
+ F^3&=-\frac\epsilon4(E^{12}-E^{34}),&
+ f&=-\frac\epsilon4(E^{12}+E^{34}).
+\end{align}
+For the complex orientation, $F_W$ is anti-self-dual and $f$ is self-dual.
+Their Bianchi identities therefore imply their source-free Yang--Mills
+equations on this background. With
+$\|F\|^2=\sum_{a<b}\langle F_{ab},F_{ab}\rangle$,
+\begin{equation}
+ \boxed{\|F_W\|^2_{-\tr}=\frac34,\qquad
+ \|f\|^2=\frac18.}
+ \label{eq:norms}
+\end{equation}
+Compact duality reverses these curvature two-forms and $R_X$, while
+preserving their squared norms.
+
+\subsection{The induced connections on the associated bundles}
+Let $L$ be the carrier line and $E$ its rank-two complement.
+The bundle connections obtained directly from \eqref{eq:cartan} are
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Bundle & Local connection form\\
+\midrule
+$L$ & $-2ib$\\
+$E$ & $W+ibI_2$\\
+$T^{1,0}X=L^*\otimes E$ & $W+3ibI_2$\\
+Kernel line $\mathcal L_K=L^{-3\epsilon}$ & $6i\epsilon b$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular,
+\begin{equation}
+ F_K=6i\epsilon f,\qquad iF_K=\frac32\omega_X.
+ \label{eq:kernel-curvature}
+\end{equation}
+The sign in the kernel-line exponent is essential: the compact kernel
+uses $\mathcal O(3)$, whereas the noncompact holomorphic kernel uses the
+opposite carrier character.
+
+\begin{proposition}[The kernel connection in the carried frame]
+The Chern connection of the reproducing line is the connection induced
+by the carrier character $L^{-3\epsilon}$.
+\end{proposition}
+\begin{proof}
+For $h_K=e^{-\Phi_\epsilon}$, conversion to a unitary frame gives
+\begin{align*}
+ A_K^{\rm u}&=\frac12(\bar\partial-\partial)\Phi_\epsilon\\
+ &=-\frac{3}{2B}(z^\dagger\dd z-\dd z^\dagger z)
+ =6i\epsilon b.
+\end{align*}
+The connection of $L$ is $-2ib$, so its $-3\epsilon$ power has precisely
+this coefficient. Differentiating gives \eqref{eq:kernel-curvature}.
+\end{proof}
+The integral Hilbert norms in \eqref{eq:hilbert-integrals} are also
+recovered from this line metric: $h_K\dd V^K$ is
+$9B^{-6}\dd^4z$ on the compact chart and $9\dd^4z$ on the ball,
+with the overall constants specified there.
+
+\subsection{The connection metric on carried frames}
+\label{sec:lifted-metric}
+With the base and its transport fixed, we can equip the full carried
+frame bundle with a connection metric. Its horizontal part is the
+four-dimensional metric already derived; its vertical part measures
+changes of the retained frame.
+
+The $\operatorname{Ad}U(2)$ decomposition is
+\begin{equation}
+ \mathfrak g_\epsilon=\mathfrak u(1)\oplus\su(2)\oplus\mathfrak p,
+ \qquad \dim_{\mathbb R}=1+3+4.
+\end{equation}
+Use $-\tr(XY)$ on the vertical algebra, and $-\epsilon\tr(XY)$ on
+$\mathfrak p$. Both are positive. Give the three summands positive
+weights $\lambda_1,\lambda_2,\lambda_3$. The resulting connection metric is
+\begin{equation}
+ \boxed{\dd\widehat s^2
+   =2\lambda_3 e^\dagger e
+    -\lambda_2\tr(W\otimes W)+6\lambda_1 b\otimes b.}
+ \label{eq:lift}
+\end{equation}
+In the moving coframe $(b,W^1,W^2,W^3,\operatorname{Re}e^1,
+\operatorname{Im}e^1,\operatorname{Re}e^2,\operatorname{Im}e^2)$ its matrix is
+\begin{equation}
+ \widehat g=\diag(6\lambda_1,2\lambda_2,2\lambda_2,2\lambda_2,
+                     2\lambda_3,2\lambda_3,2\lambda_3,2\lambda_3).
+ \label{eq:lift-diagonal}
+\end{equation}
+Matching \eqref{eq:base} fixes $\lambda_3=2$; the positive numbers
+$\lambda_1,\lambda_2$ parameterize the central and traceless vertical
+length scales of this family.
+
+\subsubsection{The same metric in local coordinate blocks}
+At $\lambda_3=2$, write $x$ for four base coordinates and $y$ for
+four local coordinates on the $U(2)$ fiber. The vertical connection
+coframe has the local form
+\begin{equation}
+ \eta=(b,W^1,W^2,W^3)^t=\mathcal E\,\dd y+\mathcal A\,\dd x,
+ \qquad
+ \kappa=\diag(6\lambda_1,2\lambda_2,2\lambda_2,2\lambda_2).
+\end{equation}
+Here $\mathcal E(x,y)$ is invertible, and $\mathcal A(x,y)$ contains the
+connection coefficients. The base matrix at the normalization used here is
+$\mathbf G_\epsilon=\tfrac43\mathbf G^K_\epsilon$, the real matrix of
+$g_\epsilon$. Then
+\begin{equation}
+ \boxed{\widehat{\mathbf G}_\epsilon=
+ \begin{pmatrix}
+ \mathbf G_\epsilon+\mathcal A^t\kappa\mathcal A
+       &\mathcal A^t\kappa\mathcal E\\
+ \mathcal E^t\kappa\mathcal A&\mathcal E^t\kappa\mathcal E
+ \end{pmatrix}.}
+ \label{eq:lift-coordinate-blocks}
+\end{equation}
+This is the coordinate form of
+$\dd\widehat s^2=\dd s_X^2+\eta^t\kappa\eta$. Its mixed entries
+express the connection between the base and its carried frame. The
+normalized multiple $\tfrac43\mathbf G^K_\epsilon$ of the $4\times4$
+matrix \eqref{eq:shared-real-matrix} is still the base metric; the extra
+four coordinates here describe the frame fiber.
+
+\subsubsection{Ricci curvature and its decomposition}
+\begin{proposition}[Ricci curvature of the frame metric]
+The Ricci endomorphism is scalar on each of the three summands:
+\begin{equation}
+ \boxed{r_1=\frac{3\lambda_1}{2\lambda_3^2},\qquad
+ r_2=\frac1{\lambda_2}+\frac{\lambda_2}{2\lambda_3^2},\qquad
+ r_{\mathfrak p}=\frac{3\epsilon}{\lambda_3}
+                  -\frac{3(\lambda_1+\lambda_2)}{4\lambda_3^2}.}
+ \label{eq:ricci}
+\end{equation}
+The multiplicities are $1,3,4$, respectively. Taking the trace gives
+\begin{equation}
+ \boxed{\widehat R=\frac3{\lambda_2}+\frac{12\epsilon}{\lambda_3}
+                   -\frac{3(\lambda_1+\lambda_2)}{2\lambda_3^2}.}
+ \label{eq:scalar}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The isotropy decomposition has three pairwise inequivalent irreducible
+real summands, so the invariant Ricci endomorphism is scalar on each.
+Insert their bracket coefficients and squared lengths into the Koszul
+formula in Appendix~\ref{app:ricci}. The central, traceless, and
+horizontal entries give \eqref{eq:ricci}; their trace
+$r_1+3r_2+4r_{\mathfrak p}$ gives \eqref{eq:scalar}.
+\end{proof}
+The compact formulas also agree with
+\cite[eqs.~(3.65)--(3.66)]{baptista}. The scalar result has a direct
+geometric reading.
+
+At $\lambda_3=2$, the connection-metric identity is
+\begin{equation}
+ \boxed{\widehat R=R_X+\frac3{\lambda_2}
+       -\frac12\left(\lambda_2\|F_W\|^2+6\lambda_1\|f\|^2\right)
+       =6\epsilon+\frac3{\lambda_2}
+                    -\frac{3(\lambda_1+\lambda_2)}8.}
+ \label{eq:kk}
+\end{equation}
+Thus a single metric supplies a four-dimensional scalar-curvature term,
+the $U(2)$ fiber scalar curvature, and quadratic nonabelian and abelian
+curvature terms. The four-dimensional space here is the original
+$X_\epsilon$.
+
+More generally, deform the base metric and the principal $U(2)$ connection
+on this same bundle, keeping the two vertical scales constant. Totally
+geodesic fibers give
+\begin{equation}
+ \widehat R=R(g)+\frac3{\lambda_2}
+ -\frac{\lambda_2}{4}\langle F_{W\,\mu\nu},F_W^{\mu\nu}\rangle_{-\tr}
+ -\frac{6\lambda_1}{4}f_{\mu\nu}f^{\mu\nu}.
+ \label{eq:component-action}
+\end{equation}
+The factor $1/4$ uses summed antisymmetric component indices, as opposed
+to the two-form norm in \eqref{eq:kk}.
+
+\subsubsection{Einstein metrics within the lifted family}
+\label{sec:einstein-family}
+An immediate exact check on proposed vacua comes from \eqref{eq:ricci}.
+On the compact branch, $\widehat g$ is Einstein precisely when
+$\lambda_1=\lambda_2=\lambda_3$. Indeed, with $t=\lambda_1/\lambda_3$
+and $s=\lambda_2/\lambda_3$, the equalities $r_1=r_{\mathfrak p}$ and $r_1=r_2$ give
+$3t+s=4$ and $3t=2/s+s$, hence $(s-1)^2=0$. At $\lambda_3=2$ this is
+$\lambda_i=2$, $\Ric=\frac34\widehat g$, $\widehat R=6$, and
+$\Lambda_8=9/4$ in the vacuum Einstein equation. On the noncompact branch
+$r_1,r_2>0$ and $r_{\mathfrak p}<0$, so no positive metric in this family
+is Einstein.
+
+\section{Covariant operators and kernel states}
+\label{sec:compact-operator}
+\subsection{The faithful symmetry and the kinetic operator}
+On $P_+=SU(3)$, left $SU(3)$ and right $U(2)$ actions commute and preserve
+\eqref{eq:lift}. Their faithful joint action has group
+\begin{equation}
+ G_{\rm joint}=\frac{SU(3)\times U(2)}{\mathbb Z_3}
+ \simeq\frac{SU(3)\times SU(2)\times U(1)}{\mathbb Z_6}.
+ \label{eq:joint-action}
+\end{equation}
+At the bi-invariant metric the symmetry enlarges further. The explicit quotient and its charge representations are developed in
+Section~\ref{sec:charged-representations}.
+
+Let $\Delta=\dd^*\dd$ be the nonnegative scalar Laplacian. Define
+Casimirs with the trace normalization already used. Here
+$Y=i\diag(1,1,-2)$, the $T_a=i\sigma_a$ occupy the upper block,
+and the $P_r$ are the four horizontal generators $P(z)$ listed in
+Appendix~\ref{app:ricci}:
+\begin{equation}
+ C_1=-\frac{Y^2}{6},\qquad
+ C_2=-\frac12\sum_{a=1}^3T_a^2,\qquad
+ C_3=C_1+C_2-\frac12\sum_{r=1}^4P_r^2.
+\end{equation}
+Generators in this formula act as left-invariant differential operators,
+whose flows are right translations. Unimodularity removes divergence
+terms. Consequently
+\begin{equation}
+ \boxed{\Delta_{\widehat g}
+ =\frac1{\lambda_3}C_3
+  +\left(\frac1{\lambda_2}-\frac1{\lambda_3}\right)C_2
+  +\left(\frac1{\lambda_1}-\frac1{\lambda_3}\right)C_1.}
+ \label{eq:laplacian}
+\end{equation}
+The full $SU(3)$ Casimir can equally be computed from left translations.
+Thus \eqref{eq:laplacian} is one kinetic operator organized by three
+commuting symmetry sectors. Some displayed coefficients can be negative;
+the original sum of weighted squares ensures positivity.
+
+On a sector with $SU(3)$ Casimir $c_3$, right $SU(2)$ spin $j$, and right
+$U(1)$ charge $q$, its eigenvalue is
+\begin{equation}
+ \frac{c_3}{\lambda_3}
+ +\left(\frac1{\lambda_2}-\frac1{\lambda_3}\right)2j(j+1)
+ +\left(\frac1{\lambda_1}-\frac1{\lambda_3}\right)\frac{q^2}{6}.
+\end{equation}
+For an associated bundle, subtracting the vertical Casimirs gives the
+horizontal covariant Laplacian. On the holomorphic $\mathcal O(3)$ kernel
+sector, $c_3=12$, $j=0$, and $|q|=6$, so
+\begin{equation}
+ \nabla^*\nabla=\tfrac12(12-6)=3
+ \quad\text{on }H^0(\CP^2,\mathcal O(3)).
+\end{equation}
+
+\subsection{The retained frame and its finite update}
+\label{sec:drk-update}
+A retained unitary frame is specified by a unit vector $\nu\in\C^2$
+and a phase $|\delta|=1$. Its companion vector and frame matrix are
+\begin{equation}
+ \mu=\delta(-\bar\nu_2,\bar\nu_1),\qquad
+ F=(\nu,\mu)\in U(2),\quad \det F=\delta.
+\end{equation}
+With
+\begin{equation}
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ Q=FJF^\dagger=\nu\mu^\dagger-\mu\nu^\dagger,
+ \label{eq:carried-generator}
+\end{equation}
+one has $Q\nu=-\mu$, $Q\mu=\nu$, and $Q^2=-I$. Reconstructing the
+companion from $\nu'=Q\nu$ and the unchanged $\delta$ gives
+\begin{equation}
+ \boxed{F'=QF=FJ.}
+ \label{eq:frame-quarter-return}
+\end{equation}
+Indeed, $FJ=( -\mu,\nu)$ and $QF=FJ$ since $F^\dagger F=I$.
+Also $\delta(-\overline{(-\mu)_2},\overline{(-\mu)_1})=\nu$, which shows that reconstruction
+from the first updated column gives the same second column. This is
+a quarter-turn return of the retained frame.
+When a reference frame is identified with a unitary tangent frame, its
+adapted-carrier lift is locally $U=\gamma^{-1}F$, where
+$\gamma^3=\delta$. Indeed, $(\det U)U=F$. The three choices differ by
+$\mathbb Z_3$. The metric and Laplacian constructed in
+Sections~\ref{sec:lifted-metric}--\ref{sec:compact-operator} descend to
+the tangent frame bundle. Since $\delta$ is unchanged, the same choice of $\gamma$ gives
+$U'=QU=UJ$. Thus this finite covering does not alter the quarter-turn
+calculation.
+
+\subsection{The complete kernel-generated evolution}
+\label{sec:kernel-evolution}
+The frame return determines an evaluation rule on the kernel sections:
+move each section label by the same $Q$ and retain its coefficient.
+We now calculate the complete output of this rule. For a fixed index
+set $A$, write a carried state as
+\begin{equation}
+ \Sigma=(K_\epsilon,\delta,\nu,\{f_a\}_{a\in A}),\qquad
+ |\delta|=1,\quad \nu^\dagger\nu=1,
+ \label{eq:carried-evolution-state}
+\end{equation}
+where initially each $f_a$ is a finite linear combination of
+$K_{\epsilon,w}=K_\epsilon(\,\cdot\,,w)$, with $w\in\C^2$ on the
+compact chart and $w\in\mathbb B^2$ on the noncompact face. These
+sections span a dense subspace of $\mathcal H_\epsilon$.
+Let $Q_\Sigma$ be \eqref{eq:carried-generator}, reconstructed from
+the phase and direction of this same input state.
+
+\begin{proposition}[Complete kernel and state return]
+\label{prop:kernel-evolution}
+The section-label evaluation rule gives the pair-valued map
+\begin{equation}
+ \begin{gathered}
+ \boxed{T_{K_\epsilon}(\Sigma)
+ =\left(K_\epsilon,
+   \bigl(K_\epsilon,\delta,-\mu,
+       \{U_{Q_\Sigma}f_a\}_{a\in A}\bigr)\right),}\\
+ (U_Qf)(z)=f(Q^{-1}z).
+ \end{gathered}
+ \label{eq:complete-kernel-evolution}
+\end{equation}
+Its first component is the evaluated returned kernel; the second is
+the complete successor state. The content operator $U_Q$ extends
+uniquely to a unitary operator on $\mathcal H_\epsilon$, and the
+successor again has the form \eqref{eq:carried-evolution-state}.
+\end{proposition}
+\begin{proof}
+Since $F$ is unitary, $Q=FJF^\dagger$ lies in $SU(2)$, has
+$Q^\dagger=-Q$, and satisfies $Q^2=-I$. In particular,
+$(Qz)\cdot\overline{Qw}=z\cdot\bar w$, so evaluating the internal
+kernel on the transported arguments gives
+\begin{equation}
+ K_{\rm out}(z,w)=K_\epsilon(Qz,Qw)=K_\epsilon(z,w).
+ \label{eq:evaluated-kernel-return}
+\end{equation}
+For any finite presentation $f_a=\sum_r c_{ar}K_{\epsilon,w_{ar}}$,
+evaluation of the transported labels gives
+\begin{equation}
+ \begin{aligned}
+ f'_a(z)&=\sum_r c_{ar}K_\epsilon(z,Qw_{ar})\\
+        &=\sum_r c_{ar}K_\epsilon(Q^{-1}z,w_{ar})
+          =f_a(Q^{-1}z).
+ \end{aligned}
+ \label{eq:evaluated-section-return}
+\end{equation}
+Thus the output depends only on the input section, not its chosen
+expansion. Kernel covariance preserves the Gram matrices of all
+finite families of sections, and hence their norms and inner products.
+The inverse label map is $w\mapsto Q^{-1}w$, so the isometry extends
+by density to a unitary operator on the complete Hilbert space.
+Finally, $Q\nu=-\mu$, the determinant phase stays $\delta$, and
+the reconstructed companion is $\mu'=\nu$. These identities give
+the stated complete successor and preserve its unit-frame conditions.
+\end{proof}
+The same formula therefore defines the complete update for arbitrary
+content $f_a\in\mathcal H_\epsilon$. Its dependence on the carried
+frame remains state-dependent; unitarity refers to the content
+operator for each fixed $Q$.
+
+With $\Omega_+=\C^2$, $\Omega_-=\mathbb B^2$, and the reproducing
+measures $\dd\mu_\epsilon$ specified by \eqref{eq:hilbert-integrals},
+the same content operator has the integral formula
+\begin{equation}
+ \boxed{(U_Qf)(z)=\int_{\Omega_\epsilon}
+ K_\epsilon(Q^{-1}z,w)f(w)\,\dd\mu_\epsilon(w)
+ =f(Q^{-1}z).}
+ \label{eq:kernel-evolution-integral}
+\end{equation}
+This holds for every $f\in\mathcal H_\epsilon$ by reproduction.
+Without the shifted evaluation point, the integral simply reproduces
+$f(z)$; the complete map \eqref{eq:complete-kernel-evolution} also
+updates the carried frame and returns the kernel. For its full
+carrier $k_Q=\diag(Q,1)$, the affine denominator is $j(k_Q,z)=1$.
+Consequently the section multiplier in
+\eqref{eq:full-carrier-kernel-transport} is exactly one, and
+\eqref{eq:evaluated-section-return} retains the full line action.
+
+\begin{corollary}[Regenerated generator and four-step return]
+\label{cor:evolution-recurrence}
+Let $R_{K_\epsilon}=\pi_2T_{K_\epsilon}$ denote the successor map.
+For every carried state and every integer $n\geq0$,
+\begin{equation}
+ \begin{gathered}
+ Q_{R_{K_\epsilon}(\Sigma)}=Q_\Sigma,\\
+ R_{K_\epsilon}^{\,n}(\Sigma)
+ =\bigl(K_\epsilon,\delta,Q_\Sigma^n\nu,
+            \{f_a\circ Q_\Sigma^{-n}\}_{a\in A}\bigr),\\
+ \boxed{R_{K_\epsilon}^{\,4}(\Sigma)=\Sigma.}
+ \end{gathered}
+ \label{eq:whole-state-recurrence}
+\end{equation}
+\end{corollary}
+\begin{proof}
+The updated frame is $F'=FJ$, so
+$Q_{R_{K_\epsilon}(\Sigma)}=(FJ)J(FJ)^\dagger=FJF^\dagger=Q_\Sigma$.
+Iteration therefore uses the same operator at every step. The formula
+for $R^n$ follows by induction, and $Q^4=I$ gives the complete return.
+\end{proof}
+
+For example, $\delta=1$ and $\nu=(1,0)^t$ give $Q=J$ and
+\begin{equation}
+ (U_Jf)(z_1,z_2)=f(-z_2,z_1),\qquad
+ U_J(z_1^az_2^b)=(-1)^a z_1^bz_2^a.
+ \label{eq:evolution-monomials}
+\end{equation}
+After two steps the content is $f_a(-z)$ and the direction is $-\nu$;
+after four steps both are restored. The inverse successor is $R^3$,
+so this evolution loses no carried information. It applies within
+each face and preserves every homogeneous degree. The count $n$
+labels discrete returns; no physical time interval is assigned to a
+step. The evolution here is the one fixed by the stated section-label
+evaluation rule. Its identification from those evaluations is recorded
+in Appendix~\ref{app:verification}.
+
+\subsection{Equivariance under the finite return}
+\label{sec:update-covariance}
+Along each orbit \eqref{eq:whole-state-recurrence}, $Q=Q_\Sigma$ is
+fixed. Equation~\eqref{eq:evaluated-kernel-return} and the logarithmic
+Hessian construction give
+\begin{equation}
+ q_Q^*g^K_\epsilon=g^K_\epsilon,\qquad
+ q_Q^*g_\epsilon=g_\epsilon,\qquad q_Q(z)=Qz.
+ \label{eq:evolution-base-isometry}
+\end{equation}
+The carrier lift $k_Q=\diag(Q,1)$ acts on $P_\epsilon$ by left
+translation. Write $\widehat U_Q h=h\circ L_{k_Q^{-1}}$ for its
+pullback on scalar functions on the frame bundle. Then
+\begin{equation}
+ L_{k_Q}^*\Theta=\Theta,\qquad
+ L_{k_Q}^*\widehat g=\widehat g,\qquad
+ [\widehat U_Q,\Delta_{\widehat g}]=0.
+ \label{eq:evolution-lifted-equivariance}
+\end{equation}
+Left invariance of the Maurer--Cartan form proves the first identity;
+the metric is formed from its components, proving the second. Naturality
+of the scalar Laplacian gives the commutator identity on smooth
+functions. The induced action on the associated kernel sections is
+$U_Q$ in \eqref{eq:complete-kernel-evolution}; it likewise intertwines
+their covariant kinetic operator. These statements hold throughout
+the positive connection-metric family. Thus the complete discrete
+return preserves the geometry on both faces as well as the Hilbert
+inner product of its content.
+
+\subsection{Horizontal realization of the complete return}
+\label{sec:horizontal-return}
+The noncompact connection realizes the finite update as holonomy of
+an explicit horizontal transport. Work at the origin of the ball
+chart, with input frame $F=(\nu_0,\mu_0)$ and
+$Q=FJF^\dagger$. The frame determines the oriented totally real plane
+\begin{equation}
+ \mathcal P_F=\{z=x\nu_0+y\mu_0:x,y\in\mathbb R,\ x^2+y^2<1\}.
+ \label{eq:carried-real-plane}
+\end{equation}
+It is the fixed set of the conjugation
+$z\mapsto F\overline{F^\dagger z}$, a Riemannian isometry, and is
+therefore totally geodesic. In polar coordinates
+$z=r(\cos\varphi\,\nu_0+\sin\varphi\,\mu_0)$, put
+$s=\sqrt{1-r^2}$. Restriction of the kernel metric gives
+\begin{equation}
+ g_{\rm R}|_{\mathcal P_F}
+ =4\left(\frac{\dd r^2}{s^4}
+              +\frac{r^2\dd\varphi^2}{s^2}\right),\qquad
+ \mathrm dA_{\rm R}=\frac{4r}{s^3}\,\dd r\wedge\dd\varphi.
+ \label{eq:real-plane-metric}
+\end{equation}
+With geodesic radius $R=2\operatorname{artanh}r$, this is
+$\dd R^2+4\sinh^2(R/2)\dd\varphi^2$, of curvature $-1/4$.
+This agrees with the totally real normalization in
+\cite[Sections~5.3--5.4]{parker}.
+
+In the section $s_-(z)$ used above, all components of $F^\dagger e$
+are real on this plane, and
+\begin{equation}
+ b=0,\qquad W=wQ,\qquad
+ w=-\left(\frac1s-1\right)\dd\varphi,\qquad
+ \dd w=-\frac14\mathrm dA_{\rm R}.
+ \label{eq:real-plane-connection}
+\end{equation}
+Although polar coordinates are singular at the origin, $w$ is smooth
+there. The central connection form vanishes on the entire plane, so the
+canonical adapted-carrier and tangent connections have the same
+$2\times2$ transport matrix there.
+
+\begin{proposition}[Horizontal kernel holonomy and the carried return]
+\label{prop:horizontal-kernel-return}
+Let $\gamma$ be a piecewise smooth loop based at the origin in
+$\mathcal P_F$, with signed area $A(\gamma)$, counted with winding
+multiplicity. Use the parallel-transport convention
+$\dot k=-W(\dot\gamma)k$, $k(0)=I$. The upper block of the
+canonical carrier holonomy is
+\begin{equation}
+ \boxed{\mathsf H_K(\gamma)=\exp\left(\frac{A(\gamma)}4Q\right).}
+ \label{eq:horizontal-kernel-holonomy}
+\end{equation}
+In particular, $A(\gamma)=2\pi$ gives $\mathsf H_K=Q$ and
+implements the full successor of
+Proposition~\ref{prop:kernel-evolution}:
+\begin{equation}
+ F\longmapsto QF=FJ,\qquad
+ \nu_0\longmapsto-\mu_0,\qquad
+ f_a\longmapsto U_Qf_a,\qquad
+ (K_-,\delta)\longmapsto(K_-,\delta).
+ \label{eq:horizontal-whole-state-return}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The connection values $wQ$ commute. Stokes' theorem and
+\eqref{eq:real-plane-connection} therefore give
+$k(T)=\exp(-Q\oint_\gamma w)=\exp(A(\gamma)Q/4)$.
+The canonical horizontal lift has endpoint
+$\diag(k(T),1)$ in the homogeneous carrier. Its section action is
+the full kernel representation
+$\pi_-(\diag(k(T),1))f=f\circ k(T)^{-1}$; its affine
+denominator and section multiplier are both one. At $A=2\pi$,
+$\exp(\pi Q/2)=Q$, giving every component in
+\eqref{eq:horizontal-whole-state-return}. This uses all content
+in $\mathcal H_-$, with no finite-degree truncation. The same
+endpoint $U_Q$ acts on the compact content and intertwines the
+common modes as in Section~\ref{sec:dirac-modes}.
+\end{proof}
+
+An explicit representative travels radially from $0$ to $r\nu_0$,
+traverses the circle once with increasing $\varphi$, and returns
+along the same radial segment. The two radial pieces have $W=b=0$.
+On the circle $z^\dagger\dd z=0$ and
+\[
+ e=\frac{\dd z}{s},\qquad
+ W=\frac{\dd z\,z^\dagger-z\,\dd z^\dagger}{s(s+1)}
+   =-\left(\frac1s-1\right)Q\,\dd\varphi.
+\]
+The enclosed area and circle length are
+\begin{equation}
+ A(r)=8\pi\left(\frac1s-1\right),\qquad
+ L_{\rm circle}(r)=\frac{4\pi r}{s}.
+ \label{eq:explicit-holonomy-loop}
+\end{equation}
+Thus $r=3/5$, $s=4/5$ give $A=2\pi$, geodesic radius
+$2\log2$, and circle length $3\pi$. The radial segments contribute
+no area; their total length is $4\log2$.
+
+The connection used here is the curved projected connection in
+\eqref{eq:cartan}, not the flat full Maurer--Cartan derivative.
+The plane, and hence this realization, depends on the input frame.
+It consequently retains the state dependence of $Q_\Sigma$.
+More generally, $A=2\pi+8\pi n$, $n\in\mathbb Z$, gives the same
+canonical endpoint. Loops of the same signed area also need not
+have the same shape, length, or parametrization. The proposition
+establishes an exact horizontal realization of the implemented
+endpoint map; it does not specify a dynamically selected history
+or assign a physical time to a return.
+
+\subsection{Kernel representations and their common modes}
+\label{sec:dirac-modes}
+The kinetic operator acts on the section spaces selected by the
+kernels. We first identify those actual modes and their relation across
+the two faces, then connect the compact modes to a first-order spinorial
+operator. The larger algebra of possible charged representations is
+developed afterward in Section~\ref{sec:charged-representations}.
+
+With the pullback convention, the compact section space is
+$\mathcal H_+=\Sym^3((\C^3)^*)$, of dimension ten. Restricting this
+$SU(3)$ representation to its embedded $U(2)$ gives
+\begin{equation}
+ \boxed{\mathcal H_+|_{U(2)}=
+ \mathbf1_{6}\oplus\mathbf2_{3}\oplus\mathbf3_{0}\oplus\mathbf4_{-3}.}
+\end{equation}
+The subscripts are charges for $Y=i\diag(1,1,-2)$. This branching
+restricts the left $SU(3)$ action on the section space. The right
+equivariance defining the associated line bundle remains the scalar
+character $j=0$, $|q|=6$ used in the Bochner calculation above.
+For the restricted left generators, the corresponding Casimirs are
+$C_3=12I$, $C_2=2j(j+1)I$, and $C_1=q^2I/6$ on the displayed
+summands. Hypercharge conventions are introduced in
+Section~\ref{sec:charged-representations}.
+
+\subsubsection{The common finite mode sector}
+The kernel expansions themselves give a direct comparison:
+\begin{align}
+ K_+(z,w)&=\sum_{|\alpha|\leq3}
+ \frac{3!}{\alpha!(3-|\alpha|)!}\,z^\alpha\bar w^\alpha,\\
+ K_-(z,w)&=\sum_{\alpha\in\mathbb N^2}
+ \frac{(|\alpha|+2)!}{2\alpha!}\,z^\alpha\bar w^\alpha.
+\end{align}
+The compact kernel has degrees $0\leq k\leq3$, while the ball kernel
+has all $k\geq0$. Each degree is an $SU(2)$ multiplet of dimension
+$k+1$ and spin $j=k/2$. Consequently the first four $SU(2)$ types
+$\mathbf1,\mathbf2,\mathbf3,\mathbf4$ occur on both faces. Here
+``spin'' labels the stabilizer representation; a physical spacetime-spin
+interpretation has not been imposed.
+
+\begin{proposition}[The common finite mode sector]
+There is an explicit unitary $SU(2)$ intertwiner onto the degree-at-most-three
+subspace of the ball kernel space. For $|\alpha|=k\leq3$, set
+\begin{equation}
+ \boxed{Tz^\alpha=
+ \sqrt{\frac{(k+2)!(3-k)!}{12}}\,z^\alpha,
+ \qquad T:\mathcal H_+\longrightarrow\mathcal H_-^{\leq3}.}
+ \label{eq:shared-modes}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The four scale factors are $1,1,\sqrt2,\sqrt{10}$. A monomial's squared
+norm is the reciprocal of its kernel coefficient, which proves unitarity.
+The map is scalar on each homogeneous degree, which proves the
+intertwining property.
+\end{proof}
+In particular, for the fixed-return update
+$Q\in SU(2)$ derived above,
+\begin{equation}
+ \boxed{T U_Q^+=U_Q^- T.}
+\end{equation}
+This is a common ten-dimensional sector for the represented finite
+return. Its precise behavior under noncompact transformations is
+calculated below.
+
+To compare the full $U(2)$ representations one must also keep the
+kernel-line character. Write $\delta=\det U$. The same embedded
+$h=\diag(U,\delta^{-1})$ acts on coordinates by $z\mapsto\delta Uz$,
+and on the kernel sections, in the pullback convention, by
+\begin{equation}
+ (\pi_\epsilon(h)f)(z)=\delta^{3\epsilon}
+                   f(\delta^{-1}U^{-1}z).
+\end{equation}
+On the central circle $U=e^{it}I_2$, degree $k$ therefore has charge
+\begin{equation}
+ \boxed{q_{\epsilon,k}=6\epsilon-3k.}
+\end{equation}
+The compact charges are $6,3,0,-3$; the noncompact charges are
+$-6,-9,-12,-15,\ldots$. Thus the common $SU(2)$ types are not identical
+charged $U(2)$ types in these fixed conventions. More precisely,
+\begin{equation}
+ \mathcal H_+|_{U(2)}\simeq
+ (\det U)^6\otimes\mathcal H_-^{\leq3}|_{U(2)}.
+\end{equation}
+The determinant twist adds $12$ to each charge and makes
+\eqref{eq:shared-modes} an intertwiner for the twisted $U(2)$ action.
+The determinant character records exactly how the shared stabilizer
+multiplets transform in the two kernel-line realizations.
+
+\subsubsection{Noncompact generators and the finite sector}
+\label{sec:noncompact-mixing}
+Write $V_{\leq3}=\mathcal H_-^{\leq3}$. The ball action and its unitary
+kernel multiplier take the form
+\begin{equation}
+ \begin{gathered}
+ g=\begin{pmatrix}A&b_0\\c^\dagger&d\end{pmatrix}\in SU(2,1),\qquad
+ g\cdot z=\frac{Az+b_0}{c^\dagger z+d},\qquad j(g,z)=c^\dagger z+d,\\
+ (\pi_-(g)f)(z)=j(g^{-1},z)^{-3}f(g^{-1}\cdot z).
+ \end{gathered}
+ \label{eq:bergman-group-action}
+\end{equation}
+This is the unweighted Bergman representation; its differential
+operators are discussed more generally in \cite{christensen-deng}.
+The multiplier agrees with the previously displayed $U(2)$ character.
+
+\begin{proposition}[Stabilizer of the finite noncompact sector]
+For the action \eqref{eq:bergman-group-action},
+\begin{equation}
+ \boxed{\{g\in SU(2,1):\pi_-(g)V_{\leq3}=V_{\leq3}\}=U(2),}
+ \label{eq:finite-sector-stabilizer}
+\end{equation}
+where $U(2)$ is embedded as in \eqref{eq:bundle}.
+\end{proposition}
+\begin{proof}
+If $g$ preserves $V_{\leq3}$, the image of its constant polynomial is
+$j(g^{-1},z)^{-3}$ and must be a polynomial $p(z)$. Hence
+$p(z)j(g^{-1},z)^3=1$ on the ball and therefore as a polynomial identity.
+The only polynomial units are nonzero constants, so the lower-left
+block of $g^{-1}$ vanishes. The $SU(2,1)$ relations then force its
+upper-right block to vanish as well, placing $g$ in the embedded
+$U(2)$. Conversely, that group acts by linear coordinate substitutions
+and a scalar character, preserving every homogeneous degree.
+\end{proof}
+
+The leakage into higher degrees is explicit. Let
+$\mathcal N=z_1\partial_1+z_2\partial_2$ be the degree operator and set
+\begin{equation}
+ X_v=\begin{pmatrix}0&v\\v^\dagger&0\end{pmatrix},\qquad v\in\C^2.
+\end{equation}
+For $g_t=\exp(tX_v)$, expansion of \eqref{eq:bergman-group-action}
+gives $g_t^{-1}\cdot z=z-tv+t(v^\dagger z)z+O(t^2)$ and
+$j(g_t^{-1},z)^{-3}=1+3t(v^\dagger z)+O(t^2)$. Consequently
+\begin{equation}
+ \boxed{\dd\pi_-(X_v)=-v\cdot\partial+(v^\dagger z)(\mathcal N+3).}
+ \label{eq:noncompact-generator}
+\end{equation}
+On a nonzero homogeneous cubic $p_3$, the quartic component is
+$6(v^\dagger z)p_3$, which is nonzero for $v\ne0$. Compact generators
+preserve degree and cannot cancel this component. Thus the Lie algebra
+stabilizer is exactly $\mathfrak u(2)$ as well.
+
+Two algebraic modifications clarify the meaning of this result. In
+the complexified algebra $\mathfrak{sl}_3(\C)$, the block-upper-triangular
+parabolic acts by degree-preserving fields and lowering derivatives,
+so it preserves $V_{\leq3}$. Its intersection with
+$\mathfrak{su}(2,1)$ is only $\mathfrak u(2)$. In the Bergman inner
+product, $\partial_i^\dagger=z_i(\mathcal N+3)$, so retaining lowering
+operators alone does not give a noncompact unitary action on the
+finite sector. Alternatively, continuing the representation weight
+from $3$ to $-3$ replaces $\mathcal N+3$ by $\mathcal N-3$ in the
+raising term and changes the diagonal character accordingly. This
+gives the finite cubic $\mathfrak{sl}_3(\C)$ representation. Its
+$SU(2,1)$ action is not unitary for the positive Bergman inner product.
+
+Orthogonal projection also changes the algebra. If $P$ projects onto
+$V_{\leq3}$, put $L=\partial_1$ and $R=z_1(\mathcal N+3)$. Directly on
+$p=z_1^3$,
+\begin{equation}
+ P[L,R]Pp=9p,\qquad [PLP,PRP]p=-15p.
+ \label{eq:compression-defect}
+\end{equation}
+The finite modes therefore form an exact sector for the stabilizer
+and the quarter-turn return. Noncompact displacement couples them to
+the higher-degree states of the same Hilbert space; projecting those
+states away defines a modified operator problem.
+
+\subsubsection{The larger representation space}
+
+The same ten-dimensional representation is irreducible under the full
+$SU(3)$. Its commuting endomorphisms have complex dimension one.
+Thus an independent commuting weak $SU(2)$ cannot act nontrivially on
+this space alone. Independent left and right factors act on the larger
+matrix-coefficient space
+\begin{equation}
+ L^2(SU(3))=\widehat\bigoplus_V V\otimes V^*,
+\end{equation}
+where the right factor supplies multiplicities. Dualizing reverses the
+charges above without changing the Casimir eigenvalues. The left and right actions are therefore simultaneously represented on
+the Hilbert space of frame functions.
+
+\subsubsection{The kernel modes as Dirac zero modes}
+The complex geometry supplies a canonical spin$^c$ structure on either
+face. On $\CP^2$ this is essential: if $H=c_1(\mathcal O(1))$, then
+$w_2(T\CP^2)=H\bmod2\ne0$, so the manifold is not spin. The canonical
+spinor bundle, its parity grading, and its spin$^c$ determinant line are
+\begin{equation}
+ \begin{gathered}
+ S=\Lambda^{0,*}T^*X,\qquad \mathcal D_{\rm can}=K_X^{-1},\\
+ S^+=\Lambda^{0,0}\oplus\Lambda^{0,2},\qquad S^-=\Lambda^{0,1}.
+ \end{gathered}
+\end{equation}
+Here $K_X=\Lambda^{2,0}T^*X$ is the canonical bundle, distinguished
+from the reproducing kernel $K_\epsilon(z,w)$. On the compact face
+$\mathcal D_{\rm can}=L^{-3}=\mathcal O(3)=\mathcal L_K$.
+The metric and Chern connections give \cite{dai,dolan-nash-spinc}
+\begin{equation}
+ D=\sqrt2(\bar\partial+\bar\partial^*),\qquad
+ D^2=2\Delta_{\bar\partial}.
+\end{equation}
+
+To realize the existing compact kernel states as spinor modes, twist
+these canonical spinors by the kernel line itself:
+\begin{equation}
+ S_3=S\otimes\mathcal O(3),\qquad
+ D_3=\sqrt2(\bar\partial_{\mathcal O(3)}
+                     +\bar\partial_{\mathcal O(3)}^*),\qquad
+ \mathcal D_3=\mathcal D_{\rm can}\otimes\mathcal O(3)^2
+            =\mathcal O(9).
+ \label{eq:twisted-dirac}
+\end{equation}
+The twisting line is $\mathcal O(3)$; the twisted spin$^c$ determinant
+line is $\mathcal O(9)$.
+\begin{proposition}[The compact kernel as a Dirac kernel]
+For the operator in \eqref{eq:twisted-dirac},
+\begin{equation}
+ \boxed{\ker D_3=H^0(\CP^2,\mathcal O(3))=\mathcal H_+,
+        \qquad\dim_\C\ker D_3=\binom52=10.}
+ \label{eq:dirac-kernel}
+\end{equation}
+These modes all have positive geometric parity.
+\end{proposition}
+\begin{proof}
+The identity $D_3^2=2\Delta_{\bar\partial_{\mathcal O(3)}}$ identifies
+zero modes with harmonic Dolbeault forms. On the compact K\"ahler
+manifold, these represent $H^{0,r}(\CP^2,\mathcal O(3))$.
+Kodaira vanishing applies because
+$\mathcal O(3)=K_X\otimes\mathcal O(6)$ with $\mathcal O(6)$ positive,
+so the groups of positive degree vanish. Degree zero consists of the
+homogeneous cubic polynomials in three variables and has dimension ten.
+\end{proof}
+The untwisted canonical
+operator has only the constant zero mode. As an independent topological
+check, $\int_{\CP^2}H^2=1$ and the signature is $1$, so
+\begin{equation}
+ \operatorname{ind}D_3^+
+ =\frac{\int_{\CP^2}c_1(\mathcal D_3)^2-1}{8}
+ =\frac{81-1}{8}=10.
+\end{equation}
+The vanishing statement, rather than the index alone, excludes
+additional zero modes of opposite parity.
+
+\subsubsection{Why zero Dirac eigenvalue agrees with the metric calculation}
+The Bochner eigenvalue $3$ found in Section~\ref{sec:compact-operator}
+and the Dirac eigenvalue $0$ describe different operators on the same
+holomorphic sections. Their relation is explicit. With Clifford
+convention $c(v)^2=-|v|^2$ and
+$c(\omega_X)|_{\Lambda^{0,r}}=i(2r-2)$, the spin$^c$
+Lichnerowicz formula is
+\begin{equation}
+ D_3^2=\nabla_{S_3}^*\nabla_{S_3}+\frac{R_X}{4}
+                       +\frac12c(F_{\mathcal D_3}).
+ \label{eq:lichnerowicz}
+\end{equation}
+Our normalization gives $R_X=6$ and, by
+\eqref{eq:kernel-curvature},
+$F_{\mathcal D_3}=3F_K=-\tfrac92 i\omega_X$. On degree-zero forms,
+the scalar and line-curvature terms total $3/2-9/2=-3$. Hence
+\begin{equation}
+ \boxed{D_3^2|_{\Omega^{0,0}(\mathcal O(3))}
+       =\nabla_{\mathcal O(3)}^*\nabla_{\mathcal O(3)}-3,
+       \qquad D_3^2|_{\mathcal H_+}=3-3=0.}
+ \label{eq:dirac-bochner-bridge}
+\end{equation}
+This is a direct link between the metric's covariant kinetic operator
+and the kernel's finite state space.
+
+The fixed-return $Q\in SU(2)$ in Section~\ref{sec:drk-update} acts by a
+holomorphic isometry and has the induced lift to forms and
+$\mathcal O(3)$. It preserves the Chern connection and the metric adjoint,
+so its spinor action satisfies
+\begin{equation}
+ U_Q^{S_3}D_3=D_3U_Q^{S_3},\qquad
+ U_Q^{S_3}|_{\ker D_3}=U_Q^+.
+ \label{eq:drk-dirac-equivariance}
+\end{equation}
+The same represented frame return therefore preserves both the kinetic
+operator and its ten zero modes. Their $SU(3)$ representation is
+$\Sym^3((\C^3)^*)$, as before. Here parity is the even--odd grading of Dolbeault forms. The charged
+representations developed next describe the broader joint symmetry
+algebra. On the noncompact face the same local spin$^c$ construction
+exists; the ten-mode statement above concerns the compact global operator.
+
+\section{Symmetry representations and Lorentzian fibers}
+\label{sec:charged-representations}
+The left--right action on the compact carried-frame geometry has a
+concrete determinant description. We derive it first and then examine
+its charged tensor representations and its rank-two Hermitian fibers
+(see also \cite{symmetries-note}).
+
+\subsection{The joint determinant group}
+Let $V_0\simeq\C^3$ and $W_0\simeq\C^2$
+be independent Hermitian representation spaces, and fix a nonzero
+joint volume $\Omega\in\det V_0\otimes\det W_0$. Its unitary stabilizer is
+\begin{equation}
+ G_{\det}=S(U(3)\times U(2))
+ =\{(v,w):\det v\det w=1\}.
+ \label{eq:det-group}
+\end{equation}
+The two representation factors correspond to the commuting left and
+right actions through the following explicit map.
+
+\begin{proposition}[The faithful joint symmetry]
+The faithful left--right symmetry \eqref{eq:joint-action} is isomorphic
+to $S(U(3)\times U(2))$. Write $\delta=\det U$. For the convention
+$(a,U):g\mapsto a g\,\diag(U,\delta^{-1})^{-1}$, the map is
+\begin{equation}
+ \boxed{\Psi([(a,U)])=(\delta a,\delta^{-2}U),\qquad
+        \Psi:G_{\rm joint}\overset{\sim}{\longrightarrow}G_{\det}.}
+ \label{eq:joint-determinant-map}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Before quotienting, its kernel is
+$\{(\omega I_3,\omega I_2):\omega^3=1\}$, exactly the kernel of the
+left--right action. To see surjectivity, given $(v,w)\in G_{\det}$,
+choose $\delta^3=\det v$ and set $a=\delta^{-1}v$, $U=\delta^2w$.
+Then $a\in SU(3)$ and $\det U=\delta$; the three choices give the same
+quotient class. Thus the two group descriptions agree, with an explicit
+translation of their central characters.
+\end{proof}
+
+\subsection{The quotient fixes a charge compatibility rule}
+A covering map with primitive circle coordinate $\zeta\in U(1)$ is
+\begin{equation}
+ \Phi(A,B,\zeta)=(\zeta^{-2}A,\zeta^3B),\qquad
+ A\in SU(3),\quad B\in SU(2).
+ \label{eq:det-cover}
+\end{equation}
+Solving $\zeta^{-2}A=I_3$ and $\zeta^3B=I_2$ gives
+$\zeta^6=1$. Its kernel is generated by
+$(e^{2\pi i/3}I_3,-I_2,e^{i\pi/3})$ and has order six. The weights
+of $V_0,W_0$ are therefore $q_{\det}=-2,3$, respectively, with
+$3(-2)+2(3)=0$. If color triality is $t\in\mathbb Z/3$ and the
+$SU(2)$ center acts as $(-1)^s$, a representation descends precisely when
+\begin{equation}
+ \boxed{q_{\det}+2t+3s\equiv0\pmod6.}
+ \label{eq:charge-descent}
+\end{equation}
+Under \eqref{eq:joint-determinant-map}, the cover
+\eqref{eq:det-cover} corresponds to $[(A,\zeta^{-1}B)]$.
+In particular this circle reverses the original right-central
+parameter $U=e^{it}I_2$. Its weight $q_{\det}$ must not be silently
+identified with the right-circle weight $q$ in the Casimir calculation.
+
+Choose the conventional hypercharge normalization
+$Y_{\rm hyp}=q_{\det}/6$. Tensor products add weights, duals reverse
+them, and exterior powers give the following representations
+\cite{baez-huerta}:
+\begin{center}
+\small
+\begin{tabular}{llll}
+\toprule
+Construction & $(SU(3),SU(2))$ & $Y_{\rm hyp}$ & Usual assignment\\
+\midrule
+$V_0\otimes W_0$ & $(\mathbf3,\mathbf2)$ & $1/6$ & $q_L$\\
+$\Lambda^2V_0$ & $(\overline{\mathbf3},\mathbf1)$ & $-2/3$ & $u_R^c$\\
+$V_0^*$ & $(\overline{\mathbf3},\mathbf1)$ & $1/3$ & $d_R^c$\\
+$W_0^*$ & $(\mathbf1,\mathbf2)$ & $-1/2$ & $\ell_L$\\
+$\Lambda^2W_0$ & $(\mathbf1,\mathbf1)$ & $1$ & $e_R^c$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column gives the conventional names for these internal
+transformation laws, in left-handed Weyl notation with $c$ denoting
+charge conjugation. The combination $Q_{\rm em}=T_3+Y_{\rm hyp}$ gives the
+usual electric charges, while its identification as the unbroken
+electromagnetic generator requires an electroweak breaking mechanism.
+The same representation algebra includes the scalar-doublet type $W_0$.
+
+\subsection{A global determinant realization and its connection}
+The determinant representation has a global bundle realization over
+$X_+$. Taking a trivial rank-three carrier and the tangent bundle gives
+$\det\underline\C^3\otimes\det T^{1,0}\CP^2=\mathcal O(3)$, which has
+no globally nowhere-vanishing joint volume. One explicit determinant
+canceling choice, using the tautological line $L=\mathcal O(-1)$, is
+\begin{equation}
+ \mathcal V=L\otimes\underline\C^3,\qquad
+ \mathcal W=T^{1,0}\CP^2,\qquad
+ \det\mathcal V\otimes\det\mathcal W
+       =L^3\otimes L^{-3}\simeq\underline\C.
+ \label{eq:det-bundles}
+\end{equation}
+A fixed ambient volume supplies the trivialization. This gives a global
+bundle on which the determinant constraint makes sense. Its connection can be written entirely in terms of the carrier and
+tangent connections already obtained.
+
+Using the flat connection on $\underline\C^3$ and the canonical
+connections already computed, the block connection in this realization is
+\begin{equation}
+ \mathcal A_0=\diag(-2ibI_3,\ W+3ibI_2),\qquad \tr\mathcal A_0=0.
+ \label{eq:joint-canonical-connection}
+\end{equation}
+Its rank-three curvature is $-2ifI_3$, whose traceless part vanishes.
+A general connection preserving the same Hermitian structures and joint
+volume has local form
+\begin{equation}
+ \mathcal A=\diag(C-2i\beta I_3,\ \mathcal W_2+3i\beta I_2),\qquad
+ C\in\su(3),\quad\mathcal W_2\in\su(2),\quad\beta\text{ real}.
+ \label{eq:joint-general-connection}
+\end{equation}
+Here $C,\mathcal W_2,\beta$ are one-forms. The induced connection on
+$\mathcal V\otimes\mathcal W$, carrying the $V_0\otimes W_0$
+representation, has central coefficient $i(-2+3)\beta=i\beta$;
+the same tensor rules produce the remaining table entries. Equation
+\eqref{eq:joint-canonical-connection} realizes the specific choice
+$C=0$, $\mathcal W_2=W$, $\beta=b$. The traceless rank-three curvature of the general connection is
+$F_C=\dd C+C\wedge C$; the canonical background corresponds to $C=0$.
+
+\subsection{The Hermitian square and its Lorentzian form}
+Let $\mathcal S=E$ be the rank-two Hermitian carrier complement. Its
+Hermitian endomorphisms form a real rank-four associated bundle
+$\mathcal V_{\rm L}=\operatorname{Herm}(\mathcal S)$.
+Using the Hermitian metric to identify $\overline{\mathcal S}$ with
+$\mathcal S^*$, this is the Hermitian real part of
+$\mathcal S\otimes\overline{\mathcal S}$.
+
+\begin{proposition}[Lorentzian determinant on the rank-two fibers]
+The quadratic form and its polarization
+\begin{equation}
+ q(X)=\det X,\qquad
+ \eta(X,Y)=\frac12\bigl[\tr X\,\tr Y-\tr(XY)\bigr]
+ \label{eq:lorentz-polarization}
+\end{equation}
+define a global fiber metric of signature $(1,3)$ on $\mathcal V_{\rm L}$.
+The identity endomorphism is an invariant timelike section, and its
+orthogonal complement is the traceless three-dimensional representation.
+\end{proposition}
+\begin{proof}
+In a unitary frame use the Pauli matrices to write
+\begin{equation}
+ X=x^0I+\sum_{a=1}^3x^a\sigma_a
+ =\begin{pmatrix}x^0+x^3&x^1-ix^2\\x^1+ix^2&x^0-x^3\end{pmatrix}.
+\end{equation}
+Since $\tr(\sigma_a)=0$ and $\tr(\sigma_a\sigma_b)=2\delta_{ab}$,
+\begin{equation}
+ \boxed{\det X=(x^0)^2-(x^1)^2-(x^2)^2-(x^3)^2.}
+ \label{eq:lorentz-determinant}
+\end{equation}
+Unitary changes of frame act by $X\mapsto UXU^\dagger$ and preserve
+both trace and determinant, so the form and the section $I$ are global.
+\end{proof}
+
+The central phase cancels in this action:
+$e^{i\theta}X e^{-i\theta}=X$. The scalar coordinate
+$x^0=\tfrac12\tr X$ is the singlet in $\mathbf1\oplus\mathbf3$.
+The $SU(2)$ factor rotates the three traceless directions. Fiberwise,
+the determinant-preserving action extends to
+\begin{equation}
+ X\longmapsto AXA^\dagger,\qquad A\in SL(2,\C),\qquad
+ SL(2,\C)/\{\pm I\}\simeq SO^+(1,3).
+ \label{eq:lorentz-action}
+\end{equation}
+For example, $A=\exp(\chi\sigma_3/2)$ transforms
+$x^0$ to $x^0\cosh\chi+x^3\sinh\chi$ and $x^3$ to
+$x^3\cosh\chi+x^0\sinh\chi$, giving a boost directly.
+A single nonzero spinor gives the future-null matrix
+$X=\psi\psi^\dagger$, with determinant zero.
+
+The connection already calculated on $\mathcal S$ induces
+\begin{equation}
+ D_0 X=\dd X+[W+ibI_2,X]=\dd X+[W,X],\qquad
+ D_0^2X=[F_W,X].
+ \label{eq:hermitian-transport}
+\end{equation}
+It preserves $\eta$ and the time section $I$. The finite return acts
+as $X\mapsto QXQ^\dagger$ and rotates the traceless components. Thus
+the Lorentzian quadratic form and its canonical transport are explicit
+structures of the representation bundle. Their construction uses the
+rank-two fibers and makes no identification of this bundle with
+$T\CP^2$. A spacetime application would specify physical displacements
+in these fibers and their dynamics. Section~\ref{sec:lorentz-coupling}
+gives an explicit compatibility condition and identifies the restriction
+imposed by the canonical transport.
+
+\subsubsection{Inducing the connection from the full kernel transport}
+\label{sec:full-kernel-lorentz}
+The finite carrier action allows this connection to be derived without
+discarding the noncompact transformations or the line multiplier.
+Write $z'=g\cdot z$ and use the adapted section $s_\epsilon$ of
+Section~\ref{sec:frame-transport}. The compensating frame change is
+\begin{equation}
+ h(g,z)=s_\epsilon(z')^{-1}g\,s_\epsilon(z)
+ =\diag\bigl(U(g,z),\zeta(g,z)\bigr),\qquad
+ U(g,z)\in U(2).
+ \label{eq:kernel-unitary-compensator}
+\end{equation}
+Indeed, both frames have the same distinguished line. For its normalized
+vector $\ell(z)=(z,1)^t/\sqrt{B(z)}$, the denominator law gives
+\[
+ g\ell(z)=\frac{j(g,z)}{|j(g,z)|}\ell(z'),\qquad
+ \zeta(g,z)=\frac{j(g,z)}{|j(g,z)|},\qquad
+ \det U(g,z)=\zeta(g,z)^{-1}.
+\]
+The restriction to the orthogonal complement is unitary, also on the
+noncompact face, where the negative of the restricted carrier form
+is positive definite. The normalized kernel multiplier is likewise
+only a phase:
+\[
+ m_\epsilon(g,z)
+ \sqrt{\frac{K_\epsilon(z',z')}{K_\epsilon(z,z)}}
+ =\zeta(g,z)^{3\epsilon}.
+\]
+Consequently the full induced action on the Hermitian fiber is
+\begin{equation}
+ \boxed{X\longmapsto U(g,z)XU(g,z)^\dagger,\qquad I\longmapsto I.}
+ \label{eq:full-kernel-hermitian-action}
+\end{equation}
+
+To obtain continuous parallel transport, project the flat carrier
+derivative onto its moving complement. If $F$ comprises the first
+two columns of $s_\epsilon$ and
+$J_\epsilon=\diag(\epsilon I_2,1)$, then
+\begin{equation}
+ A_E=\epsilon F^\dagger J_\epsilon\dd F=W+ibI_2,
+ \qquad F^\dagger J_\epsilon F=\epsilon I_2.
+ \label{eq:projected-kernel-connection}
+\end{equation}
+Differentiating the second identity proves $A_E^\dagger=-A_E$.
+Thus on Hermitian fibers the connection is exactly $D_0$ in
+\eqref{eq:hermitian-transport}, with no Hermitian traceless boost term.
+The horizontal block $e$ describes the movement of the complement
+and generates its curvature through \eqref{eq:fw}; it is retained in
+this calculation. The finite group action is the equivariance law
+of this projected connection. A group-orbit lift need not itself
+be a horizontal lift for parallel transport.
+
+For a concrete noncompact test, take $g_\chi$ from
+\eqref{eq:full-carrier-boost}. Then
+\begin{equation}
+ z_\chi=(\tanh\chi,0),\qquad
+ s_-(z_\chi)=g_\chi,\qquad h(g_\chi,0)=I_3.
+ \label{eq:radial-boost-compensator}
+\end{equation}
+Along this curve $W=b=0$. The carrier boost moves the base point,
+while its Hermitian-fiber map in the adapted frames is the identity.
+Its real kernel normalization is therefore not a Lorentz boost
+coefficient.
+
+There is also a uniqueness statement on the unframed homogeneous
+base. The difference of two invariant Lorentz connections would give
+a $U(2)$-equivariant real-linear map from the tangent module to
+$\mathfrak{so}(1,3)$. The central element $U=e^{i\pi/3}I_2$ acts
+on the former by $(\det U)U=-I_2$ and on the latter trivially.
+Such a map must vanish. Hence $D_0$ is the unique invariant Lorentz
+connection on this associated bundle over $X_\epsilon$.
+
+\subsubsection{A carried contraction into Lorentz connections}
+\label{sec:derived-boosts}
+The retained frame supplies more structure than the unframed base:
+its first column is a unit tangent vector $\nu$. Let $\mathcal Q_\epsilon$
+be the bundle of unit vectors in the complex tangent module, with
+tautological vector $\nu$; the full retained-frame bundle maps to
+$\mathcal Q_\epsilon$ by taking its first column. All forms in this
+paragraph are pulled back to that bundle. The soldering form $e$ and
+$\nu$ transform by the same isotropy representation
+$\rho(U)=(\det U)U$.
+
+For a $2\times2$ matrix write $M_0=M-\tfrac12\tr(M)I_2$.
+Contracting the two horizontal blocks of \eqref{eq:cartan} with the
+carried vector gives
+\begin{equation}
+ \boxed{\mathcal C_{\epsilon,\nu}
+   =\frac12(e\nu^\dagger-\epsilon\nu e^\dagger)_0.}
+ \label{eq:dual-frame-contraction}
+\end{equation}
+This contraction uses the existing soldering form and carried direction;
+it introduces no independent one-form. It defines an additional
+connection on the Hermitian representation bundle. By
+Section~\ref{sec:full-kernel-lorentz}, this contraction is distinct
+from the canonical connection induced by the full kernel transport.
+
+\begin{proposition}[Rotational and boost forms from the two faces]
+The form $\mathcal C_{\epsilon,\nu}$ transforms by conjugation under
+$U(2)$. On the compact face it is anti-Hermitian and traceless; on the
+noncompact face it is Hermitian and traceless. In particular
+\begin{equation}
+ \mathcal B_\nu:=\mathcal C_{-,\nu},\qquad
+ \mathcal A_\nu=W+\mathcal B_\nu
+ \label{eq:derived-lorentz-connection}
+\end{equation}
+defines a Lorentz connection on the pulled-back Hermitian bundle over
+$\mathcal Q_-$. Its boost part is calculated from the noncompact
+soldering form and the retained vector.
+\end{proposition}
+\begin{proof}
+The determinant phases in $e\nu^\dagger$ and $\nu e^\dagger$ cancel,
+so the contraction transforms as $U\mathcal C_{\epsilon,\nu}U^\dagger$.
+Taking the adjoint proves the two reality statements. A Hermitian
+traceless matrix acts on Hermitian fibers by $X\mapsto BX+XB$, the
+infinitesimal boost action in \eqref{eq:lorentz-action}. Adding such a
+tensorial one-form to $W$ gives a connection preserving the determinant
+metric. The central inhomogeneous term in a $U(2)$ change of frame
+cancels in this action on Hermitian fibers.
+\end{proof}
+
+More generally, every real constant $c$ gives a Lorentz connection
+\begin{equation}
+ \mathcal A_\nu(c)=W+c\mathcal B_\nu,\qquad
+ \mathcal A_\nu=\mathcal A_\nu(1).
+ \label{eq:carried-lorentz-family}
+\end{equation}
+This follows from the same conjugation law and tracelessness.
+The contraction specifies the member $c=1$; covariance alone does
+not select that member. Its compatibility with a Lorentz coframe
+is examined in Section~\ref{sec:lorentz-coupling}.
+
+In a carried frame with $\nu=(1,0)^t$, write $e=(\alpha,\beta)^t$.
+Then the three boost coefficients are explicit:
+\begin{equation}
+ \boxed{\mathcal B_\nu
+ =\frac12\begin{pmatrix}
+ \operatorname{Re}\alpha&\bar\beta\\
+ \beta&-\operatorname{Re}\alpha
+ \end{pmatrix}
+ =\frac12\bigl[(\operatorname{Re}\beta)\sigma_1
+       +(\operatorname{Im}\beta)\sigma_2
+       +(\operatorname{Re}\alpha)\sigma_3\bigr].}
+ \label{eq:derived-boost-components}
+\end{equation}
+The map from four real horizontal directions to these three
+coefficients has kernel $e=i t\nu$, $t\in\mathbb R$. The complementary
+one-form is $\operatorname{Im}(\nu^\dagger e)$. The factor $1/2$ uses
+the spinorial boost generators $\sigma_a/2$. Compact duality is visible
+directly in the contraction:
+$\mathcal C_{+,\nu}(ie)=i\mathcal C_{-,\nu}(e)$.
+
+Its curvature is also determined by the retained geometry. Put
+$D\nu=\dd\nu+(W+3ibI_2)\nu$ and use the torsion equation $De=0$.
+Differentiating \eqref{eq:dual-frame-contraction} gives
+\begin{align}
+ F_{\mathcal A_\nu}
+ &=F_W+\mathcal B_\nu\wedge\mathcal B_\nu+D_W\mathcal B_\nu,
+ \label{eq:derived-boost-curvature}\\
+ D_W\mathcal B_\nu
+ &=\frac12\bigl[(D\nu)\wedge e^\dagger
+                 -e\wedge(D\nu)^\dagger\bigr]_0.
+ \label{eq:boost-curvature-carried-vector}
+\end{align}
+The first two terms are rotational; the last is boost-valued. It need
+not vanish. For example, take a vertical vector $V$ with
+$D\nu(V)=i\nu$ and a connection-horizontal vector $H$ with
+$e(H)=i\nu$. Then $e(V)=0$, $D\nu(H)=0$, and
+\begin{equation}
+ F_{\mathcal A_\nu}(V,H)=(\nu\nu^\dagger)_0\ne0.
+ \label{eq:mixed-boost-curvature}
+\end{equation}
+This is a pure boost curvature. Its anticommutator action annihilates
+no timelike Hermitian matrix, so this connection on the carried-vector
+bundle cannot preserve a timelike section. It is therefore more than
+a Lorentz change of frame of the original compact connection.
+
+The retained direction is essential to this construction. At a point
+of the unframed base, the tangent module transforms as
+$(\det U)U$, while the boost module transforms by conjugation and has
+trivial central character. Thus a $U(2)$-equivariant real-linear map
+from the tangent module alone to the boost module is zero: the central
+circle rotates the former and fixes the latter. The vector $\nu$
+supplies the conjugate factor in \eqref{eq:dual-frame-contraction}.
+The family is covariant on the retained geometry, with the base point
+and $\nu$ transported together. It does not identify the Lie algebras
+$\mathfrak{su}(2,1)$ and $\mathfrak{sl}_2(\C)$ or identify its members
+with the original torsion-free tangent connection.
+
+\subsubsection{The horizontal return and the restricted spin covering}
+\label{sec:horizontal-spin-transport}
+The horizontal realization in Section~\ref{sec:horizontal-return}
+allows an exact comparison with $\mathcal A_\nu=W+\mathcal B_\nu$.
+Choose the initial frame as coordinate basis, so
+$\nu_0=e_1$, $\mu_0=e_2$, and $Q=J$. Throughout this subsection
+$e_1,e_2$ are constant coordinate vectors, while $e$ denotes the
+soldering form. On the totally real plane, write
+$W=wJ$ and $e=e^1e_1+e^2e_2$ with real one-forms $e^1,e^2$.
+The real carrier subgroup has Lie algebra generated by
+\[
+ J_* =\diag(J,0),\qquad P_1=P_-(e_1),\qquad P_2=P_-(e_2).
+\]
+Its brackets and their spinorial realization are
+\begin{equation}
+ \begin{gathered}
+ [P_1,P_2]=J_*,\qquad [J_*,P_1]=-P_2,\qquad [J_*,P_2]=P_1,\\
+ \rho_*(J_*)=\frac J2,\qquad
+ \rho_*(P_1)=\frac{\sigma_3}2,\qquad
+ \rho_*(P_2)=\frac{\sigma_1}2.
+ \end{gathered}
+ \label{eq:real-plane-spin-cover}
+\end{equation}
+Direct Pauli-matrix multiplication verifies all three brackets.
+Thus $\rho_*$ is the Lie algebra identification underlying the local
+spin covering $SL(2,\mathbb R)\to SO_0(2,1)$. Here it applies to
+the three-dimensional real carrier subalgebra, rather than to all
+of $\su(2,1)$.
+
+\begin{proposition}[Half-angle transport on the carried real plane]
+\label{prop:horizontal-spin-return}
+Let $\gamma$ be a based loop as in
+Proposition~\ref{prop:horizontal-kernel-return}. Let
+$\widetilde\gamma$ be its lift to $\mathcal Q_-$ obtained by
+parallel-carrying $\nu$, so $D\nu(\dot{\widetilde\gamma})=0$ and
+$\nu(0)=\nu_0$. In the fixed radial trivialization, the spinorial
+transport of $\mathcal A_\nu$ along this lift is
+\begin{equation}
+ \boxed{\mathsf P_{\mathcal A}(\widetilde\gamma)
+       =\exp\left(\frac{A(\gamma)}8Q\right),\qquad
+       \mathsf P_{\mathcal A}(\widetilde\gamma)^2
+       =\mathsf H_K(\gamma).}
+ \label{eq:horizontal-half-angle}
+\end{equation}
+The area is the signed area with multiplicity, without reduction
+modulo the period of the endpoint rotation. The spin lift is chosen
+continuously along the path with initial transport $I$.
+\end{proposition}
+\begin{proof}
+In the coordinate basis just chosen, write
+$\nu=\exp(\beta J)e_1$, with continuous real $\beta$ and
+$\beta(0)=0$. Since $b=0$, horizontal carriage is
+$\dd\beta=-w$ along the path. Put $h=\exp(\beta J/2)$.
+For real $e$, the explicit contraction gives
+\begin{equation}
+ \mathcal B_\nu(e)
+   =h\mathcal B_{e_1}(e)h^{-1},\qquad
+ \mathcal B_{e_1}(e)=\frac12(e^1\sigma_3+e^2\sigma_1).
+ \label{eq:real-plane-contraction-half-angle}
+\end{equation}
+Consequently, on the real-plane carried bundle before imposing
+horizontal carriage,
+\begin{equation}
+ \begin{aligned}
+ h^{-1}\mathcal A_\nu h+h^{-1}\dd h
+ &=\frac w2J+\mathcal B_{e_1}(e)
+                  +\frac12(w+\dd\beta)J\\
+ &=\rho_*(s_-^{-1}\dd s_-)+\frac12(w+\dd\beta)J.
+ \end{aligned}
+ \label{eq:restricted-spin-gauge-identity}
+\end{equation}
+The last term vanishes along $\widetilde\gamma$.
+For completeness, the radial section has the explicit spin lift
+\begin{equation}
+ \begin{gathered}
+ S(x,y)=\sqrt{\frac{1+s}{2s}}I
+       +\frac{x\sigma_3+y\sigma_1}{\sqrt{2s(1+s)}},\qquad
+ s=\sqrt{1-x^2-y^2},\\
+ \det S=1,\qquad S(0,0)=I,\qquad
+ S^{-1}\dd S=\rho_*(s_-^{-1}\dd s_-).
+ \end{gathered}
+ \label{eq:real-plane-explicit-spin-lift}
+\end{equation}
+Indeed, at $z=r n$ with real unit $n$, the carrier section is
+$s_-(z)=\exp(\operatorname{artanh}(r)P_-(n))$; applying
+\eqref{eq:real-plane-spin-cover} gives the displayed $S$.
+Solving the parallel equation in the $h$ gauge now gives, for
+any such horizontal path,
+\begin{equation}
+ \mathsf P_{\mathcal A}(\widetilde\gamma)
+ =h(T)S(z(T))^{-1}S(z(0))h(0)^{-1}.
+ \label{eq:horizontal-spin-endpoints}
+\end{equation}
+For a loop based at $0$, the $S$ factors are $I$, and
+$\beta(T)=-\oint w=A(\gamma)/4$. This proves
+\eqref{eq:horizontal-half-angle} for $Q=J$; conjugating by the
+initial unitary frame proves the general formula.
+\end{proof}
+
+At the least positive quarter-return area, the two transports are
+\begin{equation}
+ A=2\pi:\qquad
+ \mathsf H_K=Q,\qquad
+ \mathsf P_{\mathcal A}=\exp(\pi Q/4)=\frac{I+Q}{\sqrt2}.
+ \label{eq:quarter-return-spin-transport}
+\end{equation}
+These are transports of two different connections. The canonical
+Hermitian-fiber transport is $X\mapsto QXQ^\dagger$, whereas the
+contracted connection gives
+$X\mapsto\mathsf P_{\mathcal A}X\mathsf P_{\mathcal A}^\dagger$.
+Moreover, at this area the base loop closes but its carried lift
+ends at $\nu(T)=Q\nu_0$, so
+$\mathsf P_{\mathcal A}$ is transport along an open path in
+$\mathcal Q_-$, not the holonomy of a closed path there.
+
+For $A=2\pi+8\pi n$, the kernel endpoint remains $Q$, while
+\begin{equation}
+ \mathsf P_{\mathcal A}
+   =(-1)^n\exp(\pi Q/4).
+ \label{eq:horizontal-spin-winding}
+\end{equation}
+In particular, four successive loops of area $2\pi$ restore the
+carried frame and kernel content but give spinorial transport $-I$.
+Its action on Hermitian vectors is the identity. This records the
+spin-covering sign of the horizontal history; it does not identify
+the kernel content with fermionic matter.
+
+Along these horizontal carried real-plane histories,
+\eqref{eq:restricted-spin-gauge-identity} reduces to the pullback
+of the flat form $S^{-1}\dd S$. It does
+not make $\mathcal A_\nu$ flat on $\mathcal Q_-$: the term
+$w+\dd\beta$ and its curvature remain on the full bundle. Nor
+does the half-angle relation impose the torsion-free soldering
+equation. Its connection to the horizontal Lorentz metric is made
+explicit in Section~\ref{sec:horizontal-lorentz-meaning}.
+
+\section{Spectral and arithmetic consequences of the two faces}
+\label{sec:spectral-consequences}
+The two global geometries give different scalar spectral theories.
+These consequences can now be compared with the holomorphic kernel
+modes and covariant operators already constructed. We use the raw
+kernel normalization $g^K_\epsilon$ throughout this section.
+
+\subsection{The continuous--discrete spectral split}
+Let $\Delta^K_\epsilon$ be the nonnegative scalar Laplace--Beltrami
+operator on $L^2(X_\epsilon,\dd V^K_\epsilon)$. On the compact face,
+\begin{equation}
+ \boxed{\lambda_\ell^K=\frac43\ell(\ell+2),\qquad
+ m_\ell=(\ell+1)^3,\qquad \ell=0,1,2,\ldots.}
+ \label{eq:compact-spectrum}
+\end{equation}
+Indeed, $\CP^2=S^5/U(1)$, and invariant spherical harmonics have
+bidegree $(\ell,\ell)$. Their sphere eigenvalue is
+$2\ell(2\ell+4)$; the kernel metric is three times the Hopf-quotient
+metric. Their dimension is
+\[
+ \binom{\ell+2}{2}^{\!2}-\binom{\ell+1}{2}^{\!2}=(\ell+1)^3.
+\]
+This agrees with the nonmagnetic specialization in \cite{ahbli}.
+These eigenspaces are the $SU(3)$ representations of highest weight
+$(\ell,\ell)$, beginning with dimensions $1,8,27,64,\ldots$.
+They are not the ten-dimensional holomorphic $\mathcal O(3)$ space.
+
+On the complete, unquotiented noncompact face,
+\begin{equation}
+ \boxed{\sigma(\Delta^K_-)=[4/3,\infty),
+ \qquad\text{purely absolutely continuous}.}
+ \label{eq:noncompact-spectrum}
+\end{equation}
+For the normalization $g_-$ of \eqref{eq:base}, the restricted roots
+have lengths $1/2$ and $1$, with multiplicities $2$ and $1$.
+The half-sum of positive roots therefore has norm $1$.
+The symmetric-space spectral theorem gives $[1,\infty)$ for
+$\Delta_{g_-}$ \cite{kaizuka}; rescaling the metric by $3/4$
+gives \eqref{eq:noncompact-spectrum}.
+Equivalently, the radial volume density is proportional to
+$\sinh^2(r/2)\sinh r$, whose exponential growth is $e^{2r}$.
+The constant function is an eigenfunction only on the compact face,
+because the noncompact face has infinite volume.
+
+Thus the geometry really supplies a discrete tower on one face and
+a continuous spectral parameter on the other. This statement depends
+on the operator and its Hilbert space. Holomorphic kernel modes on
+the ball still have integer degree labels, and compact quotients of
+$\CH^2$ have discrete scalar spectra.
+
+\subsection{Gamma functions in the noncompact spectral transform}
+The noncompact spherical transform contains Gamma functions directly
+in its spectral weight. To fix all scale conventions, put
+$t=r_K/\sqrt3$, where $r_K$ is distance from the origin in $g^K_-$.
+The radial scalar operator is
+\begin{equation}
+ \Delta^K_{-,\mathrm{rad}}=-\frac13
+ \left[\partial_t^2+(3\coth t+\tanh t)\partial_t\right].
+\end{equation}
+Its spherical eigenfunction, equal to $1$ at the origin, is
+\begin{equation}
+ \varphi_\lambda(t)={}_2F_1\left(1-\frac{i\lambda}{2},
+               1+\frac{i\lambda}{2};2;-\sinh^2t\right),\qquad
+ \Delta^K_-\varphi_\lambda=\frac{\lambda^2+4}{3}\varphi_\lambda.
+\end{equation}
+The hypergeometric connection formula at infinity \cite{dlmf}
+gives, for real $\lambda\ne0$, the leading asymptotic expansion
+\begin{align}
+ \varphi_\lambda(t)&=
+ c(\lambda)e^{(i\lambda-2)t}+c(-\lambda)e^{(-i\lambda-2)t}
+                       +O(e^{-4t}),\\
+ c(\lambda)&=\boxed{
+ \frac{2^{2-i\lambda}\Gamma(i\lambda)}
+      {\Gamma(1+i\lambda/2)^2}}.
+\end{align}
+This is the Harish--Chandra $c$-function in this radial convention.
+The spherical Plancherel density is proportional to
+$|c(\lambda)|^{-2}\,\dd\lambda$ \cite{gindikin}; here
+\begin{equation}
+ |c(\lambda)|^{-2}=\frac{\pi\lambda^3}{32}
+                       \coth\left(\frac{\pi\lambda}{2}\right),
+ \qquad \lambda>0.
+\end{equation}
+Thus Gamma functions determine the weight of the noncompact continuous
+modes. They also occur in the heat--Mellin identity on either face:
+\begin{equation}
+ \int_0^\infty u^{s-1}e^{-uA}\,\dd u=\Gamma(s)A^{-s},
+ \qquad \operatorname{Re}s>0.
+\end{equation}
+For an operator bounded below by a positive constant this identity
+holds in operator norm by spectral calculus. It applies directly to
+$A=\Delta^K_-$ and to $A=\Delta^K_+$ restricted off its constant mode.
+It needs no finite global heat trace. The same special function therefore enters both the noncompact
+Plancherel density and the heat--Mellin calculus of either face.
+
+\subsection{An arithmetic quantity obtained directly from the compact metric}
+The scalar spectrum in \eqref{eq:compact-spectrum} defines a spectral
+zeta function, omitting the constant zero mode:
+\begin{align}
+ Z_+(u)&=\tr{}'(\Delta^K_+)^{-u}
+ =\sum_{\ell=1}^{\infty}
+       \frac{(\ell+1)^3}{[\tfrac43\ell(\ell+2)]^u}\\
+ &=\left(\frac34\right)^u
+       \sum_{n=2}^{\infty}n^{3-2u}(1-n^{-2})^{-u},
+       \qquad \operatorname{Re}u>2.
+\end{align}
+Expanding the last factor by the binomial series and exchanging the
+absolutely convergent sums gives the exact identity
+\begin{equation}
+ \boxed{Z_+(u)=\left(\frac34\right)^u
+ \sum_{j=0}^{\infty}\frac{(u)_j}{j!}
+                  [\zeta(2u+2j-3)-1],\qquad\operatorname{Re}u>2.}
+ \label{eq:spectral-zeta}
+\end{equation}
+Here $(u)_j=u(u+1)\cdots(u+j-1)$ and $(u)_0=1$.
+For example, elementary partial fractions give
+\begin{equation}
+ Z_+(3)=\frac{27}{256}\zeta(3)+\frac{81}{2048}.
+\end{equation}
+Indeed,
+\[
+ \frac{n^3}{(n^2-1)^3}
+ =\frac3{16}\left[\frac1{(n-1)^2}-\frac1{(n+1)^2}\right]
+ +\frac18\left[\frac1{(n-1)^3}+\frac1{(n+1)^3}\right],
+\]
+and summing from $n=2$ proves the claimed value.
+
+Each Riemann zeta factor has an Euler product in this convergence region,
+$\zeta(v)=\prod_{p\,\mathrm{prime}}(1-p^{-v})^{-1}$.
+This is a precise route from the compact metric to an expression
+involving primes. The Euler products belong to the Riemann zeta factors in the displayed
+series. On the complete noncompact face, infinite volume makes the
+global scalar heat trace infinite; its natural counterpart here is
+the continuous Plancherel density calculated above.
+
+\section{Curvature and field functionals}
+\label{sec:fields}
+The frame metric places the scalar curvature of the base and the
+quadratic connection curvatures in one expression. This permits a
+direct calculation of the associated curvature functional and field
+equations. We keep the fiber scales constant in the following reduction.
+
+\subsection{The reduced curvature functional}
+For the connection metric on $P_\epsilon$, consider
+\begin{equation}
+ S_8=\frac1{2\kappa_8^2}\int_{P_\epsilon}
+       (\widehat R-2\Lambda_8)\,\dd V_{\widehat g}.
+ \label{eq:curvature-action}
+\end{equation}
+On a noncompact base the variation can be taken with compact support.
+The $U(2)$ fibers are compact, and their constant metric volume
+$V_{U(2)}$ factors out of the integral. Substituting
+\eqref{eq:component-action} gives
+\begin{equation}
+ \begin{split}
+ S_{\rm red}=\frac1{2\kappa_4^2}\int_{X_\epsilon}\dd V_g
+ \biggl[ R(g)-2\Lambda_4
+ &-\frac{\lambda_2}{4}\langle F_{W\,\mu\nu},F_W^{\mu\nu}\rangle_{-\tr}\\
+ &-\frac{6\lambda_1}{4}f_{\mu\nu}f^{\mu\nu}\biggr],
+ \end{split}
+ \label{eq:reduced-action}
+\end{equation}
+where $\kappa_4^2=\kappa_8^2/V_{U(2)}$ and
+$\Lambda_4=\Lambda_8-3/(2\lambda_2)$. With gauge terms written as
+$-\langle F_{\mu\nu},F^{\mu\nu}\rangle/(4g^2)$, their coefficients are
+\begin{equation}
+ g_2^{-2}=\frac{\lambda_2}{2\kappa_4^2},\qquad
+ g_1^{-2}=\frac{6\lambda_1}{2\kappa_4^2}.
+\end{equation}
+These formulas use the generator normalization fixed in
+Section~\ref{sec:frame-transport}.
+
+\subsection{Variational equations and the canonical background}
+For a Lie-algebra-valued two-form define
+\begin{equation}
+ \mathcal T_{\mu\nu}(F)
+ =\langle F_{\mu\rho},F_\nu{}^\rho\rangle
+  -\frac14g_{\mu\nu}\langle F_{\rho\sigma},F^{\rho\sigma}\rangle,
+\end{equation}
+with ordinary multiplication for the abelian curvature. Variation of
+$W$ and $b$ uses $\delta F_W=D_W\delta W$ and $\delta f=\dd\delta b$;
+integration by parts gives $D_W^\mu F_{W\,\mu\nu}=0$ and
+$\nabla^\mu f_{\mu\nu}=0$. Variation of the inverse base metric gives
+\begin{equation}
+ \boxed{\begin{aligned}
+ \Ric_{\mu\nu}-\tfrac12R g_{\mu\nu}+\Lambda_4g_{\mu\nu}
+ &=\tfrac{\lambda_2}{2}\mathcal T_{\mu\nu}(F_W)
+       +3\lambda_1\mathcal T_{\mu\nu}(f),\\
+ D_W^\mu F_{W\,\mu\nu}&=0,\qquad \nabla^\mu f_{\mu\nu}=0.
+ \end{aligned}}
+ \label{eq:field-equations}
+\end{equation}
+These are the Einstein--Yang--Mills equations of the reduced curvature
+functional. In four-dimensional Riemannian signature a self-dual or
+anti-self-dual two-form satisfies
+$\langle F_{\mu\rho},F_\nu{}^\rho\rangle
+=\tfrac14g_{\mu\nu}\langle F_{\rho\sigma},F^{\rho\sigma}\rangle$.
+Consequently both canonical stress tensors vanish. The Bianchi
+identities give the gauge equations, while the base equation reduces to
+$\Lambda_4=3\epsilon/2$ for the normalization \eqref{eq:base}.
+
+The variation above holds the vertical scales fixed. Within the
+homogeneous connection-metric family, varying the vertical scales
+supplies the remaining invariant stationary equations. In
+particular, the compact Einstein metric $\lambda_i=2$ has
+$\Lambda_8=9/4$ and hence $\Lambda_4=3/2$, in agreement with the
+base equation. Thus the lifted Einstein calculation and the reduced
+canonical background agree in their overlapping sector.
+
+\subsubsection{The compact--noncompact Einstein asymmetry}
+The asymmetry in Section~\ref{sec:einstein-family} has a direct
+geometric origin. Equal scales on $SU(3)$ make the frame metric
+proportional to the negative Killing form, giving its bi-invariant
+Einstein metric. On $SU(2,1)$ the corresponding invariant form has
+signature $(4,4)$. The positive frame metric instead reverses the
+horizontal sign using the Cartan decomposition. Its Ricci eigenvalues
+then satisfy $r_1,r_2>0>r_{\mathfrak p}$ for every positive choice of
+scales. No value of the cosmological constant can make these three
+eigenvalues equal.
+
+This is a statement about the eight-dimensional positive frame-metric
+family. The noncompact base itself remains Einstein:
+$\Ric(g_-)=-\tfrac32g_-$. Together with its canonical connection, it
+solves the fixed-scale reduced equations at $\Lambda_4=-3/2$. The
+vertical equations prevent this background from lifting to a vacuum
+Einstein solution within the stated positive eight-dimensional family.
+The compact branch admits that vacuum lift; the noncompact branch
+requires a different metric family or sources if such a lift is sought.
+Existence of an Einstein metric and stability of a background are
+distinct questions; the Ricci calculation addresses the former.
+
+\subsection{The field structures in the symmetry representations}
+The canonical $U(2)$ connection provides the curvatures $F_W$ and $f$
+appearing in \eqref{eq:reduced-action}. The determinant realization
+\eqref{eq:joint-general-connection} organizes a connection into
+$\mathfrak{su}(3)$, $\mathfrak{su}(2)$, and central components, with
+charges fixed by \eqref{eq:charge-descent}. In its canonical background,
+$C=0$ and the rank-three curvature is purely central. The complete
+Cartan form also obeys $\dd\Theta+\Theta\wedge\Theta=0$; its curved
+projected connection is the one calculated in \eqref{eq:fw}--\eqref{eq:f}.
+An independent nonabelian color field is described by a nonzero $C$
+in the same determinant bundle.
+
+The charge table, the curvature functional, and the Lorentzian fiber
+form locate the familiar field-theoretic structures within the
+geometry. Physical state content, symmetry breaking, and a spacetime
+evolution law specify how those structures are used in a physical
+theory. Equations \eqref{eq:field-equations} describe the explicit
+curvature functional studied here.
+
+\subsection{Spacetime use of the Lorentzian fibers}
+\label{sec:lorentz-coupling}
+The fiber determinant supplies a metric with which spacetime
+displacements can be compared. To state this use precisely, let $M$
+be a four-manifold, $\phi:M\to X_\epsilon$ a smooth map, and
+$\mathcal V=\phi^*\mathcal V_{\rm L}$. A nondegenerate
+$\mathcal V$-valued one-form $\vartheta$ is a bundle isomorphism
+$TM\to\mathcal V$ and defines
+\begin{equation}
+ g_M(u,v)=\eta(\vartheta(u),\vartheta(v)).
+ \label{eq:spacetime-pullback-metric}
+\end{equation}
+Its existence is the global bundle condition for this construction;
+the resulting metric has signature $(1,3)$. In particular, this does
+not identify the tangent bundle of spacetime with $T\CP^2$.
+
+Let $D$ be a connection preserving $\eta$. The equation
+$D\vartheta=0$, with $D$ the exterior covariant derivative, is the
+zero-torsion condition. Together with metric compatibility it makes
+the transported connection on $TM$ the Levi--Civita connection of
+$g_M$. There is a sharp consequence if one retains the canonical
+transport alone. Since $D_0I=0$, the unit timelike vector
+$u=\vartheta^{-1}I$ is parallel. Locally the metric therefore takes
+the ultrastatic form
+\begin{equation}
+ g_M=\dd t^2-h_{ij}(x)\,\dd x^i\dd x^j,
+ \qquad \partial_t h_{ij}=0.
+ \label{eq:canonical-ultrastatic}
+\end{equation}
+Indeed, the metric dual of $u$ is closed and can be written as $\dd t$;
+parallelism removes the mixed terms and the time dependence of the
+spatial metric. This is the usual local characterization of an
+ultrastatic spacetime \cite{sonego}.
+
+The contracted connection \eqref{eq:derived-lorentz-connection} supplies
+a different transport on the Hermitian bundle.
+To use it on $M$, specify a lift $\widetilde\phi:M\to\mathcal Q_-$ of
+$\phi$, recording the carried unit tangent direction. In a local
+unitary frame put
+\begin{equation}
+ \mathcal A_{\rm L}=\phi^*W+\mathcal B,\qquad
+ \mathcal B=\widetilde\phi^*\mathcal B_\nu,
+\end{equation}
+where the boost form is calculated by
+\eqref{eq:dual-frame-contraction}. Once this contraction and the lift
+are specified, there is no independently chosen boost potential.
+On Hermitian matrices the induced connection is
+\begin{equation}
+ D X=\dd X+[\phi^*W,X]+\mathcal B X+X\mathcal B,
+ \qquad D\eta=0,\qquad D I=2\mathcal B.
+ \label{eq:boost-connection}
+\end{equation}
+Tracelessness of $\mathcal A_{\rm L}$ ensures determinant preservation;
+the Hermitian traceless component supplies the boost directions and
+has the curvature \eqref{eq:boost-curvature-carried-vector} before
+pullback. Whether a particular lift retains that curvature depends on
+its carried-direction transport.
+These are local spinorial expressions for a Lorentz connection on
+the real bundle $\mathcal V$. They do not assume a global
+$SL(2,\C)$ spin-frame lift of $\mathcal S$.
+
+The same contraction supplies a concrete horizontal Lorentz coframe.
+On $\mathcal Q_-$ put
+\begin{equation}
+ \begin{gathered}
+ M_\nu=(e\nu^\dagger+\nu e^\dagger)_0,\qquad
+ t=\operatorname{Im}(\nu^\dagger e),\qquad
+ \vartheta_\nu=2(tI_2+M_\nu),\\
+ \det\vartheta_\nu
+ =4\bigl[(\operatorname{Im}\alpha)^2-(\operatorname{Re}\alpha)^2
+                   -|\beta|^2\bigr],\qquad e=(\alpha,\beta)^t.
+ \end{gathered}
+ \label{eq:carried-lorentz-coframe}
+\end{equation}
+The last line is the quadratic form on horizontal tangent vectors in
+the $\nu=(1,0)^t$ frame. This coframe has rank four on the horizontal
+bundle and vanishes on the vertical directions. On a four-dimensional
+pullback with nondegenerate horizontal soldering it defines a
+Lorentzian metric.
+
+More explicitly, put $g_{\rm R}=\phi^*g_-$ and $\tau=2t$, with
+all forms pulled back along the carried lift. Then
+\begin{equation}
+ \boxed{g_{\rm L}=2\tau\otimes\tau-g_{\rm R},\qquad
+        |\tau|_{g_{\rm R}}=1.}
+ \label{eq:carried-signature-reflection}
+\end{equation}
+This is a real signature reflection along the direction selected by
+$\tau$. The
+nondegenerate coframe requires $\dd\phi$ to have rank four, so $\phi$
+is locally a diffeomorphism. The construction depends on its carried
+section $\nu$. Such sections exist globally on the contractible
+$\CH^2$; an invariant choice is not supplied by its isotropy group.
+Moreover, since $\phi^*\mathcal V_{\rm L}$ over this face is trivial,
+a global soldering of this form requires $TM$ to be trivial as well.
+
+\subsubsection{Lorentzian meaning of the horizontal return}
+\label{sec:horizontal-lorentz-meaning}
+Consider the horizontal carried lift in
+Proposition~\ref{prop:horizontal-spin-return}. Both $e(\dot\gamma)$
+and the parallel-carried $\nu$ have real components in the initial
+plane frame. Therefore
+\begin{equation}
+ \tau(\dot{\widetilde\gamma})=0,\qquad
+ g_{\rm L}(\dot{\widetilde\gamma},\dot{\widetilde\gamma})
+ =-g_{\rm R}(\dot\gamma,\dot\gamma).
+ \label{eq:horizontal-return-spacelike}
+\end{equation}
+Every nonzero horizontal segment of this realization is spacelike.
+Its signed area and spin transport are fixed by the derived formulas,
+but neither its area nor its parameter is a proper-time interval.
+
+The coframe itself obeys the exact endpoint covariance law. Write
+$L_\nu(u)=2[\operatorname{Im}(\nu^\dagger u)I+
+(u\nu^\dagger+\nu u^\dagger)_0]$ for its value at $e=u$. Then
+\begin{equation}
+ L_{Q\nu}(Qu)=QL_\nu(u)Q^\dagger,\qquad
+ g_{{\rm L},Q\nu}(Qu,Qv)=g_{{\rm L},\nu}(u,v).
+ \label{eq:horizontal-coframe-covariance}
+\end{equation}
+This relates the canonical tangent endpoint transport to the
+carried Lorentz quadratic form. The contracted spin transport
+\eqref{eq:quarter-return-spin-transport} is a different operator;
+its half-angle relation does not identify it with that tangent
+transport or with the Levi--Civita connection computed below.
+The covariance statement compares specified endpoint fibers. It
+does not assert invariance under differentiating a state-dependent
+map $z\mapsto Q(\nu)z$, whose differential also contains
+$(\dd Q)z$.
+
+\subsubsection{The torsion of the contracted connection}
+For the family \eqref{eq:carried-lorentz-family}, using
+$\mathcal B_\nu=M_\nu/2$ gives the full torsion
+\begin{equation}
+ \boxed{T_\nu(c):=D_{\mathcal A_\nu(c)}\vartheta_\nu
+ =2\bigl(\dd t\,I_2+D_WM_\nu-c\,t\wedge M_\nu\bigr).}
+ \label{eq:carried-lorentz-torsion}
+\end{equation}
+Indeed, the boost contribution to the exterior covariant derivative is
+$c(\mathcal B_\nu\wedge\vartheta_\nu
+-\vartheta_\nu\wedge\mathcal B_\nu)=-2c\,t\wedge M_\nu$.
+On two connection-horizontal vectors on $\mathcal Q_-$ the remaining
+terms vanish. On a general four-dimensional pullback they must be
+retained, and they give the following stronger obstruction.
+
+\begin{proposition}[Torsion obstruction for the contracted pair]
+\label{prop:contracted-torsion-obstruction}
+For every nonzero real constant $c$, the pair
+$(\mathcal A_\nu(c),\vartheta_\nu)$ has nonzero torsion on every
+four-dimensional pullback on which $e$ is nondegenerate, for any
+transport of the carried unit vector.
+\end{proposition}
+\begin{proof}
+At a point choose a carried frame with $\nu=(1,0)^t$ and write
+\[
+ e=(x+it,y+iz)^t,\qquad D\nu=(ia,p+iq)^t.
+\]
+Here $x,t,y,z$ are a real coframe, and $a,p,q$ are arbitrary real
+one-forms. The first component of $D\nu$ is imaginary because
+$\nu^\dagger\nu=1$. With
+$M_\nu=y\sigma_1+z\sigma_2+x\sigma_3$, the equation $De=0$ gives
+\begin{align}
+ \dd t&=-a\wedge x+p\wedge z-q\wedge y,\notag\\
+ (D_WM_\nu)_1&=p\wedge x+q\wedge t+a\wedge z,\notag\\
+ (D_WM_\nu)_2&=q\wedge x-p\wedge t-a\wedge y,\notag\\
+ (D_WM_\nu)_3&=a\wedge t-p\wedge y-q\wedge z.
+ \label{eq:carried-torsion-components}
+\end{align}
+The subscripts denote Pauli coefficients. Zero torsion would require
+$D_WM_\nu=c\,t\wedge M_\nu$. Denote by $q_y$ the coefficient of
+$y$ in $q$, and by $p_z$ the coefficient of $z$ in $p$.
+Comparison of the $\sigma_1(t\wedge y)$,
+$\sigma_2(t\wedge z)$, and $\sigma_3(y\wedge z)$ coefficients gives
+\[
+ q_y=-c,\qquad p_z=c,\qquad p_z-q_y=0.
+\]
+Thus $2c=0$, a contradiction. The argument permits arbitrary
+$D\nu$ and therefore cannot be evaded by choosing a different lift
+while keeping the displayed pair.
+\end{proof}
+
+This obstruction concerns the contracted Lorentz pair. The original
+tangent connection still satisfies \eqref{eq:torsion}. Restoring an
+imaginary scalar term in the Hermitian-fiber connection cannot change
+the result, since
+\[
+ (i\beta I_2)X+X(i\beta I_2)^\dagger=0.
+\]
+The carried-vector derivative used in the proof already includes the
+full central contribution $D\nu=\dd\nu+(W+3ibI_2)\nu$.
+
+\begin{proposition}[The canonical transport does not remove the torsion]
+\label{prop:canonical-lorentz-torsion}
+On no open nondegenerate four-dimensional pullback from $\CH^2$ does
+the kernel-induced connection $D_0$ satisfy $D_0\vartheta_\nu=0$.
+\end{proposition}
+\begin{proof}
+If this equation held, the induced tangent connection would be
+torsion-free and compatible with $g_{\rm L}$, hence its Levi--Civita
+connection. Since $D_0I=0$, it would preserve
+$n=\vartheta_\nu^{-1}(I)$ and
+$\tau=\eta(I,\vartheta_\nu)$. It would therefore also preserve
+$g_{\rm R}=2\tau\otimes\tau-g_{\rm L}$ and be the Levi--Civita
+connection of $g_{\rm R}$. A parallel unit vector $n$ would give
+$\Ric_{\rm R}(n,n)=0$, contradicting
+$\Ric_{\rm R}=-\tfrac32g_{\rm R}$. The latter identity holds on
+the pullback because its base map is locally a diffeomorphism.
+\end{proof}
+
+This is an obstruction on an open region; the torsion can vanish at
+an individual point where $D\nu=0$. Together with
+Proposition~\ref{prop:contracted-torsion-obstruction}, it excludes
+every constant $c$, including $c=0$, as a torsion-free member of the
+displayed contracted family for this coframe.
+
+\subsubsection{The Levi--Civita connection of the Lorentz metric}
+The explicit metric \eqref{eq:carried-signature-reflection} determines
+its own torsion-free metric connection. Let $\nabla^{\rm R}$ be the
+Levi--Civita connection of $g_{\rm R}$. The difference tensor is
+\begin{equation}
+ \begin{split}
+ (C_{\rm LC})^\rho{}_{\mu\nu}
+ =\frac12 g_{\rm L}^{\rho\sigma}\bigl(
+ &\nabla^{\rm R}_\mu g_{{\rm L},\sigma\nu}
+ +\nabla^{\rm R}_\nu g_{{\rm L},\sigma\mu}\\
+ &-\nabla^{\rm R}_\sigma g_{{\rm L},\mu\nu}\bigr),\qquad
+ \nabla^{\rm L}=\nabla^{\rm R}+C_{\rm LC}.
+ \end{split}
+ \label{eq:carried-lorentz-levi-civita}
+\end{equation}
+This follows from the Koszul formula, and is symmetric in $\mu,\nu$.
+Since $\nabla^{\rm R}g_{\rm R}=0$, its coefficients are determined by
+\begin{equation}
+ \nabla^{\rm R}_\mu g_{{\rm L},\alpha\beta}
+ =2\bigl[(\nabla^{\rm R}_\mu\tau_\alpha)\tau_\beta
+       +\tau_\alpha(\nabla^{\rm R}_\mu\tau_\beta)\bigr].
+\end{equation}
+We now calculate its spinorial form explicitly from the same kernel
+connection and carried section. In the frame used in
+\eqref{eq:carried-torsion-components}, write
+\begin{equation}
+ \begin{gathered}
+ \vartheta_\nu=\theta^0 I+\theta^i\sigma_i,\qquad
+ (\theta^0,\theta^1,\theta^2,\theta^3)=2(t,y,z,x),\\
+ W=\frac{i}{2}w_i\sigma_i,\qquad
+ (\omega_W)^i{}_j=\varepsilon_{ijk}w_k,\qquad
+ (\kappa_1,\kappa_2,\kappa_3)=(q,-p,a).
+ \end{gathered}
+ \label{eq:lc-carried-coefficients}
+\end{equation}
+Here and below repeated spatial indices run from $1$ to $3$, with
+$\varepsilon_{123}=1$. Put $m=(y,z,x)$. The previously calculated
+derivatives become
+\[
+ \dd t=-\kappa_i\wedge m_i,\qquad
+ (D_Wm)_i=\kappa_i\wedge t+
+              \varepsilon_{ijk}\kappa_k\wedge m_j.
+\]
+They first recover the Riemannian connection in this coframe:
+\begin{equation}
+ (\omega_{\rm R})^0{}_i=\kappa_i,\qquad
+ (\omega_{\rm R})^i{}_0=-\kappa_i,\qquad
+ (\omega_{\rm R})^i{}_j
+   =(\omega_W)^i{}_j-\varepsilon_{ijk}\kappa_k.
+ \label{eq:riemannian-connection-adapted}
+\end{equation}
+Indeed this is skew-symmetric for the positive definite coframe
+metric and satisfies $\dd\theta^A+(\omega_{\rm R})^A{}_B
+\wedge\theta^B=0$.
+
+\begin{proposition}[Explicit Lorentz Levi--Civita connection]
+\label{prop:explicit-lorentz-connection}
+Expand $\kappa_i=\kappa_{i0}\theta^0+\kappa_{ij}\theta^j$ and define
+\begin{equation}
+ \beta_i=\kappa_{i0}\theta^0-\kappa_{ji}\theta^j,\qquad
+ r_i=\varepsilon_{ijk}\kappa_{jk}\theta^0.
+ \label{eq:lc-boost-coefficients}
+\end{equation}
+The unique torsion-free connection compatible with
+$g_{\rm L}=(\theta^0)^2-\sum_i(\theta^i)^2$ is
+\begin{equation}
+ \begin{gathered}
+ (\omega_{\rm L})^0{}_i=(\omega_{\rm L})^i{}_0=\beta_i,\\
+ (\omega_{\rm L})^i{}_j=(\omega_{\rm R})^i{}_j
+                    +(\kappa_{ij}-\kappa_{ji})\theta^0.
+ \end{gathered}
+ \label{eq:lc-vector-connection}
+\end{equation}
+For the action $D X=\dd X+\mathcal A X+X\mathcal A^\dagger$,
+its local spinorial representative is
+\begin{equation}
+ \boxed{\mathcal A_{\rm LC}
+ =W+\frac12\sum_{i=1}^3
+       \bigl[\beta_i+i(r_i-\kappa_i)\bigr]\sigma_i.}
+ \label{eq:lc-spin-connection}
+\end{equation}
+Both its boost and rotational corrections are fixed by $D\nu$.
+\end{proposition}
+\begin{proof}
+The matrix in \eqref{eq:lc-vector-connection} preserves
+$\eta=\diag(1,-1,-1,-1)$. Its time-component torsion is
+$(\beta_i-\kappa_i)\wedge\theta^i$, which vanishes since the
+spatial coefficients of $\beta_i-\kappa_i$ are symmetric in $i,j$.
+Using \eqref{eq:riemannian-connection-adapted}, its spatial torsion is
+\[
+ (\beta_i+\kappa_i)\wedge\theta^0
+ +(\kappa_{ij}-\kappa_{ji})\theta^0\wedge\theta^j=0.
+\]
+These equations establish the Levi--Civita property and agree with
+the Koszul calculation \eqref{eq:carried-lorentz-levi-civita}.
+Finally, $\sigma_i/2$ induces a boost with
+$\omega^0{}_i=\omega^i{}_0=1$, and $i\sigma_k/2$ induces the spatial
+rotation $\omega^i{}_j=\varepsilon_{ijk}$. Substituting
+\eqref{eq:lc-vector-connection} gives \eqref{eq:lc-spin-connection}.
+\end{proof}
+
+The boost coefficients have a direct metric interpretation. Let $E_A$
+be dual to $\theta^A$, and put
+$K_{Ai}=(\nabla^{\rm R}_{E_A}\tau)(E_i)$. Since $\tau=\theta^0$,
+\begin{equation}
+ \kappa_{iA}=-K_{Ai},\qquad
+ \boxed{\beta_i=-K_{0i}\theta^0+K_{ij}\theta^j.}
+ \label{eq:lc-boost-geometric}
+\end{equation}
+Thus the acceleration and spatial variation of the carried time
+direction supply the boost coefficients. They are not proportional
+to the original soldering form in general. The rotational correction
+in \eqref{eq:lc-spin-connection} must be retained as well.
+
+All coefficients can be evaluated from the original frame connection.
+In a local gauge with $\nu=(1,0)^t$ throughout the patch,
+$D\nu=(W+3ibI_2)\nu$ gives
+\begin{equation}
+ \kappa_1=w_1/2,\qquad \kappa_2=w_2/2,\qquad
+ \kappa_3=w_3/2+3b.
+ \label{eq:lc-from-full-frame}
+\end{equation}
+The derivative of the carried direction is included in the gauge
+transformation of $W,b$. Hence \eqref{eq:lc-spin-connection} introduces
+no independent one-form or adjustable coefficient. It uses the
+carried coframe to convert the existing kernel geometry into the
+torsion-free connection of its Lorentz metric.
+
+The distinction between the two constructions is therefore exact.
+Directly inducing the full kernel transport on $\operatorname{Herm}(E)$
+gives $D_0$; solving metric compatibility and zero torsion for
+$\vartheta_\nu$ gives \eqref{eq:lc-spin-connection}. The latter
+removes torsion with corrections determined by the existing carried
+data, but it is a different connection. The finite kernel covariance
+law alone does not assert that this is the connection implemented
+by the frame return. Alternatively, retaining $W+c\mathcal B_\nu$
+retains its calculated torsion.
+
+Equations \eqref{eq:spacetime-pullback-metric}--\eqref{eq:boost-connection}
+give the geometric compatibility conditions for using the Lorentzian
+fibers as spacetime vectors. Nondegeneracy and metric compatibility are
+explicit, while causal evolution and kinetic stability depend on the
+Lorentzian action for $\vartheta$, the connection, and any matter
+fields. The Riemannian curvature functional \eqref{eq:reduced-action}
+does not by itself establish those dynamical properties or an
+electroweak symmetry-breaking mechanism. Its Riemannian curvature and
+self-duality identities must be recalculated for a Lorentzian metric
+and its chosen connection before they can be used as spacetime field
+equations.
+
+\section{Conclusion}
+The $\CH^2/\CP^2$ compact dual has been developed from its coherent
+states in Hilbert space. The common kernel gives the shared
+four-dimensional metric formula, its opposite-curvature realizations,
+and the Hermitian line connection. The carried frame then supplies
+the trace and traceless gauge curvatures, the lifted metric, and its
+Ricci and kinetic operators.
+Evaluating the carried quarter-turn on kernel sections gives the
+complete state evolution \eqref{eq:complete-kernel-evolution}. It
+preserves the kernel and metric and restores the whole carried state
+after four steps. Its section-content operator extends unitarily to
+each Hilbert space. On the noncompact face this endpoint map is
+realized by canonical horizontal transport around a loop of signed
+area $2\pi$ in the carried totally real plane. Its curvature $-1/4$
+fixes the area--rotation relation
+\eqref{eq:horizontal-kernel-holonomy}; the explicit representative
+has ball-coordinate radius $3/5$.
+
+The operator and state calculations connect these structures directly.
+On the compact face the kernel states form a ten-dimensional Dirac
+kernel, with the curvature shift relating its zero eigenvalue to the
+Bochner eigenvalue $3$. Their explicit comparison with the first four
+noncompact degree sectors preserves the $SU(2)$ action and the finite
+frame return. The line character records the difference between the
+two full stabilizer representations.
+
+The same frame geometry yields the faithful $\mathbb Z_6$ symmetry
+quotient, its charge compatibility rule, and the Lorentzian determinant
+on Hermitian rank-two fibers. The full carrier transport and its
+kernel-line factors determine the original tangent and line actions.
+The induced Hermitian-fiber transport fixes the timelike identity
+section. For the carried Lorentz coframe, both this transport and
+the contracted family have explicit torsion obstructions. The coframe
+metric determines a different Levi--Civita connection: its boost and
+rotational coefficients are calculated in
+\eqref{eq:lc-spin-connection} from the same carried-direction derivative.
+On the horizontal real-plane histories, the contracted connection
+also admits the exact spin-covering formula
+\eqref{eq:horizontal-half-angle}. This is a relation between the
+canonical return and contracted Lorentz transport, with an unwrapped
+area recording the spin sign. It neither identifies the two
+connections nor removes their soldering and torsion distinctions.
+The global faces of the compact
+dual give complementary
+scalar spectral theories, including the noncompact Gamma-function
+density and the compact zeta identity. These calculations make the
+geometric and field structures of the compact dual explicit, starting
+from its Hilbert-space kernel and following its consequences.
+
+The remaining evolution question is now concrete: which horizontal
+histories, if any, are selected by the whole carried-state dynamics?
+The endpoint return fixes a holonomy but does not fix a loop, its
+parametrization, or its unwrapped area. A variational derivation of
+that selection would connect the exact transport realization to
+dynamical spacetime evolution. The exhibited loops themselves are
+spacelike for the carried Lorentz metric.
+
+\appendix
+\section{Exact Ricci calculation from the Lie brackets}
+\label{app:ricci}
+For completeness, an explicit reproducible derivation uses
+$Y=i\diag(1,1,-2)$, $T_a=i\sigma_a$ in the upper block, and
+\begin{equation}
+ P(z)=\begin{pmatrix}0&z\\-\epsilon z^\dagger&0\end{pmatrix},
+ \quad z=(1,0),(i,0),(0,1),(0,i).
+\end{equation}
+Their metric lengths squared are the eight diagonal entries in
+\eqref{eq:lift-diagonal}.
+If $[E_i,E_j]=c_{ij}^{k}E_k$ and $d_i=\widehat g(E_i,E_i)$, the Koszul formula is
+\begin{equation}
+ \Gamma_{ij}^{k}=\frac{c_{ij}^{k}d_k-c_{jk}^{i}d_i+c_{ki}^{j}d_j}{2d_k},
+ \quad
+ \Ric_{jk}=\sum_{i,m}\left(
+ \Gamma_{jk}^{m}\Gamma_{im}^{i}-\Gamma_{ik}^{m}\Gamma_{jm}^{i}
+                       -c_{ij}^{m}\Gamma_{mk}^{i}\right).
+\end{equation}
+Substitution gives \eqref{eq:ricci} as rational Laurent-polynomial
+identities, not just at selected parameter values.
+
+\section{Reproducibility and source provenance}
+\label{app:verification}
+Run \texttt{python3 scripts/check\_carried\_frame\_metric.py} from the
+v2 project. The script uses rational Gaussian matrices and Laurent
+polynomials and writes
+\texttt{checks/carried-frame-metric-diagnostics.json}. It checks all 64
+Ricci components on each branch, the scalar-curvature decomposition,
+300 compact-kernel Casimir matrix entries, the commutant rank
+($99$ constraints on $100$ unknowns), and nine exact rational frame
+examples. These executable checks use exact rational algebra.
+The frame identity is derived universally in Section~\ref{sec:drk-update},
+with its Lean source identified below.
+
+The companion script
+\texttt{scripts/check\_compact\_dual\_faces.py} checks the two explicit
+real matrices, their characteristic polynomials, the compact multiplicity
+formula, the ten-mode norm ratios, and the partial-fraction identity
+used in the zeta calculation. It writes
+\texttt{checks/compact-dual-faces-diagnostics.json}.
+The global noncompact spectral statement uses the symmetric-space
+spectral theorem cited in Section~\ref{sec:spectral-consequences}.
+
+The starting normalization was read from
+\texttt{ch2-cp2-common-origin/tex/compact-dual.tex}. The represented
+update was checked against
+\texttt{CarriedAnchorFrame.lean} and
+\texttt{GlobalReturnSuccessor.lean} in
+\texttt{Drk/Papers/NoFreeParameters}. The mathematical update and its
+lift are defined explicitly in Section~\ref{sec:drk-update}; these files
+record their formal source.
+The repository prefix \texttt{Drk} abbreviates ``Distinguished
+Reproducing Kernel.'' The main text uses the self-contained geometric
+term ``quarter-turn frame return.'' It specifies a finite frame action;
+Section~\ref{sec:horizontal-return} now specifies a noncompact
+connection and closed base curve whose canonical holonomy realizes
+that action. Section~\ref{sec:horizontal-spin-transport} derives the
+contracted spin transport along its horizontal carried lift. These
+are analytic results of this manuscript; the cited Lean modules do
+not formalize the horizontal loop or its spin-covering comparison.
+
+The complete evolution in Section~\ref{sec:kernel-evolution} has
+additional formal sources in that directory.
+\texttt{IntrinsicPhaseSuccessor.lean} defines the state-dependent
+pair action \texttt{gluedProposal}; \texttt{glued\_generator} proves
+that the successor reconstructs the same generator, and
+\texttt{glued\_orbit\_eq\_fixed} identifies its iterates with the
+corresponding fixed-generator sector.
+\texttt{GeneratedSectionPresentations.lean} proves
+\texttt{transported\_expansion} and
+\texttt{value\_eq\_actual\_output}, the finite section calculation
+\eqref{eq:evaluated-section-return} and its independence of presentation.
+\texttt{GeneratedConstructionIdentification.lean}, using the
+evaluated-action constructor, proves \texttt{proposal\_eq\_actual}
+and \texttt{action\_eq\_actual}: the complete action is determined by
+these finite evaluations, including both kernel components and every
+indexed content section. These results identify the stated evaluator;
+they do not classify all possible evaluation rules.
+
+The formal whole-state content is initially an algebraic kernel-section
+span. Given an analytic reproducing-kernel realization,
+\texttt{GlobalReturnRealization.lean} constructs its completed unitary
+\texttt{sectionOperator}; \texttt{sectionOperator\_apply} and
+\texttt{actual\_successor\_content} identify it with the same inverse
+pullback on represented content. The analytic Hilbert spaces and
+integral measures used here are specified in
+\eqref{eq:monomial-norms}--\eqref{eq:hilbert-integrals}.
+\texttt{SuccessiveReturnEvaluation.lean} proves
+\texttt{actual\_two\_content} and \texttt{actual\_four\_successors}
+for the fixed sector. Combined with
+\texttt{glued\_orbit\_eq\_fixed}, this gives the four-step return
+for the state-generated action. The metric and differential-operator
+equivariance in Section~\ref{sec:update-covariance} is derived in the
+manuscript rather than asserted to be formalized by these modules.
+
+The finite transport and local derivative statements have the following
+additional Lean sources in the same directory.
+\texttt{ProjectiveKernelTransport.lean} proves the signed carrier
+denominator law, kernel covariance, and composition of section
+multipliers used in \eqref{eq:full-carrier-kernel-transport}.
+\texttt{HyperbolicBoost.lean} proves form and determinant preservation,
+the parameter addition law, and weighted kernel covariance for
+\eqref{eq:full-carrier-boost}. This finite noncompact transport is not
+identified there with the implemented quarter-turn successor.
+
+\texttt{CommutatorSelection.lean} proves the noncompact displacement
+commutator and its upper-right tangent action, including the trace
+term in \eqref{eq:full-tangent-action}. The signed full-matrix identities
+in the text follow by direct multiplication with $A^\dagger=-A$.
+\texttt{KernelPhaseConnection.lean}, in
+\texttt{actual\_slot\_derivatives} and
+\texttt{actual\_coefficient\_eq}, derives
+\eqref{eq:kernel-slot-connection} from the actual degree-three kernel.
+\texttt{ActualKernelChernJet.lean} identifies the imaginary part of its
+evaluated angular coefficient with the phase derivative of the actual normalized kernel
+triple.
+
+The full differentiated response is retained in
+\texttt{KernelMixedResponse.lean}. For example, put
+$\mathsf G(u,v)=uv^\dagger-vu^\dagger+
+\tr(uv^\dagger-vu^\dagger)I$ and
+$\operatorname{skew}M=(M-M^\dagger)/2$. Its exact identity is
+\begin{equation}
+ \operatorname{skew}(aI+bzw^\dagger)
+ =\mathsf G((b/2)z,w)+i\operatorname{Im}(a-bw^\dagger z)I.
+\end{equation}
+The module supplies the coefficients from the mixed kernel derivative
+and proves the precise vanishing criterion for the central remainder.
+An imaginary scalar term acts trivially on the Hermitian-square
+representation, so this remainder alone cannot remove the obstruction
+in Proposition~\ref{prop:contracted-torsion-obstruction}.
+
+The focused transport review checked nine existing Lean check targets,
+with 107 axiom reports using only \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}. These checks cover
+finite matrix transport and local kernel derivatives. The full
+differential Cartan structure equations, the induced Hermitian-fiber
+connection in Section~\ref{sec:full-kernel-lorentz}, Lorentz soldering,
+the torsion obstructions, and the explicit Levi--Civita connection
+in Proposition~\ref{prop:explicit-lorentz-connection} are derived in this manuscript;
+they are not asserted to be formalized by those Lean modules or checked
+by the two executable metric scripts above.
+
+The determinant and spinorial descriptions are also developed in
+\cite{symmetries-note}. The propositions in the main text include their
+derivations in the metric, bundle, and operator conventions used here.
+
+\begin{thebibliography}{99}
+\bibitem{baptista} J.~M.~Baptista,
+\emph{Internal symmetries in Kaluza--Klein models},
+JHEP \textbf{05} (2024), 178,
+\href{https://arxiv.org/abs/2306.01049}{arXiv:2306.01049}.
+\bibitem{dolan} B.~P.~Dolan and R.~J.~Szabo,
+\emph{Dimensional Reduction and Vacuum Structure of Quiver Gauge Theory},
+\href{https://arxiv.org/abs/0905.4899}{arXiv:0905.4899}.
+\bibitem{ahbli} K.~Ahbli, A.~Hafoud, and Z.~Mouayn,
+\emph{Heat coefficients for magnetic Laplacians on the complex
+projective space $P^n(\C)$},
+\href{https://arxiv.org/abs/2202.02160}{arXiv:2202.02160}.
+\bibitem{kaizuka} K.~Kaizuka,
+\emph{Resolvent estimates on symmetric spaces of noncompact type},
+J.~Math.~Soc.~Japan \textbf{66} (2014), 895--926,
+\href{https://doi.org/10.2969/jmsj/06630895}{doi:10.2969/jmsj/06630895}.
+\bibitem{gindikin} S.~Gindikin,
+\emph{Harish-Chandra's c-function; 50 years later},
+Ann.~Fac.~Sci.~Toulouse Math.~\textbf{25} (2016), 385--402,
+\href{https://www.numdam.org/item/AFST_2016_6_25_2-3_385_0/}{Numdam}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/15.8.E2}{Eq.~15.8.2},
+hypergeometric connection formula at infinity.
+\bibitem{symmetries-note} K.~J.~Kreder III,
+\emph{The CH$^2$/CP$^2$ Compact Dual: Quantum States, Symmetries,
+and Lorentzian Geometry}, explanatory note, September 18, 2026.
+Local working source: \texttt{symmetries-explanatory-note/tex/main.tex}.
+\bibitem{baez-huerta} J.~C.~Baez and J.~Huerta,
+\emph{The Algebra of Grand Unified Theories},
+Bull.~Amer.~Math.~Soc. \textbf{47} (2010), 483--552,
+\href{https://arxiv.org/abs/0904.1556}{arXiv:0904.1556}.
+\bibitem{dai} X.~Dai, \emph{Lectures on Dirac Operators and Index Theory},
+January 7, 2015,
+\href{https://web.math.ucsb.edu/~dai/book.pdf}{author's lecture notes}.
+\bibitem{dolan-nash-spinc} B.~P.~Dolan and C.~Nash,
+\emph{Chiral Fermions and Spin$^c$ structures on Matrix approximations
+to manifolds}, JHEP \textbf{07} (2002), 057,
+\href{https://arxiv.org/abs/hep-th/0207007}{arXiv:hep-th/0207007}.
+\bibitem{christensen-deng} J.~G.~Christensen and C.~B.~Deng,
+\emph{Differential operators on Bergman space on bounded symmetric domains},
+\href{https://arxiv.org/abs/2404.10882}{arXiv:2404.10882} (2024).
+\bibitem{parker} J.~R.~Parker,
+\emph{Notes on Complex Hyperbolic Geometry}, July 11, 2003,
+\href{https://www.maths.dur.ac.uk/users/j.r.parker/img/NCHG.pdf}
+{author's lecture notes}, Sections~5.3--5.4.
+\bibitem{sonego} S.~Sonego,
+\emph{Ultrastatic spacetimes}, J.~Math.~Phys. \textbf{51} (2010), 092502,
+\href{https://arxiv.org/abs/1004.1714}{arXiv:1004.1714}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,60 @@
+{
+  "correction": "The prior full-Lake run also lacked .ilean. The later -o/-i run wrote .olean but remained unfinished without .ilean. Pinned frontend writes the proof module before editor-reference traversal/JSON serialization. This supports expensive post-olean metadata work; no live stack inspection establishes the exact bottleneck.",
+  "earlier_inference": "Missing C file was initially taken as evidence of a native-C bottleneck.",
+  "earlier_o_only_source_build": {
+    "artifact": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-integration/strict-build/runs/integration_v1/artifacts/NativeJointSpecificationLiteral.olean",
+    "artifact_sha256": "31715bcd98bbb9433877205b3de2d856025b9ff583698b5a9d4d9856531b8840",
+    "byte_equal_to_old_artifact": true,
+    "inputs_sha256": "ba586c773101ac1fbd65bce1f39f6c38dd6506a11f474915fe5d03d0b81154a0",
+    "module": "NativeJointSpecificationLiteral",
+    "result": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-integration/strict-build/runs/integration_v1/attempts/155/0001/result.json",
+    "result_sha256": "6077712a9d873d3c52c19edb89101d2e71b6e791a0a9cbc9dc0d28778db56149",
+    "seconds": 33.19490762500209,
+    "source_sha256": "7177d1827b0dc07108413d02b63a04cbdf160ba04c37834c2c00f95ec260d38b"
+  },
+  "frontend_excerpt": "\n  if hasErrors then\n    return none\n\n  if let some oleanFileName := oleanFileName? then\n    profileitIO \".olean serialization\" finalOpts do\n      writeModule env oleanFileName\n\n  if let some ileanFileName := ileanFileName? then\n    let trees := snaps.getAll.flatMap (match \u00b7.infoTree? with | some t => #[t] | _ => #[])\n    let references := Lean.Server.findModuleRefs inputCtx.fileMap trees (localVars := false)\n    let (moduleRefs, decls) \u2190 references.toLspModuleRefs\n    let ilean := {\n      module        := mainModuleName\n      directImports := Server.collectImports \u27e8snap.stx\u27e9\n      references    := moduleRefs\n      decls\n      : Lean.Server.Ilean",
+  "frontend_lines": "191-208",
+  "frontend_source": "/Users/socrates/.elan/manual-toolchains/lean-4.29.1-direct/src/lean/Lean/Elab/Frontend.lean",
+  "frontend_source_sha256": "4e234c90ccff240e8c5c1440caf895b44012f8d2b72480982f575674b7c508cb",
+  "no_ilean_import_requirement": "Optional -i output is excluded by the new explicitly reviewed proof-only contract; absence remains audited rather than replaced by stale metadata.",
+  "prior_direct_compiler_result": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-integration/main-application/main-proof-build/stages/046-NativeJointSpecificationLiteral/compiler-result.json",
+  "prior_direct_compiler_result_sha256": "18c151e2a91bc5139e8deca17157a46b7ce0e326a5115712038a5375d27110e8",
+  "prior_lake_literal_locations": [
+    {
+      "archive": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-integration/main-application/main-proof-build/prior-owned-artifacts/NativeJointSpecificationLiteral.olean",
+      "archive_sha256": "f0cefacdc78a8ab53425571428a0c1b8ffba53b56e6d3bf90efcf7e5d279ffff",
+      "exists": true,
+      "module": "NativeJointSpecificationLiteral",
+      "path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/.lake/build/lib/lean/NativeJointSpecificationLiteral.olean",
+      "sha256": "f0cefacdc78a8ab53425571428a0c1b8ffba53b56e6d3bf90efcf7e5d279ffff"
+    },
+    {
+      "exists": false,
+      "module": "NativeJointSpecificationLiteral",
+      "path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/.lake/build/lib/lean/NativeJointSpecificationLiteral.olean.private"
+    },
+    {
+      "exists": false,
+      "module": "NativeJointSpecificationLiteral",
+      "path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/.lake/build/lib/lean/NativeJointSpecificationLiteral.olean.server"
+    },
+    {
+      "exists": false,
+      "module": "NativeJointSpecificationLiteral",
+      "path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/.lake/build/lib/lean/NativeJointSpecificationLiteral.ilean"
+    },
+    {
+      "exists": false,
+      "module": "NativeJointSpecificationLiteral",
+      "path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/.lake/build/lib/lean/NativeJointSpecificationLiteral.ir"
+    },
+    {
+      "exists": false,
+      "module": "NativeJointSpecificationLiteral",
+      "path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/.lake/build/lib/lean/NativeJointSpecificationLiteral.trace"
+    }
+  ],
+  "prior_owned_locations_sha256": "a258522e631db86dc5e8f262b99e626e0693de80d7b5d658ec284c11bbdead84",
+  "source_changed": false,
+  "status": "diagnosis-corrected"
+}

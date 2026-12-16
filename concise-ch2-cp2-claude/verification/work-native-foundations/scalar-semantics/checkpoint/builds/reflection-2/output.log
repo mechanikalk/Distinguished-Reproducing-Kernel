@@ -1,0 +1,106 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-foundations/scalar-semantics/NativeScalarReflectionMeaning.lean:252:90: error: unexpected token ',*'; expected ']'
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-foundations/scalar-semantics/NativeScalarReflectionMeaning.lean:251:66: error: unsolved goals
+case neg
+Point : Type u
+G : PointGroup Point
+J : QuarterTurn G
+K : Reflection G J
+inverse : NativeScalarOperatorRing.Scalar G J → NativeScalarOperatorRing.Scalar G J
+ρ : Nat → NativeScalarOperatorRing.Scalar G J
+a✝ : NativeGeometryCore.Term
+a_ih✝ : scalarEval (operatorOps G J K inverse) ρ a✝ = NativeScalarPolynomialMeaning.evalTerm G J K inverse ρ a✝
+⊢ -scalarEval
+        { zero := 0, one := 1, neg := Neg.neg, add := HAdd.hAdd, mul := HMul.hMul, inv := inverse,
+          star := NativeScalarOperatorRing.star G J K }
+        ρ a✝ =
+    -NativeScalarPolynomialMeaning.evalTerm G J K inverse ρ a✝
+
+case add
+Point : Type u
+G : PointGroup Point
+J : QuarterTurn G
+K : Reflection G J
+inverse : NativeScalarOperatorRing.Scalar G J → NativeScalarOperatorRing.Scalar G J
+ρ : Nat → NativeScalarOperatorRing.Scalar G J
+a✝ b✝ : NativeGeometryCore.Term
+a_ih✝ : scalarEval (operatorOps G J K inverse) ρ a✝ = NativeScalarPolynomialMeaning.evalTerm G J K inverse ρ a✝
+b_ih✝ : scalarEval (operatorOps G J K inverse) ρ b✝ = NativeScalarPolynomialMeaning.evalTerm G J K inverse ρ b✝
+⊢ scalarEval
+        { zero := 0, one := 1, neg := Neg.neg, add := HAdd.hAdd, mul := HMul.hMul, inv := inverse,
+          star := NativeScalarOperatorRing.star G J K }
+        ρ a✝ +
+      scalarEval
+        { zero := 0, one := 1, neg := Neg.neg, add := HAdd.hAdd, mul := HMul.hMul, inv := inverse,
+          star := NativeScalarOperatorRing.star G J K }
+        ρ b✝ =
+    NativeScalarPolynomialMeaning.evalTerm G J K inverse ρ a✝ +
+      NativeScalarPolynomialMeaning.evalTerm G J K inverse ρ b✝
+
+case mul
+Point : Type u
+G : PointGroup Point
+J : QuarterTurn G
+K : Reflection G J
+inverse : NativeScalarOperatorRing.Scalar G J → NativeScalarOperatorRing.Scalar G J
+ρ : Nat → NativeScalarOperatorRing.Scalar G J
+a✝ b✝ : NativeGeometryCore.Term
+a_ih✝ : scalarEval (operatorOps G J K inverse) ρ a✝ = NativeScalarPolynomialMeaning.evalTerm G J K inverse ρ a✝
+b_ih✝ : scalarEval (operatorOps G J K inverse) ρ b✝ = NativeScalarPolynomialMeaning.evalTerm G J K inverse ρ b✝
+⊢ scalarEval
+        { zero := 0, one := 1, neg := Neg.neg, add := HAdd.hAdd, mul := HMul.hMul, inv := inverse,
+          star := NativeScalarOperatorRing.star G J K }
+        ρ a✝ *
+      scalarEval
+        { zero := 0, one := 1, neg := Neg.neg, add := HAdd.hAdd, mul := HMul.hMul, inv := inverse,
+          star := NativeScalarOperatorRing.star G J K }
+        ρ b✝ =
+    NativeScalarPolynomialMeaning.evalTerm G J K inverse ρ a✝ *
+      NativeScalarPolynomialMeaning.evalTerm G J K inverse ρ b✝
+
+case inv
+Point : Type u
+G : PointGroup Point
+J : QuarterTurn G
+K : Reflection G J
+inverse : NativeScalarOperatorRing.Scalar G J → NativeScalarOperatorRing.Scalar G J
+ρ : Nat → NativeScalarOperatorRing.Scalar G J
+a✝ : NativeGeometryCore.Term
+a_ih✝ : scalarEval (operatorOps G J K inverse) ρ a✝ = NativeScalarPolynomialMeaning.evalTerm G J K inverse ρ a✝
+⊢ inverse
+      (scalarEval
+        { zero := 0, one := 1, neg := Neg.neg, add := HAdd.hAdd, mul := HMul.hMul, inv := inverse,
+          star := NativeScalarOperatorRing.star G J K }
+        ρ a✝) =
+    inverse (NativeScalarPolynomialMeaning.evalTerm G J K inverse ρ a✝)
+
+case conj
+Point : Type u
+G : PointGroup Point
+J : QuarterTurn G
+K : Reflection G J
+inverse : NativeScalarOperatorRing.Scalar G J → NativeScalarOperatorRing.Scalar G J
+ρ : Nat → NativeScalarOperatorRing.Scalar G J
+a✝ : NativeGeometryCore.Term
+a_ih✝ : scalarEval (operatorOps G J K inverse) ρ a✝ = NativeScalarPolynomialMeaning.evalTerm G J K inverse ρ a✝
+⊢ NativeScalarOperatorRing.star G J K
+      (scalarEval
+        { zero := 0, one := 1, neg := Neg.neg, add := HAdd.hAdd, mul := HMul.hMul, inv := inverse,
+          star := NativeScalarOperatorRing.star G J K }
+        ρ a✝) =
+    NativeScalarOperatorRing.star G J K (NativeScalarPolynomialMeaning.evalTerm G J K inverse ρ a✝)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-foundations/scalar-semantics/NativeScalarReflectionMeaning.lean:256:72: error: Application type mismatch: The argument
+  Index
+has type
+  Type u
+of sort `Type (u + 1)` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  Env (NativeScalarOperatorRing.Scalar G J) Index
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-foundations/scalar-semantics/NativeScalarReflectionMeaning.lean:306:51: error: Application type mismatch: The argument
+  Index
+has type
+  Type u
+of sort `Type (u + 1)` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  Env (NativeScalarOperatorRing.Scalar G J) Index

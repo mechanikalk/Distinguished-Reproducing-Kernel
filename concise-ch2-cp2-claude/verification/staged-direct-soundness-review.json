@@ -1,0 +1,73 @@
+{
+  "status": "PASSED_INDEPENDENT_READ_ONLY_PROOF_AND_SCOPE_REVIEW",
+  "reviewer": "/root/audit_runner",
+  "created_utc": "2026-12-08T10:12:19.251843+00:00",
+  "source": "/private/tmp/CH2ConstructiveSoundness/DirectSoundnessDraft.lean",
+  "source_sha256": "da62ca153014c6ccffb6f68f60fd6e02ab488999a8b27160b5e1dd70ea213289",
+  "proof_review": {
+    "AProof": "All8constructors preserved: reflexivity,closed calculation,symmetry,transitivity with exact middle-term guard,addition,multiplication,symbolic term substitution,commutativity. Failed child/closed checks contradict the success premise; no semantic-truth assumption is introduced.",
+    "NProof": "All7constructors covered, including exact existential body-substitution comparison and negative-existential universal introduction. The latter uses the induction hypothesis at every updated valuation and adds no freshness requirement.",
+    "TraceProof": "All7constructors plus nested nil/cons cases are covered through the actual nested recursor. The bounded clause retains k!=i,children.length=B+1,closedValue bound=some B and every exact substituted child. The list motive retains arbitrary start,row,list,valuation,index.",
+    "bounded_semantics": "The proof introduces the literal negative bounded formula constructively. A hypothetical B<j supplies the explicit natural witness j-B-1 for the order subformula; k!=i preserves the quantified register. The derived j<=B and exact length select the checked child; no classical bounded-quantifier equivalence is borrowed.",
+    "substitution": "Pointwise valuation congruence and substitution handle equal-binder shadowing and distinct-binder commutation explicitly for each queried register. No closed-formula, fresh-register, function-extensional update equality or new semantic premise is added.",
+    "raw_codes": "raw_acceptance_sound quantifies every pair of Nat codes and assumes only actual constructive Boolean acceptance. It handles both decoder-none branches by contradiction and retains the exact decoded formula in its existential conclusion, true at every valuation. raw_sound helper has only the explicit decoded-formula identity and acceptance, not truth.",
+    "rejected_inputs": "The soundness implication does not assert truth for rejected inputs; no generated/accepted-fragment restriction is hidden. All possible raw code/Option branches are covered under the necessary success premise."
+  },
+  "observed_audit": {
+    "owned_declarations": 12,
+    "required_routes": 5,
+    "axiom_union": [
+      "Quot.sound",
+      "propext"
+    ],
+    "empty_roots": [
+      "Concise.DirectSoundnessDraft.accepted_iff_infer",
+      "Concise.DirectSoundnessDraft.eval_congr"
+    ],
+    "forbidden_scope": "Every owned type/body closure excludes Classical.choice, inherited checker/infer/soundness implementations, codec comparison/round-trip witness endpoints, old number_substituteNFormula/number_boundedAt and classical update_idem/update_comm helpers.",
+    "audit_algorithm_review": "Direct references include all constant types, definition/theorem/opaque bodies, constructor/recursor types and inductive constructors; no namespace pruning. Fresh built-in collectAxioms is used for every owned declaration.",
+    "execution_boundary": "Reviewer read the author\u2019s successful strict-compile and completed audit evidence, but did not rerun Lean or modify the proof."
+  },
+  "scope_limits": [
+    "propext and Quot.sound remain in complete soundness endpoints; no axiom-free claim.",
+    "The old syntax, Nat arithmetic/evaluation, Lean kernel/type theory and Mathlib imports remain.",
+    "No encoding round-trip or legacy acceptance equivalence is established by this module. Applying the result to a specified encoded formula still requires a separately verified round-trip.",
+    "No full internal completeness or geometric NativeFormula/ProofMember foundation elimination follows.",
+    "The draft is scratch-only and is not part of the frozen91canonical modules/current full audit."
+  ],
+  "findings": [],
+  "evidence_files": [
+    {
+      "path": "/private/tmp/CH2ConstructiveSoundness/DirectSoundnessDraft.lean",
+      "sha256": "da62ca153014c6ccffb6f68f60fd6e02ab488999a8b27160b5e1dd70ea213289"
+    },
+    {
+      "path": "/private/tmp/CH2ConstructiveSoundness/DirectSoundnessDraft.olean",
+      "sha256": "f8801764ebafdc3ba7049026e3a11a13635b0a03cc28c137632ef6b68b137336"
+    },
+    {
+      "path": "/private/tmp/CH2ConstructiveSoundness/DirectSoundnessDraft.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/private/tmp/CH2ConstructiveSoundness/Audit.lean",
+      "sha256": "12adc85359677b55c1caefec0caa1d06ae789f83b9fb316451eb8bbc806af086"
+    },
+    {
+      "path": "/private/tmp/CH2ConstructiveSoundness/Audit.log",
+      "sha256": "90769ccbc86d62417354c1ef8574e94683155713bcce9718c28f58c1fb894594"
+    },
+    {
+      "path": "/private/tmp/CH2ConstructiveSoundness/diagnostic.json",
+      "sha256": "41d6e1c417658c8deb09f86f4ce956f1f91135cc0c373dc4a5a58046cd1e7673"
+    },
+    {
+      "path": "/private/tmp/CH2ConstructiveSoundness/owned-routes.json",
+      "sha256": "bc77a9691030a768d82c6a63f31b30b6b14ddfd2c6b02d01425109c8e6c8a28a"
+    },
+    {
+      "path": "/private/tmp/CH2ConstructiveSoundness/required-routes.json",
+      "sha256": "cfde4c6eabb51a8ce5f6b1ebbb1180f74f18c7b82696667a56b026e7e5923ae1"
+    }
+  ]
+}

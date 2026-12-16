@@ -1,0 +1,92 @@
+{
+  "status": "metadata-aware-mapping-finalization-review-passed",
+  "unresolved": [],
+  "reviewed_sha256": {
+    "apply_bisector_readouts_mapping.py": "8f4477f6f9ef8c81532d214640a5e633659f93d1fc603fc5f88296e68f04a785",
+    "check_final_freshness.py": "fb4fc55f413536c66f713fa8de7552720633020b9d2734dc94c2a78a780ef268",
+    "checkpoint_common.py": "554ad15ee2bf5ef162573fba20a13b98b04ae055316a0411bebb3d92d82b887f",
+    "documentation.py": "26bf97c3f62ba837bdfc78a87d2f2908f7d6c70b35d0ac826d84ec357c808825",
+    "finalize_checkpoint.py": "6e0dfee8ca9a51c0ec16381175bc5505b86ca9eaf41888b03c05af176dfc6009",
+    "metadata_snapshot.py": "8f7fc7f827dc1505a050cdd272d8c0dea700742714635f79103a3b8e7ae3c478",
+    "seal_finalization_inputs.py": "36aaf3053d0f52816cb7107bfa5e13af7b8b5d43285bd1f787e332ca0ac98b66",
+    "seal_mapping_plan.py": "7d27b51004d829d72cdaa91b7f7baafc35c87fc72436cd24c73099a360b70f76"
+  },
+  "scope": "Independent static review of all eight source helpers and their bounded predecessor diff, plus an independent read-only snapshot-policy probe. This does not claim a fresh full main audit, source-ledger audit, sealed plan, mapper execution, or finalizer execution.",
+  "predecessor_files_verified_unchanged": {
+    "apply_bisector_readouts_mapping.py": "c0d73f9a819824addbd875ae7479491bb982b5bedd4f2ed85e6f9f9b3e0f9dc6",
+    "checkpoint_common.py": "b2f452ca8a068f54f340f1d449edaa0a6e54235c8c388e9d93aa46e1d6b2fa63",
+    "finalize_checkpoint.py": "2eff9e8d2237900b08a6fc99882a5a59ddfeba16a42c8367a36326b3e3562f43",
+    "check_final_freshness.py": "a2f94c41fcdf7ad2a704ae38114cf547ced9692a96bbfad9b9154406b72a6a1b",
+    "documentation.py": "87ff61d03cb138f9f83f2872ffda1311babe3b4ada202512dd996617539cd3d9",
+    "seal_mapping_plan.py": "eb98c29e1004aa0a3d309bb1b6a7ae15c31cc72fc9b861a54d5048c8a81bdabc",
+    "seal_finalization_inputs.py": "e315d424b867844066de29b97dfadbdd23304307e4fe60f3611ea38569537a4e",
+    "mapping-plan-candidate.json": "80e95eb1a2ba8dcc517c096ab819cc1afb8c0fd0044b392b3b4aec026545b0c5",
+    "source-review.json": "c8ffbc863900d7178b888018bd095c0d0c5992f5002b67623df7c2a0f98101fd",
+    "source-scope.md": "10f05ba1fbccc21835e43f264d18886ebd08a0b19f7530cc9d63334b5a1c6a60",
+    "frame-assumption-component.json": "b9be0a61b0a11e0bc78cc5960aadbd4a275197b160a6e0d94bdd339320d0caae",
+    "independent-mapping-review.json": "839614476f8cef9b14be46235d8bcd4be341ab9c61bcf1c81bacb13de85839fb",
+    "expected-old-route-count-changes.json": "a28dd74e08d8cd83e473b0197178c664fa956668b525c621c4792eda204e94ee"
+  },
+  "findings": [
+    "All 1830 original records are freshly hashed; exact 1823 nonmetadata files remain strict, and only the exact seven recorded .DS_Store paths may differ. Raw unchanged:false and complete changed/missing/symlink classification remain explicit.",
+    "Copied 461 Drk records remain strictly unchanged. Historical snapshot and initial application record remain immutable.",
+    "Metadata policy change is pinned to independent review, exact checker lineage, original snapshot and current 111-source cohort. Both sealers require the explicit new independent-review SHA and verify all eight reviewed helpers.",
+    "The source mapping assertion domains, ownership, canonical route and non-certification guards are unchanged. The finalizer source/type/body/axiom/actual-membership guards are unchanged outside the explicit snapshot adjustment.",
+    "Write targets and the exact two old-proof successor linkages remain unchanged. Reconciliation, freshness and documents now report the measured raw/nonmetadata distinction rather than asserting all 1830 hashes unchanged.",
+    "The formerly hand-copied pairing-source digest is replaced with hashes read from the exact pinned canonical manifest and checked against current source bytes."
+  ],
+  "fresh_snapshot_only_observation": {
+    "raw": {
+      "files_checked": 1830,
+      "changed": [
+        "papers/no-free-parameters/.DS_Store"
+      ],
+      "missing": [],
+      "symlinks": [],
+      "unchanged": false
+    },
+    "classification": {
+      "non_metadata": {
+        "files_checked": 1823,
+        "changed": [],
+        "missing": [],
+        "symlinks": [],
+        "unchanged": true
+      },
+      "metadata": {
+        "files_checked": 7,
+        "changed": [
+          "papers/no-free-parameters/.DS_Store"
+        ],
+        "missing": [],
+        "symlinks": [],
+        "unchanged": false
+      },
+      "metadata_paths": [
+        "Drk/.DS_Store",
+        "Drk/Papers/.DS_Store",
+        "papers/.DS_Store",
+        "papers/no-free-parameters/.DS_Store",
+        "papers/no-free-parameters/notes/.DS_Store",
+        "papers/no-free-parameters/notes/2026-10-27-selection-explained/.DS_Store",
+        "papers/particles-compact-dual/.DS_Store"
+      ],
+      "scope": "Every recorded non-.DS_Store file remains subject to exact source-hash, existence and symlink checks. Raw metadata differences are reported separately; no original file or historical snapshot is rewritten."
+    },
+    "copied_drk": {
+      "files_checked": 461,
+      "changed": [],
+      "missing": [],
+      "symlinks": [],
+      "unchanged": true
+    },
+    "snapshot_sha256": "ffa192908278f143ebfcf524a26bc8a89fa5c6a505dd9c3db7f472734b52512c"
+  },
+  "falsified_snapshot_reports_rejected": {
+    "raw": "Fresh raw original snapshot differs from the audit report",
+    "metadata": "Fresh original snapshot classification differs from the audit report",
+    "nonmetadata": "Fresh original snapshot classification differs from the audit report",
+    "inventory": "Fresh original snapshot classification differs from the audit report"
+  },
+  "main_or_original_files_written": false
+}

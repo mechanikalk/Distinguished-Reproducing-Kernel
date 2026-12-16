@@ -1,0 +1,65 @@
+All 34 compiled owned declarations audited
+All 3 actual-dependency routes passed
+Concise.PositiveConeDraft.tailPair_eq_inner : ∀ (x y : Concise.HermitianCycles.Homogeneous),
+  Concise.PositiveConeDraft.tailPair x y =
+    inner ℂ (Concise.PositiveConeDraft.tailFeature y) (Concise.PositiveConeDraft.tailFeature x)
+Concise.PositiveConeDraft.tailEnergy_eq_norm_sq : ∀ (x : Concise.HermitianCycles.Homogeneous),
+  Concise.PositiveConeDraft.tailEnergy x = ‖Concise.PositiveConeDraft.tailFeature x‖ ^ 2
+Concise.PositiveConeDraft.tailEnergy_nonneg : ∀ (x : Concise.HermitianCycles.Homogeneous),
+  0 ≤ Concise.PositiveConeDraft.tailEnergy x
+Concise.PositiveConeDraft.diagonal_eq_energy : ∀ (x : Concise.HermitianCycles.Homogeneous),
+  Concise.HermitianCycles.signedHermitian false x x = ↑(Concise.PositiveConeDraft.energy x)
+Concise.PositiveConeDraft.positive_iff : ∀ (x : Concise.HermitianCycles.Homogeneous),
+  Concise.PositiveConeDraft.Positive x ↔ 0 < (Concise.HermitianCycles.signedHermitian false x x).re
+Concise.PositiveConeDraft.positive_time_ne_zero : ∀ (x : Concise.HermitianCycles.Homogeneous),
+  Concise.PositiveConeDraft.Positive x → x 0 ≠ 0
+Concise.PositiveConeDraft.positive_diagonal_ne_zero : ∀ (x : Concise.HermitianCycles.Homogeneous),
+  Concise.PositiveConeDraft.Positive x → Concise.HermitianCycles.signedHermitian false x x ≠ 0
+Concise.PositiveConeDraft.tail_cauchy : ∀ (x y : Concise.HermitianCycles.Homogeneous),
+  Complex.normSq (Concise.PositiveConeDraft.tailPair x y) ≤
+    Concise.PositiveConeDraft.tailEnergy x * Concise.PositiveConeDraft.tailEnergy y
+Concise.PositiveConeDraft.orthogonal_time_bound : ∀ (v y : Concise.HermitianCycles.Homogeneous),
+  Concise.HermitianCycles.signedHermitian false v y = 0 →
+    Complex.normSq (v 0) * Complex.normSq (y 0) ≤
+      Concise.PositiveConeDraft.tailEnergy v * Concise.PositiveConeDraft.tailEnergy y
+Concise.PositiveConeDraft.orthogonal_energy_nonpos : ∀ (v y : Concise.HermitianCycles.Homogeneous),
+  Concise.PositiveConeDraft.Positive y →
+    Concise.HermitianCycles.signedHermitian false v y = 0 → Concise.PositiveConeDraft.energy v ≤ 0
+Concise.PositiveConeDraft.orthogonal_energy_eq_zero : ∀ (v y : Concise.HermitianCycles.Homogeneous),
+  Concise.PositiveConeDraft.Positive y →
+    Concise.HermitianCycles.signedHermitian false v y = 0 → Concise.PositiveConeDraft.energy v = 0 → v = 0
+Concise.PositiveConeDraft.orthogonal_energy_neg : ∀ (v y : Concise.HermitianCycles.Homogeneous),
+  Concise.PositiveConeDraft.Positive y →
+    Concise.HermitianCycles.signedHermitian false v y = 0 → v ≠ 0 → Concise.PositiveConeDraft.energy v < 0
+Concise.PositiveConeDraft.projected_energy : ∀ (x y : Concise.HermitianCycles.Homogeneous),
+  Concise.PositiveConeDraft.Positive y →
+    Concise.PositiveConeDraft.energy (Concise.QuadranceSpread.projected false x y) =
+      Concise.PositiveConeDraft.energy x -
+        Complex.normSq (Concise.HermitianCycles.signedHermitian false x y) / Concise.PositiveConeDraft.energy y
+Concise.PositiveConeDraft.reverse_cauchy : ∀ (x y : Concise.HermitianCycles.Homogeneous),
+  Concise.PositiveConeDraft.Positive y →
+    Concise.PositiveConeDraft.energy x * Concise.PositiveConeDraft.energy y ≤
+      Complex.normSq (Concise.HermitianCycles.signedHermitian false x y)
+Concise.PositiveConeDraft.reverse_cauchy_eq_iff_projected_zero : ∀ (x y : Concise.HermitianCycles.Homogeneous),
+  Concise.PositiveConeDraft.Positive y →
+    (Complex.normSq (Concise.HermitianCycles.signedHermitian false x y) =
+        Concise.PositiveConeDraft.energy x * Concise.PositiveConeDraft.energy y ↔
+      Concise.QuadranceSpread.projected false x y = 0)
+Concise.PositiveConeDraft.reverse_cauchy_eq_iff_proportional : ∀ (x y : Concise.HermitianCycles.Homogeneous),
+  Concise.PositiveConeDraft.Positive y →
+    (Complex.normSq (Concise.HermitianCycles.signedHermitian false x y) =
+        Concise.PositiveConeDraft.energy x * Concise.PositiveConeDraft.energy y ↔
+      x = (Concise.HermitianCycles.signedHermitian false x y / Concise.HermitianCycles.signedHermitian false y y) • y)
+Concise.PositiveConeDraft.positive_affineLift_iff : ∀ (z : Concise.HermitianCycles.Affine),
+  Concise.PositiveConeDraft.Positive (Concise.HermitianCycles.affineLift z) ↔
+    Complex.normSq (z 0) + Complex.normSq (z 1) < 1
+Concise.PositiveConeDraft.pairEta_eq_realPair : ∀ (x y : Concise.HermitianCycles.Homogeneous),
+  Concise.GramTriangle.pairEta false x y = ↑(Concise.PositiveConeDraft.realPair x y)
+Concise.PositiveConeDraft.realPair_ge_one : ∀ (x y : Concise.HermitianCycles.Homogeneous),
+  Concise.PositiveConeDraft.Positive x →
+    Concise.PositiveConeDraft.Positive y → 1 ≤ Concise.PositiveConeDraft.realPair x y
+Concise.PositiveConeDraft.realPair_eq_one_iff_proportional : ∀ (x y : Concise.HermitianCycles.Homogeneous),
+  Concise.PositiveConeDraft.Positive x →
+    Concise.PositiveConeDraft.Positive y →
+      (Concise.PositiveConeDraft.realPair x y = 1 ↔
+        x = (Concise.HermitianCycles.signedHermitian false x y / Concise.HermitianCycles.signedHermitian false y y) • y)

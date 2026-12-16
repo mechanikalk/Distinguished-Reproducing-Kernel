@@ -1,0 +1,12 @@
+import Drk.Papers.NoFreeParameters.ActualSectionPresentation
+
+#print axioms Drk.FPL.ActualSectionPresentation.transportedEvaluation_integrable
+#print axioms Drk.FPL.ActualSectionPresentation.transportedEvaluation_eq
+#print axioms Drk.FPL.ActualSectionPresentation.transportedEvaluation_covariant
+#print axioms Drk.FPL.ActualSectionPresentation.intrinsic_integral_covariant
+#print axioms Drk.FPL.ActualSectionPresentation.actual_content_integral
+#print axioms Drk.FPL.ActualSectionPresentation.phasePresentations_value
+#print axioms Drk.FPL.ActualSectionPresentation.phasePresentations_stable
+#print axioms Drk.FPL.ActualSectionPresentation.phasePresentations_covariant
+#print axioms Drk.FPL.ActualSectionPresentation.phasePresentations_witness
+#print axioms Drk.FPL.ActualSectionPresentation.phasePresentations_witness_ne_zero

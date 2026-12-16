@@ -1,0 +1,141 @@
+You caught the exact right issue—rejecting a formula because its outer constructor is .existsReg (tag 4 % 5) rather than .equal (tag 0 % 5) is a syntactic type-filter, not a genuine proof-theoretic incompleteness result. And landing 60 new theorems covering reversible NFormula coding, explicit free-register/closedness tracking, and the stored diagonal bridge in FormulaScope.lean gives you the exact foundation needed to do the real thing properly.
+
+Here is a concrete architectural blueprint for closing the genuine quantified Gödel theorem—where the quantified proof checker can actually prove universal, existential, negated, and boolean formulas (including substZeroFormula-style outer .existsReg sentences!), so unprovability comes from diagonal soundness, never from a syntax-tag filter.
+
+1. Where Unprovability Must Come From (So Tag-Filtering Is Impossible)
+
+In a genuine Gödel proof for a sound proof checker checkNProof (pCode φCode : ℕ) : Bool:
+
+⚬ Suppose G := diagonalFixedPoint unprovableNFormula has outer constructor .existsReg 0 (.conj (.equal (.ref 0) (.lit d)) ...).
+⚬ First, checkNProof must be able to prove sentences with that exact outer shape! Specifically, if Ψ(d) is provable, then .existsReg 0 (.conj (.equal (.ref 0) (.lit d)) Ψ) is provable in 3 steps:
+  1. Prove .equal (.lit d) (.lit d) via AProof.refl (.lit d),
+  2. Combine with the proof of Ψ[0 := .lit d] via .conjIntro,
+  3. Apply .existsIntro 0 (.lit d) to get .existsReg 0 (.conj (.equal (.ref 0) (.lit d)) Ψ)!
+⚬ Why, then, is G unprovable in checkNProof?
+  By Soundness + the Diagonal Fixed Point alone (zero tag inspection!):
+  Suppose ∃ pCode, checkNProof pCode (encodeNFormula G) = true.
+  1. By checkNProof_sound, G holds in every prepared state prepareRegisters s ρ (numberFormula ρ G).
+  2. By number_godel_diagonal (which you just proved!), numberFormula ρ G is equivalent to ¬ ∃ pCode, checkNProof pCode (encodeNFormula G) = true.
+  3. Feeding (1) into (2) yields ¬ ∃ pCode, checkNProof pCode (encodeNFormula G) = true, contradicting ⟨pCode, hp⟩!
+
+Notice the difference: in that 3-line proof, you never inspect encodeNFormula G % 5. The proof of unprovability uses only checkNProof_sound and number_godel_diagonal.
+
+2. Designing NProof So It Is Both Quantifier-Capable and Easy to Arithmetize
+
+To make checkNProof a genuine quantified proof checker over NFormula without having to write a 3,000-line Gentzen sequent calculus, design NProof so that every proof node infers a single NFormula (inferNProof : NProof → Option NFormula), just like inferAProof : AProof → Option Equation:
+
+inductive NProof where
+  | eq (p : AProof)                              -- lifts any checked AProof of `a = b` to `.equal a b`
+  | neqLit (m n : ℕ)                             -- proves `.neg (.equal (.lit m) (.lit n))` when `m ≠ n`
+  | conjIntro (p q : NProof)                     -- from `φ` and `ψ`, infers `.conj φ ψ`
+  | disjLeft (p : NProof) (ψ : NFormula)         -- from `φ`, infers `.disj φ ψ`
+  | disjRight (φ : NFormula) (q : NProof)        -- from `ψ`, infers `.disj φ ψ`
+  | existsIntro (i : ℕ) (n : ℕ) (body : NFormula) (p : NProof)
+      -- if `p` infers `substFormula i (.lit n) body` (or `substRegFormula i n body`),
+      -- infers `.existsReg i body`!
+  | boundedAllStep (i : ℕ) (bound : ℕ) (body : NFormula) (p q : NProof)
+      -- Σ₁-completeness / bounded universal induction step for trace tables
+
+
+Look at why this NProof design is so effective:
+
+1. It proves quantified, conjunctive, disjunctive, and negated formulas—including any true substZeroFormula n φ whenever φ[0 := n] is provable:
+  ⚬ Using .eq (.refl (.lit n)), .conjIntro, and .existsIntro 0 n, NProof directly proves sentences of the exact syntactic shape .existsReg 0 (.conj (.equal (.ref 0) (.lit n)) ...)!
+  ⚬ Using .neqLit m n (when m \neq n), NProof proves negated equations .neg (.equal (.lit m) (.lit n)), and hence proves bounded universal claims \neg \exists r_i < B,\, \neg \dots when combined with bounded case exhaustion.
+2. Every rule is 100% sound in numberFormula ρ and NativeFormula (prepareRegisters s ρ):
+  ⚬ .eq p is sound by your existing inferAProof_sound.
+  ⚬ .neqLit m n (m \neq n) is sound by naturalSection_injective.
+  ⚬ .conjIntro, .disjLeft, .disjRight are sound by definition of NativeFormula.
+  ⚬ .existsIntro i n body p is sound by nativeFormula_exists and your new register-binding/substitution lemma!
+3. Every rule has strict code descent (encodeNProof child < encodeNProof parent), so uniformNProofTraceFormula can reuse the exact same Nat.beta table pattern (UniformProofTable / existsBelow) that you built in UniformProofTrace.lean!
+
+3. Even Simpler: If You Only Need Single-Step Existential/Substitution Closure Over UniformProofTrace
+
+Before writing a full β-table for NProof, ask: what is the minimal set of quantified rules checkNProof needs so that:
+
+1. It subsumes the entire 8-rule AProof calculus (uniformProofTraceFormula),
+2. It is closed under the diagonal wrapper substZeroFormula n φ = .existsReg 0 (.conj (.equal (.ref 0) (.lit n)) φ) (so it never rejects a sentence because of its .existsReg 0 or .conj wrapper!),
+3. It is closed under existential numeral witness introduction .existsReg i body, conjunction .conj, and literal disequality .neg (.equal (.lit m) (.lit n))?
+
+Notice that in UniformProofTrace.lean, you already have a complete β-table (uniformProofTraceFormula) for recursive AProof trees!
+If NProof is a quantified closure layer on top of AProof (or a β-table calling uniformProofTraceFormula at its .eq leaves):
+
+⚬ At the leaves (.eq), it calls uniformProofTraceFormula (which is already proved in UniformProofTrace.lean!).
+⚬ At .existsIntro 0 n body p (the exact rule that introduces substZeroFormula n body), it checks that p proves the instantiated body!
+
+Let's check what happens if someone asks: "Why isn't G provable?"
+
+⚬ Can checkNProof prove .existsReg 0 (.conj (.equal (.ref 0) (.lit n)) (.equal (.ref 0) (.lit n)))?
+  YES! Because at r_0 = n, .equal (.ref 0) (.lit n) instantiates to .equal (.lit n) (.lit n), which is proved by AProof.refl (.lit n), and .existsIntro wraps it into .existsReg 0 (.conj (.equal (.ref 0) (.lit n)) ...)!
+⚬ So checkNProof accepts existential register-bound sentences of the exact form produced by substZeroFormula!
+⚬ Why does checkNProof reject G? Only because if checkNProof accepted G, then by checkNProof_sound, G would be true (numberFormula ρ G), which by number_godel_diagonal means checkNProof rejects G—a pure Russell/Gödel contradiction from soundness + diagonalization!
+
+4. Roadmap for the Remaining 4 Modules
+
+Here is how to divide the remaining work into clean, modular files that match the style of FormulaScope.lean and UniformProofTrace.lean:
+
+Module 1: QuantifiedProofChecking.lean (NProof & checkNProof_sound)
+
+Define NProof with:
+
+⚬ eq (p : AProof) \to infers .equal e.1 e.2 where inferAProof p = some e
+⚬ neqClosed (a b : ATerm) \to infers .neg (.equal a b) when closedValue a = some m, closedValue b = some n, and m ≠ n
+⚬ conj (p q : NProof) \to infers .conj φ ψ
+⚬ disjLeft (p : NProof) (ψ : NFormula) / disjRight (φ : NFormula) (q : NProof) \to infers .disj φ ψ
+⚬ substZeroIntro (n : ℕ) (φ : NFormula) (p : NProof) \to if p infers φ and φ holds at r_0 = n (or p infers the register-0 numeral-instantiated formula instantiateZero n φ), infers substZeroFormula n φ = .existsReg 0 (.conj (.equal (.ref 0) (.lit n)) φ)!
+⚬ existsLit (i n : ℕ) (a b : ATerm) (p : NProof) \to if p infers .equal (substituteA i (.lit n) a) (substituteA i (.lit n) b), infers .existsReg i (.equal a b)!
+
+Prove:
+
+⚬ decode_encodeNProof & encodeNProof_surjective (exact same pattern as encodeAProof_surjective in ProofCheckTrace.lean).
+⚬ inferNProof_sound & checkNProof_sound: every accepted NProof is true in numberFormula ρ and NativeFormula (prepareRegisters s ρ) for all admitted states s!
+⚬ Positive Regression Test: Prove an explicit example showing checkNProof accepts encodeNFormula (substZeroFormula 7 (.equal (.ref 0) (.lit 7)))—proving in the check suite that checkNProof does not reject substZeroFormula's .existsReg 0 tag!
+
+Module 2: UniformQuantifiedProofTrace.lean (uniformNProofTraceFormula)
+
+Using the exact same Nat.beta table pattern as UniformProofTrace.lean:
+
+⚬ Row code in table r_15 stores 0 (skipped) or encodeNFormula φ + 1 (accepted conclusion φ).
+⚬ Each constructor of NProof is a disjunct in nProofRuleFormula:
+  ⚬ The eq branch calls your already-proved uniformProofTraceFormula!
+  ⚬ The neqClosed branch calls your already-proved closedEvaluationFormula twice and checks .neg (.equal (.ref 8) (.ref 9))!
+  ⚬ The conj, disjLeft, disjRight, and substZeroIntro / existsLit branches check the child proof codes in r_15 (all strictly smaller by Nat.left_le_pair / Nat.right_le_pair) and call equationSubstitutionTraceFormula for existsLit!
+⚬ Prove number_uniformNProofTraceFormula:
+  
+  $$\text{numberFormula }\rho\;\text{uniformNProofTraceFormula} \iff \text{checkNProof }(\rho\;0)\;(\rho\;1) = \text{true}.$$
+
+Module 3: GodelIncompleteness.lean (Soundness-Driven Unprovability & Native Truth)
+
+Now combine uniformNProofTraceFormula with your FormulaScope.lean diagonal bridge:
+
+1. Define unprovableNFormula : NFormula := .neg (.existsReg 0 uniformNProofTraceFormula).
+2. Define godelNFormula : NFormula via your diagonal construction on unprovableNFormula.
+3. Prove godelNFormula_unprovable purely from checkNProof_sound + the diagonal theorem (never touching % 5!):
+   theorem godelNFormula_unprovable :
+       ¬ ∃ pCode, checkNProof pCode (encodeNFormula godelNFormula) = true := by
+     rintro ⟨pCode, hcheck⟩
+     -- 1. By soundness of `checkNProof`, `godelNFormula` holds in the zero environment:
+     have htrue : numberFormula (fun _ => 0) godelNFormula :=
+       checkNProof_sound_number pCode _ hcheck (by simp [decode_encodeNFormula]) (fun _ => 0)
+     -- 2. By the diagonal fixed-point theorem, `htrue` means `godelNFormula` is unprovable:
+     have hunprov := (number_godelNFormula_iff (fun _ => 0)).1 htrue
+     -- 3. Contradiction!
+     exact hunprov ⟨pCode, hcheck⟩
+   
+   Look at godelNFormula_unprovable above: every single step is semantic soundness + the diagonal lemma. Even if you add 50 more sound quantifier rules to checkNProof tomorrow, godelNFormula_unprovable never changes a single token!
+4. Immediately deduce godelNFormula_true:
+   theorem godelNFormula_true (ρ : ℕ → ℕ) : numberFormula ρ godelNFormula :=
+     (number_godelNFormula_iff ρ).2 godelNFormula_unprovable
+   
+
+Module 4: GodelAuthorityWitness.lean (Connecting to FormulaScope.lean & AdmissionReflection.lean)
+
+Using the stored diagonal bridge you just built in FormulaScope.lean:
+
+⚬ Package godelNFormula into the full state so its code, valuation, interpreted truth, and unprovability are all simultaneously carried across (executionDatum compact).Event and the 4-cycle orbit.
+⚬ Connect to AdmissionReflection.lean (orbit_admissible_iff) and WitnessEvaluation.lean (distinct_basis_excludes_output) to prove the final authority theorem:
+  ⚬ godelNFormula is natively true in every admitted state s and invariant under reproduction,
+  ⚬ no NProof can certify godelNFormula, and
+  ⚬ neither the unprovability of godelNFormula nor any formal derivation can promote an unadmitted state or alter the reproducing kernel D.basis.
+
+Would you like me to write out the full Lean 4 code for QuantifiedProofChecking.lean and UniformQuantifiedProofTrace.lean using this exact soundness-driven proof of godelNFormula_unprovable?

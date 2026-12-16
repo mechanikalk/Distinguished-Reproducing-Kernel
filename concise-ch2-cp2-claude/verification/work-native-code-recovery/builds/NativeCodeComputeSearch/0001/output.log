@@ -1,0 +1,62 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-code-recovery/NativeCodeComputeSearch.lean:26:18: error: Tactic `rfl` failed: The left-hand side
+  (Acc.rec
+      (fun x₁ h ih =>
+        match d x₁ with
+        | isTrue yes => ⟨x₁, yes⟩
+        | isFalse no => ih x₁.succ ⋯)
+      ⋯).val
+is not definitionally equal to the right-hand side
+  n
+
+case intro.isTrue
+P : Nat → Prop
+d : (n : Nat) → Decidable (P n)
+n : Nat
+hit : P n
+h✝ : ∀ (y : Nat), MissStep P y n → Acc (MissStep P) y
+yes : P n
+eq : d n = isTrue yes
+⊢ (Acc.rec
+        (fun x₁ h ih =>
+          match d x₁ with
+          | isTrue yes => ⟨x₁, yes⟩
+          | isFalse no => ih x₁.succ ⋯)
+        ⋯).val =
+    n
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-code-recovery/NativeCodeComputeSearch.lean:37:18: error: Tactic `rfl` failed: The left-hand side
+  (Acc.rec
+      (fun x₁ h ih =>
+        match d x₁ with
+        | isTrue yes => ⟨x₁, yes⟩
+        | isFalse no => ih x₁.succ ⋯)
+      ⋯).val
+is not definitionally equal to the right-hand side
+  (WellFounded.fixF
+      (fun n rest =>
+        match d n with
+        | isTrue yes => ⟨n, yes⟩
+        | isFalse no => rest n.succ ⋯)
+      n.succ ⋯).val
+
+case intro.isFalse
+P : Nat → Prop
+d : (n : Nat) → Decidable (P n)
+n : Nat
+miss : ¬P n
+h✝ : ∀ (y : Nat), MissStep P y n → Acc (MissStep P) y
+no : ¬P n
+eq : d n = isFalse no
+⊢ (Acc.rec
+        (fun x₁ h ih =>
+          match d x₁ with
+          | isTrue yes => ⟨x₁, yes⟩
+          | isFalse no => ih x₁.succ ⋯)
+        ⋯).val =
+    (WellFounded.fixF
+        (fun n rest =>
+          match d n with
+          | isTrue yes => ⟨n, yes⟩
+          | isFalse no => rest n.succ ⋯)
+        n.succ ⋯).val
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.search_index_agree' depends on axioms: [sorryAx]
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.search_code_agree' depends on axioms: [sorryAx]

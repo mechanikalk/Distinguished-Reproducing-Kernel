@@ -1,0 +1,1536 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{booktabs,longtable,array,xurl}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Dimension selection and recurrent unitary dynamics in a reproducing-kernel model},
+ pdfauthor={Karl J. Kreder III},
+ pdfsubject={Exact reproductive closure, kernel-generated geometry, and four-family selection}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{plain}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\OO}{\mathbb O}
+\newcommand{\N}{\mathbb N}
+\newcommand{\B}{\mathbb B}
+\newcommand{\CH}{\mathbb{C}\mathrm{H}}
+\newcommand{\CP}{\mathbb{C}\mathrm{P}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Span}{\operatorname{span}_{\C}}
+\newcommand{\Repart}{\operatorname{Re}}
+\newcommand{\normsq}{\mathsf N}
+\newcommand{\cH}{\mathcal H}
+\setlength{\emergencystretch}{2em}
+\title{Dimension selection and recurrent unitary dynamics\\
+in a reproducing-kernel model}
+\author{Karl J. Kreder III}
+\date{October 21, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Within four specified real, complex, quaternionic, and octonionic
+kernel-and-return families, the Distinguished Reproducing Kernel (DRK)
+requirements select complex dimension two. Both $\CH^2$ and $\CP^2$
+admit recursive realizations. The DRK datum consists of a nonzero
+maintained kernel $K$ and a kernel-generated transformation satisfying
+\[
+ T_K(\Sigma)=(K,\Sigma'),\qquad
+ K\subsetneq\Sigma,\qquad K\subsetneq\Sigma'.
+\]
+Both states carry the kernel and further content. Admission requires
+an exact predecessor, and a reproductive branch also continues forward.
+Joint evaluations exclude the specified noncomplex profiles. In the
+complex family exact return forces the pair-generated matrix to
+preserve every tangent direction's length. Its image therefore
+exhausts the tangent space. At the selected dimension, a carried unit
+direction and determinant phase generate a unitary update on each
+section space and reconstruct the same generator at the successor.
+The state recurs after four events. The kernel-induced metrics
+distinguish two preparations of the same quarter turn: matching the
+initial chart radii or their metric distances from the origin reverses
+the ordering of the two coherent-state overlaps.
+\end{abstract}
+
+\section{Introduction}
+We establish a dimension-selection result for a reproducing-kernel
+model. Among the real, complex, quaternionic, and octonionic
+kernel-and-return families specified in Section~\ref{sec:selection},
+only complex dimension two admits a recursive realization. The
+surviving cases are the complex hyperbolic plane $\CH^2$ and its compact
+dual, the complex projective plane $\CP^2$. For each case we construct
+a state-dependent unitary update that preserves the kernel, transports
+the carried sections, and reconstructs the same update rule at its
+successor. The resulting complete state repeats after four events.
+
+The physical question is how a law for comparing states can remain
+consistent under the evolution it helps define. Reproducing kernels
+provide evaluation amplitudes and a Hilbert-space pairing
+\cite{aronszajn,paulsen}; normalized coherent-state overlaps also
+determine a local comparison metric and phase connection
+\cite{calabi}. These familiar structures specify how states are
+compared. Here we additionally require the carried state to determine
+its own return and to reproduce the data needed for the next event.
+With the kernel representative and section pairing fixed, exact kernel
+return preserves the same complex comparison amplitudes throughout
+this evolution. The model thus couples a persistent comparison law
+to a recursively generated state sequence.
+
+The Distinguished Reproducing Kernel (DRK) datum \cite{drk} makes this
+question testable. One can reconstruct a comparison by integrating
+through intermediate states, then compare the result with the direct
+reading. A proposed return fails as soon as two readings require
+incompatible values from the same pairing. In the complex family
+the kernel also measures the squared length of every tangent direction.
+The trace-balanced return reads a direction through its inner products
+with the two carried vectors. A third direction orthogonal to both
+would give two zero readings and hence zero output, although exact
+kernel return must preserve its positive squared length. This forces
+the carried pair to span the tangent space.
+
+The selected compact and noncompact kernels have the unified form
+\begin{equation}
+ K_\epsilon(z,w)=(1+\epsilon z\cdot\bar w)^{3\epsilon},
+ \qquad \epsilon\in\{-1,+1\},
+ \label{eq:candidate}
+\end{equation}
+with $\epsilon=-1$ on $\CH^2$ and $\epsilon=+1$ on $\CP^2$.
+The negative face gives the normalized Bergman kernel of the complex
+unit ball, and the positive face gives a ten-dimensional space of
+holomorphic cubic sections \cite{goldman,griffiths}. One can follow
+a marker under the same quarter turn on either face and evaluate its
+overlap with its fixed starting section. The two faces agree on the
+return after four events. Their intermediate readings depend on the
+distance assigned to the initial marker by each kernel's metric
+\cite{compact-note,metric-working}.
+
+Section~\ref{sec:selection} states the four-family selection theorem
+and its exclusion mechanisms. Sections~\ref{sec:states}
+and~\ref{sec:event} construct the surviving Hilbert spaces, reproducing
+measures, and recurrent unitary dynamics.
+Sections~\ref{sec:geometry} and~\ref{sec:consequences} develop the
+induced geometry and compare the two realizations. The appendices give
+the integral evaluations and identify the Lean declarations supporting
+the algebraic selection and recursive construction.
+
+\section{Four-family selection}
+\label{sec:selection}
+\subsection{The DRK datum and reproductive admission}
+\label{sec:requirement}
+Let $\mathcal S$ be a state space, $\mathcal K$ a space of kernels,
+and $K\in\mathcal K$ a maintained nonzero kernel. A construction
+specifies a partial action $T_K:\mathcal S\rightharpoonup
+\mathcal K\times\mathcal S$. The DRK equation on a reproductive branch is
+\begin{equation}
+ T_K(s)=(K,t),\qquad K\subsetneq s,\quad K\subsetneq t.
+ \label{eq:datum}
+\end{equation}
+The equality defines an \emph{exact return} from $s$ to $t$.
+The notation $K\subsetneq s$, also written $\operatorname{Car}(K,s)$,
+means that $s$ carries $K$ together with additional content.
+
+\begin{definition}[Admission and reproductive branch]
+\label{def:admission}
+A set $\mathcal D\subseteq\mathcal S$ is an admitted domain when,
+for every $s\in\mathcal D$, the action $T_K(s)$ is defined,
+$\operatorname{Car}(K,s)$ holds, and
+\begin{equation}
+ \exists p\in\mathcal D:\quad T_K(p)=(K,s).
+ \label{eq:prior-admission}
+\end{equation}
+It is a reproductive branch when it is also nonempty and
+\begin{equation}
+ \forall s\in\mathcal D\quad\exists t\in\mathcal D:
+ \quad T_K(s)=(K,t).
+ \label{eq:branch-continuation}
+\end{equation}
+\end{definition}
+
+Thus admission records prior production, while a reproductive branch
+also continues forward under the same action. On a branch, every event
+properly carries the maintained kernel at both endpoints. Once the
+pairing and kernel representative are fixed, their normalization
+participates in exact return.
+
+These requirements give a practical route to both existence and
+exclusion. An explicit successor and its inverse establish recursion.
+For an excluded family, one admitted state would supply an exact
+predecessor event; incompatible evaluations of that event prove empty
+admission. All evaluations refer to the same kernel, pairing, and return.
+
+Finite section presentations provide a direct analytic realization.
+A section written in two equivalent expansions must have the same
+produced value. We will calculate that value as a pullback of the section
+itself. This establishes presentation independence before completion of
+the section span, and the norm-preserving extension supplies the full
+Hilbert-space action.
+
+\subsection{Candidate kernels and return laws}
+The search is organized by the real, complex, quaternionic, and
+octonionic scalar families. Each member specifies a kernel and an
+evaluated return law. Two operations enter the comparison. Point
+convolution tests reproduction through a common section pairing;
+the pair-generated pullback tests preservation under the carried
+geometric event. The selected complex realizations satisfy both
+identities, as calculated in Sections~\ref{sec:states} and
+\ref{sec:event}. For a noncomplex family, failure of the common
+pairing already prevents exact return, whatever successor is assigned
+to the remaining state content.
+
+For the three noncomplex families, let $\normsq(q)=|q|^2$ and set
+\begin{align}
+ K_{\R,n}(x,y)&=\left(\sum_{a=1}^{n+1}x_a y_a\right)^{n+1},
+ &&x,y\in\R^{n+1},\ n\ge1,\label{eq:R}\\
+ K_{\HH}(x,y)&=\normsq(\tau)\tau,\quad
+ \tau=\sum_{a=1}^{d}x_a\overline{y_a},
+ &&x,y\in\HH^d,\ d\ge2,\label{eq:H}\\
+ K_{\OO}(x,y)&=\normsq(\sigma)\sigma,\quad
+ \sigma=1+x\overline y,
+ &&x,y\in\OO.\label{eq:O}
+\end{align}
+The first two use homogeneous coordinates; the octonionic carrier
+has all eight real coordinates. The norm-cubic $\normsq(q)q$ fixes
+the multiplication order in the last two profiles. Its scalar map
+$C(q)=\normsq(q)q$ satisfies
+\[
+ C(1)=1,\qquad C(tq)=t^3C(q)\quad(t\in\R),\qquad C(t)=t^3.
+\]
+The real quadratic norm weights the original scalar direction, giving
+a normalized cubic profile on the full algebra. Because $\normsq(q)$
+is real, this product is unambiguous for both $\HH$ and $\OO$.
+The profile is fixed in these two comparison families; the exclusions
+range over every common positive measure and sampling map satisfying
+the stated return conditions.
+
+The real exclusion
+holds more generally for every natural degree $p\ge2$ on any real
+carrier with at least two coordinates. Equation~\eqref{eq:R} specializes
+this result to degree $p=n+1$ on $n+1$ homogeneous coordinates.
+
+For an input state carrying $K_{\rm in}$, the evaluated return is
+\begin{equation}
+ K_{\rm out}(x,y)=\int_\Omega
+ K_{\rm in}(x,\ell(\omega))K_{\rm in}(\ell(\omega),y)
+ \,\dd\mu(\omega),
+ \label{eq:convolution}
+\end{equation}
+where $\mu$ is positive and the indicated ordered product is
+integrable. The same measure and labels apply to every evaluation
+pair. The sampling space, sampling labels, whole-state content, and
+successor vary within each family. Carriage and exact return identify
+\eqref{eq:convolution} with the corresponding maintained profile.
+
+The complex family ranges over all $n\in\N$ and both signs
+$\epsilon\in\{-1,+1\}$. The noncompact profile is defined on the
+unit ball $\B^n\subset\C^n$; the compact profile is represented in an
+affine chart $\C^n$ of $\CP^n$. Its profiles and intrinsic pair return are
+\begin{align}
+ K_{\epsilon,n}(z,w)&=(1+\epsilon z\cdot\bar w)^{\epsilon(n+1)},
+ \label{eq:dimension-kernel}\\
+ A&=uv^\dagger-vu^\dagger,\qquad Q=A+\tr(A)I,
+ \label{eq:pair-return}\\
+ K_{\rm out}(z,w)&=K_{\rm in}(Qz,Qw).
+ \label{eq:complex-evaluation}
+\end{align}
+Its carried-frame conditions are
+\begin{equation}
+ u^\dagger u=1,\qquad\tr Q=0.
+ \label{eq:family-frame}
+\end{equation}
+The unit anchor fixes the scale of the entering direction. The
+determinant phase of a complex frame picks up the factor
+$\det e^{tQ}=e^{t\tr Q}$ along the flow. Keeping this phase fixed for
+all real $t$ gives the infinitesimal condition $\tr Q=0$ on the same
+matrix that acts in the return. For example, the generator $iI_2$
+gives a unitary rotation $e^{it}I_2$ that preserves lengths and real
+four-volume while multiplying the complex frame determinant by $e^{2it}$.
+The trace correction in \eqref{eq:pair-return} is the tangent action
+of the traceless homogeneous stabilizer
+$\operatorname{diag}(A,-\tr A)$: its action on the off-diagonal
+tangent block $x$ is $(A+\tr(A)I)x$.
+The whole-state content and successor otherwise range over the
+dimension-variable family.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{0.10\textwidth}p{0.39\textwidth}p{0.42\textwidth}@{}}
+\toprule
+Family & Kernel profile and carrier & Evaluated exact-return condition\\
+\midrule
+$\R$ & Degree $n+1$ on $\R^{n+1}$, $n\ge1$ &
+Common point convolution, Eq.~\eqref{eq:convolution}\\[4pt]
+$\HH$ & Norm-cubic homogeneous profile on $\HH^d$, $d\ge2$ &
+Ordered point convolution with the same positive measure for all pairs\\[4pt]
+$\OO$ & Norm-cubic affine profile on the full $\OO$ carrier &
+Ordered point convolution with the same positive measure for all pairs\\[4pt]
+$\C$ & Signed degree $n+1$ profile on $\B^n$ or a $\CP^n$ chart &
+Pair-generated pullback, $\|u\|=1$, and $\tr Q=0$ for the same return matrix\\
+\bottomrule
+\end{tabular}
+\caption{The specified comparison class. The real degree varies with $n$;
+the quaternionic and octonionic profiles are the fixed norm-cubic
+profiles in Eqs.~\eqref{eq:H} and \eqref{eq:O}.}
+\label{tab:families}
+\end{table}
+
+Table~\ref{tab:families} collects the construction laws used in the
+selection theorem. Section~\ref{sec:event} gives the explicit
+dimension-two realization and reconstructs its next frame and sections.
+
+\subsection{Exclusion and dimension selection}
+\begin{theorem}[Four-family selection]
+\label{thm:selection}
+Within the kernel-and-return families
+\eqref{eq:R}--\eqref{eq:family-frame}, the real, quaternionic, and
+octonionic proposals have empty admitted domains. For each complex
+sign, a member with nonempty admission exists if and only if $n=2$.
+\end{theorem}
+
+At degree two the real profile $K(x,y)=(x\cdot y)^2$ already has a
+positive kernel representation, $K(x,y)=\langle x\otimes x,y\otimes y\rangle$.
+Test its point reconstruction on two orthogonal unit vectors $e_1,e_2$.
+Writing $a,b$ for the corresponding sample coordinates, their zero
+overlap requires $\int a^2b^2\,\dd\mu=0$, hence $ab=0$ almost
+everywhere. Their diagonal readings require
+$\int a^4\,\dd\mu=\int b^4\,\dd\mu=1$. For the sum $x=e_1+e_2$,
+the same samples reconstruct $\int(a+b)^4\,\dd\mu=2$, whereas
+$K(x,x)=4$. An admitted predecessor would have to reproduce all
+four readings through this one measure. Table~\ref{tab:exclusions}
+gives the general contradictions, derived in Appendix~\ref{app:exclusions}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{0.12\textwidth}p{0.46\textwidth}p{0.31\textwidth}@{}}
+\toprule
+Family & Consequence of the joint evaluations & Required kernel value\\
+\midrule
+$\R$ & A common moment vanishes, forcing a quadratic coefficient to be $0$ & The coefficient is $p=n+1>0$\\[5pt]
+$\HH$ & Positive-excess constraints give marker diagonal $65/64$ & $125/64$\\[5pt]
+$\OO$ & Positive-excess constraints give marker diagonal $1$ & $125/64$\\
+\bottomrule
+\end{tabular}
+\caption{Exact-return contradictions in the noncomplex construction
+families. Each row compares two requirements on the same evaluated event.}
+\label{tab:exclusions}
+\end{table}
+
+For the complex family, the first derivative of either signed profile
+in its second label at the origin is
+\begin{equation}
+ \left.\frac{\dd}{\dd t}K_{\epsilon,n}(z,tw)\right|_{t=0}
+ =(n+1)z\cdot\bar w.
+ \label{eq:first-jet}
+\end{equation}
+Exact local return therefore forces $Q^\dagger Q=I$. The calculated
+pair formula gives $Q^\dagger=-Q$, hence
+\begin{equation}
+ Q^2=-I.
+ \label{eq:selected-quadratic}
+\end{equation}
+The trace condition makes the rank argument especially direct:
+\begin{equation}
+ 0=\tr Q=(n+1)\tr A,\qquad \tr A=0,\qquad Q=A.
+ \label{eq:balanced-pair}
+\end{equation}
+Thus $A$ is unitary and has full rank. Its image satisfies
+\begin{equation}
+ Ax=u(v^\dagger x)-v(u^\dagger x)\in\Span\{u,v\}.
+\end{equation}
+It follows that the entire tangent carrier is
+\begin{equation}
+ \C^n=\Span\{u,v\},\qquad n\le2.
+ \label{eq:carrier}
+\end{equation}
+Appendix~\ref{app:dimension} also obtains this upper bound directly
+from the trace-shifted quadratic. Trace balance supplies the
+one-dimensional exclusion in the following lower bound.
+The unit anchor excludes $n=0$. At $n=1$, trace zero makes the
+one-by-one return matrix zero, contradicting
+\eqref{eq:selected-quadratic}. Thus $n=2$. The explicit return in
+Section~\ref{sec:event} supplies a nonempty admitted realization for
+both signs, completing the selection theorem. Its recursive closure
+and specified-history uniqueness are stated separately in
+Theorem~\ref{thm:recursive-realization}.
+
+The selected exponent is $n+1=3$. In dimension two the admitted
+generator itself recovers the companion and frame phase:
+\begin{equation}
+ \widetilde v=-Qu,\qquad
+ \delta=\det[u\ \widetilde v],\qquad |\delta|=1.
+ \label{eq:recovered-phase}
+\end{equation}
+Indeed, the pair formula, the unit anchor, and trace balance give
+\begin{equation}
+ u^\dagger Qu=u^\dagger Au
+ =v^\dagger u-u^\dagger v=\tr A=0.
+ \label{eq:recovered-orthogonality}
+\end{equation}
+Unitarity gives $\|\widetilde v\|=1$, so $[u\ \widetilde v]$ is a
+unitary frame and its determinant has modulus one. Moreover,
+$Q\widetilde v=-Q^2u=u$. Thus $Q$ acts on this frame by the matrix
+$J$ in \eqref{eq:Q}, establishing the recovered frame representation.
+The recovered $\delta$ is the unique unit phase for which the generator equals the
+return constructed in Section~\ref{sec:event}, Eq.~\eqref{eq:Q};
+its finite section evaluations are given by
+\eqref{eq:finite-return}. The selection and the
+constructed action therefore refer to the same return. The current
+Lean certificate and its supporting declarations are listed in
+Appendix~\ref{app:verification}.
+
+\section{Compact and noncompact kernel realizations}
+\label{sec:states}
+The selected kernels determine the section spaces, geometry, and complete
+state update summarized in Figure~\ref{fig:construction}.
+
+\begin{figure}[ht]
+\centering
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{c@{\quad}c@{\quad}c}
+$K_\epsilon$ & $\longrightarrow$ &
+$\cH_\epsilon$, normalized overlaps, metric and connection\\
+$\Sigma=(K_\epsilon,\delta,u,\{f_a\})$ &
+$\xrightarrow{\ Q_\Sigma\ }$ &
+$\Sigma'=(K_\epsilon,\delta,Q_\Sigma u,\{U_{Q_\Sigma}f_a\})$\\
+& $Q_{\Sigma'}=Q_\Sigma$ & $K_{\rm out}=K_\epsilon$
+\end{tabular}
+\caption{The same kernel defines the section space and its comparison
+geometry. The carried frame determines the reproductive event; the output
+retains the kernel and reconstructs the return for the next event.}
+\label{fig:construction}
+\end{figure}
+
+\subsection{Dual spaces and section transport}
+Let $\epsilon=-1$ denote the noncompact realization on
+$\Omega_-=\B^2=\{z\in\C^2:|z|^2<1\}$, and let $\epsilon=+1$
+denote the compact realization in an affine chart $\Omega_+=\C^2$.
+Their symmetric-space descriptions are
+\begin{equation}
+ \CH^2=SU(2,1)/H,\qquad \CP^2=SU(3)/H,
+ \qquad H=S(U(2)\times U(1)).
+ \label{eq:dual-spaces}
+\end{equation}
+The common stabilizer acts on a complex two-dimensional tangent space.
+The compact and noncompact real forms reverse the sign of the
+curvature while retaining this local isotropy structure
+\cite{goldman,compact-note}.
+
+On the common ball chart the two kernels obey
+$K_-(z,w)=1/K_+(z,-w)$. A carried frame determines a single matrix
+$Q$ in the shared label action of $U(2)$. At each event this matrix
+sends the same label $w$ to $Qw$ on both faces. Writing
+$k_w^\epsilon=K_\epsilon(\,\cdot\,,w)$ gives
+\begin{equation}
+ k_w^+\longmapsto k_{Qw}^+,\qquad k_w^-\longmapsto k_{Qw}^-.
+ \label{eq:dual-section-transport}
+\end{equation}
+Each acts in its own section space and preserves its own kernel pairing.
+
+On the compact side, homogeneous coordinates $Z\in\C^3\setminus\{0\}$
+represent a point $[Z]\in\CP^2$, equivalently a complex line in
+$\C^3$. The homogeneous kernel is
+$(Z\cdot\bar W)^3$; its affine representative at $Z=(z_1,z_2,1)$ is
+$K_+$. It acts on sections of $\mathcal O(3)$, with their prescribed
+transformation under changes of projective representative. The degree
+three also agrees with the determinant degree
+$\det T^{1,0}\CP^2=\mathcal O(3)$ \cite{griffiths,compact-note}.
+
+The section interpretation also fixes projective transport. For
+$g\in SU(3)$ or $SU(2,1)$, write
+$g(z,1)^t=j(g,z)(gz,1)^t$ in a regular affine chart. Preservation of
+the respective homogeneous Hermitian form gives
+\begin{equation}
+ K_\epsilon(gz,gw)=
+ [j(g,z)\overline{j(g,w)}]^{-3\epsilon}K_\epsilon(z,w).
+ \label{eq:projective-kernel}
+\end{equation}
+This multiplier is the section transformation under the full homogeneous
+action. The reproductive event below uses the homogeneous matrix
+$\operatorname{diag}(Q,1)$, for which $j=1$ and the kernel returns exactly.
+
+\subsection{Positive kernels and section Hilbert spaces}
+Table~\ref{tab:carriers} distinguishes the label on which the return
+matrix acts from the sections it transports.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Carrier & Dimension & Role\\
+\midrule
+Complex tangent coordinates & $2$ over $\C$ & $Q$ acts on labels and the frame\\
+Homogeneous coordinates & $3$ over $\C$ & Projective representatives\\
+Real tangent coordinates & $4$ over $\R$ & $\mathbf G_\epsilon$ measures separation\\
+Compact cubic sections & $10$ over $\C$ & Holomorphic sections of $\mathcal O(3)$\\
+Noncompact Bergman sections & Infinite over $\C$ & Square-integrable holomorphic functions\\
+\bottomrule
+\end{tabular}
+\caption{Carriers of the selected construction. On each section space
+the label matrix $Q$ induces the pullback operator $U_Q$.}
+\label{tab:carriers}
+\end{table}
+
+For a multi-index $\alpha=(\alpha_1,\alpha_2)$, write
+$k=|\alpha|$, $\alpha!=\alpha_1!\alpha_2!$, and
+$z^\alpha=z_1^{\alpha_1}z_2^{\alpha_2}$. Define
+\begin{equation}
+ c_{\epsilon,\alpha}=
+ \frac{1}{\alpha!}\prod_{r=0}^{k-1}(3-r\epsilon),\qquad
+ \Psi_\epsilon(z)=
+ \bigl(\sqrt{c_{\epsilon,\alpha}}\,z^\alpha\bigr)_\alpha.
+ \label{eq:features}
+\end{equation}
+The empty product is one. For $\epsilon=+1$, all coefficients with
+$k>3$ vanish. For $\epsilon=-1$, the feature vector belongs to
+$\ell^2(\N^2)$ on the unit ball. With inner products linear in the
+first argument, the multinomial and binomial expansions give
+\begin{equation}
+ K_\epsilon(z,w)
+ =\sum_\alpha c_{\epsilon,\alpha}z^\alpha\bar w^\alpha
+ =\langle\Psi_\epsilon(z),\Psi_\epsilon(w)\rangle.
+ \label{eq:feature-kernel}
+\end{equation}
+This expansion constructs a positive kernel on each stated domain.
+It also identifies the maximal positive evaluation domain of the
+negative cubic. For a label $w$, the diagonal
+$K_-(w,w)=(1-|w|^2)^{-3}$ must be the finite, nonnegative squared
+norm of its section. It has a pole at $|w|=1$ and is negative for
+$|w|>1$. Inside the ball, the series in \eqref{eq:feature-kernel}
+converges for every pair and makes every finite Gram matrix positive
+semidefinite. Hence the full ball is available, and each smaller
+centered ball also supports a restriction invariant under $Q$.
+
+The corresponding reproducing Hilbert spaces are
+\begin{equation}
+ \cH_-=A^2(\B^2),\qquad
+ \cH_+=H^0(\CP^2,\mathcal O(3)).
+ \label{eq:spaces}
+\end{equation}
+The first is the holomorphic Bergman space in the normalization below.
+The second is represented in the affine chart by polynomials of total
+degree at most three. Its dimension is
+\begin{equation}
+ \dim_\C\cH_+=1+2+3+4=10.
+ \label{eq:ten}
+\end{equation}
+The compact feature rays give the cubic Veronese embedding into
+$\CP^9$. The noncompact expansion contains every homogeneous degree.
+
+The monomials are orthogonal, with
+\begin{equation}
+ \|z^\alpha\|_+^2=\frac{\alpha!(3-k)!}{6}\quad(k\le3),
+ \qquad
+ \|z^\alpha\|_-^2=\frac{2\alpha!}{(k+2)!}.
+ \label{eq:norms}
+\end{equation}
+Writing $k_w=K_\epsilon(\,\cdot\,,w)$ gives
+$f(w)=\langle f,k_w\rangle$ and
+$\langle k_w,k_z\rangle=K_\epsilon(z,w)$.
+
+\subsection{Reproducing measures and normalization}
+The norms in \eqref{eq:norms} have the integral realizations
+\begin{equation}
+ \dd\mu_-(z)=\frac{2}{\pi^2}\dd^4z\quad(z\in\B^2),
+ \qquad
+ \dd\mu_+(z)=\frac{20}{\pi^2}
+       \frac{\dd^4z}{(1+|z|^2)^6}\quad(z\in\C^2).
+ \label{eq:measures}
+\end{equation}
+Here $\langle f,g\rangle=\int f\bar g\,\dd\mu_\epsilon$.
+The monomial integrals in Appendix~\ref{app:integrals} verify the
+normalizations. In particular,
+\begin{align}
+ f(z)&=\int_{\Omega_\epsilon}
+ K_\epsilon(z,w)f(w)\,\dd\mu_\epsilon(w),\label{eq:reproduction}\\
+ K_\epsilon(z,w)&=\int_{\Omega_\epsilon}
+ K_\epsilon(z,x)K_\epsilon(x,w)\,\dd\mu_\epsilon(x).
+ \label{eq:kernel-integral}
+\end{align}
+The compact integral is the chart expression for the global section
+pairing. Its weight includes the section metric as well as geometric
+volume, as calculated in Section~\ref{sec:volume}.
+
+Exactness has a simple normalization consequence. With this pairing
+held fixed, replacing a nonzero reproducing kernel by $cK$ changes the
+two sides of \eqref{eq:kernel-integral} by $c$ and $c^2$.
+For $c\ne0$, exact reproduction therefore requires $c=1$.
+The normalization of the maintained kernel is part of the return law.
+
+\section{Exact return and recurrent dynamics}
+\label{sec:event}
+\subsection{Carried frames and exact return}
+Work at the chart origin $o$, identifying its complex tangent/label
+carrier with $\C^2$ equipped with the coordinate Hermitian norm.
+Take a unit vector $u=(u_1,u_2)$ and a phase $|\delta|=1$. Their companion
+and frame are
+\begin{equation}
+ v=\mu_\delta(u)=\delta(-\bar u_2,\bar u_1),\qquad
+ F=[u\ v],\qquad F^\dagger F=I,\quad\det F=\delta.
+ \label{eq:frame}
+\end{equation}
+Orthogonality, unit norm, and the determinant uniquely specify $v$.
+These are tangent/label directions at $o$. In the noncompact realization,
+the corresponding interior section marker is $ru\in\B^2$ for $0<r<1$.
+Define
+\begin{equation}
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ Q_\Sigma=FJF^\dagger=uv^\dagger-vu^\dagger.
+ \label{eq:Q}
+\end{equation}
+Direct multiplication gives
+\begin{equation}
+ Qu=-v,\qquad Qv=u,\qquad Q^\dagger=-Q,\qquad
+ Q^2=-I,\qquad\det Q=1.
+ \label{eq:Q-identities}
+\end{equation}
+The determinant phase $\delta$ is the coordinate of the frame determinant
+in the chosen trivialization of the determinant line. Under the unitary
+frame action $W$, it transforms as $\delta\mapsto\det(W)\delta$.
+The return itself has determinant one and transports the frame without
+changing its determinant.
+
+For a fixed index set, write the carried state as
+\begin{equation}
+ \Sigma=(K_\epsilon,\delta,u,\{f_a\}),
+ \label{eq:state}
+\end{equation}
+initially with each $f_a$ in the algebraic span of the kernel sections.
+The return evaluates each section label at its image under the same
+matrix $Q_\Sigma$, retaining its coefficient.
+
+\begin{proposition}[Exact kernel and state return]
+\label{prop:return}
+The section-label evaluation produces
+\begin{equation}
+ \boxed{T_{K_\epsilon}(\Sigma)=
+ \left(K_\epsilon,
+ (K_\epsilon,\delta,-v,\{U_{Q_\Sigma}f_a\})\right),}
+ \qquad (U_Qf)(z)=f(Q^{-1}z).
+ \label{eq:full-return}
+\end{equation}
+The content operator $U_Q$ extends uniquely to a unitary operator on
+$\cH_\epsilon$. The successor has a reconstructed unit frame of the same
+form as \eqref{eq:frame}.
+\end{proposition}
+\begin{proof}
+Unitarity of $Q$ preserves $z\cdot\bar w$, so the evaluated kernel is
+\begin{equation}
+ K_{\rm out}(z,w)=K_\epsilon(Qz,Qw)=K_\epsilon(z,w).
+ \label{eq:exact-return}
+\end{equation}
+For a finite expansion $f=\sum_r c_rk_{w_r}$, its evaluated output is
+\begin{equation}
+ \sum_r c_rK_\epsilon(z,Qw_r)
+ =\sum_r c_rK_\epsilon(Q^{-1}z,w_r)=f(Q^{-1}z).
+ \label{eq:finite-return}
+\end{equation}
+It depends on the section itself. The same kernel identity preserves
+all Gram pairings on the section span. Since this span is dense and
+$Q^{-1}$ supplies the inverse transport, the action extends uniquely
+to a unitary operator on $\cH_\epsilon$.
+Finally, $u'=-v$ and the unchanged phase give $v'=u$, so
+$F'=[-v\ u]=FJ=QF$ is the reconstructed unit frame.
+\end{proof}
+
+The returned content also has the explicit integral evaluation
+\begin{equation}
+ (U_Qf)(z)=\int_{\Omega_\epsilon}
+ K_\epsilon(Q^{-1}z,w)f(w)\,\dd\mu_\epsilon(w).
+ \label{eq:return-integral}
+\end{equation}
+Equations~\eqref{eq:full-return} and \eqref{eq:return-integral} express
+both parts of the reproductive event: the evaluated kernel returns
+exactly, and the section content is transported by the frame determined
+at that event.
+
+\subsection{Successors and four-event recurrence}
+For $u=(1,0)$ and $\delta=1$, one has $Q=J$. Thus
+\begin{equation}
+ (U_Jf)(z_1,z_2)=f(-z_2,z_1),\qquad
+ U_Jk_{(r,0)}=k_{(0,-r)},\qquad 0<|r|<1.
+ \label{eq:marker}
+\end{equation}
+The marker moves to an orthogonal label while the maintained kernel
+remains the same. On compact polynomial content,
+\begin{equation}
+ U_J(z_1^az_2^b)=(-1)^a z_1^bz_2^a.
+ \label{eq:monomials-return}
+\end{equation}
+This formula displays the action on all ten modes in
+\eqref{eq:ten}.
+
+Let $R_{K_\epsilon}$ denote the successor component of
+\eqref{eq:full-return}.
+\begin{theorem}[Exact recursive realization]
+\label{thm:recursive-realization}
+For either sign and any fixed section index set, the states
+\eqref{eq:state} with unit $u$, unit $\delta$, and finite section content
+form a reproductive branch under \eqref{eq:full-return}. The frame
+constraints and coefficient-retaining section evaluation specify a
+unique successor and a unique history for each initial state. The
+history satisfies
+\begin{equation}
+ R_{K_\epsilon}^{\,N}(\Sigma)=
+ \bigl(K_\epsilon,\delta,Q_\Sigma^Nu,
+       \{f_a\circ Q_\Sigma^{-N}\}\bigr),\qquad
+ R_{K_\epsilon}^{\,4}(\Sigma)=\Sigma.
+ \label{eq:recurrence}
+\end{equation}
+The same formulas hold for content in $\cH_\epsilon$ by the unitary
+extension of Proposition~\ref{prop:return}.
+\end{theorem}
+\begin{proof}
+The companion is fixed uniquely by orthogonality, unit norm, and
+the frame determinant. Equation~\eqref{eq:finite-return} fixes the
+produced section independently of its finite presentation.
+Recomputing the return from $F'=FJ$ gives
+\begin{equation}
+ Q_{\Sigma'}=(FJ)J(FJ)^\dagger=Q_\Sigma.
+ \label{eq:regenerated}
+\end{equation}
+Induction gives \eqref{eq:recurrence}, including $R_{K_\epsilon}^4=\mathrm{id}$
+because $Q^4=I$. The state class is nonempty and closed under the
+successor, and its third iterate supplies an admitted predecessor.
+This verifies Definition~\ref{def:admission}. Uniqueness of each step
+gives uniqueness of the history by induction. The unitary extension
+preserves the same formulas on the completed content space.
+\end{proof}
+
+The initial frame determines the return operator; together with the
+initial section content, it determines the complete state orbit.
+Along each history the generator is conserved, while the anchor and
+carried sections undergo the four-event cycle.
+
+The return algebra also gives
+\begin{equation}
+ e^{tQ}=\cos t\,I+\sin t\,Q,\qquad t\in\R,
+ \qquad e^{\pi Q/2}=Q.
+ \label{eq:euler}
+\end{equation}
+The integer in \eqref{eq:recurrence} counts reproductive events;
+$t$ in \eqref{eq:euler} parametrizes the associated unitary group.
+
+\subsection{Self-adjoint Hamiltonians and section spectra}
+The skew-adjoint return generator gives a self-adjoint operator on the
+two-dimensional label carrier:
+\begin{equation}
+ h_Q=iQ=F\begin{pmatrix}0&i\\-i&0\end{pmatrix}F^\dagger,
+ \qquad h_Q^\dagger=h_Q,\qquad h_Q^2=I.
+ \label{eq:label-hamiltonian}
+\end{equation}
+Thus $e^{tQ}=e^{-it h_Q}$. On the section Hilbert space, the conserved
+matrix $Q$ induces the unitary group
+\begin{equation}
+ (U_t f)(z)=f(e^{-tQ}z),\qquad U_t=e^{-itH_Q},\qquad
+ H_Qf=-i\sum_{j=1}^{2}(Qz)_j\partial_{z_j}f.
+ \label{eq:section-hamiltonian}
+\end{equation}
+The differential expression follows by differentiating the pullback at
+$t=0$: $\left.\dd U_tf/\dd t\right|_{t=0}=-(Qz)\cdot\partial f=-iH_Qf$.
+Here $t$ is the dimensionless parameter of \eqref{eq:euler}, and one
+reproductive event is $U_Q=U_{\pi/2}=e^{-i\pi H_Q/2}$.
+
+Since $Q$ is skew-adjoint, has trace zero, and satisfies $Q^2=-I$,
+unitary coordinates $(\zeta_+,\zeta_-)$ put it in the form
+$\operatorname{diag}(i,-i)$. In these coordinates,
+\begin{equation}
+ H_Q=\zeta_+\partial_{\zeta_+}-\zeta_-\partial_{\zeta_-},\qquad
+ H_Q(\zeta_+^a\zeta_-^b)=(a-b)\zeta_+^a\zeta_-^b.
+ \label{eq:section-eigenmodes}
+\end{equation}
+The compact cubic space consists of the monomials with $a+b\le3$.
+Its normalized monomials form an orthonormal eigenbasis, giving
+\begin{equation}
+ \begin{array}{c|rrrrrrr}
+ \text{Eigenvalue}&-3&-2&-1&0&1&2&3\\
+ \text{Multiplicity}&1&1&2&2&2&1&1
+ \end{array}
+ \label{eq:compact-hamiltonian-spectrum}
+\end{equation}
+In this orthonormal eigenbasis, ordered by increasing eigenvalue, the
+compact operator has the explicit matrix presentation
+\begin{equation}
+ \boxed{[H_Q]_+=\operatorname{diag}(-3,-2,-1,-1,0,0,1,1,2,3),}
+ \qquad [H_Q]_+^\dagger=[H_Q]_+.
+ \label{eq:compact-hamiltonian-matrix}
+\end{equation}
+This is the induced operator on cubic sections. The matrix $h_Q$ in
+\eqref{eq:label-hamiltonian} acts on their two-dimensional labels.
+The real diagonal makes $H_Q$ self-adjoint on the full ten-dimensional
+compact section space, and its integer spectrum gives $U_Q^4=I$.
+
+On the noncompact Bergman space, the same normalized monomials with
+$a,b\ge0$ form a complete eigenbasis. The spectrum of this section
+Hamiltonian is $\mathbb Z$. Each integer occurs with infinite
+multiplicity, since $(a+j)-(b+j)=a-b$ for every $j\ge0$.
+Thus the section motion is periodic on the noncompact base as well.
+For
+$f=\sum_{a,b}c_{ab}e_{ab}$ in that basis, the self-adjoint closure of
+the polynomial operator has domain
+\begin{equation}
+ \mathcal D(H_Q)=\left\{f\in\cH_-:
+ \sum_{a,b\ge0}(a-b)^2|c_{ab}|^2<\infty\right\}.
+ \label{eq:section-hamiltonian-domain}
+\end{equation}
+Its exponential is the strongly continuous pullback group in
+\eqref{eq:section-hamiltonian}. The Euler interpolation of the carried
+return thus supplies a section Hamiltonian in both realizations.
+
+\subsection{Coherent-state overlaps along the return}
+Take a real marker radius $0<r<1$ and set
+$w(t)=r e^{tQ}u$. Since $u^\dagger Qu=0$, the marker satisfies
+$|w(t)|=r$ and $w(t)\cdot\overline{ru}=r^2\cos t$.
+Its squared normalized overlap with the entering marker is
+\begin{equation}
+ P_\epsilon(t)=
+ \frac{|K_\epsilon(w(t),ru)|^2}
+      {K_\epsilon(w(t),w(t))K_\epsilon(ru,ru)}
+ =\left(\frac{1+\epsilon r^2\cos t}{1+\epsilon r^2}\right)^{6\epsilon}.
+ \label{eq:marker-overlap}
+\end{equation}
+This is the coherent-state comparison probability associated with
+the normalized kernel sections. At the first reproductive event,
+\begin{equation}
+ P_-(\pi/2)=(1-r^2)^6,\qquad
+ P_+(\pi/2)=(1+r^2)^{-6},\qquad
+ P_\epsilon(2\pi)=1.
+ \label{eq:marker-overlap-events}
+\end{equation}
+For the marker radius $r=1/2$ in Figure~\ref{fig:marker-overlap}, the
+same first step moves $ru$ to $-rv$ on both faces. Its squared overlap
+with the fixed $ru$ is $(3/4)^6$ on $\CH^2$ and $(4/5)^6$ on $\CP^2$.
+At the fourth event the marker itself returns to $ru$, giving unit
+overlap on each face. Moving both labels together would preserve their
+overlap at every step. The continuous curves use the unitary
+interpolation in \eqref{eq:euler} between events at $t=N\pi/2$.
+Near the entering marker,
+\[
+ P_\epsilon(t)=1-\frac{3r^2}{1+\epsilon r^2}t^2+O(t^4).
+\]
+The quadratic coefficient equals
+$g_{K,\epsilon}(\dot w(0),\dot w(0))$ for the metric derived in
+Section~\ref{sec:geometry}. Thus the local loss of overlap measures
+the squared geometric speed of this same return orbit.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+ width=0.78\textwidth,height=5.2cm,
+ xmin=0,xmax=6.28318530718,ymin=0,ymax=1.04,
+ xlabel={$t$},ylabel={$P_\epsilon(t)$},
+ xtick={0,1.57079632679,3.14159265359,4.71238898038,6.28318530718},
+ xticklabels={$0$,$\pi/2$,$\pi$,$3\pi/2$,$2\pi$},
+ ytick={0,0.25,0.5,0.75,1},
+ grid=major,grid style={gray!20},
+ legend style={at={(0.5,1.04)},anchor=south,legend columns=2,draw=none},
+ tick label style={font=\small},label style={font=\small}]
+\addplot[blue!70!black,thick,domain=0:6.28318530718,samples=161]
+ {((1-0.25*cos(deg(x)))/0.75)^(-6)};
+\addlegendentry{$\CH^2$}
+\addplot[black,thick,dashed,domain=0:6.28318530718,samples=161]
+ {((1+0.25*cos(deg(x)))/1.25)^6};
+\addlegendentry{$\CP^2$}
+\end{axis}
+\end{tikzpicture}
+\caption{Squared normalized overlap with the fixed entering marker at
+equal chart radius $r=1/2$ on both faces. Vertical grid lines mark the
+four reproductive steps. The curves give the unitary interpolation.}
+\label{fig:marker-overlap}
+\end{figure}
+
+\subsection{Covariance under the point stabilizer}
+The event is based at the chart origin $o$. Its complete state is
+covariant under the point-isotropy action $U(2)$, while
+\eqref{eq:projective-kernel} describes the kernel's transformation under
+the full homogeneous group.
+For $W\in U(2)$, transport the input by
+$u\mapsto Wu$, $\delta\mapsto\det(W)\delta$, and
+$f_a\mapsto U_Wf_a$. The companion formula gives
+\begin{equation}
+ \mu_{\det(W)\delta}(Wu)=W\mu_\delta(u),\qquad
+ Q_{W\Sigma}=WQ_\Sigma W^\dagger.
+ \label{eq:covariance}
+\end{equation}
+Since $U_{WQW^{-1}}U_W=U_WU_Q$, the produced sections transform
+with the same law. This is covariance of the complete event,
+including the frame phase and all indexed content. Finite presentations
+transport by reindexing their labels and keeping their coefficients;
+\eqref{eq:finite-return} identifies their common evaluated output.
+
+\section{Geometry induced by the kernel}
+\label{sec:geometry}
+\subsection{Normalized overlaps and the comparison metric}
+Normalize the kernel sections through
+\begin{equation}
+ \widehat K_\epsilon(z,w)=
+ \frac{K_\epsilon(z,w)}{\sqrt{K_\epsilon(z,z)K_\epsilon(w,w)}},
+ \qquad |\widehat K_\epsilon(z,w)|\le1.
+ \label{eq:overlap}
+\end{equation}
+Its squared modulus is the overlap of normalized state rays. Near a
+nonzero overlap, define
+\begin{equation}
+ D_w(z)=-\log|\widehat K_\epsilon(z,w)|,\qquad
+ \Phi_\epsilon(z)=\log K_\epsilon(z,z)
+                 =3\epsilon\log b,\quad b=1+\epsilon|z|^2.
+ \label{eq:potential}
+\end{equation}
+The contrast $D_w$ is nonnegative and vanishes at $z=w$.
+Holomorphicity of the raw section gives
+\begin{equation}
+ \partial_i\partial_{\bar j}D_w
+ =\frac12\partial_i\partial_{\bar j}\Phi_\epsilon,
+ \qquad
+ h_{i\bar j}=\partial_i\partial_{\bar j}\Phi_\epsilon.
+ \label{eq:overlap-hessian}
+\end{equation}
+This is the DRK comparison-metric identity \cite{drk}. Equivalently,
+the metric is the pullback of the Fubini--Study metric on the coherent
+feature rays \cite{calabi}:
+\begin{equation}
+ ds_{K,\epsilon}^2=
+ \frac{\|\dd\Psi_\epsilon\|^2}{\|\Psi_\epsilon\|^2}
+ -\frac{|\langle\dd\Psi_\epsilon,\Psi_\epsilon\rangle|^2}
+        {\|\Psi_\epsilon\|^4}
+ =\sum_{i,j}h_{i\bar j}\,\dd z_i\,\dd\bar z_j.
+ \label{eq:ray-metric}
+\end{equation}
+The metric measures the local separation of states defined by the same
+kernel used in the reproductive event.
+
+Differentiating \eqref{eq:potential} gives
+\begin{equation}
+ h_{i\bar j}=3\left(\frac{\delta_{ij}}b
+             -\frac{\epsilon\bar z_i z_j}{b^2}\right),
+ \qquad
+ \boxed{ds_{K,\epsilon}^2=
+ 3\frac{b\,\dd z^\dagger\dd z
+        -\epsilon|z^\dagger\dd z|^2}{b^2}.}
+ \label{eq:metric}
+\end{equation}
+Throughout this paper $g_K=\Repart h$ denotes this real metric in
+the kernel normalization. At $z\ne0$, decompose a displacement as
+$\xi=\xi_\parallel+\xi_\perp$ along the complex line $\C z$ and its
+Hermitian orthogonal complement. Its squared length is
+\[
+ g_{K,\epsilon}(\xi,\xi)=
+ \frac{3}{b^2}|\xi_\parallel|^2+\frac{3}{b}|\xi_\perp|^2.
+\]
+In particular a radial increment at $z=ru$ has length
+$\sqrt3\,|\dd r|/(1+\epsilon r^2)$, whereas an equal Euclidean
+increment transverse to $\C u$ has length scaled by $\sqrt{3/b}$.
+
+The compact and noncompact metrics are specializations of one signed
+real tensor.
+With $z_j=x_j+iy_j$, use the coordinate order and abbreviations
+\[
+ X=(x_1,y_1,x_2,y_2)^t,\qquad
+ a=|z_1|^2,\quad b_2=|z_2|^2,\quad c+id=\bar z_1z_2.
+\]
+The line element is
+$\dd s_{K,\epsilon}^2=\dd X^t\mathbf G_\epsilon\dd X$.
+In these coordinates, the unified compact-dual tensor is
+\begin{equation}
+ \boxed{\mathbf G_\epsilon=
+ \frac3{[1+\epsilon(a+b_2)]^2}
+ \begin{pmatrix}
+ 1+\epsilon b_2&0&-\epsilon c&-\epsilon d\\
+ 0&1+\epsilon b_2&\epsilon d&-\epsilon c\\
+ -\epsilon c&\epsilon d&1+\epsilon a&0\\
+ -\epsilon d&-\epsilon c&0&1+\epsilon a
+ \end{pmatrix}.}
+ \label{eq:unified-real-metric}
+\end{equation}
+The sign $\epsilon$ selects the compact or noncompact real form of the
+four-dimensional base geometry. Setting $\epsilon=-1$ and
+$\epsilon=+1$ gives, respectively,
+\begin{subequations}
+\label{eq:real-metric}
+\begin{align}
+ \mathbf G_-&=\frac3{(1-a-b_2)^2}
+ \begin{pmatrix}
+ 1-b_2&0&c&d\\
+ 0&1-b_2&-d&c\\
+ c&-d&1-a&0\\
+ d&c&0&1-a
+ \end{pmatrix},\qquad a+b_2<1,
+ \label{eq:noncompact-metric}\\[6pt]
+ \mathbf G_+&=\frac3{(1+a+b_2)^2}
+ \begin{pmatrix}
+ 1+b_2&0&-c&-d\\
+ 0&1+b_2&d&-c\\
+ -c&d&1+a&0\\
+ -d&-c&0&1+a
+ \end{pmatrix},\qquad z\in\C^2.
+ \label{eq:compact-metric}
+\end{align}
+\end{subequations}
+The first is the metric on the ball realization of $\CH^2$; the second
+is the affine expression for the metric on $\CP^2$. Both are positive
+definite and equal $3I_4$ at the chart origin. Their different curvature
+signs and global completions follow from the same kernel formula.
+
+\subsection{Volume, curvature, and reproducing measures}
+\label{sec:volume}
+For $X=(x_1,y_1,x_2,y_2)^t$ and
+$\mathcal JX=(-y_1,x_1,-y_2,x_2)^t$, put
+$P=XX^t+(\mathcal JX)(\mathcal JX)^t$. Then
+\begin{equation}
+ P^2=|z|^2P,\qquad
+ \mathbf G_\epsilon=\frac3{b^2}(bI_4-\epsilon P).
+ \label{eq:metric-spectrum}
+\end{equation}
+The radial and transverse coefficients each have real multiplicity
+two. At $z=0$, the tensor is $3I_4$. Accounting for both
+multiplicities gives
+\begin{equation}
+ \det\mathbf G_\epsilon=\frac{81}{b^6},\qquad
+ \dd V_{K,\epsilon}=\frac9{b^3}\dd^4z.
+ \label{eq:volume}
+\end{equation}
+With $\omega_K=(i/2)h_{i\bar j}\dd z_i\wedge\dd\bar z_j$,
+$\det(h)=9b^{-3}$ gives the Ricci form
+\begin{equation}
+ \rho=-i\partial\bar\partial\log\det(h)
+      =2\epsilon\omega_K,
+ \qquad \Ric(g_K)=2\epsilon g_K,\quad
+ \operatorname{Scal}(g_K)=8\epsilon.
+ \label{eq:ricci}
+\end{equation}
+The holomorphic sectional curvature is $4\epsilon/3$ in this
+normalization \cite{goldman,metric-working}.
+
+The Hermitian metric on the kernel section line is
+\begin{equation}
+ h_K(z)=K_\epsilon(z,z)^{-1}=b^{-3\epsilon}.
+ \label{eq:line-metric}
+\end{equation}
+Multiplication by the geometric volume gives
+\begin{equation}
+ h_K\dd V_{K,+}=9(1+|z|^2)^{-6}\dd^4z,
+ \qquad h_K\dd V_{K,-}=9\dd^4z.
+ \label{eq:weighted-volume}
+\end{equation}
+Thus the two reproducing measures in \eqref{eq:measures} are
+\begin{equation}
+ \dd\mu_+=\frac{20}{9\pi^2}h_K\dd V_{K,+},\qquad
+ \dd\mu_-=\frac{2}{9\pi^2}h_K\dd V_{K,-}.
+ \label{eq:measure-geometry}
+\end{equation}
+These identities connect the explicit section pairing to the geometry
+calculated from the kernel. The constants are fixed by the monomial
+normalizations and exact reproduction.
+
+\subsection{Phase connection and return invariance}
+The line metric determines a Chern connection. In a holomorphic frame
+and in a unitary frame, respectively, its coefficients are
+\begin{equation}
+ A_K=-\partial\Phi_\epsilon,\qquad
+ A_K^{\rm u}=\tfrac12(\bar\partial-\partial)\Phi_\epsilon
+ =-\frac3{2b}(z^\dagger\dd z-\dd z^\dagger z).
+ \label{eq:connection}
+\end{equation}
+For a real tangent vector $\xi$, this coefficient can be read directly
+from the two slots of the kernel:
+\begin{equation}
+ A_K^{\rm u}(z)[\xi]=
+ \frac{\partial_{2,\xi}K_\epsilon(z,z)
+             -\partial_{1,\xi}K_\epsilon(z,z)}{2K_\epsilon(z,z)}.
+ \label{eq:slot-connection}
+\end{equation}
+The derivatives are taken along $z+t\xi$ in the indicated slot.
+Their difference is purely imaginary. The curvature is
+$F_K=\dd A_K^{\rm u}=\partial\bar\partial\Phi_\epsilon$, so
+$iF_K=2\omega_K$ in the convention above.
+
+There is also a direct amplitude--phase description. Writing
+$\log\widehat K_\epsilon(z,w)=-D_w(z)+iS_w(z)$ on a zero-free
+neighborhood, and taking $\dd^c=i(\bar\partial-\partial)$, gives
+\begin{equation}
+ \dd S_w=-\dd^cD_w+\tfrac12\dd^c\Phi_\epsilon.
+ \label{eq:phase-contrast}
+\end{equation}
+The diagonal potential, overlap contrast, and phase connection are
+therefore calculated from the same maintained kernel.
+
+On the marker orbit of Figure~\ref{fig:marker-overlap},
+$w^\dagger\dot w=r^2u^\dagger Qu=0$ by
+\eqref{eq:recovered-orthogonality}. Substituting in
+\eqref{eq:connection} gives $A_K^{\rm u}(w)[\dot w]=0$ on each
+face in the displayed unitary frame. This evaluates the section-line
+connection along the orbit. The determinant phase $\delta$ belongs to
+the carried tangent frame and is preserved by $\det e^{tQ}=1$.
+For the reproductive return, $\Phi_\epsilon(Qz)=\Phi_\epsilon(z)$.
+The unitary linear map $Q$ consequently preserves the metric,
+volume, and connection in \eqref{eq:metric}, \eqref{eq:volume}, and
+\eqref{eq:connection}. This ties the exact section update to the
+geometry of its own state comparisons.
+
+\section{Comparison of the dual realizations}
+\label{sec:consequences}
+The two realizations organize complementary state spaces within one
+signed construction. Table~\ref{tab:dual} collects their basic
+properties in the kernel normalization used throughout.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Property & Noncompact realization & Compact realization\\
+\midrule
+Base & $\CH^2$ & $\CP^2$\\
+Real dimension & $4$ & $4$\\
+Point stabilizer & $U(2)$ & $U(2)$\\
+Kernel chart & $(1-z\cdot\bar w)^{-3}$ & $(1+z\cdot\bar w)^3$\\
+Holomorphic section space & $A^2(\B^2)$ & $H^0(\CP^2,\mathcal O(3))$\\
+Section-space dimension & Infinite & $10$\\
+Scalar curvature $\operatorname{Scal}(g_K)$ & $-8$ & $+8$\\
+Complete-state return & $R_{K_-}^4=\mathrm{id}$ & $R_{K_+}^4=\mathrm{id}$\\
+\bottomrule
+\end{tabular}
+\caption{The two active reproductive realizations. Section-space dimension
+counts holomorphic modes. Each base has four real tangent directions.}
+\label{tab:dual}
+\end{table}
+
+The compact realization supports its section pairing and complete return
+across projective charts. The noncompact realization supports the same
+label action on the full Bergman space. For a common carried frame the
+orbit is
+\begin{equation}
+ u\longmapsto-v\longmapsto-u\longmapsto v\longmapsto u,
+ \qquad (U_Q^2f)(z)=f(-z),\qquad U_Q^4f=f.
+ \label{eq:cycle-interpretation}
+\end{equation}
+The kernel is reproduced at every event. The oriented unit anchor
+returns after exactly four events; even section content returns by two
+events, while odd content changes sign after two. Thus the complete
+carried state has a four-event cycle even when particular content has
+a shorter period. The Hamiltonian spectrum gives the same recurrence
+through $U_Q=e^{-i\pi H_Q/2}$.
+
+The comparison of the two marker orbits depends on how the entering
+markers are prepared. In Figure~\ref{fig:marker-overlap} the same
+chart label $ru$ is used on both faces. For $0<r<1$,
+$(1-r^2)(1+r^2)<1$, so \eqref{eq:marker-overlap-events} gives
+$P_-(\pi/2)<P_+(\pi/2)$. At the half-cycle the two overlaps agree,
+\begin{equation}
+ P_-(\pi)=P_+(\pi)
+ =\left(\frac{1-r^2}{1+r^2}\right)^6.
+ \label{eq:half-cycle-overlap}
+\end{equation}
+One can instead prepare markers at equal metric distance $d$ from
+the origin. For a path whose chart radius changes by $\dd r$,
+\eqref{eq:metric} bounds its length element from below by
+$\sqrt3\,|\dd r|/(1+\epsilon r^2)$. The straight radial path $z=ru$
+attains the bound. Writing $\theta=d/\sqrt3$, integration gives
+$r_-=\tanh\theta$ and $r_+=\tan\theta$. For $0<\theta<\pi/4$
+both radii lie in the common chart region $0<r<1$.
+At the first event the squared overlaps with the respective initial
+markers are therefore
+\begin{equation}
+ P_-(\pi/2)=\frac{1}{\cosh^{12}\theta}
+ \;>\; \cos^{12}\theta=P_+(\pi/2).
+ \label{eq:equal-distance-overlap}
+\end{equation}
+Indeed, $\log(\cos\theta\cosh\theta)$ vanishes at zero and has
+derivative $\tanh\theta-\tan\theta<0$ on this interval.
+Equal chart radius gives the smaller first-event overlap on
+$\CH^2$. Equal radial distance gives it on $\CP^2$. In both
+preparations the fourth event returns each marker to its own initial
+section.
+
+\section{Conclusion}
+The proposed Distinguished Reproducing Kernel has the unified expression
+\begin{equation}
+ \boxed{K_\epsilon(z,w)=
+ \bigl[1+\epsilon(z_1\bar w_1+z_2\bar w_2)\bigr]^{3\epsilon},}
+ \qquad \epsilon\in\{-1,+1\}.
+ \label{eq:final-kernels}
+\end{equation}
+Here $\epsilon=-1$ gives the noncompact realization on $\B^2$, and
+$\epsilon=+1$ gives the affine representative of the compact
+cubic-section realization on $\CP^2$. Within the specified four
+families, the dimension-two construction reproduces this kernel at
+each event. Its metric fixes how the two faces compare a given
+displacement. Its frame fixes what happens next. The returned state
+carries the advanced anchor $Qu$, its determinant phase $\delta$,
+and the transported sections. From $Qu$ and $\delta$ it reconstructs
+the frame $FJ$ and computes precisely the generator with which it
+arrived, $Q_{\Sigma'}=(FJ)J(FJ)^\dagger=Q_\Sigma$.
+
+\appendix
+\section{Monomial integrals and kernel normalization}
+\label{app:integrals}
+The origin section is the constant $1$ on each affine chart, and its
+squared norm is $K_\epsilon(0,0)=1$. The unit three-sphere has area
+$2\pi^2$, so the unnormalized integrals at degree zero are
+\[
+ 2\pi^2\int_0^1 r^3\,\dd r=\frac{\pi^2}{2},\qquad
+ 2\pi^2\int_0^\infty\frac{r^3\,\dd r}{(1+r^2)^6}
+ =\pi^2\int_1^\infty (t^{-5}-t^{-6})\,\dd t=\frac{\pi^2}{20}.
+\]
+Their reciprocals give the two density multipliers in
+\eqref{eq:measures}. For higher degrees the angular integrals make
+distinct monomials orthogonal. For
+$\alpha=(a,b)$ and $k=a+b$, the radial integrals are
+\begin{align}
+ \int_{\B^2}|z^\alpha|^2\,\dd^4z
+ &=\frac{\pi^2\alpha!}{(k+2)!},\\
+ \int_{\C^2}|z^\alpha|^2(1+|z|^2)^{-6}\,\dd^4z
+ &=\frac{\pi^2\alpha!(3-k)!}{120},\qquad k\le3.
+\end{align}
+Multiplication by the constants in \eqref{eq:measures} yields
+\eqref{eq:norms}. Expanding the kernels in this orthogonal basis
+then gives the section and kernel reproduction formulas. For the
+noncompact space, Hilbert completion and bounded point evaluation
+extend the finite expansion calculation to every $f\in\cH_-$.
+
+\section{Exclusion by finite kernel evaluations}
+\label{app:exclusions}
+For the real family, two evaluations specify conflicting coefficients
+of the same polynomial moment. For both norm-cubic families the
+symmetric probes $h=1/2$ and $-h$ produce the same nonnegative
+affine excess $\tfrac12|q|^2+(\Repart q)^2$. Its zero integral
+confines the contributing affine samples to the origin. The
+quaternionic homogeneous reduction retains one further axis label
+$\infty$, whose contribution at the diagonal is $1/64$. This
+accounts for the difference between the two norm-cubic rows of
+Table~\ref{tab:exclusions}.
+\subsection{Real homogeneous kernels}
+Let $p\ge2$ be a natural number and consider
+$K_p(x,y)=(x\cdot y)^p$ on any real coordinate carrier containing
+two distinct coordinates. Write $a$ and $b$ for these two components
+of the sampling label, and let $L$ be the common linear evaluation of
+the point-section products. For a point integral, integration defines
+$L$ on the subspace of integrable functions and admits a linear extension
+to the full function space. Its values on the section products are
+unchanged by that extension.
+
+Evaluate exact reproduction at $x=(1,0)$, $y=(1,t)$ and then at
+$x=y=(1,t)$, with all other source coordinates zero. For every real $t$,
+\begin{equation}
+ L\bigl(a^p(a+tb)^p\bigr)=1,\qquad
+ L\bigl((a+tb)^{2p}\bigr)=(1+t^2)^p.
+ \label{eq:real-power-identities}
+\end{equation}
+Linearity makes both sides polynomial identities in $t$. Put
+$M=L(a^{2p-2}b^2)$. Comparing their degree-two coefficients gives
+\begin{equation}
+ \binom p2 M=0,\qquad \binom{2p}2 M=p.
+ \label{eq:real-zero}
+\end{equation}
+Since $\binom p2>0$, the first equality gives $M=0$ and the second
+then gives $0=p$, a contradiction. The two chosen coordinates leave
+all other sampling coordinates unrestricted. Taking $p=n+1$ excludes
+\eqref{eq:R} for every $n\ge1$.
+The coefficient contradiction uses only linearity of $L$; positivity
+of the point measure is not needed for this real obstruction.
+
+\subsection{Quaternionic homogeneous norm-cubic kernel}
+The quaternionic calculation uses four probes and keeps every sampling
+point in the original integral. Write
+\[
+ C(a)=\normsq(a)a,\qquad
+ \eta(q)=(1,q)\quad(q\in\HH),\qquad \eta(\infty)=(0,1),
+\]
+and let
+\begin{equation}\label{eq:H-frame-kernel}
+ k(p,q)=C\!\left(\sum_{j=0}^{1}\eta(p)_j\overline{\eta(q)_j}\right),
+ \qquad p,q\in\HH\cup\{\infty\}.
+\end{equation}
+Thus the affine and infinity values are
+\begin{align}\label{eq:H-frame-values}
+ k(p,q)&=C(1+p\bar q), &
+ k(p,\infty)&=C(p),\notag\\
+ k(\infty,q)&=C(\bar q), &
+ k(\infty,\infty)&=1.
+\end{align}
+Choose two distinct ambient coordinate slots and insert each $\eta(p)$
+into those slots, with zero entries elsewhere. For an arbitrary ambient
+sample $y$, let $(a,b)$ be its projection onto the two slots. The exact
+factorization
+\begin{equation}\label{eq:H-sample-factorization}
+ (a,b)=s\eta(q),\qquad
+ (s,q)=
+ \begin{cases}
+ (a,a^{-1}b),&a\ne0,\\
+ (b,\infty),&a=0
+ \end{cases}
+\end{equation}
+also includes the zero pair, whose scale is zero. Quaternionic norm
+multiplicativity gives $C(ab)=C(a)C(b)$. Consequently, for inserted
+probe frames $E(p),E(r)$, the complete reproducing product reduces to
+\begin{align}\label{eq:H-product-reduction}
+ K_{\HH}(E(p),y)K_{\HH}(y,E(r))
+ &=\bigl[k(p,q)\overline{C(s)}\bigr]
+       \bigl[C(s)k(q,r)\bigr]\notag\\
+ &=|s|^6 k(p,q)k(q,r).
+\end{align}
+All other coordinates of $y$ remain unrestricted. The reduction changes
+only the integrand, with a nonnegative weight $w=|s|^6$ under the same
+measure $\mu$.
+
+Put $h=\tfrac12$ and take the ordered probes
+$p_0=0$, $p_1=h$, $p_2=-h$, $p_3=\infty$. Define
+\[
+ P_{ab}(q)=k(p_a,q)k(q,p_b).
+\]
+An admitted return supplies integrability of the quaternion-valued
+products and the identities
+\begin{equation}\label{eq:H-weighted-return}
+ \int w(x)P_{ab}(q(x))\,\dd\mu(x)=k(p_a,p_b),
+ \qquad a,b\in\{0,1,2,3\}.
+\end{equation}
+Taking real parts commutes with these integrals. In particular,
+\begin{align}\label{eq:H-origin-integrals}
+ \int w\Repart P_{00}\,\dd\mu
+ =\int w\Repart P_{01}\,\dd\mu
+ =\int w\Repart P_{02}\,\dd\mu&=1,\notag\\
+ \int w\Repart P_{33}\,\dd\mu&=1,\notag\\
+ \int w\Repart P_{11}\,\dd\mu&=\frac{125}{64}.
+\end{align}
+Here $k(h,h)=(1+h^2)^3=125/64$.
+
+For affine $q$, direct expansion gives
+\[
+ \Repart k(q,h)+\Repart k(q,-h)
+ =2+\tfrac12\normsq(q)+(\Repart q)^2.
+\]
+Since $k(0,q)=k(q,0)=1$ on the affine chart and both vanish at
+infinity, this is the global product identity
+\begin{equation}\label{eq:excess}
+ \Repart P_{01}(q)+\Repart P_{02}(q)-2\Repart P_{00}(q)
+ =e(q),\qquad
+ e(q)=
+ \begin{cases}
+ \tfrac12\normsq(q)+(\Repart q)^2,&q\in\HH,\\
+ 0,&q=\infty.
+ \end{cases}
+\end{equation}
+The function $we$ is integrable by \eqref{eq:H-weighted-return};
+\eqref{eq:H-origin-integrals} gives $\int we\,\dd\mu=0$.
+Because $w,e\ge0$, $w(x)e(q(x))=0$ almost everywhere. Wherever $w$ is
+nonzero, an affine label must therefore be $q=0$; the infinity label
+remains possible. At these two labels the diagonal products are
+\[
+\begin{array}{c|ccc}
+ q&\Repart P_{00}(q)&\Repart P_{11}(q)&\Repart P_{33}(q)\\\hline
+ 0&1&1&0\\
+ \infty&0&1/64&1
+\end{array}
+\]
+(the middle infinity entry is $C(h)C(h)=(1/8)^2$).
+Thus the weighted identity
+\begin{equation}\label{eq:H-diagonal-collapse}
+ w\Repart P_{11}
+ =w\Repart P_{00}+\frac1{64}w\Repart P_{33}
+\end{equation}
+holds almost everywhere, including the samples with $w=0$.
+Its integral and \eqref{eq:H-origin-integrals} require
+\[
+ \frac{125}{64}=1+\frac1{64}=\frac{65}{64},
+\]
+a contradiction. The argument includes affine samples, infinity samples,
+and samples whose two-coordinate projection is zero, without restricting
+or replacing the ambient measure.
+
+\subsection{Octonionic affine norm-cubic kernel}
+For the octonionic kernel in \eqref{eq:O}, put $h=\tfrac12$ and use
+$0,h,-h$ as probes. The sampling label $q(x)$ ranges over all eight real
+coordinates of $\OO$. Admission supplies integrability and exact return
+for the explicitly ordered binary products
+\begin{equation}\label{eq:O-probe-return}
+ \int \bigl[K_{\OO}(a,q(x))K_{\OO}(q(x),b)\bigr]\,\dd\mu(x)
+ =K_{\OO}(a,b),\qquad a,b\in\{0,h,-h\}.
+\end{equation}
+The identities $K_{\OO}(0,q)=K_{\OO}(q,0)=1$ reduce the three
+origin-row equations to
+\begin{equation}\label{eq:O-origin-return}
+ \int 1\,\dd\mu=1,\qquad
+ \int K_{\OO}(q(x),h)\,\dd\mu(x)=1,\qquad
+ \int K_{\OO}(q(x),-h)\,\dd\mu(x)=1.
+\end{equation}
+These equations in $\OO$ imply the same equations for their real parts.
+
+For a real number $t$, multiplication by $t$ is scalar multiplication,
+so
+\[
+ K_{\OO}(q,t)=\normsq(1+tq)(1+tq),\qquad
+ \normsq(1+tq)=1+2t\Repart q+t^2\normsq(q).
+\]
+Evaluating at $t=\pm\tfrac12$ gives
+\begin{equation}\label{eq:oct-average}
+ \Repart K_{\OO}(q,h)+\Repart K_{\OO}(q,-h)
+ =2+\tfrac12\normsq(q)+(\Repart q)^2.
+\end{equation}
+Taking real parts of \eqref{eq:O-origin-return} therefore yields
+\begin{equation}\label{eq:O-excess-integral}
+ \int\left[\tfrac12\normsq(q(x))+(\Repart q(x))^2\right]\dd\mu(x)
+ =1+1-2=0.
+\end{equation}
+The integrand is integrable, nonnegative, and vanishes only when $q=0$.
+Hence $q(x)=0$ almost everywhere. The marker-diagonal equation in
+\eqref{eq:O-probe-return} now gives
+\begin{align}\label{eq:O-diagonal-contradiction}
+ K_{\OO}(h,h)
+ &=\int\bigl[K_{\OO}(h,0)K_{\OO}(0,h)\bigr]\,\dd\mu\notag\\
+ &=\int1\,\dd\mu=1,
+ \qquad K_{\OO}(h,h)=(1+h^2)^3=\frac{125}{64},
+\end{align}
+which is impossible. The calculation retains the full octonionic
+products and uses their real components only after the return equations
+are formed. It neither reassociates a three-factor octonionic product
+nor restricts the sampling labels to an associative subalgebra.
+
+\section{Nonsingularity from the trace-shifted quadratic}
+\label{app:dimension}
+The main selection proof uses trace balance to obtain $Q=A$ directly.
+The following stronger algebraic lemma supplies carrier exhaustion
+from the trace-shifted quadratic even without trace balance.
+\begin{lemma}
+If $(A+\tr(A)I)^2=\kappa I$ for a complex square matrix $A$ and
+$\kappa\ne0$, then $A$ is nonsingular.
+\end{lemma}
+\begin{proof}
+Suppose $Ax=0$ with $x\ne0$, and put $t=\tr A$. Applying the
+quadratic to $x$ gives $\kappa=t^2$, hence $t\ne0$. Expansion gives
+$A^2+2tA=0$, so $P=-A/(2t)$ is idempotent. Its trace is $-1/2$,
+whereas an idempotent complex matrix has trace equal to its rank.
+This contradiction proves nonsingularity.
+\end{proof}
+Applied to \eqref{eq:pair-return} and \eqref{eq:selected-quadratic},
+this lemma also makes the range of the pair block the entire carrier.
+The expression for $Ax$ in the main text then proves
+\eqref{eq:carrier} in arbitrary dimension.
+
+\section{Lean verification and source correspondence}
+\label{app:verification}
+Table~\ref{tab:lean} relates the selection snapshot's declarations
+to the statements they support. The Hilbert-space and geometric
+calculations are given in Sections~\ref{sec:states}--\ref{sec:consequences}
+and Appendix~\ref{app:integrals}, following the DRK foundation and
+metric working paper \cite{drk,metric-working}.
+
+\begingroup\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\textwidth}p{0.69\textwidth}@{}}
+\caption{Principal Lean declarations, with module-relative names.}
+\label{tab:lean}\\
+\toprule Statement & Lean declaration\\\midrule
+\endfirsthead
+\toprule Statement & Lean declaration\\\midrule
+\endhead
+Four-family selection, Thm.~\ref{thm:selection} & \path{ConstructedCandidateExclusion.compact_four_family_certificate}\\[4pt]
+Real exclusion, \eqref{eq:real-zero} & \path{RealHomogeneousPowerReturn.admitted_empty}\\[4pt]
+Real degree $n+1$, \eqref{eq:R} & \path{RealHomogeneousPowerReturn.dimension_degree_admitted_empty}\\[4pt]
+Quaternionic exclusion, \eqref{eq:H-diagonal-collapse} & \path{QuaternionicCandidateRuleExclusion.no_transition}\\[4pt]
+Octonionic exclusion, \eqref{eq:O-diagonal-contradiction} & \path{OctonionicConvolutionReturn.compact_admitted_empty}\\[4pt]
+Full carrier, \eqref{eq:carrier} & \path{ActualGeneratedCarrier.pair_span_eq_top_of_actual_output}\\[4pt]
+Balanced pair, \eqref{eq:balanced-pair} & \path{CommutatorSelection.balanced_generator_eq_pairBlock}\\[4pt]
+Complex dimension, Thm.~\ref{thm:selection} & \path{ConstructedSelection.unit_trace_admission_iff_dimension_two}\\[4pt]
+Recovered frame, \eqref{eq:recovered-phase} & \path{SelectedGeneratorIdentification.selected_admitted_identification}\\[4pt]
+Unique history, Thm.~\ref{thm:recursive-realization} & \path{ConstructedUniqueness.exists_unique_history}\\[4pt]
+Compact branch, Thm.~\ref{thm:recursive-realization} & \path{CompactReproductiveClosure.compact_recursive_closure}\\[4pt]
+Compact transport, \eqref{eq:finite-return} & \path{CompactReproductiveClosure.compact_recursive_section_return}\\
+Phase coefficient, \eqref{eq:slot-connection} & \path{KernelPhaseConnection.actual_coefficient_eq}\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+The October 21 selection snapshot \cite{proof-snapshot} identifies
+806 files by content hash. It pins Lean
+\texttt{v4.29.1} and mathlib revision
+\path{5e932f97dd25535344f80f9dd8da3aab83df0fe6}, with the remaining
+dependencies fixed by \path{lake-manifest.json}. Its source manifest
+has SHA-256 digest
+\begin{center}\small
+\path{fac63e71e12e788dcc888df297bd40d805ddbcee7615f18b65b3330e172262c5}.
+\end{center}
+The snapshot includes the local Lean dependencies, the selected check
+modules, an axiom-audit runner, and execution records. From the extracted
+\path{source/} directory, the reproduction commands are
+\begin{verbatim}
+python3 scripts/verify_snapshot.py
+lake exe cache get
+python3 scripts/check_selection_snapshot.py --fresh --jobs 4
+\end{verbatim}
+The first command checks the source manifest; the second obtains the
+pinned dependencies and matching cache; the third builds the selected
+checks and audits their theorem dependencies. The permitted axioms are
+\texttt{Classical.choice}, \texttt{Quot.sound}, and \texttt{propext}.
+
+The included execution records distinguish the preceding full
+repository check from the eight-target incremental audit used when
+packaging this snapshot. The latter reports 70 theorem dependency
+checks using cached builds. The archive also preserves the
+degree-general real verification and its source hashes. The detailed
+selection manuscript \cite{selection} gives the construction definitions.
+
+A separate duality audit in the DRK v2 repository records the
+October 28 source hashes and check results in
+\path{checks/compact-dual-determination.json}.
+\path{KernelCompactDuality.dual_kernel} identifies the two signed
+kernels under reciprocal reflection.
+\path{ConstructedDualReturn.both_kernel_sections_of_one_return}
+proves the two section identities in \eqref{eq:dual-section-transport}
+from one exact matrix return, and
+\path{ConstructedDualReturn.recursive_dual_return} proves them at each
+step of the constructed history. These declarations belong to the
+dual-return checks in the working repository. The selection snapshot
+and its manifest above identify the sources for Table~\ref{tab:lean}.
+
+\begin{thebibliography}{99}
+\bibitem{aronszajn}
+N.~Aronszajn, Theory of reproducing kernels,
+Trans. Am. Math. Soc. \textbf{68}, 337--404 (1950),
+\href{https://doi.org/10.1090/S0002-9947-1950-0051437-7}
+{doi:10.1090/S0002-9947-1950-0051437-7}.
+\bibitem{paulsen}
+V.~I. Paulsen and M.~Raghupathi,
+\emph{An Introduction to the Theory of Reproducing Kernel Hilbert Spaces}
+(Cambridge University Press, 2016).
+\bibitem{calabi}
+E.~Calabi, Isometric imbedding of complex manifolds,
+Ann. Math. \textbf{58}, 1--23 (1953),
+\href{https://doi.org/10.2307/1969817}{doi:10.2307/1969817}.
+\bibitem{drk}
+K.~J. Kreder III, \emph{The Distinguished Reproducing Kernel:
+Exact Closure, Admissibility, and Local Kernel Geometry},
+working revision, September 11, 2026.
+\bibitem{compact-note}
+K.~J. Kreder III, \emph{The $\CH^2$/$\CP^2$ Compact Dual:
+Quantum States, Symmetries, and Lorentzian Geometry},
+September 18, 2026,
+\href{https://zenodo.org/records/22834542}{Zenodo record 22834542}.
+\bibitem{metric-working}
+K.~J. Kreder III, \emph{Geometry and Field Structures of the
+$\CH^2$/$\CP^2$ Compact Dual}, working paper.
+Source: \path{papers/no-free-parameters/carried-frame-metric-v2.tex}
+in the DRK v2 repository.
+\bibitem{goldman}
+W.~M. Goldman, \emph{Complex Hyperbolic Geometry}
+(Oxford University Press, 1999).
+\bibitem{griffiths}
+P.~Griffiths and J.~Harris, \emph{Principles of Algebraic Geometry}
+(Wiley, 1978).
+\bibitem{selection}
+DRK v2, \emph{Exact Closure and Four-Family Selection},
+version 1.1, October 17, 2026. Selection manuscript and Lean correspondence.
+\bibitem{proof-snapshot}
+K.~J. Kreder III, \emph{Fixed Point Law selection: reproducible Lean
+source snapshot}, October 21, 2026. Accompanying local source archive:
+\path{fixed-point-law-selection-fac63e71e12e788d.tar.gz}.
+Source-manifest digest and reproduction commands are given in
+Appendix~\ref{app:verification}; the archive SHA-256 is
+\path{9b4e2f092fb8eb21e2f9114bb6c3243365fea92aa599f868e450fb4d0103d8d5}.
+\end{thebibliography}
+\end{document}

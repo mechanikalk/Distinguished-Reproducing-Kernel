@@ -1,0 +1,261 @@
+{
+  "status": "frozen-scratch-warning-strict-public-and-owned-axiom-and-route-audits-passed",
+  "source": "/private/tmp/CompactAngularDistance.lean",
+  "source_sha256": "39fd6f403f748c3ae1ae8207cf18842b9f2aa8c3a31390596afd4624f45e87cc",
+  "source_lines": 233,
+  "namespace": "CompactAngularDistanceDraft",
+  "public_declarations": 28,
+  "public_theorems": 23,
+  "signature_queries": 8,
+  "public_axiom_queries": 28,
+  "owned_declarations": 44,
+  "owned_theorems": 37,
+  "owned_axiom_queries": 44,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "nonstandard_axioms": [],
+  "compile_exit_code": 0,
+  "public_audit_exit_code": 0,
+  "owned_export_exit_code": 0,
+  "warning_strict": true,
+  "source_audit_prefix_byte_identical": true,
+  "declaration_locators": {
+    "E": 13,
+    "vectorAngle": 16,
+    "angularDistance": 17,
+    "angularDistance_mk": 19,
+    "vectorAngle_ratio": 23,
+    "vectorAngle_rescaling": 31,
+    "vectorAngle_comm": 36,
+    "phase": 40,
+    "phase_norm": 42,
+    "phase_ne_zero": 45,
+    "phase_mul": 50,
+    "feature_smul": 58,
+    "real_inner_formula": 60,
+    "vectorAngle_le_angle": 66,
+    "aligned_angle": 74,
+    "angularDistance_triangle": 82,
+    "angularDistance_nonneg": 108,
+    "angularDistance_le_pi_div_two": 110,
+    "angularDistance_comm": 113,
+    "realPair_self": 119,
+    "angularDistance_self": 123,
+    "angularDistance_eq_zero": 128,
+    "angularMetric": 155,
+    "unit_phase_angle_minimum": 166,
+    "angular_infDist_attained": 189,
+    "angular_infDist_formula": 201,
+    "sin_sq_angular_infDist": 209,
+    "pointLineSpread_angular_infDist": 222
+  },
+  "proof_routes": [
+    {
+      "root": "CompactAngularDistanceDraft.angularDistance_triangle",
+      "required": [
+        "CompactAngularDistanceDraft.aligned_angle",
+        "CompactAngularDistanceDraft.vectorAngle_rescaling",
+        "CompactAngularDistanceDraft.vectorAngle_le_angle",
+        "CompactAngularDistanceDraft.real_inner_formula",
+        "CompactAngularDistanceDraft.phase_mul",
+        "Complex.norm_mul_exp_arg_mul_I",
+        "InnerProductGeometry.angle_le_angle_add_angle",
+        "Concise.CompactProjectionOptimality.pairing_eq_inner"
+      ],
+      "forbidden": [
+        "Drk.FPL.KernelGeometryCover.MetricFromKernel",
+        "Drk.FPL.KernelGeometryCover.CH2Distance",
+        "Drk.FPL.KernelGeometryCover.CH2MetricReadout"
+      ],
+      "missing": [],
+      "violations": [],
+      "status": "passed",
+      "closure_names": 1738,
+      "local_expansion_count": 850
+    },
+    {
+      "root": "CompactAngularDistanceDraft.angularDistance_eq_zero",
+      "required": [
+        "norm_inner_eq_norm_iff",
+        "Projectivization.mk_eq_mk_iff'",
+        "Concise.CompactProjectionOptimality.pairing_eq_inner",
+        "Concise.CompactProjectionOptimality.feature_ne_zero"
+      ],
+      "forbidden": [
+        "Drk.FPL.KernelGeometryCover.MetricFromKernel",
+        "Drk.FPL.KernelGeometryCover.CH2Distance",
+        "Drk.FPL.KernelGeometryCover.CH2MetricReadout"
+      ],
+      "missing": [],
+      "violations": [],
+      "status": "passed",
+      "closure_names": 1714,
+      "local_expansion_count": 838
+    },
+    {
+      "root": "CompactAngularDistanceDraft.angularMetric",
+      "required": [
+        "CompactAngularDistanceDraft.angularDistance_triangle",
+        "CompactAngularDistanceDraft.angularDistance_eq_zero",
+        "CompactAngularDistanceDraft.angularDistance_self",
+        "CompactAngularDistanceDraft.angularDistance_comm"
+      ],
+      "forbidden": [
+        "Drk.FPL.KernelGeometryCover.MetricFromKernel",
+        "Drk.FPL.KernelGeometryCover.CH2Distance",
+        "Drk.FPL.KernelGeometryCover.CH2MetricReadout"
+      ],
+      "missing": [],
+      "violations": [],
+      "status": "passed",
+      "closure_names": 1796,
+      "local_expansion_count": 860
+    },
+    {
+      "root": "CompactAngularDistanceDraft.unit_phase_angle_minimum",
+      "required": [
+        "CompactAngularDistanceDraft.aligned_angle",
+        "CompactAngularDistanceDraft.phase_norm",
+        "CompactAngularDistanceDraft.vectorAngle_rescaling",
+        "CompactAngularDistanceDraft.vectorAngle_le_angle"
+      ],
+      "forbidden": [
+        "Drk.FPL.KernelGeometryCover.MetricFromKernel",
+        "Drk.FPL.KernelGeometryCover.CH2Distance",
+        "Drk.FPL.KernelGeometryCover.CH2MetricReadout"
+      ],
+      "missing": [],
+      "violations": [],
+      "status": "passed",
+      "closure_names": 1728,
+      "local_expansion_count": 848
+    },
+    {
+      "root": "CompactAngularDistanceDraft.angular_infDist_attained",
+      "required": [
+        "Concise.CompactProjectionOptimality.projective_polarLine_attained_overlap",
+        "Concise.CompactProjectionOptimality.projectivePolarLine_nonempty",
+        "Concise.CompactProjectionOptimality.compact_cauchy",
+        "Concise.CompactProjectionOptimality.zero_projection_overlap",
+        "Concise.CompactProjectionOptimality.zero_projection_incident_pairings",
+        "Metric.infDist_le_dist_of_mem",
+        "Metric.le_infDist",
+        "CompactAngularDistanceDraft.angularMetric"
+      ],
+      "forbidden": [
+        "Drk.FPL.KernelGeometryCover.MetricFromKernel",
+        "Drk.FPL.KernelGeometryCover.CH2Distance",
+        "Drk.FPL.KernelGeometryCover.CH2MetricReadout"
+      ],
+      "missing": [],
+      "violations": [],
+      "status": "passed",
+      "closure_names": 1926,
+      "local_expansion_count": 896
+    },
+    {
+      "root": "CompactAngularDistanceDraft.pointLineSpread_angular_infDist",
+      "required": [
+        "CompactAngularDistanceDraft.sin_sq_angular_infDist",
+        "CompactAngularDistanceDraft.angular_infDist_formula",
+        "CompactAngularDistanceDraft.angular_infDist_attained",
+        "Concise.QuadranceSpread.pointLineSpread_eq_pairEta",
+        "Concise.CompactProjectionOptimality.pairEta_eq_realPair",
+        "Concise.CompactProjectionOptimality.diagonal_ne_zero"
+      ],
+      "forbidden": [
+        "Drk.FPL.KernelGeometryCover.MetricFromKernel",
+        "Drk.FPL.KernelGeometryCover.CH2Distance",
+        "Drk.FPL.KernelGeometryCover.CH2MetricReadout"
+      ],
+      "missing": [],
+      "violations": [],
+      "status": "passed",
+      "closure_names": 1962,
+      "local_expansion_count": 909
+    }
+  ],
+  "route_scope": "Actual compiled type/body references, expanding every imported Concise/Drk and scratch-owned declaration; imported Mathlib constants are exact terminal leaves. Axiom collection separately traverses full kernel closure with built-in Lean.collectAxioms.",
+  "compiled_output": {
+    "path": "/private/tmp/compact-angular-lib/CompactAngularDistance.olean",
+    "sha256": "3741c829f29e2f4efffc531276f720baae67d2d77b68615ae62b7c9f6f520e47"
+  },
+  "canonical_dependency": {
+    "path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/Concise/CompactProjectionOptimality.lean",
+    "sha256": "a09658e7669fd9e27dd9f914fc61d1498b8fe391e7c25b6cf33c8e8b4a0aae78"
+  },
+  "lean_version": "4.29.1",
+  "mathlib_revision": "5e932f97dd25535344f80f9dd8da3aab83df0fe6",
+  "missing_pinned_dependencies_compiled": 11,
+  "lake_invoked": false,
+  "network_used": false,
+  "main_cache_writes": false,
+  "integrated_into_main": false,
+  "independent_review": "polynomial_semantics: no defect found; topology and Riemannian-identification boundaries retained",
+  "source_target": {
+    "path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/algebraic/compact-dual-invariants/tex/main.tex",
+    "sha256": "2fe3196984eeed755b40253b3261dbb35f9bd9e7bf370bb430d9b15fa86d4873",
+    "assertion_lines": [
+      4189,
+      4210
+    ],
+    "proof_lines": [
+      4212,
+      4237
+    ],
+    "whole_assertion_status": "open",
+    "proved_scratch_component": "Actual angular quotient MetricSpace and point-to-polar-line Metric.infDist sine-square identity, without assumed metric readout.",
+    "normalization_conflict": [
+      [
+        300,
+        310
+      ],
+      [
+        4190,
+        4195
+      ],
+      [
+        8439,
+        8440
+      ]
+    ]
+  },
+  "remaining_boundaries": [
+    "Equality of angular metric topology with the explicitly coinduced natural projective quotient topology. No TopologicalSpace Ray instance was inferred under the pre-angular imports.",
+    "Identification with a separately constructed normalized Riemannian Fubini-Study metric, its path-length distance, or minimizing geodesics.",
+    "No internal ProofMember certification.",
+    "Scratch-only: root final integrated main audit does not cover this draft."
+  ],
+  "files": {
+    "/private/tmp/CompactAngularDistance.lean": "39fd6f403f748c3ae1ae8207cf18842b9f2aa8c3a31390596afd4624f45e87cc",
+    "/private/tmp/CompactAngularDistance.audit.lean": "6117d62b50f8af2bed1ac0a41eba4316783498a6a8f6839e4a17ec64b73728ac",
+    "/private/tmp/CompactAngularDistance.audit.log": "6ffcf8a272649a959eb760c7e9dd5f7bcaff7256fef674af3ad349f4be6a887c",
+    "/private/tmp/CompactAngularDistance.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/CompactAngularDistance.declarations.json": "98653584d26f3dacf9ad820df9d0adda97ee70eb68e8cab83bb38bfae8f5919b",
+    "/private/tmp/CompactAngularDistance.axioms.json": "a165d6594f5f25e0c168ef85305109aac1f7e0f022d9df68bbfb8ee382018f7a",
+    "/private/tmp/CompactAngularDistance.dependencies.lean": "6444de5c70c90066eba9887e4a9a349464bd386af7dfbe22cc2c3f343458e0ab",
+    "/private/tmp/CompactAngularDistance.dependencies.json": "b57cfe87947d7d4c299ef1cb48db2a9861c53ec7f7532d25fcb37da641e7e2dd",
+    "/private/tmp/CompactAngularDistance.dependencies.log": "bbc54f8497dd40e281ea3d9aca631ca7ee2e047d3db83be9709f2fd01049b0f9",
+    "/private/tmp/CompactAngularDistance.owned.json": "b4eff588d408b9694bd3e4a5f55a58fc5b4146bc9269892c9fbbcd06c325e8b4",
+    "/private/tmp/CompactAngularDistance.routes.json": "dd3dc7ae3e4e34e3f5e90389c6d8993cbca5000c96c8186fdb75a31ae60f0f50",
+    "/private/tmp/CompactAngularDistance.report.md": "134d03272917139ea1f1468980c849912598a18fb5384533c28600b6f9f035bd",
+    "/private/tmp/CompactAngularDistance.pinned-dependencies.json": "9f8300164dfa5d82d8f852c4688ad36df55d6f02f376ecd9dbfd38c42c4461c5",
+    "/private/tmp/CompactAngularTopologyScope.md": "9c76d1c5f3e8a30ba62a9cba56fac52be0260eb98c0e21c1d285d9ed22b7e16a",
+    "/private/tmp/CompactAngularDistance.freeze.py": "7192d00c93dc6b0c8b758f56d5dc71ce70ca755786661da7af28cd89c80c06f9"
+  },
+  "subsequent_checked_topology_bridge": {
+    "source": "staging/CompactAngularTopology.lean",
+    "sha256": "0b24d02b500ad54f60fc1f7434a144faf926618e4b1e96cecd7b779a3a241cd3",
+    "manifest": "verification/staged-compact-angular-topology.json",
+    "status": "individually-compiled-and-owned-axiom-audited; not-main-integrated",
+    "result": "Natural quotient topology equals angular metric topology. The original draft checkpoint boundaries above are historical; Riemannian identification remains separate."
+  },
+  "subsequent_source_scope_review": {
+    "path": "verification/compact-distance-source-scope.md",
+    "sha256": "1215d825ed8b9c82a58675a60eae30d863578f1c90231cf03acec4d2169d2fc8",
+    "assessment": "A constructive natural-topology-compatible unit-phase projective quotient metric supplies the local angle-normalized corollary presentation. Main integration and exact compact/noncompact clause assembly remain pending. A separate Riemannian path-length theorem is required for the stronger independently specified tensor comparison, not unconditionally for this local corollary. No source assertion promoted."
+  }
+}

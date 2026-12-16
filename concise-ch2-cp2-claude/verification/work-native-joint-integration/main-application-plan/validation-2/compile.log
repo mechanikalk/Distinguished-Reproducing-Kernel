@@ -1,0 +1,19 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-integration/main-application-plan/validation-2/Ownership.lean:10:129: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-integration/main-application-plan/validation-2/Ownership.lean:11:153: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-integration/main-application-plan/validation-2/Ownership.lean:12:94: error: Tactic `decide` failed for proposition
+  (dependencyModules.all fun n => !LeanLibConfig.isLocalModule n NativeJoint.config) = true
+because its `Decidable` instance
+  instDecidableEqBool (dependencyModules.all fun n => !LeanLibConfig.isLocalModule n NativeJoint.config) true
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqBool`, `Bool.decEq`, and `Nat.decLe`, reduction got stuck at the `Decidable` instance
+  match dependencyModules.all fun n => !LeanLibConfig.isLocalModule n NativeJoint.config, true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+PASS: all 121 new modules are uniquely buildable by NativeJoint; existing dependency owners, Concise default, and CheckSuite preserved.

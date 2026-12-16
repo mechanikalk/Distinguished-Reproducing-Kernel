@@ -1,0 +1,36 @@
+{
+  "status": "passed-four-source-mathematical-scope-review",
+  "unresolved": [],
+  "review_type": "Independent source and strict-build evidence review; no fresh AX/closure queries or duplicate Lean run.",
+  "reviewed_files": {
+    "verification/work-native-kernel-return/NativeEqualityCore.lean": "ef5bdc96f2ed3d85a37da8daead086a5ac7ffad1ea6223a30575589581ec3a96",
+    "verification/work-native-kernel-return/NativeEqualityCore.olean": "428430fb4787369d5ea5cc3714f0efdea135e06d1318f37bbbfb698b319b1657",
+    "verification/work-native-kernel-return/core-build-1/result.json": "a665f5d8df4af6bc4ce186b703815ea68e580e897c24facce088b3f2da5dc60b",
+    "verification/work-native-kernel-return/NativeEqualitySemantics.lean": "aba21eed48d0047f45bd9353cd97b6d3c050fd645a2d7b54f327a7235ea365a7",
+    "verification/work-native-kernel-return/NativeEqualitySemantics.olean": "692b4c3c53de9f290211dd0c7b197ab20449546d76a5fe3671fa8ac7a7bf5a3e",
+    "verification/work-native-kernel-return/semantics-build-3/result.json": "14a2bfc10151dbb36b6b22e55b09dad1586e81e66ca0b7197f0520d3527fcde8",
+    "verification/work-native-kernel-return/NativeKernelReturnCore.lean": "aac72ab12e5e2f18ae5424c2356179c8c0bce336a46380cecad4d5a2dd661bdc",
+    "verification/work-native-kernel-return/NativeKernelReturnCore.olean": "bd769e39202e9796dd502d6f8efce949e4312b368438d06c1b7b4643750f54b7",
+    "verification/work-native-kernel-return/kernel-core-build-1/result.json": "0dd950118a51ecf9fd65728f93b93b6f1fd8a4d0b38aa302a655904a8d7c25e0",
+    "verification/work-native-kernel-return/NativeKernelReturnMeaning.lean": "30e69f927178a66047e30b6bfd8e08936e9f296b27d27ba4c4458cce4b3e73f5",
+    "verification/work-native-kernel-return/NativeKernelReturnMeaning.olean": "5ff02f70faa3ee8b17f1ec5974ef0208fb14bf0492ae31761c6febb60e862b46",
+    "verification/work-native-kernel-return/kernel-meaning-build-1/result.json": "a6282363038cefd3c97238531b18bd76ffe0f6b6eea918777e0d5ec8d8a70488"
+  },
+  "findings": [
+    "NativeEqualityCore is a uniform explicit equality proof grammar: indexed premises, checked ideal combinations, reflexivity/symmetry/transitivity and total function congruence. Transitivity checks the exact middle term; failed/missing branches return none. It contains no theorem-name case or target-truth field.",
+    "NativeEqualitySemantics.infer_sound covers every proof constructor by structural induction. The ideal case uses the generic guarded ideal checker soundness. Inversion is congruence of the existing total complex inverse function; it does not use cancellation or infer inverse nonzeroness.",
+    "The target overlap is linear in the first vector and conjugate-linear in the second. Its polynomial difference expands into exactly four column-unitarity equations, with multipliers z0*conj(w0),z0*conj(w1),z1*conj(w0),z1*conj(w1). The off-diagonal premises are correctly mapped from matrix entries h10 and h01 in that order.",
+    "The compact and noncompact certificates apply the same overlap equality by addition, negation, cubing and, only in the noncompact case, total inverse congruence. Both retain empty rational normalization guards because no denominator cancellation is performed.",
+    "premises_of_unitary only converts the supplied U.conjTranspose*U=1 matrix equation into the four literal premises. eval_original/eval_returned identify the actual KernelJetCarrier overlap and actual matrix-vector multiplication.",
+    "kernel_of_accepted and whole_kernel_of_accepted are arbitrary in the proof, with the actual literal checker success as premise. Both Bool faces and every pair of complex2-vectors are covered; function extensionality obtains exact equality of the whole existing degree3 kernel. Only whole_kernel chooses the distinguished target certificate.",
+    "No historical kernel-return/overlap-invariance theorem or frame law appears in the four proof sources. Transitive absence still requires the planned full TYPE/BODY graph audit."
+  ],
+  "boundaries": [
+    "The result concerns the exact existing totalized KernelJetCarrier degree3 kernel. At a noncompact pole the Lean inverse is defined as zero; this equality does not remove an analytic pole or assert analytic continuation there.",
+    "The matrix unitarity premise is supplied externally in these four modules. Deriving it for the reproductive return, encoding the complete universal implication, numeric codecs and actual reproductive membership remain separate subsequent work.",
+    "Complex scalar, matrix, section and Lean logical foundations are retained. Source review does not claim Init-only AX[] for the cores until the actual compiled ownership audit passes.",
+    "Only these four pinned sources are reviewed. Later Problem/codec/membership modules under the same private directory are outside this review."
+  ],
+  "main_fixed140_files_written": false,
+  "original_files_written": false
+}

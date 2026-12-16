@@ -1,0 +1,51 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-incidence-steps/NativeStepLimit.lean:100:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  φ (χ n)
+in the target expression
+  (fun n => a (φ (χ n))) n = z ∨ Within Q e f i ((fun n => a (φ (χ n))) n) z r
+
+X : Type
+Q : X → X → Prop
+e f i : X
+a : Nat → X
+h : ClusterTests Q e f i
+c : CodeAgreement Q e f
+p : LeanPencils Q e f
+d : LeanDrawings Q e f i
+ha : Rapid Q e f i a
+φ : Nat → Nat
+x : X
+hφ : ∀ (n : Nat), n ≤ φ n
+hx : Tends Q e f i (fun n => a (φ n)) x
+right✝ : Tends Q e f i (fun n => a (φ n).succ) x
+q : GaussianCode
+hq : q.Positive
+hn : ¬∃ N, ∀ (n : Nat), N ≤ n → a n = x ∨ Within Q e f i (a n) x q
+good : Nat → Prop := fun n => a n = x ∨ Within Q e f i (a n) x q
+bad : ∀ (m : Nat), ∃ n, m ≤ n ∧ ¬good n
+b : Nat → Nat := fun n => Classical.choose ⋯
+hb : ∀ (n : Nat), n ≤ b n ∧ ¬good (b n)
+ψ : Nat → Nat := fun n => if n % 2 = 0 then φ n else b n
+hψ : ∀ (n : Nat), n ≤ ψ n
+σ : Nat → Nat
+z : X
+hσ : ∀ (n : Nat), n ≤ σ n
+hl : Tends Q e f i (fun n => a (ψ (σ n))) z
+hr : Tends Q e f i (fun n => a (ψ (σ n).succ)) z
+χ : Nat → Nat := fun n => if σ n % 2 = 0 then σ n else (σ n).succ
+hχ : ∀ (n : Nat), n ≤ χ n
+edge : ∀ (n : Nat), ψ (χ n) = φ (χ n)
+r : GaussianCode
+hpos : r.Positive
+l : Nat
+gl : ∀ (n : Nat), l ≤ n → (fun n => a (ψ (σ n))) n = z ∨ Within Q e f i ((fun n => a (ψ (σ n))) n) z r
+k : Nat
+gk : ∀ (n : Nat), k ≤ n → (fun n => a (ψ (σ n).succ)) n = z ∨ Within Q e f i ((fun n => a (ψ (σ n).succ)) n) z r
+n : Nat
+hn' : max l k ≤ n
+⊢ (fun n => a (φ (χ n))) n = z ∨ Within Q e f i ((fun n => a (φ (χ n))) n) z r
+'Concise.NativeIncidenceDiagram.Rapid.advance' does not depend on any axioms
+'Concise.NativeIncidenceDiagram.ClusterTests.adjacent' does not depend on any axioms
+'Concise.NativeIncidenceDiagram.ClusterTests.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concise.NativeIncidenceDiagram.ClusterTests.finish' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Concise.NativeIncidenceDiagram.ClusterTests.tests' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Concise.NativeIncidenceDiagram.cluster_ground_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

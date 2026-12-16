@@ -1,0 +1,106 @@
+{
+  "status": "read-only review passed after three audit improvements",
+  "reviewer": "/root/source_mapping",
+  "reviewed_at_utc": "2026-12-08T08:54:50.755182+00:00",
+  "source_sha256": {
+    "scripts/check_concise.py": "b06a6e547c4f0f861b1f40f7e1812c26315c4b49ab57a308bf925c4aca5f595f",
+    "Concise/ConstructiveStoredFormula.lean": "f01ac23b37278d48cfcac2629faf6bff249d1a8099a1b98037a3619396caca61",
+    "Concise/SolutionMembership.lean": "f507fbb096c83fb489b5a7affaa7583b422147119fd22fd6fe3605732aa028f5",
+    "Concise/ConstructiveArithmeticDecoder.lean": "441ec440677b29c02720c7804275027b07220267ff63679aadc767792146370d",
+    "Concise/ConstructiveFormulaDecoder.lean": "fa4108ca494f65110d9df4aba9eb7ab0c34572baf5abf2682da025f35b0df93b",
+    "Concise/ConstructiveAProofDecoder.lean": "f27f1ad08f6a0185ccc0955b7dc7772476c18015efe3430d40770500fcd57cb7",
+    "Concise/ConstructiveNProofDecoder.lean": "1387fc94be8ba299fb23c440086efc2d5ddf8e56ddb61432f9a7bf664f604af7",
+    "Concise/ConstructiveTraceDecoder.lean": "a912fb3da81a3311c6f0f060d8eb0e5f63922939166d7d9ee9c7a1b706ce6caf",
+    "Concise/ConstructiveCodeChecker.lean": "9cb428acffcd397b8920b41dc7d8f0c8e9293720b759ba8c4487e2185a232e94",
+    "Concise/ConstructiveTraceChecker.lean": "ad32d551f0d79493b0872e286cb77d480c2b91c17b54d945365b064ae700469f",
+    "Drk/Papers/Logicality/FormulaWitness.lean": "fa821b9f389c612865123b7fcce06a158bf407c36cc4b5a34a9817c072a728d1",
+    "Drk/Papers/Logicality/ReproductiveSatisfaction.lean": "7a256fd6d24e0ca3780af6786cab2761364a057a3199f522de4205cd79861c33",
+    "Drk/Papers/Logicality/InternalRepresentation.lean": "9da65f41045752760e2102b5b6c0eed48e42029356234a066b63b858d9dac9fe",
+    "Drk/Papers/Logicality/Core.lean": "bee58a6666b49b6283db023ef783a2953c78a7e2a9e10e1117d0368de88c1d48"
+  },
+  "audit_locations": {
+    "checker_replacement_audit": {
+      "start": 2024,
+      "end": 2178
+    },
+    "membership_implementation_audit": {
+      "start": 2181,
+      "end": 2249
+    }
+  },
+  "current_config": {
+    "executable_routes": 25,
+    "equivalence_routes": 24,
+    "numeric_executable_roots": [
+      "Concise.ConstructiveCodecs.checkTraceProofCode",
+      "Concise.ConstructiveCodecs.decodeAProof",
+      "Concise.ConstructiveCodecs.decodeAProofFuel",
+      "Concise.ConstructiveCodecs.decodeATerm",
+      "Concise.ConstructiveCodecs.decodeATermFuel",
+      "Concise.ConstructiveCodecs.decodeEquation",
+      "Concise.ConstructiveCodecs.decodeNFormula",
+      "Concise.ConstructiveCodecs.decodeNFormulaFuel",
+      "Concise.ConstructiveCodecs.decodeNProof",
+      "Concise.ConstructiveCodecs.decodeNProofFuel",
+      "Concise.ConstructiveCodecs.decodeTraceChildren",
+      "Concise.ConstructiveCodecs.decodeTraceChildrenFuel",
+      "Concise.ConstructiveCodecs.decodeTraceProof",
+      "Concise.ConstructiveCodecs.decodeTraceProofFuel"
+    ],
+    "numeric_equivalence_roots": [
+      "Concise.ConstructiveCodecs.accepted_exactly",
+      "Concise.ConstructiveCodecs.checkTraceProofCode_eq",
+      "Concise.ConstructiveCodecs.decodeAProofFuel_eq",
+      "Concise.ConstructiveCodecs.decodeAProof_eq",
+      "Concise.ConstructiveCodecs.decodeATermFuel_eq",
+      "Concise.ConstructiveCodecs.decodeATerm_eq",
+      "Concise.ConstructiveCodecs.decodeEquation_eq",
+      "Concise.ConstructiveCodecs.decodeNFormulaFuel_eq",
+      "Concise.ConstructiveCodecs.decodeNFormula_eq",
+      "Concise.ConstructiveCodecs.decodeNProofFuel_eq",
+      "Concise.ConstructiveCodecs.decodeNProof_eq",
+      "Concise.ConstructiveCodecs.decodeTraceChildrenFuel_eq",
+      "Concise.ConstructiveCodecs.decodeTraceChildren_eq",
+      "Concise.ConstructiveCodecs.decodeTraceProofFuel_eq",
+      "Concise.ConstructiveCodecs.decodeTraceProof_eq"
+    ],
+    "membership_definition_routes": 3,
+    "membership_equivalence_routes": 5
+  },
+  "resolved_findings": [
+    {
+      "finding": "Tree audit report text incorrectly said numeric codecs/raw checking/ProofMember remained unchanged after actual replacement.",
+      "resolution": "Current scope explicitly includes arbitrary-Nat numeric decoding/checking and refers membership use to the separate implementation audit."
+    },
+    {
+      "finding": "The full main audit originally allowed standard axioms for new numeric executable definitions without an explicit empty-axiom regression gate.",
+      "resolution": "Fourteen codec/raw-checker definitions now join the executable group with kind/axioms_audited checks, an empty-axiom gate and forbidden inherited implementation/semantic routes. Fifteen exact compatibility routes join the theorem group."
+    },
+    {
+      "finding": "executionDatum alone could be present in a predicate type, so it was too weak as a reproduction-specific route requirement.",
+      "resolution": "The reproductive definition now explicitly requires both Drk.Logicality.Datum.Reproduces and Datum.Event, in addition to stored truth and the actual datum."
+    }
+  ],
+  "semantic_review": [
+    "storedHolds preserves the exact existential natural code and formula, the actual content(.inr0)=naturalSection condition, the full formulaPacketView, and NativeFormula. Its body was mechanically compared to the inherited canonical predicate after only decoder-name substitution.",
+    "reproductiveHolds preserves the exact executionDatum.Reproduces conjunction. Its body was mechanically compared to the inherited predicate after only stored-predicate-name substitution.",
+    "formulaPacketView retains kernel, phase, direction, all original source sections and the shifted full register view. traceCertificatePacket retains the original source, actual formula code, proof code and every valuation entry.",
+    "ProofMember uses new raw Boolean acceptance and new stored decoding on exactly the original traceCertificatePacket. proofMember_legacy_iff is unconditional in sign/state/valuation/proof code/formula and recovers the literal old conjunction.",
+    "proofMember_checked and proofMember_reproduces project the exact compatibility equivalence. Existing soundness is unrestricted over accepted certificates and numerical valuations; closedness/traceSupported remain solely completeness hypotheses.",
+    "The canonical Trace/list decoder preserves every constructor and payload, with same-level structural fuel and independent lower total wrappers. The raw checker proves Boolean equality for two arbitrary natural inputs, preserving inference rejection and wrong requested conclusions."
+  ],
+  "dependency_audit_review": [
+    "Both audits traverse actual local type and body references and fail on unresolved required/forbidden nodes. Endpoint kind and completed axiom evidence are checked.",
+    "The three membership definitions forbid all listed inherited numeric decoders, inference/checker roots and inherited stored predicates. Compatibility theorems intentionally may reference them.",
+    "The 25 executable roots require empty declared-axiom sets. The semantic membership definitions and compatibility theorems permit only the ordinary three axioms. This distinction is explicit in the reported scope.",
+    "Full module import scope still includes Mathlib. Empty executable axiom closures neither make imports Init-only nor eliminate Nat, finite inductive syntax, recursion or Lean kernel rules.",
+    "Dependency presence alone does not establish logical equivalence or exact quantified statement shape. The current unconditional equivalence theorem statements, strict compilation, frozen source/signature preservation and full axiom audit provide that separate evidence."
+  ],
+  "remaining_boundaries": [
+    "No empty-axiom or Mathlib-free claim for full ProofMember or native geometric interpretation.",
+    "The original arithmetized/numerical result and semantic soundness interfaces can still occur in compatibility/history proofs; this is not a claim to remove every inherited theorem from the development.",
+    "A fresh combined main audit remains required; this reviewer did not run Lean or the audit."
+  ],
+  "blocking_findings": [],
+  "execution_boundary": "Only canonical files were read for this review. No canonical source, cache, docs or ledger changes; only the requested temporary review artifact was written."
+}

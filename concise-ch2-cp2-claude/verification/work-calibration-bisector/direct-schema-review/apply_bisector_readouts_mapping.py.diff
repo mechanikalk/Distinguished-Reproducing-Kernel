@@ -1,0 +1,59 @@
+--- /Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-calibration-bisector/mapping/metadata-aware/apply_bisector_readouts_mapping.py
++++ /Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-calibration-bisector/mapping/schema-correction/apply_bisector_readouts_mapping.py
+@@ -12,7 +12,8 @@
+ import hashlib
+ import json
+ import re
+-from metadata_snapshot import check_original_snapshot, check_metadata_review, check_metadata_adjustment
++from correction_guards import PREDECESSOR, verify_predecessors, check_correction_review
++from correction_guards import check_original_snapshot, check_metadata_review, check_metadata_adjustment
+ 
+ ROOT = Path('/Users/socrates/projects/physics/fpl/concise-ch2-cp2')
+ ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
+@@ -43,6 +44,7 @@
+ 
+ 
+ def prepare(plan_path, plan_sha256):
++    verify_predecessors()
+     require(sha(plan_path) == plan_sha256, 'Sealed plan SHA-256 differs')
+     plan = load(plan_path)
+     require(plan['ready'] is True and plan['pending'] == [], 'Mapping plan not ready')
+@@ -87,7 +89,7 @@
+     snapshot_observation = check_original_snapshot(report, ROOT)
+     require(snapshot_observation['classification']['non_metadata']['unchanged'],
+             'A non-metadata original source changed')
+-    check_metadata_review(ROOT, Path(__file__).resolve().parent, plan['metadata_aware_review'])
++    check_metadata_review(ROOT, PREDECESSOR, plan['metadata_aware_review'])
+     check_metadata_adjustment(report, ROOT, plan['snapshot_metadata_adjustment'], current)
+     require(set(report['axiom_union']) <= ALLOWED and
+             set(report['owned_declaration_audit']['axiom_union']) <= ALLOWED, 'Unexpected main axioms')
+@@ -144,13 +146,18 @@
+     routes = plan['required_main_routes']
+     require(len(routes) == len({r['root'] for r in routes}) == 12, 'Wrong route inventory')
+     for route in routes:
++        require({'root', 'required', 'forbidden', 'forbidden_name_fragments'} <= set(route) <=
++                {'root', 'required', 'forbidden', 'forbidden_name_fragments', 'forbidden_prefixes'},
++                'Unexpected reviewed route schema')
++        require(all(isinstance(route[key], list) and all(isinstance(n, str) for n in route[key])
++                    for key in set(route) - {'root'}), 'Invalid route list')
+         root = route['root']
+         require(root in report['geometric_construction_audit']['routes'], 'Missing main route gate: ' + root)
+         reached = closure(root)
+         required = {n for n in route['required'] if n.startswith(('Concise.', 'Drk.'))}
+         forbidden = {n for n in route['forbidden'] if n.startswith(('Concise.', 'Drk.'))}
+         require(required <= reached and not forbidden & reached, 'Wrong actual local dependency route: ' + root)
+-        for prefix in route['forbidden_prefixes']:
++        for prefix in route.get('forbidden_prefixes', []):
+             require(not any(n.startswith(prefix) for n in reached), 'Forbidden local prefix: ' + root)
+         for fragment in route['forbidden_name_fragments']:
+             require(not any(fragment in n for n in reached), 'Forbidden local name fragment: ' + root)
+@@ -242,7 +249,9 @@
+     parser.add_argument('--plan', type=Path, required=True)
+     parser.add_argument('--plan-sha256', required=True)
+     parser.add_argument('--apply', action='store_true')
++    parser.add_argument('--correction-review-sha256', required=True)
+     args = parser.parse_args()
++    check_correction_review(args.correction_review_sha256)
+     path, ledger, report_hash = prepare(args.plan, args.plan_sha256)
+     if args.apply:
+         path.write_text(json.dumps(ledger, indent=2, ensure_ascii=False) + '\n')

@@ -1,0 +1,8 @@
+import Drk.Papers.NoFreeParameters.IntrinsicReturnConnections
+
+open Drk.FPL.IntrinsicReturnConnections
+
+#print axioms representedFlow_eq_euler
+#print axioms balanced_square_of_representation
+#print axioms dimension_two_of_balanced_representation
+#print axioms representedFlow_determinant_one

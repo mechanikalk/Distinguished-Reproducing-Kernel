@@ -1,0 +1,33 @@
+{
+  "status": "runtime-diagnostic-passed-kernel-acceptance-pending",
+  "source_sha256": "3ff6a50b05057da69bd4a4a29f1ea29e1358d446b2731033c6c952c7976358b9",
+  "probe_source_sha256": "87754521b09f2c10ea1b0a1a4212e16e642a0085ca643f1d2bd4ed9ced87aa73",
+  "probe_result_sha256": "0c9131bc68b8df74a0413385e73d69a8c69e77653a0a613fa8e214c8727aec45",
+  "exact_three_statement_to_eval_replacements": [
+    [
+      "theorem builder_succeeded : body.isSome = true := by decide",
+      "#eval body.isSome"
+    ],
+    [
+      "theorem sentence_well_formed : wellFormed [] sentence = true := by decide",
+      "#eval wellFormed [] sentence"
+    ],
+    [
+      "theorem accepted : check NativeJointFiniteAdjointCertificate.inferRule certificate sentence = true := by decide",
+      "#eval check NativeJointFiniteAdjointCertificate.inferRule certificate sentence"
+    ]
+  ],
+  "all_proof_builder_formula_witness_bytes_unchanged": true,
+  "checks": [
+    "builder isSome",
+    "whole sentence wellFormed",
+    "whole raw check"
+  ],
+  "results": [
+    true,
+    true,
+    true
+  ],
+  "kernel_acceptance_claimed": false,
+  "scope": "Runtime diagnostic only. Original strict ordinary-by-decide build is still running and unchanged. No source target theorem or native_decide replaces kernel checking."
+}

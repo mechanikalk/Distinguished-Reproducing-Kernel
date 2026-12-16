@@ -1,0 +1,30 @@
+[{"root": "Concise.DirectSoundnessDraft.arithmetic_sound",
+  "required":
+  ["Concise.ConstructiveTreeChecker.inferAProofConstructive",
+   "Drk.Logicality.NativeArithmetic.evalNumber_closedValue",
+   "Drk.Logicality.NativeArithmetic.evalNumber_substituteA"],
+  "reachable_count": 355},
+ {"root": "Concise.DirectSoundnessDraft.formula_sound",
+  "required":
+  ["Concise.DirectSoundnessDraft.arithmetic_sound",
+   "Concise.DirectSoundnessDraft.formula_substitution"],
+  "reachable_count": 490},
+ {"root": "Concise.DirectSoundnessDraft.trace_sound",
+  "required":
+  ["Drk.Logicality.NativeArithmetic.TraceProof.rec",
+   "Concise.ConstructiveTraceChecker.checkChildren",
+   "Concise.DirectSoundnessDraft.formula_sound",
+   "Concise.DirectSoundnessDraft.formula_substitution"],
+  "reachable_count": 1756},
+ {"root": "Concise.DirectSoundnessDraft.raw_sound",
+  "required":
+  ["Concise.ConstructiveCodecs.checkTraceProofCode",
+   "Concise.ConstructiveCodecs.decodeTraceProof",
+   "Concise.ConstructiveCodecs.decodeNFormula",
+   "Concise.DirectSoundnessDraft.check_sound"],
+  "reachable_count": 1793},
+ {"root": "Concise.DirectSoundnessDraft.raw_acceptance_sound",
+  "required":
+  ["Concise.DirectSoundnessDraft.raw_sound",
+   "Concise.DirectSoundnessDraft.trace_sound"],
+  "reachable_count": 1794}]

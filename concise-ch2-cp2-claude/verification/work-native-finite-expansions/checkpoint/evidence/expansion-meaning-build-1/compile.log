@@ -1,0 +1,37 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-finite-expansions/NativeExpansionMeaning.lean:54:6: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `And.intro` has 2 explicit field, but only 1 was provided
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-finite-expansions/NativeExpansionMeaning.lean:54:41: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+compact : Bool
+h : ∀ (ρ : ℕ → ℂ), evalMatrix (problem compact) ρ
+U : Matrix (Fin 2) (Fin 2) ℂ
+z w : Fin 2 → ℂ
+t : Term
+ht : t ∈ (problem compact).guards
+⊢ ?m.32
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-finite-expansions/NativeExpansionMeaning.lean:54:22: error: Missing eliminator: An eliminator must be provided when multiple induction targets are specified and no default eliminator has been registered
+
+Hint: Write `using <eliminator-name>` to specify an eliminator, or register a default eliminator with the attribute `[cases_eliminator]`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-finite-expansions/NativeExpansionMeaning.lean:58:4: error: Type mismatch: After simplification, term
+  hs
+ has type
+  kernel compact 3 ![z 0, z 1]
+      (w 0 • Matrix.vecHead ∘ ![![U 0 0, U 0 1], ![U 1 0, U 1 1]] +
+        w 1 • Matrix.vecHead ∘ Matrix.vecTail ∘ ![![U 0 0, U 0 1], ![U 1 0, U 1 1]]) =
+    kernel compact 3 (!![U 0 0, U 0 1; U 1 0, U 1 1].conjTranspose.mulVec ![z 0, z 1]) ![w 0, w 1]
+but is expected to have type
+  kernel compact 3 z (U.mulVec w) = kernel compact 3 (U.conjTranspose.mulVec z) w
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-finite-expansions/NativeExpansionMeaning.lean:62:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  evalTerm (instantiate [6, 7, 8] ?ρ ?σ) (left ?compact)
+in the target expression
+  evalTerm (instantiate (problem compact).binders ρ σ) (problem compact).left =
+    evalTerm (instantiate (problem compact).binders ρ σ) (problem compact).right
+
+case mpr.h
+compact : Bool
+h : KernelStatement compact
+ρ : ℕ → ℂ
+a✝ : ContextHolds ρ (problem compact).guards ∧ NativeIdealSemantics.EqHolds ρ (problem compact).premises
+rows : List (ℕ → ℂ)
+σ : ℕ → ℂ
+⊢ evalTerm (instantiate (problem compact).binders ρ σ) (problem compact).left =
+    evalTerm (instantiate (problem compact).binders ρ σ) (problem compact).right

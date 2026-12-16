@@ -1,0 +1,53 @@
+import NativeHomogeneousDual
+set_option genInjectivity false
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 16000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Seed Direction Generation Continuity
+open NativeIncidenceDiagram (Area Scale Stretch Volume SignedVolume)
+open Flow (Positive Ball End Later)
+open Projective (Mark)
+open NativeIncidencePlane (Origin Radial Grid Plus Times Opposite Difference Conjugate)
+open AreaLaw
+open PencilMoves (gram_axis zero_axis cancel_factor)
+open NativeIncidencePlane (Numeral Inverse Pairing)
+open PencilMoves (drawn_axis product_axis)
+open NativeIncidencePlane (Same Corner AddPoint Power KernelGraph Bit Both EitherBit)
+variable {X : Type} {Q P : X → X → Prop}
+variable {e f g i j k x y z w o a b c r s t u v l d m n : X}
+
+open Projective (quadrance spread metric)
+variable {U V W : X → X → Prop} {q : X}
+variable {A B K L : X → X → X → Prop} {S : X → X → Prop}
+
+variable {M N D : X → X → Prop}
+
+
+theorem from_signed_drawing_both_projections (d : ClosedDrawing K) :
+    ∃ e f o i sign, let Q := TableEdges K
+      let q := ShearQuadrance Q e f o
+      let s := ShearSpread Q e f o
+      ShearArithmetic Q e f ∧
+      ShearDecoder q Q e f o ∧ ShearDecoder s Q e f o ∧
+      CoordinatePlane q Q e f o i ∧ CoordinatePlane s Q e f o i ∧
+      Agree K (GraphKernel q sign) ∧ Agree K (GraphKernel s sign) := by
+  obtain ⟨e,f,o,i,p,ph,_,_,_,cases⟩ := spread_closed.mp d
+  let Q := TableEdges K
+  have qr : ShearGraph Q e f o (ShearQuadrance Q e f o) := .inl fun _ _ _ => Iff.rfl
+  have sr : ShearGraph Q e f o (ShearSpread Q e f o) := .inr fun _ _ _ => Iff.rfl
+  have g := spread_bootstrap p
+  have coords := ((g.orientation i).mp ph).2
+  obtain ⟨rq,_,cq,oq⟩ := g.readings _ qr
+  obtain ⟨rs,_,cs,os⟩ := g.readings _ sr
+  rcases cases with k | k
+  · exact ⟨e,f,o,i,true,g.arithmetic,rq,rs,coords _ qr,coords _ sr,
+      fun x y z => (k x y z).trans (cq x y z).symm,
+      fun x y z => (k x y z).trans (cs x y z).symm⟩
+  exact ⟨e,f,o,i,false,g.arithmetic,rq,rs,coords _ qr,coords _ sr,
+    fun x y z => (k x y z).trans (oq x y z).symm,
+    fun x y z => (k x y z).trans (os x y z).symm⟩
+
+#print axioms from_signed_drawing_both_projections
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.from_signed_drawing_both_projections' does not depend on any axioms

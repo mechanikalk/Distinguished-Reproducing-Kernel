@@ -1,0 +1,386 @@
+{
+  "status": "passed",
+  "scope": "Compiled types and bodies of 14 named roots; all transitive dependencies traversed",
+  "roots": [
+    "Drk.Logicality.NativeArithmetic.number_substituteNFormula",
+    "Drk.Logicality.NativeArithmetic.inferNProof_sound_number",
+    "Drk.Logicality.NativeArithmetic.checkNProof_sound",
+    "Drk.Logicality.NativeArithmetic.number_formulaSubstitutionTraceFormula",
+    "Drk.Logicality.NativeArithmetic.number_uniformNProofTraceFormula",
+    "Drk.Logicality.NativeArithmetic.number_godelNFormula_iff",
+    "Drk.Logicality.NativeArithmetic.godelNFormula_unprovable",
+    "Drk.Logicality.NativeArithmetic.godelNFormula_true",
+    "Drk.Logicality.NativeArithmetic.godelNFormula_neg_unprovable",
+    "Drk.Logicality.NativeArithmetic.godelNFormula_closed",
+    "Drk.Logicality.NativeArithmetic.godelWitness_reproduction",
+    "Drk.Logicality.NativeArithmetic.godelWitness_history",
+    "Drk.Logicality.NativeArithmetic.godelWitness_four_returns",
+    "Drk.Logicality.NativeArithmetic.storedGodelWitness_event_iff"
+  ],
+  "checked_dependencies": 22065,
+  "local_dependencies": 1028,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "missing": [],
+  "local_opaque": [],
+  "declarations": [
+    {
+      "binders": [
+        {
+          "name": "\u03c1",
+          "proposition": false,
+          "type": "\u2115 \u2192 \u2115"
+        },
+        {
+          "name": "i",
+          "proposition": false,
+          "type": "\u2115"
+        },
+        {
+          "name": "n",
+          "proposition": false,
+          "type": "\u2115"
+        },
+        {
+          "name": "\u03c6",
+          "proposition": false,
+          "type": "Drk.Logicality.NativeArithmetic.NFormula"
+        }
+      ],
+      "conclusion": "Drk.Logicality.NativeArithmetic.numberFormula \u03c1 (Drk.Logicality.NativeArithmetic.substituteNFormula i n \u03c6) \u2194\n  Drk.Logicality.NativeArithmetic.numberFormula (Function.update \u03c1 i n) \u03c6",
+      "name": "Drk.Logicality.NativeArithmetic.number_substituteNFormula",
+      "type": "\u2200 (\u03c1 : \u2115 \u2192 \u2115) (i n : \u2115) (\u03c6 : Drk.Logicality.NativeArithmetic.NFormula),\n  Drk.Logicality.NativeArithmetic.numberFormula \u03c1 (Drk.Logicality.NativeArithmetic.substituteNFormula i n \u03c6) \u2194\n    Drk.Logicality.NativeArithmetic.numberFormula (Function.update \u03c1 i n) \u03c6"
+    },
+    {
+      "binders": [
+        {
+          "name": "p",
+          "proposition": false,
+          "type": "Drk.Logicality.NativeArithmetic.NProof"
+        },
+        {
+          "name": "\u03c6",
+          "proposition": false,
+          "type": "Drk.Logicality.NativeArithmetic.NFormula"
+        },
+        {
+          "name": "h",
+          "proposition": true,
+          "type": "Drk.Logicality.NativeArithmetic.inferNProof p = Option.some \u03c6"
+        },
+        {
+          "name": "\u03c1",
+          "proposition": false,
+          "type": "\u2115 \u2192 \u2115"
+        }
+      ],
+      "conclusion": "Drk.Logicality.NativeArithmetic.numberFormula \u03c1 \u03c6",
+      "name": "Drk.Logicality.NativeArithmetic.inferNProof_sound_number",
+      "type": "\u2200 (p : Drk.Logicality.NativeArithmetic.NProof) (\u03c6 : Drk.Logicality.NativeArithmetic.NFormula),\n  Drk.Logicality.NativeArithmetic.inferNProof p = Option.some \u03c6 \u2192\n    \u2200 (\u03c1 : \u2115 \u2192 \u2115), Drk.Logicality.NativeArithmetic.numberFormula \u03c1 \u03c6"
+    },
+    {
+      "binders": [
+        {
+          "name": "compact",
+          "proposition": false,
+          "type": "Bool"
+        },
+        {
+          "name": "s",
+          "proposition": false,
+          "type": "(Drk.Logicality.NativeEquations.datum compact).State"
+        },
+        {
+          "name": "pCode",
+          "proposition": false,
+          "type": "\u2115"
+        },
+        {
+          "name": "\u03c6",
+          "proposition": false,
+          "type": "Drk.Logicality.NativeArithmetic.NFormula"
+        },
+        {
+          "name": "h",
+          "proposition": true,
+          "type": "Drk.Logicality.NativeArithmetic.checkNProof pCode (Drk.Logicality.NativeArithmetic.encodeNFormula \u03c6) = Bool.true"
+        },
+        {
+          "name": "\u03c1",
+          "proposition": false,
+          "type": "\u2115 \u2192 \u2115"
+        }
+      ],
+      "conclusion": "Drk.Logicality.NativeArithmetic.NativeFormula (Drk.Logicality.NativeArithmetic.prepareRegisters s \u03c1) \u03c6",
+      "name": "Drk.Logicality.NativeArithmetic.checkNProof_sound",
+      "type": "\u2200 {compact : Bool} (s : (Drk.Logicality.NativeEquations.datum compact).State) (pCode : \u2115)\n  (\u03c6 : Drk.Logicality.NativeArithmetic.NFormula),\n  Drk.Logicality.NativeArithmetic.checkNProof pCode (Drk.Logicality.NativeArithmetic.encodeNFormula \u03c6) = Bool.true \u2192\n    \u2200 (\u03c1 : \u2115 \u2192 \u2115),\n      Drk.Logicality.NativeArithmetic.NativeFormula (Drk.Logicality.NativeArithmetic.prepareRegisters s \u03c1) \u03c6"
+    },
+    {
+      "binders": [
+        {
+          "name": "\u03c1",
+          "proposition": false,
+          "type": "\u2115 \u2192 \u2115"
+        }
+      ],
+      "conclusion": "Drk.Logicality.NativeArithmetic.numberFormula \u03c1 Drk.Logicality.NativeArithmetic.formulaSubstitutionTraceFormula \u2194\n  \u03c1 3 = Drk.Logicality.NativeArithmetic.formulaSubstitutionValue (\u03c1 0) (\u03c1 1) (\u03c1 2)",
+      "name": "Drk.Logicality.NativeArithmetic.number_formulaSubstitutionTraceFormula",
+      "type": "\u2200 (\u03c1 : \u2115 \u2192 \u2115),\n  Drk.Logicality.NativeArithmetic.numberFormula \u03c1 Drk.Logicality.NativeArithmetic.formulaSubstitutionTraceFormula \u2194\n    \u03c1 3 = Drk.Logicality.NativeArithmetic.formulaSubstitutionValue (\u03c1 0) (\u03c1 1) (\u03c1 2)"
+    },
+    {
+      "binders": [
+        {
+          "name": "\u03c1",
+          "proposition": false,
+          "type": "\u2115 \u2192 \u2115"
+        }
+      ],
+      "conclusion": "Drk.Logicality.NativeArithmetic.numberFormula \u03c1 Drk.Logicality.NativeArithmetic.uniformNProofTraceFormula \u2194\n  Drk.Logicality.NativeArithmetic.checkNProof (\u03c1 0) (\u03c1 1) = Bool.true",
+      "name": "Drk.Logicality.NativeArithmetic.number_uniformNProofTraceFormula",
+      "type": "\u2200 (\u03c1 : \u2115 \u2192 \u2115),\n  Drk.Logicality.NativeArithmetic.numberFormula \u03c1 Drk.Logicality.NativeArithmetic.uniformNProofTraceFormula \u2194\n    Drk.Logicality.NativeArithmetic.checkNProof (\u03c1 0) (\u03c1 1) = Bool.true"
+    },
+    {
+      "binders": [
+        {
+          "name": "\u03c1",
+          "proposition": false,
+          "type": "\u2115 \u2192 \u2115"
+        }
+      ],
+      "conclusion": "Drk.Logicality.NativeArithmetic.numberFormula \u03c1 Drk.Logicality.NativeArithmetic.godelNFormula \u2194\n  \u00ac\u2203 p,\n      Drk.Logicality.NativeArithmetic.checkNProof p\n          (Drk.Logicality.NativeArithmetic.encodeNFormula Drk.Logicality.NativeArithmetic.godelNFormula) =\n        Bool.true",
+      "name": "Drk.Logicality.NativeArithmetic.number_godelNFormula_iff",
+      "type": "\u2200 (\u03c1 : \u2115 \u2192 \u2115),\n  Drk.Logicality.NativeArithmetic.numberFormula \u03c1 Drk.Logicality.NativeArithmetic.godelNFormula \u2194\n    \u00ac\u2203 p,\n        Drk.Logicality.NativeArithmetic.checkNProof p\n            (Drk.Logicality.NativeArithmetic.encodeNFormula Drk.Logicality.NativeArithmetic.godelNFormula) =\n          Bool.true"
+    },
+    {
+      "binders": [],
+      "conclusion": "\u00ac\u2203 p,\n    Drk.Logicality.NativeArithmetic.checkNProof p\n        (Drk.Logicality.NativeArithmetic.encodeNFormula Drk.Logicality.NativeArithmetic.godelNFormula) =\n      Bool.true",
+      "name": "Drk.Logicality.NativeArithmetic.godelNFormula_unprovable",
+      "type": "\u00ac\u2203 p,\n    Drk.Logicality.NativeArithmetic.checkNProof p\n        (Drk.Logicality.NativeArithmetic.encodeNFormula Drk.Logicality.NativeArithmetic.godelNFormula) =\n      Bool.true"
+    },
+    {
+      "binders": [
+        {
+          "name": "\u03c1",
+          "proposition": false,
+          "type": "\u2115 \u2192 \u2115"
+        }
+      ],
+      "conclusion": "Drk.Logicality.NativeArithmetic.numberFormula \u03c1 Drk.Logicality.NativeArithmetic.godelNFormula",
+      "name": "Drk.Logicality.NativeArithmetic.godelNFormula_true",
+      "type": "\u2200 (\u03c1 : \u2115 \u2192 \u2115), Drk.Logicality.NativeArithmetic.numberFormula \u03c1 Drk.Logicality.NativeArithmetic.godelNFormula"
+    },
+    {
+      "binders": [],
+      "conclusion": "\u00ac\u2203 p,\n    Drk.Logicality.NativeArithmetic.checkNProof p\n        (Drk.Logicality.NativeArithmetic.encodeNFormula Drk.Logicality.NativeArithmetic.godelNFormula.neg) =\n      Bool.true",
+      "name": "Drk.Logicality.NativeArithmetic.godelNFormula_neg_unprovable",
+      "type": "\u00ac\u2203 p,\n    Drk.Logicality.NativeArithmetic.checkNProof p\n        (Drk.Logicality.NativeArithmetic.encodeNFormula Drk.Logicality.NativeArithmetic.godelNFormula.neg) =\n      Bool.true"
+    },
+    {
+      "binders": [],
+      "conclusion": "Drk.Logicality.NativeArithmetic.formulaRegisters Drk.Logicality.NativeArithmetic.godelNFormula = \u2205",
+      "name": "Drk.Logicality.NativeArithmetic.godelNFormula_closed",
+      "type": "Drk.Logicality.NativeArithmetic.formulaRegisters Drk.Logicality.NativeArithmetic.godelNFormula = \u2205"
+    },
+    {
+      "binders": [
+        {
+          "name": "compact",
+          "proposition": false,
+          "type": "Bool"
+        },
+        {
+          "name": "s",
+          "proposition": false,
+          "type": "(Drk.Logicality.NativeEquations.datum compact).State"
+        },
+        {
+          "name": "hs",
+          "proposition": true,
+          "type": "(Drk.Logicality.NativeEquations.datum compact).Admissible s"
+        },
+        {
+          "name": "\u03c1",
+          "proposition": false,
+          "type": "\u2115 \u2192 \u2115"
+        }
+      ],
+      "conclusion": "(Drk.Logicality.NativeArithmetic.executionDatum compact).Event\n    (Drk.Logicality.NativeArithmetic.formulaPacket s \u03c1 Drk.Logicality.NativeArithmetic.godelNFormula)\n    (Drk.Logicality.NativeArithmetic.formulaPacket ((Drk.Logicality.NativeEquations.datum compact).successor s) \u03c1\n      Drk.Logicality.NativeArithmetic.godelNFormula) \u2227\n  Drk.Logicality.NativeArithmetic.StoredGodelWitness\n      (Drk.Logicality.NativeArithmetic.formulaPacket s \u03c1 Drk.Logicality.NativeArithmetic.godelNFormula) \u2227\n    Drk.Logicality.NativeArithmetic.StoredGodelWitness\n      (Drk.Logicality.NativeArithmetic.formulaPacket ((Drk.Logicality.NativeEquations.datum compact).successor s) \u03c1\n        Drk.Logicality.NativeArithmetic.godelNFormula)",
+      "name": "Drk.Logicality.NativeArithmetic.godelWitness_reproduction",
+      "type": "\u2200 {compact : Bool} (s : (Drk.Logicality.NativeEquations.datum compact).State),\n  (Drk.Logicality.NativeEquations.datum compact).Admissible s \u2192\n    \u2200 (\u03c1 : \u2115 \u2192 \u2115),\n      (Drk.Logicality.NativeArithmetic.executionDatum compact).Event\n          (Drk.Logicality.NativeArithmetic.formulaPacket s \u03c1 Drk.Logicality.NativeArithmetic.godelNFormula)\n          (Drk.Logicality.NativeArithmetic.formulaPacket ((Drk.Logicality.NativeEquations.datum compact).successor s) \u03c1\n            Drk.Logicality.NativeArithmetic.godelNFormula) \u2227\n        Drk.Logicality.NativeArithmetic.StoredGodelWitness\n            (Drk.Logicality.NativeArithmetic.formulaPacket s \u03c1 Drk.Logicality.NativeArithmetic.godelNFormula) \u2227\n          Drk.Logicality.NativeArithmetic.StoredGodelWitness\n            (Drk.Logicality.NativeArithmetic.formulaPacket ((Drk.Logicality.NativeEquations.datum compact).successor s)\n              \u03c1 Drk.Logicality.NativeArithmetic.godelNFormula)"
+    },
+    {
+      "binders": [
+        {
+          "name": "compact",
+          "proposition": false,
+          "type": "Bool"
+        },
+        {
+          "name": "s",
+          "proposition": false,
+          "type": "(Drk.Logicality.NativeEquations.datum compact).State"
+        },
+        {
+          "name": "hs",
+          "proposition": true,
+          "type": "(Drk.Logicality.NativeEquations.datum compact).Admissible s"
+        },
+        {
+          "name": "\u03c1",
+          "proposition": false,
+          "type": "\u2115 \u2192 \u2115"
+        },
+        {
+          "name": "n",
+          "proposition": false,
+          "type": "\u2115"
+        }
+      ],
+      "conclusion": "(Drk.Logicality.NativeArithmetic.executionDatum compact).Event\n    ((Drk.Logicality.NativeArithmetic.executionDatum compact).orbit n\n      (Drk.Logicality.NativeArithmetic.formulaPacket s \u03c1 Drk.Logicality.NativeArithmetic.godelNFormula))\n    ((Drk.Logicality.NativeArithmetic.executionDatum compact).orbit (n + 1)\n      (Drk.Logicality.NativeArithmetic.formulaPacket s \u03c1 Drk.Logicality.NativeArithmetic.godelNFormula)) \u2227\n  Drk.Logicality.NativeArithmetic.StoredGodelWitness\n      ((Drk.Logicality.NativeArithmetic.executionDatum compact).orbit n\n        (Drk.Logicality.NativeArithmetic.formulaPacket s \u03c1 Drk.Logicality.NativeArithmetic.godelNFormula)) \u2227\n    \u2200 (j : \u2115),\n      ((Drk.Logicality.NativeArithmetic.executionDatum compact).orbit n\n              (Drk.Logicality.NativeArithmetic.formulaPacket s \u03c1 Drk.Logicality.NativeArithmetic.godelNFormula)).content\n          (Sum.inr (j + 1)) =\n        Drk.Logicality.NativeArithmetic.naturalSection compact (\u03c1 j)",
+      "name": "Drk.Logicality.NativeArithmetic.godelWitness_history",
+      "type": "\u2200 {compact : Bool} (s : (Drk.Logicality.NativeEquations.datum compact).State),\n  (Drk.Logicality.NativeEquations.datum compact).Admissible s \u2192\n    \u2200 (\u03c1 : \u2115 \u2192 \u2115) (n : \u2115),\n      (Drk.Logicality.NativeArithmetic.executionDatum compact).Event\n          ((Drk.Logicality.NativeArithmetic.executionDatum compact).orbit n\n            (Drk.Logicality.NativeArithmetic.formulaPacket s \u03c1 Drk.Logicality.NativeArithmetic.godelNFormula))\n          ((Drk.Logicality.NativeArithmetic.executionDatum compact).orbit (n + 1)\n            (Drk.Logicality.NativeArithmetic.formulaPacket s \u03c1 Drk.Logicality.NativeArithmetic.godelNFormula)) \u2227\n        Drk.Logicality.NativeArithmetic.StoredGodelWitness\n            ((Drk.Logicality.NativeArithmetic.executionDatum compact).orbit n\n              (Drk.Logicality.NativeArithmetic.formulaPacket s \u03c1 Drk.Logicality.NativeArithmetic.godelNFormula)) \u2227\n          \u2200 (j : \u2115),\n            ((Drk.Logicality.NativeArithmetic.executionDatum compact).orbit n\n                    (Drk.Logicality.NativeArithmetic.formulaPacket s \u03c1\n                      Drk.Logicality.NativeArithmetic.godelNFormula)).content\n                (Sum.inr (j + 1)) =\n              Drk.Logicality.NativeArithmetic.naturalSection compact (\u03c1 j)"
+    },
+    {
+      "binders": [
+        {
+          "name": "compact",
+          "proposition": false,
+          "type": "Bool"
+        },
+        {
+          "name": "s",
+          "proposition": false,
+          "type": "(Drk.Logicality.NativeEquations.datum compact).State"
+        },
+        {
+          "name": "hs",
+          "proposition": true,
+          "type": "(Drk.Logicality.NativeEquations.datum compact).Admissible s"
+        },
+        {
+          "name": "\u03c1",
+          "proposition": false,
+          "type": "\u2115 \u2192 \u2115"
+        }
+      ],
+      "conclusion": "(Drk.Logicality.NativeArithmetic.executionDatum compact).orbit 4\n    (Drk.Logicality.NativeArithmetic.formulaPacket s \u03c1 Drk.Logicality.NativeArithmetic.godelNFormula) =\n  Drk.Logicality.NativeArithmetic.formulaPacket s \u03c1 Drk.Logicality.NativeArithmetic.godelNFormula",
+      "name": "Drk.Logicality.NativeArithmetic.godelWitness_four_returns",
+      "type": "\u2200 {compact : Bool} (s : (Drk.Logicality.NativeEquations.datum compact).State),\n  (Drk.Logicality.NativeEquations.datum compact).Admissible s \u2192\n    \u2200 (\u03c1 : \u2115 \u2192 \u2115),\n      (Drk.Logicality.NativeArithmetic.executionDatum compact).orbit 4\n          (Drk.Logicality.NativeArithmetic.formulaPacket s \u03c1 Drk.Logicality.NativeArithmetic.godelNFormula) =\n        Drk.Logicality.NativeArithmetic.formulaPacket s \u03c1 Drk.Logicality.NativeArithmetic.godelNFormula"
+    },
+    {
+      "binders": [
+        {
+          "name": "compact",
+          "proposition": false,
+          "type": "Bool"
+        },
+        {
+          "name": "s",
+          "proposition": false,
+          "type": "(Drk.Logicality.NativeArithmetic.executionDatum compact).State"
+        },
+        {
+          "name": "t",
+          "proposition": false,
+          "type": "(Drk.Logicality.NativeArithmetic.executionDatum compact).State"
+        },
+        {
+          "name": "h",
+          "proposition": true,
+          "type": "(Drk.Logicality.NativeArithmetic.executionDatum compact).Event s t"
+        }
+      ],
+      "conclusion": "Drk.Logicality.NativeArithmetic.StoredGodelWitness t \u2194 Drk.Logicality.NativeArithmetic.StoredGodelWitness s",
+      "name": "Drk.Logicality.NativeArithmetic.storedGodelWitness_event_iff",
+      "type": "\u2200 {compact : Bool} (s t : (Drk.Logicality.NativeArithmetic.executionDatum compact).State),\n  (Drk.Logicality.NativeArithmetic.executionDatum compact).Event s t \u2192\n    (Drk.Logicality.NativeArithmetic.StoredGodelWitness t \u2194 Drk.Logicality.NativeArithmetic.StoredGodelWitness s)"
+    }
+  ],
+  "unprovability_direct_body_references": [
+    "Exists",
+    "Nat",
+    "Eq",
+    "Bool",
+    "Drk.Logicality.NativeArithmetic.checkNProof",
+    "Drk.Logicality.NativeArithmetic.encodeNFormula",
+    "Drk.Logicality.NativeArithmetic.godelNFormula",
+    "Bool.true",
+    "Exists.casesOn",
+    "False",
+    "Drk.Logicality.NativeArithmetic.numberFormula",
+    "OfNat.ofNat",
+    "instOfNatNat",
+    "Drk.Logicality.NativeArithmetic.checkNProof_sound_number",
+    "Iff.mp",
+    "Not",
+    "Drk.Logicality.NativeArithmetic.number_godelNFormula_iff",
+    "Exists.intro"
+  ],
+  "required_dependency_paths": [
+    [
+      "Drk.Logicality.NativeArithmetic.number_uniformNProofTraceFormula",
+      "Drk.Logicality.NativeArithmetic.uniformNProofTable_exists",
+      "Drk.Logicality.NativeArithmetic.nProofRuleFormula_complete",
+      "Drk.Logicality.NativeArithmetic.number_nProofExistsRow",
+      "Drk.Logicality.NativeArithmetic.number_nProofExistsRow._simp_1_3",
+      "Drk.Logicality.NativeArithmetic.number_nProofSubstitutionCall",
+      "Drk.Logicality.NativeArithmetic.number_nProofSubstitutionCall._simp_1_2",
+      "Drk.Logicality.NativeArithmetic.number_formulaSubstitutionTraceFormula"
+    ],
+    [
+      "Drk.Logicality.NativeArithmetic.number_uniformNProofTraceFormula",
+      "Drk.Logicality.NativeArithmetic.uniformNProofTable_exists",
+      "Drk.Logicality.NativeArithmetic.nProofRuleFormula_complete",
+      "Drk.Logicality.NativeArithmetic.number_nProofEqRow",
+      "Drk.Logicality.NativeArithmetic.number_nProofEqRow._simp_1_2",
+      "Drk.Logicality.NativeArithmetic.number_nProofArithmeticCall",
+      "Drk.Logicality.NativeArithmetic.number_nProofArithmeticCall._simp_1_2",
+      "Drk.Logicality.NativeArithmetic.number_uniformProofTraceFormula"
+    ],
+    [
+      "Drk.Logicality.NativeArithmetic.checkNProof_sound",
+      "Drk.Logicality.NativeArithmetic.nativeFormula_prepare"
+    ],
+    [
+      "Drk.Logicality.NativeArithmetic.godelWitness_reproduction",
+      "Drk.Logicality.NativeArithmetic.formulaPacket_event_iff"
+    ],
+    [
+      "Drk.Logicality.NativeArithmetic.godelWitness_reproduction",
+      "Drk.Logicality.Datum.successor_event"
+    ],
+    [
+      "Drk.Logicality.NativeArithmetic.godelWitness_reproduction",
+      "Drk.Logicality.Datum.Admissible",
+      "Drk.Logicality.Datum.Output",
+      "Drk.FPL.ReproductiveSpecificationSymmetry.Specification"
+    ],
+    [
+      "Drk.Logicality.NativeArithmetic.godelWitness_four_returns",
+      "Drk.Logicality.NativeArithmetic.formulaPacket_four_returns"
+    ]
+  ],
+  "graph": {
+    "path": "papers/logicality/verification/quantified-compiled-dependencies.json.gz",
+    "sha256": "faf173a71214714c30ff50155c4f2c70d1fe222876fb45f6dff59d146ce07b1b",
+    "bytes": 1698117
+  },
+  "exporter": {
+    "path": "papers/logicality/verification/QuantifiedDependencyAudit.lean",
+    "sha256": "ab0bc36b7daa20ec93066662d7028fa94ede2912638d42ccf2e5741044025b41",
+    "bytes": 4429
+  },
+  "reviewer": {
+    "path": "papers/logicality/verification/review_quantified_dependencies.py",
+    "sha256": "173d676ed506fe2778e0e53cfecbf7fd18300e95237f3246fd8df70677c8899c",
+    "bytes": 5279
+  },
+  "log": {
+    "path": "papers/logicality/verification/quantified-dependency-audit.log",
+    "sha256": "fb46cc411efb83a4b4e06cb000ade944a6d7aebf78dc764f531b49282799276b",
+    "bytes": 58
+  },
+  "boundary": "The explicit calculus and full-state bridges are checked. Intended-theory identification, internal derivability and authority, and recursive native execution remain separate obligations."
+}

@@ -1,0 +1,21 @@
+{
+  "status": "passed-read-only-source-scope-review",
+  "reviewer": "source_mapping",
+  "files": {
+    "ScopeCore.lean": "67f2bb353bd46d16beca29eb83d9014f8c262b65c279451c77aa07906708131e",
+    "ScopeLegacyBridge.lean": "38cd41c584d0f83e055dbebb8e1690147f803e6e42b9b99f197cb5bd4fe98a9f",
+    "audit-summary.json": "b5099f8359dcb0c94a157ccf36985ef3e1ce5b3de67cbf1c256e55e25e343609"
+  },
+  "scope": [
+    "All original ATerm/NFormula constructors are retained; duplicate occurrences in lists are deliberate, and binding removes every matching index. Unconditional membership equivalences compare exactly with inherited Finset data.",
+    "The seven accepted syntax shapes, rejected fallback, literal plus/plus/ref/lit1 arrangement and binder indices match TraceFormulaDerivations.traceSupported. The bounded guards r=k, s=i, k\u2260i, i/k absent from bound are retained; the not-less guard and arbitrary recursive row are unchanged.",
+    "No closedness, decidability or boundedness restriction is added to the equality theorems. Unbounded existential bodies remain admitted exactly when their bodies are supported.",
+    "The local sparseCases option changes matcher compilation, not the written clauses. Universal traceSupported_legacy proves all-input equality, including rejected inputs.",
+    "recognized_legacy intentionally uses the inherited recognizer equivalence; this is compatibility evidence, not fresh completeness or elimination of number_boundedAt/DNE. Imported syntax/modules and declared axiom closure are different claims."
+  ],
+  "evidence_inspected": [
+    "source text and exact inherited TraceFormulaDerivations definitions",
+    "audit-summary.json terminal passed and builtin/memo agreement for103owned; reviewer did not rerun compilation or axiom collection"
+  ],
+  "findings": []
+}

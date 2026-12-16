@@ -1,0 +1,176 @@
+Audited 100 owned declarations
+Concise.ProjectorCertificateCore.inputFactors : Concise.ProductCertificateCore.Word
+Concise.ProjectorCertificateCore.outputFactors : Concise.ProductCertificateCore.Word
+Concise.ProjectorCertificateCore.formula : Concise.CubicCheckerCore.Formula
+Concise.ProjectorCertificateCore.certificate : Concise.CubicCheckerCore.Proof
+Concise.ProjectorCertificateCore.certificate_infers :
+  Concise.CubicCheckerCore.infer Concise.ProjectorCertificateCore.certificate =
+    some Concise.ProjectorCertificateCore.formula
+Concise.ProjectorCertificateCore.accepted :
+  Concise.CubicCheckerCore.check Concise.ProjectorCertificateCore.certificate Concise.ProjectorCertificateCore.formula =
+    true
+Concise.ProjectorCertificateCore.corrupted_rejected :
+  Concise.CubicCheckerCore.check
+      (Concise.ProductCertificateCore.certificateFor Concise.ProjectorCertificateCore.inputFactors [1, 2, 0, 0])
+      (Concise.ProductCertificateCore.formulaFor Concise.ProjectorCertificateCore.inputFactors [1, 2, 0, 0]) =
+    false
+Concise.ProjectorCertificateCore.permutation_of_truth
+  (h : Concise.CubicCheckerCore.Holds Concise.ProjectorCertificateCore.formula) :
+  List.Perm Concise.ProjectorCertificateCore.inputFactors Concise.ProjectorCertificateCore.outputFactors
+Concise.ProjectorCertificateSemantics.coreFormula : Concise.CubicCheckerCore.Formula
+Concise.ProjectorCertificateSemantics.formula : Drk.Logicality.NativeArithmetic.NFormula
+Concise.ProjectorCertificateSemantics.code : ℕ
+Concise.ProjectorCertificateSemantics.code_accepted :
+  Drk.Logicality.NativeArithmetic.checkTraceProofCode Concise.ProjectorCertificateSemantics.code
+      (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.ProjectorCertificateSemantics.formula) =
+    true
+Concise.ProjectorCertificateSemantics.formula_of_accepted (certificate : ℕ)
+  (h :
+    Drk.Logicality.NativeArithmetic.checkTraceProofCode certificate
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.ProjectorCertificateSemantics.formula) =
+      true) :
+  Concise.CubicCheckerCore.Holds Concise.ProjectorCertificateSemantics.coreFormula
+Concise.ProjectorCertificateSemantics.fourValues (a b c d : ℂ) : ℕ → ℂ
+Concise.ProjectorCertificateSemantics.factor_of_formula
+  (h : Concise.CubicCheckerCore.Holds Concise.ProjectorCertificateSemantics.coreFormula) (a b c d : ℂ) :
+  a * b * (c * d) = b * c * (a * d)
+Concise.ProjectorCertificateSemantics.factor_in_state.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s)
+  (h : Concise.CubicCheckerCore.Holds Concise.ProjectorCertificateSemantics.coreFormula) (a b c d : ℂ) :
+  a * b * (c * d) = b * c * (a * d)
+Concise.ProjectorCertificateSemantics.outer_product_from_factors
+  (hf : ∀ (a b c d : ℂ), a * b * (c * d) = b * c * (a * d)) (z r u v : Concise.HermitianCycles.Homogeneous) :
+  Matrix.vecMulVec z r * Matrix.vecMulVec u v = (r ⬝ᵥ u) • Matrix.vecMulVec z v
+Concise.ProjectorCertificateSemantics.outer_product_of_formula
+  (h : Concise.CubicCheckerCore.Holds Concise.ProjectorCertificateSemantics.coreFormula)
+  (z r u v : Concise.HermitianCycles.Homogeneous) :
+  Matrix.vecMulVec z r * Matrix.vecMulVec u v = (r ⬝ᵥ u) • Matrix.vecMulVec z v
+Concise.ProjectorCertificateSemantics.outer_product_of_accepted (certificate : ℕ)
+  (h :
+    Drk.Logicality.NativeArithmetic.checkTraceProofCode certificate
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.ProjectorCertificateSemantics.formula) =
+      true)
+  (z r u v : Concise.HermitianCycles.Homogeneous) :
+  Matrix.vecMulVec z r * Matrix.vecMulVec u v = (r ⬝ᵥ u) • Matrix.vecMulVec z v
+Concise.ProjectorCertificateSemantics.rankOne_from_factors (hf : ∀ (a b c d : ℂ), a * b * (c * d) = b * c * (a * d))
+  (compact : Bool) (z w u v : Concise.HermitianCycles.Homogeneous) :
+  Concise.TraceProjectors.rankOne compact z w * Concise.TraceProjectors.rankOne compact u v =
+    Concise.HermitianCycles.signedHermitian compact u w • Concise.TraceProjectors.rankOne compact z v
+Concise.ProjectorCertificateSemantics.rankOne_of_accepted (certificate : ℕ)
+  (h :
+    Drk.Logicality.NativeArithmetic.checkTraceProofCode certificate
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.ProjectorCertificateSemantics.formula) =
+      true)
+  (compact : Bool) (z w u v : Concise.HermitianCycles.Homogeneous) :
+  Concise.TraceProjectors.rankOne compact z w * Concise.TraceProjectors.rankOne compact u v =
+    Concise.HermitianCycles.signedHermitian compact u w • Concise.TraceProjectors.rankOne compact z v
+Concise.ProjectorCertificateSemantics.projector_product_from_factors
+  (hf : ∀ (a b c d : ℂ), a * b * (c * d) = b * c * (a * d)) (compact : Bool)
+  (z w : Concise.HermitianCycles.Homogeneous) :
+  Concise.TraceProjectors.projector compact z * Concise.TraceProjectors.projector compact w =
+    (Concise.HermitianCycles.signedHermitian compact w z /
+        (Concise.HermitianCycles.signedHermitian compact z z * Concise.HermitianCycles.signedHermitian compact w w)) •
+      Concise.TraceProjectors.rankOne compact z w
+Concise.ProjectorCertificateSemantics.projector_idempotent_from_factors
+  (hf : ∀ (a b c d : ℂ), a * b * (c * d) = b * c * (a * d)) (compact : Bool) (z : Concise.HermitianCycles.Homogeneous)
+  (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0) :
+  Concise.TraceProjectors.projector compact z * Concise.TraceProjectors.projector compact z =
+    Concise.TraceProjectors.projector compact z
+Concise.ProjectorCertificateSemantics.projector_idempotent_of_accepted (certificate : ℕ)
+  (h :
+    Drk.Logicality.NativeArithmetic.checkTraceProofCode certificate
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.ProjectorCertificateSemantics.formula) =
+      true)
+  (compact : Bool) (z : Concise.HermitianCycles.Homogeneous)
+  (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0) :
+  Concise.TraceProjectors.projector compact z * Concise.TraceProjectors.projector compact z =
+    Concise.TraceProjectors.projector compact z
+Concise.ProjectorCertificateSolution.packet_products {compact : Bool}
+  {source : (Drk.Logicality.NativeEquations.datum compact).State} {ρ : ℕ → ℕ} {certificate : ℕ}
+  (h : Concise.SolutionMembership.ProofMember source ρ certificate Concise.ProjectorCertificateSemantics.formula)
+  (values : ℕ → Concise.CarriedCertificate.PacketPoint h) :
+  Concise.ProductCertificateCore.evaluate (Concise.CarriedCertificate.packetInterpretation h) values
+      Concise.ProjectorCertificateCore.inputFactors =
+    Concise.ProductCertificateCore.evaluate (Concise.CarriedCertificate.packetInterpretation h) values
+      Concise.ProjectorCertificateCore.outputFactors
+Concise.ProjectorCertificateSolution.factor_of_member {compact : Bool}
+  {source : (Drk.Logicality.NativeEquations.datum compact).State} {ρ : ℕ → ℕ} {certificate : ℕ}
+  (h : Concise.SolutionMembership.ProofMember source ρ certificate Concise.ProjectorCertificateSemantics.formula)
+  (a b c d : ℂ) : a * b * (c * d) = b * c * (a * d)
+Concise.ProjectorCertificateSolution.outer_product_of_member {compact : Bool}
+  {source : (Drk.Logicality.NativeEquations.datum compact).State} {ρ : ℕ → ℕ} {certificate : ℕ}
+  (h : Concise.SolutionMembership.ProofMember source ρ certificate Concise.ProjectorCertificateSemantics.formula)
+  (z r u v : Concise.HermitianCycles.Homogeneous) :
+  Matrix.vecMulVec z r * Matrix.vecMulVec u v = (r ⬝ᵥ u) • Matrix.vecMulVec z v
+Concise.ProjectorCertificateSolution.rankOne_of_member {compact : Bool}
+  {source : (Drk.Logicality.NativeEquations.datum compact).State} {ρ : ℕ → ℕ} {certificate : ℕ}
+  (h : Concise.SolutionMembership.ProofMember source ρ certificate Concise.ProjectorCertificateSemantics.formula)
+  (z w u v : Concise.HermitianCycles.Homogeneous) :
+  Concise.TraceProjectors.rankOne compact z w * Concise.TraceProjectors.rankOne compact u v =
+    Concise.HermitianCycles.signedHermitian compact u w • Concise.TraceProjectors.rankOne compact z v
+Concise.ProjectorCertificateSolution.projector_idempotent_of_member {compact : Bool}
+  {source : (Drk.Logicality.NativeEquations.datum compact).State} {ρ : ℕ → ℕ} {certificate : ℕ}
+  (h : Concise.SolutionMembership.ProofMember source ρ certificate Concise.ProjectorCertificateSemantics.formula)
+  (z : Concise.HermitianCycles.Homogeneous) (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0) :
+  Concise.TraceProjectors.projector compact z * Concise.TraceProjectors.projector compact z =
+    Concise.TraceProjectors.projector compact z
+Concise.ProjectorCertificateSolution.storedVector {compact : Bool}
+  {source : (Drk.Logicality.NativeEquations.datum compact).State} {ρ : ℕ → ℕ} {certificate : ℕ}
+  (h : Concise.SolutionMembership.ProofMember source ρ certificate Concise.ProjectorCertificateSemantics.formula)
+  (offset : ℕ) : Concise.HermitianCycles.Homogeneous
+Concise.ProjectorCertificateSolution.storedVector_origin {compact : Bool}
+  {source : (Drk.Logicality.NativeEquations.datum compact).State} {ρ : ℕ → ℕ} {certificate : ℕ}
+  (h : Concise.SolutionMembership.ProofMember source ρ certificate Concise.ProjectorCertificateSemantics.formula)
+  (offset : ℕ) (i : Fin 3) :
+  Concise.ProjectorCertificateSolution.storedVector h offset i =
+    Drk.Logicality.NativeArithmetic.readOrigin
+      ((Concise.CarriedCertificate.packetState h).content (Sum.inr (offset + ↑i + 2)))
+Concise.ProjectorCertificateSolution.storedVector_nat {compact : Bool}
+  {source : (Drk.Logicality.NativeEquations.datum compact).State} {ρ : ℕ → ℕ} {certificate : ℕ}
+  (h : Concise.SolutionMembership.ProofMember source ρ certificate Concise.ProjectorCertificateSemantics.formula)
+  (offset : ℕ) (i : Fin 3) : Concise.ProjectorCertificateSolution.storedVector h offset i = ↑(ρ (offset + ↑i))
+Concise.ProjectorCertificateSolution.stored_section {compact : Bool}
+  {source : (Drk.Logicality.NativeEquations.datum compact).State} {ρ : ℕ → ℕ} {certificate : ℕ}
+  (h : Concise.SolutionMembership.ProofMember source ρ certificate Concise.ProjectorCertificateSemantics.formula)
+  (j : ℕ) :
+  (Concise.CarriedCertificate.packetState h).content (Sum.inr (j + 2)) =
+    Drk.Logicality.NativeArithmetic.naturalSection compact (ρ j)
+Concise.ProjectorCertificateSolution.stored_rankOne {compact : Bool}
+  {source : (Drk.Logicality.NativeEquations.datum compact).State} {ρ : ℕ → ℕ} {certificate : ℕ}
+  (h : Concise.SolutionMembership.ProofMember source ρ certificate Concise.ProjectorCertificateSemantics.formula)
+  (a b c d : ℕ) :
+  Concise.TraceProjectors.rankOne compact (Concise.ProjectorCertificateSolution.storedVector h a)
+        (Concise.ProjectorCertificateSolution.storedVector h b) *
+      Concise.TraceProjectors.rankOne compact (Concise.ProjectorCertificateSolution.storedVector h c)
+        (Concise.ProjectorCertificateSolution.storedVector h d) =
+    Concise.HermitianCycles.signedHermitian compact (Concise.ProjectorCertificateSolution.storedVector h c)
+        (Concise.ProjectorCertificateSolution.storedVector h b) •
+      Concise.TraceProjectors.rankOne compact (Concise.ProjectorCertificateSolution.storedVector h a)
+        (Concise.ProjectorCertificateSolution.storedVector h d)
+Concise.ProjectorCertificateSolution.HistoryAlgebra {compact : Bool}
+  {source : (Drk.Logicality.NativeEquations.datum compact).State} {ρ : ℕ → ℕ} {certificate : ℕ}
+  (h : Concise.SolutionMembership.ProofMember source ρ certificate Concise.ProjectorCertificateSemantics.formula)
+  (n : ℕ) : Prop
+Concise.ProjectorCertificateSolution.algebra_in_history {compact : Bool}
+  {source : (Drk.Logicality.NativeEquations.datum compact).State} {ρ : ℕ → ℕ} {certificate : ℕ}
+  (h : Concise.SolutionMembership.ProofMember source ρ certificate Concise.ProjectorCertificateSemantics.formula)
+  (n : ℕ) : Concise.ProjectorCertificateSolution.HistoryAlgebra h n
+Concise.ProjectorCertificateSolution.solution_member (compact : Bool) (ρ : ℕ → ℕ) :
+  ∃ source,
+    Concise.SolutionMembership.ProofMember source ρ Concise.ProjectorCertificateSemantics.code
+      Concise.ProjectorCertificateSemantics.formula
+Concise.ProjectorCertificateSolution.solution_member_history (compact : Bool) (ρ : ℕ → ℕ) :
+  ∃ source,
+    ∃ (h :
+      Concise.SolutionMembership.ProofMember source ρ Concise.ProjectorCertificateSemantics.code
+        Concise.ProjectorCertificateSemantics.formula),
+      Concise.Geometry.History
+          (Drk.Logicality.NativeArithmetic.traceCertificatePacket source ρ Concise.ProjectorCertificateSemantics.code
+            Concise.ProjectorCertificateSemantics.formula)
+          (fun n =>
+            (Drk.Logicality.NativeArithmetic.executionDatum compact).orbit n
+              (Drk.Logicality.NativeArithmetic.traceCertificatePacket source ρ
+                Concise.ProjectorCertificateSemantics.code Concise.ProjectorCertificateSemantics.formula),
+            fun x => (↑(Concise.Geometry.solution (ℕ ⊕ ℕ))).1 compact) ∧
+        ∀ (n : ℕ), Concise.ProjectorCertificateSolution.HistoryAlgebra h n

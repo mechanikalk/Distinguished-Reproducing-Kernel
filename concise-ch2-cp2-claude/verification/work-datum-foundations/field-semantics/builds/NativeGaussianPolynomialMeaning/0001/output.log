@@ -1,0 +1,186 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:47:8: error: unsolved goals
+case nil
+ρ : Nat → Carrier
+n : Monomial
+⊢ evalMonomial ρ n = 1 * evalMonomial ρ n
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:47:42: error: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  simp [̵m̵o̵n̵o̵m̵i̵a̵l̵M̵u̵l̵,̵e̵v̵a̵l̵M̵o̵n̵o̵m̵i̵a̵l̵,̵o̵n̵e̵_̵m̵u̵l̵]̵[̲m̲o̲n̲o̲m̲i̲a̲l̲M̲u̲l̲,̲ ̲e̲v̲a̲l̲M̲o̲n̲o̲m̲i̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:54:16: error: unsolved goals
+case cons
+ρ : Nat → Carrier
+a : Atom
+m : List Atom
+ih : evalMonomial ρ (monomialConj m) = star (evalMonomial ρ m)
+⊢ star (evalAtom ρ a) * star (evalMonomial ρ m) = star (evalAtom ρ a * evalMonomial ρ m)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:54:89: error: This simp argument is unused:
+  star_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [monomialConj, ̲eval_insertAtom, ̲evalAtom_star, ̲ih, ̲evalMonomial,̵s̵t̵a̵r̵_̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:60:8: error: unsolved goals
+case pos
+ρ : Nat → Carrier
+m : Monomial
+c : Int
+hc : c = 0
+⊢ 0 = 0 * evalMonomial ρ m + 0
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:64:55: error: Ambiguous term
+  zero_mul
+Possible interpretations:
+  Lean.Grind.Semiring.zero_mul : ∀ (a : ?m.56), 0 * a = 0
+  
+  NativeGaussianRational.zero_mul : ∀ (a : Scalar), mul zero a = zero
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:64:4: error: unsolved goals
+case pos
+ρ : Nat → Carrier
+m : Monomial
+c : Int
+p : List (Monomial × Int)
+ih : evalPolynomial ρ (insertCoeff m c p) = ↑c * evalMonomial ρ m + evalPolynomial ρ p
+n : Monomial
+d : Int
+hc : c = 0
+⊢ ↑d * evalMonomial ρ n + evalPolynomial ρ p = 0 * evalMonomial ρ m + (↑d * evalMonomial ρ n + evalPolynomial ρ p)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:60:84: error: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  simp [̵i̵n̵s̵e̵r̵t̵C̵o̵e̵f̵f̵,̵h̵c̵,̵e̵v̵a̵l̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵,̵i̵n̵t̵C̵a̵s̵t̵_̵z̵e̵r̵o̵,̵z̵e̵r̵o̵_̵m̵u̵l̵,̵a̵d̵d̵_̵z̵e̵r̵o̵]̵[̲i̲n̲s̲e̲r̲t̲C̲o̲e̲f̲f̲,̲ ̲h̲c̲,̲ ̲e̲v̲a̲l̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲,̲ ̲i̲n̲t̲C̲a̲s̲t̲_̲z̲e̲r̲o̲,̲ ̲a̲d̲d̲_̲z̲e̲r̲o̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:60:93: error: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  simp [̵i̵n̵s̵e̵r̵t̵C̵o̵e̵f̵f̵,̵h̵c̵,̵e̵v̵a̵l̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵,̵i̵n̵t̵C̵a̵s̵t̵_̵z̵e̵r̵o̵,̵z̵e̵r̵o̵_̵m̵u̵l̵,̵a̵d̵d̵_̵z̵e̵r̵o̵]̵[̲i̲n̲s̲e̲r̲t̲C̲o̲e̲f̲f̲,̲ ̲h̲c̲,̲ ̲e̲v̲a̲l̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲,̲ ̲i̲n̲t̲C̲a̲s̲t̲_̲z̲e̲r̲o̲,̲ ̲z̲e̲r̲o̲_̲m̲u̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:64:64: error: This simp argument is unused:
+  Lean.Grind.AddCommMonoid.zero_add
+
+Hint: Omit it from the simp argument list.
+  simp [̵i̵n̵s̵e̵r̵t̵C̵o̵e̵f̵f̵,̵h̵c̵,̵e̵v̵a̵l̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵,̵i̵n̵t̵C̵a̵s̵t̵_̵z̵e̵r̵o̵,̵z̵e̵r̵o̵_̵m̵u̵l̵,̵L̵e̵a̵n̵.̵G̵r̵i̵n̵d̵.̵A̵d̵d̵C̵o̵m̵m̵M̵o̵n̵o̵i̵d̵.̵z̵e̵r̵o̵_̵a̵d̵d̵]̵[̲i̲n̲s̲e̲r̲t̲C̲o̲e̲f̲f̲,̲ ̲h̲c̲,̲ ̲e̲v̲a̲l̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲,̲ ̲i̲n̲t̲C̲a̲s̲t̲_̲z̲e̲r̲o̲,̲ ̲z̲e̲r̲o̲_̲m̲u̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:98:8: error: unsolved goals
+case nil
+ρ : Nat → Carrier
+m : Monomial
+c : Int
+⊢ 0 = ↑c * evalMonomial ρ m * 0
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:98:42: error: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  simp [̵p̵o̵l̵y̵S̵c̵a̵l̵e̵,̵e̵v̵a̵l̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵,̵m̵u̵l̵_̵z̵e̵r̵o̵]̵[̲p̲o̲l̲y̲S̲c̲a̲l̲e̲,̲ ̲e̲v̲a̲l̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:107:8: error: unsolved goals
+case nil
+ρ : Nat → Carrier
+q : Polynomial
+⊢ 0 = 0 * evalPolynomial ρ q
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:107:40: error: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  simp [̵p̵o̵l̵y̵M̵u̵l̵,̵e̵v̵a̵l̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵,̵z̵e̵r̵o̵_̵m̵u̵l̵]̵[̲p̲o̲l̲y̲M̲u̲l̲,̲ ̲e̲v̲a̲l̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:119:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  star ↑c
+in the target expression
+  ↑c * star (evalMonomial ρ m) + star (evalPolynomial ρ p) = star (↑c * evalMonomial ρ m + evalPolynomial ρ p)
+
+case cons
+ρ : Nat → Carrier
+p : List (Monomial × Int)
+ih : evalPolynomial ρ (polyConj p) = star (evalPolynomial ρ p)
+m : Monomial
+c : Int
+⊢ ↑c * star (evalMonomial ρ m) + star (evalPolynomial ρ p) = star (↑c * evalMonomial ρ m + evalPolynomial ρ p)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:118:77: error: This simp argument is unused:
+  star_add
+
+Hint: Omit it from the simp argument list.
+  simp only [polyConj, ̲eval_insertCoeff, ̲eval_monomialConj, ̲ih, ̲evalPolynomial, ̲star_a̵d̵d̵,̵s̵t̵a̵r̵_̵mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:118:86: error: This simp argument is unused:
+  star_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [̵p̵o̵l̵y̵C̵o̵n̵j̵,̵e̵v̵a̵l̵_̵i̵n̵s̵e̵r̵t̵C̵o̵e̵f̵f̵,̵e̵v̵a̵l̵_̵m̵o̵n̵o̵m̵i̵a̵l̵C̵o̵n̵j̵,̵i̵h̵,̵e̵v̵a̵l̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵,̵s̵t̵a̵r̵_̵a̵d̵d̵,̵s̵t̵a̵r̵_̵m̵u̵l̵]̵[̲p̲o̲l̲y̲C̲o̲n̲j̲,̲ ̲e̲v̲a̲l̲_̲i̲n̲s̲e̲r̲t̲C̲o̲e̲f̲f̲,̲ ̲e̲v̲a̲l̲_̲m̲o̲n̲o̲m̲i̲a̲l̲C̲o̲n̲j̲,̲ ̲i̲h̲,̲ ̲e̲v̲a̲l̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲,̲ ̲s̲t̲a̲r̲_̲a̲d̲d̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:139:75: error: unsolved goals
+ρ : Nat → Carrier
+⊢ 1 * 1 + 0 = 1
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:140:61: error: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  simp only [polyOne, ̲evalPolynomial, ̲evalMonomial, ̲intCast_one,m̵u̵l̵_̵o̵n̵e̵,̵ ̲add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:140:69: error: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [polyOne, ̲evalPolynomial, ̲evalMonomial, ̲intCast_one, ̲mul_one,̵a̵d̵d̵_̵z̵e̵r̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:167:10: error: unsolved goals
+case var
+inverse : Carrier → Carrier
+ρ : Nat → Carrier
+i : Nat
+h : InverseFree (Term.var i)
+⊢ 1 * (ρ i * 1) + 0 = ρ i
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:167:96: error: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  simp [normalize, ̲polyAtom, ̲evalTerm, ̲evalPolynomial, ̲evalMonomial, ̲evalAtom,
+  ̲ ̲ ̲ ̲ ̲intCast_one,m̵u̵l̵_̵ ̲one,̵o̵n̵e̵_mul, ̲add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:167:104: error: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  simp [normalize, ̲polyAtom, ̲evalTerm, ̲evalPolynomial, ̲evalMonomial, ̲evalAtom,
+  ̲ ̲ ̲ ̲ ̲intCast_one, ̲mul_one,o̵n̵e̵_̵m̵u̵l̵,̵ ̲add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:167:112: error: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  simp [normalize, ̲polyAtom, ̲evalTerm, ̲evalPolynomial, ̲evalMonomial, ̲evalAtom,
+  ̲ ̲ ̲ ̲ ̲intCast_one, ̲mul_one, ̲one_mul,̵a̵d̵d̵_̵z̵e̵r̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-semantics/NativeGaussianPolynomialMeaning.lean:191:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mul ?a one
+in the target expression
+  evalPolynomial ρ (normalize a).num * 1 = evalPolynomial ρ (normalize b).num * 1
+
+inverse : Carrier → Carrier
+ρ : Nat → Carrier
+guards : Context
+a b : Term
+ha : InverseFree a
+hb : InverseFree b
+h :
+  covers guards ((normalize a).guards ++ (normalize b).guards) = true ∧
+    polyMul (normalize a).num (normalize b).den = polyMul (normalize b).num (normalize a).den
+hc : evalPolynomial ρ (normalize a).num * 1 = evalPolynomial ρ (normalize b).num * 1
+⊢ evalTerm inverse ρ a = evalTerm inverse ρ b

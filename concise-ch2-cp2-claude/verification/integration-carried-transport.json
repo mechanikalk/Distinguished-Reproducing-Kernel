@@ -1,0 +1,87 @@
+{
+  "status": "two canonical transport sources frozen; isolated baseline compilation/signature/literal-data/route/public-axiom checks passed; complete generated census remains root task",
+  "files": {
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/Concise/CarriedTransport.lean": {
+      "sha256": "6c01ee9fab6f9b31357f41947621f20aa59508333e5690724bf3efa06828bdaf",
+      "lines": 250,
+      "staging_sha256": "6c01ee9fab6f9b31357f41947621f20aa59508333e5690724bf3efa06828bdaf",
+      "only_change_from_staging": "none"
+    },
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/Concise/StoredFactorTransport.lean": {
+      "sha256": "98858e76da9e82a196e6f9e77f1c9e01e6c4def889c8ccb17d21891e70190860",
+      "lines": 109,
+      "staging_sha256": "82c2303c906f682869de07e62268358f1a7fed0490a0edbde484eab9003ee2c9",
+      "only_change_from_staging": "import CH2CarriedTransport -> import Concise.CarriedTransport"
+    }
+  },
+  "toolchain": "leanprover/lean4:v4.29.1",
+  "compile": {
+    "artifact_root": "/private/tmp/ch2-canonical-transport-build",
+    "commands": [
+      [
+        "lean",
+        "-j4",
+        "-DwarningAsError=true",
+        "-o",
+        "/private/tmp/ch2-canonical-transport-build/Concise/CarriedTransport.olean",
+        "Concise/CarriedTransport.lean"
+      ],
+      [
+        "lean",
+        "-j4",
+        "-DwarningAsError=true",
+        "-o",
+        "/private/tmp/ch2-canonical-transport-build/Concise/StoredFactorTransport.olean",
+        "Concise/StoredFactorTransport.lean"
+      ]
+    ],
+    "exit_codes": [
+      0,
+      0
+    ],
+    "logs": [
+      "/private/tmp/CarriedTransport.canonical.compile.log",
+      "/private/tmp/StoredFactorTransport.canonical.compile.log"
+    ],
+    "dependency_note": "Coherent previously audited baseline cache. Concurrent lower PA ownership split requires root rebuilt upper artifacts before fresh-integration checking. No mixing of new lower and old upper oleans."
+  },
+  "checks": {
+    "source": "/private/tmp/CanonicalTransportCheck.lean",
+    "log": "/private/tmp/CanonicalTransportCheck.log",
+    "exit_code": 0,
+    "signatures": 39,
+    "literal_data_equalities": 2,
+    "route_checks": 7,
+    "routes_json": "/private/tmp/CanonicalTransport.routes.json",
+    "public_axiom_checks": 39,
+    "exact_axiom_set_each": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "scope": "All source-named public declarations; not a private/generated compiled-module census"
+  },
+  "baseline_artifacts": {
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/.lake/build/lib/lean/Concise/CarriedArithmetic.olean": "cc7ddce907d1ba9ac8d5fd55f79c5600966eb5d0e3300e1e13dbcabed7e31314",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/.lake/build/lib/lean/Concise/CarriedInterpretation.olean": "19181368390249f277c440264894a6fdd0342b37500463a4c2ff20c74b09e6bf",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/.lake/build/lib/lean/Concise/GeometricNormalization.olean": "b08112ca93237956caace6026791d786ee4d6148d9e84951233ce5e61fbda61c",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/.lake/build/lib/lean/Concise/CarriedCertificate.olean": "7a4f90424ded56bac6ce1ad686b59b865e739bc21d184a2dce07be398b19273e",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/.lake/build/lib/lean/Concise/ProjectiveArithmetic.olean": "c7699e0b9047b7b423641209d81d1c9ad57457b503742fdc008fc646b5bd4a64",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/.lake/build/lib/lean/Concise/ProductSolution.olean": "696667a54b65e4ae57027d1871a884a83db8654ccf3319857fc45969d4e44a87"
+  },
+  "boundaries": [
+    "Actual representative move is eventLinear, not scalar re-presentation.",
+    "Arbitrary accepted code routes do not depend on fixed numerator/denominator or joint acceptance endpoints.",
+    "Stored values read scalar origin components of actual sections; no full arbitrary-section reconstruction.",
+    "Exact original packet orbit and Nat-cast valuation identity are both proved.",
+    "Existing scalar/module/quotient/calibration foundations, non-null domains and full-projective scope remain explicit."
+  ],
+  "untouched": [
+    "Concise.lean",
+    "checker scripts",
+    "documentation",
+    "source ledger",
+    "all inherited Drk sources"
+  ],
+  "lake_builds": false
+}

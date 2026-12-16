@@ -1,0 +1,23 @@
+{
+  "status": "passed-independent-static-preservation-helper-review",
+  "unresolved": [],
+  "reviewed_files": {
+    "generated-head.txt": "098ef916f2e2de5f7ace64f44450c3088d5b7d312725f3c0c91227907745158f",
+    "preservation-tail.txt": "793e99d147e5fac2591be8ebbce433d1b70dbd63370d5518f9a839ab962b62eb",
+    "run_preservation.py": "2d6121749c766edb1a96cff841aea554c3129415b506b2b9c387817784e87463"
+  },
+  "contracts_sha256": "dbe923706dd7d50bcf565c8f84b0879f16a4ec6f1a769ac810c9ad797641dee1",
+  "scope": "Static code/schema review only. The separately running compiled preservation/AX execution is not certified by this review. No helper edit or duplicate execution performed.",
+  "checks": [
+    "Raw type equality, universe lists and kind equality are required independently of normalized comparisons.",
+    "Body normalization removes binder names and expression metadata only, plus exactly one explicitly named private-helper relocation; no reduction, rewriting or arbitrary name substitution occurs.",
+    "Exactly six declared proof bodies intentionally differ, ten public declarations plus one private helper change owner, and only the named private helper changes its constant name.",
+    "The generic valid_of_nonzero body must differ before the one rename and coincide after it, with matching renamed body references.",
+    "Every other affected declaration must preserve its normalized body and kernel metadata. Unsupported axiom/quotient owned kinds are rejected.",
+    "Old/new environments are imported using separate dependency paths and checked for IncidenceValidityBase absence/presence; both complete ownership inventories are compared after the one rename.",
+    "All source/artifact bindings are checked before and after both strict syntax and preservation invocations.",
+    "Six old/new built-in collectAxioms comparisons are explicitly scoped to the replaced proof roots; no exhaustive all-owned AX claim is made."
+  ],
+  "main_files_written": false,
+  "original_files_written": false
+}

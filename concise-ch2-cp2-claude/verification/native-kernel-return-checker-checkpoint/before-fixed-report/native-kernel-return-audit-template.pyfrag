@@ -1,0 +1,202 @@
+def native_kernel_return_specs(by_name):
+    """Expand reviewed native formula routes over the actual local TYPE/BODY graph."""
+    if NATIVE_KERNEL_RETURN_ROUTE_SPECS is None:
+        raise AuditError("Native kernel return route contract is unsealed")
+    specs = {}
+    for root, source in NATIVE_KERNEL_RETURN_ROUTE_SPECS.items():
+        config = {key: list(value) if isinstance(value, list) else value
+                  for key, value in source.items()}
+        unknown = ({root} | set(config["required"]) | set(config["direct_body"])) - by_name.keys()
+        if unknown:
+            raise AuditError(f"Unknown native kernel return route names for {root}: {sorted(unknown)}")
+        unknown_forbidden = set(config["forbidden"]) - by_name.keys() - {"sorryAx"}
+        if unknown_forbidden:
+            raise AuditError(f"Unknown native kernel return exclusions for {root}: {sorted(unknown_forbidden)}")
+        for prefix in config["forbidden_prefixes"]:
+            if not any(name.startswith(prefix) for name in by_name):
+                raise AuditError(f"Empty native kernel return exclusion prefix for {root}: {prefix}")
+        for prefix in config.get("forbidden_prefixes_without_local_vertices", []):
+            if any(name.startswith(prefix) for name in by_name):
+                raise AuditError(f"Native kernel return imported-only exclusion acquired a local vertex: {root}: {prefix}")
+        config["forbidden_expanded"] = (set(config["forbidden"]) & by_name.keys()) | {
+            name for name in by_name
+            if any(name.startswith(prefix) for prefix in config["forbidden_prefixes"])}
+        config["axiom_exclusions"] = sorted(set(config["forbidden"]) & {"sorryAx"})
+        specs[root] = config
+    return specs
+
+
+def native_kernel_return_audit(rows, construction, source_paths):
+    """Exact owners/AX and native defining-clause proof directions, with explicit inherited contexts."""
+    if (NATIVE_KERNEL_RETURN_CORE_PUBLIC_THEOREMS is None or NATIVE_KERNEL_RETURN_OWNED is None or NATIVE_KERNEL_RETURN_SHARED_OWNED is None or NATIVE_KERNEL_RETURN_OWNED_GATES is None or
+            NATIVE_KERNEL_RETURN_CENSUS is None or FINAL_SOURCE_COHORT is None or
+            set(source_paths) != set(FINAL_SOURCE_COHORT)):
+        raise AuditError("Native kernel return source/ownership contract is unsealed or differs")
+    by_name = {row["name"]: row for row in rows}
+    if len(by_name) != len(rows):
+        raise AuditError("Duplicate native kernel return graph names")
+    all_owned = [row for row in rows
+                 if row["module"] == "Concise" or row["module"].startswith("Concise.")]
+    actual_census = {
+        "source_count": len(source_paths), "local_graph_rows": len(rows),
+        "owned_declarations": len(all_owned),
+        "owned_theorems": sum(row["kind"] == "theorem" for row in all_owned),
+        "namespace_theorems": sum(row["kind"] == "theorem" and row["name"].startswith("Concise.")
+                                   for row in rows)}
+    if actual_census != NATIVE_KERNEL_RETURN_CENSUS:
+        raise AuditError(f"Native kernel return compiled census differs: {actual_census}")
+    modules = {spec["module"] for spec in NATIVE_KERNEL_RETURN_OWNED.values()}
+    if set(NATIVE_KERNEL_RETURN_OWNED) & set(NATIVE_KERNEL_RETURN_SHARED_OWNED):
+        raise AuditError("Kernel return new/shared owner inventories overlap")
+    if set(NATIVE_KERNEL_RETURN_OWNED_GATES) != set(NATIVE_KERNEL_RETURN_OWNED) | set(NATIVE_KERNEL_RETURN_SHARED_OWNED):
+        raise AuditError("Native kernel return per-owner exclusion inventory differs")
+    owned = {name: row for name, row in by_name.items() if row["module"] in modules}
+    if owned.keys() != NATIVE_KERNEL_RETURN_OWNED.keys():
+        raise AuditError("Native kernel return exact module-owned inventory differs")
+    for name, spec in NATIVE_KERNEL_RETURN_OWNED.items():
+        row = owned[name]
+        if (row["module"] != spec["module"] or row["kind"] != spec["kind"] or
+                not row["axioms_audited"] or sorted(row["axioms"]) != spec["axioms"]):
+            raise AuditError(f"Native kernel return owned kind/axiom contract differs: {name}")
+        if row["module"] in NATIVE_KERNEL_RETURN_CORE_MODULES and row["axioms"]:
+            raise AuditError(f"Native kernel return core declaration has axioms: {name}")
+    shared = {}
+    for name, spec in NATIVE_KERNEL_RETURN_SHARED_OWNED.items():
+        if name not in by_name:
+            raise AuditError(f"Missing kernel return shared old declaration: {name}")
+        row = by_name[name]
+        if (row["module"] in modules or row["module"] != spec["module"] or
+                row["kind"] != spec["kind"] or not row["axioms_audited"] or
+                sorted(row["axioms"]) != spec["axioms"]):
+            raise AuditError(f"Kernel return shared old owner/axiom contract differs: {name}")
+        shared[name] = row
+    gated_owned = {**owned, **shared}
+    core_public = {name for name, row in owned.items()
+                   if row["module"] in NATIVE_KERNEL_RETURN_CORE_MODULES and
+                   row["kind"] == "theorem" and name.startswith("Concise.")}
+    if core_public != set(NATIVE_KERNEL_RETURN_CORE_PUBLIC_THEOREMS):
+        raise AuditError("Native kernel return public core ownership classification differs")
+    cache = {}
+    def closure(root):
+        if root not in cache:
+            reached, pending = set(), [root]
+            while pending:
+                name = pending.pop()
+                if name in reached:
+                    continue
+                if name not in by_name:
+                    raise AuditError(f"Missing native kernel return dependency: {name}")
+                reached.add(name)
+                pending.extend(by_name[name]["type_references"])
+                pending.extend(by_name[name]["body_references"])
+            cache[root] = reached
+        return cache[root]
+    owner_gate_results = {}
+    fixed_suppliers = set(NATIVE_KERNEL_RETURN_FIXED_SUPPLIERS)
+    historical_suppliers = set(NATIVE_KERNEL_RETURN_HISTORICAL_SUPPLIERS)
+    def expected_hits(root, config, forbidden):
+        historical = set(config.get("diagnostic_expected_present", []))
+        fixed = set(config.get("fixed_suppliers_expected_present", []))
+        if not historical_suppliers <= forbidden or not historical <= historical_suppliers:
+            raise AuditError(f"Kernel return historical supplier inventory differs: {root}")
+        if not fixed <= fixed_suppliers or historical & fixed_suppliers or not (historical | fixed) <= forbidden:
+            raise AuditError(f"Kernel return diagnostic/fixed suppliers overlap or escape exclusions: {root}")
+        kind = config.get("diagnostic_kind")
+        if historical:
+            if kind not in NATIVE_KERNEL_RETURN_CONTEXT_KINDS or not historical <= set(NATIVE_KERNEL_RETURN_CONTEXT_KINDS[kind]):
+                raise AuditError(f"Kernel return context classification differs: {root}")
+        elif kind not in {None, "none"}:
+            raise AuditError(f"Kernel return empty diagnostic has a context kind: {root}")
+        if config["fixed_certificate_independence"] and (not fixed_suppliers <= forbidden or fixed):
+            raise AuditError(f"Kernel return fixed-certificate independence contradicted: {root}")
+        return historical, fixed
+    for name, config in NATIVE_KERNEL_RETURN_OWNED_GATES.items():
+        row = gated_owned[name]
+        unknown = set(config["forbidden"]) - by_name.keys() - {"sorryAx"}
+        if unknown:
+            raise AuditError(f"Unknown native kernel return owner exclusions: {name}: {sorted(unknown)}")
+        for prefix in config["forbidden_prefixes"]:
+            if not any(n.startswith(prefix) for n in by_name):
+                raise AuditError(f"Empty native kernel return owner exclusion prefix: {name}: {prefix}")
+        for prefix in config.get("forbidden_prefixes_without_local_vertices", []):
+            if any(n.startswith(prefix) for n in by_name):
+                raise AuditError(f"Native kernel return owner imported-only exclusion acquired a local vertex: {name}: {prefix}")
+        forbidden = (set(config["forbidden"]) & by_name.keys()) | {
+            n for n in by_name if any(n.startswith(prefix) for prefix in config["forbidden_prefixes"])}
+        if (config["module"] != row["module"] or config["kind"] != row["kind"] or
+                config["axioms"] != sorted(row["axioms"]) or
+                config["core_empty_axioms"] != (row["module"] in NATIVE_KERNEL_RETURN_CORE_MODULES)):
+            raise AuditError(f"Kernel return owner gate metadata differs: {name}")
+        historical, fixed = expected_hits(name, config, forbidden)
+        expected = historical | fixed
+        axiom_exclusions = set(config["forbidden"]) & {"sorryAx"}
+        reached = closure(name)
+        if forbidden & reached != expected or axiom_exclusions & set(row["axioms"]):
+            raise AuditError(f"Wrong native kernel return owner suppliers: {name}: {sorted(forbidden & reached)}")
+        owner_gate_results[name] = {
+            "module": row["module"], "kind": row["kind"], "axioms": sorted(row["axioms"]),
+            "local_dependency_count": len(reached), "forbidden_absent": sorted(forbidden - expected),
+            "diagnostic_suppliers_reached": sorted(historical),
+            "fixed_suppliers_reached": sorted(fixed), "diagnostic_kind": config.get("diagnostic_kind"),
+            "fixed_certificate_independence": config["fixed_certificate_independence"],
+            "axiom_exclusions_absent": sorted(axiom_exclusions),
+            "external_exclusion_prefixes_outside_local_graph": config.get("forbidden_prefixes_without_local_vertices", [])}
+    results, diagnostics = {}, {}
+    for root, config in native_kernel_return_specs(by_name).items():
+        if root not in owned:
+            raise AuditError(f"Native kernel return route is not an audited new declaration: {root}")
+        row, reached = by_name[root], closure(root)
+        required, forbidden = set(config["required"]), config["forbidden_expanded"]
+        direct = set(config["direct_body"])
+        historical, fixed = expected_hits(root, config, forbidden)
+        expected = historical | fixed
+        if bool(historical) != bool(config.get("diagnostic_only", False)):
+            raise AuditError(f"Kernel return diagnostic marker/hits differ: {root}")
+        if (required - reached or forbidden & reached != expected or
+                direct - set(row["body_references"]) or
+                set(config["axiom_exclusions"]) & set(row["axioms"])):
+            raise AuditError(f"Wrong native kernel return route {root}: missing={sorted(required-reached)}, "
+                             f"forbidden={sorted(forbidden & reached)}, "
+                             f"direct_missing={sorted(direct-set(row['body_references']))}")
+        if not config.get("diagnostic_only", False):
+            geometric = construction["routes"].get(root)
+            if (geometric is None or geometric["required_present"] != sorted(required) or
+                    geometric["forbidden_absent"] != sorted(forbidden - fixed)):
+                raise AuditError(f"Native kernel return construction gate differs: {root}")
+        elif root in construction["routes"]:
+            raise AuditError(f"Diagnostic native history route presented as an exclusion gate: {root}")
+        result = {
+            "group": config["group"], "kind": row["kind"], "axioms": sorted(row["axioms"]),
+            "local_dependency_count": len(reached), "required_present": sorted(required),
+            "forbidden_absent": sorted(forbidden - expected), "direct_body_required_present": sorted(direct),
+            "forbidden_prefixes": config["forbidden_prefixes"],
+            "fixed_suppliers_reached": sorted(fixed),
+            "fixed_certificate_independence": config["fixed_certificate_independence"],
+            "axiom_exclusions_absent": config["axiom_exclusions"],
+            "external_requirements_outside_local_graph": config["external_required"],
+            "external_exclusion_prefixes_outside_local_graph": config.get("forbidden_prefixes_without_local_vertices", [])}
+        if config.get("diagnostic_only", False):
+            result["diagnostic_suppliers_reached"] = sorted(historical)
+            result["diagnostic_kind"] = config["diagnostic_kind"]
+            result["scope"] = "Required/body routes and exact inherited context hits are enforced. Numeric, scalar-section, reproductive-basis and original admission/history dependencies remain explicit; this is not an independence claim for those contexts."
+            diagnostics[root] = result
+        else:
+            results[root] = result
+    owned_modules = {
+        module: {"declaration_count": sum(row["module"] == module for row in owned.values()),
+                 "theorem_count": sum(row["module"] == module and row["kind"] == "theorem"
+                                      for row in owned.values()),
+                 "axiom_union": sorted({a for row in owned.values() if row["module"] == module
+                                        for a in row["axioms"]}),
+                 "all_owned_exact_gate_count": sum(row["module"] == module for row in owned.values()),
+                 "diagnostic_declaration_count": sum(v["module"] == module and bool(v["diagnostic_suppliers_reached"])
+                                                     for v in owner_gate_results.values())}
+        for module in sorted(modules)}
+    return {"compiled_census": actual_census, "owned_modules": owned_modules,
+            "owned_declaration_count": len(owned), "route_count": len(results), "routes": results,
+            "diagnostic_route_count": len(diagnostics), "diagnostics": diagnostics,
+            "all_owned_route_count": len(owner_gate_results), "all_owned_routes": owner_gate_results,
+            "shared_owned_gate_count": len(shared), "shared_owned_contract": NATIVE_KERNEL_RETURN_SHARED_OWNED,
+            "route_counts": dict(Counter(config["group"] for config in NATIVE_KERNEL_RETURN_ROUTE_SPECS.values())),
+            "frozen_full_imported_route_evidence": NATIVE_KERNEL_RETURN_IMPORTED_EVIDENCE,
+            "scope": NATIVE_KERNEL_RETURN_SCOPE}

@@ -1,0 +1,27 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-limits/NativeFlowBoundsPair.lean:97:6: error: Ambiguous term
+  flip
+Possible interpretations:
+  _root_.flip : (?m.52 → ?m.53 → ?m.54) → ?m.53 → ?m.52 → ?m.54
+  
+  Bounds.flip : ∀ (x y : Int) (a b : Nat), offset (-x) (-y) a b = ((offset x y a b).snd, (offset x y a b).fst)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-limits/NativeFlowBoundsPair.lean:91:51: error: unsolved goals
+X : Type
+Q : X → X → Prop
+e f i : X
+c d : GaussianCode
+n : Nat
+h : Three Q e f i
+a : PointNear Q e f c d n
+r :
+  have p := offset c.re d.re c.den.succ d.den.succ;
+  have q := offset c.im d.im c.den.succ d.den.succ;
+  have t := c.den.succ * d.den.succ;
+  (direct p + direct q) * n.succ < t * t + (crossed p + crossed q) * n.succ
+pd : ∀ (z : Nat × Nat), direct (z.snd, z.fst) = direct z
+pc : ∀ (z : Nat × Nat), crossed (z.snd, z.fst) = crossed z
+⊢ (direct (offset c.re d.re c.den.succ d.den.succ) + direct (offset (-c.im) (-d.im) c.den.succ d.den.succ)) * n.succ <
+    c.den.succ * d.den.succ * (c.den.succ * d.den.succ) +
+      (crossed (offset c.re d.re c.den.succ d.den.succ) + crossed (offset (-c.im) (-d.im) c.den.succ d.den.succ)) *
+        n.succ
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.Flow.Bounds.near_iff' does not depend on any axioms
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.Flow.star_near' depends on axioms: [sorryAx]

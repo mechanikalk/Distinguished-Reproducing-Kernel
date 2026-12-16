@@ -1,0 +1,76 @@
+{
+  "status": "passed-independent-codec-source-and-auditor-review",
+  "unresolved": [],
+  "reviewed_files": {
+    "codecs/NativeGeometryCodecs.lean": "bdf7f6cd1f1620777c2dfcd716fa92f2159f4460862c341af990e6d337f50910",
+    "codecs/NativeGeometryCodecs.olean": "ead68446682717eb2ca637bd5df60633044b3dff06b4f6721423937f234f9e0f",
+    "codecs/CodecTests.lean": "33e756fa17d72c2e67d14104c62b22841e10d4dac3bbfad940c42712d189e0a5",
+    "codecs/audit-head.txt": "2f2c9f9ed66da6260ad6fc710012848caa1aee4f9d392a03d418778eeba37e80",
+    "codecs/audit-tail.txt": "3c6b56ef573c264f694e9d05b8630ac57b2af29a21dc607d1211a89b7a268d8f",
+    "codecs/audit.py": "1087ec3878ffe7083fc2329dbc15afab1f28b8b8f5f1c90cf4d147138ef631d3",
+    "codecs/Audit.lean": "2bfb6f1594901321524dfd70ba2262a183d5794ff99e76dd798d643c92031749",
+    "codecs/audit-inputs.json": "8d247b43127678fcd7d95e5f6c90ea9ac1a8461583042b7c6338402efa27777a",
+    "codecs/Audit-result.json": "aafa19b4810950864d9685cb474458d68be4102f66a9a256c86051db7e8bfafa",
+    "codecs/owned-axioms.json": "44b0cd0af401c26039f4c88fdf12de197aa1a0a7bb8a349cfb1727c0d5db5429",
+    "codecs/imported-modules.json": "3e39fd221efe71f98d540e2736018b896b45cbb277b3d6dbc6a2418adcf44911",
+    "codecs/full-imported-graph.json": "ec92a8409c0248e0df1be099e3bbdb40de6922f00e3ab1567ae6c2ad2902cdd6",
+    "codecs/verify.py": "2c774dc333e592ec188b9aba4c0082d1a1dde57cde39eb846ddc86881d6d1820",
+    "codecs/verification-inputs.json": "20b8e3d95f398628d9d2217092bd06e1535fc97e13ca0195cb51dcf629f8ba11",
+    "codecs/verification-result.json": "74d25f1b0ef85373039c9e8e6012591750b6d3b33ce950d784225cc76c8998c1",
+    "codecs/strict-compile-result.json": "687b09989f908e6f63eecfeeb59ec7f928c30d208e2b0169b796025c2601a249",
+    "codecs/raw-code-tests-result.json": "a7df27c39c714663effb2e15a42528f71e318d6106f156fad9feffc93452d293",
+    "codecs/raw-code-tests.log": "24572ff02e17a95ddf8f42de4f60518741de4d19d9ab0cf7b6332af12e652603",
+    "codecs/audit-attempt-1/Audit-result.json": "1ef39dbbadeee16d7389120501ce9d01ff3409dafbcbc46edc2d3978f4707f55",
+    "codecs/audit-attempt-1/Audit.log": "706da16f37b540a62f7471fd467fe192ba0902b4f60bb0769d5b0bc4d1f1340f"
+  },
+  "core_bindings": {
+    "core/NativeGeometryCore.lean": "30d72a17a3d3fc6f2201c926d5e132f89953d9ddafa392bc1e9752f0e10bf819",
+    "core/NativeGeometryCore.olean": "c37f27f76227ed62625a56a1c383f18e5f0a1885c76d71b23b50f0959f3542e2",
+    "core/manifest.json": "a7a40b444f081aaadbdb0346787abfa75ef3642d0d9f730b45eaceb90034b601"
+  },
+  "source_review": [
+    "The fixed prefix alphabet covers every Term and Formula constructor and the normalization Proof constructor. Natural variable/binder indices use a terminating unary prefix, with no finite-register assumption.",
+    "pack uses nonzero base16 digits d+1 for d<15, reserving natural zero for an empty token list. The proved digit bound, pack length bound and quotient/remainder facts support the total unpackFuel roundtrip; termination is explicit.",
+    "The handwritten Nat division/modulus recursion lemmas replace external arithmetic solvers and remain kernel-checked. The final all-owned AX audit confirms they add no declared axiom dependencies.",
+    "parseTerm_tokens and parseFormula_tokens preserve arbitrary suffixes; finish only accepts an empty suffix, so incomplete and trailing parses are rejected. decodeProof also validates its own tag.",
+    "decodeTerm_encode, decodeFormula_encode and decodeProof_encode hold for all syntax, and each encoder injectivity proof follows from the corresponding decoder identity.",
+    "checkCode decodes both raw numeral inputs before calling the generic NativeGeometryCore.check. checkCode_encoded preserves encoded checking exactly; checkCode_decoded and checkCode_formula recover actual accepted decoded syntax. No target-name opcode or asserted semantic proposition enters the checker."
+  ],
+  "audit_review": [
+    "The direct TYPE/BODY/constructor dependency collector and memo propagation are byte-identical to the independently reviewed core policy after only import and audit namespace substitution.",
+    "Inventory uses actual module ownership, not namespace prefixes, and includes generated declarations. Each owner receives a fresh builtin collectAxioms query and must equal the independent memo set and the empty set.",
+    "The terminal strict audit binds every source, compiled artifact and helper input, including both final core source and artifact. Those hashes were independently rechecked.",
+    "All source imports and the actual audit environment exclude Mathlib and Concise modules. The audit environment also imports Lean metaprogramming for inspection; the codec proof source imports only NativeGeometryCore.",
+    "The first failed codec audit is preserved. Its malformed audit namespace and propext failure are not mistaken for successful final evidence."
+  ],
+  "independent_evidence_checks": {
+    "owned_count": 113,
+    "owned_theorems": 57,
+    "builtin_and_memo_axiom_union": [],
+    "full_imported_graph_nodes": 789,
+    "full_imported_graph_edges": 9320,
+    "graph_reference_closure_complete": true,
+    "checkCode_full_closure_nodes": 596,
+    "checkCode_required_reached": [
+      "Concise.NativeGeometryCodecs.decodeProof",
+      "Concise.NativeGeometryCodecs.decodeFormula",
+      "Concise.NativeGeometryCore.check",
+      "Concise.NativeGeometryCore.infer",
+      "Concise.NativeGeometryCore.checkFormula",
+      "Concise.NativeGeometryCore.normalize"
+    ],
+    "target_specific_namespace_absent": true,
+    "strict_compile_exit": 0,
+    "raw_runtime_tests": 14,
+    "raw_test_exit": 0,
+    "audit_exit": 0,
+    "all_bound_hashes_current": true
+  },
+  "limits": [
+    "This is an independent source/policy and existing compiled-evidence review; it does not claim a second compilation or duplicate builtin audit execution.",
+    "The 14 raw execution tests exercise representative complete syntax, malformed numerals/trailing data, wrong claimed formula, missing guards and binder capture. They are not a separate execution benchmark of the entire large quadrance sentence.",
+    "Generic decoder/checker proofs cover the complete syntax, including the full geometric target, but complex semantic soundness and solution membership remain separate packages.",
+    "AX[] is the declared-axiom closure of this codec cohort, not elimination of Lean kernel, natural-number arithmetic, inductive syntax or the imported foundations of the separate geometry interpretation."
+  ],
+  "main_or_original_files_written": false
+}

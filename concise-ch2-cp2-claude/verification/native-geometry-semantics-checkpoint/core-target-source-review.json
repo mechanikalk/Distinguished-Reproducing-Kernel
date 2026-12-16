@@ -1,0 +1,28 @@
+{
+  "status": "passed-independent-core-and-native-target-source-review",
+  "unresolved": [],
+  "reviewed_sha256": {
+    "NativeGeometryCore.lean": "30d72a17a3d3fc6f2201c926d5e132f89953d9ddafa392bc1e9752f0e10bf819",
+    "NativeGeometryCore.olean": "c37f27f76227ed62625a56a1c383f18e5f0a1885c76d71b23b50f0959f3542e2",
+    "NativeQuadranceCore.lean": "f77d0092efe6e757906f9cbbbb3f3aa170c38f38dd84ab93aebbde19b4097f46",
+    "NativeQuadranceCore.olean": "43a4fef81a4bf71c2de1de78bf6881a072a5b4f554f97e50fd1005a760279061",
+    "Audit-result.json": "c87b3f4d23b71c54e0738b9127c6db82427ccda196bb7feafc618786af495c2e",
+    "owned-axioms.json": "e7e5c5fded561ab767735355b4aacd5a94ac307b24ed9bab2de969c3db4b3e5f",
+    "audit-inputs.json": "dd758b3f0d77803b5e762a31c27756e792d48655387b0b120b3871bb38c450b9"
+  },
+  "scope": [
+    "Core and target are Init/local-core only. AST data does not embed arbitrary propositions or trusted geometric theorem references. Proof.normalize carries actual formula syntax and infer/check recompute guarded normalization.",
+    "The polynomial insertion ordering is used for computation. Its semantic correctness does not require a separately assumed canonical-order theorem: the independent semantics proves that every insertion, coefficient combination, multiplication and conjugation preserves value.",
+    "Every inverse adds its original argument to the accumulated nonzero obligations, retaining recursive subobligations. Conjugation preserves those obligations; syntactic context coverage cannot fabricate nonzero truth.",
+    "Implication accepts only interpreted nonzero/conjunction premises, and quantifier checking rejects any context premise containing its bound index. The separately compiled semantic proof establishes soundness for all such cases and arbitrary syntax.",
+    "Target encodes actual first-slot-linear signed Hermitian pairing, retained x\u2212(hxp/hpp)p and discarded x\u2212retained, both signed diagonal norms divided by hxx, exact two nonzero guards, six distinct scalar quantifiers, and both Bool faces. No pair-modulus proxy or previously proved quadrance identity is the checked atom.",
+    "Kernel decide proves acceptance of each face and rejects wrong result, each omitted guard and sign-corrupted projection. Rejection certifies this checker decision, not semantic incompleteness or a counterexample to every rejected formula.",
+    "Recorded fresh audit checks all379 actual module owners including generated declarations; builtin and memoized sets are independently empty on every row. This empty-axiom claim is limited to executable core/target modules, not the Mathlib complex semantics, packet membership or foundations."
+  ],
+  "core_owned_count": 379,
+  "core_axiom_union": [],
+  "semantic_soundness_source_sha256": "407a2a25ce01bc4a1879753836d0a4ff47029e6452888b8a7e194dfb177a2485",
+  "target_interpretation_source_sha256": "8f70af1088d487f59300e5b91b9576ab23ec08625236e7afc3f69667c11e1712",
+  "main_files_written": false,
+  "original_files_written": false
+}

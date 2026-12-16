@@ -1,0 +1,13 @@
+# Canonical structural Trace/list encoder integration
+
+The canonical module is `Concise.ConstructiveTraceEncoder`, with public namespace `Concise.ConstructiveEncoders`. Its only source changes from the frozen staged checkpoint are the exact namespace rewrite and the one descriptive comment replacement recorded in `preservation-map.json`. Every constructor/list equation and every proof is retained.
+
+The two executable roots are `encodeTraceProof` and `encodeTraceChildren`. Their contracts are the exact inherited seven-tag format and zero/cons list format, using the unchanged lower-type encoders and `Nat.pair`. `encodeTraceProof_eq` and `encodeTraceChildren_eq` quantify every inherited proof tree/list. No validity, child-count, binder-index, closedness, generated-code, or checker-acceptance condition is added.
+
+The private audit requires empty built-in axiom sets for both executable roots and every owned/generated declaration except the two compatibility theorems. Those compatibility theorems retain the inherited standard three axioms. The whole module still imports inherited syntax/Mathlib; this is not an Init-only extraction or elimination of Lean/Nat/kernel foundations. Geometry/model semantics remain external to this computational replacement.
+
+All 19 owned compiled declarations are compared bijectively with the frozen scratch artifact for exact types, bodies, universe parameters, and declaration kinds under namespace normalization (source metadata is ignored). All owned axiom sets are freshly measured and compared with the frozen checkpoint. Executable dependency graphs forbid inherited Trace encoders/decoders/checkers/semantics while requiring the unchanged lower encoders and pairing. Both equality bridges must retain the actual old-code dependencies.
+
+The only canonical source written by this task is `Concise/ConstructiveTraceEncoder.lean`. Private artifact outputs, audit sources, results, and runtime probes are confined to `/private/tmp/CH2EncoderIntegration`. Every Drk dependency was copied from the frozen private snapshot and verified against all 2297 matching coherent main artifacts before use; package/toolchain dependencies are read-only. The staged source and prior evidence remain unchanged.
+
+Caller rewiring is a separate root-owned change. Current `ProofMember` takes a raw numeric proof code; the remaining formula/term encoders reachable from that definition already have empty axiom sets. Replacing Trace witness construction reduces the computational dependency sets of explicitly rewired callers. It does not itself remove geometric/model foundations or prove that every desired proposition has a certificate.

@@ -1,0 +1,62 @@
+python3 scripts/verify_sources.py
+Verified 76 imported files and all three publication checksums.
+lake build
+✔ [3795/3801] Built Drk.Papers.NoFreeParameters.QuaternionicCubicMeasureObstruction (30s)
+✔ [3796/3801] Built Drk.Papers.NoFreeParameters.QuaternionicHarmonicMomentObstruction (30s)
+✔ [3797/3801] Built Drk.Papers.NoFreeParameters.QuaternionicCompactTransportAudit (31s)
+✔ [3798/3801] Built Drk.Papers.NoFreeParameters.QuaternionicValuedMeasureObstruction (10s)
+✔ [3799/3801] Built Drk.Papers.NoFreeParameters (16s)
+✔ [3800/3801] Built Drk (9.0s)
+Build completed successfully (3801 jobs).
+python3 scripts/check_lean_axioms.py
+Lean checks: 274 targets; 4 Lake worker threads; incremental build.
+ℹ [3980/3986] Built checks.ClosureChecks (25s)
+ℹ [3981/3987] Built checks.QuaternionicCubicMeasureObstructionChecks (29s)
+ℹ [3982/4052] Built checks.QuaternionicCompactTransportAuditChecks (29s)
+ℹ [4074/4076] Built checks.SelectionChecks (35s)
+ℹ [4075/4076] Built checks.QuaternionicHarmonicMomentObstructionChecks (14s)
+error: checks/QuaternionicValuedMeasureObstructionChecks.lean:25:61: unsolved goals
+error: Lean exited with code 1
+error: build failed
+Lake build failed (exit 1); log: /Users/socrates/projects/physics/fpl/v2/.lake/check-audit/lake-build.log
+info: checks/SelectionChecks.lean:42:0: 'Drk.FPL.BoundaryTest.ch3_center_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:43:0: 'Drk.FPL.BallNormalization.normalized_radial_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:44:0: 'Drk.FPL.BallNormalization.cutoffPrimitive_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:45:0: 'Drk.FPL.BallNormalization.cutoffPrimitive_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:46:0: 'Drk.FPL.BallNormalization.cutoffPrimitive_at_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:47:0: 'Drk.FPL.BallNormalization.raw_radial_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:48:0: 'Drk.FPL.BallNormalization.raw_radial_cutoff_tendsto_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4075/4076] Built checks.QuaternionicHarmonicMomentObstructionChecks (14s)
+info: checks/QuaternionicHarmonicMomentObstructionChecks.lean:58:0: 'Drk.FPL.QuaternionicHarmonicMomentObstruction.diagonal_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: checks/QuaternionicHarmonicMomentObstructionChecks.lean:59:0: 'Drk.FPL.QuaternionicHarmonicMomentObstruction.forced_block_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: checks/QuaternionicHarmonicMomentObstructionChecks.lean:60:0: 'Drk.FPL.QuaternionicHarmonicMomentObstruction.no_harmonic_reproduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [4076/4076] Building checks.QuaternionicValuedMeasureObstructionChecks (11s)
+trace: .> LEAN_PATH=/Users/socrates/projects/physics/fpl/v2/.lake/packages/Cli/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/batteries/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/Qq/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/aesop/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/importGraph/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/plausible/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/mathlib/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/build/lib/lean /Users/socrates/.elan/manual-toolchains/lean-4.29.1-direct/bin/lean -DwarningAsError=true -j1 /Users/socrates/projects/physics/fpl/v2/checks/QuaternionicValuedMeasureObstructionChecks.lean -o /Users/socrates/projects/physics/fpl/v2/.lake/build/lib/lean/checks/QuaternionicValuedMeasureObstructionChecks.olean -i /Users/socrates/projects/physics/fpl/v2/.lake/build/lib/lean/checks/QuaternionicValuedMeasureObstructionChecks.ilean -c /Users/socrates/projects/physics/fpl/v2/.lake/build/ir/checks/QuaternionicValuedMeasureObstructionChecks.c --setup /Users/socrates/projects/physics/fpl/v2/.lake/build/ir/checks/QuaternionicValuedMeasureObstructionChecks.setup.json --json
+error: checks/QuaternionicValuedMeasureObstructionChecks.lean:25:61: unsolved goals
+⊢ { re := 19 / 16, imI := -49 / 64, imJ := 0, imK := 0 }.imI = -(49 / 64)
+info: checks/QuaternionicValuedMeasureObstructionChecks.lean:73:0: 'Drk.FPL.QuaternionicValuedMeasureObstruction.kernel_real_part' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: checks/QuaternionicValuedMeasureObstructionChecks.lean:74:0: 'Drk.FPL.QuaternionicValuedMeasureObstruction.kernel_zero_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: checks/QuaternionicValuedMeasureObstructionChecks.lean:75:0: 'Drk.FPL.QuaternionicValuedMeasureObstruction.kernel_zero_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: checks/QuaternionicValuedMeasureObstructionChecks.lean:76:0: 'Drk.FPL.QuaternionicValuedMeasureObstruction.averaged_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: checks/QuaternionicValuedMeasureObstructionChecks.lean:77:0: 'Drk.FPL.QuaternionicValuedMeasureObstruction.no_positive_reproducing_measure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- checks.QuaternionicValuedMeasureObstructionChecks
+error: build failed
+make: *** [lean] Error 1

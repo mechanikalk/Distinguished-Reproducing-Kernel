@@ -1,0 +1,101 @@
+{
+  "status": "passed",
+  "unresolved": [],
+  "reviewed_helpers": {
+    "check_final_freshness.py": "dc719b8e3d3e18f60a5b07cb9dd0d3576ffd82f9e74737caab5f124d4f9612af",
+    "common.py": "b8f257819de7a36c4e45278e30b5e78500e4b24b93794a9d8c72b2a6158b3aad",
+    "documentation.py": "693e2282af7b6189330d4034621dd59712a69912d4bc6ab578bea4dd064af4e2",
+    "finalize_checkpoint.py": "a64846f775a0fc0d03ddcccbab7e7079f9a72ec18335e9a4368506f16e470c17",
+    "refresh_source_evidence.py": "dac546e77a948874e2d28b8873ddf17b458f944ee478ea858ef81f5e82d861b1",
+    "seal_inputs.py": "67e413cb9d123c2b4d016d26bbb95243603bb2e397a415eb5df1a12adb835931"
+  },
+  "scope": "Independent static review of exact six112 metadata helpers, with read-only AST preservation and actual frozen-schema/count checks. No context sealing, source-ledger refresh, finalization or main audit was executed by this review; actual fresh main pins remain mandatory at execution.",
+  "findings_resolved": [
+    {
+      "issue": "Application-review lineage was not enforced beyond pinning current bytes.",
+      "resolution": "common.py now pins the known5f416957 application review and requires passed/unresolved[], exact reviewed input/script hashes, exact reviewed14-write map and count."
+    },
+    {
+      "issue": "Documentation could conflate observed original metadata drift with edits performed by this work.",
+      "resolution": "Documentation now says this work did not edit the original development or expected snapshot hashes; literal raw drift remains reported separately."
+    }
+  ],
+  "independent_checks": {
+    "python_syntax": "all six files parsed",
+    "refresher_predecessor_sha256": "17e2073f1955847d608f382edf383f2f0500feb9c61f9828408ab8c30f58a1ef",
+    "refresher_changed_top_functions": [
+      "main",
+      "prepare"
+    ],
+    "refresher_nested_updaters_identical": true,
+    "refresher_record_iteration_loops_identical": true,
+    "baseline_full_raw_sha256": "82eea74d4cdb74330a4e243c60e98f69d7a8f044b904ee82e5ad2452ab1607bf",
+    "old_stage_proof_successors": [
+      "staging/PowerCertificateSemanticsDraft.lean"
+    ],
+    "old_top_proof_successors": {
+      "verification/integration-compact-distance.json": [
+        "Concise/FieldIncidenceSolution.lean"
+      ],
+      "verification/integration-compact-projection-optimality.json": [
+        "Concise/SignedIncidenceSolution.lean"
+      ],
+      "verification/integration-compatible-certificate.json": [
+        "Concise/SignedIncidenceSolution.lean"
+      ],
+      "verification/integration-field-incidence.json": [
+        "Concise/FieldIncidenceSolution.lean"
+      ],
+      "verification/integration-hyperbolic-metric.json": [
+        "Concise/PowerCertificateSemantics.lean"
+      ],
+      "verification/integration-hyperbolic-topology.json": [
+        "Concise/PowerCertificateSemantics.lean"
+      ],
+      "verification/integration-membership.json": [
+        "Concise/FieldIncidenceSolution.lean",
+        "Concise/IncidenceSolution.lean",
+        "Concise/SignedIncidenceSolution.lean"
+      ],
+      "verification/integration-power-certificate.json": [
+        "Concise/PowerCertificateSemantics.lean"
+      ],
+      "verification/integration-projection-coefficients.json": [
+        "Concise/FieldIncidenceSolution.lean"
+      ],
+      "verification/integration-signed-incidence.json": [
+        "Concise/SignedIncidenceSolution.lean"
+      ],
+      "verification/integration-signed-metric-readout.json": [
+        "Concise/PowerCertificateSemantics.lean"
+      ],
+      "verification/integration-soundness-consumers.json": [
+        "Concise/FieldIncidenceSolution.lean",
+        "Concise/IncidenceSolution.lean",
+        "Concise/PowerCertificateSemantics.lean",
+        "Concise/SignedIncidenceSolution.lean"
+      ]
+    },
+    "before_stages": 90,
+    "after_stages": 95,
+    "before_current_links": 39,
+    "after_current_links": 40,
+    "source_coverage_unchanged": [
+      35,
+      136,
+      3
+    ],
+    "finalizer_target_count": 47
+  },
+  "guard_review": {
+    "original_snapshot": "The pinned historical metadata helper independently rehashes1830 originals, splits exact1823 nonmetadata and7 recorded .DS_Store paths, checks all461 copied Drk files, and compares raw/classified observations without rewriting originals or expected hashes. The old classification adjustment is bound to frozen111/6e44 before current112/f1eb is linked through the reviewed application.",
+    "compiled_proofs": "context requires fresh passed112 report, exact reviewed changed4+new1 source cohort, complete4270/3069 owned audit, identical private/main10913 local graph, fresh269 builtin/memo AX agreement, exactly5 old body-reference changes and one unreferenced generated retirement, plus the preserved raw-type/body reviews and package hashes.",
+    "ledger": "Refresh starts from the frozen111 ledger and allows only recorded locator/report/source-hash/AX fields. Every update is reversed and exact original structure recovered; status and identity changes are excluded. Finalizer requires deterministic replay equality and fresh35/136/3 source-ledger audit.",
+    "historical_metadata": "The exact old90 stages and39 top records are read from frozen baseline;1 stage and12 top proof successors are marked explicitly, former main audit/source bytes remain historical, all95/40 current links move to the same fresh report.",
+    "write_bounds": "Sealer writes private pins/snapshot only; refresher writes only existing ledger; finalizer enforces exact47 paths; final freshness recomputes exact bytes and adds one bounded verification report. No Lean source/cache/exporter/original rewrite is present.",
+    "freshness": "Finalizer uses sealed timestamp for deterministic47-output replay; final freshness rechecks source, graph, AX, source-ledger report and snapshot observations. Full main audit must be terminal/passed before sealer context accepts inputs."
+  },
+  "execution_order": "Seal only after the fresh main audit passes, refresh ledger, run unchanged source-ledger checker, finalize metadata, then run final freshness. Report pins must stay fixed through finalization/freshness.",
+  "main_files_written": false,
+  "original_files_written": false
+}

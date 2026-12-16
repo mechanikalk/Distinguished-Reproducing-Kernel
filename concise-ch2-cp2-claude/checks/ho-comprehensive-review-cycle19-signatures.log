@@ -1,0 +1,174 @@
+def Drk.FPL.GlobalReturnSelection.proposal.{u_1} : Bool →
+  (m : ℕ) →
+    Drk.FPL.GlobalReturnSelection.Coordinate m →
+      Drk.FPL.GlobalReturnSelection.Coordinate m →
+        {State : Type u_1} →
+          (State → Drk.FPL.GlobalReturnSelection.Kernel m) →
+            (State → Prop) → (State → State) → Drk.DRK.ClosureProposal (Drk.FPL.GlobalReturnSelection.Kernel m) State :=
+fun compact m u v {State} kernelIn extra next =>
+  { kernel := Drk.FPL.KernelJetCarrier.kernel compact (m + 1), kernel_ne_zero := ⋯,
+    properlyCarries := fun k s => kernelIn s = k ∧ extra s,
+    action := fun s => some (Drk.FPL.GlobalReturnSelection.returnedKernel m u v kernelIn s, next s) }
+def Drk.FPL.GeneratedSectionPresentations.producedSection.{u_1} : {compact : Bool} →
+  {Index : Type u_1} →
+    (s : Drk.FPL.GlobalReturnSuccessor.State compact Index) →
+      Drk.FPL.GeneratedSectionPresentations.Presentation s →
+        Index → ↥(Drk.FPL.GlobalReturnSuccessor.sectionSpan compact) :=
+fun {compact} {Index} s p i =>
+  ⟨(Finsupp.linearCombination ℂ fun w =>
+        Drk.FPL.KernelJetCarrier.kernelSection compact 3 ((Drk.FPL.GlobalReturnSuccessor.stateGenerator s).mulVec w))
+      ↑(p i),
+    ⋯⟩
+def Drk.FPL.GeneratedSectionPresentations.value.{u_1} : {compact : Bool} →
+  {Index : Type u_1} →
+    (s : Drk.FPL.GlobalReturnSuccessor.State compact Index) →
+      Drk.FPL.GeneratedSectionPresentations.Presentation s →
+        Drk.FPL.GlobalReturnSuccessor.Kernel × Drk.FPL.GlobalReturnSuccessor.State compact Index :=
+fun {compact} {Index} s p =>
+  (Drk.FPL.IntrinsicPhaseSuccessor.gluedKernel compact Index s,
+    { kernelIn := Drk.FPL.IntrinsicPhaseSuccessor.gluedKernel compact Index s, phase := s.phase,
+      direction := (Drk.FPL.GlobalReturnSuccessor.stateGenerator s).mulVec s.direction,
+      content := Drk.FPL.GeneratedSectionPresentations.producedSection s p })
+def Drk.FPL.ReproductiveSpecificationSymmetry.Specification.{u_1} : {compact : Bool} →
+  {Index : Type u_1} →
+    Drk.FPL.GlobalReturnSuccessor.State compact Index →
+      Drk.FPL.GlobalReturnSuccessor.Kernel × Drk.FPL.GlobalReturnSuccessor.State compact Index → Prop :=
+fun {compact} {Index} s y =>
+  Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s ∧
+    ∃ μ,
+      ∑ i, star (s.direction i) * μ i = 0 ∧
+        !![s.direction 0, μ 0; s.direction 1, μ 1].det = s.phase ∧
+          (y.1 = fun z w =>
+              s.kernelIn ((Drk.FPL.CommutatorSelection.tangentGenerator s.direction μ).mulVec z)
+                ((Drk.FPL.CommutatorSelection.tangentGenerator s.direction μ).mulVec w)) ∧
+            y.2.kernelIn = y.1 ∧
+              y.2.phase = s.phase ∧
+                y.2.direction = (Drk.FPL.CommutatorSelection.tangentGenerator s.direction μ).mulVec s.direction ∧
+                  ∀ (i : Index) (p : Drk.FPL.GeneratedSectionPresentations.Expansion compact (s.content i)),
+                    ↑(y.2.content i) =
+                      (Finsupp.linearCombination ℂ fun w =>
+                          Drk.FPL.KernelJetCarrier.kernelSection compact 3
+                            ((Drk.FPL.CommutatorSelection.tangentGenerator s.direction μ).mulVec w))
+                        ↑p
+Drk.FPL.SelectedGeneratorIdentification.selected_branch_identification.{u_1} (compact : Bool) (m : ℕ) {State : Type u_1}
+  (u v : Drk.FPL.GlobalReturnSelection.Coordinate m) (kernelIn : State → Drk.FPL.GlobalReturnSelection.Kernel m)
+  (extra : State → Prop) (next : State → State)
+  (D : (Drk.FPL.GlobalReturnSelection.proposal compact m u v kernelIn extra next).AdmittedDomain)
+  (B : D.ReproductiveBranch) (hu : ∑ i, Complex.normSq (u i) = 1)
+  (htrace : (Drk.FPL.CommutatorSelection.tangentGenerator u v).trace = 0) :
+  ∃ (h : m = 2),
+    have u₂ := Eq.rec (motive := fun x h => Fin x → ℂ) u h;
+    have v₂ := Eq.rec (motive := fun x h => Fin x → ℂ) v h;
+    have K₂ := Eq.rec (motive := fun x h => State → Drk.FPL.GlobalReturnSelection.Kernel x) kernelIn h;
+    ∃! δ,
+      ‖δ‖ = 1 ∧
+        Drk.FPL.CommutatorSelection.tangentGenerator u₂ v₂ = Drk.FPL.GlobalReturnSuccessor.sharedReturn δ u₂ ∧
+          (∀ (s : State),
+              D.admitted s →
+                K₂ s = Drk.FPL.KernelJetCarrier.kernel compact 3 ∧
+                  Drk.FPL.GlobalReturnSelection.returnedKernel 2 u₂ v₂ K₂ s =
+                    Drk.FPL.KernelJetCarrier.kernel compact 3) ∧
+            ∀ (f : (Fin 2 → ℂ) → ℂ) (e : Drk.FPL.SectionPresentationTransport.Expansion compact 3 f),
+              Drk.FPL.SectionPresentationTransport.evaluate compact 3
+                  (Drk.FPL.CommutatorSelection.tangentGenerator u₂ v₂) f e =
+                (Drk.FPL.KernelSectionTransport.pullback (Drk.FPL.GlobalReturnSuccessor.sharedReturn δ u₂)) f
+Drk.FPL.GeneratedConstructionIdentification.action_eq_actual.{u_1} {compact : Bool} {Index : Type u_1}
+  (P : Drk.DRK.ClosureProposal Drk.FPL.GlobalReturnSuccessor.Kernel (Drk.FPL.GlobalReturnSuccessor.State compact Index))
+  (hreal :
+    Drk.DRK.Analytic.Realizes (Drk.FPL.GeneratedSectionPresentations.presentations compact Index) Filter.atTop P) :
+  P.action = (Drk.FPL.IntrinsicPhaseSuccessor.gluedProposal compact Index).action
+Drk.DRK.Analytic.generated_kernel_integral.{u_1, u_2} {X : Type u_1} {Ω : Type u_2} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} (K : Matrix X X (ℂ →L[ℂ] ℂ)) [Fact K.PosSemidef]
+  (J : RKHS.OfKernel K →ₗᵢ[ℂ] ↥(MeasureTheory.Lp ℂ 2 μ)) (z w : X) :
+  ∫ (a : Ω),
+      inner ℂ (↑↑(J ((RKHS.kerFun (RKHS.OfKernel K) z) 1)) a) (↑↑(J ((RKHS.kerFun (RKHS.OfKernel K) w) 1)) a) ∂μ =
+    (K z w) 1
+Drk.DRK.CarriedKernelConvolution.reproduction_of_transition.{u_1, u_2, u_3, u_4} {X : Type u_1} {Ω : Type u_2}
+  {V : Type u_3} {State : Type u_4} [MeasurableSpace Ω] [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
+  (K : X → X → V) (hK : K ≠ 0) (μ : MeasureTheory.Measure Ω) (label : Ω → X) (combine : V → V → V)
+  (kernelIn : State → X → X → V) (extra : State → Prop) (next : State → State)
+  (D : (Drk.DRK.CarriedKernelConvolution.proposal K hK μ label combine kernelIn extra next).AdmittedDomain)
+  {s t : State} (h : D.Transition s t) :
+  Drk.DRK.CarriedKernelConvolution.IntegrableKernel μ label combine K ∧
+    Drk.DRK.CarriedKernelConvolution.convolution μ label combine K = K
+Drk.FPL.JointResponse.Requirements.from_datum.{u_1} {R : Type u_1} (Q : Drk.FPL.JointResponse.Requirements R)
+  (datum : R → Prop) (hprior : ∀ (r : R), datum r → Q.Prior r) (hresponse : Q.NecessityTarget datum) (r : R) :
+  datum r → Q.Response r
+Drk.FPL.ConstructedCandidateExclusion.compact_four_family_certificate.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8}
+  {ιR : Type u_1} {ιH : Type u_2} {ΩR : Type u_3} {ΩH : Type u_4} {ΩO : Type u_5} {StateR : Type u_6}
+  {StateH : Type u_7} {StateO : Type u_8} [Fintype ιR] [DecidableEq ιR] [Fintype ιH] [Nonempty ιH] [MeasurableSpace ΩR]
+  [MeasurableSpace ΩH] [MeasurableSpace ΩO] (i j : ιR) (hij : i ≠ j) (μR : MeasureTheory.Measure ΩR)
+  (labelR : ΩR → ιR → ℝ) (kernelR : StateR → (ιR → ℝ) → (ιR → ℝ) → ℝ) (extraR : StateR → Prop) (nextR : StateR → StateR)
+  (DR : (Drk.FPL.RealHomogeneousCubicObstruction.proposal i μR labelR kernelR extraR nextR).AdmittedDomain)
+  (μH : MeasureTheory.Measure ΩH) (labelH : ΩH → ιH → Quaternion ℝ)
+  (kernelH : StateH → (ιH → Quaternion ℝ) → (ιH → Quaternion ℝ) → Quaternion ℝ) (extraH : StateH → Prop)
+  (nextH : StateH → StateH) (hdim : 2 ≤ Fintype.card ιH)
+  (DH : (Drk.FPL.QuaternionicCandidateRuleExclusion.homogeneousProposal μH labelH kernelH extraH nextH).AdmittedDomain)
+  (μO : MeasureTheory.Measure ΩO) (labelO : ΩO → Drk.FPL.OctonionicBoundaryObstruction.Horizontal)
+  (kernelO :
+    StateO →
+      Drk.FPL.OctonionicBoundaryObstruction.Horizontal →
+        Drk.FPL.OctonionicBoundaryObstruction.Horizontal → Drk.FPL.OctonionicBoundaryObstruction.Horizontal)
+  (extraO : StateO → Prop) (nextO : StateO → StateO)
+  (DO : (Drk.FPL.OctonionicConvolutionReturn.compactProposal μO labelO kernelO extraO nextO).AdmittedDomain) :
+  (∀ (compact : Bool),
+      (Drk.FPL.IntrinsicPhaseSuccessor.gluedDomain compact Unit).ReproductiveBranch ∧
+        Drk.DRK.Analytic.Realizes (Drk.FPL.GeneratedSectionPresentations.presentations compact Unit) Filter.atTop
+            (Drk.FPL.IntrinsicPhaseSuccessor.gluedProposal compact Unit) ∧
+          ∀ (s : Drk.FPL.GlobalReturnSuccessor.State compact Unit),
+            Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Unit s →
+              (∀ (y : Drk.FPL.GlobalReturnSuccessor.Kernel × Drk.FPL.GlobalReturnSuccessor.State compact Unit),
+                  Drk.FPL.ReproductiveSpecificationSymmetry.Specification s y ↔
+                    y =
+                      (Drk.FPL.KernelJetCarrier.kernel compact 3,
+                        (Drk.FPL.IntrinsicPhaseSuccessor.gluedProposal compact Unit).successor s)) ∧
+                (Drk.FPL.IntrinsicPhaseSuccessor.gluedProposal compact Unit).action s =
+                    some
+                      (Drk.FPL.KernelJetCarrier.kernel compact 3,
+                        (Drk.FPL.IntrinsicPhaseSuccessor.gluedProposal compact Unit).successor s) ∧
+                  ∃! h,
+                    h.1 0 = s ∧
+                      ∀ (n : ℕ), Drk.FPL.ReproductiveSpecificationSymmetry.Specification (h.1 n) (h.2 n, h.1 (n + 1))) ∧
+    (∀ (s : StateR), ¬DR.admitted s) ∧
+      (∀ (s : StateH), ¬DH.admitted s) ∧
+        (∀ (s : StateO), ¬DO.admitted s) ∧
+          (∀ (compact : Bool) (m : ℕ),
+              (∃ State u v kernelIn extra next D,
+                  ∑ i, Complex.normSq (u i) = 1 ∧
+                    (Drk.FPL.CommutatorSelection.tangentGenerator u v).trace = 0 ∧ D.ReproductiveBranch) ↔
+                m = 2) ∧
+            ∀ (compact : Bool) (m : ℕ) (State : Type) (u v : Drk.FPL.GlobalReturnSelection.Coordinate m)
+              (kernelIn : State → Drk.FPL.GlobalReturnSelection.Kernel m) (extra : State → Prop) (next : State → State)
+              (D : (Drk.FPL.GlobalReturnSelection.proposal compact m u v kernelIn extra next).AdmittedDomain),
+              D.ReproductiveBranch →
+                ∑ i, Complex.normSq (u i) = 1 →
+                  (Drk.FPL.CommutatorSelection.tangentGenerator u v).trace = 0 →
+                    ∃ (h : m = 2),
+                      have u₂ := Eq.rec (motive := fun x h => Fin x → ℂ) u h;
+                      have v₂ := Eq.rec (motive := fun x h => Fin x → ℂ) v h;
+                      have K₂ :=
+                        Eq.rec (motive := fun x h => State → Drk.FPL.GlobalReturnSelection.Kernel x) kernelIn h;
+                      ∃! δ,
+                        ‖δ‖ = 1 ∧
+                          Drk.FPL.CommutatorSelection.tangentGenerator u₂ v₂ =
+                              Drk.FPL.GlobalReturnSuccessor.sharedReturn δ u₂ ∧
+                            (∀ (s : State),
+                                D.admitted s →
+                                  K₂ s = Drk.FPL.KernelJetCarrier.kernel compact 3 ∧
+                                    Drk.FPL.GlobalReturnSelection.returnedKernel 2 u₂ v₂ K₂ s =
+                                      Drk.FPL.KernelJetCarrier.kernel compact 3) ∧
+                              ∀ (f : (Fin 2 → ℂ) → ℂ) (e : Drk.FPL.SectionPresentationTransport.Expansion compact 3 f),
+                                Drk.FPL.SectionPresentationTransport.evaluate compact 3
+                                    (Drk.FPL.CommutatorSelection.tangentGenerator u₂ v₂) f e =
+                                  (Drk.FPL.KernelSectionTransport.pullback
+                                      (Drk.FPL.GlobalReturnSuccessor.sharedReturn δ u₂))
+                                    f
+'Drk.FPL.SelectedGeneratorIdentification.selected_branch_identification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Drk.FPL.GeneratedConstructionIdentification.action_eq_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Drk.FPL.ConstructedCandidateExclusion.compact_four_family_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

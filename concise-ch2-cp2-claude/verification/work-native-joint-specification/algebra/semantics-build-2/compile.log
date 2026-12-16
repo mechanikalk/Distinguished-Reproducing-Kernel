@@ -1,0 +1,145 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionSemantics.lean:127:19: error: Tactic `rfl` failed: The left-hand side
+  reify atoms (TypedTerm.bound a✝)
+is not definitionally equal to the right-hand side
+  Option.map NativeGeometryCore.Term.var (atomIndex (TypedTerm.bound a✝) atoms)
+
+case bound
+Scalar Index : Type u
+ops : ScalarOps Scalar
+Γ : List Ty
+I : ComplexInterpretation ops
+ρ : Env Scalar Index Γ
+atoms : List (ScalarTerm Γ)
+a : ArithmeticTerm
+a✝ : Var Γ Ty.scalar
+hz : TypedTerm.bound a✝ = TypedTerm.zero → False
+ho : TypedTerm.bound a✝ = TypedTerm.one → False
+hn : ∀ (t : TypedTerm Γ Ty.scalar), TypedTerm.bound a✝ = t.neg → False
+ha : ∀ (s t : TypedTerm Γ Ty.scalar), TypedTerm.bound a✝ = s.add t → False
+hm : ∀ (s t : TypedTerm Γ Ty.scalar), TypedTerm.bound a✝ = s.mul t → False
+hi : ∀ (t : TypedTerm Γ Ty.scalar), TypedTerm.bound a✝ = t.inv → False
+hs : ∀ (t : TypedTerm Γ Ty.scalar), TypedTerm.bound a✝ = t.star → False
+h : reify atoms (TypedTerm.bound a✝) = some a
+⊢ reify atoms (TypedTerm.bound a✝) = Option.map NativeGeometryCore.Term.var (atomIndex (TypedTerm.bound a✝) atoms)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionSemantics.lean:128:17: error: Tactic `rfl` failed: The left-hand side
+  reify atoms a✝.fst
+is not definitionally equal to the right-hand side
+  Option.map NativeGeometryCore.Term.var (atomIndex a✝.fst atoms)
+
+case fst
+Scalar Index : Type u
+ops : ScalarOps Scalar
+Γ : List Ty
+I : ComplexInterpretation ops
+ρ : Env Scalar Index Γ
+atoms : List (ScalarTerm Γ)
+a : ArithmeticTerm
+b✝ : Ty
+a✝ : TypedTerm Γ (Ty.scalar.prod b✝)
+hz : a✝.fst = TypedTerm.zero → False
+ho : a✝.fst = TypedTerm.one → False
+hn : ∀ (t : TypedTerm Γ Ty.scalar), a✝.fst = t.neg → False
+ha : ∀ (s t : TypedTerm Γ Ty.scalar), a✝.fst = s.add t → False
+hm : ∀ (s t : TypedTerm Γ Ty.scalar), a✝.fst = s.mul t → False
+hi : ∀ (t : TypedTerm Γ Ty.scalar), a✝.fst = t.inv → False
+hs : ∀ (t : TypedTerm Γ Ty.scalar), a✝.fst = t.star → False
+h : reify atoms a✝.fst = some a
+⊢ reify atoms a✝.fst = Option.map NativeGeometryCore.Term.var (atomIndex a✝.fst atoms)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionSemantics.lean:129:17: error: Tactic `rfl` failed: The left-hand side
+  reify atoms a✝.snd
+is not definitionally equal to the right-hand side
+  Option.map NativeGeometryCore.Term.var (atomIndex a✝.snd atoms)
+
+case snd
+Scalar Index : Type u
+ops : ScalarOps Scalar
+Γ : List Ty
+I : ComplexInterpretation ops
+ρ : Env Scalar Index Γ
+atoms : List (ScalarTerm Γ)
+a : ArithmeticTerm
+a✝¹ : Ty
+a✝ : TypedTerm Γ (a✝¹.prod Ty.scalar)
+hz : a✝.snd = TypedTerm.zero → False
+ho : a✝.snd = TypedTerm.one → False
+hn : ∀ (t : TypedTerm Γ Ty.scalar), a✝.snd = t.neg → False
+ha : ∀ (s t : TypedTerm Γ Ty.scalar), a✝.snd = s.add t → False
+hm : ∀ (s t : TypedTerm Γ Ty.scalar), a✝.snd = s.mul t → False
+hi : ∀ (t : TypedTerm Γ Ty.scalar), a✝.snd = t.inv → False
+hs : ∀ (t : TypedTerm Γ Ty.scalar), a✝.snd = t.star → False
+h : reify atoms a✝.snd = some a
+⊢ reify atoms a✝.snd = Option.map NativeGeometryCore.Term.var (atomIndex a✝.snd atoms)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionSemantics.lean:130:19: error: Tactic `rfl` failed: The left-hand side
+  reify atoms (a✝.app a✝¹)
+is not definitionally equal to the right-hand side
+  Option.map NativeGeometryCore.Term.var (atomIndex (a✝.app a✝¹) atoms)
+
+case app
+Scalar Index : Type u
+ops : ScalarOps Scalar
+Γ : List Ty
+I : ComplexInterpretation ops
+ρ : Env Scalar Index Γ
+atoms : List (ScalarTerm Γ)
+a : ArithmeticTerm
+a✝² : Ty
+a✝¹ : TypedTerm Γ a✝²
+a✝ : TypedTerm Γ (a✝².arrow Ty.scalar)
+hz : a✝.app a✝¹ = TypedTerm.zero → False
+ho : a✝.app a✝¹ = TypedTerm.one → False
+hn : ∀ (t : TypedTerm Γ Ty.scalar), a✝.app a✝¹ = t.neg → False
+ha : ∀ (s t : TypedTerm Γ Ty.scalar), a✝.app a✝¹ = s.add t → False
+hm : ∀ (s t : TypedTerm Γ Ty.scalar), a✝.app a✝¹ = s.mul t → False
+hi : ∀ (t : TypedTerm Γ Ty.scalar), a✝.app a✝¹ = t.inv → False
+hs : ∀ (t : TypedTerm Γ Ty.scalar), a✝.app a✝¹ = t.star → False
+h : reify atoms (a✝.app a✝¹) = some a
+⊢ reify atoms (a✝.app a✝¹) = Option.map NativeGeometryCore.Term.var (atomIndex (a✝.app a✝¹) atoms)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionSemantics.lean:131:19: error: Tactic `rfl` failed: The left-hand side
+  reify atoms (a✝¹.sum a✝)
+is not definitionally equal to the right-hand side
+  Option.map NativeGeometryCore.Term.var (atomIndex (a✝¹.sum a✝) atoms)
+
+case sum
+Scalar Index : Type u
+ops : ScalarOps Scalar
+Γ : List Ty
+I : ComplexInterpretation ops
+ρ : Env Scalar Index Γ
+atoms : List (ScalarTerm Γ)
+a : ArithmeticTerm
+a✝² : Ty
+a✝¹ : TypedTerm Γ a✝².list
+a✝ : TypedTerm (a✝² :: Γ) Ty.scalar
+hz : a✝¹.sum a✝ = TypedTerm.zero → False
+ho : a✝¹.sum a✝ = TypedTerm.one → False
+hn : ∀ (t : TypedTerm Γ Ty.scalar), a✝¹.sum a✝ = t.neg → False
+ha : ∀ (s t : TypedTerm Γ Ty.scalar), a✝¹.sum a✝ = s.add t → False
+hm : ∀ (s t : TypedTerm Γ Ty.scalar), a✝¹.sum a✝ = s.mul t → False
+hi : ∀ (t : TypedTerm Γ Ty.scalar), a✝¹.sum a✝ = t.inv → False
+hs : ∀ (t : TypedTerm Γ Ty.scalar), a✝¹.sum a✝ = t.star → False
+h : reify atoms (a✝¹.sum a✝) = some a
+⊢ reify atoms (a✝¹.sum a✝) = Option.map NativeGeometryCore.Term.var (atomIndex (a✝¹.sum a✝) atoms)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionSemantics.lean:132:21: error: Tactic `rfl` failed: The left-hand side
+  reify atoms (a✝².ite a✝¹ a✝)
+is not definitionally equal to the right-hand side
+  Option.map NativeGeometryCore.Term.var (atomIndex (a✝².ite a✝¹ a✝) atoms)
+
+case ite
+Scalar Index : Type u
+ops : ScalarOps Scalar
+Γ : List Ty
+I : ComplexInterpretation ops
+ρ : Env Scalar Index Γ
+atoms : List (ScalarTerm Γ)
+a : ArithmeticTerm
+a✝² : TypedTerm Γ Ty.boolean
+a✝¹ a✝ : TypedTerm Γ Ty.scalar
+hz : a✝².ite a✝¹ a✝ = TypedTerm.zero → False
+ho : a✝².ite a✝¹ a✝ = TypedTerm.one → False
+hn : ∀ (t : TypedTerm Γ Ty.scalar), a✝².ite a✝¹ a✝ = t.neg → False
+ha : ∀ (s t : TypedTerm Γ Ty.scalar), a✝².ite a✝¹ a✝ = s.add t → False
+hm : ∀ (s t : TypedTerm Γ Ty.scalar), a✝².ite a✝¹ a✝ = s.mul t → False
+hi : ∀ (t : TypedTerm Γ Ty.scalar), a✝².ite a✝¹ a✝ = t.inv → False
+hs : ∀ (t : TypedTerm Γ Ty.scalar), a✝².ite a✝¹ a✝ = t.star → False
+h : reify atoms (a✝².ite a✝¹ a✝) = some a
+⊢ reify atoms (a✝².ite a✝¹ a✝) = Option.map NativeGeometryCore.Term.var (atomIndex (a✝².ite a✝¹ a✝) atoms)

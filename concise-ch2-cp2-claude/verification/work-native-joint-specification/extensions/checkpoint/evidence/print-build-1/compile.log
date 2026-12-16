@@ -1,0 +1,25 @@
+@Concise.NativeJointExtensible.Derivation.eqSubst.{u_1} : {RuleCode : Type u_1} →
+  {inferRule : Concise.NativeJointExtensible.RuleInference.{u_1} RuleCode} →
+    {a : Concise.NativeJointSyntax.Ty} →
+      {Γ : List.{0} Concise.NativeJointSyntax.Ty} →
+        {Δ : List.{0} (Concise.NativeJointElaboration.TypedFormula Γ)} →
+          {s t : Concise.NativeJointElaboration.TypedTerm Γ a} →
+            (p : Concise.NativeJointElaboration.TypedFormula (@List.cons.{0} Concise.NativeJointSyntax.Ty a Γ)) →
+              @Concise.NativeJointExtensible.Derivation.{u_1} RuleCode inferRule Γ Δ
+                  (@Concise.NativeJointElaboration.TypedFormula.eq Γ a s t) →
+                @Concise.NativeJointExtensible.Derivation.{u_1} RuleCode inferRule Γ Δ
+                    (@Concise.NativeJointSubstitution.substFormula (@List.cons.{0} Concise.NativeJointSyntax.Ty a Γ) Γ
+                      (fun {a_2} => @Concise.NativeJointSubstitution.single Γ a s a_2) p) →
+                  @Concise.NativeJointExtensible.Derivation.{u_1} RuleCode inferRule Γ Δ
+                    (@Concise.NativeJointSubstitution.substFormula (@List.cons.{0} Concise.NativeJointSyntax.Ty a Γ) Γ
+                      (fun {a_3} => @Concise.NativeJointSubstitution.single Γ a t a_3) p)
+@Concise.NativeJointExtensible.sound.{u_1,
+    u_2} : ∀ {RuleCode : Type u_1} {inferRule : Concise.NativeJointExtensible.RuleInference.{u_1} RuleCode}
+  {Scalar Index : Type u_2} {Γ : List.{0} Concise.NativeJointSyntax.Ty}
+  {Δ : List.{0} (Concise.NativeJointElaboration.TypedFormula Γ)} {p : Concise.NativeJointElaboration.TypedFormula Γ}
+  (ops : Concise.NativeJointTypedMeaning.ScalarOps.{u_2} Scalar),
+  @Concise.NativeJointExtensible.RuleSound.{u_1, u_2} RuleCode Scalar Index ops inferRule →
+    ∀ (d : @Concise.NativeJointExtensible.Derivation.{u_1} RuleCode inferRule Γ Δ p)
+      (ρ : Concise.NativeJointTypedMeaning.Env.{u_2} Scalar Index Γ),
+      @Concise.NativeJointDerivation.ContextHolds.{u_2} Scalar Index Γ ops ρ Δ →
+        @Concise.NativeJointTypedMeaning.evalFormula.{u_2} Scalar Γ Index ops p ρ

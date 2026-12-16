@@ -1,0 +1,274 @@
+{
+  "status": "failed",
+  "routes": {
+    "Concise.NativeFiniteSumCore.scopeTerms": {
+      "group": "generic-finite-sum",
+      "required": [
+        "Concise.NativeUniquePairCore.equationTerms"
+      ],
+      "direct_body": [
+        "Concise.NativeUniquePairCore.equationTerms"
+      ]
+    },
+    "Concise.NativeFiniteSumCore.wellScoped": {
+      "group": "generic-finite-sum",
+      "required": [
+        "Concise.NativeFiniteSumCore.scopeTerms",
+        "Concise.NativeGeometryCore.independent"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumCore.scopeTerms",
+        "Concise.NativeGeometryCore.independent"
+      ]
+    },
+    "Concise.NativeFiniteSumCore.check": {
+      "group": "generic-finite-sum",
+      "required": [
+        "Concise.NativeFiniteSumCore.wellScoped",
+        "Concise.NativeEqualityCore.check"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumCore.wellScoped",
+        "Concise.NativeEqualityCore.check"
+      ]
+    },
+    "Concise.NativeFiniteSumSemantics.holds_iff_matrices": {
+      "group": "generic-finite-sum",
+      "required": [
+        "Concise.NativeFiniteSumSemantics.allParameters_self",
+        "Concise.NativeUniquePairSemantics.allParameters_of_forall"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumSemantics.allParameters_self",
+        "Concise.NativeUniquePairSemantics.allParameters_of_forall"
+      ]
+    },
+    "Concise.NativeFiniteSumSemantics.eval_instantiate": {
+      "group": "generic-finite-sum",
+      "required": [
+        "Concise.NativeGeometrySemantics.evalTerm_update_of_not_occurs"
+      ],
+      "direct_body": [
+        "Concise.NativeGeometrySemantics.evalTerm_update_of_not_occurs"
+      ]
+    },
+    "Concise.NativeFiniteSumSemantics.scope_independent": {
+      "group": "generic-finite-sum",
+      "required": [
+        "Concise.NativeGeometrySemantics.independent_not_occurs"
+      ],
+      "direct_body": [
+        "Concise.NativeGeometrySemantics.independent_not_occurs"
+      ]
+    },
+    "Concise.NativeFiniteSumSemantics.guards_instantiate": {
+      "group": "generic-finite-sum",
+      "required": [
+        "Concise.NativeFiniteSumSemantics.eval_instantiate",
+        "Concise.NativeFiniteSumSemantics.scope_independent"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumSemantics.eval_instantiate",
+        "Concise.NativeFiniteSumSemantics.scope_independent"
+      ]
+    },
+    "Concise.NativeFiniteSumSemantics.premises_instantiate": {
+      "group": "generic-finite-sum",
+      "required": [
+        "Concise.NativeFiniteSumSemantics.eval_instantiate",
+        "Concise.NativeFiniteSumSemantics.scope_independent",
+        "Concise.NativeUniquePairSemantics.equationTerms_mem"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumSemantics.eval_instantiate",
+        "Concise.NativeFiniteSumSemantics.scope_independent",
+        "Concise.NativeUniquePairSemantics.equationTerms_mem"
+      ]
+    },
+    "Concise.NativeFiniteSumSemantics.check_matrix_sound": {
+      "group": "generic-finite-sum",
+      "required": [
+        "Concise.NativeEqualitySemantics.check_sound",
+        "Concise.NativeFiniteSumSemantics.guards_instantiate",
+        "Concise.NativeFiniteSumSemantics.premises_instantiate",
+        "Concise.NativeFiniteSumSemantics.evalSum_congr"
+      ],
+      "direct_body": [
+        "Concise.NativeEqualitySemantics.check_sound",
+        "Concise.NativeFiniteSumSemantics.guards_instantiate",
+        "Concise.NativeFiniteSumSemantics.premises_instantiate",
+        "Concise.NativeFiniteSumSemantics.evalSum_congr"
+      ]
+    },
+    "Concise.NativeFiniteSumSemantics.check_sound": {
+      "group": "generic-finite-sum",
+      "required": [
+        "Concise.NativeFiniteSumSemantics.check_matrix_sound",
+        "Concise.NativeUniquePairSemantics.allParameters_of_forall"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumSemantics.check_matrix_sound",
+        "Concise.NativeUniquePairSemantics.allParameters_of_forall"
+      ]
+    },
+    "Concise.NativeFiniteSumCodecs.problemCodec": {
+      "group": "complete-finite-sum-codecs",
+      "required": [
+        "Concise.NativeFiniteSumCodecs.problemWireCodec",
+        "Concise.NativeFiniteSumCodecs.problemToWire",
+        "Concise.NativeFiniteSumCodecs.problemFromWire",
+        "Concise.NativeFiniteSumCodecs.problem_wire_roundtrip",
+        "Concise.NativeUniquePairCodecs.Tokens.map",
+        "Concise.NativeUniquePairCodecs.Tokens.tag"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumCodecs.problemWireCodec",
+        "Concise.NativeFiniteSumCodecs.problemToWire",
+        "Concise.NativeFiniteSumCodecs.problemFromWire",
+        "Concise.NativeFiniteSumCodecs.problem_wire_roundtrip",
+        "Concise.NativeUniquePairCodecs.Tokens.map",
+        "Concise.NativeUniquePairCodecs.Tokens.tag"
+      ]
+    },
+    "Concise.NativeFiniteSumCodecs.decodeProof_encode": {
+      "group": "complete-finite-sum-codecs",
+      "required": [
+        "Concise.NativeUniquePairCodecs.Tokens.decode_encode"
+      ],
+      "direct_body": [
+        "Concise.NativeUniquePairCodecs.Tokens.decode_encode"
+      ]
+    },
+    "Concise.NativeFiniteSumCodecs.decodeProblem_encode": {
+      "group": "complete-finite-sum-codecs",
+      "required": [
+        "Concise.NativeUniquePairCodecs.Tokens.decode_encode"
+      ],
+      "direct_body": [
+        "Concise.NativeUniquePairCodecs.Tokens.decode_encode"
+      ]
+    },
+    "Concise.NativeFiniteSumCodecs.encodeProof_injective": {
+      "group": "complete-finite-sum-codecs",
+      "required": [
+        "Concise.NativeUniquePairCodecs.Tokens.encode_injective"
+      ],
+      "direct_body": [
+        "Concise.NativeUniquePairCodecs.Tokens.encode_injective"
+      ]
+    },
+    "Concise.NativeFiniteSumCodecs.encodeProblem_injective": {
+      "group": "complete-finite-sum-codecs",
+      "required": [
+        "Concise.NativeUniquePairCodecs.Tokens.encode_injective"
+      ],
+      "direct_body": [
+        "Concise.NativeUniquePairCodecs.Tokens.encode_injective"
+      ]
+    },
+    "Concise.NativeFiniteSumCodecs.checkCode": {
+      "group": "complete-finite-sum-codecs",
+      "required": [
+        "Concise.NativeFiniteSumCodecs.decodeProof",
+        "Concise.NativeFiniteSumCodecs.decodeProblem",
+        "Concise.NativeFiniteSumCore.check"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumCodecs.decodeProof",
+        "Concise.NativeFiniteSumCodecs.decodeProblem",
+        "Concise.NativeFiniteSumCore.check"
+      ]
+    },
+    "Concise.NativeFiniteSumCodecs.checkCode_encoded": {
+      "group": "complete-finite-sum-codecs",
+      "required": [
+        "Concise.NativeFiniteSumCodecs.decodeProof_encode",
+        "Concise.NativeFiniteSumCodecs.decodeProblem_encode"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumCodecs.decodeProof_encode",
+        "Concise.NativeFiniteSumCodecs.decodeProblem_encode"
+      ]
+    },
+    "Concise.NativeFiniteSumCodecs.checkCode_decoded": {
+      "group": "complete-finite-sum-codecs",
+      "required": [
+        "Concise.NativeFiniteSumCodecs.decodeProof",
+        "Concise.NativeFiniteSumCodecs.decodeProblem",
+        "Concise.NativeFiniteSumCore.check"
+      ],
+      "direct_body": []
+    },
+    "Concise.NativeFiniteSumCodecs.checkCode_problem": {
+      "group": "complete-finite-sum-codecs",
+      "required": [
+        "Concise.NativeFiniteSumCodecs.checkCode_decoded",
+        "Concise.NativeFiniteSumCodecs.decodeProblem_encode"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumCodecs.checkCode_decoded",
+        "Concise.NativeFiniteSumCodecs.decodeProblem_encode"
+      ]
+    },
+    "Concise.NativeAdjointKernelMeaning.kernel_of_accepted": {
+      "group": "generic-adjoint-kernel",
+      "required": [
+        "Concise.NativeEqualitySemantics.check_sound",
+        "Concise.NativeEqualitySemantics.eval_kernel",
+        "Concise.NativeAdjointKernelMeaning.eval_movedLabel",
+        "Concise.NativeAdjointKernelMeaning.eval_movedArgument"
+      ],
+      "direct_body": [
+        "Concise.NativeEqualitySemantics.check_sound",
+        "Concise.NativeEqualitySemantics.eval_kernel",
+        "Concise.NativeAdjointKernelMeaning.eval_movedLabel",
+        "Concise.NativeAdjointKernelMeaning.eval_movedArgument"
+      ]
+    },
+    "Concise.NativeAdjointKernelMeaning.kernel_adjoint": {
+      "group": "fixed-adjoint-specialization",
+      "required": [
+        "Concise.NativeAdjointKernelMeaning.kernel_of_accepted",
+        "Concise.NativeAdjointKernelCore.certificate",
+        "Concise.NativeAdjointKernelCore.kernel_accepted"
+      ],
+      "direct_body": [
+        "Concise.NativeAdjointKernelMeaning.kernel_of_accepted",
+        "Concise.NativeAdjointKernelCore.certificate",
+        "Concise.NativeAdjointKernelCore.kernel_accepted"
+      ]
+    },
+    "Concise.NativeAdjointKernelCore.overlap_accepted": {
+      "group": "computed-native-certificates",
+      "required": [
+        "Concise.NativeEqualityCore.check"
+      ],
+      "direct_body": []
+    },
+    "Concise.NativeAdjointKernelCore.kernel_accepted": {
+      "group": "computed-native-certificates",
+      "required": [
+        "Concise.NativeEqualityCore.check"
+      ],
+      "direct_body": []
+    },
+    "Concise.NativeExpansionCore.accepted": {
+      "group": "computed-native-certificates",
+      "required": [
+        "Concise.NativeEqualityCore.check"
+      ],
+      "direct_body": []
+    }
+  },
+  "failures": [
+    {
+      "root": "Concise.NativeFiniteSumSemantics.scope_independent",
+      "missing_required": [
+        "Concise.NativeGeometrySemantics.independent_not_occurs"
+      ],
+      "missing_direct": [
+        "Concise.NativeGeometrySemantics.independent_not_occurs"
+      ]
+    }
+  ]
+}

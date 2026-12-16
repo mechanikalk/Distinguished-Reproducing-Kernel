@@ -1,0 +1,143 @@
+{
+  "status": "independent-geometry-review-passed",
+  "unresolved": [],
+  "reviewed_files": {
+    "NativeFrameArithmetic.lean": "23b95bd6cdab19bdc1d49ec39333ad38c3b7059a6eb33b7f77d873bf1e984514",
+    "NativeFrameAxis.lean": "535c34dcbc58069a6bbb0a270c3174716440b9707787e1bc3cc89d1df9e90d70",
+    "NativeFrameCorner.lean": "e0538aabee41326a22018ed23a86dd86fe7eb5c8b733f8ae8885fa4d86b088b8",
+    "NativeFrameGrid.lean": "437b0ff88640e04f00ad8b867991cb909916e82c365cd085cc0f270d93adc956",
+    "NativeFrameHeight.lean": "f1e9471d1af5a63dd0a752bb41b860415f9cd8f954ceceb356149965ea07aabe",
+    "NativeFrameLaws.lean": "3f1a16148da8489a4a4438e0b67d34773973f248308cdaa9229136a93ea7b614",
+    "NativeFrameMoves.lean": "af3db7aa8db75bf6a3fbd8e23d775a0d384dfa6b02e50611064453eb4b81d0cc",
+    "NativeFramePairing.lean": "7d7b744a7c487dbb94b8351eca94125cd66164459241ea4f9e68c0c7feb104a7",
+    "NativeFramePencils.lean": "60345811c7aa3c07b8c881c4711665d4c86ca2288d841c7a12c9cea3258c3566",
+    "NativeFrameReflection.lean": "a97bd0e607cbe750dafadb16608a12361086dbc8c33342fc06590efb4988b00f",
+    "NativeFrameTests.lean": "3812172410b5097ece576b9c2394b83ef45865040aff9aaa4fb77d62b371c964",
+    "NativeFrameUnit.lean": "ce5ac05755ba3d4cc433485c03de0e9b16d9c25744e779b4d36b92fa96ea626b"
+  },
+  "findings": [
+    "Height and Corner separate first and second scalar labels by incidences under Three. The height comparison in the forward direction includes height zero. Its converse as a test along a vertical direction uses a nonzero height. Neither the probe construction nor label comparison requires selecting a representative of each point row.",
+    "Unit identifies Auxiliary with a vertical point whose height multiplied by its conjugate is the first mark. The proof derives this condition from the corner test. It does not assume anisotropy for arbitrary triples or a recovered geometry for the replacement mark.",
+    "Grid keeps the original point and first coordinate. The original second coordinate is the new height multiplied by the vertical unit, with inverse factor given by its conjugate. Arithmetic transports Plus using the corner probe and Times by scaling both heights and cancelling this nonzero factor. Pairing cancels the two conjugate factors in the second term. The resulting equivalences preserve all pairing outputs.",
+    "Laws states pointwise equivalences conditional on agreeing scalar graphs, with pairing agreement added for kernel, metric and motion statements. Tests carries the same terms, codes, streams and limit witnesses across the equivalent graphs. In particular the equivalences for Uniform and WeakLifts do not furnish those properties unconditionally.",
+    "Pencils transfers AddPoint, Scale and LeanPencils. Moves derives Transversal, Rise, Shear and Projection for the new direction. The projection proof uses non-distinctness of representatives against a negative premise and concludes equality of output heights. It does not infer equality of arbitrary points by double-negation elimination.",
+    "Axis assumes an incidence relabelling fixing the first mark. Its effect on the imaginary mark determines the entire radial action, giving identity or conjugation there. The result does not assert uniqueness of the permutation on all point representatives.",
+    "Reflection transfers pencil constraints, projection and point tests from a base Three under Auxiliary. Restoring Three at the new mark additionally requires Reverser, an incidence relabelling that fixes the two specified marks and moves the imaginary mark. Both directions of the criterion retain the original Three as context. The calibrated variant also takes an origin. The construction is conditional and gives no independent existence of a base realization or reverser at every auxiliary point.",
+    "The new direction is calibrated before the proof of Three for that direction. No circular source dependency or hidden assumption of that conclusion was found."
+  ],
+  "verification": {
+    "modules": 12,
+    "explicit_theorems": 140,
+    "owned_constants": 174,
+    "owned_theorem_constants": 148,
+    "transitive_constants": 1125,
+    "transitive_theorem_dependencies": 624,
+    "direct_dependency_entries": 30,
+    "printed_axiom_reports": 71,
+    "axiom_dependencies": [],
+    "mathlib_or_drk_imports": [],
+    "receipts": {
+      "NativeFrameArithmetic.lean": {
+        "receipt": "builds/NativeFrameArithmetic/0001/result.json",
+        "receipt_sha256": "4c83a4f0fbb221c5973b13d80df4d22c2db682e7d0d0f9f457b4c6cc937a42ba",
+        "artifact_sha256": "55dd3b918bf506b5e08b459b5e129f0b11e9088a2a8b53656b3fb8d9082d39be",
+        "dependencies": 3,
+        "printed_axiom_results": 4,
+        "explicit_theorems": 7
+      },
+      "NativeFrameAxis.lean": {
+        "receipt": "builds/NativeFrameAxis/0002/result.json",
+        "receipt_sha256": "a705000da5f0c8f5b18131663a2cf35013e0bcba36e3a9a077299a5b2d531ccf",
+        "artifact_sha256": "f701b3be4a06e4e6512fd867e6930e19a3533cb825a98814d8b4f6e235cd4f63",
+        "dependencies": 3,
+        "printed_axiom_results": 4,
+        "explicit_theorems": 10
+      },
+      "NativeFrameCorner.lean": {
+        "receipt": "builds/NativeFrameCorner/0002/result.json",
+        "receipt_sha256": "5c66121085f9b1c6df7acdc349bd28330bd22f9948d3a194e7f259e06b56288a",
+        "artifact_sha256": "baef9afc4d8bc1b2baa7ea68d677798c0f118c4aeece0184c0e4cd59b5e2d146",
+        "dependencies": 2,
+        "printed_axiom_results": 4,
+        "explicit_theorems": 7
+      },
+      "NativeFrameGrid.lean": {
+        "receipt": "builds/NativeFrameGrid/0002/result.json",
+        "receipt_sha256": "5f1712818695e099d335b3ddff7c0bd0fb6f3955708476b28dfff6b721f812b9",
+        "artifact_sha256": "f6579708a3c53c04475df3d51293524ec4ccf0a4fe9b1b95e6afc0feacae88c5",
+        "dependencies": 2,
+        "printed_axiom_results": 4,
+        "explicit_theorems": 8
+      },
+      "NativeFrameHeight.lean": {
+        "receipt": "builds/NativeFrameHeight/0001/result.json",
+        "receipt_sha256": "936cad0c22f428773571f2677faa0036de0c9097b80eec4da7cd493508c03d4a",
+        "artifact_sha256": "1ffdf64583ff820f575bc47613bc1a84e875e7afeef2725b78dc20d5092456d8",
+        "dependencies": 2,
+        "printed_axiom_results": 4,
+        "explicit_theorems": 4
+      },
+      "NativeFrameLaws.lean": {
+        "receipt": "builds/NativeFrameLaws/0002/result.json",
+        "receipt_sha256": "93129ccc6efc23f152d45a48e2a4b720b5c09df60660e64236fced3047e5d872",
+        "artifact_sha256": "4d709eba9f236389977aa041bedbc367e38cfb6b7c3395c41eef94766b5ae9e0",
+        "dependencies": 2,
+        "printed_axiom_results": 16,
+        "explicit_theorems": 36
+      },
+      "NativeFrameMoves.lean": {
+        "receipt": "builds/NativeFrameMoves/0001/result.json",
+        "receipt_sha256": "854fcf1e74fbe56d8187b8c0db4943b457d00fa6b9009329bbe2f594d6831699",
+        "artifact_sha256": "1fcef04edfae353f499468c4c0e9cd8c73d129ba564a070e0df5779104731672",
+        "dependencies": 2,
+        "printed_axiom_results": 5,
+        "explicit_theorems": 8
+      },
+      "NativeFramePairing.lean": {
+        "receipt": "builds/NativeFramePairing/0001/result.json",
+        "receipt_sha256": "6dee63636e3fee4b9586ef610166659f33cc4b8bdf010d1376dd8d2bccd7c147",
+        "artifact_sha256": "75714f17aa3ccf512a1423efcb59356343c24ccd889545afb2a4a96ac7250c4e",
+        "dependencies": 2,
+        "printed_axiom_results": 4,
+        "explicit_theorems": 9
+      },
+      "NativeFramePencils.lean": {
+        "receipt": "builds/NativeFramePencils/0001/result.json",
+        "receipt_sha256": "9217719313c1f5dffba975f140ee7f5842b394d991f4c1f355352b53c107316f",
+        "artifact_sha256": "0fa9312cdf3654da6167212ec71e063082b702b5fdc52e5f187411a1de0f3156",
+        "dependencies": 2,
+        "printed_axiom_results": 8,
+        "explicit_theorems": 8
+      },
+      "NativeFrameReflection.lean": {
+        "receipt": "builds/NativeFrameReflection/0001/result.json",
+        "receipt_sha256": "c93b4926c9add0a6df66ff465ba2e002faad8215947201f0b5e53bfe9ca8b54a",
+        "artifact_sha256": "22c4a2fe0672f68152ea506a132fbc37df858d50eb2e1d8b5fe29d8bf44be7b5",
+        "dependencies": 5,
+        "printed_axiom_results": 5,
+        "explicit_theorems": 7
+      },
+      "NativeFrameTests.lean": {
+        "receipt": "builds/NativeFrameTests/0001/result.json",
+        "receipt_sha256": "0a05f31bcf7ab04bee6dd61c88ed4737bfd6966a481906e33c1916b71cc9218f",
+        "artifact_sha256": "249ba24d695242ecfb078747ce074aeef156f766e8c6009bf4104817f28ea0e6",
+        "dependencies": 2,
+        "printed_axiom_results": 11,
+        "explicit_theorems": 29
+      },
+      "NativeFrameUnit.lean": {
+        "receipt": "builds/NativeFrameUnit/0001/result.json",
+        "receipt_sha256": "96a7fee15a2955b31bb0f322806329b2df520e6cb581f03bb5ca6f45351bd29b",
+        "artifact_sha256": "e2858d1bee4465cebe8caf5f6175e3344ffcc34cbc0e819219a800b11c36c3a0",
+        "dependencies": 3,
+        "printed_axiom_results": 2,
+        "explicit_theorems": 7
+      }
+    },
+    "method": [
+      "Read the twelve designated modules and checked the logical directions and the hypotheses of their constructions. Probe and Tilt are imported dependencies outside the reviewed source set.",
+      "Compared each latest strict receipt with the current compiler, command, source and snapshot hashes, build inputs, artifact, installed artifact, direct dependencies, import list, log and printed axiom reports. Superseded attempts were excluded.",
+      "Queried the installed modules in memory with the recorded compiler and search path. Lean.collectAxioms returned empty lists for all 174 owned declarations. Traversal from all 148 owned theorem constants reached 1125 constants, including 624 theorem constants, with no Mathlib or Drk module in that dependency graph. No independent rebuild was performed."
+    ]
+  }
+}

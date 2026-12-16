@@ -1,0 +1,26 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometric-recovery/phase-recovery/NativeSelectionIsometry.lean:52:37: error: Application type mismatch: The argument
+  hr x y hx hy
+has type
+  kernel face (generator u v x) (generator u v y) = kernel face x y
+of sort `Prop` but is expected to have type
+  Scalar
+of sort `Type` in the application
+  profile_cubic (hr x y hx hy)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometric-recovery/phase-recovery/NativeSelectionIsometry.lean:68:44: error: Tactic `decide` failed for proposition
+  1 / 2 + 1 / 2 = 1
+because its `Decidable` instance
+  instDecidableEqRat (1 / 2 + 1 / 2) 1
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqRat`, `Int.decEq`, `Int.instDecidableEq`, and `instDecidableEqRat.decEq`, reduction got stuck at the `Decidable` instance
+  match ((1 / 2).add (1 / 2)).num, ↑1 with
+  | Int.ofNat a, Int.ofNat b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯
+  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯
+  | Int.negSucc a, Int.negSucc b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯

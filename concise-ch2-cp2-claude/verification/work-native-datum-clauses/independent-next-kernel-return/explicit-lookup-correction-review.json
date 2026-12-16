@@ -1,0 +1,35 @@
+{
+  "status": "passed-bounded-lookup-correction-source-review",
+  "unresolved": [],
+  "historical_source_review_sha256": "112151e63d7642a4c66751bb841c47609074c6cdcb4b6bb70816970339410404",
+  "reviewed_files": {
+    "verification/work-native-kernel-return/NativeEqualityCore.lean": "f280c545fc5bb3d0d199e6872831969fc3cbcac0b9b8051c7ffc50208fcaf29a",
+    "verification/work-native-kernel-return/NativeEqualityCore.olean": "16b0a64095e826a6b598b9d5a045749c06fd4ade954605fd3816ab3814ccb33b",
+    "verification/work-native-kernel-return/core-build-2/result.json": "4574b29dd5d3f1d3e659aaf48121b96964ce3ce348f4e9a0080ece45361581af",
+    "verification/work-native-kernel-return/NativeEqualitySemantics.lean": "ab882e8ca98104edd8007e25286abe4da485edfdc6f768981d88bcc5faf51718",
+    "verification/work-native-kernel-return/NativeEqualitySemantics.olean": "2c5409cedaac30ade071aa2c68f0ac5581cbcb5a48d64132d0a2f29a79f6cf88",
+    "verification/work-native-kernel-return/semantics-build-4/result.json": "495ba579c1c2edfcdaa737da5f5109570f2ad886d4ed411ddd5fa97b62c4b328",
+    "verification/work-native-kernel-return/NativeKernelReturnCore.lean": "aac72ab12e5e2f18ae5424c2356179c8c0bce336a46380cecad4d5a2dd661bdc",
+    "verification/work-native-kernel-return/NativeKernelReturnCore.olean": "bd769e39202e9796dd502d6f8efce949e4312b368438d06c1b7b4643750f54b7",
+    "verification/work-native-kernel-return/kernel-core-build-2/result.json": "5136aee61c16913b34a7f52d0c3fb3d563fad00c1ec1ccb46cec335034f9a4c9",
+    "verification/work-native-kernel-return/NativeKernelReturnMeaning.lean": "30e69f927178a66047e30b6bfd8e08936e9f296b27d27ba4c4458cce4b3e73f5",
+    "verification/work-native-kernel-return/NativeKernelReturnMeaning.olean": "5ff02f70faa3ee8b17f1ec5974ef0208fb14bf0492ae31761c6febb60e862b46",
+    "verification/work-native-kernel-return/kernel-meaning-build-2/result.json": "8272458cc5e9eb9d544b62e6373f8db47f7b23658b0b7066676e6435523b0f17"
+  },
+  "exact_patch_sha256": "4b89b0d53652914a286426391e099d24a6aa14fdcd864a0fe882f8fd12556cc8",
+  "findings": [
+    "EqualityCore adds an explicit structurally recursive lookup on Nat and List and changes only infer.premise to call it. Empty lists return none; zero returns the head; successors recurse on the tail. This retains the exact indexed premise selection.",
+    "EqualitySemantics adds lookup_mem by list induction and index case analysis. Its premise branch replaces the standard getter membership lemma by that proved result. All equality/congruence and ideal soundness cases are unchanged.",
+    "Both kernel target/meaning source files are byte-identical to the previous mathematical review; allfour final strict rebuilds passed. Earlier review and failed inherited-propext audit remain preserved.",
+    "Fresh codec44-owner builtin/memo audit, whose generic checker transitively traverses lookup/infer/check, now reports AX[]; this supplements but does not replace the pending complete future-cohort AX/direction audit."
+  ],
+  "unchanged_scope_boundaries": [
+    "The result concerns the exact existing totalized KernelJetCarrier degree3 kernel. At a noncompact pole the Lean inverse is defined as zero; this equality does not remove an analytic pole or assert analytic continuation there.",
+    "The matrix unitarity premise is supplied externally in these four modules. Deriving it for the reproductive return, encoding the complete universal implication, numeric codecs and actual reproductive membership remain separate subsequent work.",
+    "Complex scalar, matrix, section and Lean logical foundations are retained. Source review does not claim Init-only AX[] for the cores until the actual compiled ownership audit passes.",
+    "Only these four pinned sources are reviewed. Later Problem/codec/membership modules under the same private directory are outside this review."
+  ],
+  "raw_body_identity_for_changed_core_semantics_claimed": false,
+  "main_fixed140_files_written": false,
+  "original_files_written": false
+}

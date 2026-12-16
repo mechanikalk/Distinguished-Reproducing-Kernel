@@ -1,0 +1,65 @@
+import Drk.Papers.Logicality.UniformProofTrace
+
+/-! Diagnostic for ONLY the exact atomic wrapper in the pasted proposal.
+The rejection results concern this restricted checker, not the full datum,
+the Logicality paper, or the existence of a stronger internal calculus. -/
+
+namespace LogicalityProposalCheckerAudit
+
+open Drk.Logicality Drk.Logicality.NativeEquations Drk.Logicality.NativeArithmetic
+
+private def encodeProposalFormula : NFormula → ℕ
+  | .equal a b => 5 * encodeEquation (a, b)
+  | .conj a b => 5 * Nat.pair (encodeProposalFormula a) (encodeProposalFormula b) + 1
+  | .disj a b => 5 * Nat.pair (encodeProposalFormula a) (encodeProposalFormula b) + 2
+  | .neg a => 5 * encodeProposalFormula a + 3
+  | .existsReg i body => 5 * Nat.pair i (encodeProposalFormula body) + 4
+
+private def checkProposalQProof (pCode φCode : ℕ) : Bool :=
+  (φCode % 5 == 0) && checkArithmeticProof pCode (φCode / 5)
+
+theorem rejects_conjunction (p : ℕ) (a b : NFormula) :
+    checkProposalQProof p (encodeProposalFormula (.conj a b)) = false := by
+  simp [checkProposalQProof, encodeProposalFormula, Nat.add_mod]
+
+theorem rejects_disjunction (p : ℕ) (a b : NFormula) :
+    checkProposalQProof p (encodeProposalFormula (.disj a b)) = false := by
+  simp [checkProposalQProof, encodeProposalFormula, Nat.add_mod]
+
+theorem rejects_negation (p : ℕ) (a : NFormula) :
+    checkProposalQProof p (encodeProposalFormula (.neg a)) = false := by
+  simp [checkProposalQProof, encodeProposalFormula, Nat.add_mod]
+
+theorem rejects_existential (p i : ℕ) (a : NFormula) :
+    checkProposalQProof p (encodeProposalFormula (.existsReg i a)) = false := by
+  simp [checkProposalQProof, encodeProposalFormula, Nat.add_mod]
+
+private def trueQuantifiedFormula : NFormula :=
+  .existsReg 0 (.equal (.ref 0) (.ref 0))
+
+theorem rejects_true_quantified (p : ℕ) :
+    checkProposalQProof p (encodeProposalFormula trueQuantifiedFormula) = false :=
+  rejects_existential p 0 (.equal (.ref 0) (.ref 0))
+
+theorem true_quantified_native {compact : Bool} (s : (datum compact).State) (ρ : ℕ → ℕ) :
+    NativeFormula (prepareRegisters s ρ) trueQuantifiedFormula := by
+  apply (nativeFormula_prepare s ρ trueQuantifiedFormula).2
+  exact ⟨0, rfl⟩
+
+theorem true_quantified_full_event {compact : Bool} (s : (datum compact).State)
+    (hs : (datum compact).Admissible s) (ρ : ℕ → ℕ) :
+    (executionDatum compact).Event (prepareRegisters s ρ)
+      (prepareRegisters ((datum compact).successor s) ρ) ∧
+    NativeFormula (prepareRegisters s ρ) trueQuantifiedFormula ∧
+    NativeFormula (prepareRegisters ((datum compact).successor s) ρ) trueQuantifiedFormula :=
+  preparedFormula_reproduction s hs ρ trueQuantifiedFormula ⟨0, rfl⟩
+
+#print axioms rejects_conjunction
+#print axioms rejects_disjunction
+#print axioms rejects_negation
+#print axioms rejects_existential
+#print axioms rejects_true_quantified
+#print axioms true_quantified_native
+#print axioms true_quantified_full_event
+
+end LogicalityProposalCheckerAudit

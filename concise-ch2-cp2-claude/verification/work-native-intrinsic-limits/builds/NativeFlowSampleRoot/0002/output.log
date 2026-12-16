@@ -1,0 +1,26 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-limits/NativeFlowSampleRoot.lean:41:6: error: Type mismatch
+  u k
+has type
+  PointEncoded Q e f i ((fun n => C (s n + s n)) k) (U k)
+but is expected to have type
+  PointEncoded Q e f i
+    ((fun n =>
+        C
+          (if (Root.slot n).snd = true then (s (Root.slot n).fst + s (Root.slot n).fst).succ
+          else s (Root.slot n).fst + s (Root.slot n).fst))
+      (k + k))
+    (if (k, false).snd = true then V (k, false).fst else U (k, false).fst)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-limits/NativeFlowSampleRoot.lean:44:6: error: Type mismatch
+  v k
+has type
+  PointEncoded Q e f i ((fun n => C (s n + s n).succ) k) (V k)
+but is expected to have type
+  PointEncoded Q e f i
+    ((fun n =>
+        C
+          (if (Root.slot n).snd = true then (s (Root.slot n).fst + s (Root.slot n).fst).succ
+          else s (Root.slot n).fst + s (Root.slot n).fst))
+      (k + k).succ)
+    (if (k, true).snd = true then V (k, true).fst else U (k, true).fst)
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.Flow.Sample.interleave' depends on axioms: [sorryAx]
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.Flow.Sample.square' depends on axioms: [sorryAx]

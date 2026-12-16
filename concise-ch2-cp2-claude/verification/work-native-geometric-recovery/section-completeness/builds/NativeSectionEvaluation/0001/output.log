@@ -1,0 +1,29 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometric-recovery/section-completeness/NativeSectionEvaluation.lean:82:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  NativeHyperbolicSectionCarrier.ofRows (?r :: ?rows)
+in the target expression
+  pairing (embed (Quotient.mk NativeHyperbolicSectionCarrier.rowSetoid (r :: rows))) x = NativeCauchyScalars.zero
+
+case cons
+x : CompletedSection
+hx : ∀ (z : BallPoint), evaluate x z = NativeCauchyScalars.zero
+a : Section
+r : NativeHyperbolicSectionCarrier.Row
+rows : List NativeHyperbolicSectionCarrier.Row
+ih : pairing (embed (Quotient.mk NativeHyperbolicSectionCarrier.rowSetoid rows)) x = NativeCauchyScalars.zero
+⊢ pairing (embed (Quotient.mk NativeHyperbolicSectionCarrier.rowSetoid (r :: rows))) x = NativeCauchyScalars.zero
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometric-recovery/section-completeness/NativeSectionEvaluation.lean:98:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  pairing (embed ?a) x
+in the target expression
+  NativeCauchyScalarCompleteness.Close ((fun n => pairing (embed (a.values n)) x) n) NativeCauchyScalars.zero epsilon
+
+x : CompletedSection
+hx : ∀ (a : Section), pairing (embed a) x = NativeCauchyScalars.zero
+y : CompletedSection
+a : Sequence
+ha : Quotient.mk sequenceSetoid a = y
+h : NativeCauchyScalarCompleteness.Converges (fun n => pairing (embed (a.values n)) x) (pairing (ofSequence a) x)
+epsilon : Rat
+he : 0 < epsilon
+n : Nat
+x✝ : 0 ≤ n
+⊢ NativeCauchyScalarCompleteness.Close ((fun n => pairing (embed (a.values n)) x) n) NativeCauchyScalars.zero epsilon

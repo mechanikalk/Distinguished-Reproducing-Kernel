@@ -1,0 +1,428 @@
+{
+  "status": "passed",
+  "scope": "Compiled types and bodies of 12 named roots; all transitive dependencies traversed",
+  "roots": [
+    "Drk.Logicality.NativeArithmetic.inferTraceProof_sound_number",
+    "Drk.Logicality.NativeArithmetic.checkTraceProofCode_sound_number",
+    "Drk.Logicality.NativeArithmetic.checkNProof_traceCodeEmbedding",
+    "Drk.Logicality.NativeArithmetic.traceSupported_complete",
+    "Drk.Logicality.NativeArithmetic.traceSupported_uniformNProofTraceFormula",
+    "Drk.Logicality.NativeArithmetic.checkerInstance_codedTrace_iff",
+    "Drk.Logicality.NativeArithmetic.checkNProof_traceCertificateWitness",
+    "Drk.Logicality.NativeArithmetic.traceCertificatePacket_history",
+    "Drk.Logicality.NativeArithmetic.traceCertificatePacket_admissible_iff",
+    "Drk.Logicality.NativeArithmetic.traceCertificatePacket_four_returns",
+    "Drk.Logicality.NativeArithmetic.decode_encodeTraceProof",
+    "Drk.Logicality.NativeArithmetic.formulaRegisters_substituteNFormula"
+  ],
+  "checked_dependencies": 22266,
+  "local_dependencies": 1193,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "missing": [],
+  "local_opaque": [],
+  "declarations": [
+    {
+      "binders": [
+        {
+          "name": "p",
+          "proposition": false,
+          "type": "Drk.Logicality.NativeArithmetic.TraceProof"
+        },
+        {
+          "name": "\u03c6",
+          "proposition": false,
+          "type": "Drk.Logicality.NativeArithmetic.NFormula"
+        },
+        {
+          "name": "h",
+          "proposition": true,
+          "type": "Drk.Logicality.NativeArithmetic.inferTraceProof p = Option.some \u03c6"
+        },
+        {
+          "name": "\u03c1",
+          "proposition": false,
+          "type": "\u2115 \u2192 \u2115"
+        }
+      ],
+      "conclusion": "Drk.Logicality.NativeArithmetic.numberFormula \u03c1 \u03c6",
+      "name": "Drk.Logicality.NativeArithmetic.inferTraceProof_sound_number",
+      "type": "\u2200 (p : Drk.Logicality.NativeArithmetic.TraceProof) (\u03c6 : Drk.Logicality.NativeArithmetic.NFormula),\n  Drk.Logicality.NativeArithmetic.inferTraceProof p = Option.some \u03c6 \u2192\n    \u2200 (\u03c1 : \u2115 \u2192 \u2115), Drk.Logicality.NativeArithmetic.numberFormula \u03c1 \u03c6"
+    },
+    {
+      "binders": [
+        {
+          "name": "proofCode",
+          "proposition": false,
+          "type": "\u2115"
+        },
+        {
+          "name": "\u03c6",
+          "proposition": false,
+          "type": "Drk.Logicality.NativeArithmetic.NFormula"
+        },
+        {
+          "name": "h",
+          "proposition": true,
+          "type": "Drk.Logicality.NativeArithmetic.checkTraceProofCode proofCode (Drk.Logicality.NativeArithmetic.encodeNFormula \u03c6) =\n  Bool.true"
+        },
+        {
+          "name": "\u03c1",
+          "proposition": false,
+          "type": "\u2115 \u2192 \u2115"
+        }
+      ],
+      "conclusion": "Drk.Logicality.NativeArithmetic.numberFormula \u03c1 \u03c6",
+      "name": "Drk.Logicality.NativeArithmetic.checkTraceProofCode_sound_number",
+      "type": "\u2200 (proofCode : \u2115) (\u03c6 : Drk.Logicality.NativeArithmetic.NFormula),\n  Drk.Logicality.NativeArithmetic.checkTraceProofCode proofCode (Drk.Logicality.NativeArithmetic.encodeNFormula \u03c6) =\n      Bool.true \u2192\n    \u2200 (\u03c1 : \u2115 \u2192 \u2115), Drk.Logicality.NativeArithmetic.numberFormula \u03c1 \u03c6"
+    },
+    {
+      "binders": [
+        {
+          "name": "pCode",
+          "proposition": false,
+          "type": "\u2115"
+        },
+        {
+          "name": "\u03c6",
+          "proposition": false,
+          "type": "Drk.Logicality.NativeArithmetic.NFormula"
+        },
+        {
+          "name": "h",
+          "proposition": true,
+          "type": "Drk.Logicality.NativeArithmetic.checkNProof pCode (Drk.Logicality.NativeArithmetic.encodeNFormula \u03c6) = Bool.true"
+        }
+      ],
+      "conclusion": "\u2203 qCode,\n  Drk.Logicality.NativeArithmetic.checkTraceProofCode qCode (Drk.Logicality.NativeArithmetic.encodeNFormula \u03c6) =\n    Bool.true",
+      "name": "Drk.Logicality.NativeArithmetic.checkNProof_traceCodeEmbedding",
+      "type": "\u2200 (pCode : \u2115) (\u03c6 : Drk.Logicality.NativeArithmetic.NFormula),\n  Drk.Logicality.NativeArithmetic.checkNProof pCode (Drk.Logicality.NativeArithmetic.encodeNFormula \u03c6) = Bool.true \u2192\n    \u2203 qCode,\n      Drk.Logicality.NativeArithmetic.checkTraceProofCode qCode (Drk.Logicality.NativeArithmetic.encodeNFormula \u03c6) =\n        Bool.true"
+    },
+    {
+      "binders": [
+        {
+          "name": "\u03c6",
+          "proposition": false,
+          "type": "Drk.Logicality.NativeArithmetic.NFormula"
+        },
+        {
+          "name": "hclosed",
+          "proposition": true,
+          "type": "Drk.Logicality.NativeArithmetic.formulaRegisters \u03c6 = \u2205"
+        },
+        {
+          "name": "hsupported",
+          "proposition": true,
+          "type": "Drk.Logicality.NativeArithmetic.traceSupported \u03c6 = Bool.true"
+        },
+        {
+          "name": "\u03c1",
+          "proposition": false,
+          "type": "\u2115 \u2192 \u2115"
+        },
+        {
+          "name": "htrue",
+          "proposition": true,
+          "type": "Drk.Logicality.NativeArithmetic.numberFormula \u03c1 \u03c6"
+        }
+      ],
+      "conclusion": "\u2203 p, Drk.Logicality.NativeArithmetic.inferTraceProof p = Option.some \u03c6",
+      "name": "Drk.Logicality.NativeArithmetic.traceSupported_complete",
+      "type": "\u2200 (\u03c6 : Drk.Logicality.NativeArithmetic.NFormula),\n  Drk.Logicality.NativeArithmetic.formulaRegisters \u03c6 = \u2205 \u2192\n    Drk.Logicality.NativeArithmetic.traceSupported \u03c6 = Bool.true \u2192\n      \u2200 (\u03c1 : \u2115 \u2192 \u2115),\n        Drk.Logicality.NativeArithmetic.numberFormula \u03c1 \u03c6 \u2192\n          \u2203 p, Drk.Logicality.NativeArithmetic.inferTraceProof p = Option.some \u03c6"
+    },
+    {
+      "binders": [],
+      "conclusion": "Drk.Logicality.NativeArithmetic.traceSupported Drk.Logicality.NativeArithmetic.uniformNProofTraceFormula = Bool.true",
+      "name": "Drk.Logicality.NativeArithmetic.traceSupported_uniformNProofTraceFormula",
+      "type": "Drk.Logicality.NativeArithmetic.traceSupported Drk.Logicality.NativeArithmetic.uniformNProofTraceFormula = Bool.true"
+    },
+    {
+      "binders": [
+        {
+          "name": "proofCode",
+          "proposition": false,
+          "type": "\u2115"
+        },
+        {
+          "name": "formulaCode",
+          "proposition": false,
+          "type": "\u2115"
+        }
+      ],
+      "conclusion": "(\u2203 qCode,\n    Drk.Logicality.NativeArithmetic.checkTraceProofCode qCode\n        (Drk.Logicality.NativeArithmetic.encodeNFormula\n          (Drk.Logicality.NativeArithmetic.checkerInstance proofCode formulaCode)) =\n      Bool.true) \u2194\n  Drk.Logicality.NativeArithmetic.checkNProof proofCode formulaCode = Bool.true",
+      "name": "Drk.Logicality.NativeArithmetic.checkerInstance_codedTrace_iff",
+      "type": "\u2200 (proofCode formulaCode : \u2115),\n  (\u2203 qCode,\n      Drk.Logicality.NativeArithmetic.checkTraceProofCode qCode\n          (Drk.Logicality.NativeArithmetic.encodeNFormula\n            (Drk.Logicality.NativeArithmetic.checkerInstance proofCode formulaCode)) =\n        Bool.true) \u2194\n    Drk.Logicality.NativeArithmetic.checkNProof proofCode formulaCode = Bool.true"
+    },
+    {
+      "binders": [
+        {
+          "name": "compact",
+          "proposition": false,
+          "type": "Bool"
+        },
+        {
+          "name": "s",
+          "proposition": false,
+          "type": "(Drk.Logicality.NativeEquations.datum compact).State"
+        },
+        {
+          "name": "hs",
+          "proposition": true,
+          "type": "(Drk.Logicality.NativeEquations.datum compact).Admissible s"
+        },
+        {
+          "name": "\u03c1",
+          "proposition": false,
+          "type": "\u2115 \u2192 \u2115"
+        },
+        {
+          "name": "proofCode",
+          "proposition": false,
+          "type": "\u2115"
+        },
+        {
+          "name": "formulaCode",
+          "proposition": false,
+          "type": "\u2115"
+        },
+        {
+          "name": "h",
+          "proposition": true,
+          "type": "Drk.Logicality.NativeArithmetic.checkNProof proofCode formulaCode = Bool.true"
+        }
+      ],
+      "conclusion": "\u2203 qCode,\n  Drk.Logicality.NativeArithmetic.checkTraceProofCode qCode\n        (Drk.Logicality.NativeArithmetic.encodeNFormula\n          (Drk.Logicality.NativeArithmetic.checkerInstance proofCode formulaCode)) =\n      Bool.true \u2227\n    Drk.Logicality.NativeArithmetic.sourceView\n          (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode\n            (Drk.Logicality.NativeArithmetic.checkerInstance proofCode formulaCode)) =\n        s \u2227\n      (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode\n                (Drk.Logicality.NativeArithmetic.checkerInstance proofCode formulaCode)).content\n            (Sum.inr 1) =\n          Drk.Logicality.NativeArithmetic.naturalSection compact qCode \u2227\n        (Drk.Logicality.NativeArithmetic.executionDatum compact).Event\n            (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode\n              (Drk.Logicality.NativeArithmetic.checkerInstance proofCode formulaCode))\n            (Drk.Logicality.NativeArithmetic.traceCertificatePacket\n              ((Drk.Logicality.NativeEquations.datum compact).successor s) \u03c1 qCode\n              (Drk.Logicality.NativeArithmetic.checkerInstance proofCode formulaCode)) \u2227\n          Drk.Logicality.NativeArithmetic.StoredFormulaHolds\n            (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode\n              (Drk.Logicality.NativeArithmetic.checkerInstance proofCode formulaCode))",
+      "name": "Drk.Logicality.NativeArithmetic.checkNProof_traceCertificateWitness",
+      "type": "\u2200 {compact : Bool} (s : (Drk.Logicality.NativeEquations.datum compact).State),\n  (Drk.Logicality.NativeEquations.datum compact).Admissible s \u2192\n    \u2200 (\u03c1 : \u2115 \u2192 \u2115) (proofCode formulaCode : \u2115),\n      Drk.Logicality.NativeArithmetic.checkNProof proofCode formulaCode = Bool.true \u2192\n        \u2203 qCode,\n          Drk.Logicality.NativeArithmetic.checkTraceProofCode qCode\n                (Drk.Logicality.NativeArithmetic.encodeNFormula\n                  (Drk.Logicality.NativeArithmetic.checkerInstance proofCode formulaCode)) =\n              Bool.true \u2227\n            Drk.Logicality.NativeArithmetic.sourceView\n                  (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode\n                    (Drk.Logicality.NativeArithmetic.checkerInstance proofCode formulaCode)) =\n                s \u2227\n              (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode\n                        (Drk.Logicality.NativeArithmetic.checkerInstance proofCode formulaCode)).content\n                    (Sum.inr 1) =\n                  Drk.Logicality.NativeArithmetic.naturalSection compact qCode \u2227\n                (Drk.Logicality.NativeArithmetic.executionDatum compact).Event\n                    (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode\n                      (Drk.Logicality.NativeArithmetic.checkerInstance proofCode formulaCode))\n                    (Drk.Logicality.NativeArithmetic.traceCertificatePacket\n                      ((Drk.Logicality.NativeEquations.datum compact).successor s) \u03c1 qCode\n                      (Drk.Logicality.NativeArithmetic.checkerInstance proofCode formulaCode)) \u2227\n                  Drk.Logicality.NativeArithmetic.StoredFormulaHolds\n                    (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode\n                      (Drk.Logicality.NativeArithmetic.checkerInstance proofCode formulaCode))"
+    },
+    {
+      "binders": [
+        {
+          "name": "compact",
+          "proposition": false,
+          "type": "Bool"
+        },
+        {
+          "name": "s",
+          "proposition": false,
+          "type": "(Drk.Logicality.NativeEquations.datum compact).State"
+        },
+        {
+          "name": "hs",
+          "proposition": true,
+          "type": "(Drk.Logicality.NativeEquations.datum compact).Admissible s"
+        },
+        {
+          "name": "\u03c1",
+          "proposition": false,
+          "type": "\u2115 \u2192 \u2115"
+        },
+        {
+          "name": "qCode",
+          "proposition": false,
+          "type": "\u2115"
+        },
+        {
+          "name": "\u03c6",
+          "proposition": false,
+          "type": "Drk.Logicality.NativeArithmetic.NFormula"
+        },
+        {
+          "name": "h",
+          "proposition": true,
+          "type": "Drk.Logicality.NativeArithmetic.checkTraceProofCode qCode (Drk.Logicality.NativeArithmetic.encodeNFormula \u03c6) = Bool.true"
+        },
+        {
+          "name": "n",
+          "proposition": false,
+          "type": "\u2115"
+        }
+      ],
+      "conclusion": "(Drk.Logicality.NativeArithmetic.executionDatum compact).Event\n    ((Drk.Logicality.NativeArithmetic.executionDatum compact).orbit n\n      (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode \u03c6))\n    ((Drk.Logicality.NativeArithmetic.executionDatum compact).orbit (n + 1)\n      (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode \u03c6)) \u2227\n  Drk.Logicality.NativeArithmetic.StoredFormulaHolds\n      ((Drk.Logicality.NativeArithmetic.executionDatum compact).orbit n\n        (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode \u03c6)) \u2227\n    ((Drk.Logicality.NativeArithmetic.executionDatum compact).orbit n\n              (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode \u03c6)).content\n          (Sum.inr 0) =\n        Drk.Logicality.NativeArithmetic.naturalSection compact (Drk.Logicality.NativeArithmetic.encodeNFormula \u03c6) \u2227\n      ((Drk.Logicality.NativeArithmetic.executionDatum compact).orbit n\n                (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode \u03c6)).content\n            (Sum.inr 1) =\n          Drk.Logicality.NativeArithmetic.naturalSection compact qCode \u2227\n        \u2200 (j : \u2115),\n          ((Drk.Logicality.NativeArithmetic.executionDatum compact).orbit n\n                  (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode \u03c6)).content\n              (Sum.inr (j + 2)) =\n            Drk.Logicality.NativeArithmetic.naturalSection compact (\u03c1 j)",
+      "name": "Drk.Logicality.NativeArithmetic.traceCertificatePacket_history",
+      "type": "\u2200 {compact : Bool} (s : (Drk.Logicality.NativeEquations.datum compact).State),\n  (Drk.Logicality.NativeEquations.datum compact).Admissible s \u2192\n    \u2200 (\u03c1 : \u2115 \u2192 \u2115) (qCode : \u2115) (\u03c6 : Drk.Logicality.NativeArithmetic.NFormula),\n      Drk.Logicality.NativeArithmetic.checkTraceProofCode qCode (Drk.Logicality.NativeArithmetic.encodeNFormula \u03c6) =\n          Bool.true \u2192\n        \u2200 (n : \u2115),\n          (Drk.Logicality.NativeArithmetic.executionDatum compact).Event\n              ((Drk.Logicality.NativeArithmetic.executionDatum compact).orbit n\n                (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode \u03c6))\n              ((Drk.Logicality.NativeArithmetic.executionDatum compact).orbit (n + 1)\n                (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode \u03c6)) \u2227\n            Drk.Logicality.NativeArithmetic.StoredFormulaHolds\n                ((Drk.Logicality.NativeArithmetic.executionDatum compact).orbit n\n                  (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode \u03c6)) \u2227\n              ((Drk.Logicality.NativeArithmetic.executionDatum compact).orbit n\n                        (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode \u03c6)).content\n                    (Sum.inr 0) =\n                  Drk.Logicality.NativeArithmetic.naturalSection compact\n                    (Drk.Logicality.NativeArithmetic.encodeNFormula \u03c6) \u2227\n                ((Drk.Logicality.NativeArithmetic.executionDatum compact).orbit n\n                          (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode \u03c6)).content\n                      (Sum.inr 1) =\n                    Drk.Logicality.NativeArithmetic.naturalSection compact qCode \u2227\n                  \u2200 (j : \u2115),\n                    ((Drk.Logicality.NativeArithmetic.executionDatum compact).orbit n\n                            (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode \u03c6)).content\n                        (Sum.inr (j + 2)) =\n                      Drk.Logicality.NativeArithmetic.naturalSection compact (\u03c1 j)"
+    },
+    {
+      "binders": [
+        {
+          "name": "compact",
+          "proposition": false,
+          "type": "Bool"
+        },
+        {
+          "name": "s",
+          "proposition": false,
+          "type": "(Drk.Logicality.NativeEquations.datum compact).State"
+        },
+        {
+          "name": "\u03c1",
+          "proposition": false,
+          "type": "\u2115 \u2192 \u2115"
+        },
+        {
+          "name": "qCode",
+          "proposition": false,
+          "type": "\u2115"
+        },
+        {
+          "name": "\u03c6",
+          "proposition": false,
+          "type": "Drk.Logicality.NativeArithmetic.NFormula"
+        }
+      ],
+      "conclusion": "(Drk.Logicality.NativeArithmetic.executionDatum compact).Admissible\n    (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode \u03c6) \u2194\n  (Drk.Logicality.NativeEquations.datum compact).Admissible s",
+      "name": "Drk.Logicality.NativeArithmetic.traceCertificatePacket_admissible_iff",
+      "type": "\u2200 {compact : Bool} (s : (Drk.Logicality.NativeEquations.datum compact).State) (\u03c1 : \u2115 \u2192 \u2115) (qCode : \u2115)\n  (\u03c6 : Drk.Logicality.NativeArithmetic.NFormula),\n  (Drk.Logicality.NativeArithmetic.executionDatum compact).Admissible\n      (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode \u03c6) \u2194\n    (Drk.Logicality.NativeEquations.datum compact).Admissible s"
+    },
+    {
+      "binders": [
+        {
+          "name": "compact",
+          "proposition": false,
+          "type": "Bool"
+        },
+        {
+          "name": "s",
+          "proposition": false,
+          "type": "(Drk.Logicality.NativeEquations.datum compact).State"
+        },
+        {
+          "name": "hs",
+          "proposition": true,
+          "type": "(Drk.Logicality.NativeEquations.datum compact).Admissible s"
+        },
+        {
+          "name": "\u03c1",
+          "proposition": false,
+          "type": "\u2115 \u2192 \u2115"
+        },
+        {
+          "name": "qCode",
+          "proposition": false,
+          "type": "\u2115"
+        },
+        {
+          "name": "\u03c6",
+          "proposition": false,
+          "type": "Drk.Logicality.NativeArithmetic.NFormula"
+        }
+      ],
+      "conclusion": "(Drk.Logicality.NativeArithmetic.executionDatum compact).orbit 4\n    (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode \u03c6) =\n  Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode \u03c6",
+      "name": "Drk.Logicality.NativeArithmetic.traceCertificatePacket_four_returns",
+      "type": "\u2200 {compact : Bool} (s : (Drk.Logicality.NativeEquations.datum compact).State),\n  (Drk.Logicality.NativeEquations.datum compact).Admissible s \u2192\n    \u2200 (\u03c1 : \u2115 \u2192 \u2115) (qCode : \u2115) (\u03c6 : Drk.Logicality.NativeArithmetic.NFormula),\n      (Drk.Logicality.NativeArithmetic.executionDatum compact).orbit 4\n          (Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode \u03c6) =\n        Drk.Logicality.NativeArithmetic.traceCertificatePacket s \u03c1 qCode \u03c6"
+    },
+    {
+      "binders": [
+        {
+          "name": "p",
+          "proposition": false,
+          "type": "Drk.Logicality.NativeArithmetic.TraceProof"
+        }
+      ],
+      "conclusion": "Drk.Logicality.NativeArithmetic.decodeTraceProof (Drk.Logicality.NativeArithmetic.encodeTraceProof p) = Option.some p",
+      "name": "Drk.Logicality.NativeArithmetic.decode_encodeTraceProof",
+      "type": "\u2200 (p : Drk.Logicality.NativeArithmetic.TraceProof),\n  Drk.Logicality.NativeArithmetic.decodeTraceProof (Drk.Logicality.NativeArithmetic.encodeTraceProof p) = Option.some p"
+    },
+    {
+      "binders": [
+        {
+          "name": "i",
+          "proposition": false,
+          "type": "\u2115"
+        },
+        {
+          "name": "n",
+          "proposition": false,
+          "type": "\u2115"
+        },
+        {
+          "name": "\u03c6",
+          "proposition": false,
+          "type": "Drk.Logicality.NativeArithmetic.NFormula"
+        }
+      ],
+      "conclusion": "Drk.Logicality.NativeArithmetic.formulaRegisters (Drk.Logicality.NativeArithmetic.substituteNFormula i n \u03c6) =\n  (Drk.Logicality.NativeArithmetic.formulaRegisters \u03c6).erase i",
+      "name": "Drk.Logicality.NativeArithmetic.formulaRegisters_substituteNFormula",
+      "type": "\u2200 (i n : \u2115) (\u03c6 : Drk.Logicality.NativeArithmetic.NFormula),\n  Drk.Logicality.NativeArithmetic.formulaRegisters (Drk.Logicality.NativeArithmetic.substituteNFormula i n \u03c6) =\n    (Drk.Logicality.NativeArithmetic.formulaRegisters \u03c6).erase i"
+    }
+  ],
+  "verifier_direct_body_references": [
+    "Drk.Logicality.NativeArithmetic.TraceProof",
+    "Drk.Logicality.NativeArithmetic.inferTraceProof._mutual",
+    "PSum.inl",
+    "PSigma",
+    "Nat",
+    "Drk.Logicality.NativeArithmetic.NFormula",
+    "List"
+  ],
+  "required_dependency_paths": [
+    [
+      "Drk.Logicality.NativeArithmetic.checkerInstance_codedTrace_iff",
+      "Drk.Logicality.NativeArithmetic.checkerInstance_trace_iff",
+      "Drk.Logicality.NativeArithmetic.traceSupported_complete"
+    ],
+    [
+      "Drk.Logicality.NativeArithmetic.checkerInstance_codedTrace_iff",
+      "Drk.Logicality.NativeArithmetic.checkTraceProofCode_sound_number"
+    ],
+    [
+      "Drk.Logicality.NativeArithmetic.checkerInstance_codedTrace_iff",
+      "Drk.Logicality.NativeArithmetic.number_checkerInstance",
+      "Drk.Logicality.NativeArithmetic.number_checkerInstance._simp_1_3",
+      "Drk.Logicality.NativeArithmetic.number_uniformNProofTraceFormula"
+    ],
+    [
+      "Drk.Logicality.NativeArithmetic.traceSupported_complete",
+      "Drk.Logicality.NativeArithmetic.traceSupported_derivation",
+      "Drk.Logicality.NativeArithmetic.closedValue_of_termRegisters_eq_empty"
+    ],
+    [
+      "Drk.Logicality.NativeArithmetic.traceSupported_complete",
+      "Drk.Logicality.NativeArithmetic.traceSupported_derivation",
+      "Drk.Logicality.NativeArithmetic.inferTraceProof_bounded"
+    ],
+    [
+      "Drk.Logicality.NativeArithmetic.checkNProof_traceCertificateWitness",
+      "Drk.Logicality.NativeArithmetic.checkerInstance_codedTrace_iff"
+    ],
+    [
+      "Drk.Logicality.NativeArithmetic.checkNProof_traceCertificateWitness",
+      "Drk.Logicality.Datum.Admissible",
+      "Drk.Logicality.Datum.Output",
+      "Drk.FPL.ReproductiveSpecificationSymmetry.Specification"
+    ],
+    [
+      "Drk.Logicality.NativeArithmetic.traceCertificatePacket_history",
+      "Drk.Logicality.NativeArithmetic.formulaPacket_history"
+    ],
+    [
+      "Drk.Logicality.NativeArithmetic.checkerInstance_codedTrace_iff",
+      "Drk.Logicality.NativeArithmetic.checkTraceProofCode_encode",
+      "Drk.Logicality.NativeArithmetic.decode_encodeTraceProof"
+    ]
+  ],
+  "graph": {
+    "path": "papers/logicality/verification/representation-compiled-dependencies.json.gz",
+    "sha256": "596aef6a477737178325f5b4817f256890345fb526eec9b7b5beb11649314ce3",
+    "bytes": 1725658
+  },
+  "exporter": {
+    "path": "papers/logicality/verification/RepresentationDependencyAudit.lean",
+    "sha256": "e85215f57aab4ebf9edd39ca0149c33c13881637de62c4f5cc7f8734253b2b59",
+    "bytes": 4417
+  },
+  "reviewer": {
+    "path": "papers/logicality/verification/review_representation_dependencies.py",
+    "sha256": "8f622887c29ca9ee2dc6f5305bb9b3f3d7faffaf7c11795f5f3380aa79dae5d5",
+    "bytes": 5624
+  },
+  "log": {
+    "path": "papers/logicality/verification/representation-dependency-audit.log",
+    "sha256": "d577593b97d72a5757e246a374c08254aea492ce4f95c6422dde89488dedbe1f",
+    "bytes": 58
+  },
+  "boundary": "The existing checker is represented in the explicit finite TraceProof extension. Its own checker graph and self-representation, extracted certificate search, intended-theory identification, internal authority, and recursive native execution remain open."
+}

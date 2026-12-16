@@ -1,0 +1,72 @@
+All 10 owned declarations builtin/memo audited; 6 routes passed
+Concise.BisectorReadoutsDraft.polynomial_zero_iff_pairEta : ∀ (compact : Bool)
+  (a b x : Concise.HermitianCycles.Homogeneous),
+  Concise.BisectorDescent.FocusDomain compact a b →
+    Ne.{1} (Concise.HermitianCycles.signedHermitian compact x x) 0 →
+      Iff (Eq.{1} (Concise.BisectorDescent.polynomial compact a b x) 0)
+        (Eq.{1} (Concise.GramTriangle.pairEta compact x a) (Concise.GramTriangle.pairEta compact x b))
+Concise.BisectorReadoutsDraft.polynomial_zero_iff_quadrance : ∀ (compact : Bool)
+  (a b x : Concise.HermitianCycles.Homogeneous),
+  Concise.BisectorDescent.FocusDomain compact a b →
+    Ne.{1} (Concise.HermitianCycles.signedHermitian compact x x) 0 →
+      Iff (Eq.{1} (Concise.BisectorDescent.polynomial compact a b x) 0)
+        (Eq.{1} (Concise.QuadranceSpread.quadrance compact x a) (Concise.QuadranceSpread.quadrance compact x b))
+Concise.BisectorReadoutsDraft.polynomial_zero_iff_pointLineSpread : ∀ (compact : Bool)
+  (a b x : Concise.HermitianCycles.Homogeneous),
+  Concise.BisectorDescent.FocusDomain compact a b →
+    Ne.{1} (Concise.HermitianCycles.signedHermitian compact x x) 0 →
+      Iff (Eq.{1} (Concise.BisectorDescent.polynomial compact a b x) 0)
+        (Eq.{1} (Concise.QuadranceSpread.pointLineSpread compact x a)
+          (Concise.QuadranceSpread.pointLineSpread compact x b))
+Concise.BisectorReadoutsDraft.mem_bisector_iff_pairEta : ∀ (compact : Bool)
+  (a b x : Concise.HermitianCycles.Homogeneous),
+  Concise.BisectorDescent.FocusDomain compact a b →
+    Ne.{1} (Concise.HermitianCycles.signedHermitian compact x x) 0 →
+      ∀ (ha0 : Ne.{1} a 0) (hb0 : Ne.{1} b 0) (hx0 : Ne.{1} x 0),
+        Iff
+          (Membership.mem.{0, 0}
+            (Concise.BisectorDescent.bisector compact (Projectivization.mk.{0, 0} Complex a ha0)
+              (Projectivization.mk.{0, 0} Complex b hb0))
+            (Projectivization.mk.{0, 0} Complex x hx0))
+          (Eq.{1} (Concise.GramTriangle.pairEta compact x a) (Concise.GramTriangle.pairEta compact x b))
+Concise.BisectorReadoutsDraft.rayMap : LinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} Complex)
+    Concise.HermitianCycles.Homogeneous Concise.HermitianCycles.Homogeneous →
+  Concise.BisectorDescent.Ray → Concise.BisectorDescent.Ray
+Concise.BisectorReadoutsDraft.rayMap_mk : ∀
+  (g :
+    LinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} Complex) Concise.HermitianCycles.Homogeneous
+      Concise.HermitianCycles.Homogeneous)
+  (x : Concise.HermitianCycles.Homogeneous) (hx : Ne.{1} x 0),
+  Eq.{1} (Concise.BisectorReadoutsDraft.rayMap g (Projectivization.mk.{0, 0} Complex x hx))
+    (Projectivization.mk.{0, 0} Complex (g x) ⋯)
+Concise.BisectorReadoutsDraft.polynomial_unitary : ∀ (compact : Bool)
+  (g :
+    LinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} Complex) Concise.HermitianCycles.Homogeneous
+      Concise.HermitianCycles.Homogeneous),
+  (∀ (x y : Concise.HermitianCycles.Homogeneous),
+      Eq.{1} (Concise.HermitianCycles.signedHermitian compact (g x) (g y))
+        (Concise.HermitianCycles.signedHermitian compact x y)) →
+    ∀ (a b x : Concise.HermitianCycles.Homogeneous),
+      Eq.{1} (Concise.BisectorDescent.polynomial compact (g a) (g b) (g x))
+        (Concise.BisectorDescent.polynomial compact a b x)
+Concise.BisectorReadoutsDraft.zeroLocus_unitary_image : ∀ (compact : Bool)
+  (g :
+    LinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} Complex) Concise.HermitianCycles.Homogeneous
+      Concise.HermitianCycles.Homogeneous),
+  (∀ (x y : Concise.HermitianCycles.Homogeneous),
+      Eq.{1} (Concise.HermitianCycles.signedHermitian compact (g x) (g y))
+        (Concise.HermitianCycles.signedHermitian compact x y)) →
+    ∀ (a b : Concise.HermitianCycles.Homogeneous),
+      Eq.{1} (Set.image.{0, 0} (Concise.BisectorReadoutsDraft.rayMap g) (Concise.BisectorDescent.zeroLocus compact a b))
+        (Concise.BisectorDescent.zeroLocus compact (g a) (g b))
+Concise.BisectorReadoutsDraft.bisector_unitary_image : ∀ (compact : Bool)
+  (g :
+    LinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} Complex) Concise.HermitianCycles.Homogeneous
+      Concise.HermitianCycles.Homogeneous),
+  (∀ (x y : Concise.HermitianCycles.Homogeneous),
+      Eq.{1} (Concise.HermitianCycles.signedHermitian compact (g x) (g y))
+        (Concise.HermitianCycles.signedHermitian compact x y)) →
+    ∀ (A B : Concise.BisectorDescent.Ray),
+      Eq.{1} (Set.image.{0, 0} (Concise.BisectorReadoutsDraft.rayMap g) (Concise.BisectorDescent.bisector compact A B))
+        (Concise.BisectorDescent.bisector compact (Concise.BisectorReadoutsDraft.rayMap g A)
+          (Concise.BisectorReadoutsDraft.rayMap g B))

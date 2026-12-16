@@ -1,0 +1,8 @@
+Concise.ConstructiveCodecsDraft.decodeNFormulaFuel : Nat → Nat → Option.{0} Drk.Logicality.NativeArithmetic.NFormula
+Concise.ConstructiveCodecsDraft.decodeNFormula : Nat → Option.{0} Drk.Logicality.NativeArithmetic.NFormula
+Concise.ConstructiveCodecsDraft.decodeNFormulaFuel_eq : ∀ (fuel n : Nat),
+  LT.lt.{0} n fuel →
+    Eq.{1} (Concise.ConstructiveCodecsDraft.decodeNFormulaFuel fuel n)
+      (Drk.Logicality.NativeArithmetic.decodeNFormula n)
+Concise.ConstructiveCodecsDraft.decodeNFormula_eq : ∀ (n : Nat),
+  Eq.{1} (Concise.ConstructiveCodecsDraft.decodeNFormula n) (Drk.Logicality.NativeArithmetic.decodeNFormula n)

@@ -1,0 +1,98 @@
+[
+  {
+    "root": "Concise.RadialLogReadouts.normalizer_valid",
+    "required": [
+      "Concise.RadialLogReadouts.rawKernel_diagonal",
+      "Concise.RadialLogReadouts.diagonal_positive",
+      "Drk.FPL.KernelJetCarrier.kernel"
+    ],
+    "forbidden": [],
+    "forbidden_name_fragments": [
+      "MetricFromKernel",
+      "CH2Distance"
+    ]
+  },
+  {
+    "root": "Concise.RadialLogReadouts.normalized_origin_norm",
+    "required": [
+      "Concise.RadialLogReadouts.normalizedOverlap",
+      "Concise.RadialLogReadouts.rawKernel_origin",
+      "Concise.RadialLogReadouts.rawKernel_diagonal",
+      "Drk.FPL.KernelJetCarrier.kernel_origin"
+    ],
+    "forbidden": [],
+    "forbidden_name_fragments": [
+      "MetricFromKernel",
+      "CH2Distance"
+    ]
+  },
+  {
+    "root": "Concise.RadialLogReadouts.radial_contrast",
+    "required": [
+      "Concise.RadialLogReadouts.normalized_origin_norm",
+      "Concise.RadialLogReadouts.diagonal_positive",
+      "Real.log_sqrt",
+      "Real.log_pow"
+    ],
+    "forbidden": [],
+    "forbidden_name_fragments": [
+      "MetricFromKernel",
+      "CH2Distance"
+    ]
+  },
+  {
+    "root": "Concise.RadialLogReadouts.compact_log_readout",
+    "required": [
+      "Concise.RadialLogReadouts.compact_radial_contrast",
+      "Concise.RadialMoment.compact_radial_cos_sq",
+      "Concise.SignedMetricReadout.compact_metric_readout",
+      "Concise.CompactAngularDistance.angularDistance"
+    ],
+    "forbidden": [],
+    "forbidden_name_fragments": [
+      "MetricFromKernel",
+      "CH2Distance"
+    ]
+  },
+  {
+    "root": "Concise.RadialLogReadouts.noncompact_log_readout",
+    "required": [
+      "Concise.RadialLogReadouts.noncompact_radial_contrast",
+      "Concise.RadialMoment.noncompact_radial_cosh_sq",
+      "Concise.SignedMetricReadout.noncompact_metric_readout",
+      "Concise.HyperbolicMetric.distance"
+    ],
+    "forbidden": [],
+    "forbidden_name_fragments": [
+      "MetricFromKernel",
+      "CH2Distance"
+    ]
+  },
+  {
+    "root": "Concise.RadialLogReadouts.radial_contrast_pair",
+    "required": [
+      "Concise.RadialLogReadouts.compact_radial_contrast",
+      "Concise.RadialLogReadouts.noncompact_radial_contrast",
+      "Drk.FPL.KernelJetCarrier.kernel"
+    ],
+    "forbidden": [],
+    "forbidden_name_fragments": [
+      "MetricFromKernel",
+      "CH2Distance"
+    ]
+  },
+  {
+    "root": "Concise.RadialLogReadouts.radial_geodesic_readouts",
+    "required": [
+      "Concise.RadialLogReadouts.compact_log_readout",
+      "Concise.RadialLogReadouts.noncompact_log_readout",
+      "Concise.RadialMoment.rho_eq_tan_radius",
+      "Concise.RadialMoment.rho_eq_tanh_radius"
+    ],
+    "forbidden": [],
+    "forbidden_name_fragments": [
+      "MetricFromKernel",
+      "CH2Distance"
+    ]
+  }
+]

@@ -1,0 +1,90 @@
+Concise.ConstructiveEncodersDraft.encodeTraceProof : Drk.Logicality.NativeArithmetic.TraceProof → Nat
+'Concise.ConstructiveEncodersDraft.encodeTraceProof' does not depend on any axioms
+Concise.ConstructiveEncodersDraft.encodeTraceChildren : List.{0} Drk.Logicality.NativeArithmetic.TraceProof → Nat
+'Concise.ConstructiveEncodersDraft.encodeTraceChildren' does not depend on any axioms
+Concise.ConstructiveEncodersDraft.encode_base : ∀ (p : Drk.Logicality.NativeArithmetic.NProof),
+  Eq.{1} (Concise.ConstructiveEncodersDraft.encodeTraceProof (Drk.Logicality.NativeArithmetic.TraceProof.base p))
+    (HMul.hMul.{0, 0, 0} 7 (Drk.Logicality.NativeArithmetic.encodeNProof p))
+'Concise.ConstructiveEncodersDraft.encode_base' does not depend on any axioms
+Concise.ConstructiveEncodersDraft.encode_closed : ∀ (k : Nat) (a b : Drk.Logicality.NativeArithmetic.ATerm),
+  Eq.{1}
+    (Concise.ConstructiveEncodersDraft.encodeTraceProof
+      (Drk.Logicality.NativeArithmetic.TraceProof.closedNotLess k a b))
+    (HAdd.hAdd.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0} 7 (Nat.pair k (Drk.Logicality.NativeArithmetic.encodeEquation (Prod.mk.{0, 0} a b)))) 1)
+'Concise.ConstructiveEncodersDraft.encode_closed' does not depend on any axioms
+Concise.ConstructiveEncodersDraft.encode_conj : ∀ (p q : Drk.Logicality.NativeArithmetic.TraceProof),
+  Eq.{1} (Concise.ConstructiveEncodersDraft.encodeTraceProof (Drk.Logicality.NativeArithmetic.TraceProof.conj p q))
+    (HAdd.hAdd.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0} 7
+        (Nat.pair (Concise.ConstructiveEncodersDraft.encodeTraceProof p)
+          (Concise.ConstructiveEncodersDraft.encodeTraceProof q)))
+      2)
+'Concise.ConstructiveEncodersDraft.encode_conj' does not depend on any axioms
+Concise.ConstructiveEncodersDraft.encode_left : ∀ (p : Drk.Logicality.NativeArithmetic.TraceProof)
+  (ψ : Drk.Logicality.NativeArithmetic.NFormula),
+  Eq.{1} (Concise.ConstructiveEncodersDraft.encodeTraceProof (Drk.Logicality.NativeArithmetic.TraceProof.disjLeft p ψ))
+    (HAdd.hAdd.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0} 7
+        (Nat.pair (Concise.ConstructiveEncodersDraft.encodeTraceProof p)
+          (Drk.Logicality.NativeArithmetic.encodeNFormula ψ)))
+      3)
+'Concise.ConstructiveEncodersDraft.encode_left' does not depend on any axioms
+Concise.ConstructiveEncodersDraft.encode_right : ∀ (φ : Drk.Logicality.NativeArithmetic.NFormula)
+  (q : Drk.Logicality.NativeArithmetic.TraceProof),
+  Eq.{1} (Concise.ConstructiveEncodersDraft.encodeTraceProof (Drk.Logicality.NativeArithmetic.TraceProof.disjRight φ q))
+    (HAdd.hAdd.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0} 7
+        (Nat.pair (Drk.Logicality.NativeArithmetic.encodeNFormula φ)
+          (Concise.ConstructiveEncodersDraft.encodeTraceProof q)))
+      4)
+'Concise.ConstructiveEncodersDraft.encode_right' does not depend on any axioms
+Concise.ConstructiveEncodersDraft.encode_exists : ∀ (i n : Nat) (body : Drk.Logicality.NativeArithmetic.NFormula)
+  (p : Drk.Logicality.NativeArithmetic.TraceProof),
+  Eq.{1}
+    (Concise.ConstructiveEncodersDraft.encodeTraceProof
+      (Drk.Logicality.NativeArithmetic.TraceProof.existsIntro i n body p))
+    (HAdd.hAdd.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0} 7
+        (Nat.pair i
+          (Nat.pair n
+            (Nat.pair (Drk.Logicality.NativeArithmetic.encodeNFormula body)
+              (Concise.ConstructiveEncodersDraft.encodeTraceProof p)))))
+      5)
+'Concise.ConstructiveEncodersDraft.encode_exists' does not depend on any axioms
+Concise.ConstructiveEncodersDraft.encode_bounded : ∀ (i k : Nat) (bound : Drk.Logicality.NativeArithmetic.ATerm)
+  (row : Drk.Logicality.NativeArithmetic.NFormula) (ps : List.{0} Drk.Logicality.NativeArithmetic.TraceProof),
+  Eq.{1}
+    (Concise.ConstructiveEncodersDraft.encodeTraceProof
+      (Drk.Logicality.NativeArithmetic.TraceProof.bounded i k bound row ps))
+    (HAdd.hAdd.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0} 7
+        (Nat.pair i
+          (Nat.pair k
+            (Nat.pair (Drk.Logicality.NativeArithmetic.encodeATerm bound)
+              (Nat.pair (Drk.Logicality.NativeArithmetic.encodeNFormula row)
+                (Concise.ConstructiveEncodersDraft.encodeTraceChildren ps))))))
+      6)
+'Concise.ConstructiveEncodersDraft.encode_bounded' does not depend on any axioms
+Concise.ConstructiveEncodersDraft.children_nil : Eq.{1}
+  (Concise.ConstructiveEncodersDraft.encodeTraceChildren List.nil.{0}) 0
+'Concise.ConstructiveEncodersDraft.children_nil' does not depend on any axioms
+Concise.ConstructiveEncodersDraft.children_cons : ∀ (p : Drk.Logicality.NativeArithmetic.TraceProof)
+  (ps : List.{0} Drk.Logicality.NativeArithmetic.TraceProof),
+  Eq.{1} (Concise.ConstructiveEncodersDraft.encodeTraceChildren (List.cons.{0} p ps))
+    (HAdd.hAdd.{0, 0, 0}
+      (Nat.pair (Concise.ConstructiveEncodersDraft.encodeTraceProof p)
+        (Concise.ConstructiveEncodersDraft.encodeTraceChildren ps))
+      1)
+'Concise.ConstructiveEncodersDraft.children_cons' does not depend on any axioms
+Concise.ConstructiveEncodersDraft.encodeTraceProof_eq : ∀ (p : Drk.Logicality.NativeArithmetic.TraceProof),
+  Eq.{1} (Concise.ConstructiveEncodersDraft.encodeTraceProof p) (Drk.Logicality.NativeArithmetic.encodeTraceProof p)
+'Concise.ConstructiveEncodersDraft.encodeTraceProof_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Concise.ConstructiveEncodersDraft.encodeTraceChildren_eq : ∀ (ps : List.{0} Drk.Logicality.NativeArithmetic.TraceProof),
+  Eq.{1} (Concise.ConstructiveEncodersDraft.encodeTraceChildren ps)
+    (Drk.Logicality.NativeArithmetic.encodeTraceChildren ps)
+'Concise.ConstructiveEncodersDraft.encodeTraceChildren_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

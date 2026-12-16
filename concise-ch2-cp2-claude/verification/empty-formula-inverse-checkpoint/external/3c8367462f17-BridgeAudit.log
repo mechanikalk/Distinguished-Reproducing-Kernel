@@ -1,0 +1,12 @@
+Concise.ConstructiveCertifiedSoundness.encoded_sound : ∀ (q : Nat) (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Eq.{1} (Concise.ConstructiveCodecs.checkTraceProofCode q (Drk.Logicality.NativeArithmetic.encodeNFormula φ)) true →
+    ∀ (ρ : Nat → Nat), Drk.Logicality.NativeArithmetic.numberFormula ρ φ
+Concise.ConstructiveCertifiedSoundness.legacy_checked_sound : ∀ (q : Nat)
+  (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Eq.{1} (Drk.Logicality.NativeArithmetic.checkTraceProofCode q (Drk.Logicality.NativeArithmetic.encodeNFormula φ))
+      true →
+    ∀ (ρ : Nat → Nat), Drk.Logicality.NativeArithmetic.numberFormula ρ φ
+'Concise.ConstructiveCertifiedSoundness.encoded_sound' does not depend on any axioms
+'Concise.ConstructiveCertifiedSoundness.legacy_checked_sound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

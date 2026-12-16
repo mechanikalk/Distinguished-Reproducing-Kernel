@@ -1,0 +1,104 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometric-recovery/phase-recovery/NativeSelectionReturn.lean:61:21: error(lean.unknownIdentifier): Unknown constant `Fin.zero_ne_succ`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometric-recovery/phase-recovery/NativeSelectionReturn.lean:63:6: error: `grind` failed
+case grind.2
+m : Nat
+a : Scalar
+n : Nat
+ih : ∀ (x : Vec n) (j : Fin n), (sum n fun i => x i * star (if i = j then a else 0)) = x j * star a
+x : Vec (n + 1)
+j_1 : Fin (n + 1)
+j : Fin n
+h : (sum n fun i => (fun i => x i.succ) i * star (if i = j then a else 0)) = x j.succ * star a
+h_1 :
+  ¬x 0 * NativeCauchyScalars.star (if 0 = j.succ then a else 0) + x j.succ * NativeCauchyScalars.star a =
+      x j.succ * NativeCauchyScalars.star a
+h_2 : ¬0 = j.succ
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ∀ (x : Fin n → NativeCauchyScalars.CompletedScalar) (j : Fin n),
+          (sum n fun i => x i * NativeCauchyScalars.star (if i = j then a else 0)) = x j * NativeCauchyScalars.star a
+    [prop] (sum n fun i => x i.succ * NativeCauchyScalars.star (if i = j then a else 0)) =
+          x j.succ * NativeCauchyScalars.star a
+    [prop] ¬x 0 * NativeCauchyScalars.star (if 0 = j.succ then a else 0) + x j.succ * NativeCauchyScalars.star a =
+            x j.succ * NativeCauchyScalars.star a
+    [prop] -1 * ↑n + ↑j.succ ≤ 0
+    [prop] ↑j.succ = ↑j + 1
+    [prop] -1 * ↑n + ↑j + 1 ≤ 0
+    [prop] ↑j.succ = ↑↑j.succ
+    [prop] ↑j = ↑↑j
+    [prop] ↑j + 1 ≤ n
+    [prop] ↑j.succ ≤ n
+    [prop] ¬0 = j.succ
+    [prop] ¬↑0 = ↑j.succ
+    [prop] ↑0 ≤ n
+  [eqc] True propositions
+    [prop] NeZero (n + 1)
+    [prop] -1 * ↑n + ↑j + 1 ≤ 0
+    [prop] -1 * ↑n + ↑j.succ ≤ 0
+    [prop] ∀ (x : Fin n → NativeCauchyScalars.CompletedScalar) (j : Fin n),
+          (sum n fun i => x i * NativeCauchyScalars.star (if i = j then a else 0)) = x j * NativeCauchyScalars.star a
+    [prop] ↑j.succ ≤ n
+    [prop] ↑0 ≤ n
+    [prop] ↑j + 1 ≤ n
+  [eqc] False propositions
+    [prop] x 0 * NativeCauchyScalars.star (if 0 = j.succ then a else 0) + x j.succ * NativeCauchyScalars.star a =
+          x j.succ * NativeCauchyScalars.star a
+    [prop] 0 = j.succ
+    [prop] ↑0 = ↑j.succ
+  [eqc] Equivalence classes
+    [eqc] {sum n fun i => x i.succ * NativeCauchyScalars.star (if i = j then a else 0),
+        x j.succ * NativeCauchyScalars.star a}
+    [eqc] {1,
+        (x 0 * NativeCauchyScalars.star (if 0 = j.succ then a else 0) + x j.succ * NativeCauchyScalars.star a -
+            x j.succ * NativeCauchyScalars.star a) *
+          (x 0 * NativeCauchyScalars.star (if 0 = j.succ then a else 0) + x j.succ * NativeCauchyScalars.star a -
+              x j.succ * NativeCauchyScalars.star a)⁻¹}
+    [eqc] {↑j.succ, ↑j + 1}
+    [eqc] others
+      [eqc] {0, if 0 = j.succ then a else 0}
+      [eqc] {↑j, ↑↑j}
+      [eqc] {↑j.succ, ↑↑j.succ, ↑(↑j + 1)}
+  [cases] Case analyses
+    [cases] [2/2]: if 0 = j.succ then a else 0
+      [cases] source: Initial goal
+  [ematch] E-matching patterns
+    [thm] Fin.val_succ: [@Fin.succ #1 #0]
+    [thm] Lean.Grind.toInt_fin: [@Lean.Grind.ToInt.toInt (Fin #1) _ _ #0]
+    [thm] Fin.val_sub: [@Fin.val #2 (@HSub.hSub (Fin _) (Fin _) (Fin _) _ #1 #0)]
+    [thm] Fin.isLt: [@Fin.val #1 #0]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] m := 3
+    [assign] n := 1
+    [assign] j := 0
+    [assign] j.succ := 1
+  [ring] Ring `NativeCauchyScalars.CompletedScalar`
+    [basis] Basis
+      [_] x 0 * NativeCauchyScalars.star (if 0 = j.succ then a else 0) *
+                (x 0 * NativeCauchyScalars.star (if 0 = j.succ then a else 0) + x j.succ * NativeCauchyScalars.star a -
+                    x j.succ * NativeCauchyScalars.star a)⁻¹ +
+              -1 =
+            0
+[grind] Issues
+  [issue] failed to create E-match local theorem for
+        ∀ (x : Fin n → NativeCauchyScalars.CompletedScalar) (j : Fin n),
+          (sum n fun i => x i * NativeCauchyScalars.star (if i = j then a else 0)) = x j * NativeCauchyScalars.star a
+[grind] Diagnostics
+  [thm] E-Matching instances
+    [thm] Fin.isLt ↦ 3
+    [thm] Lean.Grind.toInt_fin ↦ 2
+    [thm] Fin.val_succ ↦ 1
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometric-recovery/phase-recovery/NativeSelectionReturn.lean:61:38: error: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  simp only [̵s̵u̵m̵,̵F̵i̵n̵.̵z̵e̵r̵o̵_̵n̵e̵_̵s̵u̵c̵c̵,̵i̵f̵_̵f̵a̵l̵s̵e̵,̵s̵t̵a̵r̵_̵z̵e̵r̵o̵,̵F̵i̵n̵.̵s̵u̵c̵c̵_̵i̵n̵j̵]̵[̲s̲u̲m̲,̲ ̲F̲i̲n̲.̲z̲e̲r̲o̲_̲n̲e̲_̲s̲u̲c̲c̲,̲ ̲s̲t̲a̲r̲_̲z̲e̲r̲o̲,̲ ̲F̲i̲n̲.̲s̲u̲c̲c̲_̲i̲n̲j̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometric-recovery/phase-recovery/NativeSelectionReturn.lean:61:47: error: This simp argument is unused:
+  star_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [̵s̵u̵m̵,̵F̵i̵n̵.̵z̵e̵r̵o̵_̵n̵e̵_̵s̵u̵c̵c̵,̵i̵f̵_̵f̵a̵l̵s̵e̵,̵s̵t̵a̵r̵_̵z̵e̵r̵o̵,̵F̵i̵n̵.̵s̵u̵c̵c̵_̵i̵n̵j̵]̵[̲s̲u̲m̲,̲ ̲F̲i̲n̲.̲z̲e̲r̲o̲_̲n̲e̲_̲s̲u̲c̲c̲,̲ ̲i̲f̲_̲f̲a̲l̲s̲e̲,̲ ̲F̲i̲n̲.̲s̲u̲c̲c̲_̲i̲n̲j̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

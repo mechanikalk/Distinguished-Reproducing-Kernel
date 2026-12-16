@@ -1,0 +1,67 @@
+{
+  "scope": "Alternatives to a whole-carrier two-term return for a normalized carried orthopair",
+  "client_date": "2026-10-08",
+  "build": {
+    "command": "lake build",
+    "exit_code": 0,
+    "jobs": 3639,
+    "log": "checks/alternative-return-build.log"
+  },
+  "targeted_checks": {
+    "command": "lake env lean -DwarningAsError=true checks/PolynomialReturnAuditChecks.lean",
+    "exit_code": 0,
+    "axiom_reports": 12,
+    "dependencies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "examples": 1,
+    "raw_log": "checks/alternative-return-axioms.log",
+    "full_repository_axiom_suite_rerun": false
+  },
+  "diagnostics": {
+    "report": "checks/alternative-return-diagnostics.json",
+    "exact_checks": 1456,
+    "dimensions": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frames": [
+      "coordinate",
+      "Gaussian rational conjugated"
+    ],
+    "recursive_steps_per_survivor": 8,
+    "finite_cycle_assumed": false
+  },
+  "manuscript": {
+    "path": "papers/no-free-parameters/revisions/boost-exploration-v1.tex",
+    "native_compile": "success",
+    "visual_pdf_inspection": false
+  },
+  "main_results": [
+    "For a skew generator satisfying Q^3=-Q, the active projector is -Q^2; powers reduce to three coefficients.",
+    "The real polynomial family has Gram (alpha^2+beta^2)P+gamma^2(I-P).",
+    "First/second Taylor truncations have exact nonzero Gram defects for nonzero real steps and nonzero active block.",
+    "The exponential-form polynomial preserves both signed canonical kernels; it is not excluded by these matrix requirements.",
+    "Exact finite tests include carrier determinant, sections, complete transported frames, and pair/return regeneration."
+  ],
+  "limits": [
+    "The matrix family assumes its rotation-block structure; it is not derived universally from the abstract datum.",
+    "The determinant classification, Cayley/exponential identity, and third-order Taylor exception are analytic manuscript derivations; finite instances do not substitute for arbitrary-dimensional Lean theorems.",
+    "Neither a full higher-dimensional DRK realization nor its universal exclusion is established."
+  ],
+  "sha256": {
+    "Drk/Papers/NoFreeParameters/PolynomialReturnAudit.lean": "6dfbea403250164c0a3248fa9c19cc4eeb1ec9ff9ac7de12d7f45ac644515627",
+    "checks/PolynomialReturnAuditChecks.lean": "882bf260fc24c450ce0efeb491b0482f11819ddc4ab6b6963a150fef348aa073",
+    "scripts/check_alternative_returns.py": "c124982fab713f7846c0765f05f643657d44b6309778ff275d7da5b0c2b321f5",
+    "checks/alternative-return-diagnostics.json": "4ec10a7961258bf923af6eb881f3d2f0d8e998cfc64bec825934de3bf82abef1",
+    "Drk/Papers/NoFreeParameters.lean": "3b2d07d2c4dea66cf10c93a00de0c9432e8f2265330871d58e09db2c8c6c6e66",
+    "scripts/check_lean_axioms.py": "f1c23f2d00335f27eb1cd5db86dfadb3b70dfa11143123189e6964a9e06059de",
+    "Makefile": "018ac7c7d53f314d5510ea5138955c939438e301410fdb765569be3b9b700dad",
+    "papers/no-free-parameters/revisions/boost-exploration-v1.tex": "80d26aff4283c2723f759419a6fa490f9587366119be6611639dd1061179914a"
+  }
+}

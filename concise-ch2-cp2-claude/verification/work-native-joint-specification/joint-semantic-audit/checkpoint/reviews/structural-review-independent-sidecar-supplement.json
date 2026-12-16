@@ -1,0 +1,94 @@
+{
+  "status": "passed",
+  "reviewer": "/root/structural_review",
+  "unresolved": [],
+  "base_review": {
+    "path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/reviews/structural-review-independent-semantic-review.json",
+    "sha256": "9457ad2ebabb9e878384f678650caa0fb89e36527ca9707b637b71827485c070"
+  },
+  "scope": "This supplement resolves the primary-artifact-only limitation in the audit-2 review by independently checking audit-3 bindings for every present and absent import sidecar. It inherits unchanged source, ownership, graph, axiom and fixed-provider findings from the base review.",
+  "runner_review": [
+    "Same original compiled proof and private import forest. Same collector except output directory. No module/proof rebuild.",
+    "Runner enumerates four sidecar paths per resolved imported primary artifact before collector execution, records present hashes and absent paths, binds the sidecar manifest and every present sidecar into inputs.json, and rechecks both presence and hashes after execution.",
+    "Reviewed Lean 4.29.1 Environment.findOLeanParts: server/private parts are resolved from the selected primary artifact; IR resolves beside the primary artifact. The enumerated paths therefore cover these artifact loads. Ilean is also bound conservatively.",
+    "Strict collector command retains warningAsError=true and documented -s 262144 stack only. Result success requires unchanged sidecars, all ordinary bound files unchanged, all actual imports bound and probe/actual module-set equality.",
+    "Route helper keeps the exact audited semantic policy and adds sidecar success assertions/reporting. The arbitrary-proof alias exception and source numeric helper exception are unchanged."
+  ],
+  "independent_current_verification": {
+    "audit_input_files_rehashed": 33388,
+    "actual_primary_imports_re_resolved": 5626,
+    "sidecar_locations": 22504,
+    "present_sidecars_rehashed": 21905,
+    "absent_sidecars_rechecked": 599,
+    "sidecars_by_extension_and_presence": {
+      ".olean.private": {
+        "present": 5461,
+        "absent": 165
+      },
+      ".olean.server": {
+        "present": 5461,
+        "absent": 165
+      },
+      ".ilean": {
+        "present": 5522,
+        "absent": 104
+      },
+      ".ir": {
+        "present": 5461,
+        "absent": 165
+      }
+    },
+    "unchanged_exports_independently_rehashed": {
+      "full-graph.json": "22be30fe958ffc66e417c5cd475d6c2626e901b3f68bec449dfd2626293bdc15",
+      "compiled-inventory.json": "9667c40821097085f4d785cb91232ee79ffc70182fefc3d307fab5a32bc2f87f",
+      "owned-axioms.json": "9a069c6690d6d28eb3ba982323c896d72c7c6631c08ee9dc1908884c22b94e34",
+      "owned-expression-fingerprints.json": "64c7653a4030bff536573f5d4da3e613c3abc8e57a850d4debe24b82aa3cd968",
+      "imported-drk-theorem-inventory.json": "836ae0bc9d2f9b783d044242c0ef2bbeaf2dfc24b4f77aec05f8f5dd5e132a07",
+      "imported-modules.json": "f06e1738c48b2ba835654a63ea1f43579b15ecbb3c38316f527329af11edfd49"
+    },
+    "owned_theorems": 5,
+    "graph_nodes": 55720,
+    "unique_union_edges": 551332,
+    "owned_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "published_route_paths_independently_validated": 24,
+    "fixed_corollaries_each_retain_all_569_node_checks": true,
+    "arbitrary_proof_boundaries_exclude_fixed_certificate_providers": true,
+    "artifact_only_source_exception_unchanged": [
+      "Lake.Util.Casing"
+    ]
+  },
+  "remaining_foundation_boundary": "ComplexInterpretation or original GluedAdmitted remains explicit. Mathlib and three standard Lean axioms remain in these semantic theorems. The separate raw structural certificate acceptance has empty axiom closure; this supplement does not transfer that fact to semantic meaning.",
+  "reviewed_sha256": {
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/reviews/structural-review-independent-semantic-review.json": "9457ad2ebabb9e878384f678650caa0fb89e36527ca9707b637b71827485c070",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/reviews/independent_sidecar_supplement.py": "2f6343e3a5368259df5e3eea17948380fc7b73bd5a677f509e2ad6047b5dce3f",
+    "/Users/socrates/.elan/manual-toolchains/lean-4.29.1-direct/src/lean/Lean/Environment.lean": "7f55f62707861d49fdae1a2805b00ae430a7abcea86a0730d4d5c45331e9417e",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-2/Audit.lean": "9a0e2e71e6bb05e48ef1f057433c2ef105aa15da8497c05b6195bf845f903ba2",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-2/run.py": "538bf8727c41cef09da50e4ba38876bfaf3e2c2a30e28d507ce3b16f12bee261",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-2/check_routes.py": "6d1e7e5b3c2b5917af51cb1c8a0df162b2488f87c88688e96167aa32b7631597",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-2/summary.json": "8025d387957258d2b3460e737130058b913e509089f82f3cddc14d14b79da063",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-3/Audit.lean": "f4340f9d58348d176cb1212820cb9cbcfd22dd722d7ba0244e09626357f4bba0",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-3/run.py": "91fe151eba79354e8cd0097a8ea6ec57550829aa1a9b34d5927fd2cbdfdb581c",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-3/inputs.json": "5972220ffcb78a55c9ada2b2de54e13784ffe30460a4004c3b71534b0aab42ca",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-3/result.json": "21c54b62be828aec76c863120cd6fc71c2e20a95f39bdd11369d078b2465abcd",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-3/import-sidecars.json": "8cdd98c9393bbc214f76ec6e5d34b53638c9a7692128e7f4a8728e8142dd5792",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-3/resolved-import-artifacts.json": "a60a0c7e7b2d02697ea08a9c3ad2def2ce512bd29a2c6cedeff2df293f53641e",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-3/output.log": "2c98a9c5c40528d92949ba7cf766d84746d045fed0d24e7f589639ddccb64312",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-3/check_routes.py": "656a0ac3c2d1cfa2bac0d31897de798c2cbe619bfab7b165d8461d9bcabba7c6",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-3/summary.json": "5eef65f93a5cfd2941adc64cf52ad987ef88bed066abea2ee2f4522cecf39d56",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-3/all-owned-route-gates.json": "a988fd76dab0cfb6f12d722cb25ab1e0be31aacb0fb8d2c1ed62b703540e2444",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-3/route-paths.json": "f4ce271d67b1ae5f28f474acbc711193de0c97099edc43b823606cad40706a7b",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-3/context-policy-provenance.json": "73b5e55748d3422e184c35eacc838c05fcf7b0f229e063913e5569d8d0fb828e",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-3/unchanged-audit-2-exports.json": "14957ec12be31f3f2b09511bda81bd0c97d616cb47cadaaf2bebd2c7ab68680f",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-3/full-graph.json": "22be30fe958ffc66e417c5cd475d6c2626e901b3f68bec449dfd2626293bdc15",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-3/compiled-inventory.json": "9667c40821097085f4d785cb91232ee79ffc70182fefc3d307fab5a32bc2f87f",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-3/owned-axioms.json": "9a069c6690d6d28eb3ba982323c896d72c7c6631c08ee9dc1908884c22b94e34",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-3/owned-expression-fingerprints.json": "64c7653a4030bff536573f5d4da3e613c3abc8e57a850d4debe24b82aa3cd968",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-3/imported-drk-theorem-inventory.json": "836ae0bc9d2f9b783d044242c0ef2bbeaf2dfc24b4f77aec05f8f5dd5e132a07",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/joint-semantic-audit/audit-3/imported-modules.json": "f06e1738c48b2ba835654a63ea1f43579b15ecbb3c38316f527329af11edfd49"
+  },
+  "writes": "Only the supplement helper and JSON report under joint-semantic-audit/reviews; no bound input, proof, artifact or audit output changed."
+}

@@ -1,0 +1,12 @@
+from pathlib import Path
+import hashlib,json,os,subprocess,time,sys,shutil
+D=Path(__file__).resolve().parent;J=D.parent;Q=J/'joint-proof';B=D/'emit-1';assert not B.exists();B.mkdir();sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();files={};root_inputs=json.loads((Q/'specification-probe-1/inputs.json').read_text());historical_builder=[]
+for k,h in root_inputs.items():
+ p=Path(k)
+ if p.suffix=='.py':historical_builder.append({'path':k,'historical_sha256':h,'current_sha256':sha(p)});continue
+ assert sha(p)==h,(k,'proof input drift');files[k]=h
+for p in [D/'Emit.lean',D/'run_emit.py',Q/'NativeJointSpecificationProbe.lean',Q/'NativeJointSpecificationProbe.olean',Q/'specification-probe-1/inputs.json',Q/'specification-probe-1/result.json',Q/'specification-probe-1/LEAN_PATH']:files[str(p)]=sha(p)
+r0=json.loads((Q/'specification-probe-1/result.json').read_text());assert r0['exit_code']==0 and r0['bound_inputs_unchanged'];assert r0['source_sha256']==sha(Q/'NativeJointSpecificationProbe.lean') and r0['artifact_sha256']==sha(Q/'NativeJointSpecificationProbe.olean')
+lp=(Q/'specification-probe-1/LEAN_PATH').read_text().strip();cmd=['/Users/socrates/.elan/manual-toolchains/lean-4.29.1-direct/bin/lean','-DwarningAsError=true',str(D/'Emit.lean')];shutil.copy2(D/'Emit.lean',B/'source.lean');shutil.copy2(D/'run_emit.py',B/'run_emit.py');(B/'inputs.json').write_text(json.dumps({'files':files,'command':cmd,'LEAN_PATH':lp,'historical_root_builder_context':historical_builder},indent=2)+'\n');start=time.monotonic()
+with (B/'output.log').open('w') as f:p=subprocess.run(cmd,env={**os.environ,'LEAN_PATH':lp},stdout=f,stderr=subprocess.STDOUT)
+same=all(sha(Path(k))==h for k,h in files.items());outputs={str(x):sha(x) for x in [D/'NativeJointSpecificationLiteral.lean',D/'emission.json'] if x.is_file()};r={'status':'passed' if p.returncode==0 and same and len(outputs)==2 else 'failed','exit_code':p.returncode,'seconds':time.monotonic()-start,'inputs_sha256':sha(B/'inputs.json'),'bound_inputs_unchanged':same,'output_sha256':outputs,'scope':'Untrusted runtime emission only. Exact original target and source certificate remain unchanged; emitted data requires independent kernel acceptance.'};(B/'result.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r));print((B/'output.log').read_text()[-4000:]);print((D/'emission.json').read_text() if (D/'emission.json').exists() else 'no emission output');sys.exit(0 if r['status']=='passed' else 1)

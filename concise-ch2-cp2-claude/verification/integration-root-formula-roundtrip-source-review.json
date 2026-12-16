@@ -1,0 +1,22 @@
+{
+  "status": "passed-exact-sources-read-only-scope-review-awaiting-exhaustive-audit",
+  "reviewer": "root",
+  "sources_sha256": {
+    "PairingRoundtripDraft.lean": "0718110576f9030690b739b94507ef0a719e17fce718869113a3db54180e6bb6",
+    "FormulaRoundtripDraft.lean": "2b91500552144c0827fe608acd4c73ec3a6053d00f105912d68ed885fd627beb"
+  },
+  "scope_checks": [
+    "Nat.pair and Nat.unpair definitions remain unchanged. Own pairing inverse follows bounds for the actual Nat.sqrt/Newton implementation, with actual initial bit-shift/log2 estimate.",
+    "Newton lower proof handles every initial guess; upper proof requires and propagates exactly its stated numerical bound. The reciprocal denominator positivity guard in newton_upper is explicit and derived at recursive use.",
+    "The proof does not assume sqrt correctness or the desired pairing inverse as a hypothesis.",
+    "All four original arithmetic term constructors, both equation components and all five formula constructors are included; references and existential register indices are unchanged.",
+    "Encoded-size fuel requirements are internal induction bounds; all three public decoder/encoder inverse wrappers have no extra premises.",
+    "Both tagged quotient/remainder and pair-coordinate bounds apply to exact original numeric encodings; no new code assignment or syntax restriction."
+  ],
+  "boundaries": [
+    "Source uses standard Nat arithmetic/tactics and actual sqrt equation unfolding; final compiled audit must report the actual remaining axioms.",
+    "This is an encode/decode inverse for ATerm/Equation/NFormula, not all proof-tree/list encodings.",
+    "No change to checker semantics, geometric state/ProofMember or scalar foundations."
+  ],
+  "independent_compile": false
+}

@@ -1,0 +1,77 @@
+{
+  "source_sha256": "9cf45e2738f14066bcea13390ba69c37d0deb6c0201f7f44a80c72de35b57b6f",
+  "artifact_sha256": "d66bcdb6d646e13feed32d8e430e67ee20fbfce16b6118a56080ab2f0a8df213",
+  "audit_source_sha256": "24c82c74787a2c26759acbb152190af9a2dc3e5604770aa5b52c2a647eae2d19",
+  "memo_source_sha256": "8a0d4329c17624951504c0181df5a7d4692db1dfe8b1dd7885110e29c4d16648",
+  "headers": [
+    "Concise.PhaseAmbiguity.zeta",
+    "Concise.PhaseAmbiguity.zeta_cube",
+    "Concise.PhaseAmbiguity.zeta_ne_one",
+    "Concise.PhaseAmbiguity.phaseForm",
+    "Concise.PhaseAmbiguity.phaseForm_compatible",
+    "Concise.PhaseAmbiguity.phaseForm_ne_signed",
+    "Concise.PhaseAmbiguity.phaseForm_normalized",
+    "Concise.PhaseAmbiguity.phaseForm_projector",
+    "Concise.PhaseAmbiguity.phaseForm_quadrance_spread",
+    "Concise.PhaseAmbiguity.raw_pairing_ambiguity"
+  ],
+  "core_roots": [
+    "Concise.PhaseAmbiguity.phaseForm_compatible"
+  ],
+  "route_specs": [
+    [
+      "Concise.PhaseAmbiguity.zeta_cube",
+      [
+        "Real.sq_sqrt"
+      ]
+    ],
+    [
+      "Concise.PhaseAmbiguity.phaseForm_compatible",
+      [
+        "Concise.PhaseRecovery.kernel_compatible_of_phase",
+        "Concise.PhaseAmbiguity.zeta_cube"
+      ]
+    ],
+    [
+      "Concise.PhaseAmbiguity.phaseForm_ne_signed",
+      [
+        "Concise.PhaseAmbiguity.zeta_ne_one",
+        "Concise.PhaseRecovery.signed_anchor"
+      ]
+    ],
+    [
+      "Concise.PhaseAmbiguity.phaseForm_normalized",
+      [
+        "Concise.PhaseRecovery.kernel_pairing_normalized"
+      ]
+    ],
+    [
+      "Concise.PhaseAmbiguity.phaseForm_projector",
+      [
+        "Concise.PhaseRecovery.kernel_projector"
+      ]
+    ],
+    [
+      "Concise.PhaseAmbiguity.phaseForm_quadrance_spread",
+      [
+        "Concise.PhaseRecovery.kernel_quadrance_spread"
+      ]
+    ],
+    [
+      "Concise.PhaseAmbiguity.raw_pairing_ambiguity",
+      [
+        "Concise.PhaseAmbiguity.phaseForm_compatible",
+        "Concise.PhaseAmbiguity.phaseForm_ne_signed",
+        "Concise.PhaseAmbiguity.phaseForm_normalized",
+        "Concise.PhaseAmbiguity.phaseForm_projector"
+      ]
+    ]
+  ],
+  "old_forbidden": [
+    "Concise.PairingRecovery.real_cube_injective",
+    "Concise.PairingRecovery.compact_kernel_pairing_unique",
+    "Concise.PairingRecovery.form_eq_of_diagonal_cubes",
+    "Concise.NoncompactPairing.noncompact_kernel_pairing_unique",
+    "Concise.NoncompactPairing.noncompact_kernel_pairing_exists_unique"
+  ]
+}

@@ -1,0 +1,1381 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-complete-foundations/section-cauchy/NativeSectionCauchySequences.lean:112:41: error: `grind` failed
+case grind.2
+s : Scalar
+f : Seq
+hf : Cauchy f
+epsilon : Rat
+he : 0 < epsilon
+hs : 0 ≤ norm s
+h : ¬0 < epsilon * (norm s + 1)⁻¹
+h_1 : ¬norm s + 1 = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] Cauchy f
+    [prop] 0 < epsilon
+    [prop] 0 ≤ norm s
+    [prop] ¬0 < epsilon * (norm s + 1)⁻¹
+    [prop] if norm s + 1 = 0 then (norm s + 1)⁻¹ = 0 else (norm s + 1) * (norm s + 1)⁻¹ = 1
+    [prop] ¬norm s + 1 = 0
+  [eqc] True propositions
+    [prop] Cauchy f
+    [prop] (norm s + 1) * (norm s + 1)⁻¹ = 1
+    [prop] 0 ≤ norm s
+    [prop] 0 < epsilon
+    [prop] if norm s + 1 = 0 then (norm s + 1)⁻¹ = 0 else (norm s + 1) * (norm s + 1)⁻¹ = 1
+  [eqc] False propositions
+    [prop] norm s + 1 = 0
+    [prop] 0 < epsilon * (norm s + 1)⁻¹
+  [eqc] Equivalence classes
+    [eqc] {1, (norm s + 1) * (norm s + 1)⁻¹}
+  [cases] Case analyses
+    [cases] [2/2]: if norm s + 1 = 0 then (norm s + 1)⁻¹ = 0 else (norm s + 1) * (norm s + 1)⁻¹ = 1
+      [cases] source: Initial goal
+  [linarith] Linarith assignment for `Rat`
+    [assign] epsilon := 1
+    [assign] norm s := 1
+  [ring] Ring `Rat`
+    [basis] Basis
+      [_] norm s * (norm s + 1)⁻¹ + (norm s + 1)⁻¹ + -1 = 0
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-complete-foundations/section-cauchy/NativeSectionCauchySequences.lean:118:2: error: `grind` failed
+case grind.2.1
+s : Scalar
+f : Seq
+hf : Cauchy f
+epsilon : Rat
+he : 0 < epsilon
+hs : 0 ≤ norm s
+hd : 0 < epsilon / (norm s + 1)
+N : Nat
+hN : ∀ (m n : Nat), N ≤ m → N ≤ n → energy (diff (f m) (f n)) < epsilon / (norm s + 1)
+m n : Nat
+hm : N ≤ m
+hn : N ≤ n
+h : energy (diff (f m) (f n)) < epsilon / (norm s + 1)
+hz : 0 ≤ energy (diff (f m) (f n))
+h_1 : ¬norm s * energy (diff (f m) (f n)) < epsilon
+h_2 : ¬norm s + 1 = 0
+h_3 : m = n
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] Cauchy f
+    [prop] 0 < epsilon
+    [prop] 0 ≤ norm s
+    [prop] 0 < epsilon * (norm s + 1)⁻¹
+    [prop] if norm s + 1 = 0 then (norm s + 1)⁻¹ = 0 else (norm s + 1) * (norm s + 1)⁻¹ = 1
+    [prop] ∀ (m n : Nat), N ≤ m → N ≤ n → energy (diff (f m) (f n)) < epsilon * (norm s + 1)⁻¹
+    [prop] N ≤ m
+    [prop] N ≤ n
+    [prop] energy (diff (f m) (f n)) < epsilon * (norm s + 1)⁻¹
+    [prop] 0 ≤ energy (diff (f m) (f n))
+    [prop] ¬norm s * energy (diff (f m) (f n)) < epsilon
+    [prop] N ≤ m → N ≤ n → energy (diff (f m) (f n)) < epsilon * (norm s + 1)⁻¹
+    [prop] N ≤ n → N ≤ m → energy (diff (f n) (f m)) < epsilon * (norm s + 1)⁻¹
+    [prop] N ≤ n → N ≤ n → energy (diff (f n) (f n)) < epsilon * (norm s + 1)⁻¹
+    [prop] N ≤ m → N ≤ m → energy (diff (f m) (f m)) < epsilon * (norm s + 1)⁻¹
+    [prop] ¬norm s + 1 = 0
+    [prop] m = n
+  [eqc] True propositions
+    [prop] Cauchy f
+    [prop] m = n
+    [prop] (norm s + 1) * (norm s + 1)⁻¹ = 1
+    [prop] N ≤ m
+    [prop] N ≤ n
+    [prop] 0 ≤ norm s
+    [prop] 0 ≤ energy (diff (f m) (f n))
+    [prop] energy (diff (f m) (f n)) < epsilon * (norm s + 1)⁻¹
+    [prop] 0 < epsilon
+    [prop] 0 < epsilon * (norm s + 1)⁻¹
+    [prop] if norm s + 1 = 0 then (norm s + 1)⁻¹ = 0 else (norm s + 1) * (norm s + 1)⁻¹ = 1
+    [prop] ∀ (m n : Nat), N ≤ m → N ≤ n → energy (diff (f m) (f n)) < epsilon * (norm s + 1)⁻¹
+    [prop] energy (diff (f m) (f m)) < epsilon * (norm s + 1)⁻¹
+    [prop] energy (diff (f n) (f m)) < epsilon * (norm s + 1)⁻¹
+    [prop] energy (diff (f n) (f n)) < epsilon * (norm s + 1)⁻¹
+    [prop] N ≤ m → energy (diff (f m) (f m)) < epsilon * (norm s + 1)⁻¹
+    [prop] N ≤ m → energy (diff (f n) (f m)) < epsilon * (norm s + 1)⁻¹
+    [prop] N ≤ m → N ≤ m → energy (diff (f m) (f m)) < epsilon * (norm s + 1)⁻¹
+    [prop] N ≤ m → N ≤ n → energy (diff (f m) (f n)) < epsilon * (norm s + 1)⁻¹
+    [prop] N ≤ n → energy (diff (f m) (f n)) < epsilon * (norm s + 1)⁻¹
+    [prop] N ≤ n → energy (diff (f n) (f n)) < epsilon * (norm s + 1)⁻¹
+    [prop] N ≤ n → N ≤ m → energy (diff (f n) (f m)) < epsilon * (norm s + 1)⁻¹
+    [prop] N ≤ n → N ≤ n → energy (diff (f n) (f n)) < epsilon * (norm s + 1)⁻¹
+  [eqc] False propositions
+    [prop] norm s + 1 = 0
+    [prop] norm s * energy (diff (f m) (f n)) < epsilon
+  [eqc] Equivalence classes
+    [eqc] {m, n}
+    [eqc] {f m, f n}
+    [eqc] {energy (diff (f m) (f n)), energy (diff (f m) (f m)), energy (diff (f n) (f m)), energy (diff (f n) (f n))}
+    [eqc] {diff (f m) (f n), diff (f m) (f m), diff (f n) (f m), diff (f n) (f n)}
+    [eqc] {1, (norm s + 1) * (norm s + 1)⁻¹}
+    [eqc] {-1 • energy (diff (f m) (f n)) + 0 • One.one,
+        -1 • energy (diff (f m) (f m)) + 0 • One.one,
+        -1 • energy (diff (f n) (f n)) + 0 • One.one}
+    [eqc] {-1 • (epsilon * (norm s + 1)⁻¹) + (1 • energy (diff (f m) (f n)) + 0 • One.one),
+        -1 • (epsilon * (norm s + 1)⁻¹) + (1 • energy (diff (f m) (f m)) + 0 • One.one),
+        -1 • (epsilon * (norm s + 1)⁻¹) + (1 • energy (diff (f n) (f m)) + 0 • One.one),
+        -1 • (epsilon * (norm s + 1)⁻¹) + (1 • energy (diff (f n) (f n)) + 0 • One.one)}
+    [eqc] {1 • energy (diff (f m) (f n)) + 0 • One.one,
+        1 • energy (diff (f m) (f m)) + 0 • One.one,
+        1 • energy (diff (f n) (f m)) + 0 • One.one,
+        1 • energy (diff (f n) (f n)) + 0 • One.one}
+    [eqc] {-1 • energy (diff (f m) (f n)),
+        -1 • energy (diff (f m) (f m)),
+        -1 • energy (diff (f n) (f m)),
+        -1 • energy (diff (f n) (f n))}
+    [eqc] {1 • energy (diff (f m) (f n)),
+        1 • energy (diff (f m) (f m)),
+        1 • energy (diff (f n) (f m)),
+        1 • energy (diff (f n) (f n))}
+    [eqc] {-1 • energy (diff (f m) (f n)) + (1 • energy (diff (f n) (f n)) + 0 • One.one),
+        -1 • energy (diff (f n) (f m)) + (1 • energy (diff (f n) (f n)) + 0 • One.one),
+        -1 • energy (diff (f n) (f n)) + (1 • energy (diff (f m) (f m)) + 0 • One.one)}
+    [eqc] {1 • energy (diff (f m) (f n)) + (-1 • energy (diff (f n) (f n)) + 0 • One.one),
+        1 • energy (diff (f n) (f m)) + (-1 • energy (diff (f n) (f n)) + 0 • One.one),
+        1 • energy (diff (f n) (f n)) + (-1 • energy (diff (f m) (f m)) + 0 • One.one)}
+    [eqc] others
+      [eqc] {↑m, ↑n}
+  [cases] Case analyses
+    [cases] [2/2]: if norm s + 1 = 0 then (norm s + 1)⁻¹ = 0 else (norm s + 1) * (norm s + 1)⁻¹ = 1
+      [cases] source: Initial goal
+    [cases] [1/2]: m = n
+      [cases] source: Model-based theory combination at argument #0 of
+            f n
+          and
+            f m
+  [ematch] E-matching patterns
+    [thm] local_0: [@LT.lt `[Rat] `[Rat.instLT] (energy (diff (f #3) (f #2))) `[epsilon * (norm s + 1)⁻¹]]
+    [thm] local_0: [energy (diff (f #3) (f #2))]
+    [thm] local_0: [diff (f #3) (f #2)]
+    [thm] local_0: [@LE.le `[Nat] `[instLENat] `[N] #3, @LE.le `[Nat] `[instLENat] `[N] #2]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] N := 0
+    [assign] m := 0
+    [assign] n := 0
+  [linarith] Linarith assignment for `Rat`
+    [assign] epsilon := 1
+    [assign] norm s := 1
+    [assign] energy (diff (f m) (f n)) := 0
+    [assign] energy (diff (f m) (f m)) := 0
+    [assign] energy (diff (f n) (f m)) := 0
+    [assign] energy (diff (f n) (f n)) := 0
+  [ring] Rings
+    [ring] Ring `Rat`
+      [basis] Basis
+        [_] norm s * (norm s + 1)⁻¹ + (norm s + 1)⁻¹ + -1 = 0
+        [_] energy (diff (f m) (f n)) + -1 * energy (diff (f n) (f n)) = 0
+        [_] energy (diff (f n) (f m)) + -1 * energy (diff (f n) (f n)) = 0
+        [_] energy (diff (f n) (f n)) + -1 * energy (diff (f m) (f m)) = 0
+    [ring] Ring `Int`
+      [basis] Basis
+        [_] ↑m + -1 * ↑n = 0
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-complete-foundations/section-cauchy/NativeSectionCauchySequences.lean:125:41: error: `grind` failed
+case grind.2
+s : Scalar
+f g : Seq
+hfg : Equivalent f g
+epsilon : Rat
+he : 0 < epsilon
+hs : 0 ≤ norm s
+h : ¬0 < epsilon * (norm s + 1)⁻¹
+h_1 : ¬norm s + 1 = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] Equivalent f g
+    [prop] 0 < epsilon
+    [prop] 0 ≤ norm s
+    [prop] ¬0 < epsilon * (norm s + 1)⁻¹
+    [prop] if norm s + 1 = 0 then (norm s + 1)⁻¹ = 0 else (norm s + 1) * (norm s + 1)⁻¹ = 1
+    [prop] ¬norm s + 1 = 0
+  [eqc] True propositions
+    [prop] Equivalent f g
+    [prop] (norm s + 1) * (norm s + 1)⁻¹ = 1
+    [prop] 0 ≤ norm s
+    [prop] 0 < epsilon
+    [prop] if norm s + 1 = 0 then (norm s + 1)⁻¹ = 0 else (norm s + 1) * (norm s + 1)⁻¹ = 1
+  [eqc] False propositions
+    [prop] norm s + 1 = 0
+    [prop] 0 < epsilon * (norm s + 1)⁻¹
+  [eqc] Equivalence classes
+    [eqc] {1, (norm s + 1) * (norm s + 1)⁻¹}
+  [cases] Case analyses
+    [cases] [2/2]: if norm s + 1 = 0 then (norm s + 1)⁻¹ = 0 else (norm s + 1) * (norm s + 1)⁻¹ = 1
+      [cases] source: Initial goal
+  [linarith] Linarith assignment for `Rat`
+    [assign] epsilon := 1
+    [assign] norm s := 1
+  [ring] Ring `Rat`
+    [basis] Basis
+      [_] norm s * (norm s + 1)⁻¹ + (norm s + 1)⁻¹ + -1 = 0
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-complete-foundations/section-cauchy/NativeSectionCauchySequences.lean:131:2: error: `grind` failed
+case grind.2
+s : Scalar
+f g : Seq
+hfg : Equivalent f g
+epsilon : Rat
+he : 0 < epsilon
+hs : 0 ≤ norm s
+hd : 0 < epsilon / (norm s + 1)
+N : Nat
+hN : ∀ (n : Nat), N ≤ n → energy (diff (f n) (g n)) < epsilon / (norm s + 1)
+n : Nat
+hn : N ≤ n
+h : energy (diff (f n) (g n)) < epsilon / (norm s + 1)
+hz : 0 ≤ energy (diff (f n) (g n))
+h_1 : ¬norm s * energy (diff (f n) (g n)) < epsilon
+h_2 : ¬norm s + 1 = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] Equivalent f g
+    [prop] 0 < epsilon
+    [prop] 0 ≤ norm s
+    [prop] 0 < epsilon * (norm s + 1)⁻¹
+    [prop] if norm s + 1 = 0 then (norm s + 1)⁻¹ = 0 else (norm s + 1) * (norm s + 1)⁻¹ = 1
+    [prop] ∀ (n : Nat), N ≤ n → energy (diff (f n) (g n)) < epsilon * (norm s + 1)⁻¹
+    [prop] N ≤ n
+    [prop] energy (diff (f n) (g n)) < epsilon * (norm s + 1)⁻¹
+    [prop] 0 ≤ energy (diff (f n) (g n))
+    [prop] ¬norm s * energy (diff (f n) (g n)) < epsilon
+    [prop] N ≤ n → energy (diff (f n) (g n)) < epsilon * (norm s + 1)⁻¹
+    [prop] ¬norm s + 1 = 0
+  [eqc] True propositions
+    [prop] Equivalent f g
+    [prop] (norm s + 1) * (norm s + 1)⁻¹ = 1
+    [prop] N ≤ n
+    [prop] 0 ≤ norm s
+    [prop] 0 ≤ energy (diff (f n) (g n))
+    [prop] energy (diff (f n) (g n)) < epsilon * (norm s + 1)⁻¹
+    [prop] 0 < epsilon
+    [prop] 0 < epsilon * (norm s + 1)⁻¹
+    [prop] if norm s + 1 = 0 then (norm s + 1)⁻¹ = 0 else (norm s + 1) * (norm s + 1)⁻¹ = 1
+    [prop] ∀ (n : Nat), N ≤ n → energy (diff (f n) (g n)) < epsilon * (norm s + 1)⁻¹
+    [prop] N ≤ n → energy (diff (f n) (g n)) < epsilon * (norm s + 1)⁻¹
+  [eqc] False propositions
+    [prop] norm s + 1 = 0
+    [prop] norm s * energy (diff (f n) (g n)) < epsilon
+  [eqc] Equivalence classes
+    [eqc] {1, (norm s + 1) * (norm s + 1)⁻¹}
+  [cases] Case analyses
+    [cases] [2/2]: if norm s + 1 = 0 then (norm s + 1)⁻¹ = 0 else (norm s + 1) * (norm s + 1)⁻¹ = 1
+      [cases] source: Initial goal
+  [ematch] E-matching patterns
+    [thm] local_0: [@LE.le `[Nat] `[instLENat] `[N] #1]
+    [thm] local_0: [@LT.lt `[Rat] `[Rat.instLT] (energy (diff (f #1) (g #1))) `[epsilon * (norm s + 1)⁻¹]]
+    [thm] local_0: [energy (diff (f #1) (g #1))]
+    [thm] local_0: [diff (f #1) (g #1)]
+    [thm] local_0: [f #1]
+    [thm] local_0: [g #1]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] N := 0
+    [assign] n := 0
+  [linarith] Linarith assignment for `Rat`
+    [assign] epsilon := 1
+    [assign] norm s := 1
+    [assign] energy (diff (f n) (g n)) := 0
+  [ring] Ring `Rat`
+    [basis] Basis
+      [_] norm s * (norm s + 1)⁻¹ + (norm s + 1)⁻¹ + -1 = 0
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-complete-foundations/section-cauchy/NativeSectionCauchySequences.lean:155:85: error: `grind` failed
+case grind.2
+f : Seq
+hf : Cauchy f
+z : BallPoint
+epsilon : Rat
+he : 0 < epsilon
+hb : 0 ≤ energy (NativeHyperbolicSectionCarrier.coherent z)
+h : ¬0 < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+fst snd : Scalar
+property : NativeDatumKernelDomain.Ball (fst, snd)
+h_1 : ⟨(fst, snd), ⋯⟩ = z
+h_2 : ¬energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] Cauchy f
+    [prop] 0 < epsilon
+    [prop] 0 ≤ energy (NativeHyperbolicSectionCarrier.coherent z)
+    [prop] ¬0 < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] if energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0 then
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ = 0
+        else
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1) *
+              (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ =
+            1
+    [prop] NativeDatumKernelDomain.Ball z.val
+    [prop] NativeDatumKernelDomain.Ball (fst, snd)
+    [prop] ⟨(fst, snd), ⋯⟩ = z
+    [prop] ¬energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0
+  [eqc] True propositions
+    [prop] NativeDatumKernelDomain.Ball z.val
+    [prop] NativeDatumKernelDomain.Ball (fst, snd)
+    [prop] Cauchy f
+    [prop] (energy (NativeHyperbolicSectionCarrier.coherent z) + 1) *
+            (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ =
+          1
+    [prop] 0 ≤ energy (NativeHyperbolicSectionCarrier.coherent z)
+    [prop] 0 < epsilon
+    [prop] if energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0 then
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ = 0
+        else
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1) *
+              (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ =
+            1
+  [eqc] False propositions
+    [prop] energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0
+    [prop] 0 < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+  [eqc] Equivalence classes
+    [eqc] {z, ⟨z.val, ⋯⟩, ⟨(fst, snd), ⋯⟩}
+    [eqc] {fst, z.val.fst, ⟨z.val, ⋯⟩.val.fst}
+      [eqc] {(z.val.fst, z.val.snd).fst}
+    [eqc] {snd, z.val.snd, ⟨z.val, ⋯⟩.val.snd}
+      [eqc] {(z.val.fst, z.val.snd).snd}
+    [eqc] {NativeDatumKernelDomain.Ball, fun z => NativeDatumKernelDomain.Ball z}
+    [eqc] {1,
+        (energy (NativeHyperbolicSectionCarrier.coherent z) + 1) *
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹}
+    [eqc] {z.val, (fst, snd), (z.val.fst, z.val.snd), (⟨z.val, ⋯⟩.val.fst, ⟨z.val, ⋯⟩.val.snd)}
+      [eqc] {⟨z.val, ⋯⟩.val}
+  [cases] Case analyses
+    [cases] [1/1]: z
+      [cases] source: Initial goal
+    [cases] [2/2]: if energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0 then
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ = 0
+        else
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1) *
+              (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ =
+            1
+      [cases] source: Initial goal
+  [ematch] E-matching patterns
+    [thm] Subtype.property: [@Subtype.val #2 #1 #0]
+  [linarith] Linarith assignment for `Rat`
+    [assign] epsilon := 1
+    [assign] energy (NativeHyperbolicSectionCarrier.coherent z) := 1
+  [ring] Ring `Rat`
+    [basis] Basis
+      [_] energy (NativeHyperbolicSectionCarrier.coherent z) *
+                  (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ +
+                (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ +
+              -1 =
+            0
+[grind] Diagnostics
+  [thm] E-Matching instances
+    [thm] Subtype.property ↦ 1
+  [cases] Cases instances
+    [cases] Prod ↦ 1
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-complete-foundations/section-cauchy/NativeSectionCauchySequences.lean:162:2: error: `grind` failed
+case grind.2.1
+f : Seq
+hf : Cauchy f
+z : BallPoint
+epsilon : Rat
+he : 0 < epsilon
+hb : 0 ≤ energy (NativeHyperbolicSectionCarrier.coherent z)
+hd : 0 < epsilon / (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)
+N : Nat
+hN :
+  ∀ (m n : Nat),
+    N ≤ m → N ≤ n → energy (diff (f m) (f n)) < epsilon / (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)
+m n : Nat
+hm : N ≤ m
+hn : N ≤ n
+h : energy (diff (f m) (f n)) < epsilon / (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)
+ht :
+  norm (NativeHyperbolicSectionCarrier.evaluate (f m) z - NativeHyperbolicSectionCarrier.evaluate (f n) z) ≤
+    energy (NativeHyperbolicSectionCarrier.coherent z) * energy (diff (f m) (f n))
+hz : 0 ≤ energy (diff (f m) (f n))
+h_1 :
+  ¬norm (NativeHyperbolicSectionCarrier.evaluate (f m) z - NativeHyperbolicSectionCarrier.evaluate (f n) z) < epsilon
+fst snd : Scalar
+property : NativeDatumKernelDomain.Ball (fst, snd)
+h_2 : ⟨(fst, snd), ⋯⟩ = z
+h_3 : ¬energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0
+h_4 : m = n
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] Cauchy f
+    [prop] 0 < epsilon
+    [prop] 0 ≤ energy (NativeHyperbolicSectionCarrier.coherent z)
+    [prop] 0 < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] if energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0 then
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ = 0
+        else
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1) *
+              (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ =
+            1
+    [prop] ∀ (m n : Nat),
+          N ≤ m →
+            N ≤ n → energy (diff (f m) (f n)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] N ≤ m
+    [prop] N ≤ n
+    [prop] energy (diff (f m) (f n)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] norm (NativeHyperbolicSectionCarrier.evaluate (f m) z - NativeHyperbolicSectionCarrier.evaluate (f n) z) ≤
+          energy (NativeHyperbolicSectionCarrier.coherent z) * energy (diff (f m) (f n))
+    [prop] 0 ≤ energy (diff (f m) (f n))
+    [prop] ¬norm (NativeHyperbolicSectionCarrier.evaluate (f m) z - NativeHyperbolicSectionCarrier.evaluate (f n) z) <
+            epsilon
+    [prop] NativeDatumKernelDomain.Ball z.val
+    [prop] N ≤ m →
+          N ≤ n → energy (diff (f m) (f n)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] N ≤ n →
+          N ≤ m → energy (diff (f n) (f m)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] N ≤ n →
+          N ≤ n → energy (diff (f n) (f n)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] N ≤ m →
+          N ≤ m → energy (diff (f m) (f m)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] NativeDatumKernelDomain.Ball (fst, snd)
+    [prop] ⟨(fst, snd), ⋯⟩ = z
+    [prop] ¬energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0
+    [prop] m = n
+  [eqc] True propositions
+    [prop] NativeDatumKernelDomain.Ball z.val
+    [prop] NativeDatumKernelDomain.Ball (fst, snd)
+    [prop] Cauchy f
+    [prop] m = n
+    [prop] (energy (NativeHyperbolicSectionCarrier.coherent z) + 1) *
+            (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ =
+          1
+    [prop] N ≤ m
+    [prop] N ≤ n
+    [prop] norm (NativeHyperbolicSectionCarrier.evaluate (f m) z - NativeHyperbolicSectionCarrier.evaluate (f n) z) ≤
+          energy (NativeHyperbolicSectionCarrier.coherent z) * energy (diff (f m) (f n))
+    [prop] 0 ≤ energy (NativeHyperbolicSectionCarrier.coherent z)
+    [prop] 0 ≤ energy (diff (f m) (f n))
+    [prop] energy (diff (f m) (f n)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] 0 < epsilon
+    [prop] 0 < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] if energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0 then
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ = 0
+        else
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1) *
+              (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ =
+            1
+    [prop] ∀ (m n : Nat),
+          N ≤ m →
+            N ≤ n → energy (diff (f m) (f n)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] energy (diff (f m) (f m)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] energy (diff (f n) (f m)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] energy (diff (f n) (f n)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] N ≤ m → energy (diff (f m) (f m)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] N ≤ m → energy (diff (f n) (f m)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] N ≤ m →
+          N ≤ m → energy (diff (f m) (f m)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] N ≤ m →
+          N ≤ n → energy (diff (f m) (f n)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] N ≤ n → energy (diff (f m) (f n)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] N ≤ n → energy (diff (f n) (f n)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] N ≤ n →
+          N ≤ m → energy (diff (f n) (f m)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] N ≤ n →
+          N ≤ n → energy (diff (f n) (f n)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+  [eqc] False propositions
+    [prop] energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0
+    [prop] norm (NativeHyperbolicSectionCarrier.evaluate (f m) z - NativeHyperbolicSectionCarrier.evaluate (f n) z) <
+          epsilon
+  [eqc] Equivalence classes
+    [eqc] {z, ⟨z.val, ⋯⟩, ⟨(fst, snd), ⋯⟩}
+    [eqc] {m, n}
+    [eqc] {fst, z.val.fst, ⟨z.val, ⋯⟩.val.fst}
+      [eqc] {(z.val.fst, z.val.snd).fst}
+    [eqc] {snd, z.val.snd, ⟨z.val, ⋯⟩.val.snd}
+      [eqc] {(z.val.fst, z.val.snd).snd}
+    [eqc] {NativeDatumKernelDomain.Ball, fun z => NativeDatumKernelDomain.Ball z}
+    [eqc] {f m, f n}
+    [eqc] {energy (diff (f m) (f n)), energy (diff (f m) (f m)), energy (diff (f n) (f m)), energy (diff (f n) (f n))}
+    [eqc] {NativeHyperbolicSectionCarrier.evaluate (f m) z, NativeHyperbolicSectionCarrier.evaluate (f n) z}
+    [eqc] {diff (f m) (f n), diff (f m) (f m), diff (f n) (f m), diff (f n) (f n)}
+    [eqc] {1,
+        (energy (NativeHyperbolicSectionCarrier.coherent z) + 1) *
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹}
+    [eqc] {z.val, (fst, snd), (z.val.fst, z.val.snd), (⟨z.val, ⋯⟩.val.fst, ⟨z.val, ⋯⟩.val.snd)}
+      [eqc] {⟨z.val, ⋯⟩.val}
+    [eqc] {-1 • energy (diff (f m) (f n)) + 0 • One.one,
+        -1 • energy (diff (f m) (f m)) + 0 • One.one,
+        -1 • energy (diff (f n) (f n)) + 0 • One.one}
+    [eqc] {-1 • (epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹) +
+          (1 • energy (diff (f m) (f n)) + 0 • One.one),
+        -1 • (epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹) +
+          (1 • energy (diff (f m) (f m)) + 0 • One.one),
+        -1 • (epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹) +
+          (1 • energy (diff (f n) (f m)) + 0 • One.one),
+        -1 • (epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹) +
+          (1 • energy (diff (f n) (f n)) + 0 • One.one)}
+    [eqc] {1 • energy (diff (f m) (f n)) + 0 • One.one,
+        1 • energy (diff (f m) (f m)) + 0 • One.one,
+        1 • energy (diff (f n) (f m)) + 0 • One.one,
+        1 • energy (diff (f n) (f n)) + 0 • One.one}
+    [eqc] {-1 • energy (diff (f m) (f n)),
+        -1 • energy (diff (f m) (f m)),
+        -1 • energy (diff (f n) (f m)),
+        -1 • energy (diff (f n) (f n))}
+    [eqc] {1 • energy (diff (f m) (f n)),
+        1 • energy (diff (f m) (f m)),
+        1 • energy (diff (f n) (f m)),
+        1 • energy (diff (f n) (f n))}
+    [eqc] {-1 • energy (diff (f m) (f n)) + (1 • energy (diff (f n) (f n)) + 0 • One.one),
+        -1 • energy (diff (f n) (f m)) + (1 • energy (diff (f n) (f n)) + 0 • One.one),
+        -1 • energy (diff (f n) (f n)) + (1 • energy (diff (f m) (f m)) + 0 • One.one)}
+    [eqc] {1 • energy (diff (f m) (f n)) + (-1 • energy (diff (f n) (f n)) + 0 • One.one),
+        1 • energy (diff (f n) (f m)) + (-1 • energy (diff (f n) (f n)) + 0 • One.one),
+        1 • energy (diff (f n) (f n)) + (-1 • energy (diff (f m) (f m)) + 0 • One.one)}
+    [eqc] others
+      [eqc] {↑m, ↑n}
+  [cases] Case analyses
+    [cases] [1/1]: z
+      [cases] source: Initial goal
+    [cases] [2/2]: if energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0 then
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ = 0
+        else
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1) *
+              (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ =
+            1
+      [cases] source: Initial goal
+    [cases] [1/2]: m = n
+      [cases] source: Model-based theory combination at argument #0 of
+            f n
+          and
+            f m
+  [ematch] E-matching patterns
+    [thm] Subtype.property: [@Subtype.val #2 #1 #0]
+    [thm] local_0: [@LT.lt `[Rat] `[Rat.instLT] (energy (diff (f #3) (f #2))) `[epsilon *
+           (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹]]
+    [thm] local_0: [energy (diff (f #3) (f #2))]
+    [thm] local_0: [diff (f #3) (f #2)]
+    [thm] local_0: [@LE.le `[Nat] `[instLENat] `[N] #3, @LE.le `[Nat] `[instLENat] `[N] #2]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] N := 0
+    [assign] m := 0
+    [assign] n := 0
+  [linarith] Linarith assignment for `Rat`
+    [assign] epsilon := 1
+    [assign] norm
+          (NativeHyperbolicSectionCarrier.evaluate (f m) z - NativeHyperbolicSectionCarrier.evaluate (f n) z) := 1
+    [assign] energy (NativeHyperbolicSectionCarrier.coherent z) := 1
+    [assign] energy (diff (f m) (f n)) := 0
+    [assign] energy (diff (f m) (f m)) := 0
+    [assign] energy (diff (f n) (f m)) := 0
+    [assign] energy (diff (f n) (f n)) := 0
+  [ring] Rings
+    [ring] Ring `Rat`
+      [basis] Basis
+        [_] energy (NativeHyperbolicSectionCarrier.coherent z) *
+                    (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ +
+                  (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ +
+                -1 =
+              0
+        [_] energy (diff (f m) (f n)) + -1 * energy (diff (f n) (f n)) = 0
+        [_] energy (diff (f n) (f m)) + -1 * energy (diff (f n) (f n)) = 0
+        [_] energy (diff (f n) (f n)) + -1 * energy (diff (f m) (f m)) = 0
+    [ring] Ring `Int`
+      [basis] Basis
+        [_] ↑m + -1 * ↑n = 0
+    [ring] Ring `Scalar`
+      [basis] Basis
+        [_] NativeHyperbolicSectionCarrier.evaluate (f m) z + -1 * NativeHyperbolicSectionCarrier.evaluate (f n) z = 0
+[grind] Diagnostics
+  [thm] E-Matching instances
+    [thm] Subtype.property ↦ 1
+  [cases] Cases instances
+    [cases] Prod ↦ 1
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-complete-foundations/section-cauchy/NativeSectionCauchySequences.lean:169:85: error: `grind` failed
+case grind.2
+f g : Seq
+hfg : Equivalent f g
+z : BallPoint
+epsilon : Rat
+he : 0 < epsilon
+hb : 0 ≤ energy (NativeHyperbolicSectionCarrier.coherent z)
+h : ¬0 < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+fst snd : Scalar
+property : NativeDatumKernelDomain.Ball (fst, snd)
+h_1 : ⟨(fst, snd), ⋯⟩ = z
+h_2 : ¬energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] Equivalent f g
+    [prop] 0 < epsilon
+    [prop] 0 ≤ energy (NativeHyperbolicSectionCarrier.coherent z)
+    [prop] ¬0 < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] if energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0 then
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ = 0
+        else
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1) *
+              (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ =
+            1
+    [prop] NativeDatumKernelDomain.Ball z.val
+    [prop] NativeDatumKernelDomain.Ball (fst, snd)
+    [prop] ⟨(fst, snd), ⋯⟩ = z
+    [prop] ¬energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0
+  [eqc] True propositions
+    [prop] NativeDatumKernelDomain.Ball z.val
+    [prop] NativeDatumKernelDomain.Ball (fst, snd)
+    [prop] Equivalent f g
+    [prop] (energy (NativeHyperbolicSectionCarrier.coherent z) + 1) *
+            (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ =
+          1
+    [prop] 0 ≤ energy (NativeHyperbolicSectionCarrier.coherent z)
+    [prop] 0 < epsilon
+    [prop] if energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0 then
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ = 0
+        else
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1) *
+              (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ =
+            1
+  [eqc] False propositions
+    [prop] energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0
+    [prop] 0 < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+  [eqc] Equivalence classes
+    [eqc] {z, ⟨z.val, ⋯⟩, ⟨(fst, snd), ⋯⟩}
+    [eqc] {fst, z.val.fst, ⟨z.val, ⋯⟩.val.fst}
+      [eqc] {(z.val.fst, z.val.snd).fst}
+    [eqc] {snd, z.val.snd, ⟨z.val, ⋯⟩.val.snd}
+      [eqc] {(z.val.fst, z.val.snd).snd}
+    [eqc] {NativeDatumKernelDomain.Ball, fun z => NativeDatumKernelDomain.Ball z}
+    [eqc] {1,
+        (energy (NativeHyperbolicSectionCarrier.coherent z) + 1) *
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹}
+    [eqc] {z.val, (fst, snd), (z.val.fst, z.val.snd), (⟨z.val, ⋯⟩.val.fst, ⟨z.val, ⋯⟩.val.snd)}
+      [eqc] {⟨z.val, ⋯⟩.val}
+  [cases] Case analyses
+    [cases] [1/1]: z
+      [cases] source: Initial goal
+    [cases] [2/2]: if energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0 then
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ = 0
+        else
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1) *
+              (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ =
+            1
+      [cases] source: Initial goal
+  [ematch] E-matching patterns
+    [thm] Subtype.property: [@Subtype.val #2 #1 #0]
+  [linarith] Linarith assignment for `Rat`
+    [assign] epsilon := 1
+    [assign] energy (NativeHyperbolicSectionCarrier.coherent z) := 1
+  [ring] Ring `Rat`
+    [basis] Basis
+      [_] energy (NativeHyperbolicSectionCarrier.coherent z) *
+                  (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ +
+                (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ +
+              -1 =
+            0
+[grind] Diagnostics
+  [thm] E-Matching instances
+    [thm] Subtype.property ↦ 1
+  [cases] Cases instances
+    [cases] Prod ↦ 1
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-complete-foundations/section-cauchy/NativeSectionCauchySequences.lean:176:2: error: `grind` failed
+case grind.2
+f g : Seq
+hfg : Equivalent f g
+z : BallPoint
+epsilon : Rat
+he : 0 < epsilon
+hb : 0 ≤ energy (NativeHyperbolicSectionCarrier.coherent z)
+hd : 0 < epsilon / (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)
+N : Nat
+hN : ∀ (n : Nat), N ≤ n → energy (diff (f n) (g n)) < epsilon / (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)
+n : Nat
+hn : N ≤ n
+h : energy (diff (f n) (g n)) < epsilon / (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)
+ht :
+  norm (NativeHyperbolicSectionCarrier.evaluate (f n) z - NativeHyperbolicSectionCarrier.evaluate (g n) z) ≤
+    energy (NativeHyperbolicSectionCarrier.coherent z) * energy (diff (f n) (g n))
+hz : 0 ≤ energy (diff (f n) (g n))
+h_1 :
+  ¬norm (NativeHyperbolicSectionCarrier.evaluate (f n) z - NativeHyperbolicSectionCarrier.evaluate (g n) z) < epsilon
+fst snd : Scalar
+property : NativeDatumKernelDomain.Ball (fst, snd)
+h_2 : ⟨(fst, snd), ⋯⟩ = z
+h_3 : ¬energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] Equivalent f g
+    [prop] 0 < epsilon
+    [prop] 0 ≤ energy (NativeHyperbolicSectionCarrier.coherent z)
+    [prop] 0 < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] if energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0 then
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ = 0
+        else
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1) *
+              (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ =
+            1
+    [prop] ∀ (n : Nat),
+          N ≤ n → energy (diff (f n) (g n)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] N ≤ n
+    [prop] energy (diff (f n) (g n)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] norm (NativeHyperbolicSectionCarrier.evaluate (f n) z - NativeHyperbolicSectionCarrier.evaluate (g n) z) ≤
+          energy (NativeHyperbolicSectionCarrier.coherent z) * energy (diff (f n) (g n))
+    [prop] 0 ≤ energy (diff (f n) (g n))
+    [prop] ¬norm (NativeHyperbolicSectionCarrier.evaluate (f n) z - NativeHyperbolicSectionCarrier.evaluate (g n) z) <
+            epsilon
+    [prop] NativeDatumKernelDomain.Ball z.val
+    [prop] N ≤ n → energy (diff (f n) (g n)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] NativeDatumKernelDomain.Ball (fst, snd)
+    [prop] ⟨(fst, snd), ⋯⟩ = z
+    [prop] ¬energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0
+  [eqc] True propositions
+    [prop] NativeDatumKernelDomain.Ball z.val
+    [prop] NativeDatumKernelDomain.Ball (fst, snd)
+    [prop] Equivalent f g
+    [prop] (energy (NativeHyperbolicSectionCarrier.coherent z) + 1) *
+            (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ =
+          1
+    [prop] N ≤ n
+    [prop] norm (NativeHyperbolicSectionCarrier.evaluate (f n) z - NativeHyperbolicSectionCarrier.evaluate (g n) z) ≤
+          energy (NativeHyperbolicSectionCarrier.coherent z) * energy (diff (f n) (g n))
+    [prop] 0 ≤ energy (NativeHyperbolicSectionCarrier.coherent z)
+    [prop] 0 ≤ energy (diff (f n) (g n))
+    [prop] energy (diff (f n) (g n)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] 0 < epsilon
+    [prop] 0 < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] if energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0 then
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ = 0
+        else
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1) *
+              (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ =
+            1
+    [prop] ∀ (n : Nat),
+          N ≤ n → energy (diff (f n) (g n)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+    [prop] N ≤ n → energy (diff (f n) (g n)) < epsilon * (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹
+  [eqc] False propositions
+    [prop] energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0
+    [prop] norm (NativeHyperbolicSectionCarrier.evaluate (f n) z - NativeHyperbolicSectionCarrier.evaluate (g n) z) <
+          epsilon
+  [eqc] Equivalence classes
+    [eqc] {z, ⟨z.val, ⋯⟩, ⟨(fst, snd), ⋯⟩}
+    [eqc] {fst, z.val.fst, ⟨z.val, ⋯⟩.val.fst}
+      [eqc] {(z.val.fst, z.val.snd).fst}
+    [eqc] {snd, z.val.snd, ⟨z.val, ⋯⟩.val.snd}
+      [eqc] {(z.val.fst, z.val.snd).snd}
+    [eqc] {NativeDatumKernelDomain.Ball, fun z => NativeDatumKernelDomain.Ball z}
+    [eqc] {1,
+        (energy (NativeHyperbolicSectionCarrier.coherent z) + 1) *
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹}
+    [eqc] {z.val, (fst, snd), (z.val.fst, z.val.snd), (⟨z.val, ⋯⟩.val.fst, ⟨z.val, ⋯⟩.val.snd)}
+      [eqc] {⟨z.val, ⋯⟩.val}
+  [cases] Case analyses
+    [cases] [1/1]: z
+      [cases] source: Initial goal
+    [cases] [2/2]: if energy (NativeHyperbolicSectionCarrier.coherent z) + 1 = 0 then
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ = 0
+        else
+          (energy (NativeHyperbolicSectionCarrier.coherent z) + 1) *
+              (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ =
+            1
+      [cases] source: Initial goal
+  [ematch] E-matching patterns
+    [thm] Subtype.property: [@Subtype.val #2 #1 #0]
+    [thm] local_0: [@LE.le `[Nat] `[instLENat] `[N] #1]
+    [thm] local_0: [@LT.lt `[Rat] `[Rat.instLT] (energy (diff (f #1) (g #1))) `[epsilon *
+           (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹]]
+    [thm] local_0: [energy (diff (f #1) (g #1))]
+    [thm] local_0: [diff (f #1) (g #1)]
+    [thm] local_0: [f #1]
+    [thm] local_0: [g #1]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] N := 0
+    [assign] n := 0
+  [linarith] Linarith assignment for `Rat`
+    [assign] epsilon := 1
+    [assign] norm
+          (NativeHyperbolicSectionCarrier.evaluate (f n) z - NativeHyperbolicSectionCarrier.evaluate (g n) z) := 1
+    [assign] energy (NativeHyperbolicSectionCarrier.coherent z) := 1
+    [assign] energy (diff (f n) (g n)) := 0
+  [ring] Ring `Rat`
+    [basis] Basis
+      [_] energy (NativeHyperbolicSectionCarrier.coherent z) *
+                  (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ +
+                (energy (NativeHyperbolicSectionCarrier.coherent z) + 1)⁻¹ +
+              -1 =
+            0
+[grind] Diagnostics
+  [thm] E-Matching instances
+    [thm] Subtype.property ↦ 1
+  [cases] Cases instances
+    [cases] Prod ↦ 1
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-complete-foundations/section-cauchy/NativeSectionCauchySequences.lean:197:42: error: `grind` failed
+case grind.2
+f g : Seq
+hf : Cauchy f
+hg : Cauchy g
+B : Rat
+hB : 0 < B
+N : Nat
+hN : ∀ (n : Nat), N ≤ n → energy (f n) ≤ B
+C : Rat
+hC : 0 < C
+M : Nat
+hM : ∀ (n : Nat), M ≤ n → energy (g n) ≤ C
+epsilon : Rat
+he : 0 < epsilon
+h : ¬0 < epsilon * (8 * (B + C + 1))⁻¹
+h_1 : ¬8 * (B + C + 1) = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] Cauchy f
+    [prop] Cauchy g
+    [prop] 0 < B
+    [prop] ∀ (n : Nat), N ≤ n → energy (f n) ≤ B
+    [prop] 0 < C
+    [prop] ∀ (n : Nat), M ≤ n → energy (g n) ≤ C
+    [prop] 0 < epsilon
+    [prop] ¬0 < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] if 8 * (B + C + 1) = 0 then (8 * (B + C + 1))⁻¹ = 0 else 8 * (B + C + 1) * (8 * (B + C + 1))⁻¹ = 1
+    [prop] ¬8 * (B + C + 1) = 0
+  [eqc] True propositions
+    [prop] Cauchy f
+    [prop] Cauchy g
+    [prop] 8 * (B + C + 1) * (8 * (B + C + 1))⁻¹ = 1
+    [prop] 0 < B
+    [prop] 0 < C
+    [prop] 0 < epsilon
+    [prop] if 8 * (B + C + 1) = 0 then (8 * (B + C + 1))⁻¹ = 0 else 8 * (B + C + 1) * (8 * (B + C + 1))⁻¹ = 1
+    [prop] ∀ (n : Nat), N ≤ n → energy (f n) ≤ B
+    [prop] ∀ (n : Nat), M ≤ n → energy (g n) ≤ C
+  [eqc] False propositions
+    [prop] 8 * (B + C + 1) = 0
+    [prop] 0 < epsilon * (8 * (B + C + 1))⁻¹
+  [eqc] Equivalence classes
+    [eqc] {1, 8 * (B + C + 1) * (8 * (B + C + 1))⁻¹}
+  [cases] Case analyses
+    [cases] [2/2]: if 8 * (B + C + 1) = 0 then (8 * (B + C + 1))⁻¹ = 0 else 8 * (B + C + 1) * (8 * (B + C + 1))⁻¹ = 1
+      [cases] source: Initial goal
+  [ematch] E-matching patterns
+    [thm] hN: [@LE.le `[Nat] `[instLENat] `[N] #1]
+    [thm] hN: [@LE.le `[Rat] `[Rat.instLE] (energy (f #1)) `[B]]
+    [thm] hN: [energy (f #1)]
+    [thm] hN: [f #1]
+    [thm] hM: [@LE.le `[Nat] `[instLENat] `[M] #1]
+    [thm] hM: [@LE.le `[Rat] `[Rat.instLE] (energy (g #1)) `[C]]
+    [thm] hM: [energy (g #1)]
+    [thm] hM: [g #1]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] N := 2
+    [assign] M := 3
+  [linarith] Linarith assignment for `Rat`
+    [assign] B := 1
+    [assign] C := 1
+    [assign] epsilon := 1
+  [ring] Ring `Rat`
+    [basis] Basis
+      [_] 8 * (B * (8 * (B + C + 1))⁻¹) + 8 * (C * (8 * (B + C + 1))⁻¹) + 8 * (8 * (B + C + 1))⁻¹ + -1 = 0
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-complete-foundations/section-cauchy/NativeSectionCauchySequences.lean:208:2: error: `grind` failed
+case grind.2.1.1.1.1.1.1.1
+f g : Seq
+hf : Cauchy f
+hg : Cauchy g
+B : Rat
+hB : 0 < B
+N : Nat
+hN : ∀ (n : Nat), N ≤ n → energy (f n) ≤ B
+C : Rat
+hC : 0 < C
+M : Nat
+hM : ∀ (n : Nat), M ≤ n → energy (g n) ≤ C
+epsilon : Rat
+he : 0 < epsilon
+hd : 0 < epsilon / (8 * (B + C + 1))
+P : Nat
+hP : ∀ (m n : Nat), P ≤ m → P ≤ n → energy (diff (f m) (f n)) < epsilon / (8 * (B + C + 1))
+Q : Nat
+hQ : ∀ (m n : Nat), Q ≤ m → Q ≤ n → energy (diff (g m) (g n)) < epsilon / (8 * (B + C + 1))
+m n : Nat
+hm : N + M + P + Q ≤ m
+hn : N + M + P + Q ≤ n
+hbn : energy (f n) ≤ B
+hcm : energy (g m) ≤ C
+hfm : energy (diff (f m) (f n)) < epsilon / (8 * (B + C + 1))
+hgm : energy (diff (g m) (g n)) < epsilon / (8 * (B + C + 1))
+hzf : 0 ≤ energy (diff (f m) (f n))
+hzg : 0 ≤ energy (diff (g m) (g n))
+ht :
+  norm (pairing (f m) (g m) - pairing (f n) (g n)) ≤
+    3 * (energy (diff (f m) (f n)) * energy (g m) + energy (f n) * energy (diff (g m) (g n)))
+h : ¬norm (pairing (f m) (g m) - pairing (f n) (g n)) < epsilon
+h_1 : ¬8 * (B + C + 1) = 0
+h_2 : Q ≤ n
+h_3 : Q ≤ m
+h_4 : P ≤ m
+h_5 : P ≤ n
+h_6 : M ≤ n
+h_7 : N ≤ m
+h_8 : m = n
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] Cauchy f
+    [prop] Cauchy g
+    [prop] 0 < B
+    [prop] ∀ (n : Nat), N ≤ n → energy (f n) ≤ B
+    [prop] 0 < C
+    [prop] ∀ (n : Nat), M ≤ n → energy (g n) ≤ C
+    [prop] 0 < epsilon
+    [prop] 0 < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] if 8 * (B + C + 1) = 0 then (8 * (B + C + 1))⁻¹ = 0 else 8 * (B + C + 1) * (8 * (B + C + 1))⁻¹ = 1
+    [prop] ∀ (m n : Nat), P ≤ m → P ≤ n → energy (diff (f m) (f n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] ∀ (m n : Nat), Q ≤ m → Q ≤ n → energy (diff (g m) (g n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] N + M + P + Q ≤ m
+    [prop] N + M + P + Q ≤ n
+    [prop] energy (f n) ≤ B
+    [prop] energy (g m) ≤ C
+    [prop] energy (diff (f m) (f n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] energy (diff (g m) (g n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] 0 ≤ energy (diff (f m) (f n))
+    [prop] 0 ≤ energy (diff (g m) (g n))
+    [prop] norm (pairing (f m) (g m) - pairing (f n) (g n)) ≤
+          3 * (energy (diff (f m) (f n)) * energy (g m) + energy (f n) * energy (diff (g m) (g n)))
+    [prop] ¬norm (pairing (f m) (g m) - pairing (f n) (g n)) < epsilon
+    [prop] N ≤ n → energy (f n) ≤ B
+    [prop] N ≤ m → energy (f m) ≤ B
+    [prop] M ≤ m → energy (g m) ≤ C
+    [prop] M ≤ n → energy (g n) ≤ C
+    [prop] P ≤ m → P ≤ n → energy (diff (f m) (f n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] Q ≤ m → Q ≤ n → energy (diff (g m) (g n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] P ≤ n → P ≤ m → energy (diff (f n) (f m)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] P ≤ n → P ≤ n → energy (diff (f n) (f n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] P ≤ m → P ≤ m → energy (diff (f m) (f m)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] Q ≤ n → Q ≤ m → energy (diff (g n) (g m)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] Q ≤ n → Q ≤ n → energy (diff (g n) (g n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] Q ≤ m → Q ≤ m → energy (diff (g m) (g m)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] ¬8 * (B + C + 1) = 0
+    [prop] Q ≤ n
+    [prop] Q ≤ m
+    [prop] P ≤ m
+    [prop] P ≤ n
+    [prop] M ≤ n
+    [prop] N ≤ m
+    [prop] m = n
+  [eqc] True propositions
+    [prop] Cauchy f
+    [prop] Cauchy g
+    [prop] m = n
+    [prop] 8 * (B + C + 1) * (8 * (B + C + 1))⁻¹ = 1
+    [prop] N + M + P + Q ≤ m
+    [prop] N + M + P + Q ≤ n
+    [prop] norm (pairing (f m) (g m) - pairing (f n) (g n)) ≤
+          3 * (energy (diff (f m) (f n)) * energy (g m) + energy (f n) * energy (diff (g m) (g n)))
+    [prop] energy (f n) ≤ B
+    [prop] energy (g m) ≤ C
+    [prop] 0 ≤ energy (diff (f m) (f n))
+    [prop] 0 ≤ energy (diff (g m) (g n))
+    [prop] energy (diff (f m) (f n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] energy (diff (g m) (g n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] 0 < B
+    [prop] 0 < C
+    [prop] 0 < epsilon
+    [prop] 0 < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] if 8 * (B + C + 1) = 0 then (8 * (B + C + 1))⁻¹ = 0 else 8 * (B + C + 1) * (8 * (B + C + 1))⁻¹ = 1
+    [prop] ∀ (m n : Nat), P ≤ m → P ≤ n → energy (diff (f m) (f n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] ∀ (m n : Nat), Q ≤ m → Q ≤ n → energy (diff (g m) (g n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] ∀ (n : Nat), N ≤ n → energy (f n) ≤ B
+    [prop] ∀ (n : Nat), M ≤ n → energy (g n) ≤ C
+    [prop] N ≤ m
+    [prop] N ≤ n
+    [prop] M ≤ m
+    [prop] M ≤ n
+    [prop] P ≤ m
+    [prop] P ≤ n
+    [prop] Q ≤ m
+    [prop] Q ≤ n
+    [prop] energy (f m) ≤ B
+    [prop] energy (g n) ≤ C
+    [prop] N ≤ m → energy (f m) ≤ B
+    [prop] N ≤ n → energy (f n) ≤ B
+    [prop] M ≤ m → energy (g m) ≤ C
+    [prop] M ≤ n → energy (g n) ≤ C
+    [prop] P ≤ m → P ≤ n → energy (diff (f m) (f n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] P ≤ n → energy (diff (f m) (f n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] Q ≤ m → Q ≤ n → energy (diff (g m) (g n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] Q ≤ n → energy (diff (g m) (g n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] energy (diff (f m) (f m)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] energy (diff (f n) (f m)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] energy (diff (f n) (f n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] energy (diff (g m) (g m)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] energy (diff (g n) (g m)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] energy (diff (g n) (g n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] P ≤ m → energy (diff (f m) (f m)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] P ≤ m → energy (diff (f n) (f m)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] P ≤ m → P ≤ m → energy (diff (f m) (f m)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] P ≤ n → energy (diff (f n) (f n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] P ≤ n → P ≤ m → energy (diff (f n) (f m)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] P ≤ n → P ≤ n → energy (diff (f n) (f n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] Q ≤ m → energy (diff (g m) (g m)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] Q ≤ m → energy (diff (g n) (g m)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] Q ≤ m → Q ≤ m → energy (diff (g m) (g m)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] Q ≤ n → energy (diff (g n) (g n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] Q ≤ n → Q ≤ m → energy (diff (g n) (g m)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] Q ≤ n → Q ≤ n → energy (diff (g n) (g n)) < epsilon * (8 * (B + C + 1))⁻¹
+  [eqc] False propositions
+    [prop] 8 * (B + C + 1) = 0
+    [prop] norm (pairing (f m) (g m) - pairing (f n) (g n)) < epsilon
+  [eqc] Equivalence classes
+    [eqc] {m, n}
+    [eqc] {f m, f n}
+    [eqc] {g m, g n}
+    [eqc] {energy (f n), energy (f m)}
+    [eqc] {energy (g m), energy (g n)}
+    [eqc] {energy (diff (f m) (f n)), energy (diff (f m) (f m)), energy (diff (f n) (f m)), energy (diff (f n) (f n))}
+    [eqc] {energy (diff (g m) (g n)), energy (diff (g m) (g m)), energy (diff (g n) (g m)), energy (diff (g n) (g n))}
+    [eqc] {pairing (f m) (g m), pairing (f n) (g n)}
+    [eqc] {diff (f m) (f n), diff (f m) (f m), diff (f n) (f m), diff (f n) (f n)}
+    [eqc] {diff (g m) (g n), diff (g m) (g m), diff (g n) (g m), diff (g n) (g n)}
+    [eqc] {1, 8 * (B + C + 1) * (8 * (B + C + 1))⁻¹}
+    [eqc] {-1 • B + (1 • energy (f n) + 0 • One.one), -1 • B + (1 • energy (f m) + 0 • One.one)}
+    [eqc] {-1 • C + (1 • energy (g m) + 0 • One.one), -1 • C + (1 • energy (g n) + 0 • One.one)}
+    [eqc] {-1 • energy (diff (f m) (f n)) + 0 • One.one,
+        -1 • energy (diff (f m) (f m)) + 0 • One.one,
+        -1 • energy (diff (f n) (f n)) + 0 • One.one}
+    [eqc] {-1 • energy (diff (g m) (g n)) + 0 • One.one,
+        -1 • energy (diff (g m) (g m)) + 0 • One.one,
+        -1 • energy (diff (g n) (g n)) + 0 • One.one}
+    [eqc] {-1 • (epsilon * (8 * (B + C + 1))⁻¹) + (1 • energy (diff (f m) (f n)) + 0 • One.one),
+        -1 • (epsilon * (8 * (B + C + 1))⁻¹) + (1 • energy (diff (f m) (f m)) + 0 • One.one),
+        -1 • (epsilon * (8 * (B + C + 1))⁻¹) + (1 • energy (diff (f n) (f m)) + 0 • One.one),
+        -1 • (epsilon * (8 * (B + C + 1))⁻¹) + (1 • energy (diff (f n) (f n)) + 0 • One.one)}
+    [eqc] {-1 • (epsilon * (8 * (B + C + 1))⁻¹) + (1 • energy (diff (g m) (g n)) + 0 • One.one),
+        -1 • (epsilon * (8 * (B + C + 1))⁻¹) + (1 • energy (diff (g m) (g m)) + 0 • One.one),
+        -1 • (epsilon * (8 * (B + C + 1))⁻¹) + (1 • energy (diff (g n) (g m)) + 0 • One.one),
+        -1 • (epsilon * (8 * (B + C + 1))⁻¹) + (1 • energy (diff (g n) (g n)) + 0 • One.one)}
+    [eqc] {1 • energy (f n) + 0 • One.one, 1 • energy (f m) + 0 • One.one}
+    [eqc] {1 • energy (g m) + 0 • One.one, 1 • energy (g n) + 0 • One.one}
+    [eqc] {1 • energy (diff (f m) (f n)) + 0 • One.one,
+        1 • energy (diff (f m) (f m)) + 0 • One.one,
+        1 • energy (diff (f n) (f m)) + 0 • One.one,
+        1 • energy (diff (f n) (f n)) + 0 • One.one}
+    [eqc] {1 • energy (diff (g m) (g n)) + 0 • One.one,
+        1 • energy (diff (g m) (g m)) + 0 • One.one,
+        1 • energy (diff (g n) (g m)) + 0 • One.one,
+        1 • energy (diff (g n) (g n)) + 0 • One.one}
+    [eqc] {-1 • energy (diff (f m) (f n)),
+        -1 • energy (diff (f m) (f m)),
+        -1 • energy (diff (f n) (f m)),
+        -1 • energy (diff (f n) (f n))}
+    [eqc] {-1 • energy (diff (g m) (g n)),
+        -1 • energy (diff (g m) (g m)),
+        -1 • energy (diff (g n) (g m)),
+        -1 • energy (diff (g n) (g n))}
+    [eqc] {1 • energy (f n), 1 • energy (f m)}
+    [eqc] {1 • energy (g m), 1 • energy (g n)}
+    [eqc] {1 • energy (diff (f m) (f n)),
+        1 • energy (diff (f m) (f m)),
+        1 • energy (diff (f n) (f m)),
+        1 • energy (diff (f n) (f n))}
+    [eqc] {1 • energy (diff (g m) (g n)),
+        1 • energy (diff (g m) (g m)),
+        1 • energy (diff (g n) (g m)),
+        1 • energy (diff (g n) (g n))}
+    [eqc] {-1 • energy (f m), -1 • energy (f n)}
+    [eqc] {-1 • energy (g m), -1 • energy (g n)}
+    [eqc] {-1 • energy (diff (f m) (f n)) + (1 • energy (diff (f n) (f n)) + 0 • One.one),
+        -1 • energy (diff (f n) (f m)) + (1 • energy (diff (f n) (f n)) + 0 • One.one),
+        -1 • energy (diff (f n) (f n)) + (1 • energy (diff (f m) (f m)) + 0 • One.one)}
+    [eqc] {-1 • energy (diff (g m) (g n)) + (1 • energy (diff (g n) (g n)) + 0 • One.one),
+        -1 • energy (diff (g n) (g m)) + (1 • energy (diff (g n) (g n)) + 0 • One.one),
+        -1 • energy (diff (g n) (g n)) + (1 • energy (diff (g m) (g m)) + 0 • One.one)}
+    [eqc] {1 • energy (diff (f m) (f n)) + (-1 • energy (diff (f n) (f n)) + 0 • One.one),
+        1 • energy (diff (f n) (f m)) + (-1 • energy (diff (f n) (f n)) + 0 • One.one),
+        1 • energy (diff (f n) (f n)) + (-1 • energy (diff (f m) (f m)) + 0 • One.one)}
+    [eqc] {1 • energy (diff (g m) (g n)) + (-1 • energy (diff (g n) (g n)) + 0 • One.one),
+        1 • energy (diff (g n) (g m)) + (-1 • energy (diff (g n) (g n)) + 0 • One.one),
+        1 • energy (diff (g n) (g n)) + (-1 • energy (diff (g m) (g m)) + 0 • One.one)}
+    [eqc] others
+      [eqc] {↑m, ↑n}
+  [cases] Case analyses
+    [cases] [2/2]: if 8 * (B + C + 1) = 0 then (8 * (B + C + 1))⁻¹ = 0 else 8 * (B + C + 1) * (8 * (B + C + 1))⁻¹ = 1
+      [cases] source: Initial goal
+    [cases] [1/2]: Q ≤ n
+      [cases] source: E-matching `local_1`
+    [cases] [1/2]: Q ≤ m
+      [cases] source: E-matching `local_1`
+    [cases] [1/2]: P ≤ m
+      [cases] source: E-matching `local_0`
+    [cases] [1/2]: P ≤ n
+      [cases] source: E-matching `local_0`
+    [cases] [1/2]: M ≤ n
+      [cases] source: E-matching `hM`
+    [cases] [1/2]: N ≤ m
+      [cases] source: E-matching `hN`
+    [cases] [1/2]: m = n
+      [cases] source: Model-based theory combination at argument #0 of
+            g n
+          and
+            g m
+  [ematch] E-matching patterns
+    [thm] hN: [@LE.le `[Nat] `[instLENat] `[N] #1]
+    [thm] hN: [@LE.le `[Rat] `[Rat.instLE] (energy (f #1)) `[B]]
+    [thm] hN: [energy (f #1)]
+    [thm] hN: [f #1]
+    [thm] hM: [@LE.le `[Nat] `[instLENat] `[M] #1]
+    [thm] hM: [@LE.le `[Rat] `[Rat.instLE] (energy (g #1)) `[C]]
+    [thm] hM: [energy (g #1)]
+    [thm] hM: [g #1]
+    [thm] local_0: [@LT.lt `[Rat] `[Rat.instLT] (energy (diff (f #3) (f #2))) `[epsilon * (8 * (B + C + 1))⁻¹]]
+    [thm] local_0: [energy (diff (f #3) (f #2))]
+    [thm] local_0: [diff (f #3) (f #2)]
+    [thm] local_0: [@LE.le `[Nat] `[instLENat] `[P] #3, @LE.le `[Nat] `[instLENat] `[P] #2]
+    [thm] local_1: [@LT.lt `[Rat] `[Rat.instLT] (energy (diff (g #3) (g #2))) `[epsilon * (8 * (B + C + 1))⁻¹]]
+    [thm] local_1: [energy (diff (g #3) (g #2))]
+    [thm] local_1: [diff (g #3) (g #2)]
+    [thm] local_1: [@LE.le `[Nat] `[instLENat] `[Q] #3, @LE.le `[Nat] `[instLENat] `[Q] #2]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] N := 0
+    [assign] M := 0
+    [assign] P := 0
+    [assign] Q := 0
+    [assign] m := 0
+    [assign] n := 0
+  [linarith] Linarith assignment for `Rat`
+    [assign] B := 1
+    [assign] C := 1
+    [assign] epsilon := 1
+    [assign] norm (pairing (f m) (g m) - pairing (f n) (g n)) := 1
+    [assign] energy (f n) := 0
+    [assign] energy (g m) := 0
+    [assign] energy (diff (f m) (f n)) := 0
+    [assign] energy (diff (g m) (g n)) := 0
+    [assign] energy (f m) := 0
+    [assign] energy (g n) := 0
+    [assign] energy (diff (f m) (f m)) := 0
+    [assign] energy (diff (f n) (f m)) := 0
+    [assign] energy (diff (f n) (f n)) := 0
+    [assign] energy (diff (g m) (g m)) := 0
+    [assign] energy (diff (g n) (g m)) := 0
+    [assign] energy (diff (g n) (g n)) := 0
+  [ring] Rings
+    [ring] Ring `Rat`
+      [basis] Basis
+        [_] 8 * (B * (8 * (B + C + 1))⁻¹) + 8 * (C * (8 * (B + C + 1))⁻¹) + 8 * (8 * (B + C + 1))⁻¹ + -1 = 0
+        [_] energy (f n) + -1 * energy (f m) = 0
+        [_] energy (g m) + -1 * energy (g n) = 0
+        [_] energy (diff (f m) (f n)) + -1 * energy (diff (f n) (f n)) = 0
+        [_] energy (diff (g m) (g n)) + -1 * energy (diff (g n) (g n)) = 0
+        [_] energy (diff (f n) (f m)) + -1 * energy (diff (f n) (f n)) = 0
+        [_] energy (diff (f n) (f n)) + -1 * energy (diff (f m) (f m)) = 0
+        [_] energy (diff (g n) (g m)) + -1 * energy (diff (g n) (g n)) = 0
+        [_] energy (diff (g n) (g n)) + -1 * energy (diff (g m) (g m)) = 0
+    [ring] Ring `Int`
+      [basis] Basis
+        [_] ↑m + -1 * ↑n = 0
+    [ring] Ring `Scalar`
+      [basis] Basis
+        [_] pairing (f m) (g m) + -1 * pairing (f n) (g n) = 0
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-complete-foundations/section-cauchy/NativeSectionCauchySequences.lean:216:42: error: `grind` failed
+case grind.2
+f g h k : Seq
+hh : Cauchy h
+hg : Cauchy g
+hfh : Equivalent f h
+hgk : Equivalent g k
+B : Rat
+hB : 0 < B
+N : Nat
+hN : ∀ (n : Nat), N ≤ n → energy (h n) ≤ B
+C : Rat
+hC : 0 < C
+M : Nat
+hM : ∀ (n : Nat), M ≤ n → energy (g n) ≤ C
+epsilon : Rat
+he : 0 < epsilon
+h_1 : ¬0 < epsilon * (8 * (B + C + 1))⁻¹
+h_2 : ¬8 * (B + C + 1) = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] Cauchy h
+    [prop] Cauchy g
+    [prop] Equivalent f h
+    [prop] Equivalent g k
+    [prop] 0 < B
+    [prop] ∀ (n : Nat), N ≤ n → energy (h n) ≤ B
+    [prop] 0 < C
+    [prop] ∀ (n : Nat), M ≤ n → energy (g n) ≤ C
+    [prop] 0 < epsilon
+    [prop] ¬0 < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] if 8 * (B + C + 1) = 0 then (8 * (B + C + 1))⁻¹ = 0 else 8 * (B + C + 1) * (8 * (B + C + 1))⁻¹ = 1
+    [prop] ¬8 * (B + C + 1) = 0
+  [eqc] True propositions
+    [prop] Cauchy g
+    [prop] Cauchy h
+    [prop] Equivalent f h
+    [prop] Equivalent g k
+    [prop] 8 * (B + C + 1) * (8 * (B + C + 1))⁻¹ = 1
+    [prop] 0 < B
+    [prop] 0 < C
+    [prop] 0 < epsilon
+    [prop] if 8 * (B + C + 1) = 0 then (8 * (B + C + 1))⁻¹ = 0 else 8 * (B + C + 1) * (8 * (B + C + 1))⁻¹ = 1
+    [prop] ∀ (n : Nat), N ≤ n → energy (h n) ≤ B
+    [prop] ∀ (n : Nat), M ≤ n → energy (g n) ≤ C
+  [eqc] False propositions
+    [prop] 8 * (B + C + 1) = 0
+    [prop] 0 < epsilon * (8 * (B + C + 1))⁻¹
+  [eqc] Equivalence classes
+    [eqc] {1, 8 * (B + C + 1) * (8 * (B + C + 1))⁻¹}
+  [cases] Case analyses
+    [cases] [2/2]: if 8 * (B + C + 1) = 0 then (8 * (B + C + 1))⁻¹ = 0 else 8 * (B + C + 1) * (8 * (B + C + 1))⁻¹ = 1
+      [cases] source: Initial goal
+  [ematch] E-matching patterns
+    [thm] hN: [@LE.le `[Nat] `[instLENat] `[N] #1]
+    [thm] hN: [@LE.le `[Rat] `[Rat.instLE] (energy (h #1)) `[B]]
+    [thm] hN: [energy (h #1)]
+    [thm] hN: [h #1]
+    [thm] hM: [@LE.le `[Nat] `[instLENat] `[M] #1]
+    [thm] hM: [@LE.le `[Rat] `[Rat.instLE] (energy (g #1)) `[C]]
+    [thm] hM: [energy (g #1)]
+    [thm] hM: [g #1]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] N := 2
+    [assign] M := 3
+  [linarith] Linarith assignment for `Rat`
+    [assign] B := 1
+    [assign] C := 1
+    [assign] epsilon := 1
+  [ring] Ring `Rat`
+    [basis] Basis
+      [_] 8 * (B * (8 * (B + C + 1))⁻¹) + 8 * (C * (8 * (B + C + 1))⁻¹) + 8 * (8 * (B + C + 1))⁻¹ + -1 = 0
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-complete-foundations/section-cauchy/NativeSectionCauchySequences.lean:227:2: error: `grind` failed
+case grind.2
+f g h k : Seq
+hh : Cauchy h
+hg : Cauchy g
+hfh : Equivalent f h
+hgk : Equivalent g k
+B : Rat
+hB : 0 < B
+N : Nat
+hN : ∀ (n : Nat), N ≤ n → energy (h n) ≤ B
+C : Rat
+hC : 0 < C
+M : Nat
+hM : ∀ (n : Nat), M ≤ n → energy (g n) ≤ C
+epsilon : Rat
+he : 0 < epsilon
+hd : 0 < epsilon / (8 * (B + C + 1))
+P : Nat
+hP : ∀ (n : Nat), P ≤ n → energy (diff (f n) (h n)) < epsilon / (8 * (B + C + 1))
+Q : Nat
+hQ : ∀ (n : Nat), Q ≤ n → energy (diff (g n) (k n)) < epsilon / (8 * (B + C + 1))
+n : Nat
+hn : N + M + P + Q ≤ n
+hbn : energy (h n) ≤ B
+hcn : energy (g n) ≤ C
+hfn : energy (diff (f n) (h n)) < epsilon / (8 * (B + C + 1))
+hgn : energy (diff (g n) (k n)) < epsilon / (8 * (B + C + 1))
+hzf : 0 ≤ energy (diff (f n) (h n))
+hzg : 0 ≤ energy (diff (g n) (k n))
+ht :
+  norm (pairing (f n) (g n) - pairing (h n) (k n)) ≤
+    3 * (energy (diff (f n) (h n)) * energy (g n) + energy (h n) * energy (diff (g n) (k n)))
+h_1 : ¬norm (pairing (f n) (g n) - pairing (h n) (k n)) < epsilon
+h_2 : ¬8 * (B + C + 1) = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] Cauchy h
+    [prop] Cauchy g
+    [prop] Equivalent f h
+    [prop] Equivalent g k
+    [prop] 0 < B
+    [prop] ∀ (n : Nat), N ≤ n → energy (h n) ≤ B
+    [prop] 0 < C
+    [prop] ∀ (n : Nat), M ≤ n → energy (g n) ≤ C
+    [prop] 0 < epsilon
+    [prop] 0 < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] if 8 * (B + C + 1) = 0 then (8 * (B + C + 1))⁻¹ = 0 else 8 * (B + C + 1) * (8 * (B + C + 1))⁻¹ = 1
+    [prop] ∀ (n : Nat), P ≤ n → energy (diff (f n) (h n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] ∀ (n : Nat), Q ≤ n → energy (diff (g n) (k n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] N + M + P + Q ≤ n
+    [prop] energy (h n) ≤ B
+    [prop] energy (g n) ≤ C
+    [prop] energy (diff (f n) (h n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] energy (diff (g n) (k n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] 0 ≤ energy (diff (f n) (h n))
+    [prop] 0 ≤ energy (diff (g n) (k n))
+    [prop] norm (pairing (f n) (g n) - pairing (h n) (k n)) ≤
+          3 * (energy (diff (f n) (h n)) * energy (g n) + energy (h n) * energy (diff (g n) (k n)))
+    [prop] ¬norm (pairing (f n) (g n) - pairing (h n) (k n)) < epsilon
+    [prop] N ≤ n → energy (h n) ≤ B
+    [prop] M ≤ n → energy (g n) ≤ C
+    [prop] P ≤ n → energy (diff (f n) (h n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] Q ≤ n → energy (diff (g n) (k n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] ¬8 * (B + C + 1) = 0
+  [eqc] True propositions
+    [prop] Cauchy g
+    [prop] Cauchy h
+    [prop] Equivalent f h
+    [prop] Equivalent g k
+    [prop] 8 * (B + C + 1) * (8 * (B + C + 1))⁻¹ = 1
+    [prop] N + M + P + Q ≤ n
+    [prop] norm (pairing (f n) (g n) - pairing (h n) (k n)) ≤
+          3 * (energy (diff (f n) (h n)) * energy (g n) + energy (h n) * energy (diff (g n) (k n)))
+    [prop] energy (g n) ≤ C
+    [prop] energy (h n) ≤ B
+    [prop] 0 ≤ energy (diff (f n) (h n))
+    [prop] 0 ≤ energy (diff (g n) (k n))
+    [prop] energy (diff (f n) (h n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] energy (diff (g n) (k n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] 0 < B
+    [prop] 0 < C
+    [prop] 0 < epsilon
+    [prop] 0 < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] if 8 * (B + C + 1) = 0 then (8 * (B + C + 1))⁻¹ = 0 else 8 * (B + C + 1) * (8 * (B + C + 1))⁻¹ = 1
+    [prop] ∀ (n : Nat), N ≤ n → energy (h n) ≤ B
+    [prop] ∀ (n : Nat), M ≤ n → energy (g n) ≤ C
+    [prop] ∀ (n : Nat), P ≤ n → energy (diff (f n) (h n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] ∀ (n : Nat), Q ≤ n → energy (diff (g n) (k n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] N ≤ n → energy (h n) ≤ B
+    [prop] M ≤ n → energy (g n) ≤ C
+    [prop] P ≤ n → energy (diff (f n) (h n)) < epsilon * (8 * (B + C + 1))⁻¹
+    [prop] Q ≤ n → energy (diff (g n) (k n)) < epsilon * (8 * (B + C + 1))⁻¹
+  [eqc] False propositions
+    [prop] 8 * (B + C + 1) = 0
+    [prop] norm (pairing (f n) (g n) - pairing (h n) (k n)) < epsilon
+  [eqc] Equivalence classes
+    [eqc] {1, 8 * (B + C + 1) * (8 * (B + C + 1))⁻¹}
+  [cases] Case analyses
+    [cases] [2/2]: if 8 * (B + C + 1) = 0 then (8 * (B + C + 1))⁻¹ = 0 else 8 * (B + C + 1) * (8 * (B + C + 1))⁻¹ = 1
+      [cases] source: Initial goal
+  [ematch] E-matching patterns
+    [thm] hN: [@LE.le `[Nat] `[instLENat] `[N] #1]
+    [thm] hN: [@LE.le `[Rat] `[Rat.instLE] (energy (h #1)) `[B]]
+    [thm] hN: [energy (h #1)]
+    [thm] hN: [h #1]
+    [thm] hM: [@LE.le `[Nat] `[instLENat] `[M] #1]
+    [thm] hM: [@LE.le `[Rat] `[Rat.instLE] (energy (g #1)) `[C]]
+    [thm] hM: [energy (g #1)]
+    [thm] hM: [g #1]
+    [thm] local_0: [@LE.le `[Nat] `[instLENat] `[P] #1]
+    [thm] local_0: [@LT.lt `[Rat] `[Rat.instLT] (energy (diff (f #1) (h #1))) `[epsilon * (8 * (B + C + 1))⁻¹]]
+    [thm] local_0: [energy (diff (f #1) (h #1))]
+    [thm] local_0: [diff (f #1) (h #1)]
+    [thm] local_0: [f #1]
+    [thm] local_0: [h #1]
+    [thm] local_1: [@LE.le `[Nat] `[instLENat] `[Q] #1]
+    [thm] local_1: [@LT.lt `[Rat] `[Rat.instLT] (energy (diff (g #1) (k #1))) `[epsilon * (8 * (B + C + 1))⁻¹]]
+    [thm] local_1: [energy (diff (g #1) (k #1))]
+    [thm] local_1: [diff (g #1) (k #1)]
+    [thm] local_1: [g #1]
+    [thm] local_1: [k #1]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] N := 0
+    [assign] M := 0
+    [assign] P := 0
+    [assign] Q := 0
+    [assign] n := 0
+  [linarith] Linarith assignment for `Rat`
+    [assign] B := 1
+    [assign] C := 1
+    [assign] epsilon := 1
+    [assign] norm (pairing (f n) (g n) - pairing (h n) (k n)) := 1
+    [assign] energy (g n) := 0
+    [assign] energy (h n) := 0
+    [assign] energy (diff (f n) (h n)) := 0
+    [assign] energy (diff (g n) (k n)) := 0
+  [ring] Ring `Rat`
+    [basis] Basis
+      [_] 8 * (B * (8 * (B + C + 1))⁻¹) + 8 * (C * (8 * (B + C + 1))⁻¹) + 8 * (8 * (B + C + 1))⁻¹ + -1 = 0

@@ -1,0 +1,110 @@
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:117:70: error: unsolved goals
+case var
+index✝ : Nat
+⊢ ∀ (a : Nat), a ∈ indexTokens index✝ → a < 15
+
+case add
+a✝ b✝ : Term
+a_ih✝ : ∀ (d : Nat), d ∈ termTokens a✝ → d < 15
+b_ih✝ : ∀ (d : Nat), d ∈ termTokens b✝ → d < 15
+⊢ ∀ (a : Nat), a ∈ termTokens a✝ ∨ a ∈ termTokens b✝ → a < 15
+
+case mul
+a✝ b✝ : Term
+a_ih✝ : ∀ (d : Nat), d ∈ termTokens a✝ → d < 15
+b_ih✝ : ∀ (d : Nat), d ∈ termTokens b✝ → d < 15
+⊢ ∀ (a : Nat), a ∈ termTokens a✝ ∨ a ∈ termTokens b✝ → a < 15
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:118:40: error: This simp argument is unused:
+  indexTokens_bounded
+
+Hint: Omit it from the simp argument list.
+  simp_all [termTokens,̵ ̵i̵n̵d̵e̵x̵T̵o̵k̵e̵n̵s̵_̵b̵o̵u̵n̵d̵e̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:196:79: error: unsolved goals
+case eq
+a✝ b✝ : Term
+⊢ ∀ (a : Nat), a ∈ termTokens a✝ ∨ a ∈ termTokens b✝ → a < 15
+
+case nonzero
+a✝ : Term
+⊢ ∀ (a : Nat), a ∈ termTokens a✝ → a < 15
+
+case conj
+a✝ b✝ : Formula
+a_ih✝ : ∀ (d : Nat), d ∈ formulaTokens a✝ → d < 15
+b_ih✝ : ∀ (d : Nat), d ∈ formulaTokens b✝ → d < 15
+⊢ ∀ (a : Nat), a ∈ formulaTokens a✝ ∨ a ∈ formulaTokens b✝ → a < 15
+
+case imp
+a✝ b✝ : Formula
+a_ih✝ : ∀ (d : Nat), d ∈ formulaTokens a✝ → d < 15
+b_ih✝ : ∀ (d : Nat), d ∈ formulaTokens b✝ → d < 15
+⊢ ∀ (a : Nat), a ∈ formulaTokens a✝ ∨ a ∈ formulaTokens b✝ → a < 15
+
+case all
+index✝ : Nat
+body✝ : Formula
+body_ih✝ : ∀ (d : Nat), d ∈ formulaTokens body✝ → d < 15
+⊢ ∀ (a : Nat), a ∈ indexTokens index✝ ∨ a ∈ formulaTokens body✝ → a < 15
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:197:43: error: This simp argument is unused:
+  termTokens_bounded
+
+Hint: Omit it from the simp argument list.
+  simp_all [formulaTokens, t̵e̵r̵m̵T̵o̵k̵e̵n̵s̵_̵b̵o̵u̵n̵d̵e̵d̵,̵ ̵indexTokens_bounded]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:197:63: error: This simp argument is unused:
+  indexTokens_bounded
+
+Hint: Omit it from the simp argument list.
+  simp_all [formulaTokens, termTokens_bounded,̵ ̵i̵n̵d̵e̵x̵T̵o̵k̵e̵n̵s̵_̵b̵o̵u̵n̵d̵e̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:267:75: error: This simp argument is unused:
+  Option.bind_some
+
+Hint: Omit it from the simp argument list.
+  simp only [decodeTerm, encodeTerm, unpack_pack _ (termTokens_bounded t),̵ ̵O̵p̵t̵i̵o̵n̵.̵b̵i̵n̵d̵_̵s̵o̵m̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:272:84: error: This simp argument is unused:
+  Option.bind_some
+
+Hint: Omit it from the simp argument list.
+  simp only [decodeFormula, encodeFormula, unpack_pack _ (formulaTokens_bounded f),̵ ̵O̵p̵t̵i̵o̵n̵.̵b̵i̵n̵d̵_̵s̵o̵m̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:279:52: error: unsolved goals
+f : Formula
+⊢ ∀ (a : Nat), a ∈ formulaTokens f → a < 15
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:279:61: error: This simp argument is unused:
+  formulaTokens_bounded
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵f̵o̵r̵m̵u̵l̵a̵T̵o̵k̵e̵n̵s̵_̵b̵o̵u̵n̵d̵e̵d̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:280:72: error: This simp argument is unused:
+  Option.bind_some
+
+Hint: Omit it from the simp argument list.
+  simp only [decodeProof, encodeProof, proofTokens, unpack_pack _ hb,̵ ̵O̵p̵t̵i̵o̵n̵.̵b̵i̵n̵d̵_̵s̵o̵m̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:318:29: error: Application type mismatch: The argument
+  hp
+has type
+  decodeProof q = some p
+but is expected to have type
+  some p = some p
+in the application
+  And.intro hp
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:318:33: error: Application type mismatch: The argument
+  hf
+has type
+  decodeFormula n = some f
+but is expected to have type
+  some f = some f
+in the application
+  And.intro hf

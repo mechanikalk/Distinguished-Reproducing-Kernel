@@ -1,0 +1,64 @@
+Concise.HyperbolicMetricDraft.orthogonal_cauchy : ∀ (u v y : Concise.HermitianCycles.Homogeneous),
+  Concise.PositiveConeDraft.Positive y →
+    Eq.{1} (Concise.HermitianCycles.signedHermitian false u y) 0 →
+      Eq.{1} (Concise.HermitianCycles.signedHermitian false v y) 0 →
+        LE.le.{0} (Complex.normSq (Concise.HermitianCycles.signedHermitian false u v))
+          (HMul.hMul.{0, 0, 0} (Concise.PositiveConeDraft.energy u) (Concise.PositiveConeDraft.energy v))
+Concise.HyperbolicMetricDraft.unit_overlap_bound : ∀ (x y z : Concise.HermitianCycles.Homogeneous),
+  Eq.{1} (Concise.PositiveConeDraft.energy x) 1 →
+    Eq.{1} (Concise.PositiveConeDraft.energy y) 1 →
+      Eq.{1} (Concise.PositiveConeDraft.energy z) 1 →
+        LE.le.{0} (norm.{0} (Concise.HermitianCycles.signedHermitian false x z))
+          (HAdd.hAdd.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0} (norm.{0} (Concise.HermitianCycles.signedHermitian false x y))
+              (norm.{0} (Concise.HermitianCycles.signedHermitian false y z)))
+            (HMul.hMul.{0, 0, 0}
+              (Real.sqrt
+                (HSub.hSub.{0, 0, 0}
+                  (HPow.hPow.{0, 0, 0} (norm.{0} (Concise.HermitianCycles.signedHermitian false x y)) 2) 1))
+              (Real.sqrt
+                (HSub.hSub.{0, 0, 0}
+                  (HPow.hPow.{0, 0, 0} (norm.{0} (Concise.HermitianCycles.signedHermitian false y z)) 2) 1))))
+Concise.HyperbolicMetricDraft.realPair_rescaling : ∀ (x y : Concise.HermitianCycles.Homogeneous) (a b : Complex),
+  Ne.{1} a 0 →
+    Ne.{1} b 0 →
+      Eq.{1} (Concise.PositiveConeDraft.realPair (HSMul.hSMul.{0, 0, 0} a x) (HSMul.hSMul.{0, 0, 0} b y))
+        (Concise.PositiveConeDraft.realPair x y)
+Concise.HyperbolicMetricDraft.normalize_energy : ∀ (x : Concise.HermitianCycles.Homogeneous),
+  Concise.PositiveConeDraft.Positive x →
+    Eq.{1} (Concise.PositiveConeDraft.energy (Concise.HyperbolicMetricDraft.normalize x)) 1
+Concise.HyperbolicMetricDraft.vectorDistance_triangle : ∀ (x y z : Concise.HermitianCycles.Homogeneous),
+  Concise.PositiveConeDraft.Positive x →
+    Concise.PositiveConeDraft.Positive y →
+      Concise.PositiveConeDraft.Positive z →
+        LE.le.{0} (Concise.HyperbolicMetricDraft.vectorDistance x z)
+          (HAdd.hAdd.{0, 0, 0} (Concise.HyperbolicMetricDraft.vectorDistance x y)
+            (Concise.HyperbolicMetricDraft.vectorDistance y z))
+'Concise.HyperbolicMetricDraft.energy_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Concise.HyperbolicMetricDraft.positive_nonzero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Concise.HyperbolicMetricDraft.energy_smul' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Concise.HyperbolicMetricDraft.positive_smul' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Concise.HyperbolicMetricDraft.projected_energy_nonnull' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Concise.HyperbolicMetricDraft.projected_orthogonal' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Concise.HyperbolicMetricDraft.orthogonal_cauchy' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Concise.HyperbolicMetricDraft.unit_mixed_projection' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Concise.HyperbolicMetricDraft.norm_pair_comm' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Concise.HyperbolicMetricDraft.unit_pair_ge_one' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Concise.HyperbolicMetricDraft.unit_overlap_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Concise.HyperbolicMetricDraft.realPair_rescaling' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Concise.HyperbolicMetricDraft.normalize' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Concise.HyperbolicMetricDraft.normalize_energy' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Concise.HyperbolicMetricDraft.normalize_scale_ne_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Concise.HyperbolicMetricDraft.pairArg' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Concise.HyperbolicMetricDraft.unit_pairArg' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Concise.HyperbolicMetricDraft.normalize_pairArg' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Concise.HyperbolicMetricDraft.pairArg_ge_one' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Concise.HyperbolicMetricDraft.vectorDistance' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Concise.HyperbolicMetricDraft.vectorDistance_triangle' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Exported 7388 local declaration rows; all 26 module-owned declarations axiom audited

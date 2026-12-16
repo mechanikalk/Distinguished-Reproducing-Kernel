@@ -1,0 +1,15 @@
+# Future-only constructive Nat comparison suppliers
+
+This package is separate from the applied 111-source checkpoint and its live main audit. It is not a main source change or a source-ledger promotion. All compilation uses the physical 107 Concise artifact copies pinned in `inputs.json`; the 106 artifacts other than this candidate remain unchanged. The original v2 checkout is never built or written.
+
+The only source edit inserts two private local comparison suppliers before `Concise.ConstructiveScope.derivation`. The existing source text is otherwise byte-identical. The first derives `Std.TransOrd Nat` from `Nat.compare_swap`, `Nat.isLE_compare`, and natural-number transitivity. The second supplies the existing Boolean comparison laws from their natural-number theorems. This avoids the generic order proofs' incidental double-negation paths.
+
+Strict compilation passed. Independent imported-environment comparison verifies exact raw statement types, universe parameters, declaration kinds, and inductive/constructor/recursor metadata for all 93 original declarations. The seven Supported constructors and arbitrary bounded rows, including unbounded existential rows, are unchanged. Only the elaborated body of `derivation` changes; the other 92 bodies remain equal modulo binder names and expression metadata. Two new private definitions bring ownership to 95 declarations.
+
+Fresh exhaustive builtin-versus-memoized axiom and forbidden-dependency audits pass in both import orders and yield identical rows. All 93 old axiom sets remain unchanged. The new TransOrd supplier uses propext; the new LawfulBCmp supplier uses propext and Quot.sound, the latter through the inherited Nat.instLawfulBEq -> forall_congr -> funext path. Neither supplier uses Choice. The 95-owner histogram is 68 empty, 16 propext-only, 9 propext-plus-Quot.sound, and 2 standard-three.
+
+The fresh graph requires both suppliers to occur in the actual completeness proof. It finds no route to Classical.choice, Nat.instTransOrd, or instLawfulBCmpCompare_mathlib after excluding the existing semantic provider `Drk.Logicality.NativeArithmetic.number_boundedAt`. The retained full Choice route is complete -> derivation -> number_boundedAt -> number_boundedAt._simp_1_7 -> Classical.not_not -> Classical.propDecidable -> Classical.choice.
+
+The new direct completeness statement still has empty transitive type axioms. The full completeness proof still uses propext, Classical.choice, and Quot.sound through the documented bounded-row semantic proof. This is removal of incidental comparison dependencies only. It does not prove arbitrary formula stability, remove Mathlib, derive natural arithmetic from the compact-dual datum, or close the global axiom-free goal.
+
+`source.patch`, `preservation.json`, `owned-axioms.json`, `reverse-import/owned-axioms.json`, `order-routes.json`, and `comparison-summary.json` contain the primary evidence. Exploratory failed attempts and the successful Init-only Nat supplier probe are retained separately as provenance; they are not the final candidate. No future package output is required by the main checkpoint.

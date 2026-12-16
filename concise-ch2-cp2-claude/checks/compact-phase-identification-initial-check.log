@@ -1,0 +1,64 @@
+python3 scripts/verify_sources.py
+Verified 76 imported files and all three publication checksums.
+lake build
+✔ [3731/3737] Built Drk.Papers.NoFreeParameters.CompactCubicKernelLift (11s)
+✔ [3732/3737] Built Drk.Papers.NoFreeParameters.CompactCubicPhaseIdentification (11s)
+✔ [3733/3737] Built Drk.Papers.NoFreeParameters.QuaternionicCompactPhaseAudit (12s)
+✔ [3734/3737] Built Drk.Papers.NoFreeParameters.OctonionicCompactPhaseAudit (16s)
+✔ [3735/3737] Built Drk.Papers.NoFreeParameters (9.0s)
+✔ [3736/3737] Built Drk (2.7s)
+Build completed successfully (3737 jobs).
+python3 scripts/check_lean_axioms.py
+Lean checks: 219 targets; 4 Lake worker threads; incremental build.
+ℹ [3859/3868] Built checks.QuaternionicCompactPhaseAuditChecks (15s)
+ℹ [3860/3868] Built checks.CompactCubicPhaseIdentificationChecks (16s)
+ℹ [3861/3902] Built checks.CompactCubicKernelLiftChecks (18s)
+error: checks/OctonionicCompactPhaseAuditChecks.lean:10:74: unsolved goals
+error: checks/OctonionicCompactPhaseAuditChecks.lean:20:39: unsolved goals
+error: checks/OctonionicCompactPhaseAuditChecks.lean:28:41: unsolved goals
+error: Lean exited with code 1
+ℹ [3954/3955] Built checks.ClosureChecks (3.7s)
+ℹ [3955/3955] Built checks.SelectionChecks (16s)
+error: build failed
+Lake build failed (exit 1); log: /Users/socrates/projects/physics/fpl/v2/.lake/check-audit/lake-build.log
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+✔ [3953/3955] Built Drk (7.6s)
+ℹ [3954/3955] Built checks.ClosureChecks (3.7s)
+info: checks/ClosureChecks.lean:82:0: 'Drk.DRK.ClosureProposal.AdmittedDomain.kernel_drift_excludes_transition' does not depend on any axioms
+info: checks/ClosureChecks.lean:83:0: 'Drk.DRK.ClosureProposal.AdmittedDomain.reproduces_iff_output_admitted' does not depend on any axioms
+info: checks/ClosureChecks.lean:84:0: 'Drk.DRK.ClosureProposal.AdmittedDomain.transition_carries_both' does not depend on any axioms
+info: checks/ClosureChecks.lean:85:0: 'Drk.DRK.ClosureProposal.AdmittedDomain.output_without_proper_carriage_excludes_transition' does not depend on any axioms
+info: checks/ClosureChecks.lean:86:0: 'Drk.DRK.ClosureProposal.AdmittedDomain.transition_output_unique' does not depend on any axioms
+info: checks/ClosureChecks.lean:87:0: 'Drk.DRK.ClosureProposal.AdmittedDomain.Chain.start_admitted' does not depend on any axioms
+info: checks/ClosureChecks.lean:88:0: 'Drk.DRK.ClosureProposal.AdmittedDomain.Chain.end_admitted' does not depend on any axioms
+info: checks/ClosureChecks.lean:89:0: 'Drk.DRK.ClosureProposal.AdmittedDomain.Chain.snoc' does not depend on any axioms
+info: checks/ClosureChecks.lean:90:0: 'Drk.DRK.ClosureProposal.AdmittedDomain.finite_predecessors' does not depend on any axioms
+info: checks/ClosureChecks.lean:91:0: 'Drk.DRK.ClosureProposal.AdmittedDomain.finite_successors' does not depend on any axioms
+info: checks/ClosureChecks.lean:92:0: 'Drk.DRK.ClosureProposal.AdmittedDomain.finite_prior_and_further_closure' does not depend on any axioms
+info: checks/ClosureChecks.lean:94:0: 'Drk.DRK.ClosureProposal.exactReturn_wellDefined' does not depend on any axioms
+info: checks/ClosureChecks.lean:95:0: 'Drk.DRK.ClosureProposal.exactReturn_output_unique' does not depend on any axioms
+info: checks/ClosureChecks.lean:96:0: 'Drk.DRK.ClosureProposal.recursiveClosure_iff' does not depend on any axioms
+ℹ [3955/3955] Built checks.SelectionChecks (16s)
+info: checks/SelectionChecks.lean:32:0: 'Drk.FPL.BoundaryTest.omega_unitary_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:33:0: 'Drk.FPL.BoundaryTest.bracket_unitary_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:34:0: 'Drk.FPL.BoundaryTest.vertical_axis_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:35:0: 'Drk.FPL.BoundaryTest.center_preserved_by_bracket_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:36:0: 'Drk.FPL.BoundaryTest.omega_mul_I_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:37:0: 'Drk.FPL.BoundaryTest.central_iff_horizontal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:38:0: 'Drk.FPL.BoundaryTest.vertical_axis_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:39:0: 'Drk.FPL.BoundaryTest.phase_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:40:0: 'Drk.FPL.BoundaryTest.invariant_real_linear_readout_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:41:0: 'Drk.FPL.BoundaryTest.horizontal_complex_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:42:0: 'Drk.FPL.BoundaryTest.ch3_center_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:43:0: 'Drk.FPL.BallNormalization.normalized_radial_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:44:0: 'Drk.FPL.BallNormalization.cutoffPrimitive_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:45:0: 'Drk.FPL.BallNormalization.cutoffPrimitive_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:46:0: 'Drk.FPL.BallNormalization.cutoffPrimitive_at_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:47:0: 'Drk.FPL.BallNormalization.raw_radial_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:48:0: 'Drk.FPL.BallNormalization.raw_radial_cutoff_tendsto_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Some required targets logged failures:
+- checks.OctonionicCompactPhaseAuditChecks
+error: build failed
+make: *** [lean] Error 1

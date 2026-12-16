@@ -1,0 +1,41 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-kernel-pairing/noncompact/NoncompactPairing.lean:17:45: error: unsolved goals
+B : HermitianForm Homogeneous
+u : Affine
+t : ℝ
+he : affineLift (t • u) = anchor + ↑t • tail u
+⊢ (B anchor) anchor + (B (t • tail u)) anchor + (B anchor) (t • tail u) + (B (t • tail u)) (t • tail u) =
+    (B anchor) anchor + ↑t * (B (tail u)) anchor + ↑t * (B anchor) (tail u) + ↑t ^ 2 * (B (tail u)) (tail u)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-kernel-pairing/noncompact/NoncompactPairing.lean:21:17: error: This simp argument is unused:
+  map_smul
+
+Hint: Omit it from the simp argument list.
+  simp [map_add,̵ ̵m̵a̵p̵_̵s̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-kernel-pairing/noncompact/NoncompactPairing.lean:39:4: error: Type mismatch: After simplification, term
+  hs
+ has type
+  t ^ 2 * (Complex.normSq (u 0) + Complex.normSq (u 1)) < 1
+but is expected to have type
+  t * t * (Complex.normSq (u 0) + Complex.normSq (u 1)) < 1
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-kernel-pairing/noncompact/NoncompactPairing.lean:41:4: error: Type mismatch: After simplification, term
+  hs
+ has type
+  t ^ 2 * (Complex.normSq (u 0) + Complex.normSq (u 1)) < 1
+but is expected to have type
+  t * t * (Complex.normSq (u 0) + Complex.normSq (u 1)) < 1
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-kernel-pairing/noncompact/NoncompactPairing.lean:75:89: error: Application type mismatch: The argument
+  Eq.symm hf
+has type
+  (C anchor) anchor + ↑1 * ((C (tail u)) anchor + (C anchor) (tail u)) + ↑1 ^ 2 * (C (tail u)) (tail u) =
+    (C (affineLift (1 • u))) (affineLift (1 • u))
+but is expected to have type
+  (B anchor) anchor + ↑1 * ((B (tail u)) anchor + (B anchor) (tail u)) + ↑1 ^ 2 * (B (tail u)) (tail u) = ?m.354
+in the application
+  Eq.trans he (Eq.symm hf)

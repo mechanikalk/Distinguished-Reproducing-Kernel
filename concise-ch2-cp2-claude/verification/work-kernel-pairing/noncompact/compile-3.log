@@ -1,0 +1,21 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-kernel-pairing/noncompact/NoncompactPairing.lean:17:45: error: unsolved goals
+B : HermitianForm Homogeneous
+u : Affine
+t : ℝ
+he : affineLift (t • u) = anchor + ↑t • tail u
+⊢ (B anchor) anchor + ↑t * (B (tail u)) anchor + ↑t * star ↑t * (B (tail u)) (tail u) + star ↑t * (B anchor) (tail u) =
+    (B anchor) anchor + ↑t * (B (tail u)) anchor + ↑t * (B anchor) (tail u) + ↑t ^ 2 * (B (tail u)) (tail u)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-kernel-pairing/noncompact/NoncompactPairing.lean:22:45: error: This simp argument is unused:
+  Complex.conj_ofReal
+
+Hint: Omit it from the simp argument list.
+  simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, LinearMap.map_smulₛₗ,
+  ̲  ̲ ̲ ̲starRingEnd_apply, C̵o̵m̵p̵l̵e̵x̵.̵c̵o̵n̵j̵_̵o̵f̵R̵e̵a̵l̵,̵ ̵smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

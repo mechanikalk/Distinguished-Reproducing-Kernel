@@ -1,0 +1,54 @@
+run_cmd do
+  let directory : System.FilePath := "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-construction-validity/next-lower-validity-review"
+  let path ← liftIO searchPathRef.get
+  liftIO <| searchPathRef.set ((System.FilePath.mk "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-construction-validity/concise-candidate") :: path)
+  let imports := #[{module := `Concise.CarriedArithmetic}, {module := `Concise.IncidenceValidity}]
+  let old ← liftIO <| importModules imports {} 0
+  liftIO <| searchPathRef.set path
+  let new ← liftIO <| importModules imports {} 0
+  let mut rows : Array Json := #[]
+  for n in changed.push oldPrivate do
+    let target := rename n
+    let some a := old.find? n | throwError "Missing old focus"
+    let some b := new.find? target | throwError "Missing new focus"
+    unless a.type == b.type && a.levelParams == b.levelParams && kind a == kind b do
+      throwError "Focused statement changed {n}"
+    let some oldBody := a.value? (allowOpaque := true) | throwError "Old proof unavailable"
+    let some newBody := b.value? (allowOpaque := true) | throwError "New proof unavailable"
+    let oldRefs := refs oldBody
+    let newRefs := refs newBody
+    let removed := oldRefs.filter (!newRefs.contains ·)
+    let added := newRefs.filter (!oldRefs.contains ·)
+    let oldAxioms := (← withEnv old (collectAxioms n)).qsort Name.lt
+    let newAxioms := (← withEnv new (collectAxioms target)).qsort Name.lt
+    if n == oldPrivate then
+      unless newAxioms.all oldAxioms.contains do throwError "Additional private-helper axiom"
+      unless added.isEmpty && removed.size == 11 && oldBody != newBody do
+        throwError "Unexpected private proof reference delta"
+      let printBody := fun e => liftTermElabM <| withOptions
+        (fun o => (o.setBool `pp.all true).set `pp.maxSteps (1000000 : Nat)) do
+          return (← Meta.ppExpr e).pretty
+      let oldDisplay ← withEnv old (printBody oldBody)
+      let newDisplay ← withEnv new (printBody newBody)
+      liftIO <| IO.FS.writeFile (directory / "private-helper-old-proof.txt") oldDisplay
+      liftIO <| IO.FS.writeFile (directory / "private-helper-new-proof.txt") newDisplay
+    else
+      unless oldAxioms == newAxioms do throwError "Changed public proof axiom set {n}"
+    for ax in newAxioms do
+      unless #[``propext,``Classical.choice,``Quot.sound].contains ax do
+        throwError "Unexpected axiom {n}: {ax}"
+    rows := rows.push <| Json.mkObj [
+      ("old_name",toJson n.toString),("new_name",toJson target.toString),
+      ("raw_type_equal",toJson true),("universes_equal",toJson true),("kind_equal",toJson true),
+      ("raw_body_equal",toJson (oldBody == newBody)),
+      ("old_body_references",toJson oldRefs),("new_body_references",toJson newRefs),
+      ("removed_body_references",toJson removed),("added_body_references",toJson added),
+      ("old_builtin_axioms",toJson (oldAxioms.map Name.toString)),
+      ("new_builtin_axioms",toJson (newAxioms.map Name.toString)),
+      ("builtin_axiom_sets_equal",toJson (oldAxioms == newAxioms)),
+      ("private_reelaboration",toJson (n == oldPrivate))]
+  liftIO <| IO.FS.writeFile (directory / "focused-proof-and-axiom-review.json") (Json.pretty <| Json.mkObj [
+    ("status",toJson "passed-focused-review"),("root_count",toJson rows.size),("rows",Json.arr rows),
+    ("scope",toJson "Six public proof replacements and one copied private helper re-elaborated under narrower imports. Exact raw type/universe/kind checks and full direct proof references, plus built-in axiom collection in each private environment. Pretty-printed proof displays are diagnostic; exact raw Expr comparison reports the private proof difference honestly.")])
+  logInfo "Focused seven-root raw-proof/reference/axiom comparison passed"
+end LowerPreservation

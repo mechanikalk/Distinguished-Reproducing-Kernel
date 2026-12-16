@@ -1,0 +1,157 @@
+{
+  "status": "compiled-axiom-free-composition-interface",
+  "import": "NativeJointStructuralCompositionMore",
+  "namespace": "Concise.NativeJointStructuralComposition",
+  "checker_unchanged": "Concise.NativeJointStructuralChecker.checkTyped",
+  "proof_type_unchanged": "Concise.NativeJointExtensible.Proof Code",
+  "supported_proof_constructors": [
+    "absurd",
+    "allElim",
+    "allIntro",
+    "beta",
+    "conjIntro",
+    "conjLeft",
+    "conjRight",
+    "eqRefl",
+    "eqSubst",
+    "eqSymm",
+    "eqTrans",
+    "exElim",
+    "exIntro",
+    "fstPair",
+    "funExt",
+    "hyp",
+    "impElim",
+    "impIntro",
+    "prodExt",
+    "rule",
+    "sndPair",
+    "truth"
+  ],
+  "lemmas": {
+    "conjIntro": {
+      "module": "NativeJointStructuralComposition",
+      "signature": "theorem conjIntro (infer : RuleInference Code) (\u0393 : List Ty)\n    (\u0394 : List (TypedFormula \u0393)) (p q : TypedFormula \u0393) (dp dq : Proof Code)\n    (hp : checkTyped infer \u0393 \u0394 p dp = true)\n    (hq : checkTyped infer \u0393 \u0394 q dq = true) :\n    checkTyped infer \u0393 \u0394 (.conj p q) (.conjIntro dp dq) = true"
+    },
+    "impIntro": {
+      "module": "NativeJointStructuralComposition",
+      "signature": "theorem impIntro (infer : RuleInference Code) (\u0393 : List Ty)\n    (\u0394 : List (TypedFormula \u0393)) (p q : TypedFormula \u0393) (d : Proof Code)\n    (h : checkTyped infer \u0393 (p :: \u0394) q d = true) :\n    checkTyped infer \u0393 \u0394 (.imp p q) (.impIntro d) = true"
+    },
+    "allIntro": {
+      "module": "NativeJointStructuralComposition",
+      "signature": "theorem allIntro (infer : RuleInference Code) (\u0393 : List Ty)\n    (\u0394 : List (TypedFormula \u0393)) (a : Ty) (p : TypedFormula (a :: \u0393)) (d : Proof Code)\n    (h : checkTyped infer (a :: \u0393) (NativeJointDerivation.shiftContext \u0394) p d = true) :\n    checkTyped infer \u0393 \u0394 (.all a p) (.allIntro d) = true"
+    },
+    "exIntro": {
+      "module": "NativeJointStructuralComposition",
+      "signature": "theorem exIntro (infer : RuleInference Code) (\u0393 : List Ty)\n    (\u0394 : List (TypedFormula \u0393)) (a : Ty) (p : TypedFormula (a :: \u0393))\n    (argument : Term) (raw : \u03a3 b, TypedTerm \u0393 b) (t : TypedTerm \u0393 a) (d : Proof Code)\n    (he : elaborate \u0393 argument = some raw) (ht : expect a raw = some t)\n    (hd : checkTyped infer \u0393 \u0394 (substFormula (single t) p) d = true) :\n    checkTyped infer \u0393 \u0394 (.ex a p) (.exIntro argument d) = true"
+    },
+    "exElim": {
+      "module": "NativeJointStructuralComposition",
+      "signature": "theorem exElim (infer : RuleInference Code) (\u0393 : List Ty)\n    (\u0394 : List (TypedFormula \u0393)) (a : Ty) (body : Formula)\n    (q : TypedFormula (a :: \u0393)) (p : TypedFormula \u0393) (de db : Proof Code)\n    (he : elaborateFormula (a :: \u0393) body = some q)\n    (hde : checkTyped infer \u0393 \u0394 (.ex a q) de = true)\n    (hdb : checkTyped infer (a :: \u0393) (q :: NativeJointDerivation.shiftContext \u0394)\n      (renameFormula (fun v => .succ v) p) db = true) :\n    checkTyped infer \u0393 \u0394 p (.exElim a body de db) = true"
+    },
+    "rule": {
+      "module": "NativeJointStructuralComposition",
+      "signature": "theorem rule (infer : RuleInference Code) (\u0393 : List Ty)\n    (\u0394 : List (TypedFormula \u0393)) (p q : TypedFormula \u0393) (code : Code)\n    (hi : infer \u0393 \u0394 code = some q) (hq : typedFormulaEq q p = true) :\n    checkTyped infer \u0393 \u0394 p (.rule code) = true"
+    },
+    "close": {
+      "module": "NativeJointStructuralComposition",
+      "signature": "theorem close (infer : RuleInference Code) (formula : Formula)\n    (p : TypedFormula []) (proof : Proof Code)\n    (he : elaborateFormula [] formula = some p)\n    (hd : checkTyped infer [] [] p proof = true) :\n    check infer proof formula = true"
+    },
+    "hyp": {
+      "module": "NativeJointStructuralCompositionMore",
+      "signature": "theorem hyp (infer : RuleInference Code) (\u0393 : List Ty)\n    (\u0394 : List (TypedFormula \u0393)) (p q : TypedFormula \u0393) (n : Nat)\n    (hl : lookupFormula \u0394 n = some q) (hq : typedFormulaEq q p = true) :\n    checkTyped infer \u0393 \u0394 p (.hyp n) = true"
+    },
+    "truth": {
+      "module": "NativeJointStructuralCompositionMore",
+      "signature": "theorem truth (infer : RuleInference Code) (\u0393 : List Ty)\n    (\u0394 : List (TypedFormula \u0393)) (p : TypedFormula \u0393)\n    (h : typedFormulaEq .truth p = true) :\n    checkTyped infer \u0393 \u0394 p .truth = true"
+    },
+    "absurd": {
+      "module": "NativeJointStructuralCompositionMore",
+      "signature": "theorem absurd (infer : RuleInference Code) (\u0393 : List Ty)\n    (\u0394 : List (TypedFormula \u0393)) (p : TypedFormula \u0393) (d : Proof Code)\n    (h : checkTyped infer \u0393 \u0394 .falsity d = true) :\n    checkTyped infer \u0393 \u0394 p (.absurd d) = true"
+    },
+    "conjLeft": {
+      "module": "NativeJointStructuralCompositionMore",
+      "signature": "theorem conjLeft (infer : RuleInference Code) (\u0393 : List Ty)\n    (\u0394 : List (TypedFormula \u0393)) (p q : TypedFormula \u0393) (other : Formula) (d : Proof Code)\n    (he : elaborateFormula \u0393 other = some q)\n    (hd : checkTyped infer \u0393 \u0394 (.conj p q) d = true) :\n    checkTyped infer \u0393 \u0394 p (.conjLeft other d) = true"
+    },
+    "conjRight": {
+      "module": "NativeJointStructuralCompositionMore",
+      "signature": "theorem conjRight (infer : RuleInference Code) (\u0393 : List Ty)\n    (\u0394 : List (TypedFormula \u0393)) (p q : TypedFormula \u0393) (other : Formula) (d : Proof Code)\n    (he : elaborateFormula \u0393 other = some q)\n    (hd : checkTyped infer \u0393 \u0394 (.conj q p) d = true) :\n    checkTyped infer \u0393 \u0394 p (.conjRight other d) = true"
+    },
+    "impElim": {
+      "module": "NativeJointStructuralCompositionMore",
+      "signature": "theorem impElim (infer : RuleInference Code) (\u0393 : List Ty)\n    (\u0394 : List (TypedFormula \u0393)) (p q : TypedFormula \u0393) (premise : Formula) (di dp : Proof Code)\n    (he : elaborateFormula \u0393 premise = some q)\n    (hi : checkTyped infer \u0393 \u0394 (.imp q p) di = true)\n    (hp : checkTyped infer \u0393 \u0394 q dp = true) :\n    checkTyped infer \u0393 \u0394 p (.impElim premise di dp) = true"
+    },
+    "allElim": {
+      "module": "NativeJointStructuralCompositionMore",
+      "signature": "theorem allElim (infer : RuleInference Code) (\u0393 : List Ty)\n    (\u0394 : List (TypedFormula \u0393)) (a : Ty) (body : Formula) (argument : Term)\n    (p : TypedFormula \u0393) (q : TypedFormula (a :: \u0393))\n    (raw : \u03a3 b, TypedTerm \u0393 b) (t : TypedTerm \u0393 a) (d : Proof Code)\n    (hb : elaborateFormula (a :: \u0393) body = some q)\n    (he : elaborate \u0393 argument = some raw) (ht : expect a raw = some t)\n    (hd : checkTyped infer \u0393 \u0394 (.all a q) d = true)\n    (hq : typedFormulaEq (substFormula (single t) q) p = true) :\n    checkTyped infer \u0393 \u0394 p (.allElim a body argument d) = true"
+    },
+    "eqRefl": {
+      "module": "NativeJointStructuralCompositionMore",
+      "signature": "theorem eqRefl (infer : RuleInference Code) (\u0393 : List Ty)\n    (\u0394 : List (TypedFormula \u0393)) (s t : TypedTerm \u0393 a)\n    (h : typedFormulaEq (.eq s s) (.eq s t) = true) :\n    checkTyped infer \u0393 \u0394 (.eq s t) .eqRefl = true"
+    },
+    "eqSymm": {
+      "module": "NativeJointStructuralCompositionMore",
+      "signature": "theorem eqSymm (infer : RuleInference Code) (\u0393 : List Ty)\n    (\u0394 : List (TypedFormula \u0393)) (s t : TypedTerm \u0393 a) (d : Proof Code)\n    (h : checkTyped infer \u0393 \u0394 (.eq t s) d = true) :\n    checkTyped infer \u0393 \u0394 (.eq s t) (.eqSymm d) = true"
+    },
+    "eqTrans": {
+      "module": "NativeJointStructuralCompositionMore",
+      "signature": "theorem eqTrans (infer : RuleInference Code) (\u0393 : List Ty)\n    (\u0394 : List (TypedFormula \u0393)) (a : Ty) (s t m : TypedTerm \u0393 a)\n    (middle : Term) (raw : \u03a3 b, TypedTerm \u0393 b) (ds dt : Proof Code)\n    (he : elaborate \u0393 middle = some raw) (ht : expect a raw = some m)\n    (hs : checkTyped infer \u0393 \u0394 (.eq s m) ds = true)\n    (ht' : checkTyped infer \u0393 \u0394 (.eq m t) dt = true) :\n    checkTyped infer \u0393 \u0394 (.eq s t) (.eqTrans middle ds dt) = true"
+    },
+    "eqSubst": {
+      "module": "NativeJointStructuralCompositionMore",
+      "signature": "theorem eqSubst (infer : RuleInference Code) (\u0393 : List Ty)\n    (\u0394 : List (TypedFormula \u0393)) (a : Ty) (body : Formula) (left right : Term)\n    (p : TypedFormula \u0393) (q : TypedFormula (a :: \u0393))\n    (rawS rawT : \u03a3 b, TypedTerm \u0393 b) (s t : TypedTerm \u0393 a) (de dp : Proof Code)\n    (hb : elaborateFormula (a :: \u0393) body = some q)\n    (hs : elaborate \u0393 left = some rawS) (hst : expect a rawS = some s)\n    (ht : elaborate \u0393 right = some rawT) (htt : expect a rawT = some t)\n    (hde : checkTyped infer \u0393 \u0394 (.eq s t) de = true)\n    (hdp : checkTyped infer \u0393 \u0394 (substFormula (single s) q) dp = true)\n    (hq : typedFormulaEq (substFormula (single t) q) p = true) :\n    checkTyped infer \u0393 \u0394 p (.eqSubst a body left right de dp) = true"
+    },
+    "beta": {
+      "module": "NativeJointStructuralCompositionMore",
+      "signature": "theorem beta (infer : RuleInference Code) (\u0393 : List Ty)\n    (\u0394 : List (TypedFormula \u0393)) (body : TypedTerm (a :: \u0393) b)\n    (t : TypedTerm \u0393 a) (rhs : TypedTerm \u0393 b)\n    (h : typedFormulaEq (.eq (.app (.lam body) t) (substTerm (single t) body))\n      (.eq (.app (.lam body) t) rhs) = true) :\n    checkTyped infer \u0393 \u0394 (.eq (.app (.lam body) t) rhs) .beta = true"
+    },
+    "fstPair": {
+      "module": "NativeJointStructuralCompositionMore",
+      "signature": "theorem fstPair (infer : RuleInference Code) (\u0393 : List Ty)\n    (\u0394 : List (TypedFormula \u0393)) (s : TypedTerm \u0393 a) (t : TypedTerm \u0393 b) (rhs : TypedTerm \u0393 a)\n    (h : typedFormulaEq (.eq (.fst (.pair s t)) s) (.eq (.fst (.pair s t)) rhs) = true) :\n    checkTyped infer \u0393 \u0394 (.eq (.fst (.pair s t)) rhs) .fstPair = true"
+    },
+    "sndPair": {
+      "module": "NativeJointStructuralCompositionMore",
+      "signature": "theorem sndPair (infer : RuleInference Code) (\u0393 : List Ty)\n    (\u0394 : List (TypedFormula \u0393)) (s : TypedTerm \u0393 a) (t : TypedTerm \u0393 b) (rhs : TypedTerm \u0393 b)\n    (h : typedFormulaEq (.eq (.snd (.pair s t)) t) (.eq (.snd (.pair s t)) rhs) = true) :\n    checkTyped infer \u0393 \u0394 (.eq (.snd (.pair s t)) rhs) .sndPair = true"
+    },
+    "prodExt": {
+      "module": "NativeJointStructuralCompositionMore",
+      "signature": "theorem prodExt (infer : RuleInference Code) (\u0393 : List Ty)\n    (\u0394 : List (TypedFormula \u0393)) (s t : TypedTerm \u0393 (.prod a b)) (ds dt : Proof Code)\n    (hs : checkTyped infer \u0393 \u0394 (.eq (.fst s) (.fst t)) ds = true)\n    (ht : checkTyped infer \u0393 \u0394 (.eq (.snd s) (.snd t)) dt = true) :\n    checkTyped infer \u0393 \u0394 (.eq s t) (.prodExt ds dt) = true"
+    },
+    "funExt": {
+      "module": "NativeJointStructuralCompositionMore",
+      "signature": "theorem funExt (infer : RuleInference Code) (\u0393 : List Ty)\n    (\u0394 : List (TypedFormula \u0393)) (s t : TypedTerm \u0393 (.arrow a b)) (d : Proof Code)\n    (h : checkTyped infer (a :: \u0393) (NativeJointDerivation.shiftContext \u0394)\n      (.eq (.app (renameTerm (fun v => .succ v) s) (.bound .zero))\n        (.app (renameTerm (fun v => .succ v) t) (.bound .zero))) d = true) :\n    checkTyped infer \u0393 \u0394 (.eq s t) (.funExt d) = true"
+    }
+  },
+  "emitted_node_contract": {
+    "context": "\u0393_i : List Ty; exact current binder types",
+    "hypotheses": "\u0394_i : List (TypedFormula \u0393_i); exact current hypothesis order",
+    "target": "p_i : TypedFormula \u0393_i; full current typed target",
+    "subproof": "d_i : Proof Code; exact subtree of original raw proof",
+    "acceptance": "h_i : checkTyped infer \u0393_i \u0394_i p_i d_i = true"
+  },
+  "emitter_requirements": [
+    "Untrusted traversal mirrors all existing checker branches, emitting only constructor data and applications of generic step lemmas.",
+    "Emit children before parents; each parent uses the corresponding child acceptance equalities rather than another whole-subtree decide.",
+    "Prove every local elaborateFormula/elaborate/expect, lookup, inference and structural comparison side condition separately by rfl or decide +kernel.",
+    "Use the actual fixed inference function and original code payloads. No new proof constructor, infer opcode, trusted evaluator or certificate-acceptance premise.",
+    "For allIntro and funExt use exact shifted hypothesis context; for exElim use q :: shiftContext \u0394 and renamed target.",
+    "Serialize intrinsically typed terms/formulas with exact constructor domain types and de Bruijn variables. Failure or mismatch must fail Lean type checking.",
+    "Close with exact elaborateFormula [] originalSentence = some rootTarget and the root node theorem.",
+    "Prove named root proof = original literal certificate by rfl on constructor data; substitute this equality in the final accepted theorem.",
+    "Deduplicate only by full context, hypotheses, target and raw subproof data, never by erasure or hash alone; hashes are untrusted emission aids.",
+    "Bind source/artifact hashes and preserve failed attempts. Parallel compilation only for independent module groups; no fulljoint run until current separate live attempt ends."
+  ],
+  "demonstration": {
+    "module": "NativeJointStructuralCompositionDemo",
+    "sentence": "forall x : scalar, x = x and exists y : scalar, y = x",
+    "features": [
+      "one accepted equality leaf reused twice",
+      "existential witness with exact elaboration/expect side conditions",
+      "conjunction assembled from child acceptance proofs",
+      "universal binder and empty-root elaboration",
+      "exact original raw proof constructor equality"
+    ],
+    "whole_demo_and_generic_theorems_axioms": []
+  },
+  "scope": "Generic composition mechanism only; actual complete datum trace and certificate acceptance not established here."
+}

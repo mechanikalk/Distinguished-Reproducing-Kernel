@@ -1,0 +1,117 @@
+{
+  "status": "independent-interpolation-review-passed",
+  "unresolved": [],
+  "reviewed_files": {
+    "NativeFrameExtract.lean": "27ee7ce52cf4a481eefd97521ab1e26de8ca859b6b9c2d3883efca7b94de1615",
+    "NativeFrameInterpolation.lean": "4338abc5cdc320eba2ee5e993c717fe915701d2dc4a5e1f6a75d6fcd90bf1ac5",
+    "NativeFrameInterpolationCore.lean": "52f1b424b8c581c6edf6ab61c3efad2a993fe238f05a6c087a1c9c0fc78faaa5"
+  },
+  "verification": {
+    "modules": 3,
+    "explicit_theorems": 18,
+    "private_written_theorems": 0,
+    "owned_constants": 20,
+    "owned_theorem_constants": 18,
+    "transitive_names_checked": 800,
+    "direct_dependency_entries": 7,
+    "printed_axiom_reports": 16,
+    "axiom_dependencies": [],
+    "mathlib_or_drk_imports": [],
+    "method": [
+      "Read the three source modules and checked definitions and import directions. Checked final strict receipts against the compiler, command and path, source and snapshot hashes, logs, dependency hashes, build inputs and compiled artifacts. No source was rebuilt.",
+      "Loaded the recorded toolchain with the installed artifacts in memory, verified metadata ownership and traversed every owned declaration including private and generated declarations using Lean.collectAxioms. Checked dependency directions and the separation of the scalar interpolation argument from the extraction and selection arguments. Independently checked the polynomial identities on small signed integer inputs and positive complementary marks as an arithmetic sanity check."
+    ],
+    "dependency_path_checks": {
+      "Cubic.complement": [
+        "Cubic.crossed",
+        "Cubic.defective",
+        "Cubic.shift_product",
+        "Cubic.steps"
+      ],
+      "cubic_interpolation": [
+        "Cubic.complement",
+        "Cubic.double",
+        "Cubic.scaled",
+        "Cubic.prepare"
+      ],
+      "RealizesKernel.extract": [
+        "Fits.unique",
+        "RealizesKernel.fit",
+        "RealizesKernel.probe",
+        "intrinsic_sum",
+        "cubic_interpolation"
+      ],
+      "RealizesKernel.symmetry": [
+        "RealizesKernel.extract",
+        "Bridge.intrinsic",
+        "Bridge.samples",
+        "RealizesKernel.correspondence",
+        "RealizesKernel.of_pair",
+        "RealizesKernel.direct_edges"
+      ],
+      "RealizesKernel.actions": [
+        "RealizesKernel.symmetry",
+        "RealizesKernel.rows",
+        "RealizesKernel.direct_edges"
+      ],
+      "RealizesKernel.selected": [
+        "RealizesKernel.actions",
+        "RealizesKernel.period",
+        "RealizesKernel.direct_edges"
+      ],
+      "RealizesKernel.fixed": [
+        "RealizesKernel.symmetry"
+      ],
+      "RealizesKernel.phases": [
+        "RealizesKernel.selected",
+        "RealizesKernel.actions",
+        "RealizesKernel.symmetry",
+        "RealizesKernel.period",
+        "two_phases"
+      ]
+    },
+    "receipts": {
+      "NativeFrameExtract.lean": {
+        "receipt": "builds/NativeFrameExtract/0002/result.json",
+        "receipt_sha256": "e571a3cd092bae17adc6c9c2e33f9851a66d4edfff2d0ad6f1297be1dfbd2be4",
+        "artifact_sha256": "7aaac538e9d890fa2a9199b5eb699136ae14cb1eadc4304dcfc370fc7b469fa9",
+        "dependency_count": 3,
+        "printed_axiom_reports": 6,
+        "explicit_theorems": 9,
+        "owned_constants": 10,
+        "private_theorems": 0,
+        "owned_theorem_constants": 9
+      },
+      "NativeFrameInterpolation.lean": {
+        "receipt": "builds/NativeFrameInterpolation/0002/result.json",
+        "receipt_sha256": "998ad61fd4b4b1d730652a4080e6dc4ec54f2be63bb26edbb1d0b53eb325ff10",
+        "artifact_sha256": "bdfcf7c7e473d12d9ddc5f71f07239afd74488580f2da4b17dd07804f2a45d7a",
+        "dependency_count": 2,
+        "printed_axiom_reports": 5,
+        "explicit_theorems": 4,
+        "owned_constants": 5,
+        "private_theorems": 0,
+        "owned_theorem_constants": 4
+      },
+      "NativeFrameInterpolationCore.lean": {
+        "receipt": "builds/NativeFrameInterpolationCore/0002/result.json",
+        "receipt_sha256": "8b68becdbbe726754013927559e274cde69c3e3f61d051360a84d0d78a3b65a7",
+        "artifact_sha256": "124a76467b1e73107eec9b15c48631847b42685022db5c6289988b95918b1865",
+        "dependency_count": 2,
+        "printed_axiom_reports": 5,
+        "explicit_theorems": 5,
+        "owned_constants": 5,
+        "private_theorems": 0,
+        "owned_theorem_constants": 5
+      }
+    }
+  },
+  "findings": [
+    "For distinct scalar inputs with equal cubes, the proof constructs the radial expression D = a² + ab + b². It derives aD = bD, so any incidence witnessing nonzero D would contradict cancellation. This proves that D is an origin and yields (a+b)² = ab. Injectivity of cubing is never assumed.",
+    "With a+c = b+d = k, shifting both complementary inputs by the same difference gives ab minus dc equal to delta times k. The equal-cube identities also make that difference four times delta times k. The proof uses positivity of the mark k to exclude a vanishing triple mark and concludes a+b = k. The argument retains all nonzero and cancellation hypotheses.",
+    "The three outputs used for interpolation are (1+x)³, (1−x)³ and (1+2x)³. The complementary tests at the marks two and three would force the same sum to be both four and three for distinct inputs. The two inputs are on the axis by the doubling witnesses, so axis_split applies without any global decidable equality. Interpolation proves uniqueness for this specified triple.",
+    "Under RealizesKernel, hence under Three and pointwise agreement with the compact kernel, Samples uses the original point, an additive opposite and a double against the same second point. The fit proof reads the corresponding pairing values by intrinsic addition, first-slot additivity and the zero pairing. Existence of a pairing and uniqueness of the fitting scalar yield the extraction equivalence. Arbitrary triples are not asserted to admit a fit.",
+    "The symmetry theorem covers total, onto correspondences preserving the output labels. The bridge transports the sample witnesses, and the reverse implication uses pairing preservation directly. For functions surjectivity suffices. Action and phase transfer preserve the same row semantics, yielding the two inverse phases. A realizing geometry and a preferred phase are not constructed here.",
+    "The updated incidence comparison runs through RealizesKernel.direct_edges. Scalar interpolation, extraction, symmetry, fixed labels, action transfer, selection and the two-phase classification all avoid Nat.add, Nat.mul and Nat.le. Dependencies on Nat and Nat.rec remain in the symmetry and selection results. No circular use of symmetry or selection in the extraction proof was found."
+  ]
+}

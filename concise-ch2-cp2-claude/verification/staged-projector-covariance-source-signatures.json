@@ -1,0 +1,362 @@
+[
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.SkewAdjoint",
+    "kind": "def",
+    "line": 20,
+    "source_header": "def SkewAdjoint (B : HermitianForm V) (A : Module.End \u2102 V) : Prop"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.Preserves",
+    "kind": "def",
+    "line": 23,
+    "source_header": "def Preserves (B : HermitianForm V) (g : V \u2243\u2097[\u2102] V) : Prop"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.moment",
+    "kind": "def",
+    "line": 26,
+    "source_header": "def moment (B : HermitianForm V) (A : Module.End \u2102 V) (z : V) : \u2102"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.nonnull_transport",
+    "kind": "theorem",
+    "line": 29,
+    "source_header": "theorem nonnull_transport (B : HermitianForm V) (g : V \u2243\u2097[\u2102] V)\n    (hg : Preserves B g) (z : V) (hz : B z z \u2260 0) : B (g z) (g z) \u2260 0"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.pairing_pullback",
+    "kind": "theorem",
+    "line": 33,
+    "source_header": "theorem pairing_pullback (B : HermitianForm V) (g : V \u2243\u2097[\u2102] V)\n    (hg : Preserves B g) (x z : V) : B x (g z) = B (g.symm x) z"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.projector_covariance",
+    "kind": "theorem",
+    "line": 37,
+    "source_header": "theorem projector_covariance (B : HermitianForm V) (g : V \u2243\u2097[\u2102] V)\n    (hg : Preserves B g) (z : V) : projector B (g z) = g.conj (projector B z)"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.conj_one",
+    "kind": "theorem",
+    "line": 43,
+    "source_header": "theorem conj_one (g : V \u2243\u2097[\u2102] V) : g.conj (1 : Module.End \u2102 V) = 1"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.centered_covariance",
+    "kind": "theorem",
+    "line": 47,
+    "source_header": "theorem centered_covariance (B : HermitianForm V) (g : V \u2243\u2097[\u2102] V)\n    (hg : Preserves B g) (z : V) : centered B (g z) = g.conj (centered B z)"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.skew_conjugate",
+    "kind": "theorem",
+    "line": 51,
+    "source_header": "theorem skew_conjugate (B : HermitianForm V) (g : V \u2243\u2097[\u2102] V)\n    (hg : Preserves B g) (A : Module.End \u2102 V) (hA : SkewAdjoint B A) :\n    SkewAdjoint B (g.symm.conj A)"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.moment_covariance",
+    "kind": "theorem",
+    "line": 62,
+    "source_header": "theorem moment_covariance (B : HermitianForm V) (g : V \u2243\u2097[\u2102] V)\n    (hg : Preserves B g) (A : Module.End \u2102 V) (z : V) :\n    moment B A (g z) = moment B (g.symm.conj A) z"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.moment_star",
+    "kind": "theorem",
+    "line": 68,
+    "source_header": "theorem moment_star (B : HermitianForm V) (hB : \u2200 x y, B y x = star (B x y))\n    (A : Module.End \u2102 V) (hA : SkewAdjoint B A) (z : V) :\n    star (moment B A z) = moment B A z"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.moment_real",
+    "kind": "theorem",
+    "line": 79,
+    "source_header": "theorem moment_real (B : HermitianForm V) (hB : \u2200 x y, B y x = star (B x y))\n    (A : Module.End \u2102 V) (hA : SkewAdjoint B A) (z : V) :\n    ((moment B A z).re : \u2102) = moment B A z"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.moment_form_scale",
+    "kind": "theorem",
+    "line": 84,
+    "source_header": "theorem moment_form_scale (B : HermitianForm V) (c : \u2102) (hc : c \u2260 0)\n    (A : Module.End \u2102 V) (z : V) : moment (c \u2022 B) A z = moment B A z"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.centered_form_scale",
+    "kind": "theorem",
+    "line": 89,
+    "source_header": "theorem centered_form_scale (B : HermitianForm V) (c : \u2102) (hc : c \u2260 0) (z : V) :\n    centered (c \u2022 B) z = centered B z"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.projector_coadjoint_covariance",
+    "kind": "theorem",
+    "line": 94,
+    "source_header": "theorem projector_coadjoint_covariance (B : HermitianForm V) (g : V \u2243\u2097[\u2102] V)\n    (hg : Preserves B g) (A : Module.End \u2102 V) (z : V) :\n    projector B (g z) = g.conj (projector B z) \u2227\n    centered B (g z) = g.conj (centered B z) \u2227\n    moment B A (g z) = moment B (g.symm.conj A) z"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.source_covariance",
+    "kind": "theorem",
+    "line": 103,
+    "source_header": "theorem source_covariance (B : HermitianForm V) (hB : \u2200 x y, B y x = star (B x y))\n    (g : V \u2243\u2097[\u2102] V) (hg : Preserves B g) (A : Module.End \u2102 V) (hA : SkewAdjoint B A)\n    (z : V) (hz : B z z \u2260 0) :\n    B (g z) (g z) \u2260 0 \u2227 SkewAdjoint B (g.symm.conj A) \u2227\n    ((moment B A (g z)).re : \u2102) = moment B A (g z) \u2227\n    ((moment B (g.symm.conj A) z).re : \u2102) = moment B (g.symm.conj A) z \u2227\n    projector B (g z) = g.conj (projector B z) \u2227\n    centered B (g z) = g.conj (centered B z) \u2227\n    moment B A (g z) = moment B (g.symm.conj A) z"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.end_mul_rankOne",
+    "kind": "theorem",
+    "line": 120,
+    "source_header": "theorem end_mul_rankOne (B : HermitianForm V) (A : Module.End \u2102 V) (z w : V) :\n    A * rankOne B z w = rankOne B (A z) w"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.trace_end_projector",
+    "kind": "theorem",
+    "line": 125,
+    "source_header": "theorem trace_end_projector (B : HermitianForm V) (A : Module.End \u2102 V) (z : V) :\n    LinearMap.trace \u2102 V (A * projector B z) = B (A z) z / B z z"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.moment_trace",
+    "kind": "theorem",
+    "line": 130,
+    "source_header": "theorem moment_trace (B : HermitianForm V) (A : Module.End \u2102 V) (z : V) :\n    moment B A z = Complex.I * LinearMap.trace \u2102 V (A * projector B z)"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.pairing_smul",
+    "kind": "theorem",
+    "line": 138,
+    "source_header": "theorem pairing_smul (B : HermitianForm V) (a b : \u2102) (x y : V) :\n    B (a \u2022 x) (b \u2022 y) = a * star b * B x y"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.nonnull_scale_iff",
+    "kind": "theorem",
+    "line": 144,
+    "source_header": "theorem nonnull_scale_iff (B : HermitianForm V) (z : V) (a : \u2102) (ha : a \u2260 0) :\n    B (a \u2022 z) (a \u2022 z) \u2260 0 \u2194 B z z \u2260 0"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.projector_scale_total",
+    "kind": "theorem",
+    "line": 151,
+    "source_header": "theorem projector_scale_total (B : HermitianForm V) (z : V) (a : \u2102) (ha : a \u2260 0) :\n    projector B (a \u2022 z) = projector B z"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.rayProjector",
+    "kind": "def",
+    "line": 157,
+    "source_header": "def rayProjector (B : HermitianForm V) : \u2119 \u2102 V \u2192 Module.End \u2102 V"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.rayProjector_mk",
+    "kind": "theorem",
+    "line": 168,
+    "source_header": "theorem rayProjector_mk (B : HermitianForm V) (z : V) (hz : z \u2260 0) :\n    rayProjector B (Projectivization.mk \u2102 z hz) = projector B z"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.RayNonNull",
+    "kind": "def",
+    "line": 171,
+    "source_header": "def RayNonNull (B : HermitianForm V) (p : \u2119 \u2102 V) : Prop"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.rayNonNull_mk_iff",
+    "kind": "theorem",
+    "line": 174,
+    "source_header": "theorem rayNonNull_mk_iff (B : HermitianForm V) (z : V) (hz : z \u2260 0) :\n    RayNonNull B (Projectivization.mk \u2102 z hz) \u2194 B z z \u2260 0"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.rayAction",
+    "kind": "def",
+    "line": 184,
+    "source_header": "def rayAction (g : V \u2243\u2097[\u2102] V) : \u2119 \u2102 V \u2192 \u2119 \u2102 V"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.rayAction_mk",
+    "kind": "theorem",
+    "line": 187,
+    "source_header": "theorem rayAction_mk (g : V \u2243\u2097[\u2102] V) (z : V) (hz : z \u2260 0) :\n    rayAction g (Projectivization.mk \u2102 z hz) =\n      Projectivization.mk \u2102 (g z) (by simpa only [g.map_zero] using g.injective.ne hz)"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.ray_nonnull_transport",
+    "kind": "theorem",
+    "line": 191,
+    "source_header": "theorem ray_nonnull_transport (B : HermitianForm V) (g : V \u2243\u2097[\u2102] V)\n    (hg : Preserves B g) (p : \u2119 \u2102 V) (hp : RayNonNull B p) :\n    RayNonNull B (rayAction g p)"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.rayCentered",
+    "kind": "def",
+    "line": 198,
+    "source_header": "def rayCentered (B : HermitianForm V) (p : \u2119 \u2102 V) : Module.End \u2102 V"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.rayCentered_mk",
+    "kind": "theorem",
+    "line": 201,
+    "source_header": "theorem rayCentered_mk (B : HermitianForm V) (z : V) (hz : z \u2260 0) :\n    rayCentered B (Projectivization.mk \u2102 z hz) = centered B z"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.rayProjector_covariance",
+    "kind": "theorem",
+    "line": 204,
+    "source_header": "theorem rayProjector_covariance (B : HermitianForm V) (g : V \u2243\u2097[\u2102] V)\n    (hg : Preserves B g) (p : \u2119 \u2102 V) :\n    rayProjector B (rayAction g p) = g.conj (rayProjector B p)"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.rayCentered_covariance",
+    "kind": "theorem",
+    "line": 212,
+    "source_header": "theorem rayCentered_covariance (B : HermitianForm V) (g : V \u2243\u2097[\u2102] V)\n    (hg : Preserves B g) (p : \u2119 \u2102 V) :\n    rayCentered B (rayAction g p) = g.conj (rayCentered B p)"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.rayProjector_form_scale",
+    "kind": "theorem",
+    "line": 217,
+    "source_header": "theorem rayProjector_form_scale (B : HermitianForm V) (c : \u2102) (hc : c \u2260 0) (p : \u2119 \u2102 V) :\n    rayProjector (c \u2022 B) p = rayProjector B p"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.scaledLift",
+    "kind": "def",
+    "line": 223,
+    "source_header": "def scaledLift (a : \u2102\u02e3) (g : V \u2243\u2097[\u2102] V) : V \u2243\u2097[\u2102] V"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.scaledLift_apply",
+    "kind": "theorem",
+    "line": 226,
+    "source_header": "theorem scaledLift_apply (a : \u2102\u02e3) (g : V \u2243\u2097[\u2102] V) (x : V) :\n    scaledLift a g x = (a : \u2102) \u2022 g x"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.scaledLift_symm_apply",
+    "kind": "theorem",
+    "line": 229,
+    "source_header": "theorem scaledLift_symm_apply (a : \u2102\u02e3) (g : V \u2243\u2097[\u2102] V) (x : V) :\n    (scaledLift a g).symm x = g.symm ((\u2191a\u207b\u00b9 : \u2102) \u2022 x)"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.rayAction_lift_independent",
+    "kind": "theorem",
+    "line": 232,
+    "source_header": "theorem rayAction_lift_independent (a : \u2102\u02e3) (g : V \u2243\u2097[\u2102] V) :\n    rayAction (scaledLift a g) = rayAction g"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.conjugation_lift_independent",
+    "kind": "theorem",
+    "line": 241,
+    "source_header": "theorem conjugation_lift_independent (a : \u2102\u02e3) (g : V \u2243\u2097[\u2102] V) (A : Module.End \u2102 V) :\n    (scaledLift a g).conj A = g.conj A"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.coadjoint_lift_independent",
+    "kind": "theorem",
+    "line": 247,
+    "source_header": "theorem coadjoint_lift_independent (a : \u2102\u02e3) (g : V \u2243\u2097[\u2102] V) (A : Module.End \u2102 V) :\n    (scaledLift a g).symm.conj A = g.symm.conj A"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.unitary_lift_phase",
+    "kind": "theorem",
+    "line": 254,
+    "source_header": "theorem unitary_lift_phase (B : HermitianForm V) (g : V \u2243\u2097[\u2102] V)\n    (hg : Preserves B g) (a : \u2102\u02e3) (ha : (a : \u2102) * star (a : \u2102) = 1) :\n    Preserves B (scaledLift a g)"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.rayMoment",
+    "kind": "def",
+    "line": 265,
+    "source_header": "def rayMoment (B : HermitianForm V) (A : Module.End \u2102 V) (p : \u2119 \u2102 V) : \u2102"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.rayMoment_mk",
+    "kind": "theorem",
+    "line": 268,
+    "source_header": "theorem rayMoment_mk (B : HermitianForm V) (A : Module.End \u2102 V) (z : V) (hz : z \u2260 0) :\n    rayMoment B A (Projectivization.mk \u2102 z hz) = moment B A z"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.moment_of_same_ray",
+    "kind": "theorem",
+    "line": 272,
+    "source_header": "theorem moment_of_same_ray (B : HermitianForm V) (A : Module.End \u2102 V) (z w : V)\n    (hz : z \u2260 0) (hw : w \u2260 0)\n    (h : Projectivization.mk \u2102 z hz = Projectivization.mk \u2102 w hw) :\n    moment B A z = moment B A w"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.rayMoment_covariance",
+    "kind": "theorem",
+    "line": 278,
+    "source_header": "theorem rayMoment_covariance (B : HermitianForm V) (g : V \u2243\u2097[\u2102] V)\n    (hg : Preserves B g) (A : Module.End \u2102 V) (p : \u2119 \u2102 V) :\n    rayMoment B A (rayAction g p) = rayMoment B (g.symm.conj A) p"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.rayMoment_real",
+    "kind": "theorem",
+    "line": 286,
+    "source_header": "theorem rayMoment_real (B : HermitianForm V) (hB : \u2200 x y, B y x = star (B x y))\n    (A : Module.End \u2102 V) (hA : SkewAdjoint B A) (p : \u2119 \u2102 V) :\n    ((rayMoment B A p).re : \u2102) = rayMoment B A p"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.rayMoment_form_scale",
+    "kind": "theorem",
+    "line": 295,
+    "source_header": "theorem rayMoment_form_scale (B : HermitianForm V) (c : \u2102) (hc : c \u2260 0)\n    (A : Module.End \u2102 V) (p : \u2119 \u2102 V) : rayMoment (c \u2022 B) A p = rayMoment B A p"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.projective_source_covariance",
+    "kind": "theorem",
+    "line": 301,
+    "source_header": "theorem projective_source_covariance (B : HermitianForm V)\n    (hB : \u2200 x y, B y x = star (B x y)) (g : V \u2243\u2097[\u2102] V) (hg : Preserves B g)\n    (A : Module.End \u2102 V) (hA : SkewAdjoint B A) (p : \u2119 \u2102 V) (hp : RayNonNull B p) :\n    RayNonNull B (rayAction g p) \u2227 SkewAdjoint B (g.symm.conj A) \u2227\n    ((rayMoment B A (rayAction g p)).re : \u2102) = rayMoment B A (rayAction g p) \u2227\n    rayProjector B (rayAction g p) = g.conj (rayProjector B p) \u2227\n    rayCentered B (rayAction g p) = g.conj (rayCentered B p) \u2227\n    rayMoment B A (rayAction g p) = rayMoment B (g.symm.conj A) p"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.rayNonNull_form_scale_iff",
+    "kind": "theorem",
+    "line": 316,
+    "source_header": "theorem rayNonNull_form_scale_iff (B : HermitianForm V) (c : \u2102) (hc : c \u2260 0) (p : \u2119 \u2102 V) :\n    RayNonNull (c \u2022 B) p \u2194 RayNonNull B p"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.skew_form_scale_iff",
+    "kind": "theorem",
+    "line": 324,
+    "source_header": "theorem skew_form_scale_iff (B : HermitianForm V) (c : \u2102) (hc : c \u2260 0)\n    (A : Module.End \u2102 V) : SkewAdjoint (c \u2022 B) A \u2194 SkewAdjoint B A"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.matrixMoment",
+    "kind": "def",
+    "line": 339,
+    "source_header": "def matrixMoment (compact : Bool) (A : TraceProjectors.Operator) (z : Homogeneous) : \u2102"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.matrixMoment_eq_moment",
+    "kind": "theorem",
+    "line": 342,
+    "source_header": "theorem matrixMoment_eq_moment (compact : Bool) (A : TraceProjectors.Operator)\n    (z : Homogeneous) :\n    matrixMoment compact A z = moment (signedForm compact) (Matrix.toLin' A) z"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.matrixMoment_ratio",
+    "kind": "theorem",
+    "line": 349,
+    "source_header": "theorem matrixMoment_ratio (compact : Bool) (A : TraceProjectors.Operator) (z : Homogeneous) :\n    matrixMoment compact A z =\n      Complex.I * (signedHermitian compact (A *\u1d65 z) z / signedHermitian compact z z)"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.signed_preserves",
+    "kind": "theorem",
+    "line": 355,
+    "source_header": "theorem signed_preserves (compact : Bool) (g : Homogeneous \u2243\u2097[\u2102] Homogeneous)\n    (hg : \u2200 x y, signedHermitian compact (g x) (g y) = signedHermitian compact x y) :\n    Preserves (signedForm compact) g"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.matrix_projector_covariance",
+    "kind": "theorem",
+    "line": 362,
+    "source_header": "theorem matrix_projector_covariance (compact : Bool) (g : Homogeneous \u2243\u2097[\u2102] Homogeneous)\n    (hg : \u2200 x y, signedHermitian compact (g x) (g y) = signedHermitian compact x y)\n    (z : Homogeneous) :\n    TraceProjectors.projector compact (g z) =\n      LinearMap.toMatrix' g.toLinearMap * TraceProjectors.projector compact z *\n        LinearMap.toMatrix' g.symm.toLinearMap"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.matrix_centered_covariance",
+    "kind": "theorem",
+    "line": 372,
+    "source_header": "theorem matrix_centered_covariance (compact : Bool) (g : Homogeneous \u2243\u2097[\u2102] Homogeneous)\n    (hg : \u2200 x y, signedHermitian compact (g x) (g y) = signedHermitian compact x y)\n    (z : Homogeneous) :\n    TraceProjectors.centered compact (g z) =\n      LinearMap.toMatrix' g.toLinearMap * TraceProjectors.centered compact z *\n        LinearMap.toMatrix' g.symm.toLinearMap"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.matrix_moment_covariance",
+    "kind": "theorem",
+    "line": 382,
+    "source_header": "theorem matrix_moment_covariance (compact : Bool) (g : Homogeneous \u2243\u2097[\u2102] Homogeneous)\n    (hg : \u2200 x y, signedHermitian compact (g x) (g y) = signedHermitian compact x y)\n    (A : TraceProjectors.Operator) (z : Homogeneous) :\n    matrixMoment compact A (g z) =\n      matrixMoment compact (LinearMap.toMatrix' g.symm.toLinearMap * A *\n        LinearMap.toMatrix' g.toLinearMap) z"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.signed_source_covariance",
+    "kind": "theorem",
+    "line": 393,
+    "source_header": "theorem signed_source_covariance (compact : Bool) (g : Homogeneous \u2243\u2097[\u2102] Homogeneous)\n    (hg : \u2200 x y, signedHermitian compact (g x) (g y) = signedHermitian compact x y)\n    (A : TraceProjectors.Operator) (hA : SkewAdjoint (signedForm compact) (Matrix.toLin' A))\n    (z : Homogeneous) (hz : signedHermitian compact z z \u2260 0) :\n    signedHermitian compact (g z) (g z) \u2260 0 \u2227\n    ((matrixMoment compact A (g z)).re : \u2102) = matrixMoment compact A (g z) \u2227\n    TraceProjectors.projector compact (g z) =\n      LinearMap.toMatrix' g.toLinearMap * TraceProjectors.projector compact z *\n        LinearMap.toMatrix' g.symm.toLinearMap \u2227\n    TraceProjectors.centered compact (g z) =\n      LinearMap.toMatrix' g.toLinearMap * TraceProjectors.centered compact z *\n        LinearMap.toMatrix' g.symm.toLinearMap \u2227\n    matrixMoment compact A (g z) =\n      matrixMoment compact (LinearMap.toMatrix' g.symm.toLinearMap * A *\n        LinearMap.toMatrix' g.toLinearMap) z"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.event_preserves",
+    "kind": "theorem",
+    "line": 420,
+    "source_header": "theorem event_preserves (s : State compact Index) (hs : GluedAdmitted compact Index s) :\n    Preserves (signedForm compact) (LogicTransport.eventEquiv s hs)"
+  },
+  {
+    "declaration": "Concise.ProjectorCovarianceDraft.actual_event_covariance",
+    "kind": "theorem",
+    "line": 427,
+    "source_header": "theorem actual_event_covariance (s : State compact Index) (hs : GluedAdmitted compact Index s)\n    (A : Module.End \u2102 Homogeneous) (hA : SkewAdjoint (signedForm compact) A)\n    (p : \u2119 \u2102 Homogeneous) (hp : RayNonNull (signedForm compact) p) :\n    RayNonNull (signedForm compact) (rayAction (LogicTransport.eventEquiv s hs) p) \u2227\n    SkewAdjoint (signedForm compact) ((LogicTransport.eventEquiv s hs).symm.conj A) \u2227\n    ((rayMoment (signedForm compact) A (rayAction (LogicTransport.eventEquiv s hs) p)).re : \u2102) =\n      rayMoment (signedForm compact) A (rayAction (LogicTransport.eventEquiv s hs) p) \u2227\n    rayProjector (signedForm compact) (rayAction (LogicTransport.eventEquiv s hs) p) =\n      (LogicTransport.eventEquiv s hs).conj (rayProjector (signedForm compact) p) \u2227\n    rayCentered (signedForm compact) (rayAction (LogicTransport.eventEquiv s hs) p) =\n      (LogicTransport.eventEquiv s hs).conj (rayCentered (signedForm compact) p) \u2227\n    rayMoment (signedForm compact) A (rayAction (LogicTransport.eventEquiv s hs) p) =\n      rayMoment (signedForm compact) ((LogicTransport.eventEquiv s hs).symm.conj A) p"
+  }
+]

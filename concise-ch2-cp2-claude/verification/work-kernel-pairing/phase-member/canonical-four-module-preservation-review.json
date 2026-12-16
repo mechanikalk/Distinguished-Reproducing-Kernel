@@ -1,0 +1,24 @@
+{
+  "status": "passed-independent-canonical-four-module-preservation-review",
+  "unresolved": [],
+  "reviewed_files": {
+    "Compare.lean": "c7ed828908fa7a8c5ae795780be62312dab770d0acba4bdd8681b8bc020b8de9",
+    "inputs.json": "68f022f4e5b840f3ac1d37669d121f6d55a7aceee61d9848d513709428915b26",
+    "comparison.json": "f7efef9abfbf66c71036337b3bfcb253dd9eec5fc625c53e51eb706e8f51c9ac",
+    "comparison-result.json": "2a76df0b6899cc9485e847f89877e56ec920fa974f78cc1ec3de5af251540c3f",
+    "comparison.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OLD_LEAN_PATH": "b5eab33536723415b8c5ac0b349b5e84c71d3b61dbbba247f204ae6dc5f12e36",
+    "NEW_LEAN_PATH": "641d2f47f9d4fd10a3fcc22035a264fbcc2f44f0248f82dd0c51a6c09baddb61"
+  },
+  "rehashed_source_artifact_pins": 16,
+  "exact_owned_rows": 33,
+  "scope": "Static helper/scope review plus fresh rehash of all sixteen bound source/artifact files and inspection of the already completed strict comparison. No duplicate Lean import execution. The claim is exact raw declaration preservation in these four new modules, with expected owner prefix changes, not global transitive dependency preservation or an AX sweep.",
+  "findings": [
+    "The helper imports old flat and new canonical modules through separate paths and enumerates owners from the respective four exact module-name sets. It requires identical complete sorted name inventories of size33, preventing a missing/new declaration from escaping row comparisons.",
+    "Each row compares raw type, raw proof/value expression, universe parameter list, theorem/definition metadata and kind. The exact expected owner transfer is newowner=Concise.+oldowner. No expression normalization, semantic equivalence, proof irrelevance or binder renaming substitutes for raw equality.",
+    "Theorem metadata compares mutual declaration metadata; definition metadata additionally compares reducibility hints and safety. Other declaration kinds cannot pass metadataEq.",
+    "The completed strict comparison reports all33 rows passed and terminal0. All sixteen frozen source/artifact pins still match. Existing lower-validity changes and all transitive TYPE/BODY/axiom claims remain separate preservation/audit obligations."
+  ],
+  "main_files_written": false,
+  "original_files_written": false
+}

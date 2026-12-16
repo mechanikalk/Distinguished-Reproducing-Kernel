@@ -1,0 +1,167 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-inverse-semantics/NativeGaussianRationalNormalization.lean:52:64: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.42 = ?m.42
+but is expected to have type
+  True
+in the application
+  ⟨fun hz => NativeGaussianRational.zero_ne_one (Eq.symm hz), rfl⟩
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-inverse-semantics/NativeGaussianRationalNormalization.lean:93:4: error: `grind` failed
+case grind
+ρ : Nat → Carrier
+a b : Term
+iha :
+  ContextHolds ρ (normalize a).guards →
+    evalPolynomial ρ (normalize a).den ≠ 0 ∧
+      E ρ a * evalPolynomial ρ (normalize a).den = evalPolynomial ρ (normalize a).num
+ihb :
+  ContextHolds ρ (normalize b).guards →
+    evalPolynomial ρ (normalize b).den ≠ 0 ∧
+      E ρ b * evalPolynomial ρ (normalize b).den = evalPolynomial ρ (normalize b).num
+h : ContextHolds ρ (normalize (a.mul b)).guards
+ha : ContextHolds ρ (normalize a).guards
+hb : ContextHolds ρ (normalize b).guards
+hda : evalPolynomial ρ (normalize a).den ≠ 0
+hea : E ρ a * evalPolynomial ρ (normalize a).den = evalPolynomial ρ (normalize a).num
+hdb : evalPolynomial ρ (normalize b).den ≠ 0
+heb : E ρ b * evalPolynomial ρ (normalize b).den = evalPolynomial ρ (normalize b).num
+h_1 :
+  ¬evalTerm NativeGaussianRational.inv ρ a * evalTerm NativeGaussianRational.inv ρ b *
+        evalPolynomial ρ (normalize (a.mul b)).den =
+      evalPolynomial ρ (normalize a).num * evalPolynomial ρ (normalize b).num
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] (ContextHolds ρ (normalize a).guards → ¬evalPolynomial ρ (normalize a).den = 0) ∧
+          (ContextHolds ρ (normalize a).guards →
+            evalTerm NativeGaussianRational.inv ρ a * evalPolynomial ρ (normalize a).den =
+              evalPolynomial ρ (normalize a).num)
+    [prop] (ContextHolds ρ (normalize b).guards → ¬evalPolynomial ρ (normalize b).den = 0) ∧
+          (ContextHolds ρ (normalize b).guards →
+            evalTerm NativeGaussianRational.inv ρ b * evalPolynomial ρ (normalize b).den =
+              evalPolynomial ρ (normalize b).num)
+    [prop] ContextHolds ρ (normalize (a.mul b)).guards
+    [prop] ContextHolds ρ (normalize a).guards
+    [prop] ContextHolds ρ (normalize b).guards
+    [prop] ¬evalPolynomial ρ (normalize a).den = 0
+    [prop] evalTerm NativeGaussianRational.inv ρ a * evalPolynomial ρ (normalize a).den =
+          evalPolynomial ρ (normalize a).num
+    [prop] ¬evalPolynomial ρ (normalize b).den = 0
+    [prop] evalTerm NativeGaussianRational.inv ρ b * evalPolynomial ρ (normalize b).den =
+          evalPolynomial ρ (normalize b).num
+    [prop] ¬evalTerm NativeGaussianRational.inv ρ a * evalTerm NativeGaussianRational.inv ρ b *
+              evalPolynomial ρ (normalize (a.mul b)).den =
+            evalPolynomial ρ (normalize a).num * evalPolynomial ρ (normalize b).num
+  [eqc] True propositions
+    [prop] ¬evalPolynomial ρ (normalize a).den = 0
+    [prop] ¬evalPolynomial ρ (normalize b).den = 0
+    [prop] (ContextHolds ρ (normalize a).guards → ¬evalPolynomial ρ (normalize a).den = 0) ∧
+          (ContextHolds ρ (normalize a).guards →
+            evalTerm NativeGaussianRational.inv ρ a * evalPolynomial ρ (normalize a).den =
+              evalPolynomial ρ (normalize a).num)
+    [prop] (ContextHolds ρ (normalize b).guards → ¬evalPolynomial ρ (normalize b).den = 0) ∧
+          (ContextHolds ρ (normalize b).guards →
+            evalTerm NativeGaussianRational.inv ρ b * evalPolynomial ρ (normalize b).den =
+              evalPolynomial ρ (normalize b).num)
+    [prop] ContextHolds ρ (normalize a).guards
+    [prop] ContextHolds ρ (normalize b).guards
+    [prop] ContextHolds ρ (normalize (a.mul b)).guards
+    [prop] evalTerm NativeGaussianRational.inv ρ a * evalPolynomial ρ (normalize a).den =
+          evalPolynomial ρ (normalize a).num
+    [prop] evalTerm NativeGaussianRational.inv ρ b * evalPolynomial ρ (normalize b).den =
+          evalPolynomial ρ (normalize b).num
+    [prop] ContextHolds ρ (normalize a).guards → ¬evalPolynomial ρ (normalize a).den = 0
+    [prop] ContextHolds ρ (normalize a).guards →
+          evalTerm NativeGaussianRational.inv ρ a * evalPolynomial ρ (normalize a).den =
+            evalPolynomial ρ (normalize a).num
+    [prop] ContextHolds ρ (normalize b).guards → ¬evalPolynomial ρ (normalize b).den = 0
+    [prop] ContextHolds ρ (normalize b).guards →
+          evalTerm NativeGaussianRational.inv ρ b * evalPolynomial ρ (normalize b).den =
+            evalPolynomial ρ (normalize b).num
+  [eqc] False propositions
+    [prop] evalPolynomial ρ (normalize a).den = 0
+    [prop] evalPolynomial ρ (normalize b).den = 0
+    [prop] evalTerm NativeGaussianRational.inv ρ a * evalTerm NativeGaussianRational.inv ρ b *
+            evalPolynomial ρ (normalize (a.mul b)).den =
+          evalPolynomial ρ (normalize a).num * evalPolynomial ρ (normalize b).num
+  [eqc] Equivalence classes
+    [eqc] {evalPolynomial ρ (normalize a).num,
+        evalTerm NativeGaussianRational.inv ρ a * evalPolynomial ρ (normalize a).den}
+    [eqc] {evalPolynomial ρ (normalize b).num,
+        evalTerm NativeGaussianRational.inv ρ b * evalPolynomial ρ (normalize b).den}
+    [eqc] {1,
+        evalPolynomial ρ (normalize a).den * (evalPolynomial ρ (normalize a).den)⁻¹,
+        evalPolynomial ρ (normalize b).den * (evalPolynomial ρ (normalize b).den)⁻¹,
+        (evalTerm NativeGaussianRational.inv ρ a * evalTerm NativeGaussianRational.inv ρ b *
+              evalPolynomial ρ (normalize (a.mul b)).den -
+            evalPolynomial ρ (normalize a).num * evalPolynomial ρ (normalize b).num) *
+          (evalTerm NativeGaussianRational.inv ρ a * evalTerm NativeGaussianRational.inv ρ b *
+                evalPolynomial ρ (normalize (a.mul b)).den -
+              evalPolynomial ρ (normalize a).num * evalPolynomial ρ (normalize b).num)⁻¹}
+  [ring] Ring `NativeGaussianRational.Scalar`
+    [basis] Basis
+      [_] evalPolynomial ρ (normalize a).den * evalPolynomial ρ (normalize b).den * evalPolynomial ρ (normalize a).num *
+                    evalPolynomial ρ (normalize b).num *
+                  (evalTerm NativeGaussianRational.inv ρ a * evalTerm NativeGaussianRational.inv ρ b *
+                        evalPolynomial ρ (normalize (a.mul b)).den -
+                      evalPolynomial ρ (normalize a).num * evalPolynomial ρ (normalize b).num)⁻¹ +
+                -1 *
+                  (evalPolynomial ρ (normalize (a.mul b)).den * evalPolynomial ρ (normalize a).num *
+                      evalPolynomial ρ (normalize b).num *
+                    (evalTerm NativeGaussianRational.inv ρ a * evalTerm NativeGaussianRational.inv ρ b *
+                          evalPolynomial ρ (normalize (a.mul b)).den -
+                        evalPolynomial ρ (normalize a).num * evalPolynomial ρ (normalize b).num)⁻¹) +
+              evalPolynomial ρ (normalize a).den * evalPolynomial ρ (normalize b).den =
+            0
+      [_] evalTerm NativeGaussianRational.inv ρ a * evalTerm NativeGaussianRational.inv ρ b *
+                    evalPolynomial ρ (normalize (a.mul b)).den *
+                  (evalTerm NativeGaussianRational.inv ρ a * evalTerm NativeGaussianRational.inv ρ b *
+                        evalPolynomial ρ (normalize (a.mul b)).den -
+                      evalPolynomial ρ (normalize a).num * evalPolynomial ρ (normalize b).num)⁻¹ +
+                -1 *
+                  (evalPolynomial ρ (normalize a).num * evalPolynomial ρ (normalize b).num *
+                    (evalTerm NativeGaussianRational.inv ρ a * evalTerm NativeGaussianRational.inv ρ b *
+                          evalPolynomial ρ (normalize (a.mul b)).den -
+                        evalPolynomial ρ (normalize a).num * evalPolynomial ρ (normalize b).num)⁻¹) +
+              -1 =
+            0
+      [_] evalTerm NativeGaussianRational.inv ρ b * evalPolynomial ρ (normalize (a.mul b)).den *
+                    evalPolynomial ρ (normalize a).num *
+                  (evalTerm NativeGaussianRational.inv ρ a * evalTerm NativeGaussianRational.inv ρ b *
+                        evalPolynomial ρ (normalize (a.mul b)).den -
+                      evalPolynomial ρ (normalize a).num * evalPolynomial ρ (normalize b).num)⁻¹ +
+                -1 *
+                  (evalPolynomial ρ (normalize a).den * evalPolynomial ρ (normalize a).num *
+                      evalPolynomial ρ (normalize b).num *
+                    (evalTerm NativeGaussianRational.inv ρ a * evalTerm NativeGaussianRational.inv ρ b *
+                          evalPolynomial ρ (normalize (a.mul b)).den -
+                        evalPolynomial ρ (normalize a).num * evalPolynomial ρ (normalize b).num)⁻¹) +
+              -1 * evalPolynomial ρ (normalize a).den =
+            0
+      [_] evalTerm NativeGaussianRational.inv ρ a * evalPolynomial ρ (normalize (a.mul b)).den *
+                    evalPolynomial ρ (normalize b).num *
+                  (evalTerm NativeGaussianRational.inv ρ a * evalTerm NativeGaussianRational.inv ρ b *
+                        evalPolynomial ρ (normalize (a.mul b)).den -
+                      evalPolynomial ρ (normalize a).num * evalPolynomial ρ (normalize b).num)⁻¹ +
+                -1 *
+                  (evalPolynomial ρ (normalize b).den * evalPolynomial ρ (normalize a).num *
+                      evalPolynomial ρ (normalize b).num *
+                    (evalTerm NativeGaussianRational.inv ρ a * evalTerm NativeGaussianRational.inv ρ b *
+                          evalPolynomial ρ (normalize (a.mul b)).den -
+                        evalPolynomial ρ (normalize a).num * evalPolynomial ρ (normalize b).num)⁻¹) +
+              -1 * evalPolynomial ρ (normalize b).den =
+            0
+      [_] evalTerm NativeGaussianRational.inv ρ a * evalPolynomial ρ (normalize a).den +
+              -1 * evalPolynomial ρ (normalize a).num =
+            0
+      [_] evalTerm NativeGaussianRational.inv ρ b * evalPolynomial ρ (normalize b).den +
+              -1 * evalPolynomial ρ (normalize b).num =
+            0
+      [_] evalPolynomial ρ (normalize a).den * (evalPolynomial ρ (normalize a).den)⁻¹ + -1 = 0
+      [_] evalPolynomial ρ (normalize b).den * (evalPolynomial ρ (normalize b).den)⁻¹ + -1 = 0
+      [_] (evalPolynomial ρ (normalize a).den)⁻¹ * evalPolynomial ρ (normalize a).num +
+              -1 * evalTerm NativeGaussianRational.inv ρ a =
+            0
+      [_] (evalPolynomial ρ (normalize b).den)⁻¹ * evalPolynomial ρ (normalize b).num +
+              -1 * evalTerm NativeGaussianRational.inv ρ b =
+            0

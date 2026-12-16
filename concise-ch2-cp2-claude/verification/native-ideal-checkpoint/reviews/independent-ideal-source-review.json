@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "unresolved": [],
+  "scope": "Independent read-only mathematical/source review of the generic equality consequence rule; no claim of independently rerunning Lean or the all-owned AX audit.",
+  "reviewed_sources": {
+    "verification/work-native-datum-clauses/ideal/NativeIdealCore.lean": "b65227b1c3adddc29a52249fa5a0f0e1b84901c09bcbf78844816b577ba4f91d",
+    "verification/work-native-datum-clauses/ideal/NativeIdealSemantics.lean": "6415b8d2159065f53c7e8d16837ab4ecdf5a89c2db640cd87300ae5ae1919f36"
+  },
+  "findings": [
+    "The public check requires exact equality of premise and multiplier list lengths before accepting the guarded normalized identity, so combination fallback clauses cannot silently discard unmatched tails in an accepted certificate.",
+    "Every combination term is a multiplier times a premise difference. EqHolds supplies each exact premise equality; structural list induction proves evaluation is zero. The semantics lemma is intentionally stronger than the accepted rule and does not bypass its length check.",
+    "check_sound uses the accepted checkEq identity, explicit ContextHolds guards and EqHolds premises to infer evalTerm a - evalTerm b = 0, then equality. It does not assume the target conclusion.",
+    "Arbitrary syntax multipliers and terms are allowed; inverses require the existing normalizer guard semantics. All target-specific companion statements and proof names are absent from imports and definitions.",
+    "Seven closed tests cover positive transitivity/inverse multiplication and wrong multipliers/conclusions/lengths/missing guards; these are examples in addition to the uniform soundness theorem."
+  ],
+  "limits": [
+    "The complex scalar semantics and imported field foundations remain explicit. This is a new generic checked inference rule, not a derivation of those foundations."
+  ]
+}

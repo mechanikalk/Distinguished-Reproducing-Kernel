@@ -1,0 +1,7 @@
+# Inherited-domain review
+
+Read the front matter and applicable affine/shell/kernel definitions before CDI1220–1233, with a scan of the preceding1234lines for domain, admissibility, nonzero/nonvanishing, restrictions and global-convention wording. The manuscript-wide search for “throughout”, “unless otherwise”, pair-admissibility, finite-log and extended-real conventions supplied no global off-diagonal restriction applicable to this proposition.
+
+The exact relevant source domains are: pair modulus288–298 (nonzero diagonal denominators only); shell range proof1012–1014 (noncompact unit ball, compact affine chart explicitly has no ball inequality); normalized shell amplitude1018–1026 (D(u)D(v)≠0); shell factorization1028–1029 (all affine points with nonzero shell denominators); physical kernel/overlap definitions1185–1218. None requires B_plus(u,v)≠0. The proposition1220–1233 has no additional premise, and its proof1252 takes logarithms without a stated nonzero-overlap condition.
+
+The formal compact example satisfies those inherited domains, so an ordinary-real finite logarithm reading requires an additional off-diagonal guard. This review does not rule out an intended but unstated extended-real convention; adopting that would require a separate codomain and proof. Later nonzero-adjacent phase/cycle domains are local definitions and are not silently imposed on this preceding all-pairs modulus proposition. No source issue or correction is inserted into the ledger at this checkpoint.

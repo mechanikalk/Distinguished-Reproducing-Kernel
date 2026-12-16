@@ -1,0 +1,442 @@
+\section{From consistent measurements to exact return}
+\label{sec:spaces}
+
+Evaluation must reproduce the relationships that define the configuration
+being evaluated. A reconstructed comparison must agree with the direct
+comparison. These agreements must hold together through one rule.
+The first example makes the discrepancy measurable entirely within the
+system: two signals can keep their individual strengths while changing
+the result of combining them. The distance, area, and volume examples
+then express the same requirement geometrically.
+
+\subsection{Compare a combined reading with its own parts}
+\label{sec:internal-comparison}
+
+Think of two displacements, or two signal patterns, called $u$ and $v$.
+Write $\|u\|$ for the length of $u$ and $\|u\|^2$ for its squared
+strength. Adding them gives a combined displacement or signal $u+v$.
+The comparison
+\[
+ \mathcal R(u,v)=\frac{\|u+v\|^2}{\|u\|^2+\|v\|^2}
+\]
+asks how strong the combination is relative to its two parts. At least
+one part must be nonzero so that the denominator is positive. Every
+quantity in this ratio is a reading of the same configuration; no
+external length standard enters.
+
+For an elementary picture, take two real vectors of equal nonzero
+length $L$. If their angle is $\theta$, the cosine rule gives
+\[
+ \|u+v\|^2=2L^2(1+\cos\theta),\qquad
+ \mathcal R(u,v)=1+\cos\theta.
+\]
+At a right angle the ratio is $1$. At $60^\circ$ it is $3/2$.
+Both individual strengths can be identical in the two cases, while
+the combined reading distinguishes them.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\begin{tikzpicture}[x=1.65cm,y=1.65cm,font=\small,>=Latex]
+ \begin{scope}
+  \draw[dashed,gray] (1,0)--(1,1)--(0,1);
+  \draw[very thick,->,MidnightBlue] (0,0)--(1,0) node[below] {$u$};
+  \draw[very thick,->,ForestGreen] (0,0)--(0,1) node[left] {$v$};
+  \draw[very thick,->,BurntOrange] (0,0)--(1,1)
+    node[above right] {$u+v$};
+  \draw (0.18,0)--(0.18,0.18)--(0,0.18);
+  \node at (0.5,-0.48) {$\mathcal R=1$};
+ \end{scope}
+ \begin{scope}[xshift=6cm]
+  \draw[dashed,gray] (1,0)--(1.5,0.866)--(0.5,0.866);
+  \draw[very thick,->,MidnightBlue] (0,0)--(1,0) node[below] {$u$};
+  \draw[very thick,->,ForestGreen] (0,0)--(0.5,0.866)
+    node[above left] {$v$};
+  \draw[very thick,->,BurntOrange] (0,0)--(1.5,0.866)
+    node[above right] {$u+v$};
+  \draw (0.27,0) arc[start angle=0,end angle=60,radius=0.27];
+  \node at (0.58,0.16) {$60^\circ$};
+  \node at (0.75,-0.48) {$\mathcal R=3/2$};
+ \end{scope}
+\end{tikzpicture}
+
+\refstepcounter{figure}\label{fig:opening-combined}
+\small Figure~\thefigure. Equal individual lengths do not fix the
+combined reading. The dashed lines complete the vector addition.
+The ratio detects the changed relationship without an external ruler.
+\end{minipage}
+\end{center}
+
+If evaluation is meant to recover the first configuration's comparison
+but reports the second ratio, it has failed that test. Multiplying all
+signal amplitudes by the same nonzero scalar $c$ cannot repair it:
+\[
+ \mathcal R(cu,cv)
+ =\frac{|c|^2\|u+v\|^2}{|c|^2(\|u\|^2+\|v\|^2)}
+ =\mathcal R(u,v).
+\]
+If every required internal comparison remains unchanged, this test
+detects no change of size. If a change is detected, the rule must
+account for the altered relationship. The failure is disagreement
+between readings that should coincide, not growth measured against an
+unmentioned outside ruler.
+
+\Needspace{12\baselineskip}
+\subsection{The comparison table predicts every combination}
+\label{sec:opening-gram}
+
+The extra information is the \emph{inner product}, written
+$\langle u,v\rangle$. For real vectors it is
+$\|u\|\,\|v\|\cos\theta$: it records their alignment. For complex
+signals it also records relative phase. In both cases,
+\[
+ \|u+v\|^2=\|u\|^2+\|v\|^2+2\Repart\langle u,v\rangle.
+\]
+Here $\Repart$ takes the real part. Complex signals require a second
+combined reading to recover the imaginary part. Multiplication by
+$i$ shifts one signal's phase by a quarter turn, and our convention
+(linear in the second entry) gives
+\[
+ \|u+iv\|^2=\|u\|^2+\|v\|^2-2\operatorname{Im}\langle u,v\rangle.
+\]
+The two individual strengths and these two combined readings determine
+the full complex overlap. Section~\ref{sec:interference} works through
+an explicit phase-change example.
+
+A \emph{Gram matrix} simply collects the comparisons:
+\[
+ G=\begin{pmatrix}
+  \langle u,u\rangle&\langle u,v\rangle\\
+  \langle v,u\rangle&\langle v,v\rangle
+ \end{pmatrix}.
+\]
+Its diagonal entries are individual squared strengths. Its off-diagonal
+entries record how the two signals combine. Once $G$ is known, it
+determines the strength of every combination $au+bv$ with specified
+coefficients $a,b$. A complex-linear map preserving every inner
+product is an isometry; a bijective such map is called \emph{unitary}.
+In finite dimensions, a square isometric matrix is automatically
+bijective. The matrix tutorial explains the adjoint identity expressing
+this property and why checking only individual coordinate lengths is
+insufficient.
+
+Fix a label $w$. Its \emph{section} $k_w$ is the whole function
+$z\mapsto K(z,w)$, recording comparisons with $w$ as the other label
+varies. A \emph{tangent vector} $x$ at the origin describes a small
+displacement of a label. To read that displacement, follow $t\mapsto tx$
+near $t=0$ and compare it with a probe $w$ held fixed. The slope of
+$K(tx,w)$ gives the inner product $\langle w,x\rangle$ times a common
+positive factor for the complex candidate (Section~\ref{sec:unitary}).
+Varying the probe reads every direction. A linear return $Q$ that
+preserves these comparisons must give $x$ and $Qx$ the same squared
+strength.
+
+\subsection{What would the return do to a third direction?}
+\label{sec:opening-missing-direction}
+
+Imagine a third unit signal $x$ perpendicular to both carried
+directions $u$ and $v$. Its two overlap readings are zero, even though
+its own squared strength is one. What output can those two readings
+produce? For the complex candidate, once the carried determinant
+phase is balanced, the reproductive rule calculates
+\[
+ Qx=u\langle v,x\rangle-v\langle u,x\rangle .
+\]
+In this expression the two readings are the coefficients of the two
+output directions. Both vanish for our signal, so $Qx=0$. The
+kernel would therefore have to assign the same squared strength to
+$x$ and to zero. This rules out any additional complex direction
+perpendicular to the carried pair, and hence any dimension above two.
+
+The other end of the argument uses two features of the carried frame.
+A unit entering direction needs at least one dimension. In one
+complex dimension $Q$ is a single number, equal to its trace (the
+sum of its diagonal entries). The carried phase requires zero trace,
+as Section~\ref{sec:carried-determinant-phase} explains. This would
+make a one-dimensional $Q$ erase the entering direction itself. In
+two dimensions a quarter turn preserves all overlaps and balances
+the frame phase.
+Section~\ref{sec:pair-preview} gives its matrix. Euler's formula
+then describes the continuous rotation through that quarter turn.
+
+\subsection{One region, several related measurements}
+
+Start with a cube of edge length $L$. Its face area $A$ and volume
+$V_{\rm cube}$ are related to that length by
+\[
+ A=L^2,\qquad V_{\rm cube}=L^3.
+\]
+These are three readings of one geometry. Like the combined-signal
+ratio, the dimensionless quantities $A/L^2$ and $V_{\rm cube}/L^3$
+compare internal readings. Measuring the volume directly
+must agree with calculating it from the edges. If a rule transports the
+cube while scaling every edge by a positive factor $r$, those readings
+must change together:
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Reading & Before transport & After uniform scaling\\
+\midrule
+Edge length & $L$ & $rL$\\
+Face area & $L^2$ & $r^2L^2$\\
+Volume & $L^3$ & $r^3L^3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, doubling every edge multiplies each face area by four and
+the volume by eight. A rule that instead reports twice the area and
+twice the volume disagrees with its own length measurements. The ratios
+$A/L^2$ and $V_{\rm cube}/L^3$ expose the disagreement without an
+external ruler. If the internal length standard is rescaled together
+with every length, area, and volume, these ratios remain unchanged;
+the table alone then describes no internally detectable expansion.
+
+Writing the three original edges as $a=b=c=L$ also makes the
+relational requirement explicit:
+\[
+ \frac ab=\frac ac=\frac bc=1,\qquad abc=L^3.
+\]
+Evaluating that same cube must recover these relationships. A correct
+volume alone does not establish that the side ratios are correct.
+
+The cube is an elementary Euclidean example. In curved geometry, the
+metric supplies the local length rule and determines the corresponding
+area and volume elements. The same principle applies: these readings
+must describe one geometry. This consistency check alone does not
+establish exact return of the complete comparison rule.
+
+In the kernel realization, nearby comparisons determine a local metric,
+and that metric determines geometric area and volume. The integration
+measure used to reconstruct sections has a different job: it weights
+intermediate readings. Section~\ref{sec:metric} calculates their
+relationship. Geometric volume and reconstruction measure must be
+compatible with the same kernel; they need not be the same measure.
+
+\subsection{Preserving area does not preserve every comparison}
+
+Take a unit square. Stretch its horizontal direction by two and compress
+its vertical direction by one half:
+\[
+ (x,y)\longmapsto(2x,y/2),\qquad
+ R=\begin{pmatrix}2&0\\0&1/2\end{pmatrix}.
+\]
+The resulting rectangle still has area $2\times(1/2)=1$, but its two
+edge lengths are now $2$ and $1/2$. It passes the area test and fails
+the length test. Its edge ratio has changed from $1$ to $4$; if these
+are the evaluated lengths of the original square, the same
+configuration has not been recovered.
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\begin{tikzpicture}[x=1.35cm,y=1.35cm,font=\small,>=Latex]
+ \draw[thick,fill=MidnightBlue!10] (0,0) rectangle (1,1);
+ \node[below] at (0.5,0) {$1$};
+ \node[left] at (0,0.5) {$1$};
+ \node[above] at (0.5,1.15) {Area $1$};
+ \draw[->,thick] (1.5,0.5)--(2.5,0.5);
+ \draw[thick,fill=BurntOrange!15] (3,0.25) rectangle (5,0.75);
+ \node[below] at (4,0.25) {$2$};
+ \node[right] at (5,0.5) {$1/2$};
+ \node[above] at (4,1.15) {Area $1$};
+\end{tikzpicture}
+
+\refstepcounter{figure}\label{fig:opening-area}
+\small Figure~\thefigure. The same area can carry different lengths.
+One preserved quantity does not establish exact geometric return.
+\end{minipage}
+\end{center}
+In real coordinates, the absolute determinant of a matrix gives its
+volume factor, while inner-product preservation tests lengths and angles.
+This example explains why those conditions have different jobs and
+must be checked together.
+
+The same failure occurs in the cube when evaluation gives
+\[
+ (a',b',c')=(2L,L/2,L).
+\]
+Its volume is still $a'b'c'=L^3$, while its side ratios are
+\[
+ \frac{a'}{b'}=4,\qquad \frac{a'}{c'}=2,\qquad
+ \frac{b'}{c'}=\frac12.
+\]
+Multiplying all three readings by one positive normalization factor
+$r$ cannot restore the cube:
+\[
+ \frac{ra'}{rb'}=\frac{a'}{b'},\qquad
+ \frac{ra'}{rc'}=\frac{a'}{c'},\qquad
+ \frac{rb'}{rc'}=\frac{b'}{c'}.
+\]
+Scalar normalization leaves the distorted ratios intact. A correction
+would have to act differently in different directions, and must itself
+be accounted for by the evaluation rule.
+
+\subsection{Why exact return matters under repetition}
+
+Geometric consistency asks whether different readings agree with one
+another. Exact return also asks whether reconstructing the comparison
+rule recovers that same rule. For a positive direct comparison reading
+$d_{\rm direct}$, compare its reconstructed value with that reading:
+\[
+ \chi=\frac{d_{\rm reconstructed}}{d_{\rm direct}}.
+\]
+Exact return requires $\chi=1$. Changing the common unit multiplies
+both readings by the same factor and leaves $\chi$ unchanged. Applying
+an extra rescaling only to the reconstructed reading is a correction
+to one route of evaluation; it must be derived and included in the
+reproductive rule if it is to form part of the event.
+
+Suppose the same reconstruction has a multiplicative defect $q>0$ and
+each output is fed into the next reconstruction. Relative to the
+maintained direct reading, the discrepancy after $N$ such operations is
+$\chi_N=q^N$. For example, $q=1.01$ gives $\chi_{100}\approx2.70$.
+This is an accumulating disagreement between two internal routes, not
+an inference of absolute physical growth. Repeating a faulty reading
+of unchanged input instead gives the same defect each time; the
+power $q^N$ describes successive application to previous outputs.
+
+Suppose that each completed evaluation leaves the same unequal stretch
+in its output and passes that output to the next evaluation. After $N$
+repetitions, the cube's reported edges become
+\[
+ (a_N,b_N,c_N)=(2^N L,2^{-N}L,L).
+\]
+Every volume check still gives $a_Nb_Nc_N=L^3$, but
+$a_N/b_N=4^N$. The internally measured edge ratio changes at every
+reconstruction, despite a perfectly stable total volume. This example
+tests an evaluation claiming to return the original comparison; it
+does not prohibit a rule from describing a genuine deformation of
+its content.
+
+Changes within a reconstruction may cancel
+exactly; the failure is a factor left over at its completion. Exact
+reproduction requires the carried rule and its pairing to perform the
+reconstruction correctly themselves.
+The integration weights must solve the common reproduction equations;
+their multiplier is not a free adjustment between events.
+
+Write $K$ for the kernel that records these comparisons. Exact return
+requires $K_{\rm out}=K$, while allowing the carried content to move.
+The repeated-defect example concerns a mismatch between evaluation
+routes. Multiplying $K$ by a positive constant does not automatically
+rescale its local metric:
+Section~\ref{sec:metric} explains the distinct roles of comparison
+values, distance, and measure.
+
+\begin{takeaway}
+Different ways of reading the same content must agree. Reconstructing
+the comparison rule must recover that agreement without accumulating
+an extra factor. The content can change; the rule relating its readings
+must return.
+\end{takeaway}
+
+\subsection{Corrections must belong to the reproductive rule}
+
+A change of basis or a normalization can be part of a faithful
+calculation. Its effect on the complete evaluation must be specified
+and accounted for by the same rule. Choosing an extra adjustment after
+a failed return changes the operation being tested.
+
+For example, the stretched-square calculation has a different meaning
+if $x'=2x$ and $y'=y/2$ are merely new coordinates for the same
+displacement. The original squared length is then written
+\[
+ x^2+y^2=\frac{x'^2}{4}+4y'^2.
+\]
+The factors $1/4$ and $4$ are determined by the coordinate change.
+They keep every evaluated length unchanged. Using $x'^2+y'^2$ instead
+would assign a different geometry. Thus a consistent basis change
+transports the distance rule along with the coordinates; it does not
+give an independent freedom to choose a metric that conceals a failed
+comparison. The matrix tutorial makes this distinction explicit.
+
+Normalization has an equally concrete test. Dividing a nonzero signal by its
+norm retains its direction but removes its magnitude from that
+normalized signal. If the magnitude is among the required readings,
+the complete calculation must retain and recover it. Normalizing one
+output, or its volume, cannot establish that all required ratios,
+angles, overlaps, and amplitudes have returned correctly.
+
+\begin{takeaway}
+Evaluation must reproduce the relationships that define the
+configuration. Any required basis or normalization correction must
+come from the same reproductive rule. It cannot be added afterward
+to make a failed evaluation appear exact. All required comparisons
+must agree at the completion of that one rule.
+\end{takeaway}
+
+\subsection{The spaces needed to describe these comparisons}
+
+To express this requirement, we need to distinguish the configuration
+being transported, the labels at which it is measured, and the signals
+used to make those measurements. A complete state $\Sigma$ carries the
+kernel and the content needed for another event. The collection
+$\mathcal S$ of such states is abstract at the general level; it need
+not itself be a vector space or a Hilbert space. A realization specifies
+what each state carries and how its components are evaluated and
+transported.
+
+A label $x$ specifies where a comparison is evaluated. The value
+$K(x,w)$ compares two labels. Holding $w$ fixed gives the function
+$k_w(x)=K(x,w)$, called a \emph{kernel section}. It records how that
+one label compares with all the others. The spaces therefore have
+different, related jobs:
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}p{0.23\textwidth}p{0.29\textwidth}X@{}}
+\toprule
+Space & What belongs to it & Role in the construction\\
+\midrule
+Complete states $\mathcal S$ & A configuration $\Sigma$ carrying a kernel,
+frame data, and section content & The reproductive rule acts on this
+complete configuration.\\
+Label domain $X$ & Points $x,w$ at which comparisons are evaluated &
+$K(x,w)$ compares labels; fixing $w$ gives a function $k_w=K(\,\cdot\,,w)$.\\
+Tangent/label carrier $V$ & Direction vectors $u,v$; in the complex
+candidate, $V=\C^n$ & The finite matrix $Q$ acts here. Its complex
+dimension $n$ is the dimension being selected.\\
+Section Hilbert space $\mathcal H_K$ & Functions $f$ and kernel sections
+$k_w$ in a positive-kernel realization & Inner products compare
+section content; the label return induces its transport.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Why the section space is an RKHS}
+
+A \emph{Hilbert space} is an inner-product space in which every Cauchy
+sequence has a limit in the space: signals approaching one another in
+norm have a well-defined limiting signal. A \emph{reproducing-kernel
+Hilbert space} (RKHS) is a Hilbert space of functions in which reading
+a function at a point is a continuous operation. The kernel represents
+that reading as an inner product:
+\[
+ k_x(z)=K(z,x),\qquad
+ \langle k_x,f\rangle_{\mathcal H_K}=f(x),\qquad
+ |f(x)|\le\sqrt{K(x,x)}\,\|f\|_{\mathcal H_K}.
+\]
+Thus norm-small changes in a signal give small changes in its reading
+at any fixed label. The inner product convention is linear in its
+second entry.
+
+For a complex positive kernel on its geometric domain, the finite
+linear combinations of $k_x$ carry the inner product specified by
+$\langle k_x,k_y\rangle=K(x,y)$. Completing this space in its kernel
+norm gives $\mathcal H_K$. Here ``positive'' means that every finite
+combination has nonnegative squared norm; individual off-diagonal
+kernel values can be complex.
+
+The complex candidate uses $n$ label coordinates before selection.
+At $n=2$, the ball realization uses $X=\{z\in\C^2:\|z\|<1\}$;
+the compact realization uses affine coordinates for projective
+sections. Their section spaces have, respectively, infinitely many
+modes and ten modes. The selected $\C^2$ therefore describes four
+real label directions, rather than the dimension of all section
+content or of the complete state.
+
+The Lean successor stores algebraic combinations of kernel sections.
+The analytic RKHS description uses the appropriate geometric label
+domain and its Hilbert completion. Section~\ref{sec:dual-section-dimensions}
+explains these carriers in detail. The immediate question is what a
+return must preserve in the individual readings and their combinations.

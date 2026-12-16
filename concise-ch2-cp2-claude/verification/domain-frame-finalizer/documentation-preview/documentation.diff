@@ -1,0 +1,382 @@
+--- README.md
++++ preview/README.md
+@@ -290,33 +290,35 @@
+ fail the check. Even an empty printed axiom set would retain Lean's kernel,
+ type-formation and inference rules as the checking foundation.
+ 
+-Current verified checkpoint: `make check` passes with 2,620 public-namespace
+-theorem reports and an exhaustive module audit covering 3,876 declarations,
+-including 2,768 theorems. `make foundation` independently checks 549
++Current verified checkpoint: `make check` passes with <<fresh counts['public_theorems']>> public-namespace
++theorem reports and an exhaustive module audit covering <<fresh counts['owned_declarations']>> declarations,
++including <<fresh counts['owned_theorems']>> theorems. `make foundation` independently checks 549
+ declarations in eleven constructive modules, including 186 theorems; every
+-axiom set is empty. All 122 certificate-route and 183 construction-route
++axiom set is empty. All <<fresh counts['certificate_routes']>> certificate-route and <<fresh counts['construction_routes']>> construction-route
+ checks pass, alongside 27 empty-axiom executable checker routes and 26
+ universal checker-equivalence routes. The actual membership implementation
+ has three definition-route checks and five unconditional equivalence checks,
+ plus seventeen direct structural completeness/membership routes.
++The construction audit includes fifteen domain/frame routes.
+ Ten actual witness-code generators also have empty axiom sets, with ten
+ exact-bridge and seven witness-consumer routes checked separately.
+-The full report retains the three audited Lean axioms listed above. Its 5,841-module compiled import inventory contains no ZFC module;
++The full report retains the three audited Lean axioms listed above. Its <<fresh r['import_report']['module_count']>>-module compiled import inventory contains no ZFC module;
+ this is not a consistency-strength comparison.
+ 
+ All 1,830 original snapshot files and all 461 copied Drk source files match
+-their hashes. The local dependency map identifies 4,217 reachable theorem
+-constants in 200 local modules; external library bodies are outside that map's
++their hashes. The local dependency map identifies <<fresh r['dependency_summary']['reachable_local_theorems']>> reachable theorem
++constants in <<fresh r['dependency_summary']['reachable_local_modules']>> local modules; external library bodies are outside that map's
+ scope. Thirty-two of the 198 named manuscript assertions now have full checked
+ correspondences: thirty CDI assertions and two FPL assertions, including the
+ full specified four-family selection theorem. All 695 exact source records,
+-32 whole mappings and 131 component records pass the source-ledger check.
++32 whole mappings, 133 component records and three separate correction records
++pass the source-ledger check.
+ The projective factor, incidence, projection-reduction, compatible-expression
+ and finite power-plan components have internal certificates; the complete
+ geometric statements and other foundational obligations remain open. The goal
+ is active.
+ 
+-The 76 historical drafts with integrated successors under `staging/` retain their original hashes
++The 80 historical drafts with integrated successors under `staging/` retain their original hashes
+ and direct-check manifests. Their integrated successors are the main modules
+ listed above; `verification/staged-drafts.json` links the two without counting
+ historical drafts twice. Later integration checks, including preserved public
+@@ -352,7 +354,7 @@
+ via the global ball chart. Independent Riemannian tensor/path-length comparison
+ and whole-geometric internal certification remain separate.
+ 
+-All 76 historical staging records now have integrated successors. The complete
++All 80 historical staging records now have integrated successors. The complete
+ Trace/list structural encoders supply actual certificate-code generators and the
+ supported-membership existence witness. Exact-code theorems preserve the previous
+ syntax and code values for every input; soundness and semantic bridges retain
+@@ -413,7 +415,7 @@
+ axioms retained by semantic completeness, geometric semantics and whole internal
+ geometric certification remain separate.
+ 
+-All 76 historical staging records have integrated successors; drafts are never
++All 80 historical staging records have integrated successors; drafts are never
+ counted as additional main declarations. Current replacement evidence is in
+ `verification/integration-empty-formula-inverse.json` and
+ `verification/integration-direct-witness.json`. Prior formula, witness and
+@@ -446,7 +448,7 @@
+ hypothesis. All seven supported cases, arbitrary bounded rows and binder guards
+ are retained; finite child lists are built by induction. This is a semantic
+ completeness metatheorem, not total proof search or completeness for all formulas.
+-Its ten owned theorems have measured axiom sets: one empty, six using `propext`
++Its ten owned theorems have measured axiom sets: two empty, five using `propext`
+ and `Quot.sound`, and three using the standard three axioms.
+ 
+ `SolutionMembership` now derives source admission and the exact stored formula
+@@ -475,11 +477,48 @@
+ The compact radial distance is explicitly doubled relative to CDI300–310.
+ These two whole assertions have no whole-formula internal certificate.
+ 
+-The all-pairs assertion CDI1220–1233 remains open: a compact off-diagonal
+-kernel can vanish, so its ordinary-logarithm clause needs a nonzero-overlap
+-guard. Totalized `Real.log 0` does not discharge that source domain. The
++The whole all-pairs assertion CDI1220–1233 remains open. `KernelModulus` now
++proves both non-log formulas on the full physical domains, including compact
++zero overlap. `LogarithmDomain` proves the exact ordinary-log domain, and the
++logarithmic equality is proved with that guard, automatic on the noncompact
++Ball. This is a separate domain clarification; totalized `Real.log 0` is not
++used to refute or silently discharge the source wording. The
+ independently printed Riemannian tensor/path-length identification, whole
+ Hamiltonian identity, scalar/module foundations and internal geometric
+ certification remain separate. See
+ `verification/integration-radial-log-readouts.json` and
+ `verification/integration-radial-log-source-scope.md`.
++
++The finite-list helper `ConstructiveCompleteness.children_from_derivations`
++now has an empty axiom set. It retains arbitrary start/count and the same
++existential child derivations. All ten old owned types, universes and kinds and
++nine other proof bodies are preserved. This reduces one helper from `propext`
++and `Quot.sound` to no axioms; it does not make full semantic completeness
++axiom-free. Its exact successor evidence is
++`verification/integration-empty-completeness-children.json`. Older manifests
++retain their historical proof and axiom claims with append-only successor links.
++
++`FrameCompletion` proves projective output invariance for the literal addition,
++negation, subtraction, multiplication and externally Nat-indexed finite-power
++recipes. It retains a supplied complex-linear equivalence fixing each vector
++on the number line, the same line inputs, and validity of every incidence node.
++The output incidence follows from the actual final meet. Existence of an
++identification between arbitrary completions, field reconstruction, Hermitian
++isometry and hyperbolic-ball closure are not asserted. The complex field/module
++and projective-incidence foundations remain; this is not a whole internal
++geometric certificate. Evidence is in
++`verification/integration-frame-completion.json`.
++
++`KernelModulus.source_modulus_pair` supplies exactly the two non-logarithmic
++formulas in CDI 1223 and 1225. `LogarithmDomain` and the guarded logarithmic theorem
++provide separate domain-clarification evidence for CDI1229–1231: on physical
++faces both log arguments are positive exactly when the off-diagonal signed
++pairing is nonzero; the noncompact Ball supplies that condition automatically.
++The physical compact pair `(1,0),(-1,0)` has zero overlap. This is not a refutation
++of an equality using totalized `Real.log 0`, and no unstated extended-real
++logarithm convention is supplied. The whole assertion remains open with two
++proved components and no internal certificate. Current source totals are
++32 whole assertions, 133 component records and three separately checked
++correction records. Evidence is preserved in
++`verification/integration-kernel-modulus.json` and
++`verification/integration-kernel-modulus-source-scope.md`.
+--- docs/foundations-audit.md
++++ preview/docs/foundations-audit.md
+@@ -122,7 +122,7 @@
+ in the compiled entry. This import inventory is not a theorem-dependency or
+ consistency-strength calculation.
+ 
+-The verified checkpoint records 5,841 imported modules, including audit tooling,
++The verified checkpoint records <<fresh r['import_report']['module_count']>> imported modules, including audit tooling,
+ and no `Mathlib.SetTheory.ZFC` module. The complete development still imports
+ Mathlib for real/complex numbers, matrices, geometry, analysis and the inherited
+ checker bridge. The eleven constructive core modules are Mathlib-free:
+@@ -497,7 +497,7 @@
+ axioms retained by semantic completeness, geometric semantics and whole internal
+ geometric certification remain separate.
+ 
+-All 76 historical staging records have integrated successors; drafts are never
++All 80 historical staging records have integrated successors; drafts are never
+ counted as additional main declarations. Current replacement evidence is in
+ `verification/integration-empty-formula-inverse.json` and
+ `verification/integration-direct-witness.json`. Prior formula, witness and
+@@ -521,7 +521,7 @@
+ hypothesis. All seven supported cases, arbitrary bounded rows and binder guards
+ are retained; finite child lists are built by induction. This is a semantic
+ completeness metatheorem, not total proof search or completeness for all formulas.
+-Its ten owned theorems have measured axiom sets: one empty, six using `propext`
++Its ten owned theorems have measured axiom sets: two empty, five using `propext`
+ and `Quot.sound`, and three using the standard three axioms.
+ 
+ `SolutionMembership` now derives source admission and the exact stored formula
+@@ -550,11 +550,48 @@
+ The compact radial distance is explicitly doubled relative to CDI300–310.
+ These two whole assertions have no whole-formula internal certificate.
+ 
+-The all-pairs assertion CDI1220–1233 remains open: a compact off-diagonal
+-kernel can vanish, so its ordinary-logarithm clause needs a nonzero-overlap
+-guard. Totalized `Real.log 0` does not discharge that source domain. The
++The whole all-pairs assertion CDI1220–1233 remains open. `KernelModulus` now
++proves both non-log formulas on the full physical domains, including compact
++zero overlap. `LogarithmDomain` proves the exact ordinary-log domain, and the
++logarithmic equality is proved with that guard, automatic on the noncompact
++Ball. This is a separate domain clarification; totalized `Real.log 0` is not
++used to refute or silently discharge the source wording. The
+ independently printed Riemannian tensor/path-length identification, whole
+ Hamiltonian identity, scalar/module foundations and internal geometric
+ certification remain separate. See
+ `verification/integration-radial-log-readouts.json` and
+ `verification/integration-radial-log-source-scope.md`.
++
++The finite-list helper `ConstructiveCompleteness.children_from_derivations`
++now has an empty axiom set. It retains arbitrary start/count and the same
++existential child derivations. All ten old owned types, universes and kinds and
++nine other proof bodies are preserved. This reduces one helper from `propext`
++and `Quot.sound` to no axioms; it does not make full semantic completeness
++axiom-free. Its exact successor evidence is
++`verification/integration-empty-completeness-children.json`. Older manifests
++retain their historical proof and axiom claims with append-only successor links.
++
++`FrameCompletion` proves projective output invariance for the literal addition,
++negation, subtraction, multiplication and externally Nat-indexed finite-power
++recipes. It retains a supplied complex-linear equivalence fixing each vector
++on the number line, the same line inputs, and validity of every incidence node.
++The output incidence follows from the actual final meet. Existence of an
++identification between arbitrary completions, field reconstruction, Hermitian
++isometry and hyperbolic-ball closure are not asserted. The complex field/module
++and projective-incidence foundations remain; this is not a whole internal
++geometric certificate. Evidence is in
++`verification/integration-frame-completion.json`.
++
++`KernelModulus.source_modulus_pair` supplies exactly the two non-logarithmic
++formulas in CDI 1223 and 1225. `LogarithmDomain` and the guarded logarithmic theorem
++provide separate domain-clarification evidence for CDI1229–1231: on physical
++faces both log arguments are positive exactly when the off-diagonal signed
++pairing is nonzero; the noncompact Ball supplies that condition automatically.
++The physical compact pair `(1,0),(-1,0)` has zero overlap. This is not a refutation
++of an equality using totalized `Real.log 0`, and no unstated extended-real
++logarithm convention is supplied. The whole assertion remains open with two
++proved components and no internal certificate. Current source totals are
++32 whole assertions, 133 component records and three separately checked
++correction records. Evidence is preserved in
++`verification/integration-kernel-modulus.json` and
++`verification/integration-kernel-modulus-source-scope.md`.
+--- docs/concise-obligations.md
++++ preview/docs/concise-obligations.md
+@@ -133,7 +133,7 @@
+ hypothesis. All seven supported cases, arbitrary bounded rows and binder guards
+ are retained; finite child lists are built by induction. This is a semantic
+ completeness metatheorem, not total proof search or completeness for all formulas.
+-Its ten owned theorems have measured axiom sets: one empty, six using `propext`
++Its ten owned theorems have measured axiom sets: two empty, five using `propext`
+ and `Quot.sound`, and three using the standard three axioms.
+ 
+ `SolutionMembership` now derives source admission and the exact stored formula
+@@ -162,11 +162,34 @@
+ The compact radial distance is explicitly doubled relative to CDI300–310.
+ These two whole assertions have no whole-formula internal certificate.
+ 
+-The all-pairs assertion CDI1220–1233 remains open: a compact off-diagonal
+-kernel can vanish, so its ordinary-logarithm clause needs a nonzero-overlap
+-guard. Totalized `Real.log 0` does not discharge that source domain. The
++The whole all-pairs assertion CDI1220–1233 remains open. `KernelModulus` now
++proves both non-log formulas on the full physical domains, including compact
++zero overlap. `LogarithmDomain` proves the exact ordinary-log domain, and the
++logarithmic equality is proved with that guard, automatic on the noncompact
++Ball. This is a separate domain clarification; totalized `Real.log 0` is not
++used to refute or silently discharge the source wording. The
+ independently printed Riemannian tensor/path-length identification, whole
+ Hamiltonian identity, scalar/module foundations and internal geometric
+ certification remain separate. See
+ `verification/integration-radial-log-readouts.json` and
+ `verification/integration-radial-log-source-scope.md`.
++
++The finite-list helper `ConstructiveCompleteness.children_from_derivations`
++now has an empty axiom set. It retains arbitrary start/count and the same
++existential child derivations. All ten old owned types, universes and kinds and
++nine other proof bodies are preserved. This reduces one helper from `propext`
++and `Quot.sound` to no axioms; it does not make full semantic completeness
++axiom-free. Its exact successor evidence is
++`verification/integration-empty-completeness-children.json`. Older manifests
++retain their historical proof and axiom claims with append-only successor links.
++
++`FrameCompletion` proves projective output invariance for the literal addition,
++negation, subtraction, multiplication and externally Nat-indexed finite-power
++recipes. It retains a supplied complex-linear equivalence fixing each vector
++on the number line, the same line inputs, and validity of every incidence node.
++The output incidence follows from the actual final meet. Existence of an
++identification between arbitrary completions, field reconstruction, Hermitian
++isometry and hyperbolic-ball closure are not asserted. The complex field/module
++and projective-incidence foundations remain; this is not a whole internal
++geometric certificate. Evidence is in
++`verification/integration-frame-completion.json`.
+--- docs/compact-dual-source-ledger.md
++++ preview/docs/compact-dual-source-ledger.md
+@@ -270,8 +270,8 @@
+ thirteen scoped components and its universal-fiber wording issue.
+ `scripts/check_source_ledger.py` passed on all 695 exact source records, full CDI
+ display coverage, and current report/source hashes and compiled locators for
+-all 32 whole mappings, 131 component records and the separate cross-pole and
+-Hamiltonian scalar correction records. Whole-geometric internal certification remains open;
++all 32 whole mappings, 133 component records and the separate cross-pole,
++Hamiltonian scalar and ordinary-log domain-clarification records. Whole-geometric internal certification remains open;
+ finite factor, incidence, projection, compatible-expression and power-plan
+ claims are certified separately.
+ 
+@@ -328,11 +328,28 @@
+ The compact radial distance is explicitly doubled relative to CDI300–310.
+ These two whole assertions have no whole-formula internal certificate.
+ 
+-The all-pairs assertion CDI1220–1233 remains open: a compact off-diagonal
+-kernel can vanish, so its ordinary-logarithm clause needs a nonzero-overlap
+-guard. Totalized `Real.log 0` does not discharge that source domain. The
++The whole all-pairs assertion CDI1220–1233 remains open. `KernelModulus` now
++proves both non-log formulas on the full physical domains, including compact
++zero overlap. `LogarithmDomain` proves the exact ordinary-log domain, and the
++logarithmic equality is proved with that guard, automatic on the noncompact
++Ball. This is a separate domain clarification; totalized `Real.log 0` is not
++used to refute or silently discharge the source wording. The
+ independently printed Riemannian tensor/path-length identification, whole
+ Hamiltonian identity, scalar/module foundations and internal geometric
+ certification remain separate. See
+ `verification/integration-radial-log-readouts.json` and
+ `verification/integration-radial-log-source-scope.md`.
++
++`KernelModulus.source_modulus_pair` supplies exactly the two non-logarithmic
++formulas in CDI 1223 and 1225. `LogarithmDomain` and the guarded logarithmic theorem
++provide separate domain-clarification evidence for CDI1229–1231: on physical
++faces both log arguments are positive exactly when the off-diagonal signed
++pairing is nonzero; the noncompact Ball supplies that condition automatically.
++The physical compact pair `(1,0),(-1,0)` has zero overlap. This is not a refutation
++of an equality using totalized `Real.log 0`, and no unstated extended-real
++logarithm convention is supplied. The whole assertion remains open with two
++proved components and no internal certificate. Current source totals are
++32 whole assertions, 133 component records and three separately checked
++correction records. Evidence is preserved in
++`verification/integration-kernel-modulus.json` and
++`verification/integration-kernel-modulus-source-scope.md`.
+--- docs/next-algebraic-mappings.md
++++ preview/docs/next-algebraic-mappings.md
+@@ -294,7 +294,7 @@
+ 17 empty axiom sets, two empty-axiom executable roots and exact old-code
+ equalities for every tree/list. Its canonical successor and actual witness
+ callers now pass the combined audit, with ten empty-axiom code generators.
+-All 76 historical staging records have integrated successors. These implementation
++All 80 historical staging records have integrated successors. These implementation
+ changes do not encode the entire geometric source language internally.
+ 
+ `HamiltonianNormalization` is included in the full audit. It proves the
+@@ -337,7 +337,7 @@
+ axioms retained by semantic completeness, geometric semantics and whole internal
+ geometric certification remain separate.
+ 
+-All 76 historical staging records have integrated successors; drafts are never
++All 80 historical staging records have integrated successors; drafts are never
+ counted as additional main declarations. Current replacement evidence is in
+ `verification/integration-empty-formula-inverse.json` and
+ `verification/integration-direct-witness.json`. Prior formula, witness and
+@@ -370,7 +370,7 @@
+ hypothesis. All seven supported cases, arbitrary bounded rows and binder guards
+ are retained; finite child lists are built by induction. This is a semantic
+ completeness metatheorem, not total proof search or completeness for all formulas.
+-Its ten owned theorems have measured axiom sets: one empty, six using `propext`
++Its ten owned theorems have measured axiom sets: two empty, five using `propext`
+ and `Quot.sound`, and three using the standard three axioms.
+ 
+ `SolutionMembership` now derives source admission and the exact stored formula
+@@ -399,11 +399,48 @@
+ The compact radial distance is explicitly doubled relative to CDI300–310.
+ These two whole assertions have no whole-formula internal certificate.
+ 
+-The all-pairs assertion CDI1220–1233 remains open: a compact off-diagonal
+-kernel can vanish, so its ordinary-logarithm clause needs a nonzero-overlap
+-guard. Totalized `Real.log 0` does not discharge that source domain. The
++The whole all-pairs assertion CDI1220–1233 remains open. `KernelModulus` now
++proves both non-log formulas on the full physical domains, including compact
++zero overlap. `LogarithmDomain` proves the exact ordinary-log domain, and the
++logarithmic equality is proved with that guard, automatic on the noncompact
++Ball. This is a separate domain clarification; totalized `Real.log 0` is not
++used to refute or silently discharge the source wording. The
+ independently printed Riemannian tensor/path-length identification, whole
+ Hamiltonian identity, scalar/module foundations and internal geometric
+ certification remain separate. See
+ `verification/integration-radial-log-readouts.json` and
+ `verification/integration-radial-log-source-scope.md`.
++
++The finite-list helper `ConstructiveCompleteness.children_from_derivations`
++now has an empty axiom set. It retains arbitrary start/count and the same
++existential child derivations. All ten old owned types, universes and kinds and
++nine other proof bodies are preserved. This reduces one helper from `propext`
++and `Quot.sound` to no axioms; it does not make full semantic completeness
++axiom-free. Its exact successor evidence is
++`verification/integration-empty-completeness-children.json`. Older manifests
++retain their historical proof and axiom claims with append-only successor links.
++
++`FrameCompletion` proves projective output invariance for the literal addition,
++negation, subtraction, multiplication and externally Nat-indexed finite-power
++recipes. It retains a supplied complex-linear equivalence fixing each vector
++on the number line, the same line inputs, and validity of every incidence node.
++The output incidence follows from the actual final meet. Existence of an
++identification between arbitrary completions, field reconstruction, Hermitian
++isometry and hyperbolic-ball closure are not asserted. The complex field/module
++and projective-incidence foundations remain; this is not a whole internal
++geometric certificate. Evidence is in
++`verification/integration-frame-completion.json`.
++
++`KernelModulus.source_modulus_pair` supplies exactly the two non-logarithmic
++formulas in CDI 1223 and 1225. `LogarithmDomain` and the guarded logarithmic theorem
++provide separate domain-clarification evidence for CDI1229–1231: on physical
++faces both log arguments are positive exactly when the off-diagonal signed
++pairing is nonzero; the noncompact Ball supplies that condition automatically.
++The physical compact pair `(1,0),(-1,0)` has zero overlap. This is not a refutation
++of an equality using totalized `Real.log 0`, and no unstated extended-real
++logarithm convention is supplied. The whole assertion remains open with two
++proved components and no internal certificate. Current source totals are
++32 whole assertions, 133 component records and three separately checked
++correction records. Evidence is preserved in
++`verification/integration-kernel-modulus.json` and
++`verification/integration-kernel-modulus-source-scope.md`.

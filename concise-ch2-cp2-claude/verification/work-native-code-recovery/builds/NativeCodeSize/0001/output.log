@@ -1,0 +1,25 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-code-recovery/NativeCodeSize.lean:38:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if ?m.170 = ?m.170 then ?m.172 else ?m.173
+in the target expression
+  (fun j k => P j.succ (if k = a then n else k)) j a
+
+case succ.refine_1.inr
+n : Nat
+ih : ∀ (P : Nat → Nat → Prop), (∀ (j : Nat), ∃ k, k < n ∧ P j k) → (∀ {u v k : Nat}, P u k → P v k → u = v) → False
+P : Nat → Nat → Prop
+total : ∀ (j : Nat), ∃ k, k < n + 1 ∧ P j k
+one : ∀ {u v k : Nat}, P u k → P v k → u = v
+a : Nat
+ag : a < n + 1
+ha : P 0 a
+shift : Nat → Nat := fun k => if k = a then n else k
+j k : Nat
+lt : k < n + 1
+g : P j.succ k
+ne : k ≠ a
+eq : k = n
+an : a < n
+⊢ (fun j k => P j.succ (if k = a then n else k)) j a
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.no_finite_rows' depends on axioms: [sorryAx]
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.Orbit.no_relation' depends on axioms: [sorryAx]
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.Orbit.no_state_book' depends on axioms: [sorryAx]

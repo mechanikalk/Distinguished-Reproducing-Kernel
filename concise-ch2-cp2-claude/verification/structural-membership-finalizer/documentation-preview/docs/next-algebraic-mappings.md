@@ -1,0 +1,409 @@
+# Next algebraic source mappings
+
+This audit concerns only this independent `concise-ch2-cp2` copy. The five initial target groups below supply seven named source assertions; the three diagonal-packet statements now bring CDI coverage to ten. Preserved Drk/formalization files remain unchanged. A located theorem or written adapter is not a completed source proof until its compilation and axiom audit are recorded. Arithmetic solution membership remains a separate obligation.
+
+## Conventions that affect the mapping
+
+CDI means `algebraic/compact-dual-invariants/tex/main.tex`. Its affine pairing is first-slot-linear, `Bε(u,v)=1+ε(u₁ conjugate(v₁)+u₂ conjugate(v₂))` (256–283). The new `Concise/HermitianCycles.lean` defines the actual homogeneous signed form `diag(1,ε,ε)`, restricts it to `(1,u)`, and proves that this is exactly CDI's affine denominator. This avoids treating the affine denominator itself as a sesquilinear form on affine coordinates.
+
+Two conventions in `algebraic/formalization/Stage1RawHermitianAlgebra.lean` require explicit correction:
+
+- `RawHermitianForm.tripleProduct` (73–74) is **minus** the unsigned cyclic product. CDI's `Omega` is the unsigned product divided by all three diagonals. Stage 1's `tau` (77–78), or `Drk.FPL.KernelTriplePhase.normalizedTriple` (36–37), has the appropriate sign.
+- Stage 1's `crossRatio(a,b,c,d)` (81–90) is `h(c,a)h(d,b)/(h(d,a)h(c,b))`. CDI uses `h(a,c)h(b,d)/(h(a,d)h(b,c))`. The exact Stage 1 adapter is `crossRatio(c,d,a,b)`, with a commuted denominator. Using the same ordered quadruple silently conjugates the CDI invariant.
+
+For arbitrary antiunitaries, affine chart representatives may need renormalization. Their homogeneous action does preserve the conjugated signed pairing; an affine action may instead preserve it with nonzero endpoint weights. The new module works on actual homogeneous representatives and separately identifies affine invariants. It does not assert that every antiunitary preserves the chosen affine chart or fixes its first coordinate.
+
+## 1. Signed three-point Gram identity
+
+ID: `CDI:signed-triangle-and-phase-calculus:theorem:signed-three-point-gram-identity`, CDI **2730–2745**. Definitions: signed triangle data 2696–2719 and normalized determinant 2721–2728.
+
+The complete conclusion has both the `Omega+conjugate(Omega)` and `2 Re(Omega)` forms. Its normalization denominator is the product of the three nonzero diagonal terms; the determinant itself is allowed to vanish under the preceding explicit definitions. Off-diagonal nonvanishing is not needed for this identity.
+
+Located supplier:
+
+`Drk.UniversalHermitianClosureGeometryCH2.RawHermitianForm.gramDet3Expanded_eq_pair_tau`, `algebraic/formalization/Stage1RawHermitianAlgebra.lean:281`.
+
+It proves the unnormalized expanded determinant equals the diagonal product minus the three diagonal-weighted pair numerators plus `tau+star(tau)`. The form assumptions are explicit scalar action and Hermitian laws (32–39). This is genuine algebraic content, not a Stage target tag.
+
+**Whole-statement adapter:** `Concise.GramTriangle.signed_three_point_gram_identity` supplies both clauses. Its Gram matrix uses the actual `Matrix.det`, expanded by `Matrix.det_fin_three` (`Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean:815`); its pair terms have the required norm-square numerators. It divides using only the three nonzero diagonals and derives the real-part reformulation through `Complex.add_conj`. No determinant-nonzero or off-diagonal-nonzero hypothesis is added. Separate affine identifications cover the Gram matrix, pair modulus and determinant normalization.
+
+## 2. Projective cancellation
+
+ID: `CDI:compact-dual-cross-ratios:proposition:projective-cancellation`, CDI **3575–3587**. The inherited domain is the nonzero denominator in 3564–3573; each of the four representative scalars is nonzero. A zero numerator is allowed.
+
+Located supplier:
+
+`Drk.UniversalHermitianClosureGeometryCH2.RawHermitianForm.crossRatio_smul_of_scale_ne_zero`, `algebraic/formalization/Stage1RawHermitianAlgebra.lean:373`. The representative wrapper at 562–645 preserves a nonzero-denominator domain. Reorder endpoint pairs as described above.
+
+New unrestricted adapter: `Concise.HermitianCycles.projective_cancellation_entries` proves the scalar-entry cancellation without a dimension or signature restriction. `projective_cancellation` derives the exact signed-carrier specialization with CDI's cross-ratio ordering, source denominator domain and all four nonzero scalar premises. The factorizations now come from `ProductSolution`'s internally accepted factor-count certificates through checker soundness, followed by explicit field cancellation. `crossRatio_affine` identifies the displayed quotient with CDI's affine formula.
+
+The neighboring CDI statement “Cross-ratio compatibility under diagonal equivalence” (3614–3625) is now proved by `DiagonalPackets.cross_ratio_compatibility` for arbitrary diagonally related complex matrices, including preservation of the nonzero denominator domain. Its proof uses the same internally certified factor route.
+
+## 3. Diagonal projective descent
+
+ID: `CDI:signed-closed-kernel-cycles:proposition:diagonal-projective-descent`, CDI **2902–2916**. The inherited definition (2844–2865) uses every `m≥2`, cyclic indices, nonzero diagonals **and** nonzero adjacent pairings. Each representative scale is nonzero.
+
+Located partial supplier:
+
+`Drk.FPL.KernelTriplePhase.normalized_weighted_transport`, `Drk/Papers/NoFreeParameters/KernelTriplePhase.lean:71`, proves exactly normalized three-point transport for arbitrary nonzero endpoint weights. `triple_weighted_transport` at 49 supplies the unnormalized norm-square factor.
+
+New signed-carrier component: `Concise.HermitianCycles.normalized_triangle_rescaling` proves the three-point normalized identity with independent representative scalars. It preserves the triangle's nonzero-diagonal domain; unlike the closed-cycle definition, the triangle definition permits zero off-diagonal pairings. Restriction to the closed-cycle domain gives the `m=3` instance.
+
+**New whole-statement adapter:** `Concise.ClosedCycles.diagonal_projective_descent`, in `Concise/ClosedCycles.lean`, now proves descent for all `m≥2`. It uses `finRotate m` as the cyclic successor and derives cancellation from a finite-permutation reindexing proof. `ClosedCycleDomain` retains every nonzero diagonal and adjacent pairing; `closedCycle_rescaled_domain` proves that scaling preserves that domain. `closedCycle_affine` identifies the exact source `Bε` product. The new module passed the full build and axiom audit; see the verification section below.
+
+## 4. Triangle phase reversal
+
+ID: `CDI:antiunitary-phase-reversal:corollary:triangle-phase-reversal`, CDI **3750–3763**. Source antiunitary definition: 3640–3657. The full conclusion is the conjugation identity and the unordered orbit `{Omega,conjugate(Omega)}`.
+
+Located faithful algebraic supplier:
+
+`Drk.FPL.KernelTriplePhase.normalized_conjugating_transport`, `Drk/Papers/NoFreeParameters/KernelTriplePhase.lean:88`. Its normalized triple has exactly the unsigned numerator and all three diagonal factors. Set the endpoint weight to one when acting on homogeneous representatives. The supplier requires no extra geometric assumptions; its totalized extension to zero diagonals does not erase the manuscript domain in the source adapter.
+
+New signed-carrier adapters: `Concise.HermitianCycles.triangle_phase_reversal` and `triangle_phase_orbit_range`. The input is a conjugate-linear bijection preserving the conjugated **actual signed form**, with all three source diagonals nonzero. `antiunitary_triangle_domain` proves that the transformed triple remains in that domain. The range theorem proves that every simultaneous iterate has one of the two displayed values and that iterates zero and one realize both; domain preservation holds at every iterate. `coordinateConjugation` constructs such an antiunitary explicitly on each sign. `omega_affine` identifies the invariant with the source's affine formula.
+
+The orbit is a set with at most two values; it has one element when `Omega` is real. The source's phrase “two-point orbit” must not be translated into a false cardinality-two assertion without a nonrealness hypothesis.
+
+The preceding whole statement “Closed cycles are conjugated” (3705–3721) now has `Concise.ClosedCycles.closed_cycles_conjugated` for arbitrary `m≥2` and `closed_cycle_phase_reversal` for the argument-modulo-`2π` clause. Both retain the entire source domain. The phase statement uses `Real.Angle` and `Complex.arg_conj_coe_angle`, `Mathlib/Analysis/SpecialFunctions/Complex/Arg.lean:399`. A raw equality `arg(conj z)=-arg z` is false on the negative real axis with the principal argument convention. The same new module supplies both clauses of “First cycle cases” (2867–2876) through `first_cycle_pair` and `first_cycle_triangle`.
+
+## 5. Cross-ratios are conjugated
+
+ID: `CDI:antiunitary-phase-reversal:proposition:cross-ratios-are-conjugated`, CDI **3772–3781**. Keep the nonzero denominator and source endpoint ordering; numerator nonvanishing is unnecessary.
+
+New signed-carrier adapter: `Concise.HermitianCycles.crossRatios_conjugated`. It substitutes the antiunitary law into all four entries and applies conjugation to multiplication and division. `antiunitary_crossRatio_domain` proves preservation of the exact nonzero-denominator domain. This is a direct source-facing proof; no preexisting whole antiunitary cross-ratio supplier was located.
+
+Stage 1's `crossRatio_pair_swap_eq_star` (430–437) concerns exchanging the two endpoint pairs. It is not an antiunitary transport theorem and should not be used as a nominal substitute without constructing the missing transformation correspondence.
+
+## Verification and solution-membership boundary
+
+The full `make check` build, signature and axiom audit passed for HermitianCycles, ClosedCycles, GramTriangle and DiagonalPackets. All ten CDI named source correspondences are now promoted in the source ledger with exact source/report hashes and axiom reports. The full audit includes every module-owned declaration, including private/generated constants. The geometric statements' whole-formula internal membership remains separate from the newly checked factor component.
+
+`Concise.SolutionMembership.supported_solution_iff` (62–72) applies to a closed supported arithmetic `NFormula`; `ProofMember` (22–25) requires an accepted checker certificate. It does not accept an arbitrary Lean proposition or proof. These algebraic adapters therefore still need a faithful encoding and recognized certificate if the intended completion criterion is literal arithmetic solution membership. `Concise.MemberGeometry` explicitly retains that boundary (5–8).
+
+## Next exact source targets
+
+The first three queued targets are complete: cross-ratio compatibility
+(3614–3625), diagonal cyclic-phase invariance (2809–2821), and cyclic-phase
+compatibility (6298–6306). `DiagonalPackets` derives the positive norm-square
+multiplier and the nonzero phase domains without projecting an assumed
+stable-packet phase field. The following construction targets now have written
+proofs in the expanded entry; their current full-audit evidence is recorded in
+the source ledger.
+
+1. **Pair invariants are fixed**, CDI 3659–3671: `QuadranceSpread` proves
+   antiunitary invariance of diagonals, reverse-pair products and pair modulus,
+   then arbitrary expressions and finite determinants whose inputs are exactly
+   those atoms. The full second clause is included.
+2. **Cross-pole convention correction**, CDI 4494–4505 and dependencies:
+   `CrossPole` proves the corrected orientation and uniqueness, a counterexample
+   to the original statement, and corrected mixed/covariance formulas with
+   conjugated determinant factors. The source erratum remains distinct from
+   proof of the original assertion.
+3. **Operator recovery and foundational provenance**: `GeometricNegation`
+   uses actual events; `ProjectiveArithmetic` constructs framed incidence
+   arithmetic; `CompatibleLogic` constructs the compatible-subspace logical
+   context; `QuadranceSpread` derives invariants from projection. Recovery
+   inside the existing complex model leaves its arithmetic foundation open.
+
+The archived drafts are superseded by their integrated modules.
+`ProjectiveInterpretation` lifts actual incidence operations to projective
+classes, proves all finite polynomial-interpretation laws, and interprets the
+product certificates there. `SignedCarrier` separates the base signed pairing
+from `HermitianCycles`, allowing `ProductSolution` to consume this geometric
+interpretation without an import cycle. Its generic formula bridge uses the
+formula obtained from an arbitrary accepted code; it does not substitute the
+two fixed factor certificates for that soundness argument.
+
+`LogicTransport` derives the compatible context and atom truth readouts from
+an actual admitted state and proves their transport by its actual event. This
+does not yet encode these geometric claims in the internal proof language.
+Its successor-frame result supplies a component of FPL `prop:return`; the
+module alone does not discharge another whole manuscript assertion.
+
+`ProjectiveReciprocal` and both quotient interpretations include literal
+incidence division with intrinsic nonzero denominator domains. `ProductSolution`
+uses its cancellation theorem. `GeometricNormalization` constructs projection
+coefficients, quadrance and spread in the actual admitted frame.
+
+`CarriedTransport` now supplies the literal quotient event map, transported
+assignments and projection inputs. `StoredFactorTransport` identifies canonical
+assignments with actual scalar-origin valuation-register readouts. The integrated
+`IncidenceCertificateCore` has an Init-only empty-axiom audit; its exact finite
+coefficient formulas supply addition and multiplication coordinates through
+`IncidenceCoordinates`. Shared construction data and the light complex
+interpretation avoid the previous import cycle while preserving public APIs.
+
+`IncidenceSolution` stores the coefficient conjunction in a native proof packet.
+Its generic coordinate/member/history theorems recover formula truth from any
+accepted inherited code, then use the generic carried construction. They do not
+assume an inherited proof decodes to a core proof or substitute fixed acceptance.
+The concrete existence/history endpoint separately supplies computed acceptance,
+exact original orbit identity, original valuation entries and valid carried
+outputs. The internally coded claims remain finite coefficients; complex/module
+laws, geometric validity and calibration remain in the external semantics.
+
+`ArbitraryHermitianGeometry` extends the exterior/polar correspondence to every
+nondegenerate three-dimensional complex Hermitian carrier. It derives Gram
+invertibility, constructs the actual exterior form and projective pole maps,
+proves basis/volume/spanning-pair independence, and supplies quotient modulus
+and projection incidence/uniqueness. The complete source correspondence for
+CDI4447 passed the full umbrella, axiom and source-ledger audits. The nondegeneracy
+premise is explicit, as required by the source's Hermitian-dual identification.
+
+`TrianglePhase` supplies legal equal-pair-data examples with distinct nonzero
+cyclic products, actual angle classes modulo 2π, and distinct determinants on
+both faces. Pair data determine the magnitude, and phase completes the cyclic
+invariant and determinant. The stronger every-fixed-fiber reading of CDI2772
+is false: a legal independent compact triangle has pair packet (0,1/4,1/4),
+and its whole non-null fiber has determinant 1/2. The whole source row remains
+open with scoped proved components and an explicit wording issue. No complete
+unitary orbit-classification theorem is inferred.
+
+Remaining work includes separate compatibility with the independently stated
+Riemannian/radial metrics, faithful internal encodings for the complete geometric
+assertions, derivation of the scalar/module/calibration substrate, and uniqueness
+for the intended datum beyond the specified signed comparison family. The local
+projection-distance corollary CDI4189–4210 and both pair-metric readouts
+CDI300–310 now have complete checked correspondences. Continue against the
+complete source ledger; these results do not reduce its 198-assertion scope or
+the user's foundational objective.
+
+The following successors now pass the full main audit; historical staging
+sources retain their original hashes:
+
+- `IncidenceNegSubCore` and `IncidenceNegSubCoordinates` certify the literal
+  negation/subtraction trees. The 16-declaration core has empty axiom sets.
+  `SignedIncidenceSolution` puts all four arithmetic coefficient claims in one
+  packet and proves actual register-section identities along its exact history.
+- `CompatibleCertificate` encodes finite compatible-frame meet/join equalities
+  using native proof trees. Arbitrary accepted codes entail actual geometric
+  equality in their own packet; generated codes are accepted iff the finite
+  expressions are equal. Both distributivities, exact history and event
+  covariance are proved. This is a finite certificate schema, with no native
+  subspace sort or universal theorem over arbitrary projective subspaces.
+- `CompactProjectionOptimality` proves the compact overlap maximum on actual
+  projective rays and their actual polar line, including a nonempty maximizing
+  domain when the projection is zero. The locally normalized metric identification is supplied below.
+  The source uses different compact distance scales at 301–309 and 8440;
+  manuscript-wide reconciliation and tensor/path-length comparison remain open.
+
+The reciprocal/division and projection coefficient successors are now
+integrated and pass the full main audit. `ReciprocalConstruction` separates
+syntax/validity from `IncidenceReciprocalCoordinates`; existing reciprocal
+coordinate proofs consume the certificates. `FieldIncidenceSolution` combines
+all six arithmetic claims in one actual packet with exact history and guarded
+finite semantics. `ProjectionCoefficientSemantics` sits below
+`GeometricNormalization`; `ProjectionSolution` supplies membership, history and
+actual event covariance above the carried layer. Their finite certificates do
+not internally encode the whole geometric propositions.
+
+`CompactAngularDistance`, `CompactAngularTopology` and `CompactDistance` also
+pass the combined audit. The local CDI4189–4210 corollary is now fully mapped:
+an actual compact projective metric, its independently defined natural quotient
+topology, attained unit-phase minimum, actual polar-line metric infimum and
+sine-square spread formula, plus the signed residual and Gram-norm clauses.
+The undoubled local normalization is explicit. See
+`verification/integration-compact-distance-source-scope.md`.
+
+`PowerCertificateCore`, `PowerCertificateSemantics` and
+`PowerCertificateSolution` now pass the combined audit. Each external natural
+exponent chooses a finite unit-and-product certificate; generic accepted codes
+entail actual nested incidence, valid carried output, stored sections and exact
+packet history. Nat induction and complex/module semantics remain external.
+
+The positive-cone, arcosh, geometric-triangle, positive-ray-metric,
+coordinate-estimate and topology chain is also integrated. `HyperbolicTopology`
+proves the global ball-chart homeomorphism and equality of the independently
+defined positive-vector quotient, ambient projective-subspace and actual metric
+topologies. `SignedMetricReadout.metric_readout` supplies all of CDI300–310 using
+the original full complex signed-denominator quotients, exact legal ball/all
+compact affine domains, factor-two noncompact distance and undoubled compact
+distance. See `verification/integration-signed-metric-source-scope.md`.
+
+The separate equality with the independently printed Riemannian tensor or
+doubled compact radial metric remains open. The whole metric theorem has no
+internal proof-member certificate; field/module/analytic foundations remain.
+Historical sources and direct-check evidence remain in `staging/` and
+`verification/staged-*.json`; pending counts are recorded by the current staging
+index rather than inferred from this historical list.
+
+
+The actual and arbitrary-carrier projector modules and general finite closed-cycle
+trace module now pass the combined main audit. CDI3089–3104,3141–3161 and
+3195–3219 have complete checked correspondences. The proofs use actual linear
+endomorphisms, intrinsic traces and literal reversed operator products; the
+affine cycle endpoint retains its original domain. Whole internal certificates
+for these geometric statements remain open.
+
+The constructive Option, arithmetic/quantified-tree and Trace-tree checkers are
+also integrated, with eleven executable roots having empty axiom lists and
+nine universal equivalence routes. The next foundation step is exact numeric
+decoding for every input, including rejection, followed by the unchanged raw-code
+acceptance interface. Each syntax layer needs its own adequate fuel: code zero
+can traverse several distinct syntax types without decreasing numerically.
+Existing `ProofMember` still uses the inherited raw-code checker.
+
+The next integration has eight frozen, independently checked staging sources:
+four numeric decoder modules, one complete commutator-spread module, and three
+projector-certificate modules. Their exact sources and audit manifests are in
+`verification/staged-drafts.json`; none contributes to the current main counts.
+The decoder family already preserves every numeric input through quantified
+proofs. Continue with mutual Trace/list decoding, then prove Boolean equality
+of the numeric checker for arbitrary proof and formula codes before changing
+the checker component of actual membership. Keep the same packet, valuation,
+proof code and history; do not restrict arbitrary accepted certificates to the
+supported fragment used by existence theorems.
+
+The projector certificate encodes the four-factor word permutation needed in
+each matrix-product summand. Arbitrary accepted code and same-packet membership
+entail actual rank-one multiplication and guarded idempotence without the old
+multiplication identities. Stored vectors are actual Nat-valued register and
+section-origin reads; the full matrix and Hermitian semantics remain external.
+Before routing the existing main projector proofs through this certificate,
+extract `Operator`, `dualRow`, `rankOne`, `projector` and `dualRow_dot` into a
+light data module while retaining their `Concise.TraceProjectors` names. The
+certificate semantics can then import those data without importing the theorem
+module it will supply. The upper solution layer stays above both. The exact
+plan is preserved in `verification/staged-projector-certificate-integration-plan.json`.
+
+The commutator draft covers all four clauses of CDI3264–3290 on the exact
+nonnull domains, including literal signed matrices and the interior-ball
+specialization. Its source row remains open until canonical integration and
+the full main/source audits pass. It supplies no internal whole-theorem code.
+
+The subsequent combined audit integrates complete arbitrary-Nat decoders and raw
+checking, and changes actual membership/stored decoding to those implementations
+with unconditional equivalences. It also integrates the finite projector-factor
+certificate and maps the full commutator/spread assertion CDI3264–3290. Earlier
+checkpoint paragraphs above are historical. The remaining foundation work
+at that checkpoint included Trace/list witness encoders. The current remaining work
+includes reduction of legacy compatibility, the axioms of direct supported completeness, and scalar/module foundations;
+whole geometric internal syntax and certificates are still open.
+
+The next scoped source assessment is preserved in
+`verification/next-source-assessment-assessment.md`. The earliest subsequent
+Hamiltonian proposition (CDI3361–3366) needs differential-form infrastructure
+and reconciliation of the normalized-lift sign in its printed proof: the
+normalization has h(n,n)=ε, while CDI3405 omits that factor in the ratio. This
+is now an integrated scalar correction and counterexample in
+`Concise/HamiltonianNormalization.lean`; it is not a refutation of the whole
+Hamiltonian proposition or a promoted source theorem. The independent three-clause projector/centered/coadjoint
+covariance proposition at CDI3410–3423 is now integrated and fully mapped.
+
+The complete structural Trace/list encoder draft is separately checked and
+preserved at `staging/TraceEncoder.lean`: 19 owned declarations, 11 theorems,
+17 empty axiom sets, two empty-axiom executable roots and exact old-code
+equalities for every tree/list. Its canonical successor and actual witness
+callers now pass the combined audit, with ten empty-axiom code generators.
+All 76 historical staging records have integrated successors. These implementation
+changes do not encode the entire geometric source language internally.
+
+`HamiltonianNormalization` is included in the full audit. It proves the
+signed-normalization scalar correction and refutes only the printed
+missing-sign equality at CDI3403–3405 using a legal noncompact normalized lift.
+The whole Hamiltonian proposition remains open with no promoted components.
+This is recorded as separate corrected evidence, not transferred to the
+original assertion's proof status.
+
+`ConstructiveSoundness` now proves soundness for the complete unchanged
+arithmetic/formula/Trace proof language and arbitrary raw code pairs. All 19
+owned theorem declarations have empty axiom sets. Acceptance entails truth
+of the actual decoded formula at every Nat valuation; no semantic premise,
+closedness restriction or narrowed syntax was added.
+
+`ConstructiveFormulaRoundtrip` now has 60 owned declarations (58 theorems),
+all with empty declared-axiom closures. The full term/equation/formula inverse
+retains arbitrary binders and exactly the existing encodings and decoders.
+All 20 previous public statement types and universes are preserved; proof
+bodies are replaced, and historical proof-body evidence remains separately pinned.
+The unchanged `ConstructiveCertifiedSoundness.encoded_sound` now also has an
+empty axiom closure. Its legacy-checker adapter retains the three audited axioms.
+
+`ConstructiveWitness` now proves full AProof, NProof, TraceProof and arbitrary
+child-list encoding inverses directly, including invalid inference trees.
+Ten of its twelve owned declarations have empty axiom closures. The two
+preserved legacy interfaces retain the three audited axioms because their
+types still mention the inherited inference/checker. All five previous public
+statement types and universes and all computational code values are preserved.
+Structural acceptance is a separate empty-axiom interface, without an added
+truth, closedness, binder-distinctness or accepted-proof premise.
+
+The twelve semantic consumer routes continue to use the direct soundness
+chain, including actual `ProofMember` soundness. `SolutionMembership` now uses
+the direct structural admission and completeness bridges described below; its
+original public types and membership definition are preserved. The earlier
+436-type preservation result remains historical evidence. The numeric audit
+still checks five soundness, seven inverse, two interface and twelve consumer
+routes, alongside ten direct witness routes. Lean/Nat, Mathlib-using imports,
+axioms retained by semantic completeness, geometric semantics and whole internal
+geometric certification remain separate.
+
+All 76 historical staging records have integrated successors; drafts are never
+counted as additional main declarations. Current replacement evidence is in
+`verification/integration-empty-formula-inverse.json` and
+`verification/integration-direct-witness.json`. Prior formula, witness and
+consumer manifests retain their original proof claims with explicit successor
+or dependency-refresh notes; they do not claim unchanged replacement bodies.
+
+`AffineStabilizerMoment` maps the complete two-clause affine stabilizer moment
+readout at CDI3462–3481: the actual block-operator moment ratio and its central
+radial specialization. It uses the first-linear frame pairing, actual L2 norm,
+projective moment/trace and explicit nonnull guards; physical-chart guards are
+derived where needed. The local signed-form convention is reconciled with the
+later homogeneous form. This adds one whole source correspondence and two
+components, without assuming the Hamiltonian identity. Internal certification
+of the whole assertion and elimination of scalar/module foundations remain open.
+
+`RadialMoment` maps the complete three-clause radial moment corollary at
+CDI3510–3529. The actual central projective moment is expressed using the
+Euclidean feature radius, the doubled compact angular distance and the actual
+noncompact distance. Constructed isometric radial curves establish the sine
+and hyperbolic-sine readouts, with the exact open-ball domain and zero included.
+The doubled compact scale is explicit; it is not silently identified with the
+undoubled local-distance convention. The earlier radial/log-kernel assertions
+are now supplied by `RadialLogReadouts` below. Independent Riemannian
+tensor/path-length comparison, the Hamiltonian identity and whole-geometric
+internal certification remain open. Evidence for the moment statement is in
+`verification/integration-radial-moment.json`.
+
+`ConstructiveCompleteness` now constructs accepted structural Trace proof trees
+for exactly the inherited closed recognized fragment, from its existing truth
+hypothesis. All seven supported cases, arbitrary bounded rows and binder guards
+are retained; finite child lists are built by induction. This is a semantic
+completeness metatheorem, not total proof search or completeness for all formulas.
+Its ten owned theorems have measured axiom sets: one empty, six using `propext`
+and `Quot.sound`, and three using the standard three axioms.
+
+`SolutionMembership` now derives source admission and the exact stored formula
+packet directly from its constructive raw checker. The original `ProofMember`
+definition and all fourteen previous owned declaration types and universes are
+preserved. Arbitrary accepted codes retain the same source, valuation, formula,
+reproduction requirement and full history. Supported-fragment existence uses the
+direct completeness theorem and constructive encoder. Seventeen separate routes
+check this construction and the retained compatibility/history interfaces. The
+module has eighteen owned declarations: seventeen retain the standard three
+axioms and the generated valuation matcher has an empty axiom set. No claim of
+axiom-free completeness, whole geometry or elimination of Lean/Nat is made.
+
+Current evidence is preserved in
+`verification/integration-structural-completeness.json` and
+`verification/integration-structural-membership.json`. Previous manifests retain
+their original proof-body claims with explicit current-successor links.
+
+`RadialLogReadouts` proves the complete radial contrast pair (CDI1255–1268)
+and radial geodesic readouts (CDI1280–1299) from the actual cubic/inverse-cubic
+kernel and its positive diagonal square-root normalization. The two signed
+contrast formulas and two logarithmic radius formulas are counted as four
+components; the existing rho-coordinate identities and actual isometric radial
+curves supply supporting evidence. Compact affine points and the exact
+noncompact open ball include the origin; nonzero radial overlap is proved.
+The compact radial distance is explicitly doubled relative to CDI300–310.
+These two whole assertions have no whole-formula internal certificate.
+
+The all-pairs assertion CDI1220–1233 remains open: a compact off-diagonal
+kernel can vanish, so its ordinary-logarithm clause needs a nonzero-overlap
+guard. Totalized `Real.log 0` does not discharge that source domain. The
+independently printed Riemannian tensor/path-length identification, whole
+Hamiltonian identity, scalar/module foundations and internal geometric
+certification remain separate. See
+`verification/integration-radial-log-readouts.json` and
+`verification/integration-radial-log-source-scope.md`.

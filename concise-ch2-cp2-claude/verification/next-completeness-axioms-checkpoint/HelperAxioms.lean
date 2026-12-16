@@ -1,0 +1,9 @@
+import Helpers
+#print axioms Concise.NextCompletenessAxiomsDraft.children_from_derivations
+#print axioms Concise.NextCompletenessAxiomsDraft.notLess_closed_parts
+#print axioms Concise.NextCompletenessAxiomsDraft.bounded_closed_parts
+#print axioms Drk.Logicality.NativeArithmetic.closedValue_of_termRegisters_eq_empty
+#print axioms Drk.Logicality.NativeArithmetic.formulaRegisters_substituteNFormula
+#print axioms Drk.Logicality.NativeArithmetic.traceSupported_substitute
+#print axioms Drk.Logicality.NativeArithmetic.traceSupported_sound
+#print axioms Drk.Logicality.NativeArithmetic.number_boundedAt

@@ -1,0 +1,368 @@
+{
+  "date": "2026-10-24",
+  "status": "passed",
+  "scope": "Actual compact cubic coherent symbols and radial Casimir gamma-coefficient comparison. Publication manuscript unchanged.",
+  "lean_audit": {
+    "status": "passed",
+    "fresh": true,
+    "jobs": 4,
+    "selected": [
+      "checks/CompactCubicCoherentSymbolsChecks.lean",
+      "checks/RadialCasimirScatteringChecks.lean",
+      "checks/CompactCubicSectionsChecks.lean",
+      "checks/CompactCubicEvaluationAdjointChecks.lean",
+      "checks/ArithmeticGammaFactorizationChecks.lean"
+    ],
+    "results": [
+      {
+        "path": "checks/CompactCubicCoherentSymbolsChecks.lean",
+        "status": "checked",
+        "reports": 18,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "path": "checks/RadialCasimirScatteringChecks.lean",
+        "status": "checked",
+        "reports": 16,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "path": "checks/CompactCubicSectionsChecks.lean",
+        "status": "checked",
+        "reports": 10,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "path": "checks/CompactCubicEvaluationAdjointChecks.lean",
+        "status": "checked",
+        "reports": 11,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "path": "checks/ArithmeticGammaFactorizationChecks.lean",
+        "status": "checked",
+        "reports": 23,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    ],
+    "checked": 5,
+    "cached": 0,
+    "reports": 78,
+    "seconds": 77.984
+  },
+  "new_theorem_reports": 34,
+  "exact_and_numerical_calculations": {
+    "status": "passed",
+    "date": "2026-10-24",
+    "exact": {
+      "checks": {
+        "exact_kernel_metric_adjoint": 9,
+        "exact_gl3_bracket": 81,
+        "exact_homogeneous_degree": 1,
+        "exact_section_casimir": 1,
+        "exact_symbol_coefficient_isomorphism": 1,
+        "exact_symbol_generator_intertwining": 9,
+        "exact_symbol_casimir_intertwining": 1,
+        "exact_casimir_self_adjoint": 1,
+        "exact_spectral_projector_idempotence": 4,
+        "exact_spectral_projector_eigenvalue": 4,
+        "exact_projector_rank_from_trace": 4,
+        "exact_spectral_projector_self_adjoint": 4,
+        "exact_distinct_projector_orthogonality": 6,
+        "exact_projector_exhaustion": 1,
+        "exact_casimir_trace": 1
+      },
+      "basis_homogeneous_exponents": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          3
+        ]
+      ],
+      "kernel_multinomial_weights": [
+        1,
+        3,
+        3,
+        1,
+        3,
+        6,
+        3,
+        3,
+        3,
+        1
+      ],
+      "coefficient_metric_diagonal": [
+        "1",
+        "1/3",
+        "1/3",
+        "1",
+        "1/3",
+        "1/6",
+        "1/3",
+        "1/3",
+        "1/3",
+        "1"
+      ],
+      "section_casimir": 6,
+      "operator_space_dimension": 100,
+      "operator_casimir_definition": "C(A)=(1/2) sum_(a,b) [E_ab,[E_ba,A]]; E_ab=Z_a partial_b.",
+      "symbol_numerator": "N_A(Z)=sum_(i,j) w_j A_ij Z^e_i conjugate(Z)^e_j",
+      "normalized_symbol": "sigma_A([Z])=N_A(Z)/(sum_a |Z_a|^2)^3",
+      "symbol_derivative": "D_ab=Z_a partial_b-conjugate(Z_b) conjugate(partial_a); D_ab preserves denominator.",
+      "bands": [
+        {
+          "ell": 0,
+          "eigenvalue": 0,
+          "multiplicity": 1
+        },
+        {
+          "ell": 1,
+          "eigenvalue": 3,
+          "multiplicity": 8
+        },
+        {
+          "ell": 2,
+          "eigenvalue": 8,
+          "multiplicity": 27
+        },
+        {
+          "ell": 3,
+          "eigenvalue": 15,
+          "multiplicity": 64
+        }
+      ],
+      "characteristic_polynomial": "X*(X-3)^8*(X-8)^27*(X-15)^64",
+      "projector_formula": "P_lambda=product_(mu!=lambda)(C-mu I)/(lambda-mu)",
+      "method": "Exact rational matrices and explicit orthogonal spectral projectors, not numerical diagonalization.",
+      "scope": "Finite cubic-pair scalar bands. Does not assert all scalar L2 modes or an arithmetic spectrum."
+    },
+    "floating": {
+      "scope": "Floating Lanczos diagnostics; not rigorous interval certificates.",
+      "tolerance": 2e-11,
+      "parameter_identification": "nu=2s-2, s=1/2+i*gamma, tau=2*gamma",
+      "geometric_phase": "S_geo(tau)=Gamma(-2i*tau)Gamma(1+i*tau)^2/[Gamma(2i*tau)Gamma(1-i*tau)^2]",
+      "gaussian_archimedean_phase": "G(gamma)=pi^(2i*gamma)Gamma(1/2-i*gamma)/Gamma(1/2+i*gamma)",
+      "geometric_spectral_weight": "|A(-1+i*tau)|^(-2)=4*pi*tau^3*coth(pi*tau), up to transform normalization.",
+      "arithmetic_completion_weight": "|pi^(-s)Gamma(s)|^2=sech(pi*gamma), s=1/2+i*gamma.",
+      "threshold_convention": "S_geo is evaluated by its meromorphic continuation with limit -1 at tau=0. Individual A/B coefficients diverge there; this is not Lean totalized Gamma(0).",
+      "small_frequency_comparison": {
+        "geometric_log_after_sign": "log(-S_geo(2gamma))=-32i*zeta(3)*gamma^3+384i*zeta(5)*gamma^5+O(gamma^7)",
+        "gaussian_log": "log G=2i*(EulerGamma+log(4pi))*gamma-(14/3)i*zeta(3)*gamma^3+(62/5)i*zeta(5)*gamma^5+O(gamma^7)",
+        "residual_cubic": "-(82/3)i*zeta(3)*gamma^3",
+        "meaning": "At fixed frequency identification, a constant sign and linear phase cannot make these analytic phases equal.",
+        "status": "Analytic consequence of the convergent log-Gamma series near zero; recorded separately from the Lean theorem audit."
+      },
+      "probes": [
+        {
+          "arithmetic_gamma": 0.01,
+          "radial_tau": 0.02,
+          "geometric_phase": [
+            -0.9999999992617192,
+            3.842604927244236e-05
+          ],
+          "gaussian_phase": [
+            0.9980687395021892,
+            0.06211916957357947
+          ],
+          "geometric_coefficient_absolute_square": 624.1788296823905,
+          "arithmetic_completion_absolute_square": 0.9995067226341346,
+          "phase_defect_after_sign_and_linear_matching": 3.281773582368044e-05,
+          "recurrence_formula_error": 3.0346575508103766e-16
+        },
+        {
+          "arithmetic_gamma": 0.05,
+          "radial_tau": 0.1,
+          "geometric_phase": [
+            -0.9999890145526972,
+            0.004687299214410126
+          ],
+          "gaussian_phase": [
+            0.9522948865756566,
+            0.30517937184851973
+          ],
+          "geometric_coefficient_absolute_square": 24.208755433261476,
+          "arithmetic_completion_absolute_square": 0.9877885691859548,
+          "phase_defect_after_sign_and_linear_matching": 0.003990103601988301,
+          "recurrence_formula_error": 1.486709634642274e-16
+        },
+        {
+          "arithmetic_gamma": 0.1,
+          "radial_tau": 0.2,
+          "geometric_phase": [
+            -0.9993911531843314,
+            0.03489015530048578
+          ],
+          "gaussian_phase": [
+            0.8161016527528974,
+            0.5779083771446729
+          ],
+          "geometric_coefficient_absolute_square": 5.539520160497541,
+          "arithmetic_completion_absolute_square": 0.9526030169936974,
+          "phase_defect_after_sign_and_linear_matching": 0.029411609221027524,
+          "recurrence_formula_error": 2.0014830212433605e-16
+        },
+        {
+          "arithmetic_gamma": 0.5,
+          "radial_tau": 1.0,
+          "geometric_phase": [
+            -0.10474989812092923,
+            0.9944985967027077
+          ],
+          "gaussian_phase": [
+            -0.8797765524403126,
+            0.47538743964921687
+          ],
+          "geometric_coefficient_absolute_square": 0.0792808127974786,
+          "arithmetic_completion_absolute_square": 0.39853681533838664,
+          "phase_defect_after_sign_and_linear_matching": 0.9621861681631663,
+          "recurrence_formula_error": 1.5700924586837752e-16
+        },
+        {
+          "arithmetic_gamma": 1,
+          "radial_tau": 2,
+          "geometric_phase": [
+            0.5741602593580233,
+            -0.8187429368085734
+          ],
+          "gaussian_phase": [
+            -0.4907181390115677,
+            -0.8713183735265908
+          ],
+          "geometric_coefficient_absolute_square": 0.009947114565013524,
+          "arithmetic_completion_absolute_square": 0.08626673833405443,
+          "phase_defect_after_sign_and_linear_matching": 1.7267321278990166,
+          "recurrence_formula_error": 1.1102230246251565e-16
+        },
+        {
+          "arithmetic_gamma": 2,
+          "radial_tau": 4,
+          "geometric_phase": [
+            0.9876308719015442,
+            -0.1567968777335686
+          ],
+          "gaussian_phase": [
+            0.8682204748225302,
+            -0.49617860403179426
+          ],
+          "geometric_coefficient_absolute_square": 0.0012433979928751534,
+          "arithmetic_completion_absolute_square": 0.0037348724386371372,
+          "phase_defect_after_sign_and_linear_matching": 1.9869800177342043,
+          "recurrence_formula_error": 5.551115123125783e-17
+        },
+        {
+          "arithmetic_gamma": 5,
+          "radial_tau": 10,
+          "geometric_phase": [
+            -0.499859208973907,
+            0.8661066742636151
+          ],
+          "gaussian_phase": [
+            0.584143736046394,
+            -0.8116502298636776
+          ],
+          "geometric_coefficient_absolute_square": 7.95774715459383e-05,
+          "arithmetic_completion_absolute_square": 3.0140345507801155e-07,
+          "phase_defect_after_sign_and_linear_matching": 0.4305197737579648,
+          "recurrence_formula_error": 3.2296805691587007e-15
+        }
+      ]
+    },
+    "references": {
+      "compact_symbols": "https://arxiv.org/pdf/hep-th/0103023",
+      "hypergeometric_connection": "https://dlmf.nist.gov/15.8.E2",
+      "log_gamma_series": "https://dlmf.nist.gov/5.7.E3",
+      "gamma_recurrence_duplication": "https://dlmf.nist.gov/5.5"
+    },
+    "sources": {
+      "scripts/check_cubic_casimir_scattering.py": "f5ecf442a1d24f13e41cf9e67ffc715f0c4c7764469d972ebc7381cf9bbe9847",
+      "scripts/check_zeta_gamma_transport.py": "e09c0a071b3132078373d13b438c7a2b484cfcdcb3bdde9846de5381e866eb45",
+      "Drk/Papers/NoFreeParameters/CompactCubicSections.lean": "4df1d52e18f37222bed833d19a962a03cb7ac142333d76c5bf67decf4882a4ed"
+    }
+  },
+  "verification_boundaries": {
+    "lean": "Actual End(sectionSpace) dimension 100, two-point symbol injectivity, same-kernel normalized symbols, rank-one/evaluation energy, reality and exact unweighted kernel-lift covariance. Gamma-coefficient Weyl exchange, nonvanishing and unit modulus at nonzero real frequency, and conditional critical-line algebra.",
+    "exact_rational_python": "The actual cubic monomial basis and kernel metric give section Casimir 6. All nine symbol-generator intertwinings and explicit orthogonal projectors verify scalar operator-Casimir eigenvalues 0,3,8,15 and dimensions 1,8,27,64. These finite matrices are not Lean-formalized.",
+    "analytic": "The hypergeometric connection formula supplies A and B. Convergent log-Gamma series give a nonzero cubic phase discrepancy after sign and linear-phase matching at tau=2*gamma. This derivation is not Lean-formalized.",
+    "floating": "Seven Lanczos probes check phase/weight formulas and the discrepancy; these are not interval certificates.",
+    "not_claimed": "No proof of a complete noncompact spectral transform, arithmetic zero-to-spectrum membership, full scalar-mode exhaustion, or Hilbert-Polya/Riemann hypothesis."
+  },
+  "reproduction": [
+    "python3 scripts/check_cubic_casimir_scattering.py",
+    "python3 scripts/check_lean_axioms.py --fresh checks/CompactCubicCoherentSymbolsChecks.lean checks/RadialCasimirScatteringChecks.lean checks/CompactCubicSectionsChecks.lean checks/CompactCubicEvaluationAdjointChecks.lean checks/ArithmeticGammaFactorizationChecks.lean"
+  ],
+  "sha256": {
+    "Drk/Papers/NoFreeParameters/CompactCubicCoherentSymbols.lean": "8fecc827d7b5750a3c657a652bc7a99f4927d0491552adc25da54a3f1d598ea3",
+    "Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean": "c030d66391e7049fd0e49a5770553b2d1626ed5438dd82442bbd05215c5293d4",
+    "checks/CompactCubicCoherentSymbolsChecks.lean": "67fa91f2fca214b7f99d8fd567ce3bceeb03d39915d9e678b7ca945a323b78c8",
+    "checks/RadialCasimirScatteringChecks.lean": "06838dd2c34ea30cde26933e8d41fd0fe15c351fbd5bdaa7bfaa8e3499d7d198",
+    "scripts/check_cubic_casimir_scattering.py": "f5ecf442a1d24f13e41cf9e67ffc715f0c4c7764469d972ebc7381cf9bbe9847",
+    "scripts/check_lean_axioms.py": "289a832659c2205508529cd1e5ead89ddf407944cc262cb6c7aeffa46fa0ebcc",
+    "Drk/Papers/NoFreeParameters.lean": "4493f75f419deaf4884601ff0333c629fe2a2bb08a01d3361ce84e7bd08fd74d",
+    "checks/cubic-casimir-scattering-diagnostics.json": "51c8d441e966775a33d6f01e3c5f0805f9f09854af17628c2116680ba33f427d"
+  }
+}

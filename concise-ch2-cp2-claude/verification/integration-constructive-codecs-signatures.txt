@@ -1,0 +1,54 @@
+Concise.ConstructiveCodecs.decodeATermFuel : Nat → Nat → Option.{0} Drk.Logicality.NativeArithmetic.ATerm
+Concise.ConstructiveCodecs.decodeATerm : Nat → Option.{0} Drk.Logicality.NativeArithmetic.ATerm
+Concise.ConstructiveCodecs.decodeEquation : Nat → Option.{0} Drk.Logicality.NativeArithmetic.Equation
+Concise.ConstructiveCodecs.decodeATermFuel_eq : ∀ (fuel n : Nat),
+  LT.lt.{0} n fuel →
+    Eq.{1} (Concise.ConstructiveCodecs.decodeATermFuel fuel n) (Drk.Logicality.NativeArithmetic.decodeATerm n)
+Concise.ConstructiveCodecs.decodeATerm_eq : ∀ (n : Nat),
+  Eq.{1} (Concise.ConstructiveCodecs.decodeATerm n) (Drk.Logicality.NativeArithmetic.decodeATerm n)
+Concise.ConstructiveCodecs.decodeEquation_eq : ∀ (n : Nat),
+  Eq.{1} (Concise.ConstructiveCodecs.decodeEquation n) (Drk.Logicality.NativeArithmetic.decodeEquation n)
+Concise.ConstructiveCodecs.decodeNFormulaFuel : Nat → Nat → Option.{0} Drk.Logicality.NativeArithmetic.NFormula
+Concise.ConstructiveCodecs.decodeNFormula : Nat → Option.{0} Drk.Logicality.NativeArithmetic.NFormula
+Concise.ConstructiveCodecs.decodeNFormulaFuel_eq : ∀ (fuel n : Nat),
+  LT.lt.{0} n fuel →
+    Eq.{1} (Concise.ConstructiveCodecs.decodeNFormulaFuel fuel n) (Drk.Logicality.NativeArithmetic.decodeNFormula n)
+Concise.ConstructiveCodecs.decodeNFormula_eq : ∀ (n : Nat),
+  Eq.{1} (Concise.ConstructiveCodecs.decodeNFormula n) (Drk.Logicality.NativeArithmetic.decodeNFormula n)
+Concise.ConstructiveCodecs.decodeAProofFuel : Nat → Nat → Option.{0} Drk.Logicality.NativeArithmetic.AProof
+Concise.ConstructiveCodecs.decodeAProof : Nat → Option.{0} Drk.Logicality.NativeArithmetic.AProof
+Concise.ConstructiveCodecs.decodeAProofFuel_eq : ∀ (fuel n : Nat),
+  LT.lt.{0} n fuel →
+    Eq.{1} (Concise.ConstructiveCodecs.decodeAProofFuel fuel n) (Drk.Logicality.NativeArithmetic.decodeAProof n)
+Concise.ConstructiveCodecs.decodeAProof_eq : ∀ (n : Nat),
+  Eq.{1} (Concise.ConstructiveCodecs.decodeAProof n) (Drk.Logicality.NativeArithmetic.decodeAProof n)
+Concise.ConstructiveCodecs.decodeNProofFuel : Nat → Nat → Option.{0} Drk.Logicality.NativeArithmetic.NProof
+Concise.ConstructiveCodecs.decodeNProof : Nat → Option.{0} Drk.Logicality.NativeArithmetic.NProof
+Concise.ConstructiveCodecs.decodeNProofFuel_eq : ∀ (fuel n : Nat),
+  LT.lt.{0} n fuel →
+    Eq.{1} (Concise.ConstructiveCodecs.decodeNProofFuel fuel n) (Drk.Logicality.NativeArithmetic.decodeNProof n)
+Concise.ConstructiveCodecs.decodeNProof_eq : ∀ (n : Nat),
+  Eq.{1} (Concise.ConstructiveCodecs.decodeNProof n) (Drk.Logicality.NativeArithmetic.decodeNProof n)
+Concise.ConstructiveCodecs.decodeTraceProofFuel : Nat → Nat → Option.{0} Drk.Logicality.NativeArithmetic.TraceProof
+Concise.ConstructiveCodecs.decodeTraceChildrenFuel : Nat →
+  Nat → Option.{0} (List.{0} Drk.Logicality.NativeArithmetic.TraceProof)
+Concise.ConstructiveCodecs.decodeTraceProof : Nat → Option.{0} Drk.Logicality.NativeArithmetic.TraceProof
+Concise.ConstructiveCodecs.decodeTraceChildren : Nat → Option.{0} (List.{0} Drk.Logicality.NativeArithmetic.TraceProof)
+Concise.ConstructiveCodecs.decodeTraceProofFuel_eq : ∀ (fuel n : Nat),
+  LT.lt.{0} n fuel →
+    Eq.{1} (Concise.ConstructiveCodecs.decodeTraceProofFuel fuel n) (Drk.Logicality.NativeArithmetic.decodeTraceProof n)
+Concise.ConstructiveCodecs.decodeTraceChildrenFuel_eq : ∀ (fuel n : Nat),
+  LT.lt.{0} n fuel →
+    Eq.{1} (Concise.ConstructiveCodecs.decodeTraceChildrenFuel fuel n)
+      (Drk.Logicality.NativeArithmetic.decodeTraceChildren n)
+Concise.ConstructiveCodecs.decodeTraceProof_eq : ∀ (n : Nat),
+  Eq.{1} (Concise.ConstructiveCodecs.decodeTraceProof n) (Drk.Logicality.NativeArithmetic.decodeTraceProof n)
+Concise.ConstructiveCodecs.decodeTraceChildren_eq : ∀ (n : Nat),
+  Eq.{1} (Concise.ConstructiveCodecs.decodeTraceChildren n) (Drk.Logicality.NativeArithmetic.decodeTraceChildren n)
+Concise.ConstructiveCodecs.checkTraceProofCode : Nat → Nat → Bool
+Concise.ConstructiveCodecs.checkTraceProofCode_eq : ∀ (proofCode formulaCode : Nat),
+  Eq.{1} (Concise.ConstructiveCodecs.checkTraceProofCode proofCode formulaCode)
+    (Drk.Logicality.NativeArithmetic.checkTraceProofCode proofCode formulaCode)
+Concise.ConstructiveCodecs.accepted_exactly : ∀ (proofCode formulaCode : Nat),
+  Iff (Eq.{1} (Concise.ConstructiveCodecs.checkTraceProofCode proofCode formulaCode) true)
+    (Eq.{1} (Drk.Logicality.NativeArithmetic.checkTraceProofCode proofCode formulaCode) true)

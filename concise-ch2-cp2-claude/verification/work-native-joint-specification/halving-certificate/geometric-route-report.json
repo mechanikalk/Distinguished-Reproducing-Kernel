@@ -1,0 +1,46 @@
+{
+  "status": "source-inspection-complete",
+  "compiled_conditional_certificate": false,
+  "reviewed_files": {
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointSyntax.lean": "5f2f133162ad3fae9ad51dfb2faf520e972cc04da79a248c71ea3caf53ca706a",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointSentence.lean": "1bae4dd28657639123d8fe449c1d7d8d789097242bd00078094650f44506435e",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/certificates/NativeJointCompanionCertificate.lean": "647094504a53c7c2faa14def877a044e0f25d2d630f1d25231163d95227597c8",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/extensions/NativeJointExtensibleChecker.lean": "f8fe70438e93bcc2bcdb056586d69356a23c251e77d2749f4ea9d55c1cdd7729",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionCore.lean": "b3f0c23760c6da2b972716f418ada4987d83c392fe20376cec25f588ba9ae77e",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/extensions/NativeJointComputationInference.lean": "e2fcf23424493571bf49455290abe88f810a6378106afd9f1c6131556a188317",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/finite/NativeJointFiniteInference.lean": "151c17ad494323e5a64aeee764e0876179505f9834cbf2ce5606bb9c1107397f",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/halving-certificate/NativeJointHalvingGuardDiagnostic.lean": "26cbd7ec10a92969838d658778d8860d7b44ac4e456abd72afb600b635294fce"
+  },
+  "literal_terms": {
+    "pointTy": ".prod .scalar .scalar",
+    "zeroPoint": ".pair .zero .zero",
+    "w": ".pair .one .one",
+    "two": ".add .one .one",
+    "q(v)": ".add (.mul (.star (.fst v)) (.fst v)) (.mul (.star (.snd v)) (.snd v))"
+  },
+  "exact_raw_premises": {
+    "anisotropy": ".all pointTy (.imp (.eq (q (.bound 0)) .zero) (.eq (.bound 0) zeroPoint))",
+    "nonzero_diagonal": ".imp (.eq w zeroPoint) .falsity",
+    "target_nonzero_two": ".imp (.eq two .zero) .falsity"
+  },
+  "conditional_route": [
+    "The existing projection computation, scalar reflection and equality rules give q(w)=two without inverse guards.",
+    "Assume two=zero. Compose the normalization equality with this assumption to obtain q(w)=zero.",
+    "Instantiate the anisotropy premise at w and eliminate its implication to obtain w=zeroPoint.",
+    "Eliminate the nonzero_diagonal premise with that equality to obtain falsity; discharge the assumed two=zero.",
+    "This exact scalar nonzero formula can be selected as a guard by existing guardTerm. The already audited positive control accepts the half-doubling equality when that guard is supplied."
+  ],
+  "possible_weaker_premise": "Only the instance q(w)=zero -> w=zeroPoint is needed, rather than universal anisotropy. Nonzero diagonal follows from one!=zero by fst projection; that separation is itself an additional native proof obligation.",
+  "existing_sentence_contents": "NativeJointSentence.admitted has kernel equality, star(phase)*phase=one, and q(direction)=one. generated is finite section generation. Neither anisotropy nor nonzero diagonal nor one!=zero is included. The companion sentence assumes a unit vector and proves companion existence/uniqueness; it does not supply anisotropy or nonzero diagonal.",
+  "rule_inspection": "Generic scalar inference concludes equalities and consumes explicit indexed nonzero guard formulas. Generic computation supplies list/Boolean equations, case and induction implications; finite inference supplies sum equations and congruence. No new inference rule was introduced. This source inspection is not a universal nonprovability proof.",
+  "open_native_theorems": [
+    "A certificate of the required anisotropy instance (or a stronger universal anisotropy proposition), connected to the compact geometric datum.",
+    "A certificate that w=(one,one) differs from zeroPoint (or one!=zero), connected to datum nondegeneracy.",
+    "The conditional logical certificate combining those premises, then the closed halving certificate once their closed certificates are available."
+  ],
+  "geometric_scope": "The positive Hermitian coordinate norm is used. No claim that an indefinite hyperbolic form is anisotropic. Literal incidence halving has a separate model-level proof retaining admission and comparison to complex scalars; that is not yet a native certificate of these premises.",
+  "calculus_modified": false,
+  "frozen_packages_modified": false,
+  "main_written": false,
+  "original_written": false
+}

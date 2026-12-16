@@ -1,0 +1,196 @@
+All 65 owned declarations standard-axiom-only; builtin/memo exact; 9 affine moment construction routes passed
+Concise.AffineStabilizerMomentDraft.tailPair : Concise.HermitianCycles.Affine → Concise.HermitianCycles.Affine → Complex
+Concise.AffineStabilizerMomentDraft.feature : Concise.HermitianCycles.Affine → EuclideanSpace.{0, 0} Complex (Fin 2)
+Concise.AffineStabilizerMomentDraft.energy : Concise.HermitianCycles.Affine → Real
+Concise.AffineStabilizerMomentDraft.tailPair_eq_inner : ∀ (u v : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.AffineStabilizerMomentDraft.tailPair u v)
+    (inner.{0, 0} Complex (Concise.AffineStabilizerMomentDraft.feature v)
+      (Concise.AffineStabilizerMomentDraft.feature u))
+Concise.AffineStabilizerMomentDraft.tailPair_self : ∀ (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.AffineStabilizerMomentDraft.tailPair u u) ↑(Concise.AffineStabilizerMomentDraft.energy u)
+Concise.AffineStabilizerMomentDraft.tail : LinearMap.{0, 0, 0, 0} (RingHom.id.{0} Complex)
+  Concise.HermitianCycles.Homogeneous Concise.HermitianCycles.Affine
+Concise.AffineStabilizerMomentDraft.includeTail : LinearMap.{0, 0, 0, 0} (RingHom.id.{0} Complex)
+  Concise.HermitianCycles.Affine Concise.HermitianCycles.Homogeneous
+Concise.AffineStabilizerMomentDraft.extend : Module.End.{0, 0} Complex Concise.HermitianCycles.Affine →
+  Module.End.{0, 0} Complex Concise.HermitianCycles.Homogeneous
+Concise.AffineStabilizerMomentDraft.tail_affineLift : ∀ (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.AffineStabilizerMomentDraft.tail (Concise.HermitianCycles.affineLift u)) u
+Concise.AffineStabilizerMomentDraft.extend_affine : ∀ (A : Module.End.{0, 0} Complex Concise.HermitianCycles.Affine)
+  (u : Concise.HermitianCycles.Affine),
+  Eq.{1} ((Concise.AffineStabilizerMomentDraft.extend A) (Concise.HermitianCycles.affineLift u))
+    (Concise.AffineStabilizerMomentDraft.includeTail (A u))
+Concise.AffineStabilizerMomentDraft.extend_base : ∀ (A : Module.End.{0, 0} Complex Concise.HermitianCycles.Affine),
+  Eq.{1} ((Concise.AffineStabilizerMomentDraft.extend A) Concise.HamiltonianNormalization.base) 0
+Concise.AffineStabilizerMomentDraft.FrameSkewAdjoint : Module.End.{0, 0} Complex Concise.HermitianCycles.Affine → Prop
+Concise.AffineStabilizerMomentDraft.pairing_extend_left : ∀ (compact : Bool)
+  (A : Module.End.{0, 0} Complex Concise.HermitianCycles.Affine) (x y : Concise.HermitianCycles.Homogeneous),
+  Eq.{1} (Concise.HermitianCycles.signedHermitian compact ((Concise.AffineStabilizerMomentDraft.extend A) x) y)
+    (HMul.hMul.{0, 0, 0} (Concise.HamiltonianNormalization.sign compact)
+      (Concise.AffineStabilizerMomentDraft.tailPair (A (Concise.AffineStabilizerMomentDraft.tail x))
+        (Concise.AffineStabilizerMomentDraft.tail y)))
+Concise.AffineStabilizerMomentDraft.pairing_extend_right : ∀ (compact : Bool)
+  (A : Module.End.{0, 0} Complex Concise.HermitianCycles.Affine) (x y : Concise.HermitianCycles.Homogeneous),
+  Eq.{1} (Concise.HermitianCycles.signedHermitian compact x ((Concise.AffineStabilizerMomentDraft.extend A) y))
+    (HMul.hMul.{0, 0, 0} (Concise.HamiltonianNormalization.sign compact)
+      (Concise.AffineStabilizerMomentDraft.tailPair (Concise.AffineStabilizerMomentDraft.tail x)
+        (A (Concise.AffineStabilizerMomentDraft.tail y))))
+Concise.AffineStabilizerMomentDraft.extend_skew : ∀ (compact : Bool)
+  (A : Module.End.{0, 0} Complex Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMomentDraft.FrameSkewAdjoint A →
+    Concise.ProjectorCovariance.SkewAdjoint.{0} (Concise.GenericTraceProjectors.signedForm compact)
+      (Concise.AffineStabilizerMomentDraft.extend A)
+Concise.AffineStabilizerMomentDraft.localForm : Bool →
+  Concise.ArbitraryHermitianGeometry.HermitianForm.{0} Concise.HermitianCycles.Homogeneous
+Concise.AffineStabilizerMomentDraft.sign_ne_zero : ∀ (compact : Bool),
+  Ne.{1} (Concise.HamiltonianNormalization.sign compact) 0
+Concise.AffineStabilizerMomentDraft.localForm_apply : ∀ (compact : Bool) (x y : Concise.HermitianCycles.Homogeneous),
+  Eq.{1} (((Concise.AffineStabilizerMomentDraft.localForm compact) x) y)
+    (Concise.HamiltonianNormalization.sourceForm compact x y)
+Concise.AffineStabilizerMomentDraft.localForm_hermitian : ∀ (compact : Bool)
+  (x y : Concise.HermitianCycles.Homogeneous),
+  Eq.{1} (((Concise.AffineStabilizerMomentDraft.localForm compact) y) x)
+    (star.{0} (((Concise.AffineStabilizerMomentDraft.localForm compact) x) y))
+Concise.AffineStabilizerMomentDraft.extend_local_skew : ∀ (compact : Bool)
+  (A : Module.End.{0, 0} Complex Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMomentDraft.FrameSkewAdjoint A →
+    Concise.ProjectorCovariance.SkewAdjoint.{0} (Concise.AffineStabilizerMomentDraft.localForm compact)
+      (Concise.AffineStabilizerMomentDraft.extend A)
+Concise.AffineStabilizerMomentDraft.affineLift_nonzero : ∀ (u : Concise.HermitianCycles.Affine),
+  Ne.{1} (Concise.HermitianCycles.affineLift u) 0
+Concise.AffineStabilizerMomentDraft.affineRay : Concise.HermitianCycles.Affine →
+  Projectivization.{0, 0} Complex Concise.HermitianCycles.Homogeneous
+Concise.AffineStabilizerMomentDraft.affineMoment : Bool →
+  Module.End.{0, 0} Complex Concise.HermitianCycles.Affine → Concise.HermitianCycles.Affine → Complex
+Concise.AffineStabilizerMomentDraft.affineMoment_eq_moment : ∀ (compact : Bool)
+  (A : Module.End.{0, 0} Complex Concise.HermitianCycles.Affine) (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.AffineStabilizerMomentDraft.affineMoment compact A u)
+    (Concise.ProjectorCovariance.moment.{0} (Concise.GenericTraceProjectors.signedForm compact)
+      (Concise.AffineStabilizerMomentDraft.extend A) (Concise.HermitianCycles.affineLift u))
+Concise.AffineStabilizerMomentDraft.affineMoment_trace : ∀ (compact : Bool)
+  (A : Module.End.{0, 0} Complex Concise.HermitianCycles.Affine) (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.AffineStabilizerMomentDraft.affineMoment compact A u)
+    (HMul.hMul.{0, 0, 0} Complex.I
+      ((LinearMap.trace.{0, 0} Complex Concise.HermitianCycles.Homogeneous)
+        (HMul.hMul.{0, 0, 0} (Concise.AffineStabilizerMomentDraft.extend A)
+          (Concise.GenericTraceProjectors.projector.{0} (Concise.AffineStabilizerMomentDraft.localForm compact)
+            (Concise.HermitianCycles.affineLift u)))))
+Concise.AffineStabilizerMomentDraft.affineMoment_formula : ∀ (compact : Bool)
+  (A : Module.End.{0, 0} Complex Concise.HermitianCycles.Affine) (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.AffineStabilizerMomentDraft.affineMoment compact A u)
+    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Complex.I (Concise.HamiltonianNormalization.sign compact))
+      (HDiv.hDiv.{0, 0, 0} (Concise.AffineStabilizerMomentDraft.tailPair (A u) u)
+        (Concise.HermitianCycles.signedDenominator compact u u)))
+Concise.AffineStabilizerMomentDraft.affineRay_nonnull : ∀ (compact : Bool) (u : Concise.HermitianCycles.Affine),
+  Ne.{1} (Concise.HermitianCycles.signedDenominator compact u u) 0 →
+    Concise.ProjectorCovariance.RayNonNull.{0} (Concise.AffineStabilizerMomentDraft.localForm compact)
+      (Concise.AffineStabilizerMomentDraft.affineRay u)
+Concise.AffineStabilizerMomentDraft.affineMoment_real : ∀ (compact : Bool)
+  (A : Module.End.{0, 0} Complex Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMomentDraft.FrameSkewAdjoint A →
+    ∀ (u : Concise.HermitianCycles.Affine),
+      Eq.{1} (↑(Complex.re (Concise.AffineStabilizerMomentDraft.affineMoment compact A u)))
+        (Concise.AffineStabilizerMomentDraft.affineMoment compact A u)
+Concise.AffineStabilizerMomentDraft.centralFrame : Bool → Module.End.{0, 0} Complex Concise.HermitianCycles.Affine
+Concise.AffineStabilizerMomentDraft.centralFrame_apply : ∀ (compact : Bool) (u : Concise.HermitianCycles.Affine),
+  Eq.{1} ((Concise.AffineStabilizerMomentDraft.centralFrame compact) u)
+    (HSMul.hSMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Neg.neg.{0} (Concise.HamiltonianNormalization.sign compact)) Complex.I)
+      u)
+Concise.AffineStabilizerMomentDraft.centralFrame_skew : ∀ (compact : Bool),
+  Concise.AffineStabilizerMomentDraft.FrameSkewAdjoint (Concise.AffineStabilizerMomentDraft.centralFrame compact)
+Concise.AffineStabilizerMomentDraft.signedDenominator_energy : ∀ (compact : Bool) (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.HermitianCycles.signedDenominator compact u u)
+    (HAdd.hAdd.{0, 0, 0} 1
+      (HMul.hMul.{0, 0, 0} (Concise.HamiltonianNormalization.sign compact)
+        ↑(Concise.AffineStabilizerMomentDraft.energy u)))
+Concise.AffineStabilizerMomentDraft.centralFrame_readout : ∀ (compact : Bool) (u : Concise.HermitianCycles.Affine),
+  Eq.{1}
+    (Concise.AffineStabilizerMomentDraft.affineMoment compact (Concise.AffineStabilizerMomentDraft.centralFrame compact)
+      u)
+    (HDiv.hDiv.{0, 0, 0} (↑(Concise.AffineStabilizerMomentDraft.energy u))
+      (HAdd.hAdd.{0, 0, 0} 1
+        (HMul.hMul.{0, 0, 0} (Concise.HamiltonianNormalization.sign compact)
+          ↑(Concise.AffineStabilizerMomentDraft.energy u))))
+Concise.AffineStabilizerMomentDraft.affine_stabilizer_moment_readout : ∀ (compact : Bool)
+  (A : Module.End.{0, 0} Complex Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMomentDraft.FrameSkewAdjoint A →
+    ∀ (u : Concise.HermitianCycles.Affine),
+      Ne.{1} (Concise.HermitianCycles.signedDenominator compact u u) 0 →
+        And
+          (Concise.ProjectorCovariance.RayNonNull.{0} (Concise.AffineStabilizerMomentDraft.localForm compact)
+            (Concise.AffineStabilizerMomentDraft.affineRay u))
+          (And
+            (Concise.ProjectorCovariance.SkewAdjoint.{0} (Concise.AffineStabilizerMomentDraft.localForm compact)
+              (Concise.AffineStabilizerMomentDraft.extend A))
+            (And
+              (Eq.{1} (↑(Complex.re (Concise.AffineStabilizerMomentDraft.affineMoment compact A u)))
+                (Concise.AffineStabilizerMomentDraft.affineMoment compact A u))
+              (And
+                (Eq.{1} (Concise.AffineStabilizerMomentDraft.affineMoment compact A u)
+                  (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Complex.I (Concise.HamiltonianNormalization.sign compact))
+                    (HDiv.hDiv.{0, 0, 0} (Concise.AffineStabilizerMomentDraft.tailPair (A u) u)
+                      (Concise.HermitianCycles.signedDenominator compact u u))))
+                (And
+                  (Concise.AffineStabilizerMomentDraft.FrameSkewAdjoint
+                    (Concise.AffineStabilizerMomentDraft.centralFrame compact))
+                  (Eq.{1}
+                    (Concise.AffineStabilizerMomentDraft.affineMoment compact
+                      (Concise.AffineStabilizerMomentDraft.centralFrame compact) u)
+                    (HDiv.hDiv.{0, 0, 0}
+                      (↑(HPow.hPow.{0, 0, 0} (norm.{0} (Concise.AffineStabilizerMomentDraft.feature u)) 2))
+                      (HAdd.hAdd.{0, 0, 0} 1
+                        (HMul.hMul.{0, 0, 0} (Concise.HamiltonianNormalization.sign compact)
+                          ↑(HPow.hPow.{0, 0, 0} (norm.{0} (Concise.AffineStabilizerMomentDraft.feature u)) 2)))))))))
+Concise.AffineStabilizerMomentDraft.affineMoment_later_convention : ∀ (compact : Bool)
+  (A : Module.End.{0, 0} Complex Concise.HermitianCycles.Affine) (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.AffineStabilizerMomentDraft.affineMoment compact A u)
+    (Concise.ProjectorCovariance.rayMoment.{0} (Concise.GenericTraceProjectors.signedForm compact)
+      (Concise.AffineStabilizerMomentDraft.extend A) (Concise.AffineStabilizerMomentDraft.affineRay u))
+Concise.AffineStabilizerMomentDraft.realSign : Bool → Real
+Concise.AffineStabilizerMomentDraft.sign_ofReal : ∀ (compact : Bool),
+  Eq.{1} (↑(Concise.AffineStabilizerMomentDraft.realSign compact)) (Concise.HamiltonianNormalization.sign compact)
+Concise.AffineStabilizerMomentDraft.signedDenominator_eq_real : ∀ (compact : Bool) (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.HermitianCycles.signedDenominator compact u u)
+    ↑(HAdd.hAdd.{0, 0, 0} 1
+        (HMul.hMul.{0, 0, 0} (Concise.AffineStabilizerMomentDraft.realSign compact)
+          (Concise.AffineStabilizerMomentDraft.energy u)))
+Concise.AffineStabilizerMomentDraft.Physical : Bool → Concise.HermitianCycles.Affine → Prop
+Concise.AffineStabilizerMomentDraft.physical_nonnull : ∀ (compact : Bool) (u : Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMomentDraft.Physical compact u →
+    Ne.{1} (Concise.HermitianCycles.signedDenominator compact u u) 0
+Concise.AffineStabilizerMomentDraft.compact_physical : ∀ (u : Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMomentDraft.Physical true u
+Concise.AffineStabilizerMomentDraft.noncompact_physical_iff : ∀ (u : Concise.HermitianCycles.Affine),
+  Iff (Concise.AffineStabilizerMomentDraft.Physical false u)
+    (LT.lt.{0} (norm.{0} (Concise.AffineStabilizerMomentDraft.feature u)) 1)
+Concise.AffineStabilizerMomentDraft.centralFrame_readout_real : ∀ (compact : Bool) (u : Concise.HermitianCycles.Affine),
+  Eq.{1}
+    (Concise.AffineStabilizerMomentDraft.affineMoment compact (Concise.AffineStabilizerMomentDraft.centralFrame compact)
+      u)
+    ↑(HDiv.hDiv.{0, 0, 0} (Concise.AffineStabilizerMomentDraft.energy u)
+        (HAdd.hAdd.{0, 0, 0} 1
+          (HMul.hMul.{0, 0, 0} (Concise.AffineStabilizerMomentDraft.realSign compact)
+            (Concise.AffineStabilizerMomentDraft.energy u))))
+Concise.AffineStabilizerMomentDraft.physical_stabilizer_moment_readout : ∀ (compact : Bool)
+  (A : Module.End.{0, 0} Complex Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMomentDraft.FrameSkewAdjoint A →
+    ∀ (u : Concise.HermitianCycles.Affine),
+      Concise.AffineStabilizerMomentDraft.Physical compact u →
+        And
+          (Concise.ProjectorCovariance.RayNonNull.{0} (Concise.AffineStabilizerMomentDraft.localForm compact)
+            (Concise.AffineStabilizerMomentDraft.affineRay u))
+          (And
+            (Concise.ProjectorCovariance.SkewAdjoint.{0} (Concise.AffineStabilizerMomentDraft.localForm compact)
+              (Concise.AffineStabilizerMomentDraft.extend A))
+            (And
+              (Eq.{1} (Concise.AffineStabilizerMomentDraft.affineMoment compact A u)
+                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Complex.I (Concise.HamiltonianNormalization.sign compact))
+                  (HDiv.hDiv.{0, 0, 0} (Concise.AffineStabilizerMomentDraft.tailPair (A u) u)
+                    (Concise.HermitianCycles.signedDenominator compact u u))))
+              (Eq.{1}
+                (Concise.AffineStabilizerMomentDraft.affineMoment compact
+                  (Concise.AffineStabilizerMomentDraft.centralFrame compact) u)
+                ↑(HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{0} (Concise.AffineStabilizerMomentDraft.feature u)) 2)
+                    (HAdd.hAdd.{0, 0, 0} 1
+                      (HMul.hMul.{0, 0, 0} (Concise.AffineStabilizerMomentDraft.realSign compact)
+                        (HPow.hPow.{0, 0, 0} (norm.{0} (Concise.AffineStabilizerMomentDraft.feature u)) 2)))))))

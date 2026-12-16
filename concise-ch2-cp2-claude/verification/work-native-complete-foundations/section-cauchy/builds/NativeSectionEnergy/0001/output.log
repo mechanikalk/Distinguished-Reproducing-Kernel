@@ -1,0 +1,50 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-complete-foundations/section-cauchy/NativeSectionEnergy.lean:46:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  NativeHyperbolicSectionCarrier.evaluate (diff ?a ?b) ?z
+in the target expression
+  (fun a => NativeHyperbolicSectionCarrier.evaluate a z) (diff a b) =
+    (fun a => NativeHyperbolicSectionCarrier.evaluate a z) NativeHyperbolicSectionCarrier.zero
+
+case mp.h.h
+a b : Section
+h : diff a b = NativeHyperbolicSectionCarrier.zero
+z : BallPoint
+he :
+  (fun a => NativeHyperbolicSectionCarrier.evaluate a z) (diff a b) =
+    (fun a => NativeHyperbolicSectionCarrier.evaluate a z) NativeHyperbolicSectionCarrier.zero
+⊢ NativeHyperbolicSectionCarrier.evaluate a z = NativeHyperbolicSectionCarrier.evaluate b z
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-complete-foundations/section-cauchy/NativeSectionEnergy.lean:143:33: error(lean.unknownIdentifier): Unknown identifier `NativeGaussianRational.instMul`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-complete-foundations/section-cauchy/NativeSectionEnergy.lean:145:2: error: `grind` failed
+case grind
+s : Scalar
+a : Section
+h : ¬({ re := s.re, im := -s.im } * (s * { re := energy a, im := 0 })).re = (s.re * s.re + s.im * s.im) * energy a
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ¬({ re := s.re, im := -s.im } * (s * { re := energy a, im := 0 })).re =
+            (s.re * s.re + s.im * s.im) * energy a
+  [eqc] False propositions
+    [prop] ({ re := s.re, im := -s.im } * (s * { re := energy a, im := 0 })).re = (s.re * s.re + s.im * s.im) * energy a
+  [linarith] Linarith assignment for `Rat`
+    [assign] s.im := 0
+    [assign] s.re := 3
+    [assign] ({ re := s.re, im := -s.im } * (s * { re := energy a, im := 0 })).re := 2
+    [assign] energy a := 5
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-complete-foundations/section-cauchy/NativeSectionEnergy.lean:144:4: error: This simp argument is unused:
+  NativeGaussianRational.mul
+
+Hint: Omit it from the simp argument list.
+  simp only [̵N̵a̵t̵i̵v̵e̵G̵a̵u̵s̵s̵i̵a̵n̵R̵a̵t̵i̵o̵n̵a̵l̵.̵s̵t̵a̵r̵,̵N̵a̵t̵i̵v̵e̵G̵a̵u̵s̵s̵i̵a̵n̵R̵a̵t̵i̵o̵n̵a̵l̵.̵n̵o̵r̵m̵,̵
+  ̵ ̵ ̵ ̵ ̵N̵a̵t̵i̵v̵e̵G̵a̵u̵s̵s̵i̵a̵n̵R̵a̵t̵i̵o̵n̵a̵l̵.̵o̵f̵R̵a̵t̵,̵N̵a̵t̵i̵v̵e̵G̵a̵u̵s̵s̵i̵a̵n̵R̵a̵t̵i̵o̵n̵a̵l̵.̵i̵n̵s̵t̵M̵u̵l̵,̵
+  ̵ ̵ ̵ ̵ ̵N̵a̵t̵i̵v̵e̵G̵a̵u̵s̵s̵i̵a̵n̵R̵a̵t̵i̵o̵n̵a̵l̵.̵m̵u̵l̵]̵[̲N̲a̲t̲i̲v̲e̲G̲a̲u̲s̲s̲i̲a̲n̲R̲a̲t̲i̲o̲n̲a̲l̲.̲s̲t̲a̲r̲,̲ ̲N̲a̲t̲i̲v̲e̲G̲a̲u̲s̲s̲i̲a̲n̲R̲a̲t̲i̲o̲n̲a̲l̲.̲n̲o̲r̲m̲,̲ ̲N̲a̲t̲i̲v̲e̲G̲a̲u̲s̲s̲i̲a̲n̲R̲a̲t̲i̲o̲n̲a̲l̲.̲o̲f̲R̲a̲t̲,̲
+  ̲ ̲ ̲ ̲ ̲N̲a̲t̲i̲v̲e̲G̲a̲u̲s̲s̲i̲a̲n̲R̲a̲t̲i̲o̲n̲a̲l̲.̲i̲n̲s̲t̲M̲u̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-complete-foundations/section-cauchy/NativeSectionEnergy.lean:152:2: error: 'change' tactic failed, pattern
+  (pairing a a + pairing a b + (pairing b a + pairing b b)).re +
+      (pairing a a - pairing a b - (pairing b a - pairing b b)).re =
+    2 * ((pairing a a).re + (pairing b b).re)
+is not definitionally equal to target
+  (pairing a a + pairing b a + (pairing a b + pairing b b)).re +
+      (pairing a a - pairing b a - (pairing a b - pairing b b)).re =
+    2 * ((pairing a a).re + (pairing b b).re)

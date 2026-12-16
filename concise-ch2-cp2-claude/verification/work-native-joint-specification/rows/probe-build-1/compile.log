@@ -1,0 +1,11 @@
+Finsupp.induction.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [AddZeroClass M] {motive : (ι →₀ M) → Prop} (f : ι →₀ M)
+  (zero : motive 0)
+  (single_add : ∀ (a : ι) (b : M) (f : ι →₀ M), a ∉ f.support → b ≠ 0 → motive f → motive (Finsupp.single a b + f)) :
+  motive f
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/rows/Probe.lean:3:7: error(lean.unknownIdentifier): Unknown constant `Finsupp.induction_on`
+Finsupp.mem_span_range_iff_exists_finsupp.{u_1, u_2, u_5} {α : Type u_1} {M : Type u_2} {R : Type u_5} [Semiring R]
+  [AddCommMonoid M] [Module R M] {v : α → M} {x : M} :
+  x ∈ Submodule.span R (Set.range v) ↔ ∃ c, (c.sum fun i a => a • v i) = x
+Finsupp.linearCombination_single.{u_1, u_2, u_5} {α : Type u_1} {M : Type u_2} (R : Type u_5) [Semiring R]
+  [AddCommMonoid M] [Module R M] {v : α → M} (c : R) (a : α) :
+  (Finsupp.linearCombination R v) (Finsupp.single a c) = c • v a

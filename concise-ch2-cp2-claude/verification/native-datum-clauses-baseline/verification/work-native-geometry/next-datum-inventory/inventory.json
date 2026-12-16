@@ -1,0 +1,572 @@
+{
+  "schema": "datum-definition-native-inventory-v1",
+  "status": "source_inventory_complete",
+  "scope": "Read-only source analysis of the existing defining Specification and current native scalar language; private inventory only. No new Lean proof, build, axiom audit, source-ledger promotion, or main/frozen-package write.",
+  "main_audits": "Parent-owned full-main and standalone-foundation audits are not duplicated or represented as completed by this analysis.",
+  "datum": {
+    "parameters": {
+      "path": "Drk/Papers/Logicality/Core.lean",
+      "line": 21,
+      "declaration": "Datum"
+    },
+    "parameters_exact": [
+      "compact : Bool",
+      "Index : Type u"
+    ],
+    "output_definition": {
+      "path": "Drk/Papers/Logicality/Core.lean",
+      "line": 47,
+      "declaration": "Output"
+    },
+    "specification": {
+      "path": "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean",
+      "line": 31,
+      "declaration": "Specification"
+    },
+    "native_full_specification_present": false,
+    "native_quadrance_sentence_present": true,
+    "progress_measure": "No meaningful percentage: finite scalar checking and whole-state/all-expansion specification have different expression and proof requirements.",
+    "existential_binding": "Specification binds one mu:Fin 2 -> Complex after GluedAdmitted and shares that same witness across all seven following conjuncts.",
+    "admission_scope": "GluedAdmitted is an explicit domain condition, not asserted for every state. Nonemptiness and renewed admission are externally proved.",
+    "uniqueness_scope": "output_unique/exists_unique_output prove a unique complete output for each admitted input. They do not prove a single globally unique state, primitive datum, scalar field, or unrestricted fixed point.",
+    "reproductive_results": [
+      {
+        "path": "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean",
+        "line": 164,
+        "declaration": "actual_output_satisfies"
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean",
+        "line": 67,
+        "declaration": "output_unique"
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean",
+        "line": 202,
+        "declaration": "recursive_specification"
+      },
+      {
+        "path": "Drk/Papers/Logicality/Core.lean",
+        "line": 119,
+        "declaration": "nonempty"
+      },
+      {
+        "path": "Drk/Papers/Logicality/History.lean",
+        "line": 55,
+        "declaration": "four_returns"
+      }
+    ],
+    "construction_boundary": {
+      "path": "Drk/Papers/NoFreeParameters/GeneratedConstructionIdentification.lean",
+      "line": 31,
+      "declaration": "construction"
+    },
+    "construction_boundary_note": "The existing constructor takes the explicit kernel, carriage, and finite evaluator from the implemented construction; its identification theorem is not a classification of all primitive datum realizations."
+  },
+  "definitional_clauses": [
+    {
+      "id": "admission.internal_kernel",
+      "statement": "s.kernelIn = KernelJetCarrier.kernel compact 3",
+      "source": {
+        "path": "Drk/Papers/NoFreeParameters/IntrinsicPhaseSuccessor.lean",
+        "line": 31,
+        "declaration": "GluedAdmitted"
+      },
+      "external_status": "A domain condition on the input, not a theorem for arbitrary s. Nonempty admitted states and preservation are proved.",
+      "external_evidence": [
+        {
+          "path": "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean",
+          "line": 202,
+          "declaration": "recursive_specification"
+        },
+        {
+          "path": "Drk/Papers/NoFreeParameters/IntrinsicPhaseSuccessor.lean",
+          "line": 44,
+          "declaration": "glued_step_admitted"
+        }
+      ],
+      "native_expression": "Not literal: an arbitrary two-argument function field and its whole equality are outside the scalar grammar.",
+      "native_checking": "No native Specification formula or acceptance proof.",
+      "blockers": [
+        "function_terms_and_extensional_equality",
+        "domain_not_universal"
+      ]
+    },
+    {
+      "id": "admission.phase_unit",
+      "statement": "norm(s.phase) = 1",
+      "source": {
+        "path": "Drk/Papers/NoFreeParameters/GlobalReturnSuccessor.lean",
+        "line": 80,
+        "declaration": "ValidFrame"
+      },
+      "external_status": "Input domain condition; renewed by the calculated successor and realized by a seed.",
+      "external_evidence": [
+        {
+          "path": "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean",
+          "line": 202,
+          "declaration": "recursive_specification"
+        },
+        {
+          "path": "Drk/Papers/NoFreeParameters/IntrinsicPhaseSuccessor.lean",
+          "line": 44,
+          "declaration": "glued_step_admitted"
+        }
+      ],
+      "native_expression": "Can encode the algebraic equivalent conjugate(delta)*delta=1; literal norm and real scalars are absent. An exact semantic equivalence is needed.",
+      "native_checking": "Equality is expressible, but an equality antecedent is rejected by nonzeroPremises; no claim that every delta is unit.",
+      "blockers": [
+        "equality_premises",
+        "norm_to_star_equivalence",
+        "domain_not_universal"
+      ]
+    },
+    {
+      "id": "admission.direction_unit",
+      "statement": "sum i:Fin 2, Complex.normSq(s.direction i) = 1",
+      "source": {
+        "path": "Drk/Papers/NoFreeParameters/GlobalReturnSuccessor.lean",
+        "line": 80,
+        "declaration": "ValidFrame"
+      },
+      "external_status": "Input domain condition; renewed by the calculated successor and realized by a seed.",
+      "external_evidence": [
+        {
+          "path": "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean",
+          "line": 202,
+          "declaration": "recursive_specification"
+        },
+        {
+          "path": "Drk/Papers/NoFreeParameters/IntrinsicPhaseSuccessor.lean",
+          "line": 44,
+          "declaration": "glued_step_admitted"
+        }
+      ],
+      "native_expression": "The fixed two-coordinate equation conjugate(a)*a+conjugate(b)*b=1 is expressible. Need the exact bridge from the real normSq equation.",
+      "native_checking": "Cannot currently use this equality as a premise.",
+      "blockers": [
+        "equality_premises",
+        "norm_to_star_equivalence",
+        "domain_not_universal"
+      ]
+    },
+    {
+      "id": "companion.orthogonality",
+      "statement": "sum i:Fin 2, star(s.direction i)*mu i = 0",
+      "source": {
+        "path": "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean",
+        "line": 31,
+        "declaration": "Specification"
+      },
+      "external_status": "Proved for the explicit companion; used as one defining condition for uniqueness.",
+      "external_evidence": [
+        {
+          "path": "Drk/Papers/NoFreeParameters/CarriedAnchorFrame.lean",
+          "line": 43,
+          "declaration": "companion_orthogonal"
+        },
+        {
+          "path": "Drk/Papers/NoFreeParameters/CarriedAnchorFrame.lean",
+          "line": 71,
+          "declaration": "companion_unique"
+        },
+        {
+          "path": "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean",
+          "line": 164,
+          "declaration": "actual_output_satisfies"
+        }
+      ],
+      "native_expression": "Exactly expressible after flattening the two coordinates and substituting mu=(-delta*star(b),delta*star(a)).",
+      "native_checking": "The substituted equation is an unconditional polynomial identity within the existing normalizer fragment. No new Lean acceptance theorem was built in this analysis.",
+      "blockers": [
+        "existential_witness_and_uniqueness_for_full_clause"
+      ]
+    },
+    {
+      "id": "companion.determinant",
+      "statement": "det([[s.direction 0,mu 0],[s.direction 1,mu 1]]) = s.phase",
+      "source": {
+        "path": "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean",
+        "line": 31,
+        "declaration": "Specification"
+      },
+      "external_status": "Proved for the explicit companion under the unit-direction premise; used in companion uniqueness.",
+      "external_evidence": [
+        {
+          "path": "Drk/Papers/NoFreeParameters/CarriedAnchorFrame.lean",
+          "line": 59,
+          "declaration": "frame_det"
+        },
+        {
+          "path": "Drk/Papers/NoFreeParameters/CarriedAnchorFrame.lean",
+          "line": 71,
+          "declaration": "companion_unique"
+        },
+        {
+          "path": "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean",
+          "line": 164,
+          "declaration": "actual_output_satisfies"
+        }
+      ],
+      "native_expression": "The fixed 2x2 determinant is exactly a scalar polynomial; its unit-direction implication is expressible.",
+      "native_checking": "Rejected as an implication by current equality-premise policy. The unconditional identity det=delta*(star(a)*a+star(b)*b) is in the normalizer fragment.",
+      "blockers": [
+        "equality_premises",
+        "existential_witness_and_uniqueness_for_full_clause"
+      ]
+    },
+    {
+      "id": "output.returned_kernel",
+      "statement": "y.1 = fun z w => s.kernelIn (Q*z) (Q*w), Q=tangentGenerator(s.direction,mu)",
+      "source": {
+        "path": "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean",
+        "line": 31,
+        "declaration": "Specification"
+      },
+      "external_status": "The actual returned kernel is calculated by this expression, not stipulated to equal K. Exact return to K is separately proved from admission and matrix invariance.",
+      "external_evidence": [
+        {
+          "path": "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean",
+          "line": 164,
+          "declaration": "actual_output_satisfies"
+        },
+        {
+          "path": "Drk/Papers/NoFreeParameters/GlobalReturnSuccessor.lean",
+          "line": 291,
+          "declaration": "exact_kernel_return"
+        },
+        {
+          "path": "Drk/Papers/NoFreeParameters/KernelSectionTransport.lean",
+          "line": 32,
+          "declaration": "kernel_unitary_invariant"
+        }
+      ],
+      "native_expression": "Known kernel and fixed matrix recipes can be expanded at arbitrary scalar point coordinates. Arbitrary kernel fields and whole function equality cannot be expressed.",
+      "native_checking": "Equality premises are needed for unitary transport. Noncompact whole equality also needs inverse congruence valid at zero; simply adding denominator guards would weaken the actual specification.",
+      "blockers": [
+        "function_terms_and_extensional_equality",
+        "equality_premises",
+        "total_inverse_congruence"
+      ]
+    },
+    {
+      "id": "output.internal_kernel",
+      "statement": "y.2.kernelIn = y.1",
+      "source": {
+        "path": "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean",
+        "line": 31,
+        "declaration": "Specification"
+      },
+      "external_status": "Definitional for the calculated output; included in actual_output_satisfies and the evaluated-construction kernel-components theorem.",
+      "external_evidence": [
+        {
+          "path": "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean",
+          "line": 164,
+          "declaration": "actual_output_satisfies"
+        },
+        {
+          "path": "Drk/Papers/NoFreeParameters/GeneratedConstructionIdentification.lean",
+          "line": 45,
+          "declaration": "evaluated_kernel_components"
+        }
+      ],
+      "native_expression": "Arbitrary kernel fields and their equality are outside the scalar language.",
+      "native_checking": "No native state/kernel syntax; a reflexive scalar surrogate would not establish this whole clause.",
+      "blockers": [
+        "function_terms_and_extensional_equality",
+        "actual_state_field_interpretation"
+      ]
+    },
+    {
+      "id": "output.phase",
+      "statement": "y.2.phase = s.phase",
+      "source": {
+        "path": "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean",
+        "line": 31,
+        "declaration": "Specification"
+      },
+      "external_status": "Definitional for step/gluedStep; proved as part of the full output relation.",
+      "external_evidence": [
+        {
+          "path": "Drk/Papers/NoFreeParameters/GlobalReturnSuccessor.lean",
+          "line": 248,
+          "declaration": "step"
+        },
+        {
+          "path": "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean",
+          "line": 164,
+          "declaration": "actual_output_satisfies"
+        }
+      ],
+      "native_expression": "Scalar equality is expressible. A binding of the variables to actual input/output phase fields is still needed.",
+      "native_checking": "After substituting the actual step, the equation becomes reflexive and checkable. Acceptance of an arbitrary two-register equality would not follow.",
+      "blockers": [
+        "actual_state_field_interpretation"
+      ]
+    },
+    {
+      "id": "output.direction",
+      "statement": "y.2.direction = Q*s.direction, Q=tangentGenerator(s.direction,mu)",
+      "source": {
+        "path": "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean",
+        "line": 31,
+        "declaration": "Specification"
+      },
+      "external_status": "Definitional for the actual step once mu is the calculated companion. Companion uniqueness makes the relation independent of witness choice.",
+      "external_evidence": [
+        {
+          "path": "Drk/Papers/NoFreeParameters/GlobalReturnSuccessor.lean",
+          "line": 248,
+          "declaration": "step"
+        },
+        {
+          "path": "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean",
+          "line": 164,
+          "declaration": "actual_output_satisfies"
+        },
+        {
+          "path": "Drk/Papers/NoFreeParameters/CarriedAnchorFrame.lean",
+          "line": 71,
+          "declaration": "companion_unique"
+        }
+      ],
+      "native_expression": "Both coordinate equations and the full finite matrix recipe are scalar polynomials. Vector/field bindings and the existential companion relation are not literal native syntax.",
+      "native_checking": "Can check a substituted polynomial identity; witness-independent full relation needs equality-premise reasoning and its exact state bridge.",
+      "blockers": [
+        "equality_premises",
+        "existential_witness_and_uniqueness_for_full_clause",
+        "actual_state_field_interpretation"
+      ]
+    },
+    {
+      "id": "output.all_content_expansions",
+      "statement": "forall i:Index, forall p:Expansion compact (s.content i), y.2.content i = linearCombination (fun w => kernelSection compact 3 (Q*w)) p.val",
+      "source": {
+        "path": "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean",
+        "line": 31,
+        "declaration": "Specification"
+      },
+      "external_status": "Proved for every expansion from pullback_section, linearity, and the expansion defining equality; no preferred expansion is assumed.",
+      "external_evidence": [
+        {
+          "path": "Drk/Papers/NoFreeParameters/GeneratedSectionPresentations.lean",
+          "line": 31,
+          "declaration": "Expansion"
+        },
+        {
+          "path": "Drk/Papers/NoFreeParameters/GeneratedSectionPresentations.lean",
+          "line": 36,
+          "declaration": "expansion_nonempty"
+        },
+        {
+          "path": "Drk/Papers/NoFreeParameters/GeneratedSectionPresentations.lean",
+          "line": 53,
+          "declaration": "transported_expansion"
+        },
+        {
+          "path": "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean",
+          "line": 164,
+          "declaration": "actual_output_satisfies"
+        }
+      ],
+      "native_expression": "Not literal: arbitrary Index, arbitrary finitely supported coefficient families, arbitrary sections, and the equality certifying Expansion are absent.",
+      "native_checking": "A fixed finite scalar sum can be unrolled, but this does not cover all finite support sizes, all presentations of one section, or all indexed content.",
+      "blockers": [
+        "section_terms_and_extensional_equality",
+        "all_finite_expansions",
+        "arbitrary_index_and_quantifier_sorts",
+        "equality_premises"
+      ]
+    }
+  ],
+  "current_native_capabilities": {
+    "terms": {
+      "path": "Concise/NativeGeometryCore.lean",
+      "line": 10,
+      "declaration": "Term"
+    },
+    "term_constructors": [
+      "var Nat",
+      "zero",
+      "one",
+      "neg",
+      "add",
+      "mul",
+      "inv",
+      "conj"
+    ],
+    "formulas": {
+      "path": "Concise/NativeGeometryCore.lean",
+      "line": 21,
+      "declaration": "Formula"
+    },
+    "formula_constructors": [
+      "scalar equality",
+      "scalar nonzero",
+      "conjunction",
+      "implication",
+      "forall one scalar variable"
+    ],
+    "proof_language": {
+      "path": "Concise/NativeGeometryCore.lean",
+      "line": 163,
+      "declaration": "Proof"
+    },
+    "checker": {
+      "path": "Concise/NativeGeometryCore.lean",
+      "line": 153,
+      "declaration": "checkFormula"
+    },
+    "equality_premise_boundary": {
+      "path": "Concise/NativeGeometryCore.lean",
+      "line": 140,
+      "declaration": "nonzeroPremises"
+    },
+    "checker_fragment": "Polynomial/rational/star normalization with syntactically supplied nonzero guards, conjunction, guarded implication, and capture-checked scalar forall. Equality antecedents are expressible but rejected. Nonzero conclusions must be present in the guard context.",
+    "native_interpretation": {
+      "path": "Concise/NativeGeometryInterpretation.lean",
+      "line": 30,
+      "declaration": "NativeFormula"
+    },
+    "scalar_only_boundary": [
+      {
+        "path": "Concise/NativeGeometryInterpretation.lean",
+        "line": 19,
+        "declaration": "evalNativeTerm"
+      },
+      {
+        "path": "Concise/NativeGeometryInterpretation.lean",
+        "line": 54,
+        "declaration": "term_is_scalar"
+      },
+      {
+        "path": "Concise/NativeGeometryInterpretation.lean",
+        "line": 107,
+        "declaration": "all_scalar_sections"
+      }
+    ],
+    "scalar_only_note": "Every interpreted term is an origin scalar section. The forall binder ranges over all scalar sections, not arbitrary sections; variables read constantPart, not the whole stored section.",
+    "actual_packet_membership": [
+      {
+        "path": "Concise/NativeGeometryMembership.lean",
+        "line": 57,
+        "declaration": "member_iff"
+      },
+      {
+        "path": "Concise/NativeGeometryMembership.lean",
+        "line": 71,
+        "declaration": "member_native"
+      },
+      {
+        "path": "Concise/NativeGeometryMembership.lean",
+        "line": 83,
+        "declaration": "member_history"
+      }
+    ],
+    "membership_boundary": "Accepted formulas genuinely inhabit an actual packet and reproduce, but member_iff still uses externally proved source admission. Current formula/proof codes do not encode the whole Specification.",
+    "full_geometric_example": [
+      {
+        "path": "Concise/NativeQuadranceCore.lean",
+        "line": 48,
+        "declaration": "sentence"
+      },
+      {
+        "path": "Concise/NativeQuadranceCore.lean",
+        "line": 59,
+        "declaration": "accepted"
+      },
+      {
+        "path": "Concise/NativeQuadranceMeaning.lean",
+        "line": 98,
+        "declaration": "sentence_iff"
+      },
+      {
+        "path": "Concise/NativeQuadranceMembership.lean",
+        "line": 22,
+        "declaration": "full_statement_of_member"
+      }
+    ],
+    "example_scope": "A full six-complex-coordinate guarded quadrance+spread=1 statement for both signs. It is a geometric consequence, not a native representation of all defining datum clauses."
+  },
+  "minimal_blockers": {
+    "equality_premises": "Add a generic checked polynomial-consequence certificate and equality/congruence rules. Do not introduce a theorem-name or truth oracle. Scope/capture and star-equality handling must be sound.",
+    "existential_witness_and_uniqueness_for_full_clause": "The explicit companion supplies an actual candidate; native full existential/unique characterization still needs witness rules or a proved exact translation, not an assumed companion law.",
+    "function_terms_and_extensional_equality": "Represent or exactly translate arbitrary kernel fields, applications at all points, and whole equality. Evaluating finitely many samples is insufficient without a proved completeness theorem.",
+    "total_inverse_congruence": "Noncompact K=(1-overlap)^3 inverse is defined on all complex coordinates with total inverse. Whole Specification has no denominator exclusion. Generic equality congruence for inv preserves singular points; guarded field cancellation alone cannot.",
+    "section_terms_and_extensional_equality": "Represent whole sections and pointwise interpretation, with extensional equality proved; constantPart/scalarSection does not recover arbitrary content.",
+    "all_finite_expansions": "Represent arbitrary finite coefficient/label families and their equality to an input section; prove transport by structural induction/linearity and independence of every representation. Each support is finite, but no fixed support-size bound appears in the specification. This is not an infinite-series clause.",
+    "arbitrary_index_and_quantifier_sorts": "Specification ranges over arbitrary Index:Type u and all Expansion subtypes. Existing forall is only over Complex. A fixed-length scalar encoding or one selected index does not preserve that scope.",
+    "actual_state_field_interpretation": "Tie syntax to actual input/output kernel, phase, direction and content fields with proved interpretation equations, instead of supplying those equations as primitive realization assumptions.",
+    "norm_to_star_equivalence": "Prove the exact algebraic translations of phase norm and direction normSq constraints, including reverse implications where claiming full Specification equivalence.",
+    "domain_not_universal": "Preserve the admitted-input hypotheses and separately internalize an actual nonempty witness and closure; do not silently treat domain conditions as unconditional laws.",
+    "foundations": "Init syntax/Nat/Int/list recursion and Lean logic are used by the core; Complex, its field/star operations, and Mathlib are used by semantics and the datum. Empty declared axiom closure for core declarations does not derive these foundations from the datum or eliminate the semantic proof dependencies."
+  },
+  "concrete_next_proof_target": {
+    "name": "Native companion characterization and uniqueness under polynomial equality premises",
+    "external_source": {
+      "path": "Drk/Papers/NoFreeParameters/CarriedAnchorFrame.lean",
+      "line": 71,
+      "declaration": "companion_unique"
+    },
+    "variables": [
+      "a",
+      "b",
+      "delta",
+      "m0",
+      "m1"
+    ],
+    "definitions": {
+      "N": "star(a)*a+star(b)*b",
+      "P": "N-1",
+      "O": "star(a)*m0+star(b)*m1",
+      "D": "a*m1-m0*b-delta",
+      "companion": "(-delta*star(b),delta*star(a))"
+    },
+    "full_scalar_sentence": "forall a b delta m0 m1, (N=1 and O=0 and D=0) -> (m0=-delta*star(b) and m1=delta*star(a))",
+    "explicit_certificate_identities": {
+      "existence_orthogonality": "star(a)*(-delta*star(b))+star(b)*(delta*star(a)) = 0",
+      "existence_determinant": "a*(delta*star(a))-(-delta*star(b))*b-delta = delta*P",
+      "unique_coordinate_0": "m0+delta*star(b) = a*O-star(b)*D-m0*P",
+      "unique_coordinate_1": "m1-delta*star(a) = b*O+star(a)*D-m1*P"
+    },
+    "arithmetic_sanity_check": {
+      "method": "Python sparse commutative polynomials over integer coefficients, with star(a),star(b) treated as independent variables",
+      "all_four_identities_verified": true,
+      "lean_proof_claim": false
+    },
+    "minimal_checker_extension": "A proof constructor supplies coefficient polynomials witnessing goalDifference=sum multiplier_i*premiseDifference_i; the checker normalizes and compares both sides. Generic semantic soundness transfers equality premises. These first certificates need no inverses, new nonzero assumption, Groebner search, or conjugation of assumptions.",
+    "acceptance_criteria": [
+      "Prove generic certificate soundness for arbitrary polynomial equalities, not just this target.",
+      "Kernel-check the explicit companion existence equations and uniqueness sentence; encode actual proof/formula codes and use generic packet membership.",
+      "Prove an exact bridge to the original normSq/determinant/companion declarations without invoking old companion_unique or whole Specification as the acceptance supplier.",
+      "Reject corrupted multiplier certificates and wrong companion signs.",
+      "Keep original sources and the currently integrated cohort untouched during exploration."
+    ],
+    "what_this_closes": "The scalar companion-defining equations and uniqueness used by the actual Specification, after the exact unit-direction bridge.",
+    "what_remains": "Whole kernel and state-field equality, arbitrary indexed/all-expansion content, existential/state logic, source admission, and foundational elimination."
+  },
+  "anti_circularity": [
+    "Do not define a primitive realization record whose assumed fields are the Specification clauses and then call projection of those fields a derivation.",
+    "Do not replace the existing Specification by a weaker coefficient identity, a fixed expansion, or a guarded subset of its all-point kernel equality.",
+    "Do not accept an external theorem name, Specification truth bit, or pre-proved realization law as a native certificate.",
+    "A field-generic checker soundness theorem may state its ambient field/star assumptions honestly; it does not discharge them from the datum.",
+    "A unique output for each input and four-return reproduction are distinct from primitive global fixed-point uniqueness."
+  ],
+  "source_sha256": {
+    "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean": "8d412c1e50aa00f69da779058578937a5340e6829439dbb08aaffddea62bb652",
+    "Drk/Papers/NoFreeParameters/IntrinsicPhaseSuccessor.lean": "dafeb6cec45b41da423246c6b6cb6edafe0f0d8a31f289041ee2420317610104",
+    "Drk/Papers/NoFreeParameters/GlobalReturnSuccessor.lean": "5bb3ca3895c0b684bafe1b91c66119389f257e7d48b9de397e497c01f29f341d",
+    "Drk/Papers/NoFreeParameters/CarriedAnchorFrame.lean": "02965e537636aa2ee43a49d397bf57dbb309cc16e50dcd422c58cc8f901cc629",
+    "Drk/Papers/NoFreeParameters/KernelSectionTransport.lean": "612519dc5ca933be2cb6d00d95e70c0f22f03ab7104891c6fd32d555c59e3c92",
+    "Drk/Papers/NoFreeParameters/GeneratedConstructionIdentification.lean": "53490bf31981852110097bb0be453ac07cf6833a19a5a2af2bd001591337f43d",
+    "Drk/Papers/NoFreeParameters/GeneratedSectionPresentations.lean": "11668bc7ac8b72ea642bec18659f914ab0c0dd027f6e2676a488d3bbafd3b065",
+    "Drk/Papers/Logicality/Core.lean": "bee58a6666b49b6283db023ef783a2953c78a7e2a9e10e1117d0368de88c1d48",
+    "Drk/Papers/Logicality/History.lean": "dcecdb3247018763cd6cf919f4391557645562a5a38adf9992b10c8065fd9777",
+    "Concise/NativeGeometryCore.lean": "30d72a17a3d3fc6f2201c926d5e132f89953d9ddafa392bc1e9752f0e10bf819",
+    "Concise/NativeGeometryInterpretation.lean": "c362c551171f271bf2ca644d5beb4b80143f911b46cace607917c048c309cc9f",
+    "Concise/NativeGeometryMembership.lean": "4b71b5ec8112c9faf9f6e4c9a2598af3bd070147d024fe59c2eb7fdda97a846b",
+    "Concise/NativeQuadranceCore.lean": "56d0dbc4ed73b80cc495837a7a9667e802dd205b461bb227b4f122bcc1b9e841",
+    "Concise/NativeQuadranceMeaning.lean": "f4ce80f43977e0ed4caad6d32d4710d5359da7a65bc2097d7fa88698d7535d84",
+    "Concise/NativeQuadranceMembership.lean": "71e5797c9fa519fa378adbaa3841ac864f0f4c461c2f42affd86818fb0a78816"
+  }
+}

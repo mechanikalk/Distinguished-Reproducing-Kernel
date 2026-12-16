@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "owned_count": 188,
+  "owned_theorems": 108,
+  "graph_nodes": 15401,
+  "complete_union_edges": 240372,
+  "audit_result_sha256": "e61866b935ed7e0abe421fa1a3ba0258b462c7d2556e9017dacefa711a8caadc",
+  "modules": {
+    "NativeJointOperatorScalarsCore": {
+      "owners": 122,
+      "theorems": 58,
+      "axiom_distribution": {
+        "[]": 122
+      }
+    },
+    "NativeJointOperatorScalarsCounterexample": {
+      "owners": 14,
+      "theorems": 11,
+      "axiom_distribution": {
+        "propext,Quot.sound": 3,
+        "propext": 9,
+        "[]": 2
+      }
+    },
+    "NativeJointOperatorScalarsMeaning": {
+      "owners": 18,
+      "theorems": 14,
+      "axiom_distribution": {
+        "propext,Classical.choice,Quot.sound": 16,
+        "[]": 2
+      }
+    },
+    "NativeJointOperatorScalarsQuotient": {
+      "owners": 34,
+      "theorems": 25,
+      "axiom_distribution": {
+        "[]": 5,
+        "Quot.sound": 27,
+        "propext": 2
+      }
+    }
+  },
+  "routes": {
+    "Concise.NativeJointOperatorScalarsCore.ScalarWord.mul_comm": {
+      "required_present": [
+        "Concise.NativeJointOperatorScalarsCore.ScalarWord.act_commute"
+      ],
+      "axioms": [],
+      "closure_size": 64
+    },
+    "Concise.NativeJointOperatorScalarsCore.ScalarWord.exists_square_neg_one": {
+      "required_present": [
+        "Concise.NativeJointOperatorScalarsCore.ScalarWord.imag_square"
+      ],
+      "axioms": [],
+      "closure_size": 35
+    },
+    "Concise.NativeJointOperatorScalarsQuotient.exists_square_neg_one": {
+      "required_present": [
+        "Concise.NativeJointOperatorScalarsQuotient.imag_square",
+        "Concise.NativeJointOperatorScalarsCore.ScalarWord.imag_square"
+      ],
+      "axioms": [
+        "Quot.sound"
+      ],
+      "closure_size": 81
+    },
+    "Concise.NativeJointOperatorScalarsMeaning.actual_quotient_imaginary_unit": {
+      "required_present": [
+        "Concise.NativeJointOperatorScalarsQuotient.exists_square_neg_one",
+        "Concise.NativeJointOperatorScalarsMeaning.actualQuarterTurn",
+        "Concise.NativeJointQuarterTurnMeaning.square",
+        "Concise.NativeJointQuarterTurnMeaning.additive",
+        "Concise.NativeJointQuarterTurnCertificate.accepted",
+        "Concise.NativeJointQuarterTurnCertificate.add_accepted"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_size": 15266
+    },
+    "Concise.NativeJointOperatorScalarsCounterexample.two_has_no_generated_inverse": {
+      "required_present": [
+        "Concise.NativeJointOperatorScalarsCounterexample.doubling_has_no_right_inverse"
+      ],
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_size": 1354
+    }
+  },
+  "scope": "Core derives generated scalar operations and all commutative-ring equations from point abelian-group laws and additive J with J\u00b2=-Id. Actual quotient and i exist; only the actual geometric bridge uses ComplexInterpretation. Integer lattice demonstrates missing field inversion. No changes to original scalar syntax, rules, original sources or main copy."
+}

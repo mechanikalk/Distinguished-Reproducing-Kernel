@@ -1,0 +1,1340 @@
+Concise.IncidenceValidity.valid_of_nonzero {ρ : Concise.ProjectiveArithmetic.Atom → Concise.ProjectiveArithmetic.H}
+  {k : Concise.ProjectiveArithmetic.Kind} (e : Concise.ProjectiveArithmetic.Construction k)
+  (h : Ne.{1} (Concise.ProjectiveArithmetic.Construction.eval ρ e) 0) :
+  Concise.ProjectiveArithmetic.Construction.Valid ρ e
+Concise.IncidenceValidity.valid_iff_nonzero {ρ : Concise.ProjectiveArithmetic.Atom → Concise.ProjectiveArithmetic.H}
+  {k : Concise.ProjectiveArithmetic.Kind} (e : Concise.ProjectiveArithmetic.Construction k) :
+  Iff (Concise.ProjectiveArithmetic.Construction.Valid ρ e)
+    (Ne.{1} (Concise.ProjectiveArithmetic.Construction.eval ρ e) 0)
+Concise.IncidenceValidity.addition_of_formula (x y : Complex)
+  (h : Concise.CubicCheckerCore.Holds Concise.IncidenceCertificateCore.additionFormula) :
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+    Concise.ProjectiveArithmetic.addConstruction
+Concise.IncidenceValidity.multiplication_of_formula (x y : Complex)
+  (h : Concise.CubicCheckerCore.Holds Concise.IncidenceCertificateCore.multiplicationFormula) :
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+    Concise.ProjectiveArithmetic.mulConstruction
+Concise.IncidenceValidity.negation_of_formula (x y : Complex)
+  (h : Concise.CubicCheckerCore.Holds Concise.IncidenceNegSubCore.negationFormula) :
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+    Concise.ProjectiveArithmetic.negConstruction
+Concise.IncidenceValidity.subtraction_of_formula (x y : Complex)
+  (h : Concise.CubicCheckerCore.Holds Concise.IncidenceNegSubCore.subtractionFormula) :
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+    Concise.ProjectiveArithmetic.subConstruction
+Concise.IncidenceValidity.addition_of_accepted (x y : Complex) (proof : Concise.CubicCheckerCore.Proof)
+  (h : Eq.{1} (Concise.CubicCheckerCore.check proof Concise.IncidenceCertificateCore.additionFormula) true) :
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+    Concise.ProjectiveArithmetic.addConstruction
+Concise.IncidenceValidity.multiplication_of_accepted (x y : Complex) (proof : Concise.CubicCheckerCore.Proof)
+  (h : Eq.{1} (Concise.CubicCheckerCore.check proof Concise.IncidenceCertificateCore.multiplicationFormula) true) :
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+    Concise.ProjectiveArithmetic.mulConstruction
+Concise.IncidenceValidity.negation_of_accepted (x y : Complex) (proof : Concise.CubicCheckerCore.Proof)
+  (h : Eq.{1} (Concise.CubicCheckerCore.check proof Concise.IncidenceNegSubCore.negationFormula) true) :
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+    Concise.ProjectiveArithmetic.negConstruction
+Concise.IncidenceValidity.subtraction_of_accepted (x y : Complex) (proof : Concise.CubicCheckerCore.Proof)
+  (h : Eq.{1} (Concise.CubicCheckerCore.check proof Concise.IncidenceNegSubCore.subtractionFormula) true) :
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+    Concise.ProjectiveArithmetic.subConstruction
+Concise.IncidenceValidity.reciprocal_of_formula (x y : Complex)
+  (h : Concise.CubicCheckerCore.Holds Concise.IncidenceReciprocalCore.reciprocalFormula) :
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+    Concise.ProjectiveReciprocal.reciprocalConstruction
+Concise.IncidenceValidity.division_valid_iff_of_formula (x y : Complex)
+  (h : Concise.CubicCheckerCore.Holds Concise.IncidenceReciprocalCore.divisionFormula) :
+  Iff
+    (Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+      Concise.ProjectiveReciprocal.divisionConstruction)
+    (Or (Ne.{1} x 0) (Ne.{1} y 0))
+Concise.IncidenceValidity.division_of_formula (x y : Complex) (hy : Ne.{1} y 0)
+  (h : Concise.CubicCheckerCore.Holds Concise.IncidenceReciprocalCore.divisionFormula) :
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+    Concise.ProjectiveReciprocal.divisionConstruction
+Concise.IncidenceValidity.reciprocal_of_accepted (x y : Complex) (proof : Concise.CubicCheckerCore.Proof)
+  (h : Eq.{1} (Concise.CubicCheckerCore.check proof Concise.IncidenceReciprocalCore.reciprocalFormula) true) :
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+    Concise.ProjectiveReciprocal.reciprocalConstruction
+Concise.IncidenceValidity.division_of_accepted (x y : Complex) (hy : Ne.{1} y 0)
+  (proof : Concise.CubicCheckerCore.Proof)
+  (h : Eq.{1} (Concise.CubicCheckerCore.check proof Concise.IncidenceReciprocalCore.divisionFormula) true) :
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+    Concise.ProjectiveReciprocal.divisionConstruction
+Concise.FieldIncidenceSolution.jointCoreFormula : Concise.CubicCheckerCore.Formula
+Concise.FieldIncidenceSolution.jointCoreCertificate : Concise.CubicCheckerCore.Proof
+Concise.FieldIncidenceSolution.jointFormula : Drk.Logicality.NativeArithmetic.NFormula
+Concise.FieldIncidenceSolution.jointCode : Nat
+Concise.FieldIncidenceSolution.jointCore_accepted :
+  Eq.{1}
+    (Concise.CubicCheckerCore.check Concise.FieldIncidenceSolution.jointCoreCertificate
+      Concise.FieldIncidenceSolution.jointCoreFormula)
+    true
+Concise.FieldIncidenceSolution.jointCode_accepted :
+  Eq.{1}
+    (Drk.Logicality.NativeArithmetic.checkTraceProofCode Concise.FieldIncidenceSolution.jointCode
+      (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.FieldIncidenceSolution.jointFormula))
+    true
+Concise.FieldIncidenceSolution.joint_formulas_of_accepted (code : Nat)
+  (h :
+    Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode code
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.FieldIncidenceSolution.jointFormula))
+      true) :
+  And (Concise.CubicCheckerCore.Holds Concise.SignedIncidenceSolution.jointCoreFormula)
+    (And (Concise.CubicCheckerCore.Holds Concise.IncidenceReciprocalCore.reciprocalFormula)
+      (Concise.CubicCheckerCore.Holds Concise.IncidenceReciprocalCore.divisionFormula))
+Concise.FieldIncidenceSolution.reciprocal_of_accepted (code : Nat)
+  (h :
+    Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode code
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.FieldIncidenceSolution.jointFormula))
+      true)
+  (x y : Complex) :
+  Eq.{1}
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.coordinates x y)
+      Concise.ProjectiveReciprocal.reciprocalConstruction)
+    (Matrix.vecCons.{0} x (Matrix.vecCons.{0} 1 (Matrix.vecCons.{0} 0 Matrix.vecEmpty.{0})))
+Concise.FieldIncidenceSolution.division_of_accepted (code : Nat)
+  (h :
+    Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode code
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.FieldIncidenceSolution.jointFormula))
+      true)
+  (x y : Complex) :
+  Eq.{1}
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.coordinates x y)
+      Concise.ProjectiveReciprocal.divisionConstruction)
+    (Matrix.vecCons.{0} y (Matrix.vecCons.{0} x (Matrix.vecCons.{0} 0 Matrix.vecEmpty.{0})))
+Concise.FieldIncidenceSolution.reciprocal_finite_iff_of_accepted (code : Nat)
+  (h :
+    Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode code
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.FieldIncidenceSolution.jointFormula))
+      true)
+  (x y : Complex) :
+  Iff
+    (And
+      (Ne.{1}
+        (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.coordinates x y)
+          Concise.ProjectiveReciprocal.reciprocalConstruction 0)
+        0)
+      (Eq.{1}
+        (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.coordinates x y)
+          Concise.ProjectiveReciprocal.reciprocalConstruction 2)
+        0))
+    (Ne.{1} x 0)
+Concise.FieldIncidenceSolution.division_finite_iff_of_accepted (code : Nat)
+  (h :
+    Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode code
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.FieldIncidenceSolution.jointFormula))
+      true)
+  (x y : Complex) :
+  Iff
+    (And
+      (Ne.{1}
+        (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.coordinates x y)
+          Concise.ProjectiveReciprocal.divisionConstruction 0)
+        0)
+      (Eq.{1}
+        (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.coordinates x y)
+          Concise.ProjectiveReciprocal.divisionConstruction 2)
+        0))
+    (Ne.{1} y 0)
+Concise.FieldIncidenceSolution.reciprocal_zero_infinity_of_accepted (code : Nat)
+  (h :
+    Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode code
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.FieldIncidenceSolution.jointFormula))
+      true)
+  (y : Complex) :
+  Eq.{1}
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.coordinates 0 y)
+      Concise.ProjectiveReciprocal.reciprocalConstruction)
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.coordinates 0 y)
+      Concise.ProjectiveArithmetic.X)
+Concise.FieldIncidenceSolution.division_origin_zero_of_accepted (code : Nat)
+  (h :
+    Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode code
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.FieldIncidenceSolution.jointFormula))
+      true) :
+  Eq.{1}
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.coordinates 0 0)
+      Concise.ProjectiveReciprocal.divisionConstruction)
+    0
+Concise.FieldIncidenceSolution.stateReciprocal.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (p : Concise.ProjectiveArithmetic.H) :
+  Concise.ProjectiveArithmetic.H
+Concise.FieldIncidenceSolution.stateDivision.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (p q : Concise.ProjectiveArithmetic.H) :
+  Concise.ProjectiveArithmetic.H
+Concise.FieldIncidenceSolution.stateDivision_eq_representativeDivision.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s)
+  (p q : Concise.CarriedInterpretation.Representative.{u_1} s hs)
+  (hq : Ne.{1} (Concise.ProjectiveArithmetic.readout (Concise.CarriedInterpretation.toNumber.{u_1} s hs q)) 0) :
+  Eq.{1} (Concise.FieldIncidenceSolution.stateDivision.{u_1} s hs ↑p ↑q)
+    ↑(Concise.CarriedInterpretation.representativeDivision.{u_1} s hs p q hq)
+Concise.FieldIncidenceSolution.StateFinite.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (v : Concise.ProjectiveArithmetic.H) : Prop
+Concise.FieldIncidenceSolution.map_equivalent
+  (E : LinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} Complex) Concise.ProjectiveArithmetic.H Concise.ProjectiveArithmetic.H)
+  {p q : Concise.ProjectiveArithmetic.H} (h : Concise.ProjectiveArithmetic.Equivalent p q) :
+  Concise.ProjectiveArithmetic.Equivalent (E p) (E q)
+Concise.FieldIncidenceSolution.state_finite_of_equivalent.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) {a : Complex}
+  {v : Concise.ProjectiveArithmetic.H}
+  (h :
+    Concise.ProjectiveArithmetic.Equivalent
+      ((Concise.CarriedArithmetic.stateEquiv.{u_1} s hs) (Concise.ProjectiveArithmetic.numberPoint a)) v) :
+  Concise.FieldIncidenceSolution.StateFinite.{u_1} s hs v
+Concise.FieldIncidenceSolution.ReciprocalCoordinates.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (x : Complex) : Prop
+Concise.FieldIncidenceSolution.DivisionCoordinates.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (x y : Complex) : Prop
+Concise.FieldIncidenceSolution.carried_reciprocal_of_formula.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (x : Complex)
+  (h : Concise.CubicCheckerCore.Holds Concise.IncidenceReciprocalCore.reciprocalFormula) :
+  Concise.FieldIncidenceSolution.ReciprocalCoordinates.{u_1} s hs x
+Concise.FieldIncidenceSolution.carried_division_of_formula.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (x y : Complex) (hy : Ne.{1} y 0)
+  (h : Concise.CubicCheckerCore.Holds Concise.IncidenceReciprocalCore.divisionFormula) :
+  Concise.FieldIncidenceSolution.DivisionCoordinates.{u_1} s hs x y
+Concise.FieldIncidenceSolution.CarriedCoordinates.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (x y : Complex) : Prop
+Concise.FieldIncidenceSolution.carried_coordinates_of_formulas.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (x y : Complex)
+  (hfour : Concise.CubicCheckerCore.Holds Concise.SignedIncidenceSolution.jointCoreFormula)
+  (hr : Concise.CubicCheckerCore.Holds Concise.IncidenceReciprocalCore.reciprocalFormula)
+  (hd : Concise.CubicCheckerCore.Holds Concise.IncidenceReciprocalCore.divisionFormula) :
+  Concise.FieldIncidenceSolution.CarriedCoordinates.{u_1} s hs x y
+Concise.FieldIncidenceSolution.carried_coordinates_of_accepted.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (code : Nat)
+  (h :
+    Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode code
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.FieldIncidenceSolution.jointFormula))
+      true)
+  (x y : Complex) : Concise.FieldIncidenceSolution.CarriedCoordinates.{u_1} s hs x y
+Concise.FieldIncidenceSolution.storedCoordinate {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.FieldIncidenceSolution.jointFormula) (j : Nat) :
+  Complex
+Concise.FieldIncidenceSolution.storedCoordinate_eq_origin {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.FieldIncidenceSolution.jointFormula) (j : Nat) :
+  Eq.{1} (Concise.FieldIncidenceSolution.storedCoordinate h j)
+    (Drk.Logicality.NativeArithmetic.readOrigin
+      (Drk.FPL.GlobalReturnSuccessor.State.content.{0} (Concise.CarriedCertificate.packetState h)
+        (Sum.inr.{0, 0} (HAdd.hAdd.{0, 0, 0} j 2))))
+Concise.FieldIncidenceSolution.storedCoordinate_eq_nat {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.FieldIncidenceSolution.jointFormula) (j : Nat) :
+  Eq.{1} (Concise.FieldIncidenceSolution.storedCoordinate h j) ↑(ρ j)
+Concise.FieldIncidenceSolution.stored_section {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.FieldIncidenceSolution.jointFormula) (j : Nat) :
+  Eq.{1}
+    (Drk.FPL.GlobalReturnSuccessor.State.content.{0} (Concise.CarriedCertificate.packetState h)
+      (Sum.inr.{0, 0} (HAdd.hAdd.{0, 0, 0} j 2)))
+    (Drk.Logicality.NativeArithmetic.naturalSection compact (ρ j))
+Concise.FieldIncidenceSolution.stored_point_class {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.FieldIncidenceSolution.jointFormula) (j : Nat) :
+  Eq.{1}
+    (Concise.CarriedInterpretation.classOf.{0} (Concise.CarriedCertificate.packetState h) ⋯
+      (Concise.CarriedInterpretation.fromNumber.{0} (Concise.CarriedCertificate.packetState h) ⋯
+        (Subtype.mk.{1} (Concise.ProjectiveArithmetic.numberPoint (Concise.FieldIncidenceSolution.storedCoordinate h j))
+          ⋯)))
+    (Concise.StoredFactorTransport.packetValues h j)
+Concise.FieldIncidenceSolution.coordinates_of_member {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.FieldIncidenceSolution.jointFormula) (i j : Nat) :
+  Concise.FieldIncidenceSolution.CarriedCoordinates.{0} (Concise.CarriedCertificate.packetState h) ⋯
+    (Concise.FieldIncidenceSolution.storedCoordinate h i) (Concise.FieldIncidenceSolution.storedCoordinate h j)
+Concise.FieldIncidenceSolution.HistoryCoordinates {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.FieldIncidenceSolution.jointFormula) (n i j : Nat) :
+  Prop
+Concise.FieldIncidenceSolution.coordinates_in_history {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.FieldIncidenceSolution.jointFormula) (n i j : Nat) :
+  Concise.FieldIncidenceSolution.HistoryCoordinates h n i j
+Concise.FieldIncidenceSolution.solution_member (compact : Bool) (ρ : Nat → Nat) :
+  ∃ source,
+    Concise.SolutionMembership.ProofMember source ρ Concise.FieldIncidenceSolution.jointCode
+      Concise.FieldIncidenceSolution.jointFormula
+Concise.FieldIncidenceSolution.solution_member_history (compact : Bool) (ρ : Nat → Nat) :
+  ∃ source,
+    ∃ (h :
+      Concise.SolutionMembership.ProofMember source ρ Concise.FieldIncidenceSolution.jointCode
+        Concise.FieldIncidenceSolution.jointFormula),
+      And
+        (Concise.Geometry.History.{0}
+          (Drk.Logicality.NativeArithmetic.traceCertificatePacket source ρ Concise.FieldIncidenceSolution.jointCode
+            Concise.FieldIncidenceSolution.jointFormula)
+          (Prod.mk.{0, 0}
+            (fun n =>
+              Drk.Logicality.Datum.orbit.{0} (Drk.Logicality.NativeArithmetic.executionDatum compact) n
+                (Drk.Logicality.NativeArithmetic.traceCertificatePacket source ρ
+                  Concise.FieldIncidenceSolution.jointCode Concise.FieldIncidenceSolution.jointFormula))
+            fun x => (↑(Concise.Geometry.solution.{0} (Sum.{0, 0} Nat Nat))).1 compact))
+        (∀ (n i j : Nat), Concise.FieldIncidenceSolution.HistoryCoordinates h n i j)
+Concise.FrameCompletion.numberLine : Concise.ProjectiveArithmetic.H
+Concise.FrameCompletion.completion
+  (E : LinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} Complex) Concise.ProjectiveArithmetic.H Concise.ProjectiveArithmetic.H)
+  (p q : Concise.ProjectiveArithmetic.H) : Concise.ProjectiveArithmetic.Atom → Concise.ProjectiveArithmetic.H
+Concise.FrameCompletion.completion_atoms
+  (E : LinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} Complex) Concise.ProjectiveArithmetic.H Concise.ProjectiveArithmetic.H)
+  (hfix :
+    ∀ (v : Concise.ProjectiveArithmetic.H),
+      Concise.ProjectiveArithmetic.Incident v Concise.FrameCompletion.numberLine → Eq.{1} (E v) v)
+  (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (a : Concise.ProjectiveArithmetic.Atom) :
+  Concise.ProjectiveArithmetic.Equivalent (E (Concise.ProjectiveArithmetic.frame p q a))
+    (Concise.FrameCompletion.completion E p q a)
+Concise.FrameCompletion.completion_independent
+  (E : LinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} Complex) Concise.ProjectiveArithmetic.H Concise.ProjectiveArithmetic.H)
+  (hfix :
+    ∀ (v : Concise.ProjectiveArithmetic.H),
+      Concise.ProjectiveArithmetic.Incident v Concise.FrameCompletion.numberLine → Eq.{1} (E v) v)
+  (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (e : Concise.ProjectiveArithmetic.Construction Concise.ProjectiveArithmetic.Kind.point)
+  (hv : Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.frame p q) e)
+  (hout :
+    Concise.ProjectiveArithmetic.Incident
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.frame p q) e)
+      Concise.FrameCompletion.numberLine) :
+  And (Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletion.completion E p q) e)
+    (Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.frame p q) e)
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletion.completion E p q) e))
+Concise.FrameCompletion.meet_axis_left (p q : Concise.ProjectiveArithmetic.H)
+  (l : Concise.ProjectiveArithmetic.Construction Concise.ProjectiveArithmetic.Kind.line) :
+  Concise.ProjectiveArithmetic.Incident
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.frame p q)
+      (Concise.ProjectiveArithmetic.Construction.meet Concise.ProjectiveArithmetic.xAxis l))
+    Concise.FrameCompletion.numberLine
+Concise.FrameCompletion.meet_axis_right (p q : Concise.ProjectiveArithmetic.H)
+  (l : Concise.ProjectiveArithmetic.Construction Concise.ProjectiveArithmetic.Kind.line) :
+  Concise.ProjectiveArithmetic.Incident
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.frame p q)
+      (Concise.ProjectiveArithmetic.Construction.meet l Concise.ProjectiveArithmetic.xAxis))
+    Concise.FrameCompletion.numberLine
+Concise.FrameCompletion.add_completion_independent
+  (E : LinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} Complex) Concise.ProjectiveArithmetic.H Concise.ProjectiveArithmetic.H)
+  (hfix :
+    ∀ (v : Concise.ProjectiveArithmetic.H),
+      Concise.ProjectiveArithmetic.Incident v Concise.FrameCompletion.numberLine → Eq.{1} (E v) v)
+  (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (hv :
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.frame p q)
+      Concise.ProjectiveArithmetic.addConstruction) :
+  And
+    (Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletion.completion E p q)
+      Concise.ProjectiveArithmetic.addConstruction)
+    (Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.frame p q)
+        Concise.ProjectiveArithmetic.addConstruction)
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletion.completion E p q)
+        Concise.ProjectiveArithmetic.addConstruction))
+Concise.FrameCompletion.neg_completion_independent
+  (E : LinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} Complex) Concise.ProjectiveArithmetic.H Concise.ProjectiveArithmetic.H)
+  (hfix :
+    ∀ (v : Concise.ProjectiveArithmetic.H),
+      Concise.ProjectiveArithmetic.Incident v Concise.FrameCompletion.numberLine → Eq.{1} (E v) v)
+  (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (hv :
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.frame p q)
+      Concise.ProjectiveArithmetic.negConstruction) :
+  And
+    (Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletion.completion E p q)
+      Concise.ProjectiveArithmetic.negConstruction)
+    (Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.frame p q)
+        Concise.ProjectiveArithmetic.negConstruction)
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletion.completion E p q)
+        Concise.ProjectiveArithmetic.negConstruction))
+Concise.FrameCompletion.sub_completion_independent
+  (E : LinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} Complex) Concise.ProjectiveArithmetic.H Concise.ProjectiveArithmetic.H)
+  (hfix :
+    ∀ (v : Concise.ProjectiveArithmetic.H),
+      Concise.ProjectiveArithmetic.Incident v Concise.FrameCompletion.numberLine → Eq.{1} (E v) v)
+  (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (hv :
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.frame p q)
+      Concise.ProjectiveArithmetic.subConstruction) :
+  And
+    (Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletion.completion E p q)
+      Concise.ProjectiveArithmetic.subConstruction)
+    (Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.frame p q)
+        Concise.ProjectiveArithmetic.subConstruction)
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletion.completion E p q)
+        Concise.ProjectiveArithmetic.subConstruction))
+Concise.FrameCompletion.mul_completion_independent
+  (E : LinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} Complex) Concise.ProjectiveArithmetic.H Concise.ProjectiveArithmetic.H)
+  (hfix :
+    ∀ (v : Concise.ProjectiveArithmetic.H),
+      Concise.ProjectiveArithmetic.Incident v Concise.FrameCompletion.numberLine → Eq.{1} (E v) v)
+  (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (hv :
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.frame p q)
+      Concise.ProjectiveArithmetic.mulConstruction) :
+  And
+    (Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletion.completion E p q)
+      Concise.ProjectiveArithmetic.mulConstruction)
+    (Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.frame p q)
+        Concise.ProjectiveArithmetic.mulConstruction)
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletion.completion E p q)
+        Concise.ProjectiveArithmetic.mulConstruction))
+Concise.FrameCompletion.power_returns_to_axis (p q : Concise.ProjectiveArithmetic.H) (n : Nat) :
+  Concise.ProjectiveArithmetic.Incident
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.frame p q)
+      (Concise.PowerCertificateSemantics.powerConstruction n))
+    Concise.FrameCompletion.numberLine
+Concise.FrameCompletion.power_completion_independent
+  (E : LinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} Complex) Concise.ProjectiveArithmetic.H Concise.ProjectiveArithmetic.H)
+  (hfix :
+    ∀ (v : Concise.ProjectiveArithmetic.H),
+      Concise.ProjectiveArithmetic.Incident v Concise.FrameCompletion.numberLine → Eq.{1} (E v) v)
+  (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine) (n : Nat)
+  (hv :
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.frame p q)
+      (Concise.PowerCertificateSemantics.powerConstruction n)) :
+  And
+    (Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletion.completion E p q)
+      (Concise.PowerCertificateSemantics.powerConstruction n))
+    (Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.frame p q)
+        (Concise.PowerCertificateSemantics.powerConstruction n))
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletion.completion E p q)
+        (Concise.PowerCertificateSemantics.powerConstruction n)))
+Concise.FrameCompletionExtension.replace (r t v : Concise.ProjectiveArithmetic.H) : Concise.ProjectiveArithmetic.H
+Concise.FrameCompletionExtension.replaceLinear (r t : Concise.ProjectiveArithmetic.H) :
+  LinearMap.{0, 0, 0, 0} (RingHom.id.{0} Complex) Concise.ProjectiveArithmetic.H Concise.ProjectiveArithmetic.H
+Concise.FrameCompletionExtension.replace_height (r t v : Concise.ProjectiveArithmetic.H) (hr : Ne.{1} (r 2) 0) :
+  Eq.{1} (Concise.FrameCompletionExtension.replace r t v 2)
+    (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (v 2) (t 2)) (r 2))
+Concise.FrameCompletionExtension.replace_inverse (r t v : Concise.ProjectiveArithmetic.H) (hr : Ne.{1} (r 2) 0)
+  (ht : Ne.{1} (t 2) 0) :
+  Eq.{1} (Concise.FrameCompletionExtension.replace t r (Concise.FrameCompletionExtension.replace r t v)) v
+Concise.FrameCompletionExtension.extension (r t : Concise.ProjectiveArithmetic.H) (hr : Ne.{1} (r 2) 0)
+  (ht : Ne.{1} (t 2) 0) :
+  LinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} Complex) Concise.ProjectiveArithmetic.H Concise.ProjectiveArithmetic.H
+Concise.FrameCompletionExtension.extension_apply (r t : Concise.ProjectiveArithmetic.H) (hr : Ne.{1} (r 2) 0)
+  (ht : Ne.{1} (t 2) 0) (v : Concise.ProjectiveArithmetic.H) :
+  Eq.{1} ((Concise.FrameCompletionExtension.extension r t hr ht) v)
+    (HAdd.hAdd.{0, 0, 0} v (HSMul.hSMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (v 2) (r 2)) (HSub.hSub.{0, 0, 0} t r)))
+Concise.FrameCompletionExtension.numberLine_incident_iff (v : Concise.ProjectiveArithmetic.H) :
+  Iff (Concise.ProjectiveArithmetic.Incident v Concise.FrameCompletion.numberLine) (Eq.{1} (v 2) 0)
+Concise.FrameCompletionExtension.extension_fixes_numberLine (r t : Concise.ProjectiveArithmetic.H) (hr : Ne.{1} (r 2) 0)
+  (ht : Ne.{1} (t 2) 0) (v : Concise.ProjectiveArithmetic.H)
+  (hv : Concise.ProjectiveArithmetic.Incident v Concise.FrameCompletion.numberLine) :
+  Eq.{1} ((Concise.FrameCompletionExtension.extension r t hr ht) v) v
+Concise.FrameCompletionExtension.extension_sends_auxiliary (r t : Concise.ProjectiveArithmetic.H) (hr : Ne.{1} (r 2) 0)
+  (ht : Ne.{1} (t 2) 0) : Eq.{1} ((Concise.FrameCompletionExtension.extension r t hr ht) r) t
+Concise.FrameCompletionExtension.extension_exists (r t : Concise.ProjectiveArithmetic.H)
+  (hr : Not (Concise.ProjectiveArithmetic.Incident r Concise.FrameCompletion.numberLine))
+  (ht : Not (Concise.ProjectiveArithmetic.Incident t Concise.FrameCompletion.numberLine)) :
+  ∃ E,
+    And
+      (∀ (v : Concise.ProjectiveArithmetic.H),
+        Concise.ProjectiveArithmetic.Incident v Concise.FrameCompletion.numberLine → Eq.{1} (E v) v)
+      (Eq.{1} (E r) t)
+Concise.FrameCompletionExtension.auxiliaryFrame (r p q : Concise.ProjectiveArithmetic.H) :
+  Concise.ProjectiveArithmetic.Atom → Concise.ProjectiveArithmetic.H
+Concise.FrameCompletionExtension.auxiliaryFrame_standard (p q : Concise.ProjectiveArithmetic.H) :
+  Eq.{1}
+    (Concise.FrameCompletionExtension.auxiliaryFrame
+      (Matrix.vecCons.{0} 0 (Matrix.vecCons.{0} 0 (Matrix.vecCons.{0} 1 Matrix.vecEmpty.{0}))) p q)
+    (Concise.ProjectiveArithmetic.frame p q)
+Concise.FrameCompletionExtension.auxiliaryFrame_general_position (r p q : Concise.ProjectiveArithmetic.H)
+  (hr : Ne.{1} (r 2) 0) :
+  And
+    (Not
+      (Concise.ProjectiveArithmetic.Incident
+        (Concise.FrameCompletionExtension.auxiliaryFrame r p q Concise.ProjectiveArithmetic.Atom.origin)
+        ((crossProduct.{0}
+            (Concise.FrameCompletionExtension.auxiliaryFrame r p q Concise.ProjectiveArithmetic.Atom.xInfinity))
+          (Concise.FrameCompletionExtension.auxiliaryFrame r p q Concise.ProjectiveArithmetic.Atom.yInfinity))))
+    (And
+      (Not
+        (Concise.ProjectiveArithmetic.Incident
+          (Concise.FrameCompletionExtension.auxiliaryFrame r p q Concise.ProjectiveArithmetic.Atom.origin)
+          ((crossProduct.{0}
+              (Concise.FrameCompletionExtension.auxiliaryFrame r p q Concise.ProjectiveArithmetic.Atom.xInfinity))
+            (Concise.FrameCompletionExtension.auxiliaryFrame r p q Concise.ProjectiveArithmetic.Atom.calibration))))
+      (And
+        (Not
+          (Concise.ProjectiveArithmetic.Incident
+            (Concise.FrameCompletionExtension.auxiliaryFrame r p q Concise.ProjectiveArithmetic.Atom.origin)
+            ((crossProduct.{0}
+                (Concise.FrameCompletionExtension.auxiliaryFrame r p q Concise.ProjectiveArithmetic.Atom.yInfinity))
+              (Concise.FrameCompletionExtension.auxiliaryFrame r p q Concise.ProjectiveArithmetic.Atom.calibration))))
+        (Not
+          (Concise.ProjectiveArithmetic.Incident
+            (Concise.FrameCompletionExtension.auxiliaryFrame r p q Concise.ProjectiveArithmetic.Atom.xInfinity)
+            ((crossProduct.{0}
+                (Concise.FrameCompletionExtension.auxiliaryFrame r p q Concise.ProjectiveArithmetic.Atom.yInfinity))
+              (Concise.FrameCompletionExtension.auxiliaryFrame r p q Concise.ProjectiveArithmetic.Atom.calibration))))))
+Concise.FrameCompletionExtension.auxiliaryFrame_transport (r t : Concise.ProjectiveArithmetic.H) (hr : Ne.{1} (r 2) 0)
+  (ht : Ne.{1} (t 2) 0) (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (a : Concise.ProjectiveArithmetic.Atom) :
+  Eq.{1}
+    ((Concise.FrameCompletionExtension.extension r t hr ht) (Concise.FrameCompletionExtension.auxiliaryFrame r p q a))
+    (Concise.FrameCompletionExtension.auxiliaryFrame t p q a)
+Concise.FrameCompletionExtension.auxiliary_equivalence_exists (r t : Concise.ProjectiveArithmetic.H)
+  (hr : Ne.{1} (r 2) 0) (ht : Ne.{1} (t 2) 0) (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine) :
+  ∃ E,
+    And
+      (∀ (v : Concise.ProjectiveArithmetic.H),
+        Concise.ProjectiveArithmetic.Incident v Concise.FrameCompletion.numberLine → Eq.{1} (E v) v)
+      (∀ (a : Concise.ProjectiveArithmetic.Atom),
+        Eq.{1} (E (Concise.FrameCompletionExtension.auxiliaryFrame r p q a))
+          (Concise.FrameCompletionExtension.auxiliaryFrame t p q a))
+Concise.FrameCompletionExtension.auxiliary_construction_independent (r t : Concise.ProjectiveArithmetic.H)
+  (hr : Ne.{1} (r 2) 0) (ht : Ne.{1} (t 2) 0) (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (e : Concise.ProjectiveArithmetic.Construction Concise.ProjectiveArithmetic.Kind.point)
+  (hv : Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtension.auxiliaryFrame r p q) e)
+  (hout :
+    Concise.ProjectiveArithmetic.Incident
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtension.auxiliaryFrame r p q) e)
+      Concise.FrameCompletion.numberLine) :
+  And (Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtension.auxiliaryFrame t p q) e)
+    (Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtension.auxiliaryFrame r p q) e)
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtension.auxiliaryFrame t p q) e))
+Concise.FrameCompletionExtension.auxiliary_meet_axis_left (r p q : Concise.ProjectiveArithmetic.H)
+  (l : Concise.ProjectiveArithmetic.Construction Concise.ProjectiveArithmetic.Kind.line) :
+  Concise.ProjectiveArithmetic.Incident
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtension.auxiliaryFrame r p q)
+      (Concise.ProjectiveArithmetic.Construction.meet Concise.ProjectiveArithmetic.xAxis l))
+    Concise.FrameCompletion.numberLine
+Concise.FrameCompletionExtension.auxiliary_meet_axis_right (r p q : Concise.ProjectiveArithmetic.H)
+  (l : Concise.ProjectiveArithmetic.Construction Concise.ProjectiveArithmetic.Kind.line) :
+  Concise.ProjectiveArithmetic.Incident
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtension.auxiliaryFrame r p q)
+      (Concise.ProjectiveArithmetic.Construction.meet l Concise.ProjectiveArithmetic.xAxis))
+    Concise.FrameCompletion.numberLine
+Concise.FrameCompletionExtension.add_auxiliary_independent (r t : Concise.ProjectiveArithmetic.H) (hr : Ne.{1} (r 2) 0)
+  (ht : Ne.{1} (t 2) 0) (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (hv :
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtension.auxiliaryFrame r p q)
+      Concise.ProjectiveArithmetic.addConstruction) :
+  And
+    (Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtension.auxiliaryFrame t p q)
+      Concise.ProjectiveArithmetic.addConstruction)
+    (Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtension.auxiliaryFrame r p q)
+        Concise.ProjectiveArithmetic.addConstruction)
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtension.auxiliaryFrame t p q)
+        Concise.ProjectiveArithmetic.addConstruction))
+Concise.FrameCompletionExtension.neg_auxiliary_independent (r t : Concise.ProjectiveArithmetic.H) (hr : Ne.{1} (r 2) 0)
+  (ht : Ne.{1} (t 2) 0) (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (hv :
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtension.auxiliaryFrame r p q)
+      Concise.ProjectiveArithmetic.negConstruction) :
+  And
+    (Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtension.auxiliaryFrame t p q)
+      Concise.ProjectiveArithmetic.negConstruction)
+    (Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtension.auxiliaryFrame r p q)
+        Concise.ProjectiveArithmetic.negConstruction)
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtension.auxiliaryFrame t p q)
+        Concise.ProjectiveArithmetic.negConstruction))
+Concise.FrameCompletionExtension.sub_auxiliary_independent (r t : Concise.ProjectiveArithmetic.H) (hr : Ne.{1} (r 2) 0)
+  (ht : Ne.{1} (t 2) 0) (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (hv :
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtension.auxiliaryFrame r p q)
+      Concise.ProjectiveArithmetic.subConstruction) :
+  And
+    (Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtension.auxiliaryFrame t p q)
+      Concise.ProjectiveArithmetic.subConstruction)
+    (Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtension.auxiliaryFrame r p q)
+        Concise.ProjectiveArithmetic.subConstruction)
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtension.auxiliaryFrame t p q)
+        Concise.ProjectiveArithmetic.subConstruction))
+Concise.FrameCompletionExtension.mul_auxiliary_independent (r t : Concise.ProjectiveArithmetic.H) (hr : Ne.{1} (r 2) 0)
+  (ht : Ne.{1} (t 2) 0) (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (hv :
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtension.auxiliaryFrame r p q)
+      Concise.ProjectiveArithmetic.mulConstruction) :
+  And
+    (Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtension.auxiliaryFrame t p q)
+      Concise.ProjectiveArithmetic.mulConstruction)
+    (Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtension.auxiliaryFrame r p q)
+        Concise.ProjectiveArithmetic.mulConstruction)
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtension.auxiliaryFrame t p q)
+        Concise.ProjectiveArithmetic.mulConstruction))
+Concise.FrameCompletionExtension.auxiliary_power_returns_to_axis (r p q : Concise.ProjectiveArithmetic.H) (n : Nat) :
+  Concise.ProjectiveArithmetic.Incident
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtension.auxiliaryFrame r p q)
+      (Concise.PowerCertificateSemantics.powerConstruction n))
+    Concise.FrameCompletion.numberLine
+Concise.FrameCompletionExtension.power_auxiliary_independent (r t : Concise.ProjectiveArithmetic.H)
+  (hr : Ne.{1} (r 2) 0) (ht : Ne.{1} (t 2) 0) (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine) (n : Nat)
+  (hv :
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtension.auxiliaryFrame r p q)
+      (Concise.PowerCertificateSemantics.powerConstruction n)) :
+  And
+    (Concise.ProjectiveArithmetic.Construction.Valid (Concise.FrameCompletionExtension.auxiliaryFrame t p q)
+      (Concise.PowerCertificateSemantics.powerConstruction n))
+    (Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtension.auxiliaryFrame r p q)
+        (Concise.PowerCertificateSemantics.powerConstruction n))
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.FrameCompletionExtension.auxiliaryFrame t p q)
+        (Concise.PowerCertificateSemantics.powerConstruction n)))
+Concise.IncidenceSolution.jointCoreFormula : Concise.CubicCheckerCore.Formula
+Concise.IncidenceSolution.jointCoreCertificate : Concise.CubicCheckerCore.Proof
+Concise.IncidenceSolution.jointFormula : Drk.Logicality.NativeArithmetic.NFormula
+Concise.IncidenceSolution.jointCode : Nat
+Concise.IncidenceSolution.jointCore_accepted :
+  Eq.{1}
+    (Concise.CubicCheckerCore.check Concise.IncidenceSolution.jointCoreCertificate
+      Concise.IncidenceSolution.jointCoreFormula)
+    true
+Concise.IncidenceSolution.jointCode_accepted :
+  Eq.{1}
+    (Drk.Logicality.NativeArithmetic.checkTraceProofCode Concise.IncidenceSolution.jointCode
+      (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.IncidenceSolution.jointFormula))
+    true
+Concise.IncidenceSolution.joint_formulas_of_accepted (code : Nat)
+  (h :
+    Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode code
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.IncidenceSolution.jointFormula))
+      true) :
+  And (Concise.CubicCheckerCore.Holds Concise.IncidenceCertificateCore.additionFormula)
+    (Concise.CubicCheckerCore.Holds Concise.IncidenceCertificateCore.multiplicationFormula)
+Concise.IncidenceSolution.addition_of_accepted (code : Nat)
+  (h :
+    Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode code
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.IncidenceSolution.jointFormula))
+      true)
+  (x y : Complex) :
+  Eq.{1}
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.coordinates x y)
+      Concise.ProjectiveArithmetic.addConstruction)
+    (Concise.ProjectiveArithmetic.numberPoint (HAdd.hAdd.{0, 0, 0} x y))
+Concise.IncidenceSolution.multiplication_of_accepted (code : Nat)
+  (h :
+    Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode code
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.IncidenceSolution.jointFormula))
+      true)
+  (x y : Complex) :
+  Eq.{1}
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.coordinates x y)
+      Concise.ProjectiveArithmetic.mulConstruction)
+    (Concise.ProjectiveArithmetic.numberPoint (HMul.hMul.{0, 0, 0} x y))
+Concise.IncidenceSolution.CarriedCoordinates.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (x y : Complex) : Prop
+Concise.IncidenceSolution.carried_coordinates_of_formulas.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (x y : Complex)
+  (ha : Concise.CubicCheckerCore.Holds Concise.IncidenceCertificateCore.additionFormula)
+  (hm : Concise.CubicCheckerCore.Holds Concise.IncidenceCertificateCore.multiplicationFormula) :
+  Concise.IncidenceSolution.CarriedCoordinates.{u_1} s hs x y
+Concise.IncidenceSolution.carried_coordinates_of_accepted.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (code : Nat)
+  (h :
+    Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode code
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.IncidenceSolution.jointFormula))
+      true)
+  (x y : Complex) : Concise.IncidenceSolution.CarriedCoordinates.{u_1} s hs x y
+Concise.IncidenceSolution.storedCoordinate {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.IncidenceSolution.jointFormula) (j : Nat) : Complex
+Concise.IncidenceSolution.storedCoordinate_eq_origin {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.IncidenceSolution.jointFormula) (j : Nat) :
+  Eq.{1} (Concise.IncidenceSolution.storedCoordinate h j)
+    (Drk.Logicality.NativeArithmetic.readOrigin
+      (Drk.FPL.GlobalReturnSuccessor.State.content.{0} (Concise.CarriedCertificate.packetState h)
+        (Sum.inr.{0, 0} (HAdd.hAdd.{0, 0, 0} j 2))))
+Concise.IncidenceSolution.storedCoordinate_eq_nat {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.IncidenceSolution.jointFormula) (j : Nat) :
+  Eq.{1} (Concise.IncidenceSolution.storedCoordinate h j) ↑(ρ j)
+Concise.IncidenceSolution.stored_point_class {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.IncidenceSolution.jointFormula) (j : Nat) :
+  Eq.{1}
+    (Concise.CarriedInterpretation.classOf.{0} (Concise.CarriedCertificate.packetState h) ⋯
+      (Concise.CarriedInterpretation.fromNumber.{0} (Concise.CarriedCertificate.packetState h) ⋯
+        (Subtype.mk.{1} (Concise.ProjectiveArithmetic.numberPoint (Concise.IncidenceSolution.storedCoordinate h j)) ⋯)))
+    (Concise.StoredFactorTransport.packetValues h j)
+Concise.IncidenceSolution.coordinates_of_member {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.IncidenceSolution.jointFormula) (i j : Nat) :
+  Concise.IncidenceSolution.CarriedCoordinates.{0} (Concise.CarriedCertificate.packetState h) ⋯
+    (Concise.IncidenceSolution.storedCoordinate h i) (Concise.IncidenceSolution.storedCoordinate h j)
+Concise.IncidenceSolution.coordinates_in_history {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.IncidenceSolution.jointFormula) (n i j : Nat) :
+  And
+    (Eq.{1} (Concise.CarriedCertificate.packetState ⋯)
+      (Drk.Logicality.Datum.orbit.{0} (Drk.Logicality.NativeArithmetic.executionDatum compact) n
+        (Concise.CarriedCertificate.packetState h)))
+    (And (Eq.{1} (Concise.IncidenceSolution.storedCoordinate ⋯ i) ↑(ρ i))
+      (And (Eq.{1} (Concise.IncidenceSolution.storedCoordinate ⋯ j) ↑(ρ j))
+        (Concise.IncidenceSolution.CarriedCoordinates.{0} (Concise.CarriedCertificate.packetState ⋯) ⋯
+          (Concise.IncidenceSolution.storedCoordinate ⋯ i) (Concise.IncidenceSolution.storedCoordinate ⋯ j))))
+Concise.IncidenceSolution.solution_member (compact : Bool) (ρ : Nat → Nat) :
+  ∃ source,
+    Concise.SolutionMembership.ProofMember source ρ Concise.IncidenceSolution.jointCode
+      Concise.IncidenceSolution.jointFormula
+Concise.IncidenceSolution.solution_member_history (compact : Bool) (ρ : Nat → Nat) :
+  ∃ source,
+    ∃ (h :
+      Concise.SolutionMembership.ProofMember source ρ Concise.IncidenceSolution.jointCode
+        Concise.IncidenceSolution.jointFormula),
+      And
+        (Concise.Geometry.History.{0}
+          (Drk.Logicality.NativeArithmetic.traceCertificatePacket source ρ Concise.IncidenceSolution.jointCode
+            Concise.IncidenceSolution.jointFormula)
+          (Prod.mk.{0, 0}
+            (fun n =>
+              Drk.Logicality.Datum.orbit.{0} (Drk.Logicality.NativeArithmetic.executionDatum compact) n
+                (Drk.Logicality.NativeArithmetic.traceCertificatePacket source ρ Concise.IncidenceSolution.jointCode
+                  Concise.IncidenceSolution.jointFormula))
+            fun x => (↑(Concise.Geometry.solution.{0} (Sum.{0, 0} Nat Nat))).1 compact))
+        (∀ (n i j : Nat),
+          And
+            (Eq.{1} (Concise.CarriedCertificate.packetState ⋯)
+              (Drk.Logicality.Datum.orbit.{0} (Drk.Logicality.NativeArithmetic.executionDatum compact) n
+                (Concise.CarriedCertificate.packetState h)))
+            (And (Eq.{1} (Concise.IncidenceSolution.storedCoordinate ⋯ i) ↑(ρ i))
+              (And (Eq.{1} (Concise.IncidenceSolution.storedCoordinate ⋯ j) ↑(ρ j))
+                (Concise.IncidenceSolution.CarriedCoordinates.{0} (Concise.CarriedCertificate.packetState ⋯) ⋯
+                  (Concise.IncidenceSolution.storedCoordinate ⋯ i) (Concise.IncidenceSolution.storedCoordinate ⋯ j)))))
+Concise.PowerCertificateSemantics.powerConstruction :
+  Nat → Concise.ProjectiveArithmetic.Construction Concise.ProjectiveArithmetic.Kind.point
+Concise.PowerCertificateSemantics.unit_exact_syntax :
+  Eq.{1} (Concise.IncidenceCoordinates.geometryConstruction Concise.IncidenceCertificateCore.I)
+    Concise.ProjectiveArithmetic.I
+Concise.PowerCertificateSemantics.unit_of_formula (x y : Complex)
+  (h : Concise.CubicCheckerCore.Holds Concise.PowerCertificateCore.unitFormula) :
+  Eq.{1}
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.coordinates x y)
+      Concise.ProjectiveArithmetic.I)
+    (Concise.ProjectiveArithmetic.numberPoint 1)
+Concise.PowerCertificateSemantics.eval_mulRecipe (p q : Concise.ProjectiveArithmetic.H)
+  (e : Concise.ProjectiveArithmetic.Construction Concise.ProjectiveArithmetic.Kind.point) :
+  Eq.{1}
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.frame p q)
+      (Concise.ProjectiveArithmetic.mulRecipe e Concise.ProjectiveArithmetic.A))
+    (Concise.ProjectiveArithmetic.Construction.eval
+      (Concise.ProjectiveArithmetic.frame
+        (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.frame p q) e) p)
+      Concise.ProjectiveArithmetic.mulConstruction)
+Concise.PowerCertificateSemantics.valid_mulRecipe (p q : Concise.ProjectiveArithmetic.H)
+  (e : Concise.ProjectiveArithmetic.Construction Concise.ProjectiveArithmetic.Kind.point)
+  (he : Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.frame p q) e)
+  (hm :
+    Concise.ProjectiveArithmetic.Construction.Valid
+      (Concise.ProjectiveArithmetic.frame
+        (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.frame p q) e) p)
+      Concise.ProjectiveArithmetic.mulConstruction) :
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.frame p q)
+    (Concise.ProjectiveArithmetic.mulRecipe e Concise.ProjectiveArithmetic.A)
+Concise.PowerCertificateSemantics.power_of_formula (n : Nat) (x y : Complex)
+  (h : Concise.CubicCheckerCore.Holds (Concise.PowerCertificateCore.formula n)) :
+  Eq.{1}
+    (Concise.ProjectiveArithmetic.Construction.eval
+      (Concise.ProjectiveArithmetic.frame (Concise.ProjectiveArithmetic.numberPoint x)
+        (Concise.ProjectiveArithmetic.numberPoint y))
+      (Concise.PowerCertificateSemantics.powerConstruction n))
+    (Concise.ProjectiveArithmetic.numberPoint (HPow.hPow.{0, 0, 0} x n))
+Concise.PowerCertificateSemantics.power_valid_of_formula (n : Nat) (x y : Complex)
+  (h : Concise.CubicCheckerCore.Holds (Concise.PowerCertificateCore.formula n)) :
+  Concise.ProjectiveArithmetic.Construction.Valid
+    (Concise.ProjectiveArithmetic.frame (Concise.ProjectiveArithmetic.numberPoint x)
+      (Concise.ProjectiveArithmetic.numberPoint y))
+    (Concise.PowerCertificateSemantics.powerConstruction n)
+Concise.PowerCertificateSemantics.power_representatives_of_formula (p q : Concise.ProjectiveArithmetic.Number) (n : Nat)
+  (h : Concise.CubicCheckerCore.Holds (Concise.PowerCertificateCore.formula n)) :
+  And
+    (Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.frame ↑p ↑q)
+      (Concise.PowerCertificateSemantics.powerConstruction n))
+    (Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.numberPoint (HPow.hPow.{0, 0, 0} (Concise.ProjectiveArithmetic.readout p) n))
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.frame ↑p ↑q)
+        (Concise.PowerCertificateSemantics.powerConstruction n)))
+Concise.PowerCertificateSemantics.power_data (p : Concise.ProjectiveArithmetic.Number) (n : Nat) :
+  Eq.{1}
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.frame ↑p ↑p)
+      (Concise.PowerCertificateSemantics.powerConstruction n))
+    ↑(Concise.ProjectiveArithmetic.power p n)
+Concise.PowerCertificateSemantics.statePower.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (p : Concise.ProjectiveArithmetic.H)
+  (n : Nat) : Concise.ProjectiveArithmetic.H
+Concise.PowerCertificateSemantics.carried_power_of_formula.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (x : Complex) (n : Nat)
+  (h : Concise.CubicCheckerCore.Holds (Concise.PowerCertificateCore.formula n)) :
+  And
+    (Concise.ProjectiveArithmetic.Construction.Valid
+      (Concise.CarriedArithmetic.stateFrame.{u_1} s hs
+        ((Concise.CarriedArithmetic.stateEquiv.{u_1} s hs) (Concise.ProjectiveArithmetic.numberPoint x))
+        ((Concise.CarriedArithmetic.stateEquiv.{u_1} s hs) (Concise.ProjectiveArithmetic.numberPoint x)))
+      (Concise.PowerCertificateSemantics.powerConstruction n))
+    (Concise.ProjectiveArithmetic.Equivalent
+      ((Concise.CarriedArithmetic.stateEquiv.{u_1} s hs)
+        (Concise.ProjectiveArithmetic.numberPoint (HPow.hPow.{0, 0, 0} x n)))
+      (Concise.PowerCertificateSemantics.statePower.{u_1} s hs
+        ((Concise.CarriedArithmetic.stateEquiv.{u_1} s hs) (Concise.ProjectiveArithmetic.numberPoint x)) n))
+Concise.PowerCertificateSemantics.representativePower.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s)
+  (p : Concise.CarriedInterpretation.Representative.{u_1} s hs) :
+  Nat → Concise.CarriedInterpretation.Representative.{u_1} s hs
+Concise.PowerCertificateSemantics.state_eval_mulRecipe.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (p : Concise.ProjectiveArithmetic.H)
+  (e : Concise.ProjectiveArithmetic.Construction Concise.ProjectiveArithmetic.Kind.point) :
+  Eq.{1}
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.CarriedArithmetic.stateFrame.{u_1} s hs p p)
+      (Concise.ProjectiveArithmetic.mulRecipe e Concise.ProjectiveArithmetic.A))
+    (Concise.CarriedArithmetic.stateMul.{u_1} s hs
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.CarriedArithmetic.stateFrame.{u_1} s hs p p) e) p)
+Concise.PowerCertificateSemantics.representativePower_data.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s)
+  (p : Concise.CarriedInterpretation.Representative.{u_1} s hs) (n : Nat) :
+  Eq.{1} (Concise.PowerCertificateSemantics.statePower.{u_1} s hs (↑p) n)
+    ↑(Concise.PowerCertificateSemantics.representativePower.{u_1} s hs p n)
+Concise.PowerCertificateSemantics.formula (n : Nat) : Drk.Logicality.NativeArithmetic.NFormula
+Concise.PowerCertificateSemantics.code (n : Nat) : Nat
+Concise.PowerCertificateSemantics.code_accepted (n : Nat) :
+  Eq.{1}
+    (Drk.Logicality.NativeArithmetic.checkTraceProofCode (Concise.PowerCertificateSemantics.code n)
+      (Drk.Logicality.NativeArithmetic.encodeNFormula (Concise.PowerCertificateSemantics.formula n)))
+    true
+Concise.PowerCertificateSemantics.formula_of_accepted (n q : Nat)
+  (h :
+    Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode q
+        (Drk.Logicality.NativeArithmetic.encodeNFormula (Concise.PowerCertificateSemantics.formula n)))
+      true) :
+  Concise.CubicCheckerCore.Holds (Concise.PowerCertificateCore.formula n)
+Concise.PowerCertificateSemantics.carried_power_of_accepted.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (x : Complex) (n q : Nat)
+  (h :
+    Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode q
+        (Drk.Logicality.NativeArithmetic.encodeNFormula (Concise.PowerCertificateSemantics.formula n)))
+      true) :
+  And
+    (Concise.ProjectiveArithmetic.Construction.Valid
+      (Concise.CarriedArithmetic.stateFrame.{u_1} s hs
+        ((Concise.CarriedArithmetic.stateEquiv.{u_1} s hs) (Concise.ProjectiveArithmetic.numberPoint x))
+        ((Concise.CarriedArithmetic.stateEquiv.{u_1} s hs) (Concise.ProjectiveArithmetic.numberPoint x)))
+      (Concise.PowerCertificateSemantics.powerConstruction n))
+    (Concise.ProjectiveArithmetic.Equivalent
+      ((Concise.CarriedArithmetic.stateEquiv.{u_1} s hs)
+        (Concise.ProjectiveArithmetic.numberPoint (HPow.hPow.{0, 0, 0} x n)))
+      (Concise.PowerCertificateSemantics.statePower.{u_1} s hs
+        ((Concise.CarriedArithmetic.stateEquiv.{u_1} s hs) (Concise.ProjectiveArithmetic.numberPoint x)) n))
+Concise.PowerCertificateSemantics.carried_power_finite_of_formula.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (x : Complex) (n : Nat)
+  (h : Concise.CubicCheckerCore.Holds (Concise.PowerCertificateCore.formula n)) :
+  And
+    (Ne.{1}
+      ((LinearEquiv.symm.{0, 0, 0, 0} (Concise.CarriedArithmetic.stateEquiv.{u_1} s hs))
+        (Concise.PowerCertificateSemantics.statePower.{u_1} s hs
+          ((Concise.CarriedArithmetic.stateEquiv.{u_1} s hs) (Concise.ProjectiveArithmetic.numberPoint x)) n)
+        0)
+      0)
+    (Eq.{1}
+      ((LinearEquiv.symm.{0, 0, 0, 0} (Concise.CarriedArithmetic.stateEquiv.{u_1} s hs))
+        (Concise.PowerCertificateSemantics.statePower.{u_1} s hs
+          ((Concise.CarriedArithmetic.stateEquiv.{u_1} s hs) (Concise.ProjectiveArithmetic.numberPoint x)) n)
+        2)
+      0)
+Concise.PowerCertificateSemantics.checkedRepresentative.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (x : Complex) (n : Nat)
+  (h : Concise.CubicCheckerCore.Holds (Concise.PowerCertificateCore.formula n)) :
+  Concise.CarriedInterpretation.Representative.{u_1} s hs
+Concise.PowerCertificateSemantics.checkedRepresentative_readout.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (x : Complex) (n : Nat)
+  (h : Concise.CubicCheckerCore.Holds (Concise.PowerCertificateCore.formula n)) :
+  Eq.{1}
+    (Concise.CarriedInterpretation.readout.{u_1} s hs
+      (Concise.CarriedInterpretation.classOf.{u_1} s hs
+        (Concise.PowerCertificateSemantics.checkedRepresentative.{u_1} s hs x n h)))
+    (HPow.hPow.{0, 0, 0} x n)
+Concise.PowerCertificateSolution.pointPower.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s)
+  (p : Concise.CarriedInterpretation.Point.{u_1} s hs) : Nat → Concise.CarriedInterpretation.Point.{u_1} s hs
+Concise.PowerCertificateSolution.representativePower_classOf.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s)
+  (p : Concise.CarriedInterpretation.Representative.{u_1} s hs) (n : Nat) :
+  Eq.{1}
+    (Concise.CarriedInterpretation.classOf.{u_1} s hs
+      (Concise.PowerCertificateSemantics.representativePower.{u_1} s hs p n))
+    (Concise.PowerCertificateSolution.pointPower.{u_1} s hs (Concise.CarriedInterpretation.classOf.{u_1} s hs p) n)
+Concise.PowerCertificateSolution.checked_pointPower.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (x : Complex) (n : Nat)
+  (h : Concise.CubicCheckerCore.Holds (Concise.PowerCertificateCore.formula n)) :
+  Eq.{1}
+    (Concise.CarriedInterpretation.classOf.{u_1} s hs
+      (Concise.PowerCertificateSemantics.checkedRepresentative.{u_1} s hs x n h))
+    (Concise.PowerCertificateSolution.pointPower.{u_1} s hs
+      (Concise.CarriedInterpretation.classOf.{u_1} s hs
+        (Concise.CarriedInterpretation.fromNumber.{u_1} s hs
+          (Subtype.mk.{1} (Concise.ProjectiveArithmetic.numberPoint x) ⋯)))
+      n)
+Concise.PowerCertificateSolution.storedCoordinate {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {q n : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ q (Concise.PowerCertificateSemantics.formula n)) (j : Nat) :
+  Complex
+Concise.PowerCertificateSolution.stored_origin {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {q n : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ q (Concise.PowerCertificateSemantics.formula n)) (j : Nat) :
+  Eq.{1} (Concise.PowerCertificateSolution.storedCoordinate h j)
+    (Drk.Logicality.NativeArithmetic.readOrigin
+      (Drk.FPL.GlobalReturnSuccessor.State.content.{0} (Concise.CarriedCertificate.packetState h)
+        (Sum.inr.{0, 0} (HAdd.hAdd.{0, 0, 0} j 2))))
+Concise.PowerCertificateSolution.stored_nat {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {q n : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ q (Concise.PowerCertificateSemantics.formula n)) (j : Nat) :
+  Eq.{1} (Concise.PowerCertificateSolution.storedCoordinate h j) ↑(ρ j)
+Concise.PowerCertificateSolution.stored_section {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {q n : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ q (Concise.PowerCertificateSemantics.formula n)) (j : Nat) :
+  Eq.{1}
+    (Drk.FPL.GlobalReturnSuccessor.State.content.{0} (Concise.CarriedCertificate.packetState h)
+      (Sum.inr.{0, 0} (HAdd.hAdd.{0, 0, 0} j 2)))
+    (Drk.Logicality.NativeArithmetic.naturalSection compact (ρ j))
+Concise.PowerCertificateSolution.stored_point_class {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {q n : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ q (Concise.PowerCertificateSemantics.formula n)) (j : Nat) :
+  Eq.{1}
+    (Concise.CarriedInterpretation.classOf.{0} (Concise.CarriedCertificate.packetState h) ⋯
+      (Concise.CarriedInterpretation.fromNumber.{0} (Concise.CarriedCertificate.packetState h) ⋯
+        (Subtype.mk.{1}
+          (Concise.ProjectiveArithmetic.numberPoint (Concise.PowerCertificateSolution.storedCoordinate h j)) ⋯)))
+    (Concise.StoredFactorTransport.packetValues h j)
+Concise.PowerCertificateSolution.power_of_member {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {q n : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ q (Concise.PowerCertificateSemantics.formula n)) (j : Nat) :
+  Eq.{1}
+    (Concise.CarriedInterpretation.readout.{0} (Concise.CarriedCertificate.packetState h) ⋯
+      (Concise.CarriedInterpretation.classOf.{0} (Concise.CarriedCertificate.packetState h) ⋯
+        (Concise.PowerCertificateSemantics.checkedRepresentative.{0} (Concise.CarriedCertificate.packetState h) ⋯
+          (Concise.PowerCertificateSolution.storedCoordinate h j) n ⋯)))
+    (HPow.hPow.{0, 0, 0} (↑(ρ j)) n)
+Concise.PowerCertificateSolution.power_member_data {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {q n : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ q (Concise.PowerCertificateSemantics.formula n)) (j : Nat) :
+  Eq.{1}
+    (Concise.CarriedInterpretation.classOf.{0} (Concise.CarriedCertificate.packetState h) ⋯
+      (Concise.PowerCertificateSemantics.checkedRepresentative.{0} (Concise.CarriedCertificate.packetState h) ⋯
+        (Concise.PowerCertificateSolution.storedCoordinate h j) n ⋯))
+    (Concise.PowerCertificateSolution.pointPower.{0} (Concise.CarriedCertificate.packetState h) ⋯
+      (Concise.StoredFactorTransport.packetValues h j) n)
+Concise.PowerCertificateSolution.HistoryPower {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {q n : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ q (Concise.PowerCertificateSemantics.formula n)) (t j : Nat) :
+  Prop
+Concise.PowerCertificateSolution.power_in_history {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {q n : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ q (Concise.PowerCertificateSemantics.formula n)) (t j : Nat) :
+  Concise.PowerCertificateSolution.HistoryPower h t j
+Concise.PowerCertificateSolution.solution_member (compact : Bool) (ρ : Nat → Nat) (n : Nat) :
+  ∃ source,
+    Concise.SolutionMembership.ProofMember source ρ (Concise.PowerCertificateSemantics.code n)
+      (Concise.PowerCertificateSemantics.formula n)
+Concise.PowerCertificateSolution.solution_member_history (compact : Bool) (ρ : Nat → Nat) (n : Nat) :
+  ∃ source,
+    ∃ (h :
+      Concise.SolutionMembership.ProofMember source ρ (Concise.PowerCertificateSemantics.code n)
+        (Concise.PowerCertificateSemantics.formula n)),
+      And
+        (Concise.Geometry.History.{0}
+          (Drk.Logicality.NativeArithmetic.traceCertificatePacket source ρ (Concise.PowerCertificateSemantics.code n)
+            (Concise.PowerCertificateSemantics.formula n))
+          (Prod.mk.{0, 0}
+            (fun t =>
+              Drk.Logicality.Datum.orbit.{0} (Drk.Logicality.NativeArithmetic.executionDatum compact) t
+                (Drk.Logicality.NativeArithmetic.traceCertificatePacket source ρ
+                  (Concise.PowerCertificateSemantics.code n) (Concise.PowerCertificateSemantics.formula n)))
+            fun x => (↑(Concise.Geometry.solution.{0} (Sum.{0, 0} Nat Nat))).1 compact))
+        (∀ (t j : Nat), Concise.PowerCertificateSolution.HistoryPower h t j)
+Concise.ProjectiveFrameCalibration.unitPoint : Concise.ProjectiveArithmetic.H
+Concise.ProjectiveFrameCalibration.Calibrated (y s : Concise.ProjectiveArithmetic.H) : Prop
+Concise.ProjectiveFrameCalibration.heightCoefficient (y s : Concise.ProjectiveArithmetic.H) : Complex
+Concise.ProjectiveFrameCalibration.unitCoefficient (y s : Concise.ProjectiveArithmetic.H) : Complex
+Concise.ProjectiveFrameCalibration.normalizedAuxiliary (y s : Concise.ProjectiveArithmetic.H) :
+  Concise.ProjectiveArithmetic.H
+Concise.ProjectiveFrameCalibration.transverse_coordinates {y s : Concise.ProjectiveArithmetic.H}
+  (h : Concise.ProjectiveFrameCalibration.Calibrated y s) : And (Ne.{1} (y 2) 0) (Ne.{1} (s 2) 0)
+Concise.ProjectiveFrameCalibration.calibration_decomposition {y s : Concise.ProjectiveArithmetic.H}
+  (h : Concise.ProjectiveFrameCalibration.Calibrated y s) :
+  Eq.{1} s
+    (HAdd.hAdd.{0, 0, 0}
+      (HSMul.hSMul.{0, 0, 0} (Concise.ProjectiveFrameCalibration.unitCoefficient y s)
+        Concise.ProjectiveFrameCalibration.unitPoint)
+      (HSMul.hSMul.{0, 0, 0} (Concise.ProjectiveFrameCalibration.heightCoefficient y s) y))
+Concise.ProjectiveFrameCalibration.coefficients_nonzero {y s : Concise.ProjectiveArithmetic.H}
+  (h : Concise.ProjectiveFrameCalibration.Calibrated y s) :
+  And (Ne.{1} (Concise.ProjectiveFrameCalibration.heightCoefficient y s) 0)
+    (Ne.{1} (Concise.ProjectiveFrameCalibration.unitCoefficient y s) 0)
+Concise.ProjectiveFrameCalibration.normalized_transverse {y s : Concise.ProjectiveArithmetic.H}
+  (h : Concise.ProjectiveFrameCalibration.Calibrated y s) :
+  Ne.{1} (Concise.ProjectiveFrameCalibration.normalizedAuxiliary y s 2) 0
+Concise.ProjectiveFrameCalibration.normalize_fourth_point {y s : Concise.ProjectiveArithmetic.H}
+  (h : Concise.ProjectiveFrameCalibration.Calibrated y s) :
+  Eq.{1} (HSMul.hSMul.{0, 0, 0} (Inv.inv.{0} (Concise.ProjectiveFrameCalibration.unitCoefficient y s)) s)
+    (HAdd.hAdd.{0, 0, 0} Concise.ProjectiveFrameCalibration.unitPoint
+      (Concise.ProjectiveFrameCalibration.normalizedAuxiliary y s))
+Concise.ProjectiveFrameCalibration.calibrated_iff_of_equivalent {y s y' s' : Concise.ProjectiveArithmetic.H}
+  (hy : Concise.ProjectiveArithmetic.Equivalent y y') (hs : Concise.ProjectiveArithmetic.Equivalent s s') :
+  Iff (Concise.ProjectiveFrameCalibration.Calibrated y s) (Concise.ProjectiveFrameCalibration.Calibrated y' s')
+Concise.ProjectiveFrameCalibration.projectiveFrame (y s p q : Concise.ProjectiveArithmetic.H) :
+  Concise.ProjectiveArithmetic.Atom → Concise.ProjectiveArithmetic.H
+Concise.ProjectiveFrameCalibration.normalization_atoms {y s : Concise.ProjectiveArithmetic.H}
+  (h : Concise.ProjectiveFrameCalibration.Calibrated y s) (p q : Concise.ProjectiveArithmetic.H)
+  (a : Concise.ProjectiveArithmetic.Atom) :
+  Concise.ProjectiveArithmetic.Equivalent (Concise.ProjectiveFrameCalibration.projectiveFrame y s p q a)
+    (Concise.FrameCompletionExtension.auxiliaryFrame (Concise.ProjectiveFrameCalibration.normalizedAuxiliary y s) p q a)
+Concise.ProjectiveFrameCalibration.linear_equivalent
+  (E : LinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} Complex) Concise.ProjectiveArithmetic.H Concise.ProjectiveArithmetic.H)
+  {v w : Concise.ProjectiveArithmetic.H} (h : Concise.ProjectiveArithmetic.Equivalent v w) :
+  Concise.ProjectiveArithmetic.Equivalent (E v) (E w)
+Concise.ProjectiveFrameCalibration.calibrated_equivalence_exists {y s y' s' : Concise.ProjectiveArithmetic.H}
+  (h : Concise.ProjectiveFrameCalibration.Calibrated y s) (h' : Concise.ProjectiveFrameCalibration.Calibrated y' s')
+  (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine) :
+  ∃ E,
+    And
+      (∀ (v : Concise.ProjectiveArithmetic.H),
+        Concise.ProjectiveArithmetic.Incident v Concise.FrameCompletion.numberLine → Eq.{1} (E v) v)
+      (∀ (a : Concise.ProjectiveArithmetic.Atom),
+        Concise.ProjectiveArithmetic.Equivalent (E (Concise.ProjectiveFrameCalibration.projectiveFrame y s p q a))
+          (Concise.ProjectiveFrameCalibration.projectiveFrame y' s' p q a))
+Concise.ProjectiveFrameCalibration.construction_independent {y s y' s' : Concise.ProjectiveArithmetic.H}
+  (h : Concise.ProjectiveFrameCalibration.Calibrated y s) (h' : Concise.ProjectiveFrameCalibration.Calibrated y' s')
+  (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (e : Concise.ProjectiveArithmetic.Construction Concise.ProjectiveArithmetic.Kind.point)
+  (hv : Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveFrameCalibration.projectiveFrame y s p q) e)
+  (hout :
+    Concise.ProjectiveArithmetic.Incident
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveFrameCalibration.projectiveFrame y s p q) e)
+      Concise.FrameCompletion.numberLine) :
+  And (Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveFrameCalibration.projectiveFrame y' s' p q) e)
+    (Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveFrameCalibration.projectiveFrame y s p q) e)
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveFrameCalibration.projectiveFrame y' s' p q) e))
+Concise.ProjectiveFrameCalibration.meet_axis_left (y s p q : Concise.ProjectiveArithmetic.H)
+  (l : Concise.ProjectiveArithmetic.Construction Concise.ProjectiveArithmetic.Kind.line) :
+  Concise.ProjectiveArithmetic.Incident
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveFrameCalibration.projectiveFrame y s p q)
+      (Concise.ProjectiveArithmetic.Construction.meet Concise.ProjectiveArithmetic.xAxis l))
+    Concise.FrameCompletion.numberLine
+Concise.ProjectiveFrameCalibration.meet_axis_right (y s p q : Concise.ProjectiveArithmetic.H)
+  (l : Concise.ProjectiveArithmetic.Construction Concise.ProjectiveArithmetic.Kind.line) :
+  Concise.ProjectiveArithmetic.Incident
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveFrameCalibration.projectiveFrame y s p q)
+      (Concise.ProjectiveArithmetic.Construction.meet l Concise.ProjectiveArithmetic.xAxis))
+    Concise.FrameCompletion.numberLine
+Concise.ProjectiveFrameCalibration.add_independent {y s y' s' : Concise.ProjectiveArithmetic.H}
+  (h : Concise.ProjectiveFrameCalibration.Calibrated y s) (h' : Concise.ProjectiveFrameCalibration.Calibrated y' s')
+  (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (hv :
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveFrameCalibration.projectiveFrame y s p q)
+      Concise.ProjectiveArithmetic.addConstruction) :
+  And
+    (Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveFrameCalibration.projectiveFrame y' s' p q)
+      Concise.ProjectiveArithmetic.addConstruction)
+    (Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveFrameCalibration.projectiveFrame y s p q)
+        Concise.ProjectiveArithmetic.addConstruction)
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveFrameCalibration.projectiveFrame y' s' p q)
+        Concise.ProjectiveArithmetic.addConstruction))
+Concise.ProjectiveFrameCalibration.neg_independent {y s y' s' : Concise.ProjectiveArithmetic.H}
+  (h : Concise.ProjectiveFrameCalibration.Calibrated y s) (h' : Concise.ProjectiveFrameCalibration.Calibrated y' s')
+  (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (hv :
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveFrameCalibration.projectiveFrame y s p q)
+      Concise.ProjectiveArithmetic.negConstruction) :
+  And
+    (Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveFrameCalibration.projectiveFrame y' s' p q)
+      Concise.ProjectiveArithmetic.negConstruction)
+    (Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveFrameCalibration.projectiveFrame y s p q)
+        Concise.ProjectiveArithmetic.negConstruction)
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveFrameCalibration.projectiveFrame y' s' p q)
+        Concise.ProjectiveArithmetic.negConstruction))
+Concise.ProjectiveFrameCalibration.sub_independent {y s y' s' : Concise.ProjectiveArithmetic.H}
+  (h : Concise.ProjectiveFrameCalibration.Calibrated y s) (h' : Concise.ProjectiveFrameCalibration.Calibrated y' s')
+  (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (hv :
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveFrameCalibration.projectiveFrame y s p q)
+      Concise.ProjectiveArithmetic.subConstruction) :
+  And
+    (Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveFrameCalibration.projectiveFrame y' s' p q)
+      Concise.ProjectiveArithmetic.subConstruction)
+    (Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveFrameCalibration.projectiveFrame y s p q)
+        Concise.ProjectiveArithmetic.subConstruction)
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveFrameCalibration.projectiveFrame y' s' p q)
+        Concise.ProjectiveArithmetic.subConstruction))
+Concise.ProjectiveFrameCalibration.mul_independent {y s y' s' : Concise.ProjectiveArithmetic.H}
+  (h : Concise.ProjectiveFrameCalibration.Calibrated y s) (h' : Concise.ProjectiveFrameCalibration.Calibrated y' s')
+  (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine)
+  (hv :
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveFrameCalibration.projectiveFrame y s p q)
+      Concise.ProjectiveArithmetic.mulConstruction) :
+  And
+    (Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveFrameCalibration.projectiveFrame y' s' p q)
+      Concise.ProjectiveArithmetic.mulConstruction)
+    (Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveFrameCalibration.projectiveFrame y s p q)
+        Concise.ProjectiveArithmetic.mulConstruction)
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveFrameCalibration.projectiveFrame y' s' p q)
+        Concise.ProjectiveArithmetic.mulConstruction))
+Concise.ProjectiveFrameCalibration.power_returns_to_axis (y s p q : Concise.ProjectiveArithmetic.H) (n : Nat) :
+  Concise.ProjectiveArithmetic.Incident
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveFrameCalibration.projectiveFrame y s p q)
+      (Concise.PowerCertificateSemantics.powerConstruction n))
+    Concise.FrameCompletion.numberLine
+Concise.ProjectiveFrameCalibration.power_independent {y s y' s' : Concise.ProjectiveArithmetic.H}
+  (h : Concise.ProjectiveFrameCalibration.Calibrated y s) (h' : Concise.ProjectiveFrameCalibration.Calibrated y' s')
+  (p q : Concise.ProjectiveArithmetic.H)
+  (hp : Concise.ProjectiveArithmetic.Incident p Concise.FrameCompletion.numberLine)
+  (hq : Concise.ProjectiveArithmetic.Incident q Concise.FrameCompletion.numberLine) (n : Nat)
+  (hv :
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveFrameCalibration.projectiveFrame y s p q)
+      (Concise.PowerCertificateSemantics.powerConstruction n)) :
+  And
+    (Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveFrameCalibration.projectiveFrame y' s' p q)
+      (Concise.PowerCertificateSemantics.powerConstruction n))
+    (Concise.ProjectiveArithmetic.Equivalent
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveFrameCalibration.projectiveFrame y s p q)
+        (Concise.PowerCertificateSemantics.powerConstruction n))
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveFrameCalibration.projectiveFrame y' s' p q)
+        (Concise.PowerCertificateSemantics.powerConstruction n)))
+Concise.SignedIncidenceSolution.jointCoreFormula : Concise.CubicCheckerCore.Formula
+Concise.SignedIncidenceSolution.jointCoreCertificate : Concise.CubicCheckerCore.Proof
+Concise.SignedIncidenceSolution.jointFormula : Drk.Logicality.NativeArithmetic.NFormula
+Concise.SignedIncidenceSolution.jointCode : Nat
+Concise.SignedIncidenceSolution.jointCore_accepted :
+  Eq.{1}
+    (Concise.CubicCheckerCore.check Concise.SignedIncidenceSolution.jointCoreCertificate
+      Concise.SignedIncidenceSolution.jointCoreFormula)
+    true
+Concise.SignedIncidenceSolution.jointCode_accepted :
+  Eq.{1}
+    (Drk.Logicality.NativeArithmetic.checkTraceProofCode Concise.SignedIncidenceSolution.jointCode
+      (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.SignedIncidenceSolution.jointFormula))
+    true
+Concise.SignedIncidenceSolution.joint_formulas_of_accepted (code : Nat)
+  (h :
+    Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode code
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.SignedIncidenceSolution.jointFormula))
+      true) :
+  And (Concise.CubicCheckerCore.Holds Concise.IncidenceCertificateCore.additionFormula)
+    (And (Concise.CubicCheckerCore.Holds Concise.IncidenceCertificateCore.multiplicationFormula)
+      (And (Concise.CubicCheckerCore.Holds Concise.IncidenceNegSubCore.negationFormula)
+        (Concise.CubicCheckerCore.Holds Concise.IncidenceNegSubCore.subtractionFormula)))
+Concise.SignedIncidenceSolution.addition_of_accepted (code : Nat)
+  (h :
+    Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode code
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.SignedIncidenceSolution.jointFormula))
+      true)
+  (x y : Complex) :
+  Eq.{1}
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.coordinates x y)
+      Concise.ProjectiveArithmetic.addConstruction)
+    (Concise.ProjectiveArithmetic.numberPoint (HAdd.hAdd.{0, 0, 0} x y))
+Concise.SignedIncidenceSolution.multiplication_of_accepted (code : Nat)
+  (h :
+    Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode code
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.SignedIncidenceSolution.jointFormula))
+      true)
+  (x y : Complex) :
+  Eq.{1}
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.coordinates x y)
+      Concise.ProjectiveArithmetic.mulConstruction)
+    (Concise.ProjectiveArithmetic.numberPoint (HMul.hMul.{0, 0, 0} x y))
+Concise.SignedIncidenceSolution.negation_of_accepted (code : Nat)
+  (h :
+    Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode code
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.SignedIncidenceSolution.jointFormula))
+      true)
+  (x y : Complex) :
+  Eq.{1}
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.coordinates x y)
+      Concise.ProjectiveArithmetic.negConstruction)
+    (Concise.ProjectiveArithmetic.numberPoint (Neg.neg.{0} x))
+Concise.SignedIncidenceSolution.subtraction_of_accepted (code : Nat)
+  (h :
+    Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode code
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.SignedIncidenceSolution.jointFormula))
+      true)
+  (x y : Complex) :
+  Eq.{1}
+    (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.coordinates x y)
+      Concise.ProjectiveArithmetic.subConstruction)
+    (Concise.ProjectiveArithmetic.numberPoint (HSub.hSub.{0, 0, 0} x y))
+Concise.SignedIncidenceSolution.CarriedCoordinates.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (x y : Complex) : Prop
+Concise.SignedIncidenceSolution.carried_coordinates_of_formulas.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (x y : Complex)
+  (ha : Concise.CubicCheckerCore.Holds Concise.IncidenceCertificateCore.additionFormula)
+  (hm : Concise.CubicCheckerCore.Holds Concise.IncidenceCertificateCore.multiplicationFormula)
+  (hn : Concise.CubicCheckerCore.Holds Concise.IncidenceNegSubCore.negationFormula)
+  (hd : Concise.CubicCheckerCore.Holds Concise.IncidenceNegSubCore.subtractionFormula) :
+  Concise.SignedIncidenceSolution.CarriedCoordinates.{u_1} s hs x y
+Concise.SignedIncidenceSolution.carried_coordinates_of_accepted.{u_1} {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (code : Nat)
+  (h :
+    Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode code
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.SignedIncidenceSolution.jointFormula))
+      true)
+  (x y : Complex) : Concise.SignedIncidenceSolution.CarriedCoordinates.{u_1} s hs x y
+Concise.SignedIncidenceSolution.storedCoordinate {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.SignedIncidenceSolution.jointFormula) (j : Nat) :
+  Complex
+Concise.SignedIncidenceSolution.storedCoordinate_eq_origin {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.SignedIncidenceSolution.jointFormula) (j : Nat) :
+  Eq.{1} (Concise.SignedIncidenceSolution.storedCoordinate h j)
+    (Drk.Logicality.NativeArithmetic.readOrigin
+      (Drk.FPL.GlobalReturnSuccessor.State.content.{0} (Concise.CarriedCertificate.packetState h)
+        (Sum.inr.{0, 0} (HAdd.hAdd.{0, 0, 0} j 2))))
+Concise.SignedIncidenceSolution.storedCoordinate_eq_nat {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.SignedIncidenceSolution.jointFormula) (j : Nat) :
+  Eq.{1} (Concise.SignedIncidenceSolution.storedCoordinate h j) ↑(ρ j)
+Concise.SignedIncidenceSolution.stored_section {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.SignedIncidenceSolution.jointFormula) (j : Nat) :
+  Eq.{1}
+    (Drk.FPL.GlobalReturnSuccessor.State.content.{0} (Concise.CarriedCertificate.packetState h)
+      (Sum.inr.{0, 0} (HAdd.hAdd.{0, 0, 0} j 2)))
+    (Drk.Logicality.NativeArithmetic.naturalSection compact (ρ j))
+Concise.SignedIncidenceSolution.stored_point_class {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.SignedIncidenceSolution.jointFormula) (j : Nat) :
+  Eq.{1}
+    (Concise.CarriedInterpretation.classOf.{0} (Concise.CarriedCertificate.packetState h) ⋯
+      (Concise.CarriedInterpretation.fromNumber.{0} (Concise.CarriedCertificate.packetState h) ⋯
+        (Subtype.mk.{1}
+          (Concise.ProjectiveArithmetic.numberPoint (Concise.SignedIncidenceSolution.storedCoordinate h j)) ⋯)))
+    (Concise.StoredFactorTransport.packetValues h j)
+Concise.SignedIncidenceSolution.coordinates_of_member {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.SignedIncidenceSolution.jointFormula) (i j : Nat) :
+  Concise.SignedIncidenceSolution.CarriedCoordinates.{0} (Concise.CarriedCertificate.packetState h) ⋯
+    (Concise.SignedIncidenceSolution.storedCoordinate h i) (Concise.SignedIncidenceSolution.storedCoordinate h j)
+Concise.SignedIncidenceSolution.HistoryCoordinates {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.SignedIncidenceSolution.jointFormula)
+  (n i j : Nat) : Prop
+Concise.SignedIncidenceSolution.coordinates_in_history {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.SignedIncidenceSolution.jointFormula)
+  (n i j : Nat) : Concise.SignedIncidenceSolution.HistoryCoordinates h n i j
+Concise.SignedIncidenceSolution.solution_member (compact : Bool) (ρ : Nat → Nat) :
+  ∃ source,
+    Concise.SolutionMembership.ProofMember source ρ Concise.SignedIncidenceSolution.jointCode
+      Concise.SignedIncidenceSolution.jointFormula
+Concise.SignedIncidenceSolution.solution_member_history (compact : Bool) (ρ : Nat → Nat) :
+  ∃ source,
+    ∃ (h :
+      Concise.SolutionMembership.ProofMember source ρ Concise.SignedIncidenceSolution.jointCode
+        Concise.SignedIncidenceSolution.jointFormula),
+      And
+        (Concise.Geometry.History.{0}
+          (Drk.Logicality.NativeArithmetic.traceCertificatePacket source ρ Concise.SignedIncidenceSolution.jointCode
+            Concise.SignedIncidenceSolution.jointFormula)
+          (Prod.mk.{0, 0}
+            (fun n =>
+              Drk.Logicality.Datum.orbit.{0} (Drk.Logicality.NativeArithmetic.executionDatum compact) n
+                (Drk.Logicality.NativeArithmetic.traceCertificatePacket source ρ
+                  Concise.SignedIncidenceSolution.jointCode Concise.SignedIncidenceSolution.jointFormula))
+            fun x => (↑(Concise.Geometry.solution.{0} (Sum.{0, 0} Nat Nat))).1 compact))
+        (∀ (n i j : Nat), Concise.SignedIncidenceSolution.HistoryCoordinates h n i j)

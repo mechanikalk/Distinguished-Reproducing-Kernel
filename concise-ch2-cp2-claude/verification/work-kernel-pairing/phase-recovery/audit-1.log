@@ -1,0 +1,108 @@
+All 18 phase-owned declarations audited; 8 core exclusions and 9 positive route requirements passed
+Concise.PhaseRecovery.form_eq_of_anchor_ball_cubes
+  (B C : Concise.ArbitraryHermitianGeometry.HermitianForm.{0} Concise.HermitianCycles.Homogeneous)
+  (ha :
+    Eq.{1} ((B Concise.NoncompactPairing.anchor) Concise.NoncompactPairing.anchor)
+      ((C Concise.NoncompactPairing.anchor) Concise.NoncompactPairing.anchor))
+  (hc : Ne.{1} ((C Concise.NoncompactPairing.anchor) Concise.NoncompactPairing.anchor) 0)
+  (h :
+    ∀ (u : Concise.HyperbolicTopology.Ball),
+      Eq.{1}
+        (HPow.hPow.{0, 0, 0} ((B (Concise.HermitianCycles.affineLift ↑u)) (Concise.HermitianCycles.affineLift ↑u)) 3)
+        (HPow.hPow.{0, 0, 0} ((C (Concise.HermitianCycles.affineLift ↑u)) (Concise.HermitianCycles.affineLift ↑u)) 3)) :
+  Eq.{1} B C
+Concise.PhaseRecovery.BallKernelCompatible (compact : Bool)
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm.{0} Concise.HermitianCycles.Homogeneous) : Prop
+Concise.PhaseRecovery.kernel_diagonal_cubes (compact : Bool)
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm.{0} Concise.HermitianCycles.Homogeneous)
+  (h : Concise.PhaseRecovery.BallKernelCompatible compact B) (u : Concise.HyperbolicTopology.Ball) :
+  Eq.{1} (HPow.hPow.{0, 0, 0} ((B (Concise.HermitianCycles.affineLift ↑u)) (Concise.HermitianCycles.affineLift ↑u)) 3)
+    (HPow.hPow.{0, 0, 0}
+      (((Concise.GenericTraceProjectors.signedForm compact) (Concise.HermitianCycles.affineLift ↑u))
+        (Concise.HermitianCycles.affineLift ↑u))
+      3)
+Concise.PhaseRecovery.signed_anchor (compact : Bool) :
+  Eq.{1}
+    (((Concise.GenericTraceProjectors.signedForm compact) Concise.NoncompactPairing.anchor)
+      Concise.NoncompactPairing.anchor)
+    1
+Concise.PhaseRecovery.kernel_anchor_cube (compact : Bool)
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm.{0} Concise.HermitianCycles.Homogeneous)
+  (h : Concise.PhaseRecovery.BallKernelCompatible compact B) :
+  Eq.{1} (HPow.hPow.{0, 0, 0} ((B Concise.NoncompactPairing.anchor) Concise.NoncompactPairing.anchor) 3) 1
+Concise.PhaseRecovery.kernel_anchor_nonzero (compact : Bool)
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm.{0} Concise.HermitianCycles.Homogeneous)
+  (h : Concise.PhaseRecovery.BallKernelCompatible compact B) :
+  Ne.{1} ((B Concise.NoncompactPairing.anchor) Concise.NoncompactPairing.anchor) 0
+Concise.PhaseRecovery.kernel_pairing_phase (compact : Bool)
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm.{0} Concise.HermitianCycles.Homogeneous)
+  (h : Concise.PhaseRecovery.BallKernelCompatible compact B) :
+  Eq.{1} B
+    (HSMul.hSMul.{0, 0, 0} ((B Concise.NoncompactPairing.anchor) Concise.NoncompactPairing.anchor)
+      (Concise.GenericTraceProjectors.signedForm compact))
+Concise.PhaseRecovery.kernel_compatible_of_phase (compact : Bool) (c : Complex)
+  (hc : Eq.{1} (HPow.hPow.{0, 0, 0} c 3) 1) :
+  Concise.PhaseRecovery.BallKernelCompatible compact
+    (HSMul.hSMul.{0, 0, 0} c (Concise.GenericTraceProjectors.signedForm compact))
+Concise.PhaseRecovery.kernel_pairing_classification (compact : Bool)
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm.{0} Concise.HermitianCycles.Homogeneous) :
+  Iff (Concise.PhaseRecovery.BallKernelCompatible compact B)
+    (∃ c,
+      And (Eq.{1} (HPow.hPow.{0, 0, 0} c 3) 1)
+        (Eq.{1} B (HSMul.hSMul.{0, 0, 0} c (Concise.GenericTraceProjectors.signedForm compact))))
+Concise.PhaseRecovery.kernel_pairing_normalized (compact : Bool)
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm.{0} Concise.HermitianCycles.Homogeneous)
+  (h : Concise.PhaseRecovery.BallKernelCompatible compact B) :
+  Eq.{1} (HSMul.hSMul.{0, 0, 0} (Inv.inv.{0} ((B Concise.NoncompactPairing.anchor) Concise.NoncompactPairing.anchor)) B)
+    (Concise.GenericTraceProjectors.signedForm compact)
+Concise.PhaseRecovery.kernel_normalized_hermitian (compact : Bool)
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm.{0} Concise.HermitianCycles.Homogeneous)
+  (h : Concise.PhaseRecovery.BallKernelCompatible compact B) (x y : Concise.HermitianCycles.Homogeneous) :
+  Eq.{1}
+    (((HSMul.hSMul.{0, 0, 0} (Inv.inv.{0} ((B Concise.NoncompactPairing.anchor) Concise.NoncompactPairing.anchor)) B) y)
+      x)
+    (star.{0}
+      (((HSMul.hSMul.{0, 0, 0} (Inv.inv.{0} ((B Concise.NoncompactPairing.anchor) Concise.NoncompactPairing.anchor)) B)
+          x)
+        y))
+Concise.PhaseRecovery.projector_scalar
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm.{0} Concise.HermitianCycles.Homogeneous) (c : Complex)
+  (hc : Ne.{1} c 0) (p : Concise.HermitianCycles.Homogeneous) :
+  Eq.{1} (Concise.GenericTraceProjectors.projector.{0} (HSMul.hSMul.{0, 0, 0} c B) p)
+    (Concise.GenericTraceProjectors.projector.{0} B p)
+Concise.PhaseRecovery.kernel_projector (compact : Bool)
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm.{0} Concise.HermitianCycles.Homogeneous)
+  (h : Concise.PhaseRecovery.BallKernelCompatible compact B) (p : Concise.HermitianCycles.Homogeneous) :
+  Eq.{1} (Concise.GenericTraceProjectors.projector.{0} B p)
+    (Concise.GenericTraceProjectors.projector.{0} (Concise.GenericTraceProjectors.signedForm compact) p)
+Concise.PhaseRecovery.kernel_form_ratio (compact : Bool)
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm.{0} Concise.HermitianCycles.Homogeneous)
+  (h : Concise.PhaseRecovery.BallKernelCompatible compact B) (x y z w : Concise.HermitianCycles.Homogeneous) :
+  Eq.{1} (HDiv.hDiv.{0, 0, 0} ((B x) y) ((B z) w))
+    (HDiv.hDiv.{0, 0, 0} (((Concise.GenericTraceProjectors.signedForm compact) x) y)
+      (((Concise.GenericTraceProjectors.signedForm compact) z) w))
+Concise.PhaseRecovery.kernel_zero_iff (compact : Bool)
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm.{0} Concise.HermitianCycles.Homogeneous)
+  (h : Concise.PhaseRecovery.BallKernelCompatible compact B) (x y : Concise.HermitianCycles.Homogeneous) :
+  Iff (Eq.{1} ((B x) y) 0) (Eq.{1} (((Concise.GenericTraceProjectors.signedForm compact) x) y) 0)
+Concise.PhaseRecovery.kernel_projection_exists_unique (compact : Bool)
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm.{0} Concise.HermitianCycles.Homogeneous)
+  (h : Concise.PhaseRecovery.BallKernelCompatible compact B) (x p : Concise.HermitianCycles.Homogeneous)
+  (hp : Ne.{1} ((B p) p) 0) :
+  ExistsUnique.{1} fun y => And (Eq.{1} ((B y) p) 0) (∃ a, Eq.{1} (HSub.hSub.{0, 0, 0} x y) (HSMul.hSMul.{0, 0, 0} a p))
+Concise.PhaseRecovery.kernel_quadrance_spread (compact : Bool)
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm.{0} Concise.HermitianCycles.Homogeneous)
+  (h : Concise.PhaseRecovery.BallKernelCompatible compact B) (x p : Concise.HermitianCycles.Homogeneous) :
+  And
+    (Eq.{1}
+      (HDiv.hDiv.{0, 0, 0}
+        ((B (HSub.hSub.{0, 0, 0} x ((Concise.GenericTraceProjectors.projector.{0} B p) x)))
+          (HSub.hSub.{0, 0, 0} x ((Concise.GenericTraceProjectors.projector.{0} B p) x)))
+        ((B x) x))
+      (Concise.QuadranceSpread.quadrance compact x p))
+    (Eq.{1}
+      (HDiv.hDiv.{0, 0, 0}
+        ((B ((Concise.GenericTraceProjectors.projector.{0} B p) x))
+          ((Concise.GenericTraceProjectors.projector.{0} B p) x))
+        ((B x) x))
+      (Concise.QuadranceSpread.pointLineSpread compact x p))

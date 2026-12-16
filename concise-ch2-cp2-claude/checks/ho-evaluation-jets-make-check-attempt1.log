@@ -1,0 +1,69 @@
+python3 scripts/verify_sources.py
+Verified 76 imported files and all three publication checksums.
+lake build
+✔ [3817/3821] Built Drk.Papers.NoFreeParameters.EvaluationHorizontalJet (26s)
+✔ [3818/3821] Built Drk.Papers.NoFreeParameters.CompactMixedCoefficientJets (39s)
+✔ [3819/3821] Built Drk.Papers.NoFreeParameters (14s)
+✔ [3820/3821] Built Drk (2.9s)
+Build completed successfully (3821 jobs).
+python3 scripts/check_lean_axioms.py
+Lean checks: 293 targets; 4 Lake worker threads; incremental build.
+ℹ [4021/4039] Built checks.ClosureChecks (21s)
+error: checks/CompactMixedCoefficientJetsChecks.lean:30:2: Tactic `rfl` failed: The left-hand side
+error: checks/CompactMixedCoefficientJetsChecks.lean:36:60: Tactic `rfl` failed: The left-hand side
+error: checks/CompactMixedCoefficientJetsChecks.lean:36:60: Tactic `rfl` failed: The left-hand side
+error: checks/CompactMixedCoefficientJetsChecks.lean:36:60: Tactic `rfl` failed: The left-hand side
+error: checks/CompactMixedCoefficientJetsChecks.lean:36:60: Tactic `rfl` failed: The left-hand side
+error: checks/CompactMixedCoefficientJetsChecks.lean:36:60: Tactic `rfl` failed: The left-hand side
+error: checks/CompactMixedCoefficientJetsChecks.lean:36:60: Tactic `rfl` failed: The left-hand side
+error: checks/CompactMixedCoefficientJetsChecks.lean:36:60: Tactic `rfl` failed: The left-hand side
+error: checks/CompactMixedCoefficientJetsChecks.lean:36:60: Tactic `rfl` failed: The left-hand side
+error: checks/CompactMixedCoefficientJetsChecks.lean:36:60: Tactic `rfl` failed: The left-hand side
+error: checks/CompactMixedCoefficientJetsChecks.lean:36:60: Tactic `rfl` failed: The left-hand side
+error: checks/CompactMixedCoefficientJetsChecks.lean:42:4: Tactic `rfl` failed: The left-hand side
+error: Lean exited with code 1
+ℹ [4114/4115] Built checks.SelectionChecks (30s)
+ℹ [4115/4115] Built checks.EvaluationHorizontalJetChecks (33s)
+error: build failed
+Lake build failed (exit 1); log: /Users/socrates/projects/physics/fpl/v2/.lake/check-audit/lake-build.log
+
+⊢ ↑(calculatedMatrix 8 9) = 1
+info: checks/CompactMixedCoefficientJetsChecks.lean:58:0: 'Drk.FPL.CompactMixedCoefficientJets.coefficient_matrix_calculated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: checks/CompactMixedCoefficientJetsChecks.lean:59:0: 'Drk.FPL.CompactMixedCoefficientJets.selected_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/CompactMixedCoefficientJetsChecks.lean:60:0: 'Drk.FPL.CompactMixedCoefficientJets.eq_zero_of_jet_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/CompactMixedCoefficientJetsChecks.lean:61:0: 'Drk.FPL.CompactMixedCoefficientJets.jet_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+ℹ [4114/4115] Built checks.SelectionChecks (30s)
+info: checks/SelectionChecks.lean:32:0: 'Drk.FPL.BoundaryTest.omega_unitary_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:33:0: 'Drk.FPL.BoundaryTest.bracket_unitary_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:34:0: 'Drk.FPL.BoundaryTest.vertical_axis_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:35:0: 'Drk.FPL.BoundaryTest.center_preserved_by_bracket_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:36:0: 'Drk.FPL.BoundaryTest.omega_mul_I_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:37:0: 'Drk.FPL.BoundaryTest.central_iff_horizontal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:38:0: 'Drk.FPL.BoundaryTest.vertical_axis_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:39:0: 'Drk.FPL.BoundaryTest.phase_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:40:0: 'Drk.FPL.BoundaryTest.invariant_real_linear_readout_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:41:0: 'Drk.FPL.BoundaryTest.horizontal_complex_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:42:0: 'Drk.FPL.BoundaryTest.ch3_center_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:43:0: 'Drk.FPL.BallNormalization.normalized_radial_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:44:0: 'Drk.FPL.BallNormalization.cutoffPrimitive_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:45:0: 'Drk.FPL.BallNormalization.cutoffPrimitive_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:46:0: 'Drk.FPL.BallNormalization.cutoffPrimitive_at_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:47:0: 'Drk.FPL.BallNormalization.raw_radial_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/SelectionChecks.lean:48:0: 'Drk.FPL.BallNormalization.raw_radial_cutoff_tendsto_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4115/4115] Built checks.EvaluationHorizontalJetChecks (33s)
+info: checks/EvaluationHorizontalJetChecks.lean:141:0: 'Drk.FPL.EvaluationHorizontalJet.horizontal_insertion_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/EvaluationHorizontalJetChecks.lean:142:0: 'Drk.FPL.EvaluationHorizontalJet.metric_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/EvaluationHorizontalJetChecks.lean:143:0: 'Drk.FPL.EvaluationHorizontalJet.metric_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/EvaluationHorizontalJetChecks.lean:144:0: 'Drk.FPL.EvaluationHorizontalJet.normalized_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/EvaluationHorizontalJetChecks.lean:145:0: 'Drk.FPL.EvaluationHorizontalJet.projector_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/EvaluationHorizontalJetChecks.lean:146:0: 'Drk.FPL.EvaluationHorizontalJet.projector_response_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/EvaluationHorizontalJetChecks.lean:147:0: 'Drk.FPL.EvaluationHorizontalJet.complement_value_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/EvaluationHorizontalJetChecks.lean:148:0: 'Drk.FPL.EvaluationHorizontalJet.horizontal_moving_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/EvaluationHorizontalJetChecks.lean:149:0: 'Drk.FPL.EvaluationHorizontalJet.metric_moving_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+Some required targets logged failures:
+- checks.CompactMixedCoefficientJetsChecks
+error: build failed
+make: *** [lean] Error 1

@@ -1,0 +1,85 @@
+def incidence_validity_specs(by_name):
+    """Literal existing-coefficient routes; new geometric Valid encoding is not claimed."""
+    specs = __SPECS__
+    for config in specs.values():
+        config["forbidden_expanded"] = set(config["forbidden"]) | {
+            name for name in by_name
+            if any(name.startswith(prefix) for prefix in config["forbidden_prefixes"])}
+    return specs
+
+
+def incidence_validity_audit(rows, construction, source_paths):
+    """Exact new ownership and actual proof/member routes, preserving the scalar boundary."""
+    by_name = {row["name"]: row for row in rows}
+    if len(by_name) != len(rows):
+        raise AuditError("Duplicate incidence-validity declaration")
+    expected_sources = __EXPECTED_SOURCES__
+    if set(source_paths) != set(expected_sources):
+        raise AuditError("Incidence-validity source cohort differs from the reviewed112 paths")
+    forbidden_modules = {"Concise.ConstructionValidityCore", "Concise.ConstructionValiditySemantics",
+                         "Concise.ConstructionValiditySolution"}
+    if forbidden_modules & {row["module"] for row in rows}:
+        raise AuditError("Unpromoted per-node certificate prototype imported")
+    expected = __OWNED__
+    owned = {row["name"]: row for row in rows if row["module"] == "Concise.IncidenceValidity"}
+    if owned.keys() != expected.keys():
+        raise AuditError("IncidenceValidity exact16-owner inventory differs")
+    for name, required in expected.items():
+        row = owned[name]
+        if (not row["axioms_audited"] or row["kind"] != required["kind"] or
+                sorted(row["axioms"]) != required["axioms"]):
+            raise AuditError(f"IncidenceValidity kind/axiom contract differs: {name}")
+    cache = {}
+    def closure(root):
+        if root not in cache:
+            seen, pending = set(), [root]
+            while pending:
+                name = pending.pop()
+                if name in seen:
+                    continue
+                row = by_name.get(name)
+                if row is None:
+                    raise AuditError(f"Missing incidence-validity dependency: {name}")
+                seen.add(name)
+                pending.extend(row["type_references"])
+                pending.extend(row["body_references"])
+            cache[root] = seen
+        return cache[root]
+    owned_forbidden = set(__OWNED_FORBIDDEN__)
+    unknown = owned_forbidden - by_name.keys()
+    if unknown:
+        raise AuditError(f"Unknown incidence-validity exclusions: {sorted(unknown)}")
+    for name in owned:
+        if owned_forbidden & closure(name):
+            raise AuditError(f"Old validity proof or fixed certificate supplies bridge: {name}")
+    specs = incidence_validity_specs(by_name)
+    counts = Counter(config["group"] for config in specs.values())
+    if counts != {"bridge": 14, "actual_proof": 5, "consumer": 20}:
+        raise AuditError("Incidence-validity route partition differs")
+    selected = {}
+    for root, config in specs.items():
+        row = by_name.get(root)
+        if row is None or not row["axioms_audited"]:
+            raise AuditError(f"Missing audited incidence-validity endpoint: {root}")
+        required, forbidden = set(config["required"]), config["forbidden_expanded"]
+        body = set(config["direct_body"])
+        unknown = ({root} | required | forbidden | body) - by_name.keys()
+        if unknown:
+            raise AuditError(f"Unknown incidence-validity route names: {sorted(unknown)}")
+        reached = closure(root)
+        if required - reached or forbidden & reached or body - set(row["body_references"]):
+            raise AuditError(f"Wrong incidence-validity route {root}: "
+                             f"missing={sorted(required-reached)}, forbidden={sorted(forbidden & reached)}, "
+                             f"missing_direct={sorted(body-set(row['body_references']))}")
+        result = {"local_dependency_count": len(reached), "required_present": sorted(required),
+                  "forbidden_absent": sorted(forbidden)}
+        if config["group"] == "bridge" and construction["routes"].get(root) != result:
+            raise AuditError(f"New geometry route not independently reconciled: {root}")
+        selected[root] = dict(result, group=config["group"], kind=row["kind"],
+                              axioms=row["axioms"], direct_body_required_present=sorted(body))
+    return {"owned_module": {"module": "Concise.IncidenceValidity", "declaration_count": len(owned),
+                "axiom_union": sorted({a for row in owned.values() for a in row["axioms"]})},
+            "owned_exclusions": sorted(owned_forbidden), "source_count": len(source_paths),
+            "unpromoted_prototype_modules_absent": sorted(forbidden_modules),
+            "routes": selected, "route_counts": dict(counts),
+            "scope": "For the exact typed incidence AST, whole-tree Valid is equivalent to nonzero output by cross-product zero absorption. Existing coefficient truth supplies validity for six arithmetic operations and finite powers in actual consumer/member/history proofs. Projective division excludes simultaneous zero inputs; finite division retains its nonzero denominator domain. Existing scalar/module/Nat foundations remain; coefficient-formula membership is not direct native encoding or membership of geometric Valid. Full imported dependency checks remain in the frozen private audits."}

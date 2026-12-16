@@ -1,0 +1,51 @@
+All 16 phase-owned declarations audited; 1 core exclusions and 7 positive route requirements passed
+Concise.PhaseAmbiguity.zeta : Complex
+Concise.PhaseAmbiguity.zeta_cube : Eq.{1} (HPow.hPow.{0, 0, 0} Concise.PhaseAmbiguity.zeta 3) 1
+Concise.PhaseAmbiguity.zeta_ne_one : Ne.{1} Concise.PhaseAmbiguity.zeta 1
+Concise.PhaseAmbiguity.phaseForm (compact : Bool) :
+  Concise.ArbitraryHermitianGeometry.HermitianForm.{0} Concise.HermitianCycles.Homogeneous
+Concise.PhaseAmbiguity.phaseForm_compatible (compact : Bool) :
+  Concise.PhaseRecovery.BallKernelCompatible compact (Concise.PhaseAmbiguity.phaseForm compact)
+Concise.PhaseAmbiguity.phaseForm_ne_signed (compact : Bool) :
+  Ne.{1} (Concise.PhaseAmbiguity.phaseForm compact) (Concise.GenericTraceProjectors.signedForm compact)
+Concise.PhaseAmbiguity.phaseForm_normalized (compact : Bool) :
+  Eq.{1}
+    (HSMul.hSMul.{0, 0, 0}
+      (Inv.inv.{0}
+        (((Concise.PhaseAmbiguity.phaseForm compact) Concise.NoncompactPairing.anchor)
+          Concise.NoncompactPairing.anchor))
+      (Concise.PhaseAmbiguity.phaseForm compact))
+    (Concise.GenericTraceProjectors.signedForm compact)
+Concise.PhaseAmbiguity.phaseForm_projector (compact : Bool) (p : Concise.HermitianCycles.Homogeneous) :
+  Eq.{1} (Concise.GenericTraceProjectors.projector.{0} (Concise.PhaseAmbiguity.phaseForm compact) p)
+    (Concise.GenericTraceProjectors.projector.{0} (Concise.GenericTraceProjectors.signedForm compact) p)
+Concise.PhaseAmbiguity.phaseForm_quadrance_spread (compact : Bool) (x p : Concise.HermitianCycles.Homogeneous) :
+  And
+    (Eq.{1}
+      (HDiv.hDiv.{0, 0, 0}
+        (((Concise.PhaseAmbiguity.phaseForm compact)
+            (HSub.hSub.{0, 0, 0} x
+              ((Concise.GenericTraceProjectors.projector.{0} (Concise.PhaseAmbiguity.phaseForm compact) p) x)))
+          (HSub.hSub.{0, 0, 0} x
+            ((Concise.GenericTraceProjectors.projector.{0} (Concise.PhaseAmbiguity.phaseForm compact) p) x)))
+        (((Concise.PhaseAmbiguity.phaseForm compact) x) x))
+      (Concise.QuadranceSpread.quadrance compact x p))
+    (Eq.{1}
+      (HDiv.hDiv.{0, 0, 0}
+        (((Concise.PhaseAmbiguity.phaseForm compact)
+            ((Concise.GenericTraceProjectors.projector.{0} (Concise.PhaseAmbiguity.phaseForm compact) p) x))
+          ((Concise.GenericTraceProjectors.projector.{0} (Concise.PhaseAmbiguity.phaseForm compact) p) x))
+        (((Concise.PhaseAmbiguity.phaseForm compact) x) x))
+      (Concise.QuadranceSpread.pointLineSpread compact x p))
+Concise.PhaseAmbiguity.raw_pairing_ambiguity (compact : Bool) :
+  ∃ B,
+    And (Concise.PhaseRecovery.BallKernelCompatible compact B)
+      (And (Ne.{1} B (Concise.GenericTraceProjectors.signedForm compact))
+        (And
+          (Eq.{1}
+            (HSMul.hSMul.{0, 0, 0} (Inv.inv.{0} ((B Concise.NoncompactPairing.anchor) Concise.NoncompactPairing.anchor))
+              B)
+            (Concise.GenericTraceProjectors.signedForm compact))
+          (∀ (p : Concise.HermitianCycles.Homogeneous),
+            Eq.{1} (Concise.GenericTraceProjectors.projector.{0} B p)
+              (Concise.GenericTraceProjectors.projector.{0} (Concise.GenericTraceProjectors.signedForm compact) p))))

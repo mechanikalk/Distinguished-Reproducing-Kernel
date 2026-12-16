@@ -1,0 +1,187 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/elaboration/NativeJointElaborationCorrect.lean:34:49: error: unsolved goals
+case bound
+a✝ : Nat
+Γ : List Ty
+⊢ (lookupVar Γ a✝).bind (Option.map Sigma.fst ∘ fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩) =
+    lookup Γ a✝
+
+case neg
+a✝ : Term
+a_ih✝ : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝) = infer Γ a✝
+Γ : List Ty
+⊢ (elaborate Γ a✝).bind
+      (Option.map Sigma.fst ∘ fun __do_lift =>
+        (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+          some ⟨Ty.scalar, __do_lift.neg⟩) =
+    if infer Γ a✝ = some Ty.scalar then some Ty.scalar else none
+
+case add
+a✝¹ a✝ : Term
+a_ih✝¹ : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝¹) = infer Γ a✝¹
+a_ih✝ : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝) = infer Γ a✝
+Γ : List Ty
+⊢ (elaborate Γ a✝¹).bind
+      (Option.map Sigma.fst ∘ fun __do_lift =>
+        (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+          (elaborate Γ a✝).bind fun __do_lift_1 =>
+            (if h : __do_lift_1.fst = Ty.scalar then some (h ▸ __do_lift_1.snd) else none).bind fun __do_lift_2 =>
+              some ⟨Ty.scalar, __do_lift.add __do_lift_2⟩) =
+    if infer Γ a✝¹ = some Ty.scalar ∧ infer Γ a✝ = some Ty.scalar then some Ty.scalar else none
+
+case mul
+a✝¹ a✝ : Term
+a_ih✝¹ : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝¹) = infer Γ a✝¹
+a_ih✝ : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝) = infer Γ a✝
+Γ : List Ty
+⊢ (elaborate Γ a✝¹).bind
+      (Option.map Sigma.fst ∘ fun __do_lift =>
+        (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+          (elaborate Γ a✝).bind fun __do_lift_1 =>
+            (if h : __do_lift_1.fst = Ty.scalar then some (h ▸ __do_lift_1.snd) else none).bind fun __do_lift_2 =>
+              some ⟨Ty.scalar, __do_lift.mul __do_lift_2⟩) =
+    if infer Γ a✝¹ = some Ty.scalar ∧ infer Γ a✝ = some Ty.scalar then some Ty.scalar else none
+
+case inv
+a✝ : Term
+a_ih✝ : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝) = infer Γ a✝
+Γ : List Ty
+⊢ (elaborate Γ a✝).bind
+      (Option.map Sigma.fst ∘ fun __do_lift =>
+        (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+          some ⟨Ty.scalar, __do_lift.inv⟩) =
+    if infer Γ a✝ = some Ty.scalar then some Ty.scalar else none
+
+case star
+a✝ : Term
+a_ih✝ : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝) = infer Γ a✝
+Γ : List Ty
+⊢ (elaborate Γ a✝).bind
+      (Option.map Sigma.fst ∘ fun __do_lift =>
+        (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+          some ⟨Ty.scalar, __do_lift.star⟩) =
+    if infer Γ a✝ = some Ty.scalar then some Ty.scalar else none
+
+case pair
+a✝¹ a✝ : Term
+a_ih✝¹ : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝¹) = infer Γ a✝¹
+a_ih✝ : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝) = infer Γ a✝
+Γ : List Ty
+⊢ (elaborate Γ a✝¹).bind
+      (Option.map Sigma.fst ∘ fun __discr =>
+        (elaborate Γ a✝).bind fun __discr_1 => some ⟨__discr.fst.prod __discr_1.fst, __discr.snd.pair __discr_1.snd⟩) =
+    (infer Γ a✝¹).bind fun __do_lift => (infer Γ a✝).bind fun __do_lift_1 => some (__do_lift.prod __do_lift_1)
+
+case fst
+a✝ : Term
+a_ih✝ : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝) = infer Γ a✝
+Γ : List Ty
+⊢ (elaborate Γ a✝).bind
+      (Option.map Sigma.fst ∘ fun __discr =>
+        match __discr with
+        | ⟨a.prod a_1, t⟩ => some ⟨a, t.fst⟩
+        | x => none) =
+    match infer Γ a✝ with
+    | some (a.prod a_1) => some a
+    | x => none
+
+case snd
+a✝ : Term
+a_ih✝ : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝) = infer Γ a✝
+Γ : List Ty
+⊢ (elaborate Γ a✝).bind
+      (Option.map Sigma.fst ∘ fun __discr =>
+        match __discr with
+        | ⟨a.prod b, t⟩ => some ⟨b, t.snd⟩
+        | x => none) =
+    match infer Γ a✝ with
+    | some (a.prod b) => some b
+    | x => none
+
+case lam
+a✝¹ : Ty
+a✝ : Term
+a_ih✝ : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝) = infer Γ a✝
+Γ : List Ty
+⊢ (elaborate (a✝¹ :: Γ) a✝).bind (Option.map Sigma.fst ∘ fun __discr => some ⟨a✝¹.arrow __discr.fst, __discr.snd.lam⟩) =
+    (infer (a✝¹ :: Γ) a✝).bind fun __do_lift => some (a✝¹.arrow __do_lift)
+
+case app
+a✝¹ a✝ : Term
+a_ih✝¹ : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝¹) = infer Γ a✝¹
+a_ih✝ : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝) = infer Γ a✝
+Γ : List Ty
+⊢ (elaborate Γ a✝¹).bind
+      (Option.map Sigma.fst ∘ fun __discr =>
+        match __discr with
+        | ⟨a.arrow b, f⟩ =>
+          (elaborate Γ a✝).bind fun __do_lift =>
+            (if h : __do_lift.fst = a then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+              some ⟨b, f.app __do_lift⟩
+        | x => none) =
+    match infer Γ a✝¹, infer Γ a✝ with
+    | some (a.arrow b), some a' => if a = a' then some b else none
+    | x, x_1 => none
+
+case cons
+a✝¹ a✝ : Term
+a_ih✝¹ : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝¹) = infer Γ a✝¹
+a_ih✝ : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝) = infer Γ a✝
+Γ : List Ty
+⊢ (elaborate Γ a✝¹).bind
+      (Option.map Sigma.fst ∘ fun __discr =>
+        (elaborate Γ a✝).bind fun __do_lift =>
+          (if h : __do_lift.fst = __discr.fst.list then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+            some ⟨__discr.fst.list, __discr.snd.cons __do_lift⟩) =
+    match infer Γ a✝¹, infer Γ a✝ with
+    | some t, some t'.list => if t = t' then some t'.list else none
+    | x, x_1 => none
+
+case map
+a✝¹ a✝ : Term
+a_ih✝¹ : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝¹) = infer Γ a✝¹
+a_ih✝ : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝) = infer Γ a✝
+Γ : List Ty
+⊢ (elaborate Γ a✝¹).bind
+      (Option.map Sigma.fst ∘ fun __discr =>
+        match __discr with
+        | ⟨a.list, xs⟩ => (elaborate (a :: Γ) a✝).bind fun __discr => some ⟨__discr.fst.list, xs.map __discr.snd⟩
+        | x => none) =
+    match infer Γ a✝¹ with
+    | some a.list => (infer (a :: Γ) a✝).bind fun __do_lift => some __do_lift.list
+    | x => none
+
+case sum
+a✝¹ a✝ : Term
+a_ih✝¹ : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝¹) = infer Γ a✝¹
+a_ih✝ : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝) = infer Γ a✝
+Γ : List Ty
+⊢ (elaborate Γ a✝¹).bind
+      (Option.map Sigma.fst ∘ fun __discr =>
+        match __discr with
+        | ⟨a.list, xs⟩ =>
+          (elaborate (a :: Γ) a✝).bind fun __do_lift =>
+            (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+              some ⟨Ty.scalar, xs.sum __do_lift⟩
+        | x => none) =
+    match infer Γ a✝¹ with
+    | some a.list => if infer (a :: Γ) a✝ = some Ty.scalar then some Ty.scalar else none
+    | x => none
+
+case ite
+a✝² a✝¹ a✝ : Term
+a_ih✝² : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝²) = infer Γ a✝²
+a_ih✝¹ : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝¹) = infer Γ a✝¹
+a_ih✝ : ∀ (Γ : List Ty), Option.map Sigma.fst (elaborate Γ a✝) = infer Γ a✝
+Γ : List Ty
+⊢ (elaborate Γ a✝²).bind
+      (Option.map Sigma.fst ∘ fun __do_lift =>
+        (if h : __do_lift.fst = Ty.boolean then some (h ▸ __do_lift.snd) else none).bind fun c =>
+          (elaborate Γ a✝¹).bind fun __discr =>
+            (elaborate Γ a✝).bind fun __do_lift =>
+              (if h : __do_lift.fst = __discr.fst then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                some ⟨__discr.fst, c.ite __discr.snd __do_lift⟩) =
+    if infer Γ a✝² = some Ty.boolean then
+      match infer Γ a✝¹, infer Γ a✝ with
+      | some t, some t' => if t = t' then some t' else none
+      | x, x_1 => none
+    else none

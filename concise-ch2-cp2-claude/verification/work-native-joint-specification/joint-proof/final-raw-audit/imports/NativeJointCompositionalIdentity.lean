@@ -1,0 +1,12 @@
+import NativeJointCompositionalChunk035
+
+set_option genInjectivity false
+set_option backward.match.sparseCases false
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+namespace Concise.NativeJointCompositionalCertificate
+open NativeJointSyntax NativeJointElaboration NativeJointSubstitution
+open NativeJointStructuralChecker (checkTyped check)
+theorem exact_raw_certificate : cProof568 = NativeJointSpecificationLiteral.certificate := rfl
+end Concise.NativeJointCompositionalCertificate
+#print axioms Concise.NativeJointCompositionalCertificate.exact_raw_certificate

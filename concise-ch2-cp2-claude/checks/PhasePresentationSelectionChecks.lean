@@ -1,0 +1,6 @@
+import Drk.Papers.NoFreeParameters.PhasePresentationSelection
+
+#print axioms Drk.FPL.PhasePresentationSelection.testPacket_anchor_transport
+#print axioms Drk.FPL.PhasePresentationSelection.readout_transport_of_presentations
+#print axioms Drk.FPL.PhasePresentationSelection.actual_direction_phase_covariant
+#print axioms Drk.FPL.PhasePresentationSelection.dimension_two_of_phase_presentations

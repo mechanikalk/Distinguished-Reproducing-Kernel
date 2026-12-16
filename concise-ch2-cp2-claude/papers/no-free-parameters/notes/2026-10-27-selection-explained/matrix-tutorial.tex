@@ -1,0 +1,655 @@
+\section{What the matrices do, and why their properties matter}
+\label{sec:notation}
+
+A matrix is a rule for turning an input vector into an output vector.
+Its columns tell us what happens to the coordinate basis vectors.
+Section~\ref{sec:comparisons} has already
+identified the comparisons we want to keep: overlap strengths and the
+relative phases that determine interference. Section~\ref{sec:metric}
+then explained how the kernel supplies the local inner product.
+We now express those requirements in matrix language.
+The symbol $I$ denotes the identity matrix, which leaves every vector
+unchanged; $M^2$ means applying $M$ twice.
+
+The inner product writes a comparison in coordinates. The adjoint is
+bookkeeping for moving an operation across that comparison; it adds no
+preservation requirement. Unitarity says the same completed operation
+preserves all the comparisons. Skew-adjointness, and its equivalent
+self-adjoint Hamiltonian form, describe continuous motion that preserves
+them at every time.
+
+Readers familiar with adjoints, unitarity and outer products can proceed
+directly to Section~\ref{sec:unitary}, where two kernel probes determine
+one matrix entry. The examples below develop the meaning of each
+operation used in that argument and in the construction of the return.
+
+\Needspace{17\baselineskip}
+\subsection{Preview: a measured direction cannot disappear}
+\label{sec:pair-preview}
+
+We can now write the missing-direction test of
+Section~\ref{sec:opening-missing-direction} as a matrix calculation.
+Let $e_1,e_2,e_3$ denote coordinate unit vectors: $e_j$ has
+a $1$ in its $j$th coordinate and zeros elsewhere. We use the standard
+coordinate Hermitian norm in this example. Their inner-product table
+is the identity, because each has squared length one and different
+coordinate directions are orthogonal. The kernel metric at the origin
+is a common positive multiple of this table, so its preservation gives
+the same test. These are tangent
+directions, not kernel sections; their table is not the array of
+values $K(e_j,e_k)$.
+
+For the carried pair $u=e_1$, $v=e_2$, the construction evaluated in
+Section~\ref{sec:pair} gives the following matrices on two and three
+complex coordinates:
+\[
+ Q_2=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ Q_3=\begin{pmatrix}0&1&0\\-1&0&0\\0&0&0\end{pmatrix}.
+\]
+Read their columns to see what the operation produces. Both send
+$e_1$ to $-e_2$ and $e_2$ to $e_1$. On the two-coordinate carrier,
+this quarter turn preserves every inner product. But the third column
+of $Q_3$ is zero:
+\[
+ Q_3e_3=0,\qquad \|e_3\|^2=1,\qquad \|Q_3e_3\|^2=0.
+\]
+The carrier measures a direction that this event erases. Multiplying
+the output by any scalar still gives $cQ_3e_3=0$, so normalization
+cannot recover the missing comparison.
+
+It matters that this is the \emph{calculated pair return}. The different
+matrix
+\[
+ \widetilde Q_3=
+ \begin{pmatrix}0&1&0\\-1&0&0\\0&0&1\end{pmatrix}
+\]
+rotates the first two coordinates and preserves the third. It is
+unitary and passes the metric test. It is not the matrix calculated
+from that same carried pair by the specified event. The third entry
+cannot be changed independently while still claiming to evaluate that
+event. Later we derive the full pair formula and its scalar correction;
+the complete return conditions determine what happens on the entire
+carrier. This example previews the upper-bound conflict. The general
+calculation, and the separate exclusion of dimensions zero and one,
+are given in Section~\ref{sec:dimension}.
+
+The entries of these matrices are real, but they act on complex
+coordinates. A planar drawing is a real slice of that action:
+two complex directions mean four real directions. Four applications
+of the fixed matrix $Q_2$ return every vector. The four-event return
+of the complete state also requires the successor to reconstruct
+this same matrix, as shown in Section~\ref{sec:dual-successor}.
+
+\begin{takeaway}
+Exact return must preserve everything the kernel distinguishes.
+The construction must produce an event capable of preserving it.
+Selection comes from imposing both requirements on the same matrix.
+\end{takeaway}
+
+\Needspace{12\baselineskip}
+\subsection{The inner product asks how much two vectors overlap}
+\label{sec:inner-product}
+
+Begin with ordinary real vectors. Their inner product, or dot product,
+is
+\[
+ u^Tx=\sum_j u_jx_j=\|u\|\,\|x\|\cos\theta,
+\]
+where $\theta$ is the angle between them. If $u$ is a unit vector
+($\|u\|=1$), this
+is the signed length of the projection of $x$ onto the $u$ direction.
+It is positive for alignment, zero for perpendicular directions, and
+negative for opposition.
+
+For example, let $u=(1,0)^T$ and $x=(3,2)^T$. The inner product is
+$u^Tx=3$. The component along $u$ is $(3,0)^T$; the remainder $(0,2)^T$
+is perpendicular to it. The scalar comparison and the projected vector
+are different objects:
+\[
+ \underbrace{u^Tx}_{\text{scalar reading}}=3,\qquad
+ \underbrace{u(u^Tx)}_{\text{projected vector}}=
+ \begin{pmatrix}3\\0\end{pmatrix}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15,>=Latex,font=\small]
+\draw[->,gray] (-0.35,0)--(4.1,0) node[right] {first coordinate};
+\draw[->,gray] (0,-0.35)--(0,2.65) node[above] {second coordinate};
+\draw[very thick,->,MidnightBlue] (0,0)--(3,2)
+ node[above right] {$x=(3,2)$};
+\draw[ultra thick,->,BurntOrange] (0,0)--(3,0)
+ node[below,yshift=-5pt] {projection $(3,0)$};
+\draw[dashed,thick] (3,2)--(3,0);
+\draw[thick,->,ForestGreen] (3,0.22)--(3,1.8)
+ node[midway,right] {remainder $(0,2)$};
+\draw (2.8,0)--(2.8,0.2)--(3,0.2);
+\draw[thick,->] (0,-0.45)--(1,-0.45) node[midway,below] {unit reference $u$};
+\draw[->] (0.7,0) arc[start angle=0,end angle=33.69,radius=0.7];
+\node at (0.93,0.26) {$\theta$};
+\end{tikzpicture}
+
+\refstepcounter{figure}\label{fig:matrix-projection}
+\small Figure~\thefigure. The inner product with a unit reference reads a projection.
+The picture is in a real two-dimensional plane.
+\end{center}
+
+Comparing a vector with itself gives its squared length:
+$x^Tx=\|x\|^2$. Comparing it with a different vector gives information
+about their alignment. A \emph{Gram matrix} collects these comparisons.
+For columns $b_1,b_2$ of a matrix $B$,
+\[
+ B^TB=
+ \begin{pmatrix}
+ b_1^Tb_1&b_1^Tb_2\\
+ b_2^Tb_1&b_2^Tb_2
+ \end{pmatrix}.
+\]
+The diagonal measures each column against itself. The off-diagonal
+measures how the two columns compare with each other. The kernel plays
+the analogous role for its sections: it records their mutual comparisons.
+
+\subsection{Complex conjugation makes the comparison relative in phase}
+\label{sec:conjugation}
+
+A complex coordinate has an amplitude and a phase:
+$z=re^{i\phi}$. It can be drawn as a rotating arrow, or phasor.
+Its conjugate $\bar z=re^{-i\phi}$ reverses the phase.
+For unit phasors $u=e^{i\phi}$ and $x=e^{i\psi}$,
+\[
+ \boxed{\bar u x=e^{i(\psi-\phi)}.}
+\]
+Conjugation subtracts the reference phase. Ordinary multiplication
+$ux=e^{i(\psi+\phi)}$ would add the two phases instead.
+To compare $x$ with $u$, we rotate the reference $u$ back to the
+positive real axis and ask where $x$ then lies.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,scale=1.05]
+\begin{scope}
+\draw[gray] (0,0) circle (1.25);
+\draw[->,gray] (-1.5,0)--(1.65,0) node[right] {$\Repart$};
+\draw[->,gray] (0,-1.5)--(0,1.65) node[above] {$\operatorname{Im}$};
+\draw[very thick,->,MidnightBlue] (0,0)--(25:1.25)
+ node[right] {$u$};
+\draw[very thick,->,BurntOrange] (0,0)--(110:1.25)
+ node[above left] {$x$};
+\draw[->,thick,ForestGreen] (25:0.72)
+ arc[start angle=25,end angle=110,radius=0.72];
+\node[ForestGreen] at (68:0.98) {$\psi-\phi$};
+\node at (0,-1.95) {Original phase references};
+\end{scope}
+\draw[->,thick] (2.2,0.3)--(3.65,0.3)
+ node[midway,above] {$\times\,\bar u$};
+\begin{scope}[xshift=5.8cm]
+\draw[gray] (0,0) circle (1.25);
+\draw[->,gray] (-1.5,0)--(1.65,0) node[right] {$\Repart$};
+\draw[->,gray] (0,-1.5)--(0,1.65) node[above] {$\operatorname{Im}$};
+\draw[very thick,->,MidnightBlue] (0,0)--(1.25,0)
+ node[below right] {$\bar uu=1$};
+\draw[very thick,->,BurntOrange] (0,0)--(85:1.25)
+ node[above right] {$\bar ux$};
+\draw[->,thick,ForestGreen] (0:0.72)
+ arc[start angle=0,end angle=85,radius=0.72];
+\node at (0,-1.95) {The same relative phase};
+\end{scope}
+\end{tikzpicture}
+
+\refstepcounter{figure}\label{fig:matrix-relative-phase}
+\small Figure~\thefigure. Conjugation removes the reference phase.
+Each circle depicts one complex coordinate.
+\end{center}
+
+For many complex coordinates, add the relative comparisons:
+\[
+ \langle u,x\rangle=\sum_j\overline{u_j}x_j.
+\]
+We use the convention that this inner product is linear in the second
+argument. Its value can be complex: its magnitude and phase both matter.
+As the interference example in Section~\ref{sec:interference} showed,
+the phase controls how two contributions reinforce or cancel when
+combined; preserving separate intensities alone misses that comparison.
+In particular,
+\[
+ \langle x,x\rangle=\sum_j|x_j|^2
+\]
+is always a nonnegative real number, and is zero only for the zero vector.
+
+The distinction from a real-plane picture matters. In $\C$, the
+phasors $1$ and $i$ appear at right angles on paper, but their complex
+inner product is $i$, not zero. They differ by phase along the same
+complex direction. Complex orthogonality means the entire complex
+inner product is zero, not merely its real part.
+
+For a unit complex vector $u$, the projection formula remains
+\[
+ x=u\langle u,x\rangle+x_\perp,\qquad
+ \langle u,x_\perp\rangle=0.
+\]
+The coefficient is now a complex amplitude. For any nonzero $u$, the
+normalized projection is
+\[
+ \operatorname{proj}_u x
+ =u\,\frac{u^\dagger x}{u^\dagger u},\qquad u\ne0.
+\]
+
+\subsection{The dagger turns a vector into a measurement}
+\label{sec:dagger}
+
+Write vectors as columns. To apply the preceding comparison as matrix
+multiplication, turn the reference column into a row and conjugate its
+entries:
+\[
+ u^\dagger=\overline u^{\,T},\qquad
+ \langle u,x\rangle=u^\dagger x.
+\]
+The column $u$ is a vector we can produce. The row $u^\dagger$ is a
+linear measurement we can apply to another vector.
+These are the two jobs connected by the dagger.
+
+For example,
+\[
+ u=\begin{pmatrix}1\\i\end{pmatrix},
+ \quad
+ u^\dagger=\begin{pmatrix}1&-i\end{pmatrix},
+ \quad
+ u^\dagger u=1+(-i)i=2.
+\]
+Without conjugation, $u^Tu=1+i^2=0$: an ordinary transpose would report
+zero squared length for this nonzero vector.
+
+For a matrix $M$, conjugate transpose is the \emph{adjoint}
+$M^\dagger$. Its defining job is to move an operation across the
+comparison:
+\begin{equation}
+ \boxed{\langle y,Mx\rangle=\langle M^\dagger y,x\rangle.}
+ \label{eq:adjoint-job}
+\end{equation}
+On the left we transform the signal $x$ and then measure against $y$.
+On the right we leave the signal alone and transform the measurement
+reference. Both routes give the same number. Indeed,
+$y^\dagger Mx=(M^\dagger y)^\dagger x$.
+Every matrix has this adjoint. The identity is a way to calculate with
+the chosen comparison, not an additional constraint on the event.
+
+\subsection*{Worked example: move a measurement through a shear}
+
+Take
+\[
+ S=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ x=\begin{pmatrix}3\\2\end{pmatrix},\qquad
+ y=e_1=\begin{pmatrix}1\\0\end{pmatrix}.
+\]
+The transformation gives $Sx=(5,2)^T$. Measuring its first coordinate
+gives $\langle y,Sx\rangle=5$. What measurement on the original input
+would give that same answer? It must read $x_1+x_2$. The adjoint
+calculates exactly that reference:
+\[
+ S^\dagger y=\begin{pmatrix}1&0\\1&1\end{pmatrix}
+               \begin{pmatrix}1\\0\end{pmatrix}
+             =\begin{pmatrix}1\\1\end{pmatrix},
+ \qquad
+ \langle S^\dagger y,x\rangle=3+2=5.
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,
+ box/.style={draw,rounded corners,align=center,minimum width=3.6cm,
+ minimum height=0.9cm}]
+\node[box,draw=MidnightBlue] (x) at (0,0) {Input signal\\$x=(3,2)^T$};
+\node[box,draw=MidnightBlue] (sx) at (7,0) {Output signal\\$Sx=(5,2)^T$};
+\node[box,draw=BurntOrange] (sy) at (0,-2.2) {Input measurement\\$S^\dagger y=(1,1)^T$};
+\node[box,draw=BurntOrange] (y) at (7,-2.2) {Output measurement\\$y=(1,0)^T$};
+\draw[->,thick,MidnightBlue] (x)--(sx) node[midway,above] {$S$};
+\draw[->,thick,BurntOrange] (y)--(sy) node[midway,below] {$S^\dagger$};
+\draw[dashed] (x)--(sy) node[midway,left] {pairing $=5$};
+\draw[dashed] (sx)--(y) node[midway,right] {pairing $=5$};
+\end{tikzpicture}
+
+\refstepcounter{figure}\label{fig:matrix-adjoint-shear}
+\small Figure~\thefigure. The adjoint moves the measurement question backward.
+The dashed lines are comparisons, not transformations.
+\end{center}
+
+An inverse does a different job: $S^{-1}$ recovers the input signal
+from the output signal. Here
+\[
+ S^{-1}=\begin{pmatrix}1&-1\\0&1\end{pmatrix}\ne S^\dagger.
+\]
+Using $S^{-1}y=e_1$ as the input measurement would give $3$, not $5$.
+So the adjoint is not generally an inverse. It is determined by the
+inner product we want to preserve.
+
+\subsection{Outer products assemble a return from measurements and directions}
+\label{sec:outer-product}
+
+The dagger also lets us construct a matrix from a measurement and an
+output direction. Measuring $x$ against $v$ and emitting the result
+along $u$ gives the outer product
+\[
+ x\ \longmapsto\ v^\dagger x\
+ \longmapsto\ u(v^\dagger x)=(uv^\dagger)x.
+\]
+For the signal $x=(3,2)^T$ in the shear example, take $v=e_2$ and
+$u=e_1$. The row $e_2^\dagger$ reads $2$ and the column $e_1$ turns
+that reading into $(2,0)^T$. Every output of $uv^\dagger$ lies along
+$u$, so its \emph{rank}, the dimension of its image, is at most one.
+Subtracting the operation with $u$ and $v$ interchanged gives
+\[
+ (uv^\dagger-vu^\dagger)x=u(v^\dagger x)-v(u^\dagger x).
+\]
+This is the pair block in the reproductive construction. Every output
+lies in $\Span_{\C}\{u,v\}$, the set of combinations $au+bv$ with
+complex coefficients. Section~\ref{sec:pair} shows how frame-phase
+balance reduces the event matrix to this block.
+
+\subsection{Unitarity means every comparison survives the completed step}
+\label{sec:unitary-intuition}
+
+The preservation requirement concerns one completed operation acting on
+all probes and their combinations. Suppose that same $U$ transforms
+both vectors in any comparison. The adjoint identity gives
+\[
+ \langle Ux,Uy\rangle=x^\dagger U^\dagger Uy.
+\]
+All comparisons stay unchanged precisely when
+\[
+ \boxed{U^\dagger U=I.}
+\]
+Such a square matrix is \emph{unitary}. In finite dimensions,
+$U^\dagger=U^{-1}$: only now does moving the measurement backward
+coincide with undoing the signal transformation.
+
+On a real coordinate plane, a rotation supplies a familiar example.
+Take
+\[
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+It turns vectors clockwise through a right angle. The triangle with
+vertices $0$, $a=(2,0)^T$, and $b=(1,1)^T$ becomes the triangle with
+vertices $0$, $Ja=(0,-2)^T$, and $Jb=(1,-1)^T$.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,scale=1.15]
+\begin{scope}
+\draw[->,gray] (-0.3,0)--(2.65,0);
+\draw[->,gray] (0,-0.3)--(0,1.65);
+\filldraw[fill=MidnightBlue!12,draw=MidnightBlue,thick]
+ (0,0)--(2,0)--(1,1)--cycle;
+\draw[very thick,->,MidnightBlue] (0,0)--(2,0);
+\draw[very thick,->,BurntOrange] (0,0)--(1,1);
+\node[below left] at (0,0) {$0$};
+\node[below] at (2,0) {$a=(2,0)$};
+\node[above] at (1,1) {$b=(1,1)$};
+\node at (1,-0.75) {Before};
+\end{scope}
+\draw[->,thick] (3.1,0.45)--(4.3,0.45) node[midway,above] {$J$};
+\begin{scope}[xshift=5.2cm,yshift=0.5cm]
+\draw[->,gray] (-0.3,0)--(1.85,0);
+\draw[->,gray] (0,-2.5)--(0,0.6);
+\filldraw[fill=MidnightBlue!12,draw=MidnightBlue,thick]
+ (0,0)--(0,-2)--(1,-1)--cycle;
+\draw[very thick,->,MidnightBlue] (0,0)--(0,-2);
+\draw[very thick,->,BurntOrange] (0,0)--(1,-1);
+\node[above left] at (0,0) {$0$};
+\node[left] at (0,-2) {$Ja$};
+\node[right] at (1,-1) {$Jb$};
+\node at (0.8,-2.8) {After};
+\end{scope}
+\end{tikzpicture}
+
+\refstepcounter{figure}\label{fig:matrix-unitary-triangle}
+\small Figure~\thefigure. The entire triangle survives a unitary rotation.
+Each triangle has side lengths $2,\sqrt2,\sqrt2$.
+\end{center}
+
+The lengths and the comparison $a^Tb=2$ are preserved. A complex
+unitary matrix preserves the full complex inner product, including
+relative phase. The real triangle illustrates its length-and-angle
+content.
+
+Checking only the lengths of two coordinate vectors would not suffice:
+they could be tilted toward one another. Their cross-comparison would
+change, and so would the length of their sum. Preserving the norm of
+\emph{every} vector under a complex-linear map does suffice; it is
+equivalent to preserving all inner products.
+
+\subsection*{Counterexample: preserving area does not preserve the comparisons}
+
+Return to the shear used in the adjoint example:
+\[
+ S=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ \det_{\R^2}S=1,\qquad
+ S^TS=\begin{pmatrix}1&1\\1&2\end{pmatrix}\ne I.
+\]
+The determinant is its signed area multiplier, so the shear preserves
+area. But $Se_2=(1,1)^T$ has length $\sqrt2$, whereas $e_2$ has length
+one. Also $Se_1\cdot Se_2=1$, whereas $e_1\cdot e_2=0$.
+The unit square becomes a parallelogram of the same area with different
+lengths and angles. A single volume summary therefore cannot replace
+the individual comparisons supplied by the kernel.
+
+\subsection{Self-adjointness means the same operator works on either side}
+\label{sec:self-adjoint-intuition}
+
+To describe continuous motion below, we will need one more use of the
+adjoint. This is a definition, not an additional preservation axiom.
+An operator $H$ is \emph{self-adjoint}, or Hermitian in these matrix
+coordinates, when
+\[
+ \boxed{H^\dagger=H.}
+\]
+Equation~\eqref{eq:adjoint-job} then says
+$\langle y,Hx\rangle=\langle Hy,x\rangle$.
+Moving the operation from the signal to the measurement uses the
+same matrix. In entries, $H_{jk}=\overline{H_{kj}}$: reverse
+couplings are complex conjugates.
+
+This is not the assertion that applying $H$ preserves lengths.
+For a concrete example,
+\[
+ H_0=\begin{pmatrix}2&0\\0&1\end{pmatrix},
+ \qquad H_0^\dagger=H_0.
+\]
+It doubles the first component and leaves the second unchanged.
+The vector $(3,2)^T$ becomes $(6,2)^T$, whose squared length is $40$
+instead of $13$. Its adjoint is $H_0$, whereas its inverse is
+$\diag(1/2,1)$.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,scale=1.05]
+\draw[->,gray] (-2.5,0)--(2.7,0) node[right] {first coordinate};
+\draw[->,gray] (0,-1.5)--(0,1.65) node[above] {second coordinate};
+\draw[thick,MidnightBlue,dashed] (0,0) circle (1);
+\draw[very thick,BurntOrange] (0,0) ellipse (2 and 1);
+\draw[->,thick,BurntOrange] (1,0.13)--(2,0.13);
+\node[MidnightBlue] at (-1.6,-1.35) {unit circle};
+\node[BurntOrange] at (1.65,-1.35) {$H_0$ image};
+\node[above right] at (2,0) {factor $2$};
+\node[above left] at (0,1) {factor $1$};
+\end{tikzpicture}
+
+\refstepcounter{figure}\label{fig:matrix-self-adjoint-stretch}
+\small Figure~\thefigure. A self-adjoint matrix can stretch a circle into an ellipse.
+Self-adjointness and unitarity express different properties.
+\end{center}
+
+The axes in this example are its \emph{eigenvectors}: directions
+whose vectors are multiplied by a scalar. Those scalars, $2$ and $1$,
+are the \emph{eigenvalues}. A finite-dimensional self-adjoint operator
+has an orthonormal eigenbasis and real eigenvalues. In that basis it
+scales each independent mode by a real amount, which can also be
+negative or zero in other examples.
+
+Why must the eigenvalues be real? Self-adjointness makes
+$x^\dagger Hx$ real, because it equals its own complex conjugate.
+If $Hx=\lambda x$ with $x\ne0$, then
+\[
+ \lambda=\frac{x^\dagger Hx}{x^\dagger x}\in\R.
+\]
+This is why self-adjoint operators supply real-valued spectral
+quantities. It does not make every self-adjoint operator positive.
+
+\subsection{Skew-adjointness describes a velocity that does not change the norm}
+\label{sec:skew-intuition}
+
+A completed transformation and its infinitesimal generator have
+different roles. Write a continuous evolution as
+\[
+ \frac{\dd x(t)}{\dd t}=Gx(t).
+\]
+The matrix $G$ gives the instantaneous velocity at each state.
+For the norm to remain fixed, differentiation gives
+\[
+ \frac{\dd}{\dd t}\bigl(x^\dagger x\bigr)
+ =x^\dagger(G^\dagger+G)x=0.
+\]
+This holds for every state precisely when
+\[
+ \boxed{G^\dagger=-G.}
+\]
+That is \emph{skew-adjointness}. The opposite signs cancel the two
+contributions to the change of the comparison.
+For two evolving probes the same calculation gives
+$\frac{\dd}{\dd t}\langle x,y\rangle
+=x^\dagger(G^\dagger+G)y=0$.
+Thus their full complex comparison, including its relative phase,
+survives the motion.
+
+For the real matrix $J$ used above,
+$J(a,b)^T=(b,-a)^T$. The radius and velocity are perpendicular:
+$(a,b)\cdot(b,-a)=0$. The velocity moves a point around its circle
+without moving it inward or outward.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,scale=1.15]
+\draw[gray] (0,0) circle (1.4);
+\draw[->,gray] (-2,0)--(2.1,0);
+\draw[->,gray] (0,-2)--(0,2.1);
+\foreach \a in {0,90,180,270}{
+ \draw[->,MidnightBlue,thick] (0,0)--(\a:1.4);
+}
+\draw[->,very thick,BurntOrange] (1.4,0)--(1.4,-0.85);
+\draw[->,very thick,BurntOrange] (0,1.4)--(0.85,1.4);
+\draw[->,very thick,BurntOrange] (-1.4,0)--(-1.4,0.85);
+\draw[->,very thick,BurntOrange] (0,-1.4)--(-0.85,-1.4);
+\node[MidnightBlue,above] at (0.72,0) {state $x$};
+\node[BurntOrange,right] at (1.4,-0.6) {velocity $Jx$};
+\draw (1.2,0)--(1.2,-0.2)--(1.4,-0.2);
+\draw[->,thick] (50:1.67)
+ arc[start angle=50,end angle=15,radius=1.67];
+\node at (0,-2.4) {The arrows give a clockwise velocity field.};
+\end{tikzpicture}
+
+\refstepcounter{figure}\label{fig:matrix-skew-velocity}
+\small Figure~\thefigure. The state is a radius; the generator supplies a tangent
+velocity. This is a real-plane picture of $J$.
+\end{center}
+
+For complex vectors the precise statement is
+$\Repart(x^\dagger Gx)=0$: the velocity is perpendicular in the
+underlying real geometry. The complex inner product itself need not
+vanish. For example, $G=iI$ gives $x^\dagger Gx=i\|x\|^2$.
+
+Accumulating the velocity gives the finite transformation
+\[
+ U(t)=e^{tG}=I+tG+\frac{t^2G^2}{2!}+\cdots.
+\]
+For skew-adjoint $G$, this exponential is unitary.
+The simple step $I+tG$ is only a first-order approximation. For $G=J$,
+$\|(I+tJ)x\|^2=(1+t^2)\|x\|^2$, so repeated approximate steps can
+drift in norm. The full exponential gives the exact rotation.
+
+Nor must $G$ itself be unitary. The generator $G=2J$ is skew-adjoint,
+but $G^\dagger G=4I$. It generates a rotation at twice the angular speed;
+applying $G$ as a single matrix operation would double lengths.
+This distinction will matter when the reproductive event itself is
+required to be the calculated matrix $Q$.
+
+\subsection{The Hamiltonian and the skew-adjoint generator describe the same flow}
+\label{sec:hamiltonian-intuition}
+
+Multiplication by $i$ converts a skew-adjoint generator into a
+self-adjoint Hamiltonian:
+\[
+ H=iG,\qquad
+ H^\dagger=(-i)G^\dagger=iG=H,\qquad
+ G=-iH.
+\]
+Thus the same evolution has two descriptions,
+\[
+ \dot x=Gx=-iHx,\qquad U(t)=e^{tG}=e^{-itH}.
+\]
+Skew-adjointness exposes norm conservation; self-adjointness exposes
+real spectral rates. In this use, $H^\dagger=H$ is precisely the
+reformulation of $G^\dagger=-G$ under $H=iG$, not an independent
+axiom imposed on the continuous motion.
+
+Return to the stretching matrix $H_0=\diag(2,1)$. As a Hamiltonian
+it produces
+\[
+ e^{-itH_0}=\begin{pmatrix}e^{-2it}&0\\0&e^{-it}\end{pmatrix}.
+\]
+Both factors have modulus one. The eigenvalues $2$ and $1$ are
+phase rates, not growing amplitudes. For example,
+\[
+ \psi(0)=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},
+ \qquad
+ \psi(t)=\frac1{\sqrt2}\begin{pmatrix}e^{-2it}\\e^{-it}\end{pmatrix},
+ \qquad \|\psi(t)\|^2=1.
+\]
+Applying $H_0$ once stretches a vector. Evolving by $e^{-itH_0}$
+rotates its mode phases and preserves its norm.
+
+For the return matrix used later,
+\[
+ G=J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+ \qquad H=iJ=\begin{pmatrix}0&i\\-i&0\end{pmatrix}.
+\]
+These are two descriptions of the same continuous motion.
+The properties are not mutually exclusive categories: $J$ happens
+to be both skew-adjoint and unitary; $iJ$ is both self-adjoint and
+unitary. The special reproductive construction will require these
+additional identities on its same generated event.
+
+\subsection{Trace, determinant and the return tests}
+
+Two further scalar summaries will appear in the selection argument.
+The \emph{trace} $\tr_{\C^n}Q$ is the sum of the diagonal entries of
+$Q$ on $\C^n$. The \emph{determinant} $\det_{\C^n}Q$ describes its
+multiplier on an ordered frame's volume element. For a real matrix it
+records signed volume scaling. For a complex matrix that multiplier
+also carries phase. A zero determinant means that a direction has
+collapsed and the matrix cannot be inverted. The subscript specifies
+the space on which the matrix acts.
+For a two-by-two matrix these summaries are
+\[
+ M=\begin{pmatrix}a&b\\c&d\end{pmatrix},
+ \qquad \tr M=a+d,\qquad \det M=ad-bc.
+\]
+In a real plane, $|\det M|$ is the factor by which every parallelogram's
+area changes; the sign records whether orientation is reversed.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}p{0.22\textwidth}X@{}}
+\toprule
+Condition & The question it answers\\
+\midrule
+$U^\dagger U=I$ & Does the completed step preserve every comparison?\\
+$G^\dagger=-G$ & Does the instantaneous motion preserve the norm?\\
+$H^\dagger=H$ & Can the same operator move across the comparison,
+giving real spectral values?\\
+$H=iG$ & How do the Hamiltonian and velocity descriptions express
+the same flow?\\
+$\operatorname{im}Q\subseteq\Span_{\C}\{u,v\}$ &
+Which directions can the constructed event actually produce?\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+All these dagger formulas use the standard inner product in orthonormal
+carried coordinates. If the inner product has a positive metric matrix
+$M$, so $\langle x,y\rangle_M=x^\dagger My$, the corresponding conditions
+are $U^\dagger MU=M$, $G^\dagger M+MG=0$, and $H^\dagger M=MH$.
+The meaning is the same: adjointness is always relative to a specified
+comparison rule.

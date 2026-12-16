@@ -1,0 +1,75 @@
+Audited 23 owned declarations
+Concise.ClosedProjectorCyclesDraft.reverseProduct.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) {m : ℕ} (x : Fin m → V) : Module.End ℂ V
+Concise.ClosedProjectorCyclesDraft.openEdges.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) {n : ℕ} (x : Fin (n + 1) → V) : ℂ
+Concise.ClosedProjectorCyclesDraft.diagonals.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) {m : ℕ} (x : Fin m → V) : ℂ
+Concise.ClosedProjectorCyclesDraft.closedCycle.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) {m : ℕ} (x : Fin m → V) : ℂ
+Concise.ClosedProjectorCyclesDraft.reverseProduct_succ.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) {m : ℕ} (x : Fin (m + 1) → V) :
+  Concise.ClosedProjectorCyclesDraft.reverseProduct B x =
+    (Concise.ClosedProjectorCyclesDraft.reverseProduct B fun i => x i.succ) *
+      Concise.GenericTraceProjectorDraft.projector B (x 0)
+Concise.ClosedProjectorCyclesDraft.openEdges_succ.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) {n : ℕ} (x : Fin (n + 2) → V) :
+  Concise.ClosedProjectorCyclesDraft.openEdges B x =
+    (B (x 0)) (x 1) * Concise.ClosedProjectorCyclesDraft.openEdges B fun i => x i.succ
+Concise.ClosedProjectorCyclesDraft.diagonals_succ.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) {m : ℕ} (x : Fin (m + 1) → V) :
+  Concise.ClosedProjectorCyclesDraft.diagonals B x =
+    (B (x 0)) (x 0) * Concise.ClosedProjectorCyclesDraft.diagonals B fun i => x i.succ
+Concise.ClosedProjectorCyclesDraft.reverseProduct_rankOne.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (n : ℕ) (x : Fin (n + 1) → V) :
+  Concise.ClosedProjectorCyclesDraft.reverseProduct B x =
+    (Concise.ClosedProjectorCyclesDraft.openEdges B x / Concise.ClosedProjectorCyclesDraft.diagonals B x) •
+      Concise.GenericTraceProjectorDraft.rankOne B (x (Fin.last n)) (x 0)
+Concise.ClosedProjectorCyclesDraft.closedCycle_eq_close.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) {n : ℕ} (x : Fin (n + 1) → V) :
+  Concise.ClosedProjectorCyclesDraft.closedCycle B x =
+    Concise.ClosedProjectorCyclesDraft.openEdges B x * (B (x (Fin.last n))) (x 0) /
+      Concise.ClosedProjectorCyclesDraft.diagonals B x
+Concise.ClosedProjectorCyclesDraft.closedCycle_form_scale.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (c : ℂ) (hc : c ≠ 0) {m : ℕ} (x : Fin m → V) :
+  Concise.ClosedProjectorCyclesDraft.closedCycle (c • B) x = Concise.ClosedProjectorCyclesDraft.closedCycle B x
+Concise.ClosedProjectorCyclesDraft.reverseProduct_form_scale.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (c : ℂ) (hc : c ≠ 0) {m : ℕ} (x : Fin m → V) :
+  Concise.ClosedProjectorCyclesDraft.reverseProduct (c • B) x = Concise.ClosedProjectorCyclesDraft.reverseProduct B x
+Concise.ClosedProjectorCyclesDraft.trace_reverseProduct.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  [FiniteDimensional ℂ V] (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (n : ℕ) (x : Fin (n + 1) → V) :
+  (LinearMap.trace ℂ V) (Concise.ClosedProjectorCyclesDraft.reverseProduct B x) =
+    Concise.ClosedProjectorCyclesDraft.closedCycle B x
+Concise.ClosedProjectorCyclesDraft.closed_cycle_projector_trace.{u_1} {V : Type u_1} [AddCommGroup V]
+  [_root_.Module ℂ V] [FiniteDimensional ℂ V] (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) {m : ℕ}
+  (hm : 0 < m) (x : Fin m → V) (_hd : ∀ (i : Fin m), (B (x i)) (x i) ≠ 0) :
+  Concise.ClosedProjectorCyclesDraft.closedCycle B x =
+    (LinearMap.trace ℂ V) (Concise.ClosedProjectorCyclesDraft.reverseProduct B x)
+Concise.ClosedProjectorCyclesDraft.reverseMatrixProduct (compact : Bool) {m : ℕ}
+  (x : Fin m → Concise.HermitianCycles.Homogeneous) : Concise.TraceProjectorDraft.Operator
+Concise.ClosedProjectorCyclesDraft.reverseMatrixProduct_toLin (compact : Bool) {m : ℕ}
+  (x : Fin m → Concise.HermitianCycles.Homogeneous) :
+  Matrix.toLin' (Concise.ClosedProjectorCyclesDraft.reverseMatrixProduct compact x) =
+    Concise.ClosedProjectorCyclesDraft.reverseProduct (Concise.GenericTraceProjectorDraft.signedForm compact) x
+Concise.ClosedProjectorCyclesDraft.actual_cycle_eq_generic (compact : Bool) {m : ℕ}
+  (x : Fin m → Concise.HermitianCycles.Homogeneous) :
+  Concise.ClosedCycles.closedCycle compact x =
+    Concise.ClosedProjectorCyclesDraft.closedCycle (Concise.GenericTraceProjectorDraft.signedForm compact) x
+Concise.ClosedProjectorCyclesDraft.matrix_cycle_trace (compact : Bool) {m : ℕ} (hm : 0 < m)
+  (x : Fin m → Concise.HermitianCycles.Homogeneous)
+  (hd : ∀ (i : Fin m), Concise.HermitianCycles.signedHermitian compact (x i) (x i) ≠ 0) :
+  Concise.ClosedCycles.closedCycle compact x =
+    Matrix.trace (Concise.ClosedProjectorCyclesDraft.reverseMatrixProduct compact x)
+Concise.ClosedProjectorCyclesDraft.affine_closed_cycle_projector_trace (compact : Bool) {m : ℕ}
+  (u : Fin m → Concise.HermitianCycles.Affine)
+  (hd : Concise.ClosedCycles.ClosedCycleDomain compact fun i => Concise.HermitianCycles.affineLift (u i)) :
+  (Concise.ClosedCycles.closedCycle compact fun i => Concise.HermitianCycles.affineLift (u i)) =
+      Matrix.trace
+        (Concise.ClosedProjectorCyclesDraft.reverseMatrixProduct compact fun i =>
+          Concise.HermitianCycles.affineLift (u i)) ∧
+    ∏ i,
+        Concise.HermitianCycles.signedDenominator compact (u i) (u ((finRotate m) i)) /
+          Concise.HermitianCycles.signedDenominator compact (u i) (u i) =
+      Matrix.trace
+        (Concise.ClosedProjectorCyclesDraft.reverseMatrixProduct compact fun i =>
+          Concise.HermitianCycles.affineLift (u i))

@@ -1,0 +1,2912 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\CH}{\mathbb{CH}}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{A noncompact boost for the carried kernel\\
+\large Construction, recursive transport, and a calculated spectral measure}
+\author{Working exploration for the FPL/DRK formal development}
+\date{October 7, 2026 --- version 1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We calculate an explicit noncompact boost on the homogeneous carrier of
+\(\CH^2\), its exact weighted section action, and regeneration from a transported
+frame. The same Bergman representation gives an unbounded self-adjoint generator
+and the vacuum spectral density
+\((1+\gamma^2)/(4\cosh(\pi\gamma/2))\). The geometric algebra is connected to the
+existing Lean kernel-transport theorems; exact rational and numerical diagnostics
+test additional identities. The spectral integral is derived analytically here,
+not asserted to be Lean-formalized. A dimension-variable shared-line calculation
+recovers the intrinsic trace correction and connects a single-bracket,
+nontrivial two-term return to the existing dimension-two theorem. This candidate
+has not been identified with
+the full DRK reproductive specification. It differs from the existing quarter
+successor, and supplies no identification with the Riemann zeros.
+The actual shared carrier reflection generates a gamma-ratio phase after
+Cayley, Laplace, and Mellin transformation. Its parameter is \(3/2\), whereas
+the Riemann functional equation uses \(1/4\). An exact section test separates
+these two actions even though both satisfy unitary reflection identities.
+The canonical spinor lift and an exact oscillator realization of the same
+kernel are also calculated. A compact-group loop distinguishes their action
+from the even single-mode metaplectic representation.
+An arbitrary-dimensional oscillator calculation recovers the intrinsic
+commutator and its full section action. Its exponential retains the
+orthogonal complement, so it does not independently supply the complete
+two-term return required by the selection theorem.
+An arithmetic factorization of the actual gamma phase is developed without
+changing this geometric action. After an explicit frequency comparison and
+rational and linear phase corrections, it equals the product of the Riemann and
+Dirichlet-beta reflection phases. A two-channel arithmetic model realizes
+this product on its determinant line; identifying those channels in the
+carried geometry remains a separate construction problem.
+The natural coordinate-conjugation lift is antiunitary and retains the
+complete geometric phase; its real projections do not extract the
+arithmetic channels.
+\end{abstract}
+
+\section{Conventions and the precise candidate}
+We use the positive-exponential convention \(U_t=e^{itH}\). A change from
+forward to inverse pullback changes the sign of \(H\), not self-adjointness.
+The noncompact kernel is
+\[
+ K_p(z,w)=(1-z\cdot\overline w)^{-p},\qquad p=n+1,
+ \qquad z,w\in\mathbb B^n.
+\]
+For \(n=2\), write \(c=\cosh t\), \(s=\sinh t\), and set
+\[
+ g_t=\begin{pmatrix}c&0&s\\0&1&0\\s&0&c\end{pmatrix},\qquad
+ J=\operatorname{diag}(-1,-1,1),\qquad
+ X=\begin{pmatrix}0&0&1\\0&0&0\\1&0&0\end{pmatrix}.
+\]
+Direct multiplication gives
+\[
+ g_t^\dagger Jg_t=J,\quad \det g_t=1,\quad
+ g_{t+r}=g_tg_r,\quad g_t^{-1}=g_{-t},\quad
+ g_t=e^{tX}.
+\]
+Here \(X^\dagger=X\), but \(X^\dagger J+JX=0\). The matrix
+\(-iX\) is not Hermitian for the positive definite Euclidean pairing. The
+self-adjoint Hamiltonian below belongs to the positive Hilbert-space
+representation of the boost; it is not obtained by treating this indefinite
+carrier representation as an ordinary unitary matrix representation.
+
+The projective action and its line denominator are
+\[
+ \phi_t(z)=\left(\frac{cz_1+s}{sz_1+c},
+                     \frac{z_2}{sz_1+c}\right),\qquad
+ d_t(z)=sz_1+c.
+\]
+The denominator never vanishes on the ball, since
+\(|s z_1|\leq |s|<c\). The formulas extend to arbitrary \(n\) by applying the same
+denominator to all transverse coordinates.
+
+\section{The exact return retains the line factors}
+The homogeneous pairing identity gives
+\[
+ 1-\phi_t(z)\cdot\overline{\phi_t(w)}
+ =\frac{1-z\cdot\overline w}{d_t(z)\overline{d_t(w)}}.
+\]
+Consequently,
+\begin{equation}\label{eq:weighted}
+ d_t(z)^{-p}\overline{d_t(w)^{-p}}
+ K_p(\phi_t(z),\phi_t(w))=K_p(z,w).
+\end{equation}
+The multipliers are determined by the same carrier action. No adjustable
+normalization is introduced. Nevertheless, dropping these factors changes the
+scalar chart representative:
+\begin{equation}\label{eq:raw}
+K_p(\phi_t(0),\phi_t(0))=\cosh^{2p}t>1\quad(t\ne0).
+\end{equation}
+This calculation is on the noncompact side: \(\phi_t(0)=(\tanh t,0)\),
+so its left side is \((1-\tanh^2t)^{-p}\). It does not use the positive
+compact-dual kernel. More precisely, \eqref{eq:raw} says that the
+\emph{unweighted pullback} of the scalar chart expression is not invariant;
+the defining function \(K_p\) has not been replaced. Equation
+\eqref{eq:weighted} is the exact invariance of the fully transported kernel.
+Thus this boost cannot be substituted into the existing unweighted condition
+\(K(Rz,Rw)=K(z,w)\). Its viability for DRK depends on identifying the maintained
+object with the already specified line-valued kernel and its actual fiber
+transport, rather than changing the meaning of exact return after the test.
+
+There is no metric defect in this calculation. With
+\(\Phi(z)=\log K_p(z,z)\), the diagonal identity gives
+\[
+ \Phi(\phi_tz)=\Phi(z)+p\log|d_t(z)|^2.
+\]
+The additional term is locally the real part of a holomorphic function,
+so its mixed complex Hessian vanishes. Thus the metric defined by
+\(\partial\bar\partial\Phi\) is preserved under pullback. For a direct
+\(\CH^2\) check at the origin,
+\[
+ D\phi_t(0)=\operatorname{diag}(c^{-2},c^{-1}),\qquad
+ G(\phi_t0)=p\operatorname{diag}(c^4,c^2),\qquad
+ D\phi_t(0)^\dagger G(\phi_t0)D\phi_t(0)=pI=G(0).
+\]
+
+On the standard scalar Bergman space with normalized Lebesgue reproducing
+measure \(dV\), the inverse weighted pullback is
+\begin{equation}\label{eq:representation}
+ (U_tf)(z)=d_{-t}(z)^{-p}f(\phi_{-t}(z)).
+\end{equation}
+The complex Jacobian is \(\det_\C D\phi_t=d_t^{-p}\). Change of variables
+therefore gives \(\|U_tf\|=\|f\|\) with the same measure \(dV\).
+The determinant-line cocycle also gives \(U_{t+r}=U_tU_r\).
+This is the usual unitary Bergman representation, not an unweighted pullback
+on the scalar functions~\cite{bergman}.
+
+The induced coherent-section law is calculated without discarding its phase:
+\[
+ U_t k_w=\overline{d_t(w)}^{-p} k_{\phi_t(w)}.
+\]
+For this law, the multiplier and the changed kernel Gram matrix cancel exactly
+as in \eqref{eq:weighted}.
+
+\section{A recursive carried-frame construction}
+Let \(B\) be a carried \(J\)-unitary frame, with nonzero determinant
+\(\det B=\delta\). Define
+\[
+ G(B)=BXB^{-1},\qquad R_t(B)=Bg_tB^{-1},\qquad
+ B'=R_t(B)B=Bg_t.
+\]
+Because \(g_t\) commutes with \(X\), direct calculation yields
+\begin{align*}
+ G(B')&=G(B),& R_t(B')&=R_t(B),\\
+ B'^\dagger JB'&=J,& \det B'&=\delta,&\det R_t(B)&=1.
+\end{align*}
+Transport every retained section by the same \(\pi(R_t(B))\). This gives a
+single regenerated geometric action, with inverse predecessor transport and
+histories \(B_j=Bg_{jt}\). The frame phase \(\delta\) is preserved; it is not
+the transport determinant, which equals one.
+
+The inverse here is genuinely \(B^{-1}=JB^\dagger J\), not \(B^\dagger\).
+The diagnostics use noncommuting, noncompact frames with a nontrivial complex
+determinant phase to test this distinction. These identities provide a
+recursive geometric candidate. They do not show that an arbitrary abstract
+state carries this frame, that the DRK evaluation generates this action, or
+that the full admission specification has been satisfied. They work in higher
+dimensions too and do not constitute dimension selection.
+
+\section{The Hamiltonian on the maintained Bergman space}
+Differentiating \eqref{eq:representation} on holomorphic polynomials gives
+\[
+ Lf=(z_1^2-1)\partial_{z_1}f+
+       z_1\sum_{j=2}^n z_j\partial_{z_j}f+pz_1 f.
+\]
+In the convention \(U_t=e^{itH}\), its generator is
+\begin{equation}\label{eq:H}
+ H=-iL.
+\end{equation}
+The rigorous self-adjoint operator is the Stone generator of the strongly
+continuous unitary group \(U_t\). The differential expression describes its
+action on the polynomial core; formal symmetry alone would not specify a
+self-adjoint domain.
+
+For a kernel section, the derivative simplifies to the finite test formula
+\[
+ \left.\frac{d}{dt}\right|_{t=0}(U_tk_w)(z)
+ =p(z_1-\overline{w_1})(1-z\cdot\overline w)^{-p-1}.
+\]
+This expression is checked against centered finite differences with
+second-order convergence in dimensions two, three, and four.
+
+In \(\CH^2\), fix a transverse monomial power \(\ell\), and normalize
+\[
+ e_m(z)=\sqrt{\frac{(m+\ell+2)!}{2m!\ell!}}\,z_1^m z_2^\ell.
+\]
+Then
+\[
+ Le_m=a_m e_{m+1}-a_{m-1}e_{m-1},\qquad
+ a_m=\sqrt{(m+1)(m+\ell+3)},\quad a_{-1}=0.
+\]
+After the phase change \(f_m=(-i)^m e_m\), \(H\) has the real Jacobi action
+\[
+ H f_m=a_m f_{m+1}+a_{m-1}f_{m-1}.
+\]
+The coefficients grow linearly, so \(\sum_m a_m^{-1}=\infty\); the Jacobi
+operator on finite sequences is essentially self-adjoint. Its recurrence is
+the Meixner--Pollaczek recurrence with parameter \((\ell+3)/2\), angle
+\(\pi/2\), and spectral coordinate \(\gamma=2x\)~\cite{mp}.
+The exact monomial norm ratios are tested separately from the analytic
+self-adjointness and spectral conclusions.
+
+\section{An explicit continuous spectral measure}
+The normalized vacuum is \(k_0=1\), with \(\|k_0\|^2=K(0,0)=1\).
+Reproduction and \eqref{eq:representation} give
+\begin{equation}\label{eq:vacuum}
+ m(t)=\langle k_0,U_tk_0\rangle=(U_tk_0)(0)=\sech^3t.
+\end{equation}
+For general \(p>0\), substitute \(y=e^{2t}\) in its Fourier integral:
+\begin{align*}
+ \int_\R e^{-i\gamma t}\sech^p t\dd t
+ &=2^{p-1}\int_0^\infty
+       \frac{y^{(p-i\gamma)/2-1}}{(1+y)^p}\dd y\\
+ &=\frac{2^{p-1}}{\Gamma(p)}
+   \Gamma\!\left(\frac{p-i\gamma}{2}\right)
+   \Gamma\!\left(\frac{p+i\gamma}{2}\right).
+\end{align*}
+The last equality is Euler's beta integral~\cite{beta}. For \(p=3\), gamma
+recurrence and reflection yield the cyclic spectral measure
+\begin{equation}\label{eq:density}
+ \boxed{\quad d\nu(\gamma)=
+ \frac{1+\gamma^2}{4\cosh(\pi\gamma/2)}\dd\gamma.\quad}
+\end{equation}
+It is positive on the whole real axis, with
+\[
+ \int d\nu=1,\qquad\int\gamma^2d\nu=3,\qquad
+ \int\gamma^4d\nu=33.
+\]
+Its Fourier transform is \eqref{eq:vacuum}. This is a spectral measure of a
+specified normalized section, not the trace or total density of states of the
+entire Hilbert-space operator. In particular, it is continuous and is not a
+sum over Riemann zeros. Quadrature tests check its normalization, moments,
+and characteristic function; the beta-integral argument above is the analytic
+derivation and is not yet a Lean proof.
+
+\section{Cayley dilation and the two different measures}
+The Cayley coordinates
+\[
+ \eta=\frac{1+z_1}{1-z_1},\qquad
+ \xi=\frac{z_\perp}{1-z_1},\qquad
+ \Re\eta>|\xi|^2
+\]
+transform the boost exactly into
+\[
+ (\xi,\eta)\longmapsto(e^t\xi,e^{2t}\eta).
+\]
+The Siegel \emph{interior} has \(2(n-1)\) real transverse coordinates and two
+real coordinates of weight two. Its Lebesgue Jacobian is \(e^{2(n+1)t}\).
+The forward Bergman action therefore carries the factor \(e^{(n+1)t}\).
+
+On the Heisenberg boundary \(\eta=|\xi|^2+is\), only one independent real
+coordinate has weight two. Boundary Haar measure has Jacobian \(e^{2nt}\),
+so the forward boundary action is
+\[
+ (V_tF)(\xi,s)=e^{nt}F(e^t\xi,e^{2t}s).
+\]
+For \(n=2\), its self-adjoint generator in \(V_t=e^{itH_\partial}\) is
+\[
+ H_\partial=-i(x\partial_x+y\partial_y+2s\partial_s+2).
+\]
+Thus the interior and boundary amplitudes are \(e^{3t}\) and \(e^{2t}\),
+respectively. Naive boundary restriction does not intertwine them.
+An identification of these Hilbert representations requires an actual
+weighted boundary construction.
+
+For homogeneous boundary radius \(r=(|\xi|^4+s^2)^{1/4}\), Haar polar measure
+is \(r^3\dd r\dd\sigma\). The map
+\[
+ F\longmapsto \bigl[y\longmapsto e^{2y}F(\delta_{e^y}\omega)\bigr]
+\]
+is unitary to \(L^2(\R\times\Omega,\dd y\dd\sigma)\) and converts forward
+dilation to translation. Fourier transformation in \(y\) supplies a Mellin
+description with angular multiplicity. This is a valid analytic connection,
+but neither an arithmetic identification nor the omitted Bergman-to-boundary
+intertwiner.
+
+Finally, the invariant hyperbolic metric volume is
+\(d\mu_{\rm hyp}\propto(1-|z|^2)^{-n-1}dV\).
+It is distinct from the scalar Bergman reproducing measure. Equivalently,
+the Bergman norm can be written with this invariant volume and the line metric
+\(h(z)=(1-|z|^2)^{n+1}\). Since
+\(h(\phi_tz)=h(z)/|d_t(z)|^{2p}\), this description gives the same fixed norm
+when the section multiplier is retained. It does not replace one measure
+with another while leaving the scalar section pairing unchanged.
+
+\section{Compact dual and limits of the identification}
+The compact real-form counterpart is
+\[
+ k_t=e^{itX}=
+ \begin{pmatrix}\cos t&0&i\sin t\\0&1&0\\i\sin t&0&\cos t\end{pmatrix}.
+\]
+It preserves the positive carrier pairing and determinant one, and transports
+the compact degree-three kernel with its corresponding line factors. It is
+not the same real flow as \(g_t\): the latter fails to preserve the positive
+pairing for nonzero \(t\). The compact calculation is a duality check, not an
+identification of the compact and noncompact Hilbert spaces or their spectra.
+
+The previously implemented successor has a four-step return on the whole
+state. Any self-adjoint logarithm of its section operator \(T\) obeys
+\(e^{iH}=T\), \(T^4=I\), hence \(e^{4iH}=I\). The nonperiodic boost cannot
+be another logarithm of that same complete time-one operator. It is a distinct
+candidate construction whose compatibility with the full reproductive rule
+must be evaluated directly.
+
+\section{Four-step and six-step returns on the same carrier}
+This question is separate from the noncompact boost. Let \(Q\) denote the
+implemented two-dimensional carried-frame generator, so
+\[
+ Q^\dagger=-Q,\qquad Q^2=-I,\qquad \tr Q=0.
+\]
+Its Euler family is
+\[
+ R_\theta=e^{\theta Q}=\cos\theta\,I+\sin\theta\,Q.
+\]
+Every real \(\theta\) gives a unitary matrix with determinant one. Its
+linear action therefore preserves both signed canonical scalar kernels
+without a nonconstant projective denominator. The existing quarter successor
+chooses \(R_{\pi/2}=Q\). A sixth-event candidate instead chooses
+\[
+ R_6=R_{\pi/3}=\tfrac12 I+\tfrac{\sqrt3}{2}Q,
+ \qquad R_6^2-R_6+I=0,
+ \qquad R_6^3=-I,\qquad R_6^6=I.
+\]
+Both fit on the same complex three-dimensional homogeneous carrier. In the
+carried-frame basis their lifts are
+\[
+ \widehat R_\theta=\operatorname{diag}(R_\theta,1)=
+ \begin{pmatrix}
+ \cos\theta&\sin\theta&0\\
+ -\sin\theta&\cos\theta&0\\
+ 0&0&1
+ \end{pmatrix}.
+\]
+They preserve both \(I_3\) and \(\operatorname{diag}(-1,-1,1)\), with
+determinant one. The carrier dimension does not require choosing one period.
+Indeed, there is a common twelve-step refinement:
+\[
+ S=R_{\pi/6}=\tfrac{\sqrt3}{2}I+\tfrac12Q,
+ \qquad S^2=R_6,\qquad S^3=Q,\qquad S^{12}=I.
+\]
+The same identities hold after the homogeneous lift, so both event cycles
+can be accommodated as samplings of one flow on the same carrier.
+For a unit entering anchor \(u\), let \(\mu=\mu_\delta(u)\) be its
+carried companion, with \(Qu=-\mu\) and \(Q\mu=u\). Writing
+\(a=\cos\theta\), \(b=\sin\theta\), the actual frame calculation is
+\[
+ u'=au-b\mu,\qquad \mu_\delta(u')=bu+a\mu,
+ \qquad [u',\mu_\delta(u')]=[u,\mu]
+       \begin{pmatrix}a&b\\-b&a\end{pmatrix}.
+\]
+Thus the frame determinant remains \(\delta\), and reconstructing the
+generator from this transported frame returns the same \(Q\). Transporting
+every indexed section with \(R_\theta\) gives a consistent recursive Euler
+candidate. For \(\theta=\pi/3\), its unit anchor has exact period six;
+the entire state returns after six steps when the same kernel, phase and
+section action are used throughout.
+
+The preserved phase must still be read from the correct frame:
+\[
+ \det[u',\mu_\delta(u')]=\delta,\qquad
+ -\det[u,u']=\sin\theta\,\delta.
+\]
+Thus the existing quarter construction's consecutive-anchor decoder
+\(-\det[u,u']=\delta\) is specific to \(\sin\theta=1\). The sixth event
+preserves the full frame phase exactly, but its consecutive-anchor pairing
+is \(\sqrt3\,\delta/2\). This is a difference between readouts, not a
+rescaling of the maintained kernel or its transport determinant.
+
+In the convention of this note,
+\[
+ H_0=-iQ,\qquad H_0^\dagger=H_0,\qquad
+ R_\theta=e^{i\theta H_0}.
+\]
+If each chosen event is assigned unit duration, its Hamiltonian is
+\[
+ H_4=\tfrac{\pi}{2}H_0,\qquad
+ H_6=\tfrac{\pi}{3}H_0=\tfrac23 H_4,\qquad
+ H_{12}=\tfrac{\pi}{6}H_0.
+\]
+Thus \(e^{iH_4}=Q\), \(e^{iH_6}=R_6\), and \(e^{iH_{12}}=S\).
+The unchanged underlying flow has Hamiltonian \(H_0\); these factors encode
+the event interval. On the three-dimensional carrier,
+\[
+ \widehat H_0=\operatorname{diag}(H_0,0),\qquad
+ e^{i\theta\widehat H_0}=\operatorname{diag}(R_\theta,1).
+\]
+The homogeneous coordinate has zero generator, hence identity finite return.
+The carrier spectrum of \(\widehat H_0\) is \(\{-1,0,1\}\). This finite
+carrier spectrum must not be confused with that of the induced section
+operator. The noncompact Bergman boost Hamiltonian \eqref{eq:H} is unchanged
+by this sampling discussion; its real flow does not become periodic.
+
+These events sample the same compact Euler flow. Kernel
+return, determinant one and frame regeneration alone do not choose between
+them. The finite quarter matrix is skew-adjoint; the sixth matrix is not:
+\(R_6+R_6^\dagger=I\). A requirement on the \emph{generator} must not be
+silently imposed on the \emph{finite return}, or conversely.
+
+The existing backward-return selection theorem already permits general real
+coefficients \(a,b\), requiring a nonzero intrinsic generator, \(b\ne0\),
+and exact local kernel return (or its Gram identity). The sixth-event
+coefficients satisfy \(b\ne0\), and give
+\((a^2-1)/b^2=-1\). Thus the same intrinsic-pair dimension exclusion
+applies without selecting the quarter angle. This does not replace the
+implemented successor's actual formula \(R=Q\); the six-step state update
+is a compatible Euler-family construction requiring its own integration.
+The carrier accommodates both periods; neither its dimension nor the center
+of \(SU(3)\) alone singles out an event angle. A real nonzero boost has no finite
+positive integer period.
+
+\section{Rotation and boost in one Hamiltonian family}
+Both directions can also enter a single generator on the same homogeneous
+carrier. With real exploratory coefficients \(\alpha,\beta\), define
+\[
+ Y_{\alpha,\beta}=
+ \begin{pmatrix}0&\alpha&\beta\\-\alpha&0&0\\\beta&0&0\end{pmatrix}.
+\]
+Direct matrix multiplication gives
+\[
+ Y^\dagger J+JY=0,\qquad \tr Y=0,\qquad
+ Y^3=\kappa Y,\qquad \kappa=\beta^2-\alpha^2.
+\]
+The exponential \(g_t=\exp(tY)\) therefore preserves the indefinite carrier
+form and determinant one. For \(\kappa=-\omega^2<0\),
+\[
+ g_t=I+\frac{\sin(\omega t)}{\omega}Y
+         +\frac{1-\cos(\omega t)}{\omega^2}Y^2,
+\]
+so the flow is periodic. For \(\kappa=\nu^2>0\), replace the sine coefficient
+by \(\sinh(\nu t)/\nu\) and the quadratic coefficient by
+\((\cosh(\nu t)-1)/\nu^2\); this gives a nonperiodic hyperbolic flow.
+For \(\kappa=0\), the exponential is \(I+tY+t^2Y^2/2\), nonperiodic
+unless \(Y=0\). A nonzero boost component can thus occur in a periodic
+\emph{combined} flow when the rotation component dominates. This does not
+make the pure real boost periodic.
+
+The forward affine velocity and line-denominator derivative are
+\[
+ V(z)=\bigl(\alpha z_2+\beta(1-z_1^2),
+            -\alpha z_1-\beta z_1z_2\bigr),\qquad \dot d_0(z)=\beta z_1.
+\]
+The inverse weighted Bergman action consequently has one infinitesimal
+operator
+\[
+ L_{\alpha,\beta}=
+ \alpha(-z_2\partial_1+z_1\partial_2)
+ +\beta\bigl[(z_1^2-1)\partial_1+z_1z_2\partial_2+3z_1\bigr],
+ \qquad H_{\alpha,\beta}=-iL_{\alpha,\beta}.
+\]
+Self-adjointness here refers to the Stone generator of the same unitary
+Bergman representation. This displayed formula is its polynomial action;
+it is not an assertion that an arbitrary formal sum of unbounded operators
+is self-adjoint on any chosen domain. On the finite carrier, \(-iY\) is
+ordinarily Hermitian only for \(\beta=0\).
+
+The carried-frame recursion still uses this one action:
+\[
+ G(B)=BYB^{-1},\qquad B'=B\exp(tY),\qquad G(B')=G(B).
+\]
+The calculations provide a family to test; the reproductive construction has
+not supplied \(\alpha,\beta\), their relative scale, or the event sampling.
+For a nonzero boost component the prescribed section factors must be retained
+when checking the kernel. No new axiom or physical parameter choice is made
+by displaying this family.
+
+\section{Joint compact-dual calculation with variable dimension}
+\label{sec:joint-dual}
+The selection question is whether one reproductive construction can meet the
+compact and noncompact requirements through their shared carrier line. We keep
+\(n\) variable throughout this calculation. The shared data are
+\[
+ V=E\oplus L,\qquad \dim_\C E=n,\quad \dim_\C L=1,
+ \qquad T=\operatorname{Hom}_\C(L,E).
+\]
+Here \(L\) is the homogeneous complex line. Its role is to couple the tangent
+action to the carrier action; we do not introduce an independently adjustable
+line multiplier. The positive and indefinite forms on \(V\) are represented
+by \(I_{n+1}\) and \(J=\operatorname{diag}(-I_n,1)\).
+
+\subsection{The shared line fixes the correction to the bracket}
+For \(u,v\in E\), use the paired displacement generators
+\[
+ X_-(u)=\begin{pmatrix}0&u\\u^\dagger&0\end{pmatrix},
+ \qquad X_+(u)=iX_-(u).
+\]
+They satisfy \(X_-^\dagger J+JX_-=0\) and
+\(X_+^\dagger+X_+=0\), respectively. Direct multiplication gives
+\begin{align*}
+ [X_-(u),X_-(v)]&=
+ \begin{pmatrix}A&0\\0&-\tr A\end{pmatrix},
+ &A&=uv^\dagger-vu^\dagger,\\
+ [X_+(u),X_+(v)]&=-[X_-(u),X_-(v)].
+\end{align*}
+Indeed, the lower entry of the first bracket is
+\(u^\dagger v-v^\dagger u=-\tr A\). The induced action of
+\(\operatorname{diag}(A,\alpha)\) on \(\operatorname{Hom}(L,E)\)
+is \(A-\alpha I\). Therefore the two brackets induce
+\begin{equation}\label{eq:shared-bracket}
+ \boxed{Q_-=A+(\tr A)I,\qquad Q_+=-Q_-.}
+\end{equation}
+Both are skew-adjoint. The scalar correction is thus fixed by the action on
+the same line, with coefficient exactly one. It is not an extra trace-balance
+assumption. Both sides use the same displacement pair.
+
+The dual displacements themselves are \(e^{tX_-}\) and \(e^{itX_-}\).
+They need not be the same matrix. If one instead requires a single matrix
+\(g\) to preserve both ambient forms, then
+\[
+ g^\dagger g=I,\quad g^\dagger Jg=J
+ \quad\Longrightarrow\quad Jg=gJ.
+\]
+It follows that \(g\) is block diagonal in \(E\oplus L\). The brackets above
+belong to the common stabilizer Lie algebra, and their exponentials belong to
+the group; a nonzero boost displacement generator does not belong to that
+Lie algebra.
+Thus simultaneous preservation by one matrix and paired Cartan-dual
+displacements are distinct tests of the construction.
+
+\subsection{Finite line transport and recursive compatibility}
+For a common-stabilizer transport
+\(g=\operatorname{diag}(C,\lambda)\) with \(\det g=1\), the same
+line calculation at finite scale is
+\begin{equation}\label{eq:shared-character}
+ R=\lambda^{-1}C,\qquad
+ \chi(g)=\det R=\lambda^{-n}\det C=\lambda^{-(n+1)}.
+\end{equation}
+The two tangent representations have this same determinant character.
+Taking the dual determinant line inverts the character. In the signed kernel
+conventions of this repository, the degree-\(n+1\) chart factors are
+\(\chi\) and \(\chi^{-1}\).
+
+For a nonzero individual determinant representative \(\Omega\), exact
+return is the stronger equation
+\[
+ \chi\Omega=\Omega
+ \quad\Longleftrightarrow\quad \chi=1
+ \quad\Longleftrightarrow\quad \lambda^{n+1}=1.
+\]
+By contrast, \(\chi\chi^{-1}=1\) holds automatically. Pair cancellation
+does not establish individual representative return. Neither carrier
+determinant one nor a preserved Hermitian kernel pairing alone supplies that
+stronger equation: the latter pairs a multiplier with its conjugate.
+
+The recursion uses the same law. For successive block transports \(g_j\),
+write \(\Lambda_k=\prod_{j=1}^k\lambda_j\). Their cumulative tangent
+determinant is
+\[
+ \chi(g_k\cdots g_1)=\Lambda_k^{-(n+1)}.
+\]
+Individual exact return at every event requires
+\(\lambda_j^{n+1}=1\) at every event. Return after a finite sequence only
+requires \(\Lambda_k^{n+1}=1\). For an explicitly continuous flow starting
+at the identity, individual exact return throughout the flow forces
+\(\lambda(t)=1\), since the roots of unity form a finite set. Its derivative
+then gives zero line generator and zero tangent trace. This continuity
+conclusion uses the flow, not merely pointwise presentation convergence.
+
+At \(n=2\), the allowed line phases for individual exact return are cubic
+roots of unity. This is compatible with the four- and six-step tangent events
+above, whose lifts have \(\lambda=1\). Cubic phase compatibility alone does
+not select \(n=2\): a prescribed primitive cubic phase also satisfies
+\(\lambda^{n+1}=1\) when \(n=5,8,\ldots\). The frame determinant remains
+distinct from all these transport characters: if \(\det B=\delta\), then
+\(\det(gB)=\delta\) follows from \(\det g=1\), not from
+\(\det g=\delta\).
+
+\subsection{Conjoining the actual two-term return gives the dimension bound}
+Now impose the existing single-bracket return formula on the \emph{whole}
+tangent carrier, using the same \(Q=Q_-\) from
+\eqref{eq:shared-bracket}:
+\[
+ R_-=aI+bQ,\qquad R_+=aI-bQ=R_-^\dagger,
+ \qquad a,b\in\R,\quad b\ne0,\quad Q\ne0.
+\]
+For either signed canonical kernel of positive degree, exact local return
+under its linear label action forces \(R_\pm^\dagger R_\pm=I\).
+Since \(Q^\dagger=-Q\), this gives the single equation
+\begin{equation}\label{eq:dual-quadratic}
+ a^2I-b^2Q^2=I,
+ \qquad Q^2=\kappa I,\qquad
+ \kappa=\frac{a^2-1}{b^2}\ne0.
+\end{equation}
+The coefficient is nonzero because a skew-adjoint matrix with square zero
+is zero. In fact \(\kappa<0\). The compact sign reversal leaves the
+quadratic unchanged: the two exact-return tests are compatible, rather than
+providing two independent quadratic equations.
+
+Here is the complete rank contradiction. Suppose \(A\) is singular, and set
+\(t=\tr A\). On a nonzero vector in \(\ker A\), equation
+\eqref{eq:dual-quadratic} gives \(\kappa=t^2\), hence \(t\ne0\).
+Expanding \((A+tI)^2=t^2I\) then yields
+\[
+ A^2+2tA=0,\qquad
+ P=-\frac{A}{2t},\qquad P^2=P,\qquad \tr P=-\frac12.
+\]
+An idempotent over \(\C\) has trace equal to its nonnegative integer rank,
+which is a contradiction. Consequently \(A\) is invertible. But
+\[
+ Ax=u(v^\dagger x)-v(u^\dagger x)
+       \in\operatorname{span}_\C\{u,v\},
+\]
+so \(\operatorname{rank}A\le2\). We have proved
+\begin{equation}\label{eq:shared-selection}
+ \boxed{\begin{gathered}
+ A=uv^\dagger-vu^\dagger,\quad a,b\in\R,\quad b\ne0,\\
+ n\ge2,\quad Q=A+(\tr A)I\ne0,\\
+ R=aI+bQ,\quad R^\dagger R=I
+ \quad\Longrightarrow\quad n=2.
+ \end{gathered}}
+\end{equation}
+No separate trace-zero, response-exhaustion, or transverse-anchor premise
+is used in this argument. The lower bound \(n\ge2\) remains explicit;
+this calculation does not exclude dimension one.
+
+The algebraic chain is already represented in
+\texttt{CommutatorSelection}, \texttt{BackwardReturnSelection}, and
+\texttt{QuadraticCommutatorSelection}. The shared-line calculation explains
+why the particular trace correction appearing in that chain is geometrically
+fixed. The conclusion is selection within the specified single-bracket
+two-term construction. Duality by itself has not established that every
+reproductive successor must have that finite-return formula.
+
+\subsection{A calculated defect in every higher dimension}
+The obstruction is visible without a limiting argument. For \(n\ge2\),
+take \(u=e_1\), \(v=e_2\), and let \(\Pi\) project onto their span. Then
+\[
+ A=Q=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\oplus0_{n-2},
+ \qquad Q^2=-\Pi.
+\]
+Choose \(a=3/5\), \(b=4/5\). On the active two-plane the return
+\(R=aI+bQ\) is unitary. On every extra direction it is multiplication
+by \(a\). Hence
+\[
+ R^\dagger R=\Pi+\frac9{25}(I-\Pi),\qquad
+ \det R=\left(\frac35\right)^{n-2}.
+\]
+For \(n>2\), evaluate at the interior point \(z=w=e_3/4\), with degree
+\(p=n+1\). The exact ratios are
+\[
+ \frac{K_+(Rz,Rz)}{K_+(z,z)}
+    =\left(\frac{409}{425}\right)^p,\qquad
+ \frac{K_-(Rz,Rz)}{K_-(z,z)}
+    =\left(\frac{375}{391}\right)^p.
+\]
+Both differ from one. At the origin both ratios are one, so the error is
+not even a constant scalar rescaling of the kernel. No scalar normalization
+is made. At \(n=2\) there is no complementary direction and both signed
+kernels return exactly.
+
+It is important to test the same finite return. For these same \(u,v\),
+the actual matrix exponential instead satisfies
+\[
+ e^{\theta Q}=a\Pi+bQ+(I-\Pi),\qquad
+ a=\cos\theta,\quad b=\sin\theta,
+\]
+and therefore
+\[
+ e^{\theta Q}-(aI+bQ)=(1-a)(I-\Pi).
+\]
+It preserves both kernels in higher dimensions by keeping the complement
+unchanged. This identity locates the selection condition precisely: the
+two-term return must apply to the complete response, with no additional
+complementary term. It does not assert that this exponential satisfies the
+other requirements of the full reproductive datum.
+
+\subsection{Recursion and the Hamiltonian after selection}
+For the previously constructed \(n=2\) generator satisfying \(Q^2=-I\),
+the shared-line construction is compatible with both event samplings already
+calculated. No rescaling is performed here. The general selection argument
+above determines a nonzero scalar square, not its numerical value.
+The frame and every section are transported
+by the same event; the companion and generator regenerate from that frame.
+For either \(R_4=Q\) or
+\(R_6=\tfrac12I+\tfrac{\sqrt3}{2}Q\), the homogeneous lift
+\(\operatorname{diag}(R_j,1)\) has determinant one and trivial shared-line
+character. Thus the compact-dual restriction does not require choosing
+between four and six steps.
+
+With the positive-exponential convention, the bracket Hamiltonians on the
+tangent carrier are
+\[
+ H_-=-iQ,\qquad H_+=-i(-Q)=-H_-.
+\]
+The common line fixes their relation; it does not fix the event duration.
+The degree-three weighted boost Hamiltonian on the noncompact section space
+remains the operator \eqref{eq:H}. This calculation connects the compact-dual
+geometry to the existing selection path without identifying that unbounded
+operator with the finite bracket Hamiltonian.
+
+\section{Working backward from gamma and zeta spectral data}
+\label{sec:inverse-spectral}
+The hypothesis that a prime-generating function occurs in this construction
+can be tested at the level of specific spectral observables. We first identify
+the observable: a cyclic spectral measure, a heat trace, and a spectral zeta
+function impose different conditions on a Hamiltonian. The calculations below
+produce gamma and zeta functions from the same boost representation, before
+postulating any identification with an arithmetic zero spectrum.
+
+\subsection{The gamma measure reconstructs the boost}
+For degree \(p>0\), the probability measure already calculated from the
+vacuum is
+\[
+ d\nu_p(\gamma)=\frac{2^{p-2}}{\pi\Gamma(p)}
+ \left|\Gamma\!\left(\frac{p+i\gamma}{2}\right)\right|^2\dd\gamma,
+ \qquad \int_\R e^{it\gamma}\dd\nu_p(\gamma)=\sech^p t.
+\]
+Conversely, start with this measure and represent the Hamiltonian by
+multiplication by \(\gamma\) on \(L^2(\nu_p)\), with cyclic vector \(1\).
+Orthogonalizing the polynomials gives the symmetric Meixner--Pollaczek
+recurrence~\cite{mp}:
+\[
+ H_{\rm b} f_j=\sqrt{(j+1)(j+p)}\,f_{j+1}
+             +\sqrt{j(j+p-1)}\,f_{j-1}.
+\]
+The divergent reciprocal-coefficient sum fixes the self-adjoint Jacobi
+realization. For \(p=3\), this is exactly the boost on the vacuum-generated
+axial sector calculated earlier, with no new coefficient fit. Its first
+nonzero even vacuum moments are
+\[
+ \langle H_{\rm b}^2\rangle=3,\qquad
+ \langle H_{\rm b}^4\rangle=33,\qquad
+ \langle H_{\rm b}^6\rangle=723.
+\]
+This inverse construction determines the cyclic operator up to a unitary
+identification preserving the cyclic vector. It does not determine any
+additional orthogonal sectors of the full Hilbert space.
+
+\subsection{A compact generator in the same representation produces zeta}
+Keep the same boost plane and choose its compact stabilizer flow on the
+three-dimensional carrier:
+\[
+ c_t=\operatorname{diag}(e^{-it},1,e^{it}).
+\]
+It has determinant one and preserves both carrier forms. This is a compact
+stabilizer flow, distinct from the Cartan-dual displacement \(e^{itX}\).
+For its inverse action,
+\[
+ d_{-t}=e^{-it},\qquad
+ \phi_{-t}(z)=(e^{2it}z_1,e^{it}z_2).
+\]
+Retaining the noncompact degree-three section factor gives
+\[
+ U_t^- f(z)=e^{3it}f(e^{2it}z_1,e^{it}z_2),\qquad
+ \boxed{H_{\rm K}^-=2N_1+N_2+3},\qquad N_j=z_j\partial_{z_j}.
+\]
+This is a self-adjoint operator on the Bergman space with its monomial
+spectral domain: if \(f=\sum c_{j\ell}e_{j\ell}\), the domain condition is
+\(\sum(2j+\ell+3)^2|c_{j\ell}|^2<\infty\). Thus no formal-domain
+assumption is needed to construct the operator.
+
+The eigenvalues are \(2j+\ell+3\), for \(j,\ell\ge0\), and direct
+summation yields
+\begin{align}
+ \operatorname{Tr}(e^{-\beta H_{\rm K}^-})
+   &=\frac{e^{-3\beta}}{(1-e^{-2\beta})(1-e^{-\beta})},\quad\beta>0,
+       \label{eq:compact-heat}\\
+ Z_{\rm K}(s):=\operatorname{Tr}((H_{\rm K}^-)^{-s})
+   &=\frac12\left[\zeta(s-1)-(1+2^{-s})\zeta(s)\right],
+       \quad\Re s>2.\label{eq:compact-zeta}
+\end{align}
+For example, the multiplicity at integer energy \(k\ge3\) is
+\(\lfloor(k-1)/2\rfloor\); separating its even and odd values proves
+\eqref{eq:compact-zeta}. This is a spectral zeta function of the geometric
+operator, not a statement that its eigenvalues are zeta zeros.
+
+There is also a direct shared-line check on the compact dual. Its prescribed
+section factor has the opposite degree weight, giving
+\[
+ U_t^+ f(z)=e^{-3it}f(e^{2it}z_1,e^{it}z_2),\qquad
+ H_{\rm K}^+=2N_1+N_2-3.
+\]
+Global sections of \(\mathcal O(3)\) on \(\CP^2\) have affine polynomials
+of total degree at most three. This representation has dimension ten and
+weights
+\[
+ -3,-2,-1,-1,0,0,1,1,2,3.
+\]
+The line therefore fixes the opposite shifts \(+3\) and \(-3\), while the
+two section spaces have different dimensions. The infinite zeta sum above
+belongs to the noncompact Bergman representation restricted to a compact
+subgroup; it is not the trace of these ten compact-dual sections.
+
+\subsection{The axial sector has an explicit prime product}
+The vacuum-generated boost sector consists of the normalized monomials in
+\(z_1\), with no \(z_2\) factor. On this same sector put \(N f_j=jf_j\).
+Then
+\[
+ H_{\rm K,ax}=2N+3,\qquad
+ \operatorname{spec}(H_{\rm K,ax})=\{3,5,7,\ldots\}.
+\]
+Its spectral zeta is a Hurwitz zeta and, equivalently, the odd part of the
+Riemann zeta series with its first term removed~\cite{hurwitz}:
+\begin{equation}\label{eq:axial-zeta}
+ Z_{\rm ax}(s)=\sum_{j=0}^\infty(2j+3)^{-s}
+   =2^{-s}\zeta(s,3/2)=(1-2^{-s})\zeta(s)-1,
+   \qquad\Re s>1.
+\end{equation}
+Consequently the explicitly corrected function satisfies
+\begin{equation}\label{eq:odd-prime-product}
+ \boxed{1+Z_{\rm ax}(s)
+     =\prod_{q\ {\rm odd\ prime}}(1-q^{-s})^{-1}},\qquad\Re s>1.
+\end{equation}
+This uses the Euler product~\cite{euler}, with the factor at two removed.
+Its logarithmic derivative generates the odd prime powers:
+\[
+ -\frac{d}{ds}\log(1+Z_{\rm ax}(s))
+   =\sum_{q\ {\rm odd\ prime}}\sum_{r=1}^\infty
+       (\log q)q^{-rs}.
+\]
+Thus a prime-generating function can already be exhibited from a geometric
+spectral sum. The finite correction \(+1\) is explicit: the actual spectrum
+starts at three, not one. Interpreting that correction as part of an ordinary
+operator trace would require an additional energy-one mode, which has not
+been supplied by the construction. No such mode is added here.
+
+The gamma and zeta appearances are connected at the operator level. Define
+\[
+ K_+f_j=\sqrt{(j+1)(j+3)}f_{j+1},\qquad K_-=K_+^\dagger.
+\]
+Then on finite monomial sums,
+\[
+ H_{\rm b}=K_++K_-,\qquad H_{\rm K,ax}=2N+3,
+ \qquad [K_-,K_+]=H_{\rm K,ax},\qquad
+ [H_{\rm K,ax},K_\pm]=\pm2K_\pm.
+\]
+They are the boost and compact generators of the same representation on the
+same axial sector. Starting with the gamma measure reconstructs the first
+operator; starting with the positive odd energy ladder reconstructs the
+second. A spectral list alone does not reconstruct the geometric eigenvectors
+or the action on the carried sections, so that identification remains part
+of the inverse problem.
+
+\(\Gamma\) and zeta functions are not restricted to dimension two. With the
+same axial construction in complex dimension \(n\), the fixed degree is
+\(p=n+1\), so
+\[
+ H_{\rm K,ax}^{(n)}=2N+n+1,\qquad
+ Z_{\rm ax}^{(n)}(s)=2^{-s}\zeta\bigl(s,(n+1)/2\bigr).
+\]
+Their presence therefore supplies a spectral compatibility test, rather than
+an additional dimension-selection theorem by itself.
+
+\subsection{The zeta--gamma functional equation as an intertwiner target}
+\label{sec:zeta-gamma}
+The relevant combined identity is the Riemann functional equation
+\[
+ \zeta(s)=\chi(s)\zeta(1-s),\qquad
+ \chi(s)=2^s\pi^{s-1}\sin(\pi s/2)\Gamma(1-s)
+        =\pi^{s-1/2}\frac{\Gamma((1-s)/2)}{\Gamma(s/2)}.
+\]
+These are meromorphic identities, with removable expressions interpreted by
+continuation. Equivalently, the completed function
+\[
+ \Lambda(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s),\qquad
+ \xi(s)=\tfrac12s(s-1)\Lambda(s)
+\]
+satisfies \(\Lambda(s)=\Lambda(1-s)\) and
+\(\xi(s)=\xi(1-s)\)~\cite{functional}. Here the gamma factor is a prescribed
+comparison between reflected spectral parameters, rather than an
+independently chosen probability density.
+
+There is a precise inverse-operator candidate. On \(s=\tfrac12+i\gamma\),
+\[
+ c(\gamma):=\chi(\tfrac12+i\gamma)
+ =e^{i\gamma\log\pi}
+   \frac{\Gamma(1/4-i\gamma/2)}{\Gamma(1/4+i\gamma/2)},
+ \qquad |c(\gamma)|=1,\qquad c(-\gamma)=c(\gamma)^{-1}.
+\]
+In the boost's cyclic spectral representation \(L^2(\nu_3)\), its measure
+is even. Thus \(P\psi(\gamma)=\psi(-\gamma)\) is unitary, and multiplication
+by \(c(\gamma)\) defines a unitary \(M_c\). Their composition
+\[
+ (S_\chi\psi)(\gamma)=c(\gamma)\psi(-\gamma)
+\]
+obeys
+\[
+ S_\chi^2=I,\qquad S_\chi^\dagger=S_\chi,\qquad
+ S_\chi H_{\rm b}=-H_{\rm b}S_\chi
+\]
+on the Hamiltonian domain. The last identity follows from
+\(H_{\rm b}\psi(\gamma)=\gamma\psi(\gamma)\).
+
+The unweighted reflection already has a geometric realization:
+\(\operatorname{diag}(-1,-1,1)\) preserves both carrier forms and has
+determinant one. It reverses the boost and acts on the axial monomials as
+\(Pf_j=(-1)^j f_j\). Thus the new target is the calculated phase \(c(\gamma)\),
+not the existence of a reflection.
+
+One can also work backward to a self-adjoint phase operator. Choose the
+continuous argument of \(\Gamma(1/4+i\gamma/2)\) that is zero at \(\gamma=0\),
+and define
+\[
+ h(\gamma)=\gamma\log\pi
+       -2\arg_{\rm cont}\Gamma(1/4+i\gamma/2).
+\]
+Spectral functional calculus gives
+\[
+ H_\Gamma=h(H_{\rm b}),\qquad M_c=e^{iH_\Gamma},
+\]
+with domain \(\{\psi:h(\gamma)\psi(\gamma)\in L^2(\nu_3)\}\).
+This constructs a unitary spectral phase compatible with boost reversal.
+It does not establish that \(H_\Gamma\), or \(S_\chi\), is the actual
+produced-section action: many other unit-modulus phases satisfy the same
+reflection identities. The calculation below tests this identification while
+keeping the kernel degree, spectral normalization, and section decoder fixed.
+
+\subsection{The actual shared reflection generates a gamma ratio}
+\label{sec:actual-gamma}
+Write \(z=z_1\) on the axial disk, and initially keep \(p>0\) explicit.
+The actual degree is \(p=3\). The shared carrier matrix
+\(r=\operatorname{diag}(-1,-1,1)\) acts by \(Pf(z)=f(-z)\) on this
+sector. Its line denominator is one, its determinant is one, and it preserves
+both carrier forms. On the compact side it acts by the same parity on the
+axial polynomials in \(\mathcal O(3)\). This is a common carrier symmetry;
+it does not identify the finite compact section space with the infinite
+noncompact section space.
+
+Use the exact Cayley section transformation
+\[
+ (C_pf)(\eta)=2^{p/2}(\eta+1)^{-p}
+ f\!\left(\frac{\eta-1}{\eta+1}\right),\qquad \Re\eta>0.
+\]
+It takes the disk kernel to \((\eta+\overline\zeta)^{-p}\). The same
+reflection and inverse boost become
+\[
+ (WF)(\eta)=\eta^{-p}F(1/\eta),\qquad
+ (U_tF)(\eta)=e^{-pt}F(e^{-2t}\eta).
+\]
+To calculate their spectral actions, use the weighted Laplace realization
+\[
+ (\mathcal L_pf)(\eta)=\frac1{\sqrt{\Gamma(p)}}
+ \int_0^\infty e^{-\eta x}f(x)x^{p-1}\dd x,
+ \qquad f\in L^2(\R_+,x^{p-1}\dd x).
+\]
+The inner products of its evaluation vectors are exactly
+\((\eta+\overline\zeta)^{-p}\), by the gamma integral. Uniqueness of the
+Laplace transform makes their span dense, so this is a unitary realization
+of that RKHS. In these coordinates the boost is
+\[
+ (U_tf)(x)=e^{pt}f(e^{2t}x).
+\]
+Its unitary Mellin diagonalization, obtained by Fourier transformation of
+\(e^{py/2}f(e^y)\), is
+\[
+ (\mathcal M_pf)(\gamma)=\frac1{\sqrt{4\pi}}
+ \int_0^\infty f(x)x^{p/2-i\gamma/2}\frac{\dd x}{x},
+ \qquad \mathcal M_pU_t=e^{it\gamma}\mathcal M_p.
+\]
+The integrals for general \(L^2\) inputs are understood by the unitary
+extension from a dense test space. The generalized modes
+\(f_\gamma(x)=x^{-p/2+i\gamma/2}\), which are not \(L^2\) eigenvectors,
+satisfy
+\[
+ \mathcal L_pf_\gamma(\eta)
+ =\frac{\Gamma(p/2+i\gamma/2)}{\sqrt{\Gamma(p)}}
+       \eta^{-p/2-i\gamma/2}.
+\]
+Applying \(W\) exchanges the two exponents. Consequently its action on
+\emph{output spectral amplitudes} is
+\begin{equation}\label{eq:actual-mellin-phase}
+ (\widehat W\psi)(\gamma)=c_p(\gamma)\psi(-\gamma),\qquad
+ \boxed{c_p(\gamma)=
+ \frac{\Gamma(p/2-i\gamma/2)}{\Gamma(p/2+i\gamma/2)}}.
+\end{equation}
+The coefficient on an input generalized eigenmode is the reciprocal, because
+that mode is carried from \(\gamma\) to \(-\gamma\). This distinction fixes
+the sign. Thus a gamma phase is genuinely generated by the existing section
+transport, without changing its kernel or adding a spectral multiplier.
+
+The apparent absence of this phase in the earlier cyclic representation has
+an exact explanation. The disk vacuum \(k_0=1\) has Mellin amplitude
+\[
+ v_p(\gamma)=\frac{2^{p/2-1}}{\sqrt{\pi\Gamma(p)}}
+                   \Gamma(p/2-i\gamma/2),\qquad
+ |v_p(\gamma)|^2\dd\gamma=\dd\nu_p(\gamma).
+\]
+Dividing Mellin amplitudes by \(v_p\) gives the vacuum-normalized cyclic
+transform \(\mathcal F_p\), with \(\mathcal F_pk_0=1\). Since
+\[
+ c_p(\gamma)\frac{v_p(-\gamma)}{v_p(\gamma)}=1,
+\]
+the same physical reflection has multiplier one in cyclic coordinates.
+For \(p=3\), \(|v_3|^2=(1+\gamma^2)/(4\cosh(\pi\gamma/2))\), recovering
+the previously calculated measure. Phase comparisons must specify which
+of these two derived normalizations is being used.
+
+\subsection{Testing the particular Riemann phase}
+\label{sec:gamma-mismatch}
+In natural Mellin coordinates the comparison is
+\[
+ c_{\rm geom}(\gamma)=c_3(\gamma)
+   =\frac{\Gamma(3/2-i\gamma/2)}{\Gamma(3/2+i\gamma/2)},\qquad
+ c_{\rm Riem}(\gamma)=e^{i\gamma\log\pi}c_{1/2}(\gamma).
+\]
+The factor \(e^{i\gamma\log\pi}\) is obtainable by composing with boost
+time \(\log\pi\). The gamma arguments do not agree. To check that this is
+more than a choice of boost origin, set
+\[
+ r_\chi(\gamma)=\frac{c_{\rm Riem}(\gamma)}{c_3(\gamma)},\qquad
+ q(\gamma)=\arg_{\rm cont}r_\chi(\gamma),\quad q(0)=0.
+\]
+The polygamma series~\cite{polygamma} gives
+\begin{align}
+ q'''(0)
+  &=\tfrac14\bigl[\psi''(1/4)-\psi''(3/2)\bigr]\\
+  &=-\tfrac12\sum_{j=0}^\infty
+       \left[(j+1/4)^{-3}-(j+3/2)^{-3}\right]<0.
+       \label{eq:phase-curvature}
+\end{align}
+Hence \(r_\chi\) is not a constant phase times \(e^{it\gamma}\), even
+locally near zero. A boost-time shift cannot fix the mismatch.
+
+There is a useful constructive interpretation of the target. The same
+Laplace--Mellin calculation with \(p=1/2\) produces its quarter-gamma
+factor exactly. But this is a different representation. On the finite
+monomial core of the noncompact axial representation, put
+\[
+ K_0f_j=(j+p/2)f_j,\qquad
+ K_+f_j=\sqrt{(j+1)(j+p)}f_{j+1},\qquad K_-=K_+^\dagger.
+\]
+Then
+\[
+ \mathcal C=K_0(K_0-1)-K_+K_-
+       =\frac p2\left(\frac p2-1\right)I.
+\]
+Its values are \(3/4\) for the current degree-three sector and \(-3/16\)
+for the quarter-gamma model. Thus no nonzero intertwiner preserving these
+three generators on their common invariant cores can identify the two.
+This is a statement about the two noncompact axial representations, not
+about the Casimir of the compact ten-dimensional section space. In addition,
+replacing the current compact bundle by \(\mathcal O(1/2)\) would not give
+an ordinary line bundle on \(\CP^2\). A new observable or a separately
+derived representation could still be investigated; it cannot be substituted
+for the fixed \(\mathcal O(3)\)/degree-three construction without a new
+geometric identification.
+
+\subsection{An exact produced-section obstruction}
+We can test the operator itself, rather than its phase convention. Keep
+\(\mathcal F_3k_0=1\). The generating function of the boost polynomials
+gives~\cite{mp}
+\begin{align}
+ (\mathcal F_3 k_w)(\gamma)
+  &=(1+\overline w)^{-3/2+i\gamma/2}
+    (1-\overline w)^{-3/2-i\gamma/2}\\
+  &=C(w)e^{i\gamma\tau(w)},\qquad
+ C(w)=(1-\overline w^2)^{-3/2},\quad
+ \tau(w)=\operatorname{arctanh}\overline w.
+ \label{eq:coherent-boost-transform}
+\end{align}
+Branches are fixed analytically from \(w=0\). For real \(w=\tanh t\),
+the formula also follows from
+\(U_tk_0=\sech^3t\,k_{\tanh t}\).
+
+For the original proposal \(S_\chi=M_cP\) in cyclic coordinates, the
+vacuum image has spectral amplitude \(c\). If instead the desired multiplier
+\(c_{\rm Riem}\) is prescribed in natural Mellin coordinates, the
+corresponding cyclic action is \(M_{r_\chi}P\), and its vacuum image has
+amplitude \(r_\chi\). Consider either amplitude \(r\). If its inverse
+transform were a single scaled kernel section \(A k_w\), then
+\[
+ r(\gamma)=AC(w)e^{i\gamma\tau(w)}.
+\]
+Since \(r(0)=1\), \(AC(w)=1\). Since \(|r(\gamma)|=1\),
+\(\Im\tau(w)=0\). Therefore \(r=e^{it\gamma}\) for some real \(t\).
+This contradicts \eqref{eq:phase-curvature} for \(r=r_\chi\), and
+\(h'''(0)=\psi''(1/4)/4<0\) for \(r=c\).
+The argument remains valid for equality almost everywhere because the
+spectral density is positive everywhere and these functions are continuous.
+
+Both proposed insertions therefore fail the current weighted coherent-section
+law already on \(k_0\). This also tests the full \(\CH^2\) space: the
+vacuum image lies in the axial reducing subspace; if it were
+\(A k_{(w_1,w_2)}\), its zero derivative in \(z_2\) at the origin would
+force \(w_2=0\), reducing to the contradiction above. Every geometric
+weighted pullback in the current realization sends a kernel section to a
+scaled kernel section, so it cannot implement either insertion with the
+same section decoder.
+
+A separate numerical check evaluates the vacuum coefficients \(d_j\) in
+the basis
+\[
+ f_j=(-i)^j\sqrt{(3)_j/j!}\,z^j.
+\]
+A scaled kernel section necessarily satisfies
+\[
+ d_0d_2-\sqrt{2/3}\,d_1^2=0.
+\]
+For the natural Mellin target, whose cyclic amplitude is \(r_\chi\), the
+calculation instead gives
+\[
+ d_0d_2-\sqrt{2/3}\,d_1^2\simeq0.00170894086956.
+\]
+Increasing the spectral cutoff from 20 to 26 changes this value by less
+than \(9\times10^{-12}\) on the tested meshes. Directly inserting \(c\)
+in cyclic coordinates gives \(0.0373522359458\). These are floating
+diagnostics; the nonlinearity argument above supplies the exact obstruction.
+
+This is not a defect in the Hilbert-space Gram pairing. Both multipliers
+have modulus one, so both constructions preserve every Hilbert inner product.
+Changing spectral basis can also create a displayed phase: for any continuous
+odd argument \(q\),
+\[
+ M_{e^{iq}}P=M_{e^{iq/2}}P M_{e^{-iq/2}}.
+\]
+If the vacuum and decoder are transformed at the same time, this is just
+a new representation of reflection. Inserting the multiplier while keeping
+those geometric readouts fixed is the different operator tested above.
+
+\subsection{Compatibility with the current closure}
+The actual shared reflection retains its degree-three section law and
+determinant-one carrier transport. Its Mellin gamma phase
+\(c_3(\gamma)c_3(-\gamma)=1\) is compatible with that exact two-step
+return. The proposed Riemann phase passes some, but not all, of these tests:
+\begin{center}
+\begin{tabular}{p{0.32\linewidth}p{0.59\linewidth}}
+\toprule
+Test & Result for the inserted Riemann phase\\
+\midrule
+Unitarity and Gram pairing & Preserved exactly.\\[3pt]
+Boost reversal & \(S_\chi U_t=U_{-t}S_\chi\), exactly.\\[3pt]
+Finite operator return & \(S_\chi^2=I\); its fourth and sixth powers are
+also identity, without identifying it with the quarter or sixth event.\\[3pt]
+Multiplier alone & \(M_c\) has no positive finite period: continuity and
+nonconstancy exclude \(c^N=1\).\\[3pt]
+Actual produced sections & Fails the fixed geometric section law on the
+vacuum, in either specified normalization.\\[3pt]
+Carried frame and phase & No full-state frame transport or reconstruction
+of \(\delta\) has been supplied for this nonlocal insertion.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The same unitary and two-step conclusions apply to \(M_{r_\chi}P\).
+The target remains a legitimate nonlocal spectral intertwiner, but it is
+not the existing geometric successor. These calculations neither establish
+a Riemann-zero spectrum nor rule out a separately derived nonlocal observable
+within a larger construction.
+
+\subsection{A direct zeta partition function tests the inverse strategy}
+For comparison, asking for \(\operatorname{Tr}(e^{-\beta H})=\zeta(\beta)\)
+on this axial basis leads to the spectral candidate
+\[
+ H_{\log}f_j=\log(j+1)f_j,\qquad
+ \operatorname{Tr}(e^{-\beta H_{\log}})=\sum_{j=0}^\infty(j+1)^{-\beta}
+   =\zeta(\beta),\quad\beta>1.
+\]
+It is self-adjoint on its diagonal spectral domain. But compatibility with
+the geometric section law is a separate calculation. An axial kernel
+section expands as
+\[
+ k_w(z)=\sum_{j=0}^\infty\frac{(3)_j}{j!}(z\overline w)^j.
+\]
+The unitary flow of \(H_{\log}\) multiplies its \(j\)-th coefficient by
+\((j+1)^{it}\). If it were a transported section \(a\,k_{f(w)}\), the
+constant coefficient would give \(a=1\). For \(w\ne0\), comparison of
+degrees one and two would then require
+\[
+ 3^{it}=\bigl(2^{it}\bigr)^2=4^{it}.
+\]
+This fails for all sufficiently small nonzero real \(t\). Thus this simple
+inverse-zeta candidate does not preserve the coherent-section transport law
+used by the current geometric construction, even though it is a unitary
+operator. The test distinguishes spectral compatibility from geometric
+compatibility without modifying the kernel or its measure.
+
+For the same reason, the gamma weight already obtained should not silently
+be replaced by the completed Riemann-zeta factor: its argument is
+\(3/2+i\gamma/2\), whereas \(\Gamma(s/2)\) on the critical line has argument
+\(1/4+i\gamma/2\). Connecting those observables would require a derived
+intertwiner or trace relation, not a change of the fixed kernel degree.
+The immediate constructive target is to determine whether the recursive
+section evaluation selects \(Z_{\rm ax}\), its corrected logarithmic
+derivative, or a different spectral observable of these already compatible
+generators. No identification of Hamiltonian eigenvalues with Riemann zeros
+is used in these calculations.
+
+\section{Does the carried group action induce the even oscillator?}
+\label{sec:carried-spinor-oscillator}
+The question is about representations and covering groups, rather than the
+entries of a chosen Dirac matrix. The relevant structures are the spin lift
+of orthogonal transformations and the metaplectic lift of symplectic
+transformations. Both involve double covers, but their representations are
+different. We calculate the natural lifts of the existing return and then
+test the full compact/boost action, with its parameter normalization retained.
+
+\subsection{The actual four-component spinor lift}
+The carried frame \((u,\mu)\), with \(\mu=\mu_\delta(u)\), is Hermitian
+orthonormal. The existing return is
+\[
+ Qu=-\mu,\qquad Q\mu=u,\qquad
+ R_\theta=e^{\theta Q}\in SU(2).
+\]
+The existing Lean modules compute these same objects:
+\texttt{CarriedAnchorFrame.lean} supplies the frame, and
+\texttt{IntrinsicPhaseSuccessor.lean} supplies its return.
+No independent second direction is introduced.
+The canonical K\"ahler \(\operatorname{Spin}^c\) bundle is
+\[
+ S=\Lambda^{0,0}\oplus\Lambda^{0,1}\oplus\Lambda^{0,2},
+ \qquad \operatorname{rank}_{\C}S=1+2+1=4.
+\]
+Its auxiliary determinant line is \(K_M^{-1}\), which is
+\(\mathcal O(3)\) on \(\CP^2\)~\cite{kahler-spin}.
+Here \(K_M\) denotes the canonical line bundle, not the reproducing kernel.
+This is the \(\operatorname{Spin}^c\) determinant line, not the determinant
+of the entire rank-four spinor bundle.
+
+For a unitary tangent matrix \(A\), forward transport on \((0,1)\)-covectors
+has matrix \((\overline A^{-1})^T=A\). Exterior multiplication therefore
+gives the canonical fibre action
+\[
+ \rho_S(A)=\operatorname{diag}(1,A,\det A).
+\]
+In the carried basis, the actual return lifts to
+\begin{equation}\label{eq:carried-spin-lift}
+ \rho_S(R_\theta)=
+ \begin{pmatrix}
+ 1&0&0&0\\
+ 0&\cos\theta&\sin\theta&0\\
+ 0&-\sin\theta&\cos\theta&0\\
+ 0&0&0&1
+ \end{pmatrix}.
+\end{equation}
+Thus the restriction of the four-component spinor representation to this
+carried \(SU(2)\) is \(\mathbf1\oplus\mathbf2\oplus\mathbf1\).
+Its infinitesimal action is \(d\rho_S(Q)=\operatorname{diag}(0,Q,0)\), so
+\[
+ d\rho_S(Q)^2=-P_{\rm odd},\qquad
+ \rho_S(Q)^2=\operatorname{diag}(1,-1,-1,1),\qquad
+ \rho_S(Q)^4=I_4.
+\]
+The differential \(d\rho_S(Q)\) and the finite return \(\rho_S(Q)\)
+are distinct functorial images of the same original \(Q\).
+In particular, a bare Clifford bivector whose square is \(-I_4\) is not
+the full lift of this tangent action. The latter rotates two real planes,
+and their joint spin action has two singlets as well as a doublet.
+
+The even spinor fibre \(S^+=\Lambda^{0,0}\oplus\Lambda^{0,2}\) is fixed
+by the carried \(SU(2)\). Its exterior creation operators obey fermionic
+relations
+\[
+ \{b_i,b_j^\dagger\}=\delta_{ij},\qquad (b_i^\dagger)^2=0.
+\]
+They do not generate an infinite bosonic even-occupation ladder. This is a
+fibre statement: whole spinor fields also have orbital transport,
+\[
+ (\mathcal U_R\Psi)(z)=\rho_S(R)\Psi(R^{-1}z).
+\]
+Their even components consequently retain scalar orbital dynamics. The
+fibre calculation does not assert that the space of even spinor fields is
+finite-dimensional or pointwise stationary.
+
+\subsection{The real symplectic lift is a two-mode action}
+Write a tangent vector as
+\(z=(q_1+ip_1)u+(q_2+ip_2)\mu\). Since
+\(\omega(u,\mu)=\Im\langle u,\mu\rangle=0\), the real plane
+\(\operatorname{span}_{\R}\{u,\mu\}\) is Lagrangian. The carried return
+therefore acts on the real symplectic tangent space by
+\[
+ \begin{pmatrix}q'\\p'\end{pmatrix}
+ =\begin{pmatrix}r_\theta&0\\0&r_\theta\end{pmatrix}
+   \begin{pmatrix}q\\p\end{pmatrix},\qquad
+ r_\theta=\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}.
+\]
+It mixes two configuration coordinates and their conjugate momenta. It is
+not a rotation of one coordinate into its own conjugate momentum.
+If we apply bosonic metaplectic quantization to this linear tangent action,
+its lift on the determinant-one subgroup agrees with ordinary second
+quantization. In the circular eigenmodes of \(Q\), its generator is
+\(N_+-N_-\), up to transport orientation. The two zero-point terms cancel.
+There are invariant subspaces with one mode in its vacuum and the other
+having even occupation, but the inherited eigenvalues there are \(2j\),
+not \(2j+1/2\). Such a compact-subgroup restriction alone does not supply
+the one-mode squeezing generators or identify them with the actual boost.
+
+\subsection{An exact oscillator realization of the maintained kernel}
+There is a constructive oscillator model of the existing noncompact
+representation, which can be checked directly against the kernel. Introduce
+three bosonic modes \(a_1,a_2,b\), and use the charge sector
+\[
+ N_b-N_{a_1}-N_{a_2}=2.
+\]
+The normalized Bergman monomials map unitarily to the occupation basis as
+\begin{equation}\label{eq:bergman-three-mode}
+ V e_{j\ell}=|j,\ell,j+\ell+2\rangle,\qquad
+ e_{j\ell}(z)=\sqrt{\frac{(j+\ell+2)!}{2j!\ell!}}\,z_1^jz_2^\ell.
+\end{equation}
+This is an operator realization of the existing Hilbert space, not an
+additional assumption about physical particles in the state. Oscillator
+realizations of this \(SU(2,1)\) representation are described
+in~\cite{bergman-oscillator}; here the vacuum charge is fixed by checking
+our degree-three kernel explicitly.
+
+Starting with \(|0,0,2\rangle\), pair creation produces the vector
+\[
+ |z\rangle=\exp\!\left(z_1a_1^\dagger b^\dagger+
+                            z_2a_2^\dagger b^\dagger\right)|0,0,2\rangle
+ =\sum_{j,\ell\ge0}
+ \sqrt{\frac{(j+\ell+2)!}{2j!\ell!}}\,
+ z_1^jz_2^\ell|j,\ell,j+\ell+2\rangle.
+\]
+Consequently, for \(z,w\) in the ball,
+\begin{equation}\label{eq:oscillator-actual-kernel}
+ \langle w|z\rangle
+ =\sum_{j,\ell\ge0}\frac{(j+\ell+2)!}{2j!\ell!}
+ (z_1\overline w_1)^j(z_2\overline w_2)^\ell
+ =(1-z\cdot\overline w)^{-3}.
+\end{equation}
+Thus the kernel, not just a spectral list, fixes this realization.
+The noncompact raising operators \(a_i^\dagger b^\dagger\) have squared
+coefficients \((m_i+1)(m_1+m_2+3)\), exactly those of the Bergman generators.
+The compact axial generator is
+\[
+ N_{a_1}+N_b+1=2j+\ell+3
+\]
+on \eqref{eq:bergman-three-mode}. The carried \(SU(2)\) mixes \(a_1,a_2\)
+and leaves \(b\) unchanged. It generally transports one axial sector into
+another, rather than selecting a single oscillator mode.
+With the unphased basis map \(V\) above, the actual boost Hamiltonian is
+\(VH_{\rm b}V^{-1}=-i(a_1^\dagger b^\dagger-a_1b)\) on finite sums.
+The monomial rephasing used earlier converts this to the real Jacobi
+form; no new boost frequency or vacuum is chosen.
+
+On \(\ell=0\), suppress the inactive \(a_2\) mode and use
+\[
+ K_+=a_1^\dagger b^\dagger,\qquad K_-=a_1b,\qquad
+ K_0=\tfrac12(N_{a_1}+N_b+1).
+\]
+After matching the already specified monomial phase convention, these give
+the actual Jacobi coefficients
+\[
+ K_+|j,j+2\rangle
+  =\sqrt{(j+1)(j+3)}\,|j+1,j+3\rangle,
+ \qquad K_0|j,j+2\rangle=(j+3/2)|j,j+2\rangle.
+\]
+There is even total occupation, \(2j+2\), but there are two active modes.
+The even single-mode representation instead has
+\[
+ k_+=\tfrac12(a^\dagger)^2,\quad k_-=\tfrac12a^2,\quad
+ k_0=\tfrac12(N+1/2),\quad
+ k_+|2j\rangle=\sqrt{(j+1)(j+1/2)}\,|2j+2\rangle.
+\]
+Its lowest weight is \(1/4\)~\cite{oscillator-even}. This is a different
+representation of the full compact/boost algebra. Even total occupation in
+\eqref{eq:bergman-three-mode} does not identify the two. Nor does retaining
+even polynomial degrees in the old axial model work: the actual boost
+sends \(f_0\) to \(\sqrt3 f_1\), so it does not preserve that restriction.
+
+\subsection{The decisive test is a group loop}
+The relevant compact subgroup accompanying the axial boost is
+\[
+ c_t=\operatorname{diag}(e^{-it},1,e^{it})\in SU(2,1),\qquad c_{2\pi}=I.
+\]
+This is distinct from the carried \(SU(2)\) family \(R_\theta\).
+Any representation of this same group must send this identity element to
+identity. For the actual axial Bergman action this is visible directly:
+\[
+ U(c_t)=e^{it(2N+3)},\qquad U(c_{2\pi})=I.
+\]
+For the one-mode oscillator, with the same compact/boost Lie-algebra
+normalization, the corresponding rotation is
+\[
+ U_{\rm osc}(t)=e^{2itk_0}=e^{it(N+1/2)},\qquad
+ U_{\rm osc}(2\pi)=-I.
+\]
+This remains \(-I\) on even occupation. It is a representation of the
+metaplectic double cover, whose nontrivial deck transformation acts by
+\(-I\)~\cite{metaplectic}. It does not descend to the same axial
+\(SU(1,1)\) subgroup. If an intertwiner \(T\) identified a sector of
+our current action with this oscillator action, the lifted loop would imply
+\[
+ T I=(-I)T,\qquad T=0.
+\]
+This tests a group property, independently of the matrix basis or a comparison
+of isolated eigenvalues. Shifting the compact generator alone by a scalar
+could alter one circle's phase, but would not preserve the full relation
+\([k_-,k_+]=2k_0\).
+
+The natural \(\operatorname{Spin}^c\) lift retains the identity return.
+In the inverse tangent convention at the origin, the same \(c_t\) gives
+\[
+ A_t=\operatorname{diag}(e^{2it},e^{it}),\qquad
+ \rho_S(A_t)=\operatorname{diag}(1,e^{2it},e^{it},e^{3it}).
+\]
+Before the determinant-line contribution, the bare spin weights are
+\(\{-3/2,-1/2,1/2,3/2\}\). The canonical determinant factor
+\(e^{3it/2}\) makes them \(\{0,1,2,3\}\). At \(t=2\pi\), both
+half-angle factors contribute a minus sign and their product is plus one.
+This is why discarding the determinant-line factor would test a different
+lift, despite using the same four-dimensional Clifford module.
+
+\subsection{Result and the remaining possible extension}
+The calculated canonical lift preserves the carried return and supplies
+the spinor decomposition \(\mathbf1\oplus\mathbf2\oplus\mathbf1\).
+The scalar kernel also has the exact oscillator realization
+\eqref{eq:oscillator-actual-kernel}. Neither identifies its actual
+compact/boost action with an even single-mode oscillator. The loop test
+excludes that identification for the same group action, and explains the
+different gamma parameters found above.
+
+This conclusion concerns the natural isometry lifts just calculated.
+It is not a computation of covariant parallel-transport holonomy around
+an arbitrary path, nor an exclusion of every possible covering-group action
+on an enlarged state space. A genuine metaplectic lift, with a nontrivial
+action over this identity loop, would be a different extension to derive
+from the carried content and its determinant connection. The current
+\(\operatorname{Spin}^c\) lift does not supply it. No new closure axiom or
+identification of the Riemann phase is introduced here.
+
+\section{Does the oscillator realization supply the full return?}
+\label{sec:oscillator-full-return}
+There are two distinct tests. The first asks whether the oscillator model
+reproduces the existing \(\CH^2\) successor on all sections. The second asks
+whether that model forces the same two-term tangent return before the
+dimension is fixed. The first succeeds. The second does not follow from
+the calculated oscillator action: its finite flow retains a complementary
+term in higher dimension. We calculate that term on the actual first jets,
+which are the carrier used by the existing selection theorem.
+
+\subsection{The complete kernel representation in variable dimension}
+Put \(p=n+1\). With \(n\) spatial bosons \(a_i\) and one boson \(b\),
+the required charge sector is
+\[
+ N_b-\sum_{i=1}^n N_{a_i}=n.
+\]
+For a multi-index \(\mathbf m\), write \(M=\sum_i m_i\). The normalized
+monomial and its oscillator image are
+\[
+ e_{\mathbf m}(z)=
+ \sqrt{\frac{(M+n)!}{n!\prod_i m_i!}}\,z^{\mathbf m},
+ \qquad V e_{\mathbf m}=|\mathbf m,M+n\rangle.
+\]
+The coherent-vector calculation now gives
+\[
+ |z\rangle=\exp\!\left(\sum_i z_i a_i^\dagger b^\dagger\right)
+             |0,\ldots,0,n\rangle,
+ \qquad \langle w|z\rangle=(1-z\cdot\overline w)^{-p}.
+\]
+Thus \(V\) identifies the complete Bergman Hilbert space with this charge
+sector, rather than identifying only an axial spectral measure. The sector
+has no discarded spatial labels. In these conventions
+\(V k_w=|\overline w\rangle\); retaining this conjugation is necessary when
+comparing forward label transport with the coefficient-space action.
+
+\subsection{The oscillator brackets recover the trace correction}
+On the invariant finite-occupation domain, define
+\[
+ E_{ij}=a_i^\dagger a_j,\qquad X_i=a_i^\dagger b^\dagger,
+ \qquad Y_i=b a_i.
+\]
+The canonical commutation relations give
+\[
+ [X_i,Y_j]=-E_{ij}-\delta_{ij}(N_b+1),\qquad
+ [X_i,X_j]=[Y_i,Y_j]=0.
+\]
+For \(B(u)=\sum_i(u_iX_i-\overline u_iY_i)\), set
+\(A=uv^\dagger-vu^\dagger\) and \(\tau=\tr A\). Direct expansion yields
+\begin{equation}\label{eq:oscillator-bracket}
+[B(u),B(v)]=\sum_{ij}A_{ij}E_{ij}+\tau(N_b+1).
+\end{equation}
+All spatial boosts share the same auxiliary mode \(b\). This calculation
+retains their noncompact coupling; the complementary term below is not
+introduced by replacing the geometry with independent flat blocks.
+On the charge sector, \(N_b+1=\sum_iN_{a_i}+p\), so the right side is
+\(\sum_{ij}(A+\tau I)_{ij}E_{ij}+p\tau I\).
+The same intrinsic tangent correction \(Q=A+\tau I\) therefore appears
+from the oscillator calculation. The scalar term is the section-line
+character; it must not be silently omitted.
+
+For the manuscript's inverse-pullback convention, the carrier displacement
+\(u\) acts as \(B(\overline u)\). Consequently its bracket acts as
+\[
+ \widehat B_A=\sum_{ij}\overline Q_{ij}E_{ij}-p\tau I.
+\]
+This is the coefficient-space form of the same Lie algebra action. To see
+the character at finite scale, write
+\[
+ g_t=\operatorname{diag}(e^{tA},e^{-t\tau}),\quad
+ \lambda_t=e^{-t\tau},\quad R_t=e^{tQ}.
+\]
+Then the exact action on all sections is
+\begin{equation}\label{eq:oscillator-full-section-law}
+ (\mathcal U_{g_t}f)(z)=\lambda_t^p f(R_t^{-1}z),\qquad
+ \mathcal U_{g_t}k_w=\lambda_t^p k_{R_tw},\qquad
+ V\mathcal U_{g_t}V^{-1}=\lambda_t^p\Gamma(\overline{R_t}).
+\end{equation}
+Here \(\Gamma\) is bosonic second quantization on the spatial modes,
+leaving \(b\) unchanged, not the gamma function. Since
+\(\det R_t=\lambda_t^{-p}\), the scalar agrees with the inverse tangent
+determinant character calculated earlier. This identifies the full action;
+it does not replace \(e^{tQ}\) by a two-term polynomial.
+
+\subsection{The carried pair and the complementary term}
+For the actual Hermitian orthonormal carried pair \((u,\mu)\),
+\(\tau=0\). Define
+\[
+ Q=u\mu^\dagger-\mu u^\dagger,\qquad
+ \Pi=uu^\dagger+\mu\mu^\dagger,\qquad \Pi_\perp=I-\Pi.
+\]
+Matrix multiplication gives \(Q^2=-\Pi\) and \(Q\Pi_\perp=0\).
+The oscillator representation therefore implements the finite label action
+\begin{equation}\label{eq:oscillator-complement-return}
+ R_\theta=e^{\theta Q}
+   =\cos\theta\,\Pi+\sin\theta\,Q+\Pi_\perp,
+ \qquad \mathcal U_\theta k_w=k_{R_\theta w}.
+\end{equation}
+Its difference from the required whole-carrier two-term formula is exactly
+\[
+ R_\theta-(\cos\theta I+\sin\theta Q)
+       =(1-\cos\theta)\Pi_\perp.
+\]
+For \(\sin\theta\ne0\), these agree if and only if \(\Pi=I\).
+Because the pair is orthonormal, this is precisely \(n=2\). In dimension
+two this recovers the existing quarter and sixth events on every label and,
+by \eqref{eq:oscillator-full-section-law}, on every section. In higher
+dimension the oscillator flow supplies the complementary term rather than
+forcing it to vanish. This calculation uses an orthonormal pair; it does
+not construct a higher-dimensional companion uniquely from one anchor and
+its determinant datum.
+
+The existing Lean connection at \(n=2\) is the full inverse-pullback
+formula \texttt{sectionOperator\_apply} and its successor-content theorem
+\texttt{actual\_successor\_content}, both in
+\texttt{GlobalReturnRealization}. The oscillator basis map supplies an
+analytic realization of that operator. It does not introduce another
+successor or change the matrix used by the retained sections.
+
+The difference is visible to the faithful first-jet readout. Put
+\(J_p(v)(z)=p\,z\cdot\overline v\), an injective real-linear map
+(conjugate-linear over \(\C\)). Then
+\[
+ \mathcal U_\theta J_p(v)
+ =J_p(R_\theta v)
+ =\cos\theta\,J_p(\Pi v)+\sin\theta\,J_p(Qv)+J_p(\Pi_\perp v).
+\]
+For a nonzero \(v\in\operatorname{range}\Pi_\perp\), the actual output is
+\(J_p(v)\), whereas the proposed two-term response is
+\(\cos\theta\,J_p(v)\). These are distinct. Thus the missing identity
+fails at the exact carrier readout used by
+\texttt{BackwardReturnSelection.matrix\_of\_jet\_return}; this is not a
+failure to connect that readout to the oscillator model.
+
+\subsection{An exact kernel test and recursive check}
+Both \(R_\theta\) and its homogeneous lift
+\(\operatorname{diag}(R_\theta,1)\) are unitary with determinant one.
+The lift preserves both carrier forms. It gives exact return of both signed
+scalar kernels, with trivial line factor. The compact-dual action is on its
+own finite-dimensional section space; no identification with the infinite
+Bergman space is made.
+
+For a unit spectator direction \(v\perp u,\mu\), set \(w=rv\),
+\(0<r<1\). The actual and imposed label returns give respectively
+\[
+ K_p(R_\theta w,R_\theta w)=(1-r^2)^{-p},\qquad
+ K_p((\cos\theta I+\sin\theta Q)w,
+     (\cos\theta I+\sin\theta Q)w)
+       =(1-r^2\cos^2\theta)^{-p}.
+\]
+At the quarter event with \(r=1/2\), these are \((4/3)^p\) and \(1\).
+This reproduces the earlier higher-dimensional defect for the imposed
+two-term map, while locating why the actual oscillator exponential avoids
+that particular defect.
+
+If the prescribed event is the pair matrix \(Q\) itself, its oscillator
+lift detects the same exclusion directly. Second quantization of this
+contraction gives
+\[
+ \Gamma(\overline Q)^\dagger\Gamma(\overline Q)
+       =\Gamma(\overline\Pi).
+\]
+For \(n=2\) the right side is identity; for \(n>2\) it annihilates a
+one-particle spectator state and is a proper projection. Hence the literal
+quarter-return construction fails isometry in higher dimension. What the
+oscillator realization does not decide is that this prescribed finite event,
+rather than the group event \(e^{\pi Q/2}=Q+\Pi_\perp\), must be used.
+Those are the same event in dimension two and distinct events otherwise.
+
+Recursion does not remove the complementary term. If
+\(u'=R_\theta u\) and \(\mu'=R_\theta\mu\), then
+\[
+ u'\mu'^\dagger-\mu'u'^\dagger=R_\theta Q R_\theta^\dagger=Q,
+ \qquad \Pi'=R_\theta\Pi R_\theta^\dagger=\Pi.
+\]
+The same generator and decomposition recur at every event. A complete
+carried frame \(F\) transforms to \(R_\theta F\), preserving
+\(\det F=\delta\), and all retained sections undergo the same operator.
+The label and section histories return after four quarter events or six
+sixth events in every dimension admitting this pair. These are calculated
+properties of this transported-pair construction, not a verification of
+every requirement of the abstract DRK datum in higher dimension.
+
+\subsection{What belongs to the tangent carrier and what belongs to sections}
+Even in \(n=2\), the full section operator is
+\(\Gamma(\overline{R_\theta})\), not
+\(\cos\theta I+\sin\theta\,d\Gamma(\overline Q)\). The vacuum is fixed
+by the former and sent to \(\cos\theta\) times itself by the latter.
+For the quarter event,
+\[
+ \mathcal U_{\pi/2}^{\,2}=(-1)^{N_a},\qquad
+ \mathcal U_{\pi/2}^{\,4}=I,
+ \qquad N_a=\sum_iN_{a_i},\quad n=2.
+\]
+The square \(-I\) holds on tangent labels and first jets; higher-degree
+sections have their functorially induced action. This distinction is already
+explicit in \texttt{KernelJetGenerator}: its generator intertwines the
+first jets, while its origin-section theorem rules out a nonzero scalar
+quadratic on the entire unweighted section generator.
+
+An auxiliary six-mode realization has a narrower scope. With six independent
+bosons, \(K_+=\tfrac12\sum_r(a_r^\dagger)^2\), and
+\(K_0=\tfrac12(N_{\rm tot}+3)\), the vacuum-cyclic radial sector has
+\[
+ K_0|j\rangle=(j+3/2)|j\rangle,\qquad
+ K_+|j\rangle=\sqrt{(j+1)(j+3)}\,|j+1\rangle.
+\]
+It realizes the axial representation exactly, but supplies no full
+\(SU(2,1)\) action or carried \(SU(2)\) mixing from that identification
+alone. Individual mode generators do not preserve this radial sector.
+It therefore cannot remove the complementary term just calculated.
+
+The resulting connection is precise: the full oscillator model supplies
+the intrinsic bracket, its trace character, and the complete section lift
+of the existing dimension-two return. In variable dimension it supplies
+\eqref{eq:oscillator-complement-return}, not the whole-carrier two-term
+hypothesis. The existing conditional selection theorem remains valid; this
+oscillator realization does not discharge that hypothesis universally.
+
+\section{Testing returns beyond the two-term formula}
+\label{sec:alternative-returns}
+Here ``two-term'' means \(aI+bQ\) on the tangent carrier, not the number
+of coordinates in a matrix or the number of arithmetic character channels.
+We test alternatives using the same normalized carried pair, the same
+signed kernels, and the same transport of frames and sections. A failed
+alternative must violate one of these requirements; departure from the
+two-term formula alone is not counted as a defect.
+
+\subsection{The complete polynomial family for the carried pair}
+Let \(n\ge2\), let \(u,\mu\) be Hermitian orthonormal, and retain
+\(Q=u\mu^\dagger-\mu u^\dagger\), \(\Pi=-Q^2\), and
+\(\Pi_\perp=I-\Pi\). This is the normalized, trace-zero pair considered
+in Section~\ref{sec:oscillator-full-return}; it is not an assertion that
+every abstract state supplies such a pair. Then
+\[
+ Q^\dagger=-Q,\qquad Q^3=-Q,\qquad
+ \Pi^2=\Pi,\qquad \Pi Q=Q\Pi=Q.
+\]
+Polynomial division by \(x^3+x\) shows that \emph{every} polynomial
+in this same \(Q\) reduces to
+\begin{equation}\label{eq:alternative-polynomial}
+ R=aI+bQ+cQ^2
+   =\alpha\Pi+\beta Q+\gamma\Pi_\perp,
+ \qquad \alpha=a-c,\quad\beta=b,\quad\gamma=a.
+\end{equation}
+For real coefficients, multiplication and the orthogonal decomposition give
+\begin{equation}\label{eq:alternative-gram}
+ R^\dagger R=(\alpha^2+\beta^2)\Pi+\gamma^2\Pi_\perp,
+ \qquad
+ \det R=(\alpha^2+\beta^2)\gamma^{n-2}.
+\end{equation}
+The determinant follows from the active block
+\(\left(\begin{smallmatrix}\alpha&\beta\\-\beta&\alpha\end{smallmatrix}\right)\)
+and the scalar complementary block. Thus, when \(n>2\), the exact
+unitary and determinant-one tests are equivalent to
+\begin{equation}\label{eq:alternative-survival}
+ \alpha^2+\beta^2=1,\qquad \gamma^2=1,\qquad\gamma^{n-2}=1.
+\end{equation}
+For \(n=2\) the complement is absent, so \(\gamma\) is unobservable.
+These are necessary and sufficient conditions within the displayed real
+polynomial family, not merely sufficient numerical tests.
+
+The original two-term restriction is \(c=0\), hence
+\(\alpha=\gamma=a\). In higher dimension, \eqref{eq:alternative-survival}
+then gives \(a^2=1\) and \(a^2+b^2=1\), forcing \(b=0\).
+Allowing the third term frees the active-plane coefficient from the
+complementary coefficient. The repair is completely specified by the same
+generator since \(\Pi_\perp=I+Q^2\).
+
+\subsection{Which alternatives fail, and why}
+The following calculations retain the full carrier. A nonzero Gram defect
+gives a defect in either signed local kernel by
+\texttt{KernelReturnRigidity}; for a failing eigen-direction it is visible
+directly at any sufficiently small nonzero real multiple of that direction.
+\begin{center}
+\begin{tabular}{p{0.35\linewidth}p{0.55\linewidth}}
+\toprule
+Candidate & Calculated result\\
+\midrule
+\(Q\) & Gram matrix \(\Pi\); annihilates the complement when \(n>2\).\\[4pt]
+\(\tfrac35 I+\tfrac45 Q\) & Gram matrix
+\(\Pi+\tfrac9{25}\Pi_\perp\); fails in every \(n>2\).\\[4pt]
+\(I+tQ\), \(t\ne0\) & Gram matrix \(I+t^2\Pi\);
+fails already on the active plane.\\[4pt]
+\(I+tQ+\tfrac{t^2}{2}Q^2\), \(t\ne0\) & Gram matrix
+\(I+\tfrac{t^4}{4}\Pi\); also fails on the active plane.\\[4pt]
+\(I+\tfrac45Q+\tfrac25Q^2\) & Gram matrix \(I\), determinant one;
+passes in every dimension admitting the pair.\\[4pt]
+\(\tfrac35\Pi+\tfrac45Q-\Pi_\perp\) & Unitary, with determinant
+\((-1)^{n-2}\); fails determinant return for odd \(n-2\), passes for even
+\(n-2\).\\
+\bottomrule
+\end{tabular}
+\end{center}
+Failure of the first two Taylor approximations is not a theorem that every
+finite Taylor polynomial fails at every event. For example,
+\[
+ T_3(t)=I+tQ+\tfrac{t^2}{2}Q^2+\tfrac{t^3}{6}Q^3,
+ \qquad T_3(t)^\dagger T_3(t)
+   =I+\frac{t^4(t^2-3)}{36}\Pi.
+\]
+At \(t=\sqrt3\) it is exactly
+\(-\tfrac12\Pi+\tfrac{\sqrt3}{2}Q+\Pi_\perp\), a valid rotation.
+The polynomial classification detects such exceptions without a separate
+choice of matrix entries.
+
+\subsection{The surviving alternative is determined by the same generator}
+For a continuous real-polynomial path starting at identity, unitarity forces
+\(\gamma=1\) throughout when the complement is nonzero. Consequently its
+image consists exactly of
+\[
+ R_\theta=\cos\theta\,\Pi+\sin\theta\,Q+\Pi_\perp=e^{\theta Q}.
+\]
+This classifies the connected component of the identity in the real
+polynomial family; a general path need not have an additive angle parameter.
+The determinant-one component with \(\gamma=-1\), when available, is
+disconnected only within this real polynomial family. No corresponding
+disconnection of the full special unitary group is asserted.
+
+The Cayley alternative reaches the same family by a different formula:
+\begin{equation}\label{eq:alternative-cayley}
+ (I+tQ)(I-tQ)^{-1}
+ =I+\frac{2t}{1+t^2}Q+\frac{2t^2}{1+t^2}Q^2
+ =e^{2\arctan(t)Q}.
+\end{equation}
+The inverse exists for real \(t\); this is the usual unitary Cayley
+construction applied to a skew-Hermitian matrix~\cite{cayley-unitary}.
+The reduction to \(I,Q,Q^2\) in \eqref{eq:alternative-cayley} is calculated
+here from the carried pair's cubic identity.
+At \(t=1/2\), this is the rational
+survivor in the table; at \(t=1\), it is the completed quarter event
+\(Q+\Pi_\perp\). The Cayley parameter itself is not additive flow time.
+In dimension two the complementary term vanishes and these formulas
+reduce to the usual two-term return. Higher dimension is where the
+different extensions can be distinguished.
+
+The surviving maps pass the joint geometric tests, not just an isolated
+matrix norm test. For either signed kernel,
+\[
+ K_\pm(Rz,Rw)=K_\pm(z,w),\qquad
+ (\mathcal U_R f)(z)=f(R^{-1}z),\qquad
+ \mathcal U_R k_w=k_{Rw}.
+\]
+Unitarity preserves the radial metric and its associated invariant measure.
+The homogeneous lift \(\operatorname{diag}(R,1)\) preserves both carrier
+forms, fixes the shared line with multiplier one, and has determinant one.
+Thus a complete carried frame \(B\) retains its phase:
+\(\det(RB)=\det B=\delta\). This preserves the distinction between the
+frame determinant \(\delta\) and the transport determinant one.
+
+Recursion supplies no additional defect for these calculated transports.
+Every polynomial \(R\) commutes with \(Q\); when it is unitary,
+\[
+ Q(Ru,R\mu)=RQR^\dagger=Q,\qquad
+ \Pi'=\Pi,\qquad \Pi_\perp'=\Pi_\perp.
+\]
+Recomputing the return by the same fixed coefficient rule therefore gives
+the same operator at the next event. These identities hold at every
+iterate; no finite cycle is assumed. Conjugating the whole frame by a
+unitary matrix gives the same tests in coordinates with off-diagonal
+coupling, rather than relying on coordinate-isolated test points.
+
+Allowing complex coefficients enlarges the alternatives further. The
+eigenvalues are \(\alpha+i\beta\), \(\alpha-i\beta\), and \(\gamma\)
+on the complement. Unitarity requires their moduli to be one, and the
+determinant constraint is \((\alpha^2+\beta^2)\gamma^{n-2}=1\).
+The real-family classification above is therefore not a classification of
+all possible unitary returns.
+
+We also test an alternative outside the algebra of the original pair:
+\[
+ R_{\rm two\ planes}=
+ \begin{pmatrix}
+ 3/5&4/5&0&0\\-4/5&3/5&0&0\\
+ 0&0&-7/25&24/25\\0&0&-24/25&-7/25
+ \end{pmatrix}.
+\]
+Its two angles are \(\theta\) and \(2\theta\), with
+\(\cos\theta=3/5\), \(\sin\theta=4/5\). It is unitary with determinant
+one, and preserves both signed kernels. Identity extensions and conjugated
+frames pass the same tests. This construction uses a second orthonormal
+pair, which is not supplied by the original rank-two generator. The tests
+do not establish that the reproductive data generate that additional pair.
+
+The result of this search is a precise separation. Several proposed
+returns have explicit kernel or determinant defects. The exponential and
+Cayley returns survive these same tests, including transported sections,
+the compact dual, and regeneration from the transported pair. They are
+not thereby proved to be full abstract DRK realizations: in particular,
+this calculation supplies a pair rather than deriving a unique companion
+from one anchor in arbitrary dimension. To exclude the survivors, the
+reproductive evaluation must impose an additional \emph{derived} identity
+that they actually violate, such as the established full first-jet
+two-term law. No such necessity is inferred simply from the failures of
+other candidates.
+
+\section{Cayley form of the carried return}
+\label{sec:cayley-pair-return}
+The pairwise return can be generalized by the Cayley formula without
+introducing a second pair or a separately chosen action on the complement.
+Keep the normalized carried pair and generator of
+Section~\ref{sec:alternative-returns}. For a real event parameter \(t\), set
+\begin{equation}\label{eq:cayley-pair-definition}
+ C_t=(I+tQ)(I-tQ)^{-1},\qquad
+ D_t=I+\frac{t}{1+t^2}Q+\frac{t^2}{1+t^2}Q^2.
+\end{equation}
+Multiplication using \(Q^3=-Q\) gives
+\((I-tQ)D_t=D_t(I-tQ)=I\). Thus the inverse in
+\eqref{eq:cayley-pair-definition} exists, and the rational event is exactly
+\begin{equation}\label{eq:cayley-pair-sectors}
+ C_t=I+\frac{2t}{1+t^2}Q+\frac{2t^2}{1+t^2}Q^2
+     =\Pi_\perp+\frac{1-t^2}{1+t^2}\Pi+\frac{2t}{1+t^2}Q.
+\end{equation}
+It is a rational function of the same intrinsic pair generator. The
+complementary coefficient is fixed to one by this formula.
+
+\subsection{The produced pair and sections}
+Write \(a_t=(1-t^2)/(1+t^2)\) and \(b_t=2t/(1+t^2)\).
+Since \(Qu=-\mu\) and \(Q\mu=u\), the actual transported pair is
+\begin{equation}\label{eq:cayley-produced-pair}
+ u_t=a_tu-b_t\mu,\qquad \mu_t=b_tu+a_t\mu.
+\end{equation}
+Here \(a_t^2+b_t^2=1\), so its Gram matrix and alternating pairing
+are preserved. The return has eigenvalues
+\((1+it)/(1-it)\), \((1-it)/(1+it)\), and one on the complement;
+hence \(C_t^\dagger C_t=I\) and \(\det C_t=1\).
+For the same full carried frame and either signed kernel,
+\[
+ B_t=C_tB,\qquad \det B_t=\det B=\delta,\qquad
+ K_\pm(C_tz,C_tw)=K_\pm(z,w),\qquad
+ \mathcal U_{C_t}k_w=k_{C_tw}.
+\]
+The frame determinant remains \(\delta\); it is not the transport
+determinant. The homogeneous lift \(\operatorname{diag}(C_t,1)\)
+also preserves the compact and noncompact carrier forms with line
+multiplier one.
+
+This gives a produced-section calculation for the event rather than only
+a matrix test. In the dimension-two noncompact kernel, the retained marker
+\(k_{u/2}\) becomes \(k_{(a_tu-b_t\mu)/2}\), and
+\begin{equation}\label{eq:cayley-section-probe}
+ (\mathcal U_{C_t}k_{u/2})(\mu/2)
+   =\left(1+\frac{b_t}{4}\right)^{-3}.
+\end{equation}
+At \(t=1\) this recovers \(64/125\). For finite \(t\ne0\),
+\(b_t\ne0\) and the produced anchor is transverse to its entering
+line. This is a property of this calculated Cayley event, not a new
+assertion that every reproductive rule must have nonzero mixing.
+
+\subsection{Quarter, sixth, and half events in one family}
+Let \(\theta(t)=2\arctan t\). The preceding calculation yields
+\[
+ C_t=e^{\theta(t)Q}.
+\]
+Thus \(t=1\) gives the quarter event \(Q+\Pi_\perp\), and
+\(t=1/\sqrt3\) gives the sixth event
+\(\tfrac12\Pi+\tfrac{\sqrt3}{2}Q+\Pi_\perp\).
+Their fourth and sixth powers, respectively, are identity. In dimension
+two these reduce to the existing returns because \(\Pi_\perp=0\).
+The half event \(I-2\Pi\) occurs at the limit \(t\to\pm\infty\).
+No finite cycle is required for a general value of \(t\).
+
+The event parameter composes by the tangent addition law, not addition:
+\begin{equation}\label{eq:cayley-composition}
+ C_sC_t=C_{(s+t)/(1-st)}\quad(1-st\ne0),\qquad
+ C_{-t}=C_t^{-1}=C_t^\dagger.
+\end{equation}
+If \(st=1\), their product is the half event. This is a pole of the
+parameter chart, not a singular return. A global expression is obtained
+with real projective parameters \([x:y]\), where \((x,y)\ne(0,0)\):
+\begin{equation}\label{eq:cayley-projective-event}
+ C_{[x:y]}=\Pi_\perp+
+       \frac{x^2-y^2}{x^2+y^2}\Pi+
+       \frac{2xy}{x^2+y^2}Q,
+ \qquad
+ [x:y]\,[z:w]=[xz-yw:xw+yz].
+\end{equation}
+The formula is unchanged by rescaling either homogeneous pair by a
+nonzero real number. The chart \([1:t]\) recovers \(C_t\), while
+\([0:1]\) is the half event. When a complement is present, the literal
+matrix quotient \((xI+yQ)(xI-yQ)^{-1}\) is undefined at \(x=0\);
+\eqref{eq:cayley-projective-event} is its continuous extension there.
+
+\subsection{Recursive regeneration and the Hamiltonian}
+Each event commutes with \(Q\), so reconstruction from the transported
+pair gives
+\begin{equation}\label{eq:cayley-regeneration}
+ Q(u_t,\mu_t)=C_tQC_t^\dagger=Q.
+\end{equation}
+This equality propagates through every iterate, including a history with
+different event parameters. The full frame and all indexed sections are
+transported by the product of the same events; the projective composition
+law computes that product even when a finite Cayley chart passes through
+infinity. The extension therefore survives recursive pair regeneration,
+not merely a single isolated kernel evaluation.
+
+With this note's convention \(U_\theta=e^{i\theta H_0}\), the finite
+tangent Hamiltonian is still
+\[
+ H_0=-iQ=H_0^\dagger,\qquad
+ C_t=e^{i\theta(t)H_0}.
+\]
+A logarithm for an event of unit duration is
+\(H_{\rm event}=\theta(t)H_0\). If \(t\) itself is used as the
+evolution parameter, the instantaneous Hamiltonian is instead
+\(H(t)=2H_0/(1+t^2)\). The projective event has no globally continuous,
+single-valued choice of this angular logarithm. These are statements
+about the finite carried return Hamiltonian, not an identification with
+the noncompact section boost \(H_b\) or its gamma phase.
+
+For an unnormalized balanced pair satisfying
+\(Q^2=-\omega^2\Pi\), \(\omega>0\), the corresponding formulas are
+\[
+ C_t=I+\frac{2t}{1+t^2\omega^2}Q+
+           \frac{2t^2}{1+t^2\omega^2}Q^2
+     =\exp\left(\frac{2\arctan(t\omega)}{\omega}Q\right).
+\]
+The quarter and sixth parameters become \(1/\omega\) and
+\(1/(\sqrt3\omega)\). For a general skew-Hermitian generator with
+eigenvalues \(i\lambda_j\), the Cayley map is unitary, but
+\(\det C_t=\prod_j(1+it\lambda_j)/(1-it\lambda_j)\) need not be one.
+The paired spectrum above is what supplies determinant balance here.
+
+This generalization preserves the dimension-two constructor at its
+quarter event. In higher dimension it changes that constructor's proposed
+extension: the event is \(Q+\Pi_\perp\), rather than \(Q\).
+Consequently the existing selection theorem for a whole-carrier two-term
+event remains intact, but does not exclude the Cayley family. A unique
+companion from one anchor and phase in arbitrary dimension, and a
+derivation that the full datum chooses this event family, are not supplied
+by the Cayley calculation.
+
+\section{Does an inactive direction belong to the reproductive geometry?}
+\label{sec:joint-dual-observability}
+The proposed selection route asks whether the full reproductive construction
+excludes directions outside the carried pair. There are three distinct
+questions: whether a generator moves a direction, whether the kernel detects
+it, and whether that direction is generated from the initial carrier data.
+They have different answers in the Cayley family.
+
+\subsection{The joint compact/noncompact response}
+Keep \(E=\C^n\), the homogeneous line \(L=\C\), and a Hermitian
+orthonormal pair \(u,\mu\). On \(E\oplus L\), the same displacement
+operators used in Section~\ref{sec:joint-dual} act by
+\[
+ X_-(x)(w,a)=(ax,x^\dagger w),\qquad X_+(x)=iX_-(x).
+\]
+Define \(W=\operatorname{span}_\C\{u,\mu\}\) and
+\(\Pi=uu^\dagger+\mu\mu^\dagger\). A direct calculation gives
+\begin{equation}\label{eq:joint-dual-nullspace}
+ \bigcap_{x\in\{u,\mu\},\,\epsilon\in\{-,+\}}\ker X_\epsilon(x)
+       =W^\perp\oplus\{0\}.
+\end{equation}
+In particular, the inactive dimension is \(n-2\). An equivalent algebraic
+test, using the positive Hermitian carrier pairing for this calculation, is
+\begin{equation}\label{eq:joint-dual-gram}
+ \sum_{x\in\{u,\mu\}}\sum_{\epsilon\in\{-,+\}}
+       X_\epsilon(x)^\dagger X_\epsilon(x)
+       =\begin{pmatrix}2\Pi&0\\0&4\end{pmatrix}.
+\end{equation}
+Thus absence of a common inactive direction is equivalent to \(W=E\),
+and for this orthonormal pair implies \(n=2\). This is a conditional
+selection theorem. Merely including both dual signs does not establish its
+premise: multiplication by \(i\) does not change an operator's kernel.
+
+\subsection{A minimal generated carrier is exactly three-dimensional}
+There is an unconditional construction statement for the specified pair.
+Let \(\ell=(0,1)\). The smallest complex linear subspace containing
+\(\ell\) and invariant under all four displayed displacements is
+\begin{equation}\label{eq:minimal-dual-carrier}
+ H_{\min}=W\oplus L.
+\end{equation}
+Indeed, applying the noncompact displacements to \(\ell\) produces
+\((u,0)\) and \((\mu,0)\), so every such invariant subspace contains
+\(W\oplus L\). Conversely, each displacement preserves that subspace;
+the compact actions do so because it is complex linear. This proves the
+minimality statement rather than assuming an ambient dimension.
+For the orthonormal pair, \(\dim_\C W=2\) and
+\(\dim_\C H_{\min}=3\). Its distinguished-line tangent
+\(\operatorname{Hom}_\C(L,W)\) has complex dimension two.
+As a finite-dimensional subspace it is closed, so limits of its vectors do
+not introduce additional carrier directions.
+
+This establishes the minimal active carrier generated by the supplied
+pair and line. To identify it with the admitted carrier of the complete
+reproductive construction, one still has to calculate that all actual
+presentation content is generated there. That identification is not built
+into the current abstract admission definition.
+
+\subsection{A stationary direction is still observable and transmitted}
+For a fixed carried frame, the Cayley label update is \(F_t(z)=C_tz\).
+If \(w\in W^\perp\), then
+\begin{equation}\label{eq:spectator-vs-successor-response}
+ Qw=0,\qquad C_tw=w,\qquad D F_t(z)[w]=w,
+ \qquad \left.\frac{d}{dt}C_tw\right|_{t=0}=0.
+\end{equation}
+The input derivative and the event-parameter derivative are different
+operators. The existing \texttt{WholeStateResponse.response} is the former:
+it differentiates the successor with respect to its input state. Its metric
+injectivity theorem therefore preserves the spectator variation; it does
+not force it to disappear.
+
+Both signed maintained kernels have the faithful first label jet
+\[
+ j_p(w)(z)=p\,z\cdot\overline w,\qquad
+ j_p(w)=0\ \Longrightarrow\ w=0\quad(p\ne0).
+\]
+For a spectator, \(\mathcal U_{C_t}j_p(w)=j_p(w)\), and the entire
+section curve \(k_{rw}\) is fixed by the section transport. The nonzero
+jet nevertheless remains observable at every iterate. In particular,
+\[
+ K_-(rw,rw)=(1-r^2\|w\|^2)^{-p}\ne1
+\]
+for nonzero sufficiently small \(r\) and \(w\ne0\).
+Identifying \(w\) with zero therefore changes the maintained kernel.
+There is no kernel-preserving quotient by these directions merely because
+the pair generator annihilates them. The full mixed-kernel differential
+also retains its scalar identity term: at the origin it is \(pI\).
+
+\subsection{The exact remaining connection}
+One precise sufficient bridge is factorization of the \emph{full} kernel
+jet through the same joint reproductive readout \(\mathcal R\):
+\begin{equation}\label{eq:joint-jet-factorization-target}
+ j_p(w)=\mathcal D(\mathcal R(w))\qquad\text{for every admitted tangent }w.
+\end{equation}
+Faithfulness of \(j_p\) then forces \(\mathcal R\) to be injective.
+For the pair readout
+\(\mathcal R(w)=(u^\dagger w,\mu^\dagger w)\), this gives
+\(W^\perp=0\), hence dimension two. More generally, a complex-linear
+two-component readout through which all jets factor bounds the tangent
+dimension by two. These are proved implications; the factorization is the
+construction target. It fails on a nonzero spectator for unrestricted
+Cayley transport, which transmits its nonzero jet unchanged.
+
+The current \texttt{SectionPresentationTransport.Expansion} ranges over
+all ambient kernel labels, and \texttt{Analytic.Realizes} identifies common
+limits without asserting minimal generation. The current presentation
+definitions consequently do not yet supply
+\eqref{eq:joint-jet-factorization-target} or the identification of the
+admitted carrier with \(H_{\min}\) for the generalized Cayley event. Restricting the actual construction to
+the minimal generated carrier must be justified from its content rule;
+it cannot be inferred from determinism or kernel preservation alone.
+The quantifier on the carried pair also matters. Allowing all displacement
+directions from \(E\), rather than one specified pair, generates the full
+carrier and removes the common nullspace in every dimension. A two-dimensional
+active sector for each event therefore does not by itself bound the dimension
+generated by all events or all admitted configurations.
+
+There is also a degree check. An isometric inclusion
+\(\iota:\C^2\hookrightarrow\C^n\) satisfies
+\[
+ K_{\pm,p}(\iota z,\iota w)=K_{\pm,p}(z,w).
+\]
+Restricting the ambient degree \(p=n+1\) keeps that exponent; it does
+not automatically replace it by three. Constructing the canonical kernel
+of the minimal geometry yields degree three, but identifying that kernel
+with the original ambient one is a further calculated equality. Its first
+jets would force \(p=3\). This distinguishes construction of a minimal
+dimension-two model from an unconditional classification of all admitted
+ambient realizations.
+
+\subsection{Deriving carrier equality from the actual quarter-return output}
+\label{sec:actual-generated-carrier}
+For the original dimension-variable construction, the carrier equality can
+be derived from admission itself. This is a statement about its computed
+output, not a restriction added to the admitted-domain definition. Put
+\[
+ A=uv^\dagger-vu^\dagger,\qquad Q=A+\operatorname{tr}(A)I,
+ \qquad E=\C^{m+2}.
+\]
+The existing \texttt{GlobalReturnSelection.proposal} computes its kernel
+output as \(K_s(Qz,Qw)\). If \(s\) carries the canonical kernel and that
+output returns it exactly, the local kernel-rigidity theorem gives
+\[
+ Q^\dagger Q=I.
+\]
+The same intrinsic commutator is skew-Hermitian, so \(Q^2=-I\).
+The proved shifted-quadratic theorem then gives \(\det A\ne0\); this
+step retains the trace correction and requires no orthogonality or
+normalization of the pair. But the direct displacement calculation gives
+\[
+ Ax=u(v^\dagger x)-v(u^\dagger x)
+       \in\operatorname{span}_\C\{u,v\}.
+\]
+For every \(y\in E\), apply that identity to \(A^{-1}y\). It follows that
+\begin{equation}\label{eq:actual-generated-carrier-equality}
+ E=\operatorname{span}_\C\{u,v\},\qquad
+ E\oplus L=\operatorname{span}_\C\{(u,0),(v,0),(0,1)\}.
+\end{equation}
+The equality is obtained before selecting a dimension. It immediately
+gives \(\dim_\C E\le2\), hence \(m+2=2\).
+
+A single admitted state supplies the required exact event: the admitted-domain
+\texttt{prior} clause produces an admitted predecessor, carriage identifies
+that predecessor's internal kernel, and its actual output is exact. Thus
+\texttt{ActualGeneratedCarrier.pair\_span\_eq\_top\_of\_admitted\_state}
+and its homogeneous counterpart prove
+\eqref{eq:actual-generated-carrier-equality} from existing admission for
+this construction. No new minimality, trace-balance, full-state growth,
+finite cycle, or independently supplied Gram condition is used. The
+equality is for the finite spatial carrier; it does not identify the
+whole RKHS or all indexed section content with a two-dimensional space.
+
+\subsection{What the same calculation gives for recursive Cayley returns}
+The distinction between the original event and its generalization is
+essential. For an orthonormal pair and its projection \(\Pi\), the actual
+Cayley label action is
+\[
+ C_t=a_t\Pi+b_tQ+(I-\Pi),\qquad
+ a_t=\frac{1-t^2}{1+t^2},\quad b_t=\frac{2t}{1+t^2}.
+\]
+It transports the pair by
+\[
+ (u,v)\longmapsto(a_tu-b_tv,\ b_tu+a_tv).
+\]
+Since \(a_t^2+b_t^2=1\), the two new vectors span exactly the same plane.
+Induction over any finite sequence of these events, with varying real
+parameters, preserves that plane. Closing the homogeneous line under
+the dual responses of every such transported pair therefore generates
+exactly \(W\oplus L\). This proves equality of the \emph{recursively
+generated} carrier and the original minimal carrier without assuming a
+cycle or an ambient dimension.
+
+There is a separate exact test for all evaluated content labels:
+\begin{equation}\label{eq:cayley-confinement-audit}
+ (I-\Pi)C_t=I-\Pi,\qquad
+ (I-\Pi)\bigl(C_t(z+h)-C_tz\bigr)=(I-\Pi)h.
+\end{equation}
+Consequently the output label belongs to \(W\) if and only if its input
+label belongs to \(W\). The spatial decoder of the finite-presentation
+limit satisfies exactly the same identity, because every allowed
+expansion of \(k_w\) evaluates to \(k_{C_tw}\). This is a calculation
+of the proposed rule on all labels, not a claim that a larger carrier is
+admitted by the full datum.
+
+In particular, the event displacement \((C_t-I)z\) lies in \(W\), but
+the input increment \(C_t(z+h)-C_tz\) need not. Only the latter is the
+confinement hypothesis of \texttt{WholeStateResponse.exhaustion\_of\_actual\_action}.
+That theorem also concerns a normed chart for the same actual successor;
+a spatial-label decoder is not automatically its entire whole-state
+derivative. The finite carrier calculation must not be substituted for
+that chart identification.
+
+The remaining connection for the Cayley generalization is consequently
+specific. Its exact kernel output supplies \(C_t^\dagger C_t=I\), whereas
+the original proof above uses an actual output supplied by \(Q\) itself.
+At parameter one, \(C_1=Q+(I-\Pi)\); replacing it by \(Q\) would already
+use the desired equality \(\Pi=I\). The original admitted construction
+now has the carrier equality derived from its output. For the generalized
+Cayley construction, equality with its full admitted carrier still requires
+a calculation tying admission to the recursively generated content, or a
+required raw-\(Q\) event in that same construction.
+If Cayley events are instead applied within the already admitted original
+family, the derived carrier equality remains in force and the recurrence
+preserves it. The open implication concerns replacing the original event
+requirement by Cayley exactness alone.
+
+\section{Path A: arithmetic factorization and the character channels}
+\label{sec:arithmetic-factorization}
+This route keeps the degree-three kernel, its geometric boost, and its section
+decoder fixed. We calculate how its actual reflection phase is related to
+the two arithmetic factors for the Gaussian field. The result is an exact
+factorization, followed by an explicit model in which character projections
+are meaningful. The model is not asserted to be a subrepresentation of the
+existing cyclic geometric space.
+
+\subsection{Fixing the arithmetic normalization}
+Let \(\chi=\chi_{-4}\), so \(\chi(2)=0\), \(\chi(p)=1\) for primes
+\(p\equiv1\pmod4\), and \(\chi(p)=-1\) for primes \(p\equiv3\pmod4\).
+Write \(\beta(s)=L(s,\chi)\). The Gaussian field factorization is
+\(\zeta_{\mathbb Q(i)}(s)=\zeta(s)\beta(s)\).
+Use the archimedean factors
+\[
+ \Gamma_{\R}(s)=\pi^{-s/2}\Gamma(s/2),\qquad
+ \Gamma_{\C}(s)=2(2\pi)^{-s}\Gamma(s),
+\]
+and define
+\begin{align*}
+ A_{\rm R}(s)&=\Gamma_{\R}(s),&
+ \Lambda_{\rm R}(s)&=A_{\rm R}(s)\zeta(s),\\
+ A_{\beta}(s)&=2^s\Gamma_{\R}(s+1),&
+ \Lambda_{\beta}(s)&=A_{\beta}(s)\beta(s),\\
+ A_{\rm G}(s)&=2^s\Gamma_{\C}(s)=2\pi^{-s}\Gamma(s),&
+ \Lambda_{\rm G}(s)&=A_{\rm G}(s)\zeta_{\mathbb Q(i)}(s).
+\end{align*}
+All positive-base complex powers use the real logarithm. Duplication gives
+\begin{equation}\label{eq:arithmetic-completion-product}
+ \Gamma_{\R}(s)\Gamma_{\R}(s+1)=\Gamma_{\C}(s),\qquad
+ A_{\rm R}(s)A_{\beta}(s)=A_{\rm G}(s),\qquad
+ \Lambda_{\rm R}(s)\Lambda_{\beta}(s)=\Lambda_{\rm G}(s).
+\end{equation}
+These are meromorphic identities. The chosen beta completion is half the
+frequently used completion
+\[
+ (4/\pi)^{(s+1)/2}\Gamma((s+1)/2)\beta(s).
+\]
+That constant does not affect its reflection ratio. Both arithmetic factors have root
+number \(+1\) with these conventions. The conductor \(4\) contributes the
+\(2^s\) above and cannot be omitted from the phase comparison
+\cite{gaussian-factorization,dirichlet-functional}.
+
+For \(s=1/2+i\gamma\), set \(c_j(\gamma)=A_j(1-s)/A_j(s)\). Explicitly,
+\begin{align}
+ c_{\rm R}(\gamma)
+ &=\pi^{i\gamma}
+   \frac{\Gamma(1/4-i\gamma/2)}{\Gamma(1/4+i\gamma/2)},\label{eq:path-a-riemann}\\
+ c_{\beta}(\gamma)
+ &=(\pi/4)^{i\gamma}
+   \frac{\Gamma(3/4-i\gamma/2)}{\Gamma(3/4+i\gamma/2)},\label{eq:path-a-beta}\\
+ c_{\rm G}(\gamma)
+ &=\pi^{2i\gamma}
+   \frac{\Gamma(1/2-i\gamma)}{\Gamma(1/2+i\gamma)}
+   =c_{\rm R}(\gamma)c_{\beta}(\gamma).\label{eq:path-a-gaussian}
+\end{align}
+Each phase has modulus one, value one at zero, and
+\(c_j(-\gamma)=c_j(\gamma)^{-1}\). These statements use the positive real
+parts of the gamma arguments, so no gamma pole lies on the comparison line.
+
+\subsection{The exact connection to the carried geometric phase}
+The actual geometric phase remains
+\(c_{\rm geom}(t)=\Gamma(3/2-it/2)/\Gamma(3/2+it/2)\).
+Applying gamma recurrence first, then duplication, gives
+\begin{align}
+ c_{\rm geom}(2\gamma)
+ &=\frac{1/2-i\gamma}{1/2+i\gamma}
+   \frac{\Gamma(1/2-i\gamma)}{\Gamma(1/2+i\gamma)}\notag\\
+ &=\frac{1/2-i\gamma}{1/2+i\gamma}\,2^{-2i\gamma}
+   \frac{\Gamma(1/4-i\gamma/2)}{\Gamma(1/4+i\gamma/2)}
+   \frac{\Gamma(3/4-i\gamma/2)}{\Gamma(3/4+i\gamma/2)}\notag\\
+ &=\boxed{d(\gamma)c_{\rm R}(\gamma)c_{\beta}(\gamma)},\qquad
+ d(\gamma)=\frac{1/2-i\gamma}{1/2+i\gamma}\pi^{-2i\gamma}.
+ \label{eq:path-a-exact-factorization}
+\end{align}
+This derivation uses the recurrence and duplication formulas
+\cite{gamma-duplication}; the last equality is our comparison of the
+specified normalizations. The spectral argument is doubled, and the
+rational factor is nonconstant. In particular this does not say that
+\(c_{\rm geom}(\gamma)=c_{\rm R}(\gamma)c_{\beta}(\gamma)\).
+Direct duplication at the original geometric frequency instead yields
+gamma arguments \(3/4\pm it/4\) and \(5/4\pm it/4\).
+
+The correction has its own exact operator meaning. On \(L^2(\R,\dd\gamma)\)
+let \(H\) be multiplication by \(\gamma\). Then
+\[
+ M_d=\frac{1/2-iH}{1/2+iH}\,e^{-2i(\log\pi)H}
+\]
+is a bounded unitary, where the quotient denotes functional calculus.
+Its continuous phase, zero at the origin, is
+\(-2\arctan(2\gamma)-2\gamma\log\pi\). It is therefore a calculated
+correction, not a constant normalization that can be suppressed.
+The unitary coordinate change
+\((\mathcal D\psi)(\gamma)=\sqrt2\,\psi(2\gamma)\) sends the geometric
+Hamiltonian \(M_t\) to \(2H\). Comparing with arithmetic frequency \(\gamma\)
+does not redefine the original geometric clock or establish an arithmetic
+spectrum for it.
+
+Let \(P\psi(\gamma)=\psi(-\gamma)\), and put
+\(W_j=M_{c_j}P\). In these coordinates the actual geometric reflection is
+\begin{equation}
+ \widetilde W_{\rm geom}:=\mathcal D W_{\rm geom}\mathcal D^{-1}
+   =M_d W_{\rm R}P W_{\beta}.
+ \label{eq:path-a-reflection-factorization}
+\end{equation}
+The middle reflection matters: \(W_{\rm R}W_{\beta}=M_{c_{\rm R}/c_{\beta}}\),
+whereas \(W_{\rm R}PW_{\beta}=M_{c_{\rm R}c_{\beta}}P\).
+Thus the factors are compatible with unitary boost reversal. Isolating
+\(W_{\rm R}\) by multiplying by \(d^{-1}c_{\beta}^{-1}\) is possible as
+spectral functional calculus, but does not prove that this multiplier is
+generated by the maintained section transport.
+
+\subsection{The rational correction as a calculated boost intertwiner}
+The recurrence factor also has a concrete operator realization. Let
+\(\mathcal B_p\) denote the auxiliary half-plane RKHS with kernel
+\((\eta+\overline\zeta)^{-p}\), with the Laplace realization already
+used in Section~\ref{sec:actual-gamma}. Then
+\[
+ \mathfrak D=-\frac1{\sqrt2}\partial_\eta:
+       \mathcal B_1\longrightarrow\mathcal B_3
+\]
+is unitary. To see this, its action in the respective Laplace spaces is
+\[
+ \mathfrak D\mathcal L_1 f=\mathcal L_3 g,\qquad
+ g(x)=f(x)/x,\qquad
+ \int_0^\infty |g(x)|^2x^2\dd x
+   =\int_0^\infty |f(x)|^2\dd x.
+\]
+The inverse weighted-space map is \(g\mapsto xg\), so the map is onto.
+Differentiation under the Laplace integral is justified first on a dense
+test space; the unitary extension supplies the whole RKHS map. The factor
+\(1/\sqrt2\) is fixed by \(\Gamma(3)=2\). It also follows directly from
+\[
+ \tfrac12\partial_\eta\partial_{\overline\zeta}
+       (\eta+\overline\zeta)^{-1}
+       =(\eta+\overline\zeta)^{-3}.
+\]
+For \(U_t^{(p)}F(\eta)=e^{-pt}F(e^{-2t}\eta)\), the chain rule gives
+\(\mathfrak D U_t^{(1)}=U_t^{(3)}\mathfrak D\). The natural Mellin
+amplitudes agree because
+\(g(x)x^{3/2-i\gamma/2}=f(x)x^{1/2-i\gamma/2}\).
+Consequently the relative product of reflections
+\(\mathfrak D^{-1}W_3\mathfrak D W_1\) has multiplier
+\[
+ \frac{c_3(\gamma)}{c_1(\gamma)}
+       =\frac{1-i\gamma}{1+i\gamma}.
+\]
+At \(\gamma=2t\) this is precisely the rational factor in
+\eqref{eq:path-a-exact-factorization}.
+
+This gives the correction an operator meaning independent of prescribing
+an arbitrary phase. It is an auxiliary intertwiner of boosts, not of the
+full geometric action. In particular,
+\[
+ \mathfrak D k_w^{(1)}(\eta)
+       =\frac1{\sqrt2}(\eta+\overline w)^{-2}
+       \ne k_w^{(3)}(\eta).
+\]
+It changes the section decoder and the vacuum. There is no corresponding
+unitary identification of the compact \(\mathcal O(1)\) and
+\(\mathcal O(3)\) section spaces, whose dimensions differ. The maintained
+degree-three space is therefore not replaced by this auxiliary space.
+
+\subsection{A character model where projection is well defined}
+There is a useful finite-rank organization of the factors. Over each real
+spectral parameter take a two-dimensional arithmetic fiber and set
+\[
+ \mathcal I=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ P_\pm=\tfrac12(I\pm\mathcal I),\qquad
+ S_{\rm ar}(\gamma)=
+ \begin{pmatrix}c_{\rm R}(\gamma)&0\\0&c_{\beta}(\gamma)\end{pmatrix}.
+\]
+The character fiber is the complex regular representation of
+\(\operatorname{Gal}(\mathbb Q(i)/\mathbb Q)\). In its permutation basis,
+the nontrivial group element exchanges the two coordinates; the normalized
+sum and difference give the displayed \(+1\) and \(-1\) eigenspaces.
+This is a complex-linear involution on an arithmetic representation,
+distinct from an anti-linear conjugation on holomorphic sections.
+On \(\mathcal H_{\rm ar}=L^2(\R,\dd\gamma;\C^2)\), define
+\[
+ (\mathcal W_{\rm ar}\Psi)(\gamma)
+       =S_{\rm ar}(\gamma)\Psi(-\gamma),\qquad
+ H_{\rm ar}=H\oplus H.
+\]
+The involution \(\mathcal I\) commutes with both operators. Its orthogonal
+projections reduce \(\mathcal W_{\rm ar}\) to \(W_{\rm R}\) and \(W_{\beta}\),
+respectively. Each restricted reflection squares to the identity and reverses
+the corresponding Hamiltonian. This explicitly constructs the proposed
+projection after the two character channels have been supplied.
+
+The scalar product has a precise interpretation on the determinant line of
+this fiber:
+\begin{equation}\label{eq:path-a-determinant-line}
+ \det S_{\rm ar}(\gamma)=c_{\rm R}(\gamma)c_{\beta}(\gamma),\qquad
+ c_{\rm geom}(2\gamma)=d(\gamma)\det S_{\rm ar}(\gamma).
+\end{equation}
+The induced map on this line still reflects the base parameter once. This
+is a pointwise two-by-two determinant, not a determinant of an
+infinite-dimensional operator. It is also distinct from the carried frame
+determinant \(\delta\) and the geometric transport determinant one. An
+identification of these determinant lines would require an additional
+calculation of the actual geometric data.
+
+The determinant-line flow explains the frequency comparison as well:
+\[
+ \det\!\begin{pmatrix}e^{i\tau\gamma}&0\\0&e^{i\tau\gamma}\end{pmatrix}
+ =e^{2i\tau\gamma}.
+\]
+Its generator is \(2H\), exactly the image of the geometric boost under
+\(\mathcal D\). Thus the determinant-line flow together with the corrected
+reflection \(M_d M_{\det S_{\rm ar}}P\) reproduces the calculated
+boost/reflection pair. This is an exact realization of that pair; it does
+not supply an intertwiner of the full compact/boost Lie algebra or a
+geometric source for the two arithmetic channels.
+
+The same two characters organize the prime factors. For an odd prime let
+\(D_p=\operatorname{diag}(1,\chi(p))\), and write \(x=p^{-s}\). Then
+\[
+ \det(I-xD_p)=(1-x)(1-\chi(p)x)=
+ \begin{cases}
+ (1-x)^2,&p\equiv1\pmod4,\\
+ 1-x^2,&p\equiv3\pmod4.
+ \end{cases}
+\]
+At \(p=2\), only the trivial character contributes an inertia-invariant
+line, giving \(1-x\). The convenient matrix \(\operatorname{diag}(1,0)\)
+encodes that local polynomial; it is not an invertible Frobenius action on
+two invariant lines. Taking reciprocal factors over the primes recovers
+the Gaussian Euler product on \(\Re s>1\). This calculation records
+arithmetic information absent from the gamma factor alone.
+
+For example, the prime-power logarithmic coefficients of
+\(-\zeta_{\mathbb Q(i)}'/\zeta_{\mathbb Q(i)}\) are
+\[
+ \begin{cases}
+ \log2,&p=2,\ k\ge1,\\
+ 2\log p,&p\equiv1\pmod4,\ k\ge1,\\
+ 0,&p\equiv3\pmod4,\ k\text{ odd},\\
+ 2\log p,&p\equiv3\pmod4,\ k\text{ even}.
+ \end{cases}
+\]
+They follow by differentiating the displayed local factors. The trivial
+channel has \(\log p\) at every prime power; the other channel has
+\(\chi(p)^k\log p\), with zero at \(p=2\). These provide explicit tests
+for a future geometric arithmetic readout, beyond matching an archimedean
+gamma phase.
+
+\subsection{Testing coordinate conjugation as the character action}
+\label{sec:conjugation-projection}
+The proposed rule \(k_w\mapsto k_{\overline w}\) has a natural extension
+to holomorphic sections, but its scalar action must be retained:
+\begin{equation}\label{eq:geometric-conjugation}
+ (\mathcal C f)(z)=\overline{f(\overline z)},\qquad
+ \mathcal C(af+bg)=\overline a\,\mathcal C f+
+                  \overline b\,\mathcal C g,\qquad
+ \mathcal C^2=I.
+\end{equation}
+Conjugating only the argument would generally produce an antiholomorphic
+function. Conjugating the value as well preserves holomorphicity and gives
+\(\mathcal C k_w=k_{\overline w}\). The exact kernel identity is
+\[
+ K_3(\overline z,\overline w)=\overline{K_3(z,w)}.
+\]
+It conjugates the complex Gram matrix; it does not fix its entries. For
+example, with \(z=(1/2,0)\) and \(w=(i/2,0)\),
+\begin{equation}\label{eq:conjugation-gram-witness}
+ K_3(z,w)=\frac{3328-3008i}{4913}\notin\R.
+\end{equation}
+Thus no complex-linear isometry can implement the proposed label action
+on all coherent sections. On finite section sums the valid extension is
+\[
+ \mathcal C\!\left(\sum_j a_jk_{w_j}\right)
+       =\sum_j\overline{a_j}k_{\overline{w_j}},\qquad
+ \langle\mathcal C f,\mathcal C g\rangle
+       =\overline{\langle f,g\rangle}.
+\]
+This norm-preserving conjugate-linear map extends by density to an
+antiunitary involution of the Bergman space. Equivalently, coordinate
+conjugation preserves the ball and its Bergman measure. The real-coefficient
+compact kernel gives the same scalar-linearity distinction on the compact
+dual.
+
+The formulas \(P_\pm=(I\pm\mathcal C)/2\) still define complementary
+orthogonal projections on the \emph{underlying real} Hilbert space. Their
+ranges are real forms, not complex Hilbert subspaces:
+\[
+ P_+(if)=iP_-f,\qquad P_-(if)=iP_+f.
+\]
+For instance, \(\mathcal C1=1\) but \(\mathcal C(i)=-i\). These projections
+therefore do not realize the complex character channels constructed above.
+The Galois action in the complex regular representation acts linearly on
+an arithmetic fiber; conjugation of holomorphic coordinates is a different
+representation of the same order-two group.
+Even for a genuine complex reducing decomposition, traces add across the
+summands whenever those traces are defined. Multiplication of the two
+arithmetic factors is the determinant-line identity already calculated;
+it does not follow from projecting a scalar spectral density.
+
+The real boost does commute with \(\mathcal C\), including its prescribed
+line multiplier. Its affine action and denominator obey
+\[
+ \phi_t(\overline z)=\overline{\phi_t(z)},\qquad
+ d_t(\overline z)=\overline{d_t(z)},\qquad
+ \mathcal C U_t=U_t\mathcal C.
+\]
+With the maintained convention \(U_t=e^{itH_b}\), anti-linearity then
+gives, on the Stone generator domain,
+\begin{equation}\label{eq:conjugation-hamiltonian}
+ \mathcal C H_b=-H_b\mathcal C,\qquad
+ H_bP_\pm=P_\mp H_b,\qquad P_\pm H_bP_\pm=0.
+\end{equation}
+Indeed \(\mathcal C(iH_bf)=-i\mathcal C H_bf\), while differentiating
+\(U_t\mathcal C f\) gives \(iH_b\mathcal C f\). The bounded real-linear
+involution preserves the generator domain, so this argument does not
+differentiate an unspecified presentation limit. The polynomial witness
+\(H_b1=-3iz_1\) already exhibits the exchange: a nonzero image of a
+\(\mathcal C\)-even vector is \(\mathcal C\)-odd. The boost preserves each
+real form, while its self-adjoint complex Hamiltonian does not restrict to
+either form as the proposed complex spectral channel.
+
+The Mellin calculation directly tests phase extraction. The real Cayley
+and Laplace transforms carry \(\mathcal C\) to conjugation of the
+weighted half-line function. Hence in the natural amplitudes of
+\eqref{eq:actual-mellin-phase},
+\[
+ (\widehat{\mathcal C}\psi)(\gamma)
+     =\overline{\psi(-\gamma)}.
+\]
+A fixed amplitude satisfies \(\psi(-\gamma)=\overline{\psi(\gamma)}\).
+The actual geometric reflection commutes with this conjugation, since
+\(c_3(-\gamma)=\overline{c_3(\gamma)}\), and acts on the fixed real form as
+\begin{equation}\label{eq:conjugation-retains-phase}
+ (\widehat W\psi)(\gamma)=c_3(\gamma)\overline{\psi(\gamma)}.
+\end{equation}
+The complete \(c_3\) factor remains. For the real, even test amplitude
+\(\psi(\gamma)=e^{-\gamma^2}\), its output is
+\(c_3(\gamma)e^{-\gamma^2}\); applying \(P_+\) again leaves it unchanged.
+Neither projection divides out a gamma factor. At the rescaled frequency,
+the relation remains \(c_3(2\gamma)=d(\gamma)c_{\rm R}(\gamma)c_\beta(\gamma)\),
+with both arithmetic factors and the correction present.
+
+This calculation rejects the proposed coordinate-conjugation implementation
+of a trivial-character projector. It does not reject the separate arithmetic
+character model or its proved duplication identity. In particular, the
+archimedean comparison alone has not identified the geometric spectral
+space with a completed Gaussian zeta spectrum. An intrinsic complex-linear
+character action and its separate arithmetic readouts still require a
+construction.
+
+\subsection{Testing a genuine geometric involution}
+The geometry does supply a natural commuting involution once the boost axis
+has been chosen. On the full ball space put
+\[
+ (J_\perp f)(z_1,z_2)=f(z_1,-z_2).
+\]
+Its determinant-one homogeneous lift can be chosen as
+\(g_\perp=\operatorname{diag}(-1,1,-1)\). This matrix preserves both
+carrier forms and commutes with the axial boost. Its affine label action is
+the displayed transverse sign change, but its line denominator is \(-1\).
+Consequently its actual degree-three weighted section action is
+\(U(g_\perp)=-J_\perp\), not \(J_\perp\). Both have the same two
+eigenspaces with exchanged signs. The tangent determinant is \(-1\), so
+this does not assert fixedness of a packet with specified frame phase
+\(\delta\).
+
+The exact kernel expansion computes these geometric sectors:
+\[
+ K_3(z,w)=\sum_{\ell=0}^{\infty}
+  \binom{\ell+2}{2}(z_2\overline w_2)^\ell
+       (1-z_1\overline w_1)^{-(3+\ell)}.
+\]
+The normalized map
+\(F\mapsto\sqrt{\binom{\ell+2}{2}}\,z_2^\ell F(z_1)\) identifies the
+\(\ell\)-th sector with the axial disk space of degree \(p=3+\ell\).
+The boost's transverse denominator contributes \(\ell\) additional powers,
+so each sector is invariant under the axial group. The actual shared total
+reflection \(f(z)\mapsto f(-z)\) has natural Mellin coefficient
+\[
+ (-1)^\ell c_{3+\ell}(\gamma).
+\]
+Thus transverse parity gives the sums over even and odd \(\ell\); it
+does not separate the two gamma factors within a single \(c_3\).
+The even sector already contains \(\ell=0\) with the whole geometric
+phase, and the odd sector contains \(\ell=1\) with \(-c_4\).
+They do not give \(c_{\rm R}\) and \(c_\beta\) in the maintained Mellin
+normalization, including after the specified frequency comparison.
+
+These are genuine reducing sectors of the axial group, but not automatically
+of the full carried return. For the tangent matrices
+\(j_\perp=\operatorname{diag}(1,-1)\) and
+\(R_\theta=\left(\begin{smallmatrix}\cos\theta&\sin\theta\\
+ -\sin\theta&\cos\theta\end{smallmatrix}\right)\),
+\[
+ j_\perp R_\theta j_\perp=R_{-\theta}.
+\]
+The quarter return exchanges the axial and transverse directions and does
+not generally preserve their parity subspaces. This tests an actual
+geometric candidate for the proposed arithmetic involution and identifies
+which compatibility remains unsatisfied.
+
+\subsection{Why the existing cyclic space does not already split}
+The geometric boost has simple spectrum on its cyclic sector. In the
+natural Mellin realization, a bounded orthogonal projection strongly
+commuting with \(H\) is multiplication by a characteristic function
+\(\mathbf1_E\). If it also reduces \(\widetilde W_{\rm geom}\), the set
+\(E\) must be reflection invariant modulo null sets. Restriction retains
+the full multiplier \(d c_{\rm R}c_{\beta}\) on \(E\); it does not divide
+out \(d c_{\beta}\). The same statement holds in vacuum-normalized cyclic
+coordinates, where the actual reflection multiplier is one and the
+transformed vacuum/decoder must be tracked explicitly.
+This multiplicity-one argument concerns the vacuum-cyclic sector; the full
+ball space is the direct sum of the \(\ell\)-sectors above and has
+countably infinite boost multiplicity. It does not rule out every possible
+projection on that larger space.
+
+Using the existing geometric reflection itself as the character involution
+does not produce Hamiltonian sectors. It reverses the boost:
+\(\widetilde W_{\rm geom}H=-H\widetilde W_{\rm geom}\). Hence, for
+\(E_\pm=(I\pm\widetilde W_{\rm geom})/2\), the Hamiltonian domain is
+preserved and
+\[
+ HE_+=E_-H,\qquad HE_-=E_+H,\qquad E_\pm H E_\pm=0.
+\]
+The boost exchanges these reflection eigenspaces. In contrast the supplied
+arithmetic character involution commutes with \(H_{\rm ar}\) and reduces it.
+
+This is a spectral-multiplicity issue. A unitary intertwiner that preserves
+the Hamiltonian cannot identify a multiplicity-one cyclic space with the
+two independent channels above. Likewise, for any unit-modulus function
+\(h\) satisfying \(h(-\gamma)=h(\gamma)^{-1}\) and \(h(0)=1\), replacing
+\[
+ c_{\rm R}\longmapsto h c_{\rm R},\qquad
+ c_{\beta}\longmapsto h^{-1}c_{\beta}
+\]
+preserves their product and all scalar reflection identities. The product
+alone therefore does not determine which factor is arithmetic. The
+character action and its prime factors supply information that the scalar
+determinant does not retain.
+
+There is also a stronger obstruction if one asks for an intertwiner of the
+entire compact/boost Lie algebra. The current axial representation has
+lowest weight \(3/2\) and Casimir \(k(k-1)=3/4\). The even and odd
+one-mode metaplectic sectors have weights \(1/4\) and \(3/4\), both with
+Casimir \(-3/16\). On a common invariant domain an intertwiner of all
+generators would satisfy \((3/4)T=(-3/16)T\), hence \(T=0\).
+Gamma factorization does not evade this representation constraint.
+More generally the geometric \(\ell\)-sector has
+\(k=(3+\ell)/2\) and Casimir \((\ell+3)(\ell+1)/4\ge3/4\),
+so adding the other transverse sectors does not introduce a metaplectic
+quarter-weight constituent of this same axial Lie-algebra action.
+
+\subsection{What the calculation supplies and the next construction target}
+Path A now has an exact archimedean comparison, a character-channel model,
+and prime-by-prime arithmetic tests. It leaves the original geometric
+operator and kernel unchanged. It does not yet derive a Riemann sector
+inside that operator, nor identify its spectrum with zeta zeros.
+
+A productive next target is a geometric construction of a rank-two
+arithmetic fiber, or of an equivalent character-valued observable, whose
+involution is intrinsic and whose determinant reflection is
+\(d^{-1}c_{\rm geom}(2\gamma)\). Its two eigenspaces must then be tested
+against the separate factors \eqref{eq:path-a-riemann} and
+\eqref{eq:path-a-beta}, and against the prime factors above. The search
+must also track the section decoder and the full carried return: an
+arbitrarily prescribed pair of spectral channels already satisfies these
+abstract reflection identities. The distinction makes the proposed
+arithmetic projection a testable construction problem.
+
+\section{Evidence and remaining work}
+\begin{center}
+\begin{tabular}{p{0.30\linewidth}p{0.61\linewidth}}
+\toprule
+Evidence & Scope\\
+\midrule
+Lean module & Carrier form and determinant; group law and inverse; affine
+coordinates and chart safety; weighted kernel return and section composition;
+raw scalar defect; vacuum readout.\\[3pt]
+Exact rational tests & Dimensions 2, 3, 4; transported-frame regeneration with
+nontrivial frame phase; kernel and section laws; compact counterpart; Cayley
+and measure factors; Jacobi coefficient norm ratios.\\[3pt]
+Numerical tests & Generator finite differences with second-order convergence;
+vacuum spectral quadrature with cutoff and mesh refinement.\\[3pt]
+Analytic derivation & Stone generator, Jacobi realization and the beta-integral
+spectral measure. These are not counted as new Lean theorems.\\[3pt]
+Open identification & Full DRK generated action and its maintained kernel
+type; Bergman-to-boundary intertwiner; arithmetic spectral/trace identity.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The construction and tests are in \texttt{HyperbolicBoost.lean},
+\texttt{checks/HyperbolicBoostChecks.lean}, and
+\texttt{scripts/check\_hyperbolic\_boost.py}. Before Path A, its verification passed
+3,186 build jobs, 119 check files and 1,304 theorem dependency reports,
+including the 16 new boost reports with standard axioms only. The boost suite
+passed 1,518 exact rational checks and 39 numerical diagnostics. Separately,
+the sixth-event scratch audit passed 918 exact algebraic checks and four Lean
+wrappers for the existing dimension-selection endpoints; these scratch reports
+are not included in the production count. The shared-line calculation in
+Section~\ref{sec:joint-dual} additionally passed 1,610 exact Gaussian-rational
+checks in dimensions 2 through 6, using
+\texttt{scripts/check\_shared\_line\_compatibility.py}; its report is
+\texttt{checks/shared-line-compatibility-diagnostics.json}. These are finite
+diagnostics. The arbitrary-dimension rank implication uses the existing Lean
+theorems identified in that section, not an extrapolation of the tests. No
+production Lean source was changed for this calculation.
+
+The inverse spectral exploration in Section~\ref{sec:inverse-spectral} is an
+analytic derivation. Its separate script
+\texttt{scripts/check\_boost\_spectral\_candidates.py} passed 403 exact
+combinatorial checks and 25 floating diagnostics. These cover Jacobi moments,
+compact weights, odd-prime Dirichlet coefficients through index 128, heat
+traces, spectral-zeta sums with explicit omitted-tail bounds, and the
+logarithmic candidate's section-transport failure. Floating rounding is not
+interval-certified. The new spectral conclusions have not been formalized
+in Lean.
+
+Sections~\ref{sec:actual-gamma}--\ref{sec:gamma-mismatch} and the subsequent
+section-law test add an analytic calculation of the actual gamma multiplier,
+its normalization, and the mismatch with the Riemann phase. The separate
+script \texttt{scripts/check\_zeta\_gamma\_transport.py} passed 209 floating
+diagnostics, including gamma-function cross-checks, Mellin vacuum identities,
+phase reversal, and nine cutoff/mesh combinations for each proposed vacuum
+image. Its report is \texttt{checks/zeta-gamma-transport-diagnostics.json}.
+These refinements are not interval certificates, and the new analytic
+arguments have not been added to Lean.
+
+The group and oscillator calculations in
+Section~\ref{sec:carried-spinor-oscillator} are supported by
+\texttt{scripts/check\_carried\_spinor\_oscillator.py}, whose exact rational
+diagnostics passed. They check the fermionic relations, the exterior lift,
+three carried frames, five complete symmetric-power sectors, twelve ladder
+indices, and the compact-loop characters. The three-mode kernel coefficient
+and generator checks include all monomials through degree four. The report
+is \texttt{checks/carried-spinor-oscillator-diagnostics.json}. The all-degree
+formulas and covering-group argument are analytic derivations in this note;
+the finite checks are not substituted for them. No production Lean files
+were changed for this calculation.
+
+Section~\ref{sec:oscillator-full-return} adds the full oscillator bracket,
+the charge-sector section law, and the complementary-direction calculation.
+The separate diagnostic script
+\texttt{scripts/check\_oscillator\_full\_return.py} checks exact rational
+and Gaussian-rational instances in dimensions two through five. It uses
+unrestricted polynomial creation and annihilation, complete fixed-degree
+sectors for compact transport, conjugated frames, and exact spectator
+kernel evaluations. The output is
+\texttt{checks/oscillator-full-return-diagnostics.json}. These finite
+checks accompany the displayed arbitrary-dimensional derivation; they are
+not a new Lean formalization or a universal DRK counterexample.
+
+Section~\ref{sec:alternative-returns} adds the formal module
+\texttt{PolynomialReturnAudit}. It proves the projection identities from
+skew-adjointness and \(Q^3=-Q\), reduction of all powers to three
+coefficients, the multiplication and Gram formulas, necessary and sufficient
+unitary conditions when both subspaces are nonzero, first- and second-order
+Taylor defects, and preservation of both existing canonical kernels by the
+surviving coefficients. These are twelve checked theorem reports within
+the stated matrix family, not a new identification of the reproductive
+action. The determinant formula, exponential identification, and
+the third-order Taylor exception are analytic calculations in this text.
+The script \texttt{scripts/check\_alternative\_returns.py} passes 1,456
+exact rational and Gaussian-rational checks in dimensions two through six.
+It uses coordinate and conjugated frames, both signed kernels and section
+pullbacks, eight recursive transport steps for each survivor, the rational
+Cayley identity, and additional two-plane examples. Its report is
+\texttt{checks/alternative-return-diagnostics.json}. The finite recursion
+checks support, but do not replace, the all-iterate identities above.
+
+Section~\ref{sec:cayley-pair-return} develops the same family's rational
+return as an event rule. The module \texttt{CayleyPairReturn} proves its
+two-sided denominator inverse, agreement with the matrix Cayley quotient,
+unitarity and both signed kernel returns, its parameter composition law
+including the half-return boundary, and generator commutation and
+regeneration. Its covariance theorem transports the complete operator
+under a unitary change of frame. Two direct connections derive its block
+hypotheses from the existing dimension-two \texttt{sharedReturn} and prove
+that parameter one recovers that same return. There are sixteen checked
+theorem reports in this module. The general block hypotheses remain explicit;
+the determinant-one conclusion in the text additionally uses the balanced
+rank-two pair. The projective parameter completion, sixth-event value,
+Hamiltonian interpretation, and determinant calculation are analytic
+derivations here. The diagnostic script
+\texttt{scripts/check\_cayley\_pair\_return.py} passes 3,480 exact checks
+in dimensions two through six, including homogeneous parameter composition,
+both signed section laws, and eight successive events with varying
+parameters. Its report is \texttt{checks/cayley-pair-return-diagnostics.json}.
+These finite checks do not assert that the abstract datum supplies the
+pair or selects the Cayley parameter.
+
+Section~\ref{sec:joint-dual-observability} adds two formal modules.
+\texttt{JointDualResponse} proves the common-kernel identity, the conditional
+dimension bound, and the minimality and two-dimensional tangent span of the
+carrier generated by the pair and homogeneous line.
+\texttt{KernelResponseObservability} proves that a generator-inactive
+direction is fixed by the Cayley return, including its section curve, its
+nonzero first jet, and all iterates. It also proves the precise conditional
+factorization bridge: decoding the full faithful jet from the same response
+forces that response to be injective, and a complex-linear two-component
+response then bounds the dimension by two. No definition of admission is
+changed to impose this factorization or carrier minimality.
+The separate script \texttt{scripts/check\_joint\_dual\_response.py}
+passes 1,146 exact checks in dimensions two through six. These test the
+joint Gram formula, minimal-carrier invariance and generation, observable
+stationary directions, recursive transmission, and preservation of the kernel
+degree under active-plane restriction. Its report is
+\texttt{checks/joint-dual-response-diagnostics.json}. The block Gram and
+degree-restriction identities are analytic calculations supplemented by these
+finite checks; they are not reported as additional Lean theorems.
+
+The further carrier-equality calculation is recorded in three formal modules.
+\texttt{ActualGeneratedCarrier} derives the tangent and homogeneous carrier
+equalities from an actual exact output, a reproductive branch, or a single
+admitted state of the original dimension-variable \(Q\)-event constructor.
+Its inverse-pair-block proof does not first assume dimension two.
+\texttt{RecursivePairCarrier} proves invariance of the carried pair span
+through finite histories and equality of the recursively generated carrier,
+with a bridge calculating the Cayley pair action.
+\texttt{CayleyCarrierConfinement} proves
+\eqref{eq:cayley-confinement-audit}, the distinction between event motion
+and input increments, and its transfer through evaluated section limits.
+These preserve the distinction between the original actual event and the
+Cayley generalization. No proof here identifies every generic admitted
+proposal with either constructor.
+
+Section~\ref{sec:arithmetic-factorization} has a separate formal algebraic
+core. The module \texttt{ArithmeticGammaFactorization} proves the normalized
+archimedean product, gamma recurrence and duplication ratios, and the
+degree-three comparison with the Gaussian reflection ratio. The module
+\texttt{ArithmeticCharacterChannels} proves the finite channel projections,
+determinant and Euler polynomials, and the reflection-composition identities.
+The channel construction is explicitly supplied; these results do not
+derive a character action on the maintained geometric RKHS. The Dedekind
+factorization, the half-plane derivative intertwiner, the geometric parity
+decomposition, and the Hilbert-space multiplicity arguments in the text
+are not claimed as new Lean theorems.
+For that initial Path A integration, the full repository check passed 3,637 build jobs,
+121 check files and 1,363 theorem dependency reports. The two new modules
+contribute 59 checked reports, with only the standard axioms
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+The script \texttt{scripts/check\_arithmetic\_gamma\_factorization.py}
+passes 1,180 diagnostics. These include exact finite Euler factors for the
+25 primes through 97 and independent Gaussian norm counts through 512,
+alongside floating gamma and reflection calculations. The largest sampled
+gamma reconstruction error is \(2.50\times10^{-13}\). The report is
+\texttt{checks/arithmetic-gamma-factorization-diagnostics.json}; floating
+checks are not interval certificates or tests of an infinite Euler product
+on the critical line.
+The parity checks retain the actual carrier line factor, test 36 exact
+transverse kernel coefficients, and compare the even/odd sector phases
+at the same arithmetic frequency. They test this geometric involution,
+not every possible projection on the full ball space.
+
+The conjugation calculation in Section~\ref{sec:conjugation-projection}
+is recorded in \texttt{TrivialCharacterProjection.lean}. Its formal scope
+is chart-function algebra: conjugate-linearity, real projections, kernel
+and section conjugation, and commutation with the actual weighted boost.
+It also records the algebraic Hamiltonian sign change for a real generator
+commuting with conjugation and the spectral reflection readout on a
+conjugation-fixed function. Completion to the Bergman Hilbert space,
+the Stone generator domain argument, and the Mellin realization are
+analytic arguments in this manuscript, not asserted as new Lean results.
+The corresponding diagnostic script
+\texttt{scripts/check\_geometric\_conjugation.py} passes 484 exact
+Gaussian-rational and polynomial checks and 16 floating Mellin probes.
+It retains the degree-three section multiplier and includes the nonreal
+Gram witness \eqref{eq:conjugation-gram-witness}. Its report is
+\texttt{checks/geometric-conjugation-diagnostics.json}.
+The formal theorem \texttt{actual\_gamma\_reflection\_on\_fixed} uses the
+previously proved gamma factorization to retain both arithmetic completion
+coefficients and the correction on that fixed input. It does not assume
+their identification with a projected arithmetic spectrum.
+
+For the specified nontrivial two-term single-bracket construction, the
+dimension bound is already closed for \(n\ge2\). Extending that conclusion to
+the exploratory boost requires establishing its actual response formula on
+the full tangent carrier, while retaining the prescribed weighted section
+action and unchanged measure--fiber-metric pairing. Shared-line compatibility
+fixes the trace correction but does not by itself replace this identification.
+No extra datum axiom is introduced by this exploratory calculation.
+
+\begin{thebibliography}{99}
+\bibitem{bergman} M. Dawson, V. Dewage, M. Mitkovski, and G. \'Olafsson,
+\emph{Quantum Harmonic Analysis on the Unweighted Bergman Space of the Unit
+Ball}, Integral Equations and Operator Theory 97, 23 (2025), Section 2.
+\href{https://doi.org/10.1007/s00020-025-02803-z}{doi:10.1007/s00020-025-02803-z}.
+\bibitem{beta} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/5.12.E3}{5.12.3}, Euler's beta integral.
+\bibitem{mp} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18.19}{18.19} and
+\href{https://dlmf.nist.gov/18.22}{18.22}, Meixner--Pollaczek orthogonality
+and recurrence relations; \href{https://dlmf.nist.gov/18.23.E7}{18.23.7},
+generating function.
+\bibitem{hurwitz} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/25.11}{25.11}, Hurwitz zeta function.
+\bibitem{euler} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/27.4}{27.4}, Euler products and Dirichlet series.
+\bibitem{functional} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/25.4}{25.4}, Riemann zeta reflection formulas.
+\bibitem{polygamma} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/5.15.E1}{5.15.1}, polygamma series.
+\bibitem{kahler-spin} G. Habib and R. Nakad,
+\emph{The twisted Spin\(^{c}\) Dirac operator on K\"ahler submanifolds of
+the complex projective space}, Section 2.
+\href{https://arxiv.org/abs/1207.2642}{arXiv:1207.2642}.
+\bibitem{bergman-oscillator} Z. Wang,
+\emph{Construction of the noncommutative rank I Bergman domain}, Section 3.
+\href{https://arxiv.org/abs/1204.2794}{arXiv:1204.2794}.
+\bibitem{oscillator-even} C. Brif, A. Vourdas, and A. Mann,
+\emph{Analytic representations based on SU(1,1) coherent states and their
+applications}.
+\href{https://arxiv.org/abs/quant-ph/9607022}{arXiv:quant-ph/9607022}.
+\bibitem{metaplectic} P. Woit, \emph{The symplectic group and the oscillator
+representation},
+Columbia University lecture notes.
+\href{https://www.math.columbia.edu/~woit/LieGroups-2023/metaplectic.pdf}{Notes}.
+\bibitem{gamma-duplication} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/5.5.E1}{5.5.1} and
+\href{https://dlmf.nist.gov/5.5.E5}{5.5.5}, gamma recurrence and duplication.
+\bibitem{gaussian-factorization} A. V. Sutherland,
+\emph{The analytic class number formula}, MIT 18.785 Lecture 19 (2019),
+Remark 19.13 and Theorem 19.15.
+\href{https://math.mit.edu/classes/18.785/2019fa/LectureNotes19.pdf}{Lecture notes}.
+\bibitem{dirichlet-functional} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/25.15}{25.15}, Dirichlet \(L\)-functions.
+\bibitem{cayley-unitary} T.-Y. Chien, S. Waldron, and V. Flynn,
+\emph{Tight frames for cyclotomotic fields and other rational vector spaces},
+Section 5 (2014 preprint).
+\href{https://www.math.auckland.ac.nz/~waldron/Preprints/Rational-frames/rational-frames.pdf}{Author manuscript}.
+\end{thebibliography}
+\end{document}

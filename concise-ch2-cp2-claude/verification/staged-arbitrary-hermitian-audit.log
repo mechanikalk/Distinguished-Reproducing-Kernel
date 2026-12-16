@@ -1,0 +1,222 @@
+@ArbitraryHermitianDraft.gram_det_nonzero.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V]
+  [inst_1 : Module.{0, u_1} Complex V] (B : ArbitraryHermitianDraft.HermitianForm.{u_1} V)
+  (e : Module.Basis.{0, 0, u_1} (Fin 3) Complex V),
+  LinearMap.Nondegenerate.{0, 0, 0, 0, u_1, u_1} B →
+    Ne.{1} (Matrix.det.{0, 0} (ArbitraryHermitianDraft.gram.{u_1} B e)) 0
+@ArbitraryHermitianDraft.inducedForm_decomposable.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V]
+  [inst_1 : Module.{0, u_1} Complex V] (B : ArbitraryHermitianDraft.HermitianForm.{u_1} V)
+  (e : Module.Basis.{0, 0, u_1} (Fin 3) Complex V) (a b c d : V),
+  Eq.{1}
+    (ArbitraryHermitianDraft.inducedForm.{u_1} B e (ArbitraryHermitianDraft.wedge.{u_1} a b)
+      (ArbitraryHermitianDraft.wedge.{u_1} c d))
+    (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} ((B a) c) ((B b) d)) (HMul.hMul.{0, 0, 0} ((B a) d) ((B b) c)))
+@ArbitraryHermitianDraft.inducedForm_basis_independent.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V]
+  [inst_1 : Module.{0, u_1} Complex V] (B : ArbitraryHermitianDraft.HermitianForm.{u_1} V)
+  (e f : Module.Basis.{0, 0, u_1} (Fin 3) Complex V) (u v : ↥(ArbitraryHermitianDraft.Wedge.{u_1} V)),
+  Eq.{1} (ArbitraryHermitianDraft.inducedForm.{u_1} B e u v) (ArbitraryHermitianDraft.inducedForm.{u_1} B f u v)
+@ArbitraryHermitianDraft.inducedSesq_nondegenerate.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V]
+  [inst_1 : Module.{0, u_1} Complex V] (B : ArbitraryHermitianDraft.HermitianForm.{u_1} V)
+  (e : Module.Basis.{0, 0, u_1} (Fin 3) Complex V),
+  LinearMap.Nondegenerate.{0, 0, 0, 0, u_1, u_1} B →
+    LinearMap.Nondegenerate.{0, 0, 0, 0, u_1, u_1} (ArbitraryHermitianDraft.inducedSesq.{u_1} B e)
+@ArbitraryHermitianDraft.arbitrary_volume_riesz_unique.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V]
+  [inst_1 : Module.{0, u_1} Complex V] (B : ArbitraryHermitianDraft.HermitianForm.{u_1} V)
+  (e : Module.Basis.{0, 0, u_1} (Fin 3) Complex V),
+  LinearMap.Nondegenerate.{0, 0, 0, 0, u_1, u_1} B →
+    ∀ (ν : ArbitraryHermitianDraft.Volume.{u_1} V),
+      Ne.{u_1 + 1} ν 0 →
+        ∀ (a b : V),
+          ExistsUnique.{u_1 + 1} fun p =>
+            ∀ (x : V),
+              Eq.{1} ((B x) p)
+                (ν (Matrix.vecCons.{u_1} a (Matrix.vecCons.{u_1} b (Matrix.vecCons.{u_1} x Matrix.vecEmpty.{u_1}))))
+@ArbitraryHermitianDraft.volumePole_basis_independent.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V]
+  [inst_1 : Module.{0, u_1} Complex V] (B : ArbitraryHermitianDraft.HermitianForm.{u_1} V)
+  (e f : Module.Basis.{0, 0, u_1} (Fin 3) Complex V) (hB : LinearMap.Nondegenerate.{0, 0, 0, 0, u_1, u_1} B)
+  (ν : ArbitraryHermitianDraft.Volume.{u_1} V) (hν : Ne.{u_1 + 1} ν 0) (u : ↥(ArbitraryHermitianDraft.Wedge.{u_1} V)),
+  Eq.{u_1 + 1} ((ArbitraryHermitianDraft.volumePoleEquiv.{u_1} B e hB ν hν) u)
+    ((ArbitraryHermitianDraft.volumePoleEquiv.{u_1} B f hB ν hν) u)
+@ArbitraryHermitianDraft.volume_pole_pairing.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V]
+  [inst_1 : Module.{0, u_1} Complex V] (B : ArbitraryHermitianDraft.HermitianForm.{u_1} V)
+  (e : Module.Basis.{0, 0, u_1} (Fin 3) Complex V) (hB : LinearMap.Nondegenerate.{0, 0, 0, 0, u_1, u_1} B),
+  (∀ (x y : V), Eq.{1} ((B y) x) (star.{0} ((B x) y))) →
+    ∀ (ν : ArbitraryHermitianDraft.Volume.{u_1} V) (hν : Ne.{u_1 + 1} ν 0)
+      (u v : ↥(ArbitraryHermitianDraft.Wedge.{u_1} V)),
+      Eq.{1}
+        ((B ((ArbitraryHermitianDraft.volumePoleEquiv.{u_1} B e hB ν hν) u))
+          ((ArbitraryHermitianDraft.volumePoleEquiv.{u_1} B e hB ν hν) v))
+        (HMul.hMul.{0, 0, 0} (ArbitraryHermitianDraft.volumeFactor.{u_1} B e ν)
+          (star.{0} (ArbitraryHermitianDraft.inducedForm.{u_1} B e u v)))
+@ArbitraryHermitianDraft.arbitrary_volume_modulus.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V]
+  [inst_1 : Module.{0, u_1} Complex V] (B : ArbitraryHermitianDraft.HermitianForm.{u_1} V)
+  (e : Module.Basis.{0, 0, u_1} (Fin 3) Complex V) (hB : LinearMap.Nondegenerate.{0, 0, 0, 0, u_1, u_1} B),
+  (∀ (x y : V), Eq.{1} ((B y) x) (star.{0} ((B x) y))) →
+    ∀ (ν : ArbitraryHermitianDraft.Volume.{u_1} V) (hν : Ne.{u_1 + 1} ν 0)
+      (u v : ↥(ArbitraryHermitianDraft.Wedge.{u_1} V)),
+      Ne.{1} (ArbitraryHermitianDraft.inducedForm.{u_1} B e u u) 0 →
+        Ne.{1} (ArbitraryHermitianDraft.inducedForm.{u_1} B e v v) 0 →
+          Eq.{1}
+            (ArbitraryHermitianDraft.pairModulus.{u_1} B ((ArbitraryHermitianDraft.volumePoleEquiv.{u_1} B e hB ν hν) u)
+              ((ArbitraryHermitianDraft.volumePoleEquiv.{u_1} B e hB ν hν) v))
+            (ArbitraryHermitianDraft.exteriorModulus.{u_1} B e u v)
+@ArbitraryHermitianDraft.arbitrary_volume_polar_spread.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V]
+  [inst_1 : Module.{0, u_1} Complex V] (B : ArbitraryHermitianDraft.HermitianForm.{u_1} V)
+  (e : Module.Basis.{0, 0, u_1} (Fin 3) Complex V) (hB : LinearMap.Nondegenerate.{0, 0, 0, 0, u_1, u_1} B),
+  (∀ (x y : V), Eq.{1} ((B y) x) (star.{0} ((B x) y))) →
+    ∀ (ν : ArbitraryHermitianDraft.Volume.{u_1} V) (hν : Ne.{u_1 + 1} ν 0)
+      (u v : ↥(ArbitraryHermitianDraft.Wedge.{u_1} V)),
+      Ne.{1} (ArbitraryHermitianDraft.inducedForm.{u_1} B e u u) 0 →
+        Ne.{1} (ArbitraryHermitianDraft.inducedForm.{u_1} B e v v) 0 →
+          Eq.{1}
+            (ArbitraryHermitianDraft.projectionQuadrance.{u_1} B
+              ((ArbitraryHermitianDraft.volumePoleEquiv.{u_1} B e hB ν hν) u)
+              ((ArbitraryHermitianDraft.volumePoleEquiv.{u_1} B e hB ν hν) v))
+            (HSub.hSub.{0, 0, 0} 1 (ArbitraryHermitianDraft.exteriorModulus.{u_1} B e u v))
+@ArbitraryHermitianDraft.represented_plane_eq_polar.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V]
+  [inst_1 : Module.{0, u_1} Complex V] (B : ArbitraryHermitianDraft.HermitianForm.{u_1} V)
+  (e : Module.Basis.{0, 0, u_1} (Fin 3) Complex V) (hB : LinearMap.Nondegenerate.{0, 0, 0, 0, u_1, u_1} B),
+  (∀ (x y : V), Eq.{1} ((B y) x) (star.{0} ((B x) y))) →
+    ∀ (ν : ArbitraryHermitianDraft.Volume.{u_1} V) (hν : Ne.{u_1 + 1} ν 0) (a b : V),
+      Ne.{1}
+          (ArbitraryHermitianDraft.inducedForm.{u_1} B e (ArbitraryHermitianDraft.wedge.{u_1} a b)
+            (ArbitraryHermitianDraft.wedge.{u_1} a b))
+          0 →
+        Eq.{u_1 + 1} (Submodule.span.{0, u_1} Complex (insert.{u_1, u_1} a (singleton.{u_1, u_1} b)))
+          (ArbitraryHermitianDraft.polarKernel.{u_1} B
+            ((ArbitraryHermitianDraft.volumePoleEquiv.{u_1} B e hB ν hν) (ArbitraryHermitianDraft.wedge.{u_1} a b)))
+@ArbitraryHermitianDraft.represented_projective_line_eq_polar.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V]
+  [inst_1 : Module.{0, u_1} Complex V] (B : ArbitraryHermitianDraft.HermitianForm.{u_1} V)
+  (e : Module.Basis.{0, 0, u_1} (Fin 3) Complex V) (hB : LinearMap.Nondegenerate.{0, 0, 0, 0, u_1, u_1} B),
+  (∀ (x y : V), Eq.{1} ((B y) x) (star.{0} ((B x) y))) →
+    ∀ (ν : ArbitraryHermitianDraft.Volume.{u_1} V) (hν : Ne.{u_1 + 1} ν 0) (a b : V),
+      Ne.{1}
+          (ArbitraryHermitianDraft.inducedForm.{u_1} B e (ArbitraryHermitianDraft.wedge.{u_1} a b)
+            (ArbitraryHermitianDraft.wedge.{u_1} a b))
+          0 →
+        Eq.{u_1 + 1}
+          (Submodule.projectivization.{0, u_1}
+            (Submodule.span.{0, u_1} Complex (insert.{u_1, u_1} a (singleton.{u_1, u_1} b))))
+          (Submodule.projectivization.{0, u_1}
+            (ArbitraryHermitianDraft.polarKernel.{u_1} B
+              ((ArbitraryHermitianDraft.volumePoleEquiv.{u_1} B e hB ν hν) (ArbitraryHermitianDraft.wedge.{u_1} a b))))
+@ArbitraryHermitianDraft.arbitrary_three_dimensional_exterior_polar.{u_1} : ∀ {V : Type u_1}
+  [inst : AddCommGroup.{u_1} V] [inst_1 : Module.{0, u_1} Complex V] [inst_2 : FiniteDimensional.{0, u_1} Complex V]
+  (hdim : Eq.{1} (Module.finrank.{0, u_1} Complex V) 3) (B : ArbitraryHermitianDraft.HermitianForm.{u_1} V)
+  (hB : LinearMap.Nondegenerate.{0, 0, 0, 0, u_1, u_1} B),
+  (∀ (x y : V), Eq.{1} ((B y) x) (star.{0} ((B x) y))) →
+    ∀ (ν : ArbitraryHermitianDraft.Volume.{u_1} V) (hν : Ne.{u_1 + 1} ν 0)
+      (u v : ↥(ArbitraryHermitianDraft.Wedge.{u_1} V)),
+      Ne.{1} (ArbitraryHermitianDraft.inducedForm.{u_1} B (ArbitraryHermitianDraft.basisThree.{u_1} hdim) u u) 0 →
+        Ne.{1} (ArbitraryHermitianDraft.inducedForm.{u_1} B (ArbitraryHermitianDraft.basisThree.{u_1} hdim) v v) 0 →
+          And
+            (Eq.{1}
+              (ArbitraryHermitianDraft.pairModulus.{u_1} B
+                ((ArbitraryHermitianDraft.volumePoleEquiv.{u_1} B (ArbitraryHermitianDraft.basisThree.{u_1} hdim) hB ν
+                    hν)
+                  u)
+                ((ArbitraryHermitianDraft.volumePoleEquiv.{u_1} B (ArbitraryHermitianDraft.basisThree.{u_1} hdim) hB ν
+                    hν)
+                  v))
+              (ArbitraryHermitianDraft.exteriorModulus.{u_1} B (ArbitraryHermitianDraft.basisThree.{u_1} hdim) u v))
+            (Eq.{1}
+              (ArbitraryHermitianDraft.projectionQuadrance.{u_1} B
+                ((ArbitraryHermitianDraft.volumePoleEquiv.{u_1} B (ArbitraryHermitianDraft.basisThree.{u_1} hdim) hB ν
+                    hν)
+                  u)
+                ((ArbitraryHermitianDraft.volumePoleEquiv.{u_1} B (ArbitraryHermitianDraft.basisThree.{u_1} hdim) hB ν
+                    hν)
+                  v))
+              (HSub.hSub.{0, 0, 0} 1
+                (ArbitraryHermitianDraft.exteriorModulus.{u_1} B (ArbitraryHermitianDraft.basisThree.{u_1} hdim) u v)))
+@ArbitraryHermitianDraft.projectivePole_volume_independent.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V]
+  [inst_1 : Module.{0, u_1} Complex V] (B : ArbitraryHermitianDraft.HermitianForm.{u_1} V)
+  (e : Module.Basis.{0, 0, u_1} (Fin 3) Complex V) (hB : LinearMap.Nondegenerate.{0, 0, 0, 0, u_1, u_1} B)
+  (ν μ : ArbitraryHermitianDraft.Volume.{u_1} V) (hν : Ne.{u_1 + 1} ν 0) (hμ : Ne.{u_1 + 1} μ 0)
+  (q : Projectivization.{0, u_1} Complex ↥(ArbitraryHermitianDraft.Wedge.{u_1} V)),
+  Eq.{u_1 + 1} ((ArbitraryHermitianDraft.projectivePoleEquiv.{u_1} B e hB ν hν) q)
+    ((ArbitraryHermitianDraft.projectivePoleEquiv.{u_1} B e hB μ hμ) q)
+'ArbitraryHermitianDraft.Coord' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.Gram' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.form' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.wedgeForm' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.compound_pairing' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.coordinatePole' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.coordinate_riesz' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.coordinate_pole_pairing' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.hermitian_det_real' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.form_swap' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.wedgeForm_diagonal_real' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.normalized_scaled_star' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.pairEta' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.wedgeEta' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.coordinate_modulus' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.matrixSesq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.coordinatePoleMap' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.coordinate_inverse_pole' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.coordinate_pole_inverse' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.coordinatePoleEquiv' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.HermitianForm' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.gram' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.gram_coordinates' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.gram_hermitian' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.gram_det_nonzero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.Wedge' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.wedge' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.exteriorCoordinates' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.exteriorCoordinates_wedge' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.exteriorCoordinateEquiv' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.inducedForm' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.inducedForm_decomposable' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.inducedSesq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.inducedForm_hermitian' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.inducedForm_basis_independent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'ArbitraryHermitianDraft.poleEquiv' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.coordinates_pole' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.pole_pairing' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.pairModulus' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.exteriorModulus' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.standard_modulus' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.basisThree' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.basisVolume_coordinates' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.basisVolume_cross' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.standard_riesz' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.Volume' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.volumePoleEquiv' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.volumePole_apply' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.arbitrary_volume_riesz' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.right_unique' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.arbitrary_volume_riesz_unique' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'ArbitraryHermitianDraft.volumePole_basis_independent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'ArbitraryHermitianDraft.volumeFactor' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.volumeFactor_real' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.volumeFactor_nonzero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.volume_pole_pairing' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.arbitrary_volume_modulus' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.volume_poles_nonnull' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.projected' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.projected_norm' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.projectionQuadrance' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.projection_quadrance_eq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.arbitrary_volume_polar_spread' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'ArbitraryHermitianDraft.polarKernel' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.represented_plane_eq_polar' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.represented_projective_line_eq_polar' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'ArbitraryHermitianDraft.arbitrary_three_dimensional_exterior_polar' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'ArbitraryHermitianDraft.inducedSesq_nondegenerate' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.projectivePoleEquiv' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.projectivePoleEquiv_mk' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'ArbitraryHermitianDraft.projectivePole_volume_independent' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

@@ -1,0 +1,160 @@
+{
+  "native": "Drk.Logicality.NativeArithmetic.",
+  "encoder": "Concise.ConstructiveEncoders.",
+  "witness": "Concise.ConstructiveWitness.",
+  "codes": {
+    "Concise.CubicCertificate.certificateCode": [
+      "Concise.ConstructiveEncoders.encodeTraceProof",
+      "Concise.CubicCertificate.certificate",
+      "Concise.CubicCertificate.coefficientCertificates"
+    ],
+    "Concise.ProductSolution.code": [
+      "Concise.ConstructiveEncoders.encodeTraceProof",
+      "Concise.CubicCheckerBridge.proof"
+    ],
+    "Concise.CompatibleCertificate.code": [
+      "Concise.CompatibleCertificate.atomCertificate",
+      "Concise.CompatibleCertificate.certificate",
+      "Concise.ConstructiveEncoders.encodeTraceProof"
+    ],
+    "Concise.ProductSolution.jointCode": [
+      "Concise.ProductSolution.code",
+      "Concise.ProductSolution.jointCoreCertificate"
+    ],
+    "Concise.IncidenceSolution.jointCode": [
+      "Concise.IncidenceSolution.jointCoreCertificate",
+      "Concise.ProductSolution.code"
+    ],
+    "Concise.SignedIncidenceSolution.jointCode": [
+      "Concise.ProductSolution.code",
+      "Concise.SignedIncidenceSolution.jointCoreCertificate"
+    ],
+    "Concise.FieldIncidenceSolution.jointCode": [
+      "Concise.FieldIncidenceSolution.jointCoreCertificate",
+      "Concise.ProductSolution.code"
+    ],
+    "Concise.ProjectionSolution.code": [
+      "Concise.ProductSolution.code",
+      "Concise.ProjectionCoefficientCore.certificate"
+    ],
+    "Concise.PowerCertificateSemantics.code": [
+      "Concise.PowerCertificateCore.certificate",
+      "Concise.ProductSolution.code"
+    ],
+    "Concise.ProjectorCertificateSemantics.code": [
+      "Concise.ProductSolution.code",
+      "Concise.ProjectorCertificateCore.certificate"
+    ]
+  },
+  "bridges": {
+    "Concise.ConstructiveWitness.decode_encoded": [
+      "Concise.ConstructiveCodecs.decodeTraceProof_eq",
+      "Concise.ConstructiveEncoders.encodeTraceProof_eq",
+      "Drk.Logicality.NativeArithmetic.decode_encodeTraceProof"
+    ],
+    "Concise.ConstructiveWitness.decode_children_encoded": [
+      "Concise.ConstructiveCodecs.decodeTraceChildren_eq",
+      "Concise.ConstructiveEncoders.encodeTraceChildren_eq",
+      "Drk.Logicality.NativeArithmetic.decode_encodeTraceChildren"
+    ],
+    "Concise.ConstructiveWitness.check_encoded": [
+      "Concise.ConstructiveCodecs.checkTraceProofCode",
+      "Concise.ConstructiveTraceChecker.check",
+      "Concise.ConstructiveWitness.decode_encoded"
+    ],
+    "Concise.ConstructiveWitness.accepted_encoded": [
+      "Concise.ConstructiveTraceChecker.accepted_exactly",
+      "Concise.ConstructiveWitness.check_encoded"
+    ],
+    "Concise.ConstructiveWitness.legacy_accepts_encoded": [
+      "Concise.ConstructiveEncoders.encodeTraceProof_eq",
+      "Drk.Logicality.NativeArithmetic.checkTraceProofCode_encode"
+    ],
+    "Concise.CubicCertificate.certificateCode_eq_legacy": [
+      "Concise.ConstructiveEncoders.encodeTraceProof_eq",
+      "Concise.CubicCertificate.certificateCode"
+    ],
+    "Concise.ProductSolution.code_eq_legacy": [
+      "Concise.ConstructiveEncoders.encodeTraceProof_eq",
+      "Concise.ProductSolution.code"
+    ],
+    "Concise.CompatibleCertificate.code_eq_legacy": [
+      "Concise.CompatibleCertificate.code",
+      "Concise.ConstructiveEncoders.encodeTraceProof_eq"
+    ],
+    "Concise.CompatibleCertificate.equalityFormula_indices": [
+      "Concise.CompatibleCertificate.atomEquality",
+      "Concise.CompatibleCertificate.equalityFormula"
+    ],
+    "Concise.CompatibleCertificate.certificate_indices": [
+      "Concise.CompatibleCertificate.atomCertificate",
+      "Concise.CompatibleCertificate.certificate"
+    ]
+  },
+  "consumers": {
+    "Concise.SolutionMembership.supported_source_iff": [
+      "Concise.ConstructiveEncoders.encodeTraceProof",
+      "Concise.ConstructiveWitness.legacy_accepts_encoded",
+      "Concise.SolutionMembership.proofMember_iff",
+      "Drk.Logicality.NativeArithmetic.traceSupported_complete"
+    ],
+    "Concise.CubicCertificate.certificateCode_accepted": [
+      "Concise.ConstructiveWitness.legacy_accepts_encoded",
+      "Concise.CubicCertificate.certificate_infers"
+    ],
+    "Concise.CubicCheckerBridge.certificateCode_accepted_from_core": [
+      "Concise.ConstructiveWitness.legacy_accepts_encoded",
+      "Concise.CubicCheckerBridge.certificate_accepted_from_core"
+    ],
+    "Concise.ProductSolution.code_accepted": [
+      "Concise.ConstructiveWitness.legacy_accepts_encoded",
+      "Concise.CubicCheckerBridge.check_compatibility"
+    ],
+    "Concise.CompatibleCertificate.generated_code_accepted_iff": [
+      "Concise.CompatibleCertificate.certificate_infers",
+      "Concise.ConstructiveWitness.legacy_accepts_encoded"
+    ],
+    "Concise.CompatibleCertificate.distributivity_accepted": [
+      "Concise.CompatibleCertificate.certificate_infers",
+      "Concise.ConstructiveWitness.legacy_accepts_encoded"
+    ],
+    "Concise.CompatibleCertificate.dual_distributivity_accepted": [
+      "Concise.CompatibleCertificate.certificate_infers",
+      "Concise.ConstructiveWitness.legacy_accepts_encoded"
+    ]
+  },
+  "forbidden_code": [
+    "Drk.Logicality.NativeArithmetic.ArithmeticHolds",
+    "Drk.Logicality.NativeArithmetic.NativeFormula",
+    "Drk.Logicality.NativeArithmetic.checkClosed",
+    "Drk.Logicality.NativeArithmetic.checkClosedNe",
+    "Drk.Logicality.NativeArithmetic.checkTraceChildren",
+    "Drk.Logicality.NativeArithmetic.checkTraceProof",
+    "Drk.Logicality.NativeArithmetic.checkTraceProofCode",
+    "Drk.Logicality.NativeArithmetic.decodeNFormula",
+    "Drk.Logicality.NativeArithmetic.decodeNProof",
+    "Drk.Logicality.NativeArithmetic.decodeTraceChildren",
+    "Drk.Logicality.NativeArithmetic.decodeTraceProof",
+    "Drk.Logicality.NativeArithmetic.denoteA",
+    "Drk.Logicality.NativeArithmetic.encodeTraceChildren",
+    "Drk.Logicality.NativeArithmetic.encodeTraceProof",
+    "Drk.Logicality.NativeArithmetic.inferAProof",
+    "Drk.Logicality.NativeArithmetic.inferNProof",
+    "Drk.Logicality.NativeArithmetic.inferTraceProof",
+    "Drk.Logicality.NativeArithmetic.numberFormula"
+  ],
+  "direct_body": {
+    "Concise.CubicCertificate.certificateCode": [
+      "Concise.ConstructiveEncoders.encodeTraceProof"
+    ],
+    "Concise.ProductSolution.code": [
+      "Concise.ConstructiveEncoders.encodeTraceProof"
+    ],
+    "Concise.CompatibleCertificate.code": [
+      "Concise.ConstructiveEncoders.encodeTraceProof"
+    ],
+    "Concise.SolutionMembership.supported_source_iff": [
+      "Concise.ConstructiveEncoders.encodeTraceProof"
+    ]
+  }
+}

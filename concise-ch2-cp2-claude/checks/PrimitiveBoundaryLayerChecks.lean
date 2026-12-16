@@ -1,0 +1,10 @@
+import Drk.Papers.DistinguishedReproducingKernel.PrimitiveBoundaryLayer
+
+#print axioms Drk.DRK.PrimitiveBoundaryLayer.bracket_mem
+#print axioms Drk.DRK.PrimitiveBoundaryLayer.primitiveLayer_le_iff
+#print axioms Drk.DRK.PrimitiveBoundaryLayer.primitiveLayer_eq_bot_iff
+#print axioms Drk.DRK.PrimitiveBoundaryLayer.primitiveLayer_zero
+#print axioms Drk.DRK.PrimitiveBoundaryLayer.primitiveLayer_covariant
+#print axioms Drk.DRK.PrimitiveBoundaryLayer.primitiveLayer_map_eq_of_fixed_input
+#print axioms Drk.DRK.PrimitiveBoundaryLayer.primitiveLayer_invariant_of_fixed_input
+#print axioms Drk.DRK.PrimitiveBoundaryLayer.fixedInputEquiv_apply

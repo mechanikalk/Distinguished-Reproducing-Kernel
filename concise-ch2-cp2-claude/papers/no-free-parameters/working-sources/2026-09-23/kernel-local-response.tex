@@ -1,0 +1,184 @@
+\section{Local comparison and phase response}
+\label{sec:local-response}
+\label{sec:resp-local}
+
+The determinant representation supplies explicit comparison and phase
+responses before a whole-state closure calculation is specified. We retain
+$B_\varepsilon$, $D_\varepsilon$, $h_\varepsilon$, and the real metric
+$g_\varepsilon=4\operatorname{Re}h_\varepsilon$ from
+Section~\ref{sec:dual-kernel}. Thus the holomorphic sectional curvature
+is $\varepsilon$. The following calculations concern this same signed
+kernel and its determinant line; they give concrete compatibility data for
+the joint realization.
+
+\subsection{Normalized comparison and its local derivatives}
+
+In determinant frames the normalized overlap is
+\begin{equation}
+ \widehat\Phi_\varepsilon(z,w)
+ =\frac{K_\varepsilon(z,w)}
+ {\sqrt{K_\varepsilon(z,z)K_\varepsilon(w,w)}}
+ =\left(\frac{B_\varepsilon(z,w)}
+ {\sqrt{D_\varepsilon(z)D_\varepsilon(w)}}\right)^{3\varepsilon}.
+ \label{eq:resp-overlap}
+\end{equation}
+Its modulus is independent of determinant frames. Positivity and
+Cauchy--Schwarz give $|\widehat\Phi_\varepsilon|\leq1$; equality holds
+precisely at coincident points, since the kernel sections separate points.
+On a neighborhood avoiding its zeros, choose a logarithm and write
+\begin{equation}
+ \widehat\Phi_\varepsilon=e^{-\Theta_\varepsilon+i\vartheta_\varepsilon},
+ \qquad
+ \Theta_\varepsilon
+ =\frac{3\varepsilon}{2}\log(D_\varepsilon(z)D_\varepsilon(w))
+       -3\varepsilon\log|B_\varepsilon(z,w)|\geq0.
+ \label{eq:resp-contrast}
+\end{equation}
+The negative overlap never vanishes inside the ball. On the compact
+branch it vanishes when the two homogeneous lines are orthogonal; for a
+fixed endpoint this is a hyperplane divisor. The modulus remains globally
+defined, while the contrast takes the extended value $+\infty$ there and
+the phase is undefined. These are the concrete signed versions of the
+local comparison construction in \cite{DRKFoundation}.
+
+\begin{proposition}[Anchored contrast and exact local response]
+\label{prop:resp-anchored}
+At the origin of the corresponding chart, set
+$E_\varepsilon(z)=\Theta_\varepsilon(z,0)$. Then
+\begin{equation}
+ E_\varepsilon(z)=\frac{3\varepsilon}{2}\log D_\varepsilon(z).
+ \label{eq:resp-energy}
+\end{equation}
+For real tangent vectors $\xi,\eta\in\C^2$, with
+$\langle z,\xi\rangle=\sum z_i\overline\xi_i$, its flat derivatives are
+\begin{align}
+ \dd E_\varepsilon(z)[\xi]
+ &=\frac{3\operatorname{Re}\langle z,\xi\rangle}{D_\varepsilon(z)},
+ &\nabla_{\mathrm{flat}}E_\varepsilon(z)&=\frac{3z}{D_\varepsilon(z)},
+ \label{eq:resp-gradient}\\
+ \operatorname{Hess}_{\mathrm{flat}}E_\varepsilon(z)[\xi,\eta]
+ &=\frac{3\operatorname{Re}\langle\xi,\eta\rangle}{D_\varepsilon(z)}
+ -\frac{6\varepsilon\operatorname{Re}\langle z,\xi\rangle
+       \operatorname{Re}\langle z,\eta\rangle}{D_\varepsilon(z)^2}.
+ \label{eq:resp-hessian}
+\end{align}
+At the distinguished point the intrinsic Hessian is
+\begin{equation}
+ \operatorname{Hess}_{g_\varepsilon}E_\varepsilon\big|_0
+       =\frac34g_\varepsilon\big|_0,
+ \qquad
+ E_\varepsilon(z)=\frac32|z|^2-\frac{3\varepsilon}{4}|z|^4
+                    +O(|z|^6).
+ \label{eq:resp-origin}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Equation~\eqref{eq:resp-energy} follows from $B_\varepsilon(z,0)=1$.
+Differentiating $D_\varepsilon=1+\varepsilon|z|^2$ gives
+\eqref{eq:resp-gradient}--\eqref{eq:resp-hessian}. At zero, $\dd E=0$,
+so the connection term in the intrinsic Hessian vanishes. Its flat value
+is three times the Euclidean metric, whereas $g_\varepsilon(0)$ is four
+times that metric. The Taylor expansion follows from the logarithm.
+\end{proof}
+
+The flat Hessian in \eqref{eq:resp-hessian} is not asserted to equal the
+intrinsic Hessian away from the distinguished point. The distance
+normalization can also be checked directly. Along $z=\rho\xi$,
+$|\xi|=1$, the radial line element is
+$\dd r=2\dd\rho/(1+\varepsilon\rho^2)$. Consequently
+\begin{align}
+ X_-:\quad&r=2\operatorname{arctanh}\rho,
+ &E_-(r)&=3\log\cosh(r/2),\nonumber\\
+ X_+:\quad&r=2\arctan\rho,
+ &E_+(r)&=-3\log\cos(r/2),\qquad 0\leq r<\pi.
+ \label{eq:resp-distance}
+\end{align}
+The compact affine chart excludes the cut hyperplane at $r=\pi$.
+Both expressions have the intrinsic expansion
+$E_\varepsilon(r)=3r^2/8+\varepsilon r^4/64+O(r^6)$.
+
+\subsection{The endpoint phase connection}
+
+A phase connection is obtained by differentiating one endpoint before
+restricting to the diagonal. On a neighborhood of $(p,p)$ choose the
+phase in \eqref{eq:resp-contrast} with $\vartheta_\varepsilon(p,p)=0$,
+and define the real one-form
+\begin{equation}
+ A_{\varepsilon,p}(\xi)
+ =\left.\dd_z\vartheta_\varepsilon(z,w)[\xi]\right|_{z=w=p}.
+ \label{eq:resp-endpoint}
+\end{equation}
+This prescription is independent of the local logarithm branch. It is the
+phase comparison connection associated with the chosen kernel
+representation; the geometric role of such connections is discussed in
+\cite{SimonPhase}.
+
+\begin{proposition}[Connection and curvature]
+\label{prop:resp-connection}
+Write $f_\varepsilon(z)=\log K_\varepsilon(z,z)$. Then
+\begin{align}
+ A_\varepsilon
+ &=\frac{1}{2i}(\partial-\bar\partial)f_\varepsilon
+ =\frac{3}{2iD_\varepsilon}
+       \sum_{j=1}^2(\overline z_j\dd z_j-z_j\dd\overline z_j),
+ \label{eq:resp-connection}\\
+ F_\varepsilon:=\dd A_\varepsilon
+ &=i\partial\bar\partial f_\varepsilon
+   =3\omega_{h_\varepsilon}
+   =\frac32\omega_{g_\varepsilon},
+ \label{eq:resp-curvature}
+\end{align}
+where $\omega_h=i\sum h_{j\bar k}\dd z_j\wedge\dd\overline z_k$
+and $\omega_g(U,V)=g(JU,V)=2\omega_h(U,V)$.
+\end{proposition}
+\begin{proof}
+The diagonal factors in \eqref{eq:resp-overlap} are positive real.
+Holomorphic dependence at the first endpoint and antiholomorphic
+dependence at the second give
+\[
+ A_\varepsilon
+ =\left.\operatorname{Im}(\partial_z\log K_\varepsilon(z,w))\right|_{w=z}
+ =\operatorname{Im}\partial f_\varepsilon
+ =\frac{\partial-\bar\partial}{2i}f_\varepsilon.
+\]
+Since $f_\varepsilon=3\varepsilon\log D_\varepsilon$,
+$\partial f_\varepsilon=3\sum\overline z_j\dd z_j/D_\varepsilon$.
+Finally $\bar\partial\partial=-\partial\bar\partial$ gives
+$\dd A=i\partial\bar\partial f$, and
+$\partial_j\partial_{\bar k}f=3h_{j\bar k}$ gives the stated factors.
+\end{proof}
+
+For completeness, a nowhere-zero holomorphic coefficient change
+$\widetilde K(z,w)=a(z)K(z,w)\overline{a(w)}$ yields
+\begin{equation}
+ \widetilde\vartheta(z,w)
+   =\vartheta(z,w)+\arg a(z)-\arg a(w),\qquad
+ \widetilde A=A+\dd\arg a,\qquad \widetilde F=F.
+ \label{eq:resp-gauge}
+\end{equation}
+These are frame transformations of the same section kernel. In a
+holomorphic determinant frame $e$ with squared norm $H=K(z,z)^{-1}$,
+the associated metric connection satisfies
+$\nabla(e/\sqrt H)=-iA(e/\sqrt H)$. The coefficient change above uses
+$\widetilde e=a^{-1}e$, which fixes the sign in
+\eqref{eq:resp-gauge}. Thus $F$ is a global curvature form, including
+on $\CP^2$, although its potentials $A$ are local there.
+
+The full differential of a scalar phase on the pair space is locally
+exact. Its diagonal pullback vanishes because the diagonal overlap is
+one. Definition~\eqref{eq:resp-endpoint} instead retains the first
+endpoint differential and then takes its diagonal value; mixed endpoint
+dependence supplies the nonzero curvature in
+\eqref{eq:resp-curvature}. This distinction is essential when the phase
+sector is represented by a connection.
+
+The response labels $q,u,A,\Theta$ can therefore describe sectors of a
+common realization only with their compatibility relations retained:
+$q$ labels admitted states, $u$ is an admissible path tangent, and the
+connection and contrast in this representation come from the same
+two-point kernel. Their local variations must respect
+\eqref{eq:resp-contrast} and \eqref{eq:resp-curvature}; arbitrary
+independent field variations need not do so. These explicit responses
+constrain a proposed realization of $\TK$. Identifying them with
+particular derivatives or projections of that whole-state operator
+requires the corresponding state map and projection calculation.

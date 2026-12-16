@@ -1,0 +1,73 @@
+All 36 compiled owned declarations audited
+All 4 actual-dependency routes passed
+Concise.PositiveRayMetricDraft.Ray : Type
+Concise.PositiveRayMetricDraft.HasPositiveRepresentative : Concise.PositiveRayMetricDraft.Ray → Prop
+Concise.PositiveRayMetricDraft.PositiveRay : Type
+Concise.PositiveRayMetricDraft.mk : (x : Concise.HermitianCycles.Homogeneous) →
+  Concise.PositiveConeDraft.Positive x → Concise.PositiveRayMetricDraft.PositiveRay
+Concise.PositiveRayMetricDraft.exists_rep : ∀ (X : Concise.PositiveRayMetricDraft.PositiveRay),
+  ∃ x, ∃ (hx : Concise.PositiveConeDraft.Positive x), Concise.PositiveRayMetricDraft.mk x hx = X
+Concise.PositiveRayMetricDraft.positive_of_mk_eq : ∀ (x : Concise.HermitianCycles.Homogeneous) (hx : x ≠ 0)
+  (X : Concise.PositiveRayMetricDraft.PositiveRay),
+  Projectivization.mk ℂ x hx = ↑X → Concise.PositiveConeDraft.Positive x
+Concise.PositiveRayMetricDraft.rayOverlap : Concise.PositiveRayMetricDraft.Ray → Concise.PositiveRayMetricDraft.Ray → ℝ
+Concise.PositiveRayMetricDraft.rayOverlap_mk : ∀ (x y : Concise.HermitianCycles.Homogeneous) (hx : x ≠ 0) (hy : y ≠ 0),
+  Concise.PositiveRayMetricDraft.rayOverlap (Projectivization.mk ℂ x hx) (Projectivization.mk ℂ y hy) =
+    Concise.PositiveConeDraft.realPair x y
+Concise.PositiveRayMetricDraft.distance : Concise.PositiveRayMetricDraft.PositiveRay →
+  Concise.PositiveRayMetricDraft.PositiveRay → ℝ
+Concise.PositiveRayMetricDraft.distance_mk : ∀ (x y : Concise.HermitianCycles.Homogeneous)
+  (hx : Concise.PositiveConeDraft.Positive x) (hy : Concise.PositiveConeDraft.Positive y),
+  Concise.PositiveRayMetricDraft.distance (Concise.PositiveRayMetricDraft.mk x hx)
+      (Concise.PositiveRayMetricDraft.mk y hy) =
+    Concise.HyperbolicMetricDraft.vectorDistance x y
+Concise.PositiveRayMetricDraft.vectorDistance_comm : ∀ (x y : Concise.HermitianCycles.Homogeneous),
+  Concise.HyperbolicMetricDraft.vectorDistance x y = Concise.HyperbolicMetricDraft.vectorDistance y x
+Concise.PositiveRayMetricDraft.realPair_self : ∀ (x : Concise.HermitianCycles.Homogeneous),
+  Concise.PositiveConeDraft.Positive x → Concise.PositiveConeDraft.realPair x x = 1
+Concise.PositiveRayMetricDraft.vectorDistance_self : ∀ (x : Concise.HermitianCycles.Homogeneous),
+  Concise.PositiveConeDraft.Positive x → Concise.HyperbolicMetricDraft.vectorDistance x x = 0
+Concise.PositiveRayMetricDraft.vectorDistance_zero_proportional : ∀ (x y : Concise.HermitianCycles.Homogeneous),
+  Concise.PositiveConeDraft.Positive x →
+    Concise.PositiveConeDraft.Positive y →
+      Concise.HyperbolicMetricDraft.vectorDistance x y = 0 →
+        x = (Concise.HermitianCycles.signedHermitian false x y / Concise.HermitianCycles.signedHermitian false y y) • y
+Concise.PositiveRayMetricDraft.distance_nonneg : ∀ (X Y : Concise.PositiveRayMetricDraft.PositiveRay),
+  0 ≤ Concise.PositiveRayMetricDraft.distance X Y
+Concise.PositiveRayMetricDraft.distance_self : ∀ (X : Concise.PositiveRayMetricDraft.PositiveRay),
+  Concise.PositiveRayMetricDraft.distance X X = 0
+Concise.PositiveRayMetricDraft.distance_comm : ∀ (X Y : Concise.PositiveRayMetricDraft.PositiveRay),
+  Concise.PositiveRayMetricDraft.distance X Y = Concise.PositiveRayMetricDraft.distance Y X
+Concise.PositiveRayMetricDraft.distance_triangle : ∀ (X Y Z : Concise.PositiveRayMetricDraft.PositiveRay),
+  Concise.PositiveRayMetricDraft.distance X Z ≤
+    Concise.PositiveRayMetricDraft.distance X Y + Concise.PositiveRayMetricDraft.distance Y Z
+Concise.PositiveRayMetricDraft.distance_eq_zero : ∀ (X Y : Concise.PositiveRayMetricDraft.PositiveRay),
+  Concise.PositiveRayMetricDraft.distance X Y = 0 ↔ X = Y
+Concise.PositiveRayMetricDraft.positiveMetric : MetricSpace Concise.PositiveRayMetricDraft.PositiveRay
+Concise.PositiveRayMetricDraft.overlap_ge_one : ∀ (X Y : Concise.PositiveRayMetricDraft.PositiveRay),
+  1 ≤ Concise.PositiveRayMetricDraft.rayOverlap ↑X ↑Y
+Concise.PositiveRayMetricDraft.sqrt_overlap_ge_one : ∀ (X Y : Concise.PositiveRayMetricDraft.PositiveRay),
+  1 ≤ √(Concise.PositiveRayMetricDraft.rayOverlap ↑X ↑Y)
+Concise.PositiveRayMetricDraft.cosh_readout : ∀ (X Y : Concise.PositiveRayMetricDraft.PositiveRay),
+  Real.cosh (Concise.PositiveRayMetricDraft.distance X Y / 2) ^ 2 = Concise.PositiveRayMetricDraft.rayOverlap ↑X ↑Y
+Concise.PositiveRayMetricDraft.affinePoint : (z : Concise.HermitianCycles.Affine) →
+  Complex.normSq (z 0) + Complex.normSq (z 1) < 1 → Concise.PositiveRayMetricDraft.PositiveRay
+Concise.PositiveRayMetricDraft.affinePoint_injective : ∀ (u v : Concise.HermitianCycles.Affine)
+  (hu : Complex.normSq (u 0) + Complex.normSq (u 1) < 1) (hv : Complex.normSq (v 0) + Complex.normSq (v 1) < 1),
+  Concise.PositiveRayMetricDraft.affinePoint u hu = Concise.PositiveRayMetricDraft.affinePoint v hv → u = v
+Concise.PositiveRayMetricDraft.affine_cosh_readout : ∀ (u v : Concise.HermitianCycles.Affine)
+  (hu : Complex.normSq (u 0) + Complex.normSq (u 1) < 1) (hv : Complex.normSq (v 0) + Complex.normSq (v 1) < 1),
+  Real.cosh
+        (Concise.PositiveRayMetricDraft.distance (Concise.PositiveRayMetricDraft.affinePoint u hu)
+            (Concise.PositiveRayMetricDraft.affinePoint v hv) /
+          2) ^
+      2 =
+    (Concise.GramTriangle.pairEta false (Concise.HermitianCycles.affineLift u)
+        (Concise.HermitianCycles.affineLift v)).re
+Concise.PositiveRayMetricDraft.metric_affine_cosh_readout : ∀ (u v : Concise.HermitianCycles.Affine)
+  (hu : Complex.normSq (u 0) + Complex.normSq (u 1) < 1) (hv : Complex.normSq (v 0) + Complex.normSq (v 1) < 1),
+  Real.cosh
+        (dist (Concise.PositiveRayMetricDraft.affinePoint u hu) (Concise.PositiveRayMetricDraft.affinePoint v hv) / 2) ^
+      2 =
+    (Concise.GramTriangle.pairEta false (Concise.HermitianCycles.affineLift u)
+        (Concise.HermitianCycles.affineLift v)).re

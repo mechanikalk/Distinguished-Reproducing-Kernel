@@ -1,0 +1,112 @@
+--- current/Concise/ConstructiveCompleteness.lean
++++ future/Concise/ConstructiveCompleteness.lean
+@@ -51,105 +51,10 @@
+ 
+ theorem traceSupported_derivation (φ : NFormula) (hs : TraceSupported φ)
+     (hclosed : formulaRegisters φ = ∅) (ρ : ℕ → ℕ) (htrue : numberFormula ρ φ) :
+-    ∃ p : TraceProof, ConstructiveTraceChecker.infer p = some φ := by
+-  classical
+-  suffices h : ∀ N φ, traceFormulaNodes φ = N → TraceSupported φ →
+-      formulaRegisters φ = ∅ → numberFormula ρ φ →
+-      ∃ p : TraceProof, ConstructiveTraceChecker.infer p = some φ from
+-    h (traceFormulaNodes φ) φ rfl hs hclosed htrue
+-  intro N
+-  induction N using Nat.strong_induction_on with
+-  | h N ih =>
+-    intro φ hn hs hc ht
+-    cases hs with
+-    | equal a b =>
+-      obtain ⟨ha, hb⟩ : termRegisters a = ∅ ∧ termRegisters b = ∅ := by
+-        simpa only [formulaRegisters, Finset.union_eq_empty] using hc
+-      have va := closedValue_of_termRegisters_eq_empty ρ a ha
+-      have vb := closedValue_of_termRegisters_eq_empty ρ b hb
+-      change evalNumber ρ a = evalNumber ρ b at ht
+-      refine ⟨.base (.eq (.closed (a, b))), ?_⟩
+-      simp [ConstructiveTraceChecker.infer_base, inferNProofConstructive, inferAProofConstructive, checkClosedConstructive, OptionLeafCore.checkEq, OptionLeafCore.checkPair, va, vb, ht]
+-    | notEqual a b =>
+-      obtain ⟨ha, hb⟩ : termRegisters a = ∅ ∧ termRegisters b = ∅ := by
+-        simpa only [formulaRegisters, Finset.union_eq_empty] using hc
+-      have va := closedValue_of_termRegisters_eq_empty ρ a ha
+-      have vb := closedValue_of_termRegisters_eq_empty ρ b hb
+-      change evalNumber ρ a ≠ evalNumber ρ b at ht
+-      refine ⟨.base (.neqClosed a b), ?_⟩
+-      simp [ConstructiveTraceChecker.infer_base, inferNProofConstructive, checkClosedNeConstructive, OptionLeafCore.checkNe, OptionLeafCore.checkPair, va, vb, ht]
+-    | notLess k a b ha hb =>
+-      have hc' : termRegisters a ∪ termRegisters b = ∅ := by
+-        simpa [formulaRegisters, lessAt, termRegisters, Finset.erase_union_distrib,
+-          Finset.erase_eq_of_notMem ha, Finset.erase_eq_of_notMem hb] using hc
+-      obtain ⟨ca, cb⟩ := Finset.union_eq_empty.mp hc'
+-      have va := closedValue_of_termRegisters_eq_empty ρ a ca
+-      have vb := closedValue_of_termRegisters_eq_empty ρ b cb
+-      have hle : evalNumber ρ b ≤ evalNumber ρ a := by
+-        have hnlt : ¬ evalNumber ρ a < evalNumber ρ b :=
+-          fun hlt => ht ((number_lessAt_closed ρ k a b _ _ va vb).2 hlt)
+-        omega
+-      exact ⟨.closedNotLess k a b, infer_closed_of_values k a b _ _ va vb hle⟩
+-    | @conj a b ha hb =>
+-      obtain ⟨ca, cb⟩ : formulaRegisters a = ∅ ∧ formulaRegisters b = ∅ := by
+-        simpa only [formulaRegisters, Finset.union_eq_empty] using hc
+-      obtain ⟨pa, hpa⟩ := ih (traceFormulaNodes a) (by simp [traceFormulaNodes] at hn; omega)
+-        a rfl ha ca ht.1
+-      obtain ⟨pb, hpb⟩ := ih (traceFormulaNodes b) (by simp [traceFormulaNodes] at hn; omega)
+-        b rfl hb cb ht.2
+-      exact ⟨.conj pa pb, by simp [ConstructiveTraceChecker.infer_conj, hpa, hpb]⟩
+-    | @disj a b ha hb =>
+-      obtain ⟨ca, cb⟩ : formulaRegisters a = ∅ ∧ formulaRegisters b = ∅ := by
+-        simpa only [formulaRegisters, Finset.union_eq_empty] using hc
+-      cases ht with
+-      | inl ht =>
+-        obtain ⟨pa, hpa⟩ := ih (traceFormulaNodes a) (by simp [traceFormulaNodes] at hn; omega)
+-          a rfl ha ca ht
+-        exact ⟨.disjLeft pa b, by simp [ConstructiveTraceChecker.infer_left, hpa]⟩
+-      | inr ht =>
+-        obtain ⟨pb, hpb⟩ := ih (traceFormulaNodes b) (by simp [traceFormulaNodes] at hn; omega)
+-          b rfl hb cb ht
+-        exact ⟨.disjRight a pb, by simp [ConstructiveTraceChecker.infer_right, hpb]⟩
+-    | @existsReg i body hs =>
+-      obtain ⟨n, ht⟩ := ht
+-      have cs : formulaRegisters (substituteNFormula i n body) = ∅ := by
+-        rw [formulaRegisters_substituteNFormula]
+-        exact hc
+-      have ts : numberFormula ρ (substituteNFormula i n body) :=
+-        (ConstructiveSoundness.formula_substitution ρ i n body).2 ht
+-      obtain ⟨p, hp⟩ := ih (traceFormulaNodes (substituteNFormula i n body))
+-        (by rw [traceFormulaNodes_substitute]; simp [traceFormulaNodes] at hn; omega)
+-        _ rfl (traceSupported_substitute hs i n) cs ts
+-      exact ⟨.existsIntro i n body p, by simp [ConstructiveTraceChecker.infer_exists, hp]⟩
+-    | @bounded i k bound row hik hi hk hs =>
+-      have hc' : termRegisters bound ∪ (formulaRegisters row).erase i = ∅ := by
+-        simpa [boundedAt, lessAt, formulaRegisters, termRegisters,
+-          Finset.erase_union_distrib, Finset.erase_eq_of_notMem hi,
+-          Finset.erase_eq_of_notMem hk, Finset.erase_insert_of_ne hik,
+-          Finset.erase_insert_of_ne hik.symm, Finset.erase_insert hi, hik, Ne.symm hik] using hc
+-      obtain ⟨cb, cr⟩ := Finset.union_eq_empty.mp hc'
+-      let B := evalNumber ρ bound
+-      have hb : closedValue bound = some B := closedValue_of_termRegisters_eq_empty ρ bound cb
+-      have hall := (number_boundedAt ρ i k bound row B hb hik).1 ht
+-      have hchildren : ∀ j, j < B + 1 → ∃ p : TraceProof,
+-          ConstructiveTraceChecker.infer p = some (substituteNFormula i j row) := by
+-        intro j hj
+-        have cs : formulaRegisters (substituteNFormula i j row) = ∅ := by
+-          rw [formulaRegisters_substituteNFormula]
+-          exact cr
+-        have ts : numberFormula ρ (substituteNFormula i j row) :=
+-          (ConstructiveSoundness.formula_substitution ρ i j row).2 (hall j (Nat.le_of_lt_succ hj))
+-        apply ih (traceFormulaNodes (substituteNFormula i j row))
+-          (by rw [traceFormulaNodes_substitute]; simp [boundedAt, lessAt, traceFormulaNodes] at hn; omega)
+-          _ rfl (traceSupported_substitute hs i j) cs ts
+-      obtain ⟨children, hlength, hchecked⟩ := children_from_derivations i row 0 (B+1)
+-        (by simpa only [Nat.zero_add] using hchildren)
+-      refine ⟨.bounded i k bound row children, ?_⟩
+-      rw [ConstructiveTraceChecker.infer_bounded, hb]
+-      change (if k ≠ i ∧ children.length = B+1 ∧
+-        ConstructiveTraceChecker.checkChildren i row 0 children = true then
+-        some (boundedAt i k bound row) else none) = _
+-      exact if_pos ⟨hik, hlength, hchecked⟩
++    ∃ p : TraceProof, ConstructiveTraceChecker.infer p = some φ :=
++  ScopeCompletenessLegacy.complete_with_legacy_inputs φ hclosed
++    (ConstructiveScope.traceSupported_legacy φ ▸
++      (ConstructiveScope.recognized_legacy φ).2 hs) ρ htrue
+ 
+ /-- Exact old recognized language and hypotheses, with the actual structural
+ inference as conclusion. No old inference or completeness comparison is used. -/

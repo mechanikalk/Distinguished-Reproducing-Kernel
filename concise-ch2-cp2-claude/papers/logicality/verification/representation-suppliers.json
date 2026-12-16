@@ -1,0 +1,319 @@
+{
+  "lessAt": [
+    "NFormula",
+    "ATerm"
+  ],
+  "boundedAt": [
+    "lessAt",
+    "NFormula"
+  ],
+  "number_lessAt_closed": [
+    "lessAt",
+    "numberFormula",
+    "evalNumber_closedValue"
+  ],
+  "number_boundedAt": [
+    "boundedAt",
+    "lessAt",
+    "numberFormula",
+    "evalNumber_closedValue"
+  ],
+  "TraceProof": [
+    "NProof",
+    "NFormula",
+    "ATerm"
+  ],
+  "inferTraceProof": [
+    "inferNProof",
+    "closedValue",
+    "substituteNFormula",
+    "lessAt",
+    "boundedAt",
+    "checkTraceChildren"
+  ],
+  "checkTraceChildren": [
+    "inferTraceProof",
+    "substituteNFormula"
+  ],
+  "checkTraceProof": [
+    "inferTraceProof"
+  ],
+  "checkTraceProof_iff": [
+    "checkTraceProof"
+  ],
+  "inferTraceProof_base": [
+    "inferTraceProof",
+    "inferNProof"
+  ],
+  "inferTraceProof_closedNotLess": [
+    "inferTraceProof",
+    "closedValue",
+    "lessAt"
+  ],
+  "checkTraceChildren_iff": [
+    "checkTraceChildren",
+    "List",
+    "Fin"
+  ],
+  "inferTraceProof_bounded": [
+    "inferTraceProof",
+    "checkTraceChildren_iff",
+    "boundedAt"
+  ],
+  "inferTraceProof_sound_number": [
+    "inferNProof_sound_number",
+    "number_lessAt_closed",
+    "number_boundedAt",
+    "number_substituteNFormula",
+    "checkTraceChildren_iff",
+    "List.sizeOf_lt_of_mem"
+  ],
+  "checkTraceProof_sound_number": [
+    "inferTraceProof_sound_number",
+    "checkTraceProof_iff"
+  ],
+  "checkTraceProof_base": [
+    "checkTraceProof_iff",
+    "inferTraceProof_base"
+  ],
+  "checkNProof_traceEmbedding": [
+    "checkNProof_iff",
+    "decode_encodeNFormula",
+    "checkTraceProof_base"
+  ],
+  "inferTraceProof_sound": [
+    "nativeFormula_prepare",
+    "inferTraceProof_sound_number"
+  ],
+  "checkTraceProof_sound": [
+    "inferTraceProof_sound",
+    "checkTraceProof_iff"
+  ],
+  "closedValue_of_termRegisters_eq_empty": [
+    "Term structural induction; finite free-register support; actual closedValue evaluator"
+  ],
+  "termRegisters_substituteNumeral": [
+    "Term structural induction; numeral substitution; finite-set erase"
+  ],
+  "formulaRegisters_substituteNFormula": [
+    "Formula structural induction; exact binder shadowing and erase commutation"
+  ],
+  "substituteA_numeral_of_not_mem": [
+    "Term structural induction; no substituted-register occurrence"
+  ],
+  "encodeTraceProof": [
+    "TraceProof",
+    "encodeNProof",
+    "encodeEquation",
+    "encodeNFormula",
+    "encodeATerm",
+    "encodeTraceChildren",
+    "Nat.pair"
+  ],
+  "encodeTraceChildren": [
+    "encodeTraceProof",
+    "Nat.pair"
+  ],
+  "decodeTraceProof": [
+    "decodeNProof",
+    "decodeEquation",
+    "decodeNFormula",
+    "decodeATerm",
+    "decodeTraceChildren",
+    "Nat.unpair_left_le",
+    "Nat.unpair_right_le"
+  ],
+  "decodeTraceChildren": [
+    "decodeTraceProof",
+    "Nat.unpair_left_le",
+    "Nat.unpair_right_le"
+  ],
+  "decode_encodeTraceProof": [
+    "encodeTraceProof",
+    "decodeTraceProof",
+    "decode_encodeNProof",
+    "decode_encodeEquation",
+    "decode_encodeNFormula",
+    "decode_encodeATerm",
+    "decode_encodeTraceChildren"
+  ],
+  "decode_encodeTraceChildren": [
+    "encodeTraceChildren",
+    "decodeTraceChildren",
+    "decode_encodeTraceProof"
+  ],
+  "encodeTraceProof_injective": [
+    "decode_encodeTraceProof"
+  ],
+  "encodeTraceChildren_injective": [
+    "decode_encodeTraceChildren"
+  ],
+  "checkTraceProofCode": [
+    "decodeTraceProof",
+    "decodeNFormula",
+    "checkTraceProof"
+  ],
+  "checkTraceProofCode_encode": [
+    "checkTraceProofCode",
+    "decode_encodeTraceProof",
+    "decode_encodeNFormula",
+    "checkTraceProof_iff"
+  ],
+  "checkTraceProofCode_iff": [
+    "checkTraceProofCode",
+    "checkTraceProof_iff"
+  ],
+  "checkTraceProofCode_sound_number": [
+    "checkTraceProofCode_iff",
+    "decode_encodeNFormula",
+    "inferTraceProof_sound_number"
+  ],
+  "checkTraceProofCode_sound": [
+    "nativeFormula_prepare",
+    "checkTraceProofCode_sound_number"
+  ],
+  "checkNProof_traceCodeEmbedding": [
+    "checkNProof_traceEmbedding",
+    "checkTraceProofCode_encode",
+    "checkTraceProof_iff"
+  ],
+  "TraceSupported": [
+    "NFormula",
+    "termRegisters",
+    "lessAt",
+    "boundedAt"
+  ],
+  "traceSupported": [
+    "NFormula",
+    "termRegisters",
+    "Bool.and",
+    "decide"
+  ],
+  "traceFormulaNodes": [
+    "NFormula"
+  ],
+  "traceFormulaNodes_substitute": [
+    "traceFormulaNodes",
+    "substituteNFormula"
+  ],
+  "traceSupported_recognizes": [
+    "TraceSupported",
+    "traceSupported",
+    "lessAt",
+    "boundedAt"
+  ],
+  "traceSupported_sound": [
+    "TraceSupported",
+    "traceSupported",
+    "Bool.and_eq_true",
+    "decide_eq_true_eq"
+  ],
+  "traceSupported_iff": [
+    "traceSupported_sound",
+    "traceSupported_recognizes"
+  ],
+  "traceSupported_substitute": [
+    "TraceSupported",
+    "substituteNFormula",
+    "termRegisters_substituteNumeral",
+    "substituteA_numeral_of_not_mem",
+    "lessAt",
+    "boundedAt"
+  ],
+  "traceSupported_substitute_bool": [
+    "traceSupported_recognizes",
+    "traceSupported_substitute",
+    "traceSupported_sound"
+  ],
+  "traceSupported_derivation": [
+    "TraceSupported",
+    "traceFormulaNodes",
+    "traceFormulaNodes_substitute",
+    "Nat.strong_induction_on",
+    "closedValue_of_termRegisters_eq_empty",
+    "formulaRegisters_substituteNFormula",
+    "number_substituteNFormula",
+    "traceSupported_substitute",
+    "inferTraceProof",
+    "inferNProof",
+    "inferAProof",
+    "checkClosed",
+    "checkClosedNe",
+    "number_lessAt_closed",
+    "inferTraceProof_closedNotLess",
+    "number_boundedAt",
+    "inferTraceProof_bounded",
+    "List.ofFn",
+    "List.get_ofFn"
+  ],
+  "traceSupported_complete": [
+    "traceSupported_derivation",
+    "traceSupported_sound"
+  ],
+  "checkerInstance": [
+    "Actual existing uniformNProofTraceFormula with two exact bindNumeral wrappers"
+  ],
+  "number_checkerInstance": [
+    "number_bindNumeral; number_uniformNProofTraceFormula; both register updates"
+  ],
+  "checkerInstance_closed": [
+    "formulaRegisters_bindNumeral; proved uniform checker free-register set"
+  ],
+  "traceSupported_uniformNProofTraceFormula": [
+    "Kernel computation on expanded existing checker formula; no semantic atom"
+  ],
+  "traceSupported_checkerInstance": [
+    "Definition reduction for two exact binder wrappers; traceSupported_uniformNProofTraceFormula"
+  ],
+  "checkerInstance_trace_iff": [
+    "traceSupported_complete, exact closedness/support and existing checker equivalence; inverse from TraceProof soundness"
+  ],
+  "checkerInstance_codedTrace_iff": [
+    "checkerInstance_trace_iff; reversible TraceProof coding; coded soundness"
+  ],
+  "native_checkerInstance": [
+    "nativeFormula_prepare and exact numeral checker-instance equivalence"
+  ],
+  "stored_checkerInstance_iff": [
+    "storedFormulaHolds_packet_iff and number_checkerInstance"
+  ],
+  "checkerInstance_reproduction": [
+    "Original source admission; formulaPacket_reproduction and exact checker acceptance; source recovery"
+  ],
+  "checkerInstance_history": [
+    "formulaPacket_history with original admission and checker-derived truth"
+  ],
+  "traceCertificatePacket": [
+    "Existing full formulaPacket with recoverable prefixed certificate code and shifted original valuation"
+  ],
+  "sourceView_traceCertificatePacket": [
+    "sourceView_formulaPacket; all original source sections retained"
+  ],
+  "traceCertificatePacket_formula": [
+    "Definitional formulaPacket storage of actual encoded formula"
+  ],
+  "traceCertificatePacket_certificate": [
+    "Definitional storage of the actual certificate code at native register1"
+  ],
+  "traceCertificatePacket_valuation": [
+    "Definitional recovery of every original valuation entry at native register j+2"
+  ],
+  "traceCertificatePacket_admissible_iff": [
+    "Original formulaPacket_admissible_iff; no certificate-dependent admission filter"
+  ],
+  "traceCertificatePacket_checked": [
+    "Coded checker soundness at every valuation and storedFormulaHolds_packet_iff"
+  ],
+  "traceCertificatePacket_reproduction": [
+    "Original source successor_event; formulaPacket_event_iff; coded checker-derived stored truth"
+  ],
+  "traceCertificatePacket_history": [
+    "formulaPacket_history; orbit_formulaPacket; actual sentence/certificate/valuation sections preserved"
+  ],
+  "traceCertificatePacket_four_returns": [
+    "Original formulaPacket_four_returns; complete packet equality"
+  ],
+  "checkNProof_traceCertificateWitness": [
+    "checkerInstance_codedTrace_iff gives actual finite certificate code; full packet source recovery, exact stored code and reproductive event"
+  ]
+}

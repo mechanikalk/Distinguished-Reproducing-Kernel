@@ -1,0 +1,45 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometric-recovery/phase-recovery/NativeGeometricFixedPoint.lean:37:21: error: ambiguous term, use fully qualified name, possible interpretations [_root_.Sum, NativeAxisConstruction.Sum]
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometric-recovery/phase-recovery/NativeGeometricFixedPoint.lean:61:2: error: `grind` failed
+case grind
+x : Mark
+h : ¬(-NativeAxisConstruction.read x, 0) = (-NativeAxisConstruction.read x, -0)
+fst snd : NativeCompletedPointGeometry.Scalar
+property : E (fst, snd) = (fst, snd)
+h_1 : ⟨(fst, snd), ⋯⟩ = x
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ¬(-NativeAxisConstruction.read x, 0) = (-NativeAxisConstruction.read x, -0)
+    [prop] E x.val = x.val
+    [prop] E (fst, snd) = (fst, snd)
+    [prop] ⟨(fst, snd), ⋯⟩ = x
+  [eqc] True propositions
+    [prop] E x.val = x.val
+    [prop] E (fst, snd) = (fst, snd)
+  [eqc] False propositions
+    [prop] (-NativeAxisConstruction.read x, 0) = (-NativeAxisConstruction.read x, -0)
+  [eqc] Equivalence classes
+    [eqc] {x, ⟨x.val, ⋯⟩, ⟨(fst, snd), ⋯⟩}
+    [eqc] {fst, (E x.val).fst, (E (fst, snd)).fst, x.val.fst, ⟨x.val, ⋯⟩.val.fst}
+      [eqc] {(fst, snd).fst, (x.val.fst, x.val.snd).fst}
+    [eqc] {snd, (E x.val).snd, (E (fst, snd)).snd, x.val.snd, ⟨x.val, ⋯⟩.val.snd}
+      [eqc] {(fst, snd).snd, (x.val.fst, x.val.snd).snd}
+    [eqc] {E x.val,
+        E (fst, snd),
+        x.val,
+        (fst, snd),
+        ((E x.val).fst, (E x.val).snd),
+        ((E (fst, snd)).fst, (E (fst, snd)).snd),
+        (x.val.fst, x.val.snd),
+        (⟨x.val, ⋯⟩.val.fst, ⟨x.val, ⋯⟩.val.snd)}
+      [eqc] {⟨x.val, ⋯⟩.val}
+  [cases] Case analyses
+    [cases] [1/1]: x
+      [cases] source: Initial goal
+  [ematch] E-matching patterns
+    [thm] Subtype.property: [@Subtype.val #2 #1 #0]
+[grind] Diagnostics
+  [thm] E-Matching instances
+    [thm] Subtype.property ↦ 1
+  [cases] Cases instances
+    [cases] Prod ↦ 1

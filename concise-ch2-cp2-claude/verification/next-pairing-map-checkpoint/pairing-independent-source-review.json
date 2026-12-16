@@ -1,0 +1,35 @@
+{
+  "status": "passed-independent-read-only-mathematical-source-scope-review",
+  "time_utc": "2026-12-08T14:49:12.791145+00:00",
+  "source_path": "/private/tmp/CH2BisectorReadouts/PairingMap.lean",
+  "source_sha256": "22baf480e826225e24182e41ab71cbef875c10e4b022e99ad46802a27c301733",
+  "findings": [],
+  "mathematical_route": [
+    "The initial input is an arbitrary function g:Homogeneous\u2192Homogeneous with only the equality h(gx,gy)=h(x,y) for every x,y. No linearity, injectivity, surjectivity, continuity or desired covariance premise is supplied.",
+    "Recovery R is a genuinely complex-linear map of z, built from h(z,g(e_i)) and the correct signed diagonal inverses sign=\u00b11. Left-linearity follows from the actual signedHermitian pairing, independently of any property of g.",
+    "Pairing preservation gives R(gx)=x by the literal standard basis and sign squared1. Thus R is surjective. The finite-dimensional endomorphism theorem gives injectivity of R; this step uses the actual three-dimensional complex module and is not an assumption about g.",
+    "Injectivity of R and R\u2218g=id derive both additive and complex-homogeneous laws for g. The same left-inverse equation proves g injective; finite dimensionality then proves the derived linear map surjective. LinearEquiv.ofBijective packages exactly this g, with rfl application equality.",
+    "Actual projective covariance is obtained by the previously proved bisector_unitary_image using this derived linear equivalence. The image and both transformed foci use the actual Projectivization map induced by g; no quotient action or inverse is assumed for the original arbitrary function."
+  ],
+  "source_correspondence": {
+    "id": "CDI:signed-polarity-and-bisectors:proposition:unitary-covariance",
+    "lines": [
+      4023,
+      4030
+    ],
+    "endpoint": "Concise.BisectorReadoutsDraft.bisector_pairing_preserving_image",
+    "conclusion": "Removes the earlier interpretation caveat: even the broad reading of source g as an arbitrary carrier function preserving the pairing is covered on the exact fixed signed three-dimensional carriers. The endpoint is actual Set Ray image equality. Its all-focus-ray domain includes the source nonnull-focus subset; no restriction on isotropic test rays is added."
+  },
+  "retained_foundations": [
+    "Existing complex field/module, concrete finite dimension, nondegenerate signed diagonal pairing, finite-dimensional linear-map theorem and projectivization remain explicit.",
+    "No arbitrary dimension, degenerate Hermitian form, nonlinear weak modulus-preserving-map, Riemannian geometry or internal ProofMember certification is claimed.",
+    "This separate future package does not amend the frozen first-module manifest or current106-source checkpoint/ledger."
+  ],
+  "evidence_scope": "Reviewed mathematical source and inspected terminal strict compile result. PairingMap full-owned/memo/routes/signature audit was still running when reviewed; no fresh full-audit claim and no reviewer Lean execution.",
+  "evidence_inspected": {
+    "PairingMap-result.json": "2d7ffab81636c10403065e223d4571f413e31ee9a45291909287ba26b3c3ec66",
+    "PairingMap.lean": "22baf480e826225e24182e41ab71cbef875c10e4b022e99ad46802a27c301733",
+    "BisectorReadouts.lean": "a327e62302c77f4cbda3f1014dbc1e93f634b6ad369ed4307b26bfae597cb318",
+    "source-scope.json": "31a5521db5deb0723761332914d95dc40b377e6a1ec6b7e7347b4a702552d6db"
+  }
+}

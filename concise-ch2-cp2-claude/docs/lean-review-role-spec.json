@@ -1,0 +1,1264 @@
+{
+  "scope": "Active local Drk.lean import closure and the current step-by-step review; frozen imported papers and historical algebraic sources are outside this annotation pass.",
+  "legend": {
+    "MAIN": "A central datum, return, contradiction, or dimension statement in the argument being reviewed. This label does not mean that its hypotheses have all been derived from DRK.",
+    "BRIDGE": "Connects representations, actual state updates, recursion, geometry, or measure. A proved conditional bridge can still require realization inputs.",
+    "SUPPORT": "A definition, calculation, or proof helper used to establish or express other results. Keep its details outside the shortest conceptual reading path; support does not mean dispensable.",
+    "ALTERNATIVE": "A sufficient route with additional or different hypotheses. It is retained for reference and is not another requirement imposed on the datum.",
+    "DIAGNOSTIC": "A candidate calculation, test model, obstruction, or audit of a proposed inference. It is not a universal selection result.",
+    "OPTIONAL TARGET": "Optional bookkeeping for one necessity/selection proof route. These interfaces are not mandatory intermediate results or additional hypotheses. Their definitions do not assert a proof of the displayed endpoint."
+  },
+  "modules": {
+    "Analytic": {
+      "default_role": "SUPPORT",
+      "purpose": "analytic presentations, stable outputs, and integral representation"
+    },
+    "Closure": {
+      "default_role": "SUPPORT",
+      "purpose": "the structural datum and exact reproductive transitions"
+    },
+    "FixedMeasure": {
+      "default_role": "SUPPORT",
+      "purpose": "normalization rigidity with the same reproducing measure"
+    },
+    "History": {
+      "default_role": "SUPPORT",
+      "purpose": "the actual admitted-state history and predecessor/successor chains"
+    },
+    "KernelCarriage": {
+      "default_role": "SUPPORT",
+      "purpose": "reading the maintained kernel inside the same whole state"
+    },
+    "KernelRealization": {
+      "default_role": "SUPPORT",
+      "purpose": "values and sections of the same maintained kernel"
+    },
+    "KernelRepresentation": {
+      "default_role": "SUPPORT",
+      "purpose": "the auxiliary Hilbert-basis integral representation"
+    },
+    "KernelTransport": {
+      "default_role": "SUPPORT",
+      "purpose": "exact Gram return and the Hilbert-space metric"
+    },
+    "PhaseResponse": {
+      "default_role": "SUPPORT",
+      "purpose": "the section-phase calculation in a complex RKHS"
+    },
+    "PointMeasureObstruction": {
+      "default_role": "DIAGNOSTIC",
+      "purpose": "the finite point-weight obstruction; not a full DRK counterexample"
+    },
+    "ProducedResponse": {
+      "default_role": "SUPPORT",
+      "purpose": "retaining the produced-state derivative and its renewed admission"
+    },
+    "RecursiveResponse": {
+      "default_role": "SUPPORT",
+      "purpose": "differentiating the actual recursive update; Step 05 technical machinery"
+    },
+    "ReturnBalance": {
+      "default_role": "SUPPORT",
+      "purpose": "stationary kernel return and horizontal/phase cancellation"
+    },
+    "ReturnInvariant": {
+      "default_role": "SUPPORT",
+      "purpose": "the exact two-term return identity and kernel defect calculations"
+    },
+    "SectionRecursion": {
+      "default_role": "DIAGNOSTIC",
+      "purpose": "the explicitly idempotent section model; fixed-state conclusions need that extra hypothesis"
+    },
+    "WholeStateResponse": {
+      "default_role": "SUPPORT",
+      "purpose": "responses computed from the actual partial state action"
+    },
+    "BallNormalization": {
+      "default_role": "DIAGNOSTIC",
+      "purpose": "radial normalization and divergence tests for candidate measures"
+    },
+    "BoundaryTest": {
+      "default_role": "SUPPORT",
+      "purpose": "the explicit complex Heisenberg boundary model"
+    },
+    "C7Euler": {
+      "default_role": "SUPPORT",
+      "purpose": "the return-generated complex action and downstream boundary dimension"
+    },
+    "CH2LieCommutators": {
+      "default_role": "SUPPORT",
+      "purpose": "the explicit CH2 tangent/stabilizer calculation; dimension two is fixed in this candidate"
+    },
+    "ConjunctiveReturn": {
+      "default_role": "SUPPORT",
+      "purpose": "the scalar return and its actual recursive combination"
+    },
+    "Exhaustion": {
+      "default_role": "SUPPORT",
+      "purpose": "the response/absorber interface and conditional exhaustion implications"
+    },
+    "GeometricReturn": {
+      "default_role": "SUPPORT",
+      "purpose": "inverse, isometry, and endpoint lemmas for an established return"
+    },
+    "JointResponse": {
+      "default_role": "SUPPORT",
+      "purpose": "joint requirement bookkeeping and the C7 contradiction"
+    },
+    "KernelBoundaryResponse": {
+      "default_role": "SUPPORT",
+      "purpose": "the canonical ball kernel, its response, and candidate-specific factorization"
+    },
+    "KernelGeometryBridge": {
+      "default_role": "SUPPORT",
+      "purpose": "connections between scalar return, actual action, and canonical geometry"
+    },
+    "KernelGeometryCover": {
+      "default_role": "SUPPORT",
+      "purpose": "kernel metric readouts, isometries, and covering arguments"
+    },
+    "KernelGeometryMeasure": {
+      "default_role": "SUPPORT",
+      "purpose": "a fixed kernel-weighted Hausdorff measure along the same actual return"
+    },
+    "MetricReturn": {
+      "default_role": "ALTERNATIVE",
+      "purpose": "the older metric/channel route, whose generation and increment-containment inputs remain explicit"
+    },
+    "QuadraticEuler": {
+      "default_role": "SUPPORT",
+      "purpose": "Euler and cyclic-module lemmas, including helpers reused by candidate calculations"
+    },
+    "QuadraticReturn": {
+      "default_role": "SUPPORT",
+      "purpose": "the older two-dimensional periodic-algebra classification"
+    },
+    "RecursiveJoint": {
+      "default_role": "ALTERNATIVE",
+      "purpose": "recursive future-detection/cyclicity criteria; detection is an additional sufficient hypothesis"
+    },
+    "ResponseGap": {
+      "default_role": "DIAGNOSTIC",
+      "purpose": "a weaker-interface model retaining an extra response; not a full DRK counterexample"
+    },
+    "ScalarResponse": {
+      "default_role": "ALTERNATIVE",
+      "purpose": "the optional Riesz scalar-defect construction; the defect is a supplied input"
+    }
+  },
+  "declarations": {
+    "Closure.ClosureProposal": {
+      "role": "MAIN",
+      "reason": "States the datum/closure contract or a direct exact-return consequence; interface fields remain inputs to a realized instance."
+    },
+    "Closure.ExactReturn": {
+      "role": "MAIN",
+      "reason": "States the datum/closure contract or a direct exact-return consequence; interface fields remain inputs to a realized instance."
+    },
+    "Closure.AdmittedDomain": {
+      "role": "MAIN",
+      "reason": "States the datum/closure contract or a direct exact-return consequence; interface fields remain inputs to a realized instance."
+    },
+    "Closure.Transition": {
+      "role": "MAIN",
+      "reason": "States the datum/closure contract or a direct exact-return consequence; interface fields remain inputs to a realized instance."
+    },
+    "Closure.Reproduces": {
+      "role": "MAIN",
+      "reason": "States the datum/closure contract or a direct exact-return consequence; interface fields remain inputs to a realized instance."
+    },
+    "Closure.ReproductiveBranch": {
+      "role": "MAIN",
+      "reason": "States the datum/closure contract or a direct exact-return consequence; interface fields remain inputs to a realized instance."
+    },
+    "Closure.recursiveClosure_iff": {
+      "role": "MAIN",
+      "reason": "States the datum/closure contract or a direct exact-return consequence; interface fields remain inputs to a realized instance."
+    },
+    "Closure.kernel_drift_excludes_transition": {
+      "role": "MAIN",
+      "reason": "States the datum/closure contract or a direct exact-return consequence; interface fields remain inputs to a realized instance."
+    },
+    "Closure.transition_carries_both": {
+      "role": "MAIN",
+      "reason": "States the datum/closure contract or a direct exact-return consequence; interface fields remain inputs to a realized instance."
+    },
+    "Closure.output_without_proper_carriage_excludes_transition": {
+      "role": "MAIN",
+      "reason": "States the datum/closure contract or a direct exact-return consequence; interface fields remain inputs to a realized instance."
+    },
+    "History.orbit": {
+      "role": "MAIN",
+      "reason": "Ordinary actual-state recursion; independent of Step 05 derivative transport."
+    },
+    "History.admitted_image_eq": {
+      "role": "MAIN",
+      "reason": "Ordinary actual-state recursion; independent of Step 05 derivative transport."
+    },
+    "History.orbit_admitted": {
+      "role": "MAIN",
+      "reason": "Ordinary actual-state recursion; independent of Step 05 derivative transport."
+    },
+    "History.orbit_output": {
+      "role": "MAIN",
+      "reason": "Ordinary actual-state recursion; independent of Step 05 derivative transport."
+    },
+    "FixedMeasure.scale_eq_one_of_same_measure": {
+      "role": "MAIN",
+      "reason": "Exact integral reproduction of nonzero representatives with the same measure forces the scalar to one."
+    },
+    "KernelCarriage.KernelCarriage": {
+      "role": "BRIDGE",
+      "reason": "Connects the internal kernel read from an admitted state to the maintained kernel, its evaluations, or its comparison symmetries. Projection agreement remains explicit."
+    },
+    "KernelCarriage.symmetry_iff": {
+      "role": "BRIDGE",
+      "reason": "Connects the internal kernel read from an admitted state to the maintained kernel, its evaluations, or its comparison symmetries. Projection agreement remains explicit."
+    },
+    "KernelCarriage.transition_symmetry": {
+      "role": "BRIDGE",
+      "reason": "Connects the internal kernel read from an admitted state to the maintained kernel, its evaluations, or its comparison symmetries. Projection agreement remains explicit."
+    },
+    "KernelCarriage.iterate_symmetry": {
+      "role": "BRIDGE",
+      "reason": "Connects the internal kernel read from an admitted state to the maintained kernel, its evaluations, or its comparison symmetries. Projection agreement remains explicit."
+    },
+    "KernelCarriage.carried_value": {
+      "role": "BRIDGE",
+      "reason": "Connects the internal kernel read from an admitted state to the maintained kernel, its evaluations, or its comparison symmetries. Projection agreement remains explicit."
+    },
+    "KernelCarriage.carried_section_apply": {
+      "role": "BRIDGE",
+      "reason": "Connects the internal kernel read from an admitted state to the maintained kernel, its evaluations, or its comparison symmetries. Projection agreement remains explicit."
+    },
+    "KernelCarriage.carried_section_symmetry": {
+      "role": "BRIDGE",
+      "reason": "Connects the internal kernel read from an admitted state to the maintained kernel, its evaluations, or its comparison symmetries. Projection agreement remains explicit."
+    },
+    "KernelRealization.KernelRealization": {
+      "role": "BRIDGE",
+      "reason": "Identifies or constructs the maintained kernel realization; preserves one kernel object across its values and sections."
+    },
+    "KernelRealization.ofScalarKernel": {
+      "role": "BRIDGE",
+      "reason": "Identifies or constructs the maintained kernel realization; preserves one kernel object across its values and sections."
+    },
+    "KernelRealization.ofKernel": {
+      "role": "BRIDGE",
+      "reason": "Identifies or constructs the maintained kernel realization; preserves one kernel object across its values and sections."
+    },
+    "KernelRealization.returned_value": {
+      "role": "BRIDGE",
+      "reason": "Identifies or constructs the maintained kernel realization; preserves one kernel object across its values and sections."
+    },
+    "KernelRepresentation.generated_counting_representation": {
+      "role": "BRIDGE",
+      "reason": "Supplies an auxiliary basis-indexed integral. Identification with the prescribed spatial/state measure is still separate."
+    },
+    "KernelRepresentation.exists_counting_representation": {
+      "role": "BRIDGE",
+      "reason": "Supplies an auxiliary basis-indexed integral. Identification with the prescribed spatial/state measure is still separate."
+    },
+    "KernelRepresentation.basis_independent": {
+      "role": "BRIDGE",
+      "reason": "Supplies an auxiliary basis-indexed integral. Identification with the prescribed spatial/state measure is still separate."
+    },
+    "Analytic.Realizes": {
+      "role": "BRIDGE",
+      "reason": "Links stable presentations or a supplied integral realization to the same maintained output; does not construct intrinsic evaluation merely by naming it."
+    },
+    "Analytic.transition_has_common_exact_pair": {
+      "role": "BRIDGE",
+      "reason": "Links stable presentations or a supplied integral realization to the same maintained output; does not construct intrinsic evaluation merely by naming it."
+    },
+    "Analytic.generated_kernel_integral": {
+      "role": "BRIDGE",
+      "reason": "Links stable presentations or a supplied integral realization to the same maintained output; does not construct intrinsic evaluation merely by naming it."
+    },
+    "Analytic.integral_returns_kernel": {
+      "role": "BRIDGE",
+      "reason": "Links stable presentations or a supplied integral realization to the same maintained output; does not construct intrinsic evaluation merely by naming it."
+    },
+    "KernelTransport.ReturnsKernel": {
+      "role": "MAIN",
+      "reason": "Defines exact Gram return and derives the operator identity used by the return invariant."
+    },
+    "KernelTransport.adjoint_comp_eq_id": {
+      "role": "MAIN",
+      "reason": "Defines exact Gram return and derives the operator identity used by the return invariant."
+    },
+    "PhaseResponse.kernel_supplies_phase": {
+      "role": "BRIDGE",
+      "reason": "A nonzero complex kernel supplies a real section-phase tangent. Its nonzero image in the actual joint evaluation remains a separate identification."
+    },
+    "PhaseResponse.generated_kernel_supplies_phase": {
+      "role": "BRIDGE",
+      "reason": "A nonzero complex kernel supplies a real section-phase tangent. Its nonzero image in the actual joint evaluation remains a separate identification."
+    },
+    "ProducedResponse.pair_responseSet_eq": {
+      "role": "BRIDGE",
+      "reason": "Keeps the complete produced-state response and renewed admission while the kernel component returns exactly."
+    },
+    "ProducedResponse.recursive_pair_response_mem": {
+      "role": "BRIDGE",
+      "reason": "Keeps the complete produced-state response and renewed admission while the kernel component returns exactly."
+    },
+    "RecursiveResponse.recursive_balance": {
+      "role": "MAIN",
+      "reason": "The current actual-history route uses admitted derivative transport to establish horizontal/phase balance at every return."
+    },
+    "RecursiveResponse.exhaustion_of_recursive_constraints": {
+      "role": "ALTERNATIVE",
+      "reason": "A future-detection hypothesis supplies exhaustion in this sufficient route; it is not a new datum clause."
+    },
+    "RecursiveResponse.exhaustion_of_recursive_balance": {
+      "role": "ALTERNATIVE",
+      "reason": "A future-detection hypothesis supplies exhaustion in this sufficient route; it is not a new datum clause."
+    },
+    "ReturnBalance.return_hasFDerivAt_zero_of_branch": {
+      "role": "MAIN",
+      "reason": "Exact kernel return implies stationarity and, for the verified joint formula, cancellation of its contributions. This does not freeze the whole state."
+    },
+    "ReturnBalance.return_hasGradientAt_zero": {
+      "role": "MAIN",
+      "reason": "Exact kernel return implies stationarity and, for the verified joint formula, cancellation of its contributions. This does not freeze the whole state."
+    },
+    "ReturnBalance.stationary_balance": {
+      "role": "MAIN",
+      "reason": "Exact kernel return implies stationarity and, for the verified joint formula, cancellation of its contributions. This does not freeze the whole state."
+    },
+    "ReturnBalance.branch_balance": {
+      "role": "MAIN",
+      "reason": "Exact kernel return implies stationarity and, for the verified joint formula, cancellation of its contributions. This does not freeze the whole state."
+    },
+    "ReturnBalance.exact_return_of_stationary": {
+      "role": "ALTERNATIVE",
+      "reason": "A converse route using connected/open-chart and exact-anchor hypotheses; not needed merely to differentiate an already exact return."
+    },
+    "ReturnBalance.branch_of_stationary_return": {
+      "role": "ALTERNATIVE",
+      "reason": "A converse route using connected/open-chart and exact-anchor hypotheses; not needed merely to differentiate an already exact return."
+    },
+    "ReturnInvariant.twoTerm": {
+      "role": "MAIN",
+      "reason": "A central algebraic exact-return or defect statement. Its operator form, flow, and nontriviality hypotheses remain visible in the signature."
+    },
+    "ReturnInvariant.gram_identity": {
+      "role": "MAIN",
+      "reason": "A central algebraic exact-return or defect statement. Its operator form, flow, and nontriviality hypotheses remain visible in the signature."
+    },
+    "ReturnInvariant.returns_iff_gram": {
+      "role": "MAIN",
+      "reason": "A central algebraic exact-return or defect statement. Its operator form, flow, and nontriviality hypotheses remain visible in the signature."
+    },
+    "ReturnInvariant.skew_of_kernel_flow": {
+      "role": "MAIN",
+      "reason": "A central algebraic exact-return or defect statement. Its operator form, flow, and nontriviality hypotheses remain visible in the signature."
+    },
+    "ReturnInvariant.quadratic_of_return": {
+      "role": "MAIN",
+      "reason": "A central algebraic exact-return or defect statement. Its operator form, flow, and nontriviality hypotheses remain visible in the signature."
+    },
+    "ReturnInvariant.negative_quadratic_of_return": {
+      "role": "MAIN",
+      "reason": "A central algebraic exact-return or defect statement. Its operator form, flow, and nontriviality hypotheses remain visible in the signature."
+    },
+    "ReturnInvariant.kernelDefect": {
+      "role": "MAIN",
+      "reason": "A central algebraic exact-return or defect statement. Its operator form, flow, and nontriviality hypotheses remain visible in the signature."
+    },
+    "ReturnInvariant.returns_iff_defect_zero": {
+      "role": "MAIN",
+      "reason": "A central algebraic exact-return or defect statement. Its operator form, flow, and nontriviality hypotheses remain visible in the signature."
+    },
+    "ReturnInvariant.not_returns_of_defect_ne_zero": {
+      "role": "MAIN",
+      "reason": "A central algebraic exact-return or defect statement. Its operator form, flow, and nontriviality hypotheses remain visible in the signature."
+    },
+    "ReturnInvariant.nonzero_gram_has_defect": {
+      "role": "MAIN",
+      "reason": "A central algebraic exact-return or defect statement. Its operator form, flow, and nontriviality hypotheses remain visible in the signature."
+    },
+    "ReturnInvariant.twoTerm_returns_iff_quadratic": {
+      "role": "MAIN",
+      "reason": "A central algebraic exact-return or defect statement. Its operator form, flow, and nontriviality hypotheses remain visible in the signature."
+    },
+    "ReturnInvariant.kernelDefect_of_quadratic": {
+      "role": "MAIN",
+      "reason": "A central algebraic exact-return or defect statement. Its operator form, flow, and nontriviality hypotheses remain visible in the signature."
+    },
+    "ReturnInvariant.ellipse_iff_return": {
+      "role": "MAIN",
+      "reason": "A central algebraic exact-return or defect statement. Its operator form, flow, and nontriviality hypotheses remain visible in the signature."
+    },
+    "ReturnInvariant.returnMatrix": {
+      "role": "SUPPORT",
+      "reason": "A useful calculated manifestation of the return invariant; it is not an independent classification of all DRK realizations."
+    },
+    "ReturnInvariant.det_returnMatrix": {
+      "role": "SUPPORT",
+      "reason": "A useful calculated manifestation of the return invariant; it is not an independent classification of all DRK realizations."
+    },
+    "ReturnInvariant.eigenmode_invariant": {
+      "role": "SUPPORT",
+      "reason": "A useful calculated manifestation of the return invariant; it is not an independent classification of all DRK realizations."
+    },
+    "ReturnInvariant.phase_return_iff": {
+      "role": "SUPPORT",
+      "reason": "A useful calculated manifestation of the return invariant; it is not an independent classification of all DRK realizations."
+    },
+    "WholeStateResponse.response_eq_of_local_action": {
+      "role": "BRIDGE",
+      "reason": "Identifies the actual action or its derivative with a verified local/Gram formula. Availability of this bridge is distinct from a later theorem calling it."
+    },
+    "WholeStateResponse.hasResponse_of_local_action": {
+      "role": "BRIDGE",
+      "reason": "Identifies the actual action or its derivative with a verified local/Gram formula. Availability of this bridge is distinct from a later theorem calling it."
+    },
+    "WholeStateResponse.response_eq_of_stable_presentations": {
+      "role": "BRIDGE",
+      "reason": "Identifies the actual action or its derivative with a verified local/Gram formula. Availability of this bridge is distinct from a later theorem calling it."
+    },
+    "WholeStateResponse.gram_return_of_transition": {
+      "role": "BRIDGE",
+      "reason": "Identifies the actual action or its derivative with a verified local/Gram formula. Availability of this bridge is distinct from a later theorem calling it."
+    },
+    "WholeStateResponse.response_metric_of_gram_action": {
+      "role": "BRIDGE",
+      "reason": "Identifies the actual action or its derivative with a verified local/Gram formula. Availability of this bridge is distinct from a later theorem calling it."
+    },
+    "WholeStateResponse.exhaustion_of_actual_action": {
+      "role": "ALTERNATIVE",
+      "reason": "Uses a local-increment containment hypothesis as a sufficient exhaustion route; not a condition on all produced-state content."
+    },
+    "WholeStateResponse.response_space_le_of_local_increments": {
+      "role": "ALTERNATIVE",
+      "reason": "Uses a local-increment containment hypothesis as a sufficient exhaustion route; not a condition on all produced-state content."
+    },
+    "WholeStateResponse.derivative_mem_of_local_increments": {
+      "role": "ALTERNATIVE",
+      "reason": "Uses a local-increment containment hypothesis as a sufficient exhaustion route; not a condition on all produced-state content."
+    },
+    "WholeStateResponse.admitted_fixed_of_idempotent": {
+      "role": "DIAGNOSTIC",
+      "reason": "Clarifies the scope of an explicit state-action model or added idempotence/openness conditions; not a general frozen-state requirement."
+    },
+    "WholeStateResponse.response_identity_of_open_admission": {
+      "role": "DIAGNOSTIC",
+      "reason": "Clarifies the scope of an explicit state-action model or added idempotence/openness conditions; not a general frozen-state requirement."
+    },
+    "WholeStateResponse.phase_survives_gram_action": {
+      "role": "DIAGNOSTIC",
+      "reason": "Clarifies the scope of an explicit state-action model or added idempotence/openness conditions; not a general frozen-state requirement."
+    },
+    "C7Euler.generatedComplexEquiv": {
+      "role": "MAIN",
+      "reason": "Downstream C7/Euler construction and dimension implication for the same generated boundary response; the geometric response count remains explicit."
+    },
+    "C7Euler.complexAction": {
+      "role": "MAIN",
+      "reason": "Downstream C7/Euler construction and dimension implication for the same generated boundary response; the geometric response count remains explicit."
+    },
+    "C7Euler.generatedResponse": {
+      "role": "MAIN",
+      "reason": "Downstream C7/Euler construction and dimension implication for the same generated boundary response; the geometric response count remains explicit."
+    },
+    "C7Euler.c7_iff_generated_exhaustion": {
+      "role": "MAIN",
+      "reason": "Downstream C7/Euler construction and dimension implication for the same generated boundary response; the geometric response count remains explicit."
+    },
+    "C7Euler.complex_dimension_of_c7": {
+      "role": "MAIN",
+      "reason": "Downstream C7/Euler construction and dimension implication for the same generated boundary response; the geometric response count remains explicit."
+    },
+    "C7Euler.dimension_two_of_c7": {
+      "role": "MAIN",
+      "reason": "Downstream C7/Euler construction and dimension implication for the same generated boundary response; the geometric response count remains explicit."
+    },
+    "C7Euler.c7_euler_selection": {
+      "role": "MAIN",
+      "reason": "Downstream C7/Euler construction and dimension implication for the same generated boundary response; the geometric response count remains explicit."
+    },
+    "C7Euler.boundary_selection_of_return_c7": {
+      "role": "MAIN",
+      "reason": "Downstream C7/Euler construction and dimension implication for the same generated boundary response; the geometric response count remains explicit."
+    },
+    "C7Euler.boundary_dimension_two_of_return_containment": {
+      "role": "MAIN",
+      "reason": "Downstream C7/Euler construction and dimension implication for the same generated boundary response; the geometric response count remains explicit."
+    },
+    "C7Euler.boundaryOfReturn": {
+      "role": "BRIDGE",
+      "reason": "Connects the generated return action to a preserved boundary and actual recursive use. Boundary identification/containment must concern the same realization."
+    },
+    "C7Euler.boundaryResponseOfReturn": {
+      "role": "BRIDGE",
+      "reason": "Connects the generated return action to a preserved boundary and actual recursive use. Boundary identification/containment must concern the same realization."
+    },
+    "C7Euler.boundary_c7_of_return_containment": {
+      "role": "BRIDGE",
+      "reason": "Connects the generated return action to a preserved boundary and actual recursive use. Boundary identification/containment must concern the same realization."
+    },
+    "C7Euler.recursive_boundary_dimension_two": {
+      "role": "BRIDGE",
+      "reason": "Connects the generated return action to a preserved boundary and actual recursive use. Boundary identification/containment must concern the same realization."
+    },
+    "CH2LieCommutators.tangent_commutator": {
+      "role": "DIAGNOSTIC",
+      "reason": "A proved calculation for the explicitly chosen CH2 candidate; the analogous family calculations do not by themselves yield uniqueness."
+    },
+    "CH2LieCommutators.stabilizer_tangent_commutator": {
+      "role": "DIAGNOSTIC",
+      "reason": "A proved calculation for the explicitly chosen CH2 candidate; the analogous family calculations do not by themselves yield uniqueness."
+    },
+    "CH2LieCommutators.stabilizer_commutator": {
+      "role": "DIAGNOSTIC",
+      "reason": "A proved calculation for the explicitly chosen CH2 candidate; the analogous family calculations do not by themselves yield uniqueness."
+    },
+    "CH2LieCommutators.tangentLieSpan_eq_su21": {
+      "role": "DIAGNOSTIC",
+      "reason": "A proved calculation for the explicitly chosen CH2 candidate; the analogous family calculations do not by themselves yield uniqueness."
+    },
+    "CH2LieCommutators.su21_real_dimension": {
+      "role": "DIAGNOSTIC",
+      "reason": "A proved calculation for the explicitly chosen CH2 candidate; the analogous family calculations do not by themselves yield uniqueness."
+    },
+    "CH2LieCommutators.Z_tangent_action": {
+      "role": "DIAGNOSTIC",
+      "reason": "A proved calculation for the explicitly chosen CH2 candidate; the analogous family calculations do not by themselves yield uniqueness."
+    },
+    "CH2LieCommutators.Q_square": {
+      "role": "DIAGNOSTIC",
+      "reason": "A proved calculation for the explicitly chosen CH2 candidate; the analogous family calculations do not by themselves yield uniqueness."
+    },
+    "CH2LieCommutators.Q_euler": {
+      "role": "DIAGNOSTIC",
+      "reason": "A proved calculation for the explicitly chosen CH2 candidate; the analogous family calculations do not by themselves yield uniqueness."
+    },
+    "CH2LieCommutators.Q_half_return": {
+      "role": "DIAGNOSTIC",
+      "reason": "A proved calculation for the explicitly chosen CH2 candidate; the analogous family calculations do not by themselves yield uniqueness."
+    },
+    "CH2LieCommutators.Q_full_return": {
+      "role": "DIAGNOSTIC",
+      "reason": "A proved calculation for the explicitly chosen CH2 candidate; the analogous family calculations do not by themselves yield uniqueness."
+    },
+    "CH2LieCommutators.ad_Z_eq_geometricGenerator": {
+      "role": "BRIDGE",
+      "reason": "Identifies the explicit Lie-algebra action/flow with the already calculated canonical geometric generator/flow."
+    },
+    "CH2LieCommutators.Q_flow_eq_geometricFlow": {
+      "role": "BRIDGE",
+      "reason": "Identifies the explicit Lie-algebra action/flow with the already calculated canonical geometric generator/flow."
+    },
+    "ConjunctiveReturn.C7FromFullConjunction": {
+      "role": "OPTIONAL TARGET",
+      "reason": "Optional target bookkeeping for the C1-C7 necessity route; not required by the direct symmetry/Euler/determinant dimension theorem."
+    },
+    "ConjunctiveReturn.ScalarConclusions": {
+      "role": "MAIN",
+      "reason": "Central scalar/Euler results and their combination on the actual orbit. The standalone scalar theorem does not require Step 05 transport; the actual-history theorem uses it for recursive balance."
+    },
+    "ConjunctiveReturn.generated_algebra_dimension": {
+      "role": "MAIN",
+      "reason": "Central scalar/Euler results and their combination on the actual orbit. The standalone scalar theorem does not require Step 05 transport; the actual-history theorem uses it for recursive balance."
+    },
+    "ConjunctiveReturn.exponential_formula": {
+      "role": "MAIN",
+      "reason": "Central scalar/Euler results and their combination on the actual orbit. The standalone scalar theorem does not require Step 05 transport; the actual-history theorem uses it for recursive balance."
+    },
+    "ConjunctiveReturn.euler_half_return": {
+      "role": "MAIN",
+      "reason": "Central scalar/Euler results and their combination on the actual orbit. The standalone scalar theorem does not require Step 05 transport; the actual-history theorem uses it for recursive balance."
+    },
+    "ConjunctiveReturn.positive_full_return": {
+      "role": "MAIN",
+      "reason": "Central scalar/Euler results and their combination on the actual orbit. The standalone scalar theorem does not require Step 05 transport; the actual-history theorem uses it for recursive balance."
+    },
+    "ConjunctiveReturn.no_kernel_defect_of_scalar_conclusions": {
+      "role": "MAIN",
+      "reason": "Central scalar/Euler results and their combination on the actual orbit. The standalone scalar theorem does not require Step 05 transport; the actual-history theorem uses it for recursive balance."
+    },
+    "ConjunctiveReturn.scalar_consequences_of_joint_return": {
+      "role": "MAIN",
+      "reason": "Central scalar/Euler results and their combination on the actual orbit. The standalone scalar theorem does not require Step 05 transport; the actual-history theorem uses it for recursive balance."
+    },
+    "ConjunctiveReturn.joint_recursive_consequences": {
+      "role": "MAIN",
+      "reason": "Central scalar/Euler results and their combination on the actual orbit. The standalone scalar theorem does not require Step 05 transport; the actual-history theorem uses it for recursive balance."
+    },
+    "ConjunctiveReturn.kernel_defect_zero_at_recursive_return": {
+      "role": "BRIDGE",
+      "reason": "Connects established scalar, defect, or normalization results to the same actual history. Per-state realization/response inputs remain explicit."
+    },
+    "ConjunctiveReturn.recursive_scalar_conclusions_with_c7": {
+      "role": "BRIDGE",
+      "reason": "Connects established scalar, defect, or normalization results to the same actual history. Per-state realization/response inputs remain explicit."
+    },
+    "ConjunctiveReturn.recursive_evaluated_response_with_c7": {
+      "role": "BRIDGE",
+      "reason": "Connects established scalar, defect, or normalization results to the same actual history. Per-state realization/response inputs remain explicit."
+    },
+    "ConjunctiveReturn.recursive_evaluated_c7_and_renewed_response": {
+      "role": "BRIDGE",
+      "reason": "Connects established scalar, defect, or normalization results to the same actual history. Per-state realization/response inputs remain explicit."
+    },
+    "ConjunctiveReturn.recursive_c7_and_renewed_response": {
+      "role": "BRIDGE",
+      "reason": "Connects established scalar, defect, or normalization results to the same actual history. Per-state realization/response inputs remain explicit."
+    },
+    "ConjunctiveReturn.normalization_at_every_return": {
+      "role": "BRIDGE",
+      "reason": "Connects established scalar, defect, or normalization results to the same actual history. Per-state realization/response inputs remain explicit."
+    },
+    "ConjunctiveReturn.c7_at_every_recursive_return": {
+      "role": "ALTERNATIVE",
+      "reason": "Older generic finite-absorber connector. The specialized skew two-term connector avoids that finite-dimensional premise."
+    },
+    "ConjunctiveReturn.recursive_primitive_absorber_identification": {
+      "role": "ALTERNATIVE",
+      "reason": "Conditional identification requiring single-channel evaluation; the audit shows this is not an independent derivation of the primitive absorber."
+    },
+    "Exhaustion.ResponseData": {
+      "role": "MAIN",
+      "reason": "Defines response exhaustion or supplies its algebraic/dimension consequence. A supplied response interface is not automatically the intrinsic boundary."
+    },
+    "Exhaustion.C7": {
+      "role": "MAIN",
+      "reason": "Defines response exhaustion or supplies its algebraic/dimension consequence. A supplied response interface is not automatically the intrinsic boundary."
+    },
+    "Exhaustion.c7_of_return_identity": {
+      "role": "MAIN",
+      "reason": "Defines response exhaustion or supplies its algebraic/dimension consequence. A supplied response interface is not automatically the intrinsic boundary."
+    },
+    "Exhaustion.response_dimension_one": {
+      "role": "MAIN",
+      "reason": "Defines response exhaustion or supplies its algebraic/dimension consequence. A supplied response interface is not automatically the intrinsic boundary."
+    },
+    "Exhaustion.dimension_two": {
+      "role": "MAIN",
+      "reason": "Defines response exhaustion or supplies its algebraic/dimension consequence. A supplied response interface is not automatically the intrinsic boundary."
+    },
+    "Exhaustion.evaluated": {
+      "role": "BRIDGE",
+      "reason": "Constructs the absorber as the actual image of a preserved subspace; does not identify that image with a primitive generated line."
+    },
+    "Exhaustion.SingleChannel": {
+      "role": "DIAGNOSTIC",
+      "reason": "Audits the logical strength of a single-channel or scalar-containment condition relative to exhaustion."
+    },
+    "Exhaustion.singleChannel_iff_eq": {
+      "role": "DIAGNOSTIC",
+      "reason": "Audits the logical strength of a single-channel or scalar-containment condition relative to exhaustion."
+    },
+    "Exhaustion.independent_pair_of_absorber_mismatch": {
+      "role": "DIAGNOSTIC",
+      "reason": "Audits the logical strength of a single-channel or scalar-containment condition relative to exhaustion."
+    },
+    "Exhaustion.scalar_containment_iff_c7": {
+      "role": "DIAGNOSTIC",
+      "reason": "Audits the logical strength of a single-channel or scalar-containment condition relative to exhaustion."
+    },
+    "Exhaustion.absorber_eq_of_single_channel": {
+      "role": "ALTERNATIVE",
+      "reason": "Valid conditional equality, with single-channel behavior supplied; not an independent source of C7."
+    },
+    "Exhaustion.complexLineModel": {
+      "role": "DIAGNOSTIC",
+      "reason": "A response-only consistency model, not a complete intrinsic DRK realization."
+    },
+    "Exhaustion.complexLineModel_satisfies": {
+      "role": "DIAGNOSTIC",
+      "reason": "A response-only consistency model, not a complete intrinsic DRK realization."
+    },
+    "GeometricReturn.returnIsometryEquiv": {
+      "role": "BRIDGE",
+      "reason": "Packages proved inverse/isometry results for downstream geometry and recursive use."
+    },
+    "GeometricReturn.isometryEquiv_of_scalar_conclusions": {
+      "role": "BRIDGE",
+      "reason": "Packages proved inverse/isometry results for downstream geometry and recursive use."
+    },
+    "GeometricReturn.recursive_surjective_of_scalar_conclusions": {
+      "role": "BRIDGE",
+      "reason": "Packages proved inverse/isometry results for downstream geometry and recursive use."
+    },
+    "JointResponse.Requirements": {
+      "role": "OPTIONAL TARGET",
+      "reason": "Optional target bookkeeping for the C1-C7 necessity route; not required by the direct symmetry/Euler/determinant dimension theorem."
+    },
+    "JointResponse.Prior": {
+      "role": "OPTIONAL TARGET",
+      "reason": "Optional target bookkeeping for the C1-C7 necessity route; not required by the direct symmetry/Euler/determinant dimension theorem."
+    },
+    "JointResponse.Response": {
+      "role": "OPTIONAL TARGET",
+      "reason": "Optional target bookkeeping for the C1-C7 necessity route; not required by the direct symmetry/Euler/determinant dimension theorem."
+    },
+    "JointResponse.NecessityTarget": {
+      "role": "OPTIONAL TARGET",
+      "reason": "Optional target bookkeeping for the C1-C7 necessity route; not required by the direct symmetry/Euler/determinant dimension theorem."
+    },
+    "JointResponse.exhaustion_of_faithful_channel": {
+      "role": "ALTERNATIVE",
+      "reason": "Conditional channel/exhaustion or candidate-exclusion route. Retains its particular channel, rank, or finite-dimensional assumptions; not a new universal DRK requirement."
+    },
+    "JointResponse.exhaustion_of_metric_preserving_channel": {
+      "role": "ALTERNATIVE",
+      "reason": "Conditional channel/exhaustion or candidate-exclusion route. Retains its particular channel, rank, or finite-dimensional assumptions; not a new universal DRK requirement."
+    },
+    "JointResponse.exhaustion_of_finite_metric_channel": {
+      "role": "ALTERNATIVE",
+      "reason": "Conditional channel/exhaustion or candidate-exclusion route. Retains its particular channel, rank, or finite-dimensional assumptions; not a new universal DRK requirement."
+    },
+    "JointResponse.dimension_two_of_metric_preserving_channel": {
+      "role": "ALTERNATIVE",
+      "reason": "Conditional channel/exhaustion or candidate-exclusion route. Retains its particular channel, rank, or finite-dimensional assumptions; not a new universal DRK requirement."
+    },
+    "JointResponse.exhaustion_of_kernel_return": {
+      "role": "ALTERNATIVE",
+      "reason": "Conditional channel/exhaustion or candidate-exclusion route. Retains its particular channel, rank, or finite-dimensional assumptions; not a new universal DRK requirement."
+    },
+    "JointResponse.kernel_defect_of_not_c7": {
+      "role": "ALTERNATIVE",
+      "reason": "Conditional channel/exhaustion or candidate-exclusion route. Retains its particular channel, rank, or finite-dimensional assumptions; not a new universal DRK requirement."
+    },
+    "JointResponse.higher_complex_dimension_kernel_defect": {
+      "role": "ALTERNATIVE",
+      "reason": "Conditional channel/exhaustion or candidate-exclusion route. Retains its particular channel, rank, or finite-dimensional assumptions; not a new universal DRK requirement."
+    },
+    "JointResponse.twoTerm_return_identity": {
+      "role": "MAIN",
+      "reason": "The current skew two-term C7 argument and contradiction; no inherited finite-channel premise is required on this route."
+    },
+    "JointResponse.exhaustion_of_twoTerm_kernel_return": {
+      "role": "MAIN",
+      "reason": "The current skew two-term C7 argument and contradiction; no inherited finite-channel premise is required on this route."
+    },
+    "JointResponse.kernel_defect_of_not_c7_twoTerm": {
+      "role": "MAIN",
+      "reason": "The current skew two-term C7 argument and contradiction; no inherited finite-channel premise is required on this route."
+    },
+    "JointResponse.evaluated_response_c7": {
+      "role": "BRIDGE",
+      "reason": "Applies the established return identity to an absorber constructed as the image of a preserved boundary subspace."
+    },
+    "JointResponse.absorber_mismatch_has_independent_evaluations": {
+      "role": "DIAGNOSTIC",
+      "reason": "Shows the strength of the proposed single-channel identification; does not derive it from the datum."
+    },
+    "JointResponse.single_channel_evaluation_iff_c7": {
+      "role": "DIAGNOSTIC",
+      "reason": "Shows the strength of the proposed single-channel identification; does not derive it from the datum."
+    },
+    "JointResponse.identify_evaluated_absorber": {
+      "role": "ALTERNATIVE",
+      "reason": "Conditional identification using single-channel evaluation; the accompanying audit prevents treating the input as independently derived."
+    },
+    "JointResponse.horizontal_phase_response_positive": {
+      "role": "DIAGNOSTIC",
+      "reason": "Explicit candidate contact-pairing calculation; the identification with the intrinsic joint evaluation remains separate."
+    },
+    "JointResponse.phase_balance_requires_horizontal": {
+      "role": "DIAGNOSTIC",
+      "reason": "Explicit candidate contact-pairing calculation; the identification with the intrinsic joint evaluation remains separate."
+    },
+    "KernelBoundaryResponse.kernel_isometry": {
+      "role": "BRIDGE",
+      "reason": "Canonical covariance calculation consumed by geometric return constructions; not a universal selection theorem."
+    },
+    "KernelBoundaryResponse.kernel_geometricFlow": {
+      "role": "BRIDGE",
+      "reason": "Canonical covariance calculation consumed by geometric return constructions; not a universal selection theorem."
+    },
+    "KernelBoundaryResponse.horizontal_isometry": {
+      "role": "BRIDGE",
+      "reason": "Canonical covariance calculation consumed by geometric return constructions; not a universal selection theorem."
+    },
+    "KernelBoundaryResponse.one_horizontal_zero": {
+      "role": "DIAGNOSTIC",
+      "reason": "Factorization or retained-remainder calculation in a chosen dimension/chart. An extra retained state direction is not automatically a defect in the maintained kernel."
+    },
+    "KernelBoundaryResponse.centered_two_factorization": {
+      "role": "DIAGNOSTIC",
+      "reason": "Factorization or retained-remainder calculation in a chosen dimension/chart. An extra retained state direction is not automatically a defect in the maintained kernel."
+    },
+    "KernelBoundaryResponse.centered_two_return_real_factorization": {
+      "role": "DIAGNOSTIC",
+      "reason": "Factorization or retained-remainder calculation in a chosen dimension/chart. An extra retained state direction is not automatically a defect in the maintained kernel."
+    },
+    "KernelBoundaryResponse.centered_two_response_c7": {
+      "role": "DIAGNOSTIC",
+      "reason": "Factorization or retained-remainder calculation in a chosen dimension/chart. An extra retained state direction is not automatically a defect in the maintained kernel."
+    },
+    "KernelBoundaryResponse.two_horizontal_factorization": {
+      "role": "DIAGNOSTIC",
+      "reason": "Factorization or retained-remainder calculation in a chosen dimension/chart. An extra retained state direction is not automatically a defect in the maintained kernel."
+    },
+    "KernelBoundaryResponse.two_remainder_zero": {
+      "role": "DIAGNOSTIC",
+      "reason": "Factorization or retained-remainder calculation in a chosen dimension/chart. An extra retained state direction is not automatically a defect in the maintained kernel."
+    },
+    "KernelBoundaryResponse.two_return_factorization": {
+      "role": "DIAGNOSTIC",
+      "reason": "Factorization or retained-remainder calculation in a chosen dimension/chart. An extra retained state direction is not automatically a defect in the maintained kernel."
+    },
+    "KernelBoundaryResponse.two_return_real_factorization": {
+      "role": "DIAGNOSTIC",
+      "reason": "Factorization or retained-remainder calculation in a chosen dimension/chart. An extra retained state direction is not automatically a defect in the maintained kernel."
+    },
+    "KernelBoundaryResponse.two_return_exists_real_coefficients": {
+      "role": "DIAGNOSTIC",
+      "reason": "Factorization or retained-remainder calculation in a chosen dimension/chart. An extra retained state direction is not automatically a defect in the maintained kernel."
+    },
+    "KernelBoundaryResponse.two_response_c7": {
+      "role": "DIAGNOSTIC",
+      "reason": "Factorization or retained-remainder calculation in a chosen dimension/chart. An extra retained state direction is not automatically a defect in the maintained kernel."
+    },
+    "KernelBoundaryResponse.third_horizontal": {
+      "role": "DIAGNOSTIC",
+      "reason": "Factorization or retained-remainder calculation in a chosen dimension/chart. An extra retained state direction is not automatically a defect in the maintained kernel."
+    },
+    "KernelBoundaryResponse.third_remainder": {
+      "role": "DIAGNOSTIC",
+      "reason": "Factorization or retained-remainder calculation in a chosen dimension/chart. An extra retained state direction is not automatically a defect in the maintained kernel."
+    },
+    "KernelBoundaryResponse.third_remainder_survives": {
+      "role": "DIAGNOSTIC",
+      "reason": "Factorization or retained-remainder calculation in a chosen dimension/chart. An extra retained state direction is not automatically a defect in the maintained kernel."
+    },
+    "KernelGeometryBridge.actual_hasFDerivAt_of_twoTerm_action": {
+      "role": "SUPPORT",
+      "reason": "Step 05 regularity/transport helper from a verified local two-term formula. A support result, not an extra selection condition; compiled callers are reported separately."
+    },
+    "KernelGeometryBridge.admitted_variation_iterate_of_twoTerm_action": {
+      "role": "SUPPORT",
+      "reason": "Step 05 regularity/transport helper from a verified local two-term formula. A support result, not an extra selection condition; compiled callers are reported separately."
+    },
+    "KernelGeometryBridge.linearReturn": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryBridge.actual_local_geometry_of_scalar_action": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryBridge.admitted_isometry_of_scalar_action": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryBridge.admitted_covering_of_scalar_action": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryBridge.admitted_recursive_covering_of_scalar_action": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryBridge.admitted_covering_of_stable_presentations": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryBridge.carried_isometry_of_kernel_symmetry": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryBridge.ballReturn": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryBridge.ballReturn_localHomeomorph": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryBridge.ballReturn_covering": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryBridge.ballReturn_kernel": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryBridge.ballReturn_kernelJet": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryBridge.ballReturn_readout": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryBridge.ballReturn_kernelSection": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryBridge.ballEvolution_covering": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryBridge.ballEvolution_kernel": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryBridge.CH2Return": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryBridge.CH2Return_kernel": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryBridge.CH2Return_distance": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryBridge.carried_CH2_symmetry": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryBridge.carried_CH2_recursive_symmetry": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryBridge.CH2Return_covering": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryBridge.CH2_recursive_covering": {
+      "role": "BRIDGE",
+      "reason": "Connects an established scalar/canonical return to an actual action, internal kernel, geometry, or recursive covering. Its verified realization formula remains explicit."
+    },
+    "KernelGeometryCover.MetricFromKernel": {
+      "role": "BRIDGE",
+      "reason": "Connects exact kernel comparisons or the existing admitted action to metric/covering conclusions. Keep the relevant metric, point-action, chart, and completeness inputs visible."
+    },
+    "KernelGeometryCover.covering_of_exact_kernel": {
+      "role": "BRIDGE",
+      "reason": "Connects exact kernel comparisons or the existing admitted action to metric/covering conclusions. Keep the relevant metric, point-action, chart, and completeness inputs visible."
+    },
+    "KernelGeometryCover.surjective_covering_of_exact_kernel": {
+      "role": "BRIDGE",
+      "reason": "Connects exact kernel comparisons or the existing admitted action to metric/covering conclusions. Keep the relevant metric, point-action, chart, and completeness inputs visible."
+    },
+    "KernelGeometryCover.point_kernel_return_of_scalar_conclusions": {
+      "role": "BRIDGE",
+      "reason": "Connects exact kernel comparisons or the existing admitted action to metric/covering conclusions. Keep the relevant metric, point-action, chart, and completeness inputs visible."
+    },
+    "KernelGeometryCover.point_covering_of_scalar_conclusions": {
+      "role": "BRIDGE",
+      "reason": "Connects exact kernel comparisons or the existing admitted action to metric/covering conclusions. Keep the relevant metric, point-action, chart, and completeness inputs visible."
+    },
+    "KernelGeometryCover.admittedReturn": {
+      "role": "BRIDGE",
+      "reason": "Connects exact kernel comparisons or the existing admitted action to metric/covering conclusions. Keep the relevant metric, point-action, chart, and completeness inputs visible."
+    },
+    "KernelGeometryCover.admittedReturn_surjective": {
+      "role": "BRIDGE",
+      "reason": "Connects exact kernel comparisons or the existing admitted action to metric/covering conclusions. Keep the relevant metric, point-action, chart, and completeness inputs visible."
+    },
+    "KernelGeometryCover.admitted_covering_of_exact_kernel": {
+      "role": "BRIDGE",
+      "reason": "Connects exact kernel comparisons or the existing admitted action to metric/covering conclusions. Keep the relevant metric, point-action, chart, and completeness inputs visible."
+    },
+    "KernelGeometryCover.admitted_covering_of_scalar_conclusions": {
+      "role": "BRIDGE",
+      "reason": "Connects exact kernel comparisons or the existing admitted action to metric/covering conclusions. Keep the relevant metric, point-action, chart, and completeness inputs visible."
+    },
+    "KernelGeometryCover.admitted_covering_of_maintained_kernel": {
+      "role": "BRIDGE",
+      "reason": "Connects exact kernel comparisons or the existing admitted action to metric/covering conclusions. Keep the relevant metric, point-action, chart, and completeness inputs visible."
+    },
+    "KernelGeometryCover.admitted_recursive_covering_of_scalar_conclusions": {
+      "role": "BRIDGE",
+      "reason": "Connects exact kernel comparisons or the existing admitted action to metric/covering conclusions. Keep the relevant metric, point-action, chart, and completeness inputs visible."
+    },
+    "KernelGeometryCover.CH2_surjective_covering_with_readout": {
+      "role": "BRIDGE",
+      "reason": "Connects exact kernel comparisons or the existing admitted action to metric/covering conclusions. Keep the relevant metric, point-action, chart, and completeness inputs visible."
+    },
+    "KernelGeometryCover.CH2_surjective_covering": {
+      "role": "BRIDGE",
+      "reason": "Connects exact kernel comparisons or the existing admitted action to metric/covering conclusions. Keep the relevant metric, point-action, chart, and completeness inputs visible."
+    },
+    "KernelGeometryCover.CH2_global_homeomorph": {
+      "role": "BRIDGE",
+      "reason": "Connects exact kernel comparisons or the existing admitted action to metric/covering conclusions. Keep the relevant metric, point-action, chart, and completeness inputs visible."
+    },
+    "KernelGeometryCover.covering_of_complete_isometry": {
+      "role": "ALTERNATIVE",
+      "reason": "Complete-copy route to a covering/global inverse. A complete source and local-chart hypotheses remain explicit; onto admitted returns have a shorter route."
+    },
+    "KernelGeometryCover.surjective_of_complete_isometry": {
+      "role": "ALTERNATIVE",
+      "reason": "Complete-copy route to a covering/global inverse. A complete source and local-chart hypotheses remain explicit; onto admitted returns have a shorter route."
+    },
+    "KernelGeometryCover.completeCopyHomeomorph": {
+      "role": "ALTERNATIVE",
+      "reason": "Complete-copy route to a covering/global inverse. A complete source and local-chart hypotheses remain explicit; onto admitted returns have a shorter route."
+    },
+    "KernelGeometryMeasure.admitted_recursive_metric_measure": {
+      "role": "BRIDGE",
+      "reason": "Connects the same actual return to a fixed kernel-weighted Hausdorff measure and normalization rigidity. Identifying the manuscript measure and proving analytic reproduction remain open."
+    },
+    "KernelGeometryMeasure.maintained_kernel_return": {
+      "role": "BRIDGE",
+      "reason": "Connects the same actual return to a fixed kernel-weighted Hausdorff measure and normalization rigidity. Identifying the manuscript measure and proving analytic reproduction remain open."
+    },
+    "KernelGeometryMeasure.recursive_maintained_geometry": {
+      "role": "BRIDGE",
+      "reason": "Connects the same actual return to a fixed kernel-weighted Hausdorff measure and normalization rigidity. Identifying the manuscript measure and proving analytic reproduction remain open."
+    },
+    "KernelGeometryMeasure.scale_eq_one_after_measure_transport": {
+      "role": "BRIDGE",
+      "reason": "Connects the same actual return to a fixed kernel-weighted Hausdorff measure and normalization rigidity. Identifying the manuscript measure and proving analytic reproduction remain open."
+    },
+    "QuadraticEuler.cyclicEquiv": {
+      "role": "ALTERNATIVE",
+      "reason": "Earlier cyclic-response route; its exhaustion/cyclicity input must not be silently imposed on the whole produced state."
+    },
+    "QuadraticEuler.cyclic_complex_dimension": {
+      "role": "ALTERNATIVE",
+      "reason": "Earlier cyclic-response route; its exhaustion/cyclicity input must not be silently imposed on the whole produced state."
+    },
+    "QuadraticEuler.dimension_two_of_cyclic_response": {
+      "role": "ALTERNATIVE",
+      "reason": "Earlier cyclic-response route; its exhaustion/cyclicity input must not be silently imposed on the whole produced state."
+    },
+    "QuadraticEuler.joint_scalar_horizontal_restriction": {
+      "role": "ALTERNATIVE",
+      "reason": "Earlier cyclic-response route; its exhaustion/cyclicity input must not be silently imposed on the whole produced state."
+    },
+    "QuadraticReturn.complex_classification": {
+      "role": "ALTERNATIVE",
+      "reason": "Older classification starting from a two-dimensional generated algebra and positive periodic return, instead of deriving the algebra dimension from the newer invariant."
+    },
+    "BoundaryTest.central_iff_horizontal_zero": {
+      "role": "DIAGNOSTIC",
+      "reason": "Family/candidate boundary test; helps assess the geometric response count without establishing full DRK selection."
+    },
+    "BoundaryTest.horizontal_complex_dimension": {
+      "role": "DIAGNOSTIC",
+      "reason": "Family/candidate boundary test; helps assess the geometric response count without establishing full DRK selection."
+    },
+    "BoundaryTest.ch3_center_test": {
+      "role": "DIAGNOSTIC",
+      "reason": "Family/candidate boundary test; helps assess the geometric response count without establishing full DRK selection."
+    },
+    "BoundaryTest.invariant_real_linear_readout_zero": {
+      "role": "DIAGNOSTIC",
+      "reason": "Family/candidate boundary test; helps assess the geometric response count without establishing full DRK selection."
+    }
+  },
+  "steps": {
+    "1": {
+      "role": "MAIN",
+      "reason": "The structural datum and exact return are the starting contract."
+    },
+    "2": {
+      "role": "MAIN",
+      "reason": "Defines admitted recursive reproduction for the same action."
+    },
+    "3": {
+      "role": "MAIN",
+      "reason": "Exact representative and proper carriage constrain an admitted return."
+    },
+    "4": {
+      "role": "MAIN",
+      "reason": "Ordinary histories and state recursion; no derivative transport is needed."
+    },
+    "5": {
+      "role": "SUPPORT",
+      "reason": "Technical machinery for differentiating recursion. Used by Steps 06, 07 and 16; the special two-term wrapper is an available helper, not a required selection premise."
+    },
+    "6": {
+      "role": "BRIDGE",
+      "reason": "Retains the actual produced-state response in Sigma-prime. No rank, cyclicity or generated-line restriction follows from this retention."
+    },
+    "7": {
+      "role": "MAIN",
+      "reason": "Stationarity and joint balance feed the scalar-return argument; the recursive version uses Step 05 support."
+    },
+    "8": {
+      "role": "BRIDGE",
+      "reason": "Connects analytic presentation limits to the actual pair output."
+    },
+    "9": {
+      "role": "BRIDGE",
+      "reason": "Supplies a phase tangent in a complex realization; its nonzero joint contribution still needs identification."
+    },
+    "10": {
+      "role": "BRIDGE",
+      "reason": "Constructs kernel views and an auxiliary basis integral; the point-weight obstruction is diagnostic.",
+      "logic_roles": [
+        "BRIDGE",
+        "BRIDGE",
+        "BRIDGE",
+        "DIAGNOSTIC"
+      ]
+    },
+    "11": {
+      "role": "MAIN",
+      "reason": "Exact normalization at a fixed reproducing measure; not itself a construction of that measure.",
+      "logic_roles": [
+        "SUPPORT",
+        "SUPPORT",
+        "MAIN",
+        "MAIN"
+      ]
+    },
+    "12": {
+      "role": "MAIN",
+      "reason": "Exact Gram reproduction gives the operator identity."
+    },
+    "13": {
+      "role": "MAIN",
+      "reason": "The kernel-preserving flow gives the skew generator."
+    },
+    "14": {
+      "role": "MAIN",
+      "reason": "The two-term invariant yields quadratic closure from nontrivial exact return."
+    },
+    "15": {
+      "role": "MAIN",
+      "reason": "Constructs the return-generated complex algebra and Euler return."
+    },
+    "16": {
+      "role": "MAIN",
+      "reason": "Packages scalar conclusions and retained response over the actual state history. This assembly is not a dependency of the standalone scalar theorem or direct matrix dimension theorem."
+    },
+    "17": {
+      "role": "SUPPORT",
+      "reason": "Audits which inputs supply which conclusions; not an additional mathematical requirement.",
+      "logic_roles": [
+        "SUPPORT",
+        "SUPPORT",
+        "SUPPORT",
+        "SUPPORT",
+        "SUPPORT",
+        "SUPPORT"
+      ]
+    },
+    "18": {
+      "role": "MAIN",
+      "reason": "C7 is equality of a specified boundary subspace and absorber; it is distinct from retaining the whole produced response in Sigma-prime."
+    },
+    "19": {
+      "role": "MAIN",
+      "reason": "Established non-C7 defect contradiction for the specified boundary subspace. Its containment premise is local to this route, not a restriction on all produced content."
+    },
+    "20": {
+      "role": "BRIDGE",
+      "reason": "Applies the contradiction/scalar results at the actual recursive events."
+    },
+    "21": {
+      "role": "BRIDGE",
+      "reason": "Constructs an evaluated-image absorber and proves its equality, with boundary preservation explicit."
+    },
+    "22": {
+      "role": "DIAGNOSTIC",
+      "reason": "Shows why a single-channel premise cannot silently supply the missing primitive identification."
+    },
+    "23": {
+      "role": "MAIN",
+      "reason": "C7-based dimension route for a generated boundary absorber. Its algebraic orbit and boundary count are not inputs to the direct matrix route."
+    },
+    "24": {
+      "role": "DIAGNOSTIC",
+      "reason": "Dimension-specific candidate factorization; not a proof that all admissible realizations have this dimension.",
+      "logic_roles": [
+        "DIAGNOSTIC",
+        "DIAGNOSTIC",
+        "DIAGNOSTIC"
+      ]
+    },
+    "25": {
+      "role": "SUPPORT",
+      "reason": "Inverse/isometry and endpoint tools for geometry after exact return is established."
+    },
+    "26": {
+      "role": "BRIDGE",
+      "reason": "Connects kernel comparisons to metric and covering claims under geometric realization inputs.",
+      "logic_roles": [
+        "BRIDGE",
+        "BRIDGE",
+        "BRIDGE",
+        "ALTERNATIVE",
+        "ALTERNATIVE"
+      ]
+    },
+    "27": {
+      "role": "BRIDGE",
+      "reason": "Available bridges from a verified actual-action formula. Availability and actual downstream calls are recorded separately."
+    },
+    "28": {
+      "role": "BRIDGE",
+      "reason": "Connects the explicit canonical return to its charts, kernel and distance."
+    },
+    "29": {
+      "role": "DIAGNOSTIC",
+      "reason": "Boundary-center and dimension tests in an explicit family."
+    },
+    "30": {
+      "role": "DIAGNOSTIC",
+      "reason": "Candidate measure normalization/divergence calculations."
+    },
+    "31": {
+      "role": "ALTERNATIVE",
+      "reason": "Optional scalar-defect/Riesz construction; not an added DRK necessity."
+    },
+    "32": {
+      "role": "ALTERNATIVE",
+      "reason": "Earlier quadratic/periodic/cyclic routes; preserve their extra inputs and any reused helpers."
+    },
+    "33": {
+      "role": "DIAGNOSTIC",
+      "reason": "Future-detection and idempotence diagnostics. Their extra hypotheses do not follow merely from exact kernel return.",
+      "logic_roles": [
+        "SUPPORT",
+        "ALTERNATIVE",
+        "DIAGNOSTIC"
+      ]
+    },
+    "34": {
+      "role": "OPTIONAL TARGET",
+      "reason": "Optional necessity/selection packaging. The direct matrix dimension route uses the established Euler quadratic, horizontal covariance and determinant-one flow; no additional full-response or exhaustion hypothesis is supplied."
+    },
+    "35": {
+      "role": "DIAGNOSTIC",
+      "reason": "Explicit CH2 Lie brackets and dimension; does not establish uniqueness among realizations.",
+      "logic_roles": [
+        "SUPPORT",
+        "DIAGNOSTIC",
+        "DIAGNOSTIC",
+        "DIAGNOSTIC",
+        "DIAGNOSTIC",
+        "BRIDGE"
+      ]
+    },
+    "36": {
+      "role": "BRIDGE",
+      "reason": "Connects the kernel inside the state to its evaluated symmetries."
+    },
+    "37": {
+      "role": "BRIDGE",
+      "reason": "Connects exact comparisons to the whole-state metric and a fixed measure; intended measure identification remains explicit.",
+      "logic_roles": [
+        "BRIDGE",
+        "BRIDGE",
+        "SUPPORT",
+        "SUPPORT",
+        "BRIDGE",
+        "BRIDGE",
+        "BRIDGE"
+      ]
+    }
+  },
+  "notes": [
+    "Roles are editorial routing labels, not axioms, proof status, or claims of mathematical necessity.",
+    "SUPPORT can be required by an existing proof and must not be deleted merely because it is supporting.",
+    "Compiler references establish use in the current checked implementation. No callers does not imply uselessness; final exported theorems often have none.",
+    "A BRIDGE label does not assert that the intended realization has instantiated all its inputs.",
+    "The review retains its step numbers and all existing FOL and English statements.",
+    "The five OPTIONAL TARGET declarations are not prerequisites of every selection proof. The direct matrix route in output/pdf/kernel-state-tests/IsotropicSelection.lean bypasses them and C7; it derives dimension two from the same represented Euler quadratic, uniform horizontal covariance and determinant-one Euler flow. It has no additional full geometric response or exhaustion premise.",
+    "Response retained in Sigma-prime is the pair-response component statement, not a boundary exhaustion or generated-line condition. A state history and a generated algebra orbit are different constructions. Neither is a premise of the direct matrix dimension theorem."
+  ]
+}

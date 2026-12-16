@@ -1,0 +1,111 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-incidence/NativeIncidenceVolume.lean:35:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Stretch ?m.106 (ChartMap.E ?C) (ChartMap.F ?C) (ChartMap.xy ?C ?a ?b) (ChartMap.xy ?C ?c ?d) (ChartMap.xy ?C ?p ?q) ?z
+in the target expression
+  Stretch Q (C.xy 1 0) C.F (C.xy a b) (C.xy c d) (C.xy 1 0) p ↔ p = C.xy (r * (1 + a * star c)) (r * (b * star c))
+
+X : Type
+Q : X → X → Prop
+C : ChartMap Q
+a b c d : Scalar
+z : X
+r : Scalar := 1 + (a * star c + b * star d)
+p : X
+⊢ Stretch Q (C.xy 1 0) C.F (C.xy a b) (C.xy c d) (C.xy 1 0) p ↔ p = C.xy (r * (1 + a * star c)) (r * (b * star c))
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-incidence/NativeIncidenceVolume.lean:40:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Stretch ?m.160 (ChartMap.E ?C) (ChartMap.F ?C) (ChartMap.xy ?C ?a ?b) (ChartMap.xy ?C ?c ?d) (ChartMap.xy ?C ?p ?q) ?z
+in the target expression
+  Stretch Q C.E (C.xy 0 1) (C.xy a b) (C.xy c d) (C.xy 0 1) q ↔ q = C.xy (r * (a * star d)) (r * (1 + b * star d))
+
+X : Type
+Q : X → X → Prop
+C : ChartMap Q
+a b c d : Scalar
+z : X
+r : Scalar := 1 + (a * star c + b * star d)
+he : ∀ (p : X), Stretch Q C.E C.F (C.xy a b) (C.xy c d) C.E p ↔ p = C.xy (r * (1 + a * star c)) (r * (b * star c))
+q : X
+⊢ Stretch Q C.E (C.xy 0 1) (C.xy a b) (C.xy c d) (C.xy 0 1) q ↔ q = C.xy (r * (a * star d)) (r * (1 + b * star d))
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-incidence/NativeIncidenceVolume.lean:44:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  r * (1 + a * star c) * (r * (1 + b * star d)) - r * (b * star c) * (r * (a * star d))
+in the target expression
+  (∃ p q,
+      p = C.xy (r * (1 + a * star c)) (r * (b * star c)) ∧
+        q = C.xy (r * (a * star d)) (r * (1 + b * star d)) ∧ Area Q C.E C.F p q z) ↔
+    z = C.axisPoint ((1 + (a * star c + b * star d)) ^ 3)
+
+X : Type
+Q : X → X → Prop
+C : ChartMap Q
+a b c d : Scalar
+z : X
+r : Scalar := 1 + (a * star c + b * star d)
+he : ∀ (p : X), Stretch Q C.E C.F (C.xy a b) (C.xy c d) C.E p ↔ p = C.xy (r * (1 + a * star c)) (r * (b * star c))
+hf : ∀ (q : X), Stretch Q C.E C.F (C.xy a b) (C.xy c d) C.F q ↔ q = C.xy (r * (a * star d)) (r * (1 + b * star d))
+⊢ (∃ p q,
+      p = C.xy (r * (1 + a * star c)) (r * (b * star c)) ∧
+        q = C.xy (r * (a * star d)) (r * (1 + b * star d)) ∧ Area Q C.E C.F p q z) ↔
+    z = C.axisPoint ((1 + (a * star c + b * star d)) ^ 3)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-incidence/NativeIncidenceVolume.lean:43:26: error: This simp argument is unused:
+  exists_eq_left
+
+Hint: Omit it from the simp argument list.
+  simp only [̵V̵o̵l̵u̵m̵e̵,̵h̵e̵,̵h̵f̵,̵e̵x̵i̵s̵t̵s̵_̵e̵q̵_̵l̵e̵f̵t̵,̵a̵r̵e̵a̵_̵i̵f̵f̵]̵[̲V̲o̲l̲u̲m̲e̲,̲ ̲h̲e̲,̲ ̲h̲f̲,̲ ̲a̲r̲e̲a̲_̲i̲f̲f̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-incidence/NativeIncidenceVolume.lean:43:41: error: This simp argument is unused:
+  area_iff
+
+Hint: Omit it from the simp argument list.
+  simp only [̵V̵o̵l̵u̵m̵e̵,̵h̵e̵,̵h̵f̵,̵e̵x̵i̵s̵t̵s̵_̵e̵q̵_̵l̵e̵f̵t̵,̵a̵r̵e̵a̵_̵i̵f̵f̵]̵[̲V̲o̲l̲u̲m̲e̲,̲ ̲h̲e̲,̲ ̲h̲f̲,̲ ̲e̲x̲i̲s̲t̲s̲_̲e̲q̲_̲l̲e̲f̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-incidence/NativeIncidenceVolume.lean:64:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 + (-a * star c + -b * star d)
+in the target expression
+  (∃ o w h,
+      o = C.axisPoint 0 ∧
+        AddPoint Q C.E C.F (C.xy a b) w o ∧ Volume Q C.E C.F w (C.xy c d) h ∧ Reciprocal Q C.E C.F h z) ↔
+    z = C.axisPoint ((1 - (a * star c + b * star d)) ^ 3)⁻¹
+
+case false
+X : Type
+Q : X → X → Prop
+C : ChartMap Q
+a b c d : Scalar
+z : X
+hop : ∀ (w : X), AddPoint Q C.E C.F (C.xy a b) w (C.axisPoint 0) ↔ w = C.xy (-a) (-b)
+⊢ (∃ o w h,
+      o = C.axisPoint 0 ∧
+        AddPoint Q C.E C.F (C.xy a b) w o ∧ Volume Q C.E C.F w (C.xy c d) h ∧ Reciprocal Q C.E C.F h z) ↔
+    z = C.axisPoint ((1 - (a * star c + b * star d)) ^ 3)⁻¹
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-incidence/NativeIncidenceVolume.lean:63:24: error: This simp argument is unused:
+  exists_eq_left
+
+Hint: Omit it from the simp argument list.
+  simp only [̵C̵.̵o̵r̵i̵g̵i̵n̵,̵e̵x̵i̵s̵t̵s̵_̵e̵q̵_̵l̵e̵f̵t̵,̵h̵o̵p̵,̵v̵o̵l̵u̵m̵e̵_̵i̵f̵f̵,̵C̵.̵r̵e̵c̵i̵p̵r̵o̵c̵a̵l̵]̵[̲C̲.̲o̲r̲i̲g̲i̲n̲,̲ ̲h̲o̲p̲,̲ ̲v̲o̲l̲u̲m̲e̲_̲i̲f̲f̲,̲ ̲C̲.̲r̲e̲c̲i̲p̲r̲o̲c̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-incidence/NativeIncidenceVolume.lean:63:39: error: This simp argument is unused:
+  hop
+
+Hint: Omit it from the simp argument list.
+  simp only [C.origin, ̲exists_eq_left,h̵o̵p̵,̵ ̲volume_iff, ̲C.reciprocal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-incidence/NativeIncidenceVolume.lean:63:43: error: This simp argument is unused:
+  volume_iff
+
+Hint: Omit it from the simp argument list.
+  simp only [̵C̵.̵o̵r̵i̵g̵i̵n̵,̵e̵x̵i̵s̵t̵s̵_̵e̵q̵_̵l̵e̵f̵t̵,̵h̵o̵p̵,̵v̵o̵l̵u̵m̵e̵_̵i̵f̵f̵,̵C̵.̵r̵e̵c̵i̵p̵r̵o̵c̵a̵l̵]̵[̲C̲.̲o̲r̲i̲g̲i̲n̲,̲ ̲e̲x̲i̲s̲t̲s̲_̲e̲q̲_̲l̲e̲f̲t̲,̲ ̲h̲o̲p̲,̲ ̲C̲.̲r̲e̲c̲i̲p̲r̲o̲c̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-incidence/NativeIncidenceVolume.lean:63:54: error: This simp argument is unused:
+  C.reciprocal
+
+Hint: Omit it from the simp argument list.
+  simp only [̵C̵.̵o̵r̵i̵g̵i̵n̵,̵e̵x̵i̵s̵t̵s̵_̵e̵q̵_̵l̵e̵f̵t̵,̵h̵o̵p̵,̵v̵o̵l̵u̵m̵e̵_̵i̵f̵f̵,̵C̵.̵r̵e̵c̵i̵p̵r̵o̵c̵a̵l̵]̵[̲C̲.̲o̲r̲i̲g̲i̲n̲,̲ ̲e̲x̲i̲s̲t̲s̲_̲e̲q̲_̲l̲e̲f̲t̲,̲ ̲h̲o̲p̲,̲ ̲v̲o̲l̲u̲m̲e̲_̲i̲f̲f̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Concise.NativeIncidenceDiagram.Volume' does not depend on any axioms
+'Concise.NativeIncidenceDiagram.SignedVolume' does not depend on any axioms
+'Concise.NativeIncidenceDiagram.volume_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,92 @@
+{
+  "status": "Independent intrinsic bits reading, logic and entry review passed",
+  "unresolved": [],
+  "findings": [
+    "TableConjunction, TableDisjunction and TableNegation quantify over source marks and apply StripBoth, StripEither and StripComplement on Links K. For represented inputs, read_binary and read_negation translate any such witness through its own source and use the supplied source for the converse. These definitions omit ReadsBit and VerifiedBit from their dependencies. They still use Lean propositions and quantifiers.",
+    "TableImplication composes negation with disjunction at an existential intermediate point. The equivalence with reading P → R requires readings of P and R. The proof obtains P ∨ ¬P from the antecedent reading and uses that disjunction both to justify the implication law and to construct a reading of ¬P. It assumes no global excluded middle.",
+    "Under OrbitSource, existence of a reading of P is equivalent to P ∨ ¬P. BitCoverage is therefore equivalent to excluded middle for every proposition. This equivalence supplies neither universal coverage nor a decision procedure. A reading is unique when it exists. For two represented propositions, logical equivalence is equivalent to equality of their reading points. ReadsBit.convert and bit_self alone need no source.",
+    "VerifiedBit requires a reading at a unit point. The proof of P supplies the witness e under OrbitSource, while a verified reading yields P. The four table laws assume bit inputs and characterize each candidate output by bit membership and its unit condition. Modus ponens requires AtUnit K x, AtBit K y, TableImplication K x y z and AtUnit K z. The separate proof_step obtains R from the two proposition readings and the corresponding unit and implication evidence.",
+    "intrinsic_recovery constructs OrbitSource from ProbeFrame K e f o, OrbitSeparated K e, Thin (Links K) and PathEquation K e f o (K e e). IntrinsicChart packages DirectMeasurements, DirectOperations, the equivalence of SymmetryInverse and StripInverse, StripTruth, BitAlgebra, the bit and unit characterizations and PointLogic. The inverse equivalence alone supplies no inverse witness. Recovery remains conditional on the stated source data.",
+    "OrbitSource.readback applies verified to existing proofs of the source, its intrinsic chart, the verification equivalence and the pointwise modus ponens rule. It neither constructs an independent source nor proves its own soundness from the table. It is a separate result from intrinsic_recovery."
+  ],
+  "verification": {
+    "mode": "Read the three assigned sources and checked the current files against the recorded strict builds, inventories, replay reports and fresh build log. No rebuild performed in this review.",
+    "modules": 3,
+    "theorems": 17,
+    "definitions": 8,
+    "structures": 0,
+    "generated_matchers": 4,
+    "empty_owner_axiom_lists": 29,
+    "strict_log_axiom_reports": 25,
+    "direct_dependency_hashes_including_Init": 6,
+    "distinct_direct_dependencies": 4,
+    "latest_attempts": {
+      "NativeIntrinsicBitsEntry.lean": "0001",
+      "NativeIntrinsicBitsLogic.lean": "0001",
+      "NativeIntrinsicBitsRead.lean": "0001"
+    },
+    "collector_attempts": {
+      "BitsAxioms": "0001",
+      "KernelReplay": "0001"
+    },
+    "dependencies_including_root": {
+      "OrbitSource.point_logic": 1171,
+      "OrbitSource.intrinsic_chart": 1252,
+      "intrinsic_recovery": 1253,
+      "OrbitSource.readback": 1253,
+      "OrbitSource.verified": 1141,
+      "OrbitSource.coverage_iff": 1143,
+      "bit_self": 21,
+      "OrbitSource.table_laws": 1161,
+      "OrbitSource.modus_ponens": 1162,
+      "OrbitSource.proof_step": 1160,
+      "OrbitSource.represented_iff": 1143,
+      "OrbitSource.readable": 1141,
+      "OrbitSource.unique_bit": 1141,
+      "OrbitSource.read_binary": 1148,
+      "OrbitSource.read_negation": 1148,
+      "ReadsBit.convert": 26,
+      "OrbitSource.read_implication": 1159
+    },
+    "assigned_theorem_dependency_union": 1255,
+    "full_dependency_union": 1257,
+    "empty_kernel_replays": {
+      "initial": {
+        "roots": 18,
+        "submitted": 92,
+        "inductives": 13,
+        "extra_recursors": 13,
+        "checked_size": 105,
+        "assigned_declarations": 5
+      },
+      "intrinsic": {
+        "roots": 1,
+        "submitted": 1253,
+        "inductives": 34,
+        "extra_recursors": 29,
+        "checked_size": 1282,
+        "assigned_declarations": 27
+      },
+      "all": {
+        "roots": 41,
+        "submitted": 1257,
+        "inductives": 34,
+        "extra_recursors": 29,
+        "checked_size": 1286,
+        "assigned_declarations": 29
+      }
+    },
+    "checks": [
+      "Matched source and compiler hashes, archived snapshots, warning-as-error commands, working directory, path order, direct dependency paths and hashes, output logs, unchanged inputs, zero exit codes and archived and active artifacts for the three modules and both collectors.",
+      "Matched source theorem names, lines, public visibility, pretty-printed types and empty axiom lists with the theorem index and ownership report. Checked the kinds, types and modules of all 29 declarations, including the four generated matchers. All 25 explicit declarations have individual axiom-free reports. The recorded import inventory contains no Mathlib or Drk module.",
+      "Checked the dependency and project-name lists, inclusion of nested recorded closures and union against the transitive inventory. No Bool, Nat, Int, List, Rat, Float, Classical or sorryAx occurs as a separate identifier in the recorded dependency names, owner modules or types. The assigned proof closures include AxisCover, Sweep and StripPower and omit the exact names Scan, Three, Cover, UnitCoverage, Settled and Numeral. These checks concern proof dependencies, not the implementation of the audit tools.",
+      "Each recorded replay starts from an empty environment with zero trust and zero imports. Matched the root kinds and sets, dependency unions, inductives, generated recursors, checked sizes and log lines. No axiom, opaque or quotient declaration occurs in the transitive inventory. The recorded fresh build reports identical owner and replay inventories.",
+      "The initial family includes the four table operations and VerifiedBit from this group. The intrinsic run includes all assigned declarations except OrbitSource.proof_step and OrbitSource.readback. The full replay includes all 29. The closures for intrinsic_recovery and OrbitSource.readback each extend the closure for OrbitSource.intrinsic_chart by their respective root alone."
+    ]
+  },
+  "reviewed_files": {
+    "NativeIntrinsicBitsEntry.lean": "1a5cfcb2f4726efb77da3f5430dfec1ec40bc966184afaf22014cee52ce92e96",
+    "NativeIntrinsicBitsLogic.lean": "6d64f86c4bca89a610925a1d72bee842618d60334458021b3dcec7ba79f89150",
+    "NativeIntrinsicBitsRead.lean": "5071d1a9c833f805ccc67509b4518ea56ee21050cd920f009700efa504e2458c"
+  }
+}

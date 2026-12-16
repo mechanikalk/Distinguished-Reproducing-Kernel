@@ -1,0 +1,109 @@
+{
+  "status": "passed-source-scope-review",
+  "unresolved": [],
+  "scope": "Read-only review of three generic syntax/sentence/codec sources and strict build lineage; no mathematical acceptance, complete semantic equivalence, membership or fresh AX audit is claimed.",
+  "sources": {
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointSyntax.lean": "5f2f133162ad3fae9ad51dfb2faf520e972cc04da79a248c71ea3caf53ca706a",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointSentence.lean": "1bae4dd28657639123d8fe449c1d7d8d789097242bd00078094650f44506435e",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointCodecs.lean": "f85629103c39b5f30d4da22930e9e1a301c66ee5c87b2a955b276616c331330c"
+  },
+  "build_evidence": {
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/build-2/inputs.json": "38f39c52c17529f7a8aa94711e8cfe4c9a99a605eb07bdbca97866fd6d808458",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/build-2/result.json": "187e163c644000d0fb75a098ad3c70e48e4671c474d38de3fa802604fec76844",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/codecs-build-2/inputs.json": "fa8ac89043a3f9112d7645d09ea85e73fe08edef55f70d821f870ef680f5807c",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/codecs-build-2/result.json": "9f11dfe35e32416871d12a80b736e8f91f2b8a4f3d9341dbf53044b866819073"
+  },
+  "findings": [
+    {
+      "id": "typed_grammar",
+      "location": {
+        "path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointSyntax.lean",
+        "line": 9,
+        "sha256": "5f2f133162ad3fae9ad51dfb2faf520e972cc04da79a248c71ea3caf53ca706a"
+      },
+      "finding": "Generic scalar/boolean/index, product, function and list types; terms include lambda/application, finite sums and typed conditionals. Formula equality is polymorphic over successfully inferred matching types, including entire functions and products."
+    },
+    {
+      "id": "binder_handling",
+      "location": {
+        "path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointSyntax.lean",
+        "line": 95,
+        "sha256": "5f2f133162ad3fae9ad51dfb2faf520e972cc04da79a248c71ea3caf53ca706a"
+      },
+      "finding": "Named construction variables are converted to de Bruijn indices; entering lambda, map/sum body and formula binders increments depth; existing escaping bound indices are shifted. The actual sentence uses distinct reserved names0..14 with nested scopes, and the compiled closed well-formedness theorem rejects escaping free/bound variables."
+    },
+    {
+      "id": "syntax_only",
+      "location": {
+        "path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointSyntax.lean",
+        "line": 85,
+        "sha256": "5f2f133162ad3fae9ad51dfb2faf520e972cc04da79a248c71ea3caf53ca706a"
+      },
+      "finding": "wellFormed is only structural/type checking. It does not establish formula truth, proof validity or a derived semantic interpretation. No trusted geometric theorem-name constructor occurs."
+    },
+    {
+      "id": "raw_generation",
+      "location": {
+        "path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointSentence.lean",
+        "line": 54,
+        "sha256": "1bae4dd28657639123d8fe449c1d7d8d789097242bd00078094650f44506435e"
+      },
+      "finding": "Raw state content is explicitly required at every Index to equal some finite list of coefficient/kernel rows; this replaces the source State section-span subtype in intended raw semantics. Exact equivalence to that source subtype still requires a semantic theorem."
+    },
+    {
+      "id": "same_companion",
+      "location": {
+        "path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointSentence.lean",
+        "line": 89,
+        "sha256": "1bae4dd28657639123d8fe449c1d7d8d789097242bd00078094650f44506435e"
+      },
+      "finding": "A single existential companion supplies orthogonality/determinant and every return-field/content occurrence. Kernel carriage, unit phase/direction, same returned kernel, unchanged phase, returned direction and every index/every finite presentation are written into the formula."
+    },
+    {
+      "id": "same_whole_output",
+      "location": {
+        "path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointSentence.lean",
+        "line": 96,
+        "sha256": "1bae4dd28657639123d8fe449c1d7d8d789097242bd00078094650f44506435e"
+      },
+      "finding": "One existential whole output y is shared between relation satisfaction and universal equality of any other satisfying whole output. Equality includes both returned kernel and all state fields/functions."
+    },
+    {
+      "id": "full_closed_sentence",
+      "location": {
+        "path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointSentence.lean",
+        "line": 104,
+        "sha256": "1bae4dd28657639123d8fe449c1d7d8d789097242bd00078094650f44506435e"
+      },
+      "finding": "Quantifies both Bool faces and arbitrary raw input states; generated input plus admitted input imply unique whole output. It retains source admission as the antecedent. Output generation is explicit in relation. Finite lists are arbitrary length and the content relation quantifies all presentations, not a selected witness."
+    },
+    {
+      "id": "exact_numerals",
+      "location": {
+        "path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointCodecs.lean",
+        "line": 242,
+        "sha256": "f85629103c39b5f30d4da22930e9e1a301c66ee5c87b2a955b276616c331330c"
+      },
+      "finding": "All type/term/formula constructors have disjoint wire tags and complete payloads; arbitrary natural indices survive unchanged. Generic token parsers enforce total decoding and suffix completion; unconditional roundtrip/injectivity use established codec theorems. Tags12/13/14 distinguish payload types, while arbitrary wire.var constructor tags need not be single digits."
+    },
+    {
+      "id": "wellformed_not_accepted",
+      "location": {
+        "path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointCodecs.lean",
+        "line": 251,
+        "sha256": "f85629103c39b5f30d4da22930e9e1a301c66ee5c87b2a955b276616c331330c"
+      },
+      "finding": "Decodes the complete formula then checks syntax/type formation. sentenceCode_decoded recovers the exact sentence; sentenceCode_well_formed is not a mathematical proof of the sentence. No proof-checker or soundness endpoint is introduced here."
+    }
+  ],
+  "remaining": [
+    "Define typed function/product/list semantics over the actual carried data and prove sentence equivalence to the complete original Specification with raw generation conditions.",
+    "Supply a genuine proof calculus/certificate and soundness for the joint sentence; syntax formation cannot be substituted for acceptance.",
+    "Store and interpret full joint formula/proof codes in an actual reproductive packet with all original content and registers preserved.",
+    "Original admission/history and scalar/logical foundations remain explicit; no primitive realization or axiomatic-freedom claim follows from syntax."
+  ],
+  "existing155_or_prospective166_cohort_changed": false,
+  "main_writes": false,
+  "original_writes": false,
+  "duplicate_build_or_audit": false
+}

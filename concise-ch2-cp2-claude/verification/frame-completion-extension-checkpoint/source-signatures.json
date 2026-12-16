@@ -1,0 +1,173 @@
+{
+  "count": 24,
+  "rows": [
+    {
+      "name": "Concise.FrameCompletionExtension.replace",
+      "kind": "def",
+      "line": 19,
+      "source_header": "def replace (r t v : H) : H",
+      "source_header_sha256": "2e07a32013db3863afeaafa6980137796c7826ce12d97d43d17fe21bbe58b952"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.replaceLinear",
+      "kind": "def",
+      "line": 21,
+      "source_header": "def replaceLinear (r t : H) : H \u2192\u2097[\u2102] H",
+      "source_header_sha256": "922dba8493290aa0616c076a8d102d1f5b6ece7d03d75e8b9df4bbe9daa2c116"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.replace_height",
+      "kind": "theorem",
+      "line": 34,
+      "source_header": "theorem replace_height (r t v : H) (hr : r 2 \u2260 0) :\n    replace r t v 2 = v 2 * t 2 / r 2",
+      "source_header_sha256": "64656d86d3bc1bb39ae96c98ce2f9ee5d7612c3f7f8b202c7b47a7a60f63ac25"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.replace_inverse",
+      "kind": "theorem",
+      "line": 40,
+      "source_header": "theorem replace_inverse (r t v : H) (hr : r 2 \u2260 0) (ht : t 2 \u2260 0) :\n    replace t r (replace r t v) = v",
+      "source_header_sha256": "d029948126150c240291065ba53f1874d9a90c84f7d4ff579c8b295b694b3d64"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.extension",
+      "kind": "def",
+      "line": 47,
+      "source_header": "def extension (r t : H) (hr : r 2 \u2260 0) (ht : t 2 \u2260 0) : H \u2243\u2097[\u2102] H",
+      "source_header_sha256": "db4dd7bc4213867a13c08d9ac19ab8f71baf0bff7bfb3e19cf01d6cfd6eb6350"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.extension_apply",
+      "kind": "theorem",
+      "line": 53,
+      "source_header": "theorem extension_apply (r t : H) (hr : r 2 \u2260 0) (ht : t 2 \u2260 0) (v : H) :\n    extension r t hr ht v = v + (v 2 / r 2) \u2022 (t-r)",
+      "source_header_sha256": "fd9902e87eb9be3a19c90b1d69c3b7bee3a8527ce43197c8822ee095649d5f11"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.numberLine_incident_iff",
+      "kind": "theorem",
+      "line": 56,
+      "source_header": "theorem numberLine_incident_iff (v : H) :\n    Incident v FrameCompletion.numberLine \u2194 v 2 = 0",
+      "source_header_sha256": "a1e5a29ad4863e24de06330dcc6bef70562dd076a3eb78079259513f31adf3cc"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.extension_fixes_numberLine",
+      "kind": "theorem",
+      "line": 61,
+      "source_header": "theorem extension_fixes_numberLine (r t : H) (hr : r 2 \u2260 0) (ht : t 2 \u2260 0)\n    (v : H) (hv : Incident v FrameCompletion.numberLine) :\n    extension r t hr ht v = v",
+      "source_header_sha256": "31b149298dd63b8b6fdc4b95c1e9beea94e25f704b73c25336b16e320fc2c412"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.extension_sends_auxiliary",
+      "kind": "theorem",
+      "line": 67,
+      "source_header": "theorem extension_sends_auxiliary (r t : H) (hr : r 2 \u2260 0) (ht : t 2 \u2260 0) :\n    extension r t hr ht r = t",
+      "source_header_sha256": "04faf79babe964d26e6510df1016bf422c54bd6084a98fee7dee28cccddf0eed"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.extension_exists",
+      "kind": "theorem",
+      "line": 72,
+      "source_header": "theorem extension_exists (r t : H)\n    (hr : \u00ac Incident r FrameCompletion.numberLine)\n    (ht : \u00ac Incident t FrameCompletion.numberLine) :\n    \u2203 E : H \u2243\u2097[\u2102] H,\n      (\u2200 v, Incident v FrameCompletion.numberLine \u2192 E v = v) \u2227 E r = t",
+      "source_header_sha256": "4feea3ae124146056ee2d5021a6a3407878f0692219d4aa42852c8de41ec1739"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.auxiliaryFrame",
+      "kind": "def",
+      "line": 84,
+      "source_header": "def auxiliaryFrame (r p q : H) : Atom \u2192 H",
+      "source_header_sha256": "8135683bc2dfdf3556bfa7ccc278f4210553c499a520d306fcf8ee3fcd2758d7"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.auxiliaryFrame_standard",
+      "kind": "theorem",
+      "line": 94,
+      "source_header": "theorem auxiliaryFrame_standard (p q : H) :\n    auxiliaryFrame ![0, 0, 1] p q = frame p q",
+      "source_header_sha256": "9e9ddb680aa296515d38055b9b851728cad6b4e495e20696752d081724461e1c"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.auxiliaryFrame_general_position",
+      "kind": "theorem",
+      "line": 101,
+      "source_header": "theorem auxiliaryFrame_general_position (r p q : H) (hr : r 2 \u2260 0) :\n    \u00ac Incident (auxiliaryFrame r p q .origin)\n      (crossProduct (auxiliaryFrame r p q .xInfinity) (auxiliaryFrame r p q .yInfinity)) \u2227\n    \u00ac Incident (auxiliaryFrame r p q .origin)\n      (crossProduct (auxiliaryFrame r p q .xInfinity) (auxiliaryFrame r p q .calibration)) \u2227\n    \u00ac Incident (auxiliaryFrame r p q .origin)\n      (crossProduct (auxiliaryFrame r p q .yInfinity) (auxiliaryFrame r p q .calibration)) \u2227\n    \u00ac Incident (auxiliaryFrame r p q .xInfinity)\n      (crossProduct (auxiliaryFrame r p q .yInfinity) (auxiliaryFrame r p q .calibration))",
+      "source_header_sha256": "2d72d677559305b0bbd749fcacff5f87e8ab6bb8515e53e4eeb3eb6e3a2ae291"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.auxiliaryFrame_transport",
+      "kind": "theorem",
+      "line": 115,
+      "source_header": "theorem auxiliaryFrame_transport (r t : H) (hr : r 2 \u2260 0) (ht : t 2 \u2260 0)\n    (p q : H) (hp : Incident p FrameCompletion.numberLine)\n    (hq : Incident q FrameCompletion.numberLine) :\n    \u2200 a, extension r t hr ht (auxiliaryFrame r p q a) = auxiliaryFrame t p q a",
+      "source_header_sha256": "24495a0a73d60340428c48903c5ec6f32186ea4553b1aa0b3777c01b6430c170"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.auxiliary_equivalence_exists",
+      "kind": "theorem",
+      "line": 135,
+      "source_header": "theorem auxiliary_equivalence_exists (r t : H) (hr : r 2 \u2260 0) (ht : t 2 \u2260 0)\n    (p q : H) (hp : Incident p FrameCompletion.numberLine)\n    (hq : Incident q FrameCompletion.numberLine) :\n    \u2203 E : H \u2243\u2097[\u2102] H,\n      (\u2200 v, Incident v FrameCompletion.numberLine \u2192 E v = v) \u2227\n      \u2200 a, E (auxiliaryFrame r p q a) = auxiliaryFrame t p q a",
+      "source_header_sha256": "380865dbf1a18c3d08e279ea08294c799b687de1c89461f05d67ac4c0badef99"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.auxiliary_construction_independent",
+      "kind": "theorem",
+      "line": 144,
+      "source_header": "theorem auxiliary_construction_independent (r t : H) (hr : r 2 \u2260 0) (ht : t 2 \u2260 0)\n    (p q : H) (hp : Incident p FrameCompletion.numberLine)\n    (hq : Incident q FrameCompletion.numberLine)\n    (e : Construction .point) (hv : Valid (auxiliaryFrame r p q) e)\n    (hout : Incident (eval (auxiliaryFrame r p q) e) FrameCompletion.numberLine) :\n    Valid (auxiliaryFrame t p q) e \u2227\n      Equivalent (eval (auxiliaryFrame r p q) e) (eval (auxiliaryFrame t p q) e)",
+      "source_header_sha256": "a7a0856da0db0473a8eac0423e73373a1ba77af0a484d0e12b9169c8d4a4c423"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.auxiliary_meet_axis_left",
+      "kind": "theorem",
+      "line": 160,
+      "source_header": "theorem auxiliary_meet_axis_left (r p q : H) (l : Construction .line) :\n    Incident (eval (auxiliaryFrame r p q) (.meet xAxis l)) FrameCompletion.numberLine",
+      "source_header_sha256": "147eddfb4016fcfd6636ea737181ce9d85ddec531754cd336c7189b1ad0216a2"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.auxiliary_meet_axis_right",
+      "kind": "theorem",
+      "line": 164,
+      "source_header": "theorem auxiliary_meet_axis_right (r p q : H) (l : Construction .line) :\n    Incident (eval (auxiliaryFrame r p q) (.meet l xAxis)) FrameCompletion.numberLine",
+      "source_header_sha256": "ce0e96322f15f730824877f1beb4eb50f7fbc9df5cbaa811b8ff6eb3f59e9f74"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.add_auxiliary_independent",
+      "kind": "theorem",
+      "line": 168,
+      "source_header": "theorem add_auxiliary_independent (r t : H) (hr : r 2 \u2260 0) (ht : t 2 \u2260 0)\n    (p q : H) (hp : Incident p FrameCompletion.numberLine)\n    (hq : Incident q FrameCompletion.numberLine)\n    (hv : Valid (auxiliaryFrame r p q) addConstruction) :\n    Valid (auxiliaryFrame t p q) addConstruction \u2227\n      Equivalent (eval (auxiliaryFrame r p q) addConstruction)\n        (eval (auxiliaryFrame t p q) addConstruction)",
+      "source_header_sha256": "e9589db9a83d9f041241f09c42e5c23727a84d6227a98de02dd48ca337a0e877"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.neg_auxiliary_independent",
+      "kind": "theorem",
+      "line": 178,
+      "source_header": "theorem neg_auxiliary_independent (r t : H) (hr : r 2 \u2260 0) (ht : t 2 \u2260 0)\n    (p q : H) (hp : Incident p FrameCompletion.numberLine)\n    (hq : Incident q FrameCompletion.numberLine)\n    (hv : Valid (auxiliaryFrame r p q) negConstruction) :\n    Valid (auxiliaryFrame t p q) negConstruction \u2227\n      Equivalent (eval (auxiliaryFrame r p q) negConstruction)\n        (eval (auxiliaryFrame t p q) negConstruction)",
+      "source_header_sha256": "22baecc994031dbbcd35568d6d65a2b593ccc78ed2ad700edeb6d18b2e035ca9"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.sub_auxiliary_independent",
+      "kind": "theorem",
+      "line": 188,
+      "source_header": "theorem sub_auxiliary_independent (r t : H) (hr : r 2 \u2260 0) (ht : t 2 \u2260 0)\n    (p q : H) (hp : Incident p FrameCompletion.numberLine)\n    (hq : Incident q FrameCompletion.numberLine)\n    (hv : Valid (auxiliaryFrame r p q) subConstruction) :\n    Valid (auxiliaryFrame t p q) subConstruction \u2227\n      Equivalent (eval (auxiliaryFrame r p q) subConstruction)\n        (eval (auxiliaryFrame t p q) subConstruction)",
+      "source_header_sha256": "2983b601021022003aa0476031b1cea38204634df5e27f369bebef6d830cdb40"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.mul_auxiliary_independent",
+      "kind": "theorem",
+      "line": 198,
+      "source_header": "theorem mul_auxiliary_independent (r t : H) (hr : r 2 \u2260 0) (ht : t 2 \u2260 0)\n    (p q : H) (hp : Incident p FrameCompletion.numberLine)\n    (hq : Incident q FrameCompletion.numberLine)\n    (hv : Valid (auxiliaryFrame r p q) mulConstruction) :\n    Valid (auxiliaryFrame t p q) mulConstruction \u2227\n      Equivalent (eval (auxiliaryFrame r p q) mulConstruction)\n        (eval (auxiliaryFrame t p q) mulConstruction)",
+      "source_header_sha256": "19e6b7441abd8185480457f9dc0ad8f6fc86484e36c8ec8b2036ca505405f20a"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.auxiliary_power_returns_to_axis",
+      "kind": "theorem",
+      "line": 208,
+      "source_header": "theorem auxiliary_power_returns_to_axis (r p q : H) (n : Nat) :\n    Incident (eval (auxiliaryFrame r p q) (PowerCertificateSemantics.powerConstruction n))\n      FrameCompletion.numberLine",
+      "source_header_sha256": "0ee630277019e357ddd2a57513c8682eb77e225686d929f9f6ea22a160547ed7"
+    },
+    {
+      "name": "Concise.FrameCompletionExtension.power_auxiliary_independent",
+      "kind": "theorem",
+      "line": 215,
+      "source_header": "theorem power_auxiliary_independent (r t : H) (hr : r 2 \u2260 0) (ht : t 2 \u2260 0)\n    (p q : H) (hp : Incident p FrameCompletion.numberLine)\n    (hq : Incident q FrameCompletion.numberLine) (n : Nat)\n    (hv : Valid (auxiliaryFrame r p q) (PowerCertificateSemantics.powerConstruction n)) :\n    Valid (auxiliaryFrame t p q) (PowerCertificateSemantics.powerConstruction n) \u2227\n      Equivalent (eval (auxiliaryFrame r p q) (PowerCertificateSemantics.powerConstruction n))\n        (eval (auxiliaryFrame t p q) (PowerCertificateSemantics.powerConstruction n))",
+      "source_header_sha256": "c61b5702f246544bb7d985ac93f0f6f5eaa300964e964984c3cb02a11a21b544"
+    }
+  ]
+}

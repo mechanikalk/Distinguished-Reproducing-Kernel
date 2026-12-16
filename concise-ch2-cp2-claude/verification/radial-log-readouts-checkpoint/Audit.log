@@ -1,0 +1,89 @@
+All 26 owned declarations standard-three-only; builtin/memo exact; 7 routes passed
+Concise.RadialLogReadouts.rawKernel : Bool → Concise.HermitianCycles.Affine → Concise.HermitianCycles.Affine → Complex
+Concise.RadialLogReadouts.base : Bool → Concise.HermitianCycles.Affine → Real
+Concise.RadialLogReadouts.diagonalKernel : Bool → Concise.HermitianCycles.Affine → Real
+Concise.RadialLogReadouts.normalizedOverlap : Bool →
+  Concise.HermitianCycles.Affine → Concise.HermitianCycles.Affine → Complex
+Concise.RadialLogReadouts.rawKernel_signed : ∀ (compact : Bool) (u v : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.RadialLogReadouts.rawKernel compact u v)
+    (ite.{1} (Eq.{1} compact true) (HPow.hPow.{0, 0, 0} (Concise.HermitianCycles.signedDenominator compact u v) 3)
+      (Inv.inv.{0} (HPow.hPow.{0, 0, 0} (Concise.HermitianCycles.signedDenominator compact u v) 3)))
+Concise.RadialLogReadouts.rawKernel_diagonal : ∀ (compact : Bool) (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.RadialLogReadouts.rawKernel compact u u) ↑(Concise.RadialLogReadouts.diagonalKernel compact u)
+Concise.RadialLogReadouts.base_positive : ∀ (compact : Bool) (u : Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMoment.Physical compact u → LT.lt.{0} 0 (Concise.RadialLogReadouts.base compact u)
+Concise.RadialLogReadouts.diagonal_positive : ∀ (compact : Bool) (u : Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMoment.Physical compact u → LT.lt.{0} 0 (Concise.RadialLogReadouts.diagonalKernel compact u)
+Concise.RadialLogReadouts.normalizer_valid : ∀ (compact : Bool) (u v : Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMoment.Physical compact u →
+    Concise.AffineStabilizerMoment.Physical compact v →
+      And
+        (LT.lt.{0} 0
+          (Real.sqrt
+            (HMul.hMul.{0, 0, 0} (Complex.re (Concise.RadialLogReadouts.rawKernel compact u u))
+              (Complex.re (Concise.RadialLogReadouts.rawKernel compact v v)))))
+        (Eq.{1}
+          (HPow.hPow.{0, 0, 0}
+            (↑(Real.sqrt
+                (HMul.hMul.{0, 0, 0} (Complex.re (Concise.RadialLogReadouts.rawKernel compact u u))
+                  (Complex.re (Concise.RadialLogReadouts.rawKernel compact v v)))))
+            2)
+          (HMul.hMul.{0, 0, 0} (Concise.RadialLogReadouts.rawKernel compact u u)
+            (Concise.RadialLogReadouts.rawKernel compact v v)))
+Concise.RadialLogReadouts.rawKernel_origin : ∀ (compact : Bool) (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.RadialLogReadouts.rawKernel compact u 0) 1
+Concise.RadialLogReadouts.normalized_origin : ∀ (compact : Bool) (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.RadialLogReadouts.normalizedOverlap compact u 0)
+    ↑(Inv.inv.{0} (Real.sqrt (Concise.RadialLogReadouts.diagonalKernel compact u)))
+Concise.RadialLogReadouts.normalized_origin_norm : ∀ (compact : Bool) (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap compact u 0))
+    (Inv.inv.{0} (Real.sqrt (Concise.RadialLogReadouts.diagonalKernel compact u)))
+Concise.RadialLogReadouts.normalized_origin_nonzero : ∀ (compact : Bool) (u : Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMoment.Physical compact u → Ne.{1} (Concise.RadialLogReadouts.normalizedOverlap compact u 0) 0
+Concise.RadialLogReadouts.radial_contrast : ∀ (compact : Bool) (u : Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMoment.Physical compact u →
+    Eq.{1} (Neg.neg.{0} (Real.log (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap compact u 0))))
+      (HMul.hMul.{0, 0, 0}
+        (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 (Concise.AffineStabilizerMoment.realSign compact)) 2)
+        (Real.log (Concise.RadialLogReadouts.base compact u)))
+Concise.RadialLogReadouts.compact_radial_contrast : ∀ (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (Neg.neg.{0} (Real.log (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap true u 0))))
+    (HMul.hMul.{0, 0, 0} (3 / 2)
+      (Real.log (HAdd.hAdd.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} (Concise.RadialMoment.rho u) 2))))
+Concise.RadialLogReadouts.ball_physical : ∀ (u : Concise.SignedMetricReadout.Ball),
+  Concise.AffineStabilizerMoment.Physical false ↑u
+Concise.RadialLogReadouts.noncompact_radial_contrast : ∀ (u : Concise.SignedMetricReadout.Ball),
+  Eq.{1} (Neg.neg.{0} (Real.log (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap false (↑u) 0))))
+    (HMul.hMul.{0, 0, 0} (Neg.neg.{0} (3 / 2))
+      (Real.log (HSub.hSub.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} (Concise.RadialMoment.rho ↑u) 2))))
+Concise.RadialLogReadouts.compact_log_readout : ∀ (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (Neg.neg.{0} (Real.log (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap true u 0))))
+    (HMul.hMul.{0, 0, 0} 3
+      (Real.log (Inv.inv.{0} (Real.cos (HDiv.hDiv.{0, 0, 0} (Concise.RadialMoment.compactRadius u) 2)))))
+Concise.RadialLogReadouts.noncompact_log_readout : ∀ (u : Concise.SignedMetricReadout.Ball),
+  Eq.{1} (Neg.neg.{0} (Real.log (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap false (↑u) 0))))
+    (HMul.hMul.{0, 0, 0} 3 (Real.log (Real.cosh (HDiv.hDiv.{0, 0, 0} (Concise.RadialMoment.noncompactRadius u) 2))))
+Concise.RadialLogReadouts.compact_sec_positive : ∀ (u : Concise.HermitianCycles.Affine),
+  LT.lt.{0} 0 (Inv.inv.{0} (Real.cos (HDiv.hDiv.{0, 0, 0} (Concise.RadialMoment.compactRadius u) 2)))
+Concise.RadialLogReadouts.radial_contrast_pair : And
+  (∀ (u : Concise.HermitianCycles.Affine),
+    Eq.{1} (Neg.neg.{0} (Real.log (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap true u 0))))
+      (HMul.hMul.{0, 0, 0} (3 / 2)
+        (Real.log (HAdd.hAdd.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} (Concise.RadialMoment.rho u) 2)))))
+  (∀ (u : Concise.SignedMetricReadout.Ball),
+    Eq.{1} (Neg.neg.{0} (Real.log (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap false (↑u) 0))))
+      (HMul.hMul.{0, 0, 0} (Neg.neg.{0} (3 / 2))
+        (Real.log (HSub.hSub.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} (Concise.RadialMoment.rho ↑u) 2)))))
+Concise.RadialLogReadouts.radial_geodesic_readouts : And
+  (∀ (u : Concise.HermitianCycles.Affine),
+    And (Eq.{1} (Concise.RadialMoment.rho u) (Real.tan (HDiv.hDiv.{0, 0, 0} (Concise.RadialMoment.compactRadius u) 2)))
+      (Eq.{1} (Neg.neg.{0} (Real.log (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap true u 0))))
+        (HMul.hMul.{0, 0, 0} 3
+          (Real.log (Inv.inv.{0} (Real.cos (HDiv.hDiv.{0, 0, 0} (Concise.RadialMoment.compactRadius u) 2)))))))
+  (∀ (u : Concise.SignedMetricReadout.Ball),
+    And
+      (Eq.{1} (Concise.RadialMoment.rho ↑u)
+        (Real.tanh (HDiv.hDiv.{0, 0, 0} (Concise.RadialMoment.noncompactRadius u) 2)))
+      (Eq.{1} (Neg.neg.{0} (Real.log (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap false (↑u) 0))))
+        (HMul.hMul.{0, 0, 0} 3
+          (Real.log (Real.cosh (HDiv.hDiv.{0, 0, 0} (Concise.RadialMoment.noncompactRadius u) 2))))))

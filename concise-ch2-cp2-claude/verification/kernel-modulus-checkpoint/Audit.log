@@ -1,0 +1,118 @@
+All 30 owned declarations standard-three-only; builtin/memo exact; 10 routes passed
+Concise.LogarithmDomain.overlap_log_domain_iff : ∀ (compact : Bool) (u v : Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMoment.Physical compact u →
+    Concise.AffineStabilizerMoment.Physical compact v →
+      Iff (LT.lt.{0} 0 (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap compact u v)))
+        (Ne.{1} (Concise.HermitianCycles.signedDenominator compact u v) 0)
+Concise.LogarithmDomain.pairModulus : Bool → Concise.HermitianCycles.Affine → Concise.HermitianCycles.Affine → Real
+Concise.LogarithmDomain.pairModulus_eq_actual : ∀ (compact : Bool) (u v : Concise.HermitianCycles.Affine),
+  Eq.{1} (↑(Concise.LogarithmDomain.pairModulus compact u v)) (Concise.SignedMetricReadout.affineModulus compact u v)
+Concise.LogarithmDomain.pair_log_domain_iff : ∀ (compact : Bool) (u v : Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMoment.Physical compact u →
+    Concise.AffineStabilizerMoment.Physical compact v →
+      Iff (LT.lt.{0} 0 (Concise.LogarithmDomain.pairModulus compact u v))
+        (Ne.{1} (Concise.HermitianCycles.signedDenominator compact u v) 0)
+Concise.LogarithmDomain.ordinary_log_domains_iff : ∀ (compact : Bool) (u v : Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMoment.Physical compact u →
+    Concise.AffineStabilizerMoment.Physical compact v →
+      Iff
+        (And (LT.lt.{0} 0 (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap compact u v)))
+          (LT.lt.{0} 0 (Concise.LogarithmDomain.pairModulus compact u v)))
+        (Ne.{1} (Concise.HermitianCycles.signedDenominator compact u v) 0)
+Concise.LogarithmDomain.left : Concise.HermitianCycles.Affine
+Concise.LogarithmDomain.right : Concise.HermitianCycles.Affine
+Concise.LogarithmDomain.left_physical : Concise.AffineStabilizerMoment.Physical true Concise.LogarithmDomain.left
+Concise.LogarithmDomain.right_physical : Concise.AffineStabilizerMoment.Physical true Concise.LogarithmDomain.right
+Concise.LogarithmDomain.compact_pair_values : And
+  (Eq.{1} (Concise.HermitianCycles.signedDenominator true Concise.LogarithmDomain.left Concise.LogarithmDomain.right) 0)
+  (And
+    (Eq.{1} (Concise.HermitianCycles.signedDenominator true Concise.LogarithmDomain.left Concise.LogarithmDomain.left)
+      2)
+    (Eq.{1} (Concise.HermitianCycles.signedDenominator true Concise.LogarithmDomain.right Concise.LogarithmDomain.right)
+      2))
+Concise.LogarithmDomain.compact_pair_orthogonal : Eq.{1}
+  (Concise.HermitianCycles.signedHermitian true (Concise.HermitianCycles.affineLift Concise.LogarithmDomain.left)
+    (Concise.HermitianCycles.affineLift Concise.LogarithmDomain.right))
+  0
+Concise.LogarithmDomain.compact_kernel_values : And
+  (Eq.{1} (Concise.RadialLogReadouts.rawKernel true Concise.LogarithmDomain.left Concise.LogarithmDomain.right) 0)
+  (And (Eq.{1} (Concise.RadialLogReadouts.rawKernel true Concise.LogarithmDomain.left Concise.LogarithmDomain.left) 8)
+    (Eq.{1} (Concise.RadialLogReadouts.rawKernel true Concise.LogarithmDomain.right Concise.LogarithmDomain.right) 8))
+Concise.LogarithmDomain.compact_normalizer_value : Eq.{1}
+  (Real.sqrt
+    (HMul.hMul.{0, 0, 0}
+      (Complex.re (Concise.RadialLogReadouts.rawKernel true Concise.LogarithmDomain.left Concise.LogarithmDomain.left))
+      (Complex.re
+        (Concise.RadialLogReadouts.rawKernel true Concise.LogarithmDomain.right Concise.LogarithmDomain.right))))
+  8
+Concise.LogarithmDomain.compact_points_distinct : Ne.{1}
+  (Concise.SignedMetricReadout.compactPoint Concise.LogarithmDomain.left)
+  (Concise.SignedMetricReadout.compactPoint Concise.LogarithmDomain.right)
+Concise.LogarithmDomain.compact_zero_overlap : Eq.{1}
+  (Concise.RadialLogReadouts.normalizedOverlap true Concise.LogarithmDomain.left Concise.LogarithmDomain.right) 0
+Concise.LogarithmDomain.compact_zero_pair_modulus : Eq.{1}
+  (Concise.SignedMetricReadout.affineModulus true Concise.LogarithmDomain.left Concise.LogarithmDomain.right) 0
+Concise.LogarithmDomain.compact_zero_pair_real : Eq.{1}
+  (Concise.LogarithmDomain.pairModulus true Concise.LogarithmDomain.left Concise.LogarithmDomain.right) 0
+Concise.LogarithmDomain.compact_missing_log_guard : And
+  (Concise.AffineStabilizerMoment.Physical true Concise.LogarithmDomain.left)
+  (And (Concise.AffineStabilizerMoment.Physical true Concise.LogarithmDomain.right)
+    (And
+      (Eq.{1}
+        (Concise.RadialLogReadouts.normalizedOverlap true Concise.LogarithmDomain.left Concise.LogarithmDomain.right) 0)
+      (And
+        (Eq.{1}
+          (Concise.SignedMetricReadout.affineModulus true Concise.LogarithmDomain.left Concise.LogarithmDomain.right) 0)
+        (Not
+          (And
+            (LT.lt.{0} 0
+              (norm.{0}
+                (Concise.RadialLogReadouts.normalizedOverlap true Concise.LogarithmDomain.left
+                  Concise.LogarithmDomain.right)))
+            (LT.lt.{0} 0
+              (Concise.LogarithmDomain.pairModulus true Concise.LogarithmDomain.left
+                Concise.LogarithmDomain.right)))))))
+Concise.LogarithmDomain.noncompact_denominator_nonzero : ∀ (u v : Concise.SignedMetricReadout.Ball),
+  Ne.{1} (Concise.HermitianCycles.signedDenominator false ↑u ↑v) 0
+Concise.LogarithmDomain.noncompact_log_domains : ∀ (u v : Concise.SignedMetricReadout.Ball),
+  And (LT.lt.{0} 0 (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap false ↑u ↑v)))
+    (LT.lt.{0} 0 (Concise.LogarithmDomain.pairModulus false ↑u ↑v))
+Concise.KernelModulus.overlap_norm_sq : ∀ (compact : Bool) (u v : Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMoment.Physical compact u →
+    Concise.AffineStabilizerMoment.Physical compact v →
+      Eq.{1} (HPow.hPow.{0, 0, 0} (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap compact u v)) 2)
+        (ite.{1} (Eq.{1} compact true) (HPow.hPow.{0, 0, 0} (Concise.LogarithmDomain.pairModulus compact u v) 3)
+          (Inv.inv.{0} (HPow.hPow.{0, 0, 0} (Concise.LogarithmDomain.pairModulus compact u v) 3)))
+Concise.KernelModulus.pairModulus_nonneg : ∀ (compact : Bool) (u v : Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMoment.Physical compact u →
+    Concise.AffineStabilizerMoment.Physical compact v → LE.le.{0} 0 (Concise.LogarithmDomain.pairModulus compact u v)
+Concise.KernelModulus.overlap_modulus : ∀ (compact : Bool) (u v : Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMoment.Physical compact u →
+    Concise.AffineStabilizerMoment.Physical compact v →
+      Eq.{1} (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap compact u v))
+        (HPow.hPow.{0, 0, 0} (Concise.LogarithmDomain.pairModulus compact u v)
+          (ite.{1} (Eq.{1} compact true) (3 / 2) (Neg.neg.{0} (3 / 2))))
+Concise.KernelModulus.guarded_logarithm : ∀ (compact : Bool) (u v : Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMoment.Physical compact u →
+    Concise.AffineStabilizerMoment.Physical compact v →
+      Ne.{1} (Concise.HermitianCycles.signedDenominator compact u v) 0 →
+        Eq.{1} (Neg.neg.{0} (Real.log (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap compact u v))))
+          (HMul.hMul.{0, 0, 0}
+            (Neg.neg.{0}
+              (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 (Concise.AffineStabilizerMoment.realSign compact)) 2))
+            (Real.log (Concise.LogarithmDomain.pairModulus compact u v)))
+Concise.KernelModulus.source_modulus_pair : And
+  (∀ (u v : Concise.HermitianCycles.Affine),
+    Eq.{1} (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap true u v))
+      (HPow.hPow.{0, 0, 0} (Concise.LogarithmDomain.pairModulus true u v) (3 / 2)))
+  (∀ (u v : Concise.SignedMetricReadout.Ball),
+    Eq.{1} (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap false ↑u ↑v))
+      (HPow.hPow.{0, 0, 0} (Concise.LogarithmDomain.pairModulus false ↑u ↑v) (Neg.neg.{0} (3 / 2))))
+Concise.KernelModulus.source_guarded_log_pair : And
+  (∀ (u v : Concise.HermitianCycles.Affine),
+    Ne.{1} (Concise.HermitianCycles.signedDenominator true u v) 0 →
+      Eq.{1} (Neg.neg.{0} (Real.log (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap true u v))))
+        (HMul.hMul.{0, 0, 0} (Neg.neg.{0} (3 / 2)) (Real.log (Concise.LogarithmDomain.pairModulus true u v))))
+  (∀ (u v : Concise.SignedMetricReadout.Ball),
+    Eq.{1} (Neg.neg.{0} (Real.log (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap false ↑u ↑v))))
+      (HMul.hMul.{0, 0, 0} (3 / 2) (Real.log (Concise.LogarithmDomain.pairModulus false ↑u ↑v))))

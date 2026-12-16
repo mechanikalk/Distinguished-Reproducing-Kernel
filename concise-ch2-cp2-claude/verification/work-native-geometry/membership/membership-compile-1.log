@@ -1,0 +1,45 @@
+NativeGeometryMembership.lean:99:13: error: don't know how to synthesize implicit argument `a`
+  @Iff.mpr ((executionDatum compact).Admissible (packet s ρ q ?m.55)) ((datum compact).Admissible s)
+    (packet_admissible_iff s ρ q ?m.55) hs
+context:
+compact : Bool
+s : (datum compact).State
+ρ : ℕ → ℂ
+q : ℕ
+f : Formula
+h : Member s ρ q f
+n : ℕ
+hs : (datum compact).Admissible s
+⊢ Prop
+NativeGeometryMembership.lean:99:42: error: don't know how to synthesize placeholder for argument `f`
+context:
+compact : Bool
+s : (datum compact).State
+ρ : ℕ → ℂ
+q : ℕ
+f : Formula
+h : Member s ρ q f
+n : ℕ
+hs : (datum compact).Admissible s
+⊢ ℕ
+NativeGeometryMembership.lean:99:7: error: failed to infer `have` declaration type
+NativeGeometryMembership.lean:97:57: error: unsolved goals
+compact : Bool
+s : (datum compact).State
+ρ : ℕ → ℂ
+q : ℕ
+f : Formula
+h : Member s ρ q f
+n : ℕ
+hs : (datum compact).Admissible s
+⊢ sourceView ((executionDatum compact).orbit n (packet s ρ q (encodeFormula f))) = (datum compact).orbit n s ∧
+    (executionDatum compact).Event ((executionDatum compact).orbit n (packet s ρ q (encodeFormula f)))
+        ((executionDatum compact).orbit (n + 1) (packet s ρ q (encodeFormula f))) ∧
+      ReproductiveGeometryHolds ((executionDatum compact).orbit n (packet s ρ q (encodeFormula f))) ∧
+        ((executionDatum compact).orbit n (packet s ρ q (encodeFormula f))).content (Sum.inr 0) =
+            naturalSection compact (encodeFormula f) ∧
+          ((executionDatum compact).orbit n (packet s ρ q (encodeFormula f))).content (Sum.inr 1) =
+              naturalSection compact q ∧
+            ∀ (j : ℕ),
+              ((executionDatum compact).orbit n (packet s ρ q (encodeFormula f))).content (Sum.inr (j + 2)) =
+                scalarSection compact (ρ j)

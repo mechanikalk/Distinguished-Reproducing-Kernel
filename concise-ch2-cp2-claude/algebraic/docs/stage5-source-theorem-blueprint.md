@@ -1,0 +1,841 @@
+# Stage 5 Application Source Theorem Blueprint
+
+This note is the field-by-field blueprint for proving the remaining downstream
+selected application source theorem:
+
+```text
+SelectedCH2ClosureCalculusSourceTheoremForSelection selection
+```
+
+This is not a completion gate for the CH2-native calculus.  The CH2 core is the
+Hermitian projective/contact/kernel invariant package; the objects in this note
+show how one selected FPL ladder can realize that package in a downstream
+application.
+
+The public application proof object should now be modular:
+
+```text
+SelectedCH2ModularSourceCertificateForSelection P selection
+```
+
+It consolidates the boundary, selected-kernel, and generalized-forces notes
+into three independently fillable application certificates, all anchored in the
+selected FPL ladder.  The checked Stage 5 constructors are in:
+
+```text
+formalization/Stage5SourceTheoremTarget.lean
+```
+
+The selected-ladder application source theorem should prove:
+
+```text
+SelectedCH2ClosureCalculusSourceTheoremForSelection selection
+```
+
+or, with the certificate object exposed for downstream papers:
+
+```text
+exists source : SelectedCH2ModularSourceCertificateForSelection P selection,
+  source.toSourceTheoremInput.directionAssignment =
+    standardHermitianCH2ResponseDirectionAssignment
+  and source.toSourceTheoremInput.sectorPullThrough.connectionDirectionSplits
+  and source.toSourceTheoremInput.sectorPullThrough.firstResponsePullsThrough
+  and source.toSourceTheoremInput.sectorPullThrough.hAThetaPullsThrough
+  and source.toSourceTheoremInput.sectorPullThrough.tUAThetaPullsThrough.
+```
+
+The flattened source theorem input is still the checked conversion target:
+
+```text
+SelectedCH2ClosureCalculusSourceTheoremInput
+SelectedCH2ClosureCalculusSourceTheoremInput.ofCanonicalResponseChannels
+SelectedCH2ClosureCalculusSourceTheoremInput.ofCanonicalBoundaryKernelPowerLaw
+```
+
+Those constructors fill the three response-channel assertions from already
+built selected-kernel and selected-boundary formula sources, or build those
+formula sources internally from raw source data: the selected Heisenberg chart,
+cross-ratio/triple compatibility, carrier equivalence, density equality,
+selected closed-form Euclidean ball, equality with the selected boundary
+power-law kernel package, dimension `2`, and generalized-forces
+availability/pull-through proofs.
+
+For the final application source proof, the newest checked wrapper is:
+
+```text
+SelectedCH2ModularSourceCertificate
+```
+
+It packages the selected FPL provenance plus three independently fillable
+application source certificates, then converts mechanically by:
+
+```text
+modular.toSourceCertificate
+modular.toSourceTheoremInput
+modular.selectedCH2ClosureCalculusTheoremData_exists
+SelectedCH2ClosureCalculusSourceCertificate.ofBoundaryKernelForces
+certificate.toSourceTheoremInput
+certificate.selectedCH2ClosureCalculusTheoremData_exists
+```
+
+Thus a downstream proof should target three modular application source
+certificates and then assemble one certificate object; the long
+`ofCanonicalBoundaryKernelPowerLaw` call is kept inside the checked conversion:
+
+```text
+SelectedCH2BoundarySourceCertificate
+SelectedCH2BoundarySourceCertificate.ofChartCarrierDensity
+SelectedCH2BoundarySourceCertificate.ofSelectedHeisenbergContactAngularFormulaInput
+SelectedCH2BoundarySourceCertificate.ofSourceTheoremInput
+SelectedCH2KernelSourceCertificate
+SelectedCH2KernelSourceCertificate.ofSelectedBallLeftNormalizedBranchFormulaInput
+SelectedCH2KernelSourceCertificate.ofSourceTheoremInput
+SelectedCH2KernelSourceCertificate.ofFieldwiseBoundaryPowerLaw
+SelectedCH2KernelSourceCertificate.selectedNormalizedBallEquiv
+SelectedCH2KernelSourceCertificate.ofSelectedNormalizedBallKernelFormula
+SelectedCH2KernelSourceCertificate.ofSelectedBoundaryPowerLawModelKernelFormula
+SelectedCH2KernelSourceCertificate.ofSelectedGlobalPowerLawModelKernelFormula
+SelectedCH2RawBoundarySourceData
+SelectedCH2RawBoundarySourceData.ofSelectedHeisenbergContactAngularFormulaInput
+SelectedCH2RawBoundarySourceData.ofSourceTheoremInput
+SelectedCH2RawBoundarySourceData.toBoundarySourceCertificate
+SelectedCH2BoundarySourceCertificate.ofRawBoundarySourceData
+SelectedCH2RawKernelSourceData
+SelectedCH2RawKernelSourceData.ofSelectedNormalizedBallKernelFormula
+SelectedCH2RawKernelSourceData.ofSelectedBoundaryPowerLawModelKernelFormula
+SelectedCH2RawKernelSourceData.ofSelectedGlobalPowerLawModelKernelFormula
+SelectedCH2RawKernelSourceData.toKernelSourceCertificate
+SelectedCH2ForcesSourceCertificate
+SelectedCH2RawForcesSourceData
+SelectedCH2RawForcesSourceData.toForcesSourceCertificate
+SelectedCH2ForcesSourceCertificate.ofRawForcesSourceData
+SelectedCH2BoundarySourceTheoremAt
+selectedCH2BoundarySourceTheoremAt_iff_exists_chartCarrierDensity
+selectedCH2BoundarySourceTheoremAt_of_rawBoundarySourceData
+selectedCH2BoundarySourceTheoremAt_of_SelectedHeisenbergContactAngularFormulaInput
+selectedCH2BoundarySourceTheoremAt_of_SourceTheoremInput
+selectedCH2BoundarySourceTheoremAt_iff_exists_formulaSource
+SelectedCH2KernelSourceTheoremAt
+selectedCH2KernelSourceTheoremAt_iff_globalPowerLaw_modelKernel_eq_selectedBallFormula
+selectedCH2KernelSourceTheoremAt_iff_boundaryPowerLaw_modelKernel_eq_selectedBallFormula
+selectedCH2KernelSourceTheoremAt_iff_kernel_eq_selectedBallFormula
+selectedCH2KernelSourceTheoremAt_of_rawKernelSourceData
+selectedCH2KernelSourceTheoremAt_of_selectedGlobalPowerLawModelKernelFormula
+selectedCH2KernelSourceTheoremAt_of_selectedBoundaryPowerLawModelKernelFormula
+selectedCH2KernelSourceTheoremAt_of_selectedNormalizedBallKernelFormula
+SelectedCH2ForcesSourceTheorem
+selectedCH2ForcesSourceTheorem_iff_exists_rawGates
+SelectedCH2RawForcesSourceData.ofHermitianResponseInput
+SelectedCH2RawForcesSourceData.ofCH2ResponseFormulaInput
+SelectedCH2RawForcesSourceData.ofBranchResponseFormulaInput
+SelectedCH2RawForcesSourceData.ofSingleBranchResponseFormulaInput
+SelectedCH2RawForcesSourceData.ofSourceTheoremInput
+selectedCH2ForcesSourceTheorem_of_rawForcesSourceData
+selectedCH2ForcesSourceTheorem_of_HermitianResponseInput
+selectedCH2ForcesSourceTheorem_of_CH2ResponseFormulaInput
+selectedCH2ForcesSourceTheorem_of_BranchResponseFormulaInput
+selectedCH2ForcesSourceTheorem_of_SingleBranchResponseFormulaInput
+selectedCH2ForcesSourceTheorem_of_SourceTheoremInput
+SelectedCH2ForcesSourceCertificate.ofHermitianResponseInput
+SelectedCH2ForcesSourceCertificate.ofCH2ResponseFormulaInput
+SelectedCH2ForcesSourceCertificate.ofBranchResponseFormulaInput
+SelectedCH2ForcesSourceCertificate.ofSingleBranchResponseFormulaInput
+SelectedCH2ForcesSourceCertificate.ofSourceTheoremInput
+SelectedCH2ModularSourceCertificate.ofSourceTheoremInput
+selectedCH2ClosureCalculusSourceTheorem_of_sourceTheoremInput
+selectedCH2ClosureCalculusSourceTheorem_of_certificates
+selectedCH2ClosureCalculusSourceTheorem_of_essentialSourceData
+SelectedCH2RawSourceComponents
+SelectedCH2RawSourceComponents.toEssentialSourceData
+SelectedCH2RawSourceComponents.toModularSourceCertificate
+SelectedCH2RawSourceComponents.sourceTheorem
+SelectedCH2RawSourceComponents.toSelectedCH2ClosureCalculusTheoremData
+SelectedCH2RawSourceTheorem
+selectedCH2RawSourceTheorem_of_rawSourceComponents
+selectedCH2RawSourceTheorem_iff_exists_components
+selectedCH2RawSourceTheorem_iff_sourceTheorems
+SelectedCH2RawSourceFieldObligationsAt
+SelectedCH2RawSourceFieldObligations
+selectedCH2RawSourceTheorem_iff_fieldObligations
+selectedCH2RawSourceTheorem_of_fieldObligations
+selectedCH2RawSourceFieldObligations_of_rawSourceTheorem
+sourceTheorem_of_rawSourceTheorem
+sourceTheorem_of_sourceTheorems
+sourceTheorem_of_fieldObligations
+selectedCH2ClosureCalculusTheoremData_nonempty_of_rawSourceTheorem
+selectedCH2ClosureCalculusTheoremData_nonempty_of_sourceTheorems
+selectedCH2ClosureCalculusTheoremData_nonempty_of_fieldObligations
+selectedCH2ClosureCalculusTheoremData_exists_with_rawSource
+selectedCH2ClosureCalculusTheoremData_exists_with_fieldObligations
+SelectedCH2EssentialSourceData
+SelectedCH2EssentialSourceData.ofRawBoundaryKernel
+SelectedCH2EssentialSourceData.ofRawComponents
+SelectedCH2EssentialSourceData.ofRawForces
+SelectedCH2EssentialSourceData.toRawBoundarySourceData
+SelectedCH2EssentialSourceData.toRawKernelSourceData
+SelectedCH2EssentialSourceData.boundaryCertificate
+SelectedCH2EssentialSourceData.kernelCertificate
+SelectedCH2EssentialSourceData.toModularSourceCertificate
+SelectedCH2EssentialSourceData.sourceTheorem
+selectedCH2ClosureCalculusSourceTheorem_of_essentialSourceDataObject
+selectedCH2ClosureCalculusSourceTheorem_iff_exists_certificates
+selectedCH2ClosureCalculusSourceTheoremForSelection_of_certificates
+selectedCH2ClosureCalculusSourceTheoremForSelection_of_essentialSourceData
+SelectedCH2RawSourceComponentsForSelection
+SelectedCH2RawSourceComponentsForSelection.toEssentialSourceDataForSelection
+SelectedCH2RawSourceComponentsForSelection.toRawSourceComponents
+SelectedCH2RawSourceComponentsForSelection.toModularSourceCertificateForSelection
+SelectedCH2RawSourceComponentsForSelection.sourceTheoremForSelection
+SelectedCH2RawSourceComponentsForSelection.sourceTheorem
+SelectedCH2RawSourceTheoremForSelection
+SelectedCH2BoundarySourceTheoremForSelection
+selectedCH2BoundarySourceTheoremForSelection_iff_exists_chartCarrierDensity
+SelectedCH2BoundaryFieldObligationsForSelection
+selectedCH2BoundarySourceTheoremForSelection_iff_fieldObligations
+selectedCH2BoundarySourceTheoremForSelection_of_rawBoundarySourceData
+selectedCH2BoundarySourceTheoremForSelection_iff_exists_formulaSource
+SelectedCH2KernelSourceTheoremForSelection
+selectedCH2KernelSourceTheoremForSelection_iff_globalPowerLaw_modelKernel_eq_selectedBallFormula
+selectedCH2KernelSourceTheoremForSelection_iff_boundaryPowerLaw_modelKernel_eq_selectedBallFormula
+selectedCH2KernelSourceTheoremForSelection_iff_kernel_eq_selectedBallFormula
+SelectedCH2KernelFieldObligationsForSelection
+selectedCH2KernelSourceTheoremForSelection_iff_fieldObligations
+selectedCH2KernelSourceTheoremForSelection_of_rawKernelSourceData
+selectedCH2KernelSourceTheoremForSelection_of_selectedGlobalPowerLawModelKernelFormula
+selectedCH2KernelSourceTheoremForSelection_of_selectedBoundaryPowerLawModelKernelFormula
+selectedCH2KernelSourceTheoremForSelection_of_selectedNormalizedBallKernelFormula
+selectedCH2RawSourceTheoremForSelection_of_rawSourceComponents
+selectedCH2RawSourceTheoremForSelection_iff_exists_components
+selectedCH2RawSourceTheoremForSelection_iff_sourceTheorems
+SelectedCH2RawSourceFieldObligationsForSelection
+selectedCH2RawSourceTheoremForSelection_iff_fieldObligations
+SelectedCH2ForcesFieldObligations
+selectedCH2ForcesSourceTheorem_iff_fieldObligations
+selectedCH2RawSourceFieldObligationsForSelection_iff_parts
+selectedCH2RawSourceTheoremForSelection_iff_partObligations
+selectedCH2RawSourceTheoremForSelection_of_partObligations
+selectedCH2PartObligations_of_rawSourceTheoremForSelection
+sourceTheoremForSelection_of_rawSourceTheoremForSelection
+sourceTheoremForSelection_of_sourceTheorems
+sourceTheoremForSelection_of_partObligations
+rawSourceTheorem_of_rawSourceTheoremForSelection
+selectedCH2ClosureCalculusTheoremData_nonempty_of_rawSourceTheoremForSelection
+selectedCH2ClosureCalculusTheoremData_nonempty_of_sourceTheoremsForSelection
+selectedCH2ClosureCalculusTheoremData_nonempty_of_partObligations
+selectedCH2ClosureCalculusTheoremData_exists_with_rawSourceForSelection
+selectedCH2ClosureCalculusTheoremData_exists_with_partObligations
+SelectedCH2EssentialSourceDataForSelection
+SelectedCH2EssentialSourceDataForSelection.ofRawBoundaryKernel
+SelectedCH2EssentialSourceDataForSelection.ofRawComponents
+SelectedCH2EssentialSourceDataForSelection.ofRawForces
+SelectedCH2EssentialSourceDataForSelection.toRawBoundarySourceData
+SelectedCH2EssentialSourceDataForSelection.toRawKernelSourceData
+SelectedCH2EssentialSourceDataForSelection.toEssentialSourceData
+SelectedCH2EssentialSourceDataForSelection.toModularSourceCertificateForSelection
+SelectedCH2EssentialSourceDataForSelection.sourceTheoremForSelection
+SelectedCH2EssentialSourceDataForSelection.sourceTheorem
+selectedCH2ClosureCalculusSourceTheoremForSelection_of_essentialSourceDataObject
+selectedCH2ClosureCalculusSourceTheoremForSelection_of_essentialRawForcesData
+selectedCH2ClosureCalculusSourceTheoremForSelection_of_rawComponents
+selectedCH2ClosureCalculusSourceTheoremForSelection_of_rawSourceComponentsObject
+selectedCH2ClosureCalculusSourceTheoremForSelection_iff_exists_certificates
+```
+
+The projection constructors mean a proof may either fill the modular boundary,
+kernel, and forces certificates directly, or first build the richer selected
+boundary formula source, selected-kernel branch formula source, generalized
+response source, or flat source theorem input and then forget down to the
+modular certificate shape.
+On the boundary side specifically, a filled
+`SelectedHeisenbergContactAngularFormulaInput` or flattened
+`SelectedCH2ClosureCalculusSourceTheoremInput` now forgets directly to
+`SelectedCH2RawBoundarySourceData`, and the boundary source theorem has a
+checked formula-source normal form.
+
+The `*_of_essentialSourceData` constructors are the compact source-proof
+route.  They require only the selected Heisenberg chart into the FPL angular
+carrier, the carrier equivalence to the stored contact-volume carrier, the
+infinity-density convention, the contact-density identity, the normalized-ball
+formula for the selected global Bergman power-law model kernel, and the
+generalized-forces certificate.  Lean then builds the boundary and kernel
+certificates internally and assembles the capstone source theorem.
+The `SelectedCH2EssentialSourceData*` records package the same data as a named
+source object, with object-form conversion theorems for both the general and
+selected-ladder capstones.
+The raw-forces variants replace the prepackaged forces certificate by the
+actual generalized-forces gates: intake, sector pull-through, availability,
+and pull-through proofs.
+The raw-component variants split the remaining work into the exact three
+source objects: selected boundary chart/contact-density data, selected
+normalized-ball kernel formula data, and raw generalized-forces gates.
+These raw routes are stronger sufficient routes into the modular capstone, not
+converse characterizations of every modular certificate: the raw kernel object
+fixes the selected normalized-ball chart, while a modular kernel certificate may
+be supplied through another closed-form ball equivalence.
+Stage 6 packages the same selected-ladder field split as
+`SelectedCH2SourceCertificatePacketForSelection`.  Lean checks that existence
+of this packet is equivalent to `SelectedCH2RawSourceTheoremForSelection` and
+that the packet converts directly to the selected-ladder capstone and
+theorem-facing data.
+
+Once filled, the selected-ladder certificate gives:
+
+```text
+source.toModularSourceCertificate
+source.toSourceTheoremInput
+source.toSelectedCH2ClosureCalculusTheoremData
+source.selectedCH2ClosureCalculusTheoremData_exists
+```
+
+## 1. Global Branch Fields
+
+| Stage 5 field | Source formula/data | Evidence to prove |
+| --- | --- | --- |
+| `provenance` | The selected output of the FPL ladder, packaged as `FPLSelectedCH2BranchProvenance`. | It is produced from the FPL selected branch, not from a separately chosen boundary or kernel. |
+| `boundary_provenance_eq` | The boundary formula source uses `provenance`. | `boundaryFormulaSource.provenance = provenance`. |
+| `kernel_provenance_eq` | The selected-kernel formula source uses `provenance`. | `kernelFormulaSource.provenance = provenance`. |
+
+These two equalities are the source-level replacement for a loose final
+branch-agreement proof.  Lean derives:
+
+```text
+SelectedCH2ClosureCalculusSourceTheoremInput.boundaryProvenance_eq_kernelProvenance
+```
+
+## 2. Boundary Formula Source
+
+Obstruction note:
+
+```text
+docs/selected-boundary-source-obstruction.md
+```
+
+Stage 5 field:
+
+```text
+boundaryFormulaSource :
+  SelectedHeisenbergContactAngularFormulaInput P
+```
+
+Use the Siegel model with Hermitian form:
+
+```text
+H(Z,W) = Z0 conjugate(W2) + Z1 conjugate(W1) + Z2 conjugate(W0).
+```
+
+Finite Heisenberg boundary lift:
+
+```text
+hat_xi(zeta,t) = ((-|zeta|^2 + i t)/2, zeta, 1).
+```
+
+Infinity lift:
+
+```text
+hat_xi(infinity) = (1,0,0).
+```
+
+Already checked Lean formulas:
+
+```text
+standardHeisenbergLift_null
+standardFiniteHeisenbergLift_pair
+standardHeisenbergBoundaryCrossRatio
+standardHeisenbergBoundaryTripleProduct
+standardHeisenbergContactVolumeDensityCandidate_finite
+```
+
+The source theorem must still supply:
+
+| Boundary field | Candidate source |
+| --- | --- |
+| `chart` | Projectivize the standard Heisenberg lift and transport it into the selected FPL angular carrier. |
+| `angularFactorFromCrossRatio` | The condition that two boundary points have the same selected angular factor read from the standard cross-ratio channel. |
+| `angularFactorFromTriple` | The condition that a triple has the same selected angular factor read from the standard triple-product channel. |
+| `crossRatio_angularFactor_compatible` | Compatibility of the selected FPL angular factor with the standard Heisenberg cross-ratio readout. |
+| `triple_angularFactor_compatible` | Compatibility of the selected FPL angular factor with the standard Heisenberg triple-product readout. |
+| `contactCarrierEquiv` | Identification of the selected angular carrier with the stored standard contact-volume carrier. |
+| `infinityDensity` | The compactification-point density convention selected by the FPL boundary carrier. |
+| `chart_contactVolumeDensity_eq` | Finite chart value `4`, plus the chosen value at infinity. |
+| proposition readouts | Proofs that the chart is the projectivized standard lift, the pair/triple channels use the standard Hermitian pairing, and the density is the `theta wedge dtheta` density. |
+
+Finite contact density convention:
+
+```text
+theta = dt + 2 Im(conjugate(zeta) d zeta)
+theta wedge dtheta = 4 dt wedge dx wedge dy
+```
+
+Checked consequence after filling:
+
+```text
+boundaryFormulaSource.finite_contactVolumeDensity_eq_four
+boundaryFormulaSource.chart_is_projectivized_standardLift_readout
+boundaryFormulaSource.crossRatio_uses_standardPairing_readout
+boundaryFormulaSource.tripleProduct_uses_standardPairing_readout
+boundaryFormulaSource.angularFactor_is_standardBoundaryInvariant_readout
+boundaryFormulaSource.contactCarrierEquiv_matches_standardContactVolume_readout
+boundaryFormulaSource.contactDensity_is_theta_wedge_dtheta_readout
+boundaryFormulaSource.boundaryCrossRatio_eq_standard
+boundaryFormulaSource.boundaryTripleProduct_eq_standard
+```
+
+## 3. Selected-Kernel Formula Source
+
+Obstruction note:
+
+```text
+docs/selected-kernel-source-obstruction.md
+```
+
+Stage 5 field:
+
+```text
+kernelFormulaSource :
+  SelectedBallLeftNormalizedBranchFormulaInput P
+```
+
+Ball model notation:
+
+```text
+B(z,w) = 1 - <z,w>
+D(z)   = B(z,z) = 1 - ||z||^2
+K_gamma(z,w) = B(z,w)^(-gamma)
+```
+
+Left-normalized FPL overlap:
+
+```text
+N_gamma(z,w)
+  = K_gamma(z,w) / K_gamma(z,z)
+  = (B(z,w) / D(z))^(-gamma).
+```
+
+Natural split on the nondegenerate chart:
+
+```text
+R_L(z,w) = |B(z,w)| / D(z)
+U(z,w)   = B(z,w) / |B(z,w)|
+
+N_gamma(z,w) = U(z,w)^(-gamma) * R_L(z,w)^(-gamma).
+```
+
+Lean now names the canonical candidate readouts:
+
+```text
+selectedBallPairModulus
+selectedBallLeftRadialWeight
+selectedBallLeftNormalizedContrast
+selectedBallUnitPairBase
+selectedBallPairPhase
+selectedBallPowerContrastProfile
+selectedBallCartanTripleProduct
+selectedBallNaturalFactorizationStatement
+```
+
+The positivity/nonzero facts for the real pair modulus and left-radial weight
+are checked by `selectedBallPairModulus_pos`,
+`selectedBallPairModulus_ne_zero`, `selectedBallLeftRadialWeight_pos`, and
+`selectedBallLeftRadialWeight_ne_zero`; the bridge from the complex diagonal
+base to the positive real left-radial coordinate is checked by
+`selectedBallHermitianDiagonalBase_eq_leftRadialWeight_cast`.  The Cartan
+product also has the checked reversal law
+`selectedBallCartanTripleProduct_reverse_eq_star`.  The actual
+phase-times-contrast identity for these canonical readouts is now checked as
+`selectedBallNaturalFactorization`.
+At the formula layer,
+`SelectedBallLeftNormalizedFormulaInput.ofCanonicalReadouts` packages these
+canonical pair-modulus, left-radial, contrast, pair-phase, and profile
+readouts directly; the remaining constructor inputs are proposition-valued
+bookkeeping labels and the chosen triple-phase witness package.
+`SelectedBallLeftNormalizedFormulaInput.ofCanonicalCartanReadouts` also fixes
+those labels and chooses the selected-ball Cartan triple witness canonically.
+At the selected-branch layer,
+`SelectedBallLeftNormalizedBranchFormulaInput.ofCanonicalReadouts` does the
+same while also carrying the FPL provenance equalities for the selected
+boundary power-law model, exponent, and complex dimension.
+`SelectedBallLeftNormalizedBranchFormulaInput.ofCanonicalCartanReadouts`
+therefore leaves only the selected FPL provenance object, closed-form
+Euclidean-ball data, and the three provenance equalities as kernel-source
+inputs.  The newer
+`SelectedBallLeftNormalizedBranchFormulaInput.ofCanonicalCartanBoundaryPowerLaw`
+derives the model-kernel and exponent equalities from a single equality
+between the closed-form Euclidean ball's `toBoundaryPowerLawKernelData` and
+the selected FPL boundary power-law kernel package, plus
+`closedForm.dimension = 2`.  The stronger
+`SelectedBallLeftNormalizedBranchFormulaInput.ofCanonicalCartanBoundaryModel`
+remains available if equality with the full selected FPL boundary model is
+already known.
+
+Field choices:
+
+| Kernel field | Candidate source |
+| --- | --- |
+| `closedForm` | FPL closed-form Euclidean Bergman power-law data for the selected branch. |
+| `closedForm_modelKernel_eq_boundaryPowerLaw` | FPL selected boundary power-law kernel equality. |
+| `closedForm_exponent_eq_boundaryPowerLaw` | FPL selected boundary power-law exponent equality. |
+| `closedForm_dimension_eq_selectedComplexDimension` | The closed-form Euclidean ball has the selected branch's canonical complex dimension, hence dimension `2`. |
+| `hermitianPairModulus` | `|B(z,w)|`. |
+| `leftRadialWeight` | `D(z)`. |
+| `selectedContrast` | `|B(z,w)| / D(z)`, unless a stronger encoded contrast is chosen. |
+| `hermitianPairPhase` | `(B(z,w) / |B(z,w)|)^(-gamma)`. |
+| `contrastProfile` | `r -> r^(-gamma)`. |
+| `normalizedPowerRatio_eq_phase_contrast` | The split identity above. |
+| readout propositions | Pair modulus is absolute pair base, left radial is diagonal base, contrast is pair/radial ratio, pair phase is the unit pair-base power, profile is power-law, triple phase is Cartan product. |
+
+The base nonvanishing parts are no longer source hypotheses: Lean now proves
+`selectedBallHermitianPairBase_ne_zero` by Cauchy-Schwarz and
+`selectedBallHermitianDiagonalBase_ne_zero` from the open-ball diagonal
+condition.  The selected-ball candidate readouts for pair modulus, left radial
+weight, contrast, unit pair phase, power contrast profile, and Cartan product
+are also named explicitly, and `selectedBallNaturalFactorization` proves the
+canonical phase-times-contrast identity.  What remains is to package these
+canonical readouts using
+`SelectedBallLeftNormalizedBranchFormulaInput.ofCanonicalCartanBoundaryPowerLaw`
+for the actual selected FPL provenance, the equality with the selected
+boundary power-law kernel package, and closed-form dimension `2`.  The selected-ball
+normalization checks are also automatic:
+`selectedBallHermitianPairBase_conj_symm`,
+`selectedBallHermitianPairBase_center_left`,
+`selectedBallHermitianPairBase_center_right`,
+`selectedBallHermitianDiagonalBase_center`,
+`selectedBallLeftNormalizedPowerRatio_self`, and
+`selectedBallLeftNormalizedPowerRatio_center_left`.  The selected
+`PhaseContrastOverlapData` normalized overlap is also forced to use this same
+left-normalized power ratio, so it inherits diagonal normalization and
+center-left normalization.
+
+At the Stage 5 raw-source layer, the selected-kernel theorem now has three
+checked equivalent entry points:
+
+```text
+selectedCH2KernelSourceTheoremAt_iff_globalPowerLaw_modelKernel_eq_selectedBallFormula
+selectedCH2KernelSourceTheoremAt_iff_boundaryPowerLaw_modelKernel_eq_selectedBallFormula
+selectedCH2KernelSourceTheoremAt_iff_kernel_eq_selectedBallFormula
+```
+
+and the same three selected-ladder versions with
+`ForSelection` in the name.  Thus the source proof may target the selected
+global power-law model kernel, the selected boundary power-law model kernel,
+or the selected reproduction kernel itself.
+
+Triple phase source:
+
+```text
+T_H(z1,z2,z3) = -B(z1,z2) B(z2,z3) B(z3,z1).
+```
+
+The source theorem must state how this Cartan-type triple product feeds the
+phase/connection response channel and the `triplePhaseFeedsPhase` field.
+
+Checked consequence after filling:
+
+```text
+kernelFormulaSource.toSelectedBranchHermitianPhaseContrastData
+kernelFormulaSource.selected_normalizedOverlap_eq_phase_contrast
+kernelFormulaSource.selected_normalizedOverlap_eq_leftNormalizedPowerRatio
+kernelFormulaSource.selected_normalizedOverlap_self
+kernelFormulaSource.selected_normalizedOverlap_center_left
+kernelFormulaSource.pairModulus_is_abs_pairBase_readout
+kernelFormulaSource.leftRadialWeight_is_diagonalBase_readout
+kernelFormulaSource.selectedContrast_is_pairModulus_div_leftRadial_readout
+kernelFormulaSource.pairPhase_is_unitPairBase_power_readout
+kernelFormulaSource.contrastProfile_is_powerLaw_readout
+kernelFormulaSource.triplePhase_is_cartanProduct_readout
+kernelFormulaSource.naturalFactorizationUsesTheseReadouts_readout
+kernelFormulaSource.closedForm_dimension_matches_selectedComplexDimension
+kernelFormulaSource.closedForm_dimension_eq_two
+kernelFormulaSource.closedForm_modelKernel_matches_boundaryPowerLaw
+kernelFormulaSource.closedForm_modelKernel_matches_globalPowerLaw
+```
+
+## 4. Generalized-Forces Response Fields
+
+Obstruction note:
+
+```text
+docs/generalized-forces-source-obstruction.md
+```
+
+Stage 5 fields:
+
+```text
+intake
+sectorPullThrough
+directionAssignment
+directionAssignment_is_standard
+pairModulusFeedsRadialContrast
+triplePhaseFeedsAResponse
+boundaryContactFeedsResidueResponse
+sectorVocabularyAvailable_proof
+responseCalculusAvailable_proof
+noFluidRegularityTheoremClaimed_proof
+hAThetaAvailable_proof
+tUAThetaAvailable_proof
+connectionDirectionSplits_proof
+firstResponsePullsThrough_proof
+hAThetaPullsThrough_proof
+tUAThetaPullsThrough_proof
+```
+
+If a richer response-source package is already filled, Stage 5 can now forget
+it directly to raw forces data and to the source theorem:
+
+```text
+SelectedCH2RawForcesSourceData.ofHermitianResponseInput
+SelectedCH2RawForcesSourceData.ofCH2ResponseFormulaInput
+SelectedCH2RawForcesSourceData.ofBranchResponseFormulaInput
+SelectedCH2RawForcesSourceData.ofSingleBranchResponseFormulaInput
+SelectedCH2RawForcesSourceData.ofSourceTheoremInput
+selectedCH2ForcesSourceTheorem_of_HermitianResponseInput
+selectedCH2ForcesSourceTheorem_of_CH2ResponseFormulaInput
+selectedCH2ForcesSourceTheorem_of_BranchResponseFormulaInput
+selectedCH2ForcesSourceTheorem_of_SingleBranchResponseFormulaInput
+selectedCH2ForcesSourceTheorem_of_SourceTheoremInput
+```
+
+Standard direction assignment:
+
+```text
+configuration        -> q
+transport/contact    -> u
+phase/connection     -> A
+radial/contrast      -> Theta
+```
+
+Canonical source-channel assertions:
+
+| Response assertion | Source meaning |
+| --- | --- |
+| `pairModulusFeedsRadialContrast` | The selected pair modulus/contrast controls the radial-contrast response channel. |
+| `triplePhaseFeedsAResponse` | The Cartan-type triple phase feeds the phase/connection response channel. |
+| `boundaryContactFeedsResidueResponse` | The Heisenberg/contact boundary source feeds the contact-residue response channel. |
+
+Preferred constructors fill these assertions automatically from:
+
+```text
+hermitianPairModulusFeedsRadialContrastStatement
+hermitianTriplePhaseFeedsAResponseStatement
+heisenbergBoundaryContactFeedsResidueResponseStatement
+```
+
+The response theorem must explicitly carry:
+
+```text
+noFluidRegularityTheoremClaimed_proof
+```
+
+This keeps the CH2 calculus upstream of any downstream Navier-Stokes regularity
+claim.
+
+## 5. Resulting Checked Theorem Data
+
+The flattened target can also be built from already integrated branch-response
+packages by
+
+```text
+SelectedCH2ClosureCalculusSourceTheoremInput.ofSingleBranchResponseFormulaInput
+SelectedCH2ClosureCalculusSourceTheoremInput.ofBranchResponseFormulaInput
+SelectedCH2ClosureCalculusSourceTheoremInput.ofStandardDirection
+SelectedCH2ClosureCalculusSourceTheoremInput.ofCanonicalResponseChannels
+SelectedCH2ClosureCalculusSourceTheoremInput.ofCanonicalBoundaryKernelPowerLaw
+```
+
+After filling `source : SelectedCH2ClosureCalculusSourceTheoremInput P` (or
+obtaining it as `selectionCertificate.toSourceTheoremInput` from a modular
+selected-ladder certificate), Lean provides:
+
+```text
+source.toSelectedCH2BranchResponseFormulaInput
+source.toSelectedCH2SingleBranchResponseFormulaInput
+source.toSelectedCH2ClosureCalculusTheoremData
+source.toSelectedCH2ClosureCalculusLocalPointwiseForcesInput
+source.boundaryProvenance_eq_kernelProvenance
+source.boundaryFormulaSource_provenance_eq
+source.kernelFormulaSource_provenance_eq
+source.boundaryChart
+source.phaseContrast
+source.boundaryContactBridge
+source.toEulerCancellationData
+source.eulerDefect_eq_zero
+source.finite_contactVolumeDensity_eq_four
+source.infinity_contactVolumeDensity_eq
+source.selected_normalizedOverlap_eq_phase_contrast
+source.selected_normalizedOverlap_eq_leftNormalizedPowerRatio
+source.selected_normalizedOverlap_self
+source.selected_normalizedOverlap_center_left
+source.boundaryContactResidue_eq_singleProvenance
+source.closedForm_modelKernel_matches_singleBoundaryPowerLaw
+source.closedForm_exponent_matches_singleBoundaryPowerLaw
+source.closedForm_toBoundaryPowerLawKernelData_eq_singleBoundaryPowerLaw
+source.chart_is_projectivized_standardLift_readout
+source.crossRatio_uses_standardPairing_readout
+source.tripleProduct_uses_standardPairing_readout
+source.angularFactor_is_standardBoundaryInvariant_readout
+source.contactCarrierEquiv_matches_standardContactVolume_readout
+source.contactDensity_is_theta_wedge_dtheta_readout
+source.selectedContactResidue_totalVolume_ne_zero
+source.selectedContactResidue_coefficient_ne_zero
+source.boundaryCrossRatio_eq_standard
+source.boundaryTripleProduct_eq_standard
+source.boundaryTripleProduct_infinity_left
+source.boundaryCrossRatio_infinity_first
+source.boundaryTripleProduct_infinity_left_finiteKernel
+source.boundaryCrossRatio_infinity_first_finiteKernel
+source.theoremData_finite_contactVolumeDensity_eq_four
+source.theoremData_infinity_contactVolumeDensity_eq
+source.theoremData_chart_is_projectivized_standardLift_readout
+source.theoremData_crossRatio_uses_standardPairing_readout
+source.theoremData_tripleProduct_uses_standardPairing_readout
+source.theoremData_angularFactor_is_standardBoundaryInvariant_readout
+source.theoremData_contactCarrierEquiv_matches_standardContactVolume_readout
+source.theoremData_contactDensity_is_theta_wedge_dtheta_readout
+source.theoremData_selectedContactResidue_totalVolume_ne_zero
+source.theoremData_selectedContactResidue_coefficient_ne_zero
+source.theoremData_boundaryCrossRatio_eq_standard
+source.theoremData_boundaryTripleProduct_eq_standard
+source.theoremData_boundaryTripleProduct_infinity_left
+source.theoremData_boundaryCrossRatio_infinity_first
+source.theoremData_boundaryTripleProduct_infinity_left_finiteKernel
+source.theoremData_boundaryCrossRatio_infinity_first_finiteKernel
+source.pairBase_ne_zero
+source.pairBase_conj_symm
+source.pairBase_center_left
+source.pairBase_center_right
+source.diagonalBase_ne_zero
+source.diagonalBase_center
+source.closedForm_kernel_eq_model
+source.closedForm_modelKernel_hermitian
+source.closedForm_modelKernel_center_left
+source.closedForm_modelKernel_center_right
+source.closedForm_modelKernel_diag_ne_zero
+source.closedForm_modelKernel_eq_pairBase_power
+source.closedForm_modelKernel_diag_eq_diagonalBase_power
+source.selectedBallLeftNormalizedPowerRatio_self_readout
+source.selectedBallLeftNormalizedPowerRatio_center_left_readout
+source.pairModulus_is_abs_pairBase_readout
+source.leftRadialWeight_is_diagonalBase_readout
+source.selectedContrast_is_pairModulus_div_leftRadial_readout
+source.pairPhase_is_unitPairBase_power_readout
+source.contrastProfile_is_powerLaw_readout
+source.triplePhase_is_cartanProduct_readout
+source.naturalFactorizationUsesTheseReadouts_readout
+source.theoremData_pairBase_ne_zero
+source.theoremData_pairBase_conj_symm
+source.theoremData_pairBase_center_left
+source.theoremData_pairBase_center_right
+source.theoremData_diagonalBase_ne_zero
+source.theoremData_diagonalBase_center
+source.theoremData_selectedBallLeftNormalizedPowerRatio_self_readout
+source.theoremData_selectedBallLeftNormalizedPowerRatio_center_left_readout
+source.theoremData_pairModulus_is_abs_pairBase_readout
+source.theoremData_leftRadialWeight_is_diagonalBase_readout
+source.theoremData_selectedContrast_is_pairModulus_div_leftRadial_readout
+source.theoremData_pairPhase_is_unitPairBase_power_readout
+source.theoremData_contrastProfile_is_powerLaw_readout
+source.theoremData_triplePhase_is_cartanProduct_readout
+source.theoremData_naturalFactorizationUsesTheseReadouts_readout
+source.selectedBoundaryPowerLaw_kernel_eq
+source.selectedComplexDimension_eq_two
+source.closedForm_dimension_matches_selectedComplexDimension
+source.closedForm_dimension_eq_two
+source.closedForm_modelKernel_matches_singleGlobalPowerLaw
+source.closedForm_exponent_ne_zero
+source.boundaryPowerLaw_exponent_ne_zero
+source.hAThetaAvailable
+source.tUAThetaAvailable
+source.responseDirectionAssignment_standard
+source.sectorVocabularyAvailable
+source.responseCalculusAvailable
+source.noFluidRegularityTheoremClaimed
+source.connectionDirectionSplits
+source.firstResponsePullsThrough
+source.hAThetaPullsThrough
+source.tUAThetaPullsThrough
+source.pairModulusFeedsRadialContrast_readout
+source.triplePhaseFeedsAResponse_readout
+source.boundaryContactFeedsResidueResponse_readout
+source.theoremData_responseDirectionAssignment_standard
+source.theoremData_sectorVocabularyAvailable
+source.theoremData_responseCalculusAvailable
+source.theoremData_noFluidRegularityTheoremClaimed
+source.theoremData_connectionDirectionSplits
+source.theoremData_firstResponsePullsThrough
+source.theoremData_hAThetaPullsThrough
+source.theoremData_tUAThetaPullsThrough
+source.theoremData_hAThetaAvailable
+source.theoremData_tUAThetaAvailable
+source.theoremData_pairModulusFeedsRadialContrast
+source.theoremData_triplePhaseFeedsAResponse
+source.theoremData_boundaryContactFeedsResidueResponse
+source.selectedCH2ClosureCalculusTheoremData_exists
+boundaryCertificate.toSelectedHeisenbergContactAngularFormulaInput
+boundaryCertificate.toSelectedHeisenbergContactAngularFormulaInput_provenance
+boundaryCertificate.finite_contactVolumeDensity_eq_four
+boundaryCertificate.infinity_contactVolumeDensity_eq
+kernelCertificate.toSelectedBallLeftNormalizedBranchFormulaInput
+kernelCertificate.toSelectedBallLeftNormalizedBranchFormulaInput_provenance
+kernelCertificate.closedForm_toBoundaryPowerLawKernelData_eq_selected
+kernelCertificate.closedForm_dimension_eq_two_readout
+kernelCertificate.converted_closedForm_toBoundaryPowerLawKernelData_eq_boundaryPowerLaw
+kernelCertificate.converted_closedForm_dimension_eq_two
+forcesCertificate.sectorVocabularyAvailable
+forcesCertificate.responseCalculusAvailable
+forcesCertificate.noFluidRegularityTheoremClaimed
+forcesCertificate.hAThetaAvailable
+forcesCertificate.tUAThetaAvailable
+forcesCertificate.connectionDirectionSplits
+forcesCertificate.firstResponsePullsThrough
+forcesCertificate.hAThetaPullsThrough
+forcesCertificate.tUAThetaPullsThrough
+SelectedCH2ClosureCalculusSourceCertificate.ofBoundaryKernelForces
+certificate.toSourceTheoremInput
+certificate.toSourceTheoremInput_provenance
+certificate.toSourceTheoremInput_boundary_provenance_eq
+certificate.toSourceTheoremInput_kernel_provenance_eq
+certificate.boundaryFormulaSource
+certificate.kernelFormulaSource
+certificate.toSelectedCH2ClosureCalculusTheoremData
+certificate.boundaryFormulaSource_provenance_eq
+certificate.kernelFormulaSource_provenance_eq
+certificate.closedForm_toBoundaryPowerLawKernelData_eq_selected
+certificate.closedForm_dimension_eq_two_readout
+certificate.finite_contactVolumeDensity_eq_four
+certificate.closedForm_toBoundaryPowerLawKernelData_eq_singleBoundaryPowerLaw
+certificate.responseDirectionAssignment_standard
+certificate.sectorVocabularyAvailable
+certificate.responseCalculusAvailable
+certificate.noFluidRegularityTheoremClaimed
+certificate.connectionDirectionSplits
+certificate.firstResponsePullsThrough
+certificate.hAThetaPullsThrough
+certificate.tUAThetaPullsThrough
+certificate.selectedCH2ClosureCalculusTheoremData_exists
+modular.toSourceCertificate
+modular.toSourceTheoremInput
+modular.toSelectedCH2ClosureCalculusTheoremData
+modular.boundary_provenance_eq
+modular.kernel_provenance_eq
+modular.selectedCH2ClosureCalculusTheoremData_exists
+SelectedCH2ClosureCalculusSourceTheorem
+selectedCH2ClosureCalculusSourceTheorem_of_certificates
+selectedCH2ClosureCalculusSourceTheorem_iff_exists_certificates
+selectedCH2ClosureCalculusTheoremData_nonempty_of_sourceTheorem
+selectedCH2ClosureCalculusTheoremData_exists_with_source
+SelectedCH2ModularSourceCertificateForSelection
+selectionCertificate.toModularSourceCertificate
+selectionCertificate.toSourceTheoremInput
+selectionCertificate.boundary_provenance_eq
+selectionCertificate.kernel_provenance_eq
+selectionCertificate.selectedCH2ClosureCalculusTheoremData_exists
+SelectedCH2ClosureCalculusSourceTheoremForSelection
+selectedCH2ClosureCalculusSourceTheoremForSelection_of_certificates
+selectedCH2ClosureCalculusSourceTheoremForSelection_iff_exists_certificates
+sourceTheorem_of_sourceTheoremForSelection
+selectedCH2ClosureCalculusTheoremData_exists_of_sourceTheoremForSelection
+selectedCH2ClosureCalculusTheoremData_exists_with_sourceForSelection
+```
+
+The final manuscript theorem can be promoted from an input target to an
+assembled theorem only after this Stage 5 source input is filled by genuine
+boundary, kernel, and generalized-forces source proofs.
