@@ -1,0 +1,152 @@
+theorem se_swap (h : se_setup K e i o D) :
+    se_turn L D i e i ∧ se_turn L D i i e ∧
+    ∀ a, Partner K e a → ¬ Links K i a := by
+  obtain ⟨ho,_,_,_,c,ei,oo,low,high,_⟩ := h
+  obtain ⟨j,ij⟩ := c.1 i
+  have oi := (high i).mpr ⟨i,.inl rfl,fun _ => Iff.rfl⟩
+  have je := link (flip (c.bridge.same ei oo ij oi)) ((low e).mpr
+    ⟨e,.inl rfl,fun _ => Iff.rfl⟩)
+--
+theorem se_coupled (h : se_setup K e i o D)
+    (joint : ∀ x y, Same L e x y → Same L i x y → SameRow L x y)
+    (et : Links K e t) (pt : Partner K e t) :
+    Coupled K (se_turn L D i) := by
+  refine ⟨se_total h,?_,?_⟩
+  · intro x
+    obtain ⟨u,tx⟩ := se_total h x
+    exact ⟨u,tx.2,tx.1⟩
+--
+theorem cm_f_live (ho : Origin (Links K) o) (s : Productive K e f o)
+    (et : Links K e t) : ¬ Origin (Links K) f := by
+  intro no
+  obtain ⟨_,m,oe⟩ := s.slides
+  exact ho t ((m.along oe t (.inr (fun ⟨z,h,_⟩ => no z h))).mpr et)
+
+theorem cm_e_zero (ho : Origin (Links K) o) (cov : AxisCover K e o)
+    (s : Productive K e f o) : Same (Links K) e o f := by
+--
+theorem on_zero (ho : Origin L o) (cov : AxisCover K e o)
+    (s : Productive K e f o) (a : Aligned L f x) : Same L e o x := by
+  intro t rt
+  refine ⟨fun h => (ho _ h).elim,?_⟩
+  intro xt
+  exfalso
+  exact lr_cross_all ho s a ((cov t ⟨_,rt,fun _ => Iff.rfl⟩).resolve_left
+    (fun eq => ho x (eq ▸ links_swap xt))) xt
+--
+theorem lr_cross_all (ho : Origin (Links K) o) (s : Productive K e f o)
+    (ay : Aligned (Links K) f y) (px : Partner K e x) : ¬ Links K y x := by
+  obtain ⟨M,N,m,ex⟩ := px
+  obtain ⟨v,vy⟩ := m.2.1.2.1 y
+  exact fun yx => lr_cross ho s ((m.2.1.2.2 vy f).mpr ay) ((m.link ex vy).mpr (links_swap yx))
+
+theorem lr_read (ho : Origin (Links K) o) (cov : AxisCover K e o)
+    (p : SymmetryPairing K e x e a) : Same (Links K) e x a := by
+--
+theorem lr_partner (test : lg_near K e) (p : Partner K e a) (hit : Links K x a) :
+    lr_reaches K e x := by
+  obtain ⟨M,N,m,ea⟩ := p
+  obtain ⟨u,ux⟩ := m.2.1.2.1 x
+  obtain ⟨z,D,c,uz,az⟩ := test u ((m.link ea ux).mpr (links_swap hit))
+  obtain ⟨v,xv⟩ := c.1 x
+  obtain ⟨i,ie⟩ := c.2.1 e
+  have ai : Aligned (Links K) i u := four_aligned c.bridge.flip ie uz az
+--
+theorem expand_at (w : WeakSite Q e f o) (inc : ∀ x y, KernelEdges K x y → Q x y)
+    (occ : Populated K) (v : Agree K (Evolve Q e f o B)) : Expansion Q K e f o B := by
+  obtain ⟨x,y,z,k⟩ := id occ
+  obtain ⟨_,_,_,⟨_,_,_,_,m,me,_⟩,_⟩ := (v x y z).mp k
+  exact ⟨w.site m me (w.active occ inc),inc,occ,v⟩
+
+theorem observe_ordinary_iff :
+    Observed (KernelEdges K) K e f o ↔
+--
+theorem Expansion.contact (g : Expansion Q K e f o B) : Anchor Q e := by
+  obtain ⟨h,t,tick,stop,positive⟩ := g.path
+  have p := g.spine
+  have ops := Seed.moves p.incidence p.moves
+  have re : Radial Q e e := .inl rfl
+  obtain ⟨b,neg⟩ := ops.solve p.origin re (zero_axis p.origin)
+  have shift := (p.incidence.projective_plus p.moves _ _ _).mpr (ops.commute p.origin neg)
+  have hit := (g.2.2.2 b e o).mpr ⟨h,t,o,tick,stop,
+--
+theorem Corresponds.contact (c : Corresponds D A B) :
+    Bridge (Flow.Contact A) (Flow.Contact B) D :=
+  ⟨c.1.1,c.1.2,fun dx dy => c.1.exists_iff fun dz =>
+    and_congr (c.2 dx dy dz) (c.missing dz)⟩
+
+theorem Corresponds.diagonal (c : Corresponds D A B) (dz : D z w) :
+    Flow.Diagonal A z ↔ Flow.Diagonal B w :=
+  c.1.exists_iff fun dx => c.2 dx dx dz
+--
+theorem FactorGeometry.contact (x y : X) :
+    LiftTable Q e f o x y o ↔ Q x y :=
+  let p := h.spine
+  let a := h.anchor
+  (lift_volume p a _ _ _).trans ((volume_recorded p a _ _ _).trans (zero_record p a x y))
+
+theorem FactorGeometry.reproduces : Equivalent (Touches (LiftTable Q e f o) o) Q :=
+  fun _ _ => ⟨fun b => b.elim (h.contact _ _).mp
+--
+theorem Fixed.expand (d : Fixed K e f o) : Agree K (Expand (Extract K)) :=
+  fun x y z => (datum_fixed (fixed_datum.mp d) x y z).trans
+    ((extract_reread K x y z).trans (d.extract.returned x y z).symm)
+
+#print axioms Extract.subset
+#print axioms extract_rows
+#print axioms extract_idempotent
+#print axioms extract_edges
+--
+theorem Admits.expand (d : Admits K e f o) : Agree (Expand K) (Walk K e f o) := by
+  intro x y z
+  refine ⟨fun h => h _ _ _ d.1 d.input.sound.row,?_⟩
+  intro w a b c f' r
+  obtain ⟨rfl,rfl⟩ := d.input.sound.constant _ r
+  exact (walk_scan f' d.anchor x y z).mpr ((walk_scan d.1 d.anchor x y z).mp w)
+
+theorem Admits.returned (d : Admits K e f o) : Agree (Expand K) (Reread K) :=
+--
+theorem KeepsOutput.contact (g : KeepsOutput K e f o B) (send : SendsToRow K e f o B) :
+    Anchor (KernelEdges K) e ∧ PanelPin (KernelEdges K) e f o := by
+  have p := g.spine
+  have ops := Seed.moves p.incidence p.moves
+  have re : Radial (KernelEdges K) e e := .inl rfl
+  obtain ⟨_,_,_,h,t,_,tick,stop,_,track⟩ := g.2.1
+  have positive := g.positive tick stop track
+  have stay := panel_left p (p.unit_left re)
+--
+theorem NearTest.contact (g : NearTest Q K e f o) :
+    Anchor Q e ∧ ContactSlide Q e f o ∧ PanelPin Q e f o := by
+  have p := g.spine
+  obtain ⟨M,h,t,r⟩ := g.2.2.2
+  have positive := r.positive g
+  obtain ⟨m,me,_,_,rule⟩ := r
+  obtain ⟨x,mx⟩ := m.onto o
+  have rx := (p.low x).mpr (flip (m.along mx))
+--
+theorem ReturnsAt.expand (m : ReturnsAt K e f o) :
+    Expansion (Links K) K e f o (JointStop K e f o) :=
+  expand_at (m.site) (fun _ _ => Or.inl) m.1.populated fun x y z =>
+    (m.read x y z).trans (joint_evolve m.spine m.1 x y z)
+
+theorem ReturnsAt.observed (m : ReturnsAt K e f o) :
+    Observed (Links K) K e f o := by
+  have p := m.spine
+--
+theorem Lift.contact : Flow.Contact (Table A π) i j ↔ Flow.Contact A (π i) (π j) :=
+  l.witness fun _ => and_congr Iff.rfl l.missing
+
+theorem Lift.diagonal : Flow.Diagonal (Table A π) i ↔ Flow.Diagonal A (π i) :=
+  l.witness fun _ => Iff.rfl
+
+theorem Lift.unit_mark : Flow.UnitMark (Table A π) i ↔ Flow.UnitMark A (π i) :=
+  and_congr (or_congr l.diagonal l.missing) (not_congr (l.every fun _ => not_congr l.contact))
+--
+theorem Central.contact (g : Central Q e f S) (orbit : FourAt Q e S) : Touch Q e S := by
+  obtain ⟨x,y,z,w,sx,sy,sz,sw,back,diff⟩ := orbit
+  obtain ⟨_,p,r,t,_⟩ := h.ground
+  obtain ⟨_,ho⟩ := r.origin
+  have ry := g.radial h (g.axis h sx) sy
+  have ph := phase_image g.1 sy sw (phase_image g.1 sx sz (unit_scale h ry))
+  have gy := p.on_axis ry ho
+  obtain ⟨_,_,gw⟩ := p.grid.cover w

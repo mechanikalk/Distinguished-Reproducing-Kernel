@@ -1,0 +1,241 @@
+"""Recheck these theorems and the prior replay without writing any Lean objects."""
+from pathlib import Path
+import sys,hashlib,subprocess,re,json
+root=Path(__file__).resolve().parent
+prev=root.parent/'work-intrinsic-script-limits'
+def sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+if sha(prev/'checkpoint.json')!='9b67397c2ff62939ef64102ae8564c3427a657a417e0014e969cebd8e7f501fa':
+    raise RuntimeError('predecessor')
+if sha(prev/'TurnAdjoint.olean')!='c69e99434ac0eb7bf6afc2d90494ff1ca1f4b1abc0493ec0d521d6c70a4692ac':
+    raise RuntimeError('compiled import')
+for p,d in json.loads((prev/'checkpoint.json').read_text())['local_files'].items():
+    if sha(prev/p)!=d:raise RuntimeError(p)
+model=prev.parent/'work-intrinsic-phase-growth'/'GrowthModel.olean'
+if sha(model)!='a6066d55e461e571a511da5bc1b6de5fb29aeee59419f8629af700d1992cecc8':
+    raise RuntimeError('signed countermodel import')
+extra='FibreReversal FibreMatch FibreRadius FibreThermal FibreEscape FibreScaleSelection FibreModels AngularReadMoments AngularReadQuartic AngularReadTest AngularReadAll AngularReadLogic AngularReadAdjoint AngularReadPair AngularReadCases AngularPairMoment AngularPairBit AngularSpread AngularMetric AngularRowReturn AngularRetain AngularProbes AngularProbesForward AngularSupport AngularUnit AngularDefect AngularOne AngularMark AngularSelection AngularOrder GaugeMass GaugeLift GaugeLoss LiftCubic SliceBase SliceNodes SliceFour SliceSix PencilAngular PencilMoments PencilLift PencilLive PencilPath PencilRule PencilCancel PencilSelection PencilSpread PencilLoss PencilPair PencilSupport PencilSigned PencilCycle PencilEdge PencilTable RayBuild RayIncidence RayScalar RayPerp RayQuadrance RayCriteria RaySplit RayUnit RayMirror RayCells RayRadius RayNegative RayTransport RayCubic RayRetain RaySigned RayClassify RayInside RayTranspose RayAxes RayProbe RayModels BalanceGram BalanceResponse BalancePower BalanceCone BalanceArch BalanceColumns BalanceNesting BalanceError BalanceMeeting BalanceChart BalanceProbe BalanceSelection BalanceSkew BalanceTurn BalanceRate BalanceDifference BalanceApprox BalanceAttain BalanceDesign BalanceEuclid BalanceGround BalanceModels StreamBase StreamDescent StreamSum StreamProduct StreamInverse StreamSlope StreamSquare StreamSigns StreamSplit StreamCancel StreamDichotomy StreamStrict StreamUnit StreamPair StreamTransport StreamPlane StreamPole StreamCap StreamReturn StreamThermal StreamSelection StreamModels GlueNative GlueHistory GlueAverage GlueCubic GlueMoment GlueLocal GlueSigned GluePropagation GlueTriangle GlueCandidate GlueSymmetry GlueStep GlueOrbit GlueResolution GlueReuse GlueFixed GlueStanding GlueUniqueness GlueReturn GlueBranches GlueModels FramePair FrameBlock FrameLine FramePlane FrameSpan FramePencil FrameUnit FrameChart FrameMarks FrameBridgeCalculate FrameBridgeForm FrameBridgeOperations FrameBridgeMetrics FrameGraphs FrameCoordinates FrameReturn FrameNativeNorm FrameNativePole FrameNativeScale FrameNativeReturn FrameNativeTriangle FrameNativeTest FrameNativeFixed FrameContact FrameImages FrameRerun FrameEvent FrameArithmetic FrameUnique FrameBoost FrameSquare FramePull FrameDiagonal FrameSelection FrameExamples FrameSummary RowsSpanGraph RowsSpanAxes RowsCut RowsSolve RowsRead RowsField RowsGraphAxis RowsAssemble RowsDivide RowsGraphGrid RowsGraphTables RowsGraphGram RowsInternal RowsArithmetic RowsProgram RowsPolarity RowsOrder RowsDuality RowsRebuild RowsFold RowsOther RowsTurnArea RowsTurnCentre RowsTurnSign RowsTurnOperator RowsTurnLine RowsTurnLive RowsTurnRoots RowsTurnBasis RowsTurnSelection RowsPole RowsJoint RowsPhase RowsOperators RowsModel RowsExamples RowsEntry PolarHeat PolarHeatGraph PolarTransport PolarHalf PolarMirror PolarExchange PolarLiftRule PolarHomRead PolarHomSwap PolarHomSelection PolarHomControl PolarHeatLift PolarThermal PolarThermalPair PolarThermalMake PolarThermalRatio PolarThermalTriangle PolarSpectralProject PolarSpectralSplit PolarSpectralAction PolarSpectralPolarity PolarSpectralSymmetry PolarSpectralResolution PolarSpectralDirections PolarSpectralTwo PolarCodeBase PolarCodeCut PolarCodeOps PolarCodeLaws PolarCodeChart PolarThermalIff PolarThermalMean PolarExamples PolarCodePair PolarCodeSigns PolarCodeDual PolarCodeRead PolarCodeForced PolarEntry'.split()
+def source(k):
+    return (root/k).read_text()
+mods=source("growth-modules.txt").splitlines()+extra
+if len(mods)!=272 or len(set(mods))!=272:
+    raise RuntimeError("module inventory")
+headers=[]
+state="Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnFibre"
+names=set()
+parts=['import TurnAdjoint\nimport GrowthModel\nimport Lean\n']
+for m in mods:
+    src=source(m+'.lean')
+    th=re.findall(r'^theorem (\w+)',src,re.M)
+    owned=re.findall(r'^(?:theorem|def) (\w+)',src,re.M)
+    if owned!=re.findall(r'^#print axioms (\w+)',src,re.M) or names.intersection(th):
+        raise RuntimeError('audit list mismatch for '+m)
+    if re.search(r'\b(sorry|admit|axiom|unsafe|partial)\b',src):
+        raise RuntimeError('unsupported source declaration in '+m)
+    names.update(th)
+    if '--inventory' in sys.argv:
+        print(m)
+        for t in th:
+            start=re.search(r'^theorem '+re.escape(t)+r'\s',src,re.M).start()
+            lines=[]
+            for line in src[start:].splitlines():
+                if line.startswith('theorem ') and lines:
+                    raise RuntimeError("unterminated statement "+t)
+                if ' :=' in line and not line.lstrip().startswith('let '):
+                    lines.append(line.rsplit(' :=',1)[0])
+                    break
+                lines.append(line)
+            print('\n'.join(lines)+'\n')
+    if m in extra:
+        ns=re.search(r'^namespace (\S+)',src,re.M)[1]
+        members=', '.join('`'+ns+'.'+t for t in owned)
+        headers.append('      if ['+members+'].any (fun u => u.isPrefixOf n) then some `'+m+' else')
+    parts.append(re.sub(r'^(?:import [^\n]*\n)+','',src))
+audit=source('GrowthReplay.txt')
+audit=audit.replace('    | _ =>\n      if [','    | _ =>\n'+'\n'.join(headers)+'\n      if [',1)
+audit=re.sub(r'let mods : Array Name := #\[.*\]','let mods : Array Name := #['+', '.join('`'+m for m in mods)+']',audit)
+old=state.rsplit('.',1)[0]+'.OrbitGrowth'
+for x,y in [('cycle_global','recovered_cycle'),('split_iff','selected_scale')]:
+    a='\n  `'+old+'.'+x
+    if audit.count(a)!=1: raise RuntimeError(x)
+    audit=audit.replace(a,'\n  `'+state+'.'+y)
+audit=audit.replace('One closed path to full invariance and growth uses','Recovery from persistent visibility uses').replace('the two-step criterion uses','the scale theorem uses')
+audit=audit.replace('  for m in env.header.moduleNames do', '  for m in env.header.moduleNames do\n    if mods.contains m then throwError "Name collision {m}"')
+audit=audit.replace('  let previous :=', '  unless proofs.size == 1006 do throwError "Wrong theorem count {proofs.size}"\n  let previous :=')
+marker='  unless report.compress.length > 0 do throwError "Bad inventory"'
+if audit.count(marker)!=1: raise RuntimeError("missing inventory")
+audit=audit.replace(marker,'  IO.println ("POLAR_REPORT " ++ report.compress)')
+anchor='  let (mixed, _) ← collectChecked env [mixedRoot] blocked true'
+if audit.count(anchor)!=1:raise RuntimeError('ray gate')
+audit=audit.replace(anchor,anchor+"""
+  let directRays := proofs.toList.filter fun n =>
+    Name.isPrefixOf `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RayCycle n
+  unless directRays.length == 59 do throwError "Native ray inventory mismatch"
+  let (rayCore, _) ← collectChecked env directRays blocked true
+  IO.println s!"Checked {directRays.length} native ray theorems with {rayCore.size} field-free declarations"
+""")
+audit=audit.replace('("native_core", named core.keys)', '("native_core", named core.keys),("ray_core", named rayCore.keys)')
+verify='  let proofNames := input.toList.filterMap fun (n,c) =>'
+if audit.count(verify)!=1:raise RuntimeError("balance closure")
+audit=audit.replace(verify,"""  let approach := `Concise.FieldModel.SectionBalance.approach_return
+  let (approx, _) ← collectChecked env [approach] blocked false
+  for n in approx.keys do
+    if [`Concise.FieldModel.SectionBalance.one_meeting,
+        `Concise.FieldModel.SectionBalance.balance_complex,
+        `Concise.FieldModel.SectionBalance.meeting_root,
+        `Concise.FieldModel.SectionBalance.projection_selection,
+        `Concise.FieldModel.SectionBalance.table_balance_iff,
+        `Concise.FieldModel.SectionBalance.unit_reply,
+        `Concise.FieldModel.SectionArch.ground_obstruction,
+        `Concise.FieldModel.SectionPower.euclid_normal,
+        `Concise.FieldModel.PhaseGrowth.bounded_six].contains n then
+      throwError "Exact or example dependency in approximation {n}"
+  IO.println s!"Checked finite approximation separately in {approx.size} declarations"
+"""+verify)
+audit=audit.replace('("ray_core", named rayCore.keys)', '("ray_core", named rayCore.keys),("approximation", named approx.keys)')
+audit=audit.replace(verify,"""  let mainTurn := `Concise.FieldModel.SectionLimit.common_turn
+  let (turnDeps, _) ← collectChecked env [mainTurn] blocked false
+  let mainTest := `Concise.FieldModel.SectionLimit.thermal_selection
+  let (testDeps, _) ← collectChecked env [mainTest] blocked false
+  for n in turnDeps.keys ++ testDeps.keys do
+    if [`Concise.FieldModel.SectionBalance.one_meeting,
+        `Concise.FieldModel.SectionBalance.balance_complex,
+        `Concise.FieldModel.SectionBalance.meeting_root,
+        `Concise.FieldModel.SectionBalance.projection_selection,
+        `Concise.FieldModel.SectionBalance.table_balance_iff,
+        `Concise.FieldModel.SectionBalance.unit_reply,
+        `Concise.FieldModel.SectionBalance.all_columns,
+        `Concise.FieldModel.SectionBalance.phase_without_meeting,
+        `Concise.FieldModel.SectionBalance.approximation_without_phase,
+        `Concise.FieldModel.SectionArch.ground_obstruction,
+        `Concise.FieldModel.SectionPower.euclid_normal,
+        `Concise.FieldModel.PhaseGrowth.bounded_six,
+        `Concise.FieldModel.SectionLimit.descent_selection,
+        `Concise.FieldModel.SectionLimit.thermal_reply_iff].contains n then
+      throwError "Unexpected selection or example dependency {n}"
+  IO.println s!"Checked common turn in {turnDeps.size} declarations and thermal selection in {testDeps.size} declarations"
+"""+verify)
+audit=audit.replace('("approximation", named approx.keys)', '("approximation", named approx.keys),("turn", named turnDeps.keys),("test", named testDeps.keys)')
+audit=audit.replace(verify,"""  let historyRoots := proofs.toList.filter fun n =>
+    Name.isPrefixOf `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.SharedMiddle n
+  unless historyRoots.length == 14 do throwError "Shared middle theorem count"
+  let (historyCore, _) ← collectChecked env historyRoots blocked true
+  let (rigid, _) ← collectChecked env [`Concise.FieldModel.SectionGlue.invariant_unique,
+    `Concise.FieldModel.SectionGlue.full_transport,
+    `Concise.FieldModel.SectionGlue.stage_two_iff,
+    `Concise.FieldModel.SectionGlue.recurrent_fixed] blocked false
+  for n in rigid.keys do
+    if [`Concise.FieldModel.PhaseGrowth.Reproducing,
+        `Concise.FieldModel.SectionLimit.JointTail,
+        `Concise.FieldModel.SectionLimit.thermal_selection,
+        `Concise.FieldModel.SectionBalance.unit_reply,
+        `Concise.FieldModel.SectionBalance.all_columns,
+        `Concise.FieldModel.SectionGlue.recurrent_iff_reply,
+        `Concise.FieldModel.SectionGlue.ordered_recurrence,
+        `Concise.FieldModel.SectionGlue.individual_without_reuse,
+        `Concise.FieldModel.SectionGlue.recurrence_without_descent,
+        `Concise.FieldModel.PhaseGrowth.bounded_six].any (fun p => p.isPrefixOf n) then
+      throwError "Unexpected analytic or example dependency in rigidity {n}"
+  IO.println s!"Rechecked {historyRoots.length} shared middle results in {historyCore.size} field-free declarations and fixed relation results in {rigid.size} declarations"
+"""+verify)
+audit=audit.replace('("test", named testDeps.keys)', '("test", named testDeps.keys),("history_core", named historyCore.keys),("rigidity_core", named rigid.keys)')
+audit=audit.replace(verify,"""  let frameProofs := proofs.toList.filter fun n =>
+    [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.FrameBridge,
+     `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.SignedFrame,
+     `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.EventFrame,
+     `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.FrameJoint].any (fun p => p.isPrefixOf n)
+  unless frameProofs.length == 62 do throwError "Native frame theorem count"
+  let (frameCore, _) ← collectChecked env frameProofs blocked true
+  let (marks, _) ← collectChecked env [`Concise.FieldModel.EventFrame.marked_chart,
+    `Concise.FieldModel.EventFrame.align_laws,
+    `Concise.FieldModel.EventFrame.intrinsic_length_one] blocked false
+  let (generator, _) ← collectChecked env [`Concise.FieldModel.EventFrame.generated_basis] blocked false
+  for n in marks.keys do
+    if [`Concise.FieldModel.EventFrame.Generated,
+        `Concise.FieldModel.EventFrame.generated_basis,
+        `Concise.FieldModel.EventFrame.shared_event,
+        `Concise.FieldModel.EventFrame.return_balance].contains n then
+      throwError "Motion dependency in marked coordinates {n}"
+  for n in generator.keys do
+    if [`Concise.FieldModel.EventFrame.marked_chart,
+        `Concise.FieldModel.EventFrame.mark_expansion,
+        `Concise.FieldModel.EventFrame.axis_bridge].contains n then
+      throwError "Marked coordinate dependency in pair recovery {n}"
+  for n in marks.keys ++ generator.keys do
+    if [`Concise.FieldModel.PhaseGrowth.Reproducing,
+        `Concise.FieldModel.SectionGlue.Reuse,
+        `Concise.FieldModel.SectionGlue.Recurrent,
+        `Concise.FieldModel.EventFrame.frame_centre,
+        `Concise.FieldModel.EventFrame.constructed_event,
+        `Concise.FieldModel.EventFrame.twist_event].any (fun p => p.isPrefixOf n) then
+      throwError "Unexpected return or sample input {n}"
+  IO.println s!"Checked {frameProofs.length} native frame proofs in {frameCore.size} field-free declarations, marked coordinates in {marks.size} and the independent pair argument in {generator.size}"
+"""+verify)
+audit=audit.replace('("rigidity_core", named rigid.keys)', '("rigidity_core", named rigid.keys),("frame_core", named frameCore.keys),("marked_core", named marks.keys),("generator_core", named generator.keys)')
+audit=audit.replace(verify,"""  let rowProofs := proofs.toList.filter fun n =>
+    [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Rows,
+     `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RowsSpan,
+     `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RowsTurn].any (fun p => p.isPrefixOf n)
+  unless rowProofs.length == 92 do throwError "Native row theorem count"
+  let (rowCore, _) ← collectChecked env rowProofs blocked true
+  let (axisBuild, _) ← collectChecked env [`Concise.FieldModel.RowField.rows_internal] blocked false
+  let (rowTest, _) ← collectChecked env [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Rows.rows_datum] blocked true
+  let (dualOperators, _) ← collectChecked env [`Concise.FieldModel.RowField.rows_dual_operators] blocked false
+  for n in axisBuild.keys ++ dualOperators.keys do
+    if [`Concise.FieldModel.EventFrame.twist_event,
+        `Concise.FieldModel.EventFrame.constructed_event,
+        `Concise.FieldModel.RowField.rows_model_cut,
+        `Concise.FieldModel.RowField.rows_split,
+        `Concise.FieldModel.EventFrame.model_span,
+        `Concise.FieldModel.ReflectionExamples.model_frame].any (fun p => p.isPrefixOf n) then
+      throwError "Unexpected model in intrinsic axis construction {n}"
+  IO.println s!"Checked {rowProofs.length} native row proofs in {rowCore.size} field-free declarations, the joint criterion in {rowTest.size}, the axis construction in {axisBuild.size} and the ordered operators in {dualOperators.size}"
+"""+verify)
+audit=audit.replace('("generator_core", named generator.keys)', '("generator_core", named generator.keys),("row_core", named rowCore.keys),("internal_core", named axisBuild.keys),("joint_core", named rowTest.keys),("operators_core", named dualOperators.keys)')
+audit=audit.replace(verify,"""  let polarProofs := proofs.toList.filter fun n =>
+    [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.PolarCode,`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.PolarThermal,`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.PolarSpectral].any (fun p => p.isPrefixOf n)
+  unless polarProofs.length == 88 do throwError "Native polar theorem count"
+  let (polarCore, _) ← collectChecked env polarProofs blocked true
+  let (thermalPair, _) ← collectChecked env [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.PolarThermal.polar_thermal_iff] blocked true
+  let (codeLaws, _) ← collectChecked env [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.PolarCode.polar_code_laws, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.PolarCode.polar_code_table] blocked true
+  let (polarDual, _) ← collectChecked env [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.PolarCode.polar_code_dual, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.PolarCode.polar_code_forced] blocked true
+  let (liftRule, _) ← collectChecked env [`Concise.FieldModel.PolarLift.polar_lift_iff] blocked false
+  IO.println s!"Checked {polarProofs.length} native polar proofs in {polarCore.size} field-free declarations, the thermal pair in {thermalPair.size}, scalar laws and table in {codeLaws.size}, both adjoints and their uniqueness in {polarDual.size}, the lift rule in {liftRule.size}"
+"""+verify)
+audit=audit.replace('("operators_core", named dualOperators.keys)', '("operators_core", named dualOperators.keys),("polar_core", named polarCore.keys),("pair_core", named thermalPair.keys),("code_core", named codeLaws.keys),("polar_dual_core", named polarDual.keys),("lift_core", named liftRule.keys)')
+parts.append(audit)
+if len(names)!=1001: raise RuntimeError('theorem inventory')
+if '--inventory' in sys.argv: raise SystemExit(0)
+digest=hashlib.sha256('\n'.join(parts).encode()).hexdigest()
+print('Replay input',digest,flush=True)
+ret=subprocess.run(['sh','lean.sh','--stdin'],input='\n'.join(parts),text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,cwd=prev)
+print('\n'.join(q for q in ret.stdout.splitlines() if 'does not depend on any axioms' not in q and not q.startswith('POLAR_REPORT ')))
+if 'including 1006 theorem roots' not in ret.stdout or ret.returncode or 'Corrupted proof rejected' not in ret.stdout or 'depends on axioms:' in ret.stdout or ret.stdout.count('does not depend on any axioms')!=1053:
+    raise SystemExit(1)
+
+items=[json.loads(q[len("POLAR_REPORT "):]) for q in ret.stdout.splitlines() if q.startswith("POLAR_REPORT ")]
+if len(items)!=1: raise RuntimeError('kernel inventory')
+report=items[0]
+if report['theorems']!=len(names)+5 or report['imports'] or report['trust']: raise RuntimeError('root check')
+helpers={t['name'] for t in report['rows'] if t['is_theorem'] and '._proof_' in t['name']}
+expected={state.rsplit('.',1)[0]+'.PolarCode.polar_code_'+part+'._proof_1'
+          for part in ('of','bind','cut','zero','one')}
+if helpers!=expected: raise RuntimeError('generated proof inventory')
+report['generated_proofs']=sorted(helpers)
+if {t['name'].split('.')[-1] for t in report['rows'] if t['is_theorem'] and t['name'] not in helpers}!=names: raise RuntimeError('theorem names')
+if any(t['axioms'] for t in report['rows']): raise RuntimeError('axiom check')
+if set(mods)!={t['module'] for t in report['rows']}: raise RuntimeError('coverage')
+for stage in ('verified-bit','first-step and all radial fixed-state'):
+    if f"Verified {report['proofs']} {stage} memberships" not in ret.stdout: raise RuntimeError(stage)
+report['replay_input']=digest
+report['control_rejected']='Corrupted proof rejected' in ret.stdout
+report['memberships']=[s for s in ret.stdout.splitlines() if ' memberships each on ' in s]
+report['sources']={m+'.lean':sha(root/(m+'.lean')) for m in mods}
+for f in ('GrowthReplay.txt','growth-modules.txt','run_polar.py'):
+    report['sources'][f]=sha(root/f)
+if '--save' in sys.argv:
+    path=root/'polar-audit.json'
+    tmp=path.with_suffix('.json.tmp')
+    tmp.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+    tmp.replace(path)
+print(f"Confirmed {len(names)} named theorem statements and {len(helpers)} generated proofs across {len(mods)} modules, all axiom lists empty.")

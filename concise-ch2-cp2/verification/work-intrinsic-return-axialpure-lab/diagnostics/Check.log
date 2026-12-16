@@ -1,0 +1,37 @@
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lm_twist_row
+  {X : Type} {Q : X → X → Prop} {x y : X} {D : X → X → Prop} (sy : ∀ (x y : X), Q x y → Q y x) (d : sc_pair Q D D) :
+  SameRow (ProbeHit Q D) x y ↔ SameRow Q x y
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lm_twist_ray
+  {X : Type} {Q : X → X → Prop} {x y : X} {D : X → X → Prop} (sy : ∀ (x y : X), Q x y → Q y x) (d : sc_pair Q D D) :
+  Radial (ProbeHit Q D) x y ↔ Radial Q x y
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lm_undo
+  {X : Type} {Q : X → X → Prop} {y v : X} {D : X → X → Prop} (sy : ∀ (x y : X), Q x y → Q y x) (d : sc_pair Q D D)
+  (ty : ∀ (x y : X), ProbeHit Q D x y → ProbeHit Q D y x) (yv : D y v) (x : X) : ProbeHit Q D x v ↔ Q x y
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.po_carry
+  {X : Type} {Q : X → X → Prop} {o : X} {Y : Type} {R : Y → Y → Prop} {G : X → Y → Prop} {O : Y} (b : Bridge Q R G)
+  (z : G o O) : Bridge (po_flip Q o) (po_flip R O) G
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.rf_cycle_iff
+  {X : Type} {Q : X → X → Prop} {e f o x t : X} {A : X → X → X → X → Prop} (p : Spine Q e f o) (anc : Anchor Q e)
+  (r : rf_rule Q A) : rf_cycle Q A x t ↔ IntrinsicSum Q x t o
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.rf_rule_of
+  {X : Type} {Q : X → X → Prop} {e f o : X} {A : X → X → X → X → Prop} (p : Spine Q e f o) (anc : Anchor Q e)
+  (ab : Abelian Q e f) (h : rf_exact Q A) : rf_rule Q A
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.mi_sum
+  {X : Type} {Q : X → X → Prop} {x y z : X} {M N : X → X → Prop} (sym : ∀ (x y : X), Q x y → Q y x)
+  (m : sc_pair Q M N) : IntrinsicSum (ProbeHit Q M) x y z ↔ IntrinsicSum Q x y z
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.ent_marked
+  {X : Type} {Q : X → X → Prop} {e o : X} {M : X → X → Prop} : ent_frame Q e o M ↔ cpx_base Q e o M ∧ rg_recur Q M
+diagnostics/Check.lean:43:7: error(lean.unknownIdentifier): Unknown identifier `ent_origin`
+diagnostics/Check.lean:44:7: error(lean.unknownIdentifier): Unknown identifier `zcn_transfer`
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.uc_plane
+  {X : Type} {Q : X → X → Prop} {e o : X} {M : X → X → Prop} (g : uc_base Q e o M) :
+  ∃ Y R G E I O,
+    Bridge Q R G ∧ (∀ (p q : Y), SameRow R p q → p = q) ∧ DistinctAxis Q e ∧ G e E ∧ G o O ∧ Spine R E I O ∧ Anchor R E
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.uc_roots
+  {X : Type} {Q : X → X → Prop} {e o : X} {G : X → X → Prop} {Y : Type} {R : Y → Y → Prop} {F : X → Y → Prop}
+  {E I O : Y} (g : uc_base Q e o G) (d : Bridge Q R F) (de : F e E) (dz : F o O)
+  (sep : ∀ (a b : Y), SameRow R a b → a = b) (p : Spine R E I O) {a : Y} (ra : Radial R E a) : ∃ t, Times R E I t t a
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.uc_scalar
+  {X : Type} {Q : X → X → Prop} {e o : X} {G : X → X → Prop} {Y : Type} {R : Y → Y → Prop} {F : X → Y → Prop}
+  {E I O : Y} (g : uc_process Q e o G) (d : Bridge Q R F) (de : F e E) (dz : F o O)
+  (sep : ∀ (a b : Y), SameRow R a b → a = b) (p : Spine R E I O) (anc : Anchor R E) : Abelian R E I

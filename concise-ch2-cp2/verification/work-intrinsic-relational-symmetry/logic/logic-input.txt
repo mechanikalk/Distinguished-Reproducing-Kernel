@@ -1,0 +1,1930 @@
+import Concise
+import TurnAdjoint
+import GrowthModel
+import Lean
+
+set_option linter.all false
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 0
+set_option maxRecDepth 16000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+variable {X : Type} {K : X → X → X → Prop} {e f o : X}
+
+def fold_record (K : X → X → X → Prop) (n : Nat) (P : Prop) : Prop :=
+  Nat.rec (motive := fun _ => Prop) P (fun _ A => Range.Early K (VerifiedBit K A)) n
+
+theorem fold_write (r : ReturnsAt K e f o) (n : Nat) (P : Prop) (hp : P) :
+    fold_record K n P := by
+  induction n with
+  | zero => exact hp
+  | succ n ih =>
+    exact (Range.early_iff r _).mpr ((r.source.verified _).mpr ih)
+
+theorem contact_register (P : Prop) (hp : P) :
+    ∀ (X : Type) (K : X → X → X → Prop), WholeComparison K → ∀ n : Nat, fold_record K n P := by
+  intro X K w n
+  obtain ⟨e,f,o,test,prod⟩ := w.trial
+  exact fold_write (w.returns test prod) n P hp
+
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+section
+set_option format.width 120
+set_option pp.universes true
+#check @Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_1
+#check @Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_2
+#check @Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_3
+#check @Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_4
+#check @Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_5
+#check @Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_6
+#check @Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_7
+#check @Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_3
+#check @Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_4
+#check @Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_5
+#check @Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_6
+#check @Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_7
+#check @Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_8
+#check @Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_9
+#check @Concise.BisectorDescent.focusDomain_rescaling._simp_1_2
+#check @Concise.BisectorDescent.focusDomain_rescaling._simp_1_3
+#check @Concise.CommutatorSpread.commutator_square_trace._simp_1_2
+#check @Concise.CommutatorSpread.commutator_square_trace._simp_1_3
+#check @Concise.CommutatorSpread.commutator_square_trace._simp_1_4
+#check @Concise.CommutatorSpread.commutator_square_trace._simp_1_5
+#check @Concise.CommutatorSpread.commutator_square_trace._simp_1_6
+#check @Concise.CommutatorSpread.commutator_square_trace._simp_1_7
+#check @Concise.CommutatorSpread.commutator_square_trace._simp_1_8
+#check @Concise.CompactAngularDistance.phase_mul._simp_1_2
+#check @Concise.CompactAngularDistance.phase_mul._simp_1_3
+#check @Concise.CompactAngularDistance.phase_mul._simp_1_4
+#check @Concise.CompactAngularDistance.phase_mul._simp_1_5
+#check @Concise.CompactAngularDistance.phase_mul._simp_1_6
+#check @Concise.CompactAngularDistance.phase_mul._simp_1_7
+#check @Concise.CompactAngularDistance.phase_mul._simp_1_8
+#check @Concise.CompatibleCertificate.Expr.join.injEq
+#check @Concise.CompatibleCertificate.Expr.meet.injEq
+#check @Concise.CompatibleCertificate.Expr.select.injEq
+#check @Concise.CompatibleCertificate.atomEquality_meaning._simp_1_2
+#check @Concise.CompatibleCertificate.equalityFormula_meaning._simp_1_2
+#check @Concise.CompatibleLogic.coordinateSubspace_empty._simp_1_2
+#check @Concise.ConstructiveScope.closedValue_of_registers_nil._simp_1_1
+#check @Concise.ConstructiveScope.derivation._simp_1_1
+#check @Concise.ConstructiveScope.formula_mem_legacy._simp_1_10
+#check @Concise.ConstructiveScope.formula_mem_legacy._simp_1_7
+#check @Concise.ConstructiveScope.substituteA_of_not_mem._simp_1_1
+#check @Concise.ConstructiveScope.substituteA_of_not_mem._simp_1_2
+#check @Concise.ConstructiveScope.supported_of_check._simp_1_2
+#check @Concise.ConstructiveScope.term_mem_legacy._simp_1_10
+#check @Concise.ConstructiveScope.term_mem_legacy._simp_1_6
+#check @Concise.ConstructiveScope.term_mem_legacy._simp_1_8
+#check @Concise.CrossPole.crossPole_eq_zero_iff._simp_1_1
+#check @Concise.CrossPole.crossPole_eq_zero_iff._simp_1_2
+#check @Concise.CubicCertificate.coefficientCalculations_checked._simp_1_1
+#check @Concise.CubicCertificate.coefficientFormulas_meaning._simp_1_5
+#check @Concise.CubicCertificate.coefficientFormulas_meaning._simp_1_6
+#check @Concise.CubicCertificate.expanded_support._simp_1_1
+#check @Concise.CubicCertificate.table_support._simp_1_1
+#check @Concise.DiagonalPackets.phaseDomain_iff_entries._simp_1_3
+#check @Concise.DiagonalPackets.phaseDomain_iff_entries._simp_1_4
+#check @Concise.FrameCompletionExtension.auxiliaryFrame_general_position._simp_1_8
+#check @Concise.FrameCompletionExtension.replace_height._simp_1_1
+#check @Concise.FrameCompletionExtension.replace_height._simp_1_2
+#check @Concise.FrameCompletionExtension.replace_height._simp_1_3
+#check @Concise.FrameCompletionExtension.replace_height._simp_1_4
+#check @Concise.FrameCompletionExtension.replace_height._simp_1_5
+#check @Concise.FrameCompletionExtension.replace_height._simp_1_6
+#check @Concise.FrameCompletionExtension.replace_height._simp_1_7
+#check @Concise.GenericTraceProjectors.projector_scale._simp_1_1
+#check @Concise.GenericTraceProjectors.projector_scale._simp_1_2
+#check @Concise.GenericTraceProjectors.projector_scale._simp_1_3
+#check @Concise.GenericTraceProjectors.projector_scale._simp_1_4
+#check @Concise.GenericTraceProjectors.projector_scale._simp_1_5
+#check @Concise.GenericTraceProjectors.projector_scale._simp_1_6
+#check @Concise.GenericTraceProjectors.projector_scale._simp_1_7
+#check @Concise.NativeFiniteSumSemantics.scope_independent._simp_1_2
+#check @Concise.NativeGeometrySemantics.evalTerm_update_of_not_occurs._simp_1_10
+#check @Concise.NativeGeometrySemantics.nonzeroPremises_sound._simp_1_1
+#check @Concise.NativeGeometrySemantics.normalize_sound._simp_1_30
+#check @Concise.NativeGeometrySemantics.normalize_sound._simp_1_31
+#check @Concise.NativeGeometrySemantics.normalize_sound._simp_1_32
+#check @Concise.NativeGeometrySemantics.normalize_sound._simp_1_33
+#check @Concise.NativeGeometrySemantics.normalize_sound._simp_1_34
+#check @Concise.NativeGeometrySemantics.normalize_sound._simp_1_35
+#check @Concise.NativeGeometrySemantics.normalize_sound._simp_1_36
+#check @Concise.PhaseRecovery.kernel_zero_iff._simp_1_1
+#check @Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_1
+#check @Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_2
+#check @Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_3
+#check @Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_4
+#check @Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_5
+#check @Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_6
+#check @Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_7
+#check @Concise.ProjectiveArithmetic.Construction.atom.injEq
+#check @Concise.ProjectiveArithmetic.Construction.join.injEq
+#check @Concise.ProjectiveArithmetic.Construction.meet.injEq
+#check @Concise.ProjectiveArithmetic.add_valid._simp_1_32
+#check @Concise.ProjectiveArithmetic.frame_domains._simp_1_5
+#check @Concise.ProjectiveArithmetic.mul_valid._simp_1_33
+#check @Concise.ProjectiveArithmetic.neg_valid._simp_1_31
+#check @Concise.ProjectiveArithmetic.sub_valid._simp_1_33
+#check @Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_2
+#check @Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_3
+#check @Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_4
+#check @Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_5
+#check @Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_6
+#check @Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_7
+#check @Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_8
+#check @Concise.ProjectiveReciprocal.division_valid._simp_1_7
+#check @Concise.ProjectiveReciprocal.reciprocal_valid._simp_1_7
+#check @Concise.QuadranceSpread.discarded_norm._simp_1_1
+#check @Concise.QuadranceSpread.discarded_norm._simp_1_2
+#check @Concise.QuadranceSpread.discarded_norm._simp_1_3
+#check @Concise.QuadranceSpread.discarded_norm._simp_1_4
+#check @Concise.QuadranceSpread.discarded_norm._simp_1_5
+#check @Concise.QuadranceSpread.discarded_norm._simp_1_6
+#check @Concise.QuadranceSpread.discarded_norm._simp_1_7
+#check @Concise.QuadranceSpread.pairEta_projection._simp_1_2
+#check @Concise.QuadranceSpread.pairEta_projection._simp_1_3
+#check @Concise.QuadranceSpread.pairEta_projection._simp_1_4
+#check @Concise.QuadranceSpread.pairEta_projection._simp_1_5
+#check @Concise.QuadranceSpread.pairEta_projection._simp_1_6
+#check @Concise.QuadranceSpread.pairEta_projection._simp_1_7
+#check @Concise.QuadranceSpread.pairEta_projection._simp_1_8
+#check @Concise.QuadranceSpread.pointLineSpread_zero_iff._simp_1_1
+#check @Concise.QuadranceSpread.projection_and_residual_norm._simp_1_2
+#check @Concise.QuadranceSpread.projection_and_residual_norm._simp_1_3
+#check @Concise.QuadranceSpread.projection_and_residual_norm._simp_1_4
+#check @Concise.QuadranceSpread.projection_and_residual_norm._simp_1_5
+#check @Concise.QuadranceSpread.projection_and_residual_norm._simp_1_6
+#check @Concise.QuadranceSpread.projection_and_residual_norm._simp_1_7
+#check @Concise.QuadranceSpread.projection_and_residual_norm._simp_1_8
+#check @Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_2
+#check @Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_3
+#check @Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_4
+#check @Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_5
+#check @Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_6
+#check @Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_7
+#check @Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_8
+#check @Concise.QuadranceSpread.quadrance_gram_formula._simp_1_3
+#check @Concise.QuadranceSpread.quadrance_gram_formula._simp_1_4
+#check @Concise.QuadranceSpread.quadrance_gram_formula._simp_1_5
+#check @Concise.QuadranceSpread.quadrance_gram_formula._simp_1_6
+#check @Concise.QuadranceSpread.quadrance_gram_formula._simp_1_7
+#check @Concise.QuadranceSpread.quadrance_gram_formula._simp_1_8
+#check @Concise.QuadranceSpread.quadrance_gram_formula._simp_1_9
+#check @Concise.RadialMoment.hyperbolicCurve_affine._simp_1_1
+#check @Concise.RadialMoment.hyperbolicCurve_affine._simp_1_2
+#check @Concise.RadialMoment.hyperbolicCurve_affine._simp_1_3
+#check @Concise.RadialMoment.hyperbolicCurve_affine._simp_1_4
+#check @Concise.RadialMoment.hyperbolicCurve_affine._simp_1_5
+#check @Concise.RadialMoment.hyperbolicCurve_affine._simp_1_6
+#check @Concise.RadialMoment.hyperbolicCurve_affine._simp_1_7
+#check @Concise.TraceProjectors.projector_scale._simp_1_1
+#check @Concise.TraceProjectors.projector_scale._simp_1_2
+#check @Concise.TraceProjectors.projector_scale._simp_1_3
+#check @Concise.TraceProjectors.projector_scale._simp_1_4
+#check @Concise.TraceProjectors.projector_scale._simp_1_5
+#check @Concise.TraceProjectors.projector_scale._simp_1_6
+#check @Concise.TraceProjectors.projector_scale._simp_1_7
+#check @Concise.TrianglePhase.omega_normSq._simp_1_3
+#check @Concise.TrianglePhase.omega_normSq._simp_1_4
+#check @Concise.TrianglePhase.omega_normSq._simp_1_5
+#check @Concise.TrianglePhase.omega_normSq._simp_1_6
+#check @Concise.TrianglePhase.omega_normSq._simp_1_7
+#check @Concise.TrianglePhase.omega_normSq._simp_1_8
+#check @Concise.TrianglePhase.omega_normSq._simp_1_9
+end
+
+/-! Proof-only replacements. The elaborator retrieves the exact historical type,
+    without taking any part of the proof. The separate kernel run keeps every
+    definition and constructor unchanged. -/
+set_option autoImplicit false
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 4000
+set_option backward.match.sparseCases false
+set_option linter.all false
+
+namespace Concise.TypeRepair
+open Lean Elab Term Meta in
+elab "formerType% " n:ident : term => do
+  return (← getConstInfo (← realizeGlobalConstNoOverloadWithInfo n)).type
+
+universe u_1
+
+theorem successor : formerType% Nat.succ_ne_zero :=
+  fun _ h => Nat.noConfusion h
+
+theorem division : formerType% Nat.div_lt_self := by
+  intro n k hn hk
+  cases h : n / k with
+  | zero => exact hn
+  | succ q =>
+    have pos : 0 < k := Nat.lt_trans (Nat.succ_pos 0) hk
+    have step := ConstructiveRoundtrip.division_decomposition n k pos
+    rw [h] at step
+    have inc := Nat.mul_lt_mul_of_pos_right hk (Nat.succ_pos q)
+    rw [Nat.one_mul] at inc
+    have s := Nat.lt_of_lt_of_le inc (Nat.le_add_right _ (n % k))
+    rw [step] at s
+    exact s
+
+theorem negZero : formerType% SubtractionMonoid.toSubNegZeroMonoid._proof_1 :=
+  fun {α} [_] => SubtractionMonoid.neg_eq_of_add 0 0 (AddZeroClass.zero_add _)
+
+end Concise.TypeRepair
+namespace Concise.CompatibleCertificate
+open Drk.Logicality Drk.Logicality.NativeEquations Drk.Logicality.NativeArithmetic
+
+theorem natvClean_conj {P Q : Prop} {x y b : Bool} (hx : P ↔ x=b) (hy : Q ↔ y=b)
+    {w : Bool} (h : (x=b ∧ y=b) ↔ w=b) : P ∧ Q ↔ w=b :=
+  ⟨fun p => h.mp ⟨hx.mp p.1,hy.mp p.2⟩,
+    fun p => ⟨hx.mpr (h.mpr p).1,hy.mpr (h.mpr p).2⟩⟩
+
+theorem natvClean_disj {P Q : Prop} {x y b : Bool} (hx : P ↔ x=b) (hy : Q ↔ y=b)
+    {w : Bool} (h : (x=b ∨ y=b) ↔ w=b) : P ∨ Q ↔ w=b :=
+  ⟨fun p => h.mp (p.elim (fun l => .inl (hx.mp l)) (fun r => .inr (hy.mp r))),
+    fun p => (h.mpr p).elim (fun l => .inl (hx.mpr l)) (fun r => .inr (hy.mpr r))⟩
+
+theorem polarity_meaning_clean (e : Expr) (i : Fin 3) (b : Bool) (ρ : Nat → Nat) :
+    numberFormula ρ (polarity e i b) ↔ bit e i = b := by
+  induction e with
+  | select m =>
+    cases b
+    · change (¬ (m i).toNat = 1) ↔ m i = false
+      cases m i <;> decide
+    · change (m i).toNat = 1 ↔ m i = true
+      cases m i <;> decide
+  | meet a c ha hc =>
+    cases b
+    · exact natvClean_disj (w:=bit a i && bit c i) ha hc
+        (by cases bit a i <;> cases bit c i <;> decide)
+    · exact natvClean_conj (w:=bit a i && bit c i) ha hc
+        (by cases bit a i <;> cases bit c i <;> decide)
+  | join a c ha hc =>
+    cases b
+    · exact natvClean_conj (w:=bit a i || bit c i) ha hc
+        (by cases bit a i <;> cases bit c i <;> decide)
+    · exact natvClean_disj (w:=bit a i || bit c i) ha hc
+        (by cases bit a i <;> cases bit c i <;> decide)
+
+theorem atomEquality_meaning_clean (a b : Expr) (i : Fin 3) (ρ : Nat → Nat) :
+    numberFormula ρ (atomEquality a b i) ↔ bit a i = bit b i := by
+  have pos := fun e => polarity_meaning_clean e i true ρ
+  have neg := fun e => polarity_meaning_clean e i false ρ
+  constructor
+  · rintro (⟨p,q⟩|⟨p,q⟩)
+    · exact ((pos a).mp p).trans ((pos b).mp q).symm
+    · exact ((neg a).mp p).trans ((neg b).mp q).symm
+  intro h
+  cases e : bit a i with
+  | false => exact Or.inr ⟨(neg a).mpr e,(neg b).mpr (h.symm.trans e)⟩
+  | true => exact Or.inl ⟨(pos a).mpr e,(pos b).mpr (h.symm.trans e)⟩
+
+end Concise.CompatibleCertificate
+
+/- The archived helper's binder telescope is left intact.
+   Only its final equality of propositions changes to a biconditional. -/
+set_option autoImplicit false
+set_option maxHeartbeats 10000000
+set_option maxRecDepth 20000
+set_option linter.all false
+set_option genInjectivity false
+
+namespace HelperSyntax
+open Lean Elab Term
+
+def asIff : Expr → Expr
+  | .forallE x t b info => .forallE x t (asIff b) info
+  | e => mkApp2 (mkConst ``Iff) e.appFn!.appArg! e.appArg!
+
+elab "helperIff% " n:ident : term => do
+  let info ← getConstInfo (← realizeGlobalConstNoOverloadWithInfo n)
+  return asIff (info.type.instantiateLevelParams info.levelParams
+    ([Level.param `u_1, Level.param `u_2].take info.levelParams.length))
+end HelperSyntax
+
+attribute [-instance] GroupWithZero.toDivisionMonoid
+namespace Concise.HelperLogic
+universe u_1 u_2
+open Drk.Logicality.NativeArithmetic
+open ConstructiveScope
+
+theorem notOneZero {G : Type u_1} [GroupWithZero G] : (1:G) ≠ 0 := by
+  intro collapse
+  obtain ⟨x,y,ne⟩ := Nontrivial.exists_pair_ne (α := G)
+  have bot (a : G) : a = 0 :=
+    (MulOneClass.one_mul a).symm.trans ((congrArg (fun b => b*a) collapse).trans
+      (MulZeroClass.zero_mul a))
+  exact ne ((bot x).trans (bot y).symm)
+
+theorem invNZ {G : Type u_1} [GroupWithZero G] {x : G} (nx : x ≠ 0) : x⁻¹ ≠ 0 := by
+  intro z
+  exact notOneZero ((GroupWithZero.mul_inv_cancel x nx).symm.trans
+    ((congrArg (fun b => x*b) z).trans (MulZeroClass.mul_zero _)))
+
+theorem mulNZ {G : Type u_1} [GroupWithZero G] {x y : G}
+    (nx : x ≠ 0) (ny : y ≠ 0) : x*y ≠ 0 := by
+  intro z
+  apply nx
+  calc
+    x = x * 1 := (MulOneClass.mul_one _).symm
+    _ = x * (y * y⁻¹) := congrArg _ (GroupWithZero.mul_inv_cancel _ ny).symm
+    _ = x*y*y⁻¹ := (Semigroup.mul_assoc _ _ _).symm
+    _ = 0 := (congrArg (fun b => b*y⁻¹) z).trans (MulZeroClass.zero_mul _)
+
+theorem natZpowNZ {G : Type u_1} [GroupWithZero G] {x : G} (nx : x ≠ 0)
+    (n : Nat) : x ^ (Int.ofNat n) ≠ 0 := by
+  induction n with
+  | zero => exact fun z => notOneZero ((DivInvMonoid.zpow_zero' x).symm.trans z)
+  | succ n ih => exact fun z => mulNZ ih nx ((DivInvMonoid.zpow_succ' n x).symm.trans z)
+
+
+theorem logic01 : helperIff% Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_1 := fun {_} [_] [_] [_] => ⟨NeZero.ne _, False.elim⟩
+theorem logic02 : helperIff% Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_2 := fun {_} [_] [_] [_] => ⟨NeZero.ne _, False.elim⟩
+theorem logic03 : helperIff% Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_3 := fun {_} [_] [_] [_] => ⟨NeZero.ne _, False.elim⟩
+theorem logic04 : helperIff% Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_4 := by
+  intro M _ _ _ a b ha hb
+  exact ⟨fun z => (NoZeroDivisors.eq_zero_or_eq_zero_of_mul_eq_zero z).elim ha hb,False.elim⟩
+
+theorem logic05 : helperIff% Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_5 := by
+  intro M _ a _ n ha
+  exact ⟨fun z => ha (IsReduced.eq_zero _ ⟨n,z⟩),False.elim⟩
+
+theorem logic06 : helperIff% Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_6 := by
+  intro M _ a n ha
+  refine ⟨?_,False.elim⟩
+  cases n with
+  | ofNat n => exact natZpowNZ ha n
+  | negSucc n =>
+    exact fun z => invNZ (natZpowNZ ha n.succ) ((DivInvMonoid.zpow_neg' n a).symm.trans z)
+
+theorem logic07 : helperIff% Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_7 := by
+  intro R _ _ n
+  refine ⟨?_,False.elim⟩
+  intro z
+  have hz : (n.succ : R) = ((0:Nat) : R) :=
+    (AddMonoidWithOne.natCast_succ n).trans (z.trans AddMonoidWithOne.natCast_zero.symm)
+  exact Nat.noConfusion (CharZero.cast_injective hz)
+
+theorem logic08 : helperIff% Concise.BisectorDescent.focusDomain_rescaling._simp_1_2 := by
+  intro M _ _ a b
+  exact ⟨fun ne => ⟨fun h => ne ((congrArg (fun x => x*b) h).trans (MulZeroClass.zero_mul _)),
+      fun h => ne ((congrArg (fun x => a*x) h).trans (MulZeroClass.mul_zero _))⟩,
+    fun h z => (NoZeroDivisors.eq_zero_or_eq_zero_of_mul_eq_zero z).elim h.1 h.2⟩
+
+theorem logic09 : helperIff% Concise.BisectorDescent.focusDomain_rescaling._simp_1_3 := by
+  intro R _ _ x
+  have zero : star (0:R) = 0 := by
+    have hz : star (star (0:R) + 0) = star (star (0:R)) :=
+      congrArg star (AddZeroClass.add_zero _)
+    rw [star_add,star_involutive,AddZeroClass.zero_add] at hz
+    exact hz
+  exact ⟨fun ne h => ne ((congrArg star h).trans zero),
+    fun ne h => ne ((star_involutive x).symm.trans ((congrArg star h).trans zero))⟩
+
+theorem logic10 : helperIff% Concise.CompatibleCertificate.Expr.join.injEq := by
+  intro a b c d
+  exact ⟨CompatibleCertificate.Expr.join.inj,fun h => congrArg₂ _ h.1 h.2⟩
+theorem logic11 : helperIff% Concise.CompatibleCertificate.Expr.meet.injEq := by
+  intro a b c d
+  exact ⟨CompatibleCertificate.Expr.meet.inj,fun h => congrArg₂ _ h.1 h.2⟩
+theorem logic12 : helperIff% Concise.CompatibleCertificate.Expr.select.injEq := by
+  intro a b
+  exact ⟨CompatibleCertificate.Expr.select.inj,congrArg _⟩
+
+theorem logic13 : helperIff% Concise.CompatibleCertificate.atomEquality_meaning._simp_1_2 := CompatibleCertificate.polarity_meaning_clean
+theorem logic14 : helperIff% Concise.CompatibleCertificate.equalityFormula_meaning._simp_1_2 := CompatibleCertificate.atomEquality_meaning_clean
+
+theorem logic15 : helperIff% Concise.CompatibleLogic.coordinateSubspace_empty._simp_1_2 := by
+  intro p α h
+  exact ⟨fun f => h.elim f,fun v _ => v⟩
+
+theorem logic16 : helperIff% Concise.ConstructiveScope.closedValue_of_registers_nil._simp_1_1 := by
+  intro α p q
+  cases p with
+  | nil => exact ⟨fun h => ⟨rfl,h⟩,fun h => h.2⟩
+  | cons a p => exact ⟨fun h => (by cases h),fun h => (by cases h.1)⟩
+
+theorem logic17 : helperIff% Concise.ConstructiveScope.formula_mem_legacy._simp_1_10 := mem_removeRegister
+
+theorem logic18 : helperIff% Concise.ConstructiveScope.formula_mem_legacy._simp_1_7 := by
+  intro α a s t
+  induction s with
+  | nil => exact ⟨fun h => .inr h,fun h => h.elim (fun no => (List.not_mem_nil no).elim) id⟩
+  | cons b s ih =>
+    constructor
+    · intro m
+      cases m with
+      | head => exact .inl (.head _)
+      | tail _ g => exact (ih.mp g).imp (fun h => .tail _ h) id
+    rintro (m|m)
+    · cases m with
+      | head => exact .head _
+      | tail _ g => exact .tail _ (ih.mpr (.inl g))
+    exact .tail _ (ih.mpr (.inr m))
+
+theorem logic19 : helperIff% Concise.ConstructiveScope.substituteA_of_not_mem._simp_1_2 := by
+  intro p q
+  exact ⟨fun h => ⟨fun x => h (.inl x),fun x => h (.inr x)⟩,fun h v => v.elim h.1 h.2⟩
+
+theorem logic20 : helperIff% Concise.ConstructiveScope.supported_of_check._simp_1_2 := not_member_iff
+theorem logic21 : helperIff% Concise.ConstructiveScope.term_mem_legacy._simp_1_6 := fun {_} {_} => ⟨List.not_mem_nil,False.elim⟩
+
+theorem logic22 : helperIff% Concise.ConstructiveScope.term_mem_legacy._simp_1_8 := by
+  intro α a b
+  constructor
+  · intro h
+    cases h with
+    | head => rfl
+    | tail _ v => exact (List.not_mem_nil v).elim
+  rintro rfl
+  exact .head _
+
+
+theorem logic23forward {α : Sort u_1} {β : α → Sort u_2} {f g : (x : α) → β x}
+    (e : f = g) : ∀ x, f x = g x :=
+  fun x => congrArg (fun k => k x) e
+
+theorem logic23obstruction :
+    (helperIff% Concise.CrossPole.crossPole_eq_zero_iff._simp_1_1) ↔
+    (∀ {α : Sort u_1} {β : α → Sort u_2} {f g : (x : α) → β x},
+      (∀ x, f x = g x) → f = g) :=
+  by
+    constructor
+    · intro h α β f g
+      exact (@h α β f g).mpr
+    intro ext α β f g
+    exact ⟨logic23forward,@ext α β f g⟩
+
+theorem logic24 : helperIff% Concise.CrossPole.crossPole_eq_zero_iff._simp_1_2 := by
+  intro n P
+  constructor
+  · exact fun f => ⟨f _,fun i => f _⟩
+  rintro ⟨h,t⟩ ⟨i,lt⟩
+  cases i with
+  | zero => exact h
+  | succ i => exact t ⟨i,Nat.lt_of_succ_lt_succ lt⟩
+
+theorem logic25 : helperIff% Concise.CubicCertificate.coefficientCalculations_checked._simp_1_1 := by
+  intro α p l
+  induction l with
+  | nil =>
+    exact ⟨fun _ x h => (List.not_mem_nil h).elim,fun _ => rfl⟩
+  | cons a l ih =>
+    constructor
+    · intro h x m
+      obtain ⟨ha,hl⟩ := ConstructiveSoundness.and_true (p a) (l.all p) h
+      cases m with
+      | head => exact ha
+      | tail _ mem => exact ih.mp hl x mem
+    intro h
+    change (p a && l.all p) = true
+    rw [h a (.head _),ih.mpr (fun x hx => h x (.tail _ hx))]
+    rfl
+
+theorem logic26 : helperIff% Concise.CubicCertificate.coefficientFormulas_meaning._simp_1_5 := by
+  intro α b l a
+  constructor
+  · intro h
+    cases h with
+    | head => exact .inl rfl
+    | tail _ m => exact .inr m
+  rintro (rfl|h)
+  · exact .head _
+  exact .tail _ h
+
+theorem logic27 : helperIff% Concise.CubicCertificate.coefficientFormulas_meaning._simp_1_6 := by
+  intro α p q a
+  constructor
+  · exact fun f => ⟨f _ (.inl rfl),fun x h => f _ (.inr h)⟩
+  rintro ⟨v,f⟩ x (rfl|m)
+  · exact v
+  exact f x m
+
+theorem logic28 : helperIff% Concise.DiagonalPackets.phaseDomain_iff_entries._simp_1_4 := fun {_ _ _} => ⟨fun h => ⟨h.1.1,h.1.2,h.2⟩,fun h => ⟨⟨h.1,h.2.1⟩,h.2.2⟩⟩
+
+theorem logic29 : helperIff% Concise.FrameCompletionExtension.auxiliaryFrame_general_position._simp_1_8 := by
+  intro R _ a
+  have zero : -(0:R) = 0 := SubtractionMonoid.neg_eq_of_add 0 0 (AddZeroClass.zero_add _)
+  exact ⟨fun ne z => ne ((congrArg Neg.neg z).trans zero),
+    fun ne z => ne ((InvolutiveNeg.neg_neg a).symm.trans ((congrArg Neg.neg z).trans zero))⟩
+
+theorem logic30 : helperIff% Concise.NativeGeometrySemantics.evalTerm_update_of_not_occurs._simp_1_10 := by
+  intro a b
+  cases a <;> cases b <;> decide
+
+theorem logic31 : helperIff% Concise.PhaseRecovery.kernel_zero_iff._simp_1_1 := by
+  intro R _ _ a b
+  refine ⟨NoZeroDivisors.eq_zero_or_eq_zero_of_mul_eq_zero,?_⟩
+  rintro (h|h)
+  · exact (congrArg (fun x => x*b) h).trans (MulZeroClass.zero_mul _)
+  exact (congrArg (fun x => a*x) h).trans (MulZeroClass.mul_zero _)
+
+theorem logic32 : helperIff% Concise.ProjectiveArithmetic.Construction.atom.injEq := by
+  intro a b
+  exact ⟨ProjectiveArithmetic.Construction.atom.inj,congrArg _⟩
+theorem logic33 : helperIff% Concise.ProjectiveArithmetic.Construction.join.injEq := by
+  intro a b c d
+  exact ⟨ProjectiveArithmetic.Construction.join.inj,fun h => congrArg₂ _ h.1 h.2⟩
+theorem logic34 : helperIff% Concise.ProjectiveArithmetic.Construction.meet.injEq := by
+  intro a b c d
+  exact ⟨ProjectiveArithmetic.Construction.meet.inj,fun h => congrArg₂ _ h.1 h.2⟩
+
+
+theorem vectorForward {α : Type u_1} {n : Nat} [Zero α] {v : Fin n → α} {x : α}
+    (eq : Matrix.vecCons x v = 0) : x=0 ∧ v=0 :=
+  ⟨congrArg (fun f : Fin n.succ → α => f ⟨0,Nat.succ_pos _⟩) eq,
+    congrArg (fun f : Fin n.succ → α => fun i : Fin n => f i.succ) eq⟩
+
+theorem vectorObstruction :
+    (helperIff% Concise.ProjectiveArithmetic.add_valid._simp_1_32) ↔
+    (∀ {α : Type u_1} {n : Nat} [Zero α], Matrix.vecCons (0:α) (0 : Fin n → α) = 0) := by
+  constructor
+  · intro h α n inst
+    exact h.mpr ⟨rfl,rfl⟩
+  intro z α n inst v x
+  exact ⟨vectorForward,fun h => (congrArg₂ Matrix.vecCons h.1 h.2).trans z⟩
+
+theorem vectorPointwise {α : Type u_1} {n : Nat} [Zero α] {v : Fin n → α} {x : α} :
+    (∀ i, Matrix.vecCons x v i = 0) ↔ x=0 ∧ ∀ j, v j=0 := by
+  constructor
+  · intro h
+    exact ⟨h ⟨0,Nat.succ_pos _⟩,fun j => h j.succ⟩
+  rintro ⟨z,k⟩ ⟨i,lt⟩
+  cases i with
+  | zero => exact z
+  | succ i => exact k ⟨i,Nat.lt_of_succ_lt_succ lt⟩
+
+theorem quotientZero {G : Type u_1} [GroupWithZero G] {a b : G} :
+    a=0 ∨ b=0 → a/b=0 := by
+  intro h
+  apply (DivInvMonoid.div_eq_mul_inv _ _).trans
+  rcases h with z|z
+  · exact (congrArg (fun x => x*b⁻¹) z).trans (MulZeroClass.zero_mul _)
+  exact (congrArg (fun x => a*x) ((congrArg Inv.inv z).trans GroupWithZero.inv_zero)).trans
+    (MulZeroClass.mul_zero _)
+
+theorem quotientNonzero {G : Type u_1} [GroupWithZero G] {a b : G} :
+    a/b ≠ 0 ↔ a ≠ 0 ∧ b ≠ 0 :=
+  ⟨fun h => ⟨fun z => h (quotientZero (.inl z)), fun z => h (quotientZero (.inr z))⟩,
+    fun h e => mulNZ h.1 (invNZ h.2) ((DivInvMonoid.div_eq_mul_inv _ _).symm.trans e)⟩
+
+theorem quotientWeak {G : Type u_1} [GroupWithZero G] {a b : G} (h : a/b = 0) :
+    ¬¬ (a=0 ∨ b=0) :=
+  fun no => quotientNonzero.mpr ⟨fun z => no (.inl z),fun z => no (.inr z)⟩ h
+
+theorem quotientDecided {G : Type u_1} [GroupWithZero G] {a b : G}
+    [Decidable (a=0)] [Decidable (b=0)] : a/b = 0 ↔ a=0 ∨ b=0 := by
+  refine ⟨?_,quotientZero⟩
+  intro h
+  by_cases ha : a=0
+  · exact .inl ha
+  by_cases hb : b=0
+  · exact .inr hb
+  exact (quotientNonzero.mpr ⟨ha,hb⟩ h).elim
+
+
+/-- Rewriting a proposition itself is equivalent to one-way substitution
+    into every predicate of that proposition. -/
+theorem arbitraryContext (P Q : Prop) :
+    P = Q ↔ ∀ C : Prop → Prop, C P → C Q :=
+  ⟨fun e C h => e ▸ h,fun h => h (fun x => P=x) rfl⟩
+
+/-- The logical interface supports substitution exactly in predicates
+    that preserve logical equivalence, including implication and negation. -/
+theorem logicalContext (P Q : Prop) :
+    (P ↔ Q) ↔ ∀ C : Prop → Prop,
+      (∀ A B, (A ↔ B) → (C A ↔ C B)) → (C P ↔ C Q) :=
+  ⟨fun h C ok => ok _ _ h,fun h => h (fun x => x) (fun _ _ g => g)⟩
+
+theorem unguardedRewrite :
+    (∀ P Q : Prop, (P ↔ Q) → ∀ C : Prop → Prop, C P → C Q) ↔
+    (∀ P Q : Prop, (P ↔ Q) → P = Q) :=
+  ⟨fun rule P Q h => (arbitraryContext P Q).mpr (rule P Q h),
+    fun ext P Q h => (arbitraryContext P Q).mp (ext P Q h)⟩
+
+/-- Proof transport through a conjunction in the antecedent and an
+    existential inside a negated conclusion, with no equality of propositions. -/
+theorem contextExample {α : Type u_1} {P Q : Prop} (eq : P ↔ Q)
+    (A : Prop) (B : α → Prop) :
+    ((A ∧ P) → ¬ ∃ x, P ∧ B x) ↔ ((A ∧ Q) → ¬ ∃ x, Q ∧ B x) :=
+  ⟨fun f h ⟨x,t,v⟩ => f ⟨h.1,eq.mpr h.2⟩ ⟨x,eq.mpr t,v⟩,
+    fun f h ⟨x,t,v⟩ => f ⟨h.1,eq.mp h.2⟩ ⟨x,eq.mp t,v⟩⟩
+
+/-- A decision for just the numerator suffices for the quotient rule when
+    the denominator has stable equality with zero. -/
+theorem quotientStable {G : Type u_1} [GroupWithZero G] {a b : G}
+    [Decidable (a=0)] (stable : (¬¬ b=0) → b=0) :
+    a/b=0 ↔ a=0 ∨ b=0 := by
+  refine ⟨?_,quotientZero⟩
+  intro h
+  by_cases ha : a=0
+  · exact .inl ha
+  exact .inr (stable (fun hb => quotientNonzero.mpr ⟨ha,hb⟩ h))
+
+/-- Any unrestricted division-zero biconditional would force inversion
+    to reflect zero even without a decision for equality. -/
+theorem inverseReflection
+    (law : helperIff% Concise.QuadranceSpread.pointLineSpread_zero_iff._simp_1_1)
+    {G : Type u_1} [GroupWithZero G] {b : G} (e : b⁻¹ = 0) : b = 0 := by
+  have z : (1:G)/b = 0 := (DivInvMonoid.div_eq_mul_inv _ _).trans
+    ((MulOneClass.one_mul _).trans e)
+  exact ((@law G _ 1 b).mp z).resolve_left notOneZero
+
+/-- Pointwise reasoning needs no equality of functions. This lemma
+    carries the same information as equality for all evaluational tests. -/
+theorem pointwiseTransport {α : Sort u_1} {β : α → Sort u_2}
+    {f g : (x : α) → β x} :
+    (∀ x, f x = g x) ↔ ∀ x (P : β x → Prop), P (f x) → P (g x) :=
+  ⟨fun h x P t => h x ▸ t,fun h x => h x (fun y => f x=y) rfl⟩
+
+
+/- Each requested historical signature is checked independently. The nine
+   declarations named pending expose only a proposition. -/
+theorem result001 : helperIff% Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_1 := @logic01
+theorem result002 : helperIff% Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_2 := @logic02
+theorem result003 : helperIff% Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_3 := @logic03
+theorem result004 : helperIff% Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_4 := @logic04
+theorem result005 : helperIff% Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_5 := @logic05
+theorem result006 : helperIff% Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_6 := @logic06
+theorem result007 : helperIff% Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_7 := @logic07
+theorem result008 : helperIff% Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_3 := @logic01
+theorem result009 : helperIff% Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_4 := @logic02
+theorem result010 : helperIff% Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_5 := @logic03
+theorem result011 : helperIff% Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_6 := @logic04
+theorem result012 : helperIff% Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_7 := @logic05
+theorem result013 : helperIff% Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_8 := @logic06
+theorem result014 : helperIff% Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_9 := @logic07
+theorem result015 : helperIff% Concise.BisectorDescent.focusDomain_rescaling._simp_1_2 := @logic08
+theorem result016 : helperIff% Concise.BisectorDescent.focusDomain_rescaling._simp_1_3 := @logic09
+theorem result017 : helperIff% Concise.CommutatorSpread.commutator_square_trace._simp_1_2 := @logic01
+theorem result018 : helperIff% Concise.CommutatorSpread.commutator_square_trace._simp_1_3 := @logic02
+theorem result019 : helperIff% Concise.CommutatorSpread.commutator_square_trace._simp_1_4 := @logic03
+theorem result020 : helperIff% Concise.CommutatorSpread.commutator_square_trace._simp_1_5 := @logic04
+theorem result021 : helperIff% Concise.CommutatorSpread.commutator_square_trace._simp_1_6 := @logic05
+theorem result022 : helperIff% Concise.CommutatorSpread.commutator_square_trace._simp_1_7 := @logic06
+theorem result023 : helperIff% Concise.CommutatorSpread.commutator_square_trace._simp_1_8 := @logic07
+theorem result024 : helperIff% Concise.CompactAngularDistance.phase_mul._simp_1_2 := @logic01
+theorem result025 : helperIff% Concise.CompactAngularDistance.phase_mul._simp_1_3 := @logic02
+theorem result026 : helperIff% Concise.CompactAngularDistance.phase_mul._simp_1_4 := @logic03
+theorem result027 : helperIff% Concise.CompactAngularDistance.phase_mul._simp_1_5 := @logic04
+theorem result028 : helperIff% Concise.CompactAngularDistance.phase_mul._simp_1_6 := @logic05
+theorem result029 : helperIff% Concise.CompactAngularDistance.phase_mul._simp_1_7 := @logic06
+theorem result030 : helperIff% Concise.CompactAngularDistance.phase_mul._simp_1_8 := @logic07
+theorem result031 : helperIff% Concise.CompatibleCertificate.Expr.join.injEq := @logic10
+theorem result032 : helperIff% Concise.CompatibleCertificate.Expr.meet.injEq := @logic11
+theorem result033 : helperIff% Concise.CompatibleCertificate.Expr.select.injEq := @logic12
+theorem result034 : helperIff% Concise.CompatibleCertificate.atomEquality_meaning._simp_1_2 := @logic13
+theorem result035 : helperIff% Concise.CompatibleCertificate.equalityFormula_meaning._simp_1_2 := @logic14
+theorem result036 : helperIff% Concise.CompatibleLogic.coordinateSubspace_empty._simp_1_2 := @logic15
+theorem result037 : helperIff% Concise.ConstructiveScope.closedValue_of_registers_nil._simp_1_1 := @logic16
+theorem result038 : helperIff% Concise.ConstructiveScope.derivation._simp_1_1 := @logic16
+theorem result039 : helperIff% Concise.ConstructiveScope.formula_mem_legacy._simp_1_10 := @logic17
+theorem result040 : helperIff% Concise.ConstructiveScope.formula_mem_legacy._simp_1_7 := @logic18
+theorem result041 : helperIff% Concise.ConstructiveScope.substituteA_of_not_mem._simp_1_1 := @logic18
+theorem result042 : helperIff% Concise.ConstructiveScope.substituteA_of_not_mem._simp_1_2 := @logic19
+theorem result043 : helperIff% Concise.ConstructiveScope.supported_of_check._simp_1_2 := @logic20
+theorem result044 : helperIff% Concise.ConstructiveScope.term_mem_legacy._simp_1_10 := @logic18
+theorem result045 : helperIff% Concise.ConstructiveScope.term_mem_legacy._simp_1_6 := @logic21
+theorem result046 : helperIff% Concise.ConstructiveScope.term_mem_legacy._simp_1_8 := @logic22
+def pending047 : Prop := helperIff% Concise.CrossPole.crossPole_eq_zero_iff._simp_1_1
+theorem result048 : helperIff% Concise.CrossPole.crossPole_eq_zero_iff._simp_1_2 := @logic24
+theorem result049 : helperIff% Concise.CubicCertificate.coefficientCalculations_checked._simp_1_1 := @logic25
+theorem result050 : helperIff% Concise.CubicCertificate.coefficientFormulas_meaning._simp_1_5 := @logic26
+theorem result051 : helperIff% Concise.CubicCertificate.coefficientFormulas_meaning._simp_1_6 := @logic27
+theorem result052 : helperIff% Concise.CubicCertificate.expanded_support._simp_1_1 := @logic25
+theorem result053 : helperIff% Concise.CubicCertificate.table_support._simp_1_1 := @logic25
+theorem result054 : helperIff% Concise.DiagonalPackets.phaseDomain_iff_entries._simp_1_3 := @logic08
+theorem result055 : helperIff% Concise.DiagonalPackets.phaseDomain_iff_entries._simp_1_4 := @logic28
+theorem result056 : helperIff% Concise.FrameCompletionExtension.auxiliaryFrame_general_position._simp_1_8 := @logic29
+theorem result057 : helperIff% Concise.FrameCompletionExtension.replace_height._simp_1_1 := @logic01
+theorem result058 : helperIff% Concise.FrameCompletionExtension.replace_height._simp_1_2 := @logic02
+theorem result059 : helperIff% Concise.FrameCompletionExtension.replace_height._simp_1_3 := @logic03
+theorem result060 : helperIff% Concise.FrameCompletionExtension.replace_height._simp_1_4 := @logic04
+theorem result061 : helperIff% Concise.FrameCompletionExtension.replace_height._simp_1_5 := @logic05
+theorem result062 : helperIff% Concise.FrameCompletionExtension.replace_height._simp_1_6 := @logic06
+theorem result063 : helperIff% Concise.FrameCompletionExtension.replace_height._simp_1_7 := @logic07
+theorem result064 : helperIff% Concise.GenericTraceProjectors.projector_scale._simp_1_1 := @logic01
+theorem result065 : helperIff% Concise.GenericTraceProjectors.projector_scale._simp_1_2 := @logic02
+theorem result066 : helperIff% Concise.GenericTraceProjectors.projector_scale._simp_1_3 := @logic03
+theorem result067 : helperIff% Concise.GenericTraceProjectors.projector_scale._simp_1_4 := @logic04
+theorem result068 : helperIff% Concise.GenericTraceProjectors.projector_scale._simp_1_5 := @logic05
+theorem result069 : helperIff% Concise.GenericTraceProjectors.projector_scale._simp_1_6 := @logic06
+theorem result070 : helperIff% Concise.GenericTraceProjectors.projector_scale._simp_1_7 := @logic07
+theorem result071 : helperIff% Concise.NativeFiniteSumSemantics.scope_independent._simp_1_2 := @logic25
+theorem result072 : helperIff% Concise.NativeGeometrySemantics.evalTerm_update_of_not_occurs._simp_1_10 := @logic30
+theorem result073 : helperIff% Concise.NativeGeometrySemantics.nonzeroPremises_sound._simp_1_1 := @logic22
+theorem result074 : helperIff% Concise.NativeGeometrySemantics.normalize_sound._simp_1_30 := @logic01
+theorem result075 : helperIff% Concise.NativeGeometrySemantics.normalize_sound._simp_1_31 := @logic02
+theorem result076 : helperIff% Concise.NativeGeometrySemantics.normalize_sound._simp_1_32 := @logic03
+theorem result077 : helperIff% Concise.NativeGeometrySemantics.normalize_sound._simp_1_33 := @logic04
+theorem result078 : helperIff% Concise.NativeGeometrySemantics.normalize_sound._simp_1_34 := @logic05
+theorem result079 : helperIff% Concise.NativeGeometrySemantics.normalize_sound._simp_1_35 := @logic06
+theorem result080 : helperIff% Concise.NativeGeometrySemantics.normalize_sound._simp_1_36 := @logic07
+theorem result081 : helperIff% Concise.PhaseRecovery.kernel_zero_iff._simp_1_1 := @logic31
+theorem result082 : helperIff% Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_1 := @logic01
+theorem result083 : helperIff% Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_2 := @logic02
+theorem result084 : helperIff% Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_3 := @logic03
+theorem result085 : helperIff% Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_4 := @logic04
+theorem result086 : helperIff% Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_5 := @logic05
+theorem result087 : helperIff% Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_6 := @logic06
+theorem result088 : helperIff% Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_7 := @logic07
+theorem result089 : helperIff% Concise.ProjectiveArithmetic.Construction.atom.injEq := @logic32
+theorem result090 : helperIff% Concise.ProjectiveArithmetic.Construction.join.injEq := @logic33
+theorem result091 : helperIff% Concise.ProjectiveArithmetic.Construction.meet.injEq := @logic34
+def pending092 : Prop := helperIff% Concise.ProjectiveArithmetic.add_valid._simp_1_32
+def pending093 : Prop := helperIff% Concise.ProjectiveArithmetic.frame_domains._simp_1_5
+def pending094 : Prop := helperIff% Concise.ProjectiveArithmetic.mul_valid._simp_1_33
+def pending095 : Prop := helperIff% Concise.ProjectiveArithmetic.neg_valid._simp_1_31
+def pending096 : Prop := helperIff% Concise.ProjectiveArithmetic.sub_valid._simp_1_33
+theorem result097 : helperIff% Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_2 := @logic01
+theorem result098 : helperIff% Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_3 := @logic02
+theorem result099 : helperIff% Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_4 := @logic03
+theorem result100 : helperIff% Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_5 := @logic04
+theorem result101 : helperIff% Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_6 := @logic05
+theorem result102 : helperIff% Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_7 := @logic06
+theorem result103 : helperIff% Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_8 := @logic07
+def pending104 : Prop := helperIff% Concise.ProjectiveReciprocal.division_valid._simp_1_7
+def pending105 : Prop := helperIff% Concise.ProjectiveReciprocal.reciprocal_valid._simp_1_7
+theorem result106 : helperIff% Concise.QuadranceSpread.discarded_norm._simp_1_1 := @logic01
+theorem result107 : helperIff% Concise.QuadranceSpread.discarded_norm._simp_1_2 := @logic02
+theorem result108 : helperIff% Concise.QuadranceSpread.discarded_norm._simp_1_3 := @logic03
+theorem result109 : helperIff% Concise.QuadranceSpread.discarded_norm._simp_1_4 := @logic04
+theorem result110 : helperIff% Concise.QuadranceSpread.discarded_norm._simp_1_5 := @logic05
+theorem result111 : helperIff% Concise.QuadranceSpread.discarded_norm._simp_1_6 := @logic06
+theorem result112 : helperIff% Concise.QuadranceSpread.discarded_norm._simp_1_7 := @logic07
+theorem result113 : helperIff% Concise.QuadranceSpread.pairEta_projection._simp_1_2 := @logic01
+theorem result114 : helperIff% Concise.QuadranceSpread.pairEta_projection._simp_1_3 := @logic02
+theorem result115 : helperIff% Concise.QuadranceSpread.pairEta_projection._simp_1_4 := @logic03
+theorem result116 : helperIff% Concise.QuadranceSpread.pairEta_projection._simp_1_5 := @logic04
+theorem result117 : helperIff% Concise.QuadranceSpread.pairEta_projection._simp_1_6 := @logic05
+theorem result118 : helperIff% Concise.QuadranceSpread.pairEta_projection._simp_1_7 := @logic06
+theorem result119 : helperIff% Concise.QuadranceSpread.pairEta_projection._simp_1_8 := @logic07
+def pending120 : Prop := helperIff% Concise.QuadranceSpread.pointLineSpread_zero_iff._simp_1_1
+theorem result121 : helperIff% Concise.QuadranceSpread.projection_and_residual_norm._simp_1_2 := @logic01
+theorem result122 : helperIff% Concise.QuadranceSpread.projection_and_residual_norm._simp_1_3 := @logic02
+theorem result123 : helperIff% Concise.QuadranceSpread.projection_and_residual_norm._simp_1_4 := @logic03
+theorem result124 : helperIff% Concise.QuadranceSpread.projection_and_residual_norm._simp_1_5 := @logic04
+theorem result125 : helperIff% Concise.QuadranceSpread.projection_and_residual_norm._simp_1_6 := @logic05
+theorem result126 : helperIff% Concise.QuadranceSpread.projection_and_residual_norm._simp_1_7 := @logic06
+theorem result127 : helperIff% Concise.QuadranceSpread.projection_and_residual_norm._simp_1_8 := @logic07
+theorem result128 : helperIff% Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_2 := @logic01
+theorem result129 : helperIff% Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_3 := @logic02
+theorem result130 : helperIff% Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_4 := @logic03
+theorem result131 : helperIff% Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_5 := @logic04
+theorem result132 : helperIff% Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_6 := @logic05
+theorem result133 : helperIff% Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_7 := @logic06
+theorem result134 : helperIff% Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_8 := @logic07
+theorem result135 : helperIff% Concise.QuadranceSpread.quadrance_gram_formula._simp_1_3 := @logic01
+theorem result136 : helperIff% Concise.QuadranceSpread.quadrance_gram_formula._simp_1_4 := @logic02
+theorem result137 : helperIff% Concise.QuadranceSpread.quadrance_gram_formula._simp_1_5 := @logic03
+theorem result138 : helperIff% Concise.QuadranceSpread.quadrance_gram_formula._simp_1_6 := @logic04
+theorem result139 : helperIff% Concise.QuadranceSpread.quadrance_gram_formula._simp_1_7 := @logic05
+theorem result140 : helperIff% Concise.QuadranceSpread.quadrance_gram_formula._simp_1_8 := @logic06
+theorem result141 : helperIff% Concise.QuadranceSpread.quadrance_gram_formula._simp_1_9 := @logic07
+theorem result142 : helperIff% Concise.RadialMoment.hyperbolicCurve_affine._simp_1_1 := @logic01
+theorem result143 : helperIff% Concise.RadialMoment.hyperbolicCurve_affine._simp_1_2 := @logic02
+theorem result144 : helperIff% Concise.RadialMoment.hyperbolicCurve_affine._simp_1_3 := @logic03
+theorem result145 : helperIff% Concise.RadialMoment.hyperbolicCurve_affine._simp_1_4 := @logic04
+theorem result146 : helperIff% Concise.RadialMoment.hyperbolicCurve_affine._simp_1_5 := @logic05
+theorem result147 : helperIff% Concise.RadialMoment.hyperbolicCurve_affine._simp_1_6 := @logic06
+theorem result148 : helperIff% Concise.RadialMoment.hyperbolicCurve_affine._simp_1_7 := @logic07
+theorem result149 : helperIff% Concise.TraceProjectors.projector_scale._simp_1_1 := @logic01
+theorem result150 : helperIff% Concise.TraceProjectors.projector_scale._simp_1_2 := @logic02
+theorem result151 : helperIff% Concise.TraceProjectors.projector_scale._simp_1_3 := @logic03
+theorem result152 : helperIff% Concise.TraceProjectors.projector_scale._simp_1_4 := @logic04
+theorem result153 : helperIff% Concise.TraceProjectors.projector_scale._simp_1_5 := @logic05
+theorem result154 : helperIff% Concise.TraceProjectors.projector_scale._simp_1_6 := @logic06
+theorem result155 : helperIff% Concise.TraceProjectors.projector_scale._simp_1_7 := @logic07
+theorem result156 : helperIff% Concise.TrianglePhase.omega_normSq._simp_1_3 := @logic01
+theorem result157 : helperIff% Concise.TrianglePhase.omega_normSq._simp_1_4 := @logic02
+theorem result158 : helperIff% Concise.TrianglePhase.omega_normSq._simp_1_5 := @logic03
+theorem result159 : helperIff% Concise.TrianglePhase.omega_normSq._simp_1_6 := @logic04
+theorem result160 : helperIff% Concise.TrianglePhase.omega_normSq._simp_1_7 := @logic05
+theorem result161 : helperIff% Concise.TrianglePhase.omega_normSq._simp_1_8 := @logic06
+theorem result162 : helperIff% Concise.TrianglePhase.omega_normSq._simp_1_9 := @logic07
+
+end Concise.HelperLogic
+
+
+namespace EqualitySyntax
+open Lean Elab Term
+
+elab "historical% " n:ident : term => do
+  let info ← getConstInfo (← realizeGlobalConstNoOverloadWithInfo n)
+  return info.type.instantiateLevelParams info.levelParams
+    ([Level.param `u, Level.param `v].take info.levelParams.length)
+end EqualitySyntax
+
+namespace Concise.LogicalStrength
+open HelperLogic
+universe u v w
+
+/-- Equality is stable if ruling out inequality provides equality. -/
+def stableEq : Prop :=
+  ∀ {α : Type u} {x y : α}, (¬¬ x = y) → x = y
+
+def splitEq : Prop :=
+  ∀ {α : Type u} (x y : α), x = y ∨ x ≠ y
+
+def weakExcluded : Prop :=
+  ∀ P : Prop, ¬P ∨ ¬¬P
+
+def pointwise : Prop :=
+  ∀ {α : Sort u} {β : α → Sort v} {f g : (a : α) → β a},
+    (∀ a, f a = g a) → f = g
+
+def stableInverse : Prop :=
+  ∀ {G : Type u} [GroupWithZero G] {a : G}, a⁻¹ = 0 → a = 0
+
+/- One exact proposition for each distinct interface. -/
+def raw01 : Prop := historical% Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_1
+def raw02 : Prop := historical% Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_2
+def raw03 : Prop := historical% Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_3
+def raw04 : Prop := historical% Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_4
+def raw05 : Prop := historical% Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_5
+def raw06 : Prop := historical% Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_6
+def raw07 : Prop := historical% Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_7
+def raw08 : Prop := historical% Concise.BisectorDescent.focusDomain_rescaling._simp_1_2
+def raw09 : Prop := historical% Concise.BisectorDescent.focusDomain_rescaling._simp_1_3
+def raw10 : Prop := historical% Concise.CompatibleCertificate.Expr.join.injEq
+def raw11 : Prop := historical% Concise.CompatibleCertificate.Expr.meet.injEq
+def raw12 : Prop := historical% Concise.CompatibleCertificate.Expr.select.injEq
+def raw13 : Prop := historical% Concise.CompatibleCertificate.atomEquality_meaning._simp_1_2
+def raw14 : Prop := historical% Concise.CompatibleCertificate.equalityFormula_meaning._simp_1_2
+def raw15 : Prop := historical% Concise.CompatibleLogic.coordinateSubspace_empty._simp_1_2
+def raw16 : Prop := historical% Concise.ConstructiveScope.closedValue_of_registers_nil._simp_1_1
+def raw17 : Prop := historical% Concise.ConstructiveScope.formula_mem_legacy._simp_1_10
+def raw18 : Prop := historical% Concise.ConstructiveScope.formula_mem_legacy._simp_1_7
+def raw19 : Prop := historical% Concise.ConstructiveScope.substituteA_of_not_mem._simp_1_2
+def raw20 : Prop := historical% Concise.ConstructiveScope.supported_of_check._simp_1_2
+def raw21 : Prop := historical% Concise.ConstructiveScope.term_mem_legacy._simp_1_6
+def raw22 : Prop := historical% Concise.ConstructiveScope.term_mem_legacy._simp_1_8
+def raw23 : Prop := historical% Concise.CrossPole.crossPole_eq_zero_iff._simp_1_1
+def raw24 : Prop := historical% Concise.CrossPole.crossPole_eq_zero_iff._simp_1_2
+def raw25 : Prop := historical% Concise.CubicCertificate.coefficientCalculations_checked._simp_1_1
+def raw26 : Prop := historical% Concise.CubicCertificate.coefficientFormulas_meaning._simp_1_5
+def raw27 : Prop := historical% Concise.CubicCertificate.coefficientFormulas_meaning._simp_1_6
+def raw28 : Prop := historical% Concise.DiagonalPackets.phaseDomain_iff_entries._simp_1_4
+def raw29 : Prop := historical% Concise.FrameCompletionExtension.auxiliaryFrame_general_position._simp_1_8
+def raw30 : Prop := historical% Concise.NativeGeometrySemantics.evalTerm_update_of_not_occurs._simp_1_10
+def raw31 : Prop := historical% Concise.PhaseRecovery.kernel_zero_iff._simp_1_1
+def raw32 : Prop := historical% Concise.ProjectiveArithmetic.Construction.atom.injEq
+def raw33 : Prop := historical% Concise.ProjectiveArithmetic.Construction.join.injEq
+def raw34 : Prop := historical% Concise.ProjectiveArithmetic.Construction.meet.injEq
+def raw35 : Prop := historical% Concise.ProjectiveArithmetic.add_valid._simp_1_32
+def raw36 : Prop := historical% Concise.QuadranceSpread.pointLineSpread_zero_iff._simp_1_1
+
+/-- One extra point is the identity. The product of any two old points
+    is the basepoint. The negative cancellation hypothesis makes this
+    into a group with zero whenever all old points are densely equal. -/
+def collapseMul {α : Type u} (z : α) : Option α → Option α → Option α
+  | none,b => b
+  | a,none => a
+  | some _,some _ => some z
+
+def collapseInv {α : Type u} (z : α) : Option α → Option α
+  | none => none
+  | some _ => some z
+
+@[reducible]
+def collapseGroup {α : Type u} (z : α) (dense : ∀ x, ¬¬x=z) :
+    GroupWithZero (Option α) where
+  mul := collapseMul z
+  one := none
+  zero := some z
+  inv := collapseInv z
+  mul_assoc := by intro a b c; cases a <;> cases b <;> cases c <;> rfl
+  one_mul := by intro a; cases a <;> rfl
+  mul_one := by intro a; cases a <;> rfl
+  zero_mul := by intro a; cases a <;> rfl
+  mul_zero := by intro a; cases a <;> rfl
+  inv_zero := rfl
+  exists_pair_ne := ⟨none,some z,by intro h; cases h⟩
+  mul_inv_cancel := by
+    intro a ne
+    cases a with
+    | none => rfl
+    | some x => exact (dense x fun e => ne (congrArg some e)).elim
+
+theorem inverse_exact : stableInverse.{u} ↔ stableEq.{u} := by
+  constructor
+  · intro rule α x y nn
+    let A := {a : α // ¬¬ a=y}
+    let z : A := ⟨y,fun no => no rfl⟩
+    let a : A := ⟨x,nn⟩
+    have dense (t : A) : ¬¬ t=z := by
+      intro no
+      obtain ⟨v,h⟩ := t
+      apply h
+      intro e
+      subst v
+      exact no rfl
+    have e : some a = some z := @rule (Option A) (collapseGroup z dense) (some a) rfl
+    exact congrArg Subtype.val (Option.some.inj e)
+  intro stable G inst a e
+  exact stable fun nz => invNZ nz e
+
+theorem division_stable (q : pending120.{u}) : stableEq.{u} :=
+  inverse_exact.mp (fun {_} [_] {_} => inverseReflection q)
+
+theorem decision_unique {P : Prop} (d e : Decidable P) : d=e := by
+  cases d with
+  | isTrue p =>
+    cases e with
+    | isTrue _ => rfl
+    | isFalse np => exact (np p).elim
+  | isFalse np =>
+    cases e with
+    | isFalse _ => rfl
+    | isTrue p => exact (np p).elim
+
+def bitMul (a b : ULift.{u} Bool) : ULift.{u} Bool := ⟨a.down && b.down⟩
+
+theorem bit_assoc (a b c : ULift.{u} Bool) :
+    bitMul (bitMul a b) c = bitMul a (bitMul b c) := by
+  obtain ⟨x⟩ := a
+  obtain ⟨y⟩ := b
+  obtain ⟨z⟩ := c
+  cases x <;> cases y <;> cases z <;> rfl
+
+theorem bit_cancel (P : Prop) (ext : pointwise.{1,u+1})
+    (a : Decidable P → ULift.{u} Bool) (nz : a ≠ (fun _ => ⟨false⟩)) :
+    (fun d => bitMul (a d) (a d)) = fun _ => ⟨true⟩ := by
+  apply ext
+  intro d
+  cases e : (a d).down with
+  | false =>
+    apply False.elim
+    apply nz
+    apply ext
+    intro t
+    rw [decision_unique t d]
+    exact congrArg ULift.up e
+  | true => exact congrArg ULift.up (congrArg₂ Bool.and e e)
+
+/-- A decision need not be available. The type of decisions is a
+    subsingleton and cannot be empty. Functions on it support a two-point
+    multiplication, and every nonzero function must be constantly true. -/
+@[reducible]
+def decisionGroup (P : Prop) (ext : pointwise.{1,u+1}) :
+    GroupWithZero (Decidable P → ULift.{u} Bool) where
+  mul := fun a b d => bitMul (a d) (b d)
+  one := fun _ => ⟨true⟩
+  zero := fun _ => ⟨false⟩
+  inv := fun a => a
+  mul_assoc := fun a b c => ext (fun d => bit_assoc (a d) (b d) (c d))
+  one_mul := by
+    intro a
+    apply ext
+    intro d
+    change bitMul ⟨true⟩ (a d) = a d
+    obtain ⟨k⟩ := a d
+    cases k <;> rfl
+  mul_one := by
+    intro a
+    apply ext
+    intro d
+    change bitMul (a d) ⟨true⟩ = a d
+    obtain ⟨k⟩ := a d
+    cases k <;> rfl
+  zero_mul := by
+    intro a
+    apply ext
+    intro d
+    change bitMul ⟨false⟩ (a d) = ⟨false⟩
+    obtain ⟨k⟩ := a d
+    cases k <;> rfl
+  mul_zero := by
+    intro a
+    apply ext
+    intro d
+    change bitMul (a d) ⟨false⟩ = ⟨false⟩
+    obtain ⟨k⟩ := a d
+    cases k <;> rfl
+  inv_zero := rfl
+  exists_pair_ne := by
+    refine ⟨fun _ => ⟨true⟩,fun _ => ⟨false⟩,?_⟩
+    intro e
+    have no (d : Decidable P) : False :=
+      Bool.noConfusion (congrArg (fun f => (f d).down) e)
+    exact no (.isFalse fun p => no (.isTrue p))
+  mul_inv_cancel := bit_cancel P ext
+
+theorem division_weak (q : pending120.{u}) (ext : pointwise.{1,u+1}) :
+    weakExcluded := by
+  intro P
+  let a : Decidable P → ULift.{u} Bool := fun d => ⟨@decide P d⟩
+  let b : Decidable P → ULift.{u} Bool := fun d => ⟨!(@decide P d)⟩
+  have prod : (fun d => bitMul (a d) (b d)) = fun _ => ⟨false⟩ := by
+    apply ext
+    intro d
+    cases d <;> rfl
+  rcases (@q _ (decisionGroup P ext) a b).mp prod with left | right
+  · exact .inl fun p => Bool.noConfusion
+      (congrArg (fun f : Decidable P → ULift.{u} Bool => (f (.isTrue p)).down) left)
+  exact .inr fun np => Bool.noConfusion
+    (congrArg (fun f : Decidable P → ULift.{u} Bool => (f (.isFalse np)).down) right)
+
+theorem split_of_stable (s : stableEq.{u}) (weak : weakExcluded) :
+    splitEq.{u} :=
+  fun {_} x y => (weak (x=y)).elim Or.inr fun nn => .inl (s nn)
+
+theorem division_of_split (d : splitEq.{u}) : pending120.{u} := by
+  intro G group a b
+  refine ⟨?_,quotientZero⟩
+  intro e
+  rcases d a 0 with ha|ha
+  · exact .inl ha
+  rcases d b 0 with hb|hb
+  · exact .inr hb
+  exact (quotientNonzero.mpr ⟨ha,hb⟩ e).elim
+
+theorem division_exact (ext : pointwise.{1,u+1}) :
+    pending120.{u} ↔ splitEq.{u} :=
+  ⟨fun q => split_of_stable (division_stable q) (division_weak q ext),division_of_split⟩
+
+theorem division_alternate (ext : pointwise.{1,u+1}) :
+    pending120.{u} ↔ stableEq.{u} ∧ weakExcluded :=
+  ⟨fun q => ⟨division_stable q,division_weak q ext⟩,
+    fun h => division_of_split (split_of_stable h.1 h.2)⟩
+
+/-- Even the inverse-only consequence forces double negation elimination
+    when equality of inhabited propositions with True is available. -/
+theorem division_excluded (q : pending120.{0}) (truth : ∀ P : Prop, P → P = True) :
+    ∀ P : Prop, P ∨ ¬P := by
+  intro P
+  have e : (P ∨ ¬P) = True := division_stable q fun deny =>
+    deny (truth _ (.inr (fun p => deny (truth _ (.inl p)))))
+  exact Eq.mpr e True.intro
+
+theorem division_excluded_iff (ext : ∀ P Q : Prop, (P ↔ Q) → P = Q) :
+    pending120.{0} ↔ ∀ P : Prop, P ∨ ¬P :=
+  ⟨fun q => division_excluded q fun P p => ext P True ⟨fun _ => True.intro,fun _ => p⟩,
+    fun em => division_of_split (fun {_} x y => em (x=y))⟩
+
+theorem vectors_of_pointwise (ext : pointwise.{1,u+1}) : pending092.{u} := by
+  apply vectorObstruction.mpr
+  intro α n z
+  apply ext
+  exact vectorPointwise.mpr ⟨rfl,fun _ => rfl⟩
+
+/-- All nine pending statements at the function universe needed by
+    the seven vector tests and the division test. -/
+def nine : Prop :=
+  pending047.{1,u+1} ∧ pending092.{u} ∧ pending093.{u} ∧ pending094.{u} ∧
+    pending095.{u} ∧ pending096.{u} ∧ pending104.{u} ∧ pending105.{u} ∧ pending120.{u}
+
+theorem nine_exact :
+    nine.{u} ↔ pointwise.{1,u+1} ∧ splitEq.{u} := by
+  constructor
+  · rintro ⟨f,_,_,_,_,_,_,_,q⟩
+    have e : pointwise.{1,u+1} := logic23obstruction.mp f
+    exact ⟨e,(division_exact e).mp q⟩
+  rintro ⟨f,d⟩
+  have v : pending092.{u} := vectors_of_pointwise f
+  exact ⟨logic23obstruction.mpr f,v,v,v,v,v,v,v,division_of_split d⟩
+
+theorem nine_alternate :
+    nine.{u} ↔ pointwise.{1,u+1} ∧ stableEq.{u} ∧ weakExcluded := by
+  apply Iff.trans nine_exact
+  constructor
+  · rintro ⟨f,d⟩
+    exact ⟨f,(division_alternate f).mp (division_of_split d)⟩
+  rintro ⟨f,s,w⟩
+  exact ⟨f,split_of_stable s w⟩
+
+/-- Every distinct pair of elements has an equation equal to False. -/
+def negativeEquality : Prop :=
+  ∀ {α : Type u} {x y : α}, x ≠ y → (x=y) = False
+
+theorem two_exact : raw01.{u} ↔ negativeEquality.{u} := by
+  constructor
+  · intro h α x y ne
+    letI : Zero α := ⟨y⟩
+    exact @h α inferInstance ⟨x⟩ ⟨ne⟩
+  intro h α z t ne
+  exact h (NeZero.ne _)
+
+theorem three_exact : raw02.{u} ↔ negativeEquality.{u} := by
+  constructor
+  · intro h α x y ne
+    letI : Zero α := ⟨y⟩
+    exact @h α inferInstance ⟨x⟩ ⟨ne⟩
+  intro h α z t ne
+  exact h (NeZero.ne _)
+
+theorem four_exact : raw03.{u} ↔ negativeEquality.{u} := by
+  constructor
+  · intro h α x y ne
+    letI : Zero α := ⟨y⟩
+    exact @h α inferInstance ⟨x⟩ ⟨ne⟩
+  intro h α z t ne
+  exact h (NeZero.ne _)
+
+/-- Left projection is a valid multiplication for this particular rule.
+    No unit or ring operations occur among its hypotheses. -/
+theorem product_exact : raw04.{u} ↔ negativeEquality.{u} := by
+  constructor
+  · intro h α x y ne
+    letI : Mul α := ⟨fun a _ => a⟩
+    letI : Zero α := ⟨y⟩
+    exact @h α inferInstance inferInstance ⟨fun {_ _} e => .inl e⟩ x x ne ne
+  intro h M m z nz a b ha hb
+  exact h (fun e => (@logic04 M m z nz a b ha hb).mp e)
+
+def numeric : Prop :=
+  raw01.{u} ∧ raw02.{u} ∧ raw03.{u} ∧ raw04.{u} ∧ raw05.{u} ∧ raw06.{u} ∧ raw07.{u}
+
+theorem numeric_exact : numeric.{u} ↔ negativeEquality.{u} := by
+  constructor
+  · exact fun h => two_exact.mp h.1
+  intro h
+  refine ⟨two_exact.mpr h,three_exact.mpr h,four_exact.mpr h,product_exact.mpr h,?_,?_,?_⟩
+  · intro M m a r n ha
+    exact h (fun e => (@logic05 M m a r n ha).mp e)
+  · intro G g a n ha
+    exact h (fun e => (@logic06 G g a n ha).mp e)
+  intro R r c n
+  exact h (fun e => (@logic07 R r c n).mp e)
+
+theorem product_negation (zero : raw31.{u}) (demorgan : raw19) : raw08.{u} := by
+  intro M m n a b
+  exact (congrArg Not (@zero M m n a b)).trans (@demorgan _ _)
+
+theorem function_logical (h : raw23.{u,v}) : pending047.{u,v} := by
+  intro α β f g
+  exact ⟨Eq.mp (@h α β f g),Eq.mpr (@h α β f g)⟩
+
+theorem vector_equality (functions : raw23.{1,u+1}) (split : raw24) : raw35.{u} := by
+  intro α n inst v x
+  apply Eq.trans (@functions _ _ (Matrix.vecCons x v) 0)
+  apply Eq.trans (@split n _)
+  exact congrArg (And (x=0)) (@functions (Fin n) (fun _ => α) v 0).symm
+
+theorem division_logical (h : raw36.{u}) : pending120.{u} := by
+  intro G g a b
+  exact ⟨Eq.mp (@h G g a b),Eq.mpr (@h G g a b)⟩
+
+theorem exact_forces_split (functions : raw23.{1,u+1}) (division : raw36.{u}) :
+    splitEq.{u} :=
+  (division_exact (logic23obstruction.mp (function_logical functions))).mp (division_logical division)
+
+theorem shared_right (d : splitEq.{u}) (f : negativeEquality.{u}) {α : Type u} {x y z : α}
+    (h : x≠z ↔ y≠z) : (x≠z) = (y≠z) := by
+  rcases d x z with ex|nx
+  · rcases d y z with ey|ny
+    · exact congrArg (fun a => a≠z) (ex.trans ey.symm)
+    exact (h.mpr ny ex).elim
+  exact congrArg Not ((f nx).trans (f (h.mp nx)).symm)
+
+theorem star_rule (d : splitEq.{u}) (f : negativeEquality.{u}) : raw09.{u} := by
+  intro R r s x
+  exact shared_right d f (@logic09 R r s x)
+
+theorem neg_rule (d : splitEq.{u}) (f : negativeEquality.{u}) : raw29.{u} := by
+  intro R r x
+  exact shared_right d f (@logic29 R r x)
+
+theorem cons_rule (append : raw18.{u}) (single : raw22.{u}) : raw26.{u} := by
+  intro α b l a
+  exact (@append α a [b] l).trans (congrArg (fun p => p ∨ a ∈ l) (@single α a b))
+
+theorem neg_false (f : negativeEquality.{0}) (e : raw23.{0,1}) (P : Prop) (p : P) :
+    (¬P) = False := by
+  let a : P → Bool := fun _ => true
+  let b : P → Bool := fun _ => false
+  have z : (true = false) = False := f (fun h => Bool.noConfusion h)
+  have n : a ≠ b := fun h => Bool.noConfusion (congrArg (fun g => g p) h)
+  exact (congrArg (fun t : Prop => P → t) z.symm).trans
+    ((@e _ _ a b).symm.trans (f n))
+
+open CompatibleCertificate
+theorem boolean_zero (f : negativeEquality.{0}) (pol : raw13) : (false = false) = (¬False) :=
+  (pol (.select (fun _ => false)) 0 false (fun _ => 0)).symm.trans
+    (congrArg Not (f (show (0:Nat) ≠ 1 from fun e => Nat.noConfusion e)))
+
+theorem boolean_or (pol : raw13) : raw30 := by
+  intro a b
+  let u := Expr.select (fun _ => a)
+  let v := Expr.select (fun _ => b)
+  let ρ := fun _ : Nat => (0:Nat)
+  exact (pol (.join u v) 0 false ρ).symm.trans
+    (congrArg₂ And (pol u 0 false ρ) (pol v 0 false ρ))
+
+theorem mem_refutation (f : negativeEquality.{0}) (e : raw23.{0,1})
+    (pol : raw13) (empty : raw21.{0}) (cons : raw26.{0}) (app : raw18.{0})
+    (single : raw22.{0}) : raw20 := by
+  intro i xs
+  cases v : ConstructiveScope.member i xs with
+  | true =>
+    exact (f (show true ≠ false from fun h => Bool.noConfusion h)).trans
+      (neg_false f e _ ((ConstructiveScope.member_iff _ _).mp v)).symm
+  | false =>
+    have mfalse : (i ∈ xs) = False := by
+      have no := (ConstructiveScope.not_member_iff _ _).mp v
+      clear v
+      induction xs with
+      | nil => exact @empty Nat i
+      | cons j xs ih =>
+        have ij : i ≠ j := fun q => no (q ▸ .head _)
+        have ix : i ∉ xs := fun m => no (.tail _ m)
+        have orfalse : (False ∨ False) = False :=
+          (congrArg₂ Or (@empty Nat i).symm (@empty Nat i).symm).trans
+            ((@app Nat i [] []).symm.trans (@empty Nat i))
+        exact (@cons Nat j xs i).trans ((congrArg₂ Or (f ij) (ih ix)).trans orfalse)
+    exact (boolean_zero f pol).trans (congrArg Not mfalse.symm)
+
+theorem boolean_one (f : negativeEquality.{0}) (nonempty : raw15.{1})
+    (all : raw25.{0}) (empty : raw21.{0}) : (true = true) = (¬False) := by
+  have e : (fun i : Unit => i ∈ ([] : List Unit) → false = true) =
+      (fun _ : Unit => ¬False) := by
+    have t := congrArg₂ (fun p q : Prop => p → q)
+      (@empty Unit ()) (f (show false ≠ true from fun h => Bool.noConfusion h))
+    exact congrArg (fun p : Prop => fun _ : Unit => p) t
+  exact (@all Unit (fun _ => false) []).trans
+    ((congrArg (fun p : Unit → Prop => ∀ i, p i) e).trans (@nonempty _ Unit inferInstance))
+
+theorem boolean_and (pol : raw13) (a b : Bool) :
+    ((a=true) ∧ (b=true)) = ((a && b) = true) := by
+  let u := Expr.select (fun _ => a)
+  let v := Expr.select (fun _ => b)
+  let ρ := fun _ : Nat => (0:Nat)
+  exact (congrArg₂ And (pol u 0 true ρ).symm (pol v 0 true ρ).symm).trans
+    (pol (.meet u v) 0 true ρ)
+
+theorem boolean_disj (pol : raw13) (a b : Bool) :
+    ((a=true) ∨ (b=true)) = ((a || b) = true) := by
+  let u := Expr.select (fun _ => a)
+  let v := Expr.select (fun _ => b)
+  let ρ := fun _ : Nat => (0:Nat)
+  exact (congrArg₂ Or (pol u 0 true ρ).symm (pol v 0 true ρ).symm).trans
+    (pol (.join u v) 0 true ρ)
+
+theorem atom_rule (f : negativeEquality.{0}) (pol : raw13) (nonempty : raw15.{1})
+    (all : raw25.{0}) (empty : raw21.{0}) : raw14 := by
+  have tt := (boolean_zero f pol).trans (boolean_one f nonempty all empty).symm
+  have ff : (true=false) = (false=true) :=
+    (f (show true ≠ false from fun h => Bool.noConfusion h)).trans
+      (f (show false ≠ true from fun h => Bool.noConfusion h)).symm
+  have neg (x : Bool) : (x=false) = ((!x)=true) := by
+    cases x with
+    | true => exact ff
+    | false => exact tt
+  have test (a b : Bool) : (((a && b) || ((!a) && (!b))) = true) = (a=b) := by
+    cases a <;> cases b
+    · exact tt.symm
+    · rfl
+    · exact ff.symm
+    rfl
+  intro a b i ρ
+  have pos := (congrArg₂ And (pol a i true ρ) (pol b i true ρ)).trans
+    (boolean_and pol _ _)
+  have negs := (congrArg₂ And ((pol a i false ρ).trans (neg _)) ((pol b i false ρ).trans (neg _))).trans
+    (boolean_and pol _ _)
+  exact (congrArg₂ Or pos negs).trans ((boolean_disj pol _ _).trans (test _ _))
+
+/-- The original division equality has an exact cost once the matching
+    zero-product and negative-equation statements are available. -/
+theorem division_relative (fn : raw23.{1,u+1}) (negative : raw01.{u})
+    (product : raw31.{u}) : raw36.{u} ↔ splitEq.{u} := by
+  refine ⟨exact_forces_split fn,?_⟩
+  intro d G g a b
+  have neg : negativeEquality.{u} := two_exact.mp negative
+  have nz : NoZeroDivisors G := by
+    constructor
+    intro x y e
+    rcases d x 0 with hx|hx
+    · exact .inl hx
+    rcases d y 0 with hy|hy
+    · exact .inr hy
+    exact (mulNZ hx hy e).elim
+  have eq : (b⁻¹ = 0) = (b=0) := by
+    rcases d b 0 with hb|hb
+    · subst b
+      exact congrArg (fun x : G => x=0) GroupWithZero.inv_zero
+    exact (neg (invNZ hb)).trans (neg hb).symm
+  exact (congrArg (fun x : G => x=0) (DivInvMonoid.div_eq_mul_inv a b)).trans
+    ((@product G _ nz a b⁻¹).trans (congrArg (Or (a=0)) eq))
+
+/-- Instances of retained polymorphic statements at the particular
+    levels used by Boolean tests, vectors and the division rule. -/
+def instances : Prop :=
+  raw01.{0} ∧ raw15.{1} ∧ raw18.{0} ∧ raw21.{0} ∧ raw22.{0} ∧
+  raw23.{0,1} ∧ raw23.{1,u+1} ∧ raw25.{0}
+
+def historical : Prop :=
+  instances.{u} ∧
+  raw01.{u} ∧ raw02.{u} ∧ raw03.{u} ∧ raw04.{u} ∧ raw05.{u} ∧
+  raw06.{u} ∧ raw07.{u} ∧ raw08.{u} ∧ raw09.{u} ∧ raw10 ∧
+  raw11 ∧ raw12 ∧ raw13 ∧ raw14 ∧ raw15.{u} ∧
+  raw16.{u} ∧ raw17 ∧ raw18.{u} ∧ raw19 ∧ raw20 ∧
+  raw21.{u} ∧ raw22.{u} ∧ raw23.{v,w} ∧ raw24 ∧ raw25.{u} ∧
+  raw26.{u} ∧ raw27.{u} ∧ raw28 ∧ raw29.{u} ∧ raw30 ∧
+  raw31.{u} ∧ raw32 ∧ raw33 ∧ raw34 ∧ raw35.{u} ∧
+  raw36.{u}
+
+def reduced : Prop :=
+  instances.{u} ∧
+  raw01.{u} ∧ raw10 ∧ raw11 ∧ raw12 ∧ raw13 ∧
+  raw15.{u} ∧ raw16.{u} ∧ raw17 ∧ raw18.{u} ∧ raw19 ∧
+  raw21.{u} ∧ raw22.{u} ∧ raw23.{v,w} ∧ raw24 ∧ raw25.{u} ∧
+  raw27.{u} ∧ raw28 ∧ raw31.{u} ∧ raw32 ∧ raw33 ∧
+  raw34 ∧ raw36.{u}
+
+/-- Each conjunct keeps its original statement. Every removed interface
+    is proved from other members of the same collection. -/
+theorem compression : historical.{u,v,w} ↔ reduced.{u,v,w} := by
+  constructor
+  · rintro ⟨l,h01,_,_,_,_,
+        _,_,_,_,h10,
+        h11,h12,h13,_,h15,
+        h16,h17,h18,h19,_,
+        h21,h22,h23,h24,h25,
+        _,h27,h28,_,_,
+        h31,h32,h33,h34,_,
+        h36⟩
+    exact ⟨l,h01,h10,h11,h12,h13,
+        h15,h16,h17,h18,h19,
+        h21,h22,h23,h24,h25,
+        h27,h28,h31,h32,h33,
+        h34,h36⟩
+  rintro ⟨l,h01,h10,h11,h12,h13,
+        h15,h16,h17,h18,h19,
+        h21,h22,h23,h24,h25,
+        h27,h28,h31,h32,h33,
+        h34,h36⟩
+  have neg : negativeEquality.{u} := two_exact.mp h01
+  obtain ⟨_,_,_,_,n5,n6,n7⟩ := numeric_exact.mpr neg
+  obtain ⟨k,nh,append,empty,single,fn,vec,all⟩ := l
+  have d : splitEq.{u} := exact_forces_split vec h36
+  have small : negativeEquality.{0} := two_exact.mp k
+  exact ⟨⟨k,nh,append,empty,single,fn,vec,all⟩,
+    h01,
+    three_exact.mpr neg,
+    four_exact.mpr neg,
+    product_exact.mpr neg,
+    n5,
+    n6,
+    n7,
+    product_negation h31 h19,
+    star_rule d neg,
+    h10,
+    h11,
+    h12,
+    h13,
+    atom_rule small h13 nh all empty,
+    h15,
+    h16,
+    h17,
+    h18,
+    h19,
+    mem_refutation small fn h13 empty (cons_rule append single) append single,
+    h21,
+    h22,
+    h23,
+    h24,
+    h25,
+    cons_rule h18 h22,
+    h27,
+    h28,
+    neg_rule d neg,
+    boolean_or h13,
+    h31,
+    h32,
+    h33,
+    h34,
+    vector_equality vec h24,
+    h36⟩
+
+theorem compression_lower (h : reduced.{u,v,w}) :
+    splitEq.{u} ∧ pointwise.{v,w} ∧ weakExcluded ∧ negativeEquality.{u} := by
+  obtain ⟨l,h01,_,_,_,_,_,_,_,_,_,_,_,h23,_,_,_,_,_,_,_,_,h36⟩ := h
+  obtain ⟨_,_,_,_,_,_,vec,_⟩ := l
+  exact ⟨exact_forces_split vec h36,logic23obstruction.mp (function_logical h23),
+    division_weak (division_logical h36) (logic23obstruction.mp (function_logical vec)),
+    two_exact.mp h01⟩
+
+theorem lower_domain (e : pointwise.{1,u+1}) : pointwise.{0,1} := by
+  intro α β f g eq
+  have h : (fun i : PLift α => ULift.up.{u} (f i.down)) =
+      (fun i : PLift α => ULift.up.{u} (g i.down)) :=
+    e fun i => congrArg ULift.up (eq i.down)
+  exact congrArg (fun k : (i : PLift α) → ULift.{u} (β i.down) => fun x => (k ⟨x⟩).down) h
+
+theorem lower_split (d : splitEq.{u}) : splitEq.{0} := by
+  intro α x y
+  rcases d (ULift.up.{u} x) (ULift.up.{u} y) with eq|ne
+  · exact .inl (congrArg ULift.down eq)
+  exact .inr fun t => ne (congrArg ULift.up t)
+
+def propEquality : Prop := ∀ P Q : Prop, (P ↔ Q) → P = Q
+
+theorem raw_function (pe : propEquality) (fe : pointwise.{u,v}) : raw23.{u,v} := by
+  intro α β f g
+  exact pe _ _ ⟨logic23forward,fe⟩
+
+theorem raw_numeral (pe : propEquality) : raw01.{u} := by
+  intro α o n d
+  exact pe _ _ (@logic01 α o n d)
+
+theorem raw_nonempty (pe : propEquality) : raw15.{u} := by
+  intro b α i
+  exact pe _ _ (@logic15 b α i)
+
+theorem raw_append (pe : propEquality) : raw18.{u} := by
+  intro α a s t
+  exact pe _ _ (@logic18 α a s t)
+
+theorem raw_nil (pe : propEquality) : raw21.{u} := by
+  intro α a
+  exact pe _ _ (@logic21 α a)
+
+theorem raw_single (pe : propEquality) : raw22.{u} := by
+  intro α a b
+  exact pe _ _ (@logic22 α a b)
+
+theorem raw_all (pe : propEquality) : raw25.{u} := by
+  intro α p l
+  exact pe _ _ (@logic25 α p l)
+
+/-- This theorem isolates the cost of adding proposition equality. Its
+    premise is quantified. It never calls Lean's extension rule. -/
+theorem historical_relative (pe : propEquality) :
+    historical.{u,v,w} ↔ pointwise.{v,w} ∧ pointwise.{1,u+1} ∧
+      (∀ P : Prop, P ∨ ¬P) := by
+  apply Iff.trans compression
+  constructor
+  · intro h
+    obtain ⟨d,funext',_,_⟩ := compression_lower h
+    obtain ⟨_,_,_,_,_,_,vec,_⟩ := h.1
+    refine ⟨funext',logic23obstruction.mp (function_logical vec),?_⟩
+    intro P
+    rcases lower_split d P True with yes|no
+    · exact .inl (Eq.mpr yes True.intro)
+    exact .inr (fun p => no (pe _ _ ⟨fun _ => True.intro,fun _ => p⟩))
+  rintro ⟨fe,vec,em⟩
+  have tests : instances.{u} :=
+    ⟨raw_numeral pe,raw_nonempty pe,raw_append pe,raw_nil pe,raw_single pe,
+      raw_function pe (lower_domain vec),raw_function pe vec,raw_all pe⟩
+  refine ⟨tests,raw_numeral pe,?_,?_,?_,?_,raw_nonempty pe,?_,?_,raw_append pe,?_,
+    raw_nil pe,raw_single pe,raw_function pe fe,?_,raw_all pe,?_,?_,?_,?_,?_,?_,?_⟩
+  · exact fun a b c d => pe _ _ (logic10 a b c d)
+  · exact fun a b c d => pe _ _ (logic11 a b c d)
+  · exact fun a b => pe _ _ (logic12 a b)
+  · exact fun a i b ρ => pe _ _ (logic13 a i b ρ)
+  · intro α p q
+    exact pe _ _ (@logic16 α p q)
+  · exact fun i j xs => pe _ _ (logic17 i j xs)
+  · intro p q
+    exact pe _ _ (@logic19 p q)
+  · intro n P
+    exact pe _ _ (@logic24 n P)
+  · intro α p q a
+    exact pe _ _ (@logic27 α p q a)
+  · intro a b c
+    exact pe _ _ (@logic28 a b c)
+  · intro M m n a b
+    exact pe _ _ (@logic31 M m n a b)
+  · exact fun a b => pe _ _ (logic32 a b)
+  · exact fun a b c d => pe _ _ (logic33 a b c d)
+  · exact fun a b c d => pe _ _ (logic34 a b c d)
+  intro G g a b
+  have div : pending120.{u} := division_of_split (fun {_} x y => em (x=y))
+  exact pe _ _ (@div G g a b)
+
+end Concise.LogicalStrength
+
+/-! Construct a new, empty kernel environment for each family of proofs.
+Collect the subterms from the source environment, which is discarded as
+a source of typing judgments when replay starts. Reject all axiom,
+quotient, partial and unsafe declarations. The kernel itself regenerates
+the constructors and recursors. The audit compares the requested ones.
+-/
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+open Lean
+
+private def named (ns : List Name) : Json :=
+  toJson ((ns.toArray.qsort Name.lt).map Name.toString)
+
+/- The elaborator normalizes private names from different modules to
+the same short name. Submit directly to the type-checking kernel with
+the original full names, including all private module components. -/
+private def checkKernel (input : Std.HashMap Name ConstantInfo) (start : Environment) :
+    IO Environment := do
+  let mut pending : Array (Name × NameSet × Declaration) := #[]
+  for (n, c) in input.toList do
+    let mut deps := c.getUsedConstantsAsSet
+    let decl : Declaration ← match c with
+      | .thmInfo v => pure (.thmDecl v)
+      | .defnInfo v => pure (.defnDecl v)
+      | .opaqueInfo v => pure (.opaqueDecl v)
+      | .inductInfo v => do
+        if v.all.head? != some n then continue
+        deps := {}
+        let mut types := #[]
+        for name in v.all do
+          let info := input[name]!.inductiveVal!
+          let mut ctors := #[]
+          for dep in info.type.getUsedConstants do deps := deps.insert dep
+          for key in info.ctors do
+            let typ := input[key]!.type
+            for dep in typ.getUsedConstants do deps := deps.insert dep
+            ctors := ctors.push ({ name := key, type := typ } : Constructor)
+          types := types.push ({ name, type := info.type, ctors := ctors.toList } : InductiveType)
+        for name in v.all do deps := deps.erase name
+        pure (.inductDecl v.levelParams v.numParams types.toList false)
+      | .ctorInfo _ | .recInfo _ => continue
+      | _ => throw (IO.userError s!"Unsupported {n}")
+    pending := pending.push (n, deps, decl)
+  let mut k := start.toKernelEnv
+  while !pending.isEmpty do
+    let mut todo := #[]
+    for (n, deps, decl) in pending do
+      if deps.toList.all (fun m => (k.find? m).isSome) then
+        match k.addDeclCore 0 decl none with
+        | .ok after => k := after
+        | .error ex => throw (IO.userError s!"Kernel rejected {n}: {← ex.toMessageData {} |>.toString}")
+      else
+        todo := todo.push (n, deps, decl)
+    if todo.size == pending.size then
+      for (n, deps, decl) in todo do
+        if let .inductDecl .. := decl then
+          IO.println s!"Blocked {n} on {deps.toList.filter (fun m => (k.find? m).isNone)}"
+      throw (IO.userError s!"Unresolved kernel dependencies for {todo[0]!.1} ({todo.size} pending)")
+    pending := todo
+  return Environment.ofKernelEnv k
+
+private def kindOf : ConstantInfo → String
+  | .thmInfo _ => "theorem"
+  | .defnInfo _ => "definition"
+  | .inductInfo _ => "inductive"
+  | .ctorInfo _ => "constructor"
+  | .recInfo _ => "recursor"
+  | .axiomInfo _ => "axiom"
+  | .quotInfo _ => "quotient"
+  | .opaqueInfo _ => "opaque"
+
+private def source? (env : Environment) (n : Name) : Option Name := do
+  let some i := env.getModuleIdxFor? n |
+    if (`Concise.LogicalStrength).isPrefixOf n then some `Strength else
+    if (`Concise.HelperLogic).isPrefixOf n then some `Logic else
+    if (`Concise.TypeRepair).isPrefixOf n then some `Repair else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.fold_record, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.fold_write, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.contact_register].contains n then some `Recording else some `LegacyGenerated
+  return env.header.moduleNames[i]!
+
+private def allowedEnergy : List Name := []
+
+private def forbidden (n : Name) : Bool :=
+  n.toString.contains "LegacyCapture" || n == `sorryAx
+
+private def directRoot := `Concise.LogicalStrength.nine_exact
+
+private def forbiddenDirect (n : Name) : Bool :=
+  let u := privateToUserName n
+  [`Classical.choice, `Quot.sound, `propext,
+   `Concise.FieldModel, `Concise.ClaudeModel].any (fun p => p.isPrefixOf u)
+
+/- A module can occur on the import path without contributing to a proof.
+Check the actual owner of every constant in the transitive closure, including
+private helpers and declarations whose namespace spans multiple modules. -/
+private def repairs : List (Name × Name) := [(`Nat.succ_ne_zero, `Concise.TypeRepair.successor), (`SubtractionMonoid.toSubNegZeroMonoid._proof_1, `Concise.TypeRepair.negZero)]
+private def inspectPairs : List (Name × Name) := []
+private def intact : List Name := []
+
+private def repaired (env : Environment) (n : Name) : IO ConstantInfo := do
+  let some c := env.checked.get.find? n | throw (IO.userError s!"Missing {n}")
+  -- New statement probes carry the original type expression verbatim, including
+  -- all auxiliary metadata, rather than a re-elaborated presentation.
+  for (old,m) in inspectPairs do
+    if m == n then
+      let .defnInfo v := c | throw (IO.userError s!"Expected probe {m}")
+      let some (.thmInfo u) := env.checked.get.find? old | throw (IO.userError s!"No historical proof {old}")
+      return .defnInfo {v with value := u.type, levelParams := u.levelParams}
+  let some m := repairs.lookup n | return c
+  let .thmInfo u := c | throw (IO.userError s!"Expected theorem {n}")
+  let some (.thmInfo v) := env.checked.get.find? m | throw (IO.userError s!"Missing proof {m}")
+  unless u.levelParams == v.levelParams && u.type == v.type do
+    throw (IO.userError s!"Type or parameters changed {n}")
+  return .thmInfo {u with value := mkConst m (u.levelParams.map Level.param)}
+
+private def collectChecked (env : Environment) (roots : List Name) (blocked : Array Name)
+    (direct : Bool) : IO (Std.HashMap Name ConstantInfo × NameSet) := do
+
+  let mut input : Std.HashMap Name ConstantInfo := {}
+  let mut owners : NameSet := {}
+  let mut pending := roots.toArray
+  let mut i := 0
+  while i < pending.size do
+    let n := pending[i]!
+    i := i + 1
+    if input.contains n then continue
+    let c ← repaired env n
+    pending := pending ++ c.getUsedConstantsAsSet.toList.toArray
+    if let .inductInfo v := c then
+      pending := pending ++ v.all.toArray ++ v.ctors.toArray
+    let some m := source? env n | throw (IO.userError s!"Unknown source module for {n}")
+    if m.toString.startsWith "Energy" && !allowedEnergy.contains m then
+      throw (IO.userError s!"Unexpected energy law {n} from {m}")
+    if blocked.contains m || forbidden m then
+      throw (IO.userError s!"Rejected dependency {n} from module {m}")
+    if direct && forbiddenDirect n then
+      throw (IO.userError s!"Rejected direct selection dependency {n} from module {m}")
+    owners := owners.insert m
+    if forbidden n || c.isAxiom || c.isUnsafe || c.isPartial then
+      throw (IO.userError s!"Rejected dependency {n}")
+    if let .quotInfo _ := c then throw (IO.userError s!"Quotient primitive {n}")
+    input := input.insert n c
+  return (input, owners)
+
+private def moduleList (path : String) : IO (Array Name) := do
+  let names := ((← IO.FS.lines path).map (fun s => s.trimAscii.toString))
+    |>.filter (fun s => !s.isEmpty) |>.map String.toName
+  if names.isEmpty || names.contains Name.anonymous || names.toList.eraseDups.length != names.size then
+    throw (IO.userError s!"Expected a nonempty list of distinct modules in {path}")
+  return names
+
+open Elab Command in
+run_cmd do
+  let env ← getEnv
+  let blocked ← moduleList "forbidden.txt"
+  for m in env.header.moduleNames do
+    if forbidden m || (m.toString.startsWith "Energy" && !allowedEnergy.contains m) then
+      throwError "Unexpected import {m}"
+  let names : Array Name := #[`Concise.HelperLogic.arbitraryContext, `Concise.HelperLogic.contextExample, `Concise.HelperLogic.invNZ, `Concise.HelperLogic.inverseReflection, `Concise.HelperLogic.logic01, `Concise.HelperLogic.logic02, `Concise.HelperLogic.logic03, `Concise.HelperLogic.logic04, `Concise.HelperLogic.logic05, `Concise.HelperLogic.logic06, `Concise.HelperLogic.logic07, `Concise.HelperLogic.logic08, `Concise.HelperLogic.logic09, `Concise.HelperLogic.logic10, `Concise.HelperLogic.logic11, `Concise.HelperLogic.logic12, `Concise.HelperLogic.logic13, `Concise.HelperLogic.logic14, `Concise.HelperLogic.logic15, `Concise.HelperLogic.logic16, `Concise.HelperLogic.logic17, `Concise.HelperLogic.logic18, `Concise.HelperLogic.logic19, `Concise.HelperLogic.logic20, `Concise.HelperLogic.logic21, `Concise.HelperLogic.logic22, `Concise.HelperLogic.logic23forward, `Concise.HelperLogic.logic23obstruction, `Concise.HelperLogic.logic24, `Concise.HelperLogic.logic25, `Concise.HelperLogic.logic26, `Concise.HelperLogic.logic27, `Concise.HelperLogic.logic28, `Concise.HelperLogic.logic29, `Concise.HelperLogic.logic30, `Concise.HelperLogic.logic31, `Concise.HelperLogic.logic32, `Concise.HelperLogic.logic33, `Concise.HelperLogic.logic34, `Concise.HelperLogic.logicalContext, `Concise.HelperLogic.mulNZ, `Concise.HelperLogic.natZpowNZ, `Concise.HelperLogic.notOneZero, `Concise.HelperLogic.pending047, `Concise.HelperLogic.pending092, `Concise.HelperLogic.pending093, `Concise.HelperLogic.pending094, `Concise.HelperLogic.pending095, `Concise.HelperLogic.pending096, `Concise.HelperLogic.pending104, `Concise.HelperLogic.pending105, `Concise.HelperLogic.pending120, `Concise.HelperLogic.pointwiseTransport, `Concise.HelperLogic.quotientDecided, `Concise.HelperLogic.quotientNonzero, `Concise.HelperLogic.quotientStable, `Concise.HelperLogic.quotientWeak, `Concise.HelperLogic.quotientZero, `Concise.HelperLogic.result001, `Concise.HelperLogic.result002, `Concise.HelperLogic.result003, `Concise.HelperLogic.result004, `Concise.HelperLogic.result005, `Concise.HelperLogic.result006, `Concise.HelperLogic.result007, `Concise.HelperLogic.result008, `Concise.HelperLogic.result009, `Concise.HelperLogic.result010, `Concise.HelperLogic.result011, `Concise.HelperLogic.result012, `Concise.HelperLogic.result013, `Concise.HelperLogic.result014, `Concise.HelperLogic.result015, `Concise.HelperLogic.result016, `Concise.HelperLogic.result017, `Concise.HelperLogic.result018, `Concise.HelperLogic.result019, `Concise.HelperLogic.result020, `Concise.HelperLogic.result021, `Concise.HelperLogic.result022, `Concise.HelperLogic.result023, `Concise.HelperLogic.result024, `Concise.HelperLogic.result025, `Concise.HelperLogic.result026, `Concise.HelperLogic.result027, `Concise.HelperLogic.result028, `Concise.HelperLogic.result029, `Concise.HelperLogic.result030, `Concise.HelperLogic.result031, `Concise.HelperLogic.result032, `Concise.HelperLogic.result033, `Concise.HelperLogic.result034, `Concise.HelperLogic.result035, `Concise.HelperLogic.result036, `Concise.HelperLogic.result037, `Concise.HelperLogic.result038, `Concise.HelperLogic.result039, `Concise.HelperLogic.result040, `Concise.HelperLogic.result041, `Concise.HelperLogic.result042, `Concise.HelperLogic.result043, `Concise.HelperLogic.result044, `Concise.HelperLogic.result045, `Concise.HelperLogic.result046, `Concise.HelperLogic.result048, `Concise.HelperLogic.result049, `Concise.HelperLogic.result050, `Concise.HelperLogic.result051, `Concise.HelperLogic.result052, `Concise.HelperLogic.result053, `Concise.HelperLogic.result054, `Concise.HelperLogic.result055, `Concise.HelperLogic.result056, `Concise.HelperLogic.result057, `Concise.HelperLogic.result058, `Concise.HelperLogic.result059, `Concise.HelperLogic.result060, `Concise.HelperLogic.result061, `Concise.HelperLogic.result062, `Concise.HelperLogic.result063, `Concise.HelperLogic.result064, `Concise.HelperLogic.result065, `Concise.HelperLogic.result066, `Concise.HelperLogic.result067, `Concise.HelperLogic.result068, `Concise.HelperLogic.result069, `Concise.HelperLogic.result070, `Concise.HelperLogic.result071, `Concise.HelperLogic.result072, `Concise.HelperLogic.result073, `Concise.HelperLogic.result074, `Concise.HelperLogic.result075, `Concise.HelperLogic.result076, `Concise.HelperLogic.result077, `Concise.HelperLogic.result078, `Concise.HelperLogic.result079, `Concise.HelperLogic.result080, `Concise.HelperLogic.result081, `Concise.HelperLogic.result082, `Concise.HelperLogic.result083, `Concise.HelperLogic.result084, `Concise.HelperLogic.result085, `Concise.HelperLogic.result086, `Concise.HelperLogic.result087, `Concise.HelperLogic.result088, `Concise.HelperLogic.result089, `Concise.HelperLogic.result090, `Concise.HelperLogic.result091, `Concise.HelperLogic.result097, `Concise.HelperLogic.result098, `Concise.HelperLogic.result099, `Concise.HelperLogic.result100, `Concise.HelperLogic.result101, `Concise.HelperLogic.result102, `Concise.HelperLogic.result103, `Concise.HelperLogic.result106, `Concise.HelperLogic.result107, `Concise.HelperLogic.result108, `Concise.HelperLogic.result109, `Concise.HelperLogic.result110, `Concise.HelperLogic.result111, `Concise.HelperLogic.result112, `Concise.HelperLogic.result113, `Concise.HelperLogic.result114, `Concise.HelperLogic.result115, `Concise.HelperLogic.result116, `Concise.HelperLogic.result117, `Concise.HelperLogic.result118, `Concise.HelperLogic.result119, `Concise.HelperLogic.result121, `Concise.HelperLogic.result122, `Concise.HelperLogic.result123, `Concise.HelperLogic.result124, `Concise.HelperLogic.result125, `Concise.HelperLogic.result126, `Concise.HelperLogic.result127, `Concise.HelperLogic.result128, `Concise.HelperLogic.result129, `Concise.HelperLogic.result130, `Concise.HelperLogic.result131, `Concise.HelperLogic.result132, `Concise.HelperLogic.result133, `Concise.HelperLogic.result134, `Concise.HelperLogic.result135, `Concise.HelperLogic.result136, `Concise.HelperLogic.result137, `Concise.HelperLogic.result138, `Concise.HelperLogic.result139, `Concise.HelperLogic.result140, `Concise.HelperLogic.result141, `Concise.HelperLogic.result142, `Concise.HelperLogic.result143, `Concise.HelperLogic.result144, `Concise.HelperLogic.result145, `Concise.HelperLogic.result146, `Concise.HelperLogic.result147, `Concise.HelperLogic.result148, `Concise.HelperLogic.result149, `Concise.HelperLogic.result150, `Concise.HelperLogic.result151, `Concise.HelperLogic.result152, `Concise.HelperLogic.result153, `Concise.HelperLogic.result154, `Concise.HelperLogic.result155, `Concise.HelperLogic.result156, `Concise.HelperLogic.result157, `Concise.HelperLogic.result158, `Concise.HelperLogic.result159, `Concise.HelperLogic.result160, `Concise.HelperLogic.result161, `Concise.HelperLogic.result162, `Concise.HelperLogic.unguardedRewrite, `Concise.HelperLogic.vectorForward, `Concise.HelperLogic.vectorObstruction, `Concise.HelperLogic.vectorPointwise, `Concise.LogicalStrength.atom_rule, `Concise.LogicalStrength.bitMul, `Concise.LogicalStrength.bit_assoc, `Concise.LogicalStrength.bit_cancel, `Concise.LogicalStrength.boolean_and, `Concise.LogicalStrength.boolean_disj, `Concise.LogicalStrength.boolean_one, `Concise.LogicalStrength.boolean_or, `Concise.LogicalStrength.boolean_zero, `Concise.LogicalStrength.collapseGroup, `Concise.LogicalStrength.collapseInv, `Concise.LogicalStrength.collapseMul, `Concise.LogicalStrength.compression, `Concise.LogicalStrength.compression_lower, `Concise.LogicalStrength.cons_rule, `Concise.LogicalStrength.decisionGroup, `Concise.LogicalStrength.decision_unique, `Concise.LogicalStrength.division_alternate, `Concise.LogicalStrength.division_exact, `Concise.LogicalStrength.division_excluded, `Concise.LogicalStrength.division_excluded_iff, `Concise.LogicalStrength.division_logical, `Concise.LogicalStrength.division_of_split, `Concise.LogicalStrength.division_relative, `Concise.LogicalStrength.division_stable, `Concise.LogicalStrength.division_weak, `Concise.LogicalStrength.exact_forces_split, `Concise.LogicalStrength.four_exact, `Concise.LogicalStrength.function_logical, `Concise.LogicalStrength.historical, `Concise.LogicalStrength.historical_relative, `Concise.LogicalStrength.instances, `Concise.LogicalStrength.inverse_exact, `Concise.LogicalStrength.lower_domain, `Concise.LogicalStrength.lower_split, `Concise.LogicalStrength.mem_refutation, `Concise.LogicalStrength.neg_false, `Concise.LogicalStrength.neg_rule, `Concise.LogicalStrength.negativeEquality, `Concise.LogicalStrength.nine, `Concise.LogicalStrength.nine_alternate, `Concise.LogicalStrength.nine_exact, `Concise.LogicalStrength.numeric, `Concise.LogicalStrength.numeric_exact, `Concise.LogicalStrength.pointwise, `Concise.LogicalStrength.product_exact, `Concise.LogicalStrength.product_negation, `Concise.LogicalStrength.propEquality, `Concise.LogicalStrength.raw01, `Concise.LogicalStrength.raw02, `Concise.LogicalStrength.raw03, `Concise.LogicalStrength.raw04, `Concise.LogicalStrength.raw05, `Concise.LogicalStrength.raw06, `Concise.LogicalStrength.raw07, `Concise.LogicalStrength.raw08, `Concise.LogicalStrength.raw09, `Concise.LogicalStrength.raw10, `Concise.LogicalStrength.raw11, `Concise.LogicalStrength.raw12, `Concise.LogicalStrength.raw13, `Concise.LogicalStrength.raw14, `Concise.LogicalStrength.raw15, `Concise.LogicalStrength.raw16, `Concise.LogicalStrength.raw17, `Concise.LogicalStrength.raw18, `Concise.LogicalStrength.raw19, `Concise.LogicalStrength.raw20, `Concise.LogicalStrength.raw21, `Concise.LogicalStrength.raw22, `Concise.LogicalStrength.raw23, `Concise.LogicalStrength.raw24, `Concise.LogicalStrength.raw25, `Concise.LogicalStrength.raw26, `Concise.LogicalStrength.raw27, `Concise.LogicalStrength.raw28, `Concise.LogicalStrength.raw29, `Concise.LogicalStrength.raw30, `Concise.LogicalStrength.raw31, `Concise.LogicalStrength.raw32, `Concise.LogicalStrength.raw33, `Concise.LogicalStrength.raw34, `Concise.LogicalStrength.raw35, `Concise.LogicalStrength.raw36, `Concise.LogicalStrength.raw_all, `Concise.LogicalStrength.raw_append, `Concise.LogicalStrength.raw_function, `Concise.LogicalStrength.raw_nil, `Concise.LogicalStrength.raw_nonempty, `Concise.LogicalStrength.raw_numeral, `Concise.LogicalStrength.raw_single, `Concise.LogicalStrength.reduced, `Concise.LogicalStrength.shared_right, `Concise.LogicalStrength.splitEq, `Concise.LogicalStrength.split_of_stable, `Concise.LogicalStrength.stableEq, `Concise.LogicalStrength.stableInverse, `Concise.LogicalStrength.star_rule, `Concise.LogicalStrength.three_exact, `Concise.LogicalStrength.two_exact, `Concise.LogicalStrength.vector_equality, `Concise.LogicalStrength.vectors_of_pointwise, `Concise.LogicalStrength.weakExcluded, `Nat.succ_ne_zero, `SubtractionMonoid.toSubNegZeroMonoid._proof_1]
+
+  let comparisons : List (Name × Name) := [(`Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_1, `Concise.HelperLogic.result001), (`Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_2, `Concise.HelperLogic.result002), (`Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_3, `Concise.HelperLogic.result003), (`Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_4, `Concise.HelperLogic.result004), (`Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_5, `Concise.HelperLogic.result005), (`Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_6, `Concise.HelperLogic.result006), (`Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_7, `Concise.HelperLogic.result007), (`Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_3, `Concise.HelperLogic.result008), (`Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_4, `Concise.HelperLogic.result009), (`Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_5, `Concise.HelperLogic.result010), (`Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_6, `Concise.HelperLogic.result011), (`Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_7, `Concise.HelperLogic.result012), (`Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_8, `Concise.HelperLogic.result013), (`Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_9, `Concise.HelperLogic.result014), (`Concise.BisectorDescent.focusDomain_rescaling._simp_1_2, `Concise.HelperLogic.result015), (`Concise.BisectorDescent.focusDomain_rescaling._simp_1_3, `Concise.HelperLogic.result016), (`Concise.CommutatorSpread.commutator_square_trace._simp_1_2, `Concise.HelperLogic.result017), (`Concise.CommutatorSpread.commutator_square_trace._simp_1_3, `Concise.HelperLogic.result018), (`Concise.CommutatorSpread.commutator_square_trace._simp_1_4, `Concise.HelperLogic.result019), (`Concise.CommutatorSpread.commutator_square_trace._simp_1_5, `Concise.HelperLogic.result020), (`Concise.CommutatorSpread.commutator_square_trace._simp_1_6, `Concise.HelperLogic.result021), (`Concise.CommutatorSpread.commutator_square_trace._simp_1_7, `Concise.HelperLogic.result022), (`Concise.CommutatorSpread.commutator_square_trace._simp_1_8, `Concise.HelperLogic.result023), (`Concise.CompactAngularDistance.phase_mul._simp_1_2, `Concise.HelperLogic.result024), (`Concise.CompactAngularDistance.phase_mul._simp_1_3, `Concise.HelperLogic.result025), (`Concise.CompactAngularDistance.phase_mul._simp_1_4, `Concise.HelperLogic.result026), (`Concise.CompactAngularDistance.phase_mul._simp_1_5, `Concise.HelperLogic.result027), (`Concise.CompactAngularDistance.phase_mul._simp_1_6, `Concise.HelperLogic.result028), (`Concise.CompactAngularDistance.phase_mul._simp_1_7, `Concise.HelperLogic.result029), (`Concise.CompactAngularDistance.phase_mul._simp_1_8, `Concise.HelperLogic.result030), (`Concise.CompatibleCertificate.Expr.join.injEq, `Concise.HelperLogic.result031), (`Concise.CompatibleCertificate.Expr.meet.injEq, `Concise.HelperLogic.result032), (`Concise.CompatibleCertificate.Expr.select.injEq, `Concise.HelperLogic.result033), (`Concise.CompatibleCertificate.atomEquality_meaning._simp_1_2, `Concise.HelperLogic.result034), (`Concise.CompatibleCertificate.equalityFormula_meaning._simp_1_2, `Concise.HelperLogic.result035), (`Concise.CompatibleLogic.coordinateSubspace_empty._simp_1_2, `Concise.HelperLogic.result036), (`Concise.ConstructiveScope.closedValue_of_registers_nil._simp_1_1, `Concise.HelperLogic.result037), (`Concise.ConstructiveScope.derivation._simp_1_1, `Concise.HelperLogic.result038), (`Concise.ConstructiveScope.formula_mem_legacy._simp_1_10, `Concise.HelperLogic.result039), (`Concise.ConstructiveScope.formula_mem_legacy._simp_1_7, `Concise.HelperLogic.result040), (`Concise.ConstructiveScope.substituteA_of_not_mem._simp_1_1, `Concise.HelperLogic.result041), (`Concise.ConstructiveScope.substituteA_of_not_mem._simp_1_2, `Concise.HelperLogic.result042), (`Concise.ConstructiveScope.supported_of_check._simp_1_2, `Concise.HelperLogic.result043), (`Concise.ConstructiveScope.term_mem_legacy._simp_1_10, `Concise.HelperLogic.result044), (`Concise.ConstructiveScope.term_mem_legacy._simp_1_6, `Concise.HelperLogic.result045), (`Concise.ConstructiveScope.term_mem_legacy._simp_1_8, `Concise.HelperLogic.result046), (`Concise.CrossPole.crossPole_eq_zero_iff._simp_1_1, `Concise.HelperLogic.pending047), (`Concise.CrossPole.crossPole_eq_zero_iff._simp_1_2, `Concise.HelperLogic.result048), (`Concise.CubicCertificate.coefficientCalculations_checked._simp_1_1, `Concise.HelperLogic.result049), (`Concise.CubicCertificate.coefficientFormulas_meaning._simp_1_5, `Concise.HelperLogic.result050), (`Concise.CubicCertificate.coefficientFormulas_meaning._simp_1_6, `Concise.HelperLogic.result051), (`Concise.CubicCertificate.expanded_support._simp_1_1, `Concise.HelperLogic.result052), (`Concise.CubicCertificate.table_support._simp_1_1, `Concise.HelperLogic.result053), (`Concise.DiagonalPackets.phaseDomain_iff_entries._simp_1_3, `Concise.HelperLogic.result054), (`Concise.DiagonalPackets.phaseDomain_iff_entries._simp_1_4, `Concise.HelperLogic.result055), (`Concise.FrameCompletionExtension.auxiliaryFrame_general_position._simp_1_8, `Concise.HelperLogic.result056), (`Concise.FrameCompletionExtension.replace_height._simp_1_1, `Concise.HelperLogic.result057), (`Concise.FrameCompletionExtension.replace_height._simp_1_2, `Concise.HelperLogic.result058), (`Concise.FrameCompletionExtension.replace_height._simp_1_3, `Concise.HelperLogic.result059), (`Concise.FrameCompletionExtension.replace_height._simp_1_4, `Concise.HelperLogic.result060), (`Concise.FrameCompletionExtension.replace_height._simp_1_5, `Concise.HelperLogic.result061), (`Concise.FrameCompletionExtension.replace_height._simp_1_6, `Concise.HelperLogic.result062), (`Concise.FrameCompletionExtension.replace_height._simp_1_7, `Concise.HelperLogic.result063), (`Concise.GenericTraceProjectors.projector_scale._simp_1_1, `Concise.HelperLogic.result064), (`Concise.GenericTraceProjectors.projector_scale._simp_1_2, `Concise.HelperLogic.result065), (`Concise.GenericTraceProjectors.projector_scale._simp_1_3, `Concise.HelperLogic.result066), (`Concise.GenericTraceProjectors.projector_scale._simp_1_4, `Concise.HelperLogic.result067), (`Concise.GenericTraceProjectors.projector_scale._simp_1_5, `Concise.HelperLogic.result068), (`Concise.GenericTraceProjectors.projector_scale._simp_1_6, `Concise.HelperLogic.result069), (`Concise.GenericTraceProjectors.projector_scale._simp_1_7, `Concise.HelperLogic.result070), (`Concise.NativeFiniteSumSemantics.scope_independent._simp_1_2, `Concise.HelperLogic.result071), (`Concise.NativeGeometrySemantics.evalTerm_update_of_not_occurs._simp_1_10, `Concise.HelperLogic.result072), (`Concise.NativeGeometrySemantics.nonzeroPremises_sound._simp_1_1, `Concise.HelperLogic.result073), (`Concise.NativeGeometrySemantics.normalize_sound._simp_1_30, `Concise.HelperLogic.result074), (`Concise.NativeGeometrySemantics.normalize_sound._simp_1_31, `Concise.HelperLogic.result075), (`Concise.NativeGeometrySemantics.normalize_sound._simp_1_32, `Concise.HelperLogic.result076), (`Concise.NativeGeometrySemantics.normalize_sound._simp_1_33, `Concise.HelperLogic.result077), (`Concise.NativeGeometrySemantics.normalize_sound._simp_1_34, `Concise.HelperLogic.result078), (`Concise.NativeGeometrySemantics.normalize_sound._simp_1_35, `Concise.HelperLogic.result079), (`Concise.NativeGeometrySemantics.normalize_sound._simp_1_36, `Concise.HelperLogic.result080), (`Concise.PhaseRecovery.kernel_zero_iff._simp_1_1, `Concise.HelperLogic.result081), (`Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_1, `Concise.HelperLogic.result082), (`Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_2, `Concise.HelperLogic.result083), (`Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_3, `Concise.HelperLogic.result084), (`Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_4, `Concise.HelperLogic.result085), (`Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_5, `Concise.HelperLogic.result086), (`Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_6, `Concise.HelperLogic.result087), (`Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_7, `Concise.HelperLogic.result088), (`Concise.ProjectiveArithmetic.Construction.atom.injEq, `Concise.HelperLogic.result089), (`Concise.ProjectiveArithmetic.Construction.join.injEq, `Concise.HelperLogic.result090), (`Concise.ProjectiveArithmetic.Construction.meet.injEq, `Concise.HelperLogic.result091), (`Concise.ProjectiveArithmetic.add_valid._simp_1_32, `Concise.HelperLogic.pending092), (`Concise.ProjectiveArithmetic.frame_domains._simp_1_5, `Concise.HelperLogic.pending093), (`Concise.ProjectiveArithmetic.mul_valid._simp_1_33, `Concise.HelperLogic.pending094), (`Concise.ProjectiveArithmetic.neg_valid._simp_1_31, `Concise.HelperLogic.pending095), (`Concise.ProjectiveArithmetic.sub_valid._simp_1_33, `Concise.HelperLogic.pending096), (`Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_2, `Concise.HelperLogic.result097), (`Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_3, `Concise.HelperLogic.result098), (`Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_4, `Concise.HelperLogic.result099), (`Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_5, `Concise.HelperLogic.result100), (`Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_6, `Concise.HelperLogic.result101), (`Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_7, `Concise.HelperLogic.result102), (`Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_8, `Concise.HelperLogic.result103), (`Concise.ProjectiveReciprocal.division_valid._simp_1_7, `Concise.HelperLogic.pending104), (`Concise.ProjectiveReciprocal.reciprocal_valid._simp_1_7, `Concise.HelperLogic.pending105), (`Concise.QuadranceSpread.discarded_norm._simp_1_1, `Concise.HelperLogic.result106), (`Concise.QuadranceSpread.discarded_norm._simp_1_2, `Concise.HelperLogic.result107), (`Concise.QuadranceSpread.discarded_norm._simp_1_3, `Concise.HelperLogic.result108), (`Concise.QuadranceSpread.discarded_norm._simp_1_4, `Concise.HelperLogic.result109), (`Concise.QuadranceSpread.discarded_norm._simp_1_5, `Concise.HelperLogic.result110), (`Concise.QuadranceSpread.discarded_norm._simp_1_6, `Concise.HelperLogic.result111), (`Concise.QuadranceSpread.discarded_norm._simp_1_7, `Concise.HelperLogic.result112), (`Concise.QuadranceSpread.pairEta_projection._simp_1_2, `Concise.HelperLogic.result113), (`Concise.QuadranceSpread.pairEta_projection._simp_1_3, `Concise.HelperLogic.result114), (`Concise.QuadranceSpread.pairEta_projection._simp_1_4, `Concise.HelperLogic.result115), (`Concise.QuadranceSpread.pairEta_projection._simp_1_5, `Concise.HelperLogic.result116), (`Concise.QuadranceSpread.pairEta_projection._simp_1_6, `Concise.HelperLogic.result117), (`Concise.QuadranceSpread.pairEta_projection._simp_1_7, `Concise.HelperLogic.result118), (`Concise.QuadranceSpread.pairEta_projection._simp_1_8, `Concise.HelperLogic.result119), (`Concise.QuadranceSpread.pointLineSpread_zero_iff._simp_1_1, `Concise.HelperLogic.pending120), (`Concise.QuadranceSpread.projection_and_residual_norm._simp_1_2, `Concise.HelperLogic.result121), (`Concise.QuadranceSpread.projection_and_residual_norm._simp_1_3, `Concise.HelperLogic.result122), (`Concise.QuadranceSpread.projection_and_residual_norm._simp_1_4, `Concise.HelperLogic.result123), (`Concise.QuadranceSpread.projection_and_residual_norm._simp_1_5, `Concise.HelperLogic.result124), (`Concise.QuadranceSpread.projection_and_residual_norm._simp_1_6, `Concise.HelperLogic.result125), (`Concise.QuadranceSpread.projection_and_residual_norm._simp_1_7, `Concise.HelperLogic.result126), (`Concise.QuadranceSpread.projection_and_residual_norm._simp_1_8, `Concise.HelperLogic.result127), (`Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_2, `Concise.HelperLogic.result128), (`Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_3, `Concise.HelperLogic.result129), (`Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_4, `Concise.HelperLogic.result130), (`Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_5, `Concise.HelperLogic.result131), (`Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_6, `Concise.HelperLogic.result132), (`Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_7, `Concise.HelperLogic.result133), (`Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_8, `Concise.HelperLogic.result134), (`Concise.QuadranceSpread.quadrance_gram_formula._simp_1_3, `Concise.HelperLogic.result135), (`Concise.QuadranceSpread.quadrance_gram_formula._simp_1_4, `Concise.HelperLogic.result136), (`Concise.QuadranceSpread.quadrance_gram_formula._simp_1_5, `Concise.HelperLogic.result137), (`Concise.QuadranceSpread.quadrance_gram_formula._simp_1_6, `Concise.HelperLogic.result138), (`Concise.QuadranceSpread.quadrance_gram_formula._simp_1_7, `Concise.HelperLogic.result139), (`Concise.QuadranceSpread.quadrance_gram_formula._simp_1_8, `Concise.HelperLogic.result140), (`Concise.QuadranceSpread.quadrance_gram_formula._simp_1_9, `Concise.HelperLogic.result141), (`Concise.RadialMoment.hyperbolicCurve_affine._simp_1_1, `Concise.HelperLogic.result142), (`Concise.RadialMoment.hyperbolicCurve_affine._simp_1_2, `Concise.HelperLogic.result143), (`Concise.RadialMoment.hyperbolicCurve_affine._simp_1_3, `Concise.HelperLogic.result144), (`Concise.RadialMoment.hyperbolicCurve_affine._simp_1_4, `Concise.HelperLogic.result145), (`Concise.RadialMoment.hyperbolicCurve_affine._simp_1_5, `Concise.HelperLogic.result146), (`Concise.RadialMoment.hyperbolicCurve_affine._simp_1_6, `Concise.HelperLogic.result147), (`Concise.RadialMoment.hyperbolicCurve_affine._simp_1_7, `Concise.HelperLogic.result148), (`Concise.TraceProjectors.projector_scale._simp_1_1, `Concise.HelperLogic.result149), (`Concise.TraceProjectors.projector_scale._simp_1_2, `Concise.HelperLogic.result150), (`Concise.TraceProjectors.projector_scale._simp_1_3, `Concise.HelperLogic.result151), (`Concise.TraceProjectors.projector_scale._simp_1_4, `Concise.HelperLogic.result152), (`Concise.TraceProjectors.projector_scale._simp_1_5, `Concise.HelperLogic.result153), (`Concise.TraceProjectors.projector_scale._simp_1_6, `Concise.HelperLogic.result154), (`Concise.TraceProjectors.projector_scale._simp_1_7, `Concise.HelperLogic.result155), (`Concise.TrianglePhase.omega_normSq._simp_1_3, `Concise.HelperLogic.result156), (`Concise.TrianglePhase.omega_normSq._simp_1_4, `Concise.HelperLogic.result157), (`Concise.TrianglePhase.omega_normSq._simp_1_5, `Concise.HelperLogic.result158), (`Concise.TrianglePhase.omega_normSq._simp_1_6, `Concise.HelperLogic.result159), (`Concise.TrianglePhase.omega_normSq._simp_1_7, `Concise.HelperLogic.result160), (`Concise.TrianglePhase.omega_normSq._simp_1_8, `Concise.HelperLogic.result161), (`Concise.TrianglePhase.omega_normSq._simp_1_9, `Concise.HelperLogic.result162)]
+  let mut exactChecks := #[]
+  for (old,n) in comparisons do
+    let some (.thmInfo prior) := env.checked.get.find? old | throwError "Missing historical helper {old}"
+    let some v := env.checked.get.find? n | throwError "Missing logical counterpart {n}"
+    unless prior.levelParams.length == v.levelParams.length do throwError "Different universes {n}"
+    let base := prior.type.instantiateLevelParams prior.levelParams (v.levelParams.map Level.param)
+    let expected := HelperSyntax.asIff base
+    let actual := if (kindOf v == "theorem") then v.type else (v.value? true).get!
+    unless expected == actual do throwError "Changed expression in {n}"
+    liftTermElabM do
+      Meta.forallTelescope prior.type fun _ result => do
+        let some (ty,l,r) := result.eq? | throwError "Expected equality in {old}"
+        unless ty == mkSort .zero do throwError "Expected equality at Prop in {old}"
+        if ← Meta.isDefEq l r then throwError "Reflexivity works for {old}"
+    exactChecks := exactChecks.push (toJson #[toJson old.toString,toJson n.toString,toJson (kindOf v == "theorem")])
+  IO.println s!"Checked {comparisons.length} proposition equalities and exact logical counterparts"
+
+  let mut matchesExact := #[]
+  let rawPairs : List (Name × Name) := [(`Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_1, `Concise.LogicalStrength.raw01), (`Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_2, `Concise.LogicalStrength.raw02), (`Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_3, `Concise.LogicalStrength.raw03), (`Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_4, `Concise.LogicalStrength.raw04), (`Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_5, `Concise.LogicalStrength.raw05), (`Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_6, `Concise.LogicalStrength.raw06), (`Concise.ArbitraryHermitianGeometry.normalized_scaled_star._simp_1_7, `Concise.LogicalStrength.raw07), (`Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_3, `Concise.LogicalStrength.raw01), (`Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_4, `Concise.LogicalStrength.raw02), (`Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_5, `Concise.LogicalStrength.raw03), (`Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_6, `Concise.LogicalStrength.raw04), (`Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_7, `Concise.LogicalStrength.raw05), (`Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_8, `Concise.LogicalStrength.raw06), (`Concise.ArbitraryHermitianGeometry.projection_quadrance_eq._simp_1_9, `Concise.LogicalStrength.raw07), (`Concise.BisectorDescent.focusDomain_rescaling._simp_1_2, `Concise.LogicalStrength.raw08), (`Concise.BisectorDescent.focusDomain_rescaling._simp_1_3, `Concise.LogicalStrength.raw09), (`Concise.CommutatorSpread.commutator_square_trace._simp_1_2, `Concise.LogicalStrength.raw01), (`Concise.CommutatorSpread.commutator_square_trace._simp_1_3, `Concise.LogicalStrength.raw02), (`Concise.CommutatorSpread.commutator_square_trace._simp_1_4, `Concise.LogicalStrength.raw03), (`Concise.CommutatorSpread.commutator_square_trace._simp_1_5, `Concise.LogicalStrength.raw04), (`Concise.CommutatorSpread.commutator_square_trace._simp_1_6, `Concise.LogicalStrength.raw05), (`Concise.CommutatorSpread.commutator_square_trace._simp_1_7, `Concise.LogicalStrength.raw06), (`Concise.CommutatorSpread.commutator_square_trace._simp_1_8, `Concise.LogicalStrength.raw07), (`Concise.CompactAngularDistance.phase_mul._simp_1_2, `Concise.LogicalStrength.raw01), (`Concise.CompactAngularDistance.phase_mul._simp_1_3, `Concise.LogicalStrength.raw02), (`Concise.CompactAngularDistance.phase_mul._simp_1_4, `Concise.LogicalStrength.raw03), (`Concise.CompactAngularDistance.phase_mul._simp_1_5, `Concise.LogicalStrength.raw04), (`Concise.CompactAngularDistance.phase_mul._simp_1_6, `Concise.LogicalStrength.raw05), (`Concise.CompactAngularDistance.phase_mul._simp_1_7, `Concise.LogicalStrength.raw06), (`Concise.CompactAngularDistance.phase_mul._simp_1_8, `Concise.LogicalStrength.raw07), (`Concise.CompatibleCertificate.Expr.join.injEq, `Concise.LogicalStrength.raw10), (`Concise.CompatibleCertificate.Expr.meet.injEq, `Concise.LogicalStrength.raw11), (`Concise.CompatibleCertificate.Expr.select.injEq, `Concise.LogicalStrength.raw12), (`Concise.CompatibleCertificate.atomEquality_meaning._simp_1_2, `Concise.LogicalStrength.raw13), (`Concise.CompatibleCertificate.equalityFormula_meaning._simp_1_2, `Concise.LogicalStrength.raw14), (`Concise.CompatibleLogic.coordinateSubspace_empty._simp_1_2, `Concise.LogicalStrength.raw15), (`Concise.ConstructiveScope.closedValue_of_registers_nil._simp_1_1, `Concise.LogicalStrength.raw16), (`Concise.ConstructiveScope.derivation._simp_1_1, `Concise.LogicalStrength.raw16), (`Concise.ConstructiveScope.formula_mem_legacy._simp_1_10, `Concise.LogicalStrength.raw17), (`Concise.ConstructiveScope.formula_mem_legacy._simp_1_7, `Concise.LogicalStrength.raw18), (`Concise.ConstructiveScope.substituteA_of_not_mem._simp_1_1, `Concise.LogicalStrength.raw18), (`Concise.ConstructiveScope.substituteA_of_not_mem._simp_1_2, `Concise.LogicalStrength.raw19), (`Concise.ConstructiveScope.supported_of_check._simp_1_2, `Concise.LogicalStrength.raw20), (`Concise.ConstructiveScope.term_mem_legacy._simp_1_10, `Concise.LogicalStrength.raw18), (`Concise.ConstructiveScope.term_mem_legacy._simp_1_6, `Concise.LogicalStrength.raw21), (`Concise.ConstructiveScope.term_mem_legacy._simp_1_8, `Concise.LogicalStrength.raw22), (`Concise.CrossPole.crossPole_eq_zero_iff._simp_1_1, `Concise.LogicalStrength.raw23), (`Concise.CrossPole.crossPole_eq_zero_iff._simp_1_2, `Concise.LogicalStrength.raw24), (`Concise.CubicCertificate.coefficientCalculations_checked._simp_1_1, `Concise.LogicalStrength.raw25), (`Concise.CubicCertificate.coefficientFormulas_meaning._simp_1_5, `Concise.LogicalStrength.raw26), (`Concise.CubicCertificate.coefficientFormulas_meaning._simp_1_6, `Concise.LogicalStrength.raw27), (`Concise.CubicCertificate.expanded_support._simp_1_1, `Concise.LogicalStrength.raw25), (`Concise.CubicCertificate.table_support._simp_1_1, `Concise.LogicalStrength.raw25), (`Concise.DiagonalPackets.phaseDomain_iff_entries._simp_1_3, `Concise.LogicalStrength.raw08), (`Concise.DiagonalPackets.phaseDomain_iff_entries._simp_1_4, `Concise.LogicalStrength.raw28), (`Concise.FrameCompletionExtension.auxiliaryFrame_general_position._simp_1_8, `Concise.LogicalStrength.raw29), (`Concise.FrameCompletionExtension.replace_height._simp_1_1, `Concise.LogicalStrength.raw01), (`Concise.FrameCompletionExtension.replace_height._simp_1_2, `Concise.LogicalStrength.raw02), (`Concise.FrameCompletionExtension.replace_height._simp_1_3, `Concise.LogicalStrength.raw03), (`Concise.FrameCompletionExtension.replace_height._simp_1_4, `Concise.LogicalStrength.raw04), (`Concise.FrameCompletionExtension.replace_height._simp_1_5, `Concise.LogicalStrength.raw05), (`Concise.FrameCompletionExtension.replace_height._simp_1_6, `Concise.LogicalStrength.raw06), (`Concise.FrameCompletionExtension.replace_height._simp_1_7, `Concise.LogicalStrength.raw07), (`Concise.GenericTraceProjectors.projector_scale._simp_1_1, `Concise.LogicalStrength.raw01), (`Concise.GenericTraceProjectors.projector_scale._simp_1_2, `Concise.LogicalStrength.raw02), (`Concise.GenericTraceProjectors.projector_scale._simp_1_3, `Concise.LogicalStrength.raw03), (`Concise.GenericTraceProjectors.projector_scale._simp_1_4, `Concise.LogicalStrength.raw04), (`Concise.GenericTraceProjectors.projector_scale._simp_1_5, `Concise.LogicalStrength.raw05), (`Concise.GenericTraceProjectors.projector_scale._simp_1_6, `Concise.LogicalStrength.raw06), (`Concise.GenericTraceProjectors.projector_scale._simp_1_7, `Concise.LogicalStrength.raw07), (`Concise.NativeFiniteSumSemantics.scope_independent._simp_1_2, `Concise.LogicalStrength.raw25), (`Concise.NativeGeometrySemantics.evalTerm_update_of_not_occurs._simp_1_10, `Concise.LogicalStrength.raw30), (`Concise.NativeGeometrySemantics.nonzeroPremises_sound._simp_1_1, `Concise.LogicalStrength.raw22), (`Concise.NativeGeometrySemantics.normalize_sound._simp_1_30, `Concise.LogicalStrength.raw01), (`Concise.NativeGeometrySemantics.normalize_sound._simp_1_31, `Concise.LogicalStrength.raw02), (`Concise.NativeGeometrySemantics.normalize_sound._simp_1_32, `Concise.LogicalStrength.raw03), (`Concise.NativeGeometrySemantics.normalize_sound._simp_1_33, `Concise.LogicalStrength.raw04), (`Concise.NativeGeometrySemantics.normalize_sound._simp_1_34, `Concise.LogicalStrength.raw05), (`Concise.NativeGeometrySemantics.normalize_sound._simp_1_35, `Concise.LogicalStrength.raw06), (`Concise.NativeGeometrySemantics.normalize_sound._simp_1_36, `Concise.LogicalStrength.raw07), (`Concise.PhaseRecovery.kernel_zero_iff._simp_1_1, `Concise.LogicalStrength.raw31), (`Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_1, `Concise.LogicalStrength.raw01), (`Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_2, `Concise.LogicalStrength.raw02), (`Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_3, `Concise.LogicalStrength.raw03), (`Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_4, `Concise.LogicalStrength.raw04), (`Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_5, `Concise.LogicalStrength.raw05), (`Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_6, `Concise.LogicalStrength.raw06), (`Concise.ProjectionCoefficientSemantics.discarded_norm_cleared._simp_1_7, `Concise.LogicalStrength.raw07), (`Concise.ProjectiveArithmetic.Construction.atom.injEq, `Concise.LogicalStrength.raw32), (`Concise.ProjectiveArithmetic.Construction.join.injEq, `Concise.LogicalStrength.raw33), (`Concise.ProjectiveArithmetic.Construction.meet.injEq, `Concise.LogicalStrength.raw34), (`Concise.ProjectiveArithmetic.add_valid._simp_1_32, `Concise.LogicalStrength.raw35), (`Concise.ProjectiveArithmetic.frame_domains._simp_1_5, `Concise.LogicalStrength.raw35), (`Concise.ProjectiveArithmetic.mul_valid._simp_1_33, `Concise.LogicalStrength.raw35), (`Concise.ProjectiveArithmetic.neg_valid._simp_1_31, `Concise.LogicalStrength.raw35), (`Concise.ProjectiveArithmetic.sub_valid._simp_1_33, `Concise.LogicalStrength.raw35), (`Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_2, `Concise.LogicalStrength.raw01), (`Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_3, `Concise.LogicalStrength.raw02), (`Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_4, `Concise.LogicalStrength.raw03), (`Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_5, `Concise.LogicalStrength.raw04), (`Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_6, `Concise.LogicalStrength.raw05), (`Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_7, `Concise.LogicalStrength.raw06), (`Concise.ProjectiveReciprocal.division_common_factor_cancel._simp_1_8, `Concise.LogicalStrength.raw07), (`Concise.ProjectiveReciprocal.division_valid._simp_1_7, `Concise.LogicalStrength.raw35), (`Concise.ProjectiveReciprocal.reciprocal_valid._simp_1_7, `Concise.LogicalStrength.raw35), (`Concise.QuadranceSpread.discarded_norm._simp_1_1, `Concise.LogicalStrength.raw01), (`Concise.QuadranceSpread.discarded_norm._simp_1_2, `Concise.LogicalStrength.raw02), (`Concise.QuadranceSpread.discarded_norm._simp_1_3, `Concise.LogicalStrength.raw03), (`Concise.QuadranceSpread.discarded_norm._simp_1_4, `Concise.LogicalStrength.raw04), (`Concise.QuadranceSpread.discarded_norm._simp_1_5, `Concise.LogicalStrength.raw05), (`Concise.QuadranceSpread.discarded_norm._simp_1_6, `Concise.LogicalStrength.raw06), (`Concise.QuadranceSpread.discarded_norm._simp_1_7, `Concise.LogicalStrength.raw07), (`Concise.QuadranceSpread.pairEta_projection._simp_1_2, `Concise.LogicalStrength.raw01), (`Concise.QuadranceSpread.pairEta_projection._simp_1_3, `Concise.LogicalStrength.raw02), (`Concise.QuadranceSpread.pairEta_projection._simp_1_4, `Concise.LogicalStrength.raw03), (`Concise.QuadranceSpread.pairEta_projection._simp_1_5, `Concise.LogicalStrength.raw04), (`Concise.QuadranceSpread.pairEta_projection._simp_1_6, `Concise.LogicalStrength.raw05), (`Concise.QuadranceSpread.pairEta_projection._simp_1_7, `Concise.LogicalStrength.raw06), (`Concise.QuadranceSpread.pairEta_projection._simp_1_8, `Concise.LogicalStrength.raw07), (`Concise.QuadranceSpread.pointLineSpread_zero_iff._simp_1_1, `Concise.LogicalStrength.raw36), (`Concise.QuadranceSpread.projection_and_residual_norm._simp_1_2, `Concise.LogicalStrength.raw01), (`Concise.QuadranceSpread.projection_and_residual_norm._simp_1_3, `Concise.LogicalStrength.raw02), (`Concise.QuadranceSpread.projection_and_residual_norm._simp_1_4, `Concise.LogicalStrength.raw03), (`Concise.QuadranceSpread.projection_and_residual_norm._simp_1_5, `Concise.LogicalStrength.raw04), (`Concise.QuadranceSpread.projection_and_residual_norm._simp_1_6, `Concise.LogicalStrength.raw05), (`Concise.QuadranceSpread.projection_and_residual_norm._simp_1_7, `Concise.LogicalStrength.raw06), (`Concise.QuadranceSpread.projection_and_residual_norm._simp_1_8, `Concise.LogicalStrength.raw07), (`Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_2, `Concise.LogicalStrength.raw01), (`Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_3, `Concise.LogicalStrength.raw02), (`Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_4, `Concise.LogicalStrength.raw03), (`Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_5, `Concise.LogicalStrength.raw04), (`Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_6, `Concise.LogicalStrength.raw05), (`Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_7, `Concise.LogicalStrength.raw06), (`Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta._simp_1_8, `Concise.LogicalStrength.raw07), (`Concise.QuadranceSpread.quadrance_gram_formula._simp_1_3, `Concise.LogicalStrength.raw01), (`Concise.QuadranceSpread.quadrance_gram_formula._simp_1_4, `Concise.LogicalStrength.raw02), (`Concise.QuadranceSpread.quadrance_gram_formula._simp_1_5, `Concise.LogicalStrength.raw03), (`Concise.QuadranceSpread.quadrance_gram_formula._simp_1_6, `Concise.LogicalStrength.raw04), (`Concise.QuadranceSpread.quadrance_gram_formula._simp_1_7, `Concise.LogicalStrength.raw05), (`Concise.QuadranceSpread.quadrance_gram_formula._simp_1_8, `Concise.LogicalStrength.raw06), (`Concise.QuadranceSpread.quadrance_gram_formula._simp_1_9, `Concise.LogicalStrength.raw07), (`Concise.RadialMoment.hyperbolicCurve_affine._simp_1_1, `Concise.LogicalStrength.raw01), (`Concise.RadialMoment.hyperbolicCurve_affine._simp_1_2, `Concise.LogicalStrength.raw02), (`Concise.RadialMoment.hyperbolicCurve_affine._simp_1_3, `Concise.LogicalStrength.raw03), (`Concise.RadialMoment.hyperbolicCurve_affine._simp_1_4, `Concise.LogicalStrength.raw04), (`Concise.RadialMoment.hyperbolicCurve_affine._simp_1_5, `Concise.LogicalStrength.raw05), (`Concise.RadialMoment.hyperbolicCurve_affine._simp_1_6, `Concise.LogicalStrength.raw06), (`Concise.RadialMoment.hyperbolicCurve_affine._simp_1_7, `Concise.LogicalStrength.raw07), (`Concise.TraceProjectors.projector_scale._simp_1_1, `Concise.LogicalStrength.raw01), (`Concise.TraceProjectors.projector_scale._simp_1_2, `Concise.LogicalStrength.raw02), (`Concise.TraceProjectors.projector_scale._simp_1_3, `Concise.LogicalStrength.raw03), (`Concise.TraceProjectors.projector_scale._simp_1_4, `Concise.LogicalStrength.raw04), (`Concise.TraceProjectors.projector_scale._simp_1_5, `Concise.LogicalStrength.raw05), (`Concise.TraceProjectors.projector_scale._simp_1_6, `Concise.LogicalStrength.raw06), (`Concise.TraceProjectors.projector_scale._simp_1_7, `Concise.LogicalStrength.raw07), (`Concise.TrianglePhase.omega_normSq._simp_1_3, `Concise.LogicalStrength.raw01), (`Concise.TrianglePhase.omega_normSq._simp_1_4, `Concise.LogicalStrength.raw02), (`Concise.TrianglePhase.omega_normSq._simp_1_5, `Concise.LogicalStrength.raw03), (`Concise.TrianglePhase.omega_normSq._simp_1_6, `Concise.LogicalStrength.raw04), (`Concise.TrianglePhase.omega_normSq._simp_1_7, `Concise.LogicalStrength.raw05), (`Concise.TrianglePhase.omega_normSq._simp_1_8, `Concise.LogicalStrength.raw06), (`Concise.TrianglePhase.omega_normSq._simp_1_9, `Concise.LogicalStrength.raw07)]
+  for (old,n) in rawPairs do
+    let some (.thmInfo prior) := env.checked.get.find? old | throwError "Missing historical helper {old}"
+    let some (.defnInfo v) := env.checked.get.find? n | throwError "Missing exact signature {n}"
+    unless prior.levelParams.length == v.levelParams.length do throwError "Different universes {n}"
+    let base := prior.type.instantiateLevelParams prior.levelParams (v.levelParams.map Level.param)
+    unless v.type == mkSort .zero do throwError "Wrong sort at {n}"
+    unless base == v.value do
+      unless n == `Concise.LogicalStrength.raw24 do throwError "Unexpected spelling change at {n}"
+      let fact := `Concise.LogicalStrength.raw24._proof_1
+      let some (.thmInfo hp) := env.checked.get.find? fact | throwError "No extracted numeral proof"
+      let restored := v.value.replace fun e =>
+        if e.isAppOf fact then some (mkAppN hp.value e.getAppArgs).headBeta else none
+      unless base == restored do throwError "Changed formula after restoring the numeral proof"
+      liftTermElabM do
+        unless ← Meta.isDefEq base v.value do throwError "Not definitionally equal at {n}"
+      IO.println "Restored one factored Fin numeral proof for structural comparison"
+    matchesExact := matchesExact.push (toJson #[toJson old.toString,toJson n.toString])
+  IO.println s!"Compared {matchesExact.size} original equality statements including all binders"
+  let mods := (names.filterMap (source? env)).toList.eraseDups.toArray
+  let mut rows := #[]
+  let mut proofs : Array Name := #[]
+  let mut types : Std.HashMap Name String := {}
+  for n in names.qsort Name.lt do
+    let some c := env.checked.get.find? n | throwError "Missing owned declaration {n}"
+    let some m := source? env n | throwError "Missing source module for {n}"
+    if c.isAxiom || forbidden n then throwError "Rejected owned declaration {n}"
+    let k := kindOf c
+    let fields := [("name", toJson n.toString), ("module", toJson m.toString), ("kind", toJson k)]
+
+    let isProof := k == "theorem"
+    if isProof then proofs := proofs.push n
+    let statement ← liftTermElabM do
+      withOptions (fun opt => opt.setBool `pp.proofs true) do
+        return (← Meta.ppExpr c.type).pretty 110
+    types := types.insert n statement
+    rows := rows.push (Json.mkObj (fields ++ [("type", toJson statement),
+      ("is_theorem", toJson isProof)]))
+  unless rows.size == names.size do throwError "Incomplete ownership inventory"
+  IO.println s!"Verified {rows.size} declarations including {proofs.size} theorem roots in {mods.size} modules"
+
+  unless proofs.size == 258 && types.size == 320 do throwError "Wrong root inventory"
+  let (input, owners) ← collectChecked env (types.keys ++ [`Concise.FieldModel.early_constructed, `Concise.FieldModel.verify_proof, `Concise.FieldModel.early_complex, `Concise.FieldModel.record_temperature, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.record_early, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Release.record, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.contact_register]) blocked false
+  let proofNames := input.toList.filterMap fun (n,c) =>
+    match c with
+    | .thmInfo _ => some n
+    | _ => none
+  let mut inds : List Name := []
+  for (n, c) in input.toList do
+    if let .inductInfo i := c then
+      inds := n :: inds
+      for m in i.all ++ i.ctors do
+        unless input.contains m do throwError s!"Incomplete family {n}, missing {m}"
+  let start ← mkEmptyEnvironment 0
+  unless start.constants.toList.isEmpty && start.header.moduleNames.isEmpty &&
+      start.header.trustLevel == 0 do throwError "Expected empty environment"
+  let checked ← checkKernel input start
+  unless checked.header.moduleNames.isEmpty && checked.header.trustLevel == 0 do
+    throwError "Unexpected kernel configuration"
+  for (n, c) in input.toList do
+    let some d := checked.checked.get.find? n | throwError s!"Not replayed {n}"
+    match c, d with
+    | .ctorInfo a, .ctorInfo b => unless a == b do throwError s!"Constructor {n}"
+    | .recInfo a, .recInfo b => unless a == b do throwError s!"Recursor {n}"
+    | .ctorInfo _, _ | .recInfo _, _ => throwError s!"Wrong kind {n}"
+    | _, _ => pure ()
+    unless kindOf c == kindOf d && c.type == d.type && c.levelParams == d.levelParams &&
+        c.value? true == d.value? true do throwError s!"Changed constant {n}"
+  let mut generated := []
+  for (n, c) in checked.constants.toList do
+    if !input.contains n then
+      match c with
+      | .recInfo _ => generated := n :: generated
+      | _ => throwError s!"Unexpected additional declaration {n}"
+  unless checked.constants.toList.length == input.size + generated.length do
+    throwError "Unexpected kernel size"
+
+  -- A second axiom audit runs on the checked environment, after replay.
+  let mut axisAudit := #[]
+  for n in names do
+    let (_,scan) := ((CollectAxioms.collect n).run checked).run {}
+    unless scan.axioms.isEmpty do throwError "Axioms in {n}: {scan.axioms}"
+    axisAudit := axisAudit.push (toJson #[toJson n.toString,named scan.axioms.toList])
+  for (n,m) in repairs do
+    let some (.thmInfo v) := checked.checked.get.find? n | throwError "Not restored {n}"
+    let some (.thmInfo u) := env.checked.get.find? n | throwError "No historical declaration {n}"
+    unless v.type == u.type && v.levelParams == u.levelParams &&
+        v.value == mkConst m (u.levelParams.map Level.param) do
+      throwError "Replacement changed target {n}"
+  for n in intact do
+    let some (.thmInfo v) := checked.checked.get.find? n | throwError "No theorem {n}"
+    let some (.thmInfo u) := env.checked.get.find? n | throwError "No historical declaration {n}"
+    unless v.type == u.type && v.levelParams == u.levelParams && v.value == u.value do
+      throwError "Unchanged term differs {n}"
+  for (n,m) in inspectPairs do
+    let some (.defnInfo v) := checked.checked.get.find? m | throwError "No statement {m}"
+    let some (.thmInfo u) := env.checked.get.find? n | throwError "No historical declaration {n}"
+    unless v.value == u.type && v.levelParams == u.levelParams && v.type == mkSort .zero do
+      throwError "Statement changed {m}"
+    unless (checked.checked.get.find? n).isNone do throwError "Unexpected proof {n}"
+    if n.toString.contains "._simp_" then liftTermElabM do
+      Meta.forallTelescope u.type fun _ result => do
+        let some (ty,l,r) := result.eq? | throwError "Expected equality in {n}"
+        unless ty == mkSort .zero do throwError "Expected equality at Prop in {n}"
+        if ← Meta.isDefEq l r then throwError "Try reflexivity for {n}"
+  IO.println s!"Checked {repairs.length} exact proof replacements, {intact.length} unchanged historical proofs and {inspectPairs.length} statement-only declarations"
+  IO.println s!"All {names.size} roots have empty axiom lists after replay"
+  let mut entries := #[]
+  let mut statements := #[]
+  let mut paths := #[]
+  for n in names.qsort Name.lt do
+    let (deps,_) ← collectChecked env [n] blocked true
+    paths := paths.push (Json.mkObj [("root",toJson n.toString),("deps",named deps.keys)])
+  let mut external := #[]
+  let (legacy, legacyOwners) ← collectChecked env types.keys blocked true
+  for n in input.keys.toArray.qsort Name.lt do
+    let some m := source? env n | throwError "Unknown owner {n}"
+    let c := input[n]!
+    if ["Drk","Mathlib","Batteries"].any (fun lib => m.toString.startsWith lib) then
+      let signature ← liftTermElabM do
+        withOptions (fun opt => opt.setBool `pp.proofs true) do
+          return (← Meta.ppExpr c.type).pretty 110
+      external := external.push (toJson #[n.toString, m.toString, kindOf c,signature])
+    let ty ← liftTermElabM do
+      withOptions (fun opt => opt.setBool `pp.proofs true) do
+        return (← Meta.ppExpr c.type).pretty 110
+    statements := statements.push (toJson #[n.toString,ty])
+    entries := entries.push (toJson #[n.toString, m.toString, kindOf c])
+  let report := Json.mkObj [("rows", Json.arr rows), ("axes", Json.arr axisAudit), ("exactChecks", Json.arr matchesExact), ("iffChecks", Json.arr exactChecks), ("external",Json.arr external), ("legacy",named legacy.keys), ("legacyOwners",named legacyOwners.toList), ("entries", Json.arr entries), ("types",Json.arr statements), ("paths",Json.arr paths),
+    ("imports",toJson checked.header.moduleNames.size),("trust",toJson checked.header.trustLevel.toNat),
+    ("theorems",toJson proofs.size),("declarations",toJson input.size),
+    ("checked",toJson checked.constants.toList.length),("generated",named generated),
+    ("proofs",toJson proofNames.length),("owners",named owners.toList),
+    ("excluded",toJson (blocked.map Name.toString)),("source_imports",named env.header.moduleNames.toList)]
+  IO.println ("LOGIC_REPORT " ++ report.compress)
+  IO.println s!"Replayed {input.size} submitted declarations with {proofNames.length} proofs and {generated.length} additional recursors"
+  IO.println s!"Checked {checked.constants.toList.length} declarations at trust level zero."
+  let roots := proofs
+  let allProofs := proofNames.length
+  let some (.thmInfo original) := input[directRoot]? | throwError "Missing control"
+  let bad := Declaration.thmDecl {original with name := `ReversalChecked.bad, value := mkSort .zero}
+  match checked.toKernelEnv.addDeclCore 0 bad none with
+  | .ok _ => throwError "Invalid control passed"
+  | .error _ => IO.println "Corrupted proof rejected"
+  -- Rebuild the receipts from the checked environment independently in each pass.
+  for early in [false, true] do
+    let mut recorded : List Name := []
+    let mut universal : List Name := []
+    let mut k := checked.toKernelEnv
+    let rule := if early then `Concise.FieldModel.early_constructed else `Concise.FieldModel.verify_proof
+    let some (.thmInfo rv) := k.find? rule | throwError "Missing recording theorem"
+    unless rv.levelParams.isEmpty do throwError "Polymorphic recording theorem"
+    let bit := if early then `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.Early else `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.VerifiedBit
+    let full := if early then `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.record_early else `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Release.record
+    let some (.thmInfo sv) := k.find? full | throwError "Bad solution rule"
+    unless sv.levelParams.isEmpty do throwError "Polymorphic solution rule"
+    let mut idx := 0
+    for n in input.keys.toArray.qsort Name.lt do
+      let some (.thmInfo v) := k.find? n | continue
+      let arg := mkConst n (v.levelParams.map Level.param)
+      let value := mkApp2 (mkConst rule) v.type arg
+      let applied := rv.type.bindingBody!.instantiate1 v.type
+      let ty := applied.bindingBody!.instantiate1 arg
+      unless ty.isAppOfArity bit 3 && ty.appArg! == v.type &&
+          ty.appFn!.appArg!.isConstOf `Concise.FieldModel.constructedTable do
+        throwError s!"Unexpected membership type for {n}"
+      let name := Name.num `ReversalChecked.membership idx
+      let decl : Declaration := .thmDecl {name, levelParams := v.levelParams, type := ty, value}
+      match k.addDeclCore 0 decl none with
+      | .ok after => k := after
+      | .error ex => throwError s!"Recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+      recorded := n :: recorded
+      let model := if early then `Concise.FieldModel.early_complex else `Concise.FieldModel.record_temperature
+      let some (.thmInfo mv) := k.find? model | throwError "Missing model rule"
+      let mt := (mv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+      unless mt.isAppOfArity bit 3 && mt.appArg! == v.type &&
+          mt.appFn!.appArg!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries 2 &&
+          mt.appFn!.appArg!.appArg!.isAppOfArity `Concise.FieldModel.compactPoint 2 do
+        throwError s!"Incorrect model table for {n}"
+      let note : Declaration := .thmDecl {
+        name := Name.num `ReversalChecked.complex idx
+        levelParams := v.levelParams, type := mt, value := mkApp2 (mkConst model) v.type arg }
+      match k.addDeclCore 0 note none with
+      | .ok after => k := after
+      | .error _ => throwError s!"Model recording rejected for {n}"
+      -- Instantiate the result for every table passing WholeComparison.
+      -- The proof argument is the original theorem, never its fixed-table receipt.
+      let sol := (sv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+      let mut body := sol
+      for i in [:3] do
+        unless body.isForall do throwError s!"Missing solution binder for {n}"
+        if i == 2 then
+          unless body.bindingDomain!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison 2 &&
+              body.bindingDomain!.appArg! == mkBVar 0 do
+            throwError "Unexpected universal premise"
+        body := body.bindingBody!
+      unless body.isAppOfArity bit 3 && body.appArg! == v.type &&
+          body.appFn!.appArg! == mkBVar 1 && body.appFn!.appFn!.appArg! == mkBVar 2 do
+        throwError s!"Incorrect solution attribution for {n}"
+      let check : Declaration := .thmDecl {
+        name := Name.num `ReversalChecked.everyRealization idx
+        levelParams := v.levelParams
+        type := sol
+        value := mkApp2 (mkConst full) v.type arg }
+      match k.addDeclCore 0 check none with
+      | .ok after => k := after
+      | .error ex => throwError s!"Universal recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+      universal := n :: universal
+      idx := idx + 1
+    unless recorded.length == allProofs && roots.all (fun n => recorded.contains n) do
+      throwError "Missing theorem membership"
+    unless universal == recorded do throwError "Unequal membership scopes"
+    unless k.constants.toList.length == checked.constants.toList.length + 2 * recorded.length + universal.length do
+      throwError "Unexpected post-recording kernel size"
+    let scope := if early then "first-step and all radial fixed-state" else "verified-bit"
+    IO.println s!"Verified {recorded.length} {scope} memberships each on the constructed table, on the countable complex model and universally under WholeComparison"
+
+  -- Check a universal finite-depth instance for each original theorem, including the recording rule.
+  let mut kernel := checked.toKernelEnv
+  let rule := `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.contact_register
+  let some (.thmInfo fv) := kernel.find? rule | throwError "Missing finite recording theorem"
+  unless fv.levelParams.isEmpty do throwError "Unexpected finite recording universes"
+  let mut count := 0
+  for n in input.keys.toArray.qsort Name.lt do
+    let some (.thmInfo v) := kernel.find? n | continue
+    let arg := mkConst n (v.levelParams.map Level.param)
+    let ty := (fv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+    let mut body := ty
+    for i in [:4] do
+      unless body.isForall do throwError s!"Missing finite recording binder for {n}"
+      if i == 2 then
+        unless body.bindingDomain!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison 2 &&
+            body.bindingDomain!.appArg! == mkBVar 0 &&
+            body.bindingDomain!.appFn!.appArg! == mkBVar 1 do
+          throwError "Unexpected condition"
+      if i == 3 then
+        unless body.bindingDomain!.isConstOf `Nat do throwError "Expected finite depth"
+      body := body.bindingBody!
+    unless body.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.fold_record 4 && body.appArg! == v.type &&
+        body.appFn!.appArg! == mkBVar 0 && body.appFn!.appFn!.appArg! == mkBVar 2 &&
+        body.appFn!.appFn!.appFn!.appArg! == mkBVar 3 do
+      throwError s!"Bad finite recording attribution for {n}"
+    let decl : Declaration := .thmDecl {
+      name := Name.num `ReversalChecked.allDepths count
+      levelParams := v.levelParams
+      type := ty
+      value := mkApp2 (mkConst rule) v.type arg }
+    match kernel.addDeclCore 0 decl none with
+    | .ok after => kernel := after
+    | .error ex => throwError s!"Finite recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+    count := count + 1
+  unless count == allProofs && kernel.constants.toList.length == checked.constants.toList.length + count do
+    throwError "Incomplete finite recording"
+  IO.println s!"Verified {count} finite-depth memberships each universally under WholeComparison"

@@ -1,0 +1,586 @@
+[
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankTwist",
+    "name": "Concise.FieldModel.Twist.anisotropic",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F],\n  (∀ (a : F), a† = a) →\n    ∀ {t : F},\n      (∀ (y : F), y * y ≠ -t) →\n        ∀ (x y : Concise.ClaudeModel.Cplx F),\n          (Concise.FieldModel.Twist.times t x x.bar).plus (Concise.FieldModel.Twist.times t y y.bar) =\n              Concise.ClaudeModel.Cplx.ofReal 𝟘 →\n            x = Concise.ClaudeModel.Cplx.ofReal 𝟘 ∧ y = Concise.ClaudeModel.Cplx.ofReal 𝟘"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankTwist",
+    "name": "Concise.FieldModel.Twist.build",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F],\n  (∀ (a : F), a† = a) →\n    ∀ (t : F),\n      (∀ (y : F), y * y ≠ -t) → (∀ (y : F), y * y ≠ t) → ∃ D x, (∃ x_1, x_1† ≠ x_1) ∧ ∀ (c : D), c * c ≠ -𝟙"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankTwist",
+    "name": "Concise.FieldModel.Twist.combine",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F],\n  (∀ (a : F), a† = a) →\n    ∀ (t : F) (x y : Concise.ClaudeModel.Cplx F),\n      ∃ a b,\n        a * a = x.re * x.re + y.re * y.re ∧\n          b * b = x.im * x.im + y.im * y.im ∧\n            Concise.FieldModel.Twist.norm t { re := a, im := b } =\n              Concise.FieldModel.Twist.norm t x + Concise.FieldModel.Twist.norm t y"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankTwist",
+    "name": "Concise.FieldModel.Twist.exists_twist",
+    "type": "∃ D x, (∃ x_1, x_1† ≠ x_1) ∧ ∀ (c : D), c * c ≠ -𝟙"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankTwist",
+    "name": "Concise.FieldModel.Twist.mul_reciprocal",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {t : F},\n  (∀ (y : F), y * y ≠ -t) →\n    ∀ (x : Concise.ClaudeModel.Cplx F),\n      x ≠ Concise.ClaudeModel.Cplx.ofReal 𝟘 →\n        Concise.FieldModel.Twist.times t x (Concise.FieldModel.Twist.reciprocal t x) =\n          Concise.ClaudeModel.Cplx.ofReal 𝟙"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankTwist",
+    "name": "Concise.FieldModel.Twist.no_root",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F],\n  (∀ (a : F), a† = a) →\n    ∀ {t : F},\n      (∀ (y : F), y * y ≠ t) →\n        ∀ (x : Concise.ClaudeModel.Cplx F),\n          Concise.FieldModel.Twist.times t x x ≠ (Concise.ClaudeModel.Cplx.ofReal 𝟙).opposite"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankTwist",
+    "name": "Concise.FieldModel.Twist.norm_closure",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F],\n  (∀ (a : F), a† = a) →\n    ∀ (t : F) (x y : Concise.ClaudeModel.Cplx F),\n      ∃ z,\n        Concise.FieldModel.Twist.times t z z.bar =\n          (Concise.FieldModel.Twist.times t x x.bar).plus (Concise.FieldModel.Twist.times t y y.bar)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankTwist",
+    "name": "Concise.FieldModel.Twist.norm_eq",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (t : F) (x : Concise.ClaudeModel.Cplx F),\n  Concise.FieldModel.Twist.times t x x.bar =\n    Concise.ClaudeModel.Cplx.ofReal (Concise.FieldModel.Twist.norm t x)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankTwist",
+    "name": "Concise.FieldModel.Twist.norm_zero",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {t : F},\n  (∀ (y : F), y * y ≠ -t) →\n    ∀ (x : Concise.ClaudeModel.Cplx F),\n      Concise.FieldModel.Twist.norm t x = 𝟘 → x = Concise.ClaudeModel.Cplx.ofReal 𝟘"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankTwist",
+    "name": "Concise.FieldModel.Twist.field._proof_1",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (a b c : Concise.ClaudeModel.Cplx F),\n  (a.plus b).plus c = a.plus (b.plus c)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankTwist",
+    "name": "Concise.FieldModel.Twist.field._proof_10",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (t : F) (a b : Concise.ClaudeModel.Cplx F),\n  (Concise.FieldModel.Twist.times t a b).bar = Concise.FieldModel.Twist.times t a.bar b.bar"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankTwist",
+    "name": "Concise.FieldModel.Twist.field._proof_11",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (x : Concise.ClaudeModel.Cplx F), x.bar.bar = x"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankTwist",
+    "name": "Concise.FieldModel.Twist.field._proof_12",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F],\n  Concise.ClaudeModel.Cplx.ofReal 𝟙 = Concise.ClaudeModel.Cplx.ofReal 𝟘 → False"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankTwist",
+    "name": "Concise.FieldModel.Twist.field._proof_13",
+    "type": "∀ {F : Type} [Concise.ClaudeModel.Fld F] (x y : Concise.ClaudeModel.Cplx F), x = y ∨ x ≠ y"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankTwist",
+    "name": "Concise.FieldModel.Twist.field._proof_2",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (a b : Concise.ClaudeModel.Cplx F), a.plus b = b.plus a"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankTwist",
+    "name": "Concise.FieldModel.Twist.field._proof_3",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (a : Concise.ClaudeModel.Cplx F),\n  a.plus (Concise.ClaudeModel.Cplx.ofReal 𝟘) = a"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankTwist",
+    "name": "Concise.FieldModel.Twist.field._proof_4",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (a : Concise.ClaudeModel.Cplx F),\n  a.plus a.opposite = Concise.ClaudeModel.Cplx.ofReal 𝟘"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankTwist",
+    "name": "Concise.FieldModel.Twist.field._proof_5",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (t : F) (a b c : Concise.ClaudeModel.Cplx F),\n  Concise.FieldModel.Twist.times t (Concise.FieldModel.Twist.times t a b) c =\n    Concise.FieldModel.Twist.times t a (Concise.FieldModel.Twist.times t b c)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankTwist",
+    "name": "Concise.FieldModel.Twist.field._proof_6",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (t : F) (a b : Concise.ClaudeModel.Cplx F),\n  Concise.FieldModel.Twist.times t a b = Concise.FieldModel.Twist.times t b a"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankTwist",
+    "name": "Concise.FieldModel.Twist.field._proof_7",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (t : F) (a : Concise.ClaudeModel.Cplx F),\n  Concise.FieldModel.Twist.times t a (Concise.ClaudeModel.Cplx.ofReal 𝟙) = a"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankTwist",
+    "name": "Concise.FieldModel.Twist.field._proof_8",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (t : F) (a b c : Concise.ClaudeModel.Cplx F),\n  Concise.FieldModel.Twist.times t a (b.plus c) =\n    (Concise.FieldModel.Twist.times t a b).plus (Concise.FieldModel.Twist.times t a c)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankTwist",
+    "name": "Concise.FieldModel.Twist.field._proof_9",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (a b : Concise.ClaudeModel.Cplx F),\n  (a.plus b).bar = a.bar.plus b.bar"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankRecover",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.anchor_pin",
+    "type": "∀ {X : Type} {e f o : X} (F : X → X → X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n        F)\n      e f o →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.UnitLaw\n        F e o →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.CentreRoots\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n            F) ∧\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.GermInvariant\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n            F)\n          e o"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankLoop",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.any_loop",
+    "type": "∀ {X : Type} {e f o : X} (F : X → X → X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n        F)\n      e f o →\n    (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.CentreRoots\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n          F) ↔\n      ∃ x y, F (F x y) (F y x) = o)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankAsymmetry",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.asymmetric_iff",
+    "type": "∀ {X : Type} {e f o : X} (F : X → X → X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n        F)\n      e f o →\n    ((∃ x y, F x y ≠ F y x) ↔\n      ∃ i w,\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.PlaneAt\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n              F))\n          e f o i w)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankCell",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.cell_adjoint",
+    "type": "∀ {X : Type} {e f o : X} (F : X → X → X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n        F)\n      e f o →\n    ∀ (x y : X),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n            F))\n        e f (F x y) (F y x)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankCell",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.cell_iff",
+    "type": "∀ {X : Type} {e f o : X} (F : X → X → X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n        F)\n      e f o →\n    ((∃ x y, F x y ≠ F y x) ↔\n      ∃ x y,\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                F))\n            e f x y ∧\n          x ≠ y)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankLoop",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.centre_loop",
+    "type": "∀ {X : Type} {e f o : X} (F : X → X → X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n        F)\n      e f o →\n    (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.CentreRoots\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n          F) ↔\n      ∃ x, F (F x e) (F e x) = o)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankWeight",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.change_direction",
+    "type": "∀ {X : Type} {Q : X → X → Prop} {e f o i j u v a b : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Spine Q e f o →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Abelian Q e f →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f i j →\n        Concise.NativeIncidencePlane.Plus Q e f i j o →\n          ¬Concise.NativeIncidencePlane.Origin Q i →\n            Concise.NativeIncidencePlane.Times Q e f i j a →\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f u v →\n                Concise.NativeIncidencePlane.Plus Q e f u v o →\n                  ¬Concise.NativeIncidencePlane.Origin Q u →\n                    Concise.NativeIncidencePlane.Times Q e f u v b →\n                      ∃ x y,\n                        Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f x x ∧\n                          ¬Concise.NativeIncidencePlane.Origin Q x ∧\n                            Concise.NativeIncidencePlane.Times Q e f i x u ∧\n                              Concise.NativeIncidencePlane.Times Q e f x x y ∧\n                                Concise.NativeIncidencePlane.Times Q e f a y b"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankGerm",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.chart_germ",
+    "type": "∀ {X : Type} {K : X → X → X → Prop} {e f o c : X} {U : X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      K e f o →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Trace\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n          K)\n        e U →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Returns\n          K e U c →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.GermInvariant\n          K e o"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankGerm",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.chart_range",
+    "type": "∀ {X : Type} {K : X → X → X → Prop} {e f o : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      K e f o →\n    (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Reproduces\n        K e o ↔\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.RangeLaw\n          K e o ∧\n        ∀ (U : X → X → Prop),\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Trace\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n                K)\n              e U →\n            ∃ c,\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Returns\n                K e U c)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankSplit",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.coordinates",
+    "type": "∀ {X : Type} {Q : X → X → Prop} {e f o i j x : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Spine Q e f o →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Abelian Q e f →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f i j →\n        Concise.NativeIncidencePlane.Plus Q e f i j o →\n          ¬Concise.NativeIncidencePlane.Origin Q i →\n            Concise.NativeIncidencePlane.Radial Q e x →\n              ∃ a b,\n                Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Cartesian\n                  Q e f i x a b"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankRecover",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.criterion",
+    "type": "∀ {X : Type} {e f o : X} (F : X → X → X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.Test\n      F e f o ↔\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Test\n      F e f o"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankSplit",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.direction_of_pair",
+    "type": "∀ {X : Type} {Q : X → X → Prop} {e f o x y : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Spine Q e f o →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f x y →\n      x ≠ y →\n        ∃ a i j,\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f a a ∧\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f i j ∧\n              Concise.NativeIncidencePlane.Plus Q e f i j o ∧\n                ¬Concise.NativeIncidencePlane.Origin Q i ∧\n                  Concise.NativeIncidencePlane.Plus Q e f a i x ∧\n                    Concise.NativeIncidencePlane.Plus Q e f a j y"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankEntry",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.existence",
+    "type": "(∃ X F e f o,\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.Test\n      F e f o) ↔\n  ∃ Y G,\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Flow.ClosedTable\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n          G) ∧\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n          G)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankSplit",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.first_coordinate",
+    "type": "∀ {X : Type} {Q : X → X → Prop} {e f o i j x a b : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Spine Q e f o →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Abelian Q e f →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f i j →\n        Concise.NativeIncidencePlane.Plus Q e f i j o →\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Cartesian\n              Q e f i x a b →\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.HalfTrace\n              Q e f x a"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankLoop",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.loop_iff",
+    "type": "∀ {X : Type} {e f o : X} (F : X → X → X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n        F)\n      e f o →\n    ∀ (x y : X),\n      F (F x y) (F y x) = o ↔\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.Generator\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n              F))\n          e (F x y)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankAsymmetry",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.make_plane",
+    "type": "∀ {X : Type} {Q : X → X → Prop} {e f o i j w : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Spine Q e f o →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Abelian Q e f →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f i j →\n        Concise.NativeIncidencePlane.Plus Q e f i j o →\n          ¬Concise.NativeIncidencePlane.Origin Q i →\n            Concise.NativeIncidencePlane.Times Q e f i j w →\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.PlaneAt\n                Q e f o i w"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankModel",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.model_asymmetry",
+    "type": "∀ (F : Type) [inst : Concise.ClaudeModel.Fld F],\n  (∃ x y, Concise.FieldModel.compactPoint x y ≠ Concise.FieldModel.compactPoint y x) ↔ ∃ a, a† ≠ a"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankModel",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.model_centre",
+    "type": "∀ (F : Type) [inst : Concise.ClaudeModel.Fld F],\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.CentreRoots\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n        Concise.FieldModel.compactPoint) ↔\n    ∃ c, c * c = -𝟙 ∧ c† = -c"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankModel",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.model_gap",
+    "type": "(∃ F x, (∃ x_1, x_1† ≠ x_1) ∧ ∀ (c : F), c * c ≠ -𝟙) →\n  ∃ X F e f o,\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReflectionTest.LocalReturn\n        F e f o ∧\n      (∃ x y, F x y ≠ F y x) ∧\n        ¬Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.CentreRoots\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n              F)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankPlane",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.norm_formula",
+    "type": "∀ {X : Type} {Q : X → X → Prop} {e f o i j x w a b : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Spine Q e f o →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Abelian Q e f →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f i j →\n        Concise.NativeIncidencePlane.Plus Q e f i j o →\n          Concise.NativeIncidencePlane.Times Q e f i j w →\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Cartesian\n                Q e f i x a b →\n              ∃ aa bb v z y,\n                Concise.NativeIncidencePlane.Times Q e f a a aa ∧\n                  Concise.NativeIncidencePlane.Times Q e f b b bb ∧\n                    Concise.NativeIncidencePlane.Times Q e f w bb v ∧\n                      Concise.NativeIncidencePlane.Plus Q e f aa v z ∧\n                        Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f x y ∧\n                          Concise.NativeIncidencePlane.Times Q e f x y z ∧ (z = o ↔ x = o)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankWeight",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.normalizable",
+    "type": "∀ {X : Type} {Q : X → X → Prop} {e f o i j a : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Spine Q e f o →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Abelian Q e f →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f i j →\n        Concise.NativeIncidencePlane.Plus Q e f i j o →\n          ¬Concise.NativeIncidencePlane.Origin Q i →\n            Concise.NativeIncidencePlane.Times Q e f i j a →\n              ((∃ u,\n                  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.AxialPhase\n                    Q e f o u) ↔\n                ∃ x,\n                  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f x x ∧\n                    Concise.NativeIncidencePlane.Times Q e f x x a)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankGerm",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.one_pin",
+    "type": "∀ {X : Type} {K : X → X → X → Prop} {e f o : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      K e f o →\n    (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Reproduces\n        K e o ↔\n      (∀ (V : X → X → Prop),\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Trace\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n                K)\n              e V →\n            ∃ b y,\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Left\n                K e V b e y) ∧\n        ∃ U c a,\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Trace\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n                K)\n              e U ∧\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Rebase\n                K e o U ∧\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Left\n                  K e U c e a ∧\n                ∀ (b : X),\n                  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Left\n                      K e U c e b →\n                    b = a)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankLoop",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.phase_column",
+    "type": "∀ {X : Type} {e f o i : X} (F : X → X → X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n        F)\n      e f o →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.Generator\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n            F))\n        e i →\n      ∃ x,\n        Concise.NativeIncidencePlane.Radial\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                F))\n            e x ∧\n          F x e = i"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankLoop",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.phase_labels",
+    "type": "∀ {X : Type} {e f o : X} (F : X → X → X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n        F)\n      e f o →\n    ∀ (i : X),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.Generator\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n              F))\n          e i ↔\n        ∃ x,\n          Concise.NativeIncidencePlane.Radial\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n                (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                  F))\n              e x ∧\n            F x e = i ∧ F (F x e) (F e x) = o"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankGerm",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.pinned_germ",
+    "type": "∀ {X : Type} {K : X → X → X → Prop} {e f o a c : X} {U : X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      K e f o →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Trace\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n          K)\n        e U →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Left\n          K e U c e a →\n        (∀ (b : X),\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Left\n                K e U c e b →\n              b = a) →\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.GermInvariant\n            K e o"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankEntry",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.rank_wlpo",
+    "type": "∀ {X : Type} {e f o : X} (F : X → X → X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.Test\n      F e f o →\n    ∀ (v : Nat → Bool), (∀ (n : Nat), v n = false) ∨ ¬∀ (n : Nat), v n = false"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankInput",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.readout_iff",
+    "type": "∀ {X : Type} {e f o : X} {U : X → X → Prop} (F : X → X → X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n        F)\n      e f o →\n    (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.Readout\n        F e o U ↔\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Trace\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n            F))\n        e U)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankBoundary",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.recorded_boundary",
+    "type": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.VerifiedBit\n  Concise.FieldModel.constructedTable\n  ((∃ X F e f o,\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReflectionTest.LocalReturn\n          F e f o ∧\n        (∃ i w,\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.PlaneAt\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n                (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                  F))\n              e f o i w) ∧\n          (∀ (x y : X), F (F x y) (F y x) ≠ o) ∧\n            ¬Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.UnitLaw\n                F e o) ∧\n    ∃ X F e f o,\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReflectionTest.LocalReturn\n          F e f o ∧\n        (∃ x, F (F x e) (F e x) = o) ∧\n          ¬Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.UnitLaw\n              F e o)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankEntry",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.recorded_existence",
+    "type": "∀ (Y : Type) (T : Y → Y → Y → Prop),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison\n      T →\n    (∃ R a b c, Concise.NativeIncidenceDiagram.LocalBook.Profile.RealizesKernel R a b c T) →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.VerifiedBit\n        T\n        ((∃ X F e f o,\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.Test\n              F e f o) ↔\n          ∃ Y G,\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.Flow.ClosedTable\n                (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                  G) ∧\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison\n                (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                  G))"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankRecover",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.recover",
+    "type": "∀ {X : Type} {e f o : X} (F : X → X → X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n        F)\n      e f o →\n    (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.UnitLaw\n        F e o ↔\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Reproduces\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n          F)\n        e o)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankEntry",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.repeats",
+    "type": "∀ {X : Type} {e f o : X} (F : X → X → X)\n  (l :\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReflectionTest.LocalReturn\n      F e f o)\n  (n : Nat),\n  have s :=\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReflectionTest.start\n      F l;\n  have t :=\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReflectionTest.tower\n      s n;\n  have T :=\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n      t.snd.val.fst;\n  (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.UnitLaw\n        t.snd.val.fst t.snd.val.snd.fst t.snd.val.snd.snd.snd ↔\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.UnitLaw\n        F e o) ∧\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.VerifiedBit\n        T\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.UnitLaw\n            t.snd.val.fst t.snd.val.snd.fst t.snd.val.snd.snd.snd ↔\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.UnitLaw\n            F e o) ∧\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.VerifiedBit\n          T\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.UnitLaw\n            F e o) ↔\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Flow.ClosedTable\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReflectionTest.tower\n                    s (n + 1)).snd.val.fst))"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankPlane",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.rows",
+    "type": "∀ {X : Type} {Q : X → X → Prop} {e f o i j : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Spine Q e f o →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Abelian Q e f →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f i j →\n        Concise.NativeIncidencePlane.Plus Q e f i j o →\n          ¬Concise.NativeIncidencePlane.Origin Q i →\n            (∀ (x : X),\n                ∃ a b c d,\n                  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.FourReadings\n                    Q e f i x a b c d) ∧\n              (∀ (a b c d : X),\n                  (∃ x,\n                      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.FourReadings\n                        Q e f i x a b c d) ↔\n                    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f a a ∧\n                      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f b b ∧\n                        Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f c c ∧\n                          Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f d\n                            d) ∧\n                ∀ (x y a b c d l₁ l₂ a₁ a₂ : X),\n                  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.FourReadings\n                      Q e f i x a b c d →\n                    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.FourReadings\n                        Q e f i y l₁ l₂ a₁ a₂ →\n                      (Concise.NativeIncidenceDiagram.LocalBook.SameRow Q x y ↔\n                        a = l₁ ∧ b = l₂ ∧ c = a₁ ∧ d = a₂)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankSelection",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.select_rank",
+    "type": "∀ {X : Type} {e f o : X} (F : X → X → X)\n  (s :\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.Test\n      F e f o),\n  let K :=\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n      F;\n  let P :=\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n      K;\n  have r :=\n    (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReflectionTest.local_iff\n          F).mp\n      s.left;\n  have p :=\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.FactorGeometry.spine\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.PlaneTests.geometry\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.DiagonalClosed.tests\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.OrbitSource.diagonal\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt.source\n                r))).left);\n  have G :=\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Fibres.flag_function\n      F r;\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison\n      K ∧\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.IntrinsicChart\n        K e f o ∧\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.PointLogic\n          K ∧\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.HeightTable\n              K) ∧\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.CentreRoots\n              K ∧\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.GermInvariant\n                K e o ∧\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Invariant\n                  K e ∧\n                Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.RangeLaw\n                    K e o ∧\n                  (∃ i j,\n                      i ≠ j ∧\n                        Concise.NativeIncidencePlane.Plus P e f i j o ∧\n                          Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint P e f i\n                              j ∧\n                            Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.PlaneAt\n                                P e f o i e ∧\n                              Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.PlaneAt\n                                  P e f o j e ∧\n                                (∀ (a : X),\n                                    (∃ x,\n                                        Concise.NativeIncidencePlane.Radial P e x ∧\n                                          F x e = a ∧ F (F x e) (F e x) = o) ↔\n                                      a = i ∨ a = j) ∧\n                                  ∀ (x y : X), F (F x y) (F y x) = o ↔ F x y = i ∨ F x y = j) ∧\n                    (∀ (i w : X),\n                        Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.PlaneAt\n                            P e f o i w →\n                          ∃ b,\n                            Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint P e f b\n                                b ∧\n                              Concise.NativeIncidencePlane.Times P e f b b w) ∧\n                      (∀\n                          (x y :\n                            Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Flag\n                              (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n                                (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                                  F))\n                              e f),\n                          (G x y).point = F x.point y.point ∧ (G x y).partner = F y.point x.point) ∧\n                        Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison\n                            (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                              G) ∧\n                          Concise.NativeIncidenceDiagram.LocalBook.Profile.Flow.ClosedTable\n                              (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                                G) ∧\n                            (∃ j,\n                                Concise.NativeIncidenceDiagram.LocalBook.Profile.Basis.Full\n                                    (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.FlagPlane\n                                      P e f)\n                                    (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.east p)\n                                    (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.north\n                                      p)\n                                    j ∧\n                                  Concise.NativeIncidenceDiagram.LocalBook.Profile.RealizesKernel\n                                    (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.FlagPlane\n                                      P e f)\n                                    (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.east p)\n                                    (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.north\n                                      p)\n                                    j\n                                    (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                                      G)) ∧\n                              ∀ (n : Nat),\n                                Concise.NativeIncidenceDiagram.LocalBook.Profile.Flow.ClosedTable\n                                  (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                                    (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReflectionTest.tower\n                                            (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReflectionTest.start\n                                              F s.left)\n                                            (n + 1)).snd.val.fst)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankGerm",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.single_chart",
+    "type": "∀ {X : Type} {K : X → X → X → Prop} {e f o : X} {U : X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      K e f o →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Trace\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n          K)\n        e U →\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Regular\n          K e U ↔\n        ∃ c,\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Returns\n            K e U c)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankGerm",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.single_value",
+    "type": "∀ {X : Type} {K : X → X → X → Prop} {e f o : X} {U : X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      K e f o →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Trace\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n          K)\n        e U →\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Regular\n          K e U ↔\n        ∃ c a,\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Left\n              K e U c e a ∧\n            ∀ (b : X),\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Left\n                  K e U c e b →\n                b = a)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankSplit",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.skew_distinct",
+    "type": "∀ {X : Type} {Q : X → X → Prop} {e f o i j : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Spine Q e f o →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f i j →\n      Concise.NativeIncidencePlane.Plus Q e f i j o → ¬Concise.NativeIncidencePlane.Origin Q i → i ≠ j"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankSplit",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.skew_division",
+    "type": "∀ {X : Type} {Q : X → X → Prop} {e f o i j u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Spine Q e f o →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Abelian Q e f →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f i j →\n        Concise.NativeIncidencePlane.Plus Q e f i j o →\n          ¬Concise.NativeIncidencePlane.Origin Q i →\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f u v →\n              Concise.NativeIncidencePlane.Plus Q e f u v o →\n                ∃ b,\n                  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f b b ∧\n                    Concise.NativeIncidencePlane.Times Q e f i b u"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankInput",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.sole_image",
+    "type": "∀ {X : Type} {K : X → X → X → Prop} {e f o x : X} {U : X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      K e f o →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Reproduces\n        K e o →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Trace\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n            K)\n          e U →\n        Concise.NativeIncidencePlane.Radial\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n              K)\n            e x →\n          ¬Concise.NativeIncidencePlane.Origin\n                (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n                  K)\n                x →\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.Intersects\n                (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n                  K)\n                e U x →\n              ∀ (b : X),\n                Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Left\n                    K e U o e b ↔\n                  b = x"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankAsymmetry",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.square_iff",
+    "type": "∀ {X : Type} {e f o i w : X} (F : X → X → X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n        F)\n      e f o →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.PlaneAt\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n            F))\n        e f o i w →\n      ((∃ x, F (F x e) (F e x) = o) ↔\n        ∃ b,\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n                (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                  F))\n              e f b b ∧\n            Concise.NativeIncidencePlane.Times\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n                (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                  F))\n              e f b b w)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankCell",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.three_cells",
+    "type": "∀ {X : Type} {e f o x y a b : X} (F : X → X → X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n        F)\n      e f o →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n            F))\n        e f x y →\n      x ≠ y →\n        Concise.NativeIncidencePlane.Plus\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                F))\n            e f x e a →\n          Concise.NativeIncidencePlane.Plus\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n                (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                  F))\n              e f a e b →\n            F x e ≠ F e x ∨ F a e ≠ F e a ∨ F b e ≠ F e b"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankGerm",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.translate_meeting",
+    "type": "∀ {X : Type} {Q : X → X → Prop} {e f o x a b c : X} {U : X → X → Prop}\n  (d :\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.DualTests\n      Q e f o),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Fibres.PairedRun\n      Q e f U →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.Intersects Q e U x →\n      Concise.NativeIncidencePlane.Plus Q e f c x a →\n        ∀ (v : Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Flag Q e f),\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.Small\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.FlagPlane Q e f)\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.east\n                (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.FactorGeometry.spine\n                  (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.PlaneTests.geometry\n                    d.left)))\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.north\n                (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.FactorGeometry.spine\n                  (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.PlaneTests.geometry\n                    d.left)))\n              v →\n            Concise.NativeIncidencePlane.Plus Q e f a v.point b →\n              ∃ w,\n                Concise.NativeIncidencePlane.Plus Q e f c w b ∧\n                  Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.Intersects Q e U w"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankRecover",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.transport_seen",
+    "type": "∀ {X : Type} {e f o : X} (F : X → X → X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n        F)\n      e f o →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.UnitLaw\n        F e o →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Invariant\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n          F)\n        e"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankBoundary",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.twisted_table",
+    "type": "∃ X F e f o,\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReflectionTest.LocalReturn\n      F e f o ∧\n    (∃ x y, F x y ≠ F y x) ∧\n      ¬Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.CentreRoots\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n              F) ∧\n        (∃ i w,\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.PlaneAt\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n                (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                  F))\n              e f o i w) ∧\n          (∀ (i w : X),\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.PlaneAt\n                  (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n                    (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                      F))\n                  e f o i w →\n                ∀ (b : X),\n                  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint\n                      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n                        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                          F))\n                      e f b b →\n                    ¬Concise.NativeIncidencePlane.Times\n                        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n                          (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                            F))\n                        e f b b w) ∧\n            (∀ (x y : X), F (F x y) (F y x) ≠ o) ∧\n              (∀ (U : X → X → Prop),\n                  ¬Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.Readout\n                      F e o U) ∧\n                ¬Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.UnitLaw\n                    F e o"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankSelection",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.two_labels",
+    "type": "∀ {X : Type} {e f o : X} (F : X → X → X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n        F)\n      e f o →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.CentreRoots\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n          F) →\n      have P :=\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n            F);\n      ∃ i j,\n        i ≠ j ∧\n          Concise.NativeIncidencePlane.Plus P e f i j o ∧\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint P e f i j ∧\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.PlaneAt\n                  P e f o i e ∧\n                Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.PlaneAt\n                    P e f o j e ∧\n                  (∀ (a : X),\n                      (∃ x, Concise.NativeIncidencePlane.Radial P e x ∧ F x e = a ∧ F (F x e) (F e x) = o) ↔\n                        a = i ∨ a = j) ∧\n                    ∀ (x y : X), F (F x y) (F y x) = o ↔ F x y = i ∨ F x y = j"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankBoundary",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.unfilled_table",
+    "type": "∃ X F e f o,\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReflectionTest.LocalReturn\n      F e f o ∧\n    (∃ x, F (F x e) (F e x) = o) ∧\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.GermInvariant\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n            F)\n          e o ∧\n        (∃ U,\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.Readout\n                F e o U ∧\n              ∀ (c a : X),\n                ¬Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Left\n                    (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                      F)\n                    e U c e a) ∧\n          ¬Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.UnitLaw\n              F e o"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankSplit",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.unique_coordinates",
+    "type": "∀ {X : Type} {Q : X → X → Prop} {e f o i j x u v a b : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Spine Q e f o →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Abelian Q e f →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint Q e f i j →\n        Concise.NativeIncidencePlane.Plus Q e f i j o →\n          ¬Concise.NativeIncidencePlane.Origin Q i →\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Cartesian\n                Q e f i x a b →\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Cartesian\n                  Q e f i x u v →\n                a = u ∧ b = v"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankInput",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.unit_at",
+    "type": "∀ {X : Type} {K : X → X → X → Prop} {e f o x : X} {U : X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      K e f o →\n    Concise.NativeIncidencePlane.Radial\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n          K)\n        e x →\n      ¬Concise.NativeIncidencePlane.Origin\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n              K)\n            x →\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Left\n            K e U o e x ↔\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.Intersects\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n              K)\n            e U x)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankCell",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.unit_cell_iff",
+    "type": "∀ {X : Type} {e f o : X} (F : X → X → X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n        F)\n      e f o →\n    ((∃ x,\n        Concise.NativeIncidencePlane.Radial\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                F))\n            e x ∧\n          F x e ≠ F e x) ↔\n      ∃ x y,\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                F))\n            e f x y ∧\n          x ≠ y)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankAsymmetry",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.unit_plane",
+    "type": "∀ {X : Type} {e f o x y : X} (F : X → X → X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n        F)\n      e f o →\n    F (F x y) (F y x) = o →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.PlaneAt\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n            F))\n        e f o (F x y) e"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankGerm",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.value_range",
+    "type": "∀ {X : Type} {K : X → X → X → Prop} {e f o : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      K e f o →\n    (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Reproduces\n        K e o ↔\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.RangeLaw\n          K e o ∧\n        ∀ (U : X → X → Prop),\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Trace\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n                K)\n              e U →\n            ∃ c a,\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Left\n                  K e U c e a ∧\n                ∀ (b : X),\n                  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.MotionTest.Left\n                      K e U c e b →\n                    b = a)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "RankInput",
+    "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.zero_cell",
+    "type": "∀ {X : Type} {e f o : X} (F : X → X → X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnsAt\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n        F)\n      e f o →\n    ∀ (x y : X),\n      F x y = o ↔\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n            F)\n          x y"
+  }
+]
