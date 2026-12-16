@@ -1,0 +1,564 @@
+import ReturnContactDatum
+import Lean
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+
+namespace HistoricalGram
+variable {s : Bool} {q r : X}
+
+/-- Ordered signed Gram data on the recovered chart. D is the diagonal
+product, C the off-diagonal product and r the determinant, C + r = D.
+Both readings are specified only by division with denominator D.
+No complementary-sum equation is included. -/
+def quotient (Q : X → X → Prop) (e f : X) (s : Bool) (x y q t : X) :=
+  ∃ u v a b d c r, Projective.form Q e s x x u ∧ Projective.form Q e s y y v ∧
+    Projective.form Q e s x y a ∧ Projective.form Q e s y x b ∧ Times Q e f u v d ∧
+    ¬ Origin Q d ∧ Times Q e f a b c ∧ Plus Q e f c r d ∧
+    Times Q e f q d r ∧ Times Q e f t d c
+
+theorem unit_sum (p : Spine Q e f o) (nd : ¬ Origin Q d)
+    (td : Times Q e f t d c) (qd : Times Q e f q d r) :
+    Plus Q e f c r d ↔ Plus Q e f t q e := by
+  have ops := Seed.moves p.incidence p.moves
+  have rd := (product_axes td).2
+  refine ⟨?_,fun sum => p.right_dist sum td qd (p.unit_left rd)⟩
+  intro det
+  obtain ⟨z,sum⟩ := ops.sum_exists p.origin (product_axes td).1 (product_axes qd).1
+  obtain ⟨w,zw⟩ := p.product sum.1 rd
+  have eq := ops.single p.origin (p.right_dist sum td qd zw) det
+  subst w
+  exact (p.cancel_right nd zw (p.unit_left rd)) ▸ sum
+
+theorem quotient_iff (p : Spine Q e f o) (anc : Anchor Q e) :
+    quotient Q e f s x y q t ↔ Projective.metric Q e s x y q t := by
+  have mul (u v z : X) : CentreMul Q e f o u v z ↔ Times Q e f u v z :=
+    (centre_mul p u v z).trans (p.incidence.projective_times p.moves u v z)
+  have add := (shift_add p t q e).trans (p.incidence.projective_plus p.moves t q e)
+  have eq := read_gram p (sign:=s) anc
+    (show Agree (Projective.form Q e s) (Projective.form Q e s) from fun _ _ _ => Iff.rfl) x y q t
+  apply Iff.trans _ eq
+  constructor
+  · rintro ⟨u,v,a,b,d,c,r,xx,yy,xy,yx,uv,nd,ab,det,qd,td⟩
+    exact ⟨u,v,a,b,d,c,xx,yy,xy,yx,(mul _ _ _).mpr uv,nd,(mul _ _ _).mpr ab,
+      (mul _ _ _).mpr td,add.mpr ((unit_sum p nd td qd).mp det)⟩
+  rintro ⟨u,v,a,b,d,c,xx,yy,xy,yx,uv,nd,ab,td,sum⟩
+  have div := (mul _ _ _).mp td
+  have axes := (p.incidence.projective_plus p.moves t q e).mpr (add.mp sum)
+  obtain ⟨r,qd⟩ := p.product axes.2.1 (product_axes div).2
+  exact ⟨u,v,a,b,d,c,r,xx,yy,xy,yx,(mul _ _ _).mp uv,nd,(mul _ _ _).mp ab,
+    (unit_sum p nd div qd).mpr (add.mp sum),qd,div⟩
+
+theorem incidence (p : Spine Q e f o) (nd : ¬ Origin Q d)
+    (sym : Adjoint Q e f a b) (ab : Times Q e f a b c)
+    (td : Times Q e f t d c) : Origin Q t ↔ Origin Q a := by
+  constructor
+  · intro ht
+    obtain rfl := p.pin ht
+    have hc := p.incidence.rays.single td (p.times_zero_left (product_axes td).2)
+    rcases p.split (product_axes ab).1 with ha|na
+    · exact ha
+    exact (p.product_nonzero na (sym.live p na) ab (hc.symm ▸ p.origin)).elim
+  intro ha
+  obtain rfl := p.pin ha
+  have hc := p.incidence.rays.single ab (p.times_zero_left (product_axes ab).2)
+  subst c
+  have eq := p.cancel_right nd td (p.times_zero_left (product_axes td).2)
+  exact eq.symm ▸ p.origin
+
+theorem fixed_ratio (p : Spine Q e f o) (comm : Abelian Q e f)
+    (nd : ¬ Origin Q d) (fd : Adjoint Q e f d d) (fc : Adjoint Q e f c c)
+    (td : Times Q e f t d c) : Adjoint Q e f t t := by
+  obtain ⟨u,tu⟩ := adjoint_exists p (product_axes td).1
+  obtain ⟨v,du⟩ := p.product (product_axes td).2 tu.1
+  have eq := adjoint_unique p (tu.product p fd td du) fc
+  subst v
+  exact (p.cancel_right nd (comm du) td) ▸ tu
+
+theorem complement_fixed (p : Spine Q e f o) (ft : Adjoint Q e f t t)
+    (sum : Plus Q e f t q e) : Adjoint Q e f q q := by
+  have ops := Seed.moves p.incidence p.moves
+  have rq := ((p.incidence.projective_plus p.moves _ _ _).mpr sum).2.1
+  obtain ⟨u,qu⟩ := adjoint_exists p rq
+  obtain ⟨v,tu⟩ := ops.sum_exists p.origin ft.1 qu.1
+  have eq := adjoint_unique p (ft.add p qu sum tu) (adjoint_unit p)
+  subst v
+  exact (ops.cancel p.origin tu sum) ▸ qu
+
+#print axioms quotient
+#print axioms unit_sum
+#print axioms quotient_iff
+#print axioms incidence
+#print axioms fixed_ratio
+#print axioms complement_fixed
+end HistoricalGram
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+
+namespace HistoricalGram
+variable {s : Bool} {q r : X}
+
+theorem entry_unique (p : Spine Q e f o)
+    (ha : Projective.form Q e s x y a) (hb : Projective.form Q e s x y b) : a = b := by
+  obtain ⟨_,_,_,one⟩ := form_value p s x y
+  exact (one _ ha).trans (one _ hb).symm
+
+theorem pair_domain (p : Spine Q e f o)
+    (xx : Projective.form Q e s x x u) (yy : Projective.form Q e s y y v) :
+    Projective.domain Q e s x y ↔ ¬ Origin Q u ∧ ¬ Origin Q v := by
+  constructor
+  · rintro ⟨d,⟨a,aa,b,bb,ab⟩,nd⟩
+    obtain rfl := entry_unique p xx aa
+    obtain rfl := entry_unique p yy bb
+    exact live_factors p ab nd
+  rintro ⟨nu,nv⟩
+  obtain ⟨d,uv⟩ := p.product (form_hermitian p xx xx).1 (form_hermitian p yy yy).1
+  exact ⟨d,⟨u,xx,v,yy,(p.incidence.projective_times p.moves _ _ _).mpr uv⟩,
+    p.product_nonzero nu nv uv⟩
+
+/-- The determinant and the off-diagonal product specify the two values
+independently. In particular the reverse direction does not ask for a sum. -/
+theorem gram_formula (p : Spine Q e f o) (anc : Anchor Q e)
+    (xx : Projective.form Q e s x x u) (yy : Projective.form Q e s y y v)
+    (xy : Projective.form Q e s x y a) (yx : Projective.form Q e s y x b)
+    (uv : Times Q e f u v d) (nd : ¬ Origin Q d)
+    (ab : Times Q e f a b c) (det : Plus Q e f c r d) :
+    Projective.metric Q e s x y q t ↔ Times Q e f q d r ∧ Times Q e f t d c := by
+  apply Iff.trans (quotient_iff p anc).symm
+  constructor
+  · rintro ⟨u',v',a',b',d',c',r',xx',yy',xy',yx',uv',_,ab',det',qd,td⟩
+    obtain rfl := entry_unique p xx xx'
+    obtain rfl := entry_unique p yy yy'
+    obtain rfl := entry_unique p xy xy'
+    obtain rfl := entry_unique p yx yx'
+    obtain rfl := p.incidence.rays.single uv uv'
+    obtain rfl := p.incidence.rays.single ab ab'
+    obtain rfl := (Seed.moves p.incidence p.moves).cancel p.origin det det'
+    exact ⟨qd,td⟩
+  exact fun h => ⟨u,v,a,b,d,c,r,xx,yy,xy,yx,uv,nd,ab,det,h.1,h.2⟩
+
+theorem readouts (p : Spine Q e f o) (anc : Anchor Q e) (comm : Abelian Q e f)
+    (m : Projective.metric Q e s x y q t) :
+    Plus Q e f q t e ∧ Adjoint Q e f q q ∧ Adjoint Q e f t t ∧
+      (Origin Q t ↔ Projective.form Q e s x y o) := by
+  obtain ⟨u,v,a,b,d,c,r,xx,yy,xy,yx,uv,nd,ab,det,qd,td⟩ := (quotient_iff p anc).mpr m
+  have sym := form_hermitian p xy yx
+  have fd := (form_hermitian p xx xx).product p (form_hermitian p yy yy) uv (comm uv)
+  have fc := sym.product p (sym.reverse p) ab ab
+  have ft := fixed_ratio p comm nd fd fc td
+  have sum := (unit_sum p nd td qd).mp det
+  refine ⟨(Seed.moves p.incidence p.moves).commute p.origin sum,
+    complement_fixed p ft sum,ft,(incidence p nd sym ab td).trans ?_⟩
+  exact ⟨fun h => p.pin h ▸ xy, fun h => (entry_unique p xy h).symm ▸ p.origin⟩
+
+/-- Only the return datum is supplied. The chart, arithmetic, signs,
+pairing, domain and both normalized Gram quotients are recovered together. -/
+theorem from_datum (proof : cpx_datum Q) :
+    ∃ (e o : X) (D : X → X → Prop) (Y : Type) (R : Y → Y → Prop)
+      (G : X → Y → Prop) (E I O : Y),
+      sc_pair Q D D ∧ Bridge (ProbeHit Q D) R G ∧ G e E ∧ G o O ∧
+      Spine R E I O ∧ Anchor R E ∧ Abelian R E I ∧
+      ∀ s x y,
+        (∀ u v, Projective.form R E s x x u → Projective.form R E s y y v →
+          (Projective.domain R E s x y ↔ ¬ Origin R u ∧ ¬ Origin R v)) ∧
+        (∀ q t, Projective.metric R E s x y q t ↔ quotient R E I s x y q t) ∧
+        (Projective.domain R E s x y ↔
+          ∃ q t, quotient R E I s x y q t ∧
+            (∀ z w, quotient R E I s x y z w → z=q ∧ w=t) ∧
+            Plus R E I q t E ∧ Adjoint R E I q q ∧ Adjoint R E I t t ∧
+            (Origin R t ↔ Projective.form R E s x y O)) := by
+  have test := (cpx_exact.mp proof).1
+  obtain ⟨e,o,M,base,recur,_⟩ := proof
+  have frame := cpx_marked.mp ⟨base,recur⟩
+  obtain ⟨_,D,N,pair,g⟩ := cf_marked.mp ⟨M,oc_forward frame⟩
+  obtain ⟨Y,R,G,E,I,O,d,sep,_,de,dz,p,anc⟩ := uc_plane g
+  have proc := (uc_before base.1 pair g).mp
+    ((oc_products frame).mp ((rdr_products frame).mp test))
+  have comm : Abelian R E I := uc_scalar proc d de dz sep p anc
+  refine ⟨e,o,D,Y,R,G,E,I,O,pair,d,de,dz,p,anc,comm,?_⟩
+  intro s x y
+  refine ⟨fun _ _ => pair_domain p,fun _ _ => (quotient_iff p anc).symm,?_⟩
+  constructor
+  · intro dom
+    obtain ⟨q,t,m,one⟩ := metric_on_domain p anc dom
+    exact ⟨q,t,(quotient_iff p anc).mpr m,fun z w h => one z w ((quotient_iff p anc).mp h),
+      readouts p anc comm m⟩
+  rintro ⟨q,t,m,_⟩
+  exact reading_domain p ((quotient_iff p anc).mp m)
+
+#print axioms entry_unique
+#print axioms pair_domain
+#print axioms gram_formula
+#print axioms readouts
+#print axioms from_datum
+end HistoricalGram
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+
+namespace HistoricalGram
+variable {s : Bool} {q r : X}
+
+/-- Clear the pole norm only. The first diagonal may be zero. -/
+theorem cancel_pole (p : Spine Q e f o) (nv : ¬ Origin Q v)
+    (uv : Times Q e f u v d) (rv : Times Q e f r v a) :
+    Times Q e f q d a ↔ Times Q e f q u r := by
+  constructor
+  · intro qd
+    obtain ⟨z,qu⟩ := p.product (product_axes qd).1 (product_axes uv).1
+    have eq := p.cancel_right nv (p.associate qu uv qd) rv
+    exact eq ▸ qu
+  intro qu
+  obtain ⟨z,qd⟩ := p.product (product_axes qu).1 (product_axis uv)
+  have eq := p.mul_assoc qu uv rv qd
+  exact eq.symm ▸ qd
+
+theorem residual_fixed (p : Spine Q e f o) (fc : Adjoint Q e f c c)
+    (fu : Adjoint Q e f u u) (s : Plus Q e f c r u) : Adjoint Q e f r r := by
+  have ops := Seed.moves p.incidence p.moves
+  have rr := ((p.incidence.projective_plus p.moves _ _ _).mpr s).2.1
+  obtain ⟨z,rz⟩ := adjoint_exists p rr
+  obtain ⟨w,cw⟩ := ops.sum_exists p.origin fc.1 rz.1
+  have eq := adjoint_unique p (fc.add p rz s cw) fu
+  subst w
+  exact (ops.cancel p.origin cw s) ▸ rz
+
+/-- Signed orthogonal decomposition of the two-row Gram data.
+u,v,a,b are Hxx,Hyy,Hxy,Hyx. The unique coefficient k solves a = kv.
+With l its adjoint, the discarded norm m is both kb and al.
+The retained norm r satisfies m+r=u. The products c,d,g are ab,uv,rv.
+The final equivalence recovers the readings from the two norm ratios. -/
+theorem split_norms (p : Spine Q e f o) (anc : Anchor Q e) (comm : Abelian Q e f)
+    (xx : Projective.form Q e s x x u) (yy : Projective.form Q e s y y v)
+    (xy : Projective.form Q e s x y a) (yx : Projective.form Q e s y x b)
+    (nv : ¬ Origin Q v) :
+    ∃ k l m r c d g,
+      Times Q e f k v a ∧ (∀ z, Times Q e f z v a → z=k) ∧
+      Adjoint Q e f k l ∧ Times Q e f v l b ∧
+      Times Q e f k b m ∧ Times Q e f a l m ∧ Plus Q e f m r u ∧
+      Adjoint Q e f m m ∧ Adjoint Q e f r r ∧
+      Times Q e f a b c ∧ Times Q e f u v d ∧ Times Q e f m v c ∧
+      Times Q e f r v g ∧ Plus Q e f c g d ∧
+      (¬ Origin Q u → ∀ q t, Projective.metric Q e s x y q t ↔
+        Times Q e f q u r ∧ Times Q e f t u m) := by
+  have fu := form_hermitian p xx xx
+  have fv := form_hermitian p yy yy
+  have adj := form_hermitian p xy yx
+  obtain ⟨k,rk,kv,one⟩ := p.divide_right fv.1 nv adj.radial
+  obtain ⟨l,kl⟩ := adjoint_exists p rk
+  obtain ⟨w,vl⟩ := p.product fv.1 kl.1
+  have eq := adjoint_unique p (kl.product p fv kv vl) adj
+  subst w
+  obtain ⟨m,kb⟩ := p.product rk adj.1
+  have al := p.associate kv vl kb
+  have fm := kl.product p (adj.reverse p) kb al
+  obtain ⟨r,mr⟩ := (Seed.moves p.incidence p.moves).solve p.origin fm.1 fu.1
+  have fr := residual_fixed p fm fu mr
+  obtain ⟨c,ab⟩ := p.product (product_axis kv) adj.1
+  obtain ⟨d,uv⟩ := p.product fu.1 fv.1
+  have mv := p.associate al (comm vl) ab
+  obtain ⟨g,rv⟩ := p.product fr.1 fv.1
+  have det := p.right_dist mr mv rv uv
+  refine ⟨k,l,m,r,c,d,g,kv,one,kl,vl,kb,al,mr,fm,fr,ab,uv,mv,rv,det,?_⟩
+  intro nu q t
+  exact (gram_formula p anc xx yy xy yx uv (p.product_nonzero nu nv uv) ab det).trans
+    (and_congr (cancel_pole p nv uv rv) (cancel_pole p nv uv mv))
+
+/-- The quantities exist from the datum for all chart pairs and both
+signs. The iff requires a nonnull point as well as a nonnull pole. -/
+theorem projected_from_datum (proof : cpx_datum Q) :
+    ∃ (e o : X) (D : X → X → Prop) (Y : Type) (R : Y → Y → Prop)
+      (G : X → Y → Prop) (E I O : Y),
+      sc_pair Q D D ∧ Bridge (ProbeHit Q D) R G ∧ G e E ∧ G o O ∧
+      Spine R E I O ∧ Anchor R E ∧ Abelian R E I ∧
+      ∀ s x y, ∃ u v a b,
+        Projective.form R E s x x u ∧ Projective.form R E s y y v ∧
+        Projective.form R E s x y a ∧ Projective.form R E s y x b ∧
+        (Projective.domain R E s x y ↔ ¬ Origin R u ∧ ¬ Origin R v) ∧
+        (¬ Origin R v → ∃ k l m r c d g,
+          Times R E I k v a ∧ (∀ z, Times R E I z v a → z=k) ∧
+          Adjoint R E I k l ∧ Times R E I v l b ∧
+          Times R E I k b m ∧ Times R E I a l m ∧ Plus R E I m r u ∧
+          Adjoint R E I m m ∧ Adjoint R E I r r ∧
+          Times R E I a b c ∧ Times R E I u v d ∧ Times R E I m v c ∧
+          Times R E I r v g ∧ Plus R E I c g d ∧
+          (¬ Origin R u → ∀ q t, Projective.metric R E s x y q t ↔
+            Times R E I q u r ∧ Times R E I t u m)) := by
+  obtain ⟨e,o,D,Y,R,G,E,I,O,pair,bridge,de,dz,p,anc,comm,_⟩ := from_datum proof
+  refine ⟨e,o,D,Y,R,G,E,I,O,pair,bridge,de,dz,p,anc,comm,?_⟩
+  intro s x y
+  obtain ⟨u,_,xx,_⟩ := form_value p s x x
+  obtain ⟨v,_,yy,_⟩ := form_value p s y y
+  obtain ⟨a,_,xy,_⟩ := form_value p s x y
+  obtain ⟨b,_,yx,_⟩ := form_value p s y x
+  exact ⟨u,v,a,b,xx,yy,xy,yx,pair_domain p xx yy,split_norms p anc comm xx yy xy yx⟩
+
+#print axioms cancel_pole
+#print axioms residual_fixed
+#print axioms split_norms
+#print axioms projected_from_datum
+end HistoricalGram
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+/-! Construct a new, empty kernel environment for each family of proofs.
+Collect the subterms from the source environment, which is discarded as
+a source of typing judgments when replay starts. Reject all axiom,
+quotient, partial and unsafe declarations. The kernel itself regenerates
+the constructors and recursors. The audit compares the requested ones.
+-/
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+open Lean
+
+private def named (ns : List Name) : Json :=
+  toJson ((ns.toArray.qsort Name.lt).map Name.toString)
+
+/- The elaborator normalizes private names from different modules to
+the same short name. Submit directly to the type-checking kernel with
+the original full names, including all private module components. -/
+private def checkKernel (input : Std.HashMap Name ConstantInfo) (start : Environment) :
+    IO Environment := do
+  let mut pending : Array (Name × NameSet × Declaration) := #[]
+  for (n, c) in input.toList do
+    let mut deps := c.getUsedConstantsAsSet
+    let decl : Declaration ← match c with
+      | .thmInfo v => pure (.thmDecl v)
+      | .defnInfo v => pure (.defnDecl v)
+      | .opaqueInfo v => pure (.opaqueDecl v)
+      | .inductInfo v => do
+        if v.all.head? != some n then continue
+        deps := {}
+        let mut types := #[]
+        for name in v.all do
+          let info := input[name]!.inductiveVal!
+          let mut ctors := #[]
+          for dep in info.type.getUsedConstants do deps := deps.insert dep
+          for key in info.ctors do
+            let typ := input[key]!.type
+            for dep in typ.getUsedConstants do deps := deps.insert dep
+            ctors := ctors.push ({ name := key, type := typ } : Constructor)
+          types := types.push ({ name, type := info.type, ctors := ctors.toList } : InductiveType)
+        for name in v.all do deps := deps.erase name
+        pure (.inductDecl v.levelParams v.numParams types.toList false)
+      | .ctorInfo _ | .recInfo _ => continue
+      | _ => throw (IO.userError s!"Unsupported {n}")
+    pending := pending.push (n, deps, decl)
+  let mut k := start.toKernelEnv
+  while !pending.isEmpty do
+    let mut todo := #[]
+    for (n, deps, decl) in pending do
+      if deps.toList.all (fun m => (k.find? m).isSome) then
+        match k.addDeclCore 0 decl none with
+        | .ok after => k := after
+        | .error ex => throw (IO.userError s!"Kernel rejected {n}: {← ex.toMessageData {} |>.toString}")
+      else
+        todo := todo.push (n, deps, decl)
+    if todo.size == pending.size then
+      for (n, deps, decl) in todo do
+        if let .inductDecl .. := decl then
+          IO.println s!"Blocked {n} on {deps.toList.filter (fun m => (k.find? m).isNone)}"
+      throw (IO.userError s!"Unresolved kernel dependencies for {todo[0]!.1} ({todo.size} pending)")
+    pending := todo
+  return Environment.ofKernelEnv k
+
+private def kindOf : ConstantInfo → String
+  | .thmInfo _ => "theorem"
+  | .defnInfo _ => "definition"
+  | .inductInfo _ => "inductive"
+  | .ctorInfo _ => "constructor"
+  | .recInfo _ => "recursor"
+  | .axiomInfo _ => "axiom"
+  | .quotInfo _ => "quotient"
+  | .opaqueInfo _ => "opaque"
+
+private def source? (env : Environment) (n : Name) : Option Name := do
+  let some i := env.getModuleIdxFor? n |
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.quotient, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.unit_sum, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.quotient_iff, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.incidence, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.fixed_ratio, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.complement_fixed].any (fun p => p.isPrefixOf (privateToUserName n)) then some `HistoricalGramLaws else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.entry_unique, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.pair_domain, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.gram_formula, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.readouts, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.from_datum].any (fun p => p.isPrefixOf (privateToUserName n)) then some `HistoricalGramRecovery else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.cancel_pole, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.residual_fixed, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.split_norms, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.projected_from_datum].any (fun p => p.isPrefixOf (privateToUserName n)) then some `HistoricalGramProjection else
+    none
+  return env.header.moduleNames[i]!
+
+private def allowedEnergy : List Name := []
+
+private def forbidden (n : Name) : Bool :=
+  n.toString.startsWith "Mathlib" || n.toString.startsWith "Drk" || n == `sorryAx
+
+private def directRoot := `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.projected_from_datum
+
+private def forbiddenDirect (n : Name) : Bool :=
+  let u := privateToUserName n
+  [`Classical.choice, `Quot.sound, `propext,
+   `Concise.FieldModel, `Concise.ClaudeModel].any (fun p => p.isPrefixOf u)
+
+/- A module can occur on the import path without contributing to a proof.
+Check the actual owner of every constant in the transitive closure, including
+private helpers and declarations whose namespace spans multiple modules. -/
+private def collectChecked (env : Environment) (roots : List Name) (blocked : Array Name)
+    (direct : Bool) : IO (Std.HashMap Name ConstantInfo × NameSet) := do
+  let mut closure : CollectAxioms.State := {}
+  for r in roots do
+    let (_, next) := ((CollectAxioms.collect r).run env).run closure
+    unless next.axioms.isEmpty do throw (IO.userError s!"Axioms in {r}: {next.axioms}")
+    closure := next
+  let mut input : Std.HashMap Name ConstantInfo := {}
+  let mut owners : NameSet := {}
+  for n in closure.visited.toList do
+    let some c := env.checked.get.find? n | throw (IO.userError s!"Missing {n}")
+    let some m := source? env n | throw (IO.userError s!"Unknown source module for {n}")
+    if m.toString.startsWith "Energy" || [`thermal.ThermalUnit, `thermal.ReturnBudget].contains m then
+      throw (IO.userError s!"Unexpected energy law {n} from {m}")
+    if blocked.contains m || forbidden m then
+      throw (IO.userError s!"Rejected dependency {n} from module {m}")
+    if direct && forbiddenDirect n then
+      throw (IO.userError s!"Rejected direct selection dependency {n} from module {m}")
+    owners := owners.insert m
+    if forbidden n || c.isAxiom || c.isUnsafe || c.isPartial then
+      throw (IO.userError s!"Rejected dependency {n}")
+    if let .quotInfo _ := c then throw (IO.userError s!"Quotient primitive {n}")
+    input := input.insert n c
+  return (input, owners)
+
+private def moduleList (path : String) : IO (Array Name) := do
+  let names := ((← IO.FS.lines path).map (fun s => s.trimAscii.toString))
+    |>.filter (fun s => !s.isEmpty) |>.map String.toName
+  if names.isEmpty || names.contains Name.anonymous || names.toList.eraseDups.length != names.size then
+    throw (IO.userError s!"Expected a nonempty list of distinct modules in {path}")
+  return names
+
+open Elab Command in
+run_cmd do
+  let env ← getEnv
+  let blocked ← moduleList "forbidden.txt"
+  for m in env.header.moduleNames do
+    if forbidden m || (m.toString.startsWith "Energy" && !allowedEnergy.contains m) then
+      throwError "Unexpected import {m}"
+  let (input, _) ← collectChecked env [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.quotient, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.unit_sum, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.quotient_iff, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.incidence, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.fixed_ratio, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.complement_fixed, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.entry_unique, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.pair_domain, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.gram_formula, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.readouts, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.from_datum, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.cancel_pole, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.residual_fixed, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.split_norms, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.HistoricalGram.projected_from_datum] blocked true
+  let proofNames := input.toList.filterMap fun (n,c) =>
+    match c with
+    | .thmInfo _ => some n
+    | _ => none
+  let mut inds : List Name := []
+  for (n, c) in input.toList do
+    if let .inductInfo i := c then
+      inds := n :: inds
+      for m in i.all ++ i.ctors do
+        unless input.contains m do throwError s!"Incomplete family {n}, missing {m}"
+  let start ← mkEmptyEnvironment 0
+  unless start.constants.toList.isEmpty && start.header.moduleNames.isEmpty &&
+      start.header.trustLevel == 0 do throwError "Expected empty environment"
+  let checked ← checkKernel input start
+  unless checked.header.moduleNames.isEmpty && checked.header.trustLevel == 0 do
+    throwError "Unexpected kernel configuration"
+  for (n, c) in input.toList do
+    let some d := checked.checked.get.find? n | throwError s!"Not replayed {n}"
+    match c, d with
+    | .ctorInfo a, .ctorInfo b => unless a == b do throwError s!"Constructor {n}"
+    | .recInfo a, .recInfo b => unless a == b do throwError s!"Recursor {n}"
+    | .ctorInfo _, _ | .recInfo _, _ => throwError s!"Wrong kind {n}"
+    | _, _ => pure ()
+    unless kindOf c == kindOf d && c.type == d.type && c.levelParams == d.levelParams &&
+        c.value? true == d.value? true do throwError s!"Changed constant {n}"
+  let mut generated := []
+  for (n, c) in checked.constants.toList do
+    if !input.contains n then
+      match c with
+      | .recInfo _ => generated := n :: generated
+      | _ => throwError s!"Unexpected additional declaration {n}"
+  unless checked.constants.toList.length == input.size + generated.length do
+    throwError "Unexpected kernel size"
+  let some (.thmInfo original) := input[directRoot]? | throwError "Missing control"
+  let bad := Declaration.thmDecl {original with name := `ReversalChecked.bad, value := mkSort .zero}
+  match checked.toKernelEnv.addDeclCore 0 bad none with
+  | .ok _ => throwError "Invalid control passed"
+  | .error _ => IO.println "Corrupted proof rejected"
+
+  IO.println s!"Gram chart replayed {input.size} declarations including {proofNames.length} proofs and generated {generated.length} recursors."
+  IO.println ("GRAM_NAMES " ++ (named input.keys).compress)

@@ -1,0 +1,39 @@
+theorem ge_direct_back (m : sc_pair (ge_direct_twist Q J) M N) :
+    ∃ L, sc_pair Q M L := by
+  refine ⟨_,(ge_direct_motion_iff p).mp m.1,
+    ge_direct_motion p sep ((ge_direct_motion_iff p).mp m.2.1),?_⟩
+  rintro _ _ _ _ xy ⟨_,_,a,b,uv⟩
+  exact (ge_direct_read p (p.2.1 a)).symm.trans
+    ((m.2.2 xy uv).trans (ge_direct_read p (p.2.1 b)))
+--
+theorem positive_example_twist :
+    ∃ (X : Type) (K : X → X → X → Prop) (e f o : X),
+      ReturnsAt K e f o ∧ Range.Unique K ∧ Expands K K ∧ History.Continues K e f o ∧
+      positive_return K e f ∧ positive_four K e f o ∧ ¬ ordered_cycle K ∧
+      ¬ positive_expand K e ∧ ¬ Range.Early K (positive_joint K) := by
+  obtain ⟨D,inst,law,_,_,_,_,_,_,_,uniq,rep,cont,_,no⟩ := twist_event
+  have g := positive_model_return rep
+--
+theorem exists_twist :
+    ∃ (D : Type) (_ : Fld D), (∃ x : D, x† ≠ x) ∧ ∀ c : D, c*c ≠ -𝟙 := by
+  obtain ⟨t,ht⟩ := Fld.pyth 𝟙 (𝟙 : Ground)
+  change t*t = 𝟙*𝟙 + 𝟙*𝟙 at ht
+  rw [mul1] at ht
+  apply build fixed t
+  · intro y sq
+--
+theorem script_sign_twist :
+    ∃ (X : Type) (K : X → X → X → Prop) (e f o : X),
+      ReturnsAt K e f o ∧ Range.Unique K ∧ Expands K K ∧ History.Continues K e f o ∧
+      positive_return K e f ∧ ¬ script_sign_history K ∧
+      ¬ VerifiedBit K (script_sign_history K) := by
+  obtain ⟨_,_,_,_,_,law,u,grow,hist,rep,_,no,_⟩ := positive_example_twist
+  have fail := fun h => no (positive_phase law ((script_sign_history_iff law).mp h))
+--
+theorem polar_hom_twist :
+    ∃ (D : Type) (_ : Fld D),
+      let K := Entries (compactPoint (F:=D))
+      ReturnsAt K pe pf po ∧ Range.Unique K ∧ Reproducing D ∧ History.Continues K pe pf po ∧
+      (∀ z : D, ∃ (U : P3 D → P3 D) (a b k : D),
+        U (𝟙,𝟘,𝟘)=(a,a*z,𝟘) ∧ U (𝟙,z,𝟘)=(b,𝟘,𝟘) ∧
+        U (𝟘,𝟘,𝟙)=(𝟘,𝟘,𝟙) ∧
