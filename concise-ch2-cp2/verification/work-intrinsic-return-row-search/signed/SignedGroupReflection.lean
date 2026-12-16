@@ -23,7 +23,7 @@ theorem hs_ray_split (w : rw_marked Q e o f M D P) (i x : X) :
   obtain ⟨c,ii,_⟩ := ap_total w i i
   rcases ro_cases w c with co|live
   · have zi := (am_is_zero w).mpr ((ah_anisotropic w ii).mp co)
-    exact ⟨o,o,x,am_zero_left,((an_group w).reversible.zero (ra_origin w) x).1,ap_null w zi x⟩
+    exact ⟨o,o,x,am_zero_left,((an_group w).reversible.toProbeSum.zero (ra_origin w) x).1,ap_null w zi x⟩
   obtain ⟨d,xi,_⟩ := ap_total w x i
   obtain ⟨a,ac⟩ := ap_divide w ii.1 xi.1 live
   obtain ⟨p,ip,_⟩ := am_total w (ad_axis w ac) i
@@ -36,7 +36,7 @@ theorem hs_split_form (w : rw_marked Q e o f M D P)
     (vi : ap_value Q e o v i o) (ui : ap_value Q e o u i o)
     (pq : ap_value Q e o p q r) (vu : ap_value Q e o v u s)
     (rs : IntrinsicSum Q r s t) : ap_value Q e o x y t := by
-  have zero := (an_group w).reversible.zero (ra_origin w)
+  have zero := (an_group w).reversible.toProbeSum.zero (ra_origin w)
   have pu := ap_linear w (ap_swap w ui am_star_zero) ip (am_zero_right w (ad_axis w ip))
   have qv := ap_linear w (ap_swap w vi am_star_zero) iq (am_zero_right w (ad_axis w iq))
   exact ah_add_right w (ap_add w pq (ap_swap w qv am_star_zero) vx (zero r).2)
@@ -54,11 +54,11 @@ theorem hs_group_reflection (w : rw_marked Q e o f M D P)
   let T := fun x y => ∃ a p v u, am_mul Q e o a i p ∧ IntrinsicSum Q p v x ∧
     ap_value Q e o v i o ∧ IntrinsicSum Q v u o ∧ IntrinsicSum Q p u y
   have g := an_group w
-  have zero := g.reversible.zero g.origin
+  have zero := g.reversible.toProbeSum.zero g.origin
   have total (x : X) : ∃ y, T x y := by
     obtain ⟨a,p,v,ip,pv,vi⟩ := hs_ray_split w i x
     obtain ⟨u,vu,_⟩ := g.inverse v
-    obtain ⟨y,pu⟩ := g.reversible.total p u
+    obtain ⟨y,pu⟩ := g.reversible.toProbeSum.total p u
     exact ⟨y,a,p,v,u,ip,pv,vi,vu,pu⟩
   have names {x y z : X} (h : T x y) (eq : SameRow Q y z) : T x z := by
     obtain ⟨a,p,v,u,ip,pv,vi,vu,pu⟩ := h
@@ -67,7 +67,7 @@ theorem hs_group_reflection (w : rw_marked Q e o f M D P)
     rintro x y j k r ⟨a,p,v,m,ip,pv,vi,vm,pm⟩ ⟨b,q,u,n,iq,qu,ui,un,qn⟩ xy
     obtain ⟨c,pq,_⟩ := ap_total w p q
     obtain ⟨d,vu,_⟩ := ap_total w v u
-    obtain ⟨t,cd⟩ := g.reversible.total c d
+    obtain ⟨t,cd⟩ := g.reversible.toProbeSum.total c d
     have old := hs_split_form w ip iq pv qu vi ui pq vu cd
     have mi := hs_negate_pair w vm (zero o).1 vi
     have ni := hs_negate_pair w un (zero o).1 ui

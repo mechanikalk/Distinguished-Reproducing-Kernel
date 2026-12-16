@@ -33,7 +33,7 @@ theorem hs_scalar_mirror (w : rw_marked Q e o f M D P) (h : am_star Q e o x y) :
     hs_mirror Q e o f (e,x) (e,y) := by
   have g := an_group w
   have coords {a : X} (ra : Aligned Q e a) : hp_coords Q e o f (e,a,o) a :=
-    ⟨⟨am_unit,ra,am_null w⟩,o,am_zero_left,(g.reversible.zero g.origin a).2⟩
+    ⟨⟨am_unit,ra,am_null w⟩,o,am_zero_left,(g.reversible.toProbeSum.zero g.origin a).2⟩
   exact ⟨x,o,y,o,coords (am_star_axis w h),coords (am_star_axis w (am_star_rev w h)),
     am_star_one,h,am_star_zero⟩
 
@@ -49,8 +49,8 @@ theorem hs_from_origin (w : rw_marked Q e o f M D P) (sign : Bool) (x : X) :
   have oo : hs_sign Q o sign o o := by
     cases sign with
     | true => exact am_refl
-    | false => exact (g.reversible.zero g.origin o).1
-  exact (hs_affine w).mpr ⟨o,o,ap_zero w x,oo,(g.reversible.zero g.origin e).2⟩
+    | false => exact (g.reversible.toProbeSum.zero g.origin o).1
+  exact (hs_affine w).mpr ⟨o,o,ap_zero w x,oo,(g.reversible.toProbeSum.zero g.origin e).2⟩
 
 /-- The unit shift and either sign preserve a distinction between the
     two orientations of an edge. -/

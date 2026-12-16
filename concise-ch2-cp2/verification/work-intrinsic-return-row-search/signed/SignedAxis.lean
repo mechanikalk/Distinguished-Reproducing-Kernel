@@ -38,7 +38,7 @@ theorem hs_leading (w : rw_marked Q e o f M D P)
     exact ap_null w ((am_is_zero w).mpr yo) x
   obtain ⟨t,prod,_⟩ := am_total w (hs_args w h).1 i
   have read : hs_pair Q e o true a x b y t :=
-    ⟨i,t,o,o,bi,prod,plane,am_refl,((an_group w).reversible.zero (ra_origin w) t).2⟩
+    ⟨i,t,o,o,bi,prod,plane,am_refl,((an_group w).reversible.toProbeSum.zero (ra_origin w) t).2⟩
   exact am_move w prod am_refl am_refl (hs_unique w read h)
 
 /-- For a unit T on the leading axis, the product of the two compact
@@ -70,7 +70,7 @@ theorem hs_balance_faces (w : rw_marked Q e o f M D P)
     have lp := am_congr w (hs_leading_product w tt zo leftRead tb bk ak) ij am_refl am_refl
     have neg := (ag_rows w (am_trans (ap_unique w uv xy) vt) am_refl am_refl).mp ng
     exact raq_medial w pp neg ((ag_rows w qp am_refl am_refl).mp rt)
-      ((ag_rows w lp am_refl am_refl).mp su) ((an_group w).reversible.zero (ra_origin w) d).2
+      ((ag_rows w lp am_refl am_refl).mp su) ((an_group w).reversible.toProbeSum.zero (ra_origin w) d).2
   refine ⟨forward,?_⟩
   intro rs
   obtain ⟨_,h⟩ := hs_total w false (hs_args w ab).1 (hs_args w ab).2 A.2 B.2
@@ -86,7 +86,7 @@ theorem hs_axis_exact (w : rw_marked Q e o f M D P)
   refine ⟨hs_equal_self w h,?_⟩
   intro zo
   obtain ⟨i,_,ai,_⟩ := am_star_total w (hs_args w h).1
-  have zero := (an_group w).reversible.zero (ra_origin w)
+  have zero := (an_group w).reversible.toProbeSum.zero (ra_origin w)
   exact ⟨i,r,o,o,ai,hs_leading w h ai (.inr zo),
     ap_null w ((am_is_zero w).mpr zo) T.2,(zero o).1,(zero r).2⟩
 
@@ -105,7 +105,7 @@ theorem hs_companion (w : rw_marked Q e o f M D P) (A B : X × X)
     obtain ⟨i,ai⟩ := hs_total w true ra rt A.2 T.2
     obtain ⟨j,bj⟩ := hs_total w true rt rb T.2 B.2
     obtain ⟨p,ij,_⟩ := am_total w (hs_axis w ai) j
-    obtain ⟨d,pp⟩ := (an_group w).reversible.total p p
+    obtain ⟨d,pp⟩ := (an_group w).reversible.toProbeSum.total p p
     exact ⟨r,i,j,p,d,ab,ai,bj,ij,pp,
       (hs_balance_faces w (A := A) (B := B) tt zo ai bj ab ij pp).mp h⟩
   rintro ⟨_,_,_,_,_,ab,ai,bj,ij,pp,rs⟩

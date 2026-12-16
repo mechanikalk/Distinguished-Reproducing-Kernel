@@ -34,7 +34,7 @@ theorem hs_turn_forces_zero (w : rw_marked Q e o f M D P)
     (flip : ∀ a, ap_value Q e o x u a ↔ ap_value Q e o v u a) :
     ap_value Q e o x u o := by
   obtain ⟨a,p,_⟩ := ap_total w x u
-  obtain ⟨c,aa⟩ := (an_group w).reversible.total a a
+  obtain ⟨c,aa⟩ := (an_group w).reversible.toProbeSum.total a a
   have co := ap_unique w (ap_add w p ((flip a).mp p) xv aa) (ap_zero w u)
   rcases ro_cases w a with ao|na
   · exact ap_compat w p am_refl am_refl ao
@@ -61,7 +61,7 @@ theorem hs_turn_forces_motion (w : rw_marked Q e o f M D P)
     (all : ∀ x, ∃ u, R x u) (onto : ∀ u, ∃ x, R x u)
     (hits : ∀ {x y u v}, R x u → R y v → hs_match K L x y v u)
     (half : ∀ x u v, R x u → R u v → hs_half K x v) : hs_perp_motion Q R := by
-  have law := hs_table_reversal w first second all hits true
+  have law : hs_reversal Q e o true (hs_extend Q e (am_star Q e o) R) := hs_table_reversal w first second all hits true
   have lift {x u : X} (xu : R x u) : hs_extend Q e (am_star Q e o) R (o,x) (o,u) :=
     ⟨am_null w,am_star_zero,xu⟩
   have flip {x y u v : X} (xu : R x u) (yv : R y v) (a : X) :
@@ -138,7 +138,7 @@ theorem hs_motion_alternating (w : rw_marked Q e o f M D P)
   obtain ⟨t,vt⟩ := h.1.left v
   have tu := (hs_motion_pair w h xu vt).mp p
   have ty := an_swap w (hs_motion_twice w h yv vt)
-  obtain ⟨c,ab⟩ := (an_group w).reversible.total a b
+  obtain ⟨c,ab⟩ := (an_group w).reversible.toProbeSum.total a b
   have co := ap_unique w (ap_add w tu q ty ab) (ap_zero w u)
   exact (ag_rows w am_refl am_refl co).mp ab
 

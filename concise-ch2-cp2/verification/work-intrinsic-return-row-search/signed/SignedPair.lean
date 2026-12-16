@@ -83,7 +83,7 @@ theorem hs_sign_zero (w : rw_marked Q e o f M D P)
   cases sign with
   | true => exact ⟨am_trans h,am_trans (am_rev h)⟩
   | false =>
-    have z := ((an_group w).reversible.zero (ra_origin w) o).1
+    have z := ((an_group w).reversible.toProbeSum.zero (ra_origin w) o).1
     exact ⟨fun r => an_unique w (an_swap w ((ag_rows w am_refl r am_refl).mp h)) z,
       fun r => an_unique w ((ag_rows w r am_refl am_refl).mp h) z⟩
 
@@ -99,7 +99,7 @@ theorem hs_sign_star (w : rw_marked Q e o f M D P) (st : am_star Q e o a c)
   | true => exact am_star_move w st h g
   | false =>
     obtain ⟨j,_,bj,_⟩ := am_star_total w (az_diff_axis w (am_star_axis w st) (am_null w) h)
-    obtain ⟨k,sum⟩ := (an_group w).reversible.total c j
+    obtain ⟨k,sum⟩ := (an_group w).reversible.toProbeSum.total c j
     have ko := am_star_congr w (ap_star_add w st bj h sum) am_star_zero am_refl
     exact am_star_move w bj am_refl (an_unique w ((ag_rows w am_refl am_refl ko).mp sum) g)
 
@@ -116,7 +116,7 @@ theorem hs_total (w : rw_marked Q e o f M D P) (sign : Bool)
   obtain ⟨u,ai,_⟩ := am_total w ra i
   obtain ⟨v,xy,_⟩ := ap_total w x y
   obtain ⟨t,vt⟩ := hs_sign_total w sign v
-  obtain ⟨r,ut⟩ := (an_group w).reversible.total u t
+  obtain ⟨r,ut⟩ := (an_group w).reversible.toProbeSum.total u t
   exact ⟨r,i,u,v,t,bi,ai,xy,vt,ut⟩
 
 theorem hs_axis (w : rw_marked Q e o f M D P)

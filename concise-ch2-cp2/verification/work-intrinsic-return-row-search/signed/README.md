@@ -2,9 +2,25 @@
 
 **Verified standalone comparison.** The [portable Lean file](standalone/Exact.lean) contains 85 theorems, 20 definitions and one structure with [empty axiom lists](exact-check.txt). Start with the [comparison of two tables](standalone/Exact.lean#L723) and the [return of the recovered multiplication](standalone/Exact.lean#L1450).
 
-**Equation selection.** [The archived proof](../paths/SELECTION.md) first establishes uniqueness without the two kernel formulas, then calculates both readings. The [new selection module](SignedExactSelection.lean#L157) proposes to recover the named datum from the two decoded relations with the same mark. Only its source has been checked so far.
+**Scalar multiplication.** [Actions.lean](standalone/Actions.lean#L133) proves both directions of the test on the scalar line and [derives inverses](standalone/Actions.lean#L193). Its only import is Init. The [verifier](verify_actions.py) compares the shared definitions and lemmas with their source blocks and checks [all 21 axiom lists](standalone/actions-check.txt). This separate check leaves the signed replay counts unchanged.
 
-**Full geometry awaiting verification.** The [standalone dual formula](SignedLiteralDual.lean#L10) uses a single ternary relation. The [one-table equivalence](SignedReport.lean#L524), [paired return](SignedReturn.lean#L61) and [geometric conclusions](SignedReport.lean#L32) are the entry points. The [inventory](inventory.tsv) lists 1,350 theorems and 121 definitions in 268 files. It includes the standalone results in their full module context. Those imports and the downstream proofs have not been checked together.
+**Equation selection.** [The archived proof](../paths/SELECTION.md) first establishes uniqueness without the two kernel formulas, then calculates both readings. The [selection theorem](SignedExactSelection.lean#L157) recovers the named datum from both decoded relations with one mark. The [four-parameter test](SignedExactPowers.lean#L84) fixes both scale factors and both exponents simultaneously, even when the candidate powers have no prior count witnesses. The [combined theorem](SignedExactPowers.lean#L156) starts from the named datum alone. These statements passed standalone replay.
+
+**Point and line measurements.** The [geometry theorem](SignedExactGeometry.lean#L158) derives the signed measurement graphs from the same named datum. The [comparison theorem](SignedExactGeometry.lean#L93) fixes the unit and origin for any second presentation of these two tables and preserves all signed point and line readings. The [domain proof](SignedExactGeometry.lean#L139) identifies the largest region closed under scalar contractions on which the reciprocal table never returns the blank. The [existence proof](SignedExactGeometry.lean#L218) exhibits both an interior reading and a boundary exclusion. See the [derivation](../paths/SELECTION.md#quadrance-and-spread-in-the-same-unit).
+
+**One realization.** The [common model](SignedExactCommon.lean#L33) constructs one pair meeting the equation, arithmetic, measurement and recording conclusions together. The [readback rule](SignedExactCommon.lean#L24) is part of the recorded statement. Each possible endpoint on either table verifies exactly the original proposition.
+
+**One table.** The [fixed table proof](SignedExactSingle.lean#L41) uses a reconstruction from contacts and lengths with geometric admission. The [second proof](SignedExactSingle.lean#L93) uses a whole comparison and a point test on one table, allowing another presentation of the original relation. Both are equivalent to the named datum. The [scope guide](../paths/SELECTION.md#recovery-from-a-single-table) explains which names have to be distinct.
+
+**Recording.** The [closed model](SignedExactSingle.lean#L168) realizes all [125 geometric clauses](../paths/geometry.tsv) and records the rule for reading a chain on both tables. The [exact strength](SignedExactSingle.lean#L152) of the record with an additional proposition $Z$ is the named datum together with $Z$. The [expansion theorem](SignedExactSingle.lean#L127) derives finite extensions and the specified response sequence on one presentation.
+
+**One binary relation.** The [literal test](SignedExactScan.lean#L10) uses five simultaneous requirements. The [normalization proof](SignedExactProbes.lean#L121) selects the unit on the given direction. The test and any two distinct points are [equivalent to the datum](SignedExactProbes.lean#L211). A [blank singleton](SignedExactNull.lean#L41) reads False but admits no reading of True. [One true reading](SignedExactNull.lean#L105) suffices in conjunction with these tests to recover and record the original probes and their reproductions on both faces.
+
+**Two orders.** The [literal exchange test](SignedExactExchange.lean#L10) uses one repeated movement for each target. The [joint argument](SignedExactExchangeProof.lean#L52) derives the six placements and distinguishes scalar names. [Direct multiplication](SignedExactMultiplication.lean#L24) uses only a single placement per live scalar. The [recording equivalence](SignedExactExchangeReturn.lean#L24) covers every intermediate mark on a qualifying path. A [closed instance](SignedExactExchangeReturn.lean#L74) records the test on both returned faces. [Two independent obstructions](../paths/SELECTION.md#comparing-two-orders-at-two-names) clarify which movement hypotheses matter.
+
+**Scope of selection.** [Whole comparison](SignedExactAdmission.lean#L35) identifies the remaining test at the actual returned unit. The [storage criterion](SignedExactAdmission.lean#L100) compares a single productive reply on all finite batches of two names. [Pointwise unit scale and strict finite growth](SignedExactAdmission.lean#L163) still allow failure of the datum. [Two positive models](SignedExactAdmission.lean#L253) admit no contact correspondence between them. The [logic proof](SignedExactLogic.lean#L71) characterizes the exact cost of substitution in unrestricted contexts.
+
+**Verification scope.** The [standalone dual formula](SignedLiteralDual.lean#L10) uses a single ternary relation. The [one-table equivalence](SignedReport.lean#L524), [paired return](SignedReturn.lean#L61) and [geometric conclusions](SignedReport.lean#L32) are the entry points. The [inventory](inventory.tsv) lists 1,429 theorems and 123 definitions in 285 files. Every one passed standalone kernel replay. The pending status refers to verification of the individual modules with their complete original imports.
 
 The [kernel comparison](#comparing-the-kernel-before-and-after-evaluation) asks whether exact return at the same unit forces a dimension bound. It separates selection, validity and growth.
 
@@ -97,7 +113,7 @@ When all names align with the unit, the old multiplication allows \(o\cdot e=o\)
 
 [hs_exact_orthogonal](standalone/Exact.lean#L2091) takes a different route. Both single-valued faces have a common unit row and column and return their own graphs at the unit. The names do not all coincide. Each face reconstructs the other by the [mate rule](standalone/Exact.lean#L1621). Given a blank versus nonblank split on the first face, the conclusion is the double negation of existence of two live perpendicular directions on that face. If no such pair existed, [degenerate sums](standalone/Exact.lean#L1911) would be compatible with all probes. Single-valued reconstruction [constrains constant rows](standalone/Exact.lean#L1988) and [propagates a zero through a column](standalone/Exact.lean#L2027). Reading the column back makes all live contact rows coincide, contradicting the earlier exclusion of universal alignment. The [local witness version](standalone/Exact.lean#L1875) uses specified readings instead of a global split.
 
-The [placement equivalence](standalone/Exact.lean#L2262) asks for \(u^2=a,\ p^2=b,\ up=pu=t\) on nonblank targets aligned with the unit. The [cycle theorem](standalone/Exact.lean#L2285) uses the equal-target case at \(d\), where \(d^2=e\) and \(d\) differs from the unit. It gives a single movement \(e\to u\to d\to v\to e\) on four distinct rows, with \(uv=vu=e\). The fourfold action returns exactly the original row for any input. The [route audit](../paths/README.md) identifies earlier suppliers for the hypotheses. In particular, [the original datum composition](SignedExactBridge.lean#L193) uses the same witnesses for the cycle and for the depth bound. This last composition has only been checked at source level.
+The [placement equivalence](standalone/Exact.lean#L2262) asks for \(u^2=a,\ p^2=b,\ up=pu=t\) on nonblank targets aligned with the unit. The [cycle theorem](standalone/Exact.lean#L2285) uses the equal-target case at \(d\), where \(d^2=e\) and \(d\) differs from the unit. It gives a single movement \(e\to u\to d\to v\to e\) on four distinct rows, with \(uv=vu=e\). The fourfold action returns exactly the original row for any input. The [route audit](../paths/README.md) identifies earlier suppliers for the hypotheses. In particular, [the original datum composition](SignedExactBridge.lean#L193) uses the same witnesses for the cycle and for the depth bound. The standalone verification includes this composition.
 
 ### Two finite tests of the hypotheses
 
@@ -120,13 +136,15 @@ The proof classifies the paired movements as the identity or the same involution
 
 ### Verification scope
 
+The [combined proof audit](../paths/SELECTION.md) includes the [new arithmetic argument](SignedExactBits.lean#L204), which recovers literal scalar outputs and bit operations from the named input. For a proposition $Z$, [verified membership](SignedExactBits.lean#L51) on either table is equivalent to $Z$. The [readback rule](SignedExactBits.lean#L63) applies to arbitrary chains of records. The [combined verifier](verify_bridge.py) replayed all 12,708 theorems and checked both readings of each. The [coverage report](../paths/signed-coverage.tsv) maps all 1,429 signed theorems and 123 definitions to the checked declarations. The following paragraph concerns the smaller portable file alone.
+
 Lean 4.29.1 checked the file with only Init, one worker, 512 MiB of Lean allocation and a 1,024 MiB RSS stop threshold. The [receipt](exact-check.txt) reports a child peak of 507.7 MiB. The [inventory](standalone/inventory.tsv) maps each reported name to the exact checked line and its source module. The [verifier](verify_exact.py) checks ten [comparison declarations](exact-inputs.tsv) and seven [dual declarations](exact-dual-inputs.tsv) against hashes and their names against the earlier ledger. It pins the signed placement and mate predicates. It assembles these declarations with the seventeen local proof modules, replacing their project imports. Two definitions specify rescaling the answer and rescaling the entire graph. Empty axiom lists include no use of propext, Classical.choice or Quot.sound. The check leaves explicit theorem premises in place. It is neither a replay from an empty environment nor an audit of imported project binaries.
 
-The [paired comparison](SignedExactBridge.lean#L61), the [record on both faces](SignedExactReport.lean#L24) and the [four-cut obstruction](SignedExactBridge.lean#L117) are drafts. The last combines the checked recovery theorem with placements and additional geometry. Which conditions follow from the [shorter English statement](../DATUM-IN-ENGLISH.md) remains open. The full row input already provides the geometric conditions.
+The [paired comparison](SignedExactBridge.lean#L61), the [record on both faces](SignedExactReport.lean#L29) and the [four-cut obstruction](SignedExactBridge.lean#L117) passed standalone replay. The last combines the checked recovery theorem with placements and additional geometry. Which conditions follow from the [shorter English statement](../DATUM-IN-ENGLISH.md) remains open. The full row input already provides the geometric conditions.
 
 ## Comparing the kernel before and after evaluation
 
-The rest of this section describes the full geometry draft.
+The rest of this section describes the signed geometry.
 
 The [proposed return principle](../DATUM-IN-ENGLISH.md) compares the actual readings. The [comparison theorem](SignedBefore.lean#L30) separates their scale from incidence. For valid tables \(K,U\) on the same carrier, if \(e\) is a unit name in \(K\), then
 \[
@@ -162,7 +180,7 @@ The [reconstruction domain](SignedPrior.lean#L22) is an input test. [Membership 
 
 A [finite record with the unit](SignedUnitGrowth.lean#L80) must gain a row if it retains the old rows and stores all their compact unit-column answers. On positive scalars the answer is \((1+x)^3>x\). The finite induction compares rows, allowing multiple names. It does not require sorting arbitrary points or selecting representatives. This conclusion uses the already recovered cubic. The [full carrier](SignedUnitGrowth.lean#L97) already answers this column, so strict growth of the total state still requires an argument relating it to the realized finite records.
 
-The [small checks](admission_examples.py) exhibit a change preserving unit and incidence in arbitrary tables, two collapsed examples, 58 strict cuts on coordinate samples and growth of 4,096 finite rational records. These are examples and source checks. The standalone check covers only the comparisons specified above.
+The [small checks](admission_examples.py) exhibit a change preserving unit and incidence in arbitrary tables, two collapsed examples, 58 strict cuts on coordinate samples and growth of 4,096 finite rational records. These finite examples complement the general results in the combined replay.
 
 ## The common object
 
@@ -178,7 +196,7 @@ At \(a=b=1\), the [same solution test](SignedReturn.lean#L61) gives
  K(x,y)=H_+((1,x),(1,y))^3,\qquad
  L(x,y)=\operatorname{inv}_0\!\left(H_-((1,x),(1,y))^3\right).
 \]
-The zero extension of reciprocal is the earlier table convention. The earlier [observation argument](../../work-intrinsic-return-row-area/README.md) supplies the cubic formulas. This draft expresses them in homogeneous coordinates.
+The zero extension of reciprocal is the earlier table convention. The earlier [observation argument](../../work-intrinsic-return-row-area/README.md) supplies the cubic formulas. The proof expresses them in homogeneous coordinates.
 
 The two signs have different domains.
 
@@ -188,7 +206,7 @@ The two signs have different domains.
 
 ## Starting from either face
 
-The proposed [one-table condition](SignedFace.lean#L34) takes just a ternary predicate \(T\) on a type of names. The [equivalence](SignedFace.lean#L67) tests whether it can occur in either position of a solution. Write \(D(T)\) for the other table and \(Q_T\) for the incidence predicate `Links T`. Neither a sign nor an independent second table is needed as input.
+The [one-table condition](SignedFace.lean#L34) takes just a ternary predicate \(T\) on a type of names. The [equivalence](SignedFace.lean#L67) tests whether it can occur in either position of a solution. Write \(D(T)\) for the other table and \(Q_T\) for the incidence predicate `Links T`. Neither a sign nor an independent second table is needed as input.
 
 * The [constant rows](SignedConstant.lean#L47) recover two marks at once. If \(T(j,x,i)\) for every \(x\), then \(j\) represents zero and \(i\) represents one. Every choice of representatives of these two rows works. Incidence \(Q_T(x,y)\) detects when \(T(x,y)\) has a zero output.
 * The [same operation](SignedMate.lean#L24) reconstructs the missing table in either direction. In scalar notation,
@@ -226,7 +244,7 @@ To see what fixes the scale, first work with an independently marked relation \(
 \]
 At zero scale every output row is constant. This explains why a zero-entry test alone would give the wrong answer. At nonzero scale, a shared contact makes \(h(x,y)\) and \(r h(x,y)\) hit the same unit level. That level is nonzero, so cancellation forces \(r=1\).
 
-The proposed [exact test](SignedCalibration.lean#L42) is therefore
+The [exact test](SignedCalibration.lean#L42) is therefore
 \[
  Q_T=Q\quad\Longleftrightarrow\quad
  (\exists x,y\; Q(x,y)\land Q_T(x,y))\ \land\
@@ -241,7 +259,7 @@ Here equality means pointwise equivalence. The two witnesses can be anywhere. Ag
 
 Let \(T\) pass the four response tests on a marked presentation of its own contacts. Allow the [direct or inverse readout](SignedEither.lean#L26) without the unit-loop test. One direction must work across the entire table. For the binary input this [unlabelled condition](SignedReport.lean#L573) still characterizes the earlier return condition.
 
-The proposed [converse to the switched example](SignedSwitchScale.lean#L52) forces \(r=-1\) for every switched response with exact contact return. The argument transfers the response to the opposite incidence and uses the same unit level to identify the negative unit. The [two alternatives](SignedEither.lean#L47) are therefore the admitted table \(F\) and its entrywise reciprocal \(\operatorname{inv}_0 F\). This is a different operation from constructing the other face, which also negates an argument.
+The [converse to the switched example](SignedSwitchScale.lean#L52) forces \(r=-1\) for every switched response with exact contact return. The argument transfers the response to the opposite incidence and uses the same unit level to identify the negative unit. The [two alternatives](SignedEither.lean#L47) are therefore the admitted table \(F\) and its entrywise reciprocal \(\operatorname{inv}_0 F\). This is a different operation from constructing the other face, which also negates an argument.
 
 To distinguish them, let \(B\) be the open ball recovered from the contact relation. Pick a nonzero \(x\in B\). The earlier construction supplies such points. With \(a=h(x,x)\) the [diagonal calculation](SignedScalarGrowth.lean#L58) gives \(0<a<1\), hence
 \[
@@ -251,7 +269,7 @@ Both are positive scalars on the recovered axis. Their reciprocals lie strictly 
 
 The [operation \(R(T)\)](SignedResolve.lean#L26) reads zero and one from any constant row. It keeps \(T\) if the diagonal output is outside the ball and inverts every entry if that output is inside. Zero goes to zero. The [representative argument](SignedReciprocal.lean#L81) lets every name of each mark participate. The construction is relational and requires no choice of representatives as a function.
 
-On the stated domain the proposed conclusions are
+On the stated domain the conclusions are
 \[
  \mathrm{Links}(R(T))=\mathrm{Links}(T),\qquad R(R(T))=R(T),
  \qquad R(T)=T\ \Longleftrightarrow\ T\text{ is a valid face}.
@@ -270,7 +288,7 @@ At each recovered unit the [geometry statement](SignedReport.lean#L524) orders t
 
 Fix the two ordered ternary tables on the same set of names. Assume each presentation being compared satisfies the existing marked return condition and gives those exact tables. The two presentations may use different contact relations and different names for the origin, unit and second axis. The [comparison theorem](SignedComparison.lean#L29) proposes agreement on row equality, addition, adjoint, multiplication, the reciprocal extended by zero, the plane pairing, the two signed forms and their normalized readings. Agreement means an equivalence for every choice of input and output names, including the cases with no defined reading.
 
-Here is how the proposed reconstruction works.
+Here is how the reconstruction works.
 
 1. **Find the unit.** Look for a name \(i\) with \(\exists u\,\forall x\,K(u,x,i)\). The origin gives such a constant row. Testing any candidate row against the origin forces its output into the [unit row](SignedDecoder.lean#L24). Every name on that row passes.
 2. **Read addition.** Use the earlier intrinsic sum on the incidence relation derived from either table. [Both choices agree](SignedRecovery.lean#L64) by the polarity change and the transfer of sums along equivalent relations. The origin is the unique row satisfying \(x+x=x\).
@@ -321,7 +339,7 @@ In \(H(X,T)\) the two sign changes cancel. [Expanding the three terms](SignedInc
 
 ## From signed volume to line spread
 
-These arguments are proposed Lean proofs. All the scalar operations below refer to the ones recovered from the marked relation.
+These Lean proofs passed standalone replay. All the scalar operations below refer to the ones recovered from the marked relation.
 
 Fix a pair \(A,B\), write \(C=A\times B\) for the three minors, and set \(P_{AB}=J_\varepsilon C^*\) with \(J_\varepsilon=\operatorname{diag}(1,\varepsilon,\varepsilon)\). The [volume equation](SignedRiesz.lean#L36) is
 \[
@@ -354,7 +372,7 @@ For each sign, keep every diagonal \(H(A,A)\) and every paired product \(H(A,B)H
  \Omega(A,B,C)=
  \frac{H(A,B)H(B,C)H(C,A)}{H(A,A)H(B,B)H(C,C)}.
 \]
-The [inequality argument](SignedPhaseGap.lean#L36) keeps this quantity distinct from its adjoint. The following fractions come from the [exact coordinate check](cycle_examples.py). They are independent illustrations of the relational argument.
+The [inequality argument](SignedPhaseGap.lean#L39) keeps this quantity distinct from its adjoint. The following fractions come from the [exact coordinate check](cycle_examples.py). They are independent illustrations of the relational argument.
 
 | Reading | Original | Reflected |
 |---|---:|---:|
@@ -363,7 +381,7 @@ The [inequality argument](SignedPhaseGap.lean#L36) keeps this quantity distinct 
 | Compact cell from the second point to the third | \((52-47i)/64\) | \((52+47i)/64\) |
 | Reciprocal cell from the second point to the third | \((3328-3008i)/4913\) | \((3328+3008i)/4913\) |
 
-The [joint impossibility statement](SignedPhaseGap.lean#L87) quantifies over rules that get both tables of diagonal and paired products for a triangle and must return a correct oriented value for every legal representation. One common input would have to give two distinct output rows. The actual ordered cells contain more information. [Reflection](SignedSurface.lean#L36) transposes both tables and [changes an ordered entry](SignedSurface.lean#L51) on each face.
+The [joint impossibility statement](SignedPhaseGap.lean#L90) quantifies over rules that get both tables of diagonal and paired products for a triangle and must return a correct oriented value for every legal representation. One common input would have to give two distinct output rows. The actual ordered cells contain more information. [Reflection](SignedSurface.lean#L36) transposes both tables and [changes an ordered entry](SignedSurface.lean#L51) on each face.
 
 There is a reason for checking the cube separately. If distinct factors \(c,d\) have equal cubes, cancellation gives \(c^2+cd+d^2=0\), hence \((c+d)^2=cd\). For the skew edge, \(c=1+a,\ d=1+a^*,\ a+a^*=0\). The [ball estimate](SignedSkew.lean#L63) gives \(cd=1+aa^*<2\), while \((c+d)^2=4\). The collision is impossible here. Outside the bound it occurs for \(a^2=-3\) with \(a^*=-a\). This argument distinguishes the tables on the example. It gives no global inverse to cubing, no selection of the exponent and no uniqueness of the entire compact dual.
 
@@ -386,7 +404,7 @@ Suppose a relation preserves the ordered compact form and sends \(E\) to \(T\). 
 
 [Coordinate conjugation](SignedMirror.lean#L68) is a relation on representatives, total and involutive up to row agreement. The [same operation](SignedMirror.lean#L101) reverses the arguments of both signed forms. It [preserves the ball](SignedSurface.lean#L28).
 
-Fix either sign. Suppose every legal homogeneous input has an image and all ordered comparisons are preserved, or all are reversed. The proposed conclusions are bijectivity on rows, additivity and [linear or conjugate-linear scaling](SignedRigidity.lean#L36). The argument no longer assumes surjectivity.
+Fix either sign. Suppose every legal homogeneous input has an image and all ordered comparisons are preserved, or all are reversed. The conclusions are bijectivity on rows, additivity and [linear or conjugate-linear scaling](SignedRigidity.lean#L36). The argument no longer assumes surjectivity.
 
 1. The three standard vectors have mutually orthogonal, nonnull images. By the [mixed determinant calculation](SignedComplement.lean#L70) a vector perpendicular to two of them has zero wedge with their pole. It is a multiple of this live pole. Orthogonality to the third forces this multiple to vanish. Thus three comparisons [separate all vectors](SignedFrame.lean#L47), including nonzero null vectors.
 2. In the reversing case, compare a target with the three images. [Solve for an input](SignedFrame.lean#L102) from these readings using the sign and adjoint. Its image agrees with the target on all three tests. This gives [coverage](SignedCoverage.lean#L53) and [equality in both directions](SignedCoverage.lean#L70) on rows.
@@ -435,7 +453,7 @@ The main difficulty is to show that images of \(x\) and \(-x\) are opposite even
 
 ### Inverses when a point has several names
 
-Let \(I_T\) mean equality of incidence rows. The draft [recovers the same row equality](SignedPointGroup.lean#L22) from both faces despite their different incidences. The relation \(R\) may omit some names of its image points. Define
+Let \(I_T\) mean equality of incidence rows. The proof [recovers the same row equality](SignedPointGroup.lean#L22) from both faces despite their different incidences. The relation \(R\) may omit some names of its image points. Define
 \[
  \widehat R(x,u)\ \Longleftrightarrow\ \exists v,\ R(x,v)\land I_T(v,u).
 \]
@@ -475,7 +493,7 @@ The formula uses no preassigned arithmetic, coordinate system or field. The corr
 
 ## What double return leaves open
 
-Let \(D\) denote the standalone dual operation and \(K,L\) a valid ordered pair. The [proposed counterexample](SignedReport.lean#L587) uses the constructed witness already available in the project. Its [general construction](SignedConverse.lean#L39) works from any such pair. It concerns the full ordered readings. The example preserves the two different incidence relations, each of which already satisfies the binary return condition.
+Let \(D\) denote the standalone dual operation and \(K,L\) a valid ordered pair. The [counterexample](SignedReport.lean#L587) uses the constructed witness already available in the project. Its [general construction](SignedConverse.lean#L39) works from any such pair. It concerns the full ordered readings. The example preserves the two different incidence relations, each of which already satisfies the binary return condition.
 
 Recover opposite quarter turns \(i,j=-i\) and let \(B\) contain all names for those two rows. Change the compact face at just those outputs by the [rule](SignedReorder.lean#L24)
 
@@ -485,9 +503,9 @@ Recover opposite quarter turns \(i,j=-i\) and let \(B\) contain all names for th
  (z\notin B\ \wedge\ K(x,y,z)).
 \]
 
-The [two rows](SignedTurnLabels.lean#L23) are exchanged by the adjoint and by reciprocal. The first fact ensures every cell still gives exactly one output row, with all its names. Two positions share an output in \(U\) exactly when they share one in \(K\). The second fact makes the [dual calculation](SignedReorderReturn.lean#L100) apply the same reversal to the partner. The draft applies \(D\) again to that actual output, giving \(D(D(U))=U\) entry by entry.
+The [two rows](SignedTurnLabels.lean#L23) are exchanged by the adjoint and by reciprocal. The first fact ensures every cell still gives exactly one output row, with all its names. Two positions share an output in \(U\) exactly when they share one in \(K\). The second fact makes the [dual calculation](SignedReorderReturn.lean#L100) apply the same reversal to the partner. The proof applies \(D\) again to that actual output, giving \(D(D(U))=U\) entry by entry.
 
-The [preserved tests](SignedReorder.lean#L37) include constant rows, contacts, point actions, central turns, the common square, paired motions and every diagonal reading. Every self-adjoint output stays fixed. The [diagonal rule](SignedSurvivingTests.lean#L47) fixes each altered table. The draft [excludes both full readout directions](SignedSurvivingTests.lean#L73) on every marked presentation of its contacts. This is why the fixed point theorem above specifies its domain.
+The [preserved tests](SignedReorder.lean#L37) include constant rows, contacts, point actions, central turns, the common square, paired motions and every diagonal reading. Every self-adjoint output stays fixed. The [diagonal rule](SignedSurvivingTests.lean#L47) fixes each altered table. The proof [excludes both full readout directions](SignedSurvivingTests.lean#L73) on every marked presentation of its contacts. This is why the fixed point theorem above specifies its domain.
 
 On the scalar part of the unit column put \(F(a)=K(a-1,1)=a^3\), using scalar notation for row operations. At \(a=i\), the output changes from \(-i\) to \(i\). At \(a=2i\), it remains \(-8i\), whereas transposing the entire table would give \(8i\). The altered response therefore fails even the product test at \(2\) and \(i\).
 
@@ -509,7 +527,7 @@ The turn law is a conclusion for the valid compact face and a diagnostic for the
 
 There is a stronger candidate operation than applying the dual twice. Let \(B(T)\) denote [reconstruction](SignedRebuild.lean#L24) from the contacts of \(T\) and its unit names. A unit name is an output common to every position of some constant row. Reconstruction requires a unit name \(e\), agreement of all such names on the contact rows, and the existing marked contact geometry at \(e\). These tests are part of the operation. It reads no further entries from \(T\). The unit loop decides which face to return.
 
-| Draft result | Scope |
+| Result | Scope |
 |---|---|
 | [Idempotence](SignedRebuild.lean#L94) | \(B(B(T))=B(T)\) for every ternary predicate. |
 | [Fixed points](SignedRebuild.lean#L108) | \(T\) is a valid face exactly when it has an entry and \(B(T)=T\). The [empty predicate](SignedRebuild.lean#L122) is fixed too. |
@@ -546,7 +564,7 @@ For the first run, distributivity and the adjoint give the [invariant](SignedTra
 
 The [result](SignedLengthReturn.lean#L27) holds for either turn, even when its name is chosen independently at each position. The compact reading determines the partner by the standalone dual. The [recorded solution](SignedReport.lean#L608) starts at a marked relation and the [closed example](SignedReport.lean#L618) uses the earlier constructed witness. Neither construction takes a candidate table as an argument.
 
-**What remains open.** This gives a proposed equivalent readout for the full solution. The recurrence is derived below in the presence of the marked geometry and the calibrated response. The fixed-point comparison above keeps the type, contacts and a unit name fixed. It does not identify all possible carriers or prove that the primitive datum forces those inputs. The empty table illustrates why the occupancy clause must be stated.
+**What remains open.** This gives an equivalent readout for the full solution. The recurrence is derived below in the presence of the marked geometry and the calibrated response. The fixed-point comparison above keeps the type, contacts and a unit name fixed. It does not identify all possible carriers or prove that the primitive datum forces those inputs. The empty table illustrates why the occupancy clause must be stated.
 
 ## Reading the response from displacements
 
@@ -603,7 +621,7 @@ The new comparison starts at a binary relation \(Q\). For a second binary predic
 
 holds for every family \(Z\) satisfying the earlier [four contact tests](../../work-intrinsic-return-row-area/RowProbe.lean#L44) at every blank name. The expression quantifies over every choice of images when a response has several names. Write \(\mathcal I(Q)\) for the family of predicates passing this test. The definition requires no mark, table, scalar, sum or selected response. A contact relation with a blank name passes its own test.
 
-Under the marked geometry the draft gives two descriptions of this family.
+Under the marked geometry the proof gives two descriptions of this family.
 
 * Two ordered positions agree on **all** predicates in \(\mathcal I(Q)\) exactly when they have the [same pairing row](SignedTransport.lean#L101).
 * For a solution with faces \(K,L\), the [three families](SignedColumnReturn.lean#L74) \(\mathcal I(Q)\), \(\mathcal I(\operatorname{Links}K)\) and \(\mathcal I(\operatorname{Links}L)\) coincide. The two contact relations themselves differ at the unit loop.
@@ -625,7 +643,7 @@ The [projection](SignedTransport.lean#L53) admits every name in the required row
 
 The [rebuilt response](SignedLabelMove.lean#L22) takes \(Q,e\) as parameters. Use the label of \((v,y)\) for \(a\). Solve for \(b\) by requiring that for every direction \(t\), the label of \((b,t)\) is the product of \(a\) and the label of \((x,t)\). This uses the adjoint and product readings above. The intrinsic sum of \(v\) and \(b\) is the output \(u\). In coordinates this gives exactly \(v+h(v,y)x\).
 
-Denote this response by \(Z_Q\). In the marked geometry, the draft gives
+Denote this response by \(Z_Q\). In the marked geometry, the proof gives
 
 \[
  R\in\mathcal I(Q)
@@ -659,7 +677,7 @@ The [selection argument](SignedColumnRule.lean#L67) uses the last three clauses 
 
 There are formulations for [two proposed tables](SignedColumnReturn.lean#L22), for [one table on its own contacts](SignedColumnReturn.lean#L37) and for the [original binary input](SignedColumnReturn.lean#L59). For a proposed partner the test checks the compact rule on its dual and requires the return to recover the proposed partner itself.
 
-**Remaining scope.** The theorem drafts still use the marked geometry. Their right sides do not require a prior valid table. The terminal trace rule still couples each strict cut to one step. The exchange argument recovers the pairing and its equality pattern. It cannot on its own decide which function of that pairing the returned table must record.
+**Remaining scope.** The theorems still use the marked geometry. Their right sides do not require a prior valid table. The terminal trace rule still couples each strict cut to one step. The exchange argument recovers the pairing and its equality pattern. It cannot on its own decide which function of that pairing the returned table must record.
 
 ## Recovering the cubic from a chart translation
 
@@ -685,7 +703,7 @@ Write \(D(A)=(b,z)\). Its [class modulo the input line](SignedChartAction.lean#L
 \]
 The seed projection gives the expression in parentheses. The factor \(q\) comes from evaluating the homogeneous translation at \(A\). For \(q=0\) the full translation fixes \(A\) and the [induced action vanishes](SignedChartAction.lean#L106). There is no division by \(q\) or claim that \(A\) is a finite point of this chart.
 
-The ordered comparison now measures the area change of \(B\) on the plane. The rank-one update in parentheses has determinant \(1+\varepsilon h(x,y)=q\). Scaling its two output columns contributes \(q^2\). Hence the forward reading is \(q^3\), with the reciprocal extended by zero for the other face. The Lean draft [compares the actions](SignedChartReturn.lean#L23) with the earlier area proof. It reuses that proof for the final comparison.
+The ordered comparison now measures the area change of \(B\) on the plane. The rank-one update in parentheses has determinant \(1+\varepsilon h(x,y)=q\). Scaling its two output columns contributes \(q^2\). Hence the forward reading is \(q^3\), with the reciprocal extended by zero for the other face. The Lean proof [compares the actions](SignedChartReturn.lean#L23) with the earlier area proof. It reuses that proof for the final comparison.
 
 At the compact unit pair and the opposite partner pair the level is \(2\). Within the existing family of powers indexed by contact cuts, [matching the two readings](SignedChartReturn.lean#L83) forces each count to be terminal, even when the counts are independent. This is a consequence of the chart reading. The test at those two pairs alone does not determine an arbitrary function of the pairing.
 
@@ -718,7 +736,7 @@ Write \(\omega(x,y)\) for the oriented area in a marked frame. The [classificati
 \]
 for scalar rows \(t\), including the blank row. To see why there are enough predicates, put \(y=(c,d)\). The [representing direction](SignedSectionFamily.lean#L23) \(j=(d^*,-c^*)\) gives \(h(x,j)=\omega(x,y)\). The direction for the other slice has the opposite sign. Scaling these directions gives contact slices for every \(t\).
 
-Consequently, agreement on all these predicates [recovers the previous ordered comparison](SignedSectionFamily.lean#L111) at a single position. For an entire row, [one nonempty predicate suffices](SignedSectionReturn.lean#L35) whenever the change is total and a returning row exists. A nonzero scalar test can be rescaled by varying the second point. Thus its row distinguishes all distinct point rows. The draft [supplies the returning row](SignedSectionReturn.lean#L54) for both chart actions using the earlier geometric calculation. Existence for an arbitrary change is not asserted.
+Consequently, agreement on all these predicates [recovers the previous ordered comparison](SignedSectionFamily.lean#L111) at a single position. For an entire row, [one nonempty predicate suffices](SignedSectionReturn.lean#L35) whenever the change is total and a returning row exists. A nonzero scalar test can be rescaled by varying the second point. Thus its row distinguishes all distinct point rows. The proof [supplies the returning row](SignedSectionReturn.lean#L54) for both chart actions using the earlier geometric calculation. Existence for an arbitrary change is not asserted.
 
 ### Which symmetry supplies the test
 
@@ -734,7 +752,7 @@ Let \(I\) be either central quarter turn. Then
 \]
 The [anticommutation](SignedReversingTurn.lean#L118) follows because \(J\) conjugates scalars and the scalar of \(I\) is skew-adjoint. The [skew identity](SignedReversingTurn.lean#L134) concerns the bilinear pairing with \(J\) in its second slot. The motion \(J\) is conjugate-linear. Neither sign of \(I\) is preferred by this calculation.
 
-**Scope.** The marks and the homogeneous chart construction are still used. Matching a complete row after changing both inputs is still a rule of the presentation. The draft recovers the previous ordered comparison from contact tests and recovers the testing motions from either valid output table. This does not prove that preserving the old relationships alone forces that return rule. In particular the table characterization uses validity of the returned tables. The construction starting at a marked \(Q\) establishes existence of a motion independently of that characterization.
+**Scope.** The marks and the homogeneous chart construction are still used. Matching a complete row after changing both inputs is still a rule of the presentation. The proof recovers the previous ordered comparison from contact tests and recovers the testing motions from either valid output table. This does not prove that preserving the old relationships alone forces that return rule. In particular the table characterization uses validity of the returned tables. The construction starting at a marked \(Q\) establishes existence of a motion independently of that characterization.
 
 ## Recovering the separating pair and the paths
 
@@ -775,13 +793,13 @@ Taking the identity motion at \(Hy\) gives \(Q(He,Ry)\leftrightarrow Q(e,RHy)\).
 
 **What fixes the scale.** The identity case of the slide calculation identifies the [incoming row](SignedSlideBalance.lean#L91) with a preimage of \(f\) under \(R\). In any recovered chart \(R^2\) acts by negation, so \(n\) represents \(-e\). The [two contact alternatives](SignedFrameInput.lean#L50) are precisely the earlier unit test. They leave open which unit point represents the mark. A mere axial contact would allow a rescaled reference.
 
-The [forward construction](SignedFrameShift.lean#L120) rebuilds the old shift and its path grid before invoking a recovered chart. The nine local modules for this direction import earlier results through `InterLive`. A source check keeps this part separate from the later construction of \(R\). In the [converse](SignedFrameInput.lean#L67) the old marked development supplies both \(R\) and the slide. The [equivalence on \(Q\)](SignedFrameInput.lean#L89) and [equivalence at the same \(e\)](SignedFrameInput.lean#L100) are drafts. The [recorded geometry](SignedReport.lean#L500) includes existence of a frame at the recovered mark and origin. Auxiliary witnesses can change.
+The [forward construction](SignedFrameShift.lean#L120) rebuilds the old shift and its path grid before invoking a recovered chart. The nine local modules for this direction import earlier results through `InterLive`. A source check keeps this part separate from the later construction of \(R\). In the [converse](SignedFrameInput.lean#L67) the old marked development supplies both \(R\) and the slide. The [equivalence on \(Q\)](SignedFrameInput.lean#L89) and [equivalence at the same \(e\)](SignedFrameInput.lean#L100) passed standalone replay. The [recorded geometry](SignedReport.lean#L500) includes existence of a frame at the recovered mark and origin. Auxiliary witnesses can change.
 
-The [geometric frame](SignedFrameData.lean#L34) alone does not force closure in the examples below. Deriving the joint conditions from preservation of the whole relation remains open. Recording a proposition in the returned tables uses the earlier recording theorem. Kernel and axiom checks are pending.
+The [geometric frame](SignedFrameData.lean#L34) alone does not force closure in the examples below. Deriving the joint conditions from preservation of the whole relation remains open. Recording a proposition in the returned tables uses the earlier recording theorem. The kernel replay checks the proofs, including the recording step.
 
 ## Two targets with a shared corner
 
-The [proposed equivalence](SignedAltReport.lean#L103) asks for three conditions on a symmetric contact relation \(Q\). Their joint conclusion is the existence of \(i,K,L\) satisfying `rax_solution Q i K L`. It is still necessary to derive the conditions together from primitive reproduction.
+The [equivalence](SignedAltReport.lean#L103) asks for three conditions on a symmetric contact relation \(Q\). Their joint conclusion is the existence of \(i,K,L\) satisfying `rax_solution Q i K L`. It is still necessary to derive the conditions together from primitive reproduction.
 
 1. **Reference geometry.** A blank \(o\) and two distinct directions \(e,f\) are available. A symmetry of \(Q\) sends \(f\) to \(e\), and \(e\) misses the entire ray of \(f\). Every point either touches this ray or lies on the ray of \(e\). Every point touching \(e\) can be moved onto the ray of \(e\) by a contact symmetry. Perpendicularity is required at just the displayed pair. The [reorientation argument](SignedColAxes.lean#L50) constructs a new reference symmetry for each live point.
 2. **Movement.** At each point \(x\) a symmetry of the collinearity triples sends it to a \(y\) for which some \(z\) lies outside their line. The [triple test](#from-the-symmetry-of-triples-to-translations) is unchanged.
@@ -836,7 +854,7 @@ The [joint criterion](SignedColReport.lean#L110) separates three conditions on a
 2. **Movement.** For every \(x\), some exact symmetry of the triple relation below takes \(x\) to a \(y\) with a point \(z\) outside their line. The condition refers to no mark or unit. The symmetry can depend on \(x\).
 3. **Shared column.** On some live axis \(k\), the [two placements](#two-comparisons-with-a-shared-column) are possible for every live axial target. This \(k\) can differ from the reference in step 1. The [change of reference](SignedColAxes.lean#L22) works before assuming either step 2 or step 3.
 
-The proposed equivalence is between these three conditions together and the existence of \(i,K,L\) satisfying `rax_solution Q i K L`. It does not claim that preserving an arbitrary binary relation supplies these three conditions.
+The equivalence is between these three conditions together and the existence of \(i,K,L\) satisfying `rax_solution Q i K L`. It does not claim that preserving an arbitrary binary relation supplies these three conditions.
 
 ### A change of origin visible to the triples
 
@@ -864,7 +882,7 @@ Choose \(g\) taking the blank to the first of two distinct live rows on one ray.
 
 ### Why both restrictions matter
 
-| Example in the draft | Ordinary geometry | Movement of triples | Shared column |
+| Example | Ordinary geometry | Movement of triples | Shared column |
 |---|---|---|---|
 | [Blank and four vertices of a square](SignedColReport.lean#L100) | Yes | Fails at the blank | Holds at the displayed axis |
 | [Earlier field extension with a skew imaginary unit](SignedFieldCol.lean#L41) | Yes | Holds | Fails on every live axis |
@@ -874,11 +892,11 @@ The [finite test](col_examples.py) checks all 1,024 symmetric five-point tables 
 
 An independent nine-point calculation uses the affine plane over the field of three elements. The program checks all \(9!\) permutations, obtaining 432 exact triple symmetries. Of these, 384 move the blank, 128 fix no point and 18 preserve each individual direction. Conjugating the half turn by each of the 384 moving symmetries gives a motion preserving directions and moving the blank. The two admissible paired actions fail the shared-column test at the negative of each live mark. This finite example is separate from the field extension in the table. A further check duplicates two names and tests all triples of placements of a saturated translation.
 
-The [fold into the returned tables](SignedColReport.lean#L127) retains the starting plane, the movement condition, the independent live axis and its shared placements. It also includes the common motion, shared placements at every live axis, and the intersection and equality rules. The [positive example](SignedColReport.lean#L152) uses the earlier constructed model. It supplies an existence witness within the draft, with no claim of uniqueness of that model. A proof from the primitive return requirement still has to produce the geometric, movement and shared-column conditions. Recording them does not discharge this obligation.
+The [fold into the returned tables](SignedColReport.lean#L127) retains the starting plane, the movement condition, the independent live axis and its shared placements. It also includes the common motion, shared placements at every live axis, and the intersection and equality rules. The [positive example](SignedColReport.lean#L152) uses the earlier constructed model. It supplies an existence witness in the formalization, with no claim of uniqueness of that model. A proof from the primitive return requirement still has to produce the geometric, movement and shared-column conditions. Recording them does not discharge this obligation.
 
 ## Deriving the slide from point comparisons
 
-The proposed [criterion](SignedShiftReport.lean#L44) replaces the supplied translation with an existence test on points. It keeps the following [geometric conditions](SignedShiftSite.lean#L23), called a site here.
+The [criterion](SignedShiftReport.lean#L44) replaces the supplied translation with an existence test on points. It keeps the following [geometric conditions](SignedShiftSite.lean#L23), called a site here.
 
 * The contact relation \(Q\) is symmetric and \(o\) has no contacts.
 * A perpendicular symmetry \(R\) sends \(f\) to \(e\). These two directions are unaligned.
@@ -897,7 +915,7 @@ Write \(x\sim_k y\) for agreement of the two contact rows on all radial probes a
 \]
 The new clause is \(\forall x\,\exists y\,F(x,y)\). In particular it does not quantify over motions, require an inverse, or ask for any reverse existence. The other site conditions still quantify over symmetries and paired motions.
 
-Here is how the draft uses the conditions together.
+Here is how the proof uses the conditions together.
 
 1. The [forward comparison](SignedShiftReading.lean#L61) applies to any two placements. If both inputs are axial, an off-axis point with the same axial reading supplies a common comparison.
 2. A [common contact](SignedShiftBack.lean#L42) of the two references gives a perpendicular direction. Adjusting the point on this direction and projecting onto the first axis produces a [predecessor of the blank](SignedShiftBack.lean#L105).
@@ -905,11 +923,11 @@ Here is how the draft uses the conditions together.
 4. [Reflection of readings](SignedShiftInverse.lean#L46) gives the reverse implication. The constructed [slide](SignedShiftPoint.lean#L74) carries \(o\) to \(e\). Every slide with those endpoints has [exactly the same output rows](SignedShiftPoint.lean#L95). Both [compositions with the converse](SignedShiftPoint.lean#L109) are equality of rows. Two names with identical contacts may still be distinct.
 5. The [existence equivalence](SignedShiftReport.lean#L23) works at any site. Equivalently one can supply a [total, onto, forward comparison map](SignedShiftReport.lean#L54) moving any blank row to any live row. The [record on both tables](SignedShiftReport.lean#L67) retains the starting conditions, the derived motion, both inverse laws and the recovered geometry.
 
-**Why simultaneous agreement matters.** Take a blank and four live vertices. Each live vertex touches itself and its two neighbours on a square. Let \(e,f\) be opposite. In the [five-point draft](SignedShiftFive.lean#L25), the site conditions hold and every point has a candidate under \(C\). The two candidates for \(f\) are the other two vertices. They disagree on a live reading, so no answer for \(f\) passes \(F\). The proposed [failure theorem](SignedShiftReport.lean#L86) rules out a solution for any choice of mark on this table.
+**Why simultaneous agreement matters.** Take a blank and four live vertices. Each live vertex touches itself and its two neighbours on a square. Let \(e,f\) be opposite. In the [five-point example](SignedShiftFive.lean#L25), the site conditions hold and every point has a candidate under \(C\). The two candidates for \(f\) are the other two vertices. They disagree on a live reading, so no answer for \(f\) passes \(F\). The [failure theorem](SignedShiftReport.lean#L86) rules out a solution for any choice of mark on this table.
 
 The [independent search](shift_examples.py) checks the 1,024 symmetric labeled five-point tables with a designated blank. Three admit sites, giving 12 ordered choices of axes. All 12 have candidates everywhere and none have compatible answers everywhere. For the positive test, exact Gaussian rational samples use the full-plane formula for agreement along a line. In 144 input cases the unique accepted output in the sample is \(x+e\). Explicit contacts distinguish the other 5,268 tested outputs for each sign, including 104 that require the off-axis comparison in this test. The arithmetic serves as an independent check and is absent from the point rule.
 
-The thirteen slide modules contain 67 proposed theorems and five definitions. The derivation of the slide and both inverse laws now uses the [one-pair condition and ordinary paired access](SignedShiftPlane.lean#L34). The [return to the earlier frame](SignedShiftSite.lean#L41) restores the shared-column test. The outstanding implication is from primitive exact reproduction to the geometric conditions and compatible point existence together. Recording the conditions after deriving the slide leaves that implication open. The finite search and source checks cannot verify the Lean proofs.
+The thirteen slide modules contain 67 theorems and five definitions. The derivation of the slide and both inverse laws now uses the [one-pair condition and ordinary paired access](SignedShiftPlane.lean#L34). The [return to the earlier frame](SignedShiftSite.lean#L41) restores the shared-column test. The outstanding implication is from primitive exact reproduction to the geometric conditions and compatible point existence together. Recording the conditions after deriving the slide leaves that implication open. The finite search and source checks cannot verify the Lean proofs.
 
 ## Recovering the unit from an arbitrary direction
 
@@ -919,7 +937,7 @@ The [new frame](SignedRayGrid.lean#L23) retains the symmetric contact relation \
 \]
 The point \(e\) now specifies a direction. We ask that \(e\) and \(f\) be unaligned. The Lean statement uses only the negation of alignment, which is defined by the contact relation.
 
-The proposed [existence criterion](SignedRayReport.lean#L35) is
+The [existence criterion](SignedRayReport.lean#L35) is
 \[
  \exists\, \iota,K,L\;\mathrm{Solution}(Q,\iota,K,L)
  \ \longleftrightarrow\
@@ -944,13 +962,13 @@ The [square calculation](SignedRayUnit.lean#L40) is an equality of rows. The ear
 
 **What the tables distinguish.** With the input points fixed, switching signs [negates the outputs on both tables](SignedRayReturn.lean#L27). The [constant rows](SignedRayReturn.lean#L40) distinguish the sign in either table. Thus the construction fixes the measured unit along the chosen direction, with two opposite representatives before a table is chosen. It does not pick a preferred direction. In the converse, the [admissible starting points](SignedRayEvery.lean#L77) are exactly all nonblank points of a relation admitting a solution. The [joint record](SignedRayReport.lean#L61) and [proof chain](SignedRayReport.lean#L80) include the geometric input again. This does not show that preserving comparisons alone supplies the frame.
 
-**Why separation still matters.** The [four-point draft](SignedRayTriangle.lean#L25) joins each of three active points to the other two and leaves a fourth point blank. The identity serves as the perpendicular symmetry. The slide exchanges the mark with the blank point and the other two points with one another. All required motions exist with \(f=e\), yet [no mark supports a solution](SignedRayReport.lean#L26). In particular, excluding the empty relation alone would be insufficient for this formulation.
+**Why separation still matters.** The [four-point example](SignedRayTriangle.lean#L25) joins each of three active points to the other two and leaves a fourth point blank. The identity serves as the perpendicular symmetry. The slide exchanges the mark with the blank point and the other two points with one another. All required motions exist with \(f=e\), yet [no mark supports a solution](SignedRayReport.lean#L26). In particular, excluding the empty relation alone would be insufficient for this formulation.
 
-The [independent enumeration](ray_examples.py) scans all 65,536 labeled binary relations on four points. Of the 215 symmetric relations with a blank row, 87 have repeated rows. Only the four labeled triangles admit a nonempty frame before separation, each with three choices of the starting point. The computation allows relations with multiple images. For bridges and slides it tests permutations of distinct rows, since equality of rows is preserved and reflected. For the one-way pairs it enumerates the first relation and tests the largest compatible second relation. A separate calculation with rational complex coordinates checked eight cases on four starting rays across the two signs of contact, 16 middle rows and 512 input pairs. These are finite tests of the proposed argument. Lean verification is pending.
+The [independent enumeration](ray_examples.py) scans all 65,536 labeled binary relations on four points. Of the 215 symmetric relations with a blank row, 87 have repeated rows. Only the four labeled triangles admit a nonempty frame before separation, each with three choices of the starting point. The computation allows relations with multiple images. For bridges and slides it tests permutations of distinct rows, since equality of rows is preserved and reflected. For the one-way pairs it enumerates the first relation and tests the largest compatible second relation. A separate calculation with rational complex coordinates checked eight cases on four starting rays across the two signs of contact, 16 middle rows and 512 input pairs. The finite tests complement the general Lean proof.
 
 **A concrete scale check.** In the coordinate example with \(h(x,y)=x_1\overline{y_1}+x_2\overline{y_2}\), take \(e=(3,4\mathrm i)\). Its squared length is 25. On the compact side \(h(k,e)=-1\) gives \(k=-e/25\) along this line. Multiplication by \(\mathrm i/5\) twice takes \(e\) to \(k\), and the middle point \(\mathrm i e/5\) has squared length 1. The partner multiplies by \(5\mathrm i\) and takes \(-\mathrm i e/5\) to \(e\) in both placements. On the other side \(k=e/25\), so the multipliers are \(1/5\) and \(5\). Reversing both multipliers gives the opposite middle point in each case. The numbers here illustrate the normalization after coordinates are available.
 
-**Scope of the reduction.** Each row below describes the draft implication. No new proof has been accepted into the kernel audit.
+**Scope of the reduction.** The kernel audit includes the implications in the table below.
 
 | Condition | Use in the construction | What a solution supplies |
 |---|---|---|
@@ -961,7 +979,7 @@ The [independent enumeration](ray_examples.py) scans all 65,536 labeled binary r
 | Distinct directions | Equivalent on this frame to excluding absence of all contacts within lines | [Recover separation on any such frame](SignedRayReturn.lean#L82) |
 | An incident level at the starting point | Removed for existence of some solution | [Normalize at the middle point](SignedRayMiddle.lean#L57). If the starting point itself must be the unit, [its level still matters](SignedFrameInput.lean#L50) |
 
-The two implications establish an equivalence within the proposed formalization if verified. Recording the input also requires a proof of it. The missing foundational step is a derivation of the remaining frame conditions from the more primitive return requirement.
+The two implications establish an equivalence in this formalization. Recording the input also requires a proof of it. The missing foundational step is a derivation of the remaining frame conditions from the more primitive return requirement.
 
 ## Two comparisons with a shared column
 
@@ -1012,9 +1030,9 @@ When \(b\) is nonblank, [take a square root](SignedRawProduct.lean#L45) \(r\) of
 
 ## Recovering the return from the table
 
-The draft separates a question about geometry from a question about names. Put \(Q=\mathrm{Links}(K)\) and write \(x\sim y\) when \(Q(x,t)\leftrightarrow Q(y,t)\) for every \(t\). The [rebuilding rule](SignedRebuild.lean#L24) uses the contacts, a coherent unit row and a marked geometric chart. It computes a table from lengths and uses the dual formula for the opposite orientation. **The existence of the chart is still in this rule.** Deriving that geometry from preservation of an arbitrary relation remains open.
+The proof separates a question about geometry from a question about names. Put \(Q=\mathrm{Links}(K)\) and write \(x\sim y\) when \(Q(x,t)\leftrightarrow Q(y,t)\) for every \(t\). The [rebuilding rule](SignedRebuild.lean#L24) uses the contacts, a coherent unit row and a marked geometric chart. It computes a table from lengths and uses the dual formula for the opposite orientation. **The existence of the chart is still in this rule.** Deriving that geometry from preservation of an arbitrary relation remains open.
 
-**On the original names.** The [proposed equivalence](SignedNameInput.lean#L37) recovers whole comparison together with the point test precisely when these conditions hold.
+**On the original names.** The [equivalence](SignedNameInput.lean#L37) recovers whole comparison together with the point test precisely when these conditions hold.
 
 * Rebuilding gives back every entry of \(K\).
 * A constant row names a unit \(e\) with \(\neg Q(e,e)\). This selects the compact orientation.
@@ -1039,7 +1057,7 @@ The negative input supplies the reciprocal reading of the opposite face. [Doubli
 
 ## Two readings in one column
 
-The [point formula](SignedLiteralPoints.lean#L10) uses one ternary relation \(K\), equality and quantifiers over points. This replaces the path clause only. **WholeComparison remains a separate input** and still quantifies over relations. The [draft equivalence](SignedPathPoints.lean#L67) uses the marked return supplied by whole comparison.
+The [point formula](SignedLiteralPoints.lean#L10) uses one ternary relation \(K\), equality and quantifiers over points. This replaces the path clause only. **WholeComparison remains a separate input** and still quantifies over relations. The [equivalence](SignedPathPoints.lean#L67) uses the marked return supplied by whole comparison.
 
 Read \(K(a,b,x)\) as a comparison with output \(x\). In the following explanation write the output as \(K(a,b)\). Identify the blank row \(o\) by absence of contact and read \(e=K(o,o)\), \(y=K(e,e)\). Construct the opposite \(j\) of \(y\) once. For each \(x=K(a,e)\), find one point \(d\). Set \(u=K(d,e)\), \(v=K(e,d)\) and let \(k\) be the opposite of \(v\). Require both equalities together.
 
@@ -1051,11 +1069,11 @@ Read \(K(a,b,x)\) as a comparison with output \(x\). In the following explanatio
 
 [Reduction to the column](SignedPathClosure.lean#L55) allows the two readings to recover a reversal, possibly at a different edge. The previous extension argument then handles every path and simultaneous storage for finite states. The recovered [product and response laws](SignedPointReport.lean#L129) together with the marked return can be recorded on the two tables and read back to obtain the column rule. The [geometry version](SignedPointReport.lean#L30) uses the same argument. Writing a record uses a proof of its contents. The [two constructed examples](SignedPointReport.lean#L105) aim to supply those witnesses with no field parameter and still disagree on the cube root of two.
 
-The draft treats the two clauses separately. The [NAND table](SignedPointReport.lean#L59) on two points passes the column test with a zero diagonal label. A marked return would require a fresh row outside those two points. The [skew example](SignedPointReport.lean#L49) has full comparison, growth, the history, bound and ordered products, yet fails the column test.
+The proof treats the two clauses separately. The [NAND table](SignedPointReport.lean#L59) on two points passes the column test with a zero diagonal label. A marked return would require a fresh row outside those two points. The [skew example](SignedPointReport.lean#L49) has full comparison, growth, the history, bound and ordered products, yet fails the column test.
 
 ### Keeping the same ordered pair
 
-To test a specific candidate without reselecting the edge, [four readings](SignedPathOrder.lean#L67) suffice in the draft under marked return alone. Let \(a=h(y,x)\), \(s=a-a^*\). [The Cayley construction](SignedPathCayley.lean#L46) gives a unit \(c\) satisfying \((1+s)c=1-s\). Use the motions \(1,-1,c,-c\) on the second argument. They depend only on the reference pair.
+To test a specific candidate without reselecting the edge, [four readings](SignedPathOrder.lean#L67) suffice under marked return alone. Let \(a=h(y,x)\), \(s=a-a^*\). [The Cayley construction](SignedPathCayley.lean#L46) gives a unit \(c\) satisfying \((1+s)c=1-s\). Use the motions \(1,-1,c,-c\) on the second argument. They depend only on the reference pair.
 
 If both pairs of readings give the reversed order, then \(ca=c^*a\). A zero pairing is already fixed. Otherwise cancellation gives \(c=c^*\). The unit then interchanges \(1+s\) and \(1-s\), so it fixes their nonzero sum and must be one. This forces \(s=0\). The two orders now agree. [Order recovery](SignedPathOrder.lean#L109) uses no temperature response. The order module now uses the earlier axial lemma `cayley_mate`. Its [source import graph](imports.tsv) covers 3,645 project modules. The separate [normalization argument](SignedPathRecovery.lean#L70) still uses one.
 
@@ -1069,7 +1087,7 @@ A motion is a total, onto relation preserving every comparison label. Centrality
 
 [The reduction](SignedPathClosure.lean#L77) uses the same closed path for identity and negation. Even testing a → e → e in this direction suffices for reversal. Conversely, the construction transports the recovered pair to the requested middle point b and treats the constant row separately. [The order argument](SignedPathOrder.lean#L109) resolves a possible swap without assuming a temperature response. [Recovery](SignedPathRecovery.lean#L34) supplies the response from the path rule under marked return and [carries the witness to both faces](SignedPathRecovery.lean#L92).
 
-[The proposed equivalence](SignedPathReport.lean#L36) still requires WholeComparison, which supplies the marked return. Recording the two conditions inside the solution does not discharge them. A constant table passes the path test alone. An earlier example passes whole comparison and growth but fails the path test.
+[The equivalence](SignedPathReport.lean#L36) still requires WholeComparison, which supplies the marked return. Recording the two conditions inside the solution does not discharge them. A constant table passes the path test alone. An earlier example passes whole comparison and growth but fails the path test.
 
 [The model comparison](SignedPathModels.lean#L68) reuses two constructed examples. Both would satisfy the joint rule and record the geometry. A cube root of the doubled unit exists in just one, obstructing a contact correspondence between any choices of faces. This limits uniqueness across tables. It leaves open uniqueness for fixed input data.
 
@@ -1077,13 +1095,13 @@ A motion is a total, onto relation preserving every comparison label. Centrality
 
 ## What growth must reproduce
 
-Assume the earlier marked return \(\mathrm{ReturnsAt}(K,e,f,o)\). Write \(Q=\mathrm{Links}(K)\) and \(D(K)\) for the standalone dual computed from \(K\). The drafts compare three requirements at the same mark.
+Assume the earlier marked return \(\mathrm{ReturnsAt}(K,e,f,o)\). Write \(Q=\mathrm{Links}(K)\) and \(D(K)\) for the standalone dual computed from \(K\). The proofs compare three requirements at the same mark.
 
 * Every nonblank point on the axis lies in every class containing \(e\) and closed under the [two crossings](SignedFrameData.lean#L27).
 * The [ordered product laws](SignedHeatAxis.lean#L52) hold and every point has a response at indices \((3,2)\). The product laws can be replaced by [one quarter-turn test](SignedHeatAxis.lean#L60).
 * On the two tables \(K,D(K)\), [one can read back the geometry](SignedReport.lean#L680) at \(e,o\). Its auxiliary transverse point can change.
 
-Here is the proposed argument. The original start condition already implies [commutation on rows](SignedStartAxis.lean#L30). The [crossing proof](SignedCrossRoots.lean#L36) then identifies closure with the existence of [square roots for all axial scalars](SignedStartAxis.lean#L38). The earlier sign and cycle theorems translate the square condition to the simultaneous tests above. The [return argument](SignedRevisitReturn.lean#L45) uses the original table’s agreement with the compact cubic, then recovers its other face from the symmetries. This keeps the given table on the original carrier.
+The argument uses the two tests together. The original start condition already implies [commutation on rows](SignedStartAxis.lean#L30). The [crossing proof](SignedCrossRoots.lean#L36) then identifies closure with the existence of [square roots for all axial scalars](SignedStartAxis.lean#L38). The earlier sign and cycle theorems translate the square condition to the simultaneous tests above. The [return argument](SignedRevisitReturn.lean#L45) uses the original table’s agreement with the compact cubic, then recovers its other face from the symmetries. This keeps the given table on the original carrier.
 
 The [alternative threshold test](SignedHeatAxis.lean#L73) pairs the identity probe with responses at \((2^{k+1}+1,2^{k+1})\) for arbitrarily large \(k\) at each point. These are response indices in the formal model. They give no physical temperature or absolute length calibration.
 
@@ -1091,7 +1109,7 @@ The [alternative threshold test](SignedHeatAxis.lean#L73) pairs the identity pro
 
 Let \(W_i\) be a family of finite states containing every finite subset in some member. The [local test](SignedRevisit.lean#L32) starts with \(x,e\in W_i\). Suppose a probe succeeds on \(K(x,e),K(e,e)\). In an enlarged state it must succeed on \(K(z,e),K(e,z)\) for a row \(z\) distinct from every old row. The state must retain the old points and contain \(z\) and both new outputs. Each request may be met in a different state.
 
-The proposed [equivalence](SignedRevisit.lean#L68) identifies this test with axis closure. For sufficiency, it is enough that every pair \(x,e\) occurs together. The earlier reduction to a marked column converts any successful probe to such a request. In the other direction, [a single fresh row](SignedRevisit.lean#L52) can match every probe on the requested pair and avoid even the old outputs. Taking [all finite states](SignedRevisit.lean#L86) avoids any countability assumption.
+The [equivalence](SignedRevisit.lean#L68) identifies this test with axis closure. For sufficiency, it is enough that every pair \(x,e\) occurs together. The earlier reduction to a marked column converts any successful probe to such a request. In the other direction, [a single fresh row](SignedRevisit.lean#L52) can match every probe on the requested pair and avoid even the old outputs. Taking [all finite states](SignedRevisit.lean#L86) avoids any countability assumption.
 
 For a nested sequence of finite states covering the carrier, the [synchronization result](SignedStages.lean#L65) is stronger. For each nonempty stage, every sufficiently late stage stores **all** ordered pairs of its outputs together, with one common bound and distinct fresh representatives. The time can depend on the old stage. The proof uses the earlier finite extension theorem and [preservation of its witnesses](SignedStages.lean#L31) under enlargement.
 
@@ -1116,13 +1134,13 @@ Indeed a square with zero imaginary part has a purely real or purely imaginary r
 \]
 If \(z+t=0\), use the signed real root at \(-t\). Otherwise \(2(x+t)\) has a nonzero real or imaginary square root. Divide \(z+t\) by that root. No ordering of the two possible signs of \(t\) is required.
 
-| Project plane | Geometric frame | What the draft finds |
+| Project plane | Geometric frame | Conclusion |
 |---|---|---|
 | [Constructed ordered line](SignedFieldObstruction.lean#L50) as the scalar field | Yes | Conjugation is trivial. No paired motion separates the two readings at any mark. |
 | [Earlier complex extension](SignedFieldGap.lean#L65) | Yes | A skew \(i\) exists. The scalar \(1+i\) lacks a square root. Its root would have norm whose square is 2. That norm is a ground-field square, contradicting the earlier [fourth-root obstruction](../../work-intrinsic-completion/GapTower.lean#L56). |
 | [Complexification of the constructed ordered line](SignedReport.lean#L650) | Yes | The earlier signed-square theorem gives closure, a solution at the standard mark and the recorded geometry on that specific carrier. |
 
-The [recording equivalence](SignedReport.lean#L632) works at the specified coordinate mark. The field arguments are separate comparisons. The general frame proof makes no field assumption. The examples distinguish a skew unit from closure under square roots. They leave the selection of a complete field and derivation from bare relational preservation open. All new declarations await Lean checks.
+The [recording equivalence](SignedReport.lean#L632) works at the specified coordinate mark. The field arguments are separate comparisons. The general frame proof makes no field assumption. The examples distinguish a skew unit from closure under square roots. They leave the selection of a complete field and derivation from bare relational preservation open. The combined replay includes these field comparisons.
 
 ## Lifting a symmetry from the two affine tables
 
@@ -1134,11 +1152,11 @@ For \(z=2x\), take any images \(u,p,v\) of \(x,z,y\). The [five positions](Signe
 \]
 The first three inputs to the cubics are self-adjoint. Their readings force \(p=2u\) on rows by anisotropy of the plane. The last two then recover \(h(x,y)=h(u,v)\). Totality supplies an image for \(z\), so the action need not be assumed additive. A restriction to a subset missing the doubled rows would require a separate argument.
 
-The [preserving extension](SignedTableLift.lean#L76) fixes the leading scalar up to row agreement. For an action exchanging the two arguments of each table, the [reversing extension](SignedTableReverse.lean#L84) conjugates the leading scalar. Each test is equivalent to its corresponding law on both homogeneous forms for that extension. The [plane consequences](SignedPlane.lean#L22) give coverage of all output rows, agreement and separation of rows, addition in both directions and linear or conjugate-linear scalar transport. These extensions supply the totality and form hypotheses used by the matrix results above. The construction leaves the determinant phases available.
+The [preserving extension](SignedTableLift.lean#L76) fixes the leading scalar up to row agreement. For an action exchanging the two arguments of each table, the [reversing extension](SignedTableReverse.lean#L85) conjugates the leading scalar. Each test is equivalent to its corresponding law on both homogeneous forms for that extension. The [plane consequences](SignedPlane.lean#L22) give coverage of all output rows, agreement and separation of rows, addition in both directions and linear or conjugate-linear scalar transport. These extensions supply the totality and form hypotheses used by the matrix results above. The construction leaves the determinant phases available.
 
 ## Cyclic measurements
 
-The [packet theorem](SignedPacket.lean#L74) transports the very same functions naming the diagonal and paired rows. A [finite family](SignedPacket.lean#L94) has witnesses by induction. For arbitrary index types, the claim compares the admissibility of given witnesses. It makes no infinite choice. Each [fixed expression](SignedPacket.lean#L107) has the same set of possible outputs. These include the outputs of the [Laplace determinant](SignedDeterminant.lean#L30) on any common ordered list of row and column indices. A function sensitive to representative names need not agree on two independently chosen packets.
+The [packet theorem](SignedPacket.lean#L76) transports the very same functions naming the diagonal and paired rows. A [finite family](SignedPacket.lean#L105) has witnesses by induction. For arbitrary index types, the claim compares the admissibility of given witnesses. It makes no infinite choice. Each [fixed expression](SignedPacket.lean#L118) has the same set of possible outputs. These include the outputs of the [Laplace determinant](SignedDeterminant.lean#L30) on any common ordered list of row and column indices. A function sensitive to representative names need not agree on two independently chosen packets.
 
 The [cycle formulas](SignedCycles.lean#L20) use nonzero denominators. Their [projective laws](SignedProjective.lean#L70) cancel a common multiplier, including when the numerator vanishes. Each simultaneous reversal conjugates both the normalized triangle and the cross ratio \(H(A,C)H(B,E)/(H(A,E)H(B,C))\). The [triangle orbit](SignedCycles.lean#L101) has one or two value rows even when the underlying point transformation has higher order. This statement applies along any supplied sequence of successive images. It does not choose an infinite sequence of representatives.
 
@@ -1146,11 +1164,11 @@ The [cycle formulas](SignedCycles.lean#L20) use nonzero denominators. Their [pro
 
 The [input theorem](SignedReport.lean#L488) starts at the existing [edgeReturn](../../work-intrinsic-return-row-coordinates/CoordInput.lean#L8) condition. It has substantive motion and comparison requirements. The [closed example](SignedReport.lean#L513) uses the existing constructed witness. The argument first derives the geometric statements and then records them on both tables. It does not discharge an arbitrary proposition by recording it.
 
-The length construction uses the homogeneous extension by a leading scalar. Its proof of equivalence uses the existing observation results. Deriving the geometric tests and the update rule from bare preservation of all relationships remains open. No classification of analytic spaces, identification with the complete complex field, or elimination of the Lean axioms follows from these drafts.
+The length construction uses the homogeneous extension by a leading scalar. Its proof of equivalence uses the existing observation results. Deriving the geometric tests and the update rule from bare preservation of all relationships remains open. The checked proofs use no axioms. Classification of analytic spaces, identification with the complete complex field and derivation of the Lean inference rules remain separate questions.
 
 The [crosswalk](history.tsv) retains all 155 earlier ledger entries in the CrossPole, QuadranceSpread and HermitianCycles namespaces.
 
-| Draft scope | Count | Meaning |
+| Historical scope | Count | Meaning |
 |---|---:|---|
 | Row analogue | 94 | Corresponding content in row arithmetic, with different Lean types |
 | Partial | 10 | A component or a restricted domain only |
@@ -1165,11 +1183,13 @@ The [division proof](SignedPair.lean#L23) applies to the recovered scalars, and 
 
 ## Checks performed without Lean
 
-The following checks use the Python standard library and run serially from the parent directory. With no options, `verify_exact.py` checks the saved source, inventory, compiler hash and receipt without invoking the compiler.
+The following checks use the Python standard library and run serially from the parent directory. With no options, `verify_exact.py` checks the smaller portable comparison and `paths/combined.py` checks the combined receipt and all three crosswalks. Both read saved evidence without invoking the compiler.
 
 ~~~sh
 python3 -B signed/check.py
 python3 -B signed/verify_exact.py
+python3 -B signed/verify_actions.py
+python3 -B paths/combined.py
 python3 -B signed/examples.py
 python3 -B signed/polar_examples.py
 python3 -B signed/cycle_examples.py
@@ -1203,7 +1223,7 @@ python3 -B signed/alt_examples.py
 python3 -B signed/admission_examples.py
 ~~~
 
-The [source check](check.py) compares 614 referenced earlier names to the existing proof index, records [source imports](imports.tsv), checks the explicit declaration inventory against the planned axiom commands and reconstructs the historical crosswalk. Its traversal reached 5,405 project modules and stopped at Init and Lean toolchain imports. It found no Mathlib import. Separate vocabulary checks restrict the standalone dual, path and column formulas to their binders, logical syntax and local clauses. The checks also inspect the order of the path and column quantifiers and compare the incidence diagram with the statement of the reflection lemma. Nine direct closure modules are checked for dependencies on the previous signed proofs on names, and the two contact diagram statements are compared with the literal formula. The comparison check fixes the two placements and their shared variables, restricts the imports of the forward argument and checks for direct use of scalar root extraction. The direction check compares the reduced frame to the earlier marked one, checks its local imports and inspects the statements about the two possible unit rows and all live starting points. The slide check fixes the point quantifiers, both inverse identities, the geometric conditions and the statements of the existence tests. It checks that the five-point example stays outside the general construction. The collinearity check fixes the logical formula, the quantifiers in the simultaneous test and the two failure statements. It checks that the movement argument has no dependency on the signed shared-column modules. The source check also compares the dependencies of thirty-three clauses, checks for three diagonal pair evaluations in the polarization formula and restricts direct mentions of the old table to contacts and unit names in reconstruction. It cannot establish elaboration, axiom dependencies of proof terms or kernel acceptance.
+The [source check](check.py) compares 653 referenced earlier names to the existing proof index, records [source imports](imports.tsv), checks the explicit declaration inventory against the planned axiom commands and reconstructs the historical crosswalk. Its traversal reached 5,422 project modules and stopped at Init and Lean toolchain imports. It found no Mathlib import. Separate vocabulary checks restrict the standalone dual, path and column formulas to their binders, logical syntax and local clauses. The checks also inspect the order of the path and column quantifiers and compare the incidence diagram with the statement of the reflection lemma. Nine direct closure modules are checked for dependencies on the previous signed proofs on names, and the two contact diagram statements are compared with the literal formula. The comparison check fixes the two placements and their shared variables, restricts the imports of the forward argument and checks for direct use of scalar root extraction. The direction check compares the reduced frame to the earlier marked one, checks its local imports and inspects the statements about the two possible unit rows and all live starting points. The slide check fixes the point quantifiers, both inverse identities, the geometric conditions and the statements of the existence tests. It checks that the five-point example stays outside the general construction. The collinearity check fixes the logical formula, the quantifiers in the simultaneous test and the two failure statements. It checks that the movement argument has no dependency on the signed shared-column modules. The source check also compares the dependencies of thirty-three clauses, checks for three diagonal pair evaluations in the polarization formula and restricts direct mentions of the old table to contacts and unit names in reconstruction. It cannot establish elaboration, axiom dependencies of proof terms or kernel acceptance.
 
 The [exact examples](examples.py) use Gaussian integers and fractions as an independent check. The 125 triples over \(0,1,-1,i,-i\) give 15,625 ordered pairs. Of these, 745 are dependent. Across both signs there are 23,840 normalized cases and 7,410 exclusions. Of the exclusions, 3,160 still allow a projection with a null input. The residual exchange test applies in 18,880 cases. Another 4,096 affine pairs include 178 reciprocal poles and 170 compact zeros. The examples also check the signed Gram determinant against the pole norm.
 
@@ -1237,7 +1257,7 @@ The [displacement tests](feedback_examples.py) use 41 points, both signs and eve
 
 In the [mixed cubic tests](mixed_cubic_examples.py) the 41-point sample retains the unit, contacts, diagonal values, equality partition, all 32 point actions and both round trips using coordinate reciprocal. Each face changes at 784 positions. On the 21 shifted inputs the mixed cubic passes all 441 product tests and the quarter-turn test. The trace detects its 12 departures there. Full reversal preserves every trace and fails the turn test at 20 of the 21 inputs. These are finite calculations. They do not test the full quantified dual operation or prove the general criterion.
 
-The [exchange tests](transport_examples.py) use the coordinate response on 41 points. Two names for each point give 6,724 named positions. Connecting them by exchanges in two frames gives 21 classes, exactly the partition obtained independently from the pairing. Intermediate positions and scalar probes can leave the grid. The label procedure reproduces 882 scalar products. There are 1,248 nonzero pairings and 433 orthogonal positions. The reversible construction uses a transverse direction 336 times and passes 4,992 inverse checks. Using the first labels to rebuild the responses gives 8,405 matching movements and leaves all 1,681 second-pass labels unchanged. The finite reconstruction obtains the two coordinates of the output from a frame and checks two additional directions. The general draft quantifies over every direction.
+The [exchange tests](transport_examples.py) use the coordinate response on 41 points. Two names for each point give 6,724 named positions. Connecting them by exchanges in two frames gives 21 classes, exactly the partition obtained independently from the pairing. Intermediate positions and scalar probes can leave the grid. The label procedure reproduces 882 scalar products. There are 1,248 nonzero pairings and 433 orthogonal positions. The reversible construction uses a transverse direction 336 times and passes 4,992 inverse checks. Using the first labels to rebuild the responses gives 8,405 matching movements and leaves all 1,681 second-pass labels unchanged. The finite reconstruction obtains the two coordinates of the output from a frame and checks two additional directions. The general theorem quantifies over every direction.
 
 Conjugating just the readings for which neither input has unit norm changes 736 cells on each face. The altered tables retain the entire sampled unit column, contacts, diagonal readings, moduli, adjoint reversal, all 32 point symmetries and both coordinate round trips. Reversible exchanges detect all 736 changed compact entries. This tests a specific supplied response on coordinates. It does not enumerate the possible response families of a finite contact graph.
 

@@ -28,14 +28,14 @@ theorem hs_anisotropic (w : rw_marked Q e o f M D P) :
     have ao := ((am_zero w prod).mp z.1).elim id (aq_star_zero w ai).mp
     exact ⟨ao,(ah_anisotropic w xx).mp (am_trans vt z.2)⟩
   rintro ⟨ao,xo⟩
-  have z := ((an_group w).reversible.zero (ra_origin w) o).1
+  have z := ((an_group w).reversible.toProbeSum.zero (ra_origin w) o).1
   exact ⟨o,o,o,o,.inl ⟨ao,am_refl⟩,.inl ⟨ao,am_refl⟩,
     ap_compat w (ap_zero w x) (am_rev xo) am_refl am_refl,am_refl,z⟩
 
 theorem hp_compact_null (w : rw_marked Q e o f M D P) (xa : hp_coords Q e o f A x) :
     hs_pair Q e o true A.1 x A.1 x o ↔ hp_same Q A (o,o,o) := by
   obtain ⟨h,_,bf,sum⟩ := xa
-  have z := ((an_group w).reversible.zero (ra_origin w) o).1
+  have z := ((an_group w).reversible.toProbeSum.zero (ra_origin w) o).1
   have eq := av_same w sum bf h.2.1 z am_zero_left (am_null w)
   exact (hs_anisotropic w).trans
     ⟨fun p => ⟨p.1,eq.mp p.2⟩,fun p => ⟨p.1,eq.mpr p.2⟩⟩

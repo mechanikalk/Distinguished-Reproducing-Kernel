@@ -25,7 +25,7 @@ variable {K L : X → X → X → Prop}
 theorem hs_unit_rise (w : rw_marked Q e o f M D P)
     (px : ro_positive Q e o x) (hit : ac_compact Q e o x e y) :
     ro_positive Q e o y ∧ ro_less Q e o x y := by
-  obtain ⟨t,et⟩ := (an_group w).reversible.total e x
+  obtain ⟨t,et⟩ := (an_group w).reversible.toProbeSum.total e x
   have pe := ro_unit w
   have pt := ro_rise w pe.1 px et
   obtain ⟨a,cube⟩ := cq_eval w pt

@@ -17,7 +17,7 @@ variable {e o f a b c d i j k l m n p q r s t u v x y z : X}
 variable {A B C G H J N U V : X → X → Prop} {R S T : X → X → Prop}
 variable {K L : X → X → X → Prop}
 
-open MotionTest Fibres ContactsTest Readings Probes
+open Fibres ContactsTest Probes
 open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
 open Release RayCycle RowsTurn Temperature Ordered PolarCode
 open EdgeTest Positive ScriptSign ReversalAxis
@@ -29,7 +29,7 @@ theorem hs_raw_add (w : rw_marked Q e o f M D P) (live : ¬ Origin Q i)
     (xy : IntrinsicSum Q x y a) (uv : IntrinsicSum Q u v b) : Same Q i a b := by
   obtain ⟨r,ui,_⟩ := ap_total w u i
   obtain ⟨s,vi,_⟩ := ap_total w v i
-  obtain ⟨_,rs⟩ := (an_group w).reversible.total r s
+  obtain ⟨_,rs⟩ := (an_group w).reversible.toProbeSum.total r s
   exact ap_equal w live (ap_add w (ap_change w ui xu) (ap_change w vi yv) xy rs)
     (ap_add w ui vi uv rs)
 
@@ -51,11 +51,11 @@ theorem hs_raw_mirror (w : rw_marked Q e o f M D P) (rx : Aligned Q e x) :
       ∀ t, Same Q i z t → Same Q j y t → Same Q d o t) ↔
     IntrinsicSum Q x y o := by
   have g := an_group w
-  have zero := g.reversible.zero g.origin
+  have zero := g.reversible.toProbeSum.zero g.origin
   constructor
   · rintro ⟨i,j,d,z,ni,nj,nd,cut,ox,oy,oz,xz,finish⟩
-    obtain ⟨p,xy⟩ := g.reversible.total x y
-    obtain ⟨t,zy⟩ := g.reversible.total z y
+    obtain ⟨p,xy⟩ := g.reversible.toProbeSum.total x y
+    obtain ⟨t,zy⟩ := g.reversible.toProbeSum.total z y
     have ip := hs_raw_add w ni ox oy (zero o).1 xy
     have it := hs_raw_add w ni (fun _ _ => Iff.rfl) oy (zero z).2 zy
     have jt := hs_raw_add w nj oz (fun _ _ => Iff.rfl) (zero y).1 zy
@@ -70,7 +70,7 @@ theorem hs_raw_mirror (w : rw_marked Q e o f M D P) (rx : Aligned Q e x) :
   have ry := am_closed w ((an_left w en).mpr xy) rx
   have flat {a : X} (ra : Aligned Q e a) : ap_value Q e o a f o :=
     (ap_coordinates w (zero a).2 am_zero_left ra).2
-  obtain ⟨d,ed⟩ := g.reversible.total e f
+  obtain ⟨d,ed⟩ := g.reversible.toProbeSum.total e f
   have nd : ¬ Origin Q d := by
     intro blank
     have ee := ah_add_right w (ap_scalar w am_unit) (flat am_unit) ed (zero e).2

@@ -54,7 +54,7 @@ theorem hs_add_right (w : rw_marked Q e o f M D P)
     (ij : IntrinsicSum Q i j k) : hs_form Q e o sign T W k := by
   obtain ⟨a,_,ia,_⟩ := am_star_total w (hs_axis w h)
   obtain ⟨b,_,jb,_⟩ := am_star_total w (hs_axis w g)
-  obtain ⟨_,ab⟩ := (an_group w).reversible.total a b
+  obtain ⟨_,ab⟩ := (an_group w).reversible.toProbeSum.total a b
   exact hs_swap w (hs_add w (hs_swap w h ia) (hs_swap w g jb) uv xy ab)
     (am_star_rev w (ap_star_add w ia jb ij ab))
 
@@ -69,14 +69,14 @@ theorem hs_force_sum (w : rw_marked Q e o f M D P)
   have ru := hs_image_axis w law au ra
   have rv := hs_image_axis w law bv rb
   have rc := hs_image_axis w law cw (an_sum_axis w ra rb ab)
-  obtain ⟨i,uv⟩ := (an_group w).reversible.total U.1 V.1
-  obtain ⟨j,pq⟩ := (an_group w).reversible.total U.2 V.2
+  obtain ⟨i,uv⟩ := (an_group w).reversible.toProbeSum.total U.1 V.1
+  obtain ⟨j,pq⟩ := (an_group w).reversible.toProbeSum.total U.2 V.2
   have eq := hs_compare w sign (U := (i,j)) (V := W) (an_sum_axis w ru rv uv) rc (by
     intro T rt
     obtain ⟨F,rf,ft⟩ := onto T rt
     obtain ⟨a,af⟩ := hs_total w sign ra rf A.2 F.2
     obtain ⟨b,bf⟩ := hs_total w sign rb rf B.2 F.2
-    obtain ⟨c,sum⟩ := (an_group w).reversible.total a b
+    obtain ⟨c,sum⟩ := (an_group w).reversible.toProbeSum.total a b
     exact ⟨c,hs_add_right w (W := (i,j)) ((law au ft a).mp af) ((law bv ft b).mp bf) uv pq sum,
       (law cw ft c).mp (hs_add w af bf ab xy sum)⟩)
   exact ⟨(ag_rows w am_refl am_refl eq.1).mp uv,(ag_rows w am_refl am_refl eq.2).mp pq⟩

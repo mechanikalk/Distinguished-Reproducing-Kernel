@@ -29,11 +29,11 @@ theorem hs_ray_outputs (w : rw_marked Q i o f M D P)
     (ij : IntrinsicSum Q i j o) (zz : IntrinsicSum Q z a o) (x y : X) :
     (K x y z ↔ K' x y a) ∧ (L x y z ↔ L' x y a) := by
   have g := (an_map w).1
-  obtain ⟨u,xu⟩ := g.1.1 x
-  obtain ⟨v,yv⟩ := g.1.1 y
+  obtain ⟨u,ux⟩ := g.1.2.1 x
+  obtain ⟨v,vy⟩ := g.1.2.1 y
   obtain ⟨first,second⟩ := hs_name_carry s t (hs_ray_neg w) ij
-  obtain ⟨left,right⟩ := hs_orbit_entries s g xu yv z
-  exact ⟨left.trans (first xu yv zz),right.trans (second xu yv zz)⟩
+  obtain ⟨left,right⟩ := hs_orbit_entries s g ux vy z
+  exact ⟨left.symm.trans (first ux vy zz),right.symm.trans (second ux vy zz)⟩
 
 /-- Either table recognizes the chosen sign by its constant rows.
     None of the constant outputs of the other orientation can agree. -/

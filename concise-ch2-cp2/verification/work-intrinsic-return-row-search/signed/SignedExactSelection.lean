@@ -63,8 +63,8 @@ theorem hs_exact_equations (s : rax_solution Q e K L) :
         SameRow Q i c ∧ SameRow Q j c) ∧
       (∀ i, rd_height Q e o i ↔ SameRow Q i c) := by
   obtain ⟨⟨o,f,M,D,P,w⟩,obs⟩ := rax_recover.mp s
-  obtain ⟨b,ee⟩ := (an_group w).reversible.total e e
-  obtain ⟨c,be⟩ := (an_group w).reversible.total b e
+  obtain ⟨b,ee⟩ := (an_group w).reversible.toProbeSum.total e e
+  obtain ⟨c,be⟩ := (an_group w).reversible.toProbeSum.total b e
   refine ⟨o,b,c,ra_origin w,ee,be,fun _ _ => (rax_literal w).trans (rax_formula w),?_,?_,
     fun _ => rd_height_iff w ee be⟩
   · intro U V

@@ -24,7 +24,7 @@ theorem hs_group_zero (w : rw_marked Q e o f M D P)
     hs_half K x x ↔ SameRow Q x o := by
   refine (hs_group_opposite w first second x x).trans ⟨fun h => (an_fixed w h).mp am_refl,?_⟩
   intro xo
-  exact (ag_rows w xo xo am_refl).mpr ((an_group w).reversible.zero (ra_origin w) o).1
+  exact (ag_rows w xo xo am_refl).mpr ((an_group w).reversible.toProbeSum.zero (ra_origin w) o).1
 
 /-- Orthogonality is recognizable by the same group, even when a
     point is zero. One symmetry must perform both tasks. -/

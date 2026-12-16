@@ -41,7 +41,7 @@ theorem hs_trace_square (w : rw_marked Q e o f M D P)
   obtain ⟨p',star,sum⟩ := qt
   have rq := am_star_axis w qp
   have rn := am_closed w qn (am_star_axis w (am_star_rev w qp))
-  obtain ⟨u,ee⟩ := (an_group w).reversible.total e e
+  obtain ⟨u,ee⟩ := (an_group w).reversible.toProbeSum.total e e
   have nu := aq_comm w ((ri_double w ee).mpr nn) rn
   have qp' := am_move w qn am_refl (am_star_congr w qp star am_refl) am_refl
   exact hs_trace_step w star sum qp' (am_one_right w rq) qq
@@ -52,10 +52,10 @@ theorem hs_opposite_traces (w : rw_marked Q e o f M D P)
     IntrinsicSum Q k l o := by
   obtain ⟨a,xa,xs⟩ := xk
   obtain ⟨b,yb,ys⟩ := yl
-  obtain ⟨c,ab⟩ := (an_group w).reversible.total a b
+  obtain ⟨c,ab⟩ := (an_group w).reversible.toProbeSum.total a b
   have co := am_star_congr w (ap_star_add w xa yb xy ab) am_star_zero am_refl
   exact raq_medial w xy ((ag_rows w am_refl am_refl co).mp ab) xs ys
-    ((an_group w).reversible.zero (ra_origin w) o).1
+    ((an_group w).reversible.toProbeSum.zero (ra_origin w) o).1
 
 /-- The two squared traces add to four times q q*. The traces
     of the squares of q and i q cancel by the opposite relation. -/
@@ -77,12 +77,12 @@ theorem hs_trace_norm_of (w : rw_marked Q e o f M D P)
   obtain ⟨l,yl⟩ := hs_trace_total w (am_closed w square rr)
   obtain ⟨a,tt,_⟩ := am_total w (am_star_axis w (hs_trace_axis w qt).2) t
   obtain ⟨b,ss,_⟩ := am_total w (am_star_axis w (hs_trace_axis w rs).2) s
-  obtain ⟨d,nn⟩ := (an_group w).reversible.total n n
-  obtain ⟨c,dd⟩ := (an_group w).reversible.total d d
+  obtain ⟨d,nn⟩ := (an_group w).reversible.toProbeSum.total n n
+  obtain ⟨c,dd⟩ := (an_group w).reversible.toProbeSum.total d d
   have dk := hs_trace_square w qp qn qt qq xk nn tt
   have dl := hs_trace_square w rv rn rs square yl nn ss
   exact ⟨a,b,c,d,tt,ss,raq_medial w dd (hs_opposite_traces w xy xk yl) dk dl
-    ((an_group w).reversible.zero (ra_origin w) c).2,nn,dd⟩
+    ((an_group w).reversible.toProbeSum.zero (ra_origin w) c).2,nn,dd⟩
 
 #print axioms hs_trace_norm
 #print axioms hs_trace_norm_unique

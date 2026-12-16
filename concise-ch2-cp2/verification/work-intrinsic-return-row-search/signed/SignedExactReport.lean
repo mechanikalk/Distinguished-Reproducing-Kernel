@@ -1,4 +1,9 @@
-import SignedExactSelection
+import SignedExactNull
+import SignedExactRotation
+import SignedExactSquareGap
+import SignedExactTruth
+import SignedExactExchangeReturn
+import SignedExactAdmission
 import SignedExactExample
 import SignedExactFour
 

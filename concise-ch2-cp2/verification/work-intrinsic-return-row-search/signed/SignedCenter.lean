@@ -38,10 +38,10 @@ theorem hs_central_perp (w : rw_marked Q e o f M D P)
     (c : hs_central K R) (ek : R e k) (rk : Aligned Q e k)
     (xy : R x y) (xe : ap_value Q e o x e o) : am_mul Q e o k x y := by
   have g := an_group w
-  have zero := g.reversible.zero g.origin
+  have zero := g.reversible.toProbeSum.zero g.origin
   obtain ⟨a,ax⟩ := hs_central_ray w first second c xy
   have ye := ap_linear w xe ax (am_zero_right w (ad_axis w ax))
-  obtain ⟨z,ex⟩ := g.reversible.total e x
+  obtain ⟨z,ex⟩ := g.reversible.toProbeSum.total e x
   obtain ⟨v,zv⟩ := c.1.total z
   have ky := (hs_action_linear w first second c.1).2.2.1 ek xy zv ex
   obtain ⟨t,tz⟩ := hs_central_ray w first second c zv

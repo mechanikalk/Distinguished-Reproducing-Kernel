@@ -18,7 +18,7 @@ variable {e o f a b c d i j k l m n p q r s t u v x y z : X}
 variable {A B C G H J N U V : X → X → Prop} {R S T : X → X → Prop}
 variable {K L : X → X → X → Prop}
 
-open MotionTest Fibres ContactsTest Readings Probes
+open Fibres ContactsTest Probes
 open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
 open Release RayCycle RowsTurn Temperature Ordered PolarCode
 open EdgeTest Positive ScriptSign ReversalAxis
@@ -77,7 +77,7 @@ theorem hs_name_duplicate (s : rax_solution (Links K) e K L)
     intro a b ra ba
     have aa := (ir_aligned d de (show F a (read a) from rfl)).mp (rw_align ra)
     have row := (ir_push_row d (show F b (read b) from rfl)
-      (show F a (read a) from rfl)).mpr
+      (show F a (read a) from rfl)).mp
     have same : SameRow (Links K) (read b) (read a) := row ba
     obtain ⟨u,ru,ua⟩ := aa
     have eq : read b=read a :=

@@ -26,17 +26,17 @@ theorem hs_alt_corner (s : hs_local_plane Q e o f R)
     (slide : Slide Q f N) (oe : N o e) (no : N n o)
     (fb : Aligned Q f b) (p : sc_pair Q A B)
     (nv : A n v) (bw : A b u) (ve : Q v e) (ub : Q u b) : False := by
-  obtain ⟨x,bx⟩ := slide.total b
+  obtain ⟨x,bx⟩ := slide.toParallel.total b
   have ne := (hs_shift_marks s).1
   have en := (hs_shift_line s n).mp (fun t r q => s.2.1 t ((slide.along no t r).mp q))
   have eb := (hs_shift_dual s b).mpr fb
-  have ex := (slide.compare ne oe bx).mp (hs_col_equal (fun t _ => s.2.1 t) eb)
+  have ex := (slide.toParallel.compare ne oe bx).mp (hs_col_equal (fun t _ => s.2.1 t) eb)
   have vx := (hs_read_aligned s.1 ex ((p.1.2.2 nv e).mp en)).mp ve
   have ux := (hs_read_aligned s.1 (slide.along bx) ((p.1.2.2 bw f).mp fb)).mp ub
   obtain ⟨t,tx⟩ := p.2.1.2.1 x
   have nb := rb_shift_meet s.1 ((p.2.2 nv tx).mpr vx) ((p.2.2 bw tx).mpr ux)
   have nx : ¬ Origin Q x := fun z => z v (s.1 _ _ vx)
-  have ox := (slide.compare nx no bx).mp (rsl_read s.1 (sc_swap s.1 p) tx nb)
+  have ox := (slide.toParallel.compare nx no bx).mp (rsl_read s.1 (sc_swap s.1 p) tx nb)
   obtain ⟨a,xa,hit⟩ := hs_col_axis s nx
   exact s.2.1 a (((rw_same s.1).mpr ox a (rw_line.mpr xa)).mpr hit)
 
@@ -81,7 +81,7 @@ theorem hs_alt_phase (s : hs_local_plane Q e o f R)
     (slide : Slide Q f N) (oe : N o e) (test : hs_interchange Q e)
     (comm : hs_pair_order Q) :
     ∃ P T i j, pmv_pair Q P T ∧ P e i ∧ T j e ∧ ¬ SameRow Q i j := by
-  obtain ⟨n,no⟩ := slide.onto o
+  obtain ⟨n,no⟩ := slide.toParallel.onto o
   obtain ⟨A,B,v,u,t,p,nv,ve,fu,nu,ut,tf⟩ := hs_alt_targets s slide oe no
   obtain ⟨H,G,b,h,fb,bu⟩ := hs_alt_root s test fu nu
   obtain ⟨i,ei⟩ := h.1.1 e

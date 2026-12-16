@@ -46,7 +46,7 @@ theorem hs_infty_total (w : rw_marked Q e o f M D P) (sign : Bool) (y v : X) :
 
 theorem hs_at_origin (w : rw_marked Q e o f M D P) (sign : Bool) (y : X) :
     hs_pair Q e o sign e o e y e := by
-  have zero := (an_group w).reversible.zero (ra_origin w)
+  have zero := (an_group w).reversible.toProbeSum.zero (ra_origin w)
   have so : hs_sign Q o sign o o := by
     cases sign with
     | true => exact am_refl
@@ -59,11 +59,11 @@ theorem hs_chart_split (w : rw_marked Q e o f M D P)
     (h : hs_pair Q e o sign a x e y q) :
     ∃ t, hs_pair Q e o sign t x e y o ∧ IntrinsicSum Q q t a := by
   have g := an_group w
-  have zero := g.reversible.zero g.origin
+  have zero := g.reversible.toProbeSum.zero g.origin
   have rq := hs_axis w h
   obtain ⟨t,qt⟩ := g.reversible.onto q a
   obtain ⟨b,tail⟩ := hs_total w sign (az_diff_axis w rq (hs_args w h).1 qt) am_unit x y
-  obtain ⟨u,qb⟩ := g.reversible.total q b
+  obtain ⟨u,qb⟩ := g.reversible.toProbeSum.total q b
   have head := hs_first w (hs_at_origin w sign y) (am_one_right w rq)
     (am_zero_right w rq) (am_one_right w rq)
   have uq := hs_unique w (hs_add w head tail qt (zero x).1 qb) h
@@ -73,7 +73,7 @@ theorem hs_chart_split (w : rw_marked Q e o f M D P)
 theorem hs_increment_iff (w : rw_marked Q e o f M D P)
     (h : hs_pair Q e o sign a x e y q) :
     hs_increment Q e o sign y s v a x b z ↔ am_mul Q e o q s b ∧ am_mul Q e o q v z := by
-  have zero := (an_group w).reversible.zero (ra_origin w)
+  have zero := (an_group w).reversible.toProbeSum.zero (ra_origin w)
   constructor
   · intro inc
     have out : ∃ r, hs_pair Q e o sign a x e y r ∧ am_mul Q e o r s b ∧ am_mul Q e o r v z := by
@@ -128,7 +128,7 @@ theorem hs_increment_undo (w : rw_marked Q e o f M D P)
   intro inc
   obtain ⟨q,h⟩ := hs_total w sign ra am_unit x y
   have tail := hs_increment_quiet w rc hor inc
-  have eq := hs_add w h tail ab xz ((an_group w).reversible.zero (ra_origin w) q).2
+  have eq := hs_add w h tail ab xz ((an_group w).reversible.toProbeSum.zero (ra_origin w) q).2
   exact (hs_increment_iff w h).mpr ((hs_increment_iff w eq).mp inc)
 
 /-- Given a target, subtract the increment computed at the target.

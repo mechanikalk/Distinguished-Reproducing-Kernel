@@ -1,3 +1,5 @@
+import Init.Prelude
+import Init.Data.Nat.Basic
 import SignedMirror
 
 set_option autoImplicit false
@@ -84,12 +86,21 @@ theorem hs_packet_iff (w : rw_marked Q e o f M D P)
 theorem hs_finite {n : Nat} {S : Type} (test : Fin n → S → Prop)
     (each : ∀ i, ∃ s, test i s) : ∃ values : Fin n → S, ∀ i, test i (values i) := by
   induction n with
-  | zero => exact ⟨Fin.elim0,fun i => Fin.elim0 i⟩
+  | zero =>
+    have empty (i : Fin 0) : False := Nat.not_lt_zero i.val i.isLt
+    exact ⟨fun i => (empty i).elim,fun i => (empty i).elim⟩
   | succ n ih =>
-    obtain ⟨s,first⟩ := each 0
-    obtain ⟨rest,others⟩ := ih (fun i => test i.succ) (fun i => each i.succ)
-    let values : Fin (n+1) → S := fun i => Fin.cases (motive := fun _ => S) s rest i
-    exact ⟨values,fun i => Fin.cases (motive := fun j => test j (values j)) first others i⟩
+    let next : Fin n → Fin (n+1) := fun i => ⟨i.val.succ,Nat.succ_le_succ i.isLt⟩
+    obtain ⟨s,first⟩ := each ⟨0,Nat.zero_lt_succ n⟩
+    obtain ⟨rest,others⟩ := ih (fun i => test (next i)) (fun i => each (next i))
+    let values : Fin (n+1) → S := fun i =>
+      Nat.casesOn (motive := fun k => k < n+1 → S) i.val
+        (fun _ => s) (fun k h => rest ⟨k,Nat.lt_of_succ_lt_succ h⟩) i.isLt
+    refine ⟨values,?_⟩
+    rintro ⟨k,h⟩
+    cases k with
+    | zero => exact first
+    | succ k => exact others ⟨k,Nat.lt_of_succ_lt_succ h⟩
 
 theorem hs_packet_total (w : rw_marked Q e o f M D P) (sign : Bool)
     {n : Nat} (points : Fin n → X × X) (valid : ∀ i, Aligned Q e (points i).1) :
@@ -123,7 +134,7 @@ theorem hs_minus_left (w : rw_marked Q e o f M D P)
     (jk : IntrinsicSum Q j k i) : hs_pair Q e o sign d v c z k := by
   have rd := az_diff_axis w (hs_args w g).1 (hs_args w h).1 bd
   obtain ⟨l,dl⟩ := hs_total w sign rd (hs_args w h).2 v z
-  obtain ⟨_,jl⟩ := (an_group w).reversible.total j l
+  obtain ⟨_,jl⟩ := (an_group w).reversible.toProbeSum.total j l
   have eq := hs_unique w (hs_add w g dl bd yv jl) h
   have lk := (an_group w).cancel jl jk eq
   obtain ⟨a',b',c',d',s',m',p',t',sum⟩ := dl
@@ -135,7 +146,7 @@ theorem hs_minus_right (w : rw_marked Q e o f M D P)
     (jk : IntrinsicSum Q j k i) : hs_pair Q e o sign c z d v k := by
   obtain ⟨j',_,jj,_⟩ := am_star_total w (hs_axis w g)
   obtain ⟨k',_,kk,_⟩ := am_star_total w (az_diff_axis w (hs_axis w g) (hs_axis w h) jk)
-  obtain ⟨i',sum⟩ := (an_group w).reversible.total j' k'
+  obtain ⟨i',sum⟩ := (an_group w).reversible.toProbeSum.total j' k'
   have ii := ap_star_add w jj kk jk sum
   exact hs_swap w (hs_minus_left w (hs_swap w h ii) (hs_swap w g jj) bd yv sum)
     (am_star_rev w kk)

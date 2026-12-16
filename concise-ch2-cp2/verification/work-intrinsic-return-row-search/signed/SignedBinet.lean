@@ -25,8 +25,8 @@ theorem hp_dot_total (w : rw_marked Q e o f M D P)
   obtain ⟨i,ai,_⟩ := am_total w h.1 U.1
   obtain ⟨j,bj,_⟩ := am_total w h.2.1 U.2.1
   obtain ⟨k,ck,_⟩ := am_total w h.2.2 U.2.2
-  obtain ⟨t,jk⟩ := (an_group w).reversible.total j k
-  obtain ⟨r,it⟩ := (an_group w).reversible.total i t
+  obtain ⟨t,jk⟩ := (an_group w).reversible.toProbeSum.total j k
+  obtain ⟨r,it⟩ := (an_group w).reversible.toProbeSum.total i t
   exact ⟨r,i,j,k,t,ai,bj,ck,jk,it⟩
 
 theorem hp_dot_swap (w : rw_marked Q e o f M D P)
@@ -64,20 +64,20 @@ theorem hp_binet (w : rw_marked Q e o f M D P)
   obtain ⟨m₀₁,m₁₀,h₀₁,h₁₀,s₂⟩ := hp_cross_pair w hv.1 hv.2.1 ab.2.2 uv.2.2
     a₀ b₀ a₁ b₁ x₀ y₀ x₁ y₁ c₂
   have g := an_group w
-  obtain ⟨r₀,row₀⟩ := g.reversible.total m₀₁ m₀₂
-  obtain ⟨r₁,row₁⟩ := g.reversible.total m₁₀ m₁₂
-  obtain ⟨r₂,row₂⟩ := g.reversible.total m₂₀ m₂₁
-  obtain ⟨v,col⟩ := g.reversible.total m₁₀ m₂₀
-  obtain ⟨z,last⟩ := g.reversible.total v d₀
+  obtain ⟨r₀,row₀⟩ := g.reversible.toProbeSum.total m₀₁ m₀₂
+  obtain ⟨r₁,row₁⟩ := g.reversible.toProbeSum.total m₁₀ m₁₂
+  obtain ⟨r₂,row₂⟩ := g.reversible.toProbeSum.total m₂₀ m₂₁
+  obtain ⟨v,col⟩ := g.reversible.toProbeSum.total m₁₀ m₂₀
+  obtain ⟨z,last⟩ := g.reversible.toProbeSum.total v d₀
   have mid := raq_medial w col s₀ row₁ row₂ last
   have top := raq_medial w s₂ (an_swap w s₁) row₀ col (an_swap w dt)
   have all := az_rotate w top last (an_swap w dr)
   have p₀ := hp_minor_right w h₀ (hp_minor_right w h₀₁ h₀₂ x₁₂ y₁₂ row₀)
-    xk yl (g.reversible.zero g.origin r₀).1
+    xk yl (g.reversible.toProbeSum.zero g.origin r₀).1
   have p₁ := hp_minor_right w h₁₀
-    (hp_minor_right w h₁ h₁₂ x₁₂ y₁₂ (g.reversible.zero g.origin m₁₂).1) xk yl row₁
+    (hp_minor_right w h₁ h₁₂ x₁₂ y₁₂ (g.reversible.toProbeSum.zero g.origin m₁₂).1) xk yl row₁
   have p₂ := hp_minor_right w h₂₀
-    (hp_minor_right w h₂₁ h₂ x₁₂ y₁₂ (g.reversible.zero g.origin m₂₁).2) xk yl row₂
+    (hp_minor_right w h₂₁ h₂ x₁₂ y₁₂ (g.reversible.toProbeSum.zero g.origin m₂₁).2) xk yl row₂
   exact hp_minor_left w p₀ (hp_minor_left w p₁ p₂ a₁₂ b₁₂ mid) ai bj all
 
 #print axioms hp_dot

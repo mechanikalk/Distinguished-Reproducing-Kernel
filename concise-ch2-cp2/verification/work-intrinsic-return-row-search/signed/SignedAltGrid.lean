@@ -51,7 +51,7 @@ theorem hs_alt_unmarked (s : hs_local_plane Q e o f R)
     (sec : hs_sections Q S) (hit : S x y) :
     ∃ l M P, il_raw Q k o l M P := by
   have hom := (hs_col_free s).mp ((hs_col_collective s).mp move)
-  have comm := hs_alt_order s hom sec hit
+  have comm : hs_pair_order Q := fun h m xa ab xc cd => hs_alt_order s hom sec hit h m xa ab xc cd
   obtain ⟨l,T,p⟩ := hs_local_any s nk
   exact ⟨l,hs_alt_grid p hom test comm⟩
 

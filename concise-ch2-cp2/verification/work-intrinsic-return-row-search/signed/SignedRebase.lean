@@ -85,7 +85,7 @@ theorem hs_partner_unit (w : rw_marked Q e o f M D P)
   intro ei
   refine ⟨o,?_⟩
   intro x
-  have zero := (an_group w).reversible.zero (ra_origin w)
+  have zero := (an_group w).reversible.toProbeSum.zero (ra_origin w)
   exact (second o x i).mpr ⟨o,o,e,ap_zero w x,(zero o).1,
     ⟨e,e,(zero e).2,am_one_left,am_one_left⟩,
     .inr (am_move w (am_one_right w am_unit) am_refl ei am_refl)⟩

@@ -56,8 +56,8 @@ theorem hp_exchange_right (w : rw_marked Q e o f M D P)
      hp_minor_right w ab.2.2 af.2.2 bf.1 bf.2.1 cg.2.2⟩
   have hv := hp_wedge_axes w hu au
   have g := an_group w
-  have zero := g.reversible.zero g.origin
-  obtain ⟨t,sr⟩ := g.reversible.total s r
+  have zero := g.reversible.toProbeSum.zero g.origin
+  obtain ⟨t,sr⟩ := g.reversible.toProbeSum.total s r
   have bv := hp_dot_add w (hp_dot_annul_right w hb ab) bg cg (zero s).1
   have fv := hp_dot_add w fc (hp_dot_annul_right w hf af) cg (zero r).2
   have vu := hp_dot_add w (hp_dot_swap w hv bv) (hp_dot_swap w hv fv) bf sr

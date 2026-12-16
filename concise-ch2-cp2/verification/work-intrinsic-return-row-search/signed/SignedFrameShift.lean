@@ -52,7 +52,7 @@ theorem hs_match_slide (sym : ∀ x y, Q x y → Q y x)
     (cover : ∀ x, (∃ t, Radial Q f t ∧ Q x t) ∨ Aligned Q e x)
     (ek : Aligned Q e k) (ke : Q k e) :
     ∃ A B, sc_pair Q A B ∧ A o o ∧ Chain A N k o := by
-  obtain ⟨n,no⟩ := slide.onto o
+  obtain ⟨n,no⟩ := slide.toParallel.onto o
   have ne : ¬ Origin Q e := fun z => z k (sym _ _ ke)
   have en := (cover n).resolve_left (fun ⟨t,ft,nt⟩ => zero t ((slide.along no t ft).mp nt))
   obtain ⟨H,J,p,ek'⟩ := (axes ek).resolve_left (fun ok => zero e ((ok e).mpr ke))

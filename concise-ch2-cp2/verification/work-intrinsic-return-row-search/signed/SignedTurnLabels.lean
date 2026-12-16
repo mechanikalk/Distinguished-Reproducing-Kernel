@@ -84,7 +84,7 @@ theorem hs_double_cube (w : rw_marked Q e o f M D P) (en : IntrinsicSum Q e n o)
   · intro ae
     have de := hs_real_cube w sd am_star_one ⟨b,dd,am_move w db am_refl am_refl ae⟩
       ⟨e,am_one_left,am_one_left⟩
-    exact am_one_live w ((an_group w).cancel ee ((an_group w).reversible.zero (ra_origin w) e).2 de)
+    exact am_one_live w ((an_group w).cancel ee ((an_group w).reversible.toProbeSum.zero (ra_origin w) e).2 de)
   intro an'
   have dn := hs_real_cube w sd (an_self w en) ⟨b,dd,am_move w db am_refl am_refl an'⟩
     ⟨e,(an_left w en).mpr (an_swap w en),am_one_right w (an_axis w en).1⟩

@@ -86,7 +86,7 @@ theorem hs_alt_fold (s : hs_local_plane Q e o f R)
   obtain ⟨i,K,L,h⟩ := hs_alt_forward s move nk test sec hit
   obtain ⟨a,b,geo⟩ := hs_report h
   have hom := (hs_col_free s).mp ((hs_col_collective s).mp move)
-  have comm := hs_alt_order s hom sec hit
+  have comm : hs_pair_order Q := fun p q xa ab xc cd => hs_alt_order s hom sec hit p q xa ab xc cd
   obtain ⟨d,_,_,_,_,w,first,second⟩ := au_criterion.mp (rax_solution_iff.mp h)
   obtain ⟨J,rot,twice,_⟩ := hs_perp_exists w
   refine ⟨i,a,b,K,L,rax_register _ ?_ X Q i K L h⟩
@@ -114,7 +114,7 @@ theorem hs_rectangle_joint :
   rintro ⟨i,K,L,h⟩
   obtain ⟨⟨e,o,f,R,s⟩,move,_,S,x,y,sec,hit⟩ := hs_alt_joint.mpr ⟨i,K,L,h⟩
   have hom := (hs_col_free s).mp ((hs_col_collective s).mp move)
-  have comm := hs_alt_order s hom sec hit
+  have comm : hs_pair_order Q := fun p q xa ab xc cd => hs_alt_order s hom sec hit p q xa ab xc cd
   have test := hs_orbit_all h e (hs_shift_marks s).1
   obtain ⟨sym,zero,⟨d,quiet⟩,fe,off,cover,turn,_⟩ := s
   have joint := hs_rectangle_of sym zero (fun all => off (all f)) test comm
@@ -127,7 +127,7 @@ theorem hs_rectangle_all (h : rax_solution Q i K L) :
     hs_pair_order Q ∧ ∀ k, ¬ Origin Q k → hs_rectangle Q k := by
   obtain ⟨⟨e,o,f,R,s⟩,move,_,S,x,y,sec,hit⟩ := hs_alt_joint.mpr ⟨i,K,L,h⟩
   have hom := (hs_col_free s).mp ((hs_col_collective s).mp move)
-  have comm := hs_alt_order s hom sec hit
+  have comm : hs_pair_order Q := fun p q xa ab xc cd => hs_alt_order s hom sec hit p q xa ab xc cd
   refine ⟨comm,?_⟩
   intro k nk
   obtain ⟨l,_,_,_,off⟩ := hs_col_perp s nk

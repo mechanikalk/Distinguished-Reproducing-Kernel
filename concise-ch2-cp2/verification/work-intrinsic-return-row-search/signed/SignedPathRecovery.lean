@@ -20,7 +20,7 @@ variable {e o f a b c d i j k l m n p q r s t u v x y z : X}
 variable {A B C G H J N U V : X → X → Prop} {R S T : X → X → Prop}
 variable {K L : X → X → X → Prop}
 
-open MotionTest Fibres ContactsTest Readings Probes
+open Fibres ContactsTest Probes
 open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
 open Release RayCycle RowsTurn Temperature Ordered PolarCode
 open EdgeTest Positive ScriptSign ReversalAxis
@@ -72,7 +72,7 @@ theorem hs_path_normalize (r : ReturnsAt K e f o)
     ∃ M j d, CentralMotion K M ∧ M y j ∧
       Projective.pairing (Links K) e x j d ∧ Projective.pairing (Links K) e j x d := by
   have p := r.spine
-  have ab := (Release.geometry r).2.2.1
+  have ab : Abelian (Links K) e f := (Release.geometry r).2.2.1
   obtain ⟨a,ra,yx,_⟩ := pair_value p y x
   obtain ⟨w,d,⟨b,wb,mul⟩,sd,wd⟩ :=
     script_sign_polar r ((positive_ladder_iff r).mpr heat) a ra

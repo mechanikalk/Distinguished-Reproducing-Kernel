@@ -31,7 +31,7 @@ theorem hs_equal_cubes (w : rw_marked Q e o f M D P)
   obtain ⟨v,dk,_⟩ := am_total w rd k
   have ap := ag_distrib w sum cc cd ck
   have pb := ag_distrib w sum dc dd dk
-  obtain ⟨t,ut⟩ := (an_group w).reversible.total u b
+  obtain ⟨t,ut⟩ := (an_group w).reversible.toProbeSum.total u b
   have rt := an_sum_axis w (am_closed w ck rk) (am_closed w dd rd) ut
   obtain ⟨m,da,_⟩ := am_total w rd a
   obtain ⟨n,dp,_⟩ := am_total w rd p
@@ -52,7 +52,7 @@ theorem hs_equal_cubes (w : rw_marked Q e o f M D P)
   have zero := (ro_cases w t).resolve_right (fun nt => ne
     ((am_cancel w nt (aq_comm w ct rt) (aq_comm w dt rt)).mpr eq))
   have uv := az_rotate w ((ag_rows w am_refl am_refl zero).mp ut) (an_swap w pb)
-    ((an_group w).reversible.zero (ra_origin w) p).1
+    ((an_group w).reversible.toProbeSum.zero (ra_origin w) p).1
   obtain ⟨_,kk,_⟩ := am_total w rk k
   exact am_move w kk am_refl am_refl
     ((an_group w).single (ad_right w (an_group w) sum ck dk kk) uv)
@@ -70,15 +70,15 @@ theorem hs_skew_cubes (w : rw_marked Q e o f M D P)
   obtain ⟨d,_,ed,dd,ds⟩ := g
   have group := an_group w
   obtain ⟨k,_,ee,_⟩ := ah_sum w am_unit am_unit
-  have sum := raq_medial w ee ab ec ed (group.reversible.zero group.origin k).2
+  have sum := raq_medial w ee ab ec ed (group.reversible.toProbeSum.zero group.origin k).2
   obtain ⟨p,ap,_⟩ := am_total w xy.1 b
   obtain ⟨u,au,_⟩ := am_total w xy.1 d
   obtain ⟨v,cd,_⟩ := am_total w (ad_axis w cc) d
-  obtain ⟨t,et⟩ := group.reversible.total e p
+  obtain ⟨t,et⟩ := group.reversible.toProbeSum.total e p
   have du := ad_right w group ec am_one_left au cd
   have pu := an_swap w (ag_distrib w ed (am_one_right w xy.1) ap au)
   have tv := raq_medial w ed pu et (an_swap w ab) du
-  have eq := group.single tv (group.reversible.zero group.origin t).2
+  have eq := group.single tv (group.reversible.toProbeSum.zero group.origin t).2
   have vk := ro_lt_rows w ((ro_translate w et ee).mp (rball_cross w hx hy xy yx ap))
     (am_rev eq) am_refl
   have kk := hs_equal_cubes w ⟨_,cc,cr⟩ ⟨_,dd,ds⟩

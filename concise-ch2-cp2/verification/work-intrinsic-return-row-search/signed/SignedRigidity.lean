@@ -36,7 +36,7 @@ def hs_rigid (Q : X → X → Prop) (e o : X) (R : (X × X) → (X × X) → Pro
 theorem hs_reversing_rigid (w : rw_marked Q e o f M D P) (law : hs_reversal Q e o sign R)
     (all : hs_defined Q e R) : hs_rigid Q e o R (am_star Q e o) := by
   have cover := hs_cover w law all
-  have closedLaw := hs_close_law w law
+  have closedLaw : hs_reversal Q e o sign (hs_close Q R) := hs_close_law w law
   refine ⟨cover,fun _ _ _ _ => hs_row_iff w law all,?_,?_⟩
   · intro A B C U V W ra rb au bv cw ab xy
     exact hs_force_sum w closedLaw cover ra rb (hs_include au) (hs_include bv) (hs_include cw) ab xy
@@ -48,7 +48,7 @@ theorem hs_reversing_rigid (w : rw_marked Q e o f M D P) (law : hs_reversal Q e 
 theorem hs_preserving_rigid (w : rw_marked Q e o f M D P) (law : hs_preserves Q e o sign R)
     (all : hs_defined Q e R) : hs_rigid Q e o R (SameRow Q) := by
   let S := fun A U : X × X => ∃ B, hs_mirror Q e o f A B ∧ R B U
-  have mir := hs_mirror_law w sign
+  have mir : hs_reversal Q e o sign (hs_mirror Q e o f) := hs_mirror_law w sign
   have total : hs_defined Q e (hs_mirror Q e o f) := fun A => hs_mirror_total w (A := A)
   have rev : hs_reversal Q e o sign S := by
     rintro A B U V ⟨_,ac,cu⟩ ⟨_,bd,dv⟩ r

@@ -38,10 +38,10 @@ theorem hs_section_dual (w : rw_marked Q e o f M D P)
   obtain ⟨s,cs,_⟩ := am_total w rc p
   obtain ⟨t,dt,_⟩ := am_total w rd q
   obtain ⟨k,ck,_⟩ := am_total w rc r
-  obtain ⟨m,st⟩ := g.reversible.total s t
-  obtain ⟨v,mk⟩ := g.reversible.total m k
+  obtain ⟨m,st⟩ := g.reversible.toProbeSum.total s t
+  obtain ⟨v,mk⟩ := g.reversible.toProbeSum.total m k
   have sk := ag_distrib w pr cs ck (am_zero_right w rc)
-  have vt := g.assoc (an_swap w st) sk mk (g.reversible.zero g.origin t).2
+  have vt := g.assoc (an_swap w st) sk mk (g.reversible.toProbeSum.zero g.origin t).2
   exact ⟨m,⟨q,r,c,d,t,k,ue,uf,ye,yf,ah_reverse w rq dt,ah_reverse w uf.1 ck,
     (ag_rows w am_refl am_refl vt).mp mk⟩,ap_formula w cl df ai bf ap bq cs dt st⟩
 
@@ -52,7 +52,7 @@ theorem hs_section_twice (w : rw_marked Q e o f M D P)
     (p : ∀ {k r}, wa Q e f o k u r → ap_value Q e o k v r) :
     IntrinsicSum Q x v o := by
   have g := an_group w
-  obtain ⟨s,xv⟩ := g.reversible.total x v
+  obtain ⟨s,xv⟩ := g.reversible.toProbeSum.total x v
   have blank : Origin Q s := by
     intro k sk
     obtain ⟨a,h,kx⟩ := hs_section_dual w j k

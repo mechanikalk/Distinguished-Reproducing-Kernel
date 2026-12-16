@@ -22,7 +22,7 @@ theorem hp_balance (w : rw_marked Q e o f M D P)
     SameRow Q r o ↔ ∃ p, am_mul Q e o a y p ∧ am_mul Q e o b x p := by
   obtain ⟨p,q,ay,bx,sum⟩ := h
   have g := an_group w
-  have qo := (g.reversible.zero g.origin q).2
+  have qo := (g.reversible.toProbeSum.zero g.origin q).2
   constructor
   · intro z
     have pq := g.single ((ag_rows w am_refl z am_refl).mp sum) qo

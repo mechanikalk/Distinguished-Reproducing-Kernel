@@ -2,6 +2,10 @@
 
 **Draft, pending Lean verification.** The [source](MixedRows.lean) imports the earlier [finite rules](../../work-intrinsic-return-history-lab/ReturnFiniteRules.lean), whose sole import is Init. The [historical comparison](Comparison.lean) is a separate fragment for the earlier environment, which uses Mathlib. The [inventory](inventory.tsv) records 20 proposed theorems and three definitions. No new unconditional historical proof is counted here.
 
+**Checked internal result.** The [mixed-row proof](../signed/SignedExactLogic.lean#L118) works on a pair selected from the named datum. Whenever a failure survives the deletion, the universal and False read at the very same zero point on opposite faces. This needs no finite-calibration input. Their [comparison under every predicate on propositions](../signed/SignedExactLogic.lean#L61) is precisely their literal equality. The [proof audit](../paths/SELECTION.md#logical-equality-and-equality-of-readings) keeps the two results separate. The older literal statements below retain their own status.
+
+**When every statement must have a point.** On a selected pair, [totality of truth readings](../signed/SignedExactTruth.lean#L20) is equivalent to excluded middle. Under the name separation the datum provides, [literal identity with the unit test](../signed/SignedExactTruth.lean#L34) for every proposition is equivalent to excluded middle and propositional extensionality together. [Comparing the function equality tests](../signed/SignedExactTruth.lean#L56) for all small dependent functions is equivalent to dependent function extensionality. The [combined record](../signed/SignedExactTruth.lean#L91) proves these equivalences and a division law on the same pair. It leaves the historical statements about arbitrary propositions and functions open.
+
 ## What remains after finite observations
 
 Let \(p\) assign a proposition to each \(x:A\). Each entry is literally either \((s(x)=s(x))\) or \(\mathrm{False}\), where \(s\) is one given section of a family of types. The historical [mixedLabels](../../work-intrinsic-return-history-lab/prior/legacy-input.txt#L8464) asks for
@@ -46,4 +50,3 @@ Run `python3 -B logic/check.py` from the parent folder. This reads six pinned in
 The [example calculation](check.py) uses ordered codes \(W<F<D<U\), where \(W,F\) denote failure and \(D,U\) denote success. Conjunction takes the minimum, and a disabled entry contributes \(U\). A finite universal takes the minimum with empty value \(U\). For an infinite row, assign \(W\) when success and failure both occur infinitely often. Otherwise use the minimum.
 
 Inserting one observation respects this calculation. A single change preserves which values occur infinitely often, and \(W\) absorbs every value under minimum. But an alternating row of \(F,D\) still evaluates to \(W\) after any finite deletion, so it fails the literal test for \(F\). This isolates a limitation of the insertion calculation. The example interprets only these operations on codes. It establishes no independence result about Lean or the CH²/CP² datum.
-

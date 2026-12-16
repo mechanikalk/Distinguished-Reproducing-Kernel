@@ -237,7 +237,11 @@ def check():
             local[name] = (module,line)
         names = set(re.findall(r'\b(?:[a-z]+_\w+|rball|Aligned|SameRow|IntrinsicSum|edgeReturn|Links|Equivalent|ConstantRow|Origin|Radial|Bridge|KernelEdges|Chain|Reverse|TableAction|KeepsLabels|TableSelected|PeriodFour|Slide|Same|Parallel)\b',source))
         if module.startswith('SignedExact'):
-            names.update(re.findall(r'\b(?:LineMotion|ProbeSum)\b',source))
+            code = re.sub(r'/\-.*?\-/','',source,flags=re.S)
+            names.update(re.findall(r'\b(?:LineMotion|ProbeSum|ReadsBit|VerifiedBit|AtBit|AtUnit|'
+                                    r'DistinctAxis|FullReply|WholeComparison|ReturnsAt|Batch|Expands|'
+                                    r'Continues|Decays|Response)\b',code))
+            names.update(re.findall(r'\bGrowth\.(Step|Seen)\b',code))
         if module == 'SignedExactExample':
             names.discard('all_goals')
         if module in {'SignedUnitGrowth','SignedBeforeReport'}:
@@ -459,6 +463,15 @@ def check():
             require(chunk.split(maxsplit=1)[0] == name, (name,mod,line))
             pending.extend(re.findall(r'\b(?:hs|hp)_\w+',chunk))
         return seen
+    for mod in ('SignedExactScan','SignedExactExchange'):
+        require(re.findall(r'^import (\S+)', files[mod], re.M) == ['Init'], mod+' literal imports')
+    exchange_literal = ' '.join(files['SignedExactExchange'].split())
+    require('∀ a, along e a → blank a ∨ ∃ H J u, pair H J ∧ H e u ∧ H u a' in exchange_literal and
+            '∀ H J A B, pair H J → pair A B → ∀ x u y v z, (x=e ∨ x=o) → '
+            'H x u → A u y → A x v → H v z → z=y' in exchange_literal,
+            'single target, repeated action or equality at both starting names changed')
+    require('∀ i, middle i → ∃ f K L,' in files['SignedExactExchangeReturn'],
+            'record all admitted middle points')
     plane = trace_signed('hs_focus_plane')
     require({'hs_focus_unique','hs_focus_cover','hs_focus_hom','hs_focus_rich'} <= plane,
             'missing proof of the second direction or column separation')
@@ -642,6 +655,10 @@ def check():
                 require(suffix+'.'+name in code and
                         not re.search(r'(?<!'+re.escape(suffix)+r'\.)\b'+name+r'\b',code),name)
                 candidates = [c for c in candidates if c[0].endswith('.'+suffix+'.'+name)]
+            if module.startswith('SignedExact') and name in {'Step','Seen'}:
+                code = re.sub(r'/\-.*?\-/','',files[module],flags=re.S)
+                require(not re.search(r'(?<!Growth\.)\b'+name+r'\b',code),module)
+                candidates = [c for c in candidates if c[0].endswith('.Growth.'+name)]
             if name == 'Response':
                 code = re.sub(r'/\-.*?\-/','',files[module],flags=re.S)
                 require('Temperature.Response' in code and

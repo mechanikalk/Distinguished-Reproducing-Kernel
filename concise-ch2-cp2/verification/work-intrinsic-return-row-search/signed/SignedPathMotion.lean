@@ -19,7 +19,7 @@ variable {e o f a b c d i j k l m n p q r s t u v x y z : X}
 variable {A B C G H J N U V : X → X → Prop} {R S T : X → X → Prop}
 variable {K L : X → X → X → Prop}
 
-open MotionTest Fibres ContactsTest Readings Probes
+open Fibres ContactsTest Probes
 open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
 open Release RayCycle RowsTurn Temperature Ordered PolarCode
 open EdgeTest Positive ScriptSign ReversalAxis
@@ -41,9 +41,9 @@ theorem hs_path_center (r : ReturnsAt K e f o) :
     CentralMotion K M := by
   constructor
   · rintro ⟨t,h⟩
-    exact ⟨t,fun N n xu xv ua vb => (hs_path_rows r).mp (h N n xu xv ua vb)⟩
+    exact ⟨t,fun N n {_ _ _ _ _} xu xv ua vb => (hs_path_rows r).mp (h N n xu xv ua vb)⟩
   rintro ⟨t,h⟩
-  exact ⟨t,fun N n xu xv ua vb => (hs_path_rows r).mpr (h N n xu xv ua vb)⟩
+  exact ⟨t,fun N n {_ _ _ _ _} xu xv ua vb => (hs_path_rows r).mpr (h N n xu xv ua vb)⟩
 
 /-- The endpoint and its two labels precede the quantifier over
     motions. Only the reading of those labels can vary with the motion. -/

@@ -20,7 +20,7 @@ theorem hs_row_cases (w : rw_marked Q e o f M D P) (a b : X) :
     SameRow Q a b ∨ ¬ SameRow Q a b := by
   have g := an_group w
   obtain ⟨x,bx⟩ := g.reversible.onto b a
-  have bo := (g.reversible.zero g.origin b).2
+  have bo := (g.reversible.toProbeSum.zero g.origin b).2
   rcases ro_cases w x with xo|nx
   · exact .inl (g.single ((ag_rows w am_refl xo am_refl).mp bx) bo)
   exact .inr (fun h => nx (g.cancel bx bo h))
@@ -68,13 +68,13 @@ theorem hs_opposite_factors (w : rw_marked Q e o f M D P)
   have mid := ag_distrib w ux (aq_comm w uv rv) vx' vd
   have last := ag_distrib w vx (aq_comm w vd rd) dx (aq_comm w cd rd)
   have rp := az_rotate w mid (ad_right w g (an_swap w dv) vx' dx tx) last
-  obtain ⟨four,tt⟩ := g.reversible.total t t
+  obtain ⟨four,tt⟩ := g.reversible.toProbeSum.total t t
   have lk := raq_medial w (an_swap w cu) (an_swap w dv) other sum tt
   have et : ro_less Q e o e t := ⟨e,ro_unit w,two⟩
   have tf : ro_less Q e o t four := ⟨t,pt,tt⟩
   have po := hs_square_gap w kk ll lp rp lk (ro_strict w (ro_trans w et tf))
   have xo := ((am_zero w tx).mp po).resolve_left pt.2
-  exact g.single ((ag_rows w am_refl xo am_refl).mp vx) (g.reversible.zero g.origin v).2
+  exact g.single ((ag_rows w am_refl xo am_refl).mp vx) (g.reversible.toProbeSum.zero g.origin v).2
 
 /-- Compare both shifted cubes. A nonidentical pair must be opposite. -/
 theorem hs_joint_opposite (w : rw_marked Q e o f M D P)
@@ -89,12 +89,12 @@ theorem hs_joint_opposite (w : rw_marked Q e o f M D P)
   have g := an_group w
   have nij : ¬ SameRow Q i j := fun h => ne (an_unique w
     (an_swap w ai) (an_swap w ((ag_rows w am_refl (am_rev h) am_refl).mp bj)))
-  obtain ⟨t,two⟩ := g.reversible.total e e
-  have to' := (g.reversible.zero g.origin t).2
+  obtain ⟨t,two⟩ := g.reversible.toProbeSum.total e e
+  have to' := (g.reversible.toProbeSum.zero g.origin t).2
   have cu := raq_medial w two ai ec eu to'
   have dv := raq_medial w two bj ed ev to'
-  obtain ⟨k,sum⟩ := g.reversible.total c d
-  obtain ⟨l,other⟩ := g.reversible.total u v
+  obtain ⟨k,sum⟩ := g.reversible.toProbeSum.total c d
+  obtain ⟨l,other⟩ := g.reversible.toProbeSum.total u v
   obtain ⟨_,cd,_⟩ := am_total w (ad_axis w cc) d
   obtain ⟨_,uv,_⟩ := am_total w (ad_axis w uu) v
   have kk := hs_equal_cubes w ⟨_,cc,cr⟩ ⟨_,dd,dr⟩ (fun h => ne (g.cancel ec ed h)) am_refl sum cd
@@ -110,18 +110,18 @@ theorem hs_trapped_product (w : rw_marked Q e o f M D P)
   obtain ⟨c,_,ec,cc,cr⟩ := ar
   obtain ⟨d,_,ed,dd,dr⟩ := br
   have g := an_group w
-  have sum := raq_medial w two ab ec ed (g.reversible.zero g.origin t).2
+  have sum := raq_medial w two ab ec ed (g.reversible.toProbeSum.zero g.origin t).2
   obtain ⟨p,ap,_⟩ := am_total w ra b
   obtain ⟨_,au,_⟩ := am_total w ra d
   obtain ⟨_,cd,_⟩ := am_total w (ad_axis w cc) d
   have tt := hs_equal_cubes w ⟨_,cc,cr⟩ ⟨_,dd,dr⟩ (fun h => ne (g.cancel ec ed h)) am_refl sum cd
   have four := ad_right w g two am_one_left am_one_left tt
   have en := az_rotate w two (an_swap w three) four
-  obtain ⟨z,ep⟩ := g.reversible.total e p
+  obtain ⟨z,ep⟩ := g.reversible.toProbeSum.total e p
   have du := ad_right w g ec am_one_left au cd
   have pu := an_swap w (ag_distrib w ed (am_one_right w ra) ap au)
   have zo := raq_medial w ed pu ep (an_swap w ab) du
-  have eq := g.single (g.reversible.zero g.origin z).2 zo
+  have eq := g.single (g.reversible.toProbeSum.zero g.origin z).2 zo
   exact am_move w ap am_refl am_refl (g.cancel ep en eq)
 
 /-- This is the complete exceptional case needed for cancellation. -/

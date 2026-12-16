@@ -60,7 +60,7 @@ theorem hp_adjugate (w : rw_marked Q e o f M D P)
   have hn' := hp_wedge_axes w hg fg
   have fi := hp_cyclic w hf hg hh fg gh hn
   have gj := hp_cyclic w hg hh hf gh hf' fi
-  have zero := (an_group w).reversible.zero (ra_origin w)
+  have zero := (an_group w).reversible.toProbeSum.zero (ra_origin w)
   have a := am_zero_right w hc.1
   have b := am_zero_right w hc.2.1
   have c := am_zero_right w hc.2.2
@@ -130,7 +130,7 @@ theorem hp_volume_fixed (w : rw_marked Q e o f M D P)
   · intro de A B Y U V Z i vol au bv yz
     exact hp_volume_mulVec w det vol au bv yz (am_move w am_one_left (am_rev de) am_refl am_refl)
   intro all
-  have zero := (an_group w).reversible.zero (ra_origin w)
+  have zero := (an_group w).reversible.toProbeSum.zero (ra_origin w)
   have vol : hp_det Q e o (e,o,o) (o,e,o) (o,o,e) e :=
     ⟨⟨am_unit,am_null w,am_null w⟩,⟨am_null w,am_unit,am_null w⟩,
       ⟨am_null w,am_null w,am_unit⟩,(o,o,e),hp_standard w,

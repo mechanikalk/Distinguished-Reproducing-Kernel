@@ -62,7 +62,7 @@ theorem hs_rectangle_forward
   have s : hs_local_plane Q e o f R :=
     ⟨sym,zero,⟨d,quiet⟩,fe,off,cover,turn,fun al => hs_orbit_axes zero test al⟩
   have ne := (hs_shift_marks s).1
-  have comm := hs_rectangle_order sym zero (fun all => off (all f)) ne joint
+  have comm : hs_pair_order Q := fun h m xa ab xc cd => hs_rectangle_order sym zero (fun all => off (all f)) ne joint h m xa ab xc cd
   exact hs_alt_from_order s move ne test comm
 
 #print axioms hs_alt_normal

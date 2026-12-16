@@ -58,8 +58,8 @@ theorem hs_follow_depth (h : hs_follow Q e o R v I d u) : rd_depth Q e o I d :=
 
 theorem hs_follow_terminal (w : rw_marked Q e o f M D P) (total : ∀ s, ∃ t, R s t) (v : X) :
     ∃ I d u, hs_follow Q e o R v I d u ∧ rd_terminal Q e o d := by
-  obtain ⟨a,ee⟩ := (an_group w).reversible.total e e
-  obtain ⟨b,ae⟩ := (an_group w).reversible.total a e
+  obtain ⟨a,ee⟩ := (an_group w).reversible.toProbeSum.total e e
+  obtain ⟨b,ae⟩ := (an_group w).reversible.toProbeSum.total a e
   have end' : rd_terminal Q e o b := (rd_terminal_iff w ee ae).mpr am_refl
   obtain ⟨A,depth⟩ := end'.1
   obtain ⟨u,h⟩ := hs_follow_exists total depth v

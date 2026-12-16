@@ -19,7 +19,7 @@ variable {e o f a b c d i j k l m n p q r s t u v x y z : X}
 variable {A B C G H J N U V : X → X → Prop} {R S T : X → X → Prop}
 variable {K L : X → X → X → Prop}
 
-open MotionTest Fibres ContactsTest Readings Probes
+open Fibres ContactsTest Probes
 open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
 open Release RayCycle RowsTurn Temperature Ordered PolarCode
 open EdgeTest Positive ScriptSign ReversalAxis
@@ -64,7 +64,7 @@ theorem hs_name_probe (w : rw_marked Q e o f M D P)
       ∀ {x y v a}, F x v → F y v → ap_value Q e o x p a → ap_value Q e o y p a := by
   have g := an_group w
   obtain ⟨n,pn,_⟩ := g.inverse p
-  obtain ⟨t,pp⟩ := g.reversible.total p p
+  obtain ⟨t,pp⟩ := g.reversible.toProbeSum.total p p
   obtain ⟨b,tb,_⟩ := g.inverse t
   let F := fun (x : X) (v : X × X × X × X) =>
     K p x v.1 ∧ K n x v.2.1 ∧ K t x v.2.2.1 ∧ K b x v.2.2.2

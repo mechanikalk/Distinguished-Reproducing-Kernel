@@ -59,9 +59,9 @@ theorem hp_two (w : rw_marked Q e o f M D P)
     (hp_transpose w (ad_axis w cv) det) (hp_transpose w rv h) au as' cv ct bu bs dv dt mn
   have g := an_group w
   have top := hp_minor_right w (hp_minor_self w ru rs au as' bu bs) p₁ bd bt
-    (g.reversible.zero g.origin p).1
+    (g.reversible.toProbeSum.zero g.origin p).1
   have bot := hp_minor_right w p₂ (hp_minor_self w rv rt cv ct dv dt) bd bt
-    (g.reversible.zero g.origin q).2
+    (g.reversible.toProbeSum.zero g.origin q).2
   exact hp_minor_left w top bot ac at' sum
 
 theorem hp_change_wedge (w : rw_marked Q e o f M D P)
@@ -116,7 +116,7 @@ theorem hp_span_total (w : rw_marked Q e o f M D P)
       ∃ z, hp_combine Q e o l k a b z ∧ Aligned Q e z := by
     obtain ⟨i,la,_⟩ := am_total w rl a
     obtain ⟨j,kb,_⟩ := am_total w rk b
-    obtain ⟨z,ij⟩ := (an_group w).reversible.total i j
+    obtain ⟨z,ij⟩ := (an_group w).reversible.toProbeSum.total i j
     exact ⟨z,⟨i,j,la,kb,ij⟩,an_sum_axis w (am_closed w la ra) (am_closed w kb rb) ij⟩
   obtain ⟨i,ci,ri⟩ := one ha.1 hb.1
   obtain ⟨j,cj,rj⟩ := one ha.2.1 hb.2.1

@@ -37,7 +37,7 @@ theorem hp_minor_star (w : rw_marked Q e o f M D P)
   obtain ⟨p,q,ay,bx,sum⟩ := h
   obtain ⟨c,iv,_⟩ := am_total w (am_star_axis w (am_star_rev w ai)) v
   obtain ⟨d,ju,_⟩ := am_total w (am_star_axis w (am_star_rev w bj)) u
-  obtain ⟨z,dt⟩ := (an_group w).reversible.total d t
+  obtain ⟨z,dt⟩ := (an_group w).reversible.toProbeSum.total d t
   have pc := ac_star_product w ai yv ay iv
   have pz := ap_star_add w (ac_star_product w bj xu bx ju) rt sum dt
   exact ⟨c,d,iv,ju,(ag_rows w am_refl am_refl (am_star_congr w pz pc am_refl)).mp dt⟩

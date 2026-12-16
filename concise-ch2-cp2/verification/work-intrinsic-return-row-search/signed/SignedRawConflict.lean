@@ -17,7 +17,7 @@ variable {e o f a b c d i j k l m n p q r s t u v x y z : X}
 variable {A B C G H J N U V : X → X → Prop} {R S T : X → X → Prop}
 variable {K L : X → X → X → Prop}
 
-open MotionTest Fibres ContactsTest Readings Probes
+open Fibres ContactsTest Probes
 open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
 open Release RayCycle RowsTurn Temperature Ordered PolarCode
 open EdgeTest Positive ScriptSign ReversalAxis
@@ -59,7 +59,7 @@ theorem hs_raw_conflict (w : rw_marked Q e o f M D P)
     (first : ∀ x y z, K x y z ↔ ac_compact Q e o x y z)
     (second : ∀ x y z, L x y z ↔ ac_partner Q e o x y z)
     (en : IntrinsicSum Q e n o)
-    (nx : K n e x) (ey : K e e y) (np : L n e p) (eq' : L e e q)
+    (nx : K n e x) (_ey : K e e y) (_np : L n e p) (eq' : L e e q)
     (qi : IntrinsicSum Q q i o) :
     ¬ ∃ d u v k r s a b c t l,
         K d e u ∧ K e d v ∧ IntrinsicSum Q v k o ∧
@@ -69,7 +69,7 @@ theorem hs_raw_conflict (w : rw_marked Q e o f M D P)
   rintro ⟨d,u,v,k,r,s,a,b,c,t,l,du,dv,vk,xr,ur,xs,us,da,db,bc,pt,at',pl,al⟩
   have xo := (ac_recip_zero w (ac_duality w en ((first n e x).mp nx) (ac_marks w).1)).mp am_refl
   have qo := ac_partner_unique w ((second e e q).mp eq') (ac_marks w).1
-  have io := (an_group w).cancel qi ((an_group w).reversible.zero (ra_origin w) q).2 (am_rev qo)
+  have io := (an_group w).cancel qi ((an_group w).reversible.toProbeSum.zero (ra_origin w) q).2 (am_rev qo)
   have left {h z : X} (cell : K x h z) : SameRow Q z e :=
     ac_compact_unique w ((ac_move w xo am_refl am_refl).1 ((first x h z).mp cell))
       (ac_unit w (ap_zero w h)).1
@@ -105,7 +105,7 @@ theorem hs_raw_split (s : rax_solution Q e K L) :
   obtain ⟨o,f,M,D,P,w,first,second⟩ := au_criterion.mp (rax_solution_iff.mp s)
   have g := an_group w
   obtain ⟨n,en,_⟩ := g.inverse e
-  have oo := (g.reversible.zero g.origin o).1
+  have oo := (g.reversible.toProbeSum.zero g.origin o).1
   have ee := (ac_marks w).1
   have no' : ac_compact Q e o n e o :=
     (hs_opposite_back w (an_swap w en)).mpr ⟨o,ee,.inl ⟨am_refl,am_refl⟩⟩

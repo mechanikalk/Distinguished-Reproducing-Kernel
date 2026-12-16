@@ -18,7 +18,7 @@ variable {e o f a b c d i j k l m n p q r s t u v x y z : X}
 variable {A B C G H J N U V : X → X → Prop} {R S T : X → X → Prop}
 variable {K L : X → X → X → Prop}
 
-open MotionTest Fibres ContactsTest Readings Probes
+open Fibres ContactsTest Probes
 open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
 open Release RayCycle RowsTurn Temperature Ordered PolarCode
 open EdgeTest Positive ScriptSign ReversalAxis
@@ -57,10 +57,10 @@ theorem hs_raw_motion (s : rax_solution (Links K) e K L)
   refine ⟨d,u,v,du,dv,?_⟩
   intro R g h j k yj vk
   obtain ⟨i,ei⟩ := g.1 e
-  have scale := (hs_raw_central w first second g h ei).2
+  have motion := hs_raw_central w first second g h ei
   have ry := (hs_raw_factor w ((first b c y).mp cy)).1
   have rv := (hs_raw_factor w ((first b d v).mp dv)).1
-  exact all (scale ry yj) (scale rv vk)
+  exact all (motion.2 ry yj) (motion.2 rv vk)
 
 /-- No literal equality of point names, no code type and no original
     marked return are needed to recover the path clause itself. -/

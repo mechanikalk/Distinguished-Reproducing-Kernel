@@ -19,7 +19,7 @@ variable {e o f a b c d i j k l m n p q r s t u v x y z : X}
 variable {A B C G H J N U V : X → X → Prop} {R S T : X → X → Prop}
 variable {K L : X → X → X → Prop}
 
-open MotionTest Fibres ContactsTest Readings Probes
+open Fibres ContactsTest Probes
 open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
 open Release RayCycle RowsTurn Temperature Ordered PolarCode
 open EdgeTest Positive ScriptSign ReversalAxis
@@ -31,7 +31,7 @@ theorem hs_raw_right (w : rw_marked Q e o f M D P)
     (g : ac_partner Q e o x z v) : ac_recip Q e o u v := by
   obtain ⟨i,xy,iu⟩ := h
   obtain ⟨j,k,t,xz,jk,kt,tv⟩ := g
-  obtain ⟨l,ji⟩ := (an_group w).reversible.total j i
+  obtain ⟨l,ji⟩ := (an_group w).reversible.toProbeSum.total j i
   have lo := ap_unique w (ah_add_right w xz xy (an_swap w yz) ji) (ap_null w (ra_origin w) x)
   have ik := (an_group w).cancel ji jk lo
   have ut := ac_shift_unique w iu kt ik

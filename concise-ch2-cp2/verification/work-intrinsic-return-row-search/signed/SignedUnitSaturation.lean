@@ -35,15 +35,15 @@ theorem hs_four_gap (w : rw_marked Q e o f M D P)
   have qk := ad_right w g (an_swap w ma) an' mn am_one_left
   have vn := an_swap w (az_rotate w (an_swap w bn) (an_swap w eb) two)
   have tn := az_difference w ((ri_double w two).mp tt) vd vn
-  obtain ⟨s,pp⟩ := g.reversible.total p p
-  obtain ⟨f',kt⟩ := g.reversible.total k t
+  obtain ⟨s,pp⟩ := g.reversible.toProbeSum.total p p
+  obtain ⟨f',kt⟩ := g.reversible.toProbeSum.total k t
   have qs := az_rotate w (an_swap w pq) pp ap
   have qf := az_rotate w qk kt (an_swap w tn)
   have fs := g.cancel qf qs am_refl
   have sl := raq_medial w pj pj pp jj two
   have tk := (ag_rows w am_refl am_refl fs).mp (an_swap w kt)
-  obtain ⟨z,kl⟩ := g.reversible.total k l
-  have zo := g.cancel (az_rotate w tk kl sl) (g.reversible.zero g.origin t).2 am_refl
+  obtain ⟨z,kl⟩ := g.reversible.toProbeSum.total k l
+  have zo := g.cancel (az_rotate w tk kl sl) (g.reversible.toProbeSum.zero g.origin t).2 am_refl
   exact (ag_rows w am_refl am_refl zo).mp kl
 
 /-- A shared direct reading at pairing one forces that pairing at the
@@ -58,7 +58,7 @@ theorem hs_unit_saturation (w : rw_marked Q e o f M D P)
   obtain ⟨t,_,two,sq,ts⟩ := root
   obtain ⟨b,yx,_⟩ := ap_total w y x
   have star := aq_star w xy yx
-  obtain ⟨v,eb⟩ := (an_group w).reversible.total e b
+  obtain ⟨v,eb⟩ := (an_group w).reversible.toProbeSum.total e b
   have uv := ap_star_add w am_star_one star ea eb
   have fixed := ap_star_add w am_star_one am_star_one two two
   have prod := hs_cube_modulus w fixed uv ⟨_,sq,ts⟩ ⟨_,uu,ur⟩ sq
@@ -69,15 +69,15 @@ theorem hs_unit_saturation (w : rw_marked Q e o f M D P)
   obtain ⟨n,bn⟩ := g.reversible.onto b e
   have rm := az_diff_axis w xy.1 am_unit am'
   obtain ⟨k,mn,_⟩ := am_total w rm n
-  obtain ⟨l,dd⟩ := g.reversible.total d d
+  obtain ⟨l,dd⟩ := g.reversible.toProbeSum.total d d
   obtain ⟨h,_,mh,_⟩ := am_star_total w rm
-  obtain ⟨c,bc⟩ := g.reversible.total b h
+  obtain ⟨c,bc⟩ := g.reversible.toProbeSum.total b h
   have ec := am_star_congr w (ap_star_add w star mh am' bc) am_star_one am_refl
   have sn := am_star_move w mh am_refl (g.cancel bc bn ec)
   have gap := hs_four_gap w ea eb two sq prod ab pd (an_swap w am') bn mn dd
   have ko := (ro_proper w (rr_norm w sn mn) (ro_add w sd sd dd) gap).1
   have mo := ((am_zero w mn).mp ko).elim id (aq_star_zero w sn).mp
-  have ae := g.single (g.reversible.zero g.origin a).2 ((ag_rows w am_refl mo am_refl).mp am')
+  have ae := g.single (g.reversible.toProbeSum.zero g.origin a).2 ((ag_rows w am_refl mo am_refl).mp am')
   exact ap_compat w xy am_refl am_refl ae
 
 #print axioms hs_four_gap

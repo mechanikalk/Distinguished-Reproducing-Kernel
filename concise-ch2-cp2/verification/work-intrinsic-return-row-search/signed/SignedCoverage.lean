@@ -77,7 +77,7 @@ theorem hs_row_iff (w : rw_marked Q e o f M D P) (law : hs_reversal Q e o sign R
     intro T rt
     obtain ⟨C,rc,ct⟩ := hs_cover w law all T rt
     obtain ⟨r,ac⟩ := hs_total w sign ra rc A.2 C.2
-    have closedLaw := hs_close_law w law
+    have closedLaw : hs_reversal Q e o sign (hs_close Q R) := hs_close_law w law
     exact ⟨r,(closedLaw (hs_include au) ct r).mp ac,
       (closedLaw (hs_include bv) ct r).mp (hs_move w ac ab xy am_refl am_refl)⟩
   rintro ⟨uv,pq⟩

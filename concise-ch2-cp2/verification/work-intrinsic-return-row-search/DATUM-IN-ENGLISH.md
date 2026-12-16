@@ -12,6 +12,28 @@ The [named Lean datum](prior/ReturnSingleInput.lean#L8) expresses specific condi
 
 The [audit of the earlier proofs](paths/README.md) traces both the half turn and the joint placements to the same row geometry. The paragraph at the top of this page is a proposed shorter principle. Deriving the relevant relational clauses from that wording is a separate question. A local premise in a proof about arbitrary tables can already be a theorem of the named datum.
 
+## Where does the null case enter?
+
+[Another formulation](signed/SignedExactScan.lean#L10) starts from a binary relation with a blank and a reference name. Each name on the reference line must be recoverable by one contact or direction test. The relation must also pass the [joint movement tests](paths/SELECTION.md#a-binary-relation-and-one-recoverable-distinction). These restrictions still allow a one-point state.
+
+Under these tests, [any two distinct names suffice](signed/SignedExactProbes.lean#L211) to recover the named datum. The two names need not be chosen in advance as zero and one. To find a unit direction, follow two placements that share a column and end at a point touching the reference. [Every middle point of such a path](signed/SignedExactProbes.lean#L71) gives a frame on the original line with the same blank. This part of the proof uses no scalar sum, multiplication or Hermitian pairing. Equivalently, [some table on this carrier can read True](signed/SignedExactNull.lean#L65). The proof uses that reading only to exclude collapse. It derives the two selected tables from the original relation.
+
+The [one-point example](signed/SignedExactNull.lean#L41) can read False. This is why the mere ability to state a proposition cannot do the work of a true reading. The [recording theorem](signed/SignedExactNull.lean#L105) puts the initial probes, their returned versions on both faces, the geometry and the rule for reading proofs into one record.
+
+## Can we derive the six placements?
+
+Yes, from [a different test on the same binary relation](signed/SignedExactExchange.lean#L10). Choose a reference and a blank. Compare the two possible orders of any two paired movements, starting at the reference or at the blank. In each case every possible final answer has to be the same point. Require also that every live target on the reference line can be reached by applying some movement twice. Each target can have its own movement.
+
+[Comparing the orders](signed/SignedExactExchangeProof.lean#L52) forces the two intermediate paths to agree at their common corner. It also forces different scalar names to be distinguishable. These steps recover the simultaneous placements. With the other [contact and symmetry requirements](paths/SELECTION.md#comparing-two-orders-at-two-names), the test is [equivalent to the named datum](signed/SignedExactExchangeProof.lean#L155).
+
+On the scalar line, [multiplication and its inverse](signed/standalone/Actions.lean#L193) need only a blank, a single placement for each live scalar and agreement in both orders. Contact may even be directed. To see why the blank is special, allow the identity to send it to a second point with the same directions. A blank has no outgoing contact to violate. Comparing with the identity forces the two points to coincide. [The proof for all points](signed/SignedExactMultiplication.lean#L24) also uses symmetry and exclusion of universal alignment. This proves multiplication before choosing either kernel. The [field extension](signed/SignedExactSquareGap.lean#L20) shows why the extra repeated movement still matters for the full solution.
+
+## Can one table describe the datum?
+
+Yes, with precise tests. [One formulation](signed/SignedExactSingle.lean#L41) asks for a table whose contacts are the given relation and which has a constant unit row. Reconstruct the table from the contacts and the unit using the geometric test and lengths. Every answer must agree with its reconstruction. A name on the scalar axis must be distinguishable from every other name by its full row of answers. Together these conditions are equivalent to the named Lean datum.
+
+[A second formulation](signed/SignedExactSingle.lean#L93) computes the other face from one table and tests whole comparisons and reflected columns. It permits a change of names. The [proof guide](paths/SELECTION.md#recovery-from-a-single-table) states what must survive that change. In both formulations the return test does more than compare two copies of an arbitrary table for equality.
+
 ## Which equation is selected?
 
 At a fixed admissible unit the [earlier uniqueness theorem](../work-intrinsic-return-row-area/RowAreaResults.lean#L42) supplies one ordered pair of readings satisfying the observation rule. The [calculation](../work-intrinsic-return-row-area/RowAreaResults.lean#L64) identifies the two faces as \((1+h(x,y))^3\) and the reciprocal of \((1-h(x,y))^3\) with the blank convention at zero. The [audit](paths/SELECTION.md) separates this result from the open question of whether the shorter principle above determines the observation rule. The identification of either face with an external realization is unnecessary for equation selection.
@@ -24,6 +46,20 @@ At a fixed admissible unit the [earlier uniqueness theorem](../work-intrinsic-re
 
 **Exact return.** Compare \(K\), \(K_{\rm out}\) and \(\mathcal K(\Sigma')\) directly. Their values must agree at every corresponding input. In particular, agreement only up to an overall multiplier does not suffice. If the record grows, identify the old names in the new state first. Each old answer must survive. The returned rule must also govern new comparisons. Agreement on a restricted sample by itself cannot establish equality of the full rules.
 
+The [joint test](signed/SignedExactPowers.lean#L156) lets the two scale factors and two exponents vary independently. On either decoded face it recovers the original unit for both scales and the same three for both exponents. Repeating the observation also preserves the addition and multiplication graphs. The [arithmetic theorem](signed/SignedExactBits.lean#L204) interprets conjunction and disjunction by those graphs on the two truth values. It verifies the named datum on both tables.
+
+## What the tables determine about measurement
+
+The [geometry theorem](signed/SignedExactGeometry.lean#L158) uses the named Lean datum alone. Two points give a quadrance and a complementary spread precisely when both diagonal comparisons are nonzero. Two spanning pairs give a line spread when their two diagonal determinants are nonzero. Each answer has one name on the recovered scalar axis. The [same two tables](signed/SignedExactGeometry.lean#L93) force the same unit, the same origin and the same answers wherever they are defined.
+
+For example, the [constructed model](signed/SignedExactGeometry.lean#L218) has a point at the unit boundary where the compact comparison can be normalized and the other comparison cannot. The [open ball](signed/SignedExactGeometry.lean#L139) is the largest region closed under the specified contractions where the reciprocal table avoids poles on every pair. Inside it the reciprocal works in both multiplication orders.
+
+## Recording the recovery rule
+
+In [one constructed realization](signed/SignedExactCommon.lean#L33), these same tables also record the statement describing the recovery. The statement includes the rule that a record on either face verifies exactly the proposition that was recorded. This remains true after any chain of recordings. Lean first proves the statement and then verifies its record. If a statement has a condition, that condition survives the recording.
+
+The [logical calibration](signed/SignedExactTruth.lean#L91) separates recording a proved statement from giving every proposition a truth point. The latter is equivalent to excluded middle. Requiring literal equality between each proposition and its recovered unit test adds propositional extensionality. The proof establishes these equivalences without assuming either principle.
+
 ## What one unit reading fixes
 
 In a table \(K(x,y,z)\), the name \(z\) represents an answer at \((x,y)\). Several names may represent the same answer. A constant row at \(o\) with answer \(e\) supplies a candidate unit. For a single-valued table write \(F(x,y)=z\).
@@ -34,7 +70,7 @@ Lean [proves](signed/SignedExactOverlap.lean#L63) that \(G=F\) pointwise and \(d
 
 This result tests a proposed multiplier. One shared value by itself cannot show that arbitrary tables agree. A comparison at the unit also requires an actual reading, so the argument leaves the null case open.
 
-### Comparing tables more generally (draft)
+### Comparing tables more generally
 
 * [Exact equality preserves all unit names](signed/SignedBefore.lean#L22), even before we test validity.
 * For two **valid** tables on the same names, [equality is equivalent](signed/SignedBefore.lean#L30) to agreement of all contacts and preservation of one old unit. With the contacts fixed, [one reading](signed/SignedBefore.lean#L102) of the old constant row at any chosen column suffices. A discrepancy anywhere then implies loss of the old unit.
@@ -45,7 +81,7 @@ This result tests a proposed multiplier. One shared value by itself cannot show 
 
 The [earlier paper](../../papers/distinguished-reproducing-kernel/tex/main.tex) requires an admitted predecessor. The proposed wording treats this as a question about the range of the operation. Here “usable” means internally consistent for evaluation, without any restriction to rational numbers.
 
-For the existing table reconstruction, a [usable input](signed/SignedPrior.lean#L22) has a coherent unit and the required contact geometry. A populated input may give no result. Another may give a repaired result different from itself. The draft identifies [valid tables with populated outputs](signed/SignedPrior.lean#L40). Each valid table has [a valid predecessor with precisely its own readings](signed/SignedPrior.lean#L56). This follows from idempotence. It supplies no earlier time, no smaller record and no distinct predecessor for the whole physical state.
+For the existing table reconstruction, a [usable input](signed/SignedPrior.lean#L22) has a coherent unit and the required contact geometry. A populated input may give no result. Another may give a repaired result different from itself. The proof identifies [valid tables with populated outputs](signed/SignedPrior.lean#L40). Each valid table has [a valid predecessor with precisely its own readings](signed/SignedPrior.lean#L56). This follows from idempotence. It supplies no earlier time, no smaller record and no distinct predecessor for the whole physical state.
 
 ## Why dimension enters before growth
 
@@ -88,24 +124,28 @@ If every paired movement preserves the comparisons, [each nonzero coefficient th
 
 Now suppose two single-valued tables have the same constant unit row and column and more than one name. Each returns its entire graph at the unit. Each must [rebuild the other](signed/standalone/Exact.lean#L1621) using the intrinsic sum and reciprocal. If blank and nonblank rows can be distinguished on the first face, [the absence of a nonblank perpendicular pair is impossible](signed/standalone/Exact.lean#L2091). The result has a double negation. A [local version](signed/standalone/Exact.lean#L1875) constructs a witness when two inputs agreeing along one direction give the specified different readings.
 
-With exact preservation under paired movements, the [six placements](signed/standalone/Exact.lean#L2262) amount to taking roots of two nonblank axial targets whose products in opposite orders agree. The [comparison proof of the cycle](signed/standalone/Exact.lean#L2285) needs only the repeated target \(d\). The [draft using the earlier row proof](signed/SignedExactBridge.lean#L143) explicitly obtains both roots, the common product and the opposite of the unit from the same marked presentation.
+With exact preservation under paired movements, the [six placements](signed/standalone/Exact.lean#L2262) amount to taking roots of two nonblank axial targets whose products in opposite orders agree. The [comparison proof of the cycle](signed/standalone/Exact.lean#L2285) needs only the repeated target \(d\). The [checked argument using the earlier row proof](signed/SignedExactBridge.lean#L143) explicitly obtains both roots, the common product and the opposite of the unit from the same marked presentation.
 
 ### What remains for dimension two
 
-For the full row condition, the [earlier height theorem](../work-intrinsic-return-row-area/RowDepth.lean#L252) already supplies three strict contact cuts and excludes a fourth. The [draft bound](signed/SignedExactBridge.lean#L117) uses the checked return of multiplication and then invokes the placements together with the ability to turn contacts onto the unit direction and a symmetry of triples taking the origin to the unit. The conclusion would exclude four successive strict restrictions by contact rows.
+For the full row condition, the [earlier height theorem](../work-intrinsic-return-row-area/RowDepth.lean#L252) already supplies three strict contact cuts and excludes a fourth. The [bound](signed/SignedExactBridge.lean#L117) uses the checked return of multiplication and then invokes the placements together with the ability to turn contacts onto the unit direction and a symmetry of triples taking the origin to the unit. The conclusion would exclude four successive strict restrictions by contact rows.
 
-For ordinary nondegenerate coordinate charts with contact \(h(x,y)=1\), dimension one has only one direction. In three or more dimensions, the first three coordinate rows impose three successive coordinate conditions, each strict. The blank gives a fourth strict restriction. The [triangular contact obstruction](signed/SignedBeforeBound.lean#L62) captures the necessary entries. The same argument uses negative coordinate values for contact \(h(x,y)=-1\). This leaves dimension two **within those charts**. The coordinate interpretation uses ordinary mathematical reasoning. The Lean draft addresses the relational obstruction.
+For ordinary nondegenerate coordinate charts with contact \(h(x,y)=1\), dimension one has only one direction. In three or more dimensions, the first three coordinate rows impose three successive coordinate conditions, each strict. The blank gives a fourth strict restriction. The [triangular contact obstruction](signed/SignedBeforeBound.lean#L62) captures the necessary entries. The same argument uses negative coordinate values for contact \(h(x,y)=-1\). This leaves dimension two **within those charts**. The coordinate interpretation uses ordinary mathematical reasoning. The Lean theorem addresses the relational obstruction.
 
-For the proposed shorter principle, it remains to justify the two-sided unit row and column, the scope of multiplication as a relation on answers, and the joint geometric conditions. The [test of multiplication](signed/standalone/Exact.lean#L390) makes the consistency issue precise. Even though the identity movement always retains each answer, multiplying by the unit must also produce no conflicting answers. Ordinary equality under a single chosen map alone supplies no such guarantee. The [stronger constructive test](signed/SignedUnitTrial.lean#L24) in the draft asks for an actual failed directional comparison. Excluding universal alignment does not in general provide such a witness constructively.
+For the proposed shorter principle, it remains to justify the two-sided unit row and column, the scope of multiplication as a relation on answers, and the joint geometric conditions. The [test of multiplication](signed/standalone/Exact.lean#L390) makes the consistency issue precise. Even though the identity movement always retains each answer, multiplying by the unit must also produce no conflicting answers. Ordinary equality under a single chosen map alone supplies no such guarantee. The [stronger constructive test](signed/SignedUnitTrial.lean#L24) asks for an actual failed directional comparison. Excluding universal alignment does not in general provide such a witness constructively.
 
 ## When consistency forces growth
+
+The [joint result](signed/SignedExactSingle.lean#L127) derives the four-step motion, the six placements, the temperature responses and the possibility of enlarging every nonempty finite batch on one presentation of the named datum. It requires no previously given history.
 
 On the recovered compact face, evaluating a positive scalar \(x\) against that same unit gives \((1+x)^3>x\). Starting with the unit, the first readings are \(1,8,729,389017000\). A [finite record containing the unit](signed/SignedUnitGrowth.lean#L80) that receives answers for all its current unit-column queries must receive at least one answer different from every old row. Retaining the old rows then forces strict growth.
 
 This is a result about an evaluated finite record. It uses the recovered compact rule. The [whole carrier](signed/SignedUnitGrowth.lean#L97) already contains all these answers. The primitive principle still has to explain why the realized state must materialize the queries and why its existing contents cannot already be closed. This argument supplies no thermal evolution or absolute physical length.
 
+The [real](signed/SignedExactAdmission.lean#L195) and [skew](signed/SignedExactAdmission.lean#L223) examples both retain old entries, force the exact unit scale and grow strictly at every nonempty finite step. Both fail the named datum at every mark. One supplies the specified fractional response and the other supplies the ordered products. The [positive result for pairs](signed/SignedExactAdmission.lean#L100) also requires storage of the ordered comparisons and one productive reply that agrees with every pair.
+
 ## Proof status
 
-Lean checked the [standalone comparison](signed/standalone/Exact.lean) using only Init. The [inventory](signed/standalone/inventory.tsv) and [compiler output](signed/exact-check.txt) give empty axiom lists for all 85 theorems, 20 definitions and one structure, including both finite examples. This audit concerns proof dependencies. Hypotheses still appear in the statements. There has been no replay from an empty environment.
+Lean checked the [standalone comparison](signed/standalone/Exact.lean) using only Init. The [inventory](signed/standalone/inventory.tsv) and [compiler output](signed/exact-check.txt) give empty axiom lists for all 85 theorems, 20 definitions and one structure, including both finite examples. This audit concerns proof dependencies. Hypotheses still appear in the statements. The [combined replay](paths/SELECTION.md#combined-kernel-audit) checked all 1,429 signed theorems alongside the earlier terms in an empty kernel environment at trust level zero. No axiom or quotient primitive occurs in the checked proof dependencies.
 
-The general validity, predecessor, geometric upper bound and growth results linked here remain drafts in the separate copy. The theorem selects the kernel equation in the stated sense. Uniqueness of a carrier and derivation of the rules of inference remain open.
+The [recording proof](signed/SignedExactSingle.lean#L152) recovers the original named datum from the geometry in the record and the rule distinguishing scalar names. Recording an additional proposition requires that proposition to hold. A [closed example](signed/SignedExactSingle.lean#L168) constructs the geometry and records its readback rule. This establishes equation selection under the formal conditions. [Two examples](signed/SignedExactAdmission.lean#L253) satisfy the datum on both faces and disagree about whether two has a cube root. Thus the intrinsic rule selects the equation without selecting a unique scalar system. The [substitution proof](signed/SignedExactLogic.lean#L71) distinguishes equality of observable readings from unrestricted equality of propositions. Deriving the rules of inference remains open.

@@ -45,8 +45,8 @@ theorem hs_match_real (w : rw_marked Q e o f M D P)
     (xy : ap_value Q e o x y a) (sa : am_star Q e o a a)
     (h : hs_match (ac_compact Q e o) (ac_partner Q e o) x y u v) : ap_value Q e o u v a := by
   have g := an_group w
-  obtain ⟨t,two⟩ := g.reversible.total e e
-  obtain ⟨n,three⟩ := g.reversible.total t e
+  obtain ⟨t,two⟩ := g.reversible.toProbeSum.total e e
+  obtain ⟨n,three⟩ := g.reversible.toProbeSum.total t e
   obtain ⟨b,uv,_⟩ := ap_total w u v
   rcases hs_match_ambiguity w two three xy uv h with eq|⟨ab,mul⟩
   · exact ap_compat w uv am_refl am_refl (am_rev eq)
@@ -62,8 +62,8 @@ theorem hs_match_twice (w : rw_marked Q e o f M D P)
     (h : hs_match (ac_compact Q e o) (ac_partner Q e o) x y u v) (k' : hs_match (ac_compact Q e o) (ac_partner Q e o) z y p v) :
     ap_value Q e o u v a := by
   have g := an_group w
-  obtain ⟨t,two⟩ := g.reversible.total e e
-  obtain ⟨n,three⟩ := g.reversible.total t e
+  obtain ⟨t,two⟩ := g.reversible.toProbeSum.total e e
+  obtain ⟨n,three⟩ := g.reversible.toProbeSum.total t e
   have rt := an_sum_axis w am_unit am_unit two
   have pt := ro_rise w (ro_unit w).1 (ro_unit w) two
   have pn := ro_rise w pt.1 (ro_unit w) three

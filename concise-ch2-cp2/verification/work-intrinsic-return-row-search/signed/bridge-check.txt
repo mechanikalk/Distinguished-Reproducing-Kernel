@@ -48,17 +48,72 @@ run_cmd do
   let env := (← getEnv).checked.get
   let mut todo := rootNames
   let mut input : Std.HashMap Name ConstantInfo := {}
+  let mut rejected : NameSet := {}
   while !todo.isEmpty do
     let n := todo.head!
     todo := todo.tail!
-    if input.contains n then continue
+    if input.contains n || rejected.contains n then continue
     let some c := env.find? n | throwError s!"Missing constant {n}"
-    if forbidden n || c.isAxiom || c.isUnsafe || c.isPartial then throwError s!"Forbidden {n}"
+    if forbidden n || c.isAxiom || c.isUnsafe || c.isPartial then
+      rejected := rejected.insert n
+      continue
     if let .quotInfo _ := c then throwError "Quotient primitive"
     input := input.insert n c
     todo := c.getUsedConstantsAsSet.toList ++ todo
     if let .inductInfo i := c then todo := i.all ++ i.ctors ++ todo
+  -- Report the first signed declarations crossing into a forbidden dependency.
+  -- This diagnostic walk never permits a rejected closure to reach replay.
+  unless rejected.isEmpty do
+    let mut parents : Std.HashMap Name (List Name) := {}
+    for (n,c) in input.toList do
+      for k in c.getUsedConstantsAsSet.toList do
+        parents := parents.insert k (n :: parents.getD k [])
+    let mut queue := rejected.toList
+    let mut via : Std.HashMap Name Name := {}
+    while !queue.isEmpty do
+      let k := queue.head!
+      queue := queue.tail!
+      for n in parents.getD k [] do
+        if rejected.contains n then continue
+        rejected := rejected.insert n
+        via := via.insert n k
+        queue := n :: queue
+    let roots := rootNames.foldl (init := ({} : NameSet)) fun s n => s.insert n
+    for n in rootNames do
+      if let some k := via[n]? then
+        unless roots.contains k do
+          let mut path := [n]
+          let mut cur := n
+          while via.contains cur do
+            let p := via[cur]!
+            path := p :: path
+            cur := p
+          IO.println s!"Rejected dependency path {path.reverse}"
+    throwError "Forbidden dependencies in proof closure"
   IO.println s!"Closed dependency graph of {rootNames.length} roots includes {input.size} declarations"
+  let reached := input.size
+  let reachedProofs := (input.toList.filter fun (_,c) => kindOf c == "theorem").length
+  -- The comparison above needs only part of the old archive. Include all
+  -- earlier proofs in the two recording checks, with exact overlap checks.
+  let (archive, _) ← readModuleData "proofs"
+  let mut prior : NameSet := {}
+  for c in archive.constants do
+    let n := c.name
+    if prior.contains n || forbidden n || c.isAxiom || c.isUnsafe || c.isPartial then
+      throwError s!"Forbidden archived entry {n}"
+    if let .quotInfo _ := c then throwError "Archived quotient primitive"
+    prior := prior.insert n
+    if let some d := input[n]? then
+      unless kindOf c == kindOf d && c.type == d.type && c.levelParams == d.levelParams &&
+          c.value? true == d.value? true do throwError s!"Conflicting shared declaration {n}"
+    input := input.insert n c
+  let mut delta := #[]
+  for n in input.keys.toArray.qsort Name.lt do
+    if prior.contains n then continue
+    let c := input[n]!
+    delta := delta.push (Json.arr #[toJson n.toString, toJson (kindOf c),
+      named c.getUsedConstantsAsSet.toList])
+  IO.println s!"Adding {delta.size} new names to {archive.constants.size} archived declarations"
 -- REPLAY
   let some (.thmInfo original) := input[`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.hs_exact_selected_model]? | throwError "Missing existence theorem"
   let bad := Declaration.thmDecl {original with name := `BridgeAudit.invalid, value := mkSort .zero}
@@ -67,8 +122,47 @@ run_cmd do
   | .error _ => IO.println "Rejected corrupted existence proof"
   let allProofs := (input.toList.filter fun (_,c) => kindOf c == "theorem").length
 -- RECORD
-  let proofNames := rootNames
+  -- Apply the two-table rule to each theorem, including to itself.
+  let bothRule := `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.hs_exact_register
+  let bit := `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.VerifiedBit
+  let mut bitEnv := checked.toKernelEnv
+  let some (.thmInfo both) := bitEnv.find? bothRule | throwError "Missing joint readback rule"
+  unless both.levelParams.isEmpty do throwError "Unexpected universes on joint readback"
+  let mut bitCount := 0
+  for n in input.keys.toArray.qsort Name.lt do
+    let some (.thmInfo v) := bitEnv.find? n | continue
+    let arg := mkConst n (v.levelParams.map Level.param)
+    let ty := (both.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+    let plain := (rule.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+    let mut body := ty
+    let mut ref := plain
+    for _ in [:8] do
+      unless body.isForall && ref.isForall && body.bindingDomain! == ref.bindingDomain! do
+        throwError s!"Changed solution or chain in joint readback of {n}"
+      body := body.bindingBody!
+      ref := ref.bindingBody!
+    let left := mkApp3 (mkConst bit) (mkBVar 7) (mkBVar 4) (mkBVar 1)
+    let right := mkApp3 (mkConst bit) (mkBVar 7) (mkBVar 3) (mkBVar 1)
+    unless body == mkApp2 (mkConst `And) left right do
+      throwError s!"Wrong bit or endpoint for {n}"
+    let decl : Declaration := .thmDecl {
+      name := Name.num `BothChecked.step bitCount
+      levelParams := v.levelParams
+      type := ty
+      value := mkApp2 (mkConst bothRule) v.type arg }
+    match bitEnv.addDeclCore 0 decl none with
+    | .ok after => bitEnv := after
+    | .error ex => throwError s!"Readback rejected at {n}: {← ex.toMessageData {} |>.toString}"
+    bitCount := bitCount + 1
+  unless bitCount == recordedRows && bitEnv.constants.toList.length == checked.constants.toList.length + bitCount do
+    throwError "Incomplete two-table readback"
+  IO.println s!"Verified both bit readings at arbitrary chain endpoints for {bitCount} theorems"
+  -- Include theorem projections such as Fin.isLt even when they are
+  -- neither explicit project roots nor part of the earlier archive.
+  let helpers := input.keys.filter fun n =>
+    !prior.contains n && !rootNames.contains n && kindOf input[n]! == "theorem"
+  let proofNames := rootNames ++ helpers
 -- COUNT PREMISES
-  IO.FS.writeFile "report.json" (Json.arr #[toJson input.size, toJson generated.length, toJson recordedRows, result]).compress
+  IO.FS.writeFile "report.json" (Json.arr #[toJson input.size, toJson generated.length, toJson recordedRows, toJson bitCount, toJson reached, toJson reachedProofs, Json.arr delta, result]).compress
   IO.println "Empty kernel replay and binder classification passed"
 end BridgeAudit

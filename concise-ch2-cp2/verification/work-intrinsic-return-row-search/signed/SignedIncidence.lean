@@ -22,9 +22,9 @@ theorem hp_cycle (w : rw_marked Q e o f M D P)
     IntrinsicSum Q i t o := by
   have g := an_group w
   have pt := az_rotate w pj jk rk
-  obtain ⟨z,iz⟩ := g.reversible.total i t
+  obtain ⟨z,iz⟩ := g.reversible.toProbeSum.total i t
   have qz := az_rotate w qi iz pt
-  have zo := g.cancel qz (g.reversible.zero g.origin q).2 am_refl
+  have zo := g.cancel qz (g.reversible.toProbeSum.zero g.origin q).2 am_refl
   exact (ag_rows w am_refl am_refl zo).mp iz
 
 /-- Multiply the minors by the coordinates of the first input.
@@ -110,7 +110,7 @@ theorem hp_incidence (w : rw_marked Q e o f M D P)
     obtain ⟨i,ai,_⟩ := am_total w vu.1.1 C.1
     obtain ⟨j,bj,_⟩ := am_total w vu.1.2.1 C.2.1
     obtain ⟨k,ck,_⟩ := am_total w vu.1.2.2 C.2.2
-    obtain ⟨t,jk⟩ := (an_group w).reversible.total j k
+    obtain ⟨t,jk⟩ := (an_group w).reversible.toProbeSum.total j k
     exact hp_expansion w vu zt ct ai bj ck jk (zero ai bj ck jk)
   exact ⟨eval xa (hp_first_dot w h),eval yb (hp_second_dot w yb.1 h)⟩
 

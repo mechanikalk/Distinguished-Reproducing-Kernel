@@ -66,9 +66,9 @@ theorem hs_live_direction (w : rw_marked Q e o f M D P) (ny : ¬ SameRow Q y o) 
   obtain ⟨a,ye,_⟩ := ap_total w y e
   rcases ro_cases w a with ao|live
   · have yo := ap_compat w ye am_refl am_refl ao
-    obtain ⟨k,ey⟩ := g.reversible.total e y
+    obtain ⟨k,ey⟩ := g.reversible.toProbeSum.total e y
     obtain ⟨b,yy,_⟩ := ap_total w y y
-    have zero := g.reversible.zero g.origin
+    have zero := g.reversible.toProbeSum.zero g.origin
     exact ⟨k,b,ah_add_right w (ap_scalar w am_unit) (ap_swap w yo am_star_zero) ey (zero e).2,
       ah_add_right w yo yy ey (zero b).1,fun bo => ny ((ah_anisotropic w yy).mp bo)⟩
   exact ⟨e,a,ap_scalar w am_unit,ye,live⟩
@@ -78,10 +78,10 @@ theorem hs_live_direction (w : rw_marked Q e o f M D P) (ny : ¬ SameRow Q y o) 
 theorem hs_reversible_axis (w : rw_marked Q e o f M D P) (h : hs_reversible Q R)
     (xe : ap_value Q e o x e a) (na : ¬ SameRow Q a o) : R x e ↔ R a e := by
   have g := an_group w
-  have zero := g.reversible.zero g.origin
+  have zero := g.reversible.toProbeSum.zero g.origin
   obtain ⟨b,xb⟩ := g.reversible.onto x a
   obtain ⟨s,be,_⟩ := ap_total w b e
-  obtain ⟨t,as'⟩ := g.reversible.total a s
+  obtain ⟨t,as'⟩ := g.reversible.toProbeSum.total a s
   have ae := ap_scalar w xe.1
   have so := g.cancel as' (zero a).2 (ap_unique w (ap_add w xe be xb as') ae)
   obtain ⟨j,rj,_,_,aj,_⟩ := am_inverse w xe.1 na

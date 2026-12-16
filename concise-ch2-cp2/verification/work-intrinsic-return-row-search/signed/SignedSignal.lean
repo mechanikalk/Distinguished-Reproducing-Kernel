@@ -68,7 +68,7 @@ theorem hs_signal_iff (w : rw_marked Q e o f M D P) (rule : raq_move Q e o Z)
     hs_signal Q e Z x y a b ↔ am_mul Q e o q a b := by
   have blank (oy : Origin Q y) : SameRow Q q e :=
     (an_group w).single ((ag_rows w am_refl (ap_unique w xy (ap_null w oy x)) am_refl).mp eq)
-      ((an_group w).reversible.zero (ra_origin w) e).2
+      ((an_group w).reversible.toProbeSum.zero (ra_origin w) e).2
   constructor
   · rintro (⟨oy,ab⟩|⟨v,u,t,hit,h,z,g⟩)
     · exact am_move w am_one_left (am_rev (blank oy)) am_refl ab

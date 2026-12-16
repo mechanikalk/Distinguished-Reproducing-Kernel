@@ -77,7 +77,7 @@ theorem hs_col_record (s : hs_shift_site Q e o f R)
 /-- In the five-point example every symmetry of the unlabelled
     triple relation still distinguishes the blank. -/
 theorem hs_col_obstruction :
-    ∃ (Q : Option (Bool × Bool) → Option (Bool × Bool) → Prop) e o f R,
+    ∃ (Q : Option (Bool × Bool) → Option (Bool × Bool) → Prop), ∃ e o f R,
       hs_shift_site Q e o f R ∧ (∀ x, ∃ y, hs_shift_corner Q e o f x y) ∧
       ∀ G, hs_col_action Q G → ∀ x y, G x y → (Origin Q x ↔ Origin Q y) := by
   obtain ⟨Q,e,o,f,R,s,_,corners,fail⟩ := hs_shift_failure
@@ -98,7 +98,7 @@ theorem hs_col_both (s : hs_shift_plane Q e o f R) :
   exact ⟨(hs_col_iff_solution (hs_shift_restore s test)).mpr ⟨i,K,L,h⟩,test⟩
 
 theorem hs_col_missing :
-    ∃ (Q : Option (Bool × Bool) → Option (Bool × Bool) → Prop) e o f R,
+    ∃ (Q : Option (Bool × Bool) → Option (Bool × Bool) → Prop), ∃ e o f R,
       hs_shift_plane Q e o f R ∧ hs_interchange Q e ∧
       ¬ (∀ x, ∃ G y z, hs_col_action Q G ∧ G x y ∧ ¬ hs_col Q x y z) := by
   obtain ⟨Q,e,o,f,R,s,_,_,fail⟩ := hs_shift_failure
@@ -150,7 +150,7 @@ theorem hs_col_fold (s : hs_shift_plane Q e o f R)
 /-- The previous constructed model supplies a positive example
     as well as the two independent failure examples. -/
 theorem hs_col_example :
-    ∃ (X : Type) (Q : X → X → Prop) e o f R k,
+    ∃ (X : Type) (Q : X → X → Prop), ∃ e o f R k,
       hs_shift_plane Q e o f R ∧
       (∀ x, ∃ G y z, hs_col_action Q G ∧ G x y ∧ ¬ hs_col Q x y z) ∧
       ¬ Origin Q k ∧ hs_interchange Q k := by

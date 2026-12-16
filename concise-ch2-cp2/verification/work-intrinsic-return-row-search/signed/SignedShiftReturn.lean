@@ -34,11 +34,11 @@ theorem hs_shift_avoid (s : hs_local_plane Q e o f R)
     (move : ∃ N x y, pmx_map Q N ∧ Origin Q x ∧ N x y ∧ ¬ Origin Q y) (y : X) :
     ∃ u, Same Q f u y ∧ ∀ k, Q e k → Q y k → ¬ Q u k := by
   obtain ⟨M,slide,oe⟩ := hs_shift_construct s move
-  obtain ⟨u,uy⟩ := slide.onto y
+  obtain ⟨u,uy⟩ := slide.toParallel.onto y
   refine ⟨u,slide.along uy,?_⟩
   intro k ek yk uk
   have nk : ¬ Origin Q k := fun z => z e (s.1 _ _ ek)
-  have ou := (slide.compare nk oe uy).mpr (rb_shift_meet s.1 ek yk)
+  have ou := (slide.toParallel.compare nk oe uy).mpr (rb_shift_meet s.1 ek yk)
   exact s.2.1 k ((ou k (.inl rfl)).mpr uk)
 
 /-- The inverse result applies to the entire family of maps, not

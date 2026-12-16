@@ -23,7 +23,7 @@ local notation "FivePt" => Option (Bool × Bool)
     f disagree on a live direction. The site has distinct axes,
     a perpendicular symmetry, and every live point contacts itself. -/
 theorem hs_shift_five :
-    ∃ (Q : FivePt → FivePt → Prop) e o f R,
+    ∃ (Q : FivePt → FivePt → Prop) (e o f : FivePt) (R : FivePt → FivePt → Prop),
       hs_shift_site Q e o f R ∧
       (∀ x, Origin Q x ∨ Q x x) ∧ (∀ x, ∃ y, hs_shift_corner Q e o f x y) ∧
       ¬ ∃ y, hs_shift_point Q e o f f y := by
@@ -32,9 +32,12 @@ theorem hs_shift_five :
   let f : FivePt := some (true,false)
   let c : FivePt := some (false,true)
   let d : FivePt := some (true,true)
-  let bit (x y : FivePt) := match x,y with
-    | some p,some q => (!(Bool.xor p.1 q.1)) || Bool.xor p.2 q.2
-    | _,_ => false
+  -- Explicit eliminators keep this finite table independent of the
+  -- elaborator's shared sparse pattern matcher and its bitwise arithmetic.
+  let bit (x y : FivePt) : Bool :=
+    Option.casesOn (motive := fun _ => Bool) x false fun p =>
+      Option.casesOn (motive := fun _ => Bool) y false fun q =>
+        (!(Bool.xor p.1 q.1)) || Bool.xor p.2 q.2
   let Q (x y : FivePt) := bit x y = true
   have zero : Origin Q o := by
     intro x h
@@ -56,9 +59,9 @@ theorem hs_shift_five :
     · exact (ny zero).elim
     cases p <;> cases q <;> cases r <;> cases t <;>
       first | exact ⟨e,rfl,rfl⟩ | exact ⟨f,rfl,rfl⟩ | exact ⟨c,rfl,rfl⟩
-  let g (a b : Bool) (x : FivePt) : FivePt := match x with
-    | none => none
-    | some p => some (Bool.xor a p.1,Bool.xor b p.2)
+  let g (a b : Bool) (x : FivePt) : FivePt :=
+    Option.casesOn (motive := fun _ => FivePt) x none fun p =>
+      some (Bool.xor a p.1,Bool.xor b p.2)
   have twice (a p : Bool) : Bool.xor a (Bool.xor a p) = p := by
     cases a <;> cases p <;> rfl
   have cancel (a p q : Bool) :
@@ -131,12 +134,12 @@ theorem hs_shift_five :
     ⟨localRead (fun h => h f rfl) eq,fun k nk low =>
       localRead nk (check k (fun h => zero k ((low k (.inl rfl)).mpr h)))⟩
   have fc : hs_shift_corner Q e o f f c := by
-    apply candidate rfl
+    apply candidate (x := f) (y := c) rfl
     rintro (_|⟨p,q⟩) h
     · rfl
     cases p <;> cases q <;> first | rfl | exact (h rfl).elim
   have fd : hs_shift_corner Q e o f f d := by
-    apply candidate rfl
+    apply candidate (x := f) (y := d) rfl
     rintro (_|⟨p,q⟩) h
     · rfl
     cases p <;> cases q <;> first | rfl | exact (h rfl).elim

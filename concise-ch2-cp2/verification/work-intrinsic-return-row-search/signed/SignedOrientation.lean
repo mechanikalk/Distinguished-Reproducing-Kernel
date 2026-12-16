@@ -35,10 +35,10 @@ theorem hp_orientation (w : rw_marked Q e o f M D P) (sign : Bool) :
 theorem hp_standard (w : rw_marked Q e o f M D P) :
     hp_wedge Q e o (e,o,o) (o,e,o) (o,o,e) := by
   have g := an_group w
-  have oo := (g.reversible.zero g.origin o).1
+  have oo := (g.reversible.toProbeSum.zero g.origin o).1
   exact ⟨⟨o,o,am_zero_left,am_zero_left,oo⟩,
     ⟨o,o,am_zero_left,am_one_left,oo⟩,
-    ⟨e,o,am_one_left,am_zero_left,(g.reversible.zero g.origin e).1⟩⟩
+    ⟨e,o,am_one_left,am_zero_left,(g.reversible.toProbeSum.zero g.origin e).1⟩⟩
 
 theorem hp_wrong_slot (w : rw_marked Q e o f M D P) (sign : Bool) :
     ¬ ∃ a p, ∀ (C U : X × X × X) z r,
@@ -49,9 +49,9 @@ theorem hp_wrong_slot (w : rw_marked Q e o f M D P) (sign : Bool) :
   refine ⟨a,p,?_⟩
   intro l z rl lz
   have g := an_group w
-  have ol := (g.reversible.zero g.origin l).1
+  have ol := (g.reversible.toProbeSum.zero g.origin l).1
   have coords : hp_coords Q e o f (o,o,l) z :=
-    ⟨⟨am_null w,am_null w,rl⟩,z,lz,(g.reversible.zero g.origin z).1⟩
+    ⟨⟨am_null w,am_null w,rl⟩,z,lz,(g.reversible.toProbeSum.zero g.origin z).1⟩
   have dot : hp_dot Q e o (o,o,l) (o,o,e) l :=
     ⟨o,o,l,l,am_zero_left,am_zero_left,am_one_right w rl,ol,ol⟩
   exact h (o,o,e) (o,o,l) z l (hp_standard w) coords dot
@@ -72,7 +72,7 @@ theorem hp_separate (w : rw_marked Q e o f M D P)
     obtain ⟨x,xa⟩ := hp_coords_total w ha
     exact h A x i j xa (hp_evaluate w xa tp ct ai) (hp_evaluate w xa zs wz aj)
   have g := an_group w
-  have zero := g.reversible.zero g.origin
+  have zero := g.reversible.toProbeSum.zero g.origin
   have h₀ : hp_axes Q e (e,o,o) := ⟨am_unit,am_null w,am_null w⟩
   have h₁ : hp_axes Q e (o,e,o) := ⟨am_null w,am_unit,am_null w⟩
   have h₂ : hp_axes Q e (o,o,e) := ⟨am_null w,am_null w,am_unit⟩

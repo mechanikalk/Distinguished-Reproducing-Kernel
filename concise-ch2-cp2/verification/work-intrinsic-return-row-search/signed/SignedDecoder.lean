@@ -65,8 +65,8 @@ theorem hs_decode_pair (w : rw_marked Q e o f M D P)
   constructor
   · intro xy
     have g := an_group w
-    obtain ⟨z,xz⟩ := g.reversible.total x x
-    obtain ⟨b,ab⟩ := g.reversible.total a a
+    obtain ⟨z,xz⟩ := g.reversible.toProbeSum.total x x
+    obtain ⟨b,ab⟩ := g.reversible.toProbeSum.total a a
     have ae := hs_scalar_named w ei xy.1
     have be := hs_scalar_named w ei (an_sum_axis w xy.1 xy.1 ab)
     exact ⟨axis.mp xy.1,hs_value_cells w first second xy ae,z,b,xz,ab,

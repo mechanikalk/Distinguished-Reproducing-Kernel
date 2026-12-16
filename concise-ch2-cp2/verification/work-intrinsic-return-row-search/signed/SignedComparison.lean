@@ -20,7 +20,7 @@ variable {R J : X → X → Prop}
 theorem hs_zero_translate (w : rw_marked Q e o f M D P) :
     SameRow Q x y ↔ IntrinsicSum Q x o y := by
   have g := an_group w
-  have z := (g.reversible.zero g.origin x).2
+  have z := (g.reversible.toProbeSum.zero g.origin x).2
   exact ⟨fun h => (ag_rows w am_refl am_refl h).mp z,g.single z⟩
 
 /-- Identical tables suffice even if both presentations use different

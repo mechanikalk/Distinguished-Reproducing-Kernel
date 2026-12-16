@@ -61,7 +61,7 @@ def hs_geometry (Q : X → X → Prop) (e o f : X) (K L : X → X → X → Prop
       (hs_channel Q e o Z T ↔ ¬ rball Q e o t) ∧
       (rax_admits Q e Z ↔ ¬ rball Q e o t) ∧
       (¬ rax_admits Q e Z ↔ rball Q e o t)) ∧
-  (∀ T i j b N H J Z, rw_marked (Links T) i j b N H J →
+  (∀ (T : X → X → X → Prop), ∀ i j b N H J Z, rw_marked (Links T) i j b N H J →
     rpb_test (Links T) j Z → hs_either (Links T) i j Z T →
     Equivalent (Links T) (Links (hs_resolve T)) ∧ hs_face (hs_resolve T) ∧
     (∀ x y z, hs_resolve (hs_resolve T) x y z ↔ hs_resolve T x y z) ∧

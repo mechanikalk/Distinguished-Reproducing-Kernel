@@ -50,7 +50,7 @@ theorem hs_frame_compare (w : rw_marked Q e o f M D P) (frame : hs_frame Q e o s
     (uc : hs_form Q e o sign U C k) (vc : hs_form Q e o sign V C k) :
     SameRow Q U.1 V.1 ∧ SameRow Q U.2 V.2 := by
   have g := an_group w
-  have zero := g.reversible.zero g.origin
+  have zero := g.reversible.toProbeSum.zero g.origin
   obtain ⟨a,da⟩ := g.reversible.onto V.1 U.1
   obtain ⟨x,dx⟩ := g.reversible.onto V.2 U.2
   have van := hs_frame_zero w frame (U := (a,x))
@@ -67,7 +67,7 @@ theorem hs_basis_read (w : rw_marked Q e o f M D P) (sign : Bool)
     hs_form Q e o sign (a,x) (o,f) k := by
   obtain ⟨ha,_,cf,sum⟩ := ax
   obtain ⟨xe,xf⟩ := ap_coordinates w sum cf ha.2.1
-  have zero := (an_group w).reversible.zero (ra_origin w)
+  have zero := (an_group w).reversible.toProbeSum.zero (ra_origin w)
   have zz : hs_sign Q o sign o o := by
     cases sign with
     | true => exact am_refl
@@ -78,7 +78,7 @@ theorem hs_basis_read (w : rw_marked Q e o f M D P) (sign : Bool)
 
 theorem hs_basis_frame (w : rw_marked Q e o f M D P) (sign : Bool) :
     hs_frame Q e o sign (e,o) (o,e) (o,f) := by
-  have zero := (an_group w).reversible.zero (ra_origin w)
+  have zero := (an_group w).reversible.toProbeSum.zero (ra_origin w)
   have zz : hs_sign Q o sign o o := by
     cases sign with
     | true => exact am_refl

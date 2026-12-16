@@ -214,10 +214,7 @@ theorem hs_exact_datum (h : Concise.ContactInput.datum Q) :
     uu,uv,vu,a,b,c,g,k,back,r,s,t,fun _ _ _ _ _ => rd_no_four w⟩
 
 open PencilMoves (zero_axis)
-open MotionTest Fibres ContactsTest Readings Probes
-open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
-open Release RayCycle RowsTurn Temperature Ordered PolarCode
-open EdgeTest Positive ScriptSign ReversalAxis
+open Ordered Positive ScriptSign
 
 /-- Even Start alone has a nontrivial involution. Transport its
     product on the scalar axis to multiplication by paired motions. -/

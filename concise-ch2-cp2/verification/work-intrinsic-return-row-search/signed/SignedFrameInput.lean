@@ -55,7 +55,7 @@ theorem hs_slide_level (w : rw_marked Q a b c M D P)
   constructor
   · rintro (ee|⟨x,ex,xe⟩)
     · exact .inl ee
-    obtain ⟨n,no⟩ := slide.onto o
+    obtain ⟨n,no⟩ := slide.toParallel.onto o
     have xn := an_unique w ex (hs_slide_opposite w rot fe zero slide oe no)
     exact .inr ⟨n,no,(xn e).mp xe⟩
   rintro (ee|⟨n,no,ne⟩)

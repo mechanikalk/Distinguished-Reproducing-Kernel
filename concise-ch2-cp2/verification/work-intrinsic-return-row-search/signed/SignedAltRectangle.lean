@@ -95,10 +95,10 @@ theorem hs_rectangle_squares (sym : ∀ x y, Q x y → Q y x)
     (ep : A e p) (pt : H p t) :
     ∀ {x y z}, Chain (Chain H H) (Chain A A) x y →
       Chain (Chain A A) (Chain H H) x z → SameRow Q y z := by
-  have eq := hs_pair_faithful sym (fun al => hs_orbit_axes zero test al) off
-    (sc_join h m) (sc_join m h) ⟨u,eu,ut⟩ ⟨p,ep,pt⟩
-  have first := hs_rectangle_double m h (fun xy xz k => (eq.1 xz xy k).symm)
-  exact hs_rectangle_double h (sc_join m m) (fun xy xz k => (first xz xy k).symm)
+  have eq := hs_pair_faithful sym (fun al => hs_orbit_axes zero test al) off (sc_join h m) (sc_join m h) ⟨u,eu,ut⟩ ⟨p,ep,pt⟩
+  intro x y z left right
+  exact hs_rectangle_double h (sc_join m m) (fun xy xz k =>
+    (hs_rectangle_double m h (fun uv uw j => (eq.1 uw uv j).symm) xz xy k).symm) left right
 
 /-- A prescribed paired action agrees with the two steps selected
     for its endpoint. This uses only faithfulness at e. -/

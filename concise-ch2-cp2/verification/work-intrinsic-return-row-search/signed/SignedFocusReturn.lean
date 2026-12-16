@@ -30,7 +30,7 @@ theorem hs_focus_forward (sym : ∀ x y, Q x y → Q y x)
   have s : hs_focus Q e o :=
     ⟨sym,zero,fun al => hs_orbit_axes zero test al,turn,move⟩
   obtain ⟨f,R,p⟩ := hs_focus_plane s axial
-  have comm := hs_rectangle_order sym zero (hs_focus_off s) (hs_focus_live s) joint
+  have comm : hs_pair_order Q := fun h m xa ab xc cd => hs_rectangle_order sym zero (hs_focus_off s) (hs_focus_live s) joint h m xa ab xc cd
   obtain ⟨_,_,raw⟩ := hs_alt_grid p (hs_focus_hom s) test comm
   exact hs_alt_normal raw
 

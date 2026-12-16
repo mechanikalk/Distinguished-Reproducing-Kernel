@@ -32,7 +32,7 @@ theorem hp_basis_test (w : rw_marked Q e o f M D P)
   obtain ⟨W,vw,hw⟩ := hp_correct_total w sign vn.1
   have cb := hp_correct_rev w bc
   have wv := hp_correct_rev w vw
-  have zero := (an_group w).reversible.zero (ra_origin w)
+  have zero := (an_group w).reversible.toProbeSum.zero (ra_origin w)
   have a₀ : hp_coords Q e o f (e,o,o) o :=
     ⟨⟨am_unit,am_null w,am_null w⟩,o,am_zero_left,(zero o).1⟩
   have a₁ : hp_coords Q e o f (o,e,o) e :=

@@ -41,9 +41,9 @@ theorem hp_conjugate_pair (w : rw_marked Q e o f M D P)
   obtain ⟨i,a₀,_⟩ := am_total w xa.1.1 V.1
   obtain ⟨j,a₁,_⟩ := am_total w xa.1.2.1 V.2.1
   obtain ⟨k,a₂,_⟩ := am_total w xa.1.2.2 V.2.2
-  obtain ⟨t,jk⟩ := (an_group w).reversible.total j k
+  obtain ⟨t,jk⟩ := (an_group w).reversible.toProbeSum.total j k
   obtain ⟨s,ts⟩ := hs_sign_total w sign t
-  obtain ⟨p,is'⟩ := (an_group w).reversible.total i s
+  obtain ⟨p,is'⟩ := (an_group w).reversible.toProbeSum.total i s
   obtain ⟨_,af,ax⟩ := xa.2
   obtain ⟨_,bf,by'⟩ := yb.2
   obtain ⟨_,uf,uz⟩ := uu.2

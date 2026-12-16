@@ -24,7 +24,7 @@ open Concise.ContactInput (edgeReturn)
 /-- The four-point frame has live comparisons and satisfies the
     two-placement test. No change of mark can give it a solution. -/
 theorem hs_ray_failure :
-    ∃ (Q : (Bool × Bool) → (Bool × Bool) → Prop) e o N,
+    ∃ (Q : (Bool × Bool) → (Bool × Bool) → Prop), ∃ e o N,
       hs_ray_frame Q e o e Eq N ∧ (∃ x, Q x e) ∧ ¬ ∃ i K L, rax_solution Q i K L := by
   obtain ⟨Q,e,o,N,frame,hit,empty⟩ := hs_ray_triangle
   refine ⟨Q,e,o,N,frame,hit,?_⟩

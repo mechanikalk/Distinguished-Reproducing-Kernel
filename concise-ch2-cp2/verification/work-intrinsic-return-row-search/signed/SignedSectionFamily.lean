@@ -35,7 +35,7 @@ theorem hs_section_direction (w : rw_marked Q e o f M D P) (y : X) :
     (am_one_right w rl) ad
   have xu := ah_right w xf (am_star_move w ic am_refl (ap_unique w yc ye)) if' bc
   obtain ⟨r,xj,_⟩ := ap_total w x j
-  obtain ⟨m,qr⟩ := g.reversible.total q r
+  obtain ⟨m,qr⟩ := g.reversible.toProbeSum.total q r
   have mp := ap_unique w (ah_add_right w xu xj uj qr) xk
   exact ap_compat w xj am_refl am_refl (g.cancel qr (an_swap w zq) mp)
 
@@ -49,7 +49,7 @@ theorem hs_section_reverse (w : rw_marked Q e o f M D P) (x : X) :
   obtain ⟨b,ab,_⟩ := g.inverse a
   have yj := h (wa_flip w area ab)
   obtain ⟨c,yi,_⟩ := ap_total w y i
-  obtain ⟨m,bc⟩ := g.reversible.total b c
+  obtain ⟨m,bc⟩ := g.reversible.toProbeSum.total b c
   have mo := ap_unique w (ah_add_right w yj yi ji bc) (ap_null w g.origin y)
   exact ap_compat w yi am_refl am_refl (g.cancel bc (an_swap w ab) mo)
 

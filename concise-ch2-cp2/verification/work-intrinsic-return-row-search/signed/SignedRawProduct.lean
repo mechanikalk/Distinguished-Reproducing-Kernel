@@ -19,7 +19,7 @@ variable {e o f a b c d i j k l m n p q r s t u v x y z : X}
 variable {A B C G H J N U V : X → X → Prop} {R S T : X → X → Prop}
 variable {K L : X → X → X → Prop}
 
-open MotionTest Fibres ContactsTest Readings Probes
+open Fibres ContactsTest Probes
 open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
 open Release RayCycle RowsTurn Temperature Ordered PolarCode
 open EdgeTest Positive ScriptSign ReversalAxis
@@ -48,8 +48,8 @@ theorem hs_raw_square (w : rw_marked Q e o f M D P)
   have g := an_group w
   obtain ⟨r,rr,sq⟩ := rr_root w rp
   obtain ⟨n,en,_⟩ := g.inverse e
-  obtain ⟨s,nr⟩ := g.reversible.total n r
-  have es := az_rotate w en nr (g.reversible.zero g.origin r).1
+  obtain ⟨s,nr⟩ := g.reversible.toProbeSum.total n r
+  have es := az_rotate w en nr (g.reversible.toProbeSum.zero g.origin r).1
   obtain ⟨d,db⟩ := rpb_fibre w live (an_sum_axis w (an_axis w en).1 rr nr)
   obtain ⟨u,ru,_⟩ := am_total w rr p
   have cu : hs_cube Q e o r u := ⟨p,sq,ru⟩

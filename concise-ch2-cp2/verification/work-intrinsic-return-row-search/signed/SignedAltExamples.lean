@@ -20,7 +20,7 @@ variable {K L : X → X → X → Prop}
 
 /-- Movement still fails with the other three tests present. -/
 theorem hs_alt_static :
-    ∃ (Q : Option (Bool × Bool) → Option (Bool × Bool) → Prop) e o f R,
+    ∃ (Q : Option (Bool × Bool) → Option (Bool × Bool) → Prop), ∃ e o f R,
       hs_local_plane Q e o f R ∧ hs_interchange Q e ∧
       (∃ S x y, hs_sections Q S ∧ S x y) ∧
       ¬ (∀ x, ∃ G y z, hs_col_action Q G ∧ G x y ∧ ¬ hs_col Q x y z) := by
@@ -33,7 +33,7 @@ theorem hs_alt_static :
 /-- Even commutation, the comparison and motion together do not
     supply the shared input on a live axis of the field example. -/
 theorem hs_alt_no_column :
-    ∃ (X : Type) (Q : X → X → Prop) e o f R,
+    ∃ (X : Type) (Q : X → X → Prop), ∃ e o f R,
       hs_local_plane Q e o f R ∧
       (∀ x, ∃ G y z, hs_col_action Q G ∧ G x y ∧ ¬ hs_col Q x y z) ∧
       (∃ S x y, hs_sections Q S ∧ S x y) ∧ hs_pair_order Q ∧
@@ -46,7 +46,7 @@ theorem hs_alt_no_column :
   exact ⟨_,_,_,_,_,R,p,move,⟨S,x,y,sec,hit⟩,hs_alt_order p hom sec hit,none,fail⟩
 
 theorem hs_alt_example :
-    ∃ (X : Type) (Q : X → X → Prop) e o f R k S x y,
+    ∃ (X : Type) (Q : X → X → Prop), ∃ e o f R k S x y,
       hs_local_plane Q e o f R ∧
       (∀ x, ∃ G a b, hs_col_action Q G ∧ G x a ∧ ¬ hs_col Q x a b) ∧
       ¬ Origin Q k ∧ hs_interchange Q k ∧ hs_sections Q S ∧ S x y := by

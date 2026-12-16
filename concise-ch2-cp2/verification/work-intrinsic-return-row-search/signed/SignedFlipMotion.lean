@@ -51,7 +51,7 @@ theorem hs_flip_displacement (w : rw_marked Q e o f M D P) :
     rw_step (po_flip Q o) e f (Chain (po_neg Q o) M) := by
   have p := (an_map w).1
   have m := pmx_join (rs_pair w (ra_origin w) p) w.2.1
-  have oo := ((an_group w).reversible.zero (ra_origin w) o).1
+  have oo := ((an_group w).reversible.toProbeSum.zero (ra_origin w) o).1
   refine ⟨⟨m.1,m.2.1,?_⟩,⟨o,oo,w.2.2.1⟩,?_⟩
   · intro k x y u v live xu yv same
     exact (mi_parallel w.1 p).mpr

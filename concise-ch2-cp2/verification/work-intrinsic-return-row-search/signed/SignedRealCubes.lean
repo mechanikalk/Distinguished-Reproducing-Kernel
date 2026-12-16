@@ -40,8 +40,8 @@ theorem hs_real_cube (w : rw_marked Q e o f M D P)
   have pu := an_swap w (ag_distrib w sum aa ab ak)
   have pv := ag_distrib w sum (aq_comm w ab rb) bb bk
   have ij := ad_right w group sum ak bk kk
-  obtain ⟨t,uj⟩ := group.reversible.total u j
-  have zero := group.cancel (az_rotate w pu uj ij) (group.reversible.zero group.origin p).2 am_refl
+  obtain ⟨t,uj⟩ := group.reversible.toProbeSum.total u j
+  have zero := group.cancel (az_rotate w pu uj ij) (group.reversible.toProbeSum.zero group.origin p).2 am_refl
   have vb : ro_real_square Q e o v := ⟨b,sb,bb⟩
   obtain ⟨uo,jo⟩ := ro_proper w ⟨a,sa,aa⟩ (ro_add w sq vb pv) ((ag_rows w am_refl am_refl zero).mp uj)
   have vo := (ro_proper w sq vb ((ag_rows w am_refl am_refl jo).mp pv)).2
@@ -63,8 +63,8 @@ theorem hs_cube_product (w : rw_marked Q e o f M D P)
     (ab : am_mul Q e o a b c) (rs : am_mul Q e o r s t) : hs_cube Q e o c t := by
   obtain ⟨_,aa,ar⟩ := h
   obtain ⟨_,bb,bs⟩ := g
-  obtain ⟨d,ee⟩ := (an_group w).reversible.total e e
-  obtain ⟨_,de⟩ := (an_group w).reversible.total d e
+  obtain ⟨d,ee⟩ := (an_group w).reversible.toProbeSum.total e e
+  obtain ⟨_,de⟩ := (an_group w).reversible.toProbeSum.total d e
   have rc := am_closed w ab (ad_axis w bb)
   obtain ⟨i,cc,_⟩ := am_total w rc c
   have pa := rpow_succ (rpow_succ (rpow_one w (ad_axis w aa)) ee aa) de ar

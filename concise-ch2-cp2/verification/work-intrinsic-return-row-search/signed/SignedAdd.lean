@@ -23,9 +23,9 @@ def hp_add (Q : X → X → Prop) (A B C : X × X × X) :=
 theorem hp_add_total (w : rw_marked Q e o f M D P) (A B : X × X × X) :
     ∃ C, hp_add Q A B C := by
   have g := an_group w
-  obtain ⟨i,s₀⟩ := g.reversible.total A.1 B.1
-  obtain ⟨j,s₁⟩ := g.reversible.total A.2.1 B.2.1
-  obtain ⟨k,s₂⟩ := g.reversible.total A.2.2 B.2.2
+  obtain ⟨i,s₀⟩ := g.reversible.toProbeSum.total A.1 B.1
+  obtain ⟨j,s₁⟩ := g.reversible.toProbeSum.total A.2.1 B.2.1
+  obtain ⟨k,s₂⟩ := g.reversible.toProbeSum.total A.2.2 B.2.2
   exact ⟨(i,j,k),s₀,s₁,s₂⟩
 
 theorem hp_correct_add (w : rw_marked Q e o f M D P)

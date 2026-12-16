@@ -21,7 +21,7 @@ variable {K L : X → X → X → Prop}
 
 open NativeIncidencePlane (Times)
 open PencilMoves (zero_axis)
-open MotionTest Fibres ContactsTest Readings Probes
+open Fibres ContactsTest Probes
 open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
 open Release RayCycle RowsTurn Temperature Ordered PolarCode
 open EdgeTest Positive ScriptSign ReversalAxis

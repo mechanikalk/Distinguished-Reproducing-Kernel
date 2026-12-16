@@ -118,7 +118,7 @@ theorem hp_boundary_line (w : rw_marked Q e o f M D P) :
     ∃ q t, hp_line Q e o true e e o f e e o f q t := by
   have g := an_group w
   obtain ⟨n,en,_⟩ := g.inverse e
-  have zero := g.reversible.zero g.origin
+  have zero := g.reversible.toProbeSum.zero g.origin
   have xa : hp_coords Q e o f (e,e,o) e :=
     ⟨⟨am_unit,am_unit,am_null w⟩,o,am_zero_left,(zero e).2⟩
   have yb : hp_coords Q e o f (o,o,e) f :=

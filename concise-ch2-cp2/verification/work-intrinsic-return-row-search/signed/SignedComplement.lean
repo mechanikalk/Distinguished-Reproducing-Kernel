@@ -23,7 +23,7 @@ theorem hp_dot_add (w : rw_marked Q e o f M D P)
   obtain ⟨a,ha,_⟩ := am_total w (ad_axis w ai) F.1
   obtain ⟨b,hb,_⟩ := am_total w (ad_axis w bj) F.2.1
   obtain ⟨c,hc,_⟩ := am_total w (ad_axis w ck) F.2.2
-  obtain ⟨d,ld⟩ := (an_group w).reversible.total l v
+  obtain ⟨d,ld⟩ := (an_group w).reversible.toProbeSum.total l v
   exact ⟨a,b,c,d,ha,hb,hc,
     raq_medial w jk qu (ag_distrib w bc.2.1 bj bq hb) (ag_distrib w bc.2.2 ck cu hc) ld,
     raq_medial w il pv (ag_distrib w bc.1 ai ap ha) ld rs⟩
@@ -49,8 +49,8 @@ theorem hp_exchange (w : rw_marked Q e o f M D P)
      hp_minor_left w ab.2.2 fb.2.2 af.1 af.2.1 cg.2.2⟩
   have hv := hp_wedge_axes w hb ub
   have g := an_group w
-  have zero := g.reversible.zero g.origin
-  obtain ⟨t,sr⟩ := g.reversible.total s r
+  have zero := g.reversible.toProbeSum.zero g.origin
+  obtain ⟨t,sr⟩ := g.reversible.toProbeSum.total s r
   have av := hp_dot_add w (hp_dot_annul w ha ab) ag cg (zero s).1
   have fv := hp_dot_add w fc (hp_dot_annul w hf fb) cg (zero r).2
   have vu := hp_dot_add w (hp_dot_swap w hv av) (hp_dot_swap w hv fv) af sr
@@ -63,7 +63,7 @@ theorem hp_exchange_zero (w : rw_marked Q e o f M D P)
     (ab : hp_wedge Q e o A B C) (fb : hp_wedge Q e o F B G)
     (ag : hp_dot Q e o A G o) (fc : hp_dot Q e o F C r) : SameRow Q r o := by
   have g := an_group w
-  exact g.single (g.reversible.zero g.origin r).2 (hp_exchange w ha hb hf ab fb ag fc)
+  exact g.single (g.reversible.toProbeSum.zero g.origin r).2 (hp_exchange w ha hb hf ab fb ag fc)
 
 /-- The complement of the two polar inputs has zero wedge with the pole.
     Only three tests of the alternating volume are needed. -/
@@ -72,7 +72,7 @@ theorem hp_perpendicular_wedge (w : rw_marked Q e o f M D P)
     (ua : hs_pair Q e o sign U.1 z A.1 x o) (ub : hs_pair Q e o sign U.1 z B.1 y o)
     (tu : hp_wedge Q e o T U C) : hp_same Q C (o,o,o) := by
   have g := an_group w
-  have zero := g.reversible.zero g.origin
+  have zero := g.reversible.toProbeSum.zero g.origin
   have test {F : X × X × X} {r : X} (hf : hp_axes Q e F)
       (fc : hp_dot Q e o F C r) : SameRow Q r o := by
     obtain ⟨v,fv⟩ := hp_coords_total w hf
@@ -122,7 +122,7 @@ theorem hp_live_pole (w : rw_marked Q e o f M D P)
   obtain ⟨j,bb⟩ := hs_total w sign ab.2.1.1.1 ab.2.1.1.1 y y
   obtain ⟨k,ij,_⟩ := am_total w (hs_axis w aa) j
   have nk := aq_live w ij (fun h => na ((hs_zero w aa).mp h)) (fun h => nb ((hs_zero w bb).mp h))
-  have zero := (an_group w).reversible.zero (ra_origin w)
+  have zero := (an_group w).reversible.toProbeSum.zero (ra_origin w)
   have tt := (hp_lagrange_minor w ab ab aa orth (hs_swap w orth am_star_zero) bb).mp
     (show hp_minor Q e o i o o j k from ⟨k,o,ij,am_zero_left,(zero k).1⟩)
   intro h

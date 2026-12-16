@@ -16,16 +16,19 @@ variable {sign : Bool} {K L : X → X → X → Prop}
 
 /-- Three affine points, with the origin first. -/
 def hs_triad (e o x y : X) : Fin 3 → X × X :=
-  fun i => Fin.cases (motive := fun _ => X × X) (e,o)
-    (fun j => Fin.cases (motive := fun _ => X × X) (e,x) (fun _ => (e,y)) j) i
+  fun i => Nat.casesOn (motive := fun _ => X × X) i.val (e,o)
+    (fun j => Nat.casesOn (motive := fun _ => X × X) j (e,x) (fun _ => (e,y)))
 
 theorem hs_triad_all {R : (X × X) → (X × X) → Prop}
     (ho : R (e,o) (e,o)) (hx : R (e,x) (e,x)) (hy : R (e,y) (e,z)) :
     ∀ i, R (hs_triad e o x y i) (hs_triad e o x z i) := by
-  let test := fun i => R (hs_triad e o x y i) (hs_triad e o x z i)
-  have tail : ∀ j : Fin 2, test j.succ :=
-    fun j => Fin.cases (motive := fun t => test t.succ) hx (fun _ => hy) j
-  exact fun i => Fin.cases (motive := test) ho tail i
+  rintro ⟨i,_⟩
+  cases i with
+  | zero => exact ho
+  | succ j =>
+    cases j with
+    | zero => exact hx
+    | succ _ => exact hy
 
 theorem hs_triad_valid (e o x y : X) : ∀ i, Aligned Q e (hs_triad e o x y i).1 :=
   hs_triad_all (R := fun A _ => Aligned Q e A.1) (e := e) (o := o)

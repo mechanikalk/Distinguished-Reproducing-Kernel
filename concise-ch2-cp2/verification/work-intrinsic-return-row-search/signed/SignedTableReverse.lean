@@ -55,7 +55,8 @@ theorem hs_table_reversal (w : rw_marked Q e o f M D P)
   have same : ∀ {x y a b}, S x a → S y b → hs_match K L x y a b := by
     rintro x y a b ⟨_,xu,ua⟩ ⟨_,yv,vb⟩
     exact hs_table_reflect w first second (hits xu yv) ua vb
-  have keep := (hs_table_iff w first second total).mp same sign
+  have keep : hs_preserves Q e o sign (hs_extend Q e (SameRow Q) S) :=
+    (hs_table_iff w first second total).mp same sign
   intro A B U V au bv r
   obtain ⟨W,uw,aw⟩ := hs_mirror_after w au
   obtain ⟨Z,vz,bz⟩ := hs_mirror_after w bv

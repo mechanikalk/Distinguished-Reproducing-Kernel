@@ -74,7 +74,8 @@ theorem hs_complex_frame_gap :
     obtain ⟨b,sq⟩ := roots ⟨𝟙,𝟙⟩
     exact hs_one_plus_i_missing b sq
   have no : ¬ edgeReturn Q := fun h => gap ((hs_model_return_iff FieldModel.Extension).mp h)
-  exact ⟨FieldModel.imaginary,hs_model_base FieldModel.Extension,
+  exact ⟨⟨Cplx.i FieldModel.Ground,Cplx.i_sq FieldModel.fixed,Cplx.i_conj FieldModel.fixed,
+      Cplx.i_conj_ne FieldModel.fixed⟩,hs_model_base FieldModel.Extension,
     fun closed => gap ((hs_model_closure FieldModel.Extension).mp closed),no,
     fun sol => no (ce_rows.mpr (rax_input.mpr sol))⟩
 

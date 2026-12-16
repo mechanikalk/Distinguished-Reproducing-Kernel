@@ -54,14 +54,14 @@ theorem hs_transport_axis (w : rw_marked Q e o f M D P)
     (h : ∀ {i j v k u t}, rmv Q e o i j v u → rmv Q e o j i k t → (R u k ↔ R v t))
     (xe : ap_value Q e o x e a) : R x e ↔ R a e := by
   have g := an_group w
-  have zero := g.reversible.zero g.origin
+  have zero := g.reversible.toProbeSum.zero g.origin
   obtain ⟨b,c,p,rb,rc,cf,bp⟩ := av_coordinates w x
   obtain ⟨xb,xc⟩ := ap_coordinates w bp cf rb
   obtain ⟨n,en,_⟩ := g.inverse e
   obtain ⟨d,fd,_⟩ := g.inverse f
   obtain ⟨q,cd,_⟩ := am_total w rc d
   have pq := ag_distrib w fd cf cd (am_zero_right w rc)
-  obtain ⟨z,xq⟩ := g.reversible.total x q
+  obtain ⟨z,xq⟩ := g.reversible.toProbeSum.total x q
   have za := am_trans (g.assoc bp pq xq (zero b).2) (ap_unique w xb xe)
   have left : rmv Q e o d f x a :=
     ⟨c,q,xc,cd,(ag_rows w am_refl am_refl za).mp xq⟩

@@ -20,7 +20,7 @@ variable {e o f a b c d i j k l m n p q r s t u v x y z : X}
 variable {A B C G H J N U V : X → X → Prop} {R S T : X → X → Prop}
 variable {K L : X → X → X → Prop}
 
-open MotionTest Fibres ContactsTest Readings Probes
+open Fibres ContactsTest Probes
 open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
 open Release RayCycle RowsTurn Temperature Ordered PolarCode
 open EdgeTest Positive ScriptSign ReversalAxis
@@ -30,7 +30,7 @@ open EdgeTest Positive ScriptSign ReversalAxis
 theorem hs_raw_point_partner (s : rax_solution (Links L) e K L) : hs_point_return L := by
   obtain ⟨o,f,M,D,P,w,_,second⟩ := au_criterion.mp (rax_solution_iff.mp s)
   have blank := ra_origin w
-  have oo := ((an_group w).reversible.zero blank o).1
+  have oo := ((an_group w).reversible.toProbeSum.zero blank o).1
   have mirror := (hs_raw_mirror w (am_null w)).mpr oo
   have unit (x : X) := (second x o e).mpr (ac_unit w (ap_null w blank x)).2
   have ee := (second e e o).mpr (ac_marks w).1

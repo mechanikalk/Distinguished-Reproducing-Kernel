@@ -1,0 +1,51 @@
+-- Process one top-level command at a time. Keep the new environment and
+-- parser scopes, and release command-local info trees before the next step.
+-- The kernel walk and fresh replay below are independent of these snapshots.
+open Lean Elab Command in
+run_cmd do
+  let input := Parser.mkInputContext (← IO.FS.readFile "Steps.lean") "Steps.lean"
+  let mut ps : Parser.ModuleParserState := {}
+  let mut state ← get
+  let mut errors := 0
+  let mut count := 0
+  repeat
+    let scope := state.scopes.head!
+    if Elab.async.get scope.opts then throwError "Expected synchronous elaboration"
+    let (cmd, rest, parseMessages) := Parser.parseCommand input
+      { env := state.env, options := scope.opts, currNamespace := scope.currNamespace,
+        openDecls := scope.openDecls } ps {}
+    unless parseMessages.toList.isEmpty do
+      for m in parseMessages.toList do IO.println (← m.toString)
+      throwError "Unexpected parser diagnostic"
+    if Parser.isTerminalCommand cmd then
+      unless cmd.isOfKind ``Lean.Parser.Command.eoi do throwError "Early termination of stream"
+      break
+    let ctx : Command.Context :=
+      { fileName := input.fileName, fileMap := input.fileMap, cmdPos := ps.pos,
+        snap? := none, cancelTk? := none }
+    let outcome ← EIO.toIO' ((elabCommandTopLevel cmd ctx).run state)
+    match outcome with
+    | .error ex => throwError s!"Stream exception at {ps.pos}: {← ex.toMessageData.toString}"
+    | .ok (_, next) =>
+      let tree := Language.SnapshotTree.mk { diagnostics := .empty } next.snapshotTasks
+      let log := tree.getAll.foldl (fun msgs snap => msgs ++ snap.diagnostics.msgLog) next.messages
+      let msgs := log.reported ++ log.unreported
+      for m in msgs do
+        match m.severity with
+        | .information => pure ()
+        | _ =>
+          errors := errors + 1
+          IO.println (← m.toString)
+      if log.hasErrors && errors == 0 then throwError "Unreported errors"
+      if errors >= 60 then throwError "Stopped after 60 diagnostics"
+      state := { next with
+        messages := {}
+        infoState := { enabled := next.infoState.enabled }
+        traceState := {}
+        snapshotTasks := #[] }
+    ps := rest
+    count := count + 1
+  unless errors == 0 do throwError s!"Rejected stream with {errors} diagnostics"
+  unless state.scopes.length == (← get).scopes.length do throwError "Unbalanced stream scopes"
+  setEnv state.env
+  IO.println s!"Checked {count} streamed top-level commands"

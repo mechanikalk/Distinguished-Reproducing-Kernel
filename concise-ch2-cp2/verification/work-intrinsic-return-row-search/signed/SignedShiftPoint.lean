@@ -87,7 +87,7 @@ theorem hs_shift_total (s : hs_local_plane Q e o f R) :
     exact ⟨_,o,e,pmx_of m.toParallel,s.2.1,oe,(hs_shift_marks s).1⟩
   intro move x
   obtain ⟨N,m,oe⟩ := hs_shift_construct s move
-  obtain ⟨y,xy⟩ := m.total x
+  obtain ⟨y,xy⟩ := m.toParallel.total x
   exact ⟨y,hs_shift_fits s m oe xy⟩
 
 /-- Every allowed slide has exactly the output rows prescribed
@@ -99,7 +99,7 @@ theorem hs_shift_exact (s : hs_local_plane Q e o f R) (m : Slide Q f N)
   · intro xz
     have all : ∀ a, ∃ b, hs_shift_point Q e o f a b := by
       intro a
-      obtain ⟨b,ab⟩ := m.total a
+      obtain ⟨b,ab⟩ := m.toParallel.total a
       exact ⟨b,hs_shift_fits s m oe ab⟩
     exact hs_shift_rows s (fun _ nk => hs_shift_forward s all nk fit xz (fun _ _ => Iff.rfl))
   exact hs_shift_close fit
@@ -127,7 +127,7 @@ theorem hs_shift_laws (s : hs_local_plane Q e o f R)
   · rintro ⟨z,zx,zy⟩
     exact (rows zx zy).mp (fun _ => Iff.rfl)
   intro xy
-  obtain ⟨z,zx⟩ := m.onto x
+  obtain ⟨z,zx⟩ := m.toParallel.onto x
   exact ⟨z,zx,hs_shift_close zx xy⟩
 
 #print axioms hs_shift_round

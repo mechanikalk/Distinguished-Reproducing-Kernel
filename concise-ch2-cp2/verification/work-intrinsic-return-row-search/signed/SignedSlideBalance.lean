@@ -22,7 +22,7 @@ variable {A B C G H J N U V : X → X → Prop} {R S T : X → X → Prop}
 theorem hs_perp_line (rot : hs_perp_motion Q R) (xp : R x p)
     (pt : Aligned Q p t) : ¬ Q x t := by
   obtain ⟨u,ut⟩ := rot.1.right t
-  exact rot.2 u t ut x (total_aligned_flip ((ir_aligned rot.1 xp ut).mpr pt))
+  exact rot.2 u t ut x ((ir_aligned rot.1 xp ut).mpr pt)
 
 theorem hs_read_aligned (sym : ∀ x y, Q x y → Q y x)
     (h : Same Q f z y) (fi : Aligned Q f i) : Q i z ↔ Q i y := by
@@ -47,7 +47,7 @@ theorem hs_slide_swap (sym : ∀ x y, Q x y → Q y x)
     (slide : Slide Q f N) (oe : N o e) (no : N n o)
     (h : sc_pair Q H G) (ea : H e a) (yb : H y b) (yv : R y v) (nk : R n k) :
     Q a v ↔ Q b k := by
-  obtain ⟨z,zy⟩ := slide.onto y
+  obtain ⟨z,zy⟩ := slide.toParallel.onto y
   obtain ⟨p,zp⟩ := rot.1.left z
   obtain ⟨i,ia⟩ := rot.1.right a
   obtain ⟨j,jb⟩ := rot.1.right b
@@ -81,7 +81,7 @@ theorem hs_slide_balance (sym : ∀ x y, Q x y → Q y x)
     (slide : Slide Q f N) (oe : N o e)
     (h : sc_pair Q H G) (ea : H e a) (yb : H y b) (yv : R y v) (bt : R b t) :
     Q a v ↔ Q e t := by
-  obtain ⟨n,no⟩ := slide.onto o
+  obtain ⟨n,no⟩ := slide.toParallel.onto o
   obtain ⟨k,nk⟩ := rot.1.left n
   exact (hs_slide_swap sym rot fe zero slide oe no h ea yb yv nk).trans
     (hs_slide_swap sym rot fe zero slide oe no (sc_refl Q) rfl rfl bt nk).symm

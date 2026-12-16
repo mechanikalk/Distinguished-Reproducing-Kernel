@@ -18,7 +18,7 @@ variable {e o f a b c d i j k l m n p q r s t u v x y z : X}
 variable {A B C G H J N U V : X → X → Prop} {R S T : X → X → Prop}
 variable {K L : X → X → X → Prop}
 
-open MotionTest Fibres ContactsTest Readings Probes
+open Fibres ContactsTest Probes
 open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
 open Release RayCycle RowsTurn Temperature Ordered PolarCode
 open EdgeTest Positive ScriptSign ReversalAxis
@@ -86,7 +86,7 @@ theorem hs_raw_path_partner (s : rax_solution (Links K) e K L) : hs_path_return 
   rintro R ⟨g,h⟩
   have move : Transport K R := (hs_raw_transport s).mpr g
   obtain ⟨i,ei⟩ := move.1 e
-  have scale := (hs_raw_central w first second move ((hs_raw_commute s (R := R)).mpr h) ei).2
+  have motion := hs_raw_central w first second move ((hs_raw_commute s (R := R)).mpr h) ei
   obtain ⟨j,yj⟩ := move.1 y
   obtain ⟨k,vk⟩ := move.1 v
   have ry : Aligned (Links K) e y := by
@@ -95,7 +95,7 @@ theorem hs_raw_path_partner (s : rax_solution (Links K) e K L) : hs_path_return 
   have rv : Aligned (Links K) e v := by
     obtain ⟨_,_,_,_,_,_,r⟩ := dv
     exact ta_recip_axis w r
-  obtain ⟨_,xj,uk⟩ := hs_raw_scale w xy uv (scale ry yj) (scale rv vk)
+  obtain ⟨_,xj,uk⟩ := hs_raw_scale w xy uv (motion.2 ry yj) (motion.2 rv vk)
   obtain ⟨z,zx,_⟩ := (ac_total w x j).2
   exact ⟨j,k,z,yj,vk,(second x j z).mpr zx,(second u k z).mpr ((hs_raw_read w xj uk z).2 zx)⟩
 

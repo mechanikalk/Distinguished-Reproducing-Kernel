@@ -54,7 +54,7 @@ theorem hs_unit_joint :
   rintro ⟨K,L,sol,side⟩
   obtain ⟨_,_,_,_,_,w,_,_⟩ := au_criterion.mp (rax_solution_iff.mp sol)
   have one := (side e e).mpr (hs_face_order sol).2
-  obtain ⟨sym,_,⟨k,rect,place⟩,o,H,u,v,zero,h,ou,off⟩ :=
+  obtain ⟨sym,_,⟨k,rect,place⟩,H,o,u,v,zero,h,ou,off⟩ :=
     hs_focus_joint.mpr ⟨e,K,L,sol⟩
   have first : hs_focus Q k o :=
     ⟨sym,zero,fun al => hs_orbit_axes zero (hs_rectangle_single rect) al,
@@ -63,7 +63,7 @@ theorem hs_unit_joint :
   have live : ¬ Origin Q e := fun a => a e one
   obtain ⟨z,away⟩ := hs_focus_outside first live
   have joint := (hs_rectangle_all sol).2 e live
-  have turn := rs_turns w zero
+  have turn := rs_turns w (ra_origin w)
   have base : hs_focus Q e o :=
     ⟨sym,zero,fun al => hs_orbit_axes zero (hs_rectangle_single joint) al,
       fun x _ => turn x,G,e,z,g,oe,away⟩

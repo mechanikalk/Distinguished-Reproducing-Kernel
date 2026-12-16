@@ -41,7 +41,7 @@ theorem hs_alt_read (s : hs_local_plane Q e o f R)
 theorem hs_alt_swap (s : hs_local_plane Q e o f R) (sec : hs_sections Q S)
     (slide : Slide Q f N) (oe : N o e) (no : N n o)
     (h : sc_pair Q H G) (ea : H e a) (yb : H y b) : S a y ↔ S b n := by
-  obtain ⟨z,zy⟩ := slide.onto y
+  obtain ⟨z,zy⟩ := slide.toParallel.onto y
   obtain ⟨i,row⟩ := sec.2.1 a
   have ai : sx_quiet Q a i := fun u r iu =>
     sec.2.2 a u (rw_align r) ((row u).mpr (s.1 _ _ iu))
@@ -75,7 +75,7 @@ theorem hs_alt_balance (s : hs_local_plane Q e o f R)
       fun q => (sec.2.2 x b (hs_col_blank zx b) q).elim⟩
   obtain ⟨l,T,p⟩ := hs_local_any s nx
   obtain ⟨m,ox⟩ := hs_shift_generated p ((hs_col_points p).mp hom)
-  obtain ⟨n,no⟩ := m.onto o
+  obtain ⟨n,no⟩ := m.toParallel.onto o
   exact (hs_alt_swap p sec m ox no h xa yb).trans
     (hs_alt_swap p sec m ox no (sc_refl Q) rfl rfl).symm
 

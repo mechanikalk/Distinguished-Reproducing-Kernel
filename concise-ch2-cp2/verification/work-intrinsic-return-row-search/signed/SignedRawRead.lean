@@ -18,7 +18,7 @@ variable {e o f a b c d i j k l m n p q r s t u v x y z : X}
 variable {A B C G H J N U V : X → X → Prop} {R S T : X → X → Prop}
 variable {K L : X → X → X → Prop}
 
-open MotionTest Fibres ContactsTest Readings Probes
+open Fibres ContactsTest Probes
 open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
 open Release RayCycle RowsTurn Temperature Ordered PolarCode
 open EdgeTest Positive ScriptSign ReversalAxis
@@ -90,10 +90,10 @@ theorem hs_raw_central (w : rw_marked (Links K) e o f M D P)
     have kxy := (first x y z).mpr h
     exact ⟨z,kxy,(g.2.2 xu yv z).mp kxy⟩
   have completed := hs_complete_action (hs_face_of sol).1 iso
-  have mul := (hs_action_linear w first second completed).2.2.2
+  have action := hs_action_linear w first second completed
   have includeRow {x y : X} (h : R x y) : Chain R (SameRow (Links K)) x y :=
     ⟨y,h,am_refl⟩
-  exact ⟨rk,fun ry yj => aq_comm w (mul (includeRow ek) (includeRow yj) (am_one_right w ry)) rk⟩
+  exact ⟨rk,fun ry yj => aq_comm w (action.2.2.2 (includeRow ek) (includeRow yj) (am_one_right w ry)) rk⟩
 
 #print axioms hs_raw_read
 #print axioms hs_raw_scale

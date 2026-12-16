@@ -1,5 +1,8 @@
 """Regression tests for the archival path audit. No compiler or subprocess."""
 import unittest
+import json
+from copy import deepcopy
+from combined import SIGNED, NS, reconcile, coverage, geometry, declaration_rows, verify_bridge
 from audit import atom, ledger, routes, PREFIX
 
 class PathChecks(unittest.TestCase):
@@ -50,6 +53,226 @@ class PathChecks(unittest.TestCase):
             self.assertEqual(heads(n),['rows'])
         for n in ['ent_exists','sgl_exists','rax_model','cl_real','cl_skew']:
             self.assertEqual(heads(n),[])
+
+class CombinedChecks(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.db, cls.args = ledger()
+        cls.report = json.loads((SIGNED/'standalone/bridge-receipt.json').read_text())['result']
+
+    def reject(self, edit, error):
+        data = deepcopy(self.report)
+        edit(data)
+        with self.assertRaisesRegex(ValueError, error):
+            reconcile(self.db, self.args, data)
+
+    def test_stream_covers_every_section(self):
+        source,roots,_,_ = verify_bridge.assemble()
+        driver,body = verify_bridge.split_stream(source)
+        self.assertTrue(driver.startswith('import Lean.Replay'))
+        self.assertNotIn('-- begin Signed',driver)
+        self.assertIn('elabCommandTopLevel',driver)
+        self.assertIn('mkEmptyEnvironment 0',driver)
+        self.assertEqual(body.count('-- begin Signed'),len(verify_bridge.MODS))
+        self.assertEqual(len(roots),1569)
+        for name in ('SignedExactScan','SignedExactProbes','SignedExactLogic','SignedExactNull',
+                     'SignedExactAdmission','SignedExactReport','SignedExactExchange',
+                     'SignedExactExchangeProof','SignedExactExchangeReturn','SignedExactTruth',
+                     'SignedExactSquareGap','SignedExactRotation','SignedExactMultiplication'):
+            marker = '-- begin '+name+'\n'
+            self.assertEqual(body.count(marker),1)
+            self.assertEqual(body.split(marker)[0].count('\n'),source.split(marker)[0].count('\n'))
+        with self.assertRaisesRegex(ValueError,'ambiguous stream delimiters'):
+            verify_bridge.split_stream(source+verify_bridge.END_STEPS)
+        with self.assertRaisesRegex(ValueError,'incomplete streamed proof body'):
+            verify_bridge.split_stream(source.replace('-- begin SignedExactScan','-- dropped'))
+
+    def test_no_missing_readbacks(self):
+        self.reject(lambda r: r.__setitem__(3,r[3]-1), 'incomplete registration')
+
+    def test_no_duplicate_names(self):
+        self.reject(lambda r: r[-2].append(r[-2][0]), '.*')
+
+    def test_no_unknown_dependencies(self):
+        self.reject(lambda r: r[-2][0][2].append('missing.name'), 'unresolved dependency')
+
+    def test_selection_requires_exactly_the_datum(self):
+        def change(r):
+            args = next(a for n,k,a in r[-1] if n==NS+'hs_exact_joint_selection')
+            args.append(['extra',True,'True',[]])
+        self.reject(change,'hs_exact_joint_selection')
+
+    def test_geometry_requires_exactly_the_datum(self):
+        def change(r):
+            args = next(a for n,k,a in r[-1] if n==NS+'hs_exact_geometry')
+            args.append(['measurement',True,'True',[]])
+        self.reject(change,'hs_exact_geometry')
+
+    def test_no_extra_geometric_data(self):
+        def change(r):
+            args = next(a for n,k,a in r[-1] if n==NS+'hs_exact_expansion')
+            args.insert(2,['chart',False,'Some.Chart',[]])
+        self.reject(change,'hs_exact_expansion')
+
+    def test_input_equivalence_has_no_witness_parameter(self):
+        def change(r):
+            args = next(a for n,k,a in r[-1] if n==NS+'hs_exact_one_table')
+            args.append(['F',False,'forall',[]])
+        self.reject(change,'hs_exact_one_table')
+
+    def test_unconditional_recorded_model(self):
+        def change(r):
+            args = next(a for n,k,a in r[-1] if n==NS+'hs_exact_recorded_model')
+            args.append(['Z',False,'sort',[]])
+        self.reject(change,'hs_exact_recorded_model')
+
+    def test_literal_scan_has_no_hidden_geometry(self):
+        groups,args,_ = reconcile(self.db,self.args,self.report)
+        base = NS+'hs_exact_scan'
+        self.assertEqual({n for n in groups[base] if n.startswith('Concise.')},{base})
+        self.assertEqual([a[2] for a in args[NS+'hs_exact_live_record'] if a[1]],[base])
+        self.assertEqual(len(args[NS+'hs_exact_scan_datum']),2)
+        self.assertEqual(len(args[NS+'hs_exact_rows_identity']),2)
+        self.assertEqual(len(args[NS+'hs_exact_admission_pairs']),2)
+        for name in ('hs_exact_null','hs_exact_real_separation','hs_exact_skew_separation',
+                     'hs_exact_incomparable'):
+            self.assertFalse(args[NS+name])
+
+    def test_literal_scan_rejects_library_data(self):
+        def change(r):
+            deps = next(d for n,_,d in r[-2] if n==NS+'hs_exact_scan')
+            deps.append('Nat')
+        self.reject(change,'literal scan vocabulary')
+
+    def test_movement_frame_precedes_arithmetic(self):
+        def change(r):
+            deps = next(d for n,_,d in r[-2] if n==NS+'hs_exact_scan_split')
+            deps.append(NS+'am_mul')
+        self.reject(change,'frame depends on recovered arithmetic')
+
+    def test_normalization_precedes_kernel_construction(self):
+        def change(r):
+            deps = next(d for n,_,d in r[-2] if n==NS+'hs_exact_scan_normal')
+            deps.append(NS+'rax_solution')
+        self.reject(change,'direct recovery depends on a kernel')
+
+    def test_converse_avoids_earlier_table_solution(self):
+        def change(r):
+            deps = next(d for n,_,d in r[-2] if n==NS+'hs_exact_scan_build')
+            deps.append(NS+'rf_solution')
+        self.reject(change,'direct recovery depends on a kernel')
+
+    def test_exchange_is_a_relational_input(self):
+        def change(r):
+            deps = next(d for n,_,d in r[-2] if n==NS+'hs_exact_exchange')
+            deps.append(NS+'hs_exact_scan')
+        self.reject(change,'literal exchange vocabulary')
+
+    def test_order_proof_avoids_multiplication(self):
+        def change(r):
+            deps = next(d for n,_,d in r[-2] if n==NS+'hs_exact_exchange_iff')
+            deps.append(NS+'am_mul')
+        self.reject(change,'order equivalence uses recovered geometry')
+
+    def test_action_proof_avoids_chart_and_squares(self):
+        def change(r):
+            deps = next(d for n,_,d in r[-2] if n==NS+'hs_exact_action_algebra')
+            deps.append(NS+'hs_rectangle')
+        self.reject(change,'action proof imports geometric recovery')
+
+    def test_truth_has_no_extensionality_premise(self):
+        def change(r):
+            args = next(a for n,k,a in r[-1] if n==NS+'hs_exact_truth')
+            args.append(['ext',True,'forall',[]])
+        self.reject(change,'hs_exact_truth')
+
+    def test_every_middle_point_requires_no_extra_choice(self):
+        def change(r):
+            args = next(a for n,k,a in r[-1] if n==NS+'hs_exact_exchange_fold')
+            args.append(['i',False,'other',[]])
+        self.reject(change,'hs_exact_exchange_fold')
+
+    def test_extra_axis_or_model_rejected(self):
+        def change(r):
+            args = next(a for n,k,a in r[-1] if n==NS+'hs_exact_live_record')
+            args.append(['axis',True,'DistinctAxis',[]])
+        self.reject(change,'hs_exact_live_record')
+
+    def test_comparison_examples_closed(self):
+        def change(r):
+            args = next(a for n,k,a in r[-1] if n==NS+'hs_exact_incomparable')
+            args.append(['witness',False,'sort',[]])
+        self.reject(change,'hs_exact_incomparable')
+
+    def test_all_theorems_and_edges_are_indexed(self):
+        groups,args,summary = reconcile(self.db,self.args,self.report)
+        rows = declaration_rows(self.db,self.report,groups,args)[1:]
+        self.assertEqual(len(rows),summary[3][1])
+        self.assertEqual(sum(r[3]=='theorem' for r in rows),summary[3][2])
+        self.assertEqual(sum(r[7] for r in rows if r[3]=='theorem'),summary[3][-1])
+        ids = {r[0]:r[1] for r in rows}
+        self.assertEqual(len(ids),len(rows))
+        delta = {n:d for n,_,d in self.report[-2]}
+        for r in rows:
+            n = r[1]
+            refs = [ids[int(s)] for s in r[-1].split(',')] if r[-1]!='-' else []
+            self.assertEqual(refs,sorted(delta[n] if n in delta else self.db[n][3]))
+            if n in args:
+                got=[]
+                for entry in r[8].split(',') if r[8]!='-' else []:
+                    p,name,head=entry.split(':')
+                    got.append((int(p),name,ids[int(head)] if head.isdigit() else head))
+                self.assertEqual(got,[(i,x,h) for i,(x,t,h,_) in enumerate(args[n],1) if t])
+        for i,s in enumerate(('action_algebra','exchange_iff','scan_split','exchange_datum','exchange_fold'),9):
+            self.assertEqual({r[1] for r in rows if r[i]},groups[NS+'hs_exact_'+s])
+
+    def test_signed_coverage(self):
+        groups,args,_ = reconcile(self.db,self.args,self.report)
+        rows = coverage(groups,args)[1:]
+        self.assertEqual(len(rows),1552)
+        self.assertEqual(sum(row[2]=='theorem' for row in rows),1429)
+        self.assertTrue(all(row[4]=='checked' and row[-1]=='pending' for row in rows))
+        del groups[NS+'hs_geometry']
+        with self.assertRaisesRegex(ValueError,'missing signed declaration'):
+            coverage(groups,args)
+
+    def test_geometry_index(self):
+        groups,_,_ = reconcile(self.db,self.args,self.report)
+        fields=geometry(groups)
+        self.assertEqual(len(fields),126)
+        self.assertEqual(fields[1][3:5],('edgeReturn Q','input'))
+        self.assertEqual(fields[2][3:5],('rax_solution Q e K L','sol'))
+        self.assertEqual(fields[124][-1],'hp_lagrange,hp_line_basis,hp_line_iff')
+        self.assertIn('hp_dependence',fields[125][-1])
+        for n,k in [('hs_report','hs_geometry'),('hs_exact_recorded_model','hs_report')]:
+            altered = dict(groups)
+            altered[NS+n] = groups[NS+n] - {NS+k}
+            with self.assertRaisesRegex(ValueError,'missing geometry dependency'):
+                geometry(altered)
+
+    def test_helper_premises_included(self):
+        groups,args,_ = reconcile(self.db,self.args,self.report)
+        self.assertIn('Fin.isLt',args)
+        self.assertNotIn('Fin.isLt',groups)
+        def omit(r):
+            r[-1][:] = [row for row in r[-1] if row[0]!='Fin.isLt']
+        self.reject(omit,'incomplete premise audit')
+
+    def test_common_model_has_no_parameters(self):
+        def change(r):
+            args = next(a for n,k,a in r[-1] if n==NS+'hs_exact_common_model')
+            args.append(['carrier',False,'sort',[]])
+        self.reject(change,'hs_exact_common_model')
+
+    def test_independent_model(self):
+        groups,_,summary = reconcile(self.db,self.args,self.report)
+        self.assertEqual(summary[1][2] + summary[2][2],summary[3][2])
+        self.assertEqual(summary[3][2],self.report[3])
+        for name in ['hs_exact_joint_selection','hs_exact_arithmetic','hs_exact_geometry',
+                     'hs_exact_separate','hs_exact_expansion','hs_exact_record_strength']:
+            self.assertNotIn(NS+'sgl_exists',groups[NS+name])
+        self.assertIn(NS+'sgl_exists',groups[NS+'hs_exact_joint_model'])
+        self.assertIn(NS+'sgl_exists',groups[NS+'hs_exact_geometry_model'])
 
 if __name__=='__main__':
     unittest.main()

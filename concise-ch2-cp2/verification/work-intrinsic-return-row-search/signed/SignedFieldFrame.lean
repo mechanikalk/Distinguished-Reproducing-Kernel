@@ -65,7 +65,7 @@ theorem hs_model_base (F : Type) [Fld F] :
     ∃ R N, hs_frame_base (ClaudeModel.Q : Pt F → Pt F → Prop) pe po pf R N := by
   obtain ⟨R,rot,fe,zf⟩ := hs_model_perpendicular F
   obtain ⟨N,slide,oe⟩ := model_slide (F := F)
-  obtain ⟨n,no⟩ := slide.onto po
+  obtain ⟨n,no⟩ := slide.toParallel.onto po
   have sym : ∀ x y : Pt F, ClaudeModel.Q x y → ClaudeModel.Q y x := fun _ _ => Q_symm
   have zero : Origin ClaudeModel.Q (po : Pt F) := not_Q_po
   have zn := hs_slide_preimage sym rot fe zero slide oe no zf

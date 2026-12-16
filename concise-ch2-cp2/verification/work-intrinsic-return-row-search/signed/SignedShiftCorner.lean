@@ -51,10 +51,10 @@ theorem hs_shift_track (s : hs_local_plane Q e o f R) (xy : Same Q f x y) :
     have a unique output row as soon as this slide exists. -/
 theorem hs_shift_fits (s : hs_local_plane Q e o f R)
     (m : Slide Q f N) (oe : N o e) (xy : N x y) : hs_shift_point Q e o f x y := by
-  refine ⟨⟨m.along xy,fun _ nk => (m.compare nk oe xy).mp⟩,?_⟩
+  refine ⟨⟨m.along xy,fun _ nk => (m.toParallel.compare nk oe xy).mp⟩,?_⟩
   intro a b off ab k nk same
   obtain ⟨ne,nf,_⟩ := hs_shift_marks s
-  obtain ⟨c,ac⟩ := m.total a
+  obtain ⟨c,ac⟩ := m.toParallel.total a
   obtain ⟨u,nu,ua⟩ := hs_shift_perp s a
   have low : Same Q u o a := fun t r =>
     ⟨fun h => (s.2.1 t h).elim,fun h => (ua t r h).elim⟩
@@ -66,8 +66,8 @@ theorem hs_shift_fits (s : hs_local_plane Q e o f R)
   obtain ⟨_,p,oc⟩ := hs_shift_all s (pmx_of m.toParallel) oe c
   have row := detects_row (hs_shift_detect s hit) s.1 s.2.1 nf nu p oc
     (link (flip (m.along ac)) ab.1)
-    (link (flip ((m.compare nu oe ac).mp low)) (ab.2 u nu low))
-  exact fun t r => ((m.compare nk xy ac).mp same t r).trans (row t)
+    (link (flip ((m.toParallel.compare nu oe ac).mp low)) (ab.2 u nu low))
+  exact fun t r => ((m.toParallel.compare nk xy ac).mp same t r).trans (row t)
 
 /-- Any two outputs agreeing on every live direction have the same row. -/
 theorem hs_shift_rows (s : hs_local_plane Q e o f R)

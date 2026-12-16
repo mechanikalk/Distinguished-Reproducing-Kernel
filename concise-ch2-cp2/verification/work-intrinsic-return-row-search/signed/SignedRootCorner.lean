@@ -26,9 +26,9 @@ theorem hs_corner_row (sym : ∀ x y, Q x y → Q y x)
     (ed : R e d) (m : sc_pair Q A B) (df : A d f)
     (h : sc_pair Q H G) (fb : H f b) (bx : N b x)
     (ey : Same Q e e y) (by' : Same Q f b y) : SameRow Q x y := by
-  obtain ⟨c,cy⟩ := slide.onto y
+  obtain ⟨c,cy⟩ := slide.toParallel.onto y
   have ne : ¬ Origin Q e := fun z => z k (sym _ _ ke)
-  have oc := (slide.compare ne oe cy).mpr ey
+  have oc := (slide.toParallel.compare ne oe cy).mpr ey
   have fc : Aligned Q f c := by
     obtain ⟨l,lc⟩ := rot.1.right c
     have quiet : sx_quiet Q f l := rr_quiet rot.1.flip fe lc
@@ -73,12 +73,12 @@ theorem hs_root_separates (sym : ∀ x y, Q x y → Q y x)
     intro t
     obtain ⟨u,tu⟩ := rot.1.left t
     exact (rot.1.edge da tu).trans (((sl u).trans (la u)).symm.trans (rot.1.edge rs tu).symm)
-  obtain ⟨x,bx⟩ := slide.total b
+  obtain ⟨x,bx⟩ := slide.toParallel.total b
   have ne : ¬ Origin Q e := fun z => z k (sym _ _ ke)
   have ob : Same Q e o b := by
     have qb := oc_quiet sym h fb (fun t et => hs_perp_line rot fe (rw_align et))
     exact fun t et => ⟨fun q => (zero t q).elim,fun q => (qb t et q).elim⟩
-  have ex := (slide.compare ne oe bx).mp ob
+  have ex := (slide.toParallel.compare ne oe bx).mp ob
   obtain ⟨v,xv⟩ := rot.1.left x
   obtain ⟨y,yv⟩ := h.1.2.1 v
   have pv := hs_turn_same rot.1 fe bp xv (slide.along bx)
@@ -110,7 +110,7 @@ theorem hs_phase_forced (sym : ∀ x y, Q x y → Q y x)
   have ne : ¬ Origin Q e := fun z => z k (sym _ _ ke)
   obtain ⟨d,ed⟩ := rot.1.left e
   obtain ⟨a,da⟩ := rot.1.left d
-  obtain ⟨n,no⟩ := slide.onto o
+  obtain ⟨n,no⟩ := slide.toParallel.onto o
   obtain ⟨z,zf⟩ := rot.1.right f
   have zn := hs_slide_preimage sym rot fe zero slide oe no zf
   have ez := (cover z).resolve_left (fun ⟨t,ft,zt⟩ =>

@@ -18,7 +18,7 @@ variable {e o f a b c d i j k l m n p q r s t u v x y z : X}
 variable {A B C G H J N U V : X → X → Prop} {R S T : X → X → Prop}
 variable {K L : X → X → X → Prop}
 
-open MotionTest Fibres ContactsTest Readings Probes
+open Fibres ContactsTest Probes
 open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
 open Release RayCycle RowsTurn Ordered PolarCode
 open EdgeTest Positive ScriptSign ReversalAxis
@@ -32,7 +32,7 @@ theorem hs_point_mirror (p : Spine Q e f o) (rx : Radial Q e x) :
       Same Q i o x ∧ Same Q i o y ∧ Same Q j o z ∧ Same Q d x z ∧
       ∀ t, Same Q i z t → Same Q j y t → Same Q d o t) ↔
     IntrinsicSum Q x y o := by
-  have s := p.incidence.point_sum p.moves
+  have s := (p.incidence.point_sum p.moves).toProbeSum
   constructor
   · rintro ⟨i,j,d,z,ni,nj,nd,cut,ox,oy,oz,xz,finish⟩
     obtain ⟨w,xy⟩ := s.total x y

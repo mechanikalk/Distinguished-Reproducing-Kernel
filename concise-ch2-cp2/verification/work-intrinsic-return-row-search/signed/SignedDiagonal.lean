@@ -19,7 +19,7 @@ variable {R : (X × X) → (X × X) → Prop}
 /-- A diagonal matrix with last entry d has determinant d. -/
 theorem hp_phase_det (w : rw_marked Q e o f M D P) (rd : Aligned Q e d) :
     hp_det Q e o (e,o,o) (o,e,o) (o,o,d) d := by
-  have zero := (an_group w).reversible.zero (ra_origin w)
+  have zero := (an_group w).reversible.toProbeSum.zero (ra_origin w)
   exact ⟨⟨am_unit,am_null w,am_null w⟩,⟨am_null w,am_unit,am_null w⟩,
     ⟨am_null w,am_null w,rd⟩,(o,o,e),hp_standard w,
     o,o,d,d,am_zero_left,am_zero_left,am_one_right w rd,(zero d).1,(zero d).1⟩
@@ -28,7 +28,7 @@ theorem hp_phase_vec (w : rw_marked Q e o f M D P) (ha : hp_axes Q e A)
     (rd : Aligned Q e d) :
     hp_mulVec Q e o (e,o,o) (o,e,o) (o,o,d) A U ↔
       SameRow Q A.1 U.1 ∧ SameRow Q A.2.1 U.2.1 ∧ am_mul Q e o d A.2.2 U.2.2 := by
-  have zero := (an_group w).reversible.zero (ra_origin w)
+  have zero := (an_group w).reversible.toProbeSum.zero (ra_origin w)
   have a := am_zero_right w ha.1
   have b := am_zero_right w ha.2.1
   have c := am_zero_right w ha.2.2
@@ -63,7 +63,7 @@ theorem hp_phase_law (w : rw_marked Q e o f M D P) (dm : am_star Q e o d m)
   obtain ⟨k,mj,_⟩ := am_total w (am_star_axis w (am_star_rev w dm)) j
   obtain ⟨p,ai,_⟩ := am_total w ha.2.1 i
   obtain ⟨q,aj,_⟩ := am_total w ha.2.2 j
-  obtain ⟨t,pq⟩ := (an_group w).reversible.total p q
+  obtain ⟨t,pq⟩ := (an_group w).reversible.toProbeSum.total p q
   have old := ap_formula w xa af yb bf bi cj ai aj pq
   have updated := ap_formula w xu uf yv vf (am_star_move w bi bb am_refl)
     (ac_star_product w dm cj bc mj) (am_move w ai ab am_refl am_refl)
@@ -87,7 +87,7 @@ theorem hp_phase_affine (w : rw_marked Q e o f M D P) (rd : Aligned Q e d) (x : 
 theorem hp_phase_origin (w : rw_marked Q e o f M D P) (rd : Aligned Q e d) :
     hp_action Q e o f (e,o,o) (o,e,o) (o,o,d) (e,o) (e,o) := by
   have ax : hp_coords Q e o f (e,o,o) o := ⟨⟨am_unit,am_null w,am_null w⟩,
-    o,am_zero_left,((an_group w).reversible.zero (ra_origin w) o).1⟩
+    o,am_zero_left,((an_group w).reversible.toProbeSum.zero (ra_origin w) o).1⟩
   exact hp_act ax ax ((hp_phase_vec w ax.1 rd).mpr ⟨am_refl,am_refl,am_zero_right w rd⟩)
 
 theorem hp_phase_onto (w : rw_marked Q e o f M D P) (unit : am_mul Q e o d m e) (u : X) :

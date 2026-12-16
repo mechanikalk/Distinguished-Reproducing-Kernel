@@ -46,7 +46,7 @@ theorem hs_add (w : rw_marked Q e o f M D P)
   have bi := am_move w bj am_refl (am_star_congr w cj ci am_refl) am_refl
   have rd := an_sum_axis w (ad_axis w ai) (ad_axis w bi) ab
   obtain ⟨k,di,_⟩ := am_total w rd i
-  obtain ⟨h',ul⟩ := (an_group w).reversible.total u l
+  obtain ⟨h',ul⟩ := (an_group w).reversible.toProbeSum.total u l
   obtain ⟨z',mn,rev⟩ := hp_sign_sum w um ln ul
   exact ⟨i,k,h',z',ci,di,ap_add w xz yz xy ul,hs_reverse_sign w rev,
     raq_medial w pm qn (ad_right w (an_group w) ab ai bi di) mn rs⟩
@@ -63,7 +63,7 @@ theorem hs_drop_value (w : rw_marked Q e o f M D P)
     hs_div Q e o r j k := by
   obtain ⟨kb,ky,cd,uv,vy⟩ := h
   obtain ⟨p,kp,_⟩ := am_total w (ad_axis w kb) j
-  have po := ((an_group w).reversible.zero (ra_origin w) p).2
+  have po := ((an_group w).reversible.toProbeSum.zero (ra_origin w) p).2
   have pr := hs_unique w (hs_add w (hs_first w yy kb ky kp) vy cd uv po) xy
   exact (hs_div_exact w (hs_axis w yy) nj).mpr (am_move w kp am_refl am_refl pr)
 
@@ -82,9 +82,9 @@ theorem hs_drop_total (w : rw_marked Q e o f M D P)
   obtain ⟨v,uv⟩ := g.reversible.onto u x
   have rd := az_diff_axis w (am_closed w kb rb) ra cd
   obtain ⟨l,vy⟩ := hs_total w sign rd rb v y
-  obtain ⟨n,rl⟩ := g.reversible.total r l
+  obtain ⟨n,rl⟩ := g.reversible.toProbeSum.total r l
   have nr := hs_unique w (hs_add w (hs_first w yy kb ky kj) vy cd uv rl) xy
-  have lo := g.cancel rl (g.reversible.zero g.origin r).2 nr
+  have lo := g.cancel rl (g.reversible.toProbeSum.zero g.origin r).2 nr
   exact ⟨k,c,u,d,v,kb,ky,cd,uv,(hs_zero w vy).mp lo⟩
 
 theorem hs_drop_unique (w : rw_marked Q e o f M D P)
@@ -115,7 +115,7 @@ theorem hs_decompose (w : rw_marked Q e o f M D P)
       hs_pair Q e o sign a x d v l ∧ hs_pair Q e o sign d v a x l ∧
       IntrinsicSum Q p l i ∧ am_mul Q e o j p s ∧ hs_div Q e o s j p := by
   have g := an_group w
-  have zero := g.reversible.zero g.origin
+  have zero := g.reversible.toProbeSum.zero g.origin
   have rj := hs_axis w yy
   have kj := (hs_div_exact w rj nj).mp (hs_drop_value w xy yy nj drop)
   obtain ⟨kb,ky,cd,uv,vy⟩ := drop
@@ -128,7 +128,7 @@ theorem hs_decompose (w : rw_marked Q e o f M D P)
   obtain ⟨l,vv⟩ := hs_total w sign rd rd v v
   have ux := hs_swap w (hs_add w uu vu cd uv (zero p).2) (hs_adjoint w uu uu)
   have vx := hs_swap w (hs_add w uv' vv cd uv (zero l).1) (hs_adjoint w vv vv)
-  obtain ⟨z,pl⟩ := g.reversible.total p l
+  obtain ⟨z,pl⟩ := g.reversible.toProbeSum.total p l
   have total := (ag_rows w am_refl am_refl (hs_unique w (hs_add w ux vx cd uv pl) xx)).mp pl
   obtain ⟨_,kn,_⟩ := am_total w rk n
   have kp := am_move w kn am_refl am_refl (hs_unique w (hs_first w yx kb ky kn) ux)

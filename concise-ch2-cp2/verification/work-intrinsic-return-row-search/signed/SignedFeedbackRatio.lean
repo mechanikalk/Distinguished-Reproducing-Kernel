@@ -78,8 +78,8 @@ theorem hs_follow_result (w : rw_marked Q e o f M D P) (p : rpb_test Q o Z)
   obtain ⟨s,xy,q,l,eq,qq,ql⟩ := value
   obtain ⟨g,vy,_⟩ := ap_total w v y
   obtain ⟨h,c,pow,uy,gh⟩ := hs_follow_power w move rx xy eq vy run
-  obtain ⟨i,ee⟩ := (an_group w).reversible.total e e
-  obtain ⟨j,ie⟩ := (an_group w).reversible.total i e
+  obtain ⟨i,ee⟩ := (an_group w).reversible.toProbeSum.total e e
+  obtain ⟨j,ie⟩ := (an_group w).reversible.toProbeSum.total i e
   have target := rpow_succ (rpow_succ (rpow_one w (ad_axis w qq)) ee qq) ie ql
   have hz := rpow_congr w pow target am_refl ((rd_terminal_iff w ee ie).mp terminal)
   exact hs_exchange_ratio w p move rr hit uy vy (am_move w gh am_refl hz am_refl)

@@ -76,7 +76,7 @@ theorem hs_single_opposite (w : rw_marked Q e o f M D P)
   rcases ro_cases w a with ao|na
   · have uo := (ah_anisotropic w uu).mp ao
     have vo := (ah_anisotropic w vv).mp ao
-    exact (ag_rows w uo vo am_refl).mpr ((an_group w).reversible.zero (ra_origin w) o).1
+    exact (ag_rows w uo vo am_refl).mpr ((an_group w).reversible.toProbeSum.zero (ra_origin w) o).1
   obtain ⟨y,b,xy,yy,ab⟩ := hs_normal_probe w xx na
   obtain ⟨p,pp,read⟩ := hs_single_column w face all hits yy
   exact hs_probe_opposite w xn xy uu vv pp ab (read xu) (read nv)

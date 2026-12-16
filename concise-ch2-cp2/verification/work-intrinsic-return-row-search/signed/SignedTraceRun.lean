@@ -63,7 +63,7 @@ theorem hs_run_exists (w : rw_marked Q e o f M D P)
   have rp := am_star_axis w (am_star_rev w qp)
   refine h (fun A a => ∃ i j, hs_trace_run Q e o t n A a i j) ?_ ?_
   · intro a ao
-    obtain ⟨b,ee⟩ := (an_group w).reversible.total e e
+    obtain ⟨b,ee⟩ := (an_group w).reversible.toProbeSum.total e e
     exact ⟨b,t,fun _ start _ => start a b ao ee⟩
   rintro A B a b ⟨i,j,run⟩ cut ab
   obtain ⟨r,s,_,qr,ri,sj⟩ := hs_run_power w qp qt qn run
@@ -80,8 +80,8 @@ theorem hs_cut_trace_iff (w : rw_marked Q e o f M D P)
     (qp : am_star Q e o q p) (qt : IntrinsicSum Q q p t) (qn : am_mul Q e o q p n)
     (cube : hs_cube Q e o q r) :
     hs_cut_trace Q e o t n u ↔ hs_trace Q e o r u := by
-  obtain ⟨a,ee⟩ := (an_group w).reversible.total e e
-  obtain ⟨b,ae⟩ := (an_group w).reversible.total a e
+  obtain ⟨a,ee⟩ := (an_group w).reversible.toProbeSum.total e e
+  obtain ⟨b,ae⟩ := (an_group w).reversible.toProbeSum.total a e
   obtain ⟨c,qq,qc⟩ := cube
   have target := rpow_succ (rpow_succ (rpow_one w (am_star_axis w qp)) ee qq) ae qc
   constructor

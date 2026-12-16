@@ -76,7 +76,7 @@ theorem hs_constant_cells (w : rw_marked Q e o f M D P)
       ((second j x o).mp ((l j x).mp jx))
     exact am_one_live w (am_trans ei io)
   rintro ⟨jo,ei⟩ x
-  have zero := (an_group w).reversible.zero (ra_origin w)
+  have zero := (an_group w).reversible.toProbeSum.zero (ra_origin w)
   exact (second j x i).mpr ⟨o,o,e,val jo x,(zero o).1,
     ⟨e,e,(zero e).2,am_one_left,am_one_left⟩,
     .inr (am_move w (am_one_right w am_unit) am_refl ei am_refl)⟩

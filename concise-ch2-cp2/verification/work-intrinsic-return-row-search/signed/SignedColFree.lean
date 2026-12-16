@@ -27,8 +27,8 @@ theorem hs_col_nofix (s : hs_local_plane Q e o f R) (m : Slide Q f N)
   obtain ⟨t,_,ft⟩ := (s.2.2.2.2.2.1 f).resolve_right s.2.2.2.2.1
   have p := pmx_of m.toParallel
   obtain ⟨u,uf,xu⟩ := hs_shift_meet s p oe ne (hs_shift_axial s) (s.1 _ _ ft) x
-  obtain ⟨v,uv⟩ := m.total u
-  have yv := (m.compare ne xy uv).mp xu
+  obtain ⟨v,uv⟩ := m.toParallel.total u
+  have yv := (m.toParallel.compare ne xy uv).mp xu
   have same : Same Q e u v := fun a r =>
     (xu a r).symm.trans ((fixed a).trans (yv a r))
   obtain ⟨_,d,ou⟩ := hs_shift_all s p oe u

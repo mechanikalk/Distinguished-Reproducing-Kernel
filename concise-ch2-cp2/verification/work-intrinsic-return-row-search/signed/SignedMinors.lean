@@ -61,7 +61,7 @@ theorem hp_minor_self (w : rw_marked Q e o f M D P)
   obtain ⟨m,lk,_⟩ := am_total w (ad_axis w la) k
   have g := an_group w
   have zero : hp_minor Q e o a b a b o :=
-    ⟨p,p,ab,aq_comm w ab rb,(g.reversible.zero g.origin p).2⟩
+    ⟨p,p,ab,aq_comm w ab rb,(g.reversible.toProbeSum.zero g.origin p).2⟩
   exact hp_minor_scale w zero lk la lb ka kb (am_zero_right w (am_closed w lk (ad_axis w ka)))
 
 theorem hp_transpose (w : rw_marked Q e o f M D P)

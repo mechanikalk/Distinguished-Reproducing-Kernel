@@ -20,9 +20,9 @@ theorem hs_probe_difference (w : rw_marked Q e o f M D P)
     ap_value Q e o d y o := by
   obtain ⟨b,dy,_⟩ := ap_total w d y
   have g := an_group w
-  obtain ⟨_,ab⟩ := g.reversible.total a b
+  obtain ⟨_,ab⟩ := g.reversible.toProbeSum.total a b
   have eq := ap_unique w (ap_add w xy dy xd ab) zy
-  exact ap_compat w dy am_refl am_refl (g.cancel ab (g.reversible.zero g.origin a).2 eq)
+  exact ap_compat w dy am_refl am_refl (g.cancel ab (g.reversible.toProbeSum.zero g.origin a).2 eq)
 
 /-- A repeated Gram row determines the same point, by anisotropy of
     the plane. There is no nonzero requirement on either point. -/
@@ -35,7 +35,7 @@ theorem hs_probe_identify (w : rw_marked Q e o f M D P)
   have dy := hs_probe_difference w xd xy yy
   have dd := hs_probe_difference w xd (ap_swap w dx am_star_zero) (ap_swap w dy am_star_zero)
   have eq := (ah_anisotropic w dd).mp am_refl
-  exact g.single (g.reversible.zero g.origin x).2 ((ag_rows w am_refl eq am_refl).mp xd)
+  exact g.single (g.reversible.toProbeSum.zero g.origin x).2 ((ag_rows w am_refl eq am_refl).mp xd)
 
 /-- The three real readings on x and its double force the corresponding
     images to be a point and its own double. No action on sums is assumed. -/
@@ -45,8 +45,8 @@ theorem hs_force_double (w : rw_marked Q e o f M D P)
     IntrinsicSum Q u u p := by
   have g := an_group w
   obtain ⟨a,xx,_⟩ := ap_total w x x
-  obtain ⟨b,aa⟩ := g.reversible.total a a
-  obtain ⟨c,bb⟩ := g.reversible.total b b
+  obtain ⟨b,aa⟩ := g.reversible.toProbeSum.total a a
+  obtain ⟨c,bb⟩ := g.reversible.toProbeSum.total b b
   have sa := ah_symmetric w xx xx
   have sb := ap_star_add w sa sa aa aa
   have sc := ap_star_add w sb sb bb bb
@@ -55,7 +55,7 @@ theorem hs_force_double (w : rw_marked Q e o f M D P)
   have uu := hs_match_real w xx sa hx
   have pu := hs_match_real w zx sb hm
   have pp := hs_match_real w zz sc hz
-  obtain ⟨t,ut⟩ := g.reversible.total u u
+  obtain ⟨t,ut⟩ := g.reversible.toProbeSum.total u u
   have tu := ap_add w uu uu ut aa
   have tt := ah_add_right w tu tu ut bb
   have pt := ah_add_right w pu pu ut bb
@@ -81,7 +81,7 @@ theorem hs_whole_pair (w : rw_marked Q e o f M D P) {R : X → X → Prop}
     (all : ∀ x, ∃ u, R x u)
     (matchings : ∀ {x y u v}, R x u → R y v → hs_match (ac_compact Q e o) (ac_partner Q e o) x y u v)
     (xu : R x u) (yv : R y v) : ap_value Q e o x y a ↔ ap_value Q e o u v a := by
-  obtain ⟨z,xz⟩ := (an_group w).reversible.total x x
+  obtain ⟨z,xz⟩ := (an_group w).reversible.toProbeSum.total x x
   obtain ⟨p,zp⟩ := all z
   exact hs_five_cells w xz (matchings xu xu) (matchings zp zp) (matchings zp xu)
     (matchings xu yv) (matchings zp yv)

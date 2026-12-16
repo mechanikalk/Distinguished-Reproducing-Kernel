@@ -64,7 +64,7 @@ theorem hs_dual_cell (w : rw_marked Q e o f M D P)
   refine hs_dual_formula.trans ?_
   have zero (a) : hs_half K a a ↔ SameRow Q a o :=
     (half a a).trans ⟨fun h => (an_fixed w h).mp am_refl,
-      fun ao => (ag_rows w ao ao am_refl).mpr ((an_group w).reversible.zero (ra_origin w) o).1⟩
+      fun ao => (ag_rows w ao ao am_refl).mpr ((an_group w).reversible.toProbeSum.zero (ra_origin w) o).1⟩
   constructor
   · rintro ⟨i,v,t,u,xv,vy,h⟩
     refine ⟨v,t,(half x v).mp xv,vy,?_⟩

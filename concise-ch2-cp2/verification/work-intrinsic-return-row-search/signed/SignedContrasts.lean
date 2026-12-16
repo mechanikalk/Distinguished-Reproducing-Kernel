@@ -33,8 +33,8 @@ theorem hs_diagonal_sum (w : rw_marked Q e o f M D P)
     (ab : IntrinsicSum Q a b c) (xy : IntrinsicSum Q x y z)
     (ij : IntrinsicSum Q i j d) (qp : IntrinsicSum Q q p t) (dt : IntrinsicSum Q d t k) :
     hs_pair Q e o true c z c z k := by
-  obtain ⟨u,ip⟩ := (an_group w).reversible.total i p
-  obtain ⟨v,jq⟩ := (an_group w).reversible.total j q
+  obtain ⟨u,ip⟩ := (an_group w).reversible.toProbeSum.total i p
+  obtain ⟨v,jq⟩ := (an_group w).reversible.toProbeSum.total j q
   have ca := hs_add w aa g ab xy ip
   have cb := hs_add w h bb ab xy (an_swap w jq)
   have uv := raq_medial w ij (an_swap w qp) ip jq dt
@@ -48,18 +48,18 @@ theorem hs_contrast_iff (w : rw_marked Q e o f M D P)
   constructor
   · rintro ⟨c,z,i,j,k,d,ab,xy,aa,bb,cc,ij,dt⟩
     obtain ⟨p,g⟩ := hs_total w true rb ra y x
-    obtain ⟨s,qp⟩ := (an_group w).reversible.total q p
-    obtain ⟨l,ds⟩ := (an_group w).reversible.total d s
+    obtain ⟨s,qp⟩ := (an_group w).reversible.toProbeSum.total q p
+    obtain ⟨l,ds⟩ := (an_group w).reversible.toProbeSum.total d s
     have gg := hs_diagonal_sum w aa bb h g ab xy ij qp ds
     have st := (an_group w).cancel ds dt (hs_unique w gg cc)
     exact ⟨p,hs_adjoint w h g,(ag_rows w am_refl am_refl st).mp qp⟩
   rintro ⟨p,star,qp⟩
-  obtain ⟨c,ab⟩ := (an_group w).reversible.total a b
-  obtain ⟨z,xy⟩ := (an_group w).reversible.total x y
+  obtain ⟨c,ab⟩ := (an_group w).reversible.toProbeSum.total a b
+  obtain ⟨z,xy⟩ := (an_group w).reversible.toProbeSum.total x y
   obtain ⟨i,aa⟩ := hs_total w true ra ra x x
   obtain ⟨j,bb⟩ := hs_total w true rb rb y y
-  obtain ⟨d,ij⟩ := (an_group w).reversible.total i j
-  obtain ⟨k,dt⟩ := (an_group w).reversible.total d t
+  obtain ⟨d,ij⟩ := (an_group w).reversible.toProbeSum.total i j
+  obtain ⟨k,dt⟩ := (an_group w).reversible.toProbeSum.total d t
   exact ⟨c,z,i,j,k,d,ab,xy,aa,bb,hs_diagonal_sum w aa bb h (hs_swap w h star)
     ab xy ij qp dt,ij,dt⟩
 

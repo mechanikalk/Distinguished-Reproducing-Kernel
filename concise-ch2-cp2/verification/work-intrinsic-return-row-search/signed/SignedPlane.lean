@@ -30,7 +30,7 @@ theorem hs_plane_rigid (w : rw_marked Q e o f M D P)
   obtain ⟨cover,rows,add,mul⟩ := law
   have g := an_group w
   have ro := am_null w
-  have oo := (g.reversible.zero g.origin o).1
+  have oo := (g.reversible.toProbeSum.zero g.origin o).1
   have lift {x u : X} (xu : R x u) : hs_extend Q e J R (o,x) (o,u) := ⟨ro,zero,xu⟩
   have eq {x y u v : X} (xu : R x u) (yv : R y v) : SameRow Q x y ↔ SameRow Q u v := by
     have h := rows _ _ _ _ ro ro (lift xu) (lift yv)
@@ -48,7 +48,7 @@ theorem hs_plane_rigid (w : rw_marked Q e o f M D P)
   · intro x y z u v p xu yv zp
     refine ⟨sum xu yv zp,?_⟩
     intro uv
-    obtain ⟨t,xy⟩ := g.reversible.total x y
+    obtain ⟨t,xy⟩ := g.reversible.toProbeSum.total x y
     obtain ⟨r,tr⟩ := all t
     have tz := (eq tr zp).mpr (g.single (sum xu yv tr xy) uv)
     exact (ag_rows w am_refl am_refl tz).mp xy

@@ -32,7 +32,7 @@ theorem hp_unitary_det (w : rw_marked Q e o f M D P)
     (det : hp_det Q e o F G H d)
     (law : hs_preserves Q e o sign (hp_action Q e o f F G H))
     (dm : am_star Q e o d m) : am_mul Q e o d m e := by
-  have zero := (an_group w).reversible.zero (ra_origin w)
+  have zero := (an_group w).reversible.toProbeSum.zero (ra_origin w)
   have zz : hs_sign Q o sign o o := by
     cases sign with
     | true => exact am_refl
@@ -82,7 +82,7 @@ theorem hp_antiunitary_of (w : rw_marked Q e o f M D P)
       ∀ A B U : X × X, hs_mirror Q e o f A B →
         (hp_action Q e o f F G H B U ↔ hs_close Q R A U) := by
   let S := fun B U : X × X => ∃ A, hs_mirror Q e o f B A ∧ R A U
-  have mir := hs_mirror_law w sign
+  have mir : hs_reversal Q e o sign (hs_mirror Q e o f) := hs_mirror_law w sign
   have keep : hs_preserves Q e o sign S := by
     rintro B C U V ⟨_,ba,au⟩ ⟨_,ct,tv⟩ r
     exact (mir ba ct r).trans (law tv au r)

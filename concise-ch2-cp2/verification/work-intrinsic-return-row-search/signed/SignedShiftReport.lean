@@ -84,7 +84,7 @@ theorem hs_shift_record (s : hs_shift_site Q e o f R)
 /-- Requiring an individual corner at every point leaves open
     the consistency of the different possible answers. -/
 theorem hs_shift_failure :
-    ∃ (Q : Option (Bool × Bool) → Option (Bool × Bool) → Prop) e o f R,
+    ∃ (Q : Option (Bool × Bool) → Option (Bool × Bool) → Prop), ∃ e o f R,
       hs_shift_site Q e o f R ∧ (∀ x, Origin Q x ∨ Q x x) ∧
       (∀ x, ∃ y, hs_shift_corner Q e o f x y) ∧ ¬ ∃ i K L, rax_solution Q i K L := by
   obtain ⟨Q,e,o,f,R,s,loop,corners,fail⟩ := hs_shift_five

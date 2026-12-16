@@ -49,9 +49,9 @@ theorem hp_vec_total (w : rw_marked Q e o f M D P)
 theorem hp_vec_axes (w : rw_marked Q e o f M D P)
     (hf : hp_axes Q e F) (hg : hp_axes Q e G) (hh : hp_axes Q e H)
     (au : hp_mulVec Q e o F G H A U) : hp_axes Q e U :=
-  ⟨hp_dot_axis w ⟨hf.1,hg.1,hh.1⟩ au.1,
-    hp_dot_axis w ⟨hf.2.1,hg.2.1,hh.2.1⟩ au.2.1,
-    hp_dot_axis w ⟨hf.2.2,hg.2.2,hh.2.2⟩ au.2.2⟩
+  ⟨hp_dot_axis w (B := (F.1,G.1,H.1)) ⟨hf.1,hg.1,hh.1⟩ au.1,
+    hp_dot_axis w (B := (F.2.1,G.2.1,H.2.1)) ⟨hf.2.1,hg.2.1,hh.2.1⟩ au.2.1,
+    hp_dot_axis w (B := (F.2.2,G.2.2,H.2.2)) ⟨hf.2.2,hg.2.2,hh.2.2⟩ au.2.2⟩
 
 theorem hp_dot_scale (w : rw_marked Q e o f M D P)
     (h : hp_dot Q e o A B r) (la : hp_smul Q e o l A U)

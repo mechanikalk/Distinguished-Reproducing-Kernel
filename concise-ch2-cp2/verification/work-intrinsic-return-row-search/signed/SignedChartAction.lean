@@ -29,7 +29,7 @@ theorem hs_signed_pair (w : rw_marked Q e o f M D P)
   cases sign with
   | true => exact ap_unique w (ap_compat w p h am_refl am_refl) r
   | false =>
-    obtain ⟨c,s⟩ := (an_group w).reversible.total a b
+    obtain ⟨c,s⟩ := (an_group w).reversible.toProbeSum.total a b
     have co := ap_unique w (ap_add w p r h s) (ap_zero w y)
     exact (ag_rows w am_refl am_refl co).mp s
 
@@ -53,15 +53,15 @@ theorem hs_chart_seed (w : rw_marked Q e o f M D P)
   have rs := (hs_args w hor).1
   obtain ⟨r,vy,_⟩ := ap_total w v y
   obtain ⟨t,rt⟩ := hs_sign_total w sign r
-  obtain ⟨m,sm⟩ := g.reversible.total s t
+  obtain ⟨m,sm⟩ := g.reversible.toProbeSum.total s t
   have mo := hs_unique w (hs_chart_level w rs vy rt sm) hor
   have st := (ag_rows w am_refl am_refl mo).mp sm
   obtain ⟨p,sx,_⟩ := am_total w rs x
   obtain ⟨d,tx,_⟩ := am_total w (hs_sign_axis w vy.1 rt) x
   have pd := ad_right w g st sx tx am_zero_left
-  obtain ⟨j,vd⟩ := g.reversible.total v d
+  obtain ⟨j,vd⟩ := g.reversible.toProbeSum.total v d
   exact ⟨p,j,sx,(hs_label_move_iff w).mpr ⟨r,d,vy,hs_chart_coefficient w h rt vy.1 tx,vd⟩,
-    az_rotate w pd (an_swap w vd) (g.reversible.zero g.origin v).1⟩
+    az_rotate w pd (an_swap w vd) (g.reversible.toProbeSum.zero g.origin v).1⟩
 
 theorem hs_chart_product (w : rw_marked Q e o f M D P)
     (qs : am_mul Q e o q s b) (sx : am_mul Q e o s x p) (bx : am_mul Q e o b x d) :

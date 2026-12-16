@@ -25,7 +25,7 @@ def hs_trace (Q : X → X → Prop) (e o a t : X) :=
 theorem hs_trace_total (w : rw_marked Q e o f M D P) (ra : Aligned Q e a) :
     ∃ t, hs_trace Q e o a t := by
   obtain ⟨b,_,ab,_⟩ := am_star_total w ra
-  obtain ⟨t,s⟩ := (an_group w).reversible.total a b
+  obtain ⟨t,s⟩ := (an_group w).reversible.toProbeSum.total a b
   exact ⟨t,b,ab,s⟩
 
 theorem hs_trace_axis (w : rw_marked Q e o f M D P) (h : hs_trace Q e o a t) :
@@ -69,7 +69,7 @@ theorem hs_trace_separates (w : rw_marked Q e o f M D P)
     (ag_distrib w pd jp jd jq) am_refl
   rcases hs_row_cases w d o with zero|live
   · exact (an_group w).single ((ag_rows w am_refl zero am_refl).mp bd)
-      ((an_group w).reversible.zero (ra_origin w) b).2
+      ((an_group w).reversible.toProbeSum.zero (ra_origin w) b).2
   exact (ne ((am_cancel w live (aq_comm w ik rd) (aq_comm w jd rd)).mpr kl)).elim
 
 /-- Write T = q + q* and N = q q*. If a is multiplied by q twice,

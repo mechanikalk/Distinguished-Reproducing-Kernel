@@ -29,7 +29,7 @@ def hp_coords (Q : X → X → Prop) (e o f : X) (A : X × X × X) (x : X) :=
 theorem hp_coords_total (w : rw_marked Q e o f M D P) (h : hp_axes Q e A) :
     ∃ x, hp_coords Q e o f A x := by
   obtain ⟨z,bf,_⟩ := am_total w h.2.2 f
-  obtain ⟨x,sum⟩ := (an_group w).reversible.total A.2.1 z
+  obtain ⟨x,sum⟩ := (an_group w).reversible.toProbeSum.total A.2.1 z
   exact ⟨x,h,z,bf,sum⟩
 
 theorem hp_resolve (w : rw_marked Q e o f M D P) (ra : Aligned Q e a) (x : X) :

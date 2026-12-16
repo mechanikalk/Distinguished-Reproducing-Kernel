@@ -85,12 +85,12 @@ theorem hs_laws (w : rw_marked Q e o f M D P)
   have tt := ac_star_product w ss (ac_star_recip w sr inv inv) mul mul
   have rq := az_diff_axis w rt am_unit (an_swap w sum)
   obtain ⟨k,_,qk,_⟩ := am_star_total w rq
-  obtain ⟨l,kt⟩ := g.reversible.total k t
+  obtain ⟨l,kt⟩ := g.reversible.toProbeSum.total k t
   have el := am_star_congr w am_star_one (ap_star_add w qk tt sum kt) am_refl
   have qeq := g.cancel (an_swap w sum) (an_swap w kt) el
   refine ⟨sum,am_star_move w qk am_refl (am_rev qeq),tt,inc,?_⟩
   apply Iff.trans _ inc
-  have eo := (g.reversible.zero g.origin e).2
+  have eo := (g.reversible.toProbeSum.zero g.origin e).2
   exact ⟨fun z => g.cancel ((ag_rows w z am_refl am_refl).mp sum) eo am_refl,
     fun z => g.cancel (an_swap w ((ag_rows w am_refl z am_refl).mp sum)) (an_swap w eo) am_refl⟩
 
@@ -120,7 +120,7 @@ theorem hs_plane (w : rw_marked Q e o f M D P) :
     hs_pair Q e o true o x o y r ↔ ap_value Q e o x y r := by
   have lift {z : X} (h : ap_value Q e o x y z) : hs_pair Q e o true o x o y z :=
     ⟨o,o,z,z,am_star_zero,am_zero_left,h,am_refl,
-      ((an_group w).reversible.zero (ra_origin w) z).1⟩
+      ((an_group w).reversible.toProbeSum.zero (ra_origin w) z).1⟩
   refine ⟨?_,lift⟩
   intro pair
   obtain ⟨_,h,_⟩ := ap_total w x y

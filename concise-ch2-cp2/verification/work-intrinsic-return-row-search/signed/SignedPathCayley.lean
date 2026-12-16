@@ -18,7 +18,7 @@ variable {e o f a b c d i j k l m n p q r s t u v x y z : X}
 variable {A B C G H J N U V : X → X → Prop} {R S T : X → X → Prop}
 variable {K L : X → X → X → Prop}
 
-open MotionTest Fibres ContactsTest Readings Probes
+open Fibres ContactsTest Probes
 open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
 open Release RayCycle RowsTurn Ordered PolarCode
 open EdgeTest Positive ScriptSign ReversalAxis
@@ -57,8 +57,8 @@ theorem hs_path_cayley (p : Spine Q e f o) (h : Adjoint Q e f a b) :
   have off {u v : X} (uv : Plus Q e f u v d) (conj : Adjoint Q e f u v) :
       ¬ Origin Q u := by
     intro bad
-    obtain rfl := p.pin bad
-    obtain rfl := adjoint_unique p conj (adjoint_zero p)
+    have uo := p.pin bad; subst u
+    have vo := adjoint_unique p conj (adjoint_zero p); subst v
     have oz : Plus Q e f o o o := PencilMoves.plus_zero ops (PencilMoves.zero_axis p.origin) p.origin
     exact live (ops.single p.origin oz uv ▸ p.origin)
   have ni := off ij star

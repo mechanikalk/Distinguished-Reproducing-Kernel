@@ -108,8 +108,8 @@ theorem hs_arithmetic_unique {M' D' P' : X → X → Prop} {e' o' f' : X}
   have sums (x y z : X) : IntrinsicSum Q x y z ↔ IntrinsicSum R x y z :=
     (hs_sums_faces w first second).1.trans (hs_sums_faces w' first' second').1.symm
   have g := an_group w
-  have idem := (sums o' o' o').mpr (((an_group w').reversible.zero (ra_origin w') o').2)
-  have oo := g.cancel (g.reversible.zero g.origin o').2 idem am_refl
+  have idem := (sums o' o' o').mpr (((an_group w').reversible.toProbeSum.zero (ra_origin w') o').2)
+  have oo := g.cancel (g.reversible.toProbeSum.zero g.origin o').2 idem am_refl
   exact ⟨(hs_unit_iff w first).mp unit,oo,sums,
    fun _ _ => (hs_decoded_star w first second unit).trans (hs_decoded_star w' first' second' unit).symm,
    fun _ _ _ => (hs_decoded_action w first second unit).trans (hs_decoded_action w' first' second' unit).symm,
