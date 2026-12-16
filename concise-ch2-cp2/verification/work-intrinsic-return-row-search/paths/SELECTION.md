@@ -136,7 +136,7 @@ At $e$, take movements reaching $a$ and $b$. Their two orders compute $ab$ and $
 
 [Composition proves associativity](../signed/standalone/Actions.lean#L193). If $a$ is nonzero, choose a movement reaching it. The movement is onto, so $e$ has a preimage $b$. Thus $ab=e$, and the product laws give the reverse order, uniqueness, and the inverse action on the line. No scalar operation is supplied. [Universal alignment with the reference](../signed/standalone/Actions.lean#L118) is equivalent to the collapse of every name to $o$. Any distinction therefore excludes universal alignment. Producing a specific outside point remains a stronger constructive requirement.
 
-The [21 axiom lists](../signed/standalone/actions-check.txt) come from checking this file on its own with Init. Its five additional theorems are separate from the combined replay. This proof addresses the scalar line. The result for arbitrary points above gives the stronger inverse relation on the whole state.
+The [21 axiom lists](../signed/standalone/actions-check.txt) come from checking this file on its own with Init. The [same five proofs](../signed/SignedExactActions.lean#L21) also enter the combined replay. The verifier compares their source blocks after accounting for the signed name prefix. This proof addresses the scalar line. The result for arbitrary points above gives the stronger inverse relation on the whole state.
 
 ### What still has to be imposed
 
@@ -144,6 +144,72 @@ The [21 axiom lists](../signed/standalone/actions-check.txt) come from checking 
 * The [field extension example](../signed/SignedExactSquareGap.lean#L20) has the exact order law and the other conditions of the exchange test except the repeated-placement requirement. It refutes the universal test for two steps sharing a column. A repeated movement would supply both steps by using an inverse image of $e$ under its partner. Thus exact order alone cannot supply this clause.
 
 The [recording theorem](../signed/SignedExactExchangeReturn.lean#L24) covers every middle $i$ of a two-step path with a shared column ending at a contact of $e$. At least one such path exists. For each such $i$, the record includes the initial test, the 125 geometric clauses, the readback rule and the same exchange test on both decoded faces at $i,o$. The observation test recovers the same two tables and fixes the two scales and both exponents. The [closed model](../signed/SignedExactExchangeReturn.lean#L74) requires no carrier or premise from the caller.
+
+## What an outside point supplies
+
+Remove only the clause $\exists b,\ \neg\,\mathrm{Aligned}(e,b)$ from the exchange test. Keep the other clauses, including the aligned contact. Call the [resulting condition](../signed/SignedExactLocal.lean#L22) $W(Q,e,o)$. The [equivalence](../signed/SignedExactLocal.lean#L31) checks exactly what changed. All results in this section concern this particular comparison.
+
+### Before constructing a second direction
+
+The [blank argument](../signed/SignedExactLocal.lean#L43) identifies the unique point aligned with every direction. If $e$ were aligned with every point, each placement from $e$ would end at that blank. The existing aligned contact precludes this collapse. This gives the negation of universal alignment. In particular, the inverse relation proved for the whole state above is available directly from $W$.
+
+For [each specified point](../signed/SignedExactLocal.lean#L66) $x$ one can prove that it is on the reference line or that it lies outside. A triple symmetry $G$ carrying $o$ to $e$ takes a triple with the blank repeated to one with the reference repeated. Thus every point lies on the line or shares a contact with $e$. In the second case, alignment would force $x=e$ by the distinctness of scalar names. Pull $x$ back along $G$. The preimage can be tested for blankness by the same triple comparison and the repeated placement test. A blank preimage forces alignment, while a live preimage excludes equality with $e$ in this case.
+
+Together these facts give [double negation of the full test](../signed/SignedExactLocal.lean#L101). If every outside witness led to a contradiction, the pointwise comparison would put every point on the line.
+
+A [shared-column path](../signed/SignedExactMiddle.lean#L24) also exists already. Carry the given aligned contact onto the line through $e$, then apply the repeated movement to the resulting neighbor of $e$. For **every** middle point $i$ obtained this way, the [selection theorem](../signed/SignedExactMiddle.lean#L73) proves
+
+$$
+(\exists K,L,\ \mathrm{solution}(Q,i,K,L))
+\quad\longleftrightarrow\quad
+(\exists x,\ \neg\,\mathrm{Aligned}(e,x)).
+$$
+
+A solution at any mark gives the row condition and restores the full test at the original reference. It therefore forces both scales to equal $i$ and both powers to equal $(i+i)+i$ in the observation test at each such $i$. This implication preserves the distinction between determining the parameters and exhibiting a pair.
+
+### Why pointwise tests do not settle the existential question
+
+The [universal recovery rule](../signed/SignedExactDecision.lean#L55) has exactly the strength of excluded middle.
+
+$$
+\big(\forall X,Q,e,o,\ W(Q,e,o)\to \mathrm{datum}(Q)\big)
+\quad\longleftrightarrow\quad
+\big(\forall Z:\mathrm{Prop},\ Z\lor\neg Z\big).
+$$
+
+Here the quantifier over carriers ranges over Lean's small types. Both implications were proved with empty axiom lists. The equivalence supplies neither side by itself. The original named datum has a constructive model and its proof does not invoke this universal rule.
+
+To see why the reverse test is sharp, start with a fixed model of the full exchange test and let $P$ be any proposition for which $\neg\neg P$ holds. Keep the contacts unchanged on the [restricted carrier](../signed/SignedExactSlice.lean#L22)
+
+$$
+X_P=\{x:X\mid \mathrm{Aligned}(e,x)\lor P\}.
+$$
+
+1. [Alignment and triples](../signed/SignedExactSlice.lean#L35) agree with their original readings. When three points all lie on the reference line, the alignment alternative for their triple needs no extra witness. [A symmetry exchanging the blank and reference](../signed/SignedExactSlice.lean#L81) keeps the line invariant.
+2. [The order comparison](../signed/SignedExactSliceTest.lean#L25) also covers every movement on the restricted carrier. If two outputs differed in row, an actual proof of $P$ would transport both movements to the whole plane and contradict the original comparison. Double negation excludes that difference. Deciding row agreement on the original plane and distinguishing its scalar names gives literal equality.
+3. [All the shorter tests hold](../signed/SignedExactSliceTest.lean#L57). The [named datum on this carrier](../signed/SignedExactSliceTest.lean#L94) is equivalent to $P$. Any reference chosen by that datum must have a point outside its own line. Those two names cannot both belong to the original reference line, so one of them supplies $P$.
+4. Take $P=Z\lor\neg Z$. Its double negation is provable for every proposition $Z$. The [restricted state](../signed/SignedExactDecision.lean#L27) comes with a candidate mark. Existence of a solution there, or even at any mark, is equivalent to $Z\lor\neg Z$.
+
+The [record on both faces](../signed/SignedExactDecision.lean#L73) relates this universal rule to the existence of an outside witness for every shorter test and to a reading point for every proposition on either table. Recording the equivalence keeps its implications intact.
+
+### Reading a second direction from one table
+
+Take a table $U$ with contact relation $Q$, and suppose the local exchange conditions $W(Q,e,o)$ hold. Suppose the whole blank row at $o$ returns $e$. For a direction $f$, compare the contacts of $o$ and $e$ against every point radial to $f$. The [one-direction criterion](../signed/SignedExactTableDirection.lean#L64) proves that the named datum holds exactly when there are such $e,o,U,f$ for which the two contact readings agree throughout that direction. This equivalence keeps the carrier and the given contact relation fixed.
+
+Why does it work? A [live column and a ray missing it](../signed/SignedExactTableDirection.lean#L23) cannot both lie along $e$. If they did, the shared-column construction would supply a contact on that ray. At the blank row, preserving the directional reading makes the output column miss the ray. The [proof for a general entry](../signed/SignedExactTableDirection.lean#L48) permits a different blank and output. For output $e$ the only remaining alternative is that $f$ lies outside. An existing [productive reply](../signed/SignedExactTableDirection.lean#L91) supplies this comparison. With $W$ on the links of $U$, [whole comparison](../signed/SignedExactTableDirection.lean#L110) therefore recovers $U$ itself together with its dual at the return mark.
+
+**Does preserving the unit already supply the ray?** The [restriction theorem](../signed/SignedExactTableSlice.lean#L39) starts with a genuine return and exchange on its links. Given $\neg\neg Z$, retain the points $x$ such that $x$ lies on the reference line or $Z$ holds. On retained pairs the compact table has exactly its old values, including the unit. Every such pair still has a unique answer on the line. Contact, the local test, thinness and distinguishable axis names survive. Each of the following four statements about the restriction is equivalent to $Z$.
+
+* Some direction reproduces the blank and unit contact readings.
+* The restricted compact table satisfies whole comparison.
+* The two restricted tables solve the problem at the original mark.
+* Some pair solves the problem at some mark on the restricted carrier.
+
+The [closed example](../signed/SignedExactTableSlice.lean#L153) fixes one table before choosing any proposition $P$, then uses $Z=P\lor\neg P$. A [general rule](../signed/SignedExactTableSlice.lean#L170) supplying the missing direction under these local conditions is equivalent to excluded middle. This is a constructive distinction. Under a decision of $P$ the entire original carrier is present. The restriction argument makes no claim about a process required to retain every original point.
+
+### One geometric witness for two clauses
+
+There is a constructive alternative within the full test. The [quiet direction equivalence](../signed/SignedExactQuiet.lean#L75) replaces the aligned contact and the outside point together with one transverse direction $f$ whose ray has no contact with $e$. The [proof](../signed/SignedExactQuiet.lean#L22) moves the blank away from both rays and the contact column. Their preimages give three columns. The two rays meet at the blank, so they cannot both miss the contact column in this configuration. This forces an aligned contact. The converse constructs the transverse quiet direction from the original two clauses. The direction is an explicit witness in this formulation.
 
 ## From row equality to point equality
 
@@ -259,24 +325,32 @@ The [truth and division record](../signed/SignedExactTruth.lean#L91) gives three
 
 These equivalences have empty axiom lists. Their stronger right-hand principles are not proved by the equivalences. A theorem with a proof can be recorded without a decision procedure for all propositions. The [division result](../signed/SignedExactTruth.lean#L70) gives literal point equality on the axis. With the zero convention, the quotient is zero exactly when either input is zero. For a nonzero denominator it is the unique solution of the multiplication equation.
 
+## Proof search on the two tables
+
+The [counting theorem](../core/RowCertificates.lean#L96) takes just a solution. It recovers the arithmetic report on both faces, including a checked cubic coefficient calculation and rejection of a wrong mixed coefficient. The [closed example](../core/RowExample.lean#L38) supplies the solution and records the report. The two tables disagree on contact of the unit with itself, even as their counting calculations agree.
+
+For the larger search language, the [geometric endpoint](../ProbeLimits.lean#L68) separates double negation of a successful stage from exhibiting one. The [closed comparison](../core/Contact.lean#L101) identifies the missing implication for streams generated by supported closed formulas. The two [completeness claims](../core/SearchCore.lean#L1798) remain proposition definitions. The [proved equivalences](../core/SearchCore.lean#L2422) identify their strength. Neither claim is counted as a theorem.
+
+The [input assembler](../core/replay_inputs.py) moves the local arithmetic syntax from `Drk.Logicality.NativeArithmetic` to `Concise.ReplayArithmetic` to keep the ban on archived external namespaces intact. The [coverage report](search-coverage.tsv) lists both names. In the [certificate translation](../core/Certificate.lean#L111) the equality tests coincide by reduction. This avoids a generic comparison proof whose transitive dependencies included the three standard axioms.
+
 ## Combined kernel audit
 
-Lean 4.29.1 checked the [complete signed sources](signed-coverage.tsv) in one standalone comparison assembled by the [verifier](../signed/verify_bridge.py). The [command reader](../signed/bridge-stream.txt) sends the signed proof body through Lean’s parser and elaborator one command at a time. It keeps the environment and releases command metadata after checking diagnostics. The receipt pins both the temporary driver and the input stream. Project modules are never compiled or imported as binaries. The verifier uses Lean's metaprogramming library to load the archived proof terms and inspect declarations. It supplies the pinned field normalization tactic during elaboration. Only the resulting terms and their dependencies can enter the proof replay. The diagnostic for a forbidden dependency reports the path from a signed declaration. For example, a generated pattern matcher in the [five-point construction](../signed/SignedShiftFive.lean#L25) reached `propext` through natural number bit operations. The checked version uses explicit option eliminators. It replays the proofs in a fresh kernel environment at trust level zero with no imported modules. It rejects axioms, quotient primitives, unsafe or partial declarations, and name conflicts. The kernel rejected a deliberately corrupted existence proof.
+Lean 4.29.1 checked the [complete signed sources](signed-coverage.tsv) and [21 search and probe modules](search-coverage.tsv) in one standalone comparison assembled by the [verifier](../signed/verify_bridge.py). The [command reader](../signed/bridge-stream.txt) sends the combined proof body through Lean’s parser and elaborator one command at a time. It keeps the environment and releases command metadata after checking diagnostics. The receipt pins both the temporary driver and the input stream. Project modules are never compiled or imported as binaries. The verifier uses Lean's metaprogramming library to load the archived proof terms and inspect declarations. It supplies the pinned field normalization tactic during elaboration. Only the resulting terms and their dependencies can enter the proof replay. The diagnostic for a forbidden dependency reports the path from a checked declaration. For example, a generated pattern matcher in the [five-point construction](../signed/SignedShiftFive.lean#L25) reached `propext` through natural number bit operations. The checked version uses explicit option eliminators. It replays the proofs in a fresh kernel environment at trust level zero with no imported modules. It rejects axioms, quotient primitives, unsafe or partial declarations, and name conflicts. The kernel rejected a deliberately corrupted existence proof.
 
 | Scope | Declarations | Theorems |
 |---|---:|---:|
 | Earlier archive | 14,313 | 11,278 |
-| Additions including helpers | 1,632 | 1,430 |
-| Combined replay | 15,945 | 12,708 |
-| Explicit standalone declarations | 1,569 | 1,429 |
-| Transitive dependencies including those declarations | 13,738 | 10,842 |
+| Additions including helpers | 2,395 | 1,810 |
+| Combined replay | 16,708 | 13,088 |
+| Explicit standalone declarations | 1,962 | 1,712 |
+| Transitive dependencies including those declarations | 14,678 | 11,372 |
 
-The last two rows are subsets of the combined replay. The 1,430 additional theorems consist of 1,429 signed results and the projection `Fin.isLt`, which supports the finite packet calculation. The premise inventory includes that projection as a separate helper. The kernel also generated 110 additional recursors. For **every theorem in the combined replay**, the checker separately verified the proof at an arbitrary recording endpoint and the two VerifiedBit readings there. It checked the binders, the solution predicate, the original statement in the recording chain and the endpoint on both tables. This includes the recording rule itself. No dependency on propext, Classical.choice or Quot.sound entered these proofs. The computation of the audit relies on Lean software. It does not purport to derive Lean's inference rules from the comparisons.
+The last two rows are subsets of the combined replay. The 1,810 additional theorems comprise 1,464 signed results, 248 explicit search and probe results, and 98 helpers, including `Fin.isLt`. The premise inventory includes the helpers. The kernel also generated 121 additional recursors. For **every theorem in the combined replay**, the checker separately verified the proof at an arbitrary recording endpoint and the two VerifiedBit readings there. It checked the binders, the solution predicate, the original statement in the recording chain and the endpoint on both tables. This includes the recording rule itself. No dependency on propext, Classical.choice or Quot.sound entered these proofs. The computation of the audit relies on Lean software. It does not purport to derive Lean's inference rules from the comparisons.
 
 The [premise inventory](../signed/standalone/bridge-premises.tsv) separates data from proposition arguments. The [receipt](../signed/standalone/bridge-receipt.json) includes the source and archived-term hashes, binder data, new dependency edges and replay counts. The [combined report](combined.tsv) reconciles these with the archived graph. The [signed coverage report](signed-coverage.tsv) distinguishes standalone checks from verification with all module imports.
 
 ## Rechecking the evidence
 
-From the parent directory, run `python3 -B paths/combined.py` for the saved comparison. It validates the assembled source, compiler and archive fingerprints, recomputes the dependency closures and checks the three reports. It does not run Lean. To reproduce the kernel check on the configured host, `python3 -B signed/verify_bridge.py --run --wait-normal` uses the shared process lock and pressure monitor. With this command, eleven consecutive normal readings are required before the sole compiler launch. The verifier stops on elevated pressure or overlap with another Lean job. The successful run used one worker and peaked at 1,024.9 MiB with a 2,048 MiB allocation limit and a 2,560 MiB RSS stop threshold.
+From the parent directory, run `python3 -B paths/combined.py` for the saved comparison. It validates the assembled source, compiler and archive fingerprints, recomputes the dependency closures and checks all five reports. It does not run Lean. To reproduce the kernel check on the configured host, `python3 -B signed/verify_bridge.py --run --wait-normal` uses the shared process lock and pressure monitor. With this command, eleven consecutive normal readings are required before the sole compiler launch. The verifier stops on elevated pressure or overlap with another Lean job. The successful run used one worker and peaked at 967.6 MiB with a 2,048 MiB allocation limit and a 2,560 MiB RSS stop threshold.
 
 From the parent directory, run `python3 -B paths/selection.py`. This verifies the hashes and source contents of both archived checks, compares every dependency edge to the saved cumulative graph, checks the declared premise counts and verifies that the first proof omits the formula calculations. The [uniqueness archive](../../work-intrinsic-return-row-area/Rigidity.zip) and [recovery archive](../../work-intrinsic-return-row-area/Recovery.zip) overlap. Their earlier independent kernel replays started at trust level zero. The Python audit reads those records without starting another Lean process.

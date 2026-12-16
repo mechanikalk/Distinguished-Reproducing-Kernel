@@ -16,7 +16,7 @@ open Concise.ConstructiveScope
 variable {X : Type} {Q R M D P : X → X → Prop}
 variable {e o f x y z : X} {K L : X → X → X → Prop}
 
-open Concise.CubicCheckerCore (Term Formula Holds evalTerm)
+open Concise.CubicCheckerCore (Formula Holds evalTerm)
 open Concise.CubicCheckerBridge (term sentence term_closed term_value sentence_meaning sentence_closed)
 
 /-- Evaluate a finite certificate problem using only the selected row
@@ -29,7 +29,7 @@ def sr_gate (R : X → X → Prop) (e o : X) : Formula → X → Prop
       ((SameRow R x y ∧ SameRow R z e) ∨ (¬ SameRow R x y ∧ SameRow R z o))
   | .conj a b => fun z => ∃ x y, sr_gate R e o a x ∧ sr_gate R e o b y ∧ sr_product R e o x y z
 
-theorem sr_literal (w : rw_marked Q e o f M D P) (d : sr_agree R Q) (a : Term) (x : X) :
+theorem sr_literal (w : rw_marked Q e o f M D P) (d : sr_agree R Q) (a : Concise.CubicCheckerCore.Term) (x : X) :
     sr_term R e o (fun _ _ => False) (term a) x ↔ rnum_at Q e o (evalTerm a) x := by
   have env : sr_environment Q e o (fun _ _ => False) (fun _ => 0) (termRegisters (term a)) := by
     rw [term_closed]
@@ -53,7 +53,7 @@ theorem sr_bit_same (w : rw_marked Q e o f M D P)
     exact False.elim (am_one_live w (am_trans (am_rev (a.2.mp (b.2.mpr yb))) xa))
   exact am_trans xa (am_rev (b.2.mp (a.2.mpr xa)))
 
-theorem sr_leaf (w : rw_marked Q e o f M D P) (d : sr_agree R Q) (a b : Term) (z : X) :
+theorem sr_leaf (w : rw_marked Q e o f M D P) (d : sr_agree R Q) (a b : Concise.CubicCheckerCore.Term) (z : X) :
     sr_gate R e o (.equal a b) z ↔ rbit_read Q e o (Holds (.equal a b)) z := by
   have cmp {x y : X} (hx : rnum_at Q e o (evalTerm a) x) (hy : rnum_at Q e o (evalTerm b) y) :
       SameRow R x y ↔ Holds (.equal a b) := (d.1 x y).trans (rnum_same w hx hy)

@@ -1,6 +1,6 @@
 # The arithmetic of two signed faces
 
-**Draft for review.** No Lean or Lake process was run. The [new inventory](row-inventory.tsv) lists 110 declarations, including verbatim excerpts from the historical finite checker and 68 theorem statements in all. The [search inventory](inventory.tsv) covers another 194. All 304 await verification. The historical ledger still has 2,435 open comparisons. This draft changes none of their statuses.
+**Verification scope.** The [row inventory](row-inventory.tsv) lists 110 declarations, including 68 theorems. The [search inventory](inventory.tsv) adds 185 declarations from SearchCore and 9 from Contact. A guarded run checked [SearchCore.lean](SearchCore.lean) alone with `Init` and returned 185 empty axiom lists. All 304 core declarations passed the [combined standalone replay](../paths/search-coverage.tsv), including the 119 outside the direct Init check. Verification through the full project imports remains pending.
 
 ## What can be read from each face?
 
@@ -28,13 +28,23 @@ The bit recording operation alone does not encode a proof tree injectively. The 
 
 [RowFixed](RowFixed.lean) proposes that the same finite formula on the two faces gives identical transitions on names. At any generated input the output exists and is unique up to row agreement. Any fixed row is the least witness bound of an accepted proof. A common fixed row exists exactly when there is an accepted proof. The formula determines the test and we chose the update rule for searching it. These results would not yet derive that rule from bare symmetry preservation.
 
-For the two general proof-search statements, truth still gives only the double negation of existence of the fixed row. To close them one must obtain an actual successful row under their original hypotheses. The concrete cubic fragment avoids the problem because it has a direct proof producer. Neither an unrestricted completeness theorem nor an axiom discharge follows from recording the equivalence.
+For [`scOne_derivation` and `scOne_complete`](SearchCore.lean#L1798), truth still gives only the double negation of existence of the fixed row. These names define propositions. Proving them requires obtaining an actual successful row under their original hypotheses. The concrete cubic fragment has a direct proof producer. Recording the equivalences leaves the [general extraction rule](README.md#the-remaining-logical-implication) open.
 
 ## Checks and dependencies
 
+[replay_inputs.py](replay_inputs.py) supplies the 304 core declarations and 51 probe declarations to the [standalone verifier](../signed/verify_bridge.py). It moves the locally defined arithmetic syntax from `Drk.Logicality.NativeArithmetic` to `Concise.ReplayArithmetic` in the assembled source and audit names. The verifier combines these inputs with the signed proofs and archived dependencies, without building the imported project modules.
+
+From this directory, the following command checks the saved [combined receipt](../signed/standalone/bridge-receipt.json) and [premise table](../signed/standalone/bridge-premises.tsv) against the current inputs without launching Lean.
+
+~~~sh
+python3 -B ../signed/verify_bridge.py
+~~~
+
+Only a matching receipt supports a combined replay result. The `--source` option only assembles inputs. The guarded `--run --wait-normal --search` diagnostic uses a smaller set of signed proofs and leaves the combined receipt unchanged. The `pending` labels in the two source inventories are generated independently of these checks.
+
 The source-only [import table](imports.tsv) gives a digest for each entry point over sorted module names, source paths and SHA-256 values. It follows local source imports to toolchain boundaries using the recorded project search path. It does not inspect compiled objects. The small certificate translation reaches only local files and Init. The closed row example reaches 5,138 project modules, including the entry point. Earlier field-building files import Lean. No Mathlib import was found along these source paths. Import reachability differs from the dependencies of proof terms.
 
-The following commands use Python only, from this directory.
+These separate Python checks compare the source inventories and run finite tests.
 
 ~~~sh
 python3 -B check.py

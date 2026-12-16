@@ -110,12 +110,8 @@ theorem sentence_supported (φ : CubicCheckerCore.Formula) : Supported (sentence
 
 theorem closed_check (a b : CubicCheckerCore.Term) :
     checkClosedConstructive (term a, term b) = CubicCheckerCore.checkClosed a b := by
-  have compare (m n : Nat) : (m == n) = decide (m = n) := by
-    cases h : (m == n) with
-    | true => exact (decide_eq_true (Nat.eq_of_beq_eq_true h)).symm
-    | false => exact (decide_eq_false (Nat.ne_of_beq_eq_false h)).symm
-  exact (scCore_congr OptionLeafCore.checkEq (term_closedValue a) (term_closedValue b)).trans
-    (compare (CubicCheckerCore.evalTerm a) (CubicCheckerCore.evalTerm b))
+  -- At two present values checkEq reduces to the same equality decision.
+  exact scCore_congr OptionLeafCore.checkEq (term_closedValue a) (term_closedValue b)
 
 /-- Every proof tree translates, even if inference fails at a leaf. -/
 theorem infer_compatibility (p : CubicCheckerCore.Proof) :

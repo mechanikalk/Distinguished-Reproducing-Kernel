@@ -65,8 +65,8 @@ def check(write=False):
         path=HERE/short
         if write:path.write_text(source)
         require(path.read_text()==source,short+' differs from source')
-    print('Additional draft declarations',dict(kinds),'total',sum(kinds.values()))
-    print('All',len(names),'explicit local declarations have pending audit commands.')
+    print('Additional row declarations',dict(kinds),'total',sum(kinds.values()))
+    print('All',len(names),'explicit local declarations have audit commands. Original module graph pending.')
     print('Source closure of RowExample:',len(example.intersection(graph)),'project modules.')
     face_check.run()
     cubic_check.run()

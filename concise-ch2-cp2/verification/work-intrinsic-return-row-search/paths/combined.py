@@ -42,7 +42,7 @@ def reconcile(db, types, result):
     require(fresh <= used, 'unreachable new constant')
     relation = [[False,'sort',[]], [False,'forall',[]]]
     for name in ('hs_exact_criterion','hs_exact_fixed_table','hs_exact_one_table','hs_exact_record_strength',
-                 'hs_exact_scan_datum','hs_exact_rows_identity','hs_exact_exchange_datum'):
+                 'hs_exact_scan_datum','hs_exact_rows_identity','hs_exact_exchange_datum','hs_exact_table_iff'):
         n = NS+name
         tail = [[False,'sort',[]]] if name=='hs_exact_record_strength' else []
         require([t[1:] for t in args[n]]==relation+tail,n)
@@ -90,6 +90,57 @@ def reconcile(db, types, result):
     require(not (algebra & (forbidden | {exchange,scan,NS+'hs_rectangle',NS+'hs_interchange',
              NS+'hs_col_action',NS+'hs_focus',NS+'dc_marked',NS+'am_inverse'})),
             'action proof imports geometric recovery')
+    local = NS+'hs_exact_local'
+    require(not (groups[local] & (forbidden | {exchange,scan,NS+'hs_rectangle',NS+'am_mul'})),
+            'shorter test imports full recovery')
+    for name in ('hs_exact_local_iff','hs_exact_quiet_iff'):
+        require([t[1:] for t in args[NS+name]] == inputs and
+                not (groups[NS+name] & (forbidden | {NS+'am_mul'})),name)
+    for name in ('hs_exact_local_base','hs_exact_local_middle','hs_exact_local_possible',
+                 'hs_exact_local_selection','hs_exact_local_decide'):
+        extra = [[False,'other',[]]] if name=='hs_exact_local_decide' else []
+        require([t[1:] for t in args[NS+name]] == inputs + [[True,local,[local]]] + extra, name)
+        require(NS+'sgl_exists' not in groups[NS+name],name+' uses existence model')
+        if name!='hs_exact_local_selection':
+            require(not (groups[NS+name] & forbidden),name+' uses returned objects')
+    require(not args[NS+'hs_exact_local_rule'],'universal decision equivalence has a premise')
+    require([t[2] for t in args[NS+'hs_exact_local_record'] if t[1]]==[NS+'rax_solution'],
+            'decision record has an extra premise')
+    for name in ('hs_exact_slice_local','hs_exact_slice_iff','hs_exact_slice_choice'):
+        require([t[2] for t in args[NS+name] if t[1]] ==
+                ([exchange] if name=='hs_exact_slice_choice' else [exchange,'Not']) and
+                NS+'sgl_exists' not in groups[NS+name],name)
+    direction = groups[NS+'hs_exact_table_direction']
+    require(not (direction & (forbidden | {NS+'hs_exact_local_possible',NS+'hs_focus',exchange})),
+            'direction assumes a completed geometry')
+    for suffix,heads in [('direction',['hs_exact_local','Not','sx_quiet']),
+                         ('whole',['hs_exact_local','WholeComparison']),
+                         ('restrict',['ReturnsAt','hs_exact_exchange','Not'])]:
+        n=NS+'hs_exact_table_'+suffix
+        require([t[2].split('.')[-1] for t in args[n] if t[1]]==heads and
+                NS+'sgl_exists' not in groups[n],n)
+    for suffix in ('example','rule'):
+        n=NS+'hs_exact_table_'+suffix
+        require(not args[n] and NS+'sgl_exists' in groups[n],n)
+    sc='Concise.ConstructiveScope.'
+    for name in ('scOne_derivation','scOne_complete','scThreshold_rule','scStage_rule'):
+        require(db[sc+name][1]=='definition' and sc+name in roots,'search proposition '+name)
+    for name in (sc+'scStage_closed',sc+'scThreshold_exact',sc+'scThreshold_complete',
+                 NS+'pg_models',NS+'sr_example'):
+        require(not args[name],name)
+    for name,needs in [(sc+'scThreshold_exact',[sc+'scThreshold_rule',sc+'scOne_derivation']),
+                       (sc+'scThreshold_complete',[sc+'scThreshold_exact',sc+'scOne_complete']),
+                       (sc+'scStage_closed',[sc+'scStage_exact',NS+'pg_models',sc+'scThreshold_complete'])]:
+        require(set(needs)<=groups[name],name+' missing search provider')
+    require([t[2] for t in args[NS+'sr_solution'] if t[1]]==[NS+'rax_solution'],
+            'counting rows require more than the solution')
+    scalar = groups[NS+'hs_axis_product_laws']
+    require([t[0] for t in args[NS+'hs_axis_product_laws'] if t[1]] == ['zero','access','swap'] and
+            [t[0] for t in args[NS+'hs_axis_product_iff'] if t[1]] == ['zero'],
+            'unexpected scalar premise')
+    require(not (scalar & (forbidden | {exchange,scan,local,NS+'hs_rectangle',NS+'hs_interchange',
+             NS+'hs_col_action',NS+'hs_focus',NS+'rw_motion_reflect',NS+'am_inverse'})),
+            'scalar proof imports geometric recovery')
     frame = groups[NS+'hs_exact_scan_split']
     require(not ({INPUT+'datum', INPUT+'rows', NS+'rw_at', NS+'am_mul', NS+'ap_value',
                   'Concise.NativeIncidenceDiagram.LocalBook.Profile.IntrinsicSum'} & frame),
@@ -106,6 +157,23 @@ def reconcile(db, types, result):
                 not any(t.startswith((NS+'rax_',NS+'au_',NS+'ac_')) or t.endswith('_solution')
                         for t in groups[n]), 'direct recovery depends on a kernel or model in '+n)
     for end,parts in [
+        ('hs_exact_table_direction',['hs_exact_local_middle','hs_exact_local_decide']),
+        ('hs_exact_table_iff',['hs_exact_table_entry','hs_exact_table_direction','hs_exact_criterion']),
+        ('hs_exact_table_whole',['hs_exact_table_productive','hs_exact_table_return','hs_exact_table_entry']),
+        ('hs_exact_table_restrict',['hs_exact_table_entry','hs_exact_table_iff','hs_exact_slice_local']),
+        ('hs_exact_table_rule',['hs_exact_table_example','hs_exact_table_restrict','hs_exact_local_possible']),
+        ('sr_example',['sr_solution','sr_separate','sr_geometric']),
+        ('pg_models',['pg_endpoint']),
+        ('hs_axis_product_laws',['hs_axis_product_iff','hs_axis_blank','pmv_join','am_mul']),
+        ('hs_exact_quiet_iff',['hs_exact_quiet_axial','hs_focus_second','hs_focus_pull']),
+        ('hs_exact_local_possible',['hs_exact_local_decide','hs_axis_direction','hs_exact_local_iff']),
+        ('hs_exact_local_selection',['hs_exact_local_middle','hs_exact_local_restore','hs_exact_four_parameters',
+         'hs_exact_scan_split','lc_touch','hs_ray_pair']),
+        ('hs_exact_slice_local',['hs_exact_slice_col','hs_exact_slice_flip','hs_exact_slice_motion',
+         'hs_exact_slice_order','rw_pair','hs_focus_decide']),
+        ('hs_exact_slice_choice',['hs_exact_slice_iff','hs_exact_local_selection','hs_exact_slice_local']),
+        ('hs_exact_local_rule',['sgl_exists','hs_exact_local_possible','hs_exact_slice_local','hs_exact_slice_iff']),
+        ('hs_exact_local_record',['hs_exact_local_rule','hs_exact_truth_total','rbit_agree','au_both']),
         ('hs_exact_exchange_iff',['hs_exact_scan_names','hs_exact_exchange_joint',
          'hs_exact_exchange_forward','hs_rectangle_order','hs_orbit_roots','hs_focus_axial']),
         ('hs_exact_exchange_datum',['hs_exact_exchange_iff','hs_exact_scan_datum']),
@@ -166,7 +234,18 @@ def reconcile(db, types, result):
                     stats('scan_to_datum',direct),stats('scan_iff_datum',groups[NS+'hs_exact_scan_datum']),
                     stats('literal_exchange',groups[exchange]),stats('exchange_iff_scan',test),
                     stats('exchange_iff_datum',groups[NS+'hs_exact_exchange_datum']),
-                    stats('action_algebra',algebra),stats('exchange_fold',groups[NS+'hs_exact_exchange_fold'])])
+                    stats('action_algebra',algebra),stats('exchange_fold',groups[NS+'hs_exact_exchange_fold']),
+                    stats('scalar_laws',scalar)])
+    for suffix in ('quiet_iff','local_base','local_middle','local_possible','local_selection','slice_local',
+                   'slice_iff','slice_choice','local_rule','local_record','table_direction','table_entry',
+                   'table_iff','table_whole','table_restrict','table_example','table_rule'):
+        summary.append(stats(suffix,groups[NS+'hs_exact_'+suffix]))
+    search = verify_bridge.replay_inputs
+    names = search.material()[1]
+    probes = {n for n,v in names.items() if v[0] in search.PROBES}
+    summary.extend([stats('probes',probes),stats('arithmetic_search',names.keys()-probes),
+                    stats('search_roots',set(names)),stats('counting_model',groups[NS+'sr_example']),
+                    stats('stage_comparison',groups[sc+'scStage_closed'])])
     require(len(old_theorems)+summary[2][2]==registered,'theorem overlap')
     return groups, args, summary
 
@@ -175,6 +254,7 @@ def declaration_rows(prior, result, groups, args):
     total,_,registered,both,_,_,delta,_ = result
     with (SIGNED/'inventory.tsv').open() as f:
         signed = {r['name']:r['module'] for r in csv.DictReader(f,delimiter='\t')}
+    signed.update({n:v[0] for n,v in verify_bridge.replay_inputs.material()[1].items()})
     db = dict(prior)
     for n,kind,deps in delta:
         require(n not in db,n)
@@ -183,9 +263,12 @@ def declaration_rows(prior, result, groups, args):
     ids = {n:i for i,n in enumerate(sorted(db),1)}
     rows = [('id','name','module','kind','source','selected_root','outer_binders','prop_binders',
              'proposition_arguments','action_algebra','exchange_iff_scan','scan_frame',
-             'exchange_iff_datum','exchange_fold','direct_dependencies')]
+             'exchange_iff_datum','exchange_fold','scalar_laws','local_possible','local_selection',
+             'slice_choice','local_rule','direct_dependencies')]
     scope = [groups[NS+'hs_exact_'+s] for s in
              ('action_algebra','exchange_iff','scan_split','exchange_datum','exchange_fold')]
+    scope += [groups[NS+s] for s in ('hs_axis_product_laws','hs_exact_local_possible',
+              'hs_exact_local_selection','hs_exact_slice_choice','hs_exact_local_rule')]
     for n,i in ids.items():
         module,kind,_,deps = db[n]
         require((n in args)==(kind=='theorem'), 'wrong theorem class '+n)
@@ -224,8 +307,21 @@ def coverage(groups,args):
         tail=['checked',len(a) if n in args else '-',len(props) if n in args else '-',
               ','.join(props) or '-',len(groups[n]),'yes' if NS+'sgl_exists' in groups[n] else 'no']
         rows.append((r['module'],r['line'],r['kind'],n.split('.')[-1],*tail,r['status']))
-    require(all(n in seen for n in groups if n in args),'unmapped standalone theorem')
+    search = verify_bridge.replay_inputs.material()[1]
+    require(not seen.intersection(search),'overlapping signed and search declarations')
+    require(all(n in seen or n in search for n in groups if n in args),'unmapped standalone theorem')
     require(seen=={n for n in groups if n.startswith((NS+'hs_',NS+'hp_'))},'signed inventory mismatch')
+    return rows
+
+def search_coverage(groups,args):
+    """Preserve both names for every explicitly declared search object."""
+    rows = [('module','line','kind','source_name','replay_name','standalone',
+             'outer_binders','prop_binders','dependency_closure','full_module')]
+    for n,(m,line,kind,original) in verify_bridge.replay_inputs.material()[1].items():
+        require(n in groups,'missing search declaration '+n)
+        require((kind=='theorem')==(n in args),'search theorem mismatch '+n)
+        count = (len(args[n]),sum(b[1] for b in args[n])) if n in args else ('-','-')
+        rows.append((m,line,kind,original,n,'checked',*count,len(groups[n]),'pending'))
     return rows
 
 def geometry_fields(source, first, last, sep, offset=0):
@@ -279,7 +375,7 @@ def main():
     groups,args,summary = reconcile(db,types,result)
     signed=coverage(groups,args)
     for name,rows in [('combined.tsv',summary),('signed-coverage.tsv',signed),
-                      ('geometry.tsv',geometry(groups)),
+                      ('search-coverage.tsv',search_coverage(groups,args)),('geometry.tsv',geometry(groups)),
                       ('declarations.tsv',declaration_rows(db,result,groups,args))]:
         path=HERE/name
         text=''.join('\t'.join(map(str,row))+'\n' for row in rows)

@@ -68,6 +68,15 @@ def prepare():
             s='\n'.join(src[a-1:b])
             s=s.replace('ℕ','Nat').replace(' Drk.Logicality.NativeEquations','')
             s=s.replace('congrArg₂','scCore_congr')
+            # Give the standalone checker helper a stable kernel name.
+            if path.name == 'ConstructiveTraceChecker.lean':
+                require(s.count('private def closedCase ') == 1, 'checker helper')
+                s=s.replace('private def closedCase ', 'def closedCase ')
+            # These names in the two statements are not referenced by later
+            # binders. Keep all six proof arguments in their original places.
+            if path == LEGACY and (a,b)==(1659,1671):
+                s,n=re.subn(r'\((hs|hclosed|hsupported|htrue) :',r'(_\1 :',s)
+                require(n==6, 'proof search statement binders')
             s=re.sub(r'^#print axioms .*\n?', '',s,flags=re.M)
             s=re.sub(r'^  deriving (?:DecidableEq, )?Repr$',lambda m:
                 '  deriving DecidableEq' if 'DecidableEq' in m[0] and path.stem in

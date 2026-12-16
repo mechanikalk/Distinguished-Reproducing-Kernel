@@ -104,8 +104,12 @@ def check(write=False):
     spec=(HERE.parent/'ProbeModels.lean').read_text()
     require('(ro_less Q e o d x ↔ pg_seen τ j)' in spec and
             'fun _ _ h => (pg_location w r ee dc h).2.2.1' in spec,'missing stage law')
-    print(len(declarations(src)),'explicit standalone declarations and',
-          len(declarations(bridge)),'comparison declarations. All audits pending.')
+    report=(HERE/'init-check.txt').read_text().splitlines()
+    require(report[0]=='SearchCore.lean SHA256 '+sha(src.encode()),'stale Init check')
+    require(report[1:]==["'"+n+"' does not depend on any axioms" for n in declarations(src)],
+            'wrong Init axiom report')
+    print(len(report)-1,'empty Init axiom reports and',len(declarations(bridge)),
+          'comparison declarations. Original module graph pending.')
     table=history(src)
     path=HERE/'history.tsv'
     if write:path.write_text(table)

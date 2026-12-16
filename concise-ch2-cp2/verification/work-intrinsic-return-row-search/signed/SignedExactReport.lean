@@ -1,3 +1,8 @@
+import SignedExactTableSlice
+import SignedExactTableDirection
+import SignedExactDecision
+import SignedExactQuiet
+import SignedExactMiddle
 import SignedExactNull
 import SignedExactRotation
 import SignedExactSquareGap

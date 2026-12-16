@@ -205,7 +205,7 @@ end Concise.ConstructiveTreeChecker
 namespace Concise.ConstructiveTraceChecker
 open Drk.Logicality.NativeArithmetic Concise.ConstructiveTreeChecker
 
-private def closedCase (k : Nat) (a b : ATerm) : Option NFormula := do
+def closedCase (k : Nat) (a b : ATerm) : Option NFormula := do
   let m ← closedValue a
   let n ← closedValue b
   if n ≤ m then some (.neg (lessAt k a b)) else none
@@ -1796,13 +1796,13 @@ theorem scFin_cut_mono {φ : NFormula} (h : Supported φ) {B C : Nat} (le : B �
     exact fun t ⟨j,g,d⟩ => t ⟨j,g,fun c => d (ih _ c)⟩
 
 def scOne_derivation : Prop :=
-  ∀ (φ : NFormula) (hs : Supported φ) (hclosed : formulaRegisters φ = [])
-    (ρ : Nat → Nat) (htrue : numberFormula ρ φ),
+  ∀ (φ : NFormula) (_hs : Supported φ) (_hclosed : formulaRegisters φ = [])
+    (ρ : Nat → Nat) (_htrue : numberFormula ρ φ),
     ∃ p : TraceProof, ConstructiveTraceChecker.infer p = some φ
 
 def scOne_complete : Prop :=
-  ∀ (φ : NFormula) (hclosed : formulaClosed φ = true) (hsupported : traceSupported φ = true)
-    (ρ : Nat → Nat) (htrue : numberFormula ρ φ),
+  ∀ (φ : NFormula) (_hclosed : formulaClosed φ = true) (_hsupported : traceSupported φ = true)
+    (ρ : Nat → Nat) (_htrue : numberFormula ρ φ),
     ∃ p : TraceProof, ConstructiveTraceChecker.infer p = some φ
 
 theorem scOne_agree : scOne_derivation ↔ scOne_complete :=

@@ -34,11 +34,11 @@ theorem pg_finite (P : Nat → Prop) (test : ∀ i, P i ∨ ¬ P i) (j : Nat) :
     right
     rintro ⟨i,hi,t⟩
     rcases Nat.eq_or_lt_of_le hi with e|l
-    · exact neg (e ▸ t)
+    · exact neg (Eq.mp (congrArg P e) t)
     exact no ⟨i,Nat.le_of_lt_succ l,t⟩
 
 theorem pg_test (τ : Nat → Bool) (j : Nat) : pg_seen τ j ∨ ¬ pg_seen τ j :=
-  pg_finite (fun i => τ i = true) (fun i => Decidable.em _) j
+  pg_finite (fun i => τ i = true) (fun _ => Decidable.em _) j
 
 #print axioms pg_hit
 #print axioms pg_seen

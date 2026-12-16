@@ -8,38 +8,18 @@ set_option genInjectivity false
 set_option maxHeartbeats 16000000
 set_option maxRecDepth 20000
 namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
-open Concise.NativeIncidenceDiagram.LocalBook
-open Concise.NativeIncidenceDiagram.LocalBook.Profile
-open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
-open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
-open Direction Generation Continuity AreaLaw
-open NativeIncidencePlane (Origin Radial Grid Plus Times)
-open PencilMoves (zero_axis product_axis)
+open Concise.NativeIncidenceDiagram.LocalBook (SameRow)
+open Concise.NativeIncidenceDiagram.LocalBook.Profile (IntrinsicSum)
 
 variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
 variable {e f o a b c d h i j k l m x y z w u v t : X}
-
-open NativeIncidenceDiagram (Area)
-
-open MotionTest Fibres ContactsTest Readings Probes
-open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
-open Release RayCycle RowsTurn Temperature Ordered PolarCode
-open NativeIncidencePlane (Power Same)
-open EdgeTest
-
-open Positive ScriptSign
-open ReversalAxis
 variable {D : X → X → Prop}
-
 variable {M N : X → X → Prop}
-
 variable {A B C G H J P T U V : X → X → Prop} {S : X → Prop}
 variable {Y : Type} {R : Y → Y → Prop} {F : X → Y → Prop} {E I O : Y}
 variable {L : X → X → X → Prop}
-
 variable {p q r s n g : X}
 
-open Concise.ContactInput
 variable {τ : Nat → Bool}
 
 /-- Both readings are actual table entries with a reciprocal in the partner.
@@ -93,7 +73,7 @@ theorem pg_bounds (w : rw_marked Q e o f M D P) (read : Concise.ContactInput.rea
   have pa := cq_pos w px xa
   have ad := trq_under w ee (pi_orbit h) xa
   obtain ⟨y,iy,yx⟩ := h
-  exact ⟨pa,cq_pos w pa ab,ad,pc_gap w ee (pi_orbit iy) yx xa ab,
+  exact ⟨pa,cq_pos w pa ab,ad,pg_cube_gap w ee (pi_orbit iy) yx xa ab,
     cq_strict w pa (trq_two w ee) ab dc ad⟩
 
 theorem pg_agree (w : rw_marked Q e o f M D P) (read : Concise.ContactInput.readings Q e K L)

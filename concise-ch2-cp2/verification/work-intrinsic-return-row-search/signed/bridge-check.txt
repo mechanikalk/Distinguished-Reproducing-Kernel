@@ -57,13 +57,16 @@ run_cmd do
     if forbidden n || c.isAxiom || c.isUnsafe || c.isPartial then
       rejected := rejected.insert n
       continue
-    if let .quotInfo _ := c then throwError "Quotient primitive"
+    if let .quotInfo _ := c then
+      rejected := rejected.insert n
+      continue
     input := input.insert n c
     todo := c.getUsedConstantsAsSet.toList ++ todo
     if let .inductInfo i := c then todo := i.all ++ i.ctors ++ todo
-  -- Report the first signed declarations crossing into a forbidden dependency.
+  -- Report proof paths into forbidden dependencies, including quotient primitives.
   -- This diagnostic walk never permits a rejected closure to reach replay.
   unless rejected.isEmpty do
+    IO.println s!"Rejected declarations {rejected.toList}"
     let mut parents : Std.HashMap Name (List Name) := {}
     for (n,c) in input.toList do
       for k in c.getUsedConstantsAsSet.toList do

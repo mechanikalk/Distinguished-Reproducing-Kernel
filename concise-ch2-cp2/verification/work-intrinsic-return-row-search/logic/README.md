@@ -6,6 +6,8 @@
 
 **When every statement must have a point.** On a selected pair, [totality of truth readings](../signed/SignedExactTruth.lean#L20) is equivalent to excluded middle. Under the name separation the datum provides, [literal identity with the unit test](../signed/SignedExactTruth.lean#L34) for every proposition is equivalent to excluded middle and propositional extensionality together. [Comparing the function equality tests](../signed/SignedExactTruth.lean#L56) for all small dependent functions is equivalent to dependent function extensionality. The [combined record](../signed/SignedExactTruth.lean#L91) proves these equivalences and a division law on the same pair. It leaves the historical statements about arbitrary propositions and functions open.
 
+**A geometric occurrence of the same issue.** The [new record](../signed/SignedExactDecision.lean#L73) relates total truth readings to recovery on all carriers that pass the exchange test with the outside witness omitted. The [restriction construction](../signed/SignedExactDecision.lean#L27) starts with a full model. Retain its reference line and allow the remaining points when a given proposition is decided. The resulting relation passes the shorter test. It has a solution exactly when the proposition or its negation holds. [The details](../paths/SELECTION.md#what-an-outside-point-supplies) distinguish this universal demand from construction on a specific carrier.
+
 ## What remains after finite observations
 
 Let \(p\) assign a proposition to each \(x:A\). Each entry is literally either \((s(x)=s(x))\) or \(\mathrm{False}\), where \(s\) is one given section of a family of types. The historical [mixedLabels](../../work-intrinsic-return-history-lab/prior/legacy-input.txt#L8464) asks for

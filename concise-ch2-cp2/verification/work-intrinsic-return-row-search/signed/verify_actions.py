@@ -34,6 +34,12 @@ def read_source():
         names.append(row['name'])
     require(len(names) == len(set(names)) and names[-len(fresh):] == [NS + '.' + n for n in fresh], 'declaration list')
     require(re.findall(r'^#print axioms (.*)$', source, re.M) == names, 'audit order')
+    # The lightweight proof and the simultaneous replay use the same
+    # theorem blocks. Only the signed namespace convention adds hs_.
+    signed = (HERE / 'SignedExactActions.lean').read_text()
+    block = source[source.index('theorem axis_zero '):source.index('\nend Joint')].strip()
+    moved = signed[signed.index('theorem hs_axis_zero '):signed.index('\n#print axioms')].strip()
+    require(re.sub(r'\baxis_', 'hs_axis_', block) == moved, 'signed scalar proofs differ')
     return source, names
 
 

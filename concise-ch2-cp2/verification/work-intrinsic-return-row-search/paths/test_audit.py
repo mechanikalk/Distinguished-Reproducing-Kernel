@@ -2,7 +2,7 @@
 import unittest
 import json
 from copy import deepcopy
-from combined import SIGNED, NS, reconcile, coverage, geometry, declaration_rows, verify_bridge
+from combined import SIGNED, NS, reconcile, coverage, search_coverage, geometry, declaration_rows, verify_bridge
 from audit import atom, ledger, routes, PREFIX
 
 class PathChecks(unittest.TestCase):
@@ -74,11 +74,18 @@ class CombinedChecks(unittest.TestCase):
         self.assertIn('elabCommandTopLevel',driver)
         self.assertIn('mkEmptyEnvironment 0',driver)
         self.assertEqual(body.count('-- begin Signed'),len(verify_bridge.MODS))
-        self.assertEqual(len(roots),1569)
+        self.assertEqual(len(roots),1962)
+        self.assertNotIn('Drk.Logicality.NativeArithmetic',body)
+        self.assertEqual(body.count('-- search '),21)
+        with self.assertRaisesRegex(ValueError,'incomplete search input'):
+            verify_bridge.split_stream(source.replace('-- search RowProduct','-- skipped RowProduct'))
         for name in ('SignedExactScan','SignedExactProbes','SignedExactLogic','SignedExactNull',
                      'SignedExactAdmission','SignedExactReport','SignedExactExchange',
                      'SignedExactExchangeProof','SignedExactExchangeReturn','SignedExactTruth',
-                     'SignedExactSquareGap','SignedExactRotation','SignedExactMultiplication'):
+                     'SignedExactSquareGap','SignedExactRotation','SignedExactMultiplication',
+                     'SignedExactLocal','SignedExactDecision','SignedExactSlice','SignedExactSliceTest',
+                     'SignedExactMiddle','SignedExactActions','SignedExactQuiet',
+                     'SignedExactTableDirection','SignedExactTableSlice'):
             marker = '-- begin '+name+'\n'
             self.assertEqual(body.count(marker),1)
             self.assertEqual(body.split(marker)[0].count('\n'),source.split(marker)[0].count('\n'))
@@ -180,6 +187,36 @@ class CombinedChecks(unittest.TestCase):
             deps.append(NS+'hs_rectangle')
         self.reject(change,'action proof imports geometric recovery')
 
+    def test_scalar_axis_does_not_require_symmetry(self):
+        def change(r):
+            args = next(a for n,k,a in r[-1] if n==NS+'hs_axis_product_laws')
+            args.append(['sym',True,'forall',[]])
+        self.reject(change,'unexpected scalar premise')
+
+    def test_cannot_import_transverse_direction(self):
+        def change(r):
+            deps = next(d for n,_,d in r[-2] if n==NS+'hs_exact_local')
+            deps.append(NS+'hs_exact_exchange')
+        self.reject(change,'shorter test imports full recovery')
+
+    def test_middle_does_not_assume_the_solution(self):
+        def change(r):
+            args = next(a for n,k,a in r[-1] if n==NS+'hs_exact_local_middle')
+            args.append(['sol',True,NS+'rax_solution',[]])
+        self.reject(change,'hs_exact_local_middle')
+
+    def test_undecided_slice_takes_no_decision(self):
+        def change(r):
+            args = next(a for n,k,a in r[-1] if n==NS+'hs_exact_slice_choice')
+            args.append(['decided',True,'Or',[]])
+        self.reject(change,'hs_exact_slice_choice')
+
+    def test_decision_strength_has_no_extra_premise(self):
+        def change(r):
+            args = next(a for n,k,a in r[-1] if n==NS+'hs_exact_local_rule')
+            args.append(['em',True,'forall',[]])
+        self.reject(change,'universal decision equivalence has a premise')
+
     def test_truth_has_no_extensionality_premise(self):
         def change(r):
             args = next(a for n,k,a in r[-1] if n==NS+'hs_exact_truth')
@@ -226,15 +263,52 @@ class CombinedChecks(unittest.TestCase):
         for i,s in enumerate(('action_algebra','exchange_iff','scan_split','exchange_datum','exchange_fold'),9):
             self.assertEqual({r[1] for r in rows if r[i]},groups[NS+'hs_exact_'+s])
 
+        for i,s in enumerate(('hs_axis_product_laws','hs_exact_local_possible',
+                              'hs_exact_local_selection','hs_exact_slice_choice','hs_exact_local_rule'),14):
+            self.assertEqual({r[1] for r in rows if r[i]},groups[NS+s])
+
     def test_signed_coverage(self):
         groups,args,_ = reconcile(self.db,self.args,self.report)
         rows = coverage(groups,args)[1:]
-        self.assertEqual(len(rows),1552)
-        self.assertEqual(sum(row[2]=='theorem' for row in rows),1429)
+        self.assertEqual(len(rows),1590)
+        self.assertEqual(sum(row[2]=='theorem' for row in rows),1464)
         self.assertTrue(all(row[4]=='checked' and row[-1]=='pending' for row in rows))
         del groups[NS+'hs_geometry']
         with self.assertRaisesRegex(ValueError,'missing signed declaration'):
             coverage(groups,args)
+
+    def test_search_coverage(self):
+        groups,args,_ = reconcile(self.db,self.args,self.report)
+        rows = search_coverage(groups,args)[1:]
+        self.assertEqual(len(rows),355)
+        self.assertEqual(sum(row[2]=='theorem' for row in rows),248)
+        self.assertEqual(len(set(row[0] for row in rows)),21)
+        self.assertTrue(all(row[5]=='checked' and row[-1]=='pending' for row in rows))
+        self.assertTrue(any(row[3]!=row[4] for row in rows))
+        self.assertTrue(all(row[3].replace('Drk.Logicality.NativeArithmetic',
+                                           'Concise.ReplayArithmetic')==row[4] for row in rows))
+        self.assertEqual({row[2] for row in rows if '.scOne_complete' in row[3]}, {'def'})
+        del groups[NS+'sr_solution']
+        with self.assertRaisesRegex(ValueError,'missing search declaration'):
+            search_coverage(groups,args)
+
+    def test_no_hidden_recovery_in_direction(self):
+        def change(r):
+            deps=next(d for n,_,d in r[-2] if n==NS+'hs_exact_table_direction')
+            deps.append(NS+'hs_exact_local_possible')
+        self.reject(change,'direction assumes a completed geometry')
+
+    def test_table_rule_closed(self):
+        def change(r):
+            args=next(a for n,_,a in r[-1] if n==NS+'hs_exact_table_rule')
+            args.append(['extra',True,'True',[]])
+        self.reject(change,'hs_exact_table_rule')
+
+    def test_counting_requires_only_solution(self):
+        def change(r):
+            args=next(a for n,_,a in r[-1] if n==NS+'sr_solution')
+            args.append(['extra',True,'True',[]])
+        self.reject(change,'counting rows require more')
 
     def test_geometry_index(self):
         groups,_,_ = reconcile(self.db,self.args,self.report)

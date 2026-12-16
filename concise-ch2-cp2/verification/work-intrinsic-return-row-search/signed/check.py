@@ -239,7 +239,7 @@ def check():
         if module.startswith('SignedExact'):
             code = re.sub(r'/\-.*?\-/','',source,flags=re.S)
             names.update(re.findall(r'\b(?:LineMotion|ProbeSum|ReadsBit|VerifiedBit|AtBit|AtUnit|'
-                                    r'DistinctAxis|FullReply|WholeComparison|ReturnsAt|Batch|Expands|'
+                                    r'DistinctAxis|FullReply|WholeComparison|ReturnsAt|Productive|Batch|Expands|'
                                     r'Continues|Decays|Response)\b',code))
             names.update(re.findall(r'\bGrowth\.(Step|Seen)\b',code))
         if module == 'SignedExactExample':

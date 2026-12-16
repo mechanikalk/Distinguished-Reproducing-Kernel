@@ -6,38 +6,19 @@ set_option genInjectivity false
 set_option maxHeartbeats 16000000
 set_option maxRecDepth 20000
 namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
-open Concise.NativeIncidenceDiagram.LocalBook
-open Concise.NativeIncidenceDiagram.LocalBook.Profile
-open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
-open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
-open Direction Generation Continuity AreaLaw
-open NativeIncidencePlane (Origin Radial Grid Plus Times)
-open PencilMoves (zero_axis product_axis)
+open Concise.NativeIncidenceDiagram.LocalBook (SameRow)
+open Concise.NativeIncidenceDiagram.LocalBook.Profile (IntrinsicSum)
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State (Links)
 
 variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
 variable {e f o a b c d h i j k l m x y z w u v t : X}
-
-open NativeIncidenceDiagram (Area)
-
-open MotionTest Fibres ContactsTest Readings Probes
-open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
-open Release RayCycle RowsTurn Temperature Ordered PolarCode
-open NativeIncidencePlane (Power Same)
-open EdgeTest
-
-open Positive ScriptSign
-open ReversalAxis
 variable {D : X → X → Prop}
-
 variable {M N : X → X → Prop}
-
 variable {A B C G H J P T U V : X → X → Prop} {S : X → Prop}
 variable {Y : Type} {R : Y → Y → Prop} {F : X → Y → Prop} {E I O : Y}
 variable {L : X → X → X → Prop}
-
 variable {p q r s n g : X}
 
-open Concise.ContactInput
 variable {τ : Nat → Bool}
 
 /-- Both endpoints, the order of all stages and the truth conditions
@@ -80,8 +61,8 @@ theorem pg_models :
       trq_history U V i j u
         (pg_spectrum (Links U) i j u v U V ∧ (∃ x, U x i u) ∧ (∃ x, V x i u)) := by
   obtain ⟨X,Y,K,L,U,V,e,o,_,_,i,j,_,_,_,_,_,_,_,_,w,z,_,_,r,t,m,n,miss,hit,⟨_,h⟩,⟨_,k⟩⟩ := tmh_pair
-  obtain ⟨d,ee⟩ := (an_group w).reversible.total e e
-  obtain ⟨u,ii⟩ := (an_group z).reversible.total i i
+  obtain ⟨d,ee⟩ := (an_group w).reversible.toProbeSum.total e e
+  obtain ⟨u,ii⟩ := (an_group z).reversible.toProbeSum.total i i
   obtain ⟨c,dc⟩ := cq_eval w (trq_two w ee)
   obtain ⟨v,uv⟩ := cq_eval z (trq_two z ii)
   obtain ⟨ka,la,_⟩ := trq_output_iff w r ee m
