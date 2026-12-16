@@ -1,0 +1,33 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-polar-positivity/NativePositiveSaturate.lean:30:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fetch T n
+in the target expression
+  (match some r with
+    | none => none
+    | some r => if includes xs r.fst = true then run T (r.snd :: xs) (p ++ q) else none) =
+    some zs
+
+case cons.some
+T : Table
+ys zs : List Nat
+q : Proof
+right : run T ys q = some zs
+n : Nat
+p : List Nat
+ih : ∀ {xs : List Nat}, run T xs p = some ys → run T xs (p ++ q) = some zs
+xs : List Nat
+r : Rule
+left :
+  (match some r with
+    | none => none
+    | some r => if includes xs r.fst = true then run T (r.snd :: xs) p else none) =
+    some ys
+tab : fetch T n = some r
+⊢ (match some r with
+    | none => none
+    | some r => if includes xs r.fst = true then run T (r.snd :: xs) (p ++ q) else none) =
+    some zs
+'Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.concatenate' depends on axioms: [sorryAx]
+'Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.saturate' depends on axioms: [sorryAx]
+'Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.proof_or_failure' depends on axioms: [sorryAx]
+'Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.valid' does not depend on any axioms
+'Concise.NativeIncidenceDiagram.LocalBook.ReplayRules.check_iff' depends on axioms: [sorryAx]

@@ -1,0 +1,55 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-positive-foundations/hyperbolic-series/NativeRationalBinomialBound.lean:64:4: error: `grind` failed
+case grind
+d : Rat
+hd : 0 ≤ d
+n : Nat
+ih : trunc6 n d ≤ (1 + d) ^ n
+hn : 0 ≤ c n 6
+he : 0 ≤ c n 6 * d ^ 7
+hmul : (1 + d) * trunc6 n d ≤ (1 + d) * (1 + d) ^ n
+h : ¬(1 + d) * trunc6 n d - ↑(choose n 6) * (d ^ 6 * d) ≤ (1 + d) ^ (n + 1)
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] 0 ≤ d
+    [prop] trunc6 n d ≤ (1 + d) ^ n
+    [prop] 0 ≤ ↑(choose n 6)
+    [prop] 0 ≤ ↑(choose n 6) * d ^ 7
+    [prop] (1 + d) * trunc6 n d ≤ (1 + d) * (1 + d) ^ n
+    [prop] ¬(1 + d) * trunc6 n d - ↑(choose n 6) * (d ^ 6 * d) ≤ (1 + d) ^ (n + 1)
+    [prop] 0 ≤ ↑(choose n 6)
+  [eqc] True propositions
+    [prop] trunc6 n d ≤ (1 + d) ^ n
+    [prop] 0 ≤ d
+    [prop] 0 ≤ ↑(choose n 6)
+    [prop] 0 ≤ ↑(choose n 6) * d ^ 7
+    [prop] (1 + d) * trunc6 n d ≤ (1 + d) * (1 + d) ^ n
+  [eqc] False propositions
+    [prop] (1 + d) * trunc6 n d - ↑(choose n 6) * (d ^ 6 * d) ≤ (1 + d) ^ (n + 1)
+  [eqc] Equivalence classes
+    [eqc] {(1 + d) ^ n * (1 + d), (1 + d) ^ (n + 1)}
+  [ematch] E-matching patterns
+    [thm] Nat.pow_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]
+    [thm] Nat.div_pow_of_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] n := 0
+    [assign] choose n 6 := 2
+  [linarith] Linarith assignment for `Rat`
+    [assign] d := 1
+    [assign] trunc6 n d := 0
+    [assign] 「d ^ 6」 := 28
+    [assign] 「d ^ 7」 := 16
+    [assign] 「(1 + d) ^ n」 := 1
+    [assign] 「(1 + d) ^ (n + 1)」 := 29
+  [ring] Ring `Rat`
+    [basis] Basis
+      [_] d * (1 + d) ^ n + (1 + d) ^ n + -1 * (1 + d) ^ (n + 1) = 0
+[grind] Issues
+  [issue] ring term with unexpected instance
+        (1 + d) ^ n
+  [issue] ring term with unexpected instance
+        (1 + d) ^ n
+  [issue] ring term with unexpected instance
+        (1 + d) ^ (n + 1)
+  [issue] ring term with unexpected instance
+        (1 + d) ^ (n + 1)

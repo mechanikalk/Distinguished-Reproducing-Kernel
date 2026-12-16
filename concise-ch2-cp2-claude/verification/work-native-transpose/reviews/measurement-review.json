@@ -1,0 +1,39 @@
+{
+  "status": "Independent transpose measurement review passed",
+  "unresolved": [],
+  "findings": [
+    "SelfFrame tests a frame against its generated MovementCell table. It requires incidence agreement with the symmetric origin-labelled contacts and MarkedCells, and is equivalent to Start. ReadingFrame additionally requires that the unit of the supplied graph be exactly the marked pivot. The FromCells decoder quantifies over such frames. ReadingFrame.read requires agreement of the selected operation with a common graph across all eligible Start frames at that pivot.",
+    "CellReturn is the disjunction of pointwise agreement with one of the two compact measurement graphs reconstructed from the input. A graph with no occupied triple satisfies it because a ReadingFrame would already give an observed value. With an observed triple, agreement supplies a frame and hence a complete channel. Conversely a regenerated graph is inhabited and passes CellReturn. Thus the equivalences cell_fixed and cells_fixed require LiveReading together with CellReturn. They do not decide whether an arbitrary graph is inhabited, and the empty relation remains a fixed point.",
+    "Reconstructs.decode assumes reconstruction of a marked compact table and a complete compact measurement graph. The resulting Decoded structure gives the table and its signed partner, both compact channels, arithmetic and the symmetry test. PartnerCell uses the reciprocal of the cubed far form with a separate origin branch. Powers use generated indices and gates act on the two idempotents. Two-sided inverse existence and uniqueness require a nonorigin radial input. live_bootstrap characterizes the same nonempty fixed points by a Decoded witness on the recovered contact relation.",
+    "ReadsTable additionally requires agreement with the compact table produced by the decoder. For one fixed input graph, ReadsTable.unique yields pointwise agreement of any two returned tables. In the reverse direction Reconstructs.two proves that for a given reconstructed compact table the live readings are exactly its quadrance and spread graphs up to pointwise agreement, and those graphs are distinct. The proof pins the origin and pivot of reconstructions of the same table, without asserting uniqueness of the transverse mark.",
+    "reads_datum identifies existence of a live reading of a specified table with HasTranspose of that table. These results classify readings relative to reconstruction and do not establish unconditional existence of a live graph, a unique fixed point across tables, or uniqueness of the carrier."
+  ],
+  "verification": {
+    "mode": "Read the four named sources, verified latest strict receipts and checked the existing compiled constants via read-only Lean stdin. No builds or edits to Lean sources or build artifacts.",
+    "modules": 4,
+    "theorems": 21,
+    "definitions": 8,
+    "structures": 1,
+    "empty_axiom_reports": 30,
+    "strict_log_axiom_reports": 30,
+    "direct_dependency_hashes_including_Init": 8,
+    "distinct_direct_dependencies": 5,
+    "checks": [
+      "Verified current and archived source hashes, compiler and strict warning-as-error commands, search paths, input hashes, successful statuses, unchanged inputs, dependency lists and hashes, empty dependency stderr, output log hashes, and active and archived artifact hashes. Printed axiom reports matched all 30 explicit declarations.",
+      "The 54 compiled declarations jointly reach 2363 constants. No axiom, quotient primitive, opaque, partial or unsafe declaration appeared. Checked for Nat, Int, List, Mathlib, Drk, Classical, propext, Real, Rat, Three, Walk, Uniform, Cover, Settled and Mask dependencies with no matches. Sign comparisons in the semantic proofs use Bool.",
+      "CellReturn, null_return, ReadsTable and ReadsTable.unique reach 55, 68, 57 and 64 constants respectively. All avoid Spine, MotionCore, ProbeSum, IntrinsicSum, Slide, Grid, Plus, Times, Commute, Anchor, Dual, Start and Bool. The comparison proofs subsequently use the reconstructed geometry."
+    ],
+    "latest_attempts": {
+      "NativeTransposeRead.lean": "0001",
+      "NativeTransposeFixed.lean": "0001",
+      "NativeTransposeArithmetic.lean": "0001",
+      "NativeTransposeChoices.lean": "0002"
+    }
+  },
+  "reviewed_files": {
+    "NativeTransposeRead.lean": "3c26c7c9cb96b9f0ec683a1ae59f43b97a3a60652d933de44b554da7671c786b",
+    "NativeTransposeFixed.lean": "1481f01cc83ef75793f5266c4f8276f85cb4ce6c75db21f8f546e4dc5cdae477",
+    "NativeTransposeArithmetic.lean": "b51f31109574367e805aa68c6e6a0f2d73fb39bc4fc072c82cd7cf7a070a991a",
+    "NativeTransposeChoices.lean": "a27bfac19627c77d5708559ab689a6f12fb0482d9b56fe6bdfeaa0284e47dfe7"
+  }
+}

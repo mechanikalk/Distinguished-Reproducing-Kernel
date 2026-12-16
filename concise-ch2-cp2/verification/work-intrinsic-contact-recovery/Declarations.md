@@ -1,0 +1,56 @@
+# Reconstruction from contact incidence
+
+The columns mark transitive dependencies of the three independently replayed theorems. The first is conditional selection, the second is the exact criterion, and the third is the example where total convergence fails. Every row links to the declaration. The complete [kernel inventory](probes/declarations.jsonl) includes generated declarations and inherited proofs.
+
+| Declaration | Kind | Selection | Criterion | Example |
+| --- | --- | --- | --- | --- |
+| [Contact.dichotomy](ContactAxis.lean#L51) | theorem | yes | yes | yes |
+| [Contact.scale_square](ContactBall.lean#L53) | theorem | yes | yes | yes |
+| [Contact.no_radius](ContactBall.lean#L67) | theorem | yes | yes | yes |
+| [Contact.discrete](ContactBall.lean#L79) | theorem | yes | yes | yes |
+| [Contact.constant_hit](ContactBall.lean#L93) | theorem | yes | yes | yes |
+| [Contact.failure](ContactBall.lean#L98) | theorem | yes | yes | yes |
+| [Contact.decisions](ContactDecision.lean#L53) | theorem | – | – | – |
+| [Contact.only_collapsed](ContactDecision.lean#L58) | theorem | – | – | – |
+| [Contact.exists_iff](ContactDecision.lean#L67) | theorem | – | – | – |
+| [Contact.local_sum](ContactLocal.lean#L54) | theorem | yes | yes | yes |
+| [Contact.loop_ray](ContactNorm.lean#L51) | theorem | yes | yes | yes |
+| [Contact.square_add](ContactNorm.lean#L61) | theorem | yes | yes | yes |
+| [Contact.positive_marks](ContactNorm.lean#L74) | theorem | yes | yes | yes |
+| [Contact.next_live](ContactNorm.lean#L84) | theorem | yes | yes | yes |
+| [Contact.pulse](ContactPulse.lean#L54) | theorem | yes | yes | yes |
+| [Contact.mark_step](ContactPulse.lean#L72) | theorem | yes | yes | yes |
+| [Contact.one_mark](ContactPulse.lean#L75) | theorem | yes | yes | yes |
+| [Contact.one_positive](ContactPulse.lean#L81) | theorem | yes | yes | yes |
+| [Contact.near_negative](ContactPulse.lean#L86) | theorem | yes | yes | yes |
+| [Contact.zero_star](ContactPulse.lean#L105) | theorem | yes | yes | yes |
+| [Contact.same_near](ContactPulse.lean#L117) | theorem | yes | yes | yes |
+| [Contact.binary_fast](ContactPulse.lean#L130) | theorem | yes | yes | yes |
+| [Euclid.failed_contact](ContactRecoveryEntry.lean#L30) | theorem | – | – | yes |
+| [Euclid.recorded_contact](ContactRecoveryEntry.lean#L51) | theorem | – | – | – |
+| [Contact.calibrate](ContactRoot.lean#L57) | theorem | yes | yes | yes |
+| [Contact.Test](ContactRoot.lean#L84) | def | yes | yes | yes |
+| [Contact.reconstruct](ContactRoot.lean#L95) | theorem | yes | yes | yes |
+| [Contact.forget](ContactRoot.lean#L104) | theorem | yes | yes | – |
+| [Contact.zero_print](ContactSilent.lean#L54) | theorem | yes | yes | yes |
+| [Contact.zero_fast](ContactSilent.lean#L70) | theorem | yes | yes | yes |
+| [Contact.zero_sum](ContactSilent.lean#L80) | theorem | yes | yes | yes |
+| [Contact.silent](ContactSilent.lean#L91) | theorem | yes | yes | yes |
+| [Contact.recover_spine](ContactSilent.lean#L110) | theorem | yes | yes | yes |
+| [Contact.distinction](ContactSplit.lean#L53) | theorem | yes | yes | yes |
+| [Contact.recover](ContactSplit.lean#L71) | theorem | yes | yes | yes |
+| [Contact.nonempty](ContactSplit.lean#L76) | theorem | – | – | – |
+| [Contact.collapsed](ContactSplit.lean#L85) | theorem | – | – | – |
+| [Contact.collapse_iff](ContactSplit.lean#L96) | theorem | – | – | – |
+| [Contact.loop_iff](ContactSplit.lean#L106) | theorem | – | – | – |
+| [Contact.stable](ContactSplit.lean#L112) | theorem | – | – | – |
+| [Contact.singleton](ContactSplit.lean#L116) | theorem | – | – | – |
+| [Contact.unit_column](ContactStar.lean#L17) | theorem | yes | yes | yes |
+| [Contact.star_iff](ContactStar.lean#L34) | theorem | yes | yes | yes |
+| [Contact.negative_square](ContactStar.lean#L59) | theorem | yes | yes | yes |
+| [Contact.unit_negative](ContactStar.lean#L67) | theorem | yes | yes | yes |
+| [Contact.criterion](ContactTable.lean#L51) | theorem | yes | yes | – |
+| [Contact.unmarked](ContactTable.lean#L62) | theorem | – | – | – |
+| [Contact.verified](ContactTable.lean#L73) | theorem | yes | – | – |
+| [Contact.fold](ContactTable.lean#L78) | theorem | yes | – | – |
+| [Contact.select](ContactTable.lean#L90) | theorem | yes | – | – |

@@ -1,0 +1,69 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-polar-reconstruction/NativePolarTolerance.lean:32:14: error(lean.unknownIdentifier): Unknown constant `Rat.div_pos`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-polar-reconstruction/NativePolarTolerance.lean:44:6: error: `grind` failed
+case grind.2
+q : GaussianCode
+hd : 0 < ↑q.den + 1
+hi : 0 < q.re ↔ 0 < ↑q.re
+ε : Rat
+hε : 0 < ε
+he : q.value = NativeGaussianRational.ofRat ε
+hr : ↑q.re / (↑q.den + 1) = ε
+hm : ↑q.im / (↑q.den + 1) = 0
+hp : 0 < ε * (↑q.den + 1)
+h : ¬0 < IntCast.intCast q.re
+h_1 : ¬↑q.den + 1 = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] 0 < ↑q.den + 1
+    [prop] (-1 * q.re + 1 ≤ 0) = (0 < IntCast.intCast q.re)
+    [prop] 0 < ε
+    [prop] q.value = NativeGaussianRational.ofRat ε
+    [prop] IntCast.intCast q.re * (↑q.den + 1)⁻¹ = ε
+    [prop] if ↑q.den + 1 = 0 then (↑q.den + 1)⁻¹ = 0 else (↑q.den + 1) * (↑q.den + 1)⁻¹ = 1
+    [prop] IntCast.intCast q.im * (↑q.den + 1)⁻¹ = 0
+    [prop] 0 < ε * (↑q.den + 1)
+    [prop] ¬0 < IntCast.intCast q.re
+    [prop] 0 ≤ ↑q.den
+    [prop] 0 ≤ ↑q.den
+    [prop] ¬↑q.den + 1 = 0
+    [prop] 0 ≤ ↑q.den
+  [eqc] True propositions
+    [prop] (-1 * q.re + 1 ≤ 0) = (0 < IntCast.intCast q.re)
+    [prop] (↑q.den + 1) * (↑q.den + 1)⁻¹ = 1
+    [prop] 0 ≤ ↑q.den
+    [prop] 0 < ε
+    [prop] 0 < ↑q.den + 1
+    [prop] 0 < ε * (↑q.den + 1)
+    [prop] if ↑q.den + 1 = 0 then (↑q.den + 1)⁻¹ = 0 else (↑q.den + 1) * (↑q.den + 1)⁻¹ = 1
+  [eqc] False propositions
+    [prop] ↑q.den + 1 = 0
+    [prop] -1 * q.re + 1 ≤ 0
+    [prop] 0 < IntCast.intCast q.re
+  [eqc] Equivalence classes
+    [eqc] {ε, IntCast.intCast q.re * (↑q.den + 1)⁻¹}
+    [eqc] {NativeGaussianRational.ofRat ε, q.value}
+    [eqc] {0, IntCast.intCast q.im * (↑q.den + 1)⁻¹}
+      [eqc] {IntCast.intCast q.im}
+    [eqc] {1, (↑q.den + 1) * (↑q.den + 1)⁻¹}
+    [eqc] {-1 • ε, -1 • (IntCast.intCast q.re * (↑q.den + 1)⁻¹)}
+    [eqc] {1 • ε, 1 • (IntCast.intCast q.re * (↑q.den + 1)⁻¹)}
+  [cases] Case analyses
+    [cases] [2/2]: if ↑q.den + 1 = 0 then (↑q.den + 1)⁻¹ = 0 else (↑q.den + 1) * (↑q.den + 1)⁻¹ = 1
+      [cases] source: Initial goal
+  [cutsat] Assignment satisfying linear constraints
+    [assign] q.den := 2
+    [assign] q.im := 5
+    [assign] q.re := 0
+  [linarith] Linarith assignment for `Rat`
+    [assign] ε := 1
+    [assign] 「IntCast.intCast q.im」 := 0
+    [assign] 「IntCast.intCast q.re」 := -1
+  [ring] Ring `Rat`
+    [basis] Basis
+      [_] ↑q.den * ε + -1 * IntCast.intCast q.re + ε = 0
+      [_] ↑q.den * (↑q.den + 1)⁻¹ + (↑q.den + 1)⁻¹ + -1 = 0
+      [_] IntCast.intCast q.re * (↑q.den + 1)⁻¹ + -1 * ε = 0
+      [_] IntCast.intCast q.im = 0
+'Concise.NativeIncidenceDiagram.Encoded' does not depend on any axioms
+'Concise.NativeIncidenceDiagram.Tends' does not depend on any axioms

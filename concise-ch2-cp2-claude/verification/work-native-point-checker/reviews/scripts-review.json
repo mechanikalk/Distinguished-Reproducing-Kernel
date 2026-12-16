@@ -1,0 +1,69 @@
+{
+  "status": "independent-review-passed",
+  "unresolved": [],
+  "reviewed_files": {
+    "NativeCheckerSignals.lean": "26b1f36297c068cba90055dcf759c2f4806a7f8eb7017745ce3b69fb132fbae2",
+    "NativeCheckerSteps.lean": "060de48698efcfa06d17da95f8044e0c79d0a049e34bcc60c06797bc3bc6b957",
+    "NativeCheckerReplay.lean": "48516808df5be6c9489f0aead65d39d0d7070940677b249a61cfb7ec24c6cd76"
+  },
+  "verification": {
+    "receipt_checks": "Matched each current source against the saved source, compiler, inputs, log and current and saved artifact hashes. All final receipts passed with unchanged inputs.",
+    "fresh_check": "Ran Lean --deps and re-elaborated all three modules under warningAsError without emitting artifacts. Every dependency list and output log matched the recorded build.",
+    "kernel_dependencies": "A separate Lean inspection process used Lean.collectAxioms on every owned declaration including generated constants. Every array was empty.",
+    "all_direct_dependency_hashes_current": true,
+    "transitive_axioms": [],
+    "owned_axiom_declarations": [],
+    "mathlib_or_drk_imports": [],
+    "direct_dependency_entries": 8,
+    "empty_print_axioms_reports": 15,
+    "explicit_theorems": 15,
+    "owned_constants": 22,
+    "owned_theorem_entries": 20,
+    "receipts": {
+      "NativeCheckerSignals.lean": {
+        "source": "26b1f36297c068cba90055dcf759c2f4806a7f8eb7017745ce3b69fb132fbae2",
+        "receipt": "builds/NativeCheckerSignals/0001/result.json",
+        "receipt_sha256": "0bd8dda315f9cf4497fc357d1c783c5c25bdcb725ee6e7541a03b4696075cdbf",
+        "artifact_sha256": "315e4c6472e32d16a5fd624404e0e809462eb8fb9e9929980cc3f3d422bdb0aa",
+        "dependency_count": 2,
+        "printed_axiom_reports": 5,
+        "explicit_theorems": 5,
+        "owned_constants": 5,
+        "owned_theorem_entries": 5
+      },
+      "NativeCheckerSteps.lean": {
+        "source": "060de48698efcfa06d17da95f8044e0c79d0a049e34bcc60c06797bc3bc6b957",
+        "receipt": "builds/NativeCheckerSteps/0003/result.json",
+        "receipt_sha256": "9d3964748b6abfcd41dfe2c7d3d034f3beccf7dcb7e440b0c55f5406280beab4",
+        "artifact_sha256": "26de99ae322bdb8487cbc7fd2a10a6c09b1afa1243f75aaa66fa28aa4bf1c88e",
+        "dependency_count": 2,
+        "printed_axiom_reports": 4,
+        "explicit_theorems": 4,
+        "owned_constants": 11,
+        "owned_theorem_entries": 9
+      },
+      "NativeCheckerReplay.lean": {
+        "source": "48516808df5be6c9489f0aead65d39d0d7070940677b249a61cfb7ec24c6cd76",
+        "receipt": "builds/NativeCheckerReplay/0002/result.json",
+        "receipt_sha256": "24f2fc331d483d28468cb5ae60896074317ef3eb5bde32dd8662effb308abb6c",
+        "artifact_sha256": "7aeb82058eb26376fb3d99a87c4e31be027fdf0565e995198ddf285f964be597",
+        "dependency_count": 4,
+        "printed_axiom_reports": 6,
+        "explicit_theorems": 6,
+        "owned_constants": 6,
+        "owned_theorem_entries": 6
+      }
+    },
+    "numbered_reference_examples": "Eight independent definitional equalities checked empty goals, missing and out-of-range instructions, a premise-free rule, an unsatisfied premise, duplicate outputs and a two-step dependency in both orders."
+  },
+  "scope": {
+    "NativeCheckerSignals.lean": "Under Three, equality of two numeral points is equivalent to equality of the two indices. Unit cancellation handles successors, while mark_nonzero excludes a positive index at the origin. The Same and Contains tests use the two distinct signals. Covers detects inclusion by conjunction of membership tests, including both empty-list cases.",
+    "NativeCheckerSteps.lean": "Point acceptance on the empty script checks the goal against the unchanged inputs. A nonempty script must locate the row, cover its premises and continue from the prepended head. The numbered checker has precisely those obligations, with failed fetch or failed inclusion rejecting the script. Under Three any finite rule admits a line encoding.",
+    "NativeCheckerReplay.lean": "Every successful script uses numeral keys even without an encoded table or Three. Under Three the index list for a given coded point script is unique. With aligned table, question and script, point acceptance is equivalent to numbered acceptance. Quantifying over all point scripts preserves equivalence since success already gives their coding. This yields the table entailment and forced consequence equivalences."
+  },
+  "limits": [
+    "Arbitrary point scripts require no prior coding in exact_replay. Its table, inputs and outputs still require encoding and the marked geometry must satisfy Three.",
+    "Completeness concerns finite tables and their consequent formulas. Neither arbitrary Lean proofs nor a total Boolean comparison on the entire ambient point type are at issue.",
+    "The checker is a relational point construction. The independent executable examples exercise the numbered reference checker, while the formal equivalences establish agreement on encoded data."
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "status": "Independent review of basis return and closure passed",
+  "unresolved": [],
+  "reviewed_files": {
+    "NativeBasisTable.lean": "ee8d2f5dc9c80d9c182551737b2651bfe2879d1ae24ae399038fe1e5ba016de3",
+    "NativeBasisReport.lean": "c5ade26b5898173e2fdc21626909ad4c6140dda8b96d8174a78fc2950b8dad05",
+    "NativeBasisSolution.lean": "077beadf55054aaac357dfdc3ce25a0d982ffbd726a9772c6117231b0ad0208f",
+    "NativeBasisDual.lean": "2a5c69c28d4344abe49c5897171ed2557184ae4bcf9c20b47e861dc11654e3a0"
+  },
+  "findings": [
+    "NativeBasisTable distinguishes Table, FullTable and CenteredTable. Checks includes population, consistent constant-row labels, witnesses of a row test, and pointwise agreement with recomputation. The populated entry and fixed equation supply a constant row and sign. Table.output builds Closed and uses Closed.replay, and CenteredTable.output adds the column condition for that row. The sign follows from the clean unit established by the intrinsic conditions. These direct outputs require no appeal to Three.",
+    "ProjectiveTable.bootstrap uses recognition and centering to recover the arithmetic and signed kernel. The projective condition alone does not establish the analytic limits. FullTable gives centering via stronger limits. single_channel characterizes centered tables with a recognized compact channel and a sign. The observation is required to pass its own conditions.",
+    "NativeBasisReport is a conditional report derived from Three. Scope of the extra fields is explicit. Emits suffices for the full limit test. The centering criterion is equivalent to ReachedStep under Three, and TableLimits suffices to establish centering. Geometry, feedback and stronger conclusions preserve their hypotheses.",
+    "NativeBasisSolution attaches the proved report at every depth by criterion and depths_iff. basisBook_iff preserves the existing predicate pointwise. The direct comparison with original readings uses a frame and a numeral below 20. runBasis reuses an accepted script with model and input transport. The uniqueness in SupportedBasis is pointwise for inhabited supports of the specified initial manual. Its converse reads the initial condition from evidence at level zero. This establishes an equivalence with Three. It does not prove existence of a populated solution or elimination of an arbitrary premise by membership alone.",
+    "selected_basis uses certification and reproduction of the compact kernel. return_basis requires exact agreement with the reconstructed compact kernel in its converse. supported_basis_dual requires agreement with the signed dual. These are recognition and reconstruction equivalences, with no global uniqueness assertion about carriers.",
+    "NativeBasisDual combines the two table conditions using the unique constant-row label. Given Measured, the full channel determines its tag, arithmetic, and the signed tables for both signs. CenteredTable.solution recovers the observed sign and yields the orbit and sample classification only under absence of a pole. exact_table explicitly requires the spread measurement condition and signed reproduction. All table agreements are pointwise."
+  ],
+  "verification": {
+    "strict_receipts": "Checked the four latest strict receipts, warning-as-error command, exit codes, unchanged inputs, compiler, source and snapshot hashes, input records, direct dependency hashes, output logs, archived object hashes and published object hashes. All printed axiom reports were empty.",
+    "independent_probe": "Lean via standard input imported the four modules and enumerated every declaration by owning module. collectAxioms returned an empty array on all declarations. For Table.output, CenteredTable.output, ProjectiveTable.bootstrap and combine, checked the transitive dependency closure for Nat, Int, Float, List, Rat, Three, Pressure, PointTests, PointRapid, Uniform and Limits. None occurred. Confirmed that the two output closures include Seed.Closed.replay. The support and iteration comparison layer separately uses natural indices and Three.",
+    "declarations": 57,
+    "theorems": 39,
+    "printed_axiom_reports": 14,
+    "modules": {
+      "NativeBasisTable": {
+        "strict_result": "builds/NativeBasisTable/0003/result.json",
+        "receipt_sha256": "e92009330d506fcef6e057a947ab6c5fa7c2fdc7755f4826575612f59ad9a2a0",
+        "artifact_sha256": "a60cb4cb6fc622f8025bbb658c578c7b041aec067e60ad77a672d8b05621183d",
+        "axiom_reports": 4,
+        "declarations": 17,
+        "theorems": 11,
+        "dependency_checks": {
+          "Concise.NativeIncidenceDiagram.LocalBook.Profile.Basis.CenteredTable.output": {
+            "dependencies": 643,
+            "numeric": 0,
+            "stronger_assumptions": 0
+          },
+          "Concise.NativeIncidenceDiagram.LocalBook.Profile.Basis.ProjectiveTable.bootstrap": {
+            "dependencies": 730,
+            "numeric": 0,
+            "stronger_assumptions": 0
+          },
+          "Concise.NativeIncidenceDiagram.LocalBook.Profile.Basis.Table.output": {
+            "dependencies": 634,
+            "numeric": 0,
+            "stronger_assumptions": 0
+          }
+        }
+      },
+      "NativeBasisReport": {
+        "strict_result": "builds/NativeBasisReport/0003/result.json",
+        "receipt_sha256": "2c8d977b07057932b1cd7a1b3b67ab3625daf9a3fd24a106d57e9bbde9ee463e",
+        "artifact_sha256": "af1aaf620ce349741e0c7097cb844a8e0316293d7730579ede76c132fa3c5888",
+        "axiom_reports": 1,
+        "declarations": 21,
+        "theorems": 15
+      },
+      "NativeBasisSolution": {
+        "strict_result": "builds/NativeBasisSolution/0002/result.json",
+        "receipt_sha256": "4c91ac27701bab7519168c87506e42c5e31b8e63a6a448a497261b71fd2edacf",
+        "artifact_sha256": "3abc382d075d6e57f1c62d902e798eab35418fc9aa6da35794e7f33348d17cfb",
+        "axiom_reports": 5,
+        "declarations": 15,
+        "theorems": 9
+      },
+      "NativeBasisDual": {
+        "strict_result": "builds/NativeBasisDual/0002/result.json",
+        "receipt_sha256": "924f91f8a7deba4213a6fb5d630c387e08c486153280de4c66a86e81235d7baf",
+        "artifact_sha256": "92f08d21b5459a3133c5b9a0bf205da962338ae45508ec6c224ecb0ace30356c",
+        "axiom_reports": 4,
+        "dependency_checks": {
+          "Concise.NativeIncidenceDiagram.LocalBook.Profile.Basis.combine": {
+            "dependencies": 646,
+            "numeric": 0,
+            "stronger_assumptions": 0
+          }
+        },
+        "declarations": 4,
+        "theorems": 4
+      }
+    }
+  }
+}

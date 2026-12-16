@@ -1,0 +1,1386 @@
+{
+  "scope": "Explicit theorem declarations in the 38 native mathematical sources. Statements use Lean's pretty printer. The core inventory includes generated declarations.",
+  "source_theorems": 172,
+  "private": 0,
+  "axiom_distribution": {
+    "none": 172
+  },
+  "theorems": [
+    {
+      "file": "NativeAreaBootstrap.lean",
+      "line": 37,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.builds",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {A : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Mobile Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Flow.Channel Q e A →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Builds Q e f A",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaBootstrap.lean",
+      "line": 45,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.bootstrap_areas",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.Planar Q e f →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Builds Q e f\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaQuadrance Q e f true) ∧\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Builds Q e f\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaSpread Q e f true) ∧\n        (∀ (x y : X),\n            ∃ q t,\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.GramAreas Q e f true x y q t ∧\n                ∀ (a b : X),\n                  Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.GramAreas Q e f true x y a b →\n                    a = q ∧ b = t) ∧\n          (∀ (x y : X),\n              Concise.NativeIncidencePlane.Radial Q e x →\n                Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.Mark Q e y →\n                  Concise.NativeIncidenceDiagram.AxisValue Q e\n                    (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaPower Q e f x y)) ∧\n            ∀ (b : Bool),\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Survey Q e f\n                  (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.SignedRatio Q e f b) b ∧\n                Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaReplay Q e b\n                  (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.SignedRatio Q e f b)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaChart.lean",
+      "line": 27,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.shift_eq",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y s h : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.Shift Q e f x y h →\n      Concise.NativeIncidenceDiagram.Shift Q e f x y s → h = s",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaChart.lean",
+      "line": 31,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.shift_zero",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y h : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.Shift Q e f x y h → (Concise.NativeIncidencePlane.Origin Q h ↔ Q x y)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaChart.lean",
+      "line": 37,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.regular_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (x y : X), Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Regular Q e f x y ↔ ¬Q x y",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaChart.lean",
+      "line": 43,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.chart_total",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y h : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.Shift Q e f x y h →\n      ¬Concise.NativeIncidencePlane.Origin Q h → ∃ a, Concise.NativeIncidenceDiagram.Scale Q e f h a x",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaChart.lean",
+      "line": 53,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.chart_domain",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (x y : X), (∃ a, Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.ChartAt Q e f x y a) ↔ ¬Q x y",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaChart.lean",
+      "line": 62,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.scale_replace",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z t : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.Scale Q e f t x y →\n      Concise.NativeIncidenceDiagram.LocalBook.SameRow Q y z →\n        Concise.NativeIncidenceDiagram.Scale Q e f t x z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaChart.lean",
+      "line": 68,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.probe_row",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    (∀ (k a b : X),\n        Concise.NativeIncidencePlane.Pairing Q e f x k a →\n          Concise.NativeIncidencePlane.Pairing Q e f y k b → a = b) →\n      Concise.NativeIncidenceDiagram.LocalBook.SameRow Q x y",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaCompute.lean",
+      "line": 30,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_operations",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidencePlane.Radial Q e x →\n      Concise.NativeIncidencePlane.Radial Q e y →\n        Concise.NativeIncidenceDiagram.AxisValue Q e\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaSum Q e f x y) ∧\n          Concise.NativeIncidenceDiagram.AxisValue Q e\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaDifference Q e f x y) ∧\n            Concise.NativeIncidenceDiagram.AxisValue Q e\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaProduct Q e f x y)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaCompute.lean",
+      "line": 44,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_inverse_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (x y : X),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaInverse Q e f x y ↔\n        Concise.NativeIncidencePlane.Inverse Q e f x y",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaCompute.lean",
+      "line": 47,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_inverse_laws",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidencePlane.Radial Q e x →\n      (¬Concise.NativeIncidencePlane.Origin Q x ↔\n        ∃ y,\n          Concise.NativeIncidencePlane.Radial Q e y ∧\n            ¬Concise.NativeIncidencePlane.Origin Q y ∧\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaInverse Q e f x y ∧\n                Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaInverse Q e f y x ∧\n                  (∀ (z : X),\n                      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaInverse Q e f x z ∨\n                          Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaInverse Q e f z x →\n                        z = y) ∧\n                    ∀ (a b c : X),\n                      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaProduct Q e f y a b →\n                        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaProduct Q e f x b c →\n                          a = c)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaCompute.lean",
+      "line": 62,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_bit_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (x : X),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaBit Q e f x ↔\n        Concise.NativeIncidencePlane.Bit Q e x",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaCompute.lean",
+      "line": 75,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_both_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (x y z : X),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaBoth Q e f x y z ↔\n        Concise.NativeIncidencePlane.Both Q e f x y z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaCompute.lean",
+      "line": 78,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_either_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (x y z : X),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaEither Q e f x y z ↔\n        Concise.NativeIncidencePlane.EitherBit Q e f x y z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaCompute.lean",
+      "line": 83,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_gates",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y a b s : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaBit Q e f x →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaBit Q e f y →\n        Concise.NativeIncidencePlane.Plus Q e f x y s →\n          Concise.NativeIncidencePlane.Times Q e f x y a →\n            Concise.NativeIncidencePlane.Difference Q e f s a b →\n              ∀ (z : X),\n                (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaBoth Q e f x y z ↔ z = a) ∧\n                  (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaEither Q e f x y z ↔ z = b)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaCompute.lean",
+      "line": 98,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_truth",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i o : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidencePlane.Origin Q o →\n      ∀ (z : X),\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaBoth Q e f o o z ↔ z = o) ∧\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaBoth Q e f o e z ↔ z = o) ∧\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaBoth Q e f e o z ↔ z = o) ∧\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaBoth Q e f e e z ↔ z = e) ∧\n                (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaEither Q e f o o z ↔ z = o) ∧\n                  (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaEither Q e f o e z ↔ z = e) ∧\n                    (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaEither Q e f e o z ↔\n                        z = e) ∧\n                      (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaEither Q e f e e z ↔\n                          z = e) ∧\n                        (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaDifference Q e f e o z ↔\n                            z = e) ∧\n                          (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaDifference Q e f e e\n                              z ↔\n                            z = o)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaComputeArithmetic.lean",
+      "line": 26,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_by_columns",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i a b c d r s u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidencePlane.Grid Q e f a b u →\n      Concise.NativeIncidencePlane.Grid Q e f c d v →\n        Concise.NativeIncidencePlane.Times Q e f a d r →\n          Concise.NativeIncidencePlane.Times Q e f b c s →\n            ∀ (z : X),\n              Concise.NativeIncidenceDiagram.Area Q e f u v z ↔\n                Concise.NativeIncidencePlane.Difference Q e f r s z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaComputeArithmetic.lean",
+      "line": 38,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_product_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (x y z : X),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaProduct Q e f x y z ↔\n        Concise.NativeIncidencePlane.Times Q e f x y z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaComputeArithmetic.lean",
+      "line": 53,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_difference_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (x y z : X),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaDifference Q e f x y z ↔\n        Concise.NativeIncidencePlane.Difference Q e f x y z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaComputeArithmetic.lean",
+      "line": 65,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_sum_columns",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y u v n : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidencePlane.Grid Q e f x y u →\n      Concise.NativeIncidencePlane.Grid Q e f n e v →\n        Q n e →\n          ∀ (z : X),\n            Concise.NativeIncidenceDiagram.Area Q e f u v z ↔ Concise.NativeIncidencePlane.Plus Q e f x y z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaComputeArithmetic.lean",
+      "line": 80,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_sum_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (x y z : X),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaSum Q e f x y z ↔\n        Concise.NativeIncidencePlane.Plus Q e f x y z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaCross.lean",
+      "line": 29,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.chord_column",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x z b d r s t u l h q : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ {B D R T J : X},\n      ¬Concise.NativeIncidencePlane.Origin Q t →\n        Concise.NativeIncidencePlane.Times Q e f h b x →\n          Concise.NativeIncidencePlane.Times Q e f t d D →\n            Concise.NativeIncidencePlane.Plus Q e f x D u →\n              Concise.NativeIncidencePlane.Times Q e f s B u →\n                Concise.NativeIncidencePlane.Plus Q e f b r B →\n                  Concise.NativeIncidencePlane.Times Q e f t l T →\n                    Concise.NativeIncidencePlane.Plus Q e f h T s →\n                      Concise.NativeIncidencePlane.Times Q e f l b q →\n                        Concise.NativeIncidencePlane.Times Q e f t z J →\n                          Concise.NativeIncidencePlane.Times Q e f s r R →\n                            (R = J ↔ Concise.NativeIncidencePlane.Plus Q e f q z d)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaDecode.lean",
+      "line": 19,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.from_metric",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {A : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Mobile Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Flow.Channel Q e A →\n      ∀ (b : Bool),\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.FromMetric A b)\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaDecode.lean",
+      "line": 48,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_sign",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K : X → X → X → Prop} {b : Bool},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Mobile Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Pole K ↔ b = false)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaDecode.lean",
+      "line": 52,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.repeat_area",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {A K : X → X → X → Prop} {b : Bool},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Mobile Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Flow.Channel Q e A →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.RepeatArea K A)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaDecode.lean",
+      "line": 67,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_replay",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K : X → X → X → Prop} {b : Bool},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Mobile Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaReplay Q e b K",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaDecode.lean",
+      "line": 85,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.signed_ratio_replay",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Mobile Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaReplay Q e b\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.SignedRatio Q e f b)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaDecode.lean",
+      "line": 89,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.from_metric_replay",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {A : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Mobile Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Flow.Channel Q e A →\n      ∀ (b : Bool),\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaReplay Q e b\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.FromMetric A b)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaDecode.lean",
+      "line": 93,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_input_reading",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {A : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Mobile Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Flow.Channel Q e A →\n      ∀ (b : Bool),\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.Flow.IsQuadrance A ↔\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree A\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.ReadQ\n                (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.FromMetric A b))) ∧\n          (¬Concise.NativeIncidenceDiagram.LocalBook.Profile.Flow.IsQuadrance A ↔\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree A\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.ReadS\n                (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.FromMetric A b)))",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaDecode.lean",
+      "line": 103,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_state_iff",
+      "statement": "∀ {X : Type} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.State K ↔\n    ∃ A b,\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Observed A ∧\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.FromMetric A b)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaDomain.lean",
+      "line": 27,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.sample_exists",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ¬Q e e →\n      ¬Q x y →\n        ∀ (w v : X),\n          ∃ h a s r j, Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Sample Q e f x y w v h a s r j",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaDomain.lean",
+      "line": 38,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.secant_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ¬Q e e →\n      ∀ (x y w v : X),\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Secant Q e f x y w v ↔\n          ¬Q x y ∧ Concise.NativeIncidenceDiagram.Stretch Q e f x y w v",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaDomain.lean",
+      "line": 49,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.secant_total",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ¬Q e e →\n      ¬Q x y → ∀ (w : X), ∃ v, Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Secant Q e f x y w v",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaDual.lean",
+      "line": 28,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.generate",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.Planar Q e f →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.Cover Q e →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.Settled Q e →\n        ∀ (b : Bool),\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.RealizedTable\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.SignedRatio Q e f b) ∧\n            ∀ (A : X → X → X → Prop),\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.Flow.Channel Q e A →\n                Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.RealizedTable\n                  (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.FromMetric A b)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaDual.lean",
+      "line": 36,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.generated_by_area",
+      "statement": "∀ {X : Type} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.RealizedTable K ↔\n    ∃ Q e f b,\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.Planar Q e f ∧\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.Cover Q e ∧\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.Settled Q e ∧\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.SignedRatio Q e f b)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaDual.lean",
+      "line": 51,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.exact_table",
+      "statement": "∀ {X : Type} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.RealizedTable K ↔\n    ∃ e f i b,\n      have Q := Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.TableEdges K;\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.SupportedArea Q e f i ∧\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Sweep Q e ∧\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaDual.lean",
+      "line": 59,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.RealizedTable.solution",
+      "statement": "∀ {X : Type} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.RealizedTable K →\n    ∃ e f b,\n      have Q := Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.TableEdges K;\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.Planar Q e f ∧\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaReplay Q e b K ∧\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Recompute K) ∧\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Builds Q e f\n                (Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.ReadQ K) ∧\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Builds Q e f\n                  (Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.ReadS K) ∧\n                (∀ (S : X → X → Prop),\n                    Concise.NativeIncidenceDiagram.LocalBook.Profile.TableAction K S ↔\n                      Concise.NativeIncidenceDiagram.LocalBook.Profile.PairAction Q e f S) ∧\n                  (∃ j l,\n                      Concise.NativeIncidencePlane.Opposite Q e f j l ∧\n                        j ≠ l ∧\n                          ∀ (x : X),\n                            Concise.NativeIncidenceDiagram.LocalBook.Profile.SupportedArea Q e f x ↔\n                              x = j ∨ x = l) ∧\n                    (∀ (j : X),\n                        Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.Generator Q e j ↔\n                          Concise.NativeIncidenceDiagram.LocalBook.Profile.SupportedArea Q e f j) ∧\n                      (∀ (j : X),\n                          Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.Generator Q e j →\n                            Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaReport Q e f j) ∧\n                        ¬Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.State\n                            (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaFinite.lean",
+      "line": 34,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.finite_sound",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ {sign : Bool},\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.FiniteRatio Q e f sign x y z →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e sign x y z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaFinite.lean",
+      "line": 41,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.finite_complete",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z h : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ {sign : Bool},\n      ¬Q e e →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.form Q e sign x y h →\n          ¬Concise.NativeIncidencePlane.Origin Q h →\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e sign x y z →\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.FiniteRatio Q e f sign x y z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaGram.lean",
+      "line": 42,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.normalise",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i c d t l q : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidencePlane.Times Q e f t d c →\n      Concise.NativeIncidencePlane.Times Q e f q d l →\n        ¬Concise.NativeIncidencePlane.Origin Q d →\n          (Concise.NativeIncidencePlane.Difference Q e f d c l ↔\n            Concise.NativeIncidencePlane.Plus Q e f t q e)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaMeasure.lean",
+      "line": 27,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.any_pair",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z w a c r s u : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ¬Q e e →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Secant Q e f x y u r →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Secant Q e f x y w s →\n          Concise.NativeIncidenceDiagram.Area Q e f u w a →\n            ¬Concise.NativeIncidencePlane.Origin Q a →\n              Concise.NativeIncidenceDiagram.Area Q e f r s c →\n                (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Ratio Q e f x y z ↔\n                  Concise.NativeIncidencePlane.Times Q e f z a c)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaMeasure.lean",
+      "line": 39,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.signed_ratio",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ¬Q e e →\n      ∀ (b : Bool),\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.SignedRatio Q e f b)\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaMeasure.lean",
+      "line": 48,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.signed_unique",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ¬Q e e →\n      ∀ (b : Bool) (x y : X),\n        Concise.NativeIncidenceDiagram.AxisValue Q e\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.SignedRatio Q e f b x y)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaMetric.lean",
+      "line": 27,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.gram_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (s : Bool) (x y q t : X),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.GramAreas Q e f s x y q t ↔\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.metric Q e s x y q t",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaMetric.lean",
+      "line": 51,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.gram_quadrance",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (s : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaQuadrance Q e f s)\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.quadrance Q e s)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaMetric.lean",
+      "line": 54,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.gram_spread",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (s : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaSpread Q e f s)\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.spread Q e s)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaMetric.lean",
+      "line": 57,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.complement",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y t q : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ {s : Bool},\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.GramAreas Q e f s x y q t →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaSum Q e f t q e",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaOdd.lean",
+      "line": 14,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.odd_fixed",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ {z : X},\n      ¬Q e e → Concise.NativeIncidencePlane.Opposite Q e f z z → Concise.NativeIncidencePlane.Origin Q z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaOdd.lean",
+      "line": 25,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.cube_odd",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ {h t z w : X},\n      Concise.NativeIncidencePlane.Opposite Q e f h t →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Cube Q e h z →\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Cube Q e t w →\n            Concise.NativeIncidencePlane.Opposite Q e f z w",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaOdd.lean",
+      "line": 38,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.reciprocal_odd",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ {h t z w : X},\n      Concise.NativeIncidencePlane.Opposite Q e f h t →\n        Concise.NativeIncidencePlane.Origin Q h ∧ Concise.NativeIncidencePlane.Origin Q z ∨\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.inverse Q e h z →\n          Concise.NativeIncidencePlane.Origin Q t ∧ Concise.NativeIncidencePlane.Origin Q w ∨\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.inverse Q e t w →\n            Concise.NativeIncidencePlane.Opposite Q e f z w",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaOdd.lean",
+      "line": 56,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.dual_odd",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ {sign : Bool} {x y u v h t z w : X},\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.form Q e sign x y h →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.form Q e sign u v t →\n          Concise.NativeIncidencePlane.Opposite Q e f h t →\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e sign x y z →\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e sign u v w →\n                Concise.NativeIncidencePlane.Opposite Q e f z w",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaPower.lean",
+      "line": 32,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_plus",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (x y z : X),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.plus Q e x y z ↔\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaSum Q e f x y z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaPower.lean",
+      "line": 35,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_times",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (x y z : X),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.times Q e x y z ↔\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaProduct Q e f x y z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaPower.lean",
+      "line": 38,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_minus",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (x y z : X),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.minus Q e x y z ↔\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaDifference Q e f x y z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaPower.lean",
+      "line": 41,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_power_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (x y z : X),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaPower Q e f x y z ↔\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.exponent Q e x y z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaPower.lean",
+      "line": 48,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_power_exists",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidencePlane.Radial Q e x →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.Mark Q e y →\n        ∃ z,\n          Concise.NativeIncidencePlane.Radial Q e z ∧\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaPower Q e f x y z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaPower.lean",
+      "line": 53,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_power_value",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.NoReturn Q e →\n      Concise.NativeIncidencePlane.Radial Q e x →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.Mark Q e y →\n          Concise.NativeIncidenceDiagram.AxisValue Q e\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaPower Q e f x y)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaPower.lean",
+      "line": 58,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_power_unique_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ((∀ (x y : X),\n        Concise.NativeIncidencePlane.Radial Q e x →\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.Mark Q e y →\n            Concise.NativeIncidenceDiagram.AxisValue Q e\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaPower Q e f x y)) ↔\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.NoReturn Q e)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaPower.lean",
+      "line": 71,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_power_add",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x w r s t u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaPower Q e f x u r →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaPower Q e f x v s →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaSum Q e f u v w →\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaProduct Q e f r s t →\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaPower Q e f x w t",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaPower.lean",
+      "line": 76,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_power_mul",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x w r s u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaPower Q e f x u r →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaPower Q e f r v s →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaProduct Q e f u v w →\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaPower Q e f x w s",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaPower.lean",
+      "line": 81,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.area_arithmetic",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ {A : X → X → X → Prop},\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Flow.Arithmetic Q e A →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaArithmetic Q e f A",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaRatio.lean",
+      "line": 36,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.volume_total",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (x y : X), ∃ d, Concise.NativeIncidenceDiagram.Volume Q e f x y d",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaRatio.lean",
+      "line": 42,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.measure_forces",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Measured Q e f x y z →\n      Concise.NativeIncidenceDiagram.Volume Q e f x y z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaRatio.lean",
+      "line": 48,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.measure_frame",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ¬Q e e →\n      ¬Q x y →\n        Concise.NativeIncidenceDiagram.Volume Q e f x y z →\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Measured Q e f x y z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaRatio.lean",
+      "line": 54,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.ratio_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ¬Q e e →\n      ∀ (x y z : X),\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Ratio Q e f x y z ↔\n          Concise.NativeIncidenceDiagram.Volume Q e f x y z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaReflection.lean",
+      "line": 30,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.pole_forced",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z h : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ {sign : Bool},\n      ¬Q e e →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Reflects Q e f K sign →\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.form Q e sign x y h →\n            Concise.NativeIncidencePlane.Origin Q h → K x y z → Concise.NativeIncidencePlane.Origin Q z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaReflection.lean",
+      "line": 35,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.mirror_read",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z w t u v h : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ {sign : Bool},\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Reflects Q e f K sign →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.form Q e sign x y h →\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.form Q e sign u v t →\n            Concise.NativeIncidencePlane.Opposite Q e f h t →\n              K x y z →\n                K u v w →\n                  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e sign x y z →\n                    Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e sign u v w",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaReflection.lean",
+      "line": 43,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.survey_sound",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ {sign : Bool},\n      ¬Q e e →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Survey Q e f K sign →\n          K x y z → Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e sign x y z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaReport.lean",
+      "line": 35,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.area_report",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaReport Q e f i",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaReturn.lean",
+      "line": 32,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.realized_table",
+      "statement": "∀ {X : Type} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.RealizedTable K ↔\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.Reproducing K",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaReturn.lean",
+      "line": 42,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.RealizedTable.output",
+      "statement": "∀ {X : Type} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.RealizedTable K →\n    ∃ e f b,\n      have Q := Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.TableEdges K;\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.Planar Q e f ∧\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Survey Q e f K b ∧\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaReplay Q e b K ∧\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n                (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.SignedRatio Q e f b) ∧\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n                  (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Recompute K) ∧\n                Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Builds Q e f\n                    (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaQuadrance Q e f true) ∧\n                  Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Builds Q e f\n                      (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaSpread Q e f true) ∧\n                    Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Builds Q e f\n                        (Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.ReadQ K) ∧\n                      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Builds Q e f\n                          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.ReadS K) ∧\n                        (∀ (S : X → X → Prop),\n                            Concise.NativeIncidenceDiagram.LocalBook.Profile.TableAction K S ↔\n                              Concise.NativeIncidenceDiagram.LocalBook.Profile.PairAction Q e f S) ∧\n                          Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.Cover Q e ∧\n                            Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.Settled Q e ∧\n                              ∀ (j : X),\n                                Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.Generator Q e j →\n                                  Concise.NativeIncidenceDiagram.LocalBook.Profile.Basis.Intrinsic Q e f j",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaReturn.lean",
+      "line": 62,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.symmetry_limit",
+      "statement": "∀ {X : Type} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.RealizedTable K →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Equivalent\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.TableEdges K)\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.TableEdges\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K)) ∧\n      (∀ (T : X → X → Prop),\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.TableAction K T ↔\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.TableAction\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K) T) ∧\n        (∀ (T : X → X → Prop),\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.TableSelected K T ↔\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.TableSelected\n                (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K) T) ∧\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Recompute\n                (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K))\n              K ∧\n            (∃ x y z,\n                Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K x y z ∧ ¬K x y z) ∧\n              ¬Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.State\n                  (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaSample.lean",
+      "line": 36,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.sample_column",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i j k x y z w a r s v n h : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ {B C D L U R J : X},\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Sample Q e f x y w v h a s r j →\n        Concise.NativeIncidencePlane.Pairing Q e f v y L →\n          Concise.NativeIncidencePlane.Pairing Q e f a k B →\n            Concise.NativeIncidencePlane.Pairing Q e f w k C →\n              Concise.NativeIncidencePlane.Pairing Q e f v k D →\n                Concise.NativeIncidencePlane.Times Q e f L B U →\n                  Concise.NativeIncidencePlane.Times Q e f h C z →\n                    Concise.NativeIncidenceDiagram.Scale Q e f s r n →\n                      Concise.NativeIncidencePlane.Pairing Q e f n k R →\n                        Concise.NativeIncidencePlane.Pairing Q e f j k J →\n                          (R = J ↔ Concise.NativeIncidencePlane.Plus Q e f U z D)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaSecant.lean",
+      "line": 27,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.sample_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i j x y w a r s v h : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Sample Q e f x y w v h a s r j →\n      (Concise.NativeIncidenceDiagram.Scale Q e f s r j ↔\n        Concise.NativeIncidenceDiagram.Stretch Q e f x y w v)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaSecant.lean",
+      "line": 52,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.secant_forces",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y w v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Secant Q e f x y w v →\n      Concise.NativeIncidenceDiagram.Stretch Q e f x y w v",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaSigned.lean",
+      "line": 15,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.volume_opposite_shift",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i o x w : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidencePlane.Origin Q o →\n      Concise.NativeIncidencePlane.AddPoint Q e f x w o →\n        ∀ (y z : X),\n          Concise.NativeIncidenceDiagram.Shift Q e f w y z ↔\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.form Q e false x y z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaSigned.lean",
+      "line": 34,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.signed_volume",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree\n        (Concise.NativeIncidenceDiagram.SignedVolume Q e f b)\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaSigned.lean",
+      "line": 55,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.signed_volume_channel",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {A : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Mobile Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Flow.Channel Q e A →\n      ∀ (b : Bool),\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree\n          (Concise.NativeIncidenceDiagram.SignedVolume Q e f b)\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Flow.Signed A b)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaSlope.lean",
+      "line": 27,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.shift_add",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y s u v l h : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.Shift Q e f x y h →\n      Concise.NativeIncidencePlane.AddPoint Q e f x v u →\n        Concise.NativeIncidencePlane.Pairing Q e f v y l →\n          Concise.NativeIncidenceDiagram.Shift Q e f u y s → Concise.NativeIncidencePlane.Plus Q e f h l s",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaSlope.lean",
+      "line": 36,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.shuffle",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i k x a u v l h : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidencePlane.Times Q e f h k l →\n      Concise.NativeIncidencePlane.Times Q e f h a x →\n        Concise.NativeIncidencePlane.Times Q e f l a u →\n          Concise.NativeIncidencePlane.Times Q e f k x v → u = v",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaSlope.lean",
+      "line": 41,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.solve_slope",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f g i x a u l h : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidencePlane.Plus Q e f e x h →\n      Concise.NativeIncidencePlane.Times Q e f h a x →\n        Concise.NativeIncidencePlane.Times Q e f l a u →\n          Concise.NativeIncidencePlane.Plus Q e f u g l → Concise.NativeIncidencePlane.Times Q e f h g l",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaSlope.lean",
+      "line": 59,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.slope_pair",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f g i k x y w a v l h : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.Shift Q e f x y h →\n      Concise.NativeIncidenceDiagram.Scale Q e f h a x →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Slope Q e f y h a w v →\n          Concise.NativeIncidencePlane.Pairing Q e f v y l →\n            Concise.NativeIncidencePlane.Pairing Q e f w y k →\n              Concise.NativeIncidencePlane.Times Q e f h k g → Concise.NativeIncidencePlane.Times Q e f h g l",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaSolution.lean",
+      "line": 24,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.areaBook_justified",
+      "statement": "∀ {X : Type} (Q : X → X → Prop) (e f i : X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Justified Q e f i\n    (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLevels Q e f i)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaSolution.lean",
+      "line": 28,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.areaBook_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} (x : X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.WithArea Q e f i x ↔\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Checked Q e f i x",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaSolution.lean",
+      "line": 31,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.areaBook_original",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Axis.Frame Q e f i →\n    ∀ {m : Nat},\n      Concise.NativeIncidencePlane.Numeral Q e f m x →\n        m < 20 →\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.WithArea Q e f i x ↔\n            Concise.NativeIncidenceDiagram.LocalBook.readings Q e f i m)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaSolution.lean",
+      "line": 40,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.areaBook_read",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X} {n : Nat},\n  Concise.NativeIncidencePlane.Numeral Q e f (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n).count\n      x →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.WithArea Q e f i x →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaEvidence Q e f i",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaSolution.lean",
+      "line": 52,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.runArea",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y o t : X} {n : Nat},\n  Concise.NativeIncidenceDiagram.LocalBook.Axis.Frame Q e f i →\n    Concise.NativeIncidencePlane.Numeral Q e f\n        (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n).count y →\n      Concise.NativeIncidenceDiagram.LocalBook.Axis.CompletedStep Q e f i t o x y →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaRuns Q e f i t o x y",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaSolution.lean",
+      "line": 69,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.supported_area",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i ↔\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.SupportedArea Q e f i",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaSolution.lean",
+      "line": 87,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.area_agreement",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} (x : X),\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.WithArea Q e f i x ↔\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.WithContinuity Q e f i x",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaStep.lean",
+      "line": 27,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.step_exists",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y h : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ¬Q e e →\n      Concise.NativeIncidenceDiagram.Shift Q e f x y h →\n        ¬Concise.NativeIncidencePlane.Origin Q h →\n          ∀ (v : X),\n            ∃ t d u s,\n              ¬Concise.NativeIncidencePlane.Origin Q t ∧\n                Concise.NativeIncidenceDiagram.Scale Q e f t v d ∧\n                  Concise.NativeIncidencePlane.AddPoint Q e f x d u ∧\n                    Concise.NativeIncidenceDiagram.Shift Q e f u y s ∧\n                      ¬Concise.NativeIncidencePlane.Origin Q s",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaStretch.lean",
+      "line": 27,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.stretch_exists",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (x y w : X), ∃ v, Concise.NativeIncidenceDiagram.Stretch Q e f x y w v",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaStretch.lean",
+      "line": 36,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.stretch_pair",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f g i k x y w v l h : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.Shift Q e f x y h →\n      Concise.NativeIncidenceDiagram.Stretch Q e f x y w v →\n        Concise.NativeIncidencePlane.Pairing Q e f v y l →\n          Concise.NativeIncidencePlane.Pairing Q e f w y k →\n            Concise.NativeIncidencePlane.Times Q e f h k g → Concise.NativeIncidencePlane.Times Q e f h g l",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaStretch.lean",
+      "line": 52,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.stretch_slope",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y w a v h : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.Shift Q e f x y h →\n      Concise.NativeIncidenceDiagram.Scale Q e f h a x →\n        Concise.NativeIncidenceDiagram.Stretch Q e f x y w v →\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Slope Q e f y h a w v",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaSurvey.lean",
+      "line": 29,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.survey_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ¬Q e e →\n      ∀ (b : Bool),\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Survey Q e f K b ↔\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaSurvey.lean",
+      "line": 45,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.survey_unique",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K L : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ¬Q e e →\n      ∀ {b : Bool},\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Survey Q e f K b →\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Survey Q e f L b →\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K L",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaSurvey.lean",
+      "line": 51,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.survey_calibration",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Mobile Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Survey Q e f K b ↔\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.Calibration Q e K b",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaSurvey.lean",
+      "line": 56,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.survey_replay",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Mobile Q e f i →\n    ∀ {b : Bool},\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Survey Q e f K b →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.AreaReplay Q e b K",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaSurvey.lean",
+      "line": 61,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.survey_state",
+      "statement": "∀ {X : Type} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.State K ↔\n    ∃ e f b,\n      have Q := Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.TableEdges K;\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.Planar Q e f ∧\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Survey Q e f K b",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTest.lean",
+      "line": 39,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.mirror_value",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidencePlane.Opposite Q e f x y → Concise.NativeIncidencePlane.Opposite Q e f x z → y = z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTest.lean",
+      "line": 44,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.mirror_reverse",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidencePlane.Opposite Q e f x y → Concise.NativeIncidencePlane.Opposite Q e f y x",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTest.lean",
+      "line": 48,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.mirror_form",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i h : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidencePlane.Radial Q e h →\n        ∃ u t,\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.form Q e b u e t ∧\n            Concise.NativeIncidencePlane.Opposite Q e f h t",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTranspose.lean",
+      "line": 19,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_turn_cube",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i j : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Basis.Turning Q e f i →\n    Concise.NativeIncidencePlane.Opposite Q e f i j →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Cube Q e i j",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTranspose.lean",
+      "line": 31,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_witness",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i j : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Mobile Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Basis.Turning Q e f j →\n      ∀ (b : Bool),\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n          ∃ x k,\n            Concise.NativeIncidencePlane.Radial Q e x ∧\n              Concise.NativeIncidencePlane.Opposite Q e f j k ∧\n                j ≠ k ∧\n                  Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.form Q e b x e j ∧\n                    Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.form Q e b e x k ∧\n                      if b = true then\n                        K x e k ∧ Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K x e j\n                      else\n                        K x e j ∧ Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K x e k",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTranspose.lean",
+      "line": 50,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_distinct",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i j : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Mobile Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Basis.Turning Q e f j →\n      ∀ (b : Bool),\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n          ∃ x z,\n            Concise.NativeIncidencePlane.Radial Q e x ∧\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K x e z ∧\n                ¬Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b x e z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTranspose.lean",
+      "line": 60,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_fails",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i j : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Mobile Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Basis.Turning Q e f j →\n      ∀ (b : Bool),\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n          ¬Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K)\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTranspose.lean",
+      "line": 65,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_volume",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i j : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Mobile Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Basis.Turning Q e f j →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e true) →\n        ∃ x k,\n          Concise.NativeIncidencePlane.Radial Q e x ∧\n            Concise.NativeIncidencePlane.Opposite Q e f j k ∧\n              j ≠ k ∧\n                K x e k ∧\n                  Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K x e j ∧\n                    Concise.NativeIncidenceDiagram.Volume Q e f x e k ∧\n                      ¬Concise.NativeIncidenceDiagram.Volume Q e f x e j",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTranspose.lean",
+      "line": 77,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_obstruction",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Mobile Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Generated\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K) ↔\n          ∀ (x y : X), Concise.NativeIncidencePlane.Conjugate Q e f x y → x = y)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTranspose.lean",
+      "line": 82,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_not_generated",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i j : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Mobile Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Basis.Turning Q e f j →\n      ∀ (b : Bool),\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n          ¬Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Generated\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTranspose.lean",
+      "line": 88,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_counterexample",
+      "statement": "∀ {X : Type} {K : X → X → X → Prop} {S : X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Raw K →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.TableSelected K S →\n      (∀ (x z : X),\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.ConstantRow K x z ↔\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.ConstantRow\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K) x z) ∧\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Pole K ↔\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Pole\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K)) ∧\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Equivalent\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.TableEdges K)\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.TableEdges\n                (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K)) ∧\n            (∀ (T : X → X → Prop),\n                Concise.NativeIncidenceDiagram.LocalBook.Profile.TableAction K T ↔\n                  Concise.NativeIncidenceDiagram.LocalBook.Profile.TableAction\n                    (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K) T) ∧\n              (∀ (T : X → X → Prop),\n                  Concise.NativeIncidenceDiagram.LocalBook.Profile.TableSelected K T ↔\n                    Concise.NativeIncidenceDiagram.LocalBook.Profile.TableSelected\n                      (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K) T) ∧\n                Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree\n                    (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Recompute\n                      (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K))\n                    K ∧\n                  (∃ x y z,\n                      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K x y z ∧\n                        ¬K x y z) ∧\n                    ¬Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Generated\n                          (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K) ∧\n                      ¬Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Raw\n                          (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeActions.lean",
+      "line": 15,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_keeps",
+      "statement": "∀ {X : Type} {K : X → X → X → Prop} {S : X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.KeepsLabels K S ↔\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.KeepsLabels\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K) S",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeActions.lean",
+      "line": 21,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_actions",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n        ∀ (S : X → X → Prop),\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.TableAction K S ↔\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.TableAction\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K) S",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeActions.lean",
+      "line": 29,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_selected",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n        ∀ (S : X → X → Prop),\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.TableSelected K S ↔\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.TableSelected\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K) S",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeActions.lean",
+      "line": 43,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_movable",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n        ∀ (x y : X),\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Movable K x y ↔\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Movable\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K) x y",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeActions.lean",
+      "line": 46,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_projects",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Projects Q e\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeActions.lean",
+      "line": 54,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_probes",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.HitRule Q\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K) ∧\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.SilentRule Q\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeActions.lean",
+      "line": 60,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_diagonal",
+      "statement": "∀ {X : Type} {x y : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Diagonal K x y ↔\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Diagonal\n      (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K) x y",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeLabels.lean",
+      "line": 20,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_cube",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z w : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidencePlane.Conjugate Q e f x y →\n      Concise.NativeIncidencePlane.Conjugate Q e f z w →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Cube Q e x z →\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Cube Q e y w",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeLabels.lean",
+      "line": 29,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_dual",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z w : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ {b : Bool},\n      Concise.NativeIncidencePlane.Conjugate Q e f z w →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b x y z →\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b y x w",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeLabels.lean",
+      "line": 51,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_label",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i z w : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n        Concise.NativeIncidencePlane.Conjugate Q e f z w →\n          ∀ (x y : X), K x y z ↔ Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K x y w",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeLabels.lean",
+      "line": 57,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_value",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n        ∀ (x y : X),\n          Concise.NativeIncidenceDiagram.AxisValue Q e\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K x y)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeLabels.lean",
+      "line": 61,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_star",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z w : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n        K x y z →\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K x y w →\n            Concise.NativeIncidencePlane.Conjugate Q e f z w",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeLabels.lean",
+      "line": 68,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_constant",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n        ∀ (x z : X),\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.ConstantRow\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K) x z ↔\n            Concise.NativeIncidencePlane.Origin Q x ∧ z = e",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeLabels.lean",
+      "line": 80,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_rows",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n        ∀ (x z : X),\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.ConstantRow K x z ↔\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.ConstantRow\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K) x z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeLabels.lean",
+      "line": 84,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_kernel",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Equivalent\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.KernelEdges K)\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.KernelEdges\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K))",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeLabels.lean",
+      "line": 100,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_pole",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Pole K ↔\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Pole\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K))",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeLabels.lean",
+      "line": 104,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_edges",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Equivalent\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.TableEdges K)\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.TableEdges\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K))",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeLabels.lean",
+      "line": 109,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_incidence",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Equivalent Q\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.TableEdges\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K))",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeTest.lean",
+      "line": 20,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_entry",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e x y z w u : X} {b : Bool},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.form Q e b x y u →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Cube Q e u z →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.ReadLabel Q e b z w →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b x y w",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeTest.lean",
+      "line": 26,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_common_cube",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ {b : Bool},\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.form Q e b x y u →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective.form Q e b y x v →\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b x y z →\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b y x z →\n              ∃ t,\n                Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Cube Q e u t ∧\n                  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Cube Q e v t",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeTest.lean",
+      "line": 44,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_shift_test",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.ScaleTest Q e\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K) b →\n          Concise.NativeIncidencePlane.Conjugate Q e f x y →\n            ∃ z,\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Cube Q e x z ∧\n                Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Cube Q e y z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeTest.lean",
+      "line": 51,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_scale_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n        (∀ (x : X), ¬Q x x) →\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.ScaleTest Q e\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K) b ↔\n            ∀ (x y : X), Concise.NativeIncidencePlane.Conjugate Q e f x y → x = y)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeTest.lean",
+      "line": 71,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_agree_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n        (∀ (x : X), ¬Q x x) →\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K)\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) ↔\n            ∀ (x y : X), Concise.NativeIncidencePlane.Conjugate Q e f x y → x = y)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeTest.lean",
+      "line": 78,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_recompute",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n        ¬Q e e →\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Recompute\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K))\n            K",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaTransposeTest.lean",
+      "line": 100,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.transpose_generated_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {K : X → X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (b : Bool),\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree K\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b) →\n        ¬Q e e →\n          (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Generated\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K) ↔\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Agree\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Transposed K)\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Dual Q e b))",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaUnique.lean",
+      "line": 27,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.slope_single",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y w a u v h : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.Shift Q e f x y h →\n      Concise.NativeIncidenceDiagram.Scale Q e f h a x →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Slope Q e f y h a w v →\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Slope Q e f y h a w u →\n            Concise.NativeIncidenceDiagram.LocalBook.SameRow Q v u",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaUnique.lean",
+      "line": 46,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.slope_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y w a v h : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.Shift Q e f x y h →\n      Concise.NativeIncidenceDiagram.Scale Q e f h a x →\n        (Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.Slope Q e f y h a w v ↔\n          Concise.NativeIncidenceDiagram.Stretch Q e f x y w v)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaVolume.lean",
+      "line": 19,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.volume_cross",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z w a b c u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidencePlane.Times Q e f a x u →\n      Concise.NativeIncidencePlane.Times Q e f b y v →\n        Concise.NativeIncidencePlane.Times Q e f x y z →\n          Concise.NativeIncidencePlane.Times Q e f a b c →\n            Concise.NativeIncidencePlane.Times Q e f u v w → Concise.NativeIncidencePlane.Times Q e f c z w",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaVolume.lean",
+      "line": 35,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.volume_factor",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z a b u v l k h s t : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ {A B C D r m n : X},\n      Concise.NativeIncidencePlane.Times Q e f a u r →\n        Concise.NativeIncidencePlane.Times Q e f b v t →\n          Concise.NativeIncidencePlane.Times Q e f b u m →\n            Concise.NativeIncidencePlane.Times Q e f a v n →\n              Concise.NativeIncidencePlane.Plus Q e f r t s →\n                Concise.NativeIncidencePlane.Plus Q e f e s h →\n                  Concise.NativeIncidencePlane.Plus Q e f e r x →\n                    Concise.NativeIncidencePlane.Plus Q e f e t y →\n                      Concise.NativeIncidencePlane.Times Q e f h x A →\n                        Concise.NativeIncidencePlane.Times Q e f h m B →\n                          Concise.NativeIncidencePlane.Times Q e f h n C →\n                            Concise.NativeIncidencePlane.Times Q e f h y D →\n                              Concise.NativeIncidencePlane.Times Q e f A D l →\n                                Concise.NativeIncidencePlane.Times Q e f B C k →\n                                  (Concise.NativeIncidencePlane.Difference Q e f l k z ↔\n                                    Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Cube Q e h z)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaVolume.lean",
+      "line": 63,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.volume_shift_single",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y n h : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.Shift Q e f x y h →\n      Concise.NativeIncidenceDiagram.Shift Q e f x y n → h = n",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaVolume.lean",
+      "line": 72,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.volume_stretch",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y h : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.Shift Q e f x y h →\n      ∀ (w : X), ∃ z, Concise.NativeIncidenceDiagram.Stretch Q e f x y w z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaVolume.lean",
+      "line": 82,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.volume_entry",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z w a b c u h q : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.Shift Q e f x y h →\n      Concise.NativeIncidenceDiagram.Stretch Q e f x y w z →\n        Concise.NativeIncidencePlane.Pairing Q e f w y u →\n          Concise.NativeIncidencePlane.Pairing Q e f w q a →\n            Concise.NativeIncidencePlane.Pairing Q e f x q b →\n              Concise.NativeIncidencePlane.Pairing Q e f z q c →\n                ∃ v t,\n                  Concise.NativeIncidencePlane.Times Q e f b u v ∧\n                    Concise.NativeIncidencePlane.Plus Q e f a v t ∧\n                      Concise.NativeIncidencePlane.Times Q e f h t c",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaVolume.lean",
+      "line": 95,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.volume_det",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z w l k h q : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ {A B C D : X},\n      Concise.NativeIncidenceDiagram.Shift Q e f x y h →\n        Concise.NativeIncidenceDiagram.Stretch Q e f x y e w →\n          Concise.NativeIncidenceDiagram.Stretch Q e f x y f q →\n            Concise.NativeIncidencePlane.Grid Q e f A B w →\n              Concise.NativeIncidencePlane.Grid Q e f C D q →\n                Concise.NativeIncidencePlane.Times Q e f A D l →\n                  Concise.NativeIncidencePlane.Times Q e f B C k →\n                    (Concise.NativeIncidencePlane.Difference Q e f l k z ↔\n                      Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Cube Q e h z)",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaVolume.lean",
+      "line": 123,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.volume_area",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y w h q : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.Shift Q e f x y h →\n      Concise.NativeIncidenceDiagram.Stretch Q e f x y e w →\n        Concise.NativeIncidenceDiagram.Stretch Q e f x y f q →\n          ∀ (z : X),\n            Concise.NativeIncidenceDiagram.Area Q e f w q z ↔\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Cube Q e h z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaVolume.lean",
+      "line": 137,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.volume_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (x y z : X),\n      Concise.NativeIncidenceDiagram.Volume Q e f x y z ↔\n        ∃ h,\n          Concise.NativeIncidenceDiagram.Shift Q e f x y h ∧\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.Cube Q e h z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedge.lean",
+      "line": 17,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_expand",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x w a t u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidencePlane.Times Q e f a x u →\n      Concise.NativeIncidencePlane.Times Q e f x t v →\n        Concise.NativeIncidencePlane.Times Q e f a v w → Concise.NativeIncidencePlane.Times Q e f u t w",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedge.lean",
+      "line": 23,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_columns",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i k x y z a b d u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.Area Q e f x y d →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_vec Q e f a b x y z →\n        Concise.NativeIncidenceDiagram.Area Q e f x z u →\n          Concise.NativeIncidenceDiagram.Area Q e f y z v →\n            Concise.NativeIncidenceDiagram.Area Q e f y x k →\n              Concise.NativeIncidencePlane.Times Q e f b d u ∧ Concise.NativeIncidencePlane.Times Q e f a k v",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedge.lean",
+      "line": 36,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_change",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y w a b c d r s u l : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ {a' b' : X},\n      Concise.NativeIncidenceDiagram.Area Q e f x y d →\n        Concise.NativeIncidencePlane.Grid Q e f a b u →\n          Concise.NativeIncidencePlane.Grid Q e f a' b' w →\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_vec Q e f a b x y r →\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_vec Q e f a' b' x y s →\n                Concise.NativeIncidenceDiagram.Area Q e f u w l →\n                  Concise.NativeIncidenceDiagram.Area Q e f r s c →\n                    Concise.NativeIncidencePlane.Times Q e f d l c",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedge.lean",
+      "line": 60,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_image",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y w b c d r s u : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.Volume Q e f x y d →\n      Concise.NativeIncidenceDiagram.Stretch Q e f x y u r →\n        Concise.NativeIncidenceDiagram.Stretch Q e f x y w s →\n          Concise.NativeIncidenceDiagram.Area Q e f u w b →\n            Concise.NativeIncidenceDiagram.Area Q e f r s c → Concise.NativeIncidencePlane.Times Q e f d b c",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeBilinear.lean",
+      "line": 17,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_total",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (x y : X), ∃ z, Concise.NativeIncidenceDiagram.Area Q e f x y z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeBilinear.lean",
+      "line": 27,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_single",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.Area Q e f x y u → Concise.NativeIncidenceDiagram.Area Q e f x y v → u = v",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeBilinear.lean",
+      "line": 38,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_axis",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y t : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.Area Q e f x y t → Concise.NativeIncidencePlane.Radial Q e t",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeBilinear.lean",
+      "line": 43,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_frame",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.Area Q e f e f e",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeBilinear.lean",
+      "line": 50,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_self",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i o : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    ∀ (x : X), Concise.NativeIncidencePlane.Origin Q o → Concise.NativeIncidenceDiagram.Area Q e f x x o",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeBilinear.lean",
+      "line": 56,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_flip",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.Area Q e f x y u →\n      Concise.NativeIncidenceDiagram.Area Q e f y x v → Concise.NativeIncidencePlane.Opposite Q e f u v",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeBilinear.lean",
+      "line": 70,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_left",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i k x y z a b t u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_vec Q e f a b x y z →\n      Concise.NativeIncidenceDiagram.Area Q e f x k u →\n        Concise.NativeIncidenceDiagram.Area Q e f y k v →\n          Concise.NativeIncidenceDiagram.Area Q e f z k t →\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_mix Q e f a b u v t",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeBilinear.lean",
+      "line": 81,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_right",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i k x y z a b t u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_vec Q e f a b x y z →\n      Concise.NativeIncidenceDiagram.Area Q e f k x u →\n        Concise.NativeIncidenceDiagram.Area Q e f k y v →\n          Concise.NativeIncidenceDiagram.Area Q e f k z t →\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_mix Q e f a b u v t",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeLinear.lean",
+      "line": 21,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_axes",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f a b c : X},\n  Concise.NativeIncidencePlane.Times Q e f a b c →\n    Concise.NativeIncidencePlane.Radial Q e a ∧ Concise.NativeIncidencePlane.Radial Q e b",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeLinear.lean",
+      "line": 25,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_comp",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x w a t u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidencePlane.Times Q e f a x u →\n      Concise.NativeIncidencePlane.Times Q e f x t v →\n        Concise.NativeIncidencePlane.Times Q e f u t w → Concise.NativeIncidencePlane.Times Q e f a v w",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeLinear.lean",
+      "line": 31,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_mix_single",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y a b u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_mix Q e f a b x y u →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_mix Q e f a b x y v → u = v",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeLinear.lean",
+      "line": 40,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_mix_total",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y a b : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidencePlane.Radial Q e a →\n      Concise.NativeIncidencePlane.Radial Q e b →\n        Concise.NativeIncidencePlane.Radial Q e x →\n          Concise.NativeIncidencePlane.Radial Q e y →\n            ∃ z, Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_mix Q e f a b x y z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeLinear.lean",
+      "line": 49,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_mix_mul",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z a b r s t u : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_mix Q e f a b x y z →\n      Concise.NativeIncidencePlane.Times Q e f x t r →\n        Concise.NativeIncidencePlane.Times Q e f y t s →\n          Concise.NativeIncidencePlane.Times Q e f z t u →\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_mix Q e f a b r s u",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeLinear.lean",
+      "line": 59,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_mix_add",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z w a b r s t u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_mix Q e f a b x y z →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_mix Q e f a b r s t →\n        Concise.NativeIncidencePlane.Plus Q e f x r u →\n          Concise.NativeIncidencePlane.Plus Q e f y s v →\n            Concise.NativeIncidencePlane.Plus Q e f z t w →\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_mix Q e f a b u v w",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeLinear.lean",
+      "line": 71,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_mix_diff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z w a b r s t u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_mix Q e f a b x y z →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_mix Q e f a b r s t →\n        Concise.NativeIncidencePlane.Difference Q e f x r u →\n          Concise.NativeIncidencePlane.Difference Q e f y s v →\n            Concise.NativeIncidencePlane.Difference Q e f z t w →\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_mix Q e f a b u v w",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeVector.lean",
+      "line": 21,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_vec_intro",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z w a b r s t u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidencePlane.Grid Q e f u v x →\n      Concise.NativeIncidencePlane.Grid Q e f r s y →\n        Concise.NativeIncidencePlane.Grid Q e f t w z →\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_mix Q e f a b u r t →\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_mix Q e f a b v s w →\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_vec Q e f a b x y z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeVector.lean",
+      "line": 30,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_vec_frame",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i z a b : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidencePlane.Grid Q e f a b z →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_vec Q e f a b e f z",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeVector.lean",
+      "line": 38,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_vec_pair",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i k x y z a b t u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_vec Q e f a b x y z →\n      Concise.NativeIncidencePlane.Pairing Q e f x k u →\n        Concise.NativeIncidencePlane.Pairing Q e f y k v →\n          Concise.NativeIncidencePlane.Pairing Q e f z k t →\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_mix Q e f a b u v t",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeVector.lean",
+      "line": 54,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_vec_fixed",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i k x y z a b t u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_mix Q e f a b x y z →\n      Concise.NativeIncidenceDiagram.Scale Q e f x k u →\n        Concise.NativeIncidenceDiagram.Scale Q e f y k v →\n          Concise.NativeIncidenceDiagram.Scale Q e f z k t →\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_vec Q e f a b u v t",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeVector.lean",
+      "line": 64,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_vec_add",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z w a b r s t u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_vec Q e f a b x y z →\n      Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_vec Q e f a b r s w →\n        Concise.NativeIncidencePlane.AddPoint Q e f x r u →\n          Concise.NativeIncidencePlane.AddPoint Q e f y s v →\n            Concise.NativeIncidencePlane.AddPoint Q e f z w t →\n              Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_vec Q e f a b u v t",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeVector.lean",
+      "line": 74,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_vec_scale",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i k x y z a b t u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_vec Q e f a b x y z →\n      Concise.NativeIncidenceDiagram.Scale Q e f k x u →\n        Concise.NativeIncidenceDiagram.Scale Q e f k y v →\n          Concise.NativeIncidenceDiagram.Scale Q e f k z t →\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_vec Q e f a b u v t",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeVector.lean",
+      "line": 85,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_shift_single",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y r s : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.Shift Q e f x y r →\n      Concise.NativeIncidenceDiagram.Shift Q e f x y s → r = s",
+      "axioms": []
+    },
+    {
+      "file": "NativeAreaWedgeVector.lean",
+      "line": 93,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_stretch",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i j k x y z a b t u v : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.Seed.ReciprocalPanel Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_vec Q e f a b x y z →\n      Concise.NativeIncidenceDiagram.Stretch Q e f j k x u →\n        Concise.NativeIncidenceDiagram.Stretch Q e f j k y v →\n          Concise.NativeIncidenceDiagram.Stretch Q e f j k z t →\n            Concise.NativeIncidenceDiagram.LocalBook.Profile.AreaLaw.wedge_vec Q e f a b u v t",
+      "axioms": []
+    }
+  ]
+}

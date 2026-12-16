@@ -1,0 +1,634 @@
+{
+  "scope": "Explicit theorem declarations in the 13 native mathematical sources. Statements use Lean's pretty printer. The core inventory includes generated declarations.",
+  "source_theorems": 78,
+  "private": 13,
+  "axiom_distribution": {
+    "none": 78
+  },
+  "theorems": [
+    {
+      "file": "NativeCheckerEncode.lean",
+      "line": 14,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.encode",
+      "statement": "∀ {A B : Type} {R : A → B → Prop},\n  (∀ (a : A), ∃ b, R a b) →\n    ∀ (xs : List A), ∃ ys, Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Aligned R xs ys",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerEncode.lean",
+      "line": 26,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.number",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ (n : Nat), ∃ z, Concise.NativeIncidencePlane.Numeral Q e f n z",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerEncode.lean",
+      "line": 35,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.code",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ (xs : List Nat), ∃ ys, Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f xs ys",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerEncode.lean",
+      "line": 38,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.program",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ (T : Concise.NativeClosureProof.Table),\n      ∃ U, Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Encoded Q e f T U",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerGates.lean",
+      "line": 13,
+      "private": true,
+      "name": "_private.NativeCheckerGates.0.Concise.NativeIncidenceDiagram.LocalBook.PointCheck.outputs",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z a b s : X},\n  Concise.NativeIncidenceDiagram.PencilMoves Q e f →\n    Concise.NativeIncidenceDiagram.Reflection Q e f i →\n      Concise.NativeIncidenceDiagram.Projection Q e f →\n        Concise.NativeIncidencePlane.Plus Q e f x y s →\n          Concise.NativeIncidencePlane.Times Q e f x y a →\n            Concise.NativeIncidencePlane.Plus Q e f a b s →\n              (Concise.NativeIncidencePlane.Both Q e f x y z → z = a) ∧\n                (Concise.NativeIncidencePlane.EitherBit Q e f x y z → z = b)",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerGates.lean",
+      "line": 24,
+      "private": true,
+      "name": "_private.NativeCheckerGates.0.Concise.NativeIncidenceDiagram.LocalBook.PointCheck.read_pair",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X},\n  Concise.NativeIncidenceDiagram.PencilMoves Q e f →\n    Concise.NativeIncidenceDiagram.Reflection Q e f i →\n      Concise.NativeIncidenceDiagram.Projection Q e f →\n        Concise.NativeIncidencePlane.Bit Q e x →\n          Concise.NativeIncidencePlane.Bit Q e y →\n            ∀ (z : X),\n              (Concise.NativeIncidencePlane.Both Q e f x y z → (z = e ↔ x = e ∧ y = e)) ∧\n                (Concise.NativeIncidencePlane.EitherBit Q e f x y z → (z = e ↔ x = e ∨ y = e))",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerGates.lean",
+      "line": 66,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.pencil_gates",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.PencilMoves Q e f →\n    Concise.NativeIncidenceDiagram.Reflection Q e f i →\n      Concise.NativeIncidenceDiagram.Projection Q e f →\n        Concise.NativeIncidenceDiagram.LocalBook.PointCheck.GateRead Q e f",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerGates.lean",
+      "line": 71,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.direct_gates",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Pressure Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.GateRead Q e f",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerGates.lean",
+      "line": 74,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.direct_sound",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X}\n  {T : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X} {xs ys ks : List X},\n  Concise.NativeIncidenceDiagram.LocalBook.Pressure Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Accept Q e f T xs ys ks →\n      ∀ (V : X → Prop),\n        (∀ (r : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Step X),\n            r ∈ T → (∀ (x : X), x ∈ r.fst → V x) → V r.snd) →\n          (∀ (x : X), x ∈ xs → V x) → ∀ (y : X), y ∈ ys → V y",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerLookup.lean",
+      "line": 13,
+      "private": true,
+      "name": "_private.NativeCheckerLookup.0.Concise.NativeIncidenceDiagram.LocalBook.PointCheck.index_unique",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ {k n : Nat} {x : X},\n      Concise.NativeIncidencePlane.Numeral Q e f k x → Concise.NativeIncidencePlane.Numeral Q e f n x → k = n",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerLookup.lean",
+      "line": 32,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.locate_numeral",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {U : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X}\n  {x : X} {s : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Step X},\n  Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Locate Q e f U x s →\n    ∃ n, Concise.NativeIncidencePlane.Numeral Q e f n x",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerLookup.lean",
+      "line": 42,
+      "private": true,
+      "name": "_private.NativeCheckerLookup.0.Concise.NativeIncidenceDiagram.LocalBook.PointCheck.locate_count",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {T : Concise.NativeClosureProof.Table}\n  {U : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X} {x : X}\n  {s : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Step X},\n  Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Encoded Q e f T U →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Locate Q e f U x s →\n      ∃ k,\n        Concise.NativeIncidencePlane.Numeral Q e f k x ∧\n          ∃ r,\n            Concise.NativeIncidenceDiagram.LocalCheck.fetch T k = some r ∧\n              Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Line Q e f r s",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerLookup.lean",
+      "line": 54,
+      "private": true,
+      "name": "_private.NativeCheckerLookup.0.Concise.NativeIncidenceDiagram.LocalBook.PointCheck.point_unique",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ {k : Nat} {x y : X},\n      Concise.NativeIncidencePlane.Numeral Q e f k x → Concise.NativeIncidencePlane.Numeral Q e f k y → x = y",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerLookup.lean",
+      "line": 63,
+      "private": true,
+      "name": "_private.NativeCheckerLookup.0.Concise.NativeIncidenceDiagram.LocalBook.PointCheck.list_unique",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ {ks : List Nat} {xs ys : List X},\n      Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f ks xs →\n        Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f ks ys → xs = ys",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerLookup.lean",
+      "line": 75,
+      "private": true,
+      "name": "_private.NativeCheckerLookup.0.Concise.NativeIncidenceDiagram.LocalBook.PointCheck.line_unique",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ {r : Concise.NativeClosureProof.Rule}\n      {a s : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Step X},\n      Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Line Q e f r a →\n        Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Line Q e f r s → a = s",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerLookup.lean",
+      "line": 82,
+      "private": true,
+      "name": "_private.NativeCheckerLookup.0.Concise.NativeIncidenceDiagram.LocalBook.PointCheck.locate_of_fetch",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ {T : Concise.NativeClosureProof.Table}\n      {U : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X} {k : Nat} {x : X}\n      {s : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Step X},\n      Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Encoded Q e f T U →\n        Concise.NativeIncidencePlane.Numeral Q e f k x →\n          (∃ r,\n              Concise.NativeIncidenceDiagram.LocalCheck.fetch T k = some r ∧\n                Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Line Q e f r s) →\n            Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Locate Q e f U x s",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerLookup.lean",
+      "line": 102,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.locate_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ {T : Concise.NativeClosureProof.Table}\n      {U : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X} {k : Nat} {x : X}\n      {s : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Step X},\n      Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Encoded Q e f T U →\n        Concise.NativeIncidencePlane.Numeral Q e f k x →\n          (Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Locate Q e f U x s ↔\n            ∃ r,\n              Concise.NativeIncidenceDiagram.LocalCheck.fetch T k = some r ∧\n                Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Line Q e f r s)",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerReach.lean",
+      "line": 23,
+      "private": true,
+      "name": "_private.NativeCheckerReach.0.Concise.NativeIncidenceDiagram.LocalBook.PointCheck.within_push",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e x : X} {xs : List X},\n  Concise.NativeIncidencePlane.Radial Q e x →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Within Q e xs →\n      Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Within Q e (x :: xs)",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerReach.lean",
+      "line": 30,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.replay_rows",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {xs zs ks : List X}\n  {T : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X},\n  Concise.NativeIncidenceDiagram.LocalBook.PointCheck.RadialProgram Q e T →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Within Q e xs →\n      Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Replay Q e f T xs ks zs →\n        Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Within Q e zs ∧ ∀ (x : X), x ∈ xs → x ∈ zs",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerReach.lean",
+      "line": 42,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.replay_append",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {xs ys zs ks ls : List X}\n  {T : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X},\n  Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Replay Q e f T xs ks ys →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Replay Q e f T ys ls zs →\n      Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Replay Q e f T xs (ks ++ ls) zs",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerReach.lean",
+      "line": 56,
+      "private": true,
+      "name": "_private.NativeCheckerReach.0.Concise.NativeIncidenceDiagram.LocalBook.PointCheck.or_output",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X},\n  Concise.NativeIncidenceDiagram.PencilMoves Q e f →\n    Concise.NativeIncidenceDiagram.Reflection Q e f i →\n      Concise.NativeIncidencePlane.Bit Q e x →\n        Concise.NativeIncidencePlane.Bit Q e y →\n          ∃ z, Concise.NativeIncidencePlane.EitherBit Q e f x y z ∧ Concise.NativeIncidencePlane.Bit Q e z",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerReach.lean",
+      "line": 76,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.contains_output",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X} {xs : List X},\n  Concise.NativeIncidenceDiagram.PencilMoves Q e f →\n    Concise.NativeIncidenceDiagram.Reflection Q e f i →\n      Concise.NativeIncidencePlane.Radial Q e x →\n        Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Within Q e xs →\n          ∃ z,\n            Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Contains Q e f x xs z ∧\n              Concise.NativeIncidencePlane.Bit Q e z",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerReach.lean",
+      "line": 89,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.locate_exists",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X}\n  {T : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X}\n  {a : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Step X},\n  Concise.NativeIncidenceDiagram.PencilMoves Q e f →\n    Concise.NativeIncidenceDiagram.Reflection Q e f i →\n      a ∈ T →\n        ∃ k,\n          Concise.NativeIncidencePlane.Radial Q e k ∧\n            Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Locate Q e f T k a",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerReach.lean",
+      "line": 100,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.cover_of_subset",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {xs ys : List X},\n  Concise.NativeIncidenceDiagram.PencilMoves Q e f →\n    Concise.NativeIncidenceDiagram.Reflection Q e f i →\n      Concise.NativeIncidenceDiagram.Projection Q e f →\n        Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Within Q e xs →\n          (∀ (y : X), y ∈ ys → y ∈ xs) →\n            Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Covers Q e f xs ys e",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerReach.lean",
+      "line": 113,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.replay_weaken",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {xs ys zs ks : List X}\n  {T : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X},\n  Concise.NativeIncidenceDiagram.PencilMoves Q e f →\n    Concise.NativeIncidenceDiagram.Reflection Q e f i →\n      Concise.NativeIncidenceDiagram.Projection Q e f →\n        Concise.NativeIncidenceDiagram.LocalBook.PointCheck.RadialProgram Q e T →\n          Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Replay Q e f T xs ks zs →\n            Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Within Q e ys →\n              (∀ (x : X), x ∈ xs → x ∈ ys) →\n                ∃ ws,\n                  Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Replay Q e f T ys ks ws ∧\n                    ∀ (z : X), z ∈ zs → z ∈ ws",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerReach.lean",
+      "line": 136,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.gather",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {xs ys : List X}\n  {T : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X},\n  Concise.NativeIncidenceDiagram.PencilMoves Q e f →\n    Concise.NativeIncidenceDiagram.Reflection Q e f i →\n      Concise.NativeIncidenceDiagram.Projection Q e f →\n        Concise.NativeIncidenceDiagram.LocalBook.PointCheck.RadialProgram Q e T →\n          Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Within Q e xs →\n            (∀ (y : X), y ∈ ys → Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Reached Q e f T xs y) →\n              ∃ ks zs,\n                Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Replay Q e f T xs ks zs ∧\n                  ∀ (y : X), y ∈ ys → y ∈ zs",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerReach.lean",
+      "line": 151,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.reached_closed",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {xs : List X}\n  {T : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X}\n  {a : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Step X},\n  Concise.NativeIncidenceDiagram.PencilMoves Q e f →\n    Concise.NativeIncidenceDiagram.Reflection Q e f i →\n      Concise.NativeIncidenceDiagram.Projection Q e f →\n        Concise.NativeIncidenceDiagram.LocalBook.PointCheck.RadialProgram Q e T →\n          Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Within Q e xs →\n            a ∈ T →\n              (∀ (y : X),\n                  y ∈ a.fst → Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Reached Q e f T xs y) →\n                Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Reached Q e f T xs a.snd",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerReach.lean",
+      "line": 158,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.point_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {xs : List X}\n  {T : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X},\n  Concise.NativeIncidenceDiagram.PencilMoves Q e f →\n    Concise.NativeIncidenceDiagram.Reflection Q e f i →\n      Concise.NativeIncidenceDiagram.Projection Q e f →\n        Concise.NativeIncidenceDiagram.LocalBook.PointCheck.RadialProgram Q e T →\n          Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Within Q e xs →\n            ∀ (ys : List X),\n              (∃ ks, Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Accept Q e f T xs ys ks) ↔\n                ∀ (V : X → Prop),\n                  (∀ (a : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Step X),\n                      a ∈ T → (∀ (x : X), x ∈ a.fst → V x) → V a.snd) →\n                    (∀ (x : X), x ∈ xs → V x) → ∀ (y : X), y ∈ ys → V y",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerRepair.lean",
+      "line": 26,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.repair",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ {V : Concise.NativeClosureProof.Interpretation} {T : Concise.NativeClosureProof.Table}\n      {r : Concise.NativeClosureProof.Rule},\n      Concise.NativeClosureProof.Models V T →\n        r ∈ T →\n          ¬r.snd ∈ r.fst →\n            Concise.NativeClosureProof.Holds V r.fst →\n              Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Repair Q e f V T r",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerRepair.lean",
+      "line": 38,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Repair.conclusion",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Pressure Q e f i →\n    ∀ {V : Concise.NativeClosureProof.Interpretation} {T : Concise.NativeClosureProof.Table}\n      {r : Concise.NativeClosureProof.Rule},\n      Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Repair Q e f V T r → V r.snd",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerRepair.lean",
+      "line": 44,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.table_model",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n      (Concise.NativeIncidenceDiagram.LocalBook.PointCheck.strengthened Q e f i) →\n    ∀ (n : Nat),\n      Concise.NativeClosureProof.Models\n        (Concise.NativeIncidenceDiagram.LocalBook.PointCheck.strengthened Q e f i)\n        (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n).table",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerRepair.lean",
+      "line": 48,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.every_instruction",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n      (Concise.NativeIncidenceDiagram.LocalBook.PointCheck.strengthened Q e f i) →\n    ∀ {r : Concise.NativeClosureProof.Rule},\n      Concise.NativeIncidenceDiagram.LocalBook.Listed r →\n        ∃ n,\n          Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Repair Q e f\n              (Concise.NativeIncidenceDiagram.LocalBook.PointCheck.strengthened Q e f i)\n              (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n).table r ∧\n            Concise.NativeIncidenceDiagram.LocalBook.PointCheck.strengthened Q e f i\n              (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n).count",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerRepair.lean",
+      "line": 59,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.restore",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} (n : Nat),\n  have s := Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n;\n  have t := Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n.succ;\n  Concise.NativeClosureProof.Holds (Concise.NativeIncidenceDiagram.LocalBook.PointCheck.strengthened Q e f i)\n      (Concise.NativeIncidenceDiagram.LocalBook.Before s.count) →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Repair Q e f\n        (Concise.NativeIncidenceDiagram.LocalBook.PointCheck.strengthened Q e f i) t.table\n        (Concise.NativeIncidenceDiagram.LocalBook.Before s.count, s.count) ∧\n      s.assertion Q e f i ∧ Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Verified Q e f s.table",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerReplay.lean",
+      "line": 19,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.keys",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {U : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X}\n  {us vs ks : List X},\n  Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Accept Q e f U us vs ks →\n    ∃ p, Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f p ks",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerReplay.lean",
+      "line": 31,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.unique_code",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {us : List X} {xs ys : List Nat},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f xs us →\n      Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f ys us → xs = ys",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerReplay.lean",
+      "line": 42,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.accepts_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X}\n  {U : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X} {us vs ks : List X}\n  {T : Concise.NativeClosureProof.Table} {xs ys p : List Nat},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Encoded Q e f T U →\n      Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f xs us →\n        Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f ys vs →\n          Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f p ks →\n            (Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Accept Q e f U us vs ks ↔\n              Concise.NativeIncidenceDiagram.LocalCheck.check T (xs, ys) p = true)",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerReplay.lean",
+      "line": 63,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.exact_replay",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X}\n  {U : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X} {us vs : List X}\n  {T : Concise.NativeClosureProof.Table} {xs ys : List Nat},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Encoded Q e f T U →\n      Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f xs us →\n        Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f ys vs →\n          ((∃ ks, Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Accept Q e f U us vs ks) ↔\n            ∃ p, Concise.NativeIncidenceDiagram.LocalCheck.check T (xs, ys) p = true)",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerReplay.lean",
+      "line": 74,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.complete",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X}\n  {U : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X} {us vs : List X}\n  {T : Concise.NativeClosureProof.Table} {xs ys : List Nat},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Encoded Q e f T U →\n      Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f xs us →\n        Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f ys vs →\n          ((∃ ks, Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Accept Q e f U us vs ks) ↔\n            Concise.NativeClosureProof.Entails T (xs, ys))",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerReplay.lean",
+      "line": 78,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.on_points",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X}\n  {U : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X} {us vs : List X}\n  {T : Concise.NativeClosureProof.Table} {xs ys : List Nat},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Encoded Q e f T U →\n      Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f xs us →\n        Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f ys vs →\n          ((∃ ks, Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Accept Q e f U us vs ks) ↔\n            Concise.NativeIncidenceDiagram.LocalBook.Forced Q e f\n              (Concise.NativeIncidenceDiagram.LocalBook.Formula.consequence T (xs, ys)))",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerReturn.lean",
+      "line": 20,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.member",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f x : X} {us : List X} {xs : List Nat},\n  Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f xs us →\n    x ∈ us → ∃ k, k ∈ xs ∧ Concise.NativeIncidencePlane.Numeral Q e f k x",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerReturn.lean",
+      "line": 32,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.name_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X} {V : Concise.NativeClosureProof.Interpretation} {n : Nat},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Numeral Q e f n x →\n      (Concise.NativeIncidenceDiagram.LocalBook.PointCheck.names Q e f V x ↔ V n)",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerReturn.lean",
+      "line": 38,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.names_hold",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {us : List X} {xs : List Nat}\n  {V : Concise.NativeClosureProof.Interpretation},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f xs us →\n      ((∀ (x : X), x ∈ us → Concise.NativeIncidenceDiagram.LocalBook.PointCheck.names Q e f V x) ↔\n        Concise.NativeClosureProof.Holds V xs)",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerReturn.lean",
+      "line": 54,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.names_valid",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X}\n  {U : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X} {T : Concise.NativeClosureProof.Table}\n  {V : Concise.NativeClosureProof.Interpretation},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Encoded Q e f T U →\n      Concise.NativeClosureProof.Models V T →\n        ∀ (r : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Step X),\n          r ∈ U →\n            (∀ (x : X), x ∈ r.fst → Concise.NativeIncidenceDiagram.LocalBook.PointCheck.names Q e f V x) →\n              Concise.NativeIncidenceDiagram.LocalBook.PointCheck.names Q e f V r.snd",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerReturn.lean",
+      "line": 66,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.name_missing",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X} {us : List X} {xs : List Nat} {n : Nat},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f xs us →\n      Concise.NativeIncidencePlane.Numeral Q e f n x → ¬n ∈ xs → ¬x ∈ us",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSignals.lean",
+      "line": 14,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.numeral_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ {m n : Nat} {x y : X},\n      Concise.NativeIncidencePlane.Numeral Q e f m x →\n        Concise.NativeIncidencePlane.Numeral Q e f n y → (x = y ↔ m = n)",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSignals.lean",
+      "line": 42,
+      "private": true,
+      "name": "_private.NativeCheckerSignals.0.Concise.NativeIncidenceDiagram.LocalBook.PointCheck.same_signal",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i o x y : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Origin Q o →\n      ∀ {m n : Nat},\n        Concise.NativeIncidencePlane.Numeral Q e f m x →\n          Concise.NativeIncidencePlane.Numeral Q e f n y →\n            ∀ (z : X),\n              Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Same Q e x y z ↔\n                z = Concise.NativeIncidenceDiagram.LocalBook.signal o e (decide (m = n))",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSignals.lean",
+      "line": 55,
+      "private": true,
+      "name": "_private.NativeCheckerSignals.0.Concise.NativeIncidenceDiagram.LocalBook.PointCheck.contains_signal",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i o x : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Origin Q o →\n      ∀ {m : Nat} {xs : List Nat} {us : List X},\n        Concise.NativeIncidencePlane.Numeral Q e f m x →\n          Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f xs us →\n            ∀ (z : X),\n              Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Contains Q e f x us z ↔\n                z =\n                  Concise.NativeIncidenceDiagram.LocalBook.signal o e\n                    (Concise.NativeIncidenceDiagram.LocalCheck.present m xs)",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSignals.lean",
+      "line": 73,
+      "private": true,
+      "name": "_private.NativeCheckerSignals.0.Concise.NativeIncidenceDiagram.LocalBook.PointCheck.covers_signal",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i o : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidencePlane.Origin Q o →\n      ∀ {xs ys : List Nat} {us vs : List X},\n        Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f xs us →\n          Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f ys vs →\n            ∀ (z : X),\n              Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Covers Q e f us vs z ↔\n                z =\n                  Concise.NativeIncidenceDiagram.LocalBook.signal o e\n                    (Concise.NativeIncidenceDiagram.LocalCheck.includes xs ys)",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSignals.lean",
+      "line": 89,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.covers_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ {xs ys : List Nat} {us vs : List X},\n      Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f xs us →\n        Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Coded Q e f ys vs →\n          (Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Covers Q e f us vs e ↔\n            Concise.NativeIncidenceDiagram.LocalCheck.includes xs ys = true)",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSolution.lean",
+      "line": 23,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.criterion",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Pressure Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Criterion Q e f",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSolution.lean",
+      "line": 29,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.comparable",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} (j : Nat),\n  Concise.NativeIncidenceDiagram.LocalBook.PointCheck.meaning Q e f i j ↔\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.strengthened Q e f i j",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSolution.lean",
+      "line": 34,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.unchanged",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} (j : Nat),\n  Concise.NativeIncidenceDiagram.LocalBook.PointCheck.meaning Q e f i j ↔\n    Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i j",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSolution.lean",
+      "line": 37,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.fixed_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n      (Concise.NativeIncidenceDiagram.LocalBook.PointCheck.meaning Q e f i) ↔\n    Concise.NativeIncidenceDiagram.LocalBook.Pressure Q e f i",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSolution.lean",
+      "line": 41,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.certificate_at",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} (n : Nat),\n  have s := Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n;\n  Concise.NativeIncidenceDiagram.LocalBook.PointCheck.meaning Q e f i s.count ↔\n    s.assertion Q e f i ∧\n      Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Verified Q e f s.table ∧\n        Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Criterion Q e f",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSolution.lean",
+      "line": 47,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.transport_repair",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {V W : Concise.NativeClosureProof.Interpretation}\n  {T : Concise.NativeClosureProof.Table} {r : Concise.NativeClosureProof.Rule},\n  (∀ (j : Nat), V j ↔ W j) →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Repair Q e f V T r →\n      Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Repair Q e f W T r",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSolution.lean",
+      "line": 57,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.fold",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} (n : Nat),\n  have s := Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n;\n  have t := Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n.succ;\n  Concise.NativeClosureProof.Holds (Concise.NativeIncidenceDiagram.LocalBook.PointCheck.meaning Q e f i)\n      (Concise.NativeIncidenceDiagram.LocalBook.Before s.count) →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Repair Q e f\n        (Concise.NativeIncidenceDiagram.LocalBook.PointCheck.meaning Q e f i) t.table\n        (Concise.NativeIncidenceDiagram.LocalBook.Before s.count, s.count) ∧\n      Concise.NativeIncidenceDiagram.LocalBook.PointCheck.meaning Q e f i s.count",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSolution.lean",
+      "line": 70,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.feedback",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n      (Concise.NativeIncidenceDiagram.LocalBook.PointCheck.meaning Q e f i) →\n    Concise.NativeIncidenceDiagram.LocalBook.Membership Q e f i ∧\n      Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Criterion Q e f ∧\n        ∀ (r : Concise.NativeClosureProof.Rule),\n          Concise.NativeIncidenceDiagram.LocalBook.Listed r →\n            ∃ n,\n              Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Repair Q e f\n                  (Concise.NativeIncidenceDiagram.LocalBook.PointCheck.meaning Q e f i)\n                  (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n).table r ∧\n                Concise.NativeIncidenceDiagram.LocalBook.PointCheck.meaning Q e f i\n                  (Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n).count",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSound.lean",
+      "line": 19,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.gate_read",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.GateRead Q e f",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSound.lean",
+      "line": 42,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.locate_mem",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f x : X}\n  {T : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X}\n  {r : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Step X},\n  Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Locate Q e f T x r → r ∈ T",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSound.lean",
+      "line": 54,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.GateRead.same",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f x y z : X},\n  Concise.NativeIncidenceDiagram.LocalBook.PointCheck.GateRead Q e f →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Same Q e x y z → (z = e ↔ x = y)",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSound.lean",
+      "line": 59,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.GateRead.contains",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f x z : X} {xs : List X},\n  Concise.NativeIncidenceDiagram.LocalBook.PointCheck.GateRead Q e f →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Contains Q e f x xs z → (z = e ↔ x ∈ xs)",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSound.lean",
+      "line": 76,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.GateRead.covers",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f z : X} {xs ys : List X},\n  Concise.NativeIncidenceDiagram.LocalBook.PointCheck.GateRead Q e f →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Covers Q e f xs ys z →\n      (z = e ↔ ∀ (y : X), y ∈ ys → y ∈ xs)",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSound.lean",
+      "line": 90,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.GateRead.replay",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {xs ys ks : List X}\n  {T : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X},\n  Concise.NativeIncidenceDiagram.LocalBook.PointCheck.GateRead Q e f →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Replay Q e f T xs ks ys →\n      ∀ (V : X → Prop),\n        (∀ (r : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Step X),\n            r ∈ T → (∀ (x : X), x ∈ r.fst → V x) → V r.snd) →\n          (∀ (x : X), x ∈ xs → V x) → ∀ (y : X), y ∈ ys → V y",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSound.lean",
+      "line": 108,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.sound_of_gates",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {xs ys ks : List X}\n  {T : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X},\n  Concise.NativeIncidenceDiagram.LocalBook.PointCheck.GateRead Q e f →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Accept Q e f T xs ys ks →\n      ∀ (V : X → Prop),\n        (∀ (r : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Step X),\n            r ∈ T → (∀ (x : X), x ∈ r.fst → V x) → V r.snd) →\n          (∀ (x : X), x ∈ xs → V x) → ∀ (y : X), y ∈ ys → V y",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSound.lean",
+      "line": 114,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.contains_read",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x z : X} {xs : List X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Contains Q e f x xs z → (z = e ↔ x ∈ xs)",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSound.lean",
+      "line": 117,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.covers_read",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i z : X} {xs ys : List X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Covers Q e f xs ys z →\n      (z = e ↔ ∀ (y : X), y ∈ ys → y ∈ xs)",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSound.lean",
+      "line": 121,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.covers_subset",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {xs ys : List X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Covers Q e f xs ys e → ∀ (y : X), y ∈ ys → y ∈ xs",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSound.lean",
+      "line": 125,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.sound",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {xs ys ks : List X}\n  {T : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Accept Q e f T xs ys ks →\n      ∀ (V : X → Prop),\n        (∀ (r : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Step X),\n            r ∈ T → (∀ (x : X), x ∈ r.fst → V x) → V r.snd) →\n          (∀ (x : X), x ∈ xs → V x) → ∀ (y : X), y ∈ ys → V y",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSteps.lean",
+      "line": 16,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.final_test",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {U : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X}\n  {us vs : List X},\n  Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Accept Q e f U us vs [] ↔\n    Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Covers Q e f us vs e",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSteps.lean",
+      "line": 23,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.next_test",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f x : X}\n  {U : Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Program X} {us vs ks : List X},\n  Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Accept Q e f U us vs (x :: ks) ↔\n    ∃ s,\n      Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Locate Q e f U x s ∧\n        Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Covers Q e f us s.fst e ∧\n          Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Accept Q e f U (s.snd :: us) vs ks",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSteps.lean",
+      "line": 34,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.numbered_step",
+      "statement": "∀ {T : Concise.NativeClosureProof.Table} {k : Nat} {xs ys p : List Nat},\n  Concise.NativeIncidenceDiagram.LocalCheck.check T (xs, ys) (k :: p) = true ↔\n    ∃ r,\n      Concise.NativeIncidenceDiagram.LocalCheck.fetch T k = some r ∧\n        Concise.NativeIncidenceDiagram.LocalCheck.includes xs r.fst = true ∧\n          Concise.NativeIncidenceDiagram.LocalCheck.check T (r.snd :: xs, ys) p = true",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerSteps.lean",
+      "line": 58,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.code_line",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ (r : Concise.NativeClosureProof.Rule),\n      ∃ s, Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Line Q e f r s",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerStrength.lean",
+      "line": 31,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.verified",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.Three Q e f i →\n    ∀ (T : Concise.NativeClosureProof.Table),\n      Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Verified Q e f T",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerStrength.lean",
+      "line": 43,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.agree",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} (j : Nat),\n  Concise.NativeIncidenceDiagram.LocalBook.PointCheck.strengthened Q e f i j ↔\n    Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i j",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerStrength.lean",
+      "line": 48,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.assertion",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} (n : Nat),\n  have s := Concise.NativeIncidenceDiagram.LocalBook.levels Q e f i n;\n  Concise.NativeIncidenceDiagram.LocalBook.PointCheck.strengthened Q e f i s.count ↔\n    s.assertion Q e f i ∧ Concise.NativeIncidenceDiagram.LocalBook.PointCheck.Verified Q e f s.table",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerStrength.lean",
+      "line": 54,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.move_support",
+      "statement": "∀ {V W : Concise.NativeClosureProof.Interpretation},\n  (∀ (j : Nat), V j ↔ W j) →\n    Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation V →\n      Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation W",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerStrength.lean",
+      "line": 64,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.same_solutions",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n      (Concise.NativeIncidenceDiagram.LocalBook.PointCheck.strengthened Q e f i) ↔\n    Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n      (Concise.NativeIncidenceDiagram.LocalBook.unionMeaning Q e f i)",
+      "axioms": []
+    },
+    {
+      "file": "NativeCheckerStrength.lean",
+      "line": 68,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.LocalBook.PointCheck.geometric_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.LocalBook.InfiniteEquation\n      (Concise.NativeIncidenceDiagram.LocalBook.PointCheck.strengthened Q e f i) ↔\n    Concise.NativeIncidenceDiagram.LocalBook.Pressure Q e f i",
+      "axioms": []
+    }
+  ]
+}

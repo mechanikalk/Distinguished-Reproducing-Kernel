@@ -1,0 +1,185 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-section-completion/completed-geometry/NativeCompletedDatumBridge.lean:16:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'NativeCauchyScalarInverse.inverse', which is 'noncomputable'
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-section-completion/completed-geometry/NativeCompletedDatumBridge.lean:44:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  embed (-?a)
+in the target expression
+  embed (NativeGaussianRational.neg (NativeGaussianRational.mul delta (NativeGaussianRational.star x.snd))) =
+    -embed delta * star (embed x.snd)
+
+case fst
+delta : NativeGaussianRational.Scalar
+x : NativeDatumPointGeometry.Point
+⊢ embed (NativeGaussianRational.neg (NativeGaussianRational.mul delta (NativeGaussianRational.star x.snd))) =
+    -embed delta * star (embed x.snd)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-section-completion/completed-geometry/NativeCompletedDatumBridge.lean:63:42: error: Tactic `rfl` failed: The left-hand side
+  embed
+    (if false = true then
+      NativeGaussianRational.mul
+        (NativeGaussianRational.mul
+          (NativeGaussianRational.add NativeGaussianRational.one
+            (NativeGaussianRational.add (NativeGaussianRational.mul x.fst (NativeGaussianRational.star y.fst))
+              (NativeGaussianRational.mul x.snd (NativeGaussianRational.star y.snd))))
+          (NativeGaussianRational.add NativeGaussianRational.one
+            (NativeGaussianRational.add (NativeGaussianRational.mul x.fst (NativeGaussianRational.star y.fst))
+              (NativeGaussianRational.mul x.snd (NativeGaussianRational.star y.snd)))))
+        (NativeGaussianRational.add NativeGaussianRational.one
+          (NativeGaussianRational.add (NativeGaussianRational.mul x.fst (NativeGaussianRational.star y.fst))
+            (NativeGaussianRational.mul x.snd (NativeGaussianRational.star y.snd))))
+    else
+      NativeGaussianRational.inv
+        (NativeGaussianRational.mul
+          (NativeGaussianRational.mul
+            (NativeGaussianRational.add NativeGaussianRational.one
+              (NativeGaussianRational.neg
+                (NativeGaussianRational.add (NativeGaussianRational.mul x.fst (NativeGaussianRational.star y.fst))
+                  (NativeGaussianRational.mul x.snd (NativeGaussianRational.star y.snd)))))
+            (NativeGaussianRational.add NativeGaussianRational.one
+              (NativeGaussianRational.neg
+                (NativeGaussianRational.add (NativeGaussianRational.mul x.fst (NativeGaussianRational.star y.fst))
+                  (NativeGaussianRational.mul x.snd (NativeGaussianRational.star y.snd))))))
+          (NativeGaussianRational.add NativeGaussianRational.one
+            (NativeGaussianRational.neg
+              (NativeGaussianRational.add (NativeGaussianRational.mul x.fst (NativeGaussianRational.star y.fst))
+                (NativeGaussianRational.mul x.snd (NativeGaussianRational.star y.snd)))))))
+is not definitionally equal to the right-hand side
+  if false = true then
+    NativeCauchyScalars.mul
+      (NativeCauchyScalars.mul
+        (NativeCauchyScalars.add 1
+          (NativeCauchyScalars.add (NativeCauchyScalars.mul (embed x.fst) (star (embed y.fst)))
+            (NativeCauchyScalars.mul (embed x.snd) (star (embed y.snd)))))
+        (NativeCauchyScalars.add 1
+          (NativeCauchyScalars.add (NativeCauchyScalars.mul (embed x.fst) (star (embed y.fst)))
+            (NativeCauchyScalars.mul (embed x.snd) (star (embed y.snd))))))
+      (NativeCauchyScalars.add 1
+        (NativeCauchyScalars.add (NativeCauchyScalars.mul (embed x.fst) (star (embed y.fst)))
+          (NativeCauchyScalars.mul (embed x.snd) (star (embed y.snd)))))
+  else
+    NativeCauchyScalarInverse.inverse
+      (NativeCauchyScalars.mul
+        (NativeCauchyScalars.mul
+          (NativeCauchyScalars.add 1
+            (NativeCauchyScalars.neg
+              (NativeCauchyScalars.add (NativeCauchyScalars.mul (embed x.fst) (star (embed y.fst)))
+                (NativeCauchyScalars.mul (embed x.snd) (star (embed y.snd))))))
+          (NativeCauchyScalars.add 1
+            (NativeCauchyScalars.neg
+              (NativeCauchyScalars.add (NativeCauchyScalars.mul (embed x.fst) (star (embed y.fst)))
+                (NativeCauchyScalars.mul (embed x.snd) (star (embed y.snd)))))))
+        (NativeCauchyScalars.add 1
+          (NativeCauchyScalars.neg
+            (NativeCauchyScalars.add (NativeCauchyScalars.mul (embed x.fst) (star (embed y.fst)))
+              (NativeCauchyScalars.mul (embed x.snd) (star (embed y.snd)))))))
+
+case false
+x y : NativeDatumPointGeometry.Point
+hi :
+  ∀ (a : NativeGaussianRational.Scalar),
+    embed (NativeGaussianRational.inv a) = NativeCauchyScalarInverse.inverse (embed a)
+⊢ embed
+      (if false = true then
+        NativeGaussianRational.mul
+          (NativeGaussianRational.mul
+            (NativeGaussianRational.add NativeGaussianRational.one
+              (NativeGaussianRational.add (NativeGaussianRational.mul x.fst (NativeGaussianRational.star y.fst))
+                (NativeGaussianRational.mul x.snd (NativeGaussianRational.star y.snd))))
+            (NativeGaussianRational.add NativeGaussianRational.one
+              (NativeGaussianRational.add (NativeGaussianRational.mul x.fst (NativeGaussianRational.star y.fst))
+                (NativeGaussianRational.mul x.snd (NativeGaussianRational.star y.snd)))))
+          (NativeGaussianRational.add NativeGaussianRational.one
+            (NativeGaussianRational.add (NativeGaussianRational.mul x.fst (NativeGaussianRational.star y.fst))
+              (NativeGaussianRational.mul x.snd (NativeGaussianRational.star y.snd))))
+      else
+        NativeGaussianRational.inv
+          (NativeGaussianRational.mul
+            (NativeGaussianRational.mul
+              (NativeGaussianRational.add NativeGaussianRational.one
+                (NativeGaussianRational.neg
+                  (NativeGaussianRational.add (NativeGaussianRational.mul x.fst (NativeGaussianRational.star y.fst))
+                    (NativeGaussianRational.mul x.snd (NativeGaussianRational.star y.snd)))))
+              (NativeGaussianRational.add NativeGaussianRational.one
+                (NativeGaussianRational.neg
+                  (NativeGaussianRational.add (NativeGaussianRational.mul x.fst (NativeGaussianRational.star y.fst))
+                    (NativeGaussianRational.mul x.snd (NativeGaussianRational.star y.snd))))))
+            (NativeGaussianRational.add NativeGaussianRational.one
+              (NativeGaussianRational.neg
+                (NativeGaussianRational.add (NativeGaussianRational.mul x.fst (NativeGaussianRational.star y.fst))
+                  (NativeGaussianRational.mul x.snd (NativeGaussianRational.star y.snd))))))) =
+    if false = true then
+      NativeCauchyScalars.mul
+        (NativeCauchyScalars.mul
+          (NativeCauchyScalars.add 1
+            (NativeCauchyScalars.add (NativeCauchyScalars.mul (embed x.fst) (star (embed y.fst)))
+              (NativeCauchyScalars.mul (embed x.snd) (star (embed y.snd)))))
+          (NativeCauchyScalars.add 1
+            (NativeCauchyScalars.add (NativeCauchyScalars.mul (embed x.fst) (star (embed y.fst)))
+              (NativeCauchyScalars.mul (embed x.snd) (star (embed y.snd))))))
+        (NativeCauchyScalars.add 1
+          (NativeCauchyScalars.add (NativeCauchyScalars.mul (embed x.fst) (star (embed y.fst)))
+            (NativeCauchyScalars.mul (embed x.snd) (star (embed y.snd)))))
+    else
+      NativeCauchyScalarInverse.inverse
+        (NativeCauchyScalars.mul
+          (NativeCauchyScalars.mul
+            (NativeCauchyScalars.add 1
+              (NativeCauchyScalars.neg
+                (NativeCauchyScalars.add (NativeCauchyScalars.mul (embed x.fst) (star (embed y.fst)))
+                  (NativeCauchyScalars.mul (embed x.snd) (star (embed y.snd))))))
+            (NativeCauchyScalars.add 1
+              (NativeCauchyScalars.neg
+                (NativeCauchyScalars.add (NativeCauchyScalars.mul (embed x.fst) (star (embed y.fst)))
+                  (NativeCauchyScalars.mul (embed x.snd) (star (embed y.snd)))))))
+          (NativeCauchyScalars.add 1
+            (NativeCauchyScalars.neg
+              (NativeCauchyScalars.add (NativeCauchyScalars.mul (embed x.fst) (star (embed y.fst)))
+                (NativeCauchyScalars.mul (embed x.snd) (star (embed y.snd)))))))
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-section-completion/completed-geometry/NativeCompletedDatumBridge.lean:62:6: error: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  simp only [̵N̵a̵t̵i̵v̵e̵J̵o̵i̵n̵t̵G̵e̵n̵e̵r̵i̵c̵S̵e̵n̵t̵e̵n̵c̵e̵.̵k̵e̵r̵n̵e̵l̵,̵N̵a̵t̵i̵v̵e̵D̵a̵t̵u̵m̵P̵o̵i̵n̵t̵G̵e̵o̵m̵e̵t̵r̵y̵.̵s̵c̵a̵l̵a̵r̵O̵p̵s̵,̵s̵c̵a̵l̵a̵r̵O̵p̵s̵,̵p̵o̵i̵n̵t̵E̵m̵b̵e̵d̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵h̵i̵,̵N̵a̵t̵i̵v̵e̵C̵a̵u̵c̵h̵y̵S̵c̵a̵l̵a̵r̵s̵.̵e̵m̵b̵e̵d̵_̵m̵u̵l̵,̵N̵a̵t̵i̵v̵e̵C̵a̵u̵c̵h̵y̵S̵c̵a̵l̵a̵r̵s̵.̵e̵m̵b̵e̵d̵_̵a̵d̵d̵,̵N̵a̵t̵i̵v̵e̵C̵a̵u̵c̵h̵y̵S̵c̵a̵l̵a̵r̵s̵.̵e̵m̵b̵e̵d̵_̵n̵e̵g̵,̵[̲N̲a̲t̲i̲v̲e̲J̲o̲i̲n̲t̲G̲e̲n̲e̲r̲i̲c̲S̲e̲n̲t̲e̲n̲c̲e̲.̲k̲e̲r̲n̲e̲l̲,̲ ̲N̲a̲t̲i̲v̲e̲D̲a̲t̲u̲m̲P̲o̲i̲n̲t̲G̲e̲o̲m̲e̲t̲r̲y̲.̲s̲c̲a̲l̲a̲r̲O̲p̲s̲,̲ ̲s̲c̲a̲l̲a̲r̲O̲p̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲p̲o̲i̲n̲t̲E̲m̲b̲e̲d̲,̲ ̲N̲a̲t̲i̲v̲e̲C̲a̲u̲c̲h̲y̲S̲c̲a̲l̲a̲r̲s̲.̲e̲m̲b̲e̲d̲_̲m̲u̲l̲,̲ ̲N̲a̲t̲i̲v̲e̲C̲a̲u̲c̲h̲y̲S̲c̲a̲l̲a̲r̲s̲.̲e̲m̲b̲e̲d̲_̲a̲d̲d̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲N̲a̲t̲i̲v̲e̲C̲a̲u̲c̲h̲y̲S̲c̲a̲l̲a̲r̲s̲.̲e̲m̲b̲e̲d̲_̲n̲e̲g̲,̲ NativeCauchyScalars.embed_star]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-section-completion/completed-geometry/NativeCompletedDatumBridge.lean:62:9: error: This simp argument is unused:
+  NativeCauchyScalars.embed_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [̵N̵a̵t̵i̵v̵e̵J̵o̵i̵n̵t̵G̵e̵n̵e̵r̵i̵c̵S̵e̵n̵t̵e̵n̵c̵e̵.̵k̵e̵r̵n̵e̵l̵,̵N̵a̵t̵i̵v̵e̵D̵a̵t̵u̵m̵P̵o̵i̵n̵t̵G̵e̵o̵m̵e̵t̵r̵y̵.̵s̵c̵a̵l̵a̵r̵O̵p̵s̵,̵s̵c̵a̵l̵a̵r̵O̵p̵s̵,̵p̵o̵i̵n̵t̵E̵m̵b̵e̵d̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵h̵i̵,̵N̵a̵t̵i̵v̵e̵C̵a̵u̵c̵h̵y̵S̵c̵a̵l̵a̵r̵s̵.̵e̵m̵b̵e̵d̵_̵m̵u̵l̵,̵N̵a̵t̵i̵v̵e̵C̵a̵u̵c̵h̵y̵S̵c̵a̵l̵a̵r̵s̵.̵e̵m̵b̵e̵d̵_̵a̵d̵d̵,̵N̵a̵t̵i̵v̵e̵C̵a̵u̵c̵h̵y̵S̵c̵a̵l̵a̵r̵s̵.̵e̵m̵b̵e̵d̵_̵n̵e̵g̵,̵[̲N̲a̲t̲i̲v̲e̲J̲o̲i̲n̲t̲G̲e̲n̲e̲r̲i̲c̲S̲e̲n̲t̲e̲n̲c̲e̲.̲k̲e̲r̲n̲e̲l̲,̲ ̲N̲a̲t̲i̲v̲e̲D̲a̲t̲u̲m̲P̲o̲i̲n̲t̲G̲e̲o̲m̲e̲t̲r̲y̲.̲s̲c̲a̲l̲a̲r̲O̲p̲s̲,̲ ̲s̲c̲a̲l̲a̲r̲O̲p̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲p̲o̲i̲n̲t̲E̲m̲b̲e̲d̲,̲ ̲h̲i̲,̲ ̲N̲a̲t̲i̲v̲e̲C̲a̲u̲c̲h̲y̲S̲c̲a̲l̲a̲r̲s̲.̲e̲m̲b̲e̲d̲_̲a̲d̲d̲,̲ ̲N̲a̲t̲i̲v̲e̲C̲a̲u̲c̲h̲y̲S̲c̲a̲l̲a̲r̲s̲.̲e̲m̲b̲e̲d̲_̲n̲e̲g̲,̲
+        NativeCauchyScalars.embed_star]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-section-completion/completed-geometry/NativeCompletedDatumBridge.lean:62:39: error: This simp argument is unused:
+  NativeCauchyScalars.embed_add
+
+Hint: Omit it from the simp argument list.
+  simp only [̵N̵a̵t̵i̵v̵e̵J̵o̵i̵n̵t̵G̵e̵n̵e̵r̵i̵c̵S̵e̵n̵t̵e̵n̵c̵e̵.̵k̵e̵r̵n̵e̵l̵,̵N̵a̵t̵i̵v̵e̵D̵a̵t̵u̵m̵P̵o̵i̵n̵t̵G̵e̵o̵m̵e̵t̵r̵y̵.̵s̵c̵a̵l̵a̵r̵O̵p̵s̵,̵s̵c̵a̵l̵a̵r̵O̵p̵s̵,̵p̵o̵i̵n̵t̵E̵m̵b̵e̵d̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵h̵i̵,̵N̵a̵t̵i̵v̵e̵C̵a̵u̵c̵h̵y̵S̵c̵a̵l̵a̵r̵s̵.̵e̵m̵b̵e̵d̵_̵m̵u̵l̵,̵N̵a̵t̵i̵v̵e̵C̵a̵u̵c̵h̵y̵S̵c̵a̵l̵a̵r̵s̵.̵e̵m̵b̵e̵d̵_̵a̵d̵d̵,̵N̵a̵t̵i̵v̵e̵C̵a̵u̵c̵h̵y̵S̵c̵a̵l̵a̵r̵s̵.̵e̵m̵b̵e̵d̵_̵n̵e̵g̵,̵[̲N̲a̲t̲i̲v̲e̲J̲o̲i̲n̲t̲G̲e̲n̲e̲r̲i̲c̲S̲e̲n̲t̲e̲n̲c̲e̲.̲k̲e̲r̲n̲e̲l̲,̲ ̲N̲a̲t̲i̲v̲e̲D̲a̲t̲u̲m̲P̲o̲i̲n̲t̲G̲e̲o̲m̲e̲t̲r̲y̲.̲s̲c̲a̲l̲a̲r̲O̲p̲s̲,̲ ̲s̲c̲a̲l̲a̲r̲O̲p̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲p̲o̲i̲n̲t̲E̲m̲b̲e̲d̲,̲ ̲h̲i̲,̲ ̲N̲a̲t̲i̲v̲e̲C̲a̲u̲c̲h̲y̲S̲c̲a̲l̲a̲r̲s̲.̲e̲m̲b̲e̲d̲_̲m̲u̲l̲,̲ ̲N̲a̲t̲i̲v̲e̲C̲a̲u̲c̲h̲y̲S̲c̲a̲l̲a̲r̲s̲.̲e̲m̲b̲e̲d̲_̲n̲e̲g̲,̲
+        NativeCauchyScalars.embed_star]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-section-completion/completed-geometry/NativeCompletedDatumBridge.lean:62:69: error: This simp argument is unused:
+  NativeCauchyScalars.embed_neg
+
+Hint: Omit it from the simp argument list.
+  simp only [̵N̵a̵t̵i̵v̵e̵J̵o̵i̵n̵t̵G̵e̵n̵e̵r̵i̵c̵S̵e̵n̵t̵e̵n̵c̵e̵.̵k̵e̵r̵n̵e̵l̵,̵N̵a̵t̵i̵v̵e̵D̵a̵t̵u̵m̵P̵o̵i̵n̵t̵G̵e̵o̵m̵e̵t̵r̵y̵.̵s̵c̵a̵l̵a̵r̵O̵p̵s̵,̵s̵c̵a̵l̵a̵r̵O̵p̵s̵,̵p̵o̵i̵n̵t̵E̵m̵b̵e̵d̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵h̵i̵,̵N̵a̵t̵i̵v̵e̵C̵a̵u̵c̵h̵y̵S̵c̵a̵l̵a̵r̵s̵.̵e̵m̵b̵e̵d̵_̵m̵u̵l̵,̵N̵a̵t̵i̵v̵e̵C̵a̵u̵c̵h̵y̵S̵c̵a̵l̵a̵r̵s̵.̵e̵m̵b̵e̵d̵_̵a̵d̵d̵,̵N̵a̵t̵i̵v̵e̵C̵a̵u̵c̵h̵y̵S̵c̵a̵l̵a̵r̵s̵.̵e̵m̵b̵e̵d̵_̵n̵e̵g̵,̵[̲N̲a̲t̲i̲v̲e̲J̲o̲i̲n̲t̲G̲e̲n̲e̲r̲i̲c̲S̲e̲n̲t̲e̲n̲c̲e̲.̲k̲e̲r̲n̲e̲l̲,̲ ̲N̲a̲t̲i̲v̲e̲D̲a̲t̲u̲m̲P̲o̲i̲n̲t̲G̲e̲o̲m̲e̲t̲r̲y̲.̲s̲c̲a̲l̲a̲r̲O̲p̲s̲,̲ ̲s̲c̲a̲l̲a̲r̲O̲p̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲p̲o̲i̲n̲t̲E̲m̲b̲e̲d̲,̲ ̲h̲i̲,̲ ̲N̲a̲t̲i̲v̲e̲C̲a̲u̲c̲h̲y̲S̲c̲a̲l̲a̲r̲s̲.̲e̲m̲b̲e̲d̲_̲m̲u̲l̲,̲ ̲N̲a̲t̲i̲v̲e̲C̲a̲u̲c̲h̲y̲S̲c̲a̲l̲a̲r̲s̲.̲e̲m̲b̲e̲d̲_̲a̲d̲d̲,̲
+        NativeCauchyScalars.embed_star]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-section-completion/completed-geometry/NativeCompletedDatumBridge.lean:63:6: error: This simp argument is unused:
+  NativeCauchyScalars.embed_star
+
+Hint: Omit it from the simp argument list.
+  simp only [̵N̵a̵t̵i̵v̵e̵J̵o̵i̵n̵t̵G̵e̵n̵e̵r̵i̵c̵S̵e̵n̵t̵e̵n̵c̵e̵.̵k̵e̵r̵n̵e̵l̵,̵N̵a̵t̵i̵v̵e̵D̵a̵t̵u̵m̵P̵o̵i̵n̵t̵G̵e̵o̵m̵e̵t̵r̵y̵.̵s̵c̵a̵l̵a̵r̵O̵p̵s̵,̵s̵c̵a̵l̵a̵r̵O̵p̵s̵,̵p̵o̵i̵n̵t̵E̵m̵b̵e̵d̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵h̵i̵,̵N̵a̵t̵i̵v̵e̵C̵a̵u̵c̵h̵y̵S̵c̵a̵l̵a̵r̵s̵.̵e̵m̵b̵e̵d̵_̵m̵u̵l̵,̵N̵a̵t̵i̵v̵e̵C̵a̵u̵c̵h̵y̵S̵c̵a̵l̵a̵r̵s̵.̵e̵m̵b̵e̵d̵_̵a̵d̵d̵,̵N̵a̵t̵i̵v̵e̵C̵a̵u̵c̵h̵y̵S̵c̵a̵l̵a̵r̵s̵.̵e̵m̵b̵e̵d̵_̵n̵e̵g̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵N̵a̵t̵i̵v̵e̵C̵a̵u̵c̵h̵y̵S̵c̵a̵l̵a̵r̵s̵.̵e̵m̵b̵e̵d̵_̵s̵t̵a̵r̵]̵[̲N̲a̲t̲i̲v̲e̲J̲o̲i̲n̲t̲G̲e̲n̲e̲r̲i̲c̲S̲e̲n̲t̲e̲n̲c̲e̲.̲k̲e̲r̲n̲e̲l̲,̲ ̲N̲a̲t̲i̲v̲e̲D̲a̲t̲u̲m̲P̲o̲i̲n̲t̲G̲e̲o̲m̲e̲t̲r̲y̲.̲s̲c̲a̲l̲a̲r̲O̲p̲s̲,̲ ̲s̲c̲a̲l̲a̲r̲O̲p̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲p̲o̲i̲n̲t̲E̲m̲b̲e̲d̲,̲ ̲h̲i̲,̲ ̲N̲a̲t̲i̲v̲e̲C̲a̲u̲c̲h̲y̲S̲c̲a̲l̲a̲r̲s̲.̲e̲m̲b̲e̲d̲_̲m̲u̲l̲,̲ ̲N̲a̲t̲i̲v̲e̲C̲a̲u̲c̲h̲y̲S̲c̲a̲l̲a̲r̲s̲.̲e̲m̲b̲e̲d̲_̲a̲d̲d̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲N̲a̲t̲i̲v̲e̲C̲a̲u̲c̲h̲y̲S̲c̲a̲l̲a̲r̲s̲.̲e̲m̲b̲e̲d̲_̲n̲e̲g̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

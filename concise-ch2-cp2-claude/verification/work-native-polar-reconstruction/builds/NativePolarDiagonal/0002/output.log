@@ -1,0 +1,52 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-polar-reconstruction/NativePolarDiagonal.lean:67:15: error(lean.unknownIdentifier): Unknown constant `Rat.not_lt_of_ge`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-polar-reconstruction/NativePolarDiagonal.lean:72:51: error: Tactic `decide` failed for proposition
+  (1 - 0) * (0 + 1) ≤ 1
+because its `Decidable` instance
+  ((1 - 0) * (0 + 1)).instDecidableLe 1
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `decEq`, `instDecidableEqBool`, `instDecidableEqNat`, `Bool.decEq`, `Int.decEq`, `Int.decLe`, `Int.decLt`, `Int.decNonneg`, `Int.instDecidableEq`, `Nat.decEq`, and `Rat.instDecidableLe`, reduction got stuck at the `Decidable` instance
+  match Rat.blt 1 ((1 - 0) * (0 + 1)), false with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-polar-reconstruction/NativePolarDiagonal.lean:78:4: error: `grind` failed
+case grind
+n : Nat
+ih : (hi n - lo n) * (↑n + 1) ≤ 1
+hs : 4 * (hi (n + 1) - lo (n + 1)) = hi n - lo n
+hp : lo (n + 1) < hi (n + 1)
+hn : 0 ≤ ↑n
+hm : 0 ≤ (hi (n + 1) - lo (n + 1)) * ↑n
+h : ¬(hi (n + 1) - lo (n + 1)) * (↑n + 1 + 1) ≤ 1
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] (hi n - lo n) * (↑n + 1) ≤ 1
+    [prop] 4 * (hi (n + 1) - lo (n + 1)) = hi n - lo n
+    [prop] lo (n + 1) < hi (n + 1)
+    [prop] 0 ≤ ↑n
+    [prop] 0 ≤ (hi (n + 1) - lo (n + 1)) * ↑n
+    [prop] ¬(hi (n + 1) - lo (n + 1)) * (↑n + 1 + 1) ≤ 1
+    [prop] 0 ≤ ↑n
+  [eqc] True propositions
+    [prop] 0 ≤ ↑n
+    [prop] 0 ≤ (hi (n + 1) - lo (n + 1)) * ↑n
+    [prop] (hi n - lo n) * (↑n + 1) ≤ 1
+    [prop] lo (n + 1) < hi (n + 1)
+  [eqc] False propositions
+    [prop] (hi (n + 1) - lo (n + 1)) * (↑n + 1 + 1) ≤ 1
+  [eqc] Equivalence classes
+    [eqc] {4 * (hi (n + 1) - lo (n + 1)), hi n - lo n}
+  [cutsat] Assignment satisfying linear constraints
+    [assign] n := 0
+  [linarith] Linarith assignment for `Rat`
+    [assign] hi n := 0
+    [assign] hi (n + 1) := 0
+    [assign] lo n := -1
+    [assign] lo (n + 1) := -1/4
+  [ring] Ring `Rat`
+    [basis] Basis
+      [_] hi n + -1 * lo n + -4 * hi (n + 1) + 4 * lo (n + 1) = 0
+'Concise.NativeIncidenceDiagram.outside_gaussians' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

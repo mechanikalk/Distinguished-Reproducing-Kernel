@@ -1,0 +1,460 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-section-completion/kernel-radical/NativeHyperbolicGramRadical.lean:45:6: error: `grind` failed
+case grind
+a b : List Row
+ha : BallRows a
+hb : BallRows b
+hzero : gram a a = 0
+d : Rat
+hd : 0 ≤ d
+hbb : gram b b = ofRat d
+hc : ¬gram a b = 0
+c : Scalar := gram a b
+hn : norm c ≠ 0
+q : Rat := (d + 1) / norm c
+s : Scalar := ofRat (-q) * c
+hball : BallRows (scaleRows s a ++ scaleRows 1 b)
+hp : 0 ≤ (gram (scaleRows s a ++ scaleRows 1 b) (scaleRows s a ++ scaleRows 1 b)).re
+hba : gram b a = star c
+hnorm : star c * c = ofRat (norm c)
+htwo : ofRat 2 = 2
+h :
+  ¬0 +
+            NativeGaussianRational.star
+                  (NativeGaussianRational.neg
+                    (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹))) *
+                NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) *
+              NativeHyperbolicKernelPositive.exactGram a b +
+          NativeGaussianRational.neg (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹)) *
+              NativeHyperbolicKernelPositive.exactGram a b *
+            NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) +
+        ofRat d =
+      ofRat d -
+        2 * ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹) *
+          ofRat (norm (NativeHyperbolicKernelPositive.exactGram a b))
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] BallRows a
+    [prop] BallRows b
+    [prop] NativeHyperbolicKernelPositive.exactGram a a = 0
+    [prop] 0 ≤ d
+    [prop] NativeHyperbolicKernelPositive.exactGram b b = ofRat d
+    [prop] ¬NativeHyperbolicKernelPositive.exactGram a b = 0
+    [prop] ¬norm (NativeHyperbolicKernelPositive.exactGram a b) = 0
+    [prop] BallRows
+          (scaleRows
+              (ofRat (-((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹)) *
+                NativeHyperbolicKernelPositive.exactGram a b)
+              a ++
+            scaleRows 1 b)
+    [prop] if norm (NativeHyperbolicKernelPositive.exactGram a b) = 0 then
+          (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹ = 0
+        else
+          norm (NativeHyperbolicKernelPositive.exactGram a b) *
+              (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹ =
+            1
+    [prop] 0 ≤
+          (NativeHyperbolicKernelPositive.exactGram
+              (scaleRows
+                  (ofRat (-((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹)) *
+                    NativeHyperbolicKernelPositive.exactGram a b)
+                  a ++
+                scaleRows 1 b)
+              (scaleRows
+                  (ofRat (-((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹)) *
+                    NativeHyperbolicKernelPositive.exactGram a b)
+                  a ++
+                scaleRows 1 b)).re
+    [prop] NativeHyperbolicKernelPositive.exactGram b a =
+          NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b)
+    [prop] NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) *
+            NativeHyperbolicKernelPositive.exactGram a b =
+          ofRat (norm (NativeHyperbolicKernelPositive.exactGram a b))
+    [prop] ofRat 2 = 2
+    [prop] ¬0 +
+                  NativeGaussianRational.star
+                        (NativeGaussianRational.neg
+                          (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹))) *
+                      NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) *
+                    NativeHyperbolicKernelPositive.exactGram a b +
+                NativeGaussianRational.neg (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹)) *
+                    NativeHyperbolicKernelPositive.exactGram a b *
+                  NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) +
+              ofRat d =
+            ofRat d -
+              2 * ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹) *
+                ofRat (norm (NativeHyperbolicKernelPositive.exactGram a b))
+  [eqc] True propositions
+    [prop] BallRows a
+    [prop] BallRows b
+    [prop] BallRows
+          (scaleRows
+              (ofRat (-((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹)) *
+                NativeHyperbolicKernelPositive.exactGram a b)
+              a ++
+            scaleRows 1 b)
+    [prop] norm (NativeHyperbolicKernelPositive.exactGram a b) *
+            (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹ =
+          1
+    [prop] 0 ≤ d
+    [prop] 0 ≤
+          (NativeHyperbolicKernelPositive.exactGram
+              (scaleRows
+                  (ofRat (-((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹)) *
+                    NativeHyperbolicKernelPositive.exactGram a b)
+                  a ++
+                scaleRows 1 b)
+              (scaleRows
+                  (ofRat (-((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹)) *
+                    NativeHyperbolicKernelPositive.exactGram a b)
+                  a ++
+                scaleRows 1 b)).re
+    [prop] if norm (NativeHyperbolicKernelPositive.exactGram a b) = 0 then
+          (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹ = 0
+        else
+          norm (NativeHyperbolicKernelPositive.exactGram a b) *
+              (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹ =
+            1
+  [eqc] False propositions
+    [prop] NativeHyperbolicKernelPositive.exactGram a b = 0
+    [prop] 0 +
+                NativeGaussianRational.star
+                      (NativeGaussianRational.neg
+                        (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹))) *
+                    NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) *
+                  NativeHyperbolicKernelPositive.exactGram a b +
+              NativeGaussianRational.neg (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹)) *
+                  NativeHyperbolicKernelPositive.exactGram a b *
+                NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) +
+            ofRat d =
+          ofRat d -
+            2 * ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹) *
+              ofRat (norm (NativeHyperbolicKernelPositive.exactGram a b))
+    [prop] norm (NativeHyperbolicKernelPositive.exactGram a b) = 0
+  [eqc] Equivalence classes
+    [eqc] {ofRat d, NativeHyperbolicKernelPositive.exactGram b b}
+    [eqc] {ofRat (norm (NativeHyperbolicKernelPositive.exactGram a b)),
+        NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) *
+          NativeHyperbolicKernelPositive.exactGram a b}
+    [eqc] {ofRat 2, 2}
+    [eqc] {NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b),
+        NativeHyperbolicKernelPositive.exactGram b a}
+    [eqc] {NativeHyperbolicKernelPositive.exactGram a a, 0}
+    [eqc] {1,
+        NativeHyperbolicKernelPositive.exactGram a b * (NativeHyperbolicKernelPositive.exactGram a b)⁻¹,
+        (0 +
+                  NativeGaussianRational.star
+                        (NativeGaussianRational.neg
+                          (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹))) *
+                      NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) *
+                    NativeHyperbolicKernelPositive.exactGram a b +
+                NativeGaussianRational.neg (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹)) *
+                    NativeHyperbolicKernelPositive.exactGram a b *
+                  NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) +
+              ofRat d -
+            (ofRat d -
+              2 * ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹) *
+                ofRat (norm (NativeHyperbolicKernelPositive.exactGram a b)))) *
+          (0 +
+                    NativeGaussianRational.star
+                          (NativeGaussianRational.neg
+                            (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹))) *
+                        NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) *
+                      NativeHyperbolicKernelPositive.exactGram a b +
+                  NativeGaussianRational.neg
+                        (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹)) *
+                      NativeHyperbolicKernelPositive.exactGram a b *
+                    NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) +
+                ofRat d -
+              (ofRat d -
+                2 * ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹) *
+                  ofRat (norm (NativeHyperbolicKernelPositive.exactGram a b))))⁻¹}
+    [eqc] {1,
+        norm (NativeHyperbolicKernelPositive.exactGram a b) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹}
+  [ematch] E-matching patterns
+    [thm] List.append_assoc: [@HAppend.hAppend (List #3) (List _) (List _) _ (@HAppend.hAppend (List _) (List _) (List _) _ #2 #1) #0]
+    [thm] List.append_assoc: [@HAppend.hAppend (List #3) (List _) (List _) _ #2 (@HAppend.hAppend (List _) (List _) (List _) _ #1 #0)]
+    [thm] List.append_nil: [@HAppend.hAppend (List #1) (List _) (List _) _ #0 (@List.nil _)]
+    [thm] List.nil_append: [@HAppend.hAppend (List #1) (List _) (List _) _ (@List.nil _) #0]
+  [linarith] Linarith assignment for `Rat`
+    [assign] d := 1
+    [assign] q := 8
+    [assign] (NativeHyperbolicKernelPositive.exactGram
+            (scaleRows
+                (ofRat (-((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹)) *
+                  NativeHyperbolicKernelPositive.exactGram a b)
+                a ++
+              scaleRows 1 b)
+            (scaleRows
+                (ofRat (-((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹)) *
+                  NativeHyperbolicKernelPositive.exactGram a b)
+                a ++
+              scaleRows 1 b)).re := 1
+    [assign] norm (NativeHyperbolicKernelPositive.exactGram a b) := 7
+  [ring] Rings
+    [ring] Ring `Scalar`
+      [basis] Basis
+        [_] NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) *
+                        NativeGaussianRational.star
+                          (NativeGaussianRational.neg
+                            (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹))) *
+                      (0 +
+                                NativeGaussianRational.star
+                                      (NativeGaussianRational.neg
+                                        (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹))) *
+                                    NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) *
+                                  NativeHyperbolicKernelPositive.exactGram a b +
+                              NativeGaussianRational.neg
+                                    (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹)) *
+                                  NativeHyperbolicKernelPositive.exactGram a b *
+                                NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) +
+                            ofRat d -
+                          (ofRat d -
+                            2 * ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹) *
+                              ofRat (norm (NativeHyperbolicKernelPositive.exactGram a b))))⁻¹ +
+                    NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) *
+                        NativeGaussianRational.neg
+                          (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹)) *
+                      (0 +
+                                NativeGaussianRational.star
+                                      (NativeGaussianRational.neg
+                                        (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹))) *
+                                    NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) *
+                                  NativeHyperbolicKernelPositive.exactGram a b +
+                              NativeGaussianRational.neg
+                                    (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹)) *
+                                  NativeHyperbolicKernelPositive.exactGram a b *
+                                NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) +
+                            ofRat d -
+                          (ofRat d -
+                            2 * ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹) *
+                              ofRat (norm (NativeHyperbolicKernelPositive.exactGram a b))))⁻¹ +
+                  2 *
+                    (NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) *
+                        ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹) *
+                      (0 +
+                                NativeGaussianRational.star
+                                      (NativeGaussianRational.neg
+                                        (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹))) *
+                                    NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) *
+                                  NativeHyperbolicKernelPositive.exactGram a b +
+                              NativeGaussianRational.neg
+                                    (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹)) *
+                                  NativeHyperbolicKernelPositive.exactGram a b *
+                                NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) +
+                            ofRat d -
+                          (ofRat d -
+                            2 * ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹) *
+                              ofRat (norm (NativeHyperbolicKernelPositive.exactGram a b))))⁻¹) +
+                -1 * (NativeHyperbolicKernelPositive.exactGram a b)⁻¹ =
+              0
+        [_] NativeGaussianRational.star
+                          (NativeGaussianRational.neg
+                            (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹))) *
+                        ofRat (norm (NativeHyperbolicKernelPositive.exactGram a b)) *
+                      (0 +
+                                NativeGaussianRational.star
+                                      (NativeGaussianRational.neg
+                                        (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹))) *
+                                    NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) *
+                                  NativeHyperbolicKernelPositive.exactGram a b +
+                              NativeGaussianRational.neg
+                                    (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹)) *
+                                  NativeHyperbolicKernelPositive.exactGram a b *
+                                NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) +
+                            ofRat d -
+                          (ofRat d -
+                            2 * ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹) *
+                              ofRat (norm (NativeHyperbolicKernelPositive.exactGram a b))))⁻¹ +
+                    NativeGaussianRational.neg
+                          (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹)) *
+                        ofRat (norm (NativeHyperbolicKernelPositive.exactGram a b)) *
+                      (0 +
+                                NativeGaussianRational.star
+                                      (NativeGaussianRational.neg
+                                        (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹))) *
+                                    NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) *
+                                  NativeHyperbolicKernelPositive.exactGram a b +
+                              NativeGaussianRational.neg
+                                    (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹)) *
+                                  NativeHyperbolicKernelPositive.exactGram a b *
+                                NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) +
+                            ofRat d -
+                          (ofRat d -
+                            2 * ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹) *
+                              ofRat (norm (NativeHyperbolicKernelPositive.exactGram a b))))⁻¹ +
+                  2 *
+                    (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹) *
+                        ofRat (norm (NativeHyperbolicKernelPositive.exactGram a b)) *
+                      (0 +
+                                NativeGaussianRational.star
+                                      (NativeGaussianRational.neg
+                                        (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹))) *
+                                    NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) *
+                                  NativeHyperbolicKernelPositive.exactGram a b +
+                              NativeGaussianRational.neg
+                                    (ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹)) *
+                                  NativeHyperbolicKernelPositive.exactGram a b *
+                                NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) +
+                            ofRat d -
+                          (ofRat d -
+                            2 * ofRat ((d + 1) * (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹) *
+                              ofRat (norm (NativeHyperbolicKernelPositive.exactGram a b))))⁻¹) +
+                -1 =
+              0
+        [_] NativeHyperbolicKernelPositive.exactGram a b * (NativeHyperbolicKernelPositive.exactGram a b)⁻¹ + -1 = 0
+        [_] NativeHyperbolicKernelPositive.exactGram a b *
+                  NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) +
+                -1 * ofRat (norm (NativeHyperbolicKernelPositive.exactGram a b)) =
+              0
+        [_] (NativeHyperbolicKernelPositive.exactGram a b)⁻¹ *
+                  ofRat (norm (NativeHyperbolicKernelPositive.exactGram a b)) +
+                -1 * NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) =
+              0
+    [ring] Ring `Rat`
+      [basis] Basis
+        [_] (norm (NativeHyperbolicKernelPositive.exactGram a b))⁻¹ *
+                  norm (NativeHyperbolicKernelPositive.exactGram a b) +
+                -1 =
+              0
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-section-completion/kernel-radical/NativeHyperbolicGramRadical.lean:41:28: error: This simp argument is unused:
+  NativeGaussianRational.star_ofRat
+
+Hint: Omit it from the simp argument list.
+  simp only [̵s̵,̵s̵t̵a̵r̵_̵m̵u̵l̵,̵N̵a̵t̵i̵v̵e̵G̵a̵u̵s̵s̵i̵a̵n̵R̵a̵t̵i̵o̵n̵a̵l̵.̵s̵t̵a̵r̵_̵o̵f̵R̵a̵t̵,̵s̵t̵a̵r̵_̵o̵n̵e̵,̵o̵f̵R̵a̵t̵_̵s̵u̵b̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵N̵a̵t̵i̵v̵e̵G̵a̵u̵s̵s̵i̵a̵n̵R̵a̵t̵i̵o̵n̵a̵l̵.̵o̵f̵R̵a̵t̵_̵m̵u̵l̵,̵N̵a̵t̵i̵v̵e̵G̵a̵u̵s̵s̵i̵a̵n̵R̵a̵t̵i̵o̵n̵a̵l̵.̵o̵f̵R̵a̵t̵_̵n̵e̵g̵]̵[̲s̲,̲ ̲s̲t̲a̲r̲_̲m̲u̲l̲,̲ ̲s̲t̲a̲r̲_̲o̲n̲e̲,̲ ̲o̲f̲R̲a̲t̲_̲s̲u̲b̲,̲ ̲N̲a̲t̲i̲v̲e̲G̲a̲u̲s̲s̲i̲a̲n̲R̲a̲t̲i̲o̲n̲a̲l̲.̲o̲f̲R̲a̲t̲_̲m̲u̲l̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲N̲a̲t̲i̲v̲e̲G̲a̲u̲s̲s̲i̲a̲n̲R̲a̲t̲i̲o̲n̲a̲l̲.̲o̲f̲R̲a̲t̲_̲n̲e̲g̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-section-completion/kernel-radical/NativeHyperbolicGramRadical.lean:79:4: error: 'change' tactic failed, pattern
+  0 ≤ 0 * br
+is not definitionally equal to target
+  norm 0 ≤ (ofRat 0).re * (ofRat br).re
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-section-completion/kernel-radical/NativeHyperbolicGramRadical.lean:101:4: error: `grind` failed
+case grind.1.1
+a b : List Row
+ha : BallRows a
+hb : BallRows b
+ar : Rat
+har : 0 ≤ ar
+haa : gram a a = ofRat ar
+br : Rat
+hbr : 0 ≤ br
+hbb : gram b b = ofRat br
+hz : ¬ar = 0
+hap : 0 < ar
+c : Scalar := gram a b
+hba : gram b a = star c
+hnorm : star c * c = ofRat (norm c)
+hball : BallRows (scaleRows (-c) a ++ scaleRows (ofRat ar) b)
+hcalc :
+  gram (scaleRows (-c) a ++ scaleRows (ofRat ar) b) (scaleRows (-c) a ++ scaleRows (ofRat ar) b) =
+    ofRat (ar * (ar * br - norm c))
+hp : 0 ≤ ar * (ar * br - norm c)
+hi : 0 < ar⁻¹
+hmul : 0 ≤ ar⁻¹ * (ar * (ar * br - norm c))
+hcancel : ar⁻¹ * ar = 1
+h : ¬norm (NativeHyperbolicKernelPositive.exactGram a b) ≤ ar * br
+h_1 : br = norm (NativeHyperbolicKernelPositive.exactGram a b)
+h_2 : ar = norm (NativeHyperbolicKernelPositive.exactGram a b)
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] BallRows a
+    [prop] BallRows b
+    [prop] 0 ≤ ar
+    [prop] NativeHyperbolicKernelPositive.exactGram a a = ofRat ar
+    [prop] 0 ≤ br
+    [prop] NativeHyperbolicKernelPositive.exactGram b b = ofRat br
+    [prop] ¬ar = 0
+    [prop] 0 < ar
+    [prop] NativeHyperbolicKernelPositive.exactGram b a =
+          NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b)
+    [prop] NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) *
+            NativeHyperbolicKernelPositive.exactGram a b =
+          ofRat (norm (NativeHyperbolicKernelPositive.exactGram a b))
+    [prop] BallRows (scaleRows (-NativeHyperbolicKernelPositive.exactGram a b) a ++ scaleRows (ofRat ar) b)
+    [prop] NativeHyperbolicKernelPositive.exactGram
+            (scaleRows (-NativeHyperbolicKernelPositive.exactGram a b) a ++ scaleRows (ofRat ar) b)
+            (scaleRows (-NativeHyperbolicKernelPositive.exactGram a b) a ++ scaleRows (ofRat ar) b) =
+          ofRat (ar * (ar * br - norm (NativeHyperbolicKernelPositive.exactGram a b)))
+    [prop] 0 ≤ ar * (ar * br - norm (NativeHyperbolicKernelPositive.exactGram a b))
+    [prop] 0 < ar⁻¹
+    [prop] 0 ≤ ar⁻¹ * (ar * (ar * br - norm (NativeHyperbolicKernelPositive.exactGram a b)))
+    [prop] ar⁻¹ * ar = 1
+    [prop] ¬norm (NativeHyperbolicKernelPositive.exactGram a b) ≤ ar * br
+    [prop] br = norm (NativeHyperbolicKernelPositive.exactGram a b)
+    [prop] ar = norm (NativeHyperbolicKernelPositive.exactGram a b)
+  [eqc] True propositions
+    [prop] BallRows a
+    [prop] BallRows b
+    [prop] BallRows (scaleRows (-NativeHyperbolicKernelPositive.exactGram a b) a ++ scaleRows (ofRat ar) b)
+    [prop] ar = br
+    [prop] ar = norm (NativeHyperbolicKernelPositive.exactGram a b)
+    [prop] br = norm (NativeHyperbolicKernelPositive.exactGram a b)
+    [prop] 0 ≤ ar
+    [prop] 0 ≤ br
+    [prop] 0 ≤ ar * (ar * br - norm (NativeHyperbolicKernelPositive.exactGram a b))
+    [prop] 0 ≤ ar⁻¹ * (ar * (ar * br - norm (NativeHyperbolicKernelPositive.exactGram a b)))
+    [prop] 0 < ar
+    [prop] 0 < ar⁻¹
+  [eqc] False propositions
+    [prop] ar = 0
+    [prop] norm (NativeHyperbolicKernelPositive.exactGram a b) ≤ ar * br
+  [eqc] Equivalence classes
+    [eqc] {ar, br, norm (NativeHyperbolicKernelPositive.exactGram a b)}
+    [eqc] {ofRat ar,
+        ofRat br,
+        ofRat (norm (NativeHyperbolicKernelPositive.exactGram a b)),
+        NativeHyperbolicKernelPositive.exactGram a a,
+        NativeHyperbolicKernelPositive.exactGram b b,
+        NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b) *
+          NativeHyperbolicKernelPositive.exactGram a b}
+    [eqc] {ofRat (ar * (ar * br - norm (NativeHyperbolicKernelPositive.exactGram a b))),
+        NativeHyperbolicKernelPositive.exactGram
+          (scaleRows (-NativeHyperbolicKernelPositive.exactGram a b) a ++ scaleRows (ofRat ar) b)
+          (scaleRows (-NativeHyperbolicKernelPositive.exactGram a b) a ++ scaleRows (ofRat ar) b)}
+    [eqc] {NativeGaussianRational.star (NativeHyperbolicKernelPositive.exactGram a b),
+        NativeHyperbolicKernelPositive.exactGram b a}
+    [eqc] {1, ar * ar⁻¹, ar⁻¹ * ar}
+    [eqc] {-1 • ar + (1 • norm (NativeHyperbolicKernelPositive.exactGram a b) + 0 • One.one),
+        -1 • br + (1 • norm (NativeHyperbolicKernelPositive.exactGram a b) + 0 • One.one)}
+    [eqc] {-1 • ar + 0 • One.one,
+        -1 • br + 0 • One.one,
+        -1 • norm (NativeHyperbolicKernelPositive.exactGram a b) + 0 • One.one}
+    [eqc] {1 • ar + (-1 • norm (NativeHyperbolicKernelPositive.exactGram a b) + 0 • One.one),
+        1 • br + (-1 • norm (NativeHyperbolicKernelPositive.exactGram a b) + 0 • One.one)}
+    [eqc] {1 • ar + 0 • One.one, 1 • norm (NativeHyperbolicKernelPositive.exactGram a b) + 0 • One.one}
+    [eqc] {ar * br, ar * norm (NativeHyperbolicKernelPositive.exactGram a b)}
+    [eqc] {-1 • ar, -1 • br, -1 • norm (NativeHyperbolicKernelPositive.exactGram a b)}
+    [eqc] {-1 • (ar * br), -1 • (ar * norm (NativeHyperbolicKernelPositive.exactGram a b))}
+    [eqc] {1 • ar, 1 • br, 1 • norm (NativeHyperbolicKernelPositive.exactGram a b)}
+    [eqc] {1 • (ar * br), 1 • (ar * norm (NativeHyperbolicKernelPositive.exactGram a b))}
+  [cases] Case analyses
+    [cases] [1/2]: br = norm (NativeHyperbolicKernelPositive.exactGram a b)
+      [cases] source: Model-based theory combination at argument #0 of
+            ofRat (norm (NativeHyperbolicKernelPositive.exactGram a b))
+          and
+            ofRat br
+    [cases] [1/2]: ar = norm (NativeHyperbolicKernelPositive.exactGram a b)
+      [cases] source: Model-based theory combination at argument #0 of
+            ofRat (norm (NativeHyperbolicKernelPositive.exactGram a b))
+          and
+            ofRat ar
+  [ematch] E-matching patterns
+    [thm] List.append_assoc: [@HAppend.hAppend (List #3) (List _) (List _) _ (@HAppend.hAppend (List _) (List _) (List _) _ #2 #1) #0]
+    [thm] List.append_assoc: [@HAppend.hAppend (List #3) (List _) (List _) _ #2 (@HAppend.hAppend (List _) (List _) (List _) _ #1 #0)]
+    [thm] List.append_nil: [@HAppend.hAppend (List #1) (List _) (List _) _ #0 (@List.nil _)]
+    [thm] List.nil_append: [@HAppend.hAppend (List #1) (List _) (List _) _ (@List.nil _) #0]
+    [thm] Nat.pow_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]
+    [thm] Nat.div_pow_of_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]
+  [linarith] Linarith assignment for `Rat`
+    [assign] ar := 1
+    [assign] br := 1
+    [assign] norm (NativeHyperbolicKernelPositive.exactGram a b) := 1
+    [assign] 「ar ^ 2」 := 7
+  [ring] Ring `Rat`
+    [basis] Basis
+      [_] ar⁻¹ * norm (NativeHyperbolicKernelPositive.exactGram a b) + -1 = 0
+      [_] ar + -1 * norm (NativeHyperbolicKernelPositive.exactGram a b) = 0
+      [_] br + -1 * norm (NativeHyperbolicKernelPositive.exactGram a b) = 0

@@ -1,0 +1,164 @@
+{"result": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-positive-foundations/hyperbolic-series/builds/NativeHyperbolicConvergence/0001/result.json", "status": "failed", "seconds": 0.7382991250196937}
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-positive-foundations/hyperbolic-series/NativeHyperbolicConvergence.lean:15:44: error: Function expected at
+  Rat.le_refl
+but this term has type
+  ?m.26 ≤ ?m.26
+
+Note: Expected a function because this term is being applied to the argument
+  _
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-positive-foundations/hyperbolic-series/NativeHyperbolicConvergence.lean:60:11: error(lean.unknownIdentifier): Unknown constant `Rat.lt_of_le_of_lt`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-positive-foundations/hyperbolic-series/NativeHyperbolicConvergence.lean:96:10: error(lean.unknownIdentifier): Unknown constant `Rat.lt_of_le_of_lt`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-positive-foundations/hyperbolic-series/NativeHyperbolicConvergence.lean:115:2: error: `grind` failed
+case grind.2.1.1.1.1
+t : Scalar
+ht : 1 - t ≠ 0
+hmod : norm t < 1
+epsilon : Rat
+he : 0 < epsilon
+hd : 0 < norm (cubicDenominator t)
+htol : 0 < epsilon * norm (cubicDenominator t) / 9
+N : Nat
+hN : ∀ (n : Nat), N ≤ n → norm t ^ n * (↑n + 2) ^ 4 < epsilon * norm (cubicDenominator t) / 9
+n : Nat
+hn : N ≤ n
+h : norm t ^ n * (↑n + 2) ^ 4 < epsilon * norm (cubicDenominator t) / 9
+hi : 0 < (norm (cubicDenominator t))⁻¹
+hm :
+  norm t ^ n * (↑n + 2) ^ 4 * (9 * (norm (cubicDenominator t))⁻¹) <
+    epsilon * norm (cubicDenominator t) / 9 * (9 * (norm (cubicDenominator t))⁻¹)
+hc : norm (cubicDenominator t) * (norm (cubicDenominator t))⁻¹ = 1
+hb : norm (remainder n t) ≤ norm t ^ n * (9 * (↑n + 2) ^ 4) / norm (cubicDenominator t)
+h_1 : ¬norm (remainder n t) < epsilon
+h_2 : ¬norm (cubicDenominator t) = 0
+h_3 : norm t = ↑n
+h_4 : N ≤ 4
+h_5 : N ≤ 3
+h_6 : N ≤ 2
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ¬1 - t = 0
+    [prop] norm t < 1
+    [prop] 0 < epsilon
+    [prop] 0 < norm (cubicDenominator t)
+    [prop] 0 < epsilon * norm (cubicDenominator t) * 9⁻¹
+    [prop] 9 * 9⁻¹ = 1
+    [prop] ∀ (n : Nat), N ≤ n → norm t ^ n * (↑n + 2) ^ 4 < epsilon * norm (cubicDenominator t) * 9⁻¹
+    [prop] N ≤ n
+    [prop] norm t ^ n * (↑n + 2) ^ 4 < epsilon * norm (cubicDenominator t) * 9⁻¹
+    [prop] 0 < (norm (cubicDenominator t))⁻¹
+    [prop] if norm (cubicDenominator t) = 0 then (norm (cubicDenominator t))⁻¹ = 0
+        else norm (cubicDenominator t) * (norm (cubicDenominator t))⁻¹ = 1
+    [prop] norm t ^ n * (↑n + 2) ^ 4 * (9 * (norm (cubicDenominator t))⁻¹) <
+          epsilon * norm (cubicDenominator t) * 9⁻¹ * (9 * (norm (cubicDenominator t))⁻¹)
+    [prop] norm (cubicDenominator t) * (norm (cubicDenominator t))⁻¹ = 1
+    [prop] norm (remainder n t) ≤ norm t ^ n * (9 * (↑n + 2) ^ 4) * (norm (cubicDenominator t))⁻¹
+    [prop] ¬norm (remainder n t) < epsilon
+    [prop] N ≤ n → norm t ^ n * (↑n + 2) ^ 4 < epsilon * norm (cubicDenominator t) * 9⁻¹
+    [prop] ¬norm (cubicDenominator t) = 0
+    [prop] norm t = ↑n
+    [prop] 0 ≤ ↑n
+    [prop] 0 ≤ ↑n
+    [prop] 0 ≤ ↑n
+    [prop] N ≤ 2 → norm t ^ 2 * (2 + 2) ^ 4 < epsilon * norm (cubicDenominator t) * 9⁻¹
+    [prop] N ≤ 3 → norm t ^ 3 * (3 + 2) ^ 4 < epsilon * norm (cubicDenominator t) * 9⁻¹
+    [prop] N ≤ 4 → norm t ^ 4 * (4 + 2) ^ 4 < epsilon * norm (cubicDenominator t) * 9⁻¹
+    [prop] N ≤ 4
+    [prop] N ≤ 3
+    [prop] N ≤ 2
+  [eqc] True propositions
+    [prop] norm t = ↑n
+    [prop] norm (cubicDenominator t) * (norm (cubicDenominator t))⁻¹ = 1
+    [prop] N ≤ n
+    [prop] norm (remainder n t) ≤ norm t ^ n * (9 * (↑n + 2) ^ 4) * (norm (cubicDenominator t))⁻¹
+    [prop] 0 ≤ ↑n
+    [prop] norm t < 1
+    [prop] 0 < epsilon
+    [prop] 0 < norm (cubicDenominator t)
+    [prop] 0 < (norm (cubicDenominator t))⁻¹
+    [prop] 0 < epsilon * norm (cubicDenominator t) * 9⁻¹
+    [prop] norm t ^ n * (↑n + 2) ^ 4 * (9 * (norm (cubicDenominator t))⁻¹) <
+          epsilon * norm (cubicDenominator t) * 9⁻¹ * (9 * (norm (cubicDenominator t))⁻¹)
+    [prop] norm t ^ n * (↑n + 2) ^ 4 < epsilon * norm (cubicDenominator t) * 9⁻¹
+    [prop] if norm (cubicDenominator t) = 0 then (norm (cubicDenominator t))⁻¹ = 0
+        else norm (cubicDenominator t) * (norm (cubicDenominator t))⁻¹ = 1
+    [prop] ∀ (n : Nat), N ≤ n → norm t ^ n * (↑n + 2) ^ 4 < epsilon * norm (cubicDenominator t) * 9⁻¹
+    [prop] N ≤ 2
+    [prop] N ≤ 3
+    [prop] N ≤ 4
+    [prop] norm t ^ 2 * (2 + 2) ^ 4 < epsilon * norm (cubicDenominator t) * 9⁻¹
+    [prop] norm t ^ 3 * (3 + 2) ^ 4 < epsilon * norm (cubicDenominator t) * 9⁻¹
+    [prop] norm t ^ 4 * (4 + 2) ^ 4 < epsilon * norm (cubicDenominator t) * 9⁻¹
+    [prop] N ≤ n → norm t ^ n * (↑n + 2) ^ 4 < epsilon * norm (cubicDenominator t) * 9⁻¹
+    [prop] N ≤ 2 → norm t ^ 2 * (2 + 2) ^ 4 < epsilon * norm (cubicDenominator t) * 9⁻¹
+    [prop] N ≤ 3 → norm t ^ 3 * (3 + 2) ^ 4 < epsilon * norm (cubicDenominator t) * 9⁻¹
+    [prop] N ≤ 4 → norm t ^ 4 * (4 + 2) ^ 4 < epsilon * norm (cubicDenominator t) * 9⁻¹
+  [eqc] False propositions
+    [prop] 1 - t = 0
+    [prop] norm (cubicDenominator t) = 0
+    [prop] norm (remainder n t) < epsilon
+  [eqc] Equivalence classes
+    [eqc] {1, (1 - t) * (1 - t)⁻¹}
+    [eqc] {1, norm (cubicDenominator t) * (norm (cubicDenominator t))⁻¹, 9 * 9⁻¹}
+    [eqc] {-1 • norm t, -1 • ↑n}
+    [eqc] {1 • norm t, 1 • ↑n}
+    [eqc] others
+      [eqc] {norm t, ↑n}
+      [eqc] {↑n ^ 2, norm t ^ 2}
+      [eqc] {↑n ^ 3, norm t ^ 3}
+      [eqc] {↑n ^ 4, norm t ^ 4}
+  [cases] Case analyses
+    [cases] [2/2]: if norm (cubicDenominator t) = 0 then (norm (cubicDenominator t))⁻¹ = 0
+        else norm (cubicDenominator t) * (norm (cubicDenominator t))⁻¹ = 1
+      [cases] source: Initial goal
+    [cases] [1/2]: norm t = ↑n
+      [cases] source: Model-based theory combination at argument #4 of
+            ↑n ^ 4
+          and
+            norm t ^ n
+    [cases] [1/2]: N ≤ 4
+      [cases] source: E-matching `local_0`
+    [cases] [1/2]: N ≤ 3
+      [cases] source: E-matching `local_0`
+    [cases] [1/2]: N ≤ 2
+      [cases] source: E-matching `local_0`
+  [ematch] E-matching patterns
+    [thm] local_0: [@LE.le `[Nat] `[instLENat] `[N] #1]
+    [thm] local_0: [@LT.lt `[Rat] `[Rat.instLT] (@HMul.hMul `[Rat] `[Rat] `[Rat] `[instHMul] (@HPow.hPow `[Rat] `[Nat] `[Rat] `[instHPow] `[norm
+             t] #1) (@HPow.hPow `[Rat] `[Nat] `[Rat] `[instHPow] (@HAdd.hAdd `[Rat] `[Rat] `[Rat] `[instHAdd] (@NatCast.natCast `[Rat] `[Rat.instNatCast] #1) `[2]) `[4])) `[epsilon *
+             norm (cubicDenominator t) *
+           9⁻¹]]
+    [thm] local_0: [@HPow.hPow `[Rat] `[Nat] `[Rat] `[instHPow] `[norm t] #1]
+    [thm] local_0: [@HPow.hPow `[Rat] `[Nat] `[Rat] `[instHPow] (@HAdd.hAdd `[Rat] `[Rat] `[Rat] `[instHAdd] (@NatCast.natCast `[Rat] `[Rat.instNatCast] #1) `[2]) `[4]]
+    [thm] local_0: [@NatCast.natCast `[Rat] `[Rat.instNatCast] #1]
+    [thm] Nat.pow_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]
+    [thm] Nat.div_pow_of_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] N := 0
+    [assign] n := 0
+  [linarith] Linarith assignment for `Rat`
+    [assign] epsilon := 1
+    [assign] norm t := 0
+    [assign] norm (cubicDenominator t) := 1
+    [assign] norm (remainder n t) := 1
+    [assign] 「norm t ^ n」 := -1
+    [assign] 「↑n ^ 2」 := 31
+    [assign] 「↑n ^ 3」 := 28
+    [assign] 「↑n ^ 4」 := 25
+    [assign] 「(↑n + 2) ^ 4」 := 22
+    [assign] 「norm t ^ 2」 := 31
+    [assign] 「norm t ^ 3」 := 28
+    [assign] 「norm t ^ 4」 := 25
+    [assign] 「(2 + 2) ^ 4」 := 86
+    [assign] 「(3 + 2) ^ 4」 := 88
+    [assign] 「(4 + 2) ^ 4」 := 91
+  [ring] Rings
+    [ring] Ring `Scalar`
+      [basis] Basis
+        [_] t * (1 - t)⁻¹ + -1 * (1 - t)⁻¹ + 1 = 0
+    [ring] Ring `Rat`
+      [basis] Basis
+        [_] norm (cubicDenominator t) * (norm (cubicDenominator t))⁻¹ + -1 = 0
+        [_] norm t + -1 * ↑n = 0
+        [_] 9 * 9⁻¹ + -1 = 0
+

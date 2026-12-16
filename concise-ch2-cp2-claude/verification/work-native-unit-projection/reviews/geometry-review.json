@@ -1,0 +1,47 @@
+{
+  "status": "Independent unit projection geometry review passed",
+  "unresolved": [],
+  "findings": [
+    "UnitInterior asks for a unit contact with a distinct incidence row whose projection agrees along the given point's ray, with an explicit origin case. For a shift by w the projection condition means orthogonality, and distinct rows mean w is nonzero. Under Spine and Anchor the orthogonal sum identity and perpendicular square construction give both directions of the test that the negative diagonal form is a nonzero represented square.",
+    "NormBelow compares two scalar points by a gap represented as a norm. With Spine it is reflexive on the axis and antisymmetric by anisotropy. Transitivity uses Anchor for sums of represented norms. Translation preserves and reflects the comparison. Multiplication by a represented norm preserves it under centrality of norms and reflects it for a nonzero factor. These results give a partial order on the axis.",
+    "Beyond means opposite polar contact with a unit point. The forward implication gives a represented gap above the unit using Spine and Anchor. The converse uses Abelian to obtain centrality, inverts the live diagonal and completes the projection by a perpendicular vector. Beyond includes the boundary. UnitExterior removes that boundary.",
+    "The incidence tests distinguish the origin, strict interior, unit contact and strict exterior by comparisons of the diagonal with the unit. The origin is interior. Under Spine, Anchor and Abelian the proof of unit_coverage_iff converts coverage into comparison of represented norms by normalizing a nonzero factor. Its converse compares each diagonal to the unit. Neither coverage nor total comparison of represented norms is proved outright.",
+    "For the compact measurement from the origin the spread is a nonzero represented norm, and the diagonal times spread equals quadrance. Under Spine, Anchor and Abelian comparison of quadrance and spread in the represented norm order determines all four tests in UnitPlacement. This uses a supplied compact metric reading and does not require coverage.",
+    "For the opposite form at y equal to x shifted by w, the cross product equals the diagonal product plus two represented terms when x is interior. The terms are the norm of the mixed pairing and the negative diagonal at x times the diagonal pairing of w. Only x must be interior in hyperbolic_estimate. Equality of products detects equality of incidence rows. This estimate does not by itself establish a normalized metric at a boundary point or equality of the original points."
+  ],
+  "verification": {
+    "mode": "Source and proof review with independent checks of recorded compilations, declaration inventories and kernel submissions. No recompilation.",
+    "modules": 6,
+    "theorems": 37,
+    "definitions": 8,
+    "structures": 0,
+    "strict_log_axiom_reports": 45,
+    "direct_dependency_hashes_including_Init": 16,
+    "distinct_direct_dependencies": 6,
+    "checks": [
+      "Verified the preceding checkpoint and recorded review hashes and NativePairedBook source, receipt and artifact digests. Compared the latest strict compiler commands, ordered search paths, input and output hashes, source snapshots, dependency output and artifacts for all six files. The fresh log reports matching owner and kernel inventories.",
+      "All 45 explicit declarations have empty axiom reports and empty axiom inventories. The 37 theorem names, statements and source locations match the recorded theorem inventory. No Mathlib or Drk import occurs.",
+      "Checked all three kernel records with zero initial size, imports and trust level. The initial replay submits 28 names with seven additional recursors. The intrinsic replay submits 4,551 with 90 additional recursors and the full replay submits 10,475 with 230 additional recursors. The proof submissions match their dependency unions. Both contain all reviewed proofs.",
+      "The initial replay includes UnitInterior, Beyond, UnitExterior and UnitCoverage and omits scalar operations, NormBelow, SquareValue, Spine, Anchor, Bool and Nat. The reviewed proofs use 727 names, including earlier arithmetic and Bool, with no Nat, Int, List, Quot, Classical, propext, sorryAx, opaque declarations, axioms, Cover, Settled, Datum, DualTests or WholeComparison. Checked the required proof paths for all 37 results. Only unit_coverage_iff uses UnitCoverage or NormComparison."
+    ],
+    "local_supplier_receipts": 6,
+    "latest_attempts": {
+      "NativeUnitCompare.lean": "0002",
+      "NativeUnitExterior.lean": "0001",
+      "NativeUnitGap.lean": "0001",
+      "NativeUnitInterior.lean": "0001",
+      "NativeUnitOrder.lean": "0001",
+      "NativeUnitRegions.lean": "0002"
+    },
+    "empty_axiom_reports": 45,
+    "intrinsic_dependency_union": 727
+  },
+  "reviewed_files": {
+    "NativeUnitCompare.lean": "f7d756824837a776516d4d14ff6b9ccae4f2a7da6a43dba47cf13c91fca52c36",
+    "NativeUnitExterior.lean": "89973445f72274167a2805d78a3c150d3c9e9e33dbbd246a1410c9a2f484be2f",
+    "NativeUnitGap.lean": "321908771b01544e92793846320a50e4a79df549bbee4635dcef0972342864c9",
+    "NativeUnitInterior.lean": "98d31d362df135d424f7756d03acf42c220a797f2da6dcd3c7383ce60bb5a770",
+    "NativeUnitOrder.lean": "9c0c0f2b8fc5464d0aaccaa476766ac290cdb34c53c26445172721ad6b367a08",
+    "NativeUnitRegions.lean": "92a9dcb894a97eddcd576579f905a4424caa74479908e7ff00685eb1fef176e9"
+  }
+}

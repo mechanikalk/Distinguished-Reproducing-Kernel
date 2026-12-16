@@ -1,0 +1,29 @@
+import NativePositiveExecutionMembers
+import Lean
+
+/-! Small compiled ownership/axiom inventory for the new theorem module.
+This does not replace the separately recorded strict proof build. -/
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let modules := env.header.moduleNames.map Name.toString
+  let names := (env.constants.toList.filterMap fun (n, _) => do
+    let idx ← env.getModuleIdxFor? n
+    if #[`NativeVerifiedExecutionMembership, `NativePositiveSectionMeaning, `NativePositiveExecutionMembers].contains env.header.moduleNames[idx]! then some n else none).toArray.qsort Name.lt
+  unless names.size > 0 do throwError "Empty ownership inventory"
+  let mut rows : Array Json := #[]
+  let mut theoremCount : Nat := 0
+  for name in names do
+    let some info := env.checked.get.find? name | throwError "Missing declaration {name}"
+    let axes := (← collectAxioms name).qsort Name.lt
+    unless axes.all (fun n => n == `propext || n == `Quot.sound || n == `Classical.choice) do
+      throwError "Unexpected axiom in {name}: {axes}"
+    let isTheorem : Bool := match info with | .thmInfo _ => true | _ => false
+    if isTheorem then theoremCount := theoremCount + 1
+    rows := rows.push <| Json.mkObj [("name", toJson name.toString),
+      ("is_theorem", toJson isTheorem), ("axioms", toJson (axes.map Name.toString))]
+  let report := Json.mkObj [("status", toJson "passed"),
+    ("owned_count", toJson names.size), ("theorem_count", toJson theoremCount),
+    ("actual_imports", toJson modules), ("rows", Json.arr rows)]
+  IO.FS.writeFile "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-positive-foundations/membership/owned-axioms.json" report.pretty
+  logInfo m!"Verified {names.size} owned declarations, {theoremCount} theorems; legacy comparison imports explicitly retained"

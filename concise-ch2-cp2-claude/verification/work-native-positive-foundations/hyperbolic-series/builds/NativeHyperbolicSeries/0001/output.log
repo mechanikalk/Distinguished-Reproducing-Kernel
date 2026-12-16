@@ -1,0 +1,58 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-positive-foundations/hyperbolic-series/NativeHyperbolicSeries.lean:71:40: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 0
+where
+ a := ↑n
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-positive-foundations/hyperbolic-series/NativeHyperbolicSeries.lean:121:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  (1 - t) * (1 - t) * (1 - t) ≠ 0
+but is expected to have type
+  1 * (1 - t) * (1 - t) * (1 - t) ≠ 0
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-positive-foundations/hyperbolic-series/NativeHyperbolicSeries.lean:148:2: error: `grind` failed
+case grind
+x y : NativeDatumPointGeometry.Point
+h :
+  ¬NativeGaussianRational.mul
+        (NativeGaussianRational.mul (1 - NativeDatumKernelDomain.overlap x y) (1 - NativeDatumKernelDomain.overlap x y))
+        (1 - NativeDatumKernelDomain.overlap x y) =
+      (1 - NativeDatumKernelDomain.overlap x y) * (1 - NativeDatumKernelDomain.overlap x y) *
+        (1 - NativeDatumKernelDomain.overlap x y)
+fst snd : Scalar
+h_1 : (fst, snd) = y
+fst_1 snd_1 : Scalar
+h_2 : (fst_1, snd_1) = x
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ¬NativeGaussianRational.mul
+              (NativeGaussianRational.mul (1 - NativeDatumKernelDomain.overlap x y)
+                (1 - NativeDatumKernelDomain.overlap x y))
+              (1 - NativeDatumKernelDomain.overlap x y) =
+            (1 - NativeDatumKernelDomain.overlap x y) * (1 - NativeDatumKernelDomain.overlap x y) *
+              (1 - NativeDatumKernelDomain.overlap x y)
+    [prop] (fst, snd) = y
+    [prop] (fst_1, snd_1) = x
+  [eqc] False propositions
+    [prop] NativeGaussianRational.mul
+            (NativeGaussianRational.mul (1 - NativeDatumKernelDomain.overlap x y)
+              (1 - NativeDatumKernelDomain.overlap x y))
+            (1 - NativeDatumKernelDomain.overlap x y) =
+          (1 - NativeDatumKernelDomain.overlap x y) * (1 - NativeDatumKernelDomain.overlap x y) *
+            (1 - NativeDatumKernelDomain.overlap x y)
+  [eqc] Equivalence classes
+    [eqc] {x, (fst_1, snd_1), (x.fst, x.snd)}
+    [eqc] {y, (fst, snd), (y.fst, y.snd)}
+    [eqc] {fst, y.fst}
+      [eqc] {(y.fst, y.snd).fst}
+    [eqc] {snd, y.snd}
+      [eqc] {(y.fst, y.snd).snd}
+    [eqc] {fst_1, x.fst}
+      [eqc] {(x.fst, x.snd).fst}
+    [eqc] {snd_1, x.snd}
+      [eqc] {(x.fst, x.snd).snd}
+  [cases] Case analyses
+    [cases] [1/1]: y
+      [cases] source: Initial goal
+    [cases] [1/1]: x
+      [cases] source: Initial goal

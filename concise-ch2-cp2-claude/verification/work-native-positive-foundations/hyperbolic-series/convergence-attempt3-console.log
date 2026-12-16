@@ -1,0 +1,56 @@
+{"result": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-positive-foundations/hyperbolic-series/builds/NativeHyperbolicConvergence/0003/result.json", "status": "failed", "seconds": 0.6592935000080615}
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-positive-foundations/hyperbolic-series/NativeHyperbolicConvergence.lean:120:2: error: `grind` failed
+case grind.2
+t : Scalar
+epsilon : Rat
+N n : Nat
+hc : norm (cubicDenominator t) * (norm (cubicDenominator t))⁻¹ = 1
+A B : Rat
+hm :
+  A * B * (9 * (norm (cubicDenominator t))⁻¹) <
+    epsilon * norm (cubicDenominator t) / 9 * (9 * (norm (cubicDenominator t))⁻¹)
+hb : norm (remainder n t) ≤ A * (9 * B) / norm (cubicDenominator t)
+h : ¬norm (remainder n t) < epsilon
+h_1 : ¬norm (cubicDenominator t) = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] norm (cubicDenominator t) * (norm (cubicDenominator t))⁻¹ = 1
+    [prop] if norm (cubicDenominator t) = 0 then (norm (cubicDenominator t))⁻¹ = 0
+        else norm (cubicDenominator t) * (norm (cubicDenominator t))⁻¹ = 1
+    [prop] A * B * (9 * (norm (cubicDenominator t))⁻¹) <
+          epsilon * norm (cubicDenominator t) * 9⁻¹ * (9 * (norm (cubicDenominator t))⁻¹)
+    [prop] 9 * 9⁻¹ = 1
+    [prop] norm (remainder n t) ≤ A * (9 * B) * (norm (cubicDenominator t))⁻¹
+    [prop] ¬norm (remainder n t) < epsilon
+    [prop] ¬norm (cubicDenominator t) = 0
+  [eqc] True propositions
+    [prop] norm (cubicDenominator t) * (norm (cubicDenominator t))⁻¹ = 1
+    [prop] norm (remainder n t) ≤ A * (9 * B) * (norm (cubicDenominator t))⁻¹
+    [prop] A * B * (9 * (norm (cubicDenominator t))⁻¹) <
+          epsilon * norm (cubicDenominator t) * 9⁻¹ * (9 * (norm (cubicDenominator t))⁻¹)
+    [prop] if norm (cubicDenominator t) = 0 then (norm (cubicDenominator t))⁻¹ = 0
+        else norm (cubicDenominator t) * (norm (cubicDenominator t))⁻¹ = 1
+  [eqc] False propositions
+    [prop] norm (cubicDenominator t) = 0
+    [prop] norm (remainder n t) < epsilon
+  [eqc] Equivalence classes
+    [eqc] {1, norm (cubicDenominator t) * (norm (cubicDenominator t))⁻¹, 9 * 9⁻¹}
+  [cases] Case analyses
+    [cases] [2/2]: if norm (cubicDenominator t) = 0 then (norm (cubicDenominator t))⁻¹ = 0
+        else norm (cubicDenominator t) * (norm (cubicDenominator t))⁻¹ = 1
+      [cases] source: Initial goal
+  [cutsat] Assignment satisfying linear constraints
+    [assign] N := 2
+    [assign] n := 3
+  [linarith] Linarith assignment for `Rat`
+    [assign] epsilon := -2
+    [assign] A := 12
+    [assign] B := 13
+    [assign] norm (cubicDenominator t) := 2
+    [assign] norm (remainder n t) := -1
+  [ring] Ring `Rat`
+    [basis] Basis
+      [_] norm (cubicDenominator t) * (norm (cubicDenominator t))⁻¹ + -1 = 0
+      [_] 9 * 9⁻¹ + -1 = 0
+

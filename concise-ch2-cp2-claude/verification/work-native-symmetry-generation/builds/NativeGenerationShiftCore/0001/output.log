@@ -1,0 +1,23 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-symmetry-generation/NativeGenerationShiftCore.lean:106:2: error: Type mismatch
+  swap fun {k x y z u_1 v_1} =>
+    combine t.toParallel p
+      (fun {k x y z u_2 v_2} =>
+        swap fun {k x y z u_3 v_3} =>
+          combine v.toParallel w.toParallel (fun {k x y z u_4 v} => commute u w ha hc fun {x y} => ac)
+            fun {k x y z u v_4} => commute v w hb hc fun {x y} => bc)
+      fun {k x y z u_2 v_2} =>
+      swap fun {k x y z u_3 v_3} =>
+        combine v.toParallel t.toParallel (fun {k x y z u_4 v} => commute u t ha hd fun {x y} => ad)
+          fun {k x y z u v_4} => commute v t hb hd fun {x y} => bd
+has type
+  ¬Origin Q ?m.245 →
+    Chain w✝³ w✝² ?m.246 ?m.247 →
+      Chain w✝¹ w✝ ?m.246 ?m.248 →
+        Chain w✝¹ w✝ ?m.247 ?m.249 → Chain w✝³ w✝² ?m.248 ?m.250 → Same Q ?m.245 ?m.249 ?m.250
+but is expected to have type
+  Commutes Q (Chain w✝³ w✝²) (Chain w✝¹ w✝)
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.Slides' does not depend on any axioms
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.Four' does not depend on any axioms
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.reversible_of_origin' depends on axioms: [sorryAx]
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.reversible' depends on axioms: [sorryAx]
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.movements' depends on axioms: [sorryAx]

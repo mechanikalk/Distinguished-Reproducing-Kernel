@@ -1,0 +1,35 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-polar-laws/NativePolarArithmeticDirect.lean:93:15: error: don't know how to synthesize implicit argument `e`
+  @zero_axis X Q ?m.877 w hw
+context:
+X : Type
+Q : X → X → Prop
+e f i : X
+p : PencilMoves Q e f
+r : Reflection Q e f i
+pr : Projection Q e f
+hb : ¬Box Q
+comm : ∀ {x y z : X}, Times Q e f x y z → Times Q e f y x z
+o : X
+ho : Origin Q o
+er : Radial Q e e
+right_zero : ∀ {x o : X}, Radial Q e x → Origin Q o → Times Q e f x o o
+w : X
+hw : Origin Q w
+z : X
+bw : Bit Q e w
+be : Bit Q e e
+⊢ X
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-polar-laws/NativePolarArithmeticDirect.lean:93:9: error: failed to infer `have` declaration type
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-polar-laws/NativePolarArithmeticDirect.lean:44:0: error: automatically included section variable(s) unused in theorem `Concise.NativeIncidenceDiagram.PencilMoves.arithmetic`:
+  p
+  pr
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit p pr in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Concise.NativeIncidenceDiagram.PencilMoves.power_value' does not depend on any axioms
+'Concise.NativeIncidenceDiagram.PencilMoves.arithmetic' depends on axioms: [sorryAx]
+'Concise.NativeIncidenceDiagram.LocalBook.Three.arithmetic' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

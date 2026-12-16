@@ -1,0 +1,3286 @@
+{
+  "scope": "Explicit theorem declarations in the 46 local mathematical sources. Statements use Lean's pretty printer. The core inventory includes generated declarations.",
+  "source_theorems": 283,
+  "private": 47,
+  "axiom_distribution": {
+    "none": 29,
+    "propext, Classical.choice, Quot.sound": 251,
+    "Quot.sound": 3
+  },
+  "theorems": [
+    {
+      "file": "NativePolarAddition.lean",
+      "line": 24,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Relabel.parallelogram",
+      "statement": "∀ {X Y : Type} {Q : X → X → Prop} {R : Y → Y → Prop} (l : Concise.NativeIncidenceDiagram.Relabel Q R)\n  (x y z : X),\n  Concise.NativeIncidenceDiagram.Parallelogram Q x y z ↔\n    Concise.NativeIncidenceDiagram.Parallelogram R (l.send x) (l.send y) (l.send z)",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarAddition.lean",
+      "line": 28,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Relabel.translate",
+      "statement": "∀ {X Y : Type} {Q : X → X → Prop} {R : Y → Y → Prop} (l : Concise.NativeIncidenceDiagram.Relabel Q R)\n  (x y z : X),\n  Concise.NativeIncidenceDiagram.Translate Q x y z ↔\n    Concise.NativeIncidenceDiagram.Translate R (l.send x) (l.send y) (l.send z)",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarAddition.lean",
+      "line": 43,
+      "private": true,
+      "name": "_private.NativePolarAddition.0.Concise.NativeIncidenceDiagram.directions",
+      "statement": "∀ {x d : Concise.NativeSelection.Vec 2},\n  ¬Concise.NativeIncidencePlane.Radial Concise.NativeRelationSelection.orthogonal x d →\n    x ≠ Concise.NativeSelection.zeroVec 2 ∧ d ≠ Concise.NativeSelection.zeroVec 2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarAddition.lean",
+      "line": 48,
+      "private": true,
+      "name": "_private.NativePolarAddition.0.Concise.NativeIncidenceDiagram.crossing",
+      "statement": "∀ {x d y z s : Concise.NativeSelection.Vec 2},\n  ¬Concise.NativeIncidencePlane.Radial Concise.NativeRelationSelection.orthogonal x d →\n    Concise.NativeIncidenceDiagram.Parallel Concise.NativeRelationSelection.orthogonal x y z →\n      Concise.NativeIncidenceDiagram.Parallel Concise.NativeRelationSelection.orthogonal d z s →\n        s 0 * d 1 - s 1 * d 0 = (x 0 + y 0) * d 1 - (x 1 + y 1) * d 0 → z = Concise.NativeShear.add x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarAddition.lean",
+      "line": 64,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.parallelogram_iff",
+      "statement": "∀ (x y z : Concise.NativeSelection.Vec 2),\n  Concise.NativeIncidenceDiagram.Parallelogram Concise.NativeRelationSelection.orthogonal x y z ↔\n    ¬Concise.NativeIncidencePlane.Radial Concise.NativeRelationSelection.orthogonal x y ∧\n      z = Concise.NativeShear.add x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarAddition.lean",
+      "line": 73,
+      "private": true,
+      "name": "_private.NativePolarAddition.0.Concise.NativeIncidenceDiagram.auxiliary",
+      "statement": "∀ (x y : Concise.NativeSelection.Vec 2),\n  x ≠ Concise.NativeSelection.zeroVec 2 →\n    y ≠ Concise.NativeSelection.zeroVec 2 →\n      Concise.NativeIncidencePlane.Radial Concise.NativeRelationSelection.orthogonal x y →\n        ∃ d,\n          ¬Concise.NativeIncidencePlane.Radial Concise.NativeRelationSelection.orthogonal x d ∧\n            ¬Concise.NativeIncidencePlane.Radial Concise.NativeRelationSelection.orthogonal\n                (Concise.NativeShear.add x d) y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarAddition.lean",
+      "line": 94,
+      "private": true,
+      "name": "_private.NativePolarAddition.0.Concise.NativeIncidenceDiagram.polar_origin",
+      "statement": "∀ (x : Concise.NativeSelection.Vec 2),\n  Concise.NativeIncidencePlane.Origin Concise.NativeRelationSelection.orthogonal x ↔\n    x = Concise.NativeSelection.zeroVec 2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarAddition.lean",
+      "line": 97,
+      "private": true,
+      "name": "_private.NativePolarAddition.0.Concise.NativeIncidenceDiagram.add_origin",
+      "statement": "∀ (x : Concise.NativeSelection.Vec 2),\n  Concise.NativeShear.add x (Concise.NativeSelection.zeroVec 2) = x ∧\n    Concise.NativeShear.add (Concise.NativeSelection.zeroVec 2) x = x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarAddition.lean",
+      "line": 100,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.translate_iff",
+      "statement": "∀ (x y z : Concise.NativeSelection.Vec 2),\n  Concise.NativeIncidenceDiagram.Translate Concise.NativeRelationSelection.orthogonal x y z ↔\n    z = Concise.NativeShear.add x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarAddition.lean",
+      "line": 123,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.chart_translate",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q) (x y z : X),\n  Concise.NativeIncidenceDiagram.Translate Q x y z ↔ Concise.NativeIncidencePlane.AddPoint Q C.E C.F x y z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarAddition.lean",
+      "line": 139,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.framed_translate",
+      "statement": "∀ {X : Type} {Q : X → X → Prop}\n  (l : Concise.NativeIncidenceDiagram.Relabel Concise.NativeRelationSelection.orthogonal Q) {e f : X},\n  Concise.NativeIncidenceDiagram.Frame Q e f →\n    ∀ (x y z : X),\n      Concise.NativeIncidenceDiagram.Translate Q x y z ↔ Concise.NativeIncidencePlane.AddPoint Q e f x y z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarApproximation.lean",
+      "line": 28,
+      "private": true,
+      "name": "_private.NativePolarApproximation.0.Concise.NativeIncidenceDiagram.tail_equiv",
+      "statement": "∀ (a : Concise.NativeCauchyScalars.Sequence) (N : Nat),\n  Concise.NativeCauchyScalars.Equivalent a.values fun n => a.values (max N n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarApproximation.lean",
+      "line": 36,
+      "private": true,
+      "name": "_private.NativePolarApproximation.0.Concise.NativeIncidenceDiagram.tail_class",
+      "statement": "∀ (a : Concise.NativeCauchyScalars.Sequence) (N : Nat),\n  Concise.NativeCauchyScalars.ofSequence (Concise.NativeIncidenceDiagram.commonTail✝ a N) =\n    Concise.NativeCauchyScalars.ofSequence a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarApproximation.lean",
+      "line": 40,
+      "private": true,
+      "name": "_private.NativePolarApproximation.0.Concise.NativeIncidenceDiagram.normalize_tail",
+      "statement": "∀ (t : Concise.NativeCauchyScalars.Sequence),\n  Concise.NativeCauchyScalars.ofSequence t = 1 →\n    ∃ r, Concise.NativeCauchyScalars.ofSequence r = 1 ∧ ∃ N, ∀ (n : Nat), N ≤ n → r.values n * t.values n = 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarApproximation.lean",
+      "line": 58,
+      "private": true,
+      "name": "_private.NativePolarApproximation.0.Concise.NativeIncidenceDiagram.representative_pair",
+      "statement": "∀ (x : Concise.NativeSelection.Vec 2),\n  ∃ a b,\n    Concise.NativeSelection.vec (Concise.NativeCauchyScalars.ofSequence a)\n        (Concise.NativeCauchyScalars.ofSequence b) =\n      x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarApproximation.lean",
+      "line": 64,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.polar_approximation",
+      "statement": "∀ (x y : Concise.NativeSelection.Vec 2),\n  Concise.NativeRelationSelection.orthogonal x y →\n    ∃ a b c d,\n      Concise.NativeSelection.vec (Concise.NativeCauchyScalars.ofSequence a)\n            (Concise.NativeCauchyScalars.ofSequence b) =\n          x ∧\n        Concise.NativeSelection.vec (Concise.NativeCauchyScalars.ofSequence c)\n              (Concise.NativeCauchyScalars.ofSequence d) =\n            y ∧\n          ∀ (n : Nat),\n            Concise.NativeRelationSelection.orthogonal\n              (Concise.NativeIncidenceDiagram.gaussianPoint (a.values n) (b.values n))\n              (Concise.NativeIncidenceDiagram.gaussianPoint (c.values n) (d.values n))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarApproximation.lean",
+      "line": 99,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.polar_extend",
+      "statement": "∀ {P : Concise.NativeSelection.Vec 2 → Concise.NativeSelection.Vec 2 → Prop},\n  Concise.NativeIncidenceDiagram.GaussianEdges P →\n    Concise.NativeIncidenceDiagram.PolarPassage P →\n      ∀ (x y : Concise.NativeSelection.Vec 2), Concise.NativeRelationSelection.orthogonal x y → P x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarApproximation.lean",
+      "line": 105,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.polar_passage_of_closed",
+      "statement": "∀ {P : Concise.NativeSelection.Vec 2 → Concise.NativeSelection.Vec 2 → Prop},\n  (∀ (a b c d : Nat → Concise.NativeCompletedScalarAlgebra.Scalar)\n      (p q r s : Concise.NativeCauchyScalars.CompletedScalar),\n      Concise.NativeCauchyScalarCompleteness.Converges a p →\n        Concise.NativeCauchyScalarCompleteness.Converges b q →\n          Concise.NativeCauchyScalarCompleteness.Converges c r →\n            Concise.NativeCauchyScalarCompleteness.Converges d s →\n              (∀ (n : Nat),\n                  P (Concise.NativeSelection.vec (a n) (b n)) (Concise.NativeSelection.vec (c n) (d n))) →\n                P (Concise.NativeSelection.vec p q) (Concise.NativeSelection.vec r s)) →\n    Concise.NativeIncidenceDiagram.PolarPassage P",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarArithmetic.lean",
+      "line": 51,
+      "private": true,
+      "name": "_private.NativePolarArithmetic.0.Concise.NativeIncidenceDiagram.axis_result",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q)\n  (a : Concise.NativeCompletedScalarAlgebra.Scalar) {P : X → Prop},\n  (∀ (z : X), P z ↔ z = C.axisPoint a) → Concise.NativeIncidenceDiagram.AxisValue Q C.E P",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarArithmetic.lean",
+      "line": 55,
+      "private": true,
+      "name": "_private.NativePolarArithmetic.0.Concise.NativeIncidenceDiagram.star_eq_iff",
+      "statement": "∀ (a b : Concise.NativeCompletedScalarAlgebra.Scalar),\n  Concise.NativeCompletedScalarAlgebra.star a = Concise.NativeCompletedScalarAlgebra.star b ↔ a = b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarArithmetic.lean",
+      "line": 59,
+      "private": true,
+      "name": "_private.NativePolarArithmetic.0.Concise.NativeIncidenceDiagram.arithmetic_at_chart",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q),\n  Concise.NativeIncidenceDiagram.ArithmeticLaws Q C.E C.F",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarArithmetic.lean",
+      "line": 133,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.polar_arithmetic",
+      "statement": "∀ {X : Type} {Q : X → X → Prop}\n  (l : Concise.NativeIncidenceDiagram.Relabel Concise.NativeRelationSelection.orthogonal Q) {e f : X},\n  Concise.NativeIncidenceDiagram.Frame Q e f → Concise.NativeIncidenceDiagram.ArithmeticLaws Q e f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarAxis.lean",
+      "line": 20,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisLimits.named_total",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.AxisLimits Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteDrawings Q e f i →\n      ∀ (a : Concise.NativeCompletedScalarAlgebra.Scalar),\n        ∃ x, Concise.NativeIncidenceDiagram.Named Q e f i a x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarAxis.lean",
+      "line": 27,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisLimits.plus_named",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {a b : Concise.NativeCompletedScalarAlgebra.Scalar} {x y : X},\n  Concise.NativeIncidenceDiagram.AxisLimits Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteDrawings Q e f i →\n      Concise.NativeIncidenceDiagram.Named Q e f i a x →\n        Concise.NativeIncidenceDiagram.Named Q e f i b y →\n          ∃ z,\n            Concise.NativeIncidenceDiagram.Named Q e f i (a + b) z ∧\n              Concise.NativeIncidencePlane.Plus Q e f x y z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarAxis.lean",
+      "line": 39,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisLimits.times_named",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {a b : Concise.NativeCompletedScalarAlgebra.Scalar} {x y : X},\n  Concise.NativeIncidenceDiagram.AxisLimits Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteDrawings Q e f i →\n      Concise.NativeIncidenceDiagram.Named Q e f i a x →\n        Concise.NativeIncidenceDiagram.Named Q e f i b y →\n          ∃ z,\n            Concise.NativeIncidenceDiagram.Named Q e f i (a * b) z ∧\n              Concise.NativeIncidencePlane.Times Q e f x y z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarAxis.lean",
+      "line": 51,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisLimits.conjugate_named",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {a : Concise.NativeCompletedScalarAlgebra.Scalar} {x : X},\n  Concise.NativeIncidenceDiagram.AxisLimits Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteDrawings Q e f i →\n      Concise.NativeIncidenceDiagram.Named Q e f i a x →\n        ∃ y,\n          Concise.NativeIncidenceDiagram.Named Q e f i (Concise.NativeCompletedScalarAlgebra.star a) y ∧\n            Concise.NativeIncidencePlane.Conjugate Q e f x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarAxis.lean",
+      "line": 60,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisLimits.axis_data",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.AxisLimits Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteDrawings Q e f i →\n      ∃ s,\n        Concise.NativeIncidenceDiagram.AxisData Q e f s ∧\n          ∀ (a : Concise.NativeCompletedScalarAlgebra.Scalar) (x : X),\n            Concise.NativeIncidenceDiagram.Named Q e f i a x ↔ x = s a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarAxis.lean",
+      "line": 82,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisLimits.chart",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.AxisLimits Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteDrawings Q e f i →\n      Concise.NativeIncidenceDiagram.Pencils Q e f →\n        ¬Concise.NativeIncidenceDiagram.Box Q →\n          ∃ C,\n            C.E = e ∧\n              C.F = f ∧\n                C.axisPoint Concise.NativeCauchyScalars.imag = i ∧\n                  ∀ (a : Concise.NativeCompletedScalarAlgebra.Scalar) (x : X),\n                    Concise.NativeIncidenceDiagram.Named Q e f i a x ↔ x = C.axisPoint a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarChords.lean",
+      "line": 15,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.chart_chords",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q),\n  Concise.NativeIncidenceDiagram.Chords Q C.E C.F",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarChords.lean",
+      "line": 27,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Relabel.chords",
+      "statement": "∀ {X Y : Type} {Q : X → X → Prop} {R : Y → Y → Prop} (l : Concise.NativeIncidenceDiagram.Relabel Q R)\n  (e f : X),\n  Concise.NativeIncidenceDiagram.Chords Q e f ↔ Concise.NativeIncidenceDiagram.Chords R (l.send e) (l.send f)",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarCodeBounds.lean",
+      "line": 22,
+      "private": true,
+      "name": "_private.NativePolarCodeBounds.0.Concise.NativeIncidenceDiagram.GaussianCode.cross",
+      "statement": "∀ (c d : Concise.NativeIncidenceDiagram.GaussianCode) (a b : Int),\n  ↑(a * d.D - b * c.D) = (↑a / (↑c.den + 1) + -(↑b / (↑d.den + 1))) * ↑(c.D * d.D)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodeBounds.lean",
+      "line": 32,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GaussianCode.near_iff",
+      "statement": "∀ (c d : Concise.NativeIncidenceDiagram.GaussianCode) (n : Nat),\n  c.Near d n ↔\n    Concise.NativeGaussianRational.norm (c.value - d.value) < Concise.NativeCauchyScalarCompleteness.radius n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodeBounds.lean",
+      "line": 55,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GaussianCode.near_checks",
+      "statement": "{ re := -1, im := 1, den := 1 }.Near { re := 0, im := 2, den := 3 } 2 ∧\n  ¬{ re := -1, im := 1, den := 1 }.Near { re := 0, im := 2, den := 3 } 3 ∧\n    { re := -1, im := 1, den := 1 }.Near { re := -2, im := 2, den := 3 } 999",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarCodeCoverage.lean",
+      "line": 10,
+      "private": true,
+      "name": "_private.NativePolarCodeCoverage.0.Concise.NativeIncidenceDiagram.GaussianCode.common_den",
+      "statement": "∀ (q : Rat) (m d : Nat), m ≠ 0 → d + 1 = q.den * m → ↑(q.num * ↑m) / (↑d + 1) = q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodeCoverage.lean",
+      "line": 25,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GaussianCode.onto",
+      "statement": "∀ (a : Concise.NativeGaussianRational.Scalar), ∃ c, c.value = a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodeCoverage.lean",
+      "line": 34,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GaussianCode.value_radiusCode",
+      "statement": "∀ (n : Nat),\n  (Concise.NativeIncidenceDiagram.GaussianCode.radiusCode n).value =\n    Concise.NativeGaussianRational.ofRat (Concise.NativeCauchyScalarCompleteness.radius n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodeEval.lean",
+      "line": 11,
+      "private": true,
+      "name": "_private.NativePolarCodeEval.0.Concise.NativeIncidenceDiagram.GaussianCode.sound",
+      "statement": "∀ {t : Concise.NativeIncidenceDiagram.GaussianTerm} {c : Concise.NativeIncidenceDiagram.GaussianCode},\n  Concise.NativeIncidenceDiagram.GaussianCode.Eval t c → t.Value c.value",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodeEval.lean",
+      "line": 34,
+      "private": true,
+      "name": "_private.NativePolarCodeEval.0.Concise.NativeIncidenceDiagram.GaussianCode.complete",
+      "statement": "∀ {t : Concise.NativeIncidenceDiagram.GaussianTerm} {a : Concise.NativeGaussianRational.Scalar},\n  t.Value a →\n    ∀ (c : Concise.NativeIncidenceDiagram.GaussianCode),\n      c.value = a → Concise.NativeIncidenceDiagram.GaussianCode.Eval t c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodeEval.lean",
+      "line": 55,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GaussianCode.eval_iff",
+      "statement": "∀ (t : Concise.NativeIncidenceDiagram.GaussianTerm) (c : Concise.NativeIncidenceDiagram.GaussianCode),\n  Concise.NativeIncidenceDiagram.GaussianCode.Eval t c ↔ t.Value c.value",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodeEval.lean",
+      "line": 59,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GaussianCode.eval_same",
+      "statement": "∀ (t : Concise.NativeIncidenceDiagram.GaussianTerm) {c d : Concise.NativeIncidenceDiagram.GaussianCode},\n  c.Same d →\n    (Concise.NativeIncidenceDiagram.GaussianCode.Eval t c ↔\n      Concise.NativeIncidenceDiagram.GaussianCode.Eval t d)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodeGraphs.lean",
+      "line": 10,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GaussianCode.re_D",
+      "statement": "∀ (c : Concise.NativeIncidenceDiagram.GaussianCode), c.value.re * ↑c.D = ↑c.re",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodeGraphs.lean",
+      "line": 15,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GaussianCode.im_D",
+      "statement": "∀ (c : Concise.NativeIncidenceDiagram.GaussianCode), c.value.im * ↑c.D = ↑c.im",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodeGraphs.lean",
+      "line": 20,
+      "private": true,
+      "name": "_private.NativePolarCodeGraphs.0.Concise.NativeIncidenceDiagram.GaussianCode.cross",
+      "statement": "∀ {x y : Rat} {r s m n : Int}, 0 < ↑m → 0 < ↑n → x * ↑m = ↑r → y * ↑n = ↑s → (r * n = s * m ↔ x = y)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodeGraphs.lean",
+      "line": 33,
+      "private": true,
+      "name": "_private.NativePolarCodeGraphs.0.Concise.NativeIncidenceDiagram.GaussianCode.test_iff",
+      "statement": "∀ (c : Concise.NativeIncidenceDiagram.GaussianCode) {r s n : Int} {a : Concise.NativeGaussianRational.Scalar},\n  0 < ↑n → a.re * ↑n = ↑r → a.im * ↑n = ↑s → (c.Test r s n ↔ c.value = a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodeGraphs.lean",
+      "line": 39,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GaussianCode.same_iff",
+      "statement": "∀ (c d : Concise.NativeIncidenceDiagram.GaussianCode), c.Same d ↔ c.value = d.value",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodeGraphs.lean",
+      "line": 42,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GaussianCode.zero_iff",
+      "statement": "∀ (c : Concise.NativeIncidenceDiagram.GaussianCode), c.Zero ↔ c.value = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodeGraphs.lean",
+      "line": 48,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GaussianCode.one_iff",
+      "statement": "∀ (c : Concise.NativeIncidenceDiagram.GaussianCode), c.One ↔ c.value = 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodeGraphs.lean",
+      "line": 54,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GaussianCode.imag_iff",
+      "statement": "∀ (c : Concise.NativeIncidenceDiagram.GaussianCode), c.Imag ↔ c.value = Concise.NativeGaussianRational.imag",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodeGraphs.lean",
+      "line": 60,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GaussianCode.neg_iff",
+      "statement": "∀ (c z : Concise.NativeIncidenceDiagram.GaussianCode), c.Neg z ↔ z.value = -c.value",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodeGraphs.lean",
+      "line": 69,
+      "private": true,
+      "name": "_private.NativePolarCodeGraphs.0.Concise.NativeIncidenceDiagram.GaussianCode.product_pos",
+      "statement": "∀ (c d : Concise.NativeIncidenceDiagram.GaussianCode), 0 < ↑(c.D * d.D)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodeGraphs.lean",
+      "line": 73,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GaussianCode.add_iff",
+      "statement": "∀ (c d z : Concise.NativeIncidenceDiagram.GaussianCode), c.Add d z ↔ z.value = c.value + d.value",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodeGraphs.lean",
+      "line": 82,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GaussianCode.mul_iff",
+      "statement": "∀ (c d z : Concise.NativeIncidenceDiagram.GaussianCode), c.Mul d z ↔ z.value = c.value * d.value",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodeGraphs.lean",
+      "line": 91,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GaussianCode.inv_iff",
+      "statement": "∀ (c z : Concise.NativeIncidenceDiagram.GaussianCode), c.Inv z ↔ c.value ≠ 0 ∧ z.value = c.value⁻¹",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodes.lean",
+      "line": 47,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GaussianCode.cast_D",
+      "statement": "∀ (c : Concise.NativeIncidenceDiagram.GaussianCode), ↑c.D = ↑c.den + 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCodes.lean",
+      "line": 51,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GaussianCode.pos_D",
+      "statement": "∀ (c : Concise.NativeIncidenceDiagram.GaussianCode), 0 < ↑c.D",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCover.lean",
+      "line": 13,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.polar_neighbors",
+      "statement": "∀ (v : Concise.NativeSelection.Vec 2),\n  v ≠ Concise.NativeSelection.zeroVec 2 →\n    ∃ a b,\n      a ≠ b ∧ Concise.NativeRelationSelection.orthogonal v a ∧ Concise.NativeRelationSelection.orthogonal v b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarCover.lean",
+      "line": 31,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.polar_cover",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (G : Concise.NativeSelection.Vec 2 → X → Prop),\n  (∀ (v : Concise.NativeSelection.Vec 2), ∃ x, G v x) →\n    (∀ (x : X), ∃ v, G v x) →\n      (∀ (v w : Concise.NativeSelection.Vec 2) (x : X), G v x → G w x → v = w) →\n        (∀ (o : X),\n            G (Concise.NativeSelection.zeroVec 2) o →\n              (∀ (x : X), ¬Q x o) ∧\n                (∀ (x : X), ¬Q o x) ∧ ∀ (z : X), G (Concise.NativeSelection.zeroVec 2) z → z = o) →\n          (∀ (v w : Concise.NativeSelection.Vec 2) (x y : X),\n              G v x → G w y → Concise.NativeRelationSelection.orthogonal v w → Q x y) →\n            ¬Concise.NativeIncidenceDiagram.Box Q →\n              ∃ r, ∀ (v : Concise.NativeSelection.Vec 2) (x : X), G v x ↔ x = r.send v",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDecoding.lean",
+      "line": 15,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.encoded_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X} (q : Concise.NativeIncidenceDiagram.GaussianCode),\n  Concise.NativeIncidenceDiagram.Encoded Q e f i q x ↔\n    Concise.NativeIncidenceDiagram.Written Q e f i q.value x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDecoding.lean",
+      "line": 20,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.within_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X} {q : Concise.NativeIncidenceDiagram.GaussianCode} {ε : Rat},\n  q.value = Concise.NativeGaussianRational.ofRat ε →\n    (Concise.NativeIncidenceDiagram.Within Q e f i x y q ↔ Concise.NativeIncidenceDiagram.Near Q e f i x y ε)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDecoding.lean",
+      "line": 24,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.tends_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X} {u : Nat → X},\n  Concise.NativeIncidenceDiagram.Tends Q e f i u x ↔ Concise.NativeIncidenceDiagram.Approaches Q e f i u x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDecoding.lean",
+      "line": 35,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.coded_iff",
+      "statement": "∀ (c : Nat → Concise.NativeIncidenceDiagram.GaussianCode),\n  Concise.NativeIncidenceDiagram.CodedCauchy c ↔ Concise.NativeCauchyScalars.Cauchy fun n => (c n).value",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDecoding.lean",
+      "line": 49,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.drawings_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {u : Nat → X},\n  Concise.NativeIncidenceDiagram.Drawings Q e f i u ↔ ∃ a, Concise.NativeIncidenceDiagram.Stream Q e f i a u",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDecoding.lean",
+      "line": 62,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.drawsTo_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X} {u : Nat → X},\n  Concise.NativeIncidenceDiagram.DrawsTo Q e f i u x ↔\n    ∃ a, Concise.NativeIncidenceDiagram.Arrives Q e f i a u x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDecoding.lean",
+      "line": 66,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Arrives.drawsTo",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X} {u : Nat → X} {a : Concise.NativeCauchyScalars.Sequence},\n  Concise.NativeIncidenceDiagram.Arrives Q e f i a u x → Concise.NativeIncidenceDiagram.DrawsTo Q e f i u x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDecoding.lean",
+      "line": 69,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.preserved_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} (T : X → X → X → Prop),\n  Concise.NativeIncidenceDiagram.Preserved Q e f i T ↔ Concise.NativeIncidenceDiagram.GraphClosed Q e f i T",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDecoding.lean",
+      "line": 80,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.limits_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.DrawingLimits Q e f i ↔ Concise.NativeIncidenceDiagram.AxisLimits Q e f i",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDenominators.lean",
+      "line": 24,
+      "private": true,
+      "name": "_private.NativePolarDenominators.0.Concise.NativeIncidenceDiagram.GeometricDrawings.numeral_drawn",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {n : Nat} {x : X},\n  Concise.NativeIncidencePlane.Numeral Q e f n x → Concise.NativeIncidenceDiagram.Drawn Q e f i x",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarDenominators.lean",
+      "line": 35,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GeometricDrawings.numeral",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.GeometricDrawings Q e f i →\n    ∀ (n : Nat), ∃ x, Concise.NativeIncidencePlane.Numeral Q e f n x",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarDenominators.lean",
+      "line": 43,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GeometricDrawings.invert",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.GeometricDrawings Q e f i →\n    ∀ {x : X},\n      Concise.NativeIncidenceDiagram.Drawn Q e f i x →\n        ¬Concise.NativeIncidencePlane.Origin Q x → ∃ y, Concise.NativeIncidencePlane.Inverse Q e f x y",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarDenominators.lean",
+      "line": 49,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GeometricDrawings.finite",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.GeometricDrawings Q e f i →\n    Concise.NativeIncidenceDiagram.FiniteDrawings Q e f i",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarDenominators.lean",
+      "line": 66,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.chart_geometric",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q),\n  Concise.NativeIncidenceDiagram.GeometricDrawings Q C.E C.F (C.axisPoint Concise.NativeCauchyScalars.imag)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDensity.lean",
+      "line": 25,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.ScalarGenerators.natural",
+      "statement": "∀ {P : Concise.NativeCompletedScalarAlgebra.Scalar → Prop},\n  Concise.NativeIncidenceDiagram.ScalarGenerators P → ∀ (n : Nat), P ↑n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDensity.lean",
+      "line": 33,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.ScalarGenerators.integer",
+      "statement": "∀ {P : Concise.NativeCompletedScalarAlgebra.Scalar → Prop},\n  Concise.NativeIncidenceDiagram.ScalarGenerators P → ∀ (z : Int), P ↑z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDensity.lean",
+      "line": 42,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.ScalarGenerators.rational",
+      "statement": "∀ {P : Concise.NativeCompletedScalarAlgebra.Scalar → Prop},\n  Concise.NativeIncidenceDiagram.ScalarGenerators P →\n    ∀ (q : Rat), P (Concise.NativeCauchyScalars.embed (Concise.NativeGaussianRational.ofRat q))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDensity.lean",
+      "line": 60,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.ScalarGenerators.gaussian",
+      "statement": "∀ {P : Concise.NativeCompletedScalarAlgebra.Scalar → Prop},\n  Concise.NativeIncidenceDiagram.ScalarGenerators P →\n    ∀ (a : Concise.NativeGaussianRational.Scalar), P (Concise.NativeCauchyScalars.embed a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDensity.lean",
+      "line": 78,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.gaussian_extend",
+      "statement": "∀ (P : Concise.NativeCompletedScalarAlgebra.Scalar → Prop),\n  (∀ (a : Concise.NativeGaussianRational.Scalar), P (Concise.NativeCauchyScalars.embed a)) →\n    Concise.NativeIncidenceDiagram.GaussianPassage P →\n      ∀ (x : Concise.NativeCompletedScalarAlgebra.Scalar), P x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDensity.lean",
+      "line": 82,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.gaussian_extend₂",
+      "statement": "∀ (R : Concise.NativeCompletedScalarAlgebra.Scalar → Concise.NativeCompletedScalarAlgebra.Scalar → Prop),\n  (∀ (a b : Concise.NativeGaussianRational.Scalar),\n      R (Concise.NativeCauchyScalars.embed a) (Concise.NativeCauchyScalars.embed b)) →\n    Concise.NativeIncidenceDiagram.GaussianPassage₂ R →\n      ∀ (x y : Concise.NativeCompletedScalarAlgebra.Scalar), R x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDensity.lean",
+      "line": 87,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.ScalarGenerators.all",
+      "statement": "∀ {P : Concise.NativeCompletedScalarAlgebra.Scalar → Prop},\n  Concise.NativeIncidenceDiagram.ScalarGenerators P →\n    Concise.NativeIncidenceDiagram.GaussianPassage P →\n      ∀ (x : Concise.NativeCompletedScalarAlgebra.Scalar), P x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDensity.lean",
+      "line": 91,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.gaussian_passage_of_closed",
+      "statement": "∀ {P : Concise.NativeCompletedScalarAlgebra.Scalar → Prop},\n  (∀ (f : Nat → Concise.NativeCompletedScalarAlgebra.Scalar)\n      (x : Concise.NativeCauchyScalars.CompletedScalar),\n      Concise.NativeCauchyScalarCompleteness.Converges f x → (∀ (n : Nat), P (f n)) → P x) →\n    Concise.NativeIncidenceDiagram.GaussianPassage P",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDensity.lean",
+      "line": 100,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.ClosedScalarRelation.passage",
+      "statement": "∀ {R : Concise.NativeCompletedScalarAlgebra.Scalar → Concise.NativeCompletedScalarAlgebra.Scalar → Prop},\n  Concise.NativeIncidenceDiagram.ClosedScalarRelation R → Concise.NativeIncidenceDiagram.GaussianPassage₂ R",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDensity.lean",
+      "line": 112,
+      "private": true,
+      "name": "_private.NativePolarDensity.0.Concise.NativeIncidenceDiagram.common_limit",
+      "statement": "∀ {f g : Nat → Concise.NativeCompletedScalarAlgebra.Scalar}\n  {x y : Concise.NativeCompletedScalarAlgebra.Scalar},\n  Concise.NativeCauchyScalarCompleteness.Converges f x →\n    Concise.NativeCauchyScalarCompleteness.Converges g y → (∀ (n : Nat), f n = g n) → x = y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDensity.lean",
+      "line": 117,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.gaussian_maps",
+      "statement": "∀ {f g : Concise.NativeCompletedScalarAlgebra.Scalar → Concise.NativeCompletedScalarAlgebra.Scalar},\n  Concise.NativeIncidenceDiagram.GaussianContinuous f →\n    Concise.NativeIncidenceDiagram.GaussianContinuous g →\n      (∀ (a : Concise.NativeGaussianRational.Scalar),\n          f (Concise.NativeCauchyScalars.embed a) = g (Concise.NativeCauchyScalars.embed a)) →\n        ∀ (x : Concise.NativeCompletedScalarAlgebra.Scalar), f x = g x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDensity.lean",
+      "line": 122,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.gaussian_maps₂",
+      "statement": "∀\n  {f g :\n    Concise.NativeCompletedScalarAlgebra.Scalar →\n      Concise.NativeCompletedScalarAlgebra.Scalar → Concise.NativeCompletedScalarAlgebra.Scalar},\n  Concise.NativeIncidenceDiagram.GaussianContinuous₂ f →\n    Concise.NativeIncidenceDiagram.GaussianContinuous₂ g →\n      (∀ (a b : Concise.NativeGaussianRational.Scalar),\n          f (Concise.NativeCauchyScalars.embed a) (Concise.NativeCauchyScalars.embed b) =\n            g (Concise.NativeCauchyScalars.embed a) (Concise.NativeCauchyScalars.embed b)) →\n        ∀ (x y : Concise.NativeCompletedScalarAlgebra.Scalar), f x y = g x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDensity.lean",
+      "line": 132,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.gaussian_preserves",
+      "statement": "∀ {R S : Concise.NativeCompletedScalarAlgebra.Scalar → Concise.NativeCompletedScalarAlgebra.Scalar → Prop}\n  {f g : Concise.NativeCompletedScalarAlgebra.Scalar → Concise.NativeCompletedScalarAlgebra.Scalar},\n  Concise.NativeIncidenceDiagram.GaussianApproximable R →\n    Concise.NativeIncidenceDiagram.ClosedScalarRelation S →\n      Concise.NativeIncidenceDiagram.GaussianContinuous f →\n        Concise.NativeIncidenceDiagram.GaussianContinuous g →\n          (∀ (a b : Concise.NativeGaussianRational.Scalar),\n              R (Concise.NativeCauchyScalars.embed a) (Concise.NativeCauchyScalars.embed b) →\n                S (f (Concise.NativeCauchyScalars.embed a)) (g (Concise.NativeCauchyScalars.embed b))) →\n            ∀ (x y : Concise.NativeCompletedScalarAlgebra.Scalar), R x y → S (f x) (g y)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDiagonal.lean",
+      "line": 21,
+      "private": true,
+      "name": "_private.NativePolarDiagonal.0.Concise.NativeIncidenceDiagram.PolarDiagonal.listed_all",
+      "statement": "∀ (x : Rat), ∃ n, Concise.NativeIncidenceDiagram.PolarDiagonal.listed✝ n = x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDiagonal.lean",
+      "line": 39,
+      "private": true,
+      "name": "_private.NativePolarDiagonal.0.Concise.NativeIncidenceDiagram.PolarDiagonal.step",
+      "statement": "∀ (n : Nat),\n  Concise.NativeIncidenceDiagram.PolarDiagonal.lo✝ n < Concise.NativeIncidenceDiagram.PolarDiagonal.hi✝ n →\n    Concise.NativeIncidenceDiagram.PolarDiagonal.lo✝¹ n ≤\n        Concise.NativeIncidenceDiagram.PolarDiagonal.lo✝² (n + 1) ∧\n      Concise.NativeIncidenceDiagram.PolarDiagonal.hi✝¹ (n + 1) ≤\n          Concise.NativeIncidenceDiagram.PolarDiagonal.hi✝² n ∧\n        Concise.NativeIncidenceDiagram.PolarDiagonal.lo✝³ (n + 1) <\n            Concise.NativeIncidenceDiagram.PolarDiagonal.hi✝³ (n + 1) ∧\n          4 *\n                (Concise.NativeIncidenceDiagram.PolarDiagonal.hi✝⁴ (n + 1) -\n                  Concise.NativeIncidenceDiagram.PolarDiagonal.lo✝⁴ (n + 1)) =\n              Concise.NativeIncidenceDiagram.PolarDiagonal.hi✝⁵ n -\n                Concise.NativeIncidenceDiagram.PolarDiagonal.lo✝⁵ n ∧\n            (Concise.NativeIncidenceDiagram.PolarDiagonal.listed✝ n <\n                Concise.NativeIncidenceDiagram.PolarDiagonal.lo✝⁶ (n + 1) ∨\n              Concise.NativeIncidenceDiagram.PolarDiagonal.hi✝⁶ (n + 1) <\n                Concise.NativeIncidenceDiagram.PolarDiagonal.listed✝¹ n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDiagonal.lean",
+      "line": 51,
+      "private": true,
+      "name": "_private.NativePolarDiagonal.0.Concise.NativeIncidenceDiagram.PolarDiagonal.positive",
+      "statement": "∀ (n : Nat),\n  Concise.NativeIncidenceDiagram.PolarDiagonal.lo✝ n < Concise.NativeIncidenceDiagram.PolarDiagonal.hi✝ n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDiagonal.lean",
+      "line": 56,
+      "private": true,
+      "name": "_private.NativePolarDiagonal.0.Concise.NativeIncidenceDiagram.PolarDiagonal.nested",
+      "statement": "∀ {n m : Nat},\n  n ≤ m →\n    Concise.NativeIncidenceDiagram.PolarDiagonal.lo✝ n ≤ Concise.NativeIncidenceDiagram.PolarDiagonal.lo✝¹ m ∧\n      Concise.NativeIncidenceDiagram.PolarDiagonal.hi✝ m ≤ Concise.NativeIncidenceDiagram.PolarDiagonal.hi✝¹ n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDiagonal.lean",
+      "line": 63,
+      "private": true,
+      "name": "_private.NativePolarDiagonal.0.Concise.NativeIncidenceDiagram.PolarDiagonal.narrow",
+      "statement": "∀ (n : Nat),\n  Concise.NativeIncidenceDiagram.PolarDiagonal.hi✝ n - Concise.NativeIncidenceDiagram.PolarDiagonal.lo✝ n ≤\n    Concise.NativeCauchyScalarCompleteness.radius n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDiagonal.lean",
+      "line": 82,
+      "private": true,
+      "name": "_private.NativePolarDiagonal.0.Concise.NativeIncidenceDiagram.PolarDiagonal.cauchy",
+      "statement": "Concise.NativeCauchyScalars.Cauchy fun n =>\n  Concise.NativeGaussianRational.ofRat (Concise.NativeIncidenceDiagram.PolarDiagonal.lo✝ n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDiagonal.lean",
+      "line": 103,
+      "private": true,
+      "name": "_private.NativePolarDiagonal.0.Concise.NativeIncidenceDiagram.PolarDiagonal.omitted",
+      "statement": "∀ (x : Rat),\n  ∃ δ,\n    0 < δ ∧\n      ∃ N,\n        ∀ (n : Nat),\n          N ≤ n →\n            δ ≤ Concise.NativeIncidenceDiagram.PolarDiagonal.lo✝ n - x ∨\n              δ ≤ x - Concise.NativeIncidenceDiagram.PolarDiagonal.lo✝¹ n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarDiagonal.lean",
+      "line": 115,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.outside_gaussians",
+      "statement": "∃ x, ∀ (a : Concise.NativeGaussianRational.Scalar), x ≠ Concise.NativeCauchyScalars.embed a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFinite.lean",
+      "line": 42,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Written.drawn",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X} {a : Concise.NativeGaussianRational.Scalar},\n  Concise.NativeIncidenceDiagram.Written Q e f i a x → Concise.NativeIncidenceDiagram.Drawn Q e f i x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFinite.lean",
+      "line": 46,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.written_numeral",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X} {n : Nat},\n  Concise.NativeIncidencePlane.Numeral Q e f n x → Concise.NativeIncidenceDiagram.Written Q e f i (↑n) x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFinite.lean",
+      "line": 59,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.FiniteDrawings.origin",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.FiniteDrawings Q e f i → ∃ o, Concise.NativeIncidencePlane.Origin Q o",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarFinite.lean",
+      "line": 61,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.FiniteDrawings.plus",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X} {a b : Concise.NativeGaussianRational.Scalar},\n  Concise.NativeIncidenceDiagram.FiniteDrawings Q e f i →\n    Concise.NativeIncidenceDiagram.Written Q e f i a x →\n      Concise.NativeIncidenceDiagram.Written Q e f i b y → ∃ z, Concise.NativeIncidencePlane.Plus Q e f x y z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFinite.lean",
+      "line": 64,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.FiniteDrawings.times",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y : X} {a b : Concise.NativeGaussianRational.Scalar},\n  Concise.NativeIncidenceDiagram.FiniteDrawings Q e f i →\n    Concise.NativeIncidenceDiagram.Written Q e f i a x →\n      Concise.NativeIncidenceDiagram.Written Q e f i b y → ∃ z, Concise.NativeIncidencePlane.Times Q e f x y z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFinite.lean",
+      "line": 67,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.FiniteDrawings.natural",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.FiniteDrawings Q e f i →\n    ∀ (n : Nat), ∃ x, Concise.NativeIncidenceDiagram.Written Q e f i (↑n) x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFinite.lean",
+      "line": 76,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.FiniteDrawings.integer",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.FiniteDrawings Q e f i →\n    ∀ (n : Int), ∃ x, Concise.NativeIncidenceDiagram.Written Q e f i (↑n) x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFinite.lean",
+      "line": 90,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.FiniteDrawings.reciprocal",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.FiniteDrawings Q e f i →\n    ∀ {n : Nat}, n ≠ 0 → ∃ x, Concise.NativeIncidenceDiagram.Written Q e f i (↑n)⁻¹ x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFinite.lean",
+      "line": 98,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.FiniteDrawings.rational",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.FiniteDrawings Q e f i →\n    ∀ (q : Rat),\n      ∃ x, Concise.NativeIncidenceDiagram.Written Q e f i (Concise.NativeGaussianRational.ofRat q) x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFinite.lean",
+      "line": 107,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.FiniteDrawings.total",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.FiniteDrawings Q e f i →\n    ∀ (a : Concise.NativeGaussianRational.Scalar), ∃ x, Concise.NativeIncidenceDiagram.Written Q e f i a x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFinite.lean",
+      "line": 119,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.FiniteDrawings.conjugate",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X} {a : Concise.NativeGaussianRational.Scalar},\n  Concise.NativeIncidenceDiagram.FiniteDrawings Q e f i →\n    Concise.NativeIncidenceDiagram.Written Q e f i a x →\n      ∃ y,\n        Concise.NativeIncidenceDiagram.Written Q e f i (Concise.NativeGaussianRational.star a) y ∧\n          Concise.NativeIncidencePlane.Conjugate Q e f x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFinite.lean",
+      "line": 171,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.chart_drawn",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {i x : X} (C : Concise.NativeIncidencePlane.ChartMap Q),\n  Concise.NativeIncidencePlane.Radial Q C.E i →\n    Concise.NativeIncidenceDiagram.Drawn Q C.E C.F i x → ∃ a, x = C.axisPoint a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFinite.lean",
+      "line": 192,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.chart_drawPair",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {i x : X} (C : Concise.NativeIncidencePlane.ChartMap Q) {u : X},\n  Concise.NativeIncidenceDiagram.DrawPair Q C.E C.F i x u →\n    ∃ a, x = C.axisPoint a ∧ u = C.axisPoint (Concise.NativeCompletedScalarAlgebra.star a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFinite.lean",
+      "line": 197,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.chart_finite",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q),\n  Concise.NativeIncidenceDiagram.FiniteDrawings Q C.E C.F (C.axisPoint Concise.NativeCauchyScalars.imag)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFoundations.lean",
+      "line": 30,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.foundations",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X}\n  (l : Concise.NativeIncidenceDiagram.Relabel Concise.NativeRelationSelection.orthogonal Q),\n  Concise.NativeIncidenceDiagram.Frame Q e f → Concise.NativeIncidenceDiagram.Foundations Q e f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFoundations.lean",
+      "line": 36,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Calibrates.foundations",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.Calibrates Q e f i →\n    ¬Concise.NativeIncidenceDiagram.Box Q → Concise.NativeIncidenceDiagram.Foundations Q e f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFoundations.lean",
+      "line": 50,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Runs.returns",
+      "statement": "∀ {X I : Type} {Q : X → X → Prop} {k j : X → X → X} {cells : I → X → X} {s t : Bool} {b : Nat → Bool}\n  {p : Nat → Concise.NativeIncidenceDiagram.PointState X I},\n  Concise.NativeIncidenceDiagram.Runs k j cells Q b s t p →\n    ∀ (n : Nat), Concise.NativeIncidenceDiagram.Returns Q p n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFoundations.lean",
+      "line": 60,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.self_return",
+      "statement": "∀ {X I : Type} (k j : X → X → X) (cells : I → X → X),\n  Concise.NativeIncidenceDiagram.Recognizes k j ↔\n    ∃ s t p,\n      Concise.NativeIncidenceDiagram.Runs k j cells (Concise.NativeIncidenceDiagram.Incidence k)\n          Concise.NativeIncidenceClaims.fullBits s t p ∧\n        (∀ (Q : X → X → Prop) (b : Nat → Bool) (a g : Bool)\n            (q : Nat → Concise.NativeIncidenceDiagram.PointState X I),\n            Concise.NativeIncidenceDiagram.Runs k j cells Q b a g q →\n              Q = Concise.NativeIncidenceDiagram.Incidence k ∧\n                b = Concise.NativeIncidenceClaims.fullBits ∧ a = s ∧ g = t ∧ q = p) ∧\n          ∀ (n : Nat), Concise.NativeIncidenceDiagram.Returns (Concise.NativeIncidenceDiagram.Incidence k) p n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFourDirections.lean",
+      "line": 32,
+      "private": true,
+      "name": "_private.NativePolarFourDirections.0.Concise.NativeIncidenceDiagram.hit",
+      "statement": "∀ (x : Concise.NativeSelection.Vec 2) (t a : Concise.NativeCompletedScalarAlgebra.Scalar),\n  Concise.NativeRelationSelection.orthogonal x (Concise.NativeIncidenceDiagram.pencilPoint t a) ↔\n    1 + Concise.NativeIncidenceDiagram.project✝ x t * Concise.NativeCompletedScalarAlgebra.star a = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFourDirections.lean",
+      "line": 41,
+      "private": true,
+      "name": "_private.NativePolarFourDirections.0.Concise.NativeIncidenceDiagram.exists_hit",
+      "statement": "∀ (x : Concise.NativeSelection.Vec 2) (t : Concise.NativeCompletedScalarAlgebra.Scalar),\n  Concise.NativeIncidenceDiagram.project✝ x t ≠ 0 →\n    ∃ a, Concise.NativeRelationSelection.orthogonal x (Concise.NativeIncidenceDiagram.pencilPoint t a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFourDirections.lean",
+      "line": 48,
+      "private": true,
+      "name": "_private.NativePolarFourDirections.0.Concise.NativeIncidenceDiagram.two_directions",
+      "statement": "∀ (x : Concise.NativeSelection.Vec 2),\n  x ≠ Concise.NativeSelection.zeroVec 2 →\n    ∃ t u,\n      Concise.NativeIncidenceDiagram.threeDirections t ∧\n        Concise.NativeIncidenceDiagram.threeDirections u ∧\n          t ≠ u ∧\n            ∃ a b,\n              Concise.NativeRelationSelection.orthogonal x (Concise.NativeIncidenceDiagram.pencilPoint t a) ∧\n                Concise.NativeRelationSelection.orthogonal x (Concise.NativeIncidenceDiagram.pencilPoint u b)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFourDirections.lean",
+      "line": 65,
+      "private": true,
+      "name": "_private.NativePolarFourDirections.0.Concise.NativeIncidenceDiagram.separate",
+      "statement": "∀ (x y : Concise.NativeSelection.Vec 2),\n  x ≠ Concise.NativeSelection.zeroVec 2 →\n    y ≠ Concise.NativeSelection.zeroVec 2 →\n      (∀ (t : Concise.NativeCompletedScalarAlgebra.Scalar),\n          Concise.NativeIncidenceDiagram.fourDirections t →\n            Concise.NativeIncidenceDiagram.project✝ x t = 0 ∨\n              Concise.NativeIncidenceDiagram.project✝¹ y t = 0 ∨\n                Concise.NativeIncidenceDiagram.project✝² x t = Concise.NativeIncidenceDiagram.project✝³ y t) →\n        x = y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFourDirections.lean",
+      "line": 78,
+      "private": true,
+      "name": "_private.NativePolarFourDirections.0.Concise.NativeIncidenceDiagram.zero_of_image",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {p : Concise.NativeSelection.Vec 2 → X},\n  Concise.NativeIncidenceDiagram.PolarLimits Q p →\n    ∀ (x : Concise.NativeSelection.Vec 2),\n      p x = p (Concise.NativeSelection.zeroVec 2) → x = Concise.NativeSelection.zeroVec 2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFourDirections.lean",
+      "line": 85,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.PolarLimits.injective",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {p : Concise.NativeSelection.Vec 2 → X},\n  Concise.NativeIncidenceDiagram.PolarLimits Q p →\n    Concise.NativeIncidenceDiagram.UniqueHits Q p → ∀ {x y : Concise.NativeSelection.Vec 2}, p x = p y → x = y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFourDirections.lean",
+      "line": 106,
+      "private": true,
+      "name": "_private.NativePolarFourDirections.0.Concise.NativeIncidenceDiagram.flip_hit",
+      "statement": "∀ {x y : Concise.NativeSelection.Vec 2},\n  Concise.NativeRelationSelection.orthogonal x y → Concise.NativeRelationSelection.orthogonal y x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFourDirections.lean",
+      "line": 111,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.PolarLimits.onto",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {p : Concise.NativeSelection.Vec 2 → X},\n  Concise.NativeIncidenceDiagram.PolarLimits Q p →\n    Concise.NativeIncidenceDiagram.UniqueHits Q p →\n      Concise.NativeIncidenceDiagram.TwoHits Q p → ∀ (z : X), ∃ x, p x = z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFourDirections.lean",
+      "line": 143,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Relabel.uniqueHits",
+      "statement": "∀ {X : Type} {Q : X → X → Prop}\n  (l : Concise.NativeIncidenceDiagram.Relabel Concise.NativeRelationSelection.orthogonal Q),\n  Concise.NativeIncidenceDiagram.UniqueHits Q l.send",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFourDirections.lean",
+      "line": 151,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Relabel.twoHits",
+      "statement": "∀ {X : Type} {Q : X → X → Prop}\n  (l : Concise.NativeIncidenceDiagram.Relabel Concise.NativeRelationSelection.orthogonal Q),\n  Concise.NativeIncidenceDiagram.TwoHits Q l.send",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarFourDirections.lean",
+      "line": 157,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.polar_four_directions",
+      "statement": "∀ {X : Type} (Q : X → X → Prop) (p : Concise.NativeSelection.Vec 2 → X),\n  (∃ l, l.send = p) ↔\n    Concise.NativeIncidenceDiagram.PolarLimits Q p ∧\n      Concise.NativeIncidenceDiagram.UniqueHits Q p ∧ Concise.NativeIncidenceDiagram.TwoHits Q p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarHistory.lean",
+      "line": 22,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.state_eq_of_same",
+      "statement": "∀ {X I : Type} {u v : Concise.NativeIncidenceDiagram.PointState X I},\n  Concise.NativeIncidenceDiagram.SameState u v → u = v",
+      "axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarHistory.lean",
+      "line": 30,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Runs.compatible",
+      "statement": "∀ {X I : Type} {Q : X → X → Prop} {b : Nat → Bool} {s t : Bool}\n  {p : Nat → Concise.NativeIncidenceDiagram.PointState X I} {k j : X → X → X} {cells : I → X → X},\n  Concise.NativeIncidenceDiagram.Runs k j cells Q b s t p → Concise.NativeIncidenceDiagram.Compatible Q",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarHistory.lean",
+      "line": 33,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Runs.fits",
+      "statement": "∀ {X I : Type} {Q : X → X → Prop} {b : Nat → Bool} {s t : Bool}\n  {p : Nat → Concise.NativeIncidenceDiagram.PointState X I} {k j : X → X → X} {cells : I → X → X},\n  Concise.NativeIncidenceDiagram.Runs k j cells Q b s t p →\n    Concise.NativeIncidenceDiagram.Fits k j cells\n      { dimension := 2, relation := Q, report := b, e := (p 0).e, f := (p 0).f, firstSign := s,\n        nextSign := t }",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarHistory.lean",
+      "line": 42,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Runs.unique",
+      "statement": "∀ {X I : Type} {Q R : X → X → Prop} {b c : Nat → Bool} {s t s' t' : Bool}\n  {p q : Nat → Concise.NativeIncidenceDiagram.PointState X I} {k j : X → X → X} {cells : I → X → X},\n  Concise.NativeIncidenceDiagram.Runs k j cells Q b s t p →\n    Concise.NativeIncidenceDiagram.Runs k j cells R c s' t' q → Q = R ∧ b = c ∧ s = s' ∧ t = t' ∧ p = q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarHistory.lean",
+      "line": 57,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.run_of_fits",
+      "statement": "∀ {X I : Type} {k j : X → X → X} {cells : I → X → X} {d : Concise.NativeIncidenceDiagram.Description X},\n  Concise.NativeIncidenceDiagram.Fits k j cells d →\n    ∃ p, Concise.NativeIncidenceDiagram.Runs k j cells d.relation d.report d.firstSign d.nextSign p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarHistory.lean",
+      "line": 72,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.recognition_solution",
+      "statement": "∀ {X I : Type} (k j : X → X → X) (cells : I → X → X),\n  Concise.NativeIncidenceDiagram.Recognizes k j ↔\n    ∃ s t p,\n      Concise.NativeIncidenceDiagram.Runs k j cells (Concise.NativeIncidenceDiagram.Incidence k)\n          Concise.NativeIncidenceClaims.fullBits s t p ∧\n        ∀ (Q : X → X → Prop) (b : Nat → Bool) (a g : Bool)\n          (q : Nat → Concise.NativeIncidenceDiagram.PointState X I),\n          Concise.NativeIncidenceDiagram.Runs k j cells Q b a g q →\n            Q = Concise.NativeIncidenceDiagram.Incidence k ∧\n              b = Concise.NativeIncidenceClaims.fullBits ∧ a = s ∧ g = t ∧ q = p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarInside.lean",
+      "line": 17,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.norm_rat_difference",
+      "statement": "∀ (a b : Rat),\n  Concise.NativeGaussianRational.norm\n      (Concise.NativeGaussianRational.ofRat a - Concise.NativeGaussianRational.ofRat b) =\n    (a - b) * (a - b)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarInside.lean",
+      "line": 26,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.norm_sum_difference",
+      "statement": "∀ (a b : Concise.NativeGaussianRational.Scalar) (ε : Rat),\n  Concise.NativeGaussianRational.norm\n      (Concise.NativeGaussianRational.star a * a + Concise.NativeGaussianRational.star b * b -\n        Concise.NativeGaussianRational.ofRat ε) =\n    (Concise.NativeGaussianRational.norm a + Concise.NativeGaussianRational.norm b - ε) *\n      (Concise.NativeGaussianRational.norm a + Concise.NativeGaussianRational.norm b - ε)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarInside.lean",
+      "line": 33,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.close_above_inside",
+      "statement": "∀ {x y : Concise.NativeCompletedScalarAlgebra.Scalar} {ε η : Rat},\n  ε < η → Concise.NativeIncidenceDiagram.Inside x y ε → Concise.NativeCauchyScalarCompleteness.Close x y η",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarInside.lean",
+      "line": 57,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.close_of_inside",
+      "statement": "∀ {x y : Concise.NativeCompletedScalarAlgebra.Scalar} {ε : Rat},\n  0 < ε →\n    Concise.NativeIncidenceDiagram.Inside x y ε → Concise.NativeCauchyScalarCompleteness.Close x y (2 * ε)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarIntercepts.lean",
+      "line": 16,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisData.add_grid",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {s : Concise.NativeCompletedScalarAlgebra.Scalar → X} {x y : X}\n  {a b c d : Concise.NativeCompletedScalarAlgebra.Scalar},\n  Concise.NativeIncidenceDiagram.AxisData Q e f s →\n    Concise.NativeIncidencePlane.Grid Q e f (s a) (s b) x →\n      Concise.NativeIncidencePlane.Grid Q e f (s c) (s d) y →\n        ∀ {u v : Concise.NativeCompletedScalarAlgebra.Scalar} {z : X},\n          Concise.NativeIncidencePlane.Grid Q e f (s u) (s v) z →\n            a + c = u → b + d = v → Concise.NativeIncidencePlane.AddPoint Q e f x y z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarIntercepts.lean",
+      "line": 23,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisData.scale_grid",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {s : Concise.NativeCompletedScalarAlgebra.Scalar → X} {x y : X}\n  {a b c d : Concise.NativeCompletedScalarAlgebra.Scalar},\n  Concise.NativeIncidenceDiagram.AxisData Q e f s →\n    Concise.NativeIncidencePlane.Grid Q e f (s a) (s b) x →\n      Concise.NativeIncidencePlane.Grid Q e f (s c) (s d) y →\n        ∀ (t : Concise.NativeCompletedScalarAlgebra.Scalar),\n          t * a = c → t * b = d → Concise.NativeIncidenceDiagram.Scale Q e f (s t) x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarIntercepts.lean",
+      "line": 28,
+      "private": true,
+      "name": "_private.NativePolarIntercepts.0.Concise.NativeIncidenceDiagram.AxisData.intercept",
+      "statement": "∀ (u : Concise.NativeCompletedScalarAlgebra.Scalar),\n  u ≠ 0 → ∃ v, 1 + v * Concise.NativeCompletedScalarAlgebra.star u = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarIntercepts.lean",
+      "line": 38,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisData.horizontal",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {s : Concise.NativeCompletedScalarAlgebra.Scalar → X} {x : X}\n  {a b c : Concise.NativeCompletedScalarAlgebra.Scalar},\n  Concise.NativeIncidenceDiagram.AxisData Q e f s →\n    Concise.NativeIncidencePlane.Grid Q e f (s a) (s b) x →\n      1 + a * Concise.NativeCompletedScalarAlgebra.star c = 0 → Q x (s c)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarIntercepts.lean",
+      "line": 41,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisData.between",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {s : Concise.NativeCompletedScalarAlgebra.Scalar → X} {x y : X}\n  {a b c d : Concise.NativeCompletedScalarAlgebra.Scalar},\n  Concise.NativeIncidenceDiagram.AxisData Q e f s →\n    Concise.NativeIncidenceDiagram.Pencils Q e f →\n      Concise.NativeIncidencePlane.Grid Q e f (s a) (s b) x →\n        Concise.NativeIncidencePlane.Grid Q e f (s c) (s d) y →\n          c ≠ 0 →\n            d ≠ 0 →\n              1 +\n                    (a * Concise.NativeCompletedScalarAlgebra.star c +\n                      b * Concise.NativeCompletedScalarAlgebra.star d) =\n                  0 →\n                Q x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarIntercepts.lean",
+      "line": 74,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisData.lower",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {s : Concise.NativeCompletedScalarAlgebra.Scalar → X} {x y : X}\n  {a b c d : Concise.NativeCompletedScalarAlgebra.Scalar},\n  Concise.NativeIncidenceDiagram.AxisData Q e f s →\n    Concise.NativeIncidenceDiagram.Pencils Q e f →\n      Concise.NativeIncidencePlane.Grid Q e f (s a) (s b) x →\n        Concise.NativeIncidencePlane.Grid Q e f (s c) (s d) y →\n          1 +\n                (a * Concise.NativeCompletedScalarAlgebra.star c +\n                  b * Concise.NativeCompletedScalarAlgebra.star d) =\n              0 →\n            Q x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarLabels.lean",
+      "line": 14,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisData.radial",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {s : Concise.NativeCompletedScalarAlgebra.Scalar → X},\n  Concise.NativeIncidenceDiagram.AxisData Q e f s →\n    ∀ (a : Concise.NativeCompletedScalarAlgebra.Scalar), Concise.NativeIncidencePlane.Radial Q e (s a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarLabels.lean",
+      "line": 16,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisData.make",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {s : Concise.NativeCompletedScalarAlgebra.Scalar → X},\n  Concise.NativeIncidenceDiagram.AxisData Q e f s →\n    ∀ (a b : Concise.NativeCompletedScalarAlgebra.Scalar),\n      ∃ x, Concise.NativeIncidencePlane.Grid Q e f (s a) (s b) x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarLabels.lean",
+      "line": 20,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisData.opposite",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {s : Concise.NativeCompletedScalarAlgebra.Scalar → X},\n  Concise.NativeIncidenceDiagram.AxisData Q e f s → Concise.NativeIncidencePlane.Opposite Q e f e (s (-1))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarLabels.lean",
+      "line": 25,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisData.edge",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {s : Concise.NativeCompletedScalarAlgebra.Scalar → X},\n  Concise.NativeIncidenceDiagram.AxisData Q e f s →\n    ∀ (a b : Concise.NativeCompletedScalarAlgebra.Scalar),\n      1 + a * Concise.NativeCompletedScalarAlgebra.star b = 0 → Q (s a) (s b)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarLabels.lean",
+      "line": 31,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisData.zero_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {s : Concise.NativeCompletedScalarAlgebra.Scalar → X},\n  Concise.NativeIncidenceDiagram.AxisData Q e f s →\n    ∀ (a : Concise.NativeCompletedScalarAlgebra.Scalar), Concise.NativeIncidencePlane.Origin Q (s a) ↔ a = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarLabels.lean",
+      "line": 46,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisData.inject",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {s : Concise.NativeCompletedScalarAlgebra.Scalar → X},\n  Concise.NativeIncidenceDiagram.AxisData Q e f s →\n    Concise.NativeIncidenceDiagram.Pencils Q e f →\n      ∀ {a b : Concise.NativeCompletedScalarAlgebra.Scalar}, s a = s b → a = b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarLabels.lean",
+      "line": 52,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisData.axis",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {s : Concise.NativeCompletedScalarAlgebra.Scalar → X},\n  Concise.NativeIncidenceDiagram.AxisData Q e f s →\n    Concise.NativeIncidenceDiagram.Pencils Q e f →\n      ∀ (a : Concise.NativeCompletedScalarAlgebra.Scalar),\n        Concise.NativeIncidencePlane.Grid Q e f (s a) (s 0) (s a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarLabels.lean",
+      "line": 56,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisData.same_first",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {s : Concise.NativeCompletedScalarAlgebra.Scalar → X},\n  Concise.NativeIncidenceDiagram.AxisData Q e f s →\n    Concise.NativeIncidenceDiagram.Pencils Q e f →\n      ∀ {a b : Concise.NativeCompletedScalarAlgebra.Scalar},\n        Concise.NativeIncidencePlane.Same Q e (s a) (s b) → a = b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarLabels.lean",
+      "line": 62,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisData.first_label",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {s : Concise.NativeCompletedScalarAlgebra.Scalar → X},\n  Concise.NativeIncidenceDiagram.AxisData Q e f s →\n    Concise.NativeIncidenceDiagram.Pencils Q e f →\n      ∀ {x : X} {a b c d : Concise.NativeCompletedScalarAlgebra.Scalar},\n        Concise.NativeIncidencePlane.Grid Q e f (s a) (s b) x →\n          Concise.NativeIncidencePlane.Grid Q e f (s c) (s d) x → a = c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarLabels.lean",
+      "line": 66,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisData.labels",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {s : Concise.NativeCompletedScalarAlgebra.Scalar → X},\n  Concise.NativeIncidenceDiagram.AxisData Q e f s →\n    Concise.NativeIncidenceDiagram.Pencils Q e f →\n      ∀ {x : X} {a b c d : Concise.NativeCompletedScalarAlgebra.Scalar},\n        Concise.NativeIncidencePlane.Grid Q e f (s a) (s b) x →\n          Concise.NativeIncidencePlane.Grid Q e f (s c) (s d) x → a = c ∧ b = d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarLabels.lean",
+      "line": 85,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisData.points",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {s : Concise.NativeCompletedScalarAlgebra.Scalar → X},\n  Concise.NativeIncidenceDiagram.AxisData Q e f s →\n    Concise.NativeIncidenceDiagram.Pencils Q e f →\n      ∀ (x : X), ∃ a b, Concise.NativeIncidencePlane.Grid Q e f (s a) (s b) x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarLimitControl.lean",
+      "line": 15,
+      "private": true,
+      "name": "_private.NativePolarLimitControl.0.Concise.NativeIncidenceDiagram.no_proper_plane",
+      "statement": "∀ {Q : Concise.NativeSelection.Vec 2 → Concise.NativeSelection.Vec 2 → Prop},\n  Concise.NativeIncidenceDiagram.Plane Q →\n    (∀ (x y : Concise.NativeSelection.Vec 2), Q x y → Concise.NativeRelationSelection.orthogonal x y) →\n      ∀ (a b : Concise.NativeSelection.Vec 2),\n        Concise.NativeRelationSelection.orthogonal a b → ¬Q a b → ¬Concise.NativeIncidenceDiagram.Realizable Q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarLimitControl.lean",
+      "line": 35,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.polar_passage_omission",
+      "statement": "∃ Q x y,\n  x ≠ y ∧\n    Concise.NativeRelationSelection.orthogonal x y ∧\n      (∀ (a b : Concise.NativeSelection.Vec 2),\n          Q a b ↔ Concise.NativeRelationSelection.orthogonal a b ∧ ¬(a = x ∧ b = y) ∧ ¬(a = y ∧ b = x)) ∧\n        Concise.NativeIncidenceDiagram.GaussianEdges Q ∧\n          Concise.NativeIncidenceDiagram.Plane Q ∧\n            (∀ (z : Concise.NativeSelection.Vec 2), ¬Q z (Concise.NativeSelection.zeroVec 2)) ∧\n              (∀ (z : Concise.NativeSelection.Vec 2), ¬Q (Concise.NativeSelection.zeroVec 2) z) ∧\n                Concise.NativeIncidenceDiagram.UniqueHits Q id ∧\n                  Concise.NativeIncidenceDiagram.TwoHits Q id ∧\n                    ¬Concise.NativeIncidenceDiagram.PolarPassage Q ∧\n                      ¬Concise.NativeIncidenceDiagram.Realizable Q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarLimitTest.lean",
+      "line": 16,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.polar_closed",
+      "statement": "Concise.NativeIncidenceDiagram.PolarPassage Concise.NativeRelationSelection.orthogonal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarLimitTest.lean",
+      "line": 37,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.PolarLimits.carries",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {p : Concise.NativeSelection.Vec 2 → X},\n  Concise.NativeIncidenceDiagram.PolarLimits Q p →\n    ∀ (x y : Concise.NativeSelection.Vec 2), Concise.NativeRelationSelection.orthogonal x y → Q (p x) (p y)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarLimitTest.lean",
+      "line": 49,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Relabel.polarLimits",
+      "statement": "∀ {X : Type} {Q : X → X → Prop}\n  (l : Concise.NativeIncidenceDiagram.Relabel Concise.NativeRelationSelection.orthogonal Q),\n  Concise.NativeIncidenceDiagram.PolarLimits Q l.send",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarLimitTest.lean",
+      "line": 67,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.polar_limit_test",
+      "statement": "∀ {X : Type} (Q : X → X → Prop) (p : Concise.NativeSelection.Vec 2 → X),\n  (∃ l, l.send = p) ↔\n    Concise.NativeIncidenceDiagram.PolarLimits Q p ∧\n      (∀ {x y : Concise.NativeSelection.Vec 2}, p x = p y → x = y) ∧ ∀ (z : X), ∃ x, p x = z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarLimits.lean",
+      "line": 16,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.approaches_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q)\n  (a : Nat → Concise.NativeCompletedScalarAlgebra.Scalar) (x : Concise.NativeCompletedScalarAlgebra.Scalar),\n  Concise.NativeIncidenceDiagram.Approaches Q C.E C.F (C.axisPoint Concise.NativeCauchyScalars.imag)\n      (fun n => C.axisPoint (a n)) (C.axisPoint x) ↔\n    Concise.NativeCauchyScalarCompleteness.Converges a x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarLimits.lean",
+      "line": 31,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.chart_limit",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q)\n  {a : Concise.NativeCauchyScalars.Sequence} {u : Nat → X},\n  Concise.NativeIncidenceDiagram.Stream Q C.E C.F (C.axisPoint Concise.NativeCauchyScalars.imag) a u →\n    ∀ (x : X),\n      Concise.NativeIncidenceDiagram.Approaches Q C.E C.F (C.axisPoint Concise.NativeCauchyScalars.imag) u x ↔\n        x = C.axisPoint (Concise.NativeCauchyScalars.ofSequence a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarLimits.lean",
+      "line": 45,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.chart_arrives",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q)\n  {a : Concise.NativeCauchyScalars.Sequence} {u : Nat → X} {x : X},\n  Concise.NativeIncidenceDiagram.Arrives Q C.E C.F (C.axisPoint Concise.NativeCauchyScalars.imag) a u x →\n    x = C.axisPoint (Concise.NativeCauchyScalars.ofSequence a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarLimits.lean",
+      "line": 49,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.chart_limits",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q),\n  Concise.NativeIncidenceDiagram.AxisLimits Q C.E C.F (C.axisPoint Concise.NativeCauchyScalars.imag)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarMetric.lean",
+      "line": 39,
+      "private": true,
+      "name": "_private.NativePolarMetric.0.Concise.NativeIncidenceDiagram.Relabel.witness_iff",
+      "statement": "∀ {X Y : Type} {Q : X → X → Prop} {R : Y → Y → Prop} (r : Concise.NativeIncidenceDiagram.Relabel Q R)\n  {A : X → Prop} {B : Y → Prop}, (∀ (x : X), A x ↔ B (r.send x)) → ((∃ x, A x) ↔ ∃ y, B y)",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarMetric.lean",
+      "line": 48,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Relabel.signedForm",
+      "statement": "∀ {X Y : Type} {Q : X → X → Prop} {R : Y → Y → Prop} (r : Concise.NativeIncidenceDiagram.Relabel Q R)\n  (e f : X) (sign : Bool) (x y z : X),\n  Concise.NativeIncidenceDiagram.SignedForm Q e f sign x y z ↔\n    Concise.NativeIncidenceDiagram.SignedForm R (r.send e) (r.send f) sign (r.send x) (r.send y) (r.send z)",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarMetric.lean",
+      "line": 58,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Relabel.denominator",
+      "statement": "∀ {X Y : Type} {Q : X → X → Prop} {R : Y → Y → Prop} (r : Concise.NativeIncidenceDiagram.Relabel Q R)\n  (e f : X) (sign : Bool) (x y d : X),\n  Concise.NativeIncidenceDiagram.Denominator Q e f sign x y d ↔\n    Concise.NativeIncidenceDiagram.Denominator R (r.send e) (r.send f) sign (r.send x) (r.send y) (r.send d)",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarMetric.lean",
+      "line": 67,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Relabel.metricDomain",
+      "statement": "∀ {X Y : Type} {Q : X → X → Prop} {R : Y → Y → Prop} (r : Concise.NativeIncidenceDiagram.Relabel Q R)\n  (e f : X) (sign : Bool) (x y : X),\n  Concise.NativeIncidenceDiagram.MetricDomain Q e f sign x y ↔\n    Concise.NativeIncidenceDiagram.MetricDomain R (r.send e) (r.send f) sign (r.send x) (r.send y)",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarMetric.lean",
+      "line": 72,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Relabel.metric",
+      "statement": "∀ {X Y : Type} {Q : X → X → Prop} {R : Y → Y → Prop} (r : Concise.NativeIncidenceDiagram.Relabel Q R)\n  (e f : X) (sign : Bool) (x y q t : X),\n  Concise.NativeIncidenceDiagram.Metric Q e f sign x y q t ↔\n    Concise.NativeIncidenceDiagram.Metric R (r.send e) (r.send f) sign (r.send x) (r.send y) (r.send q)\n      (r.send t)",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarMetric.lean",
+      "line": 91,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Relabel.quadrance",
+      "statement": "∀ {X Y : Type} {Q : X → X → Prop} {R : Y → Y → Prop} (r : Concise.NativeIncidenceDiagram.Relabel Q R)\n  (e f : X) (sign : Bool) (x y q : X),\n  Concise.NativeIncidenceDiagram.Quadrance Q e f sign x y q ↔\n    Concise.NativeIncidenceDiagram.Quadrance R (r.send e) (r.send f) sign (r.send x) (r.send y) (r.send q)",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarMetric.lean",
+      "line": 97,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Relabel.spread",
+      "statement": "∀ {X Y : Type} {Q : X → X → Prop} {R : Y → Y → Prop} (r : Concise.NativeIncidenceDiagram.Relabel Q R)\n  (e f : X) (sign : Bool) (x y t : X),\n  Concise.NativeIncidenceDiagram.Spread Q e f sign x y t ↔\n    Concise.NativeIncidenceDiagram.Spread R (r.send e) (r.send f) sign (r.send x) (r.send y) (r.send t)",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarMetric.lean",
+      "line": 115,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.signed_form_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q) (sign : Bool)\n  (x y : Concise.NativeCompletedPointGeometry.Point) (z : X),\n  Concise.NativeIncidenceDiagram.SignedForm Q C.E C.F sign (C.xy x.fst x.snd) (C.xy y.fst y.snd) z ↔\n    z =\n      C.axisPoint\n        (Concise.NativeCompletedQuadrance.signedHermitian sign (Concise.NativeCompletedQuadrance.affineLift x)\n          (Concise.NativeCompletedQuadrance.affineLift y))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarMetric.lean",
+      "line": 129,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.denominator_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q) (sign : Bool)\n  (x y : Concise.NativeCompletedPointGeometry.Point) (z : X),\n  Concise.NativeIncidenceDiagram.Denominator Q C.E C.F sign (C.xy x.fst x.snd) (C.xy y.fst y.snd) z ↔\n    z =\n      C.axisPoint\n        (Concise.NativeCompletedQuadrance.signedHermitian sign (Concise.NativeCompletedQuadrance.affineLift x)\n            (Concise.NativeCompletedQuadrance.affineLift x) *\n          Concise.NativeCompletedQuadrance.signedHermitian sign\n            (Concise.NativeCompletedQuadrance.affineLift y) (Concise.NativeCompletedQuadrance.affineLift y))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarMetric.lean",
+      "line": 136,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.metric_domain_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q) (sign : Bool)\n  (x y : Concise.NativeCompletedPointGeometry.Point),\n  Concise.NativeIncidenceDiagram.MetricDomain Q C.E C.F sign (C.xy x.fst x.snd) (C.xy y.fst y.snd) ↔\n    Concise.NativeCompletedQuadrance.PairDomain sign (Concise.NativeCompletedQuadrance.affineLift x)\n      (Concise.NativeCompletedQuadrance.affineLift y)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarMetric.lean",
+      "line": 142,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.metric_coordinates",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q) (sign : Bool)\n  (x y : Concise.NativeCompletedPointGeometry.Point) (q t : X),\n  Concise.NativeIncidenceDiagram.Metric Q C.E C.F sign (C.xy x.fst x.snd) (C.xy y.fst y.snd) q t ↔\n    Concise.NativeCompletedQuadrance.PairDomain sign (Concise.NativeCompletedQuadrance.affineLift x)\n        (Concise.NativeCompletedQuadrance.affineLift y) ∧\n      q =\n          C.axisPoint\n            (Concise.NativeCompletedQuadrance.quadrance sign (Concise.NativeCompletedQuadrance.affineLift x)\n              (Concise.NativeCompletedQuadrance.affineLift y)) ∧\n        t =\n          C.axisPoint\n            (Concise.NativeCompletedQuadrance.pointLineSpread sign\n              (Concise.NativeCompletedQuadrance.affineLift x) (Concise.NativeCompletedQuadrance.affineLift y))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarMetric.lean",
+      "line": 168,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.chart_metric",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q) (sign : Bool)\n  (x y : Concise.NativeCompletedPointGeometry.Point),\n  Concise.NativeSelection.Chart sign (Concise.NativeSelection.vector x) →\n    Concise.NativeSelection.Chart sign (Concise.NativeSelection.vector y) →\n      Concise.NativeIncidenceDiagram.MetricDomain Q C.E C.F sign (C.xy x.fst x.snd) (C.xy y.fst y.snd) ∧\n        Concise.NativeIncidenceDiagram.Metric Q C.E C.F sign (C.xy x.fst x.snd) (C.xy y.fst y.snd)\n          (C.axisPoint\n            (Concise.NativeCompletedQuadrance.quadrance sign (Concise.NativeCompletedQuadrance.affineLift x)\n              (Concise.NativeCompletedQuadrance.affineLift y)))\n          (C.axisPoint\n            (Concise.NativeCompletedQuadrance.pointLineSpread sign\n              (Concise.NativeCompletedQuadrance.affineLift x)\n              (Concise.NativeCompletedQuadrance.affineLift y)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarMetric.lean",
+      "line": 176,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.noncompact_spread_nonzero",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q)\n  (x y : Concise.NativeCompletedPointGeometry.Point),\n  Concise.NativeSelection.Chart false (Concise.NativeSelection.vector x) →\n    Concise.NativeSelection.Chart false (Concise.NativeSelection.vector y) →\n      ∀ (t : X),\n        Concise.NativeIncidenceDiagram.Spread Q C.E C.F false (C.xy x.fst x.snd) (C.xy y.fst y.snd) t →\n          ¬Concise.NativeIncidencePlane.Origin Q t",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarMetric.lean",
+      "line": 205,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.compact_gram_zero",
+      "statement": "∀ (a b c d : Concise.NativeCompletedScalarAlgebra.Scalar),\n  Concise.NativeCompletedQuadrance.gramDet2 true (Concise.NativeCompletedQuadrance.affineLift (a, b))\n        (Concise.NativeCompletedQuadrance.affineLift (c, d)) =\n      0 ↔\n    a = c ∧ b = d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarMetric.lean",
+      "line": 224,
+      "private": true,
+      "name": "_private.NativePolarMetric.0.Concise.NativeIncidenceDiagram.metric_at_chart",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q),\n  Concise.NativeIncidenceDiagram.MetricLaws Q C.E C.F",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarMetric.lean",
+      "line": 280,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.polar_metric",
+      "statement": "∀ {X : Type} {Q : X → X → Prop}\n  (l : Concise.NativeIncidenceDiagram.Relabel Concise.NativeRelationSelection.orthogonal Q) {e f : X},\n  Concise.NativeIncidenceDiagram.Frame Q e f → Concise.NativeIncidenceDiagram.MetricLaws Q e f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarMetric.lean",
+      "line": 285,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisData.metric",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {s : Concise.NativeCompletedScalarAlgebra.Scalar → X},\n  Concise.NativeIncidenceDiagram.AxisData Q e f s →\n    Concise.NativeIncidenceDiagram.Pencils Q e f →\n      ¬Concise.NativeIncidenceDiagram.Box Q → Concise.NativeIncidenceDiagram.MetricLaws Q e f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarOperators.lean",
+      "line": 23,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Relabel.mirror",
+      "statement": "∀ {X Y : Type} {Q : X → X → Prop} {R : Y → Y → Prop} (r : Concise.NativeIncidenceDiagram.Relabel Q R)\n  (e f x y : X),\n  Concise.NativeIncidenceDiagram.Mirror Q e f x y ↔\n    Concise.NativeIncidenceDiagram.Mirror R (r.send e) (r.send f) (r.send x) (r.send y)",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarOperators.lean",
+      "line": 34,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.mirror_xy",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q)\n  (a b : Concise.NativeCompletedScalarAlgebra.Scalar) (y : X),\n  Concise.NativeIncidenceDiagram.Mirror Q C.E C.F (C.xy a b) y ↔ y = C.xy a (-b)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarOperators.lean",
+      "line": 44,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.mirror_relabel",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q),\n  ∃ r, ∀ (x y : X), Concise.NativeIncidenceDiagram.Mirror Q C.E C.F x y ↔ y = r.send x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarOperators.lean",
+      "line": 69,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.PolarGroup.neg_xy",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {G : Concise.NativeJointOperatorScalarsCore.PointGroup X},\n  Concise.NativeIncidenceDiagram.PolarGroup Q G →\n    ∀ (C : Concise.NativeIncidencePlane.ChartMap Q) (a b : Concise.NativeCompletedScalarAlgebra.Scalar),\n      G.neg (C.xy a b) = C.xy (-a) (-b)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarOperators.lean",
+      "line": 78,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.PolarGroup.operators",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {G : Concise.NativeJointOperatorScalarsCore.PointGroup X},\n  Concise.NativeIncidenceDiagram.PolarGroup Q G →\n    ∀ (l : Concise.NativeIncidenceDiagram.Relabel Concise.NativeRelationSelection.orthogonal Q),\n      Concise.NativeIncidenceDiagram.Frame Q e f →\n        ∃ J K, Concise.NativeIncidenceDiagram.PolarOperators Q e f G J K",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarOperators.lean",
+      "line": 109,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.polar_operators",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X}\n  (l : Concise.NativeIncidenceDiagram.Relabel Concise.NativeRelationSelection.orthogonal Q),\n  Concise.NativeIncidenceDiagram.Frame Q e f →\n    ∃ G J K, Concise.NativeIncidenceDiagram.PolarOperators Q e f G J K",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarOperators.lean",
+      "line": 117,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Relabel.operator_transport",
+      "statement": "∀ {X Y : Type} {Q : X → X → Prop} {R : Y → Y → Prop} {e f : X}\n  {G : Concise.NativeJointOperatorScalarsCore.PointGroup X}\n  {J : Concise.NativeJointOperatorScalarsCore.QuarterTurn G}\n  {K : Concise.NativeJointOperatorReflectionCore.Reflection G J}\n  {H : Concise.NativeJointOperatorScalarsCore.PointGroup Y}\n  {U : Concise.NativeJointOperatorScalarsCore.QuarterTurn H}\n  {V : Concise.NativeJointOperatorReflectionCore.Reflection H U}\n  (r : Concise.NativeIncidenceDiagram.Relabel Q R),\n  Concise.NativeIncidenceDiagram.PolarOperators Q e f G J K →\n    Concise.NativeIncidenceDiagram.PolarOperators R (r.send e) (r.send f) H U V →\n      (∀ (x : X), r.send (J.act x) = U.act (r.send x)) ∧ ∀ (x : X), r.send (K.act x) = V.act (r.send x)",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarOperators.lean",
+      "line": 123,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Relabel.word_transport",
+      "statement": "∀ {X Y : Type} {Q : X → X → Prop} {R : Y → Y → Prop} {e f : X}\n  {G : Concise.NativeJointOperatorScalarsCore.PointGroup X}\n  {J : Concise.NativeJointOperatorScalarsCore.QuarterTurn G}\n  {K : Concise.NativeJointOperatorReflectionCore.Reflection G J}\n  {H : Concise.NativeJointOperatorScalarsCore.PointGroup Y}\n  {U : Concise.NativeJointOperatorScalarsCore.QuarterTurn H}\n  {V : Concise.NativeJointOperatorReflectionCore.Reflection H U}\n  (r : Concise.NativeIncidenceDiagram.Relabel Q R),\n  Concise.NativeIncidenceDiagram.PolarOperators Q e f G J K →\n    Concise.NativeIncidenceDiagram.PolarOperators R (r.send e) (r.send f) H U V →\n      ∀ (w : Concise.NativeJointOperatorScalarsCore.ScalarWord) (x : X),\n        r.send (Concise.NativeJointOperatorScalarsCore.ScalarWord.act G J w x) =\n          Concise.NativeJointOperatorScalarsCore.ScalarWord.act H U w (r.send x)",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarOperators.lean",
+      "line": 135,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.PolarOperators.unique",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {G : Concise.NativeJointOperatorScalarsCore.PointGroup X}\n  {J : Concise.NativeJointOperatorScalarsCore.QuarterTurn G}\n  {K : Concise.NativeJointOperatorReflectionCore.Reflection G J}\n  {G' : Concise.NativeJointOperatorScalarsCore.PointGroup X}\n  {J' : Concise.NativeJointOperatorScalarsCore.QuarterTurn G'}\n  {K' : Concise.NativeJointOperatorReflectionCore.Reflection G' J'},\n  Concise.NativeIncidenceDiagram.PolarOperators Q e f G J K →\n    Concise.NativeIncidenceDiagram.PolarOperators Q e f G' J' K' →\n      G = G' ∧ (∀ (x : X), J.act x = J'.act x) ∧ ∀ (x : X), K.act x = K'.act x",
+      "axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarOrientation.lean",
+      "line": 15,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.opposite_orientation",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q),\n  C.axisPoint Concise.NativeCauchyScalars.imag ≠\n      C.axisPoint (Concise.NativeCompletedScalarAlgebra.star Concise.NativeCauchyScalars.imag) ∧\n    Concise.NativeIncidenceDiagram.Calibrates Q C.E C.F\n      (C.axisPoint (Concise.NativeCompletedScalarAlgebra.star Concise.NativeCauchyScalars.imag))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarOrientation.lean",
+      "line": 36,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.orientations_in_chart",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q) (i : X),\n  Concise.NativeIncidenceDiagram.Calibrates Q C.E C.F i ↔\n    i = C.axisPoint Concise.NativeCauchyScalars.imag ∨\n      i = C.axisPoint (Concise.NativeCompletedScalarAlgebra.star Concise.NativeCauchyScalars.imag)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarOrientation.lean",
+      "line": 50,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.two_orientations",
+      "statement": "∀ {X : Type} {Q : X → X → Prop}\n  (l : Concise.NativeIncidenceDiagram.Relabel Concise.NativeRelationSelection.orthogonal Q) {e f : X},\n  Concise.NativeIncidenceDiagram.Frame Q e f →\n    ∃ i j, i ≠ j ∧ ∀ (a : X), Concise.NativeIncidenceDiagram.Calibrates Q e f a ↔ a = i ∨ a = j",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarOrientation.lean",
+      "line": 55,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.chart_unique_at_orientation",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C D : Concise.NativeIncidencePlane.ChartMap Q),\n  C.E = D.E →\n    C.F = D.F →\n      C.axisPoint Concise.NativeCauchyScalars.imag = D.axisPoint Concise.NativeCauchyScalars.imag →\n        ∀ (v : Concise.NativeSelection.Vec 2), C.atPoint v = D.atPoint v",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarPencils.lean",
+      "line": 35,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.chart_axisData",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q),\n  Concise.NativeIncidenceDiagram.AxisData Q C.E C.F C.axisPoint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarPencils.lean",
+      "line": 42,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.chart_pencils",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q),\n  Concise.NativeIncidenceDiagram.Pencils Q C.E C.F",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRadius.lean",
+      "line": 28,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.stationary",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} (x : X),\n  Concise.NativeIncidenceDiagram.Approaches Q e f i (fun x_1 => x) x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRadius.lean",
+      "line": 31,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Approaches.tail",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {u : Nat → X} {x : X},\n  Concise.NativeIncidenceDiagram.Approaches Q e f i u x →\n    ∀ (φ : Nat → Nat),\n      (∀ (n : Nat), n ≤ φ n) → Concise.NativeIncidenceDiagram.Approaches Q e f i (fun n => u (φ n)) x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRadius.lean",
+      "line": 37,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.chart_norm",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q)\n  (a : Concise.NativeCompletedScalarAlgebra.Scalar) (z : X),\n  Concise.NativeIncidenceDiagram.NormGraph Q C.E C.F (C.axisPoint a) z ↔\n    z = C.axisPoint (Concise.NativeCompletedScalarAlgebra.star a * a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRadius.lean",
+      "line": 46,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.chart_near",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q)\n  (a b : Concise.NativeCompletedScalarAlgebra.Scalar) (ε : Rat),\n  Concise.NativeIncidenceDiagram.Near Q C.E C.F (C.axisPoint Concise.NativeCauchyScalars.imag) (C.axisPoint a)\n      (C.axisPoint b) ε ↔\n    Concise.NativeIncidenceDiagram.Inside a b ε",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRadius.lean",
+      "line": 60,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.chart_stream",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q)\n  (a : Concise.NativeCauchyScalars.Sequence) (u : Nat → X),\n  Concise.NativeIncidenceDiagram.Stream Q C.E C.F (C.axisPoint Concise.NativeCauchyScalars.imag) a u ↔\n    ∀ (n : Nat), u n = C.axisPoint (Concise.NativeCauchyScalars.embed (a.values n))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRadius.lean",
+      "line": 64,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.approaches_axis",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q)\n  {a : Concise.NativeCauchyScalars.Sequence} {u : Nat → X} {x : X},\n  Concise.NativeIncidenceDiagram.Stream Q C.E C.F (C.axisPoint Concise.NativeCauchyScalars.imag) a u →\n    Concise.NativeIncidenceDiagram.Approaches Q C.E C.F (C.axisPoint Concise.NativeCauchyScalars.imag) u x →\n      Concise.NativeIncidencePlane.Radial Q C.E x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRecognition.lean",
+      "line": 26,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.chart_frame",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q),\n  Concise.NativeIncidenceDiagram.Frame Q C.E C.F",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRecognition.lean",
+      "line": 29,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.chart_calibrates",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q),\n  Concise.NativeIncidenceDiagram.Calibrates Q C.E C.F (C.axisPoint Concise.NativeCauchyScalars.imag)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRecognition.lean",
+      "line": 32,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Calibrates.chart",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.Calibrates Q e f i →\n    ¬Concise.NativeIncidenceDiagram.Box Q →\n      ∃ C,\n        C.E = e ∧\n          C.F = f ∧\n            C.axisPoint Concise.NativeCauchyScalars.imag = i ∧\n              ∀ (a : Concise.NativeCompletedScalarAlgebra.Scalar) (x : X),\n                Concise.NativeIncidenceDiagram.Named Q e f i a x ↔ x = C.axisPoint a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRecognition.lean",
+      "line": 37,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Calibrates.frame",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.Calibrates Q e f i →\n    ¬Concise.NativeIncidenceDiagram.Box Q → Concise.NativeIncidenceDiagram.Frame Q e f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRecognition.lean",
+      "line": 41,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.calibrates_iff",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X}\n  (l : Concise.NativeIncidenceDiagram.Relabel Concise.NativeRelationSelection.orthogonal Q),\n  (∃ i, Concise.NativeIncidenceDiagram.Calibrates Q e f i) ↔ Concise.NativeIncidenceDiagram.Frame Q e f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRecognition.lean",
+      "line": 50,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.compatible_iff",
+      "statement": "∀ {X : Type} (Q : X → X → Prop),\n  Concise.NativeIncidenceDiagram.Compatible Q ↔\n    Nonempty (Concise.NativeIncidenceDiagram.Relabel Concise.NativeRelationSelection.orthogonal Q)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRecognition.lean",
+      "line": 60,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.compatible_size",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {m : Nat}\n  (l : Concise.NativeIncidenceDiagram.Relabel Concise.NativeRelationSelection.orthogonal Q),\n  Concise.NativeIncidenceDiagram.Compatible Q ↔ m = 2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRecognition.lean",
+      "line": 67,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.recognizes_iff",
+      "statement": "∀ {X : Type} (k j : X → X → X),\n  Concise.NativeIncidenceDiagram.Recognizes k j ↔\n    Concise.NativeIncidenceDiagram.Realizable (Concise.NativeIncidenceDiagram.Incidence k) ∧\n      Concise.NativeIncidenceDiagram.Consistent k j",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRecognition.lean",
+      "line": 78,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.compatible_pair",
+      "statement": "∀ {X : Type} {k j : X → X → X},\n  Concise.NativeIncidenceDiagram.Recognizes k j →\n    Concise.NativeIncidenceDiagram.Compatible (Concise.NativeIncidenceDiagram.Incidence k)",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarRecognition.lean",
+      "line": 85,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.gaussian_gap",
+      "statement": "∃ Q,\n  Concise.NativeIncidenceDiagram.GaussianEdges Q ∧\n    (∃ b, Concise.NativeDirectUpdate.Fixed b ∧ Concise.NativeIncidenceDiagram.ReadsShape Q b) ∧\n      Concise.NativeIncidenceDiagram.UniqueHits Q id ∧\n        Concise.NativeIncidenceDiagram.TwoHits Q id ∧ ¬Concise.NativeIncidenceDiagram.Compatible Q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarReconstruction.lean",
+      "line": 17,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisData.grid_relabel",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {s : Concise.NativeCompletedScalarAlgebra.Scalar → X},\n  Concise.NativeIncidenceDiagram.AxisData Q e f s →\n    Concise.NativeIncidenceDiagram.Pencils Q e f →\n      ¬Concise.NativeIncidenceDiagram.Box Q →\n        ∃ r,\n          ∀ (v : Concise.NativeSelection.Vec 2) (x : X),\n            Concise.NativeIncidencePlane.Grid Q e f (s (v 0)) (s (v 1)) x ↔ x = r.send v",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarReconstruction.lean",
+      "line": 38,
+      "private": true,
+      "name": "_private.NativePolarReconstruction.0.Concise.NativeIncidenceDiagram.align_second",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} (C : Concise.NativeIncidencePlane.ChartMap Q),\n  C.E = e →\n    (∀ (a b : Concise.NativeCompletedScalarAlgebra.Scalar) (x : X),\n        Concise.NativeIncidencePlane.Grid Q e f (C.axisPoint a) (C.axisPoint b) x ↔ x = C.xy a b) →\n      C.F = f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarReconstruction.lean",
+      "line": 63,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisData.reconstruct",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X} {s : Concise.NativeCompletedScalarAlgebra.Scalar → X},\n  Concise.NativeIncidenceDiagram.AxisData Q e f s →\n    Concise.NativeIncidenceDiagram.Pencils Q e f →\n      ¬Concise.NativeIncidenceDiagram.Box Q →\n        ∃ C, C.E = e ∧ C.F = f ∧ ∀ (a : Concise.NativeCompletedScalarAlgebra.Scalar), C.axisPoint a = s a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarReconstruction.lean",
+      "line": 83,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.local_of_frame",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f : X}\n  (l : Concise.NativeIncidenceDiagram.Relabel Concise.NativeRelationSelection.orthogonal Q),\n  Concise.NativeIncidenceDiagram.Frame Q e f →\n    Concise.NativeIncidenceDiagram.Pencils Q e f ∧ ∃ s, Concise.NativeIncidenceDiagram.AxisData Q e f s",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarReconstruction.lean",
+      "line": 88,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.local_relabel",
+      "statement": "∀ {X : Type} {Q : X → X → Prop},\n  Concise.NativeIncidenceDiagram.LocalPlane Q →\n    ¬Concise.NativeIncidenceDiagram.Box Q →\n      Nonempty (Concise.NativeIncidenceDiagram.Relabel Concise.NativeRelationSelection.orthogonal Q)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarReconstruction.lean",
+      "line": 93,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.local_iff",
+      "statement": "∀ {X : Type} (Q : X → X → Prop),\n  (Concise.NativeIncidenceDiagram.LocalPlane Q ∧\n      ∃ b, Concise.NativeDirectUpdate.Fixed b ∧ Concise.NativeIncidenceDiagram.ReadsShape Q b) ↔\n    Nonempty (Concise.NativeIncidenceDiagram.Relabel Concise.NativeRelationSelection.orthogonal Q)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarReturn.lean",
+      "line": 15,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Compatible.start",
+      "statement": "∀ {X I : Type} {Q : X → X → Prop},\n  Concise.NativeIncidenceDiagram.Compatible Q →\n    ∀ (cells : I → X → X) (s t : Bool),\n      ∃ k j p, Concise.NativeIncidenceDiagram.Runs k j cells Q Concise.NativeIncidenceClaims.fullBits s t p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarReturn.lean",
+      "line": 28,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Runs.observed",
+      "statement": "∀ {X I : Type} {Q : X → X → Prop} {k j : X → X → X} {b : Nat → Bool} {s t : Bool}\n  {p : Nat → Concise.NativeIncidenceDiagram.PointState X I} {cells : I → X → X},\n  Concise.NativeIncidenceDiagram.Runs k j cells Q b s t p →\n    Concise.NativeIncidenceDiagram.Recognizes k j ∧\n      Concise.NativeIncidenceDiagram.Incidence k = Q ∧\n        Concise.NativeIncidenceDiagram.Incidence j = Q ∧\n          (Concise.NativeIncidenceDiagram.Negative k ↔ s = false) ∧\n            (Concise.NativeIncidenceDiagram.Negative j ↔ t = false) ∧\n              (∀ (a : X), Concise.NativeIncidenceDiagram.Axis k a ↔ a = (p 0).e) ∧\n                (∀ (f : X), Concise.NativeIncidenceDiagram.Partner k j f ↔ f = (p 0).f) ∧\n                  (∀ (x y : X),\n                      Concise.NativeIncidenceDiagram.RebuildTurn k j x y ↔\n                        Concise.NativeIncidenceDiagram.Turn Q (p 0).e (p 0).f x y) ∧\n                    ∀ (g : Bool) (x y z : X),\n                      Concise.NativeIncidenceDiagram.Rebuild k j g x y z ↔\n                        Concise.NativeIncidenceDiagram.SignedVolume Q (p 0).e (p 0).f g x y z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarReturn.lean",
+      "line": 38,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.return_iff",
+      "statement": "∀ {X : Type} (Q : X → X → Prop),\n  Concise.NativeIncidenceDiagram.Compatible Q ↔\n    ∃ k j, Concise.NativeIncidenceDiagram.Recognizes k j ∧ Concise.NativeIncidenceDiagram.Incidence k = Q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarReturn.lean",
+      "line": 47,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Runs.orbit_eq",
+      "statement": "∀ {X I : Type} {Q : X → X → Prop} {k j : X → X → X} {b : Nat → Bool} {s t : Bool}\n  {p : Nat → Concise.NativeIncidenceDiagram.PointState X I} {cells : I → X → X},\n  Concise.NativeIncidenceDiagram.Runs k j cells Q b s t p →\n    ∀ (l : Concise.NativeIncidenceDiagram.Relabel Concise.NativeRelationSelection.orthogonal Q)\n      (hr : Concise.NativeIncidenceDiagram.Ready Q (p 0)) (n : Nat),\n      p n = Concise.NativeIncidenceDiagram.orbit l (p 0) hr n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarReturn.lean",
+      "line": 51,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Runs.period",
+      "statement": "∀ {X I : Type} {Q : X → X → Prop} {k j : X → X → X} {b : Nat → Bool} {s t : Bool}\n  {p : Nat → Concise.NativeIncidenceDiagram.PointState X I} {cells : I → X → X},\n  Concise.NativeIncidenceDiagram.Runs k j cells Q b s t p →\n    ∀ (n : Nat), p (n + 4) = p n ∧ p (n + 1) ≠ p n ∧ p (n + 2) ≠ p n ∧ p (n + 3) ≠ p n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarReturn.lean",
+      "line": 64,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Runs.later",
+      "statement": "∀ {X I : Type} {Q : X → X → Prop} {k j : X → X → X} {b : Nat → Bool} {s t : Bool}\n  {p : Nat → Concise.NativeIncidenceDiagram.PointState X I} {cells : I → X → X},\n  Concise.NativeIncidenceDiagram.Runs k j cells Q b s t p →\n    ∀ (n : Nat) (a g : Bool),\n      ∃ u v,\n        (Concise.NativeIncidenceDiagram.Runs u v (p n).cell Q b a g fun m => p (n + m)) ∧\n          Concise.NativeIncidenceDiagram.Recognizes u v ∧\n            Concise.NativeIncidenceDiagram.Incidence u = Q ∧ Concise.NativeIncidenceDiagram.Incidence v = Q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRigidity.lean",
+      "line": 19,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.ScalarSymmetry.converges_iff",
+      "statement": "∀ {σ : Concise.NativeCompletedScalarAlgebra.Scalar → Concise.NativeCompletedScalarAlgebra.Scalar},\n  Concise.NativeIncidenceDiagram.ScalarSymmetry σ →\n    ∀ (f : Nat → Concise.NativeCompletedScalarAlgebra.Scalar)\n      (x : Concise.NativeCompletedScalarAlgebra.Scalar),\n      Concise.NativeCauchyScalarCompleteness.Converges (fun n => σ (f n)) (σ x) ↔\n        Concise.NativeCauchyScalarCompleteness.Converges f x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRigidity.lean",
+      "line": 31,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.ScalarSymmetry.continuous",
+      "statement": "∀ {σ : Concise.NativeCompletedScalarAlgebra.Scalar → Concise.NativeCompletedScalarAlgebra.Scalar},\n  Concise.NativeIncidenceDiagram.ScalarSymmetry σ → Concise.NativeIncidenceDiagram.GaussianContinuous σ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRigidity.lean",
+      "line": 34,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.ScalarSymmetry.rigid",
+      "statement": "∀ {σ : Concise.NativeCompletedScalarAlgebra.Scalar → Concise.NativeCompletedScalarAlgebra.Scalar},\n  Concise.NativeIncidenceDiagram.ScalarSymmetry σ →\n    (∀ (x : Concise.NativeCompletedScalarAlgebra.Scalar), σ x = x) ∨\n      ∀ (x : Concise.NativeCompletedScalarAlgebra.Scalar), σ x = Concise.NativeCompletedScalarAlgebra.star x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRigidity.lean",
+      "line": 41,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.scalar_symmetry_iff",
+      "statement": "∀ (σ : Concise.NativeCompletedScalarAlgebra.Scalar → Concise.NativeCompletedScalarAlgebra.Scalar),\n  Concise.NativeIncidenceDiagram.ScalarSymmetry σ ↔ σ = id ∨ σ = Concise.NativeCompletedScalarAlgebra.star",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRigidity.lean",
+      "line": 52,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Relabel.rigid",
+      "statement": "∀ {X Y : Type} {Q : X → X → Prop} {R : Y → Y → Prop} (r : Concise.NativeIncidenceDiagram.Relabel Q R)\n  (C : Concise.NativeIncidencePlane.ChartMap Q) (D : Concise.NativeIncidencePlane.ChartMap R),\n  r.send C.E = D.E →\n    r.send C.F = D.F →\n      (∀ (a b : Concise.NativeCompletedScalarAlgebra.Scalar), r.send (C.xy a b) = D.xy a b) ∨\n        ∀ (a b : Concise.NativeCompletedScalarAlgebra.Scalar),\n          r.send (C.xy a b) =\n            D.xy (Concise.NativeCompletedScalarAlgebra.star a) (Concise.NativeCompletedScalarAlgebra.star b)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRigidity.lean",
+      "line": 63,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.two_marked_relabels",
+      "statement": "∀ {X Y : Type} {Q : X → X → Prop} {R : Y → Y → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q)\n  (D : Concise.NativeIncidencePlane.ChartMap R),\n  ∃ r s,\n    r.send C.E = D.E ∧\n      r.send C.F = D.F ∧\n        s.send C.E = D.E ∧\n          s.send C.F = D.F ∧\n            r.Acts C D id ∧\n              s.Acts C D Concise.NativeCompletedScalarAlgebra.star ∧\n                r.send (C.axisPoint Concise.NativeCauchyScalars.imag) ≠\n                    s.send (C.axisPoint Concise.NativeCauchyScalars.imag) ∧\n                  ∀ (t : Concise.NativeIncidenceDiagram.Relabel Q R),\n                    t.send C.E = D.E → t.send C.F = D.F → t.send = r.send ∨ t.send = s.send",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRigidityCore.lean",
+      "line": 14,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.ScalarSymmetry.identity",
+      "statement": "Concise.NativeIncidenceDiagram.ScalarSymmetry id",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRigidityCore.lean",
+      "line": 17,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.ScalarSymmetry.conjugation",
+      "statement": "Concise.NativeIncidenceDiagram.ScalarSymmetry Concise.NativeCompletedScalarAlgebra.star",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRigidityCore.lean",
+      "line": 24,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.ScalarSymmetry.neg",
+      "statement": "∀ {σ : Concise.NativeCompletedScalarAlgebra.Scalar → Concise.NativeCompletedScalarAlgebra.Scalar},\n  Concise.NativeIncidenceDiagram.ScalarSymmetry σ →\n    ∀ (x : Concise.NativeCompletedScalarAlgebra.Scalar), σ (-x) = -σ x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRigidityCore.lean",
+      "line": 30,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.ScalarSymmetry.sub",
+      "statement": "∀ {σ : Concise.NativeCompletedScalarAlgebra.Scalar → Concise.NativeCompletedScalarAlgebra.Scalar},\n  Concise.NativeIncidenceDiagram.ScalarSymmetry σ →\n    ∀ (x y : Concise.NativeCompletedScalarAlgebra.Scalar), σ (x - y) = σ x - σ y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRigidityCore.lean",
+      "line": 34,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.ScalarSymmetry.inv",
+      "statement": "∀ {σ : Concise.NativeCompletedScalarAlgebra.Scalar → Concise.NativeCompletedScalarAlgebra.Scalar},\n  Concise.NativeIncidenceDiagram.ScalarSymmetry σ →\n    ∀ (x : Concise.NativeCompletedScalarAlgebra.Scalar), x ≠ 0 → σ x⁻¹ = (σ x)⁻¹",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRigidityCore.lean",
+      "line": 40,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.ScalarSymmetry.imag_cases",
+      "statement": "∀ {σ : Concise.NativeCompletedScalarAlgebra.Scalar → Concise.NativeCompletedScalarAlgebra.Scalar},\n  Concise.NativeIncidenceDiagram.ScalarSymmetry σ →\n    σ Concise.NativeCauchyScalars.imag = Concise.NativeCauchyScalars.imag ∨\n      σ Concise.NativeCauchyScalars.imag =\n        Concise.NativeCompletedScalarAlgebra.star Concise.NativeCauchyScalars.imag",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRigidityCore.lean",
+      "line": 50,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.ScalarSymmetry.agreement",
+      "statement": "∀ {σ τ : Concise.NativeCompletedScalarAlgebra.Scalar → Concise.NativeCompletedScalarAlgebra.Scalar},\n  Concise.NativeIncidenceDiagram.ScalarSymmetry σ →\n    Concise.NativeIncidenceDiagram.ScalarSymmetry τ →\n      σ Concise.NativeCauchyScalars.imag = τ Concise.NativeCauchyScalars.imag →\n        Concise.NativeIncidenceDiagram.ScalarGenerators fun x => σ x = τ x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRigidityCore.lean",
+      "line": 62,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.ScalarSymmetry.gaussian_cases",
+      "statement": "∀ {σ : Concise.NativeCompletedScalarAlgebra.Scalar → Concise.NativeCompletedScalarAlgebra.Scalar},\n  Concise.NativeIncidenceDiagram.ScalarSymmetry σ →\n    (∀ (a : Concise.NativeGaussianRational.Scalar),\n        σ (Concise.NativeCauchyScalars.embed a) = Concise.NativeCauchyScalars.embed a) ∨\n      ∀ (a : Concise.NativeGaussianRational.Scalar),\n        σ (Concise.NativeCauchyScalars.embed a) =\n          Concise.NativeCompletedScalarAlgebra.star (Concise.NativeCauchyScalars.embed a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRigidityCore.lean",
+      "line": 68,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.ScalarSymmetry.fixes_rational",
+      "statement": "∀ {σ : Concise.NativeCompletedScalarAlgebra.Scalar → Concise.NativeCompletedScalarAlgebra.Scalar},\n  Concise.NativeIncidenceDiagram.ScalarSymmetry σ →\n    ∀ (q : Rat),\n      σ (Concise.NativeCauchyScalars.embed (Concise.NativeGaussianRational.ofRat q)) =\n        Concise.NativeCauchyScalars.embed (Concise.NativeGaussianRational.ofRat q)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarRigidityCore.lean",
+      "line": 74,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.ScalarSymmetry.inside_iff",
+      "statement": "∀ {σ : Concise.NativeCompletedScalarAlgebra.Scalar → Concise.NativeCompletedScalarAlgebra.Scalar},\n  Concise.NativeIncidenceDiagram.ScalarSymmetry σ →\n    ∀ (x y : Concise.NativeCompletedScalarAlgebra.Scalar) (ε : Rat),\n      Concise.NativeIncidenceDiagram.Inside (σ x) (σ y) ε ↔ Concise.NativeIncidenceDiagram.Inside x y ε",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarSaturation.lean",
+      "line": 13,
+      "private": true,
+      "name": "_private.NativePolarSaturation.0.Concise.NativeIncidenceDiagram.flip_polar",
+      "statement": "∀ {x y : Concise.NativeSelection.Vec 2},\n  Concise.NativeRelationSelection.orthogonal x y → Concise.NativeRelationSelection.orthogonal y x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarSaturation.lean",
+      "line": 20,
+      "private": true,
+      "name": "_private.NativePolarSaturation.0.Concise.NativeIncidenceDiagram.independent_neighbor",
+      "statement": "∀ (x y : Concise.NativeSelection.Vec 2),\n  x ≠ Concise.NativeSelection.zeroVec 2 →\n    y ≠ Concise.NativeSelection.zeroVec 2 →\n      ∃ z, Concise.NativeRelationSelection.orthogonal x z ∧ y 0 * z 1 ≠ y 1 * z 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarSaturation.lean",
+      "line": 46,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.saturated_nonzero",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (p : Concise.NativeSelection.Vec 2 → X),\n  (∀ {x y : Concise.NativeSelection.Vec 2}, p x = p y → x = y) →\n    ¬Concise.NativeIncidenceDiagram.Box Q →\n      (∀ (x y : Concise.NativeSelection.Vec 2),\n          Concise.NativeRelationSelection.orthogonal x y → Q (p x) (p y)) →\n        ∀ (x y : Concise.NativeSelection.Vec 2),\n          x ≠ Concise.NativeSelection.zeroVec 2 →\n            y ≠ Concise.NativeSelection.zeroVec 2 →\n              (Q (p x) (p y) ↔ Concise.NativeRelationSelection.orthogonal x y)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarSaturation.lean",
+      "line": 62,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.saturated",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (p : Concise.NativeSelection.Vec 2 → X),\n  (∀ {x y : Concise.NativeSelection.Vec 2}, p x = p y → x = y) →\n    ¬Concise.NativeIncidenceDiagram.Box Q →\n      (∀ (x : X), ¬Q x (p (Concise.NativeSelection.zeroVec 2))) →\n        (∀ (x : X), ¬Q (p (Concise.NativeSelection.zeroVec 2)) x) →\n          (∀ (x y : Concise.NativeSelection.Vec 2),\n              Concise.NativeRelationSelection.orthogonal x y → Q (p x) (p y)) →\n            ∀ (x y : Concise.NativeSelection.Vec 2),\n              Q (p x) (p y) ↔ Concise.NativeRelationSelection.orthogonal x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarSaturation.lean",
+      "line": 72,
+      "private": true,
+      "name": "_private.NativePolarSaturation.0.Concise.NativeIncidenceDiagram.zero_row",
+      "statement": "∀ (z : Concise.NativeSelection.Vec 2),\n  ¬Concise.NativeRelationSelection.orthogonal (Concise.NativeSelection.zeroVec 2) z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarSaturation.lean",
+      "line": 79,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.origin_omissions",
+      "statement": "(∃ Q,\n    ¬Concise.NativeIncidenceDiagram.Box Q ∧\n      (∀ (x : Concise.NativeSelection.Vec 2), ¬Q x (Concise.NativeSelection.zeroVec 2)) ∧\n        (∀ (x y : Concise.NativeSelection.Vec 2), Concise.NativeRelationSelection.orthogonal x y → Q x y) ∧\n          Q (Concise.NativeSelection.zeroVec 2) Concise.NativeSelection.anchor ∧\n            ¬Concise.NativeRelationSelection.orthogonal (Concise.NativeSelection.zeroVec 2)\n                Concise.NativeSelection.anchor) ∧\n  ∃ Q,\n    ¬Concise.NativeIncidenceDiagram.Box Q ∧\n      (∀ (y : Concise.NativeSelection.Vec 2), ¬Q (Concise.NativeSelection.zeroVec 2) y) ∧\n        (∀ (x y : Concise.NativeSelection.Vec 2), Concise.NativeRelationSelection.orthogonal x y → Q x y) ∧\n          Q Concise.NativeSelection.anchor (Concise.NativeSelection.zeroVec 2) ∧\n            ¬Concise.NativeRelationSelection.orthogonal Concise.NativeSelection.anchor\n                (Concise.NativeSelection.zeroVec 2)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarSelection.lean",
+      "line": 18,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.return_dimension",
+      "statement": "∀ (m : Nat), Concise.NativeIncidenceDiagram.HasReturn m ↔ m = 2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarSelection.lean",
+      "line": 21,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.return_selection",
+      "statement": "∀ (c : Concise.NativeFourFamilySearch.Candidate),\n  Concise.NativeFourFamilySearch.Search Concise.NativeIncidenceDiagram.HasReturn c ↔\n    c = Concise.NativeFourFamilySearch.Candidate.complex 2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarSelection.lean",
+      "line": 29,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.mixed_witness",
+      "statement": "∀ (s t : Bool),\n  ∃ k j,\n    Concise.NativeIncidenceDiagram.Recognizes k j ∧\n      Concise.NativeIncidenceDiagram.Incidence k = Concise.NativeRelationSelection.orthogonal ∧\n        (Concise.NativeIncidenceDiagram.Negative k ↔ s = false) ∧\n          (Concise.NativeIncidenceDiagram.Negative j ↔ t = false)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarSelection.lean",
+      "line": 39,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.family_return",
+      "statement": "∀ {I : Type} (f : Concise.NativeJointSigned.Family I),\n  Concise.NativeIncidenceDiagram.Equations f →\n    ∀ {s : Bool} (a : Concise.NativeJointSigned.Input s I),\n      have k := Concise.NativeIncidenceDiagram.encodeKernel a (f.fst s);\n      have j := Concise.NativeIncidenceDiagram.encodeKernel (Concise.NativeJointSigned.successor a) (f.fst s);\n      Concise.NativeIncidenceDiagram.Recognizes k j ∧\n        Concise.NativeIncidenceDiagram.Incidence k = Concise.NativeRelationSelection.zeroSet f ∧\n          Concise.NativeIncidenceDiagram.Incidence j = Concise.NativeRelationSelection.zeroSet f ∧\n            ∃ p,\n              Concise.NativeIncidenceDiagram.Runs k j (Concise.NativeIncidenceDiagram.encodeState a).cell\n                (Concise.NativeRelationSelection.zeroSet f) Concise.NativeIncidenceClaims.fullBits s s p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarSolution.lean",
+      "line": 16,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Solves.runs",
+      "statement": "∀ {X I : Type} {k j : X → X → X} {cells : I → X → X} {d : Concise.NativeIncidenceDiagram.Description X}\n  {p : Nat → Concise.NativeIncidenceDiagram.PointState X (Concise.NativeIncidenceDiagram.Book.Bank I)},\n  Concise.NativeIncidenceDiagram.Solves k j cells d p →\n    Concise.NativeIncidenceDiagram.Runs k j (p 0).cell d.relation d.report d.firstSign d.nextSign p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarSolution.lean",
+      "line": 25,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Solves.original",
+      "statement": "∀ {X I : Type} {k j : X → X → X} {cells : I → X → X} {d : Concise.NativeIncidenceDiagram.Description X}\n  {p : Nat → Concise.NativeIncidenceDiagram.PointState X (Concise.NativeIncidenceDiagram.Book.Bank I)},\n  Concise.NativeIncidenceDiagram.Solves k j cells d p →\n    Concise.NativeIncidenceDiagram.Runs k j cells d.relation d.report d.firstSign d.nextSign fun n =>\n      Concise.NativeIncidenceDiagram.Book.project (p n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarSolution.lean",
+      "line": 33,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Solves.projects",
+      "statement": "∀ {X I : Type} {k j : X → X → X} {cells : I → X → X} {d : Concise.NativeIncidenceDiagram.Description X}\n  {p : Nat → Concise.NativeIncidenceDiagram.PointState X (Concise.NativeIncidenceDiagram.Book.Bank I)},\n  Concise.NativeIncidenceDiagram.Solves k j cells d p →\n    ∀ {Q : X → X → Prop} {b : Nat → Bool} {s t : Bool}\n      {q : Nat → Concise.NativeIncidenceDiagram.PointState X I},\n      Concise.NativeIncidenceDiagram.Runs k j cells Q b s t q →\n        ∀ (n : Nat), Concise.NativeIncidenceDiagram.Book.project (p n) = q n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarSolution.lean",
+      "line": 38,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.polar_solution",
+      "statement": "∀ {X I : Type} (k j : X → X → X) (cells : I → X → X),\n  Concise.NativeIncidenceDiagram.Recognizes k j ↔\n    ∃ d p,\n      Concise.NativeIncidenceDiagram.Solves k j cells d p ∧\n        (∀ (c : Concise.NativeIncidenceDiagram.Description X)\n            (q :\n              Nat → Concise.NativeIncidenceDiagram.PointState X (Concise.NativeIncidenceDiagram.Book.Bank I)),\n            Concise.NativeIncidenceDiagram.Solves k j cells c q → c = d ∧ q = p) ∧\n          d.dimension = 2 ∧\n            d.relation = Concise.NativeIncidenceDiagram.Incidence k ∧\n              d.report = Concise.NativeIncidenceClaims.fullBits ∧\n                (Concise.NativeIncidenceDiagram.Negative k ↔ d.firstSign = false) ∧\n                  (Concise.NativeIncidenceDiagram.Negative j ↔ d.nextSign = false) ∧\n                    (Concise.NativeIncidenceDiagram.Runs k j cells d.relation d.report d.firstSign d.nextSign\n                        fun n => Concise.NativeIncidenceDiagram.Book.project (p n)) ∧\n                      ∃ l,\n                        ∀ (n : Nat),\n                          Concise.NativeIncidenceDiagram.Book.Realizes l (p n) ∧\n                            Concise.NativeIncidenceDiagram.Returns d.relation p n ∧\n                              Concise.NativeIncidenceDiagram.Returns d.relation\n                                (fun m => Concise.NativeIncidenceDiagram.Book.project (p m)) n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarSquareBound.lean",
+      "line": 16,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.square_of_rational_tail",
+      "statement": "∀ (a : Concise.NativeCauchyScalars.Sequence) (q : Nat → Rat),\n  (∀ (n : Nat), a.values n = Concise.NativeGaussianRational.ofRat (q n)) →\n    (∃ N, ∀ (n : Nat), N ≤ n → 0 ≤ q n) →\n      ∃ w,\n        Concise.NativeCompletedScalarAlgebra.star w = w ∧\n          Concise.NativeCompletedScalarAlgebra.star w * w = Concise.NativeCauchyScalars.ofSequence a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarSquareBound.lean",
+      "line": 36,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.inside_of_close",
+      "statement": "∀ {x y : Concise.NativeCompletedScalarAlgebra.Scalar} {ε : Rat},\n  Concise.NativeCauchyScalarCompleteness.Close x y ε → Concise.NativeIncidenceDiagram.Inside x y ε",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarSquareGrid.lean",
+      "line": 10,
+      "private": true,
+      "name": "_private.NativePolarSquareGrid.0.Concise.NativeIncidenceDiagram.grid_crossing",
+      "statement": "∀ (q d : Rat), 0 ≤ q → 0 < d → ∃ r, 0 ≤ r ∧ r * r ≤ q ∧ q < (r + d) * (r + d)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarSquareGrid.lean",
+      "line": 30,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.rational_square_below",
+      "statement": "∀ (q δ : Rat), 0 ≤ q → 0 < δ → ∃ r, 0 ≤ r ∧ r * r ≤ q ∧ q < r * r + δ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarSquareGrid.lean",
+      "line": 50,
+      "private": true,
+      "name": "_private.NativePolarSquareGrid.0.Concise.NativeIncidenceDiagram.root_estimate",
+      "statement": "∀ (u v ε : Rat), 0 ≤ u → 0 ≤ v → 0 < ε → (u * u - v * v) * (u * u - v * v) < ε * ε → (u - v) * (u - v) < ε",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarSquareGrid.lean",
+      "line": 67,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.rational_root_cauchy",
+      "statement": "∀ (q : Nat → Rat),\n  (Concise.NativeCauchyScalars.Cauchy fun n => Concise.NativeGaussianRational.ofRat (q n)) →\n    (∃ N, ∀ (n : Nat), N ≤ n → 0 ≤ q n) →\n      ∃ r,\n        (∀ (n : Nat), 0 ≤ r n) ∧\n          (Concise.NativeCauchyScalars.Cauchy fun n => Concise.NativeGaussianRational.ofRat (r n)) ∧\n            Concise.NativeCauchyScalars.Equivalent (fun n => Concise.NativeGaussianRational.ofRat (q n))\n              fun n => Concise.NativeGaussianRational.ofRat (r n * r n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarStreams.lean",
+      "line": 33,
+      "private": true,
+      "name": "_private.NativePolarStreams.0.Concise.NativeIncidenceDiagram.weave_cauchy",
+      "statement": "∀ {a b : Concise.NativeCauchyScalars.Sequence},\n  Concise.NativeCauchyScalars.ofSequence a = Concise.NativeCauchyScalars.ofSequence b →\n    Concise.NativeCauchyScalars.Cauchy (Concise.NativeIncidenceDiagram.weave✝ a.values b.values)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarStreams.lean",
+      "line": 51,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisLimits.agree",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.AxisLimits Q e f i →\n    ∀ {a b : Concise.NativeCauchyScalars.Sequence} {u v : Nat → X} {x y : X},\n      Concise.NativeCauchyScalars.ofSequence a = Concise.NativeCauchyScalars.ofSequence b →\n        Concise.NativeIncidenceDiagram.Arrives Q e f i a u x →\n          Concise.NativeIncidenceDiagram.Arrives Q e f i b v y → x = y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarStreams.lean",
+      "line": 78,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Written.named",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X} {a : Concise.NativeGaussianRational.Scalar} {x : X},\n  Concise.NativeIncidenceDiagram.Written Q e f i a x →\n    Concise.NativeIncidenceDiagram.Named Q e f i (Concise.NativeCauchyScalars.embed a) x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarStreams.lean",
+      "line": 82,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.AxisLimits.named_unique",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.AxisLimits Q e f i →\n    ∀ {a : Concise.NativeCompletedScalarAlgebra.Scalar} {x y : X},\n      Concise.NativeIncidenceDiagram.Named Q e f i a x →\n        Concise.NativeIncidenceDiagram.Named Q e f i a y → x = y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarTerms.lean",
+      "line": 44,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GaussianTerm.represents",
+      "statement": "∀ (a : Concise.NativeGaussianRational.Scalar), ∃ t, t.Value a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarTerms.lean",
+      "line": 60,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GaussianTerm.Value.chart",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {a : Concise.NativeGaussianRational.Scalar}\n  {t : Concise.NativeIncidenceDiagram.GaussianTerm},\n  t.Value a →\n    ∀ (C : Concise.NativeIncidencePlane.ChartMap Q) (x : X),\n      Concise.NativeIncidenceDiagram.GaussianTerm.Draw Q C.E C.F\n          (C.axisPoint Concise.NativeCauchyScalars.imag) t x ↔\n        x = C.axisPoint (Concise.NativeCauchyScalars.embed a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarTerms.lean",
+      "line": 87,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Written.zero",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x : X},\n  Concise.NativeIncidencePlane.Origin Q x → Concise.NativeIncidenceDiagram.Written Q e f i 0 x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarTerms.lean",
+      "line": 88,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Written.one",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X}, Concise.NativeIncidenceDiagram.Written Q e f i 1 e",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarTerms.lean",
+      "line": 89,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Written.imag",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i : X},\n  Concise.NativeIncidenceDiagram.Written Q e f i Concise.NativeGaussianRational.imag i",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarTerms.lean",
+      "line": 91,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Written.neg",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x z : X} {a : Concise.NativeGaussianRational.Scalar},\n  Concise.NativeIncidenceDiagram.Written Q e f i a x →\n    Concise.NativeIncidencePlane.Opposite Q e f x z → Concise.NativeIncidenceDiagram.Written Q e f i (-a) z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarTerms.lean",
+      "line": 96,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Written.add",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X} {a b : Concise.NativeGaussianRational.Scalar},\n  Concise.NativeIncidenceDiagram.Written Q e f i a x →\n    Concise.NativeIncidenceDiagram.Written Q e f i b y →\n      Concise.NativeIncidencePlane.Plus Q e f x y z → Concise.NativeIncidenceDiagram.Written Q e f i (a + b) z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarTerms.lean",
+      "line": 102,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Written.mul",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x y z : X} {a b : Concise.NativeGaussianRational.Scalar},\n  Concise.NativeIncidenceDiagram.Written Q e f i a x →\n    Concise.NativeIncidenceDiagram.Written Q e f i b y →\n      Concise.NativeIncidencePlane.Times Q e f x y z →\n        Concise.NativeIncidenceDiagram.Written Q e f i (a * b) z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarTerms.lean",
+      "line": 108,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Written.inv",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {e f i x z : X} {a : Concise.NativeGaussianRational.Scalar},\n  Concise.NativeIncidenceDiagram.Written Q e f i a x →\n    a ≠ 0 →\n      Concise.NativeIncidencePlane.Inverse Q e f x z → Concise.NativeIncidenceDiagram.Written Q e f i a⁻¹ z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarTerms.lean",
+      "line": 115,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.chart_written",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} (C : Concise.NativeIncidencePlane.ChartMap Q)\n  (a : Concise.NativeGaussianRational.Scalar) (x : X),\n  Concise.NativeIncidenceDiagram.Written Q C.E C.F (C.axisPoint Concise.NativeCauchyScalars.imag) a x ↔\n    x = C.axisPoint (Concise.NativeCauchyScalars.embed a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarTolerance.lean",
+      "line": 24,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.GaussianCode.positive_iff",
+      "statement": "∀ (q : Concise.NativeIncidenceDiagram.GaussianCode),\n  q.Positive ↔ ∃ ε, 0 < ε ∧ q.value = Concise.NativeGaussianRational.ofRat ε",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarTranslations.lean",
+      "line": 19,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Relabel.group_transport",
+      "statement": "∀ {X Y : Type} {Q : X → X → Prop} {R : Y → Y → Prop} (r : Concise.NativeIncidenceDiagram.Relabel Q R)\n  {G : Concise.NativeJointOperatorScalarsCore.PointGroup X}\n  {H : Concise.NativeJointOperatorScalarsCore.PointGroup Y},\n  Concise.NativeIncidenceDiagram.PolarGroup Q G →\n    Concise.NativeIncidenceDiagram.PolarGroup R H →\n      r.send G.zero = H.zero ∧\n        (∀ (x y : X), r.send (G.add x y) = H.add (r.send x) (r.send y)) ∧\n          ∀ (x : X), r.send (G.neg x) = H.neg (r.send x)",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarTranslations.lean",
+      "line": 31,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.PolarGroup.unique",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {G H : Concise.NativeJointOperatorScalarsCore.PointGroup X},\n  Concise.NativeIncidenceDiagram.PolarGroup Q G → Concise.NativeIncidenceDiagram.PolarGroup Q H → G = H",
+      "axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarTranslations.lean",
+      "line": 45,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.polar_group",
+      "statement": "∀ {X : Type} {Q : X → X → Prop}\n  (l : Concise.NativeIncidenceDiagram.Relabel Concise.NativeRelationSelection.orthogonal Q),\n  ∃ G,\n    Concise.NativeIncidenceDiagram.PolarGroup Q G ∧\n      ∀ (H : Concise.NativeJointOperatorScalarsCore.PointGroup X),\n        Concise.NativeIncidenceDiagram.PolarGroup Q H → H = G",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarTranslations.lean",
+      "line": 106,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.PolarGroup.grid",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {G : Concise.NativeJointOperatorScalarsCore.PointGroup X},\n  Concise.NativeIncidenceDiagram.PolarGroup Q G →\n    ∀ (C : Concise.NativeIncidencePlane.ChartMap Q) (x y z : X),\n      Concise.NativeIncidencePlane.AddPoint Q C.E C.F x y z ↔ z = G.add x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarTranslations.lean",
+      "line": 109,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.PolarGroup.regular",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {G : Concise.NativeJointOperatorScalarsCore.PointGroup X},\n  Concise.NativeIncidenceDiagram.PolarGroup Q G →\n    ∀ (x y : X),\n      ∃ t,\n        Concise.NativeIncidenceDiagram.Translate Q t x y ∧\n          ∀ (u : X), Concise.NativeIncidenceDiagram.Translate Q u x y → u = t",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarTranslations.lean",
+      "line": 114,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.PolarGroup.compose",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {G : Concise.NativeJointOperatorScalarsCore.PointGroup X},\n  Concise.NativeIncidenceDiagram.PolarGroup Q G →\n    ∀ (s t x z : X),\n      (∃ y,\n          Concise.NativeIncidenceDiagram.Translate Q t x y ∧\n            Concise.NativeIncidenceDiagram.Translate Q s y z) ↔\n        Concise.NativeIncidenceDiagram.Translate Q (G.add s t) x z",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarTranslations.lean",
+      "line": 124,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.PolarGroup.inverse",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {G : Concise.NativeJointOperatorScalarsCore.PointGroup X},\n  Concise.NativeIncidenceDiagram.PolarGroup Q G →\n    ∀ (t x y : X),\n      Concise.NativeIncidenceDiagram.Translate Q t x y ↔\n        Concise.NativeIncidenceDiagram.Translate Q (G.neg t) y x",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarTranslations.lean",
+      "line": 134,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.PolarGroup.two_sided",
+      "statement": "∀ {X : Type} {Q : X → X → Prop} {G : Concise.NativeJointOperatorScalarsCore.PointGroup X},\n  Concise.NativeIncidenceDiagram.PolarGroup Q G →\n    ∀ (t x : X),\n      (∃ y,\n          Concise.NativeIncidenceDiagram.Translate Q t x y ∧\n            Concise.NativeIncidenceDiagram.Translate Q (G.neg t) y x) ∧\n        ∃ y,\n          Concise.NativeIncidenceDiagram.Translate Q (G.neg t) x y ∧\n            Concise.NativeIncidenceDiagram.Translate Q t y x",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarTranslations.lean",
+      "line": 142,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.framed_regular",
+      "statement": "∀ {X : Type} {Q : X → X → Prop}\n  (l : Concise.NativeIncidenceDiagram.Relabel Concise.NativeRelationSelection.orthogonal Q) {e f : X},\n  Concise.NativeIncidenceDiagram.Frame Q e f →\n    ∀ (x y : X),\n      ∃ t,\n        Concise.NativeIncidencePlane.AddPoint Q e f t x y ∧\n          ∀ (u : X), Concise.NativeIncidencePlane.AddPoint Q e f u x y → u = t",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarTransport.lean",
+      "line": 12,
+      "private": true,
+      "name": "_private.NativePolarTransport.0.Concise.NativeIncidenceDiagram.Relabel.all_points",
+      "statement": "∀ {X Y : Type} {Q : X → X → Prop} {R : Y → Y → Prop} (r : Concise.NativeIncidenceDiagram.Relabel Q R)\n  {A : X → Prop} {B : Y → Prop}, (∀ (x : X), A x ↔ B (r.send x)) → ((∀ (x : X), A x) ↔ ∀ (y : Y), B y)",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarTransport.lean",
+      "line": 20,
+      "private": true,
+      "name": "_private.NativePolarTransport.0.Concise.NativeIncidenceDiagram.Relabel.some_point",
+      "statement": "∀ {X Y : Type} {Q : X → X → Prop} {R : Y → Y → Prop} (r : Concise.NativeIncidenceDiagram.Relabel Q R)\n  {A : X → Prop} {B : Y → Prop}, (∀ (x : X), A x ↔ B (r.send x)) → ((∃ x, A x) ↔ ∃ y, B y)",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarTransport.lean",
+      "line": 29,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Relabel.pencils",
+      "statement": "∀ {X Y : Type} {Q : X → X → Prop} {R : Y → Y → Prop} (r : Concise.NativeIncidenceDiagram.Relabel Q R)\n  (e f : X),\n  Concise.NativeIncidenceDiagram.Pencils Q e f ↔\n    Concise.NativeIncidenceDiagram.Pencils R (r.send e) (r.send f)",
+      "axioms": []
+    },
+    {
+      "file": "NativePolarTransport.lean",
+      "line": 79,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Relabel.axisData",
+      "statement": "∀ {X Y : Type} {Q : X → X → Prop} {R : Y → Y → Prop} (r : Concise.NativeIncidenceDiagram.Relabel Q R)\n  (e f : X) (s : Concise.NativeCompletedScalarAlgebra.Scalar → X),\n  Concise.NativeIncidenceDiagram.AxisData Q e f s ↔\n    Concise.NativeIncidenceDiagram.AxisData R (r.send e) (r.send f) fun a => r.send (s a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "NativePolarTransport.lean",
+      "line": 100,
+      "private": false,
+      "name": "Concise.NativeIncidenceDiagram.Relabel.axisData_map",
+      "statement": "∀ {X Y : Type} {Q : X → X → Prop} {R : Y → Y → Prop} (r : Concise.NativeIncidenceDiagram.Relabel Q R)\n  (e f : X) (s : Concise.NativeCompletedScalarAlgebra.Scalar → X)\n  (t : Concise.NativeCompletedScalarAlgebra.Scalar → Y),\n  (∀ (a : Concise.NativeCompletedScalarAlgebra.Scalar), r.send (s a) = t a) →\n    (Concise.NativeIncidenceDiagram.AxisData Q e f s ↔\n      Concise.NativeIncidenceDiagram.AxisData R (r.send e) (r.send f) t)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

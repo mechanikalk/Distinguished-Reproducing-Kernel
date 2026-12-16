@@ -1,0 +1,44 @@
+{
+  "status": "Independent transpose cells review passed",
+  "unresolved": [],
+  "findings": [
+    "With MotionCore, a centered parallel taking a point to the origin forces that point to be the origin. Consequently a centered product at the origin has a zero factor. Given an active pivot, a ShiftAdd from the pivot and another input to the origin yields the gap and a pivot motion by conjugating along a centered parallel. Its previously proved row closure supplies Spine.",
+    "MovementCell uses an orbit representative, the movable probe reading, a forward shift and two ordered centered products. A single origin output gives Spine with MotionCore and pivot activity. The equivalence with a compact Dual cell is then proved under Spine. The proof of movement_zero does not invoke that equivalence.",
+    "The occupied generated pivot column gives quiet radial representatives via cell_projection. Distinguished compares quiet or axial candidates against these representatives on accessible radial probes. With an empty origin row this identifies every radial point as an image point. Reversal on images and the given rotation exclude all hits to the origin. These hypotheses, with axis exchange, recover resolution and MotionCore. The standalone column_spine also assumes a generated origin value and incidence at that cell.",
+    "ReturnsCells uses KernelEdges of the supplied table. It keeps flatness at the marked origin, an occurrence of the origin label, a missed incidence in the pivot column, reversal on images, axis exchange, rotation, distinction on reachable probes, occupancy of the pivot column and inclusion of observed cells in the generated relation. Flatness and missing incidence force the empty origin row. Column occupancy produces a constant row, making the origin-labelled occurrence an incidence. Observations are single valued and included in the compact table. Equality with that table is proved on the pivot column here, without assuming occupancy everywhere.",
+    "The pivot column contains the compact reading at the additive opposite of the pivot. Its label indexes the constant origin row and gives Anchor. The only constant row and label are precisely the origin and pivot, so incidence is equivalent to an origin-labelled entry. The near Gram readings exist uniquely for every point pair. Far readings exist exactly when neither point is a contact unit.",
+    "Under Spine alone the adjoint reverses ordered products and transports cubes by associativity. Reversed compact cell values are adjoints, hence two compact entries share a value exactly when their reversed entries share a value. The reversed value may differ from the original one. The result concerns the compact graph, with no assumption that an arbitrary partial subtable contains the reversed entries."
+  ],
+  "verification": {
+    "mode": "Reviewed the six named sources, checked the latest strict receipts and queried the existing compiled constants via read-only Lean stdin. No module builds or source edits.",
+    "modules": 6,
+    "theorems": 32,
+    "definitions": 6,
+    "structures": 1,
+    "empty_axiom_reports": 39,
+    "strict_log_axiom_reports": 39,
+    "direct_dependency_hashes_including_Init": 13,
+    "distinct_direct_dependencies": 7,
+    "checks": [
+      "Verified the compiler digest and strict warning-as-error commands, search paths, source and archived snapshot hashes, input and output log hashes, active and archived artifact hashes, exact direct dependency paths and hashes, unchanged inputs, empty dependency stderr and successful exit statuses. All printed axiom reports match the explicit declarations.",
+      "The 55 compiled declarations jointly reach 826 constants. There were no axioms, quotient primitives, opaque, partial or unsafe declarations. Checked the closure for Nat, Int, List, Mathlib, Drk, Three, Walk, Uniform, Cover, Settled, Mask, Classical, Real, Rat and propext with no matches. Boolean signs occur in comparisons with the compact table and measurements.",
+      "The ReturnsCells definition reaches 44 constants, excluding Resolve, MotionCore, Spine, Slide, IntrinsicSum, ProbeSum, Grid, Plus, Times, Anchor, Commute, Abelian and Dual. ReturnsCells.origin reaches 78 with the same exclusions. ReturnsCells.spine reaches 292 without IntrinsicSum, ProbeSum, Grid, Plus, Times, Anchor, Commute, Abelian or Dual. ReturnsCells.values and reverse_shared_iff require neither Commute nor Abelian."
+    ],
+    "latest_attempts": {
+      "NativeTransposePivot.lean": "0001",
+      "NativeTransposeCells.lean": "0002",
+      "NativeTransposeProject.lean": "0001",
+      "NativeTransposeReturn.lean": "0001",
+      "NativeTransposeAnchor.lean": "0001",
+      "NativeTransposeAdjoint.lean": "0001"
+    }
+  },
+  "reviewed_files": {
+    "NativeTransposePivot.lean": "ef3d3d047d0582bc61b1aa1d032e9b825aa66e64b13163f6881ac23f8f920eaf",
+    "NativeTransposeCells.lean": "d29bcd9c67b1f8ec4ac3ee32a31729859571789ca0828d258f8f58cce09b8140",
+    "NativeTransposeProject.lean": "deb07f906db9445c52e64c13ca452cd86d0f00d93b2e6ab6e54386aec3737df1",
+    "NativeTransposeReturn.lean": "6fc551e664ac711a5f751e5d5f56f425656868e96c2cde1ffba35c26e336dc4a",
+    "NativeTransposeAnchor.lean": "09ffd423ad66a8637d6c5c94a6f4a4c42721cc6d6485aebe801d70ec1faaab7a",
+    "NativeTransposeAdjoint.lean": "2c01d19d5b8b7ce878e433f86bff3c151175ea3a4c3c73c2b7b98b0c0e48e2ec"
+  }
+}

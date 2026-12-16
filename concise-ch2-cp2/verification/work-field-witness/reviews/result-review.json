@@ -1,0 +1,38 @@
+{
+  "reviewed_files": {
+    "ClaudeField.lean": "ad8a506abc5fcc940eec1bb320a272a085c6f51b3fc050512729b566c233a253",
+    "ClaudePlane.lean": "813f8d7a6e9175d94041babb8b1ffe9bdce732faf2eed8d7bbea4dd6f436e65e",
+    "ClaudeSource.lean": "b4b6c320dcf51bf367ec725fafba9e6143cfe67f9e8d80ef437a414a2bc681e5",
+    "ClaudeStart.lean": "b919104a4f28e959f6a1c7d3f7bbf5784a172dd7ec9b83815a63c21eac22c02f",
+    "Complexify.lean": "533ef9f11909789c2312fdd253c6a62399c6173dfe0035d69eb2157865d0a68d",
+    "ConstructedField.lean": "dc52e09ecfd149a4cacc71f95f1dfb972de97082018ae3a5485bb10ba2cef99f",
+    "FieldWitness.lean": "57d518ddea2cd7e3ef2f944783e2c57e0e9b43be88ceefff9b7d81f76aedbccb",
+    "FieldReplay.lean": "24c102285509177dd7f1f898ed55d720391f1543202ec39617a9e569a5173559",
+    "FieldSelection.lean": "cda33d68c9f1536131b72dbcbaa37a15d8e30d51a4d9f9de8e140dbc4b736b05",
+    "FieldPhase.lean": "52f4423fde0993e4627841f303745b458555c9398a0fb0cfe3d0b422beeec885",
+    "FieldBridge.lean": "c493c6b16d1e4db9dc6eb7a1e73ab0d1db41d56726fb36063741e51f57405f50"
+  },
+  "verdict": "pass",
+  "scope": "Static mathematical review of the field interface, Hermitian planes, concrete witnesses, phase tests, incidence separation and replay code. I checked the meanings of the upstream predicates and compared the scope with NativeIncidence.history. I did not run a build or rely on replay reports.",
+  "findings": [
+    "ClaudeField defines a nontrivial commutative field interface with involution, a propositional equality split, anisotropy and closure under sums of two norms. Inverses are required only off zero. The partial procedures in fring construct equality proofs using the displayed algebraic laws.",
+    "ClaudePlane uses h(x,y) = -1 as incidence. Anisotropy separates the origin. Inverting a nonzero determinant supplies a common neighbor, and scalar multiples exhaust the radial tests at a nonzero pivot. The proof of same_iff covers the case of vanishing coordinates.",
+    "ClaudeStart derives row separation, axis exchange, the slide, dilations and contact by explicit maps. Parallel relations fixing the origin act by a common scalar. Norm closure supplies the scale for a unitary carrying a nonzero point onto the marked axis. The zero case is separate. This establishes Start. ClaudeSource applies existing equivalences to obtain the source, chart, return, comparison and partner results for every Fld.",
+    "ConstructedField supplies the rational level and quadratic growth operation. The resulting limit has identity involution. Complexify derives the inverse of a nonzero pair from its norm and represents each norm by a ground square to prove anisotropy and norm closure. Both carriers have explicit listings. The extension contains i with square minus one and conjugate distinct from i. No map from it to the ground field can preserve one, negation and multiplication.",
+    "FieldWitness.two_fields proves WholeComparison on both carriers. incidence_witness uses the row reading with a chosen unit. unconditional supplies one carrier, two related tables and one triple of marks with the stated source, chart, logic, height, partner, return, comparison and verified propositions. No field or geometry is a hypothesis of that existential theorem.",
+    "FieldPhase.phase_coordinate identifies each phase image of the marked unit with multiplication by a scalar c satisfying c² = −1 and c† = −c. A radial bridge acts by a single scalar. Its second iterate gives the half turn and incidence preservation forces unit norm. Conversely those equations give a radial incidence symmetry with the prescribed square. phase_test_iff uses the existing generator equivalence to recover all PhaseTests. The extension passes and the ground plane fails.",
+    "FieldBridge excludes even an unmarked relation covering both planes and preserving and reflecting incidence. Such a relation would transfer multiplication by i to a radial symmetry of the ground plane. Row separation and the parallel relation theorem force a scalar there. Identity conjugation makes its square one. This contradicts the extension action taking the unit to its negative after two steps. no_links_bridge transports the obstruction to the compact tables via their Links relations.",
+    "FieldSelection.coordinates upgrades equality of incidence rows to equality of points on each field plane. Every point has two Grid readings on the marked axis, every pair on that axis occurs, and the pair classifies the point. This uses the chosen frame.",
+    "FieldSelection.orientation_reading factors c² − i² and treats c = i separately before cancelling. The quadrance and spread graphs each identify exactly the same two distinct axis points i·pe and −i·pe through TablePhase. selected_source gives both PhaseSolution statements for the same constructed compact table, with its source, chart, point logic, height bounds, WholeComparison, PhaseDatum and partner. distinct_returns shows that WholeComparison alone permits the two inequivalent incidence examples.",
+    "FieldReplay checks unconditional and selected_source separately. Its full replay starts from every retained declaration in the listed model modules, including definitions unused by theorem roots, and follows their dependencies. Each family uses a fresh empty Lean kernel environment at trust level zero. Axioms, quotient primitives, unsafe or partial dependencies and excluded auxiliaries are rejected. The kernel regenerates inductive constructors and recursors. The code compares the requested declarations and permits only additional recursors.",
+    "After full replay the code applies verify_proof to every theorem in the submitted closure, including imported dependencies, using its own universe parameters. It checks the fixed table and proposition and submits each membership proof to the kernel."
+  ],
+  "limitations": [
+    "The phase readings select an unordered pair. They confer no preferred sign. The uniqueness clause in selected_phase concerns agreement of a Datum on the same carrier with the same unit and equivalent KernelEdges. Neither that clause nor the bridge obstruction proves uniqueness among all phase models or analytic completion to the usual complex geometry.",
+    "NativeIncidence.history assumes a signed family satisfying Equations and takes an input and a time. Its conclusions concern a prepared orbit, stored evidence, fixed kernel and line incidence, and the four-family Search under Accepts and Stable. The present witnesses do not supply that family or establish those conclusions. Two Grid readings in the constructed planes do not establish the separate candidate search result that only .complex 2 survives.",
+    "ReadsBit includes an equivalence between the proposition and the unit test. VerifiedBit requires the unit. The membership proofs use prior proofs of the propositions. All true propositions use the same unit, so these entries do not distinguish theorem identities, decide arbitrary propositions or establish consistency of the proof system.",
+    "Replay covers retained mathematics and its dependencies. Excluded tactic, notation, compiler and generated constructor equality declarations may use the listed standard axioms. They cannot occur in the checked closures. The replay program itself remains outside the model inventory.",
+    "Replay relies on Lean's kernel and runtime and on the audit program to select and report declarations from the loaded environment. Matching compiled inputs to source hashes and independently checking build provenance are separate tasks."
+  ],
+  "unresolved": []
+}

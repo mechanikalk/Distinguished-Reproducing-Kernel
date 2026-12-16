@@ -1,0 +1,114 @@
+{
+  "status": "Independent geometry and finite comparison review passed",
+  "unresolved": [],
+  "reviewed_files": {
+    "NativeBasisCircle.lean": "da03c78a44e4e4bee1620fa46b70827c59df2c6e6871c55bfd80cd21b967289b",
+    "NativeBasisMotion.lean": "4c7d5f095300c87495a9a6c5fd20a2d08927f71700e4d98211f6f6f5781ad879",
+    "NativeBasisIndex.lean": "6684cabd1ffdddfd30b97eefe883baf1b65571adaad9e95845154a6b1397b39b",
+    "NativeBasisSound.lean": "b7b4cb12ede9e7d92fb275953aefb65a7ededc7ab2fb968f9ee02574aabe00f5",
+    "NativeBasisSoundPair.lean": "8ea8587d3c56ba09a90c9226fc5a67e1e36b473a4cba12186c591b2ddfb96522",
+    "NativeBasisSoundRules.lean": "a930c32765b511d184f93a2d6c994989f581c03489d0b7541a57a11f3124f825",
+    "NativeBasisDigits.lean": "4a2eb30141b095ccb0430ac8922449e4d19ecce514ea3606c8ee3ef853914a16",
+    "NativeBasisNear.lean": "68f9a1518c99fb00c7cb15862a0bac45a9db67c7b3f9ae162b1af01189a07c48",
+    "NativeBasisNearCross.lean": "31a003ca1bc9b877c618205f6446fff3c533cef16c09de88f74dc0e7e9efb585",
+    "NativeBasisNearLiteral.lean": "91d47a2e258b980e1df5980add4db971680ef164af545cf38a20c1613ab58ce2"
+  },
+  "findings": [
+    "NativeBasisCircle assumes that a successor orbit returns to zero. A finite set of marked points and cancellation turn multiplication by a nonzero mark into an onto relation on that set. The ratio is therefore marked. Adding the predecessor of zero gives the marked additive gap for each positive ratio. The proof is conditional on a return and does not assume a cyclic model exists.",
+    "NativeBasisMotion separates the two directions. motion_of_three explicitly assumes Three for the forward bridge witness. motion_pole uses a reciprocal panel, a self-bridge, and corresponding pairs to transport pairing equal to the unit via an intrinsic opposite witness. turn_of_motion applies this to a bridge carrying e to i. It derives the required incident opposite of i. Model existence and uniqueness of the bridge remain outside the conclusion.",
+    "NativeBasisIndex identifies marks with numeral witnesses, translates the two orders, and identifies the recursion trace on a numeral using the specified initial value and step. Numeral injectivity comes from the frame with freshness. These comparisons use external Nat, with no assumption that all points are marks.",
+    "NativeBasisSoundPair represents the two drawn integer components with a chosen imaginary unit. Multiplication uses its derived square and the pencil laws. NativeBasisSoundRules clears nonzero denominators for the code tests. Its inverse rule uses the successful product-one test, drawing existence, and cancellation. NativeBasisSound proves that every successfully checked and drawn term yields a CodeView by structural induction. It does not conclude that arbitrary terms draw successfully, including attempted inversions at zero.",
+    "NativeBasisDigits proves natural-index operations compatible with pencil arithmetic, then reads signed expression values as a difference of two numeral readings. The literal construction handles zero and both signs, and the predecessor index theorem explicitly requires positive output. These comparisons use Nat and Int.",
+    "NativeBasisNearLiteral proves closure and fixedness of signed readings and positivity of mark sums and products. NativeBasisNearCross identifies the squared norm of the scaled difference with the integer comparison numerator using a positive squared common denominator. NativeBasisNear converts strict inequality to a positive rational gap by cancellation and yields view_near on the two CodeView witnesses and a successor numeral. This is a finite comparison, with no use of a convergence or uniform representative assumption.",
+    "The Basic proofs are conditional on a reciprocal panel, no return, and an incident opposite of the designated imaginary point. They do not establish the joint existence of those data."
+  ],
+  "verification": {
+    "strict_receipts": "For each latest receipt checked exit code, warning-as-error command, unchanged inputs, compiler, source and snapshot hashes, input record, current direct dependency hashes, output log and published and archived object hashes. Every printed axiom report was empty.",
+    "independent_probe": "Lean via standard input imported the ten current modules and enumerated declarations by owning module, including private declarations. collectAxioms returned an empty set for every owned declaration. The CollectAxioms dependency traversal found no reference to Three, Pressure, PointTests, Limits, Uniform, GraphClosed, Continuity, WeakLifts, PointRapid, or the checked completed-model and global solution names outside motion_of_three. The cyclic lemmas, motion_pole, and turn_of_motion are also free of Basic, NoReturn, and primitive Nat, Int, Float, List, or Rat dependencies.",
+    "declarations": 73,
+    "theorems": 68,
+    "printed_axiom_reports": 50,
+    "modules": {
+      "NativeBasisCircle": {
+        "strict_result": "builds/NativeBasisCircle/0002/result.json",
+        "receipt_sha256": "d2fdcd80624ea03e6739afd72bcefe2c52b1cf8b7c7ae90f61a479b4118cede7",
+        "artifact_sha256": "4fe6419ecd724efc221132e2313a72a4f6796238a33daa5bd1447a9dfad627d8",
+        "axiom_reports": 2,
+        "declarations": 2,
+        "theorems": 2
+      },
+      "NativeBasisMotion": {
+        "strict_result": "builds/NativeBasisMotion/0002/result.json",
+        "receipt_sha256": "0fabff10db24c5f39e48f7d0310f125c83dc56e56328e77f2a5de87d9de41ae9",
+        "artifact_sha256": "523f919ddaad4f4e3a0c1b0608c5a677ddb0523ade8887d969827715e6abe473",
+        "axiom_reports": 3,
+        "declarations": 3,
+        "theorems": 3
+      },
+      "NativeBasisIndex": {
+        "strict_result": "builds/NativeBasisIndex/0002/result.json",
+        "receipt_sha256": "75ea468cdeeaa38c8679c28f5f60f4b9b18c57971f51d613eb05333a963c643c",
+        "artifact_sha256": "2ffcf2e9cf92d17b777238beb6c9c2627dafce208714672cf99e228db0360539",
+        "axiom_reports": 4,
+        "declarations": 5,
+        "theorems": 4
+      },
+      "NativeBasisSound": {
+        "strict_result": "builds/NativeBasisSound/0002/result.json",
+        "receipt_sha256": "0715d93343633d78a072e4b654e895c25fa8c8fe7ceeeba3a295b00f7a1c0cea",
+        "artifact_sha256": "7e3d52133974c59d4d88fef95724f83d8297bf6cc42bf4e580fa4a3e7df058e0",
+        "axiom_reports": 1,
+        "declarations": 1,
+        "theorems": 1
+      },
+      "NativeBasisSoundPair": {
+        "strict_result": "builds/NativeBasisSoundPair/0002/result.json",
+        "receipt_sha256": "240288336c8543d447a9dc345df1cef73a1efa4ab47560e20927ad3c44862ad7",
+        "artifact_sha256": "ee015655ba12b92e8af3fb7f21a223701b1020d56ed3102a676c197ea8d56996",
+        "axiom_reports": 3,
+        "declarations": 9,
+        "theorems": 8
+      },
+      "NativeBasisSoundRules": {
+        "strict_result": "builds/NativeBasisSoundRules/0002/result.json",
+        "receipt_sha256": "1fbbce76b190e7b626bb3ca894a7296143dc2718fba331f57e1c4c2a9104e9f0",
+        "artifact_sha256": "2eacc23cd1f83c740677b29465182fb96461eac227045bfce6d1fb71231ba9d3",
+        "axiom_reports": 4,
+        "declarations": 9,
+        "theorems": 9
+      },
+      "NativeBasisDigits": {
+        "strict_result": "builds/NativeBasisDigits/0002/result.json",
+        "receipt_sha256": "de99dad4d810ddcb2dbcda076f8875af4e8c1242a443583db9bbbdeb11b32e69",
+        "artifact_sha256": "e32f4fa979049123fd91399713f30cbab10b022069fe8209c2a8a2b9657e5498",
+        "axiom_reports": 14,
+        "declarations": 16,
+        "theorems": 13
+      },
+      "NativeBasisNear": {
+        "strict_result": "builds/NativeBasisNear/0002/result.json",
+        "receipt_sha256": "f94d551abaea8d8cbbc22319cf185b3dbab1647639187c4ae3f9cb19c35eed9f",
+        "artifact_sha256": "accfd060511229767889a5c46148bfe69192163ce9e09e4db408fe0181b23dc7",
+        "axiom_reports": 7,
+        "declarations": 7,
+        "theorems": 7
+      },
+      "NativeBasisNearCross": {
+        "strict_result": "builds/NativeBasisNearCross/0002/result.json",
+        "receipt_sha256": "a3c3e06e36e2110a5e7d5c1e2f868121470eea2c4edb2de1327913aa40bdb276",
+        "artifact_sha256": "327313fa303effb1e5cbdc119ec657a1373727a52aab7d0cd15227e3e7402f62",
+        "axiom_reports": 1,
+        "declarations": 6,
+        "theorems": 6
+      },
+      "NativeBasisNearLiteral": {
+        "strict_result": "builds/NativeBasisNearLiteral/0002/result.json",
+        "receipt_sha256": "cbc331883f03ad5126d078a9e7bb8696098d31e8343f193bd0e7a72dad631041",
+        "artifact_sha256": "d4ac9d34c8b8841d8105d4869e1047266aec8c8856a9ca1991cac77f4b85ca7c",
+        "axiom_reports": 11,
+        "declarations": 15,
+        "theorems": 15
+      }
+    }
+  }
+}

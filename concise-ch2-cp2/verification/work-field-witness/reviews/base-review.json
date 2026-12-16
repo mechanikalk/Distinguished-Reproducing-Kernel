@@ -1,0 +1,27 @@
+{
+  "findings": [
+    "RationalDiff and RationalRaw represent (a-b)/d with d strictly positive. The balance relation compares signed differences by addition. Raw.trans cancels only a positive denominator. RationalLaws proves congruence and uses equivalence for identities such as distributivity and additive inverse where the raw triples can differ.",
+    "RationalBase constructs Q as canonical natural codes. The input code bounds the search for an equivalent representative by reflexivity. pack_eq identifies ordinary equality with cross multiplication, and pack_unpack covers every Q. The listing and equality decision require no assumed field or choice of representatives.",
+    "SquareInverse branches on the two strict numerator comparisons. In both nonzero cases subtraction gives a positive denominator and the reciprocal has the same sign. Equal components give zero. RationalBase applies this operation to the canonical representative and proves the field inverse laws, including inv_zero. No separate congruence assumption on reciprocals is needed.",
+    "SquareNat brackets m between k squared and (k+1) squared. For a strictly intermediate m and a proposed a/b, descent proves 0 < a-k*b < b and k*a <= m*b before transferring the equation to (m*b-k*a)/(a-k*b). Induction on a denominator bound excludes every positive denominator. The argument needs neither reduced fractions nor prime factorization.",
+    "SquareBase treats strictly negative inputs separately. For n/d with n nonnegative and d positive, a rational square root a/b gives a rational square root (a*d)/b of n*d. The natural test then supplies an integer root k or refutes every candidate. The converse gives k/d. This covers zero and unreduced inputs. Square.solve supplies the full witness-or-refutation data required by Roots Q.",
+    "No explicit axiom, placeholder, unsafe declaration, or additional mathematical premise was found in the eight files. Rational.base, Rational.listing and Rational.roots are closed constructions."
+  ],
+  "limitations": [
+    "This was a source review. A clean build and transitive axiom or kernel checks are separate evidence. The files use Lean natural arithmetic and the imported coding, normalization and field interfaces.",
+    "Base.pos here means nonnegative. The supplied laws concern squares, sums and cancellation at zero. They do not package a full ordered field. Roots Q decides square membership in Q. It does not assert that every nonnegative rational or sum of squares has a rational root.",
+    "The construction establishes a countable rational field with decidable equality. It makes no claim of analytic completeness or efficient execution of the bounded search for least codes."
+  ],
+  "reviewed_files": {
+    "RationalBase.lean": "93a63dd6c5f423a21d03d6bf2b90e726bc8b107bee108aead2346f91dc3cad6f",
+    "RationalDiff.lean": "abfddafe7d35888f1fc47fe0f0ad01e780a0840553435f5932153a1a856f16c1",
+    "RationalLaws.lean": "dd83d40feb9517e79883b975194031b536b258bc7620c360f143ba9e34c7f701",
+    "RationalNat.lean": "3adee7ef4ffecfd375d89d1f457e098c226ffec17b2da3042f117d59fe6a633c",
+    "RationalRaw.lean": "43ca0083d7bc12655edbe72ad5d35bed096a5953113281389bd25b0fc6e5c9c1",
+    "SquareBase.lean": "a21a5c6bcddbc42a24ad82249e61933a0cebfbf30e32b7fd440546d03bde5a6b",
+    "SquareInverse.lean": "2157f821ed646247fef35188f5222b1b5362dae7919497cb73f93815df5347f9",
+    "SquareNat.lean": "4b4a8ff2030d89b8c9c3652a2db638f981b130fbdc22dc11b4eaaa1216668386"
+  },
+  "unresolved": [],
+  "verdict": "pass"
+}

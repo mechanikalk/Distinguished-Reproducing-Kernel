@@ -1,0 +1,19 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-signed-measures/NativeSignedMeasuresReport.lean:48:49: error: Application type mismatch: The argument
+  joint_recovery
+has type
+  ∀ (k j : ?m.25 → ?m.25 → ?m.25) (cells : ?m.26 → ?m.25 → ?m.25),
+    Realizable (Incidence k) ∧ Consistent k j ↔
+      ∃ d,
+        NativeIncidenceDiagram.Fits k j cells d ∧
+          ∀ (c : Description ?m.25), NativeIncidenceDiagram.Fits k j cells c → c = d
+but is expected to have type
+  Joint Q ↔
+    ∃ a k o,
+      let K := Build Q a k o;
+      SignedState Q a k o K ∧
+        SignedDecoder Q a k o K (Projective.quadrance Q a true) ∧ SignedDecoder Q a k o K (Projective.spread Q a true)
+in the application
+  SignedMeasuresReport.mk r test_exists (fun x => start_quadrance) joint_recovery
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-signed-measures/NativeSignedMeasuresReport.lean:53:9: error(lean.unknownIdentifier): Unknown constant `Concise.NativeIncidenceDiagram.signed_iff.mpr`
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.SignedMeasuresReport' does not depend on any axioms
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.signedMeasures_report' depends on axioms: [sorryAx]

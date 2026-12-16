@@ -1,0 +1,45 @@
+{
+  "status": "Independent rechart arithmetic and fixed point review passed",
+  "unresolved": [],
+  "findings": [
+    "Scalar compares a row factor with one at the pivot to cancel the unit increment. Under ChartSample this comparison reads the pairing. Using a single probe at the pivot and at an axial input gives the ordered product. The reverse implication realizes a probe for any requested second scalar, and the zero left factor is handled separately.",
+    "Sum uses a direct origin clause and otherwise writes y = x u and z = x (1 + u). The pivot row factor supplies the unit increment. Ordered left distribution proves soundness and left division supplies the required witness for nonzero x. The equivalence with ShiftAdd is pointwise under ChartSample.",
+    "Ops uses addition backwards for subtraction. Powers are the least relation generated from origin and unit by advancing the exponent and multiplying the previous value on the right by the base. This covers generated exponents. The base must multiply by the unit to itself. Idempotents are exactly the origin and pivot under ChartSample. The two Boolean operations restrict to those inputs. Every nonorigin radial input has a unique two-sided inverse, including uniqueness against any one-sided solution.",
+    "RowReturn tests equality of the entire supplied measurement graph with its chart reading as either quadrance or spread. ChartRead existentially selects a frame satisfying its test on the induced contact relation. Given Reconstructs and one complete RowGraph, from_graph transfers both measures, the compact and partner readings, and the arithmetic, through the earlier decoder. The proof uses the independently established row-factor equivalences.",
+    "row_bootstrap uses an occupied measurement and RowReturn. A live entry provides a frame in the earlier cell_fixed argument, so membership in an empty graph cannot supply the witness. Conversely RowArithmetic retains the live and return conditions. Existence of such a graph remains a premise for this recovery.",
+    "RowRebuild is idempotent up to pointwise agreement and preserves FromRows. Equality to a competing table requires a common measurement and that the competitor be fixed. RechartState is equivalent to TransposeState and to the marked Datum, and rechart_live characterizes its existential version by occupancy plus exact return. row_solution produces a state and arithmetic on the rebuilt table from FromRows. These conclusions give no unconditional carrier or unique global fixed point."
+  ],
+  "verification": {
+    "mode": "Reviewed the six specified modules and verified their latest strict receipts. Queried the existing compiled constants via read-only Lean stdin without rebuilding modules.",
+    "modules": 6,
+    "theorems": 25,
+    "definitions": 11,
+    "structures": 2,
+    "empty_axiom_reports": 38,
+    "strict_log_axiom_reports": 38,
+    "direct_dependency_hashes_including_Init": 12,
+    "distinct_direct_dependencies": 7,
+    "checks": [
+      "Verified compiler digest and warnings-as-errors command, search paths, live and archived source and artifact hashes, inputs and output log digests, exact direct dependency lists and hashes, empty dependency stderr, unchanged inputs and successful exits.",
+      "All 38 explicit declarations have empty printed axiom reports. Lean collectAxioms also returned empty for all 77 compiled constants belonging to these six modules.",
+      "The 38 explicit declarations jointly reach 3027 names. No Classical, propext, Quot, Quotient, sorryAx, Mathlib, Drk, Real, Rat, Nat, Int, List, Three, Uniform, Cover, Settled, Walk or Mask appeared.",
+      "FactorTimes, FactorPlus, FactorPower, FactorBoth and FactorEither respectively reach 29, 30, 31, 31 and 33 dependency names. They use RowFactor without Grid, Plus, Times, Bool, Spine, Anchor, Commute or Abelian. factor_inverse and factor_power reach 740 and 754 names respectively without Commute or Abelian. RowReturn and RowRebuild use ChartFrame and ChartTest. row_bootstrap reaches 2545 names including CellReturn, LiveReading and seed_commute."
+    ],
+    "latest_attempts": {
+      "NativeRechartScalar.lean": "0001",
+      "NativeRechartSum.lean": "0001",
+      "NativeRechartOps.lean": "0002",
+      "NativeRechartReturn.lean": "0001",
+      "NativeRechartBootstrap.lean": "0001",
+      "NativeRechartState.lean": "0001"
+    }
+  },
+  "reviewed_files": {
+    "NativeRechartScalar.lean": "d326616f283f2905502d020d7663bfc15328288a57f7d5318bc87daac934c280",
+    "NativeRechartSum.lean": "2d2e238d39d34c32501106f3a4b875381d2ac1027e7b2cdea39352d81823f8b4",
+    "NativeRechartOps.lean": "2ad74915e540a5fc7f180c104a68075d65ef7714c94cd6e02821d5ab1dd1e93f",
+    "NativeRechartReturn.lean": "efbbcef21400cd49a20cec60e365d8be4db193f16fe183b075e7800039f2414f",
+    "NativeRechartBootstrap.lean": "4b7a2b06620dcfb4d40d19427f6e0f36381f198682e5027ca1c1ca2c93104b80",
+    "NativeRechartState.lean": "1d397f572f1ed07830d6fa01cf6b502036c42840b3cf35ca7f705b4814b9203d"
+  }
+}

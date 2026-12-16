@@ -1,0 +1,16 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-scalar-identification/compact-sections/NativeCompactGeneratedSections.lean:230:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ofRows (?row :: ?rows)
+in the target expression
+  B (Quotient.mk rowSetoid (row :: rows)) b = pairing (Quotient.mk rowSetoid (row :: rows)) b
+
+case h.h.h.cons
+B : Section → Section → Scalar
+hadd : ∀ (a b c : Section), B (add a b) c = B a c + B b c
+hscale : ∀ (s : Scalar) (a b : Section), B (scale s a) b = NativeGaussianRational.star s * B a b
+hreproduce : ∀ (w : Point) (a : Section), B (coherent w) a = evaluate a w
+hz : ∀ (a : Section), B zero a = 0
+b : Section
+row : Row
+rows : List Row
+ih : B (Quotient.mk rowSetoid rows) b = pairing (Quotient.mk rowSetoid rows) b
+⊢ B (Quotient.mk rowSetoid (row :: rows)) b = pairing (Quotient.mk rowSetoid (row :: rows)) b

@@ -1,0 +1,108 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-projective-continuity/NativeContinuitySymmetryMap.lean:79:46: error: Type mismatch
+  (map_opposite g ge e c).mp n
+has type
+  opposite Q e (g.send e) (g.send c)
+but is expected to have type
+  opposite Q (g.send e) (g.send e) (g.send c)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-projective-continuity/NativeContinuitySymmetryMap.lean:99:27: error: Application type mismatch: The argument
+  ge
+has type
+  g✝.send e = e
+but is expected to have type
+  g.send ?m.97 = ?m.97
+in the application
+  map_plus g ge
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-projective-continuity/NativeContinuitySymmetryMap.lean:100:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g✝.send e
+in the target expression
+  plus Q e a (g.send e) (g.send b)
+
+X : Type
+Q : X → X → Prop
+e f i x : X
+g✝ : Relabel Q Q
+ge : g✝.send e = e
+m : Mobile Q e f i
+g : Relabel Q Q
+h : Mark Q e x
+no_box✝ : ¬Box Q
+l : PencilMoves Q e f
+r : Reflection Q e f i
+projection✝ : Projection Q e f
+w✝ : X
+ho : Origin Q w✝
+a b : X
+a✝ : Mark Q e a
+ih : g.send a = a
+step : plus Q e a e b
+next : plus Q e a (g.send e) (g.send b)
+⊢ g.send b = b
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-projective-continuity/NativeContinuitySymmetryMap.lean:105:28: error: Application type mismatch: The argument
+  ge
+has type
+  g✝.send e = e
+but is expected to have type
+  g.send ?m.62 = ?m.62
+in the application
+  map_times g ge
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-projective-continuity/NativeContinuitySymmetryMap.lean:106:15: error: Application type mismatch: The argument
+  m
+has type
+  Mobile Q e f i
+of sort `Prop` but is expected to have type
+  Relabel ?m.71 ?m.71
+of sort `Type` in the application
+  map_mark m
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-projective-continuity/NativeContinuitySymmetryMap.lean:103:58: error: unsolved goals
+X : Type
+Q : X → X → Prop
+e f i t : X
+g✝ : Relabel Q Q
+ge : g✝.send e = e
+m : Mobile Q e f i
+g : Relabel Q Q
+d a : X
+md : Mark Q e d
+nd : ¬Origin Q d
+ma : Mark Q e a ∧ ¬Origin Q a
+p : times Q e d t a
+sent : times Q e (g.send d) (g.send t) (g.send a)
+⊢ g.send t = t
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-projective-continuity/NativeContinuitySymmetryMap.lean:114:26: error: Application type mismatch: The argument
+  ge
+has type
+  g✝.send e = e
+but is expected to have type
+  g.send ?m.103 = ?m.103
+in the application
+  map_plus g ge
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-projective-continuity/NativeContinuitySymmetryMap.lean:115:19: error: Application type mismatch: The argument
+  m
+has type
+  Mobile Q e f i
+of sort `Prop` but is expected to have type
+  Relabel ?m.112 ?m.112
+of sort `Type` in the application
+  map_positive m
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-projective-continuity/NativeContinuitySymmetryMap.lean:111:40: error: unsolved goals
+case inr
+X : Type
+Q : X → X → Prop
+e f i x y t : X
+g✝ : Relabel Q Q
+ge : g✝.send e = e
+m : Mobile Q e f i
+g : Relabel Q Q
+ht : Positive Q e t
+d a w b : X
+sub : Projective.minus Q e x y d
+n : SquareNorm Q e d a
+k : SquareNorm Q e w b
+sum : plus Q e a b t
+add : plus Q e (g.send a) (g.send b) (g.send t)
+⊢ Ball Q e (g.send x) (g.send y) t
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.map_plus' does not depend on any axioms
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.map_times' does not depend on any axioms
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.map_star' depends on axioms: [sorryAx]
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.map_positive' depends on axioms: [sorryAx]
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.Continuity.map_ball' depends on axioms: [sorryAx]
