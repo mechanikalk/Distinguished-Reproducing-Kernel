@@ -1,47 +1,111 @@
 # The return datum in English
 
-## The proposed principle
+## Proposed wording
 
-> The relationships of a whole state express a rule of comparison. That rule generates an operation on the whole state. The operation must return exactly the rule that generated it, together with a successor state whose relationships express that same rule. Every state admitted to this process must itself arise from such an operation, and its successor must be admitted to the same process.
+> The relationships of a whole state express a rule of comparison. When applied to that state, the rule must return itself together with a state that expresses the same rule and permits it to be applied again. The original rule, the returned rule and the rule read from the successor must agree at every corresponding input, in the same unit. Each earlier comparison must keep its answer.
 
-The question is whether there is a nonempty realization of these requirements and, if so, what they force.
+Exact agreement excludes a change of scale. Whether each usable state has a usable predecessor and whether the realized record must grow are questions for proof.
 
-## What each word commits us to
+## Which statement is called the datum?
 
-**State.** A state consists of the realized relationships, including the content on which the next evaluation acts. Different states can express the same rule.
+The [named Lean datum](prior/ReturnSingleInput.lean#L8) expresses specific conditions on a relation. It already implies the [row sentence](prior/ReturnRowInput.lean#L8). From that sentence the [earlier proof](../work-intrinsic-return-row-arithmetic/ReturnArithmeticNegation.lean#L412) recovers a simultaneous four-step motion on every nonblank row. At the unit its path is \(e\to i\to d\to j\to e\), where \(e+d=0\), \(d^2=e\) and \(i^2=d\). The half turn changes the points while preserving comparisons when applied to both inputs. Rescaling all answers by \(d\) would instead change the unit reading.
 
-**Kernel.** The kernel is the invariant rule expressed by the full pattern of relationships. The symbol 𝒦(Σ) means “the rule read from the entire state Σ.” The transformations preserving all comparisons form its symmetry group. Two different rules can have the same symmetry group.
+The [audit of the earlier proofs](paths/README.md) traces both the half turn and the joint placements to the same row geometry. The paragraph at the top of this page is a proposed shorter principle. Deriving the relevant relational clauses from that wording is a separate question. A local premise in a proof about arbitrary tables can already be a theorem of the named datum.
 
-**Generation.** The same construction must explain how the rule determines the operation and which states support it. Picking a transition independently and attaching a copy of the rule to its output would pass a superficial equality test. It would leave generation unexplained.
+## Which equation is selected?
 
-**Admission.** Every admitted state supports a well-defined evaluation, expresses the rule and carries realized content beyond the rule alone. Each has at least one admitted predecessor that produced it by the same process. This condition does not designate a first state or require a unique predecessor.
+At a fixed admissible unit the [earlier uniqueness theorem](../work-intrinsic-return-row-area/RowAreaResults.lean#L42) supplies one ordered pair of readings satisfying the observation rule. The [calculation](../work-intrinsic-return-row-area/RowAreaResults.lean#L64) identifies the two faces as \((1+h(x,y))^3\) and the reciprocal of \((1-h(x,y))^3\) with the blank convention at zero. The [audit](paths/SELECTION.md) separates this result from the open question of whether the shorter principle above determines the observation rule. The identification of either face with an external realization is unnecessary for equation selection.
 
-**Exact return.** For every admitted input, the operation produces the very same rule and an admitted successor. Reading the successor afresh must recover the returned rule. Where comparisons have numerical values, multiplying all values by a common factor can preserve their symmetries and still fail exact return. The unit of comparison must agree across evaluations.
+## What is being compared
 
-**Recursion.** Every successor qualifies for the same evaluation. The invariant can remain fixed while the state changes. Whether the requirements select only one invariant structure, up to an agreed notion of equivalence, is a separate mathematical question.
+**State and kernel.** The state \(\Sigma\) consists of realized relationships. Write \(\mathcal K(\Sigma)\) for the comparison rule expressed by all of them. The kernel \(K=\mathcal K(\Sigma)\) is this rule. Its symmetry group consists of transformations preserving it. A list of symmetries alone can lose the scale of the readings.
 
-## The additional condition for a growing history
+**Operation.** Write \(T_K(\Sigma)=(K_{\rm out},\Sigma')\). The same rule has to determine which evaluations are possible and how they act. Copying a label onto the output of an unrelated operation would leave this requirement unexplained.
 
-> Every earlier relationship must have an identifiable continuation in the successor, with exactly the same comparison. The successor must also realize at least one new relationship.
+**Exact return.** Compare \(K\), \(K_{\rm out}\) and \(\mathcal K(\Sigma')\) directly. Their values must agree at every corresponding input. In particular, agreement only up to an overall multiplier does not suffice. If the record grows, identify the old names in the new state first. Each old answer must survive. The returned rule must also govern new comparisons. Agreement on a restricted sample by itself cannot establish equality of the full rules.
 
-Here the rule stays fixed while the record of its applications grows. For example, an earlier table can remain intact inside a larger table. A permutation of the same entries alone would fail the growth condition. A precise implementation must say how earlier entries are identified and when two differently named entries count as the same relationship.
+## What one unit reading fixes
 
-The [original closure definitions](../../papers/distinguished-reproducing-kernel/tex/main.tex) require a predecessor, exact return, and an admitted successor. They allow a stationary state. Strict growth is included here as the further condition proposed for this investigation. The language of a rule read from the whole state expresses the relational interpretation of kernel carriage.
+In a table \(K(x,y,z)\), the name \(z\) represents an answer at \((x,y)\). Several names may represent the same answer. A constant row at \(o\) with answer \(e\) supplies a candidate unit. For a single-valued table write \(F(x,y)=z\).
 
-## What the geometric proof currently asks for
+Suppose the old and new tables both read \(e\) at one corresponding entry. Test a proposed rescaling \(G=cF\) using the project's [multiplication by a movement](signed/standalone/Exact.lean#L110). Any successful application of \(c\) also permits \(e\) to go to \(c\), since that is how the movement represents \(c\). The zero case is explicit in the definition. At the shared entry the new table must therefore read both \(c\) and \(e\). Its answer is unique, so \(c=e\). The identity movement retains every old reading.
 
-The [simultaneous placement draft](signed/SignedAltReport.lean#L103) studies a more specific question using a table of yes-or-no contacts. Its requirements, in English, are as follows.
+Lean [proves](signed/SignedExactOverlap.lean#L63) that \(G=F\) pointwise and \(dF=F\) exactly when \(d=e\). With a [larger successor](signed/SignedExactOverlap.lean#L47), the label map need only distinguish the unit from other labels. The conclusion covers the compared old inputs. For [several names per answer](signed/SignedExactOverlap.lean#L19), the scale is fixed up to equality of contact rows under the stated unambiguity condition.
 
-* **Names and directions.** Two names describe the same row when they contact precisely the same names. Two names are aligned when they describe the same row or have no common contact. The ray of a name consists of all names aligned with it. A blank has no contacts.
-* **Reference geometry.** Contact is symmetric. There is a blank and there are two unaligned reference names. A transformation preserving and reflecting all contacts takes the second reference to the first. The first contacts no name on the second ray. Every point either contacts the second ray or belongs to the first. Every point touching the first reference can be taken onto its ray by a contact symmetry.
-* **Movement.** Three names are collinear when they are pairwise aligned or share a contact. For each name there must be a transformation preserving and reflecting collinearity that takes it to an image such that some third name lies outside their line.
-* **Paired placements.** A placement uses two motions, one in each slot of the contact table. Each motion keeps points on their directions. Together they take contacts to contacts. A placement with a particular column name must send that column name to the first reference in the second slot.
-* **Simultaneous return.** Choose any two targets on the first ray. Either one is blank, or each can be reached from the first reference in two placements using the same column name for both steps of its path. The paths may use different column names. Now apply each path's column to the other path's intermediate point. The two mixed placements must be able to reach one and the same endpoint.
+This result tests a proposed multiplier. One shared value by itself cannot show that arbitrary tables agree. A comparison at the unit also requires an actual reading, so the argument leaves the null case open.
 
-All the motions above allow several names for a point. Every input must have an image, and every output must have a preimage. The six placements may initially use different pairs of motions. The [precise test](signed/SignedAltRectangle.lean#L23) specifies which names must agree. The [last checked contact input](../work-intrinsic-return-row-orbit/prior/CoordInput.lean) uses a different, more detailed shift and path condition.
+### Comparing tables more generally (draft)
 
-## What would count as closure of the proof
+* [Exact equality preserves all unit names](signed/SignedBefore.lean#L22), even before we test validity.
+* For two **valid** tables on the same names, [equality is equivalent](signed/SignedBefore.lean#L30) to agreement of all contacts and preservation of one old unit. With the contacts fixed, [one reading](signed/SignedBefore.lean#L102) of the old constant row at any chosen column suffices. A discrepancy anywhere then implies loss of the old unit.
+* With an enlarged carrier, [the old entries](signed/SignedBefore.lean#L115) still carry their unit. If the successor table is valid and the old blank remains blank, this identifies the unit throughout the successor.
+* If the contacts change, the two faces of the same pairing [already share a unit while giving different readings](signed/SignedBefore.lean#L48). If validity is dropped, [a damaged input](signed/SignedBeforeReport.lean#L43) can retain the contacts and the unit. In either case a discrepancy diagnoses failure of exact equality. Its cause needs the additional checks above.
 
-The aim is to derive the geometric requirements together from the return principle, recover arithmetic, logic and geometry, and then recover the propositions and inference rules used in that derivation inside the resulting solution. The intended remaining existence question is whether there is any non-null realization at all.
+## Which states qualify
 
-An entry saying that a proposition holds, a proof of the proposition within the solution, and an external verification that the proof uses no additional axioms are three different claims. The last two require an explicit account of the inference rules and a dependency audit. The deductions from the primitive principle, uniqueness and the audit of the new drafts remain open.
+The [earlier paper](../../papers/distinguished-reproducing-kernel/tex/main.tex) requires an admitted predecessor. The proposed wording treats this as a question about the range of the operation. Here “usable” means internally consistent for evaluation, without any restriction to rational numbers.
+
+For the existing table reconstruction, a [usable input](signed/SignedPrior.lean#L22) has a coherent unit and the required contact geometry. A populated input may give no result. Another may give a repaired result different from itself. The draft identifies [valid tables with populated outputs](signed/SignedPrior.lean#L40). Each valid table has [a valid predecessor with precisely its own readings](signed/SignedPrior.lean#L56). This follows from idempotence. It supplies no earlier time, no smaller record and no distinct predecessor for the whole physical state.
+
+## Why dimension enters before growth
+
+The [checked comparison](signed/standalone/Exact.lean#L967) takes an old table \(F\), a successor \(G\), and an index \(o\) whose row and column are constant. Their intersection names the unit \(e=F(o,o)\). Assume the names do not all coincide, \(G(o,o)=F(o,o)\), and the proposed rescaling gives exactly the answers of \(G\). No external field, unit parameter or value of \(F(e,e)\) occurs in this test.
+
+The contact relation is read from the table. Two inputs are in contact if evaluating them in either order gives the index of a constant row. A blank has no contacts. Two names are aligned if their contact rows agree or they have no common contact.
+
+1. The [two-sided unit test](signed/standalone/Exact.lean#L810) forces \(o\) to be blank, rules out a blank unit, and excludes universal alignment. If all pairs were aligned, one could send all active rows and columns to the ends of a single contact at the unit. The blank can cover all other target names without violating a contact. This movement would fix the unit and send every answer to it. Exact agreement would then make the whole table constant.
+2. The [joint placement condition](signed/standalone/Exact.lean#L125) strengthens this to \(\neg\forall t\,\mathrm{Aligned}(e,t)\). If every name were aligned with the unit, two successive placements could carry the unit to any nonblank target while preserving alignment with every other name. This would give the universal alignment just excluded. The proof uses the equal-target case of the simultaneous condition. It does not require an assumption that every such movement is itself a state transition.
+3. A [separate checked route](signed/standalone/Exact.lean#L890) uses symmetry only at the unit, meaning \(F(i,j)=e\) implies \(F(j,i)=e\). It identifies contact with a zero reading in at least one order and proves that forward movements with columns fixed preserve contact rows. This route needs neither the placement test nor a supplied zero reading. It gives a double negation of existence of a zero reading. It does not exhibit one.
+
+### Comparing every role in a relationship
+
+The word “whole” matters when a name can occur as an input or as an answer. Write \(F(x,y)=z\) as a triple \((x,y,z)\). The following are three precise tests of reproduction. They keep the same old intersection, the agreement there, and the requirement that the names do not all coincide.
+
+* **Answers only.** Rescaling \(z\) while holding \(x,y\) fixed determines the scale. It still permits a [four-name example](signed/standalone/Exact.lean#L1256) in which every name aligns with the unit. In that example a permitted movement takes \((o,e,e)\) to \((e,e,e)\), which is false in the old table.
+* **One movement of a triple.** Require every movement representing the proposed scale to carry each true triple to a true triple of the successor. Require at least one such movement. Lean [excludes collapse along the unit direction](signed/standalone/Exact.lean#L1173) and recovers equality of contact rows exactly as agreement of all comparisons in both input positions. All three names move under the same correspondence.
+* **All results of one coefficient.** Apply the internal multiplication by \(c\) to each of the three names. Take all resulting triples, allowing different witnesses for individual multiplications, and require exactly the successor graph. Lean [recovers the unit laws](signed/standalone/Exact.lean#L1100) up to identical contact rows. The left law holds on every name. The right law holds for every coefficient that acts. This test implies the previous exclusion without using any simultaneous placement hypothesis.
+
+These are candidate formal readings of the return requirement. The third test makes an additional commitment about combining witnesses. An arbitrary operation preserving the kernel under one chosen transformation would not by itself justify it.
+
+### Applying the comparison to its own rule
+
+Write \(M_F(a,x,y)\) for the multiplication relation recovered using the contacts of \(F\). Write \(C_c\) for the third comparison above. Lean [proves](signed/standalone/Exact.lean#L1450), with equality interpreted entry by entry,
+
+\[
+  C_c(F)=G\quad\Longrightarrow\quad
+  M_F=M_G,\qquad C_c(M_F)=M_G,\qquad C_c(C_c(R))=C_c(R)
+\]
+
+for every ternary relation \(R\), under the same two-sided unit and nontriviality conditions. This recovers the multiplication **relation** used in the comparison. It leaves open the full field laws, existence of an action for every candidate scalar and recovery of the logical rules themselves.
+
+Even with the first test alone, Lean isolates [one decisive reading](signed/standalone/Exact.lean#L1503). The proposition \(M_F(o,e,e)\), informally \(0\cdot1=1\), is false. Rescaling only the answers in the multiplication table preserves its falsity exactly when universal alignment with the unit is impossible. The first test does not automatically give that preservation.
+
+The [five-name example](signed/standalone/Exact.lean#L2392) has five distinct contact rows. Every paired movement preserves the readings, the third test returns both the graph and its recovered multiplication, and a nonunit acts as its own inverse. No scalar squares to that nonunit. The table fails the six placements, and its proposed opposite face gives two incompatible answers at the unit. Neither finite table is a model of the full compact-dual geometry.
+
+### What the two faces add
+
+If every paired movement preserves the comparisons, [each nonzero coefficient that acts](signed/standalone/Exact.lean#L1768) has a reciprocal, unique up to row equality. Applying the two actions in either order returns precisely the original row. This comparison alone does not establish that every proposed coefficient acts. The [earlier row theorem](../work-intrinsic-return-row-arithmetic/ReturnArithmeticAction.lean#L113) supplies totality on the scalar axis.
+
+Now suppose two single-valued tables have the same constant unit row and column and more than one name. Each returns its entire graph at the unit. Each must [rebuild the other](signed/standalone/Exact.lean#L1621) using the intrinsic sum and reciprocal. If blank and nonblank rows can be distinguished on the first face, [the absence of a nonblank perpendicular pair is impossible](signed/standalone/Exact.lean#L2091). The result has a double negation. A [local version](signed/standalone/Exact.lean#L1875) constructs a witness when two inputs agreeing along one direction give the specified different readings.
+
+With exact preservation under paired movements, the [six placements](signed/standalone/Exact.lean#L2262) amount to taking roots of two nonblank axial targets whose products in opposite orders agree. The [comparison proof of the cycle](signed/standalone/Exact.lean#L2285) needs only the repeated target \(d\). The [draft using the earlier row proof](signed/SignedExactBridge.lean#L143) explicitly obtains both roots, the common product and the opposite of the unit from the same marked presentation.
+
+### What remains for dimension two
+
+For the full row condition, the [earlier height theorem](../work-intrinsic-return-row-area/RowDepth.lean#L252) already supplies three strict contact cuts and excludes a fourth. The [draft bound](signed/SignedExactBridge.lean#L117) uses the checked return of multiplication and then invokes the placements together with the ability to turn contacts onto the unit direction and a symmetry of triples taking the origin to the unit. The conclusion would exclude four successive strict restrictions by contact rows.
+
+For ordinary nondegenerate coordinate charts with contact \(h(x,y)=1\), dimension one has only one direction. In three or more dimensions, the first three coordinate rows impose three successive coordinate conditions, each strict. The blank gives a fourth strict restriction. The [triangular contact obstruction](signed/SignedBeforeBound.lean#L62) captures the necessary entries. The same argument uses negative coordinate values for contact \(h(x,y)=-1\). This leaves dimension two **within those charts**. The coordinate interpretation uses ordinary mathematical reasoning. The Lean draft addresses the relational obstruction.
+
+For the proposed shorter principle, it remains to justify the two-sided unit row and column, the scope of multiplication as a relation on answers, and the joint geometric conditions. The [test of multiplication](signed/standalone/Exact.lean#L390) makes the consistency issue precise. Even though the identity movement always retains each answer, multiplying by the unit must also produce no conflicting answers. Ordinary equality under a single chosen map alone supplies no such guarantee. The [stronger constructive test](signed/SignedUnitTrial.lean#L24) in the draft asks for an actual failed directional comparison. Excluding universal alignment does not in general provide such a witness constructively.
+
+## When consistency forces growth
+
+On the recovered compact face, evaluating a positive scalar \(x\) against that same unit gives \((1+x)^3>x\). Starting with the unit, the first readings are \(1,8,729,389017000\). A [finite record containing the unit](signed/SignedUnitGrowth.lean#L80) that receives answers for all its current unit-column queries must receive at least one answer different from every old row. Retaining the old rows then forces strict growth.
+
+This is a result about an evaluated finite record. It uses the recovered compact rule. The [whole carrier](signed/SignedUnitGrowth.lean#L97) already contains all these answers. The primitive principle still has to explain why the realized state must materialize the queries and why its existing contents cannot already be closed. This argument supplies no thermal evolution or absolute physical length.
+
+## Proof status
+
+Lean checked the [standalone comparison](signed/standalone/Exact.lean) using only Init. The [inventory](signed/standalone/inventory.tsv) and [compiler output](signed/exact-check.txt) give empty axiom lists for all 85 theorems, 20 definitions and one structure, including both finite examples. This audit concerns proof dependencies. Hypotheses still appear in the statements. There has been no replay from an empty environment.
+
+The general validity, predecessor, geometric upper bound and growth results linked here remain drafts in the separate copy. The theorem selects the kernel equation in the stated sense. Uniqueness of a carrier and derivation of the rules of inference remain open.

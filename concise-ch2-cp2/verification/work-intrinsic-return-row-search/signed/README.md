@@ -1,6 +1,12 @@
 # Two signed forms from one plane pairing
 
-**Draft awaiting Lean verification.** The [standalone dual formula](SignedLiteralDual.lean#L10) uses a single ternary relation. The [one-table equivalence](SignedReport.lean#L524), [paired return](SignedReturn.lean#L61) and [geometric conclusions](SignedReport.lean#L32) are the entry points. The [inventory](inventory.tsv) lists 1,154 proposed theorems and 117 definitions in 229 files. No new theorem has been credited to the kernel audit.
+**Verified standalone comparison.** The [portable Lean file](standalone/Exact.lean) contains 85 theorems, 20 definitions and one structure with [empty axiom lists](exact-check.txt). Start with the [comparison of two tables](standalone/Exact.lean#L723) and the [return of the recovered multiplication](standalone/Exact.lean#L1450).
+
+**Equation selection.** [The archived proof](../paths/SELECTION.md) first establishes uniqueness without the two kernel formulas, then calculates both readings. The [new selection module](SignedExactSelection.lean#L157) proposes to recover the named datum from the two decoded relations with the same mark. Only its source has been checked so far.
+
+**Full geometry awaiting verification.** The [standalone dual formula](SignedLiteralDual.lean#L10) uses a single ternary relation. The [one-table equivalence](SignedReport.lean#L524), [paired return](SignedReturn.lean#L61) and [geometric conclusions](SignedReport.lean#L32) are the entry points. The [inventory](inventory.tsv) lists 1,350 theorems and 121 definitions in 268 files. It includes the standalone results in their full module context. Those imports and the downstream proofs have not been checked together.
+
+The [kernel comparison](#comparing-the-kernel-before-and-after-evaluation) asks whether exact return at the same unit forces a dimension bound. It separates selection, validity and growth.
 
 The [simultaneous test](#two-targets-with-a-shared-corner) replaces a prescribed global perpendicular motion with a single perpendicular placement and a shared endpoint for two axial tests. A second route uses the existing comparison by contact slices.
 
@@ -25,6 +31,138 @@ The [chart construction](#recovering-the-cubic-from-a-chart-translation) recover
 The [contact exchanges](#recovering-the-pairing-from-contact-exchanges) recover pairing labels and give a [test without a reference table](SignedColumnReturn.lean#L22).
 
 For the [fixed-point formulation](#rebuilding-from-lengths-and-contact-cuts), see the [single-table rule](SignedRebuild.lean#L24) and [exact existence and uniqueness claim](SignedRebuildInput.lean#L43). The companion [readout theorem](SignedLengthReturn.lean#L98) concerns arbitrary pairs of tables.
+
+## The standalone comparison
+
+The [English datum](../DATUM-IN-ENGLISH.md) requires literal agreement of comparison values. The formal test takes an old kernel \(F\) and a candidate \(G\). At every input it compares the entire relation of rescaled answers with the answers of \(G\). It starts with the project's [movement definition of multiplication](standalone/Exact.lean#L110). A coefficient \(c\) acts on \(t\) by a paired movement sending \(e\) to \(c\) and \(t\) to the new value, with a separate zero clause. [Rescaling](standalone/Exact.lean#L151) takes all possible results of this relation. No field operation is imported.
+
+**One matched unit fixes the scale.** If \(F(a,b)=G(a,b)=e\) and \(G=cF\), the returned reading witnesses that \(c\) acts. The [same witness](standalone/Exact.lean#L157) allows \(c\) as the new value of \(e\). The answer at \((a,b)\) is single-valued, forcing \(c=e\). The identity movement then retains all old values. Lean [derives](standalone/Exact.lean#L723)
+\[
+  (\forall x,y,\ G(x,y)=F(x,y))\quad\text{and}\quad
+  \forall d,\quad dF=F\ \Longleftrightarrow\ d=e.
+\]
+The [extension](standalone/Exact.lean#L707) allows a different carrier and comparison on a specified set of old pairs. The label map needs to distinguish only the unit. For [relations with several output names](standalone/Exact.lean#L679), uniqueness up to contact rows gives the corresponding conclusion up to rows. A shared reading alone cannot identify two unrelated kernels.
+
+**Where the restrictions interact.** Take \(e=F(o,o)\), assume the old row and column at \(o\) are constant, and require \(G(o,o)=e\). On a carrier whose names do not all coincide, comparing \(G=cF\) gives the following results.
+
+| Checked statement | Additional input | Conclusion |
+|---|---|---|
+| [Two-sided unit](standalone/Exact.lean#L810) | None | The origin is blank, the unit cannot be blank and all pairs cannot be aligned. |
+| [Simultaneous placements](standalone/Exact.lean#L967) | The existing [six placements](standalone/Exact.lean#L125) | All names cannot be aligned with the unit. Only two steps at equal targets are used. |
+| [Symmetry at the unit](standalone/Exact.lean#L890) | Every unit answer stays a unit answer on exchanging inputs | The same exclusion holds. Contact means a zero answer in at least one order. All forward movements with fixed columns preserve contact rows. |
+
+The last two rows give separate proofs. In the first row, universal alignment would allow a [movement onto a single contact](standalone/Exact.lean#L791) using the blank to cover all targets. Its unit action would make every answer the unit. In the second row the two steps carry alignment with every name from the unit to each nonblank target. This reduces the proposed collapse to the first row. No zero probe, diagonal law, field, dimension or family enumeration enters either argument. The exclusion is a negated universal. Constructing a specific point outside the unit direction requires more information.
+
+For a general table with an unambiguous unit and zero reading, [return at some coefficient](standalone/Exact.lean#L404) also excludes collapse. [Row preservation](standalone/Exact.lean#L462) follows for all positive movements with fixed columns. [Full preservation](standalone/Exact.lean#L518) is then equivalent to stability of the answers under replacing an input by a name with the same contact row. The [consistency test](standalone/Exact.lean#L390) shows exactly what is required to get such a return. The identity movement always retains each answer. Other movements representing the same unit must produce no conflicting answers.
+
+### What counts as a comparison of the whole table
+
+The tests below all require a two-sided constant intersection at \(o\) with old unit \(e=F(o,o)\), at least the negation that all names equal \(e\), and the calibration \(G(o,o)=e\). The lowercase \(c\) is the unknown scale. The formal proofs use no decision procedure on the carrier.
+
+| Test | Precise scope | What follows |
+|---|---|---|
+| [Answer only](standalone/Exact.lean#L810) | All results of multiplication by \(c\) on the answer of each old pair give exactly the new answers. | \(c=e\), pointwise agreement and exclusion of alignment of **every pair**. |
+| [One movement per triple](standalone/Exact.lean#L1173) | At least one paired movement has a first leg \(H\) taking \(e\) to \(c\). Every such \(H\) sends each true triple to true triples of the new graph, using that same \(H\) in all three positions. | \(c=e\), pointwise agreement and exclusion of alignment of **every name with the unit**. Two names have the same contact row precisely when they agree as both left and right inputs. |
+| [Direct image of the graph](standalone/Exact.lean#L1100) | The same coefficient acts on every position. All combinations of the allowed outputs give exactly the new graph. | Both exclusions, literal unit scale, and both unit laws up to contact rows on their respective domains. |
+
+In the last row, the [direct image](standalone/Exact.lean#L1008) uses the product relation \(M_F\) read from the old table. In formulas,
+
+\[
+ C_c(R)(x,y,z)\ \Longleftrightarrow\
+ \exists i,j,k,\ R(i,j,k)\land M_F(c,i,x)\land M_F(c,j,y)\land M_F(c,k,z).
+\]
+
+The witnesses for three multiplications may differ. This interpretation must be justified when connecting the proof to the primitive principle. It is stronger than requiring a single specified movement to preserve the table. The [left unit law](standalone/Exact.lean#L1059) reads \(M_F(e,x,y)\leftrightarrow\mathrm{SameRow}(x,y)\) for every name. The [right unit law](standalone/Exact.lean#L1081) reads \(M_F(a,e,y)\leftrightarrow\mathrm{SameRow}(a,y)\) for any coefficient \(a\) acting at least once.
+
+### Comparing the recovered rule
+
+Under the direct image test, [the recovery theorem](standalone/Exact.lean#L1450) computes the contacts of \(G\), then rebuilds its multiplication from those contacts and \(G(o,o)\). It proves pointwise
+\[
+ M_G = M_F = C_c(M_F),\qquad C_c(C_c(R))=C_c(R)
+\]
+for every ternary relation \(R\). The [criterion for return](standalone/Exact.lean#L1400) is stability under replacing any argument by a name with the same contact row. This criterion proves the result for the recovered multiplication itself. The [transport argument](standalone/Exact.lean#L1426) works through the movement quantifiers and avoids function extensionality.
+
+There is also a sharp result for the answer-only test. Call its action on a ternary relation \(D_c\). The [one-cell equivalence](standalone/Exact.lean#L1503) first proves \(\neg M_F(o,e,e)\). It then proves
+
+\[
+ \big(D_c(M_F)(o,e,e)\leftrightarrow M_F(o,e,e)\big)
+ \quad\Longleftrightarrow\quad
+ \neg\forall t,\ \mathrm{Aligned}(e,t).
+\]
+When all names align with the unit, the old multiplication allows \(o\cdot e=o\) and the unit can send \(o\) to \(e\). This would introduce the false result \(o\cdot e=e\) into the rescaled table. Conversely, any such result would exhibit the collapse. These statements concern a recovered relation. They do not establish that every input is a scalar or that the relation is a field multiplication.
+
+### Reciprocals, perpendicularity and the cycle
+
+[hs_exact_invert](standalone/Exact.lean#L1768) adds preservation of each paired reading \(G(u,v)=F(x,y)\) to the direct image comparison. It proves reflection of contact, a unique reciprocal row for each acting nonzero coefficient, and both round trips on every name. [Output uniqueness](standalone/Exact.lean#L2208) is up to row equality. These results need no joint placement test.
+
+[hs_exact_orthogonal](standalone/Exact.lean#L2091) takes a different route. Both single-valued faces have a common unit row and column and return their own graphs at the unit. The names do not all coincide. Each face reconstructs the other by the [mate rule](standalone/Exact.lean#L1621). Given a blank versus nonblank split on the first face, the conclusion is the double negation of existence of two live perpendicular directions on that face. If no such pair existed, [degenerate sums](standalone/Exact.lean#L1911) would be compatible with all probes. Single-valued reconstruction [constrains constant rows](standalone/Exact.lean#L1988) and [propagates a zero through a column](standalone/Exact.lean#L2027). Reading the column back makes all live contact rows coincide, contradicting the earlier exclusion of universal alignment. The [local witness version](standalone/Exact.lean#L1875) uses specified readings instead of a global split.
+
+The [placement equivalence](standalone/Exact.lean#L2262) asks for \(u^2=a,\ p^2=b,\ up=pu=t\) on nonblank targets aligned with the unit. The [cycle theorem](standalone/Exact.lean#L2285) uses the equal-target case at \(d\), where \(d^2=e\) and \(d\) differs from the unit. It gives a single movement \(e\to u\to d\to v\to e\) on four distinct rows, with \(uv=vu=e\). The fourfold action returns exactly the original row for any input. The [route audit](../paths/README.md) identifies earlier suppliers for the hypotheses. In particular, [the original datum composition](SignedExactBridge.lean#L193) uses the same witnesses for the cycle and for the depth bound. This last composition has only been checked at source level.
+
+### Two finite tests of the hypotheses
+
+The [four-name table](standalone/Exact.lean#L1256) passes the first test. The old constant entry uses \(o\), and the only answers are \(e,z\).
+
+| \(F\) | \(o\) | \(e\) | \(u\) | \(z\) |
+|---|---|---|---|---|
+| \(o\) | \(e\) | \(e\) | \(e\) | \(e\) |
+| \(e\) | \(e\) | \(z\) | \(e\) | \(e\) |
+| \(u\) | \(e\) | \(e\) | \(z\) | \(z\) |
+| \(z\) | \(e\) | \(e\) | \(e\) | \(e\) |
+
+Here \(u,z\) are unaligned while every name is aligned with \(e\). The identity extended by \(o\mapsto e\) sends \((o,e,e)\) to \((e,e,e)\), contradicting \(F(e,e)=z\). Comparing only the answers misses this failure.
+
+The [five-name table](standalone/Exact.lean#L2392) passes the third test. Its contact rows distinguish all five names. Every paired movement preserves every comparison. The multiplication table itself returns, and a second comparison has the same effect as the first on any ternary relation. A nonzero nonunit \(d\) acts, changes each reading of the original constant row, and satisfies
+\[
+  (\exists y,\ M_F(d,x,y)\land M_F(d,y,t))\quad\Longleftrightarrow\quad x=t.
+\]
+The proof classifies the paired movements as the identity or the same involution on both legs. Two moves taking the same column to \(e\) must have the same type. Repeating either type returns \(e\) to itself, so the placement with target \(d\) fails. The opposite face also fails. Its mate rule permits both the blank and the unit as answers at the unit column for every nonblank first input. This example distinguishes the single-table laws from the full conditions of a compact dual.
+
+### Verification scope
+
+Lean 4.29.1 checked the file with only Init, one worker, 512 MiB of Lean allocation and a 1,024 MiB RSS stop threshold. The [receipt](exact-check.txt) reports a child peak of 507.7 MiB. The [inventory](standalone/inventory.tsv) maps each reported name to the exact checked line and its source module. The [verifier](verify_exact.py) checks ten [comparison declarations](exact-inputs.tsv) and seven [dual declarations](exact-dual-inputs.tsv) against hashes and their names against the earlier ledger. It pins the signed placement and mate predicates. It assembles these declarations with the seventeen local proof modules, replacing their project imports. Two definitions specify rescaling the answer and rescaling the entire graph. Empty axiom lists include no use of propext, Classical.choice or Quot.sound. The check leaves explicit theorem premises in place. It is neither a replay from an empty environment nor an audit of imported project binaries.
+
+The [paired comparison](SignedExactBridge.lean#L61), the [record on both faces](SignedExactReport.lean#L24) and the [four-cut obstruction](SignedExactBridge.lean#L117) are drafts. The last combines the checked recovery theorem with placements and additional geometry. Which conditions follow from the [shorter English statement](../DATUM-IN-ENGLISH.md) remains open. The full row input already provides the geometric conditions.
+
+## Comparing the kernel before and after evaluation
+
+The rest of this section describes the full geometry draft.
+
+The [proposed return principle](../DATUM-IN-ENGLISH.md) compares the actual readings. The [comparison theorem](SignedBefore.lean#L30) separates their scale from incidence. For valid tables \(K,U\) on the same carrier, if \(e\) is a unit name in \(K\), then
+\[
+  (\forall x,y,z,\ K(x,y,z)\leftrightarrow U(x,y,z))
+   \quad\Longleftrightarrow\quad
+  (\operatorname{Links}K=\operatorname{Links}U)\ \wedge\ e\text{ is a unit of }U.
+\]
+Here equality of relations means pointwise logical equivalence. When the contacts agree, a [single reading of the old constant row](SignedBefore.lean#L102) tests the right side. If old names are embedded in a larger table, [old readings](SignedBefore.lean#L115) identify the new unit provided the new table is valid and the blank stays blank. These tests do not identify all possible state histories.
+
+### Excluding dimensions using exact return
+
+The earlier argument in [SignedBeforeBound](SignedBeforeBound.lean#L48) has no input field. A row is blank if it has no contacts. Two names are aligned when they have the same contacts or have no common contact. Three points pass the [triple test](SignedColLiteral.lean#L11) if they are pairwise aligned or have a common contact. The joint hypotheses are as follows.
+
+* A constant row at a blank \(o\) names the unit \(e\).
+* With columns fixed, allow row correspondences covering the inputs and outputs, preserving all directional comparisons in both directions and all contacts forward. The kernel must agree at every old and corresponding new entry.
+* Every point touching \(e\) can be brought into alignment with \(e\) by a symmetry of contact. The [six simultaneous placements](SignedAltRectangle.lean#L23) use this same \(e\). One symmetry of the triple test sends \(o\) to \(e\).
+
+If every name were aligned with \(e\), the [identity with one additional image](SignedUnitBound.lean#L23) taking \(o\) to \(e\) would be an allowed row correspondence. The old row returns \(e\) everywhere. Exact agreement would make the row indexed by \(e\) constant as well. The definition of contact then puts a contact at \(o\), contradicting blankness. That earlier proof uses the quantifier over **all** allowed row correspondences. The [checked unit argument](standalone/Exact.lean#L810) works directly with movement of the answers. Restricting the test to an arbitrary single map or to bijections alone leaves this step unjustified.
+
+A strict cut intersects the remaining names with a contact row and loses at least one surviving name. A proposed fourth cut itself supplies two distinguishable rows with a common contact. [Transport to the unit](SignedUnitBound.lean#L43) produces a direction outside its ray. The [uniqueness argument](SignedFocusUnique.lean#L98) shows the common contacts agree as rows. Consequently a third cut cannot lose one and keep another for a fourth cut. This is a proof by contradiction. It never has to extract a witness from a negated universal.
+
+On a coordinate space with contact \(\langle x,y\rangle=\pm1\), the one-dimensional case has only one direction. In dimension at least three use three orthonormal vectors \(a,b,c\), and the three columns \(\pm a,\ \pm(a+b),\ \pm(a+b+c)\), with the sign of the contact level. They produce the [forbidden pattern](SignedBeforeBound.lean#L62). Zero dimensions would already contradict a constant row naming the only row and a blank. Thus among such coordinate spaces only dimension two can pass. This conditional argument does not assume an exhaustive list of symmetric spaces or identify the field with the analytic complex numbers.
+
+### Obtaining the two tables constructively
+
+For the face with \(Q(e,e)\), a [witnessed failure test](SignedUnitTrial.lean#L24) asks for an old direction that would fail if a proposed single-row replacement retains all positive contacts yet changes a negative answer at the unit to a positive one. It yields an explicit witness outside the first direction. In reverse, [two fixed probes suffice](SignedUnitTrial.lean#L56). These are propositions about the geometry, with no claim that a negated universal alone constructs the witness.
+
+The [bound with explicit witnesses](SignedUnitDepth.lean#L63) reaches exactly three cuts. The [new geometric reduction](SignedFocusReport.lean#L23) derives a transverse direction, perpendicular placement, coverage and movement of every point from the local turn, one movement of a blank, a contact on some ray and simultaneous placements. In the [calibrated version](SignedUnitReturn.lean#L23) the original \(e\) is a unit in both recovered tables and the pair is unique entry by entry for \(Q,e\). The [record](SignedBeforeReport.lean#L62) recovers exactness on all the paired movements and includes the finite growth conclusion. The scope of those movements still has to follow from the primitive rule.
+
+### Validity and growth
+
+The [reconstruction domain](SignedPrior.lean#L22) is an input test. [Membership in the populated range](SignedPrior.lean#L40) is a test on outputs. Every valid predecessor has the same table as its result. A [damaged table](SignedBeforeReport.lean#L43) may preserve unit names and all contacts while lying outside that range and yielding a valid table after reconstruction. [Comparing the reconstructed outputs](SignedBefore.lean#L56) avoids treating damaged inputs as valid.
+
+A [finite record with the unit](SignedUnitGrowth.lean#L80) must gain a row if it retains the old rows and stores all their compact unit-column answers. On positive scalars the answer is \((1+x)^3>x\). The finite induction compares rows, allowing multiple names. It does not require sorting arbitrary points or selecting representatives. This conclusion uses the already recovered cubic. The [full carrier](SignedUnitGrowth.lean#L97) already answers this column, so strict growth of the total state still requires an argument relating it to the realized finite records.
+
+The [small checks](admission_examples.py) exhibit a change preserving unit and incidence in arbitrary tables, two collapsed examples, 58 strict cuts on coordinate samples and growth of 4,096 finite rational records. These are examples and source checks. The standalone check covers only the comparisons specified above.
 
 ## The common object
 
@@ -1027,10 +1165,11 @@ The [division proof](SignedPair.lean#L23) applies to the recovered scalars, and 
 
 ## Checks performed without Lean
 
-The following source and example checks use the Python standard library and run serially from the parent directory.
+The following checks use the Python standard library and run serially from the parent directory. With no options, `verify_exact.py` checks the saved source, inventory, compiler hash and receipt without invoking the compiler.
 
 ~~~sh
 python3 -B signed/check.py
+python3 -B signed/verify_exact.py
 python3 -B signed/examples.py
 python3 -B signed/polar_examples.py
 python3 -B signed/cycle_examples.py
@@ -1061,9 +1200,10 @@ python3 -B signed/ray_examples.py
 python3 -B signed/shift_examples.py
 python3 -B signed/col_examples.py
 python3 -B signed/alt_examples.py
+python3 -B signed/admission_examples.py
 ~~~
 
-The [source check](check.py) compares 585 referenced earlier names to the existing proof index, records [source imports](imports.tsv), checks the explicit declaration inventory against the planned axiom commands and reconstructs the historical crosswalk. Its traversal reached 5,355 project modules and stopped at Init and Lean toolchain imports. It found no Mathlib import. Separate vocabulary checks restrict the standalone dual, path and column formulas to their binders, logical syntax and local clauses. The checks also inspect the order of the path and column quantifiers and compare the incidence diagram with the statement of the reflection lemma. Nine direct closure modules are checked for dependencies on the previous signed proofs on names, and the two contact diagram statements are compared with the literal formula. The comparison check fixes the two placements and their shared variables, restricts the imports of the forward argument and checks for direct use of scalar root extraction. The direction check compares the reduced frame to the earlier marked one, checks its local imports and inspects the statements about the two possible unit rows and all live starting points. The slide check fixes the point quantifiers, both inverse identities, the geometric conditions and the statements of the existence tests. It checks that the five-point example stays outside the general construction. The collinearity check fixes the logical formula, the quantifiers in the simultaneous test and the two failure statements. It checks that the movement argument has no dependency on the signed shared-column modules. The source check also compares the dependencies of thirty-three clauses, checks for three diagonal pair evaluations in the polarization formula and restricts direct mentions of the old table to contacts and unit names in reconstruction. It cannot establish elaboration, axiom dependencies of proof terms or kernel acceptance.
+The [source check](check.py) compares 614 referenced earlier names to the existing proof index, records [source imports](imports.tsv), checks the explicit declaration inventory against the planned axiom commands and reconstructs the historical crosswalk. Its traversal reached 5,405 project modules and stopped at Init and Lean toolchain imports. It found no Mathlib import. Separate vocabulary checks restrict the standalone dual, path and column formulas to their binders, logical syntax and local clauses. The checks also inspect the order of the path and column quantifiers and compare the incidence diagram with the statement of the reflection lemma. Nine direct closure modules are checked for dependencies on the previous signed proofs on names, and the two contact diagram statements are compared with the literal formula. The comparison check fixes the two placements and their shared variables, restricts the imports of the forward argument and checks for direct use of scalar root extraction. The direction check compares the reduced frame to the earlier marked one, checks its local imports and inspects the statements about the two possible unit rows and all live starting points. The slide check fixes the point quantifiers, both inverse identities, the geometric conditions and the statements of the existence tests. It checks that the five-point example stays outside the general construction. The collinearity check fixes the logical formula, the quantifiers in the simultaneous test and the two failure statements. It checks that the movement argument has no dependency on the signed shared-column modules. The source check also compares the dependencies of thirty-three clauses, checks for three diagonal pair evaluations in the polarization formula and restricts direct mentions of the old table to contacts and unit names in reconstruction. It cannot establish elaboration, axiom dependencies of proof terms or kernel acceptance.
 
 The [exact examples](examples.py) use Gaussian integers and fractions as an independent check. The 125 triples over \(0,1,-1,i,-i\) give 15,625 ordered pairs. Of these, 745 are dependent. Across both signs there are 23,840 normalized cases and 7,410 exclusions. Of the exclusions, 3,160 still allow a projection with a null input. The residual exchange test applies in 18,880 cases. Another 4,096 affine pairs include 178 reciprocal poles and 170 compact zeros. The examples also check the signed Gram determinant against the pole norm.
 

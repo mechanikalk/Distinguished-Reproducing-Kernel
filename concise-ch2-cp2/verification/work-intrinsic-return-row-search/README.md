@@ -1,6 +1,22 @@
 # Recovering a proof code from a compact reading
 
-**Draft, awaiting Lean verification.** The last verified result is in the [separate orbit package](../work-intrinsic-return-row-orbit/README.md). The nine geometric modules and the legacy comparison contain 43 proposed theorems and 12 definitions. The two original proof-search statements remain open.
+**Standalone comparison checked.** Lean checked [85 theorems, 20 definitions and one structure](signed/standalone/inventory.tsv) with only Init and [empty axiom lists](signed/exact-check.txt). The [single file](signed/standalone/Exact.lean) is the exact source checked. The full geometry and proof-search modules remain drafts. The [separate orbit package](../work-intrinsic-return-row-orbit/README.md) contains the earlier project audit. The nine geometric modules and the legacy comparison contain 43 proposed theorems and 12 definitions. The two original proof-search statements remain open.
+
+## Selection of the equation
+
+The [selection audit](paths/SELECTION.md) checks two archived results. The observation rule has one ordered output pair at a fixed admissible mark. A separate equivalence identifies exactly the cubic and reciprocal cubic of the same recovered pairing. The [premise counts](paths/selection.tsv) distinguish a conditional theorem for any relation satisfying the input from existence on some carrier.
+
+The [new composition](signed/SignedExactSelection.lean#L157) joins that criterion to recovery of the named datum on both faces at the same mark. This extension is a draft. The [standalone comparison driver](signed/verify_bridge.py) prepares the archived proof dependencies and the new statements in one file for a guarded check. No completed replay of that extension is claimed.
+
+## Which conditions are already proved?
+
+The [premise audit](paths/README.md) traces the named Lean datum to the earlier row theorem for the four-step cycle and the bound of three strict contact cuts. It also shows where the six placements and the negative unit come from. The [new composition](signed/SignedExactBridge.lean#L193) keeps the same witnesses throughout. It awaits verification with the imported modules. The [route table](paths/routes.tsv) and [source search](paths/audit.py) include earlier work outside the signed imports.
+
+## The datum and the unit
+
+The [English statement](DATUM-IN-ENGLISH.md) makes agreement in the same unit explicit. Predecessor existence and strict growth remain proposed consequences. If an old and new kernel agree at a single unit entry, [any proposed overall rescaling](signed/standalone/Exact.lean#L723) relating them must be the unit and their values must agree everywhere. The [version on different carriers](signed/standalone/Exact.lean#L707) preserves the compared old readings.
+
+The [whole-table comparison](signed/standalone/Exact.lean#L1100) applies the same coefficient to the two inputs and the answer. Under the two-sided constant unit and nontriviality conditions, it gives both unit laws on their stated domains and [reproduces the recovered multiplication](signed/standalone/Exact.lean#L1450). The [five-name example](signed/standalone/Exact.lean#L2392) preserves every comparison under all paired movements and returns its own multiplication, yet fails the placement requirement. It also gives two conflicting answers on the reconstructed opposite face. The [inverse theorem](signed/standalone/Exact.lean#L1768) and [perpendicularity result](signed/standalone/Exact.lean#L2091) specify which constraints each uses. The [proof guide](signed/README.md#the-standalone-comparison) explains which interpretation of a movement is used and what remains open in the [dimension bound](signed/SignedExactBridge.lean#L117).
 
 ## Signed projective geometry
 
@@ -50,7 +66,7 @@ The [growth and return comparison](signed/README.md#what-growth-must-reproduce) 
 
 The [frame draft](signed/README.md#recovering-the-separating-pair-and-the-paths) derives the separating pair, the repeated motions and the cyclic paths from a [geometric frame](signed/SignedFrameData.lean#L34) and [closure under two crossings](signed/SignedFrameData.lean#L27). The [comparison with field planes](signed/README.md#which-field-planes-pass-the-return-test) gives the exact scalar test in those models. One constructed complex plane has a skew unit but fails the test. A [second construction](signed/SignedReport.lean#L650) supplies the recorded geometry at its coordinate mark. These drafts await Lean verification.
 
-The [homogeneous construction](signed/README.md) relates both returned tables to a common pairing. It derives the two normalized ratios from an orthogonal projection and constructs the signed pole by three alternating minors. The [historical comparison](signed/history.tsv) keeps the original statuses separate from the proposed row analogues. The proposed volume and Gram identities connect the signed pole to line spread and its invariance under changes of spanning pair. The [orientation test](signed/SignedSkew.lean#L128) compares two interior triangles sharing both faces’ pair measurements while their ordered cells and normalized cyclic products differ. The [joint comparison](signed/SignedAxis.lean#L83) identifies the leading axis by equal self-readings and reconstructs the second form using any common unit on that axis. A [whole-state action](signed/SignedRigidity.lean#L36) preserving or reversing all homogeneous comparisons would have to reach every row. The [two orientations](signed/SignedJoint.lean#L57) must agree across signs. The [three basis images](signed/SignedRepresentation.lean#L102) determine the preserving matrix on rows. The [determinant calculation](signed/SignedPhases.lean#L45) shows that every unit phase occurs even among actions preserving both forms and both ordered tables. The [five-position test](signed/SignedProbe.lean#L67) recovers the pairing from a total action on the two tables. The [unit test](signed/SignedDecoder.lean#L24) uses a constant row of the compact table. The [comparison of presentations](signed/SignedComparison.lean#L29) asks whether the same two tables determine the arithmetic and signed measurements even when the unit, origin and contact relation are named differently. All 1,154 theorem drafts and 117 definitions in that branch await verification.
+The [homogeneous construction](signed/README.md) relates both returned tables to a common pairing. It derives the two normalized ratios from an orthogonal projection and constructs the signed pole by three alternating minors. The [historical comparison](signed/history.tsv) keeps the original statuses separate from the proposed row analogues. The proposed volume and Gram identities connect the signed pole to line spread and its invariance under changes of spanning pair. The [orientation test](signed/SignedSkew.lean#L128) compares two interior triangles sharing both faces’ pair measurements while their ordered cells and normalized cyclic products differ. The [joint comparison](signed/SignedAxis.lean#L83) identifies the leading axis by equal self-readings and reconstructs the second form using any common unit on that axis. A [whole-state action](signed/SignedRigidity.lean#L36) preserving or reversing all homogeneous comparisons would have to reach every row. The [two orientations](signed/SignedJoint.lean#L57) must agree across signs. The [three basis images](signed/SignedRepresentation.lean#L102) determine the preserving matrix on rows. The [determinant calculation](signed/SignedPhases.lean#L45) shows that every unit phase occurs even among actions preserving both forms and both ordered tables. The [five-position test](signed/SignedProbe.lean#L67) recovers the pairing from a total action on the two tables. The [unit test](signed/SignedDecoder.lean#L24) uses a constant row of the compact table. The [comparison of presentations](signed/SignedComparison.lean#L29) asks whether the same two tables determine the arithmetic and signed measurements even when the unit, origin and contact relation are named differently. The full signed branch has 1,350 theorems and 121 definitions awaiting verification together. The standalone check covers only the subset above.
 
 ## Witness bounds and fixed points
 
@@ -62,7 +78,9 @@ The [logical comparison](logic/README.md) isolates the remaining test on rows th
 
 ## Local resource limits
 
-Earlier parallel elaboration put the host under severe memory pressure. All local Lean entry points in this copy now use [one guard](lean_guard.py). The build traverses the import graph serially. A shared nonblocking lock prevents a second guarded compiler from starting. The guard sets one worker and a 1,024 MiB Lean allocation limit. It checks system pressure and samples process resident memory, stopping its own child if usage reaches 1,536 MiB or monitoring fails. Before startup and at each sample, the guard also checks for another visible Lean or Lake job. A detected overlap prevents startup or stops only the guarded child. The checks are sampled and cannot enforce a hard operating-system ceiling. On macOS the guard requires access to the pressure indicator and the child RSS. A refused or failed build should remain stopped.
+Earlier parallel elaboration put the host under severe memory pressure. All local Lean entry points in this copy now use [one guard](lean_guard.py). The build traverses the import graph serially. A shared nonblocking lock prevents a second guarded compiler from starting. The guard defaults to one worker and a 1,024 MiB Lean allocation limit. It checks system pressure and samples process resident memory, stopping its own child if usage reaches 1,536 MiB or monitoring fails. Before startup and at each sample, the guard also checks for another visible Lean or Lake job. A detected overlap prevents startup or stops only the guarded child. The checks are sampled and cannot enforce a hard operating-system ceiling. On macOS the guard requires access to the pressure indicator and the child RSS. A refused or failed build should remain stopped.
+
+The [standalone comparison verifier](signed/verify_exact.py) uses tighter limits of 512 MiB for Lean allocation and 1,024 MiB for the RSS monitor. The verified run peaked at 507.7 MiB. The default receipt check below starts no compiler.
 
 These limits cover this copy's scripts. Direct compiler invocations, editors, Lake, other workspaces and older archives have separate launch paths. Full geometry and legacy comparison loads remain large. The archived declarations used for comparison have their own dependencies. No full verification is claimed for this draft.
 
@@ -75,6 +93,7 @@ python3 -B core/check.py
 python3 -B core/check_rows.py
 python3 -B logic/check.py
 python3 -B signed/check.py
+python3 -B signed/verify_exact.py
 python3 -B signed/examples.py
 python3 -B signed/polar_examples.py
 python3 -B signed/cycle_examples.py
@@ -105,6 +124,7 @@ python3 -B signed/ray_examples.py
 python3 -B signed/shift_examples.py
 python3 -B signed/col_examples.py
 python3 -B signed/alt_examples.py
+python3 -B signed/admission_examples.py
 ~~~
 
 The guard tests use mock jobs. The source checks validate local imports, declaration inventory, axiom-report commands, the two replay program generators and the finite cases below. They do not check Lean proof terms. For a resource-limited verification effort the first two modules to consider in isolation are [finite search](ProbeSignal.lean) and [the order argument](ProbeLogic.lean). They depend only on Init. Loading the full predecessor is unnecessary for those two.

@@ -13,7 +13,7 @@ from row_imports import reachable
 
 VERIFY = PROJECT / 'verification'
 LEDGER = VERIFY / 'work-intrinsic-return-row-orbit/proof-index.tsv'
-TOP = 'SignedAltExamples'
+TOP = 'SignedExactReport'
 
 def graph(files):
     search = [Path(s) for s in (HERE.parent/'lean_path.txt').read_text().strip().split(':')]
@@ -236,9 +236,15 @@ def check():
             counts[kind] += 1
             local[name] = (module,line)
         names = set(re.findall(r'\b(?:[a-z]+_\w+|rball|Aligned|SameRow|IntrinsicSum|edgeReturn|Links|Equivalent|ConstantRow|Origin|Radial|Bridge|KernelEdges|Chain|Reverse|TableAction|KeepsLabels|TableSelected|PeriodFour|Slide|Same|Parallel)\b',source))
+        if module.startswith('SignedExact'):
+            names.update(re.findall(r'\b(?:LineMotion|ProbeSum)\b',source))
+        if module == 'SignedExactExample':
+            names.discard('all_goals')
+        if module in {'SignedUnitGrowth','SignedBeforeReport'}:
+            names.update(re.findall(r'\bBatch\b',source))
         if module.startswith('SignedShift'):
             names.update(re.findall(r'\bDetects\b',source))
-        if module in {'SignedStartAxis','SignedHeatAxis','SignedRevisit','SignedStages',
+        if module in {'SignedStartAxis','SignedHeatAxis','SignedRevisit','SignedStages','SignedExactBridge',
                       'SignedRevisitReturn','SignedHeatFailures','SignedReport'} or module.startswith(('SignedPath','SignedPoint','SignedName','SignedRaw','SignedOrbit','SignedRay')):
             code = re.sub(r'/\-.*?\-/','',source,flags=re.S)
             if module.startswith('SignedRay'):
@@ -453,6 +459,112 @@ def check():
             require(chunk.split(maxsplit=1)[0] == name, (name,mod,line))
             pending.extend(re.findall(r'\b(?:hs|hp)_\w+',chunk))
         return seen
+    plane = trace_signed('hs_focus_plane')
+    require({'hs_focus_unique','hs_focus_cover','hs_focus_hom','hs_focus_rich'} <= plane,
+            'missing proof of the second direction or column separation')
+    require(not {'hs_shift_plane','hs_local_forget','hs_shift_test','hs_shift_turn',
+                 'hs_col_transitive','hs_perp_motion','hs_rectangle'} & plane,
+            'the unmarked argument took a shortcut through the stronger geometry')
+    for root in ('hs_before_bound','hs_unit_depth'):
+        route = trace_signed(root)
+        require({'hs_focus_unique','hs_focus_cuts','hs_rectangle_single'} <= route, root)
+        require(not {'hs_report','hs_face','hs_unit_select','hs_focus_plane',
+                     'hs_unit_growth','hs_focus_forward','hs_rebuild','hs_before_actions'} & route, root)
+        if root == 'hs_before_bound':
+            require({'hs_unit_change','hs_unit_transport','hs_before_nonflat'} <= route and
+                    not {'hs_unit_trial','hs_unit_outside'} & route, root)
+        print(root, len(route), 'local names. No return solution or cubic in the local proof trace.')
+    compare = trace_signed('hs_before_one')
+    require({'hs_before_iff','hs_before_origin','hs_before_read','hs_rebuild_unique'} <= compare,
+            'one-reading test omitted admission, incidence or the constant row')
+    require({'hs_unit_escape','hs_unit_rise'} <= trace_signed('hs_unit_growth'),
+            'missing strict comparison or finite elimination')
+    exact = trace_signed('hs_exact_depth')
+    require({'hs_exact_joint','hs_exact_factor','hs_exact_return','hs_exact_trial','hs_unit_bound',
+             'hs_focus_cuts','hs_unit_transport'} <= exact, 'missing direct unit comparison or joint bound')
+    require(not {'hs_before_bound','hs_before_actions','hs_before_nonflat','hs_unit_trial',
+                 'hs_exact_example','hs_exact_faces','hs_focus_forward','hs_face'} & exact,
+            'a stronger assumption entered the scale argument')
+    combined = trace_signed('hs_exact_bound')
+    require({'hs_exact_placement','hs_exact_directions','hs_exact_access','hs_exact_compare',
+             'hs_exact_fold','hs_exact_index','hs_rectangle','hs_unit_bound','hs_focus_cuts'} <= combined,
+            'combined comparison omits the shared placements or the unit argument')
+    require(not {'hs_exact_origin','hs_exact_intrinsic','hs_exact_joint','hs_exact_graph',
+                 'hs_exact_example','hs_exact_faces','hs_before_actions','hs_face'} & combined,
+            'unexpected symmetry, zero probe or face in the combined comparison')
+    print(len(combined), 'local names in the two-sided unit and placement argument.')
+    for name in ('SignedExactExample', 'SignedExactFour'):
+        require(name not in reachable(table,'SignedExactBridge'), 'example in scale proof')
+    whole = trace_signed('hs_exact_recover')
+    require({'hs_exact_whole','hs_exact_unit_rows','hs_exact_twice','hs_exact_stable',
+             'hs_exact_input','hs_exact_rebuild','hs_scale_table'} <= whole, 'recovery of multiplication')
+    for root in ('hs_exact_recover','hs_exact_probe_iff','hs_exact_coherent'):
+        route = trace_signed(root)
+        require(not {'hs_rectangle','hs_exact_placement','hs_exact_intrinsic',
+                     'hs_exact_example','hs_exact_four','hs_exact_graph','hs_exact_faces',
+                     'hs_unit_bound','hs_exact_access'} & route, root + ' uses a stronger input')
+    require('hs_scale_table' not in trace_signed('hs_exact_coherent'), 'mixed witnesses in one motion')
+    require('hs_scale_table' not in trace_signed('hs_exact_probe_iff'), 'whole table in answer probe')
+    require({'hs_exact_recover','hs_unit_bound'} <= trace_signed('hs_exact_whole_bound'),
+            'whole comparison detached from upper bound')
+    inverse = trace_signed('hs_exact_invert')
+    require({'hs_exact_whole','hs_exact_reflection','hs_exact_cancel_input',
+             'hs_exact_roundtrip'} <= inverse and
+            not {'hs_rectangle','hs_face','hs_exact_example'} & inverse,
+            'inverse laws detached from the comparison or using a stronger input')
+    ortho = trace_signed('hs_exact_orthogonal')
+    require({'hs_mate','hs_exact_whole','hs_exact_mate_zero','hs_exact_flat_sum',
+             'hs_exact_constant_hit','hs_exact_zero_column','hs_exact_saturated'} <= ortho and
+            not {'hs_rectangle','hs_face','hs_exact_invert','hs_exact_quarter'} & ortho,
+            'orthogonality must use mutual reconstruction without placements or a quarter turn')
+    require({'hs_exact_roots','hs_rectangle'} <= trace_signed('hs_exact_quarter'),
+            'the comparison proof must expose the placement condition')
+    row_cycle = trace_signed('hs_exact_row_cycle')
+    require({'hs_exact_marked_cycle','hs_exact_quarter','hs_exact_roots'} <= row_cycle and
+            not {'hs_rectangle_all','hs_face','hs_exact_example'} & row_cycle,
+            'row cycle should use the two paths directly')
+    marked = files['SignedExactBridge'].split('theorem hs_exact_marked_cycle ',1)[1].split('#print axioms',1)[0]
+    require(marked.startswith('(w : rw_marked Q e o f M D P) :') and
+            'theorem hs_exact_row_cycle (h : Concise.ContactInput.rows Q) :' in marked and
+            all(word in marked for word in ('ah_reverse w','an_distinct w','an_left w',
+                                           '(an_group w).inverse e','rw_literal.mp h')),
+            'missing suppliers of the mixed product or the opposite of the unit')
+    require('theorem hs_exact_datum (h : Concise.ContactInput.datum Q) :' in marked and
+            'hs_exact_marked_cycle' in trace_signed('hs_exact_datum') and
+            all(term in marked for term in ('(rw_joint.mp (op_prior.mpr h)).1','rax_exists w',
+                                           'rd_three w','rd_no_four w')),
+            'original datum route lost a supplier')
+    require({'hs_exact_roots','hs_exact_start_unit','hs_exact_start_placements'} <=
+            trace_signed('hs_exact_return_placements') and
+            all(term in marked for term in ('cx_ab st','script_sign_squares_iff r',
+                'positive_cycle_iff r','ordered_cycle_products r','mi_quarter_full r')),
+            'placement reduction missing earlier joint constraints')
+    sign = marked.split('theorem hs_exact_start_sign ',1)[1].split('theorem ',1)[0]
+    require(sign.startswith('(st : Start Q e f o) :') and
+            all(term in sign for term in ('joint_degree_minus p','pure_axis_pair st','radial_row_pin p'))
+            and not re.search(r'\b(?:rw_marked|rax_solution|hs_rectangle|cor_roots)\b',sign),
+            'the self-inverse coefficient should require only Start')
+    require({'hs_exact_start_sign','hs_exact_start_placements','hs_exact_quarter'} <=
+            trace_signed('hs_exact_start_cycle'), 'lost Start suppliers')
+    require('hs_exact_datum' in trace_signed('hs_exact_witness') and
+            'obtain ⟨Y,R,h⟩ := sgl_exists' in marked, 'missing existence supplier')
+    select = trace_signed('hs_exact_selected_model')
+    require({'hs_exact_select','hs_exact_decode','hs_exact_equations','hs_exact_criterion',
+             'hs_exact_marked_cycle','hs_input_faces','hs_both_inputs'} <= select,
+            'selection and contact recovery must use the same two tables')
+    sel = files['SignedExactSelection']
+    require('theorem hs_exact_select (h : Concise.ContactInput.datum Q) :' in sel and
+            'theorem hs_exact_selected_model :' in sel and
+            all(t in sel for t in ('rax_literal w','rax_formula w','rax_degree w',
+                'rd_terminal_iff','rax_rigid w','rw_comparison.mp','rw_comparison.mpr',
+                'rax_register','au_chain_iff','un_support.mp atMark','sgl_exists')),
+            'incomplete datum, selection, uniqueness or membership route')
+    require({'hs_exact_recover','hs_rectangle','hs_exact_kernel_roots',
+             'hs_exact_ambiguous'} <= trace_signed('hs_exact_example'),
+            'example lost its internal comparison, missing root or conflicting dual readings')
+    print(len(whole), 'local names to recover multiplication without the placement test.')
+    require('hs_exact_return' in trace_signed('hs_exact_record'), 'scale classification missing from record')
+    print(len(exact), 'local names on the exact scale and cut route. No general action premise.')
     first = trace_signed('hs_alt_order')
     require({'hs_sections','hs_local_any','hs_shift_generated'} <= first and
             not {'hs_interchange','hs_orbit_roots'} & first, 'section balance depends on roots')
@@ -471,7 +583,9 @@ def check():
                  'hs_alt_sections','hs_perp_exists','hs_col_joint','hs_rectangle_of'} & mixed,
             'the simultaneous argument assumed an external comparison or old motion')
     print(len(mixed),'local declarations on the mixed corner route. No second predicate in that trace.')
-    for module in forward | exchange | ray | shift | col | early_alt | {'SignedAltRectangle'}:
+    early_focus = {m for m in files if m.startswith('SignedFocus')} - {'SignedFocusReport','SignedFocusReturn'}
+    early_focus.update({'SignedUnitTrial','SignedUnitBound','SignedUnitDepth','SignedBeforeBound'})
+    for module in forward | exchange | ray | shift | col | early_alt | early_focus | {'SignedAltRectangle'}:
         require(not re.search(r'\b(?:rw_marked|rw_at|rax_solution|edgeReturn|IntrinsicSum|'
                               r'ap_value|am_\w+|ag_\w+|wa|ac_compact|ac_partner)\b',
                               files[module]), module + ' uses a recovered chart or arithmetic')
@@ -535,7 +649,8 @@ def check():
                 candidates = [c for c in candidates if c[0].endswith('.State.Temperature.Response')]
             if name == 'Same':
                 # A second Same exists in the field model. Resolve only the explicit import.
-                require('open NativeIncidencePlane (Origin Radial Same)' in files[module],module)
+                require(re.search(r'^open (?:Concise\.)?NativeIncidencePlane \(Origin Radial Same\)$',
+                                  files[module], re.M),module)
                 candidates = [c for c in candidates if c[0] == 'Concise.NativeIncidencePlane.Same']
             if module.startswith('SignedField') and name in {'neg_zero','one_ne_zero','mul_zero','neg_unique'}:
                 # Restrict the ledger entry only for an explicitly qualified use.
@@ -548,7 +663,7 @@ def check():
             require(len(candidates)==1,(module,name,candidates,prior.get(name,[])))
             full, owner, kind = candidates[0]
             symbols.append('\t'.join([module,full,owner,kind]))
-    print(counts, 'pending. No Lean verification.')
+    print(counts, 'pending in the full module context. This source check does not invoke Lean.')
     print(len(set.union(*uses.values()) - set(local)), 'distinct earlier names checked against the ledger.')
     print(len(table),'project modules via source imports. Toolchain boundaries',sorted(reachable(table,TOP)-set(table)))
     return {'history.tsv':crosswalk(local), 'inventory.tsv':rows, 'imports.tsv':'\n'.join(summary)+'\n', 'uses.tsv':'\n'.join(symbols)+'\n'}

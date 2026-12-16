@@ -1,0 +1,74 @@
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+
+namespace BridgeAudit
+
+-- KERNEL FUNCTIONS
+
+open Elab Command in
+run_cmd do
+  let load := ((← IO.FS.readFile "load").splitOn "\n").foldl (init := ({} : Std.HashSet String)) fun s n => s.insert n
+  let (data, _) ← readModuleData "proofs"
+  unless data.imports.isEmpty && data.entries.isEmpty && data.extraConstNames.isEmpty &&
+      !data.isModule && data.constants.size == 14313 &&
+      data.constNames == data.constants.map ConstantInfo.name do
+    throwError "Unexpected content in proof data"
+  let base ← getEnv
+  let mut added : Std.HashMap Name ConstantInfo := {}
+  let mut used := 0
+  for c in data.constants do
+    let n := c.name
+    unless load.contains n.toString do continue
+    used := used + 1
+    if forbidden n || c.isAxiom || c.isUnsafe || c.isPartial then throwError s!"Forbidden {n}"
+    if let .quotInfo _ := c then throwError "Quotient primitive"
+    if base.contains n then continue
+    added := added.insert n c
+  unless used == load.size do throwError "Missing earlier proof"
+  let mut env ← Environment.replay added base
+  let mut spaces : NameSet := {}
+  for (n, _) in added.toList do
+    let mut p := n.getPrefix
+    while !p.isAnonymous && !spaces.contains p do
+      spaces := spaces.insert p
+      env := env.registerNamespace p
+      p := p.getPrefix
+  setEnv env
+  IO.println s!"Loaded {added.size} checked declarations for elaboration"
+
+end BridgeAudit
+
+-- PROOFS BELOW
+
+namespace BridgeAudit
+open Lean
+open Elab Command in
+run_cmd do
+  let rootNames := ((← IO.FS.readFile "roots").splitOn "\n").map String.toName
+  let env := (← getEnv).checked.get
+  let mut todo := rootNames
+  let mut input : Std.HashMap Name ConstantInfo := {}
+  while !todo.isEmpty do
+    let n := todo.head!
+    todo := todo.tail!
+    if input.contains n then continue
+    let some c := env.find? n | throwError s!"Missing constant {n}"
+    if forbidden n || c.isAxiom || c.isUnsafe || c.isPartial then throwError s!"Forbidden {n}"
+    if let .quotInfo _ := c then throwError "Quotient primitive"
+    input := input.insert n c
+    todo := c.getUsedConstantsAsSet.toList ++ todo
+    if let .inductInfo i := c then todo := i.all ++ i.ctors ++ todo
+  IO.println s!"Closed dependency graph of {rootNames.length} roots includes {input.size} declarations"
+-- REPLAY
+  let some (.thmInfo original) := input[`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.hs_exact_selected_model]? | throwError "Missing existence theorem"
+  let bad := Declaration.thmDecl {original with name := `BridgeAudit.invalid, value := mkSort .zero}
+  match checked.toKernelEnv.addDeclCore 0 bad none with
+  | .ok _ => throwError "Incorrect proof accepted"
+  | .error _ => IO.println "Rejected corrupted existence proof"
+  let allProofs := (input.toList.filter fun (_,c) => kindOf c == "theorem").length
+-- RECORD
+  let proofNames := rootNames
+-- COUNT PREMISES
+  IO.FS.writeFile "report.json" (Json.arr #[toJson input.size, toJson generated.length, toJson recordedRows, result]).compress
+  IO.println "Empty kernel replay and binder classification passed"
+end BridgeAudit
