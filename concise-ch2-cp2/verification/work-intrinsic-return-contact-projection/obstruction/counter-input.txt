@@ -1,0 +1,842 @@
+import ReturnReadingCriterion
+import Lean
+
+
+/-!
+A finite incidence table with three indices. A label (i,v) consists of an
+index A,B,C and an even-parity bit vector, coded by 0,1,2,3 for 000,110,101,011
+respectively in A,B,C order. The contact rule is v[j] ≠ w[i]. Cycling the
+coordinates and adding 110 on indices A,B preserve contacts. Adding 110
+on *all* indices flips precisely the A and B columns.
+-/
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+
+namespace Concise.ThirdLab
+
+inductive Spot where
+  | A0 | A1 | A2 | A3 | B0 | B1 | B2 | B3 | C0 | C1 | C2 | C3
+
+open Spot
+
+def edge : Spot → Spot → Bool
+  | A0 => fun
+    | A0 => false
+    | A1 => true
+    | A2 => true
+    | A3 => false
+    | B0 => false
+    | B1 => true
+    | B2 => true
+    | B3 => false
+    | C0 => false
+    | C1 => true
+    | C2 => true
+    | C3 => false
+  | A1 => fun
+    | A0 => true
+    | A1 => false
+    | A2 => false
+    | A3 => true
+    | B0 => true
+    | B1 => false
+    | B2 => false
+    | B3 => true
+    | C0 => false
+    | C1 => true
+    | C2 => true
+    | C3 => false
+  | A2 => fun
+    | A0 => true
+    | A1 => false
+    | A2 => false
+    | A3 => true
+    | B0 => false
+    | B1 => true
+    | B2 => true
+    | B3 => false
+    | C0 => true
+    | C1 => false
+    | C2 => false
+    | C3 => true
+  | A3 => fun
+    | A0 => false
+    | A1 => true
+    | A2 => true
+    | A3 => false
+    | B0 => true
+    | B1 => false
+    | B2 => false
+    | B3 => true
+    | C0 => true
+    | C1 => false
+    | C2 => false
+    | C3 => true
+  | B0 => fun
+    | A0 => false
+    | A1 => true
+    | A2 => false
+    | A3 => true
+    | B0 => false
+    | B1 => true
+    | B2 => false
+    | B3 => true
+    | C0 => false
+    | C1 => true
+    | C2 => false
+    | C3 => true
+  | B1 => fun
+    | A0 => true
+    | A1 => false
+    | A2 => true
+    | A3 => false
+    | B0 => true
+    | B1 => false
+    | B2 => true
+    | B3 => false
+    | C0 => false
+    | C1 => true
+    | C2 => false
+    | C3 => true
+  | B2 => fun
+    | A0 => true
+    | A1 => false
+    | A2 => true
+    | A3 => false
+    | B0 => false
+    | B1 => true
+    | B2 => false
+    | B3 => true
+    | C0 => true
+    | C1 => false
+    | C2 => true
+    | C3 => false
+  | B3 => fun
+    | A0 => false
+    | A1 => true
+    | A2 => false
+    | A3 => true
+    | B0 => true
+    | B1 => false
+    | B2 => true
+    | B3 => false
+    | C0 => true
+    | C1 => false
+    | C2 => true
+    | C3 => false
+  | C0 => fun
+    | A0 => false
+    | A1 => false
+    | A2 => true
+    | A3 => true
+    | B0 => false
+    | B1 => false
+    | B2 => true
+    | B3 => true
+    | C0 => false
+    | C1 => false
+    | C2 => true
+    | C3 => true
+  | C1 => fun
+    | A0 => true
+    | A1 => true
+    | A2 => false
+    | A3 => false
+    | B0 => true
+    | B1 => true
+    | B2 => false
+    | B3 => false
+    | C0 => false
+    | C1 => false
+    | C2 => true
+    | C3 => true
+  | C2 => fun
+    | A0 => true
+    | A1 => true
+    | A2 => false
+    | A3 => false
+    | B0 => false
+    | B1 => false
+    | B2 => true
+    | B3 => true
+    | C0 => true
+    | C1 => true
+    | C2 => false
+    | C3 => false
+  | C3 => fun
+    | A0 => false
+    | A1 => false
+    | A2 => true
+    | A3 => true
+    | B0 => true
+    | B1 => true
+    | B2 => false
+    | B3 => false
+    | C0 => true
+    | C1 => true
+    | C2 => false
+    | C3 => false
+
+def hit (x y : Spot) := edge x y = true
+
+def rotate : Spot → Spot
+  | A0 => B0
+  | A1 => B3
+  | A2 => B1
+  | A3 => B2
+  | B0 => C0
+  | B1 => C3
+  | B2 => C1
+  | B3 => C2
+  | C0 => A0
+  | C1 => A3
+  | C2 => A1
+  | C3 => A2
+
+def tilt : Spot → Spot
+  | A0 => A1
+  | A1 => A0
+  | A2 => A3
+  | A3 => A2
+  | B0 => B1
+  | B1 => B0
+  | B2 => B3
+  | B3 => B2
+  | C0 => C0
+  | C1 => C1
+  | C2 => C2
+  | C3 => C3
+
+def slide : Spot → Spot
+  | A0 => A1
+  | A1 => A0
+  | A2 => A3
+  | A3 => A2
+  | B0 => B1
+  | B1 => B0
+  | B2 => B3
+  | B3 => B2
+  | C0 => C1
+  | C1 => C0
+  | C2 => C3
+  | C3 => C2
+
+def toggle : Spot → Bool → Bool
+  | A0 => Bool.not
+  | A1 => Bool.not
+  | A2 => Bool.not
+  | A3 => Bool.not
+  | B0 => Bool.not
+  | B1 => Bool.not
+  | B2 => Bool.not
+  | B3 => Bool.not
+  | C0 => id
+  | C1 => id
+  | C2 => id
+  | C3 => id
+
+theorem edge_symm (x y : Spot) : edge x y = edge y x := by
+  cases x <;> cases y <;> rfl
+
+theorem edge_irrefl (x : Spot) : edge x x = false := by cases x <;> rfl
+
+theorem edge_turn (x y : Spot) : edge (rotate x) (rotate y) = edge x y := by
+  cases x <;> cases y <;> rfl
+
+theorem edge_tilt (x y : Spot) : edge (tilt x) (tilt y) = edge x y := by
+  cases x <;> cases y <;> rfl
+
+theorem edge_slide (x y : Spot) : edge (slide x) y = toggle y (edge x y) := by
+  cases x <;> cases y <;> rfl
+
+theorem toggle_twice (x : Spot) (b : Bool) : toggle x (toggle x b) = b := by
+  cases x <;> cases b <;> rfl
+
+theorem tilt_twice (x : Spot) : tilt (tilt x) = x := by cases x <;> rfl
+
+theorem slide_twice (x : Spot) : slide (slide x) = x := by cases x <;> rfl
+
+theorem rotate_thrice (x : Spot) : rotate (rotate (rotate x)) = x := by cases x <;> rfl
+
+theorem slide_flip (x : Spot) : hit x A0 ∨ hit (slide x) A0 := by
+  cases x <;> first | exact .inl rfl | exact .inr rfl
+
+theorem slide_not_fix (x : Spot) : slide x ≠ x := by
+  cases x <;> intro h <;> exact Bool.noConfusion (congrArg (fun i => edge i A0) h)
+
+theorem miss {x y : Spot} (h : edge x y = false) : ¬hit x y :=
+  fun c => Bool.noConfusion (h.symm.trans c)
+
+theorem common0 (y : Spot) : ∃ z, hit A0 z ∧ hit y z := by
+  cases y
+  · exact ⟨A1, rfl, rfl⟩
+  · exact ⟨C1, rfl, rfl⟩
+  · exact ⟨B1, rfl, rfl⟩
+  · exact ⟨A1, rfl, rfl⟩
+  · exact ⟨A1, rfl, rfl⟩
+  · exact ⟨A2, rfl, rfl⟩
+  · exact ⟨A2, rfl, rfl⟩
+  · exact ⟨A1, rfl, rfl⟩
+  · exact ⟨A2, rfl, rfl⟩
+  · exact ⟨A1, rfl, rfl⟩
+  · exact ⟨A1, rfl, rfl⟩
+  · exact ⟨A2, rfl, rfl⟩
+
+theorem miss0 (y : Spot) : ∃ z, ¬hit z A0 ∧ ¬hit z y := by
+  cases y
+  · exact ⟨A0, miss rfl, miss rfl⟩
+  · exact ⟨C0, miss rfl, miss rfl⟩
+  · exact ⟨B0, miss rfl, miss rfl⟩
+  · exact ⟨A0, miss rfl, miss rfl⟩
+  · exact ⟨A0, miss rfl, miss rfl⟩
+  · exact ⟨A3, miss rfl, miss rfl⟩
+  · exact ⟨A3, miss rfl, miss rfl⟩
+  · exact ⟨A0, miss rfl, miss rfl⟩
+  · exact ⟨A0, miss rfl, miss rfl⟩
+  · exact ⟨A3, miss rfl, miss rfl⟩
+  · exact ⟨A3, miss rfl, miss rfl⟩
+  · exact ⟨A0, miss rfl, miss rfl⟩
+
+theorem dominates0 (y : Spot) (inc : ∀ t, hit A0 t → hit y t) : y = A0 := by
+  cases y
+  · rfl
+  · exact False.elim (Bool.noConfusion (inc A1 rfl))
+  · exact False.elim (Bool.noConfusion (inc A1 rfl))
+  · exact False.elim (Bool.noConfusion (inc B1 rfl))
+  · exact False.elim (Bool.noConfusion (inc A2 rfl))
+  · exact False.elim (Bool.noConfusion (inc A1 rfl))
+  · exact False.elim (Bool.noConfusion (inc A1 rfl))
+  · exact False.elim (Bool.noConfusion (inc A2 rfl))
+  · exact False.elim (Bool.noConfusion (inc A1 rfl))
+  · exact False.elim (Bool.noConfusion (inc A2 rfl))
+  · exact False.elim (Bool.noConfusion (inc A2 rfl))
+  · exact False.elim (Bool.noConfusion (inc A1 rfl))
+
+#print axioms Spot
+#print axioms edge
+#print axioms hit
+#print axioms rotate
+#print axioms tilt
+#print axioms slide
+#print axioms toggle
+#print axioms edge_symm
+#print axioms edge_irrefl
+#print axioms edge_turn
+#print axioms edge_tilt
+#print axioms edge_slide
+#print axioms toggle_twice
+#print axioms tilt_twice
+#print axioms slide_twice
+#print axioms rotate_thrice
+#print axioms slide_flip
+#print axioms slide_not_fix
+#print axioms miss
+#print axioms common0
+#print axioms miss0
+#print axioms dominates0
+end Concise.ThirdLab
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+open NativeIncidenceDiagram (Area)
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+open Positive ScriptSign
+open ReversalAxis
+
+namespace Twelve
+open Concise.ThirdLab Concise.ThirdLab.Spot
+variable {x y z k : Spot} {U V : Spot → Spot → Prop}
+
+def shiftGraph (x y : Spot) := slide x = y
+def cycleGraph (x y : Spot) := rotate x = y
+
+theorem rotBridge : Bridge hit hit cycleGraph :=
+  ⟨fun _ => ⟨_,rfl⟩, fun y => ⟨rotate (rotate y),rotate_thrice y⟩, by
+    intro x y u v xu yv
+    unfold cycleGraph at xu yv
+    subst u v
+    unfold hit
+    rw [edge_turn]⟩
+
+theorem tiltBridge : Bridge hit hit (fun x y => tilt x = y) :=
+  ⟨fun _ => ⟨_,rfl⟩, fun y => ⟨tilt y,tilt_twice y⟩, by
+    intro x y u v xu yv
+    subst u v
+    unfold hit
+    rw [edge_tilt]⟩
+
+/-- A bridge carrying the given labels, with injectivity for transport
+    of statements involving equality. -/
+def Can (x y : Spot) :=
+  ∃ D, Bridge hit hit D ∧ (∀ {a b c}, D a c → D b c → a = b) ∧ D x y
+
+theorem selfCan (x : Spot) : Can x x :=
+  ⟨Eq, ⟨fun i => ⟨i,rfl⟩,fun i => ⟨i,rfl⟩,by
+    intro i j a b ia jb
+    subst a b
+    exact Iff.rfl⟩,fun h g => h.trans g.symm,rfl⟩
+
+theorem rotCan (x : Spot) : Can x (rotate x) := by
+  refine ⟨cycleGraph,rotBridge,?_,rfl⟩
+  intro a b c ac bc
+  unfold cycleGraph at ac bc
+  exact (rotate_thrice a).symm.trans
+    ((congrArg (fun i => rotate (rotate i)) (ac.trans bc.symm)).trans (rotate_thrice b))
+
+theorem tiltCan (x : Spot) : Can x (tilt x) := by
+  refine ⟨_,tiltBridge,?_,rfl⟩
+  intro a b c ac bc
+  exact (tilt_twice a).symm.trans
+    ((congrArg tilt (ac.trans bc.symm)).trans (tilt_twice b))
+
+theorem runCan (a : Can x y) (b : Can y z) : Can x z := by
+  obtain ⟨D,d,p,xy⟩ := a
+  obtain ⟨E,e,q,yz⟩ := b
+  refine ⟨_,rr_compose d e,?_,y,xy,yz⟩
+  rintro a b c ⟨i,ai,ic⟩ ⟨j,bj,jc⟩
+  have h := q ic jc
+  subst j
+  exact p ai bj
+
+theorem toMark (x : Spot) : Can x A0 := by
+  cases x
+  · exact selfCan A0
+  · exact runCan (tiltCan A1) (selfCan A0)
+  · exact runCan (rotCan A2) (runCan (tiltCan B1) (runCan (rotCan B0) (runCan (rotCan C0) (selfCan A0))))
+  · exact runCan (rotCan A3) (runCan (tiltCan B2) (runCan (rotCan B3) (runCan (rotCan C2) (runCan (tiltCan A1) (selfCan A0)))))
+  · exact runCan (rotCan B0) (runCan (rotCan C0) (selfCan A0))
+  · exact runCan (tiltCan B1) (runCan (rotCan B0) (runCan (rotCan C0) (selfCan A0)))
+  · exact runCan (tiltCan B2) (runCan (rotCan B3) (runCan (rotCan C2) (runCan (tiltCan A1) (selfCan A0))))
+  · exact runCan (rotCan B3) (runCan (rotCan C2) (runCan (tiltCan A1) (selfCan A0)))
+  · exact runCan (rotCan C0) (selfCan A0)
+  · exact runCan (rotCan C1) (runCan (rotCan A3) (runCan (tiltCan B2) (runCan (rotCan B3) (runCan (rotCan C2) (runCan (tiltCan A1) (selfCan A0))))))
+  · exact runCan (rotCan C2) (runCan (tiltCan A1) (selfCan A0))
+  · exact runCan (rotCan C3) (runCan (rotCan A2) (runCan (tiltCan B1) (runCan (rotCan B0) (runCan (rotCan C0) (selfCan A0)))))
+
+theorem common (x y : Spot) : ∃ z, hit x z ∧ hit y z := by
+  obtain ⟨D,d,_,xe⟩ := toMark x
+  obtain ⟨b,yb⟩ := d.left y
+  obtain ⟨w,ew,bw⟩ := common0 b
+  obtain ⟨t,tw⟩ := d.right w
+  exact ⟨t,(d.edge xe tw).mpr ew,(d.edge yb tw).mpr bw⟩
+
+theorem live (x : Spot) : ¬ Origin hit x := by
+  obtain ⟨z,xz,_⟩ := common x x
+  exact fun h => h z xz
+
+theorem radial_eq (r : Radial hit x y) : x = y := by
+  cases r with
+  | inl h => exact h
+  | inr h => exact (h (common x y)).elim
+
+theorem quiet_of_miss (h : ¬ hit y x) : sx_quiet hit x y := by
+  intro t rt
+  have eq := radial_eq rt
+  subst t
+  exact h
+
+theorem hidden (x y : Spot) :
+    ∃ z, sx_quiet hit x z ∧ sx_quiet hit y z ∧ ¬ Origin hit z := by
+  obtain ⟨D,d,_,xe⟩ := toMark x
+  obtain ⟨b,yb⟩ := d.left y
+  obtain ⟨w,we,wb⟩ := miss0 b
+  obtain ⟨t,tw⟩ := d.right w
+  exact ⟨t,quiet_of_miss (fun h => we ((d.edge tw xe).mp h)),
+    quiet_of_miss (fun h => wb ((d.edge tw yb).mp h)),live t⟩
+
+theorem row_eq (r : SameRow hit x y) : x = y := by
+  obtain ⟨D,d,p,xe⟩ := toMark x
+  obtain ⟨b,yb⟩ := d.left y
+  have row := (ir_push_row d xe yb).mp r
+  have h := dominates0 b (fun t => (row t).mp)
+  subst b
+  exact p xe yb
+
+theorem aln_eq (a : Aligned hit x y) : x = y := by
+  obtain ⟨i,r,h⟩ := a
+  exact (radial_eq r).trans (row_eq h)
+
+theorem alignedSelf (x : Spot) : Aligned hit x x :=
+  ⟨x,.inl rfl,fun _ => Iff.rfl⟩
+
+theorem motionSelf (m : sc_pair hit U V) (x : Spot) : U x x := by
+  obtain ⟨y,xy⟩ := m.1.1 x
+  have h := aln_eq ((m.1.2.2 xy x).mp (alignedSelf x))
+  subst y
+  exact xy
+
+#print axioms shiftGraph
+#print axioms cycleGraph
+#print axioms rotBridge
+#print axioms tiltBridge
+#print axioms Can
+#print axioms selfCan
+#print axioms rotCan
+#print axioms tiltCan
+#print axioms runCan
+#print axioms toMark
+#print axioms common
+#print axioms live
+#print axioms radial_eq
+#print axioms quiet_of_miss
+#print axioms hidden
+#print axioms row_eq
+#print axioms aln_eq
+#print axioms alignedSelf
+#print axioms motionSelf
+end Twelve
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+open NativeIncidenceDiagram (Area)
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+open Positive ScriptSign
+open ReversalAxis
+
+namespace Twelve
+open Concise.ThirdLab Concise.ThirdLab.Spot
+variable {x y z k : Spot} {U V : Spot → Spot → Prop}
+
+theorem symm (x y : Spot) (h : hit x y) : hit y x :=
+  (edge_symm y x).trans h
+
+theorem bit_eq {a b : Bool} (h : a = true ↔ b = true) : a = b := by
+  cases a <;> cases b
+  · rfl
+  · exact False.elim (Bool.noConfusion (h.mpr rfl))
+  · exact False.elim (Bool.noConfusion (h.mp rfl))
+  · rfl
+
+theorem same_bit : Same hit k x y ↔ edge x k = edge y k := by
+  constructor
+  · exact fun h => bit_eq (h k (.inl rfl))
+  intro h t rt
+  have eq := radial_eq rt
+  subst t
+  unfold hit
+  rw [h]
+
+theorem parallel : Generation.Parallel hit shiftGraph := by
+  refine ⟨fun _ => ⟨_,rfl⟩, fun y => ⟨slide y,slide_twice y⟩,?_⟩
+  intro k x y u v _ xu yv
+  unfold shiftGraph at xu yv
+  subst u v
+  apply same_bit.trans
+  refine Iff.trans ?_ same_bit.symm
+  rw [edge_slide,edge_slide]
+  exact ⟨congrArg (toggle k),fun h => (toggle_twice k _).symm.trans
+    ((congrArg (toggle k) h).trans (toggle_twice k _))⟩
+
+theorem shift : ex_shift hit A0 A1 shiftGraph := by
+  refine ⟨parallel,rfl,?_⟩
+  intro x y xy
+  unfold shiftGraph at xy
+  subst y
+  exact (slide_flip x).imp id (fun h => ⟨_,.inl rfl,h⟩)
+
+theorem recurrence : rg_recur hit shiftGraph :=
+  fun x xx => (slide_not_fix x xx).elim
+
+theorem loses (x : Spot) : ∃ k, hit x k ∧ ¬ hit (slide x) k := by
+  cases x
+  · exact ⟨A1,rfl,miss rfl⟩
+  · exact ⟨A0,rfl,miss rfl⟩
+  · exact ⟨A0,rfl,miss rfl⟩
+  · exact ⟨A1,rfl,miss rfl⟩
+  · exact ⟨A1,rfl,miss rfl⟩
+  · exact ⟨A0,rfl,miss rfl⟩
+  · exact ⟨A0,rfl,miss rfl⟩
+  · exact ⟨A1,rfl,miss rfl⟩
+  · exact ⟨A2,rfl,miss rfl⟩
+  · exact ⟨A0,rfl,miss rfl⟩
+  · exact ⟨A0,rfl,miss rfl⟩
+  · exact ⟨A2,rfl,miss rfl⟩
+
+/-- Even a requirement for an actual loss and recovery at every label
+holds. The shift is a two-cycle on each of its orbits. -/
+theorem recovers (x : Spot) :
+    ∃ y k, shiftGraph x y ∧ shiftGraph y x ∧ hit x k ∧ ¬ hit y k := by
+  obtain ⟨k,xk,missk⟩ := loses x
+  exact ⟨slide x,k,rfl,slide_twice x,xk,missk⟩
+
+theorem localTurn (x : Spot) (_ : hit x A0) :
+    ∃ a D, Bridge hit hit D ∧ D x a ∧ Aligned hit A0 a := by
+  obtain ⟨D,d,_,xe⟩ := toMark x
+  exact ⟨A0,D,d,xe,alignedSelf A0⟩
+
+theorem overlap : co_overlap hit cycleGraph Eq := by
+  obtain ⟨k,ck,_⟩ := common C0 C0
+  exact ⟨A0,C0,C0,k,⟨B0,⟨B0,rfl,rfl⟩,⟨C0,rfl,rfl⟩⟩,
+    ⟨C0,⟨B0,rfl,rfl⟩,⟨C0,rfl,rfl⟩⟩,ck,ck⟩
+
+theorem keeper : rg_keep hit A0 A1 cycleGraph := by
+  intro a ra
+  have eq := radial_eq ra
+  subst a
+  right
+  refine ⟨Eq,Eq,sc_refl _,overlap,?_⟩
+  intro z keep
+  exact dominates0 z fun t et => keep t t et ⟨t,rfl,rfl⟩
+
+theorem products :
+    ∀ D H, sc_pair hit D D → sc_pair hit H H →
+      let T := fun x y => ∃ a b, D a x ∧ D b y ∧ H a b
+      let J := fun x y => ∃ z, H z x ∧ (T z y ∨ T y z)
+      ∃ x y z t, J x y ∧ J y z ∧ hit x t ∧ hit z t := by
+  intro D H d h T J
+  have dd := motionSelf d A0
+  have hh := motionSelf h A0
+  have jj : J A0 A0 := ⟨A0,hh,.inl ⟨A0,A0,dd,dd,hh⟩⟩
+  exact ⟨A0,A0,A0,A1,jj,jj,rfl,rfl⟩
+
+theorem fails : ¬ rdr_datum hit := by
+  rintro ⟨_,e,o,M,⟨_,_,_,f,_,_,_,_,seen,_⟩,_⟩
+  obtain ⟨x,ex,fx,nx⟩ := hidden e f
+  exact nx (seen x ex fx)
+
+/-- Every conjunct in rdr_datum other than visibility, together with
+a witness against visibility for *every* possible choice of marks. -/
+theorem counterexample :
+    ∃ (X : Type) (Q : X → X → Prop) (e o f : X) (M D : X → X → Prop),
+      (∀ U H, sc_pair Q U U → sc_pair Q H H →
+        let T := fun x y => ∃ a b, U a x ∧ U b y ∧ H a b
+        let J := fun x y => ∃ z, H z x ∧ (T z y ∨ T y z)
+        ∃ x y z t, J x y ∧ J y z ∧ Q x t ∧ Q z t) ∧
+      (∀ x y, Q x y → Q y x) ∧ ex_shift Q e o M ∧
+      (∀ x, Q x e → ∃ a G, Bridge Q Q G ∧ G x a ∧ Aligned Q e a) ∧
+      sx_quiet Q e f ∧ Bridge Q Q D ∧ D f e ∧ rg_keep Q e o D ∧ rg_recur Q M ∧
+      (∀ x, ∃ y k, M x y ∧ M y x ∧ Q x k ∧ ¬ Q y k) ∧
+      (∀ i j, ∃ x, sx_quiet Q i x ∧ sx_quiet Q j x ∧ ¬ Origin Q x) ∧
+      ¬ rdr_datum Q :=
+  ⟨Spot,hit,A0,A1,C0,shiftGraph,cycleGraph,products,symm,shift,localTurn,
+    quiet_of_miss (miss rfl),rotBridge,rfl,keeper,recurrence,recovers,hidden,fails⟩
+
+#print axioms symm
+#print axioms bit_eq
+#print axioms same_bit
+#print axioms parallel
+#print axioms shift
+#print axioms recurrence
+#print axioms loses
+#print axioms recovers
+#print axioms localTurn
+#print axioms overlap
+#print axioms keeper
+#print axioms products
+#print axioms fails
+#print axioms counterexample
+end Twelve
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+/-! Construct a new, empty kernel environment for each family of proofs.
+Collect the subterms from the source environment, which is discarded as
+a source of typing judgments when replay starts. Reject all axiom,
+quotient, partial and unsafe declarations. The kernel itself regenerates
+the constructors and recursors. The audit compares the requested ones.
+-/
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+open Lean
+
+private def named (ns : List Name) : Json :=
+  toJson ((ns.toArray.qsort Name.lt).map Name.toString)
+
+/- The elaborator normalizes private names from different modules to
+the same short name. Submit directly to the type-checking kernel with
+the original full names, including all private module components. -/
+private def checkKernel (input : Std.HashMap Name ConstantInfo) (start : Environment) :
+    IO Environment := do
+  let mut pending : Array (Name × NameSet × Declaration) := #[]
+  for (n, c) in input.toList do
+    let mut deps := c.getUsedConstantsAsSet
+    let decl : Declaration ← match c with
+      | .thmInfo v => pure (.thmDecl v)
+      | .defnInfo v => pure (.defnDecl v)
+      | .opaqueInfo v => pure (.opaqueDecl v)
+      | .inductInfo v => do
+        if v.all.head? != some n then continue
+        deps := {}
+        let mut types := #[]
+        for name in v.all do
+          let info := input[name]!.inductiveVal!
+          let mut ctors := #[]
+          for dep in info.type.getUsedConstants do deps := deps.insert dep
+          for key in info.ctors do
+            let typ := input[key]!.type
+            for dep in typ.getUsedConstants do deps := deps.insert dep
+            ctors := ctors.push ({ name := key, type := typ } : Constructor)
+          types := types.push ({ name, type := info.type, ctors := ctors.toList } : InductiveType)
+        for name in v.all do deps := deps.erase name
+        pure (.inductDecl v.levelParams v.numParams types.toList false)
+      | .ctorInfo _ | .recInfo _ => continue
+      | _ => throw (IO.userError s!"Unsupported {n}")
+    pending := pending.push (n, deps, decl)
+  let mut k := start.toKernelEnv
+  while !pending.isEmpty do
+    let mut todo := #[]
+    for (n, deps, decl) in pending do
+      if deps.toList.all (fun m => (k.find? m).isSome) then
+        match k.addDeclCore 0 decl none with
+        | .ok after => k := after
+        | .error ex => throw (IO.userError s!"Kernel rejected {n}: {← ex.toMessageData {} |>.toString}")
+      else
+        todo := todo.push (n, deps, decl)
+    if todo.size == pending.size then
+      for (n, deps, decl) in todo do
+        if let .inductDecl .. := decl then
+          IO.println s!"Blocked {n} on {deps.toList.filter (fun m => (k.find? m).isNone)}"
+      throw (IO.userError s!"Unresolved kernel dependencies for {todo[0]!.1} ({todo.size} pending)")
+    pending := todo
+  return Environment.ofKernelEnv k
+
+private def kindOf : ConstantInfo → String
+  | .thmInfo _ => "theorem"
+  | .defnInfo _ => "definition"
+  | .inductInfo _ => "inductive"
+  | .ctorInfo _ => "constructor"
+  | .recInfo _ => "recursor"
+  | .axiomInfo _ => "axiom"
+  | .quotInfo _ => "quotient"
+  | .opaqueInfo _ => "opaque"
+
+private def source? (env : Environment) (n : Name) : Option Name := do
+  let some i := env.getModuleIdxFor? n |
+    if [`Concise.ThirdLab.Spot, `Concise.ThirdLab.edge, `Concise.ThirdLab.hit, `Concise.ThirdLab.rotate, `Concise.ThirdLab.tilt, `Concise.ThirdLab.slide, `Concise.ThirdLab.toggle, `Concise.ThirdLab.edge_symm, `Concise.ThirdLab.edge_irrefl, `Concise.ThirdLab.edge_turn, `Concise.ThirdLab.edge_tilt, `Concise.ThirdLab.edge_slide, `Concise.ThirdLab.toggle_twice, `Concise.ThirdLab.tilt_twice, `Concise.ThirdLab.slide_twice, `Concise.ThirdLab.rotate_thrice, `Concise.ThirdLab.slide_flip, `Concise.ThirdLab.slide_not_fix, `Concise.ThirdLab.miss, `Concise.ThirdLab.common0, `Concise.ThirdLab.miss0, `Concise.ThirdLab.dominates0].any (fun p => p.isPrefixOf (privateToUserName n)) then some `ThirdLabTable else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.shiftGraph, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.cycleGraph, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.rotBridge, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.tiltBridge, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.Can, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.selfCan, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.rotCan, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.tiltCan, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.runCan, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.toMark, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.common, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.live, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.radial_eq, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.quiet_of_miss, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.hidden, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.row_eq, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.aln_eq, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.alignedSelf, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.motionSelf].any (fun p => p.isPrefixOf (privateToUserName n)) then some `ThirdLabSymmetry else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.symm, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.bit_eq, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.same_bit, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.parallel, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.shift, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.recurrence, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.loses, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.recovers, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.localTurn, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.overlap, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.keeper, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.products, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.fails, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.counterexample].any (fun p => p.isPrefixOf (privateToUserName n)) then some `ThirdLabCounter else
+    none
+  return env.header.moduleNames[i]!
+
+private def allowedEnergy : List Name := []
+
+private def forbidden (n : Name) : Bool :=
+  n.toString.startsWith "Mathlib" || n.toString.startsWith "Drk" || n == `sorryAx
+
+private def directRoot := `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.counterexample
+
+private def forbiddenDirect (n : Name) : Bool :=
+  let u := privateToUserName n
+  [`Classical.choice, `Quot.sound, `propext,
+   `Concise.FieldModel, `Concise.ClaudeModel].any (fun p => p.isPrefixOf u)
+
+/- A module can occur on the import path without contributing to a proof.
+Check the actual owner of every constant in the transitive closure, including
+private helpers and declarations whose namespace spans multiple modules. -/
+private def collectChecked (env : Environment) (roots : List Name) (blocked : Array Name)
+    (direct : Bool) : IO (Std.HashMap Name ConstantInfo × NameSet) := do
+  let mut closure : CollectAxioms.State := {}
+  for r in roots do
+    let (_, next) := ((CollectAxioms.collect r).run env).run closure
+    unless next.axioms.isEmpty do throw (IO.userError s!"Axioms in {r}: {next.axioms}")
+    closure := next
+  let mut input : Std.HashMap Name ConstantInfo := {}
+  let mut owners : NameSet := {}
+  for n in closure.visited.toList do
+    let some c := env.checked.get.find? n | throw (IO.userError s!"Missing {n}")
+    let some m := source? env n | throw (IO.userError s!"Unknown source module for {n}")
+    if m.toString.startsWith "Energy" || [`thermal.ThermalUnit, `thermal.ReturnBudget].contains m then
+      throw (IO.userError s!"Unexpected energy law {n} from {m}")
+    if blocked.contains m || forbidden m then
+      throw (IO.userError s!"Rejected dependency {n} from module {m}")
+    if direct && forbiddenDirect n then
+      throw (IO.userError s!"Rejected direct selection dependency {n} from module {m}")
+    owners := owners.insert m
+    if forbidden n || c.isAxiom || c.isUnsafe || c.isPartial then
+      throw (IO.userError s!"Rejected dependency {n}")
+    if let .quotInfo _ := c then throw (IO.userError s!"Quotient primitive {n}")
+    input := input.insert n c
+  return (input, owners)
+
+private def moduleList (path : String) : IO (Array Name) := do
+  let names := ((← IO.FS.lines path).map (fun s => s.trimAscii.toString))
+    |>.filter (fun s => !s.isEmpty) |>.map String.toName
+  if names.isEmpty || names.contains Name.anonymous || names.toList.eraseDups.length != names.size then
+    throw (IO.userError s!"Expected a nonempty list of distinct modules in {path}")
+  return names
+
+open Elab Command in
+run_cmd do
+  let env ← getEnv
+  let blocked ← moduleList "forbidden.txt"
+  for m in env.header.moduleNames do
+    if forbidden m || (m.toString.startsWith "Energy" && !allowedEnergy.contains m) then
+      throwError "Unexpected import {m}"
+  let (input, _) ← collectChecked env [`Concise.ThirdLab.Spot, `Concise.ThirdLab.edge, `Concise.ThirdLab.hit, `Concise.ThirdLab.rotate, `Concise.ThirdLab.tilt, `Concise.ThirdLab.slide, `Concise.ThirdLab.toggle, `Concise.ThirdLab.edge_symm, `Concise.ThirdLab.edge_irrefl, `Concise.ThirdLab.edge_turn, `Concise.ThirdLab.edge_tilt, `Concise.ThirdLab.edge_slide, `Concise.ThirdLab.toggle_twice, `Concise.ThirdLab.tilt_twice, `Concise.ThirdLab.slide_twice, `Concise.ThirdLab.rotate_thrice, `Concise.ThirdLab.slide_flip, `Concise.ThirdLab.slide_not_fix, `Concise.ThirdLab.miss, `Concise.ThirdLab.common0, `Concise.ThirdLab.miss0, `Concise.ThirdLab.dominates0, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.shiftGraph, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.cycleGraph, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.rotBridge, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.tiltBridge, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.Can, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.selfCan, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.rotCan, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.tiltCan, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.runCan, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.toMark, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.common, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.live, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.radial_eq, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.quiet_of_miss, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.hidden, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.row_eq, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.aln_eq, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.alignedSelf, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.motionSelf, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.symm, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.bit_eq, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.same_bit, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.parallel, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.shift, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.recurrence, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.loses, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.recovers, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.localTurn, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.overlap, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.keeper, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.products, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.fails, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.Twelve.counterexample] blocked true
+  let proofNames := input.toList.filterMap fun (n,c) =>
+    match c with
+    | .thmInfo _ => some n
+    | _ => none
+  let mut inds : List Name := []
+  for (n, c) in input.toList do
+    if let .inductInfo i := c then
+      inds := n :: inds
+      for m in i.all ++ i.ctors do
+        unless input.contains m do throwError s!"Incomplete family {n}, missing {m}"
+  let start ← mkEmptyEnvironment 0
+  unless start.constants.toList.isEmpty && start.header.moduleNames.isEmpty &&
+      start.header.trustLevel == 0 do throwError "Expected empty environment"
+  let checked ← checkKernel input start
+  unless checked.header.moduleNames.isEmpty && checked.header.trustLevel == 0 do
+    throwError "Unexpected kernel configuration"
+  for (n, c) in input.toList do
+    let some d := checked.checked.get.find? n | throwError s!"Not replayed {n}"
+    match c, d with
+    | .ctorInfo a, .ctorInfo b => unless a == b do throwError s!"Constructor {n}"
+    | .recInfo a, .recInfo b => unless a == b do throwError s!"Recursor {n}"
+    | .ctorInfo _, _ | .recInfo _, _ => throwError s!"Wrong kind {n}"
+    | _, _ => pure ()
+    unless kindOf c == kindOf d && c.type == d.type && c.levelParams == d.levelParams &&
+        c.value? true == d.value? true do throwError s!"Changed constant {n}"
+  let mut generated := []
+  for (n, c) in checked.constants.toList do
+    if !input.contains n then
+      match c with
+      | .recInfo _ => generated := n :: generated
+      | _ => throwError s!"Unexpected additional declaration {n}"
+  unless checked.constants.toList.length == input.size + generated.length do
+    throwError "Unexpected kernel size"
+  let some (.thmInfo original) := input[directRoot]? | throwError "Missing control"
+  let bad := Declaration.thmDecl {original with name := `ReversalChecked.bad, value := mkSort .zero}
+  match checked.toKernelEnv.addDeclCore 0 bad none with
+  | .ok _ => throwError "Invalid control passed"
+  | .error _ => IO.println "Corrupted proof rejected"
+
+  IO.println s!"Counterexample replayed {input.size} declarations including {proofNames.length} proofs and generated {generated.length} recursors."
+  IO.println ("COUNTER_NAMES " ++ (named input.keys).compress)
