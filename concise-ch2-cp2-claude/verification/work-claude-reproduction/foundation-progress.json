@@ -1,0 +1,37 @@
+{
+  "stage": "Connect the relational table on the model plane to positive reproduction of the cubic kernel.",
+  "previous": "../work-claude-model",
+  "entrypoint": "ClaudeBridge.lean",
+  "goal_complete": false,
+  "modules": 5,
+  "owned_declarations": 141,
+  "explicit_theorems": 90,
+  "explicit_theorems_without_axioms": 90,
+  "theorems_without_Nat_Int_Bool_List": 85,
+  "mathlib": false,
+  "assumed_lean_axioms": [],
+  "kernel_replay": "not run",
+  "earlier_lean_modified": false,
+  "proved": {
+    "dual_iff": "Dual Q e true x y z holds exactly when z is the unit-axis point with coordinate (1 + h x y)^3.",
+    "table_zero": "Q x y holds exactly when the cell (x, y) is labelled by the origin.",
+    "positive_reproduction": "With j, j*j = -1, conj j = -j, a finite positive functional on 31 nodes reproduces the kernel at all projective points.",
+    "real_no_reproduction": "With conj the identity, no linear functional reproduces the kernel at chart points.",
+    "reproduction_selects": "A finite positive reproducing functional forces conj to differ from the identity.",
+    "table_average": "Under a reproducing functional the label at (x, y) is the functional applied to z ↦ K(x,z) K(z,y)."
+  },
+  "mathlib_comparison": {
+    "file": "mathlib-comparison/ClaudeComplexBridge.lean",
+    "axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "complex_measure_reproduction": "A finite measure with labels in ℂ³ satisfies Concise.FourFamilySelection.Reproduces for the cubic kernel.",
+    "real_no_linear_reproduction": "No linear functional reproduces on ℝ."
+  },
+  "open_problems": [
+    "Representation theorem: every relation satisfying Start is the Hermitian plane over its recovered scalars. This would carry the bridge to every source and settle family coverage in the relational layer.",
+    "Existence of a positive reproducing functional for a nontrivial involution without a conjugated square root of -1.",
+    "A reproducing functional supported on the chart. One exists with rational weights but large denominators; not formalised.",
+    "Show that Commute fails over a noncommutative scalar ring, so the quaternionic family is excluded by the start conditions themselves.",
+    "An axiom-free instance of Fld. Unchanged from ../work-claude-model."
+  ],
+  "verification": "python3 -B check_entrypoint.py [--mathlib]; results in audit.json and core-owners.json."
+}

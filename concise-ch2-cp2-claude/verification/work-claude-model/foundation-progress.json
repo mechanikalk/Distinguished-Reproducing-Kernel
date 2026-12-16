@@ -1,0 +1,41 @@
+{
+  "stage": "Construct a source. Prove the start conditions for the Hermitian plane over a field and feed them to the existing equivalences.",
+  "previous": "../work-native-intrinsic-bits",
+  "entrypoint": "ClaudeSource.lean",
+  "goal_complete": false,
+  "modules": 4,
+  "owned_declarations": 165,
+  "explicit_theorems": 126,
+  "explicit_theorems_without_axioms": 126,
+  "theorems_without_Nat_Int_Bool_List": 119,
+  "mathlib": false,
+  "assumed_lean_axioms": [],
+  "kernel_replay": "not run",
+  "input_hypotheses": {
+    "field": "A type F with the laws of Fld: commutative field, involutive automorphism conj, decidable equality, 1 ≠ 0, N(a)+N(b)=0 forces a=b=0, and every N(a)+N(b) is some N(t), where N(a)=a·conj a.",
+    "nothing_else": "No source, probe frame, row condition, path equation or table is an input. Incidence is 1 + x₁·conj y₁ + x₂·conj y₂ = 0 on F × F."
+  },
+  "proved": {
+    "model_start": "Start Q e f o for e=(1,0), f=(0,1), o=(0,0). Reaches no Nat, Int, Bool or List.",
+    "model_tests": "DualTests Q e f o, by dual_tests_start.",
+    "model_source": "A table K with OrbitSource K e f o whose links agree with Q, by orbit_sources.",
+    "model_chart": "IntrinsicChart K e f o and PointLogic K for that table.",
+    "model_return": "Dual Q e true returns exactly at the marks and its links agree with Q.",
+    "model_whole": "WholeComparison (Dual Q e true).",
+    "model_pair": "Dual Q e true and Dual Q e false are partners.",
+    "source_exists": "Some type, table and marks form a source."
+  },
+  "mathlib_comparison": {
+    "file": "mathlib-comparison/ClaudeComplex.lean",
+    "axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "complex_source": "ℂ with complex conjugation is an instance, so a source exists on ℂ × ℂ.",
+    "real_source": "ℝ with the identity is an instance, so the start conditions do not select ℂ."
+  },
+  "open_problems": [
+    "Build an instance of Fld without axioms. Candidate: the Pythagorean closure of ℚ, from core Nat alone. Needs ℚ with honest equality and a decision for squares, the quadratic step, and the union of the tower as one type.",
+    "Run a kernel replay from an empty environment for this package.",
+    "Explain what selects ℂ over ℝ or a smaller field. The start conditions hold over every instance.",
+    "The remaining items in ../work-native-intrinsic-bits/foundation-progress.json are unchanged, except that existence of a source now reduces to the first item here."
+  ],
+  "verification": "python3 -B check_entrypoint.py [--mathlib]; results in audit.json and core-owners.json."
+}
