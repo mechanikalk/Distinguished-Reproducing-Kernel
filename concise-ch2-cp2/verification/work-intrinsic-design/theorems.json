@@ -1,0 +1,786 @@
+[
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.LGm",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F],\n  (∀ (a : F), a† = a) →\n    ∀ {L : (Concise.ClaudeModel.P3 F → F) → F},\n      Concise.ClaudeModel.Linear L →\n        Concise.ClaudeModel.ChartReproduces L →\n          L Concise.ClaudeModel.Gm =\n            Concise.ClaudeModel.four * (Concise.ClaudeModel.four * Concise.ClaudeModel.six)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.LGs",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F],\n  (∀ (a : F), a† = a) →\n    ∀ {L : (Concise.ClaudeModel.P3 F → F) → F},\n      Concise.ClaudeModel.Linear L → Concise.ClaudeModel.ChartReproduces L → L Concise.ClaudeModel.Gs = 𝟘"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.LHm",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F],\n  (∀ (a : F), a† = a) →\n    ∀ {L : (Concise.ClaudeModel.P3 F → F) → F},\n      Concise.ClaudeModel.Linear L →\n        Concise.ClaudeModel.ChartReproduces L →\n          ∀ (y : Concise.ClaudeModel.Pt F),\n            L (Concise.ClaudeModel.Hm y) =\n              Concise.ClaudeModel.four * Concise.ClaudeModel.six * (y.fst * y.snd)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.LHs",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F],\n  (∀ (a : F), a† = a) →\n    ∀ {L : (Concise.ClaudeModel.P3 F → F) → F},\n      Concise.ClaudeModel.Linear L →\n        Concise.ClaudeModel.ChartReproduces L →\n          ∀ (y : Concise.ClaudeModel.Pt F),\n            L (Concise.ClaudeModel.Hs y) = Concise.ClaudeModel.six * (y.fst * y.fst)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.Lr_pos",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (j hlf s : F),\n  Concise.ClaudeModel.PosComb (Concise.ClaudeModel.Lr j hlf s)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.Lr_reproduces",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {j : F},\n  j * j = -𝟙 →\n    j† = -j →\n      ∀ {hlf s : F},\n        Concise.ClaudeModel.two * hlf = 𝟙 →\n          Concise.ClaudeModel.six * s = 𝟙 → Concise.ClaudeModel.Reproduces (Concise.ClaudeModel.Lr j hlf s)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.M6_value",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {j : F},\n  j * j = -𝟙 →\n    j† = -j →\n      ∀ {hlf : F},\n        Concise.ClaudeModel.two * hlf = 𝟙 →\n          ∀ (x y : Concise.ClaudeModel.P3 F),\n            Concise.ClaudeModel.M6 j hlf (Concise.ClaudeModel.tk x y) =\n              Concise.ClaudeModel.six * Concise.ClaudeModel.kk x y"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.PGm",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F],\n  (∀ (a : F), a† = a) →\n    ∀ (z : Concise.ClaudeModel.P3 F),\n      Concise.ClaudeModel.Gm z =\n        Concise.ClaudeModel.four * Concise.ClaudeModel.six * (z.fst * z.snd.fst * z.snd.snd) *\n          (Concise.ClaudeModel.four * Concise.ClaudeModel.six * (z.fst * z.snd.fst * z.snd.snd))"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.PGs",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F],\n  (∀ (a : F), a† = a) →\n    ∀ (z : Concise.ClaudeModel.P3 F),\n      Concise.ClaudeModel.Gs z =\n        Concise.ClaudeModel.six * (z.fst * (z.snd.fst * z.snd.fst)) *\n          (Concise.ClaudeModel.six * (z.fst * (z.snd.snd * z.snd.snd)))"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.PHm",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F],\n  (∀ (a : F), a† = a) →\n    ∀ (y : Concise.ClaudeModel.Pt F) (z : Concise.ClaudeModel.P3 F),\n      Concise.ClaudeModel.Hm y z =\n        Concise.ClaudeModel.four * Concise.ClaudeModel.six * (z.fst * z.snd.fst * z.snd.snd) *\n          Concise.ClaudeModel.kk z (Concise.ClaudeModel.up y)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.PHs",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F],\n  (∀ (a : F), a† = a) →\n    ∀ (y : Concise.ClaudeModel.Pt F) (z : Concise.ClaudeModel.P3 F),\n      Concise.ClaudeModel.Hs y z =\n        Concise.ClaudeModel.six * (z.fst * (z.snd.fst * z.snd.fst)) *\n          Concise.ClaudeModel.kk z (Concise.ClaudeModel.up y)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.Q_iff_kernel",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (x y : Concise.ClaudeModel.Pt F),\n  Concise.ClaudeModel.Q x y ↔ Concise.ClaudeModel.kk (Concise.ClaudeModel.up x) (Concise.ClaudeModel.up y) = 𝟘"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.aux1",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (A B u v U V : F),\n  U * V = -(u * v) → (A + -U) * (B + V) + (A + U) * (B + -V) = Concise.ClaudeModel.two * (A * B + u * v)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.aux2",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (A B u v U V : F),\n  U * U = -(u * u) →\n    V * V = -(v * v) →\n      U * V = -(u * v) →\n        (A + -U) * (A + -U) * ((B + V) * (B + V)) + (A + U) * (A + U) * ((B + -V) * (B + -V)) =\n          Concise.ClaudeModel.two *\n            (A * A * (B * B) +\n              (-(A * A * (v * v)) +\n                (-(B * B * (u * u)) + (u * u * (v * v) + Concise.ClaudeModel.four * (A * B * (u * v))))))"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.aux3",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (A B u v U V : F),\n  U * U = -(u * u) →\n    V * V = -(v * v) →\n      U * V = -(u * v) →\n        Concise.ClaudeModel.cu (A + -U) * Concise.ClaudeModel.cu (B + V) +\n            Concise.ClaudeModel.cu (A + U) * Concise.ClaudeModel.cu (B + -V) =\n          Concise.ClaudeModel.two *\n            (Concise.ClaudeModel.cu A * Concise.ClaudeModel.cu B +\n              (-(Concise.ClaudeModel.three * (Concise.ClaudeModel.cu A * B * (v * v))) +\n                (-(Concise.ClaudeModel.three * (A * Concise.ClaudeModel.cu B * (u * u))) +\n                  (Concise.ClaudeModel.nine * (A * B * (u * u * (v * v))) +\n                    (Concise.ClaudeModel.nine * (A * A * (B * B) * (u * v)) +\n                      (-(Concise.ClaudeModel.three * (A * A * (u * (v * v * v)))) +\n                        (-(Concise.ClaudeModel.three * (B * B * (u * u * u * v))) +\n                          Concise.ClaudeModel.cu u * Concise.ClaudeModel.cu v)))))))"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.cneg",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F], (-𝟙)† = -𝟙"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.comb3",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (c a1 a2 a3 : F),\n  𝟙 * a1 + (𝟙 * a2 + c * a3) = a1 + a2 + c * a3"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.comb3B",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (c a1 a2 a3 B : F),\n  𝟙 * (a1 * B) + (𝟙 * (a2 * B) + c * (a3 * B)) = (a1 + a2 + c * a3) * B"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.comb3C",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (c C a1 a2 a3 : F),\n  𝟙 * (C * a1) + (𝟙 * (C * a2) + c * (C * a3)) = C * (a1 + a2 + c * a3)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.comb4",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (a1 a2 a3 a4 : F),\n  𝟙 * a1 + (-𝟙 * a2 + (-𝟙 * a3 + 𝟙 * a4)) = a1 + -a2 + -a3 + a4"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.comb4B",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (a1 a2 a3 a4 B : F),\n  𝟙 * (a1 * B) + (-𝟙 * (a2 * B) + (-𝟙 * (a3 * B) + 𝟙 * (a4 * B))) = (a1 + -a2 + -a3 + a4) * B"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.comb4C",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (C a1 a2 a3 a4 : F),\n  𝟙 * (C * a1) + (-𝟙 * (C * a2) + (-𝟙 * (C * a3) + 𝟙 * (C * a4))) = C * (a1 + -a2 + -a3 + a4)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.conj_not_id",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {j : F}, j * j = -𝟙 → j† = -j → ¬∀ (a : F), a† = a"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.evS01",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {j : F},\n  j * j = -𝟙 →\n    j† = -j →\n      ∀ (x y : Concise.ClaudeModel.P3 F),\n        Concise.ClaudeModel.S01 j (Concise.ClaudeModel.tk x y) =\n          Concise.ClaudeModel.four *\n            (Concise.ClaudeModel.cu x.fst * Concise.ClaudeModel.cu y.fst† +\n              (Concise.ClaudeModel.nine * (x.fst * x.fst * (y.fst† * y.fst†) * (x.snd.fst * y.snd.fst†)) +\n                (Concise.ClaudeModel.nine *\n                    (x.fst * y.fst† * (x.snd.fst * x.snd.fst * (y.snd.fst† * y.snd.fst†))) +\n                  Concise.ClaudeModel.cu x.snd.fst * Concise.ClaudeModel.cu y.snd.fst†)))"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.evS012",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {j : F},\n  j * j = -𝟙 →\n    j† = -j →\n      ∀ (x y : Concise.ClaudeModel.P3 F),\n        Concise.ClaudeModel.S012 j (Concise.ClaudeModel.tk x y) =\n          Concise.ClaudeModel.four *\n            (Concise.ClaudeModel.four *\n                (Concise.ClaudeModel.cu x.fst * Concise.ClaudeModel.cu y.fst† +\n                  (Concise.ClaudeModel.nine * (x.fst * x.fst * (y.fst† * y.fst†) * (x.snd.fst * y.snd.fst†)) +\n                    (Concise.ClaudeModel.nine *\n                        (x.fst * y.fst† * (x.snd.fst * x.snd.fst * (y.snd.fst† * y.snd.fst†))) +\n                      Concise.ClaudeModel.cu x.snd.fst * Concise.ClaudeModel.cu y.snd.fst†))) +\n              (Concise.ClaudeModel.nine *\n                  (Concise.ClaudeModel.four *\n                      (x.fst * x.fst * (y.fst† * y.fst†) +\n                        (Concise.ClaudeModel.four * (x.fst * y.fst† * (x.snd.fst * y.snd.fst†)) +\n                          x.snd.fst * x.snd.fst * (y.snd.fst† * y.snd.fst†))) *\n                    (x.snd.snd * y.snd.snd†)) +\n                (Concise.ClaudeModel.nine *\n                    (Concise.ClaudeModel.four * (x.fst * y.fst† + x.snd.fst * y.snd.fst†) *\n                      (x.snd.snd * x.snd.snd * (y.snd.snd† * y.snd.snd†))) +\n                  Concise.ClaudeModel.four *\n                    (Concise.ClaudeModel.cu x.snd.snd * Concise.ClaudeModel.cu y.snd.snd†))))"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.evS02",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {j : F},\n  j * j = -𝟙 →\n    j† = -j →\n      ∀ (x y : Concise.ClaudeModel.P3 F),\n        Concise.ClaudeModel.S02 j (Concise.ClaudeModel.tk x y) =\n          Concise.ClaudeModel.four *\n            (Concise.ClaudeModel.cu x.fst * Concise.ClaudeModel.cu y.fst† +\n              (Concise.ClaudeModel.nine * (x.fst * x.fst * (y.fst† * y.fst†) * (x.snd.snd * y.snd.snd†)) +\n                (Concise.ClaudeModel.nine *\n                    (x.fst * y.fst† * (x.snd.snd * x.snd.snd * (y.snd.snd† * y.snd.snd†))) +\n                  Concise.ClaudeModel.cu x.snd.snd * Concise.ClaudeModel.cu y.snd.snd†)))"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.evS12",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {j : F},\n  j * j = -𝟙 →\n    j† = -j →\n      ∀ (x y : Concise.ClaudeModel.P3 F),\n        Concise.ClaudeModel.S12 j (Concise.ClaudeModel.tk x y) =\n          Concise.ClaudeModel.four *\n            (Concise.ClaudeModel.cu x.snd.fst * Concise.ClaudeModel.cu y.snd.fst† +\n              (Concise.ClaudeModel.nine *\n                  (x.snd.fst * x.snd.fst * (y.snd.fst† * y.snd.fst†) * (x.snd.snd * y.snd.snd†)) +\n                (Concise.ClaudeModel.nine *\n                    (x.snd.fst * y.snd.fst† * (x.snd.snd * x.snd.snd * (y.snd.snd† * y.snd.snd†))) +\n                  Concise.ClaudeModel.cu x.snd.snd * Concise.ClaudeModel.cu y.snd.snd†)))"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.jj",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {j : F}, j * j = -𝟙 → ∀ (u v : F), j * u * (j * v) = -(u * v)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.kA",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F],\n  (∀ (a : F), a† = a) →\n    ∀ (s t : F) (z : Concise.ClaudeModel.P3 F),\n      Concise.ClaudeModel.kk (Concise.ClaudeModel.up (s, t)) z =\n        Concise.ClaudeModel.cu (z.fst + s * z.snd.fst + t * z.snd.snd)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.kB",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F],\n  (∀ (a : F), a† = a) →\n    ∀ (s t : F) (z : Concise.ClaudeModel.P3 F),\n      Concise.ClaudeModel.kk z (Concise.ClaudeModel.up (s, t)) =\n        Concise.ClaudeModel.cu (z.fst + s * z.snd.fst + t * z.snd.snd)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.kV",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F],\n  (∀ (a : F), a† = a) →\n    ∀ (s t : F) (y : Concise.ClaudeModel.Pt F),\n      Concise.ClaudeModel.kk (Concise.ClaudeModel.up (s, t)) (Concise.ClaudeModel.up y) =\n        Concise.ClaudeModel.cu (𝟙 + s * y.fst + t * y.snd)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.kk_up",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (x y : Concise.ClaudeModel.Pt F),\n  Concise.ClaudeModel.kk (Concise.ClaudeModel.up x) (Concise.ClaudeModel.up y) =\n    Concise.ClaudeModel.cu (𝟙 + Concise.ClaudeModel.h x y)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.lin3",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {L : (Concise.ClaudeModel.P3 F → F) → F},\n  Concise.ClaudeModel.Linear L →\n    ∀ (c1 c2 c3 : F) (g1 g2 g3 : Concise.ClaudeModel.P3 F → F),\n      (L fun z => c1 * g1 z + (c2 * g2 z + c3 * g3 z)) = c1 * L g1 + (c2 * L g2 + c3 * L g3)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.lin4",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {L : (Concise.ClaudeModel.P3 F → F) → F},\n  Concise.ClaudeModel.Linear L →\n    ∀ (c1 c2 c3 c4 : F) (g1 g2 g3 g4 : Concise.ClaudeModel.P3 F → F),\n      (L fun z => c1 * g1 z + (c2 * g2 z + (c3 * g3 z + c4 * g4 z))) =\n        c1 * L g1 + (c2 * L g2 + (c3 * L g3 + c4 * L g4))"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.mixed",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (a b c : F),\n  Concise.ClaudeModel.cu (a + 𝟙 * b + 𝟙 * c) + -Concise.ClaudeModel.cu (a + 𝟙 * b + -𝟙 * c) +\n        -Concise.ClaudeModel.cu (a + -𝟙 * b + 𝟙 * c) +\n      Concise.ClaudeModel.cu (a + -𝟙 * b + -𝟙 * c) =\n    Concise.ClaudeModel.four * Concise.ClaudeModel.six * (a * b * c)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.node1",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (x y : Concise.ClaudeModel.P3 F),\n  Concise.ClaudeModel.tk x y (𝟙, 𝟘, 𝟘) +\n      (Concise.ClaudeModel.tk x y (𝟘, 𝟙, 𝟘) + Concise.ClaudeModel.tk x y (𝟘, 𝟘, 𝟙)) =\n    Concise.ClaudeModel.cu x.fst * Concise.ClaudeModel.cu y.fst† +\n      (Concise.ClaudeModel.cu x.snd.fst * Concise.ClaudeModel.cu y.snd.fst† +\n        Concise.ClaudeModel.cu x.snd.snd * Concise.ClaudeModel.cu y.snd.snd†)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.node2a",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (x y : Concise.ClaudeModel.P3 F) (e eb : F),\n  e† = eb →\n    Concise.ClaudeModel.tk x y (𝟙, e, 𝟘) =\n      Concise.ClaudeModel.cu (x.fst + eb * x.snd.fst) * Concise.ClaudeModel.cu (y.fst† + e * y.snd.fst†)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.node2b",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (x y : Concise.ClaudeModel.P3 F) (e eb : F),\n  e† = eb →\n    Concise.ClaudeModel.tk x y (𝟙, 𝟘, e) =\n      Concise.ClaudeModel.cu (x.fst + eb * x.snd.snd) * Concise.ClaudeModel.cu (y.fst† + e * y.snd.snd†)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.node2c",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (x y : Concise.ClaudeModel.P3 F) (e eb : F),\n  e† = eb →\n    Concise.ClaudeModel.tk x y (𝟘, 𝟙, e) =\n      Concise.ClaudeModel.cu (x.snd.fst + eb * x.snd.snd) *\n        Concise.ClaudeModel.cu (y.snd.fst† + e * y.snd.snd†)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.node3",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (x y : Concise.ClaudeModel.P3 F) (e1 eb1 e2 eb2 : F),\n  e1† = eb1 →\n    e2† = eb2 →\n      Concise.ClaudeModel.tk x y (𝟙, e1, e2) =\n        Concise.ClaudeModel.cu (x.fst + eb1 * x.snd.fst + eb2 * x.snd.snd) *\n          Concise.ClaudeModel.cu (y.fst† + e1 * y.snd.fst† + e2 * y.snd.snd†)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.ph1",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {j : F},\n  j * j = -𝟙 →\n    ∀ {jb : F},\n      jb = -j →\n        ∀ (A B u v : F),\n          (A + 𝟙 * u) * (B + 𝟙 * v) +\n              ((A + -𝟙 * u) * (B + -𝟙 * v) + ((A + jb * u) * (B + j * v) + (A + -jb * u) * (B + -j * v))) =\n            Concise.ClaudeModel.four * (A * B + u * v)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.ph2",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {j : F},\n  j * j = -𝟙 →\n    ∀ {jb : F},\n      jb = -j →\n        ∀ (A B u v : F),\n          (A + 𝟙 * u) * (A + 𝟙 * u) * ((B + 𝟙 * v) * (B + 𝟙 * v)) +\n              ((A + -𝟙 * u) * (A + -𝟙 * u) * ((B + -𝟙 * v) * (B + -𝟙 * v)) +\n                ((A + jb * u) * (A + jb * u) * ((B + j * v) * (B + j * v)) +\n                  (A + -jb * u) * (A + -jb * u) * ((B + -j * v) * (B + -j * v)))) =\n            Concise.ClaudeModel.four *\n              (A * A * (B * B) + (Concise.ClaudeModel.four * (A * B * (u * v)) + u * u * (v * v)))"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.ph3",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {j : F},\n  j * j = -𝟙 →\n    ∀ {jb : F},\n      jb = -j →\n        ∀ (A B u v : F),\n          Concise.ClaudeModel.cu (A + 𝟙 * u) * Concise.ClaudeModel.cu (B + 𝟙 * v) +\n              (Concise.ClaudeModel.cu (A + -𝟙 * u) * Concise.ClaudeModel.cu (B + -𝟙 * v) +\n                (Concise.ClaudeModel.cu (A + jb * u) * Concise.ClaudeModel.cu (B + j * v) +\n                  Concise.ClaudeModel.cu (A + -jb * u) * Concise.ClaudeModel.cu (B + -j * v))) =\n            Concise.ClaudeModel.four *\n              (Concise.ClaudeModel.cu A * Concise.ClaudeModel.cu B +\n                (Concise.ClaudeModel.nine * (A * A * (B * B) * (u * v)) +\n                  (Concise.ClaudeModel.nine * (A * B * (u * u * (v * v))) +\n                    Concise.ClaudeModel.cu u * Concise.ClaudeModel.cu v)))"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.positive_reproduction",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {j : F},\n  j * j = -𝟙 → j† = -j → ∃ L, Concise.ClaudeModel.PosComb L ∧ Concise.ClaudeModel.Reproduces L"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.quarter",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {hlf : F},\n  Concise.ClaudeModel.two * hlf = 𝟙 →\n    ∀ (X Y Z : F),\n      hlf * hlf *\n          (Concise.ClaudeModel.four * X + (Concise.ClaudeModel.four * Y + Concise.ClaudeModel.four * Z)) =\n        X + (Y + Z)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.real_no_positive_reproduction",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F],\n  (∀ (a : F), a† = a) → ¬∃ L, Concise.ClaudeModel.PosComb L ∧ Concise.ClaudeModel.Reproduces L"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.real_no_reproduction",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F],\n  (∀ (a : F), a† = a) →\n    ∀ {L : (Concise.ClaudeModel.P3 F → F) → F},\n      Concise.ClaudeModel.Linear L → ¬Concise.ClaudeModel.ChartReproduces L"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.regroup",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (C1 C2 C3 C4 Q1 Q2 Q3 Q4 R1 R2 R3 R4 m n w : F),\n  Concise.ClaudeModel.four *\n        (C1 + (Concise.ClaudeModel.nine * (Q1 * m) + (Concise.ClaudeModel.nine * (R1 * n) + w))) +\n      (Concise.ClaudeModel.four *\n          (C2 + (Concise.ClaudeModel.nine * (Q2 * m) + (Concise.ClaudeModel.nine * (R2 * n) + w))) +\n        (Concise.ClaudeModel.four *\n            (C3 + (Concise.ClaudeModel.nine * (Q3 * m) + (Concise.ClaudeModel.nine * (R3 * n) + w))) +\n          Concise.ClaudeModel.four *\n            (C4 + (Concise.ClaudeModel.nine * (Q4 * m) + (Concise.ClaudeModel.nine * (R4 * n) + w))))) =\n    Concise.ClaudeModel.four *\n      (C1 + (C2 + (C3 + C4)) +\n        (Concise.ClaudeModel.nine * ((Q1 + (Q2 + (Q3 + Q4))) * m) +\n          (Concise.ClaudeModel.nine * ((R1 + (R2 + (R3 + R4))) * n) + Concise.ClaudeModel.four * w)))"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.second1",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (a b c : F),\n  Concise.ClaudeModel.cu (a + 𝟙 * b + 𝟘 * c) + Concise.ClaudeModel.cu (a + -𝟙 * b + 𝟘 * c) +\n      -Concise.ClaudeModel.two * Concise.ClaudeModel.cu (a + 𝟘 * b + 𝟘 * c) =\n    Concise.ClaudeModel.six * (a * (b * b))"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.second2",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (a b c : F),\n  Concise.ClaudeModel.cu (a + 𝟘 * b + 𝟙 * c) + Concise.ClaudeModel.cu (a + 𝟘 * b + -𝟙 * c) +\n      -Concise.ClaudeModel.two * Concise.ClaudeModel.cu (a + 𝟘 * b + 𝟘 * c) =\n    Concise.ClaudeModel.six * (a * (c * c))"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.self_conj_inv",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {n e : F}, n† = n → n * e = 𝟙 → e† = e"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.six_ne",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F], Concise.ClaudeModel.six ≠ 𝟘"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.sixteenth",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {hlf : F},\n  Concise.ClaudeModel.two * hlf = 𝟙 →\n    ∀ (X1 X2 X3 m n w : F),\n      hlf * hlf *\n          (hlf * hlf *\n            (Concise.ClaudeModel.four *\n              (Concise.ClaudeModel.four * X1 +\n                (Concise.ClaudeModel.nine * (Concise.ClaudeModel.four * X2 * m) +\n                  (Concise.ClaudeModel.nine * (Concise.ClaudeModel.four * X3 * n) +\n                    Concise.ClaudeModel.four * w))))) =\n        X1 + (Concise.ClaudeModel.nine * (X2 * m) + (Concise.ClaudeModel.nine * (X3 * n) + w))"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.three_ne",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F], Concise.ClaudeModel.three ≠ 𝟘"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.two_ne",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F], Concise.ClaudeModel.two ≠ 𝟘"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeRing",
+    "name": "Concise.ClaudeModel.xring_probe",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (a b c d : F),\n  (a * a† + b * b†) * (c * c† + d * d†) =\n    (a * c† + b * d†) * (a * c† + b * d†)† + (a * d + -(b * c)) * (a * d + -(b * c))†"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignBridge",
+    "name": "Concise.ClaudeModel.Design.chart_iff",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {A : (Concise.ClaudeModel.Pt F → F) → F},\n  Concise.ClaudeModel.Design.Positive A →\n    (Concise.ClaudeModel.Design.AverageLaw Concise.FieldModel.compactPoint A ↔\n      Concise.ClaudeModel.ChartReproduces fun f => A fun z => f (Concise.ClaudeModel.up z))"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignMoment",
+    "name": "Concise.ClaudeModel.Design.chart_kernel",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (s t : F) (z : Concise.ClaudeModel.P3 F),\n  Concise.ClaudeModel.kk (Concise.ClaudeModel.up (s, t)) z =\n    Concise.ClaudeModel.cu (z.fst† + s * z.snd.fst† + t * z.snd.snd†)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignNodes",
+    "name": "Concise.ClaudeModel.Design.first_pair",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {y : F},\n  y * y† = 𝟙 → Concise.ClaudeModel.Design.first (𝟘, 𝟙, y) ≠ 𝟘"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignNodes",
+    "name": "Concise.ClaudeModel.Design.first_unit",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {x y : F},\n  x = 𝟘 ∨ x * x† = 𝟙 → y = 𝟘 ∨ y * y† = 𝟙 → Concise.ClaudeModel.Design.first (𝟙, x, y) ≠ 𝟘"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignMoment",
+    "name": "Concise.ClaudeModel.Design.fixed_moments",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (z : Concise.ClaudeModel.P3 F),\n  (z.snd.fst† * z.snd.snd)† = z.snd.fst† * z.snd.snd →\n    Concise.ClaudeModel.Gm z = Concise.ClaudeModel.four * Concise.ClaudeModel.four * Concise.ClaudeModel.Gs z"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignChart",
+    "name": "Concise.ClaudeModel.Design.flip_hh",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (x y : Concise.ClaudeModel.P3 F),\n  (Concise.ClaudeModel.hh x y)† = Concise.ClaudeModel.hh y x"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignBridge",
+    "name": "Concise.ClaudeModel.Design.forced_asymmetry",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {A : (Concise.ClaudeModel.Pt F → F) → F},\n  Concise.ClaudeModel.Design.Positive A →\n    Concise.ClaudeModel.Design.AverageLaw Concise.FieldModel.compactPoint A →\n      (∃ x y, Concise.FieldModel.compactPoint x y ≠ Concise.FieldModel.compactPoint y x) ∧\n        ∃ i w,\n          Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.PlaneAt\n            (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links\n              (Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries\n                Concise.FieldModel.compactPoint))\n            Concise.ClaudeModel.pe Concise.ClaudeModel.pf Concise.ClaudeModel.po i w"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignMoment",
+    "name": "Concise.ClaudeModel.Design.mixed_image",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {L : (Concise.ClaudeModel.P3 F → F) → F},\n  Concise.ClaudeModel.Linear L →\n    Concise.ClaudeModel.ChartReproduces L →\n      ∀ (y : Concise.ClaudeModel.Pt F),\n        L (Concise.ClaudeModel.Hm y) = Concise.ClaudeModel.four * Concise.ClaudeModel.six * (y.fst† * y.snd†)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignMoment",
+    "name": "Concise.ClaudeModel.Design.mixed_sample",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (y : Concise.ClaudeModel.Pt F) (z : Concise.ClaudeModel.P3 F),\n  Concise.ClaudeModel.Hm y z =\n    Concise.ClaudeModel.four * Concise.ClaudeModel.six * (z.fst† * z.snd.fst† * z.snd.snd†) *\n      Concise.ClaudeModel.kk z (Concise.ClaudeModel.up y)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignMoment",
+    "name": "Concise.ClaudeModel.Design.moments_differ",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {L : (Concise.ClaudeModel.P3 F → F) → F},\n  Concise.ClaudeModel.Linear L →\n    Concise.ClaudeModel.ChartReproduces L →\n      L Concise.ClaudeModel.Gm ≠\n        L fun z => Concise.ClaudeModel.four * Concise.ClaudeModel.four * Concise.ClaudeModel.Gs z"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignMove",
+    "name": "Concise.ClaudeModel.Design.move_to_right",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (x y : Concise.ClaudeModel.P3 F),\n  Concise.ClaudeModel.kk (Concise.ClaudeModel.Design.rotate x) y =\n    Concise.ClaudeModel.kk x (Concise.ClaudeModel.Design.rotate y)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignMove",
+    "name": "Concise.ClaudeModel.Design.moved",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (v : Concise.ClaudeModel.P3 F),\n  Concise.ClaudeModel.Design.first v ≠ 𝟘 → (Concise.ClaudeModel.Design.rotate v).fst ≠ 𝟘"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignMoment",
+    "name": "Concise.ClaudeModel.Design.moved_scalar",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {L : (Concise.ClaudeModel.P3 F → F) → F},\n  Concise.ClaudeModel.PosComb L → Concise.ClaudeModel.ChartReproduces L → ∃ a, a† ≠ a"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignNodes",
+    "name": "Concise.ClaudeModel.Design.nodes",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {j : F},\n  j * j = -𝟙 →\n    j† = -j →\n      ∀ (a b : F) (f g : Concise.ClaudeModel.P3 F → F),\n        (∀ (z : Concise.ClaudeModel.P3 F), Concise.ClaudeModel.Design.first z ≠ 𝟘 → f z = g z) →\n          Concise.ClaudeModel.Lr j a b f = Concise.ClaudeModel.Lr j a b g"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignChart",
+    "name": "Concise.ClaudeModel.Design.normalized_value",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (x v y : Concise.ClaudeModel.P3 F),\n  v.fst ≠ 𝟘 →\n    Concise.ClaudeModel.cu v.fst * (Concise.ClaudeModel.cu v.fst)† *\n        (Concise.ClaudeModel.kk x (Concise.ClaudeModel.up (Concise.ClaudeModel.Design.normalize v)) *\n          Concise.ClaudeModel.kk (Concise.ClaudeModel.up (Concise.ClaudeModel.Design.normalize v)) y) =\n      Concise.ClaudeModel.kk x v * Concise.ClaudeModel.kk v y"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignBridge",
+    "name": "Concise.ClaudeModel.Design.of_loop",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (x : Concise.ClaudeModel.Pt F),\n  Concise.FieldModel.compactPoint (Concise.FieldModel.compactPoint x Concise.ClaudeModel.pe)\n        (Concise.FieldModel.compactPoint Concise.ClaudeModel.pe x) =\n      Concise.ClaudeModel.po →\n    ∃ A,\n      Concise.ClaudeModel.Design.Positive A ∧\n        Concise.ClaudeModel.Design.AverageLaw Concise.FieldModel.compactPoint A ∧\n          ∀ (u v : Concise.ClaudeModel.P3 F),\n            (A fun z =>\n                Concise.ClaudeModel.kk u (Concise.ClaudeModel.up z) *\n                  Concise.ClaudeModel.kk (Concise.ClaudeModel.up z) v) =\n              Concise.ClaudeModel.kk u v"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignBridge",
+    "name": "Concise.ClaudeModel.Design.of_readout",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F]\n  {U : Concise.ClaudeModel.Pt F → Concise.ClaudeModel.Pt F → Prop},\n  Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.RankTest.Readout\n      Concise.FieldModel.compactPoint Concise.ClaudeModel.pe Concise.ClaudeModel.po U →\n    ∃ A,\n      Concise.ClaudeModel.Design.Positive A ∧\n        Concise.ClaudeModel.Design.AverageLaw Concise.FieldModel.compactPoint A"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignChart",
+    "name": "Concise.ClaudeModel.Design.on_projective",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {A : (Concise.ClaudeModel.Pt F → F) → F},\n  Concise.ClaudeModel.Design.Positive A →\n    Concise.ClaudeModel.PosComb fun f => A fun z => f (Concise.ClaudeModel.up z)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignNodes",
+    "name": "Concise.ClaudeModel.Design.phase_congr",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {j : F},\n  j * j = -𝟙 →\n    j† = -j →\n      ∀ (N : F → (Concise.ClaudeModel.P3 F → F) → F) (f g : Concise.ClaudeModel.P3 F → F),\n        (∀ (x : F), x * x† = 𝟙 → N x f = N x g) →\n          Concise.ClaudeModel.ph4 j N f = Concise.ClaudeModel.ph4 j N g"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignNodes",
+    "name": "Concise.ClaudeModel.Design.phase_gap",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {x : F},\n  x = 𝟘 ∨ x * x† = 𝟙 → ∃ u, u * u† = Concise.ClaudeModel.two + -x + -x†"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignMove",
+    "name": "Concise.ClaudeModel.Design.positive",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (j : F),\n  Concise.ClaudeModel.Design.Positive (Concise.ClaudeModel.Design.average j)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignEntry",
+    "name": "Concise.ClaudeModel.Design.positive_gap",
+    "type": "Concise.ClaudeModel.Design.Gap"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignBridge",
+    "name": "Concise.ClaudeModel.Design.positive_table",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {j : F},\n  j * j = -𝟙 →\n    j† = -j →\n      Concise.ClaudeModel.Design.Positive (Concise.ClaudeModel.Design.average j) ∧\n        Concise.ClaudeModel.Design.AverageLaw Concise.FieldModel.compactPoint\n          (Concise.ClaudeModel.Design.average j)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignEntry",
+    "name": "Concise.ClaudeModel.Design.recorded_gap",
+    "type": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.VerifiedBit\n    Concise.FieldModel.constructedTable Concise.ClaudeModel.Design.Gap ∧\n  ∀ (Y : Type) (T : Y → Y → Y → Prop),\n    Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison\n        T →\n      (∃ R a b c, Concise.NativeIncidenceDiagram.LocalBook.Profile.RealizesKernel R a b c T) →\n        Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.VerifiedBit\n          T Concise.ClaudeModel.Design.Gap"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignMove",
+    "name": "Concise.ClaudeModel.Design.reproduce",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {j : F},\n  j * j = -𝟙 →\n    j† = -j →\n      ∀ (x y : Concise.ClaudeModel.P3 F),\n        (Concise.ClaudeModel.Design.average j fun w =>\n            Concise.ClaudeModel.kk x (Concise.ClaudeModel.up w) *\n              Concise.ClaudeModel.kk (Concise.ClaudeModel.up w) y) =\n          Concise.ClaudeModel.kk x y"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignChart",
+    "name": "Concise.ClaudeModel.Design.respects",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {A : (Concise.ClaudeModel.Pt F → F) → F},\n  Concise.ClaudeModel.Design.Positive A →\n    ∀ (f g : Concise.ClaudeModel.Pt F → F), (∀ (z : Concise.ClaudeModel.Pt F), f z = g z) → A f = A g"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignRotation",
+    "name": "Concise.ClaudeModel.Design.rotate_hh",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (x y : Concise.ClaudeModel.P3 F),\n  Concise.ClaudeModel.hh (Concise.ClaudeModel.Design.rotate x) (Concise.ClaudeModel.Design.rotate y) =\n    Concise.ClaudeModel.hh x y"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignMove",
+    "name": "Concise.ClaudeModel.Design.rotate_kk",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (x y : Concise.ClaudeModel.P3 F),\n  Concise.ClaudeModel.kk (Concise.ClaudeModel.Design.rotate x) (Concise.ClaudeModel.Design.rotate y) =\n    Concise.ClaudeModel.kk x y"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignRotation",
+    "name": "Concise.ClaudeModel.Design.rotate_rotate",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (x : Concise.ClaudeModel.P3 F),\n  Concise.ClaudeModel.Design.rotate (Concise.ClaudeModel.Design.rotate x) = x"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignChart",
+    "name": "Concise.ClaudeModel.Design.scale_left",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (v y : Concise.ClaudeModel.P3 F),\n  v.fst ≠ 𝟘 →\n    Concise.ClaudeModel.hh v y =\n      v.fst * Concise.ClaudeModel.hh (Concise.ClaudeModel.up (Concise.ClaudeModel.Design.normalize v)) y"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignMoment",
+    "name": "Concise.ClaudeModel.Design.second_image",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {L : (Concise.ClaudeModel.P3 F → F) → F},\n  Concise.ClaudeModel.Linear L →\n    Concise.ClaudeModel.ChartReproduces L →\n      ∀ (y : Concise.ClaudeModel.Pt F),\n        L (Concise.ClaudeModel.Hs y) = Concise.ClaudeModel.six * (y.fst† * y.fst†)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignMoment",
+    "name": "Concise.ClaudeModel.Design.second_sample",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (y : Concise.ClaudeModel.Pt F) (z : Concise.ClaudeModel.P3 F),\n  Concise.ClaudeModel.Hs y z =\n    Concise.ClaudeModel.six * (z.fst† * (z.snd.fst† * z.snd.fst†)) *\n      Concise.ClaudeModel.kk z (Concise.ClaudeModel.up y)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignMoment",
+    "name": "Concise.ClaudeModel.Design.separate_sample",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {L : (Concise.ClaudeModel.P3 F → F) → F},\n  Concise.ClaudeModel.PosComb L → ∀ (f g : Concise.ClaudeModel.P3 F → F), L f ≠ L g → ∃ z, f z ≠ g z"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignRotation",
+    "name": "Concise.ClaudeModel.Design.seven_ne",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F], Concise.ClaudeModel.Design.seven ≠ 𝟘"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "DesignChart",
+    "name": "Concise.ClaudeModel.Design.transported",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {L : (Concise.ClaudeModel.P3 F → F) → F},\n  Concise.ClaudeModel.PosComb L →\n    ∀ (point : Concise.ClaudeModel.P3 F → Concise.ClaudeModel.Pt F) (weight : Concise.ClaudeModel.P3 F → F),\n      Concise.ClaudeModel.Design.Positive (Concise.ClaudeModel.Design.transport L point weight)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.Linear.add",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {L : (Concise.ClaudeModel.P3 F → F) → F},\n  Concise.ClaudeModel.Linear L → ∀ (g g' : Concise.ClaudeModel.P3 F → F), (L fun z => g z + g' z) = L g + L g'"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.Linear.ext",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {L : (Concise.ClaudeModel.P3 F → F) → F},\n  Concise.ClaudeModel.Linear L →\n    ∀ (g g' : Concise.ClaudeModel.P3 F → F), (∀ (z : Concise.ClaudeModel.P3 F), g z = g' z) → L g = L g'"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.Linear.smul",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {L : (Concise.ClaudeModel.P3 F → F) → F},\n  Concise.ClaudeModel.Linear L → ∀ (c : F) (g : Concise.ClaudeModel.P3 F → F), (L fun z => c * g z) = c * L g"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.PosComb.brecOn",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F]\n  {motive : (a : (Concise.ClaudeModel.P3 F → F) → F) → Concise.ClaudeModel.PosComb a → Prop}\n  {a : (Concise.ClaudeModel.P3 F → F) → F} (t : Concise.ClaudeModel.PosComb a),\n  (∀ (a : (Concise.ClaudeModel.P3 F → F) → F) (t : Concise.ClaudeModel.PosComb a),\n      Concise.ClaudeModel.PosComb.below t → motive a t) →\n    motive a t"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.PosComb.linear",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {L : (Concise.ClaudeModel.P3 F → F) → F},\n  Concise.ClaudeModel.PosComb L → Concise.ClaudeModel.Linear L"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeDesign",
+    "name": "Concise.ClaudeModel.PosComb.ph4",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] (j : F) {N : F → (Concise.ClaudeModel.P3 F → F) → F},\n  (∀ (e : F), Concise.ClaudeModel.PosComb (N e)) → Concise.ClaudeModel.PosComb (Concise.ClaudeModel.ph4 j N)"
+  },
+  {
+    "axioms": [],
+    "is_theorem": true,
+    "kind": "theorem",
+    "module": "ClaudeReproduce",
+    "name": "Concise.ClaudeModel.Reproduces.chart",
+    "type": "∀ {F : Type} [inst : Concise.ClaudeModel.Fld F] {L : (Concise.ClaudeModel.P3 F → F) → F},\n  Concise.ClaudeModel.Reproduces L → Concise.ClaudeModel.ChartReproduces L"
+  }
+]

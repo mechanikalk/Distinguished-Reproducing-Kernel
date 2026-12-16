@@ -1,0 +1,150 @@
+"""Validate saved coverage and render the actual elaborated statements."""
+from pathlib import Path
+import hashlib
+import json
+import re
+
+root = Path(__file__).resolve().parent
+report = json.loads((root / 'frame-audit.json').read_text())
+
+def require(valid, label):
+    if not valid:
+        raise ValueError(label)
+
+require(not report['imports'] and not report['trust'], "kernel configuration")
+require(report['checked'] == len(report['terms']) + report['generated'], "kernel size")
+require(len(set(report['terms'])) == len(report['terms']), "duplicate dependency")
+require(not set(report['excluded']).intersection(report['owners']), "forbidden module")
+require(not any(s.startswith(('Mathlib', 'Drk', 'sorryAx')) for s in report['owners'] + report['terms']), "blocked dependency")
+require(report['control_rejected'] and len(report['memberships']) == 2, "kernel control and memberships")
+rows = report['rows']
+traces = {t['root']: t for t in report['traces']}
+require(len(rows) == report['declarations'] == len(traces), "declaration size")
+require({t['name'] for t in rows} == set(traces), "trace mismatch")
+require(not any(t['axioms'] for t in rows), "axiom dependency")
+require(sum(t['is_theorem'] for t in rows) == report['theorems'] == 748, "theorem coverage")
+
+ray_roots = {t['name'] for t in rows if t['is_theorem'] and t['module'].startswith("Ray") and t['module'] != 'RayModels'}
+require(len(ray_roots) == 59 and ray_roots.issubset(report['ray_core']), "ray core coverage")
+require(not any('Concise.FieldModel.' in s or 'Concise.ClaudeModel.' in s for s in report['ray_core']), "ray core uses field model")
+require(set(report['ray_core']).issubset(report['terms']), "ray core outside replay")
+
+approx = set(report['approximation'])
+require(approx.issubset(report['terms']), "approximation outside replay")
+require('Concise.FieldModel.SectionBalance.approach_return' in approx, "missing approximation root")
+require(len(approx)==traces['Concise.FieldModel.SectionBalance.approach_return']['size'], "approximation size")
+require(not set(('propext', 'Quot.sound', 'Classical.choice', 'sorryAx')).intersection(report['terms']), "axiom name")
+require(sum(t['is_theorem'] for t in rows if t['module'].startswith('Balance')) == 96, "projection coverage")
+require(len([s for s in report['sources'] if s.startswith('Balance') and s.endswith('.lean')]) == 22, "projection modules")
+streams = {f for f in report['sources'] if f.startswith('Stream') and f.endswith('.lean')}
+require(len(streams) == 22, "stream modules")
+require(sum(t['is_theorem'] for t in rows if t['module']+'.lean' in streams) == 98, "stream statements")
+for kind, root_name, required in (
+    ('turn', 'common_turn', ['transport_columns','skew_columns','tail_columns','tail_isometry','tail_inverse']),
+    ('test', 'thermal_selection', ['read_maps','paired_iff','thermal_pole','visible_cap','pole_ceiling'])
+):
+    terms = set(report[kind])
+    full = 'Concise.FieldModel.SectionLimit.' + root_name
+    require(terms.issubset(report['terms']) and full in terms, kind + " coverage")
+    require(len(terms) == traces[full]['size'], kind + " size")
+    for name in required:
+        require('Concise.FieldModel.SectionLimit.'+name in terms, kind+" missing "+name)
+    require(not any(s.endswith(('.growth_without_descent','.phase_with_zero_divisors',
+                                '.column_descent','.descent_without_pole_continuity')) for s in terms), kind + " example")
+native = {t['name'] for t in rows if t['is_theorem'] and t['module'] in ('GlueNative','GlueHistory')}
+core = set(report['history_core'])
+require(len(native) == 14 and native.issubset(core), "native shared point coverage")
+require(core.issubset(report['terms']), "native shared points outside replay")
+require(not any('Concise.FieldModel.' in s or 'Concise.ClaudeModel.' in s for s in core), "field dependency in shared points")
+rigid = set(report['rigidity_core'])
+require(rigid.issubset(report['terms']), "rigidity outside replay")
+for name in ('full_transport','recurrent_fixed','invariant_unique','stage_two_iff',
+             'triangle_rigidity','one_resolution','visible_twins','orbit_pair','nested_pole'):
+    require('Concise.FieldModel.SectionGlue.' + name in rigid, "untraced rigidity statement " + name)
+require(not any(s.endswith(('.JointTail','.Reproducing','.thermal_selection','.bounded_six',
+                            '.recurrent_iff_reply','.individual_without_reuse','.ordered_recurrence',
+                            '.recurrence_without_descent')) for s in rigid), 'model or stream used in rigidity')
+glue_rows = [t for t in rows if t['module'].startswith('Glue') and t['is_theorem']]
+require(len(glue_rows) == 101, 'local selection statements')
+require(len({t['module'] for t in glue_rows}) == 21, 'local selection modules')
+for model_name in ('individual_without_reuse','ordered_recurrence','recurrence_without_descent'):
+    witness, = [t for t in glue_rows if t['name'].endswith('.'+model_name)]
+    require('∀ {F : Type}' not in witness['type'] and '∀ (F : Type)' not in witness['type'], 'model field input')
+index = {}
+for file, digest in report['sources'].items():
+    data = (root / file).read_bytes()
+    require(hashlib.sha256(data).hexdigest() == digest, "changed source " + file)
+    if not file.endswith('.lean'):
+        continue
+    m = Path(file).stem
+    locations = {}
+    for n, line in enumerate(data.decode().splitlines(), 1):
+        hit = re.match(r'^(theorem|def) (\w+)', line)
+        if hit:
+            locations[hit[2]] = (n, hit[1])
+    index[m] = locations
+require(len(index) == 196, "module coverage")
+require(set(index) == {t['module'] for t in rows}, "ownership")
+for m, loc in index.items():
+    owned = [t for t in rows if t['module'] == m]
+    declared = {t['name'].split('.')[-1] for t in owned if t['is_theorem']}
+    require(declared == {s for s, (_, k) in loc.items() if k == 'theorem'}, m + ' proofs')
+    for k in loc:
+        require(any(t['name'].endswith('.' + k) for t in owned), m + '.' + k)
+
+require(sum(k == 'def' for m in index for _, k in index[m].values()) == 29, "definition count")
+require({name for m in index if m.startswith('Stream') for name, (_, k) in index[m].items() if k == 'def'} ==
+        {'JointTail','NearSq','PlaneTail'}, "stream definitions")
+require({name for m in index if m.startswith('Glue') for name, (_, k) in index[m].items() if k == 'def'} ==
+        {'route','Candidate','Update','Reuse','Recurrent'}, "new definition inventory")
+frame_rows = [t for t in rows if t['module'].startswith('Frame') and t['is_theorem']]
+require(len(frame_rows) == 140 and len({t['module'] for t in frame_rows})==36, 'frame coverage')
+require({name for m in index if m.startswith('Frame') for name, (_, k) in index[m].items() if k == 'def'} ==
+        {'RowSpan','Generated'}, "frame definitions")
+native_frame = {t['name'] for t in frame_rows if t['name'].startswith('Concise.NativeIncidenceDiagram.')}
+free=set(report['frame_core'])
+require(len(native_frame)==62 and native_frame.issubset(free), 'native frame statements')
+require(free.issubset(report['terms']), 'native frame closure')
+require(not any('Concise.FieldModel.' in s or 'Concise.ClaudeModel.' in s for s in free), "field dependency in frame")
+for key, wanted, forbidden in (
+    ('marked_core',['marked_chart','align_laws','intrinsic_length_one','mark_expansion','scalar_readback','pairing_readback'],
+     ['Generated','generated_basis','shared_event','return_balance']),
+    ('generator_core',['generated_basis','recover_gram','return_balance','shifted_line','balanced_rows','zero_row','mark_anchor'],
+     ['marked_chart','mark_expansion','axis_bridge'])):
+    terms=set(report[key])
+    require(terms.issubset(report['terms']),key+' outside replay')
+    for name in wanted:
+        require('Concise.FieldModel.EventFrame.'+name in terms, key+' missing '+name)
+    for name in forbidden:
+        require('Concise.FieldModel.EventFrame.'+name not in terms, key+' unexpected '+name)
+    require(not any(s.endswith(('.Reproducing','.Reuse','.Recurrent','.frame_centre','.constructed_event','.twist_event'))
+                    for s in terms), key+' example or selection dependency')
+for name in ('twist_event','constructed_event'):
+    witness, = [t for t in frame_rows if t['name'].endswith('.'+name)]
+    require('∀ {F : Type}' not in witness['type'] and '∀ (F : Type)' not in witness['type'], 'external model input')
+out = [
+    '# Checked statements in the compact-dual frame and return development', '',
+    'The statements below come from the elaborated Lean declarations. A theorem can have hypotheses even when its axiom list is empty.',
+    '',
+    f"The combined replay covers {report['theorems']} theorems and {report['declarations']} local declarations including generated helpers. It checked {report['proofs']:,} proofs in {report['checked']:,} declarations with zero imported modules in the replay environment and trust level zero.",
+    '',
+    'The local dependencies listed for each statement are transitive. The [full audit](frame-audit.json) includes the dependency terms, source hashes and generated helpers.',
+    '', '## Modules', '',
+    '| Module | Theorems | Definitions |', '|---|---:|---:|'
+]
+for m, loc in index.items():
+    proofs = sum(k == 'theorem' for _, k in loc.values())
+    out.append(f'| [{m}](#{m.lower()}) | {proofs} | {len(loc)-proofs} |')
+for m, loc in index.items():
+    out += ['', f'## {m}', '']
+    for name, (line, kind) in loc.items():
+        r, = [t for t in rows if t['module'] == m and t['name'].endswith('.' + name)]
+        trace = traces[r['name']]
+        out += [f"### [{name}]({m}.lean#L{line})", '',
+                f"Lean {kind} · axioms `{r['axioms']}` · {trace['size']:,} declarations in closure.",
+                '', '```lean', r['type'], '```', '']
+        deps = [t.rsplit('.',1)[-1] for t in trace['local']]
+        if deps:
+            out += ['Local dependencies include ' + ', '.join(f'`{d}`' for d in sorted(deps)) + '.', '']
+(root / 'frame-propositions.md').write_text('\n'.join(out))
+print("Verified and rendered", report['theorems'], "theorems and", sum(len(loc) for loc in index.values())-report['theorems'], "definitions.")
