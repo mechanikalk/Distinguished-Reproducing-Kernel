@@ -1,0 +1,71 @@
+fun (x y : Prod.{0, 0} Nat Nat) =>
+  @BEq.beq.{0} (Prod.{0, 0} Nat Nat)
+    (@instBEqProd.{0, 0} Nat Nat (@instBEqOfDecidableEq.{0} Nat instDecidableEqNat)
+      (@instBEqOfDecidableEq.{0} Nat instDecidableEqNat))
+    x y : (x y : Prod.{0, 0} Nat Nat) → Bool
+@[implicit_reducible] def instBEqProd.{u_1, u_2} : {α : Type u_1} →
+  {β : Type u_2} → [BEq.{u_1} α] → [BEq.{u_2} β] → BEq.{max u_2 u_1} (Prod.{u_1, u_2} α β) :=
+fun {α : Type u_1} {β : Type u_2} [inst : BEq.{u_1} α] [inst_1 : BEq.{u_2} β] =>
+  @BEq.mk.{max u_1 u_2} (Prod.{u_1, u_2} α β) fun (x x_1 : Prod.{u_1, u_2} α β) =>
+    @instDecidableEqProd.match_3.{u_1, u_2, 1} α β (fun (x : Prod.{u_1, u_2} α β) => Bool) x fun (a₁ : α) (b₁ : β) =>
+      @instDecidableEqProd.match_3.{u_1, u_2, 1} α β (fun (x : Prod.{u_1, u_2} α β) => Bool) x_1
+        fun (a₂ : α) (b₂ : β) => Bool.and (@BEq.beq.{u_1} α inst a₁ a₂) (@BEq.beq.{u_2} β inst_1 b₁ b₂)
+@instBEqOfDecidableEq.{0} Nat instDecidableEqNat
+fun (x y : Nat) => @BEq.beq.{0} Nat (@instBEqOfDecidableEq.{0} Nat instDecidableEqNat) x y : (x y : Nat) → Bool
+<stdin>:7:51: error: Tactic `rfl` failed: The left-hand side
+  @BEq.beq.{0} Nat (@instBEqOfDecidableEq.{0} Nat instDecidableEqNat) x y
+is not definitionally equal to the right-hand side
+  Nat.beq x y
+
+x y : Nat
+⊢ @Eq.{1} Bool (@BEq.beq.{0} Nat (@instBEqOfDecidableEq.{0} Nat instDecidableEqNat) x y) (Nat.beq x y)
+<stdin>:9:58: error: Tactic `rfl` failed: The left-hand side
+  @BEq.beq.{0} (Prod.{0, 0} Nat Nat)
+    (@instBEqProd.{0, 0} Nat Nat (@instBEqOfDecidableEq.{0} Nat instDecidableEqNat)
+      (@instBEqOfDecidableEq.{0} Nat instDecidableEqNat))
+    x y
+is not definitionally equal to the right-hand side
+  @Decidable.decide (@Eq.{1} (Prod.{0, 0} Nat Nat) x y)
+    (@instDecidableEqProd.{0, 0} Nat Nat instDecidableEqNat instDecidableEqNat x y)
+
+x y : Prod.{0, 0} Nat Nat
+⊢ @Eq.{1} Bool
+    (@BEq.beq.{0} (Prod.{0, 0} Nat Nat)
+      (@instBEqProd.{0, 0} Nat Nat (@instBEqOfDecidableEq.{0} Nat instDecidableEqNat)
+        (@instBEqOfDecidableEq.{0} Nat instDecidableEqNat))
+      x y)
+    (@Decidable.decide (@Eq.{1} (Prod.{0, 0} Nat Nat) x y)
+      (@instDecidableEqProd.{0, 0} Nat Nat instDecidableEqNat instDecidableEqNat x y))
+
+<stdin>:7:51: error: Tactic `rfl` failed: The left-hand side
+<stdin>:9:58: error: Tactic `rfl` failed: The left-hand side
+qual to the right-hand side
+  Nat.beq x y
+
+x y : Nat
+⊢ @Eq.{1} Bool (@BEq.beq.{0} Nat (@instBEqOfDecidableEq.{0} Nat instDecidableEqNat) x y) (Nat.beq x y)
+<stdin>:9:58: error: Tactic `rfl` failed: The left-hand side
+  @BEq.beq.{0} (Prod.{0, 0} Nat Nat)
+    (@instBEqProd.{0, 0} Nat Nat (@instBEqOfDecidableEq.{0} Nat instDecidableEqNat)
+      (@instBEqOfDecidableEq.{0} Nat instDecidableEqNat))
+    x y
+is not definitionally equal to the right-hand side
+  @Decidable.decide (@Eq.{1} (Prod.{0, 0} Nat Nat) x y)
+    (@instDecidableEqProd.{0, 0} Nat Nat instDecidableEqNat instDecidableEqNat x y)
+
+x y : Prod.{0, 0} Nat Nat
+⊢ @Eq.{1} Bool
+    (@BEq.beq.{0} (Prod.{0, 0} Nat Nat)
+      (@instBEqProd.{0, 0} Nat Nat (@instBEqOfDecidableEq.{0} Nat instDecidableEqNat)
+        (@instBEqOfDecidableEq.{0} Nat instDecidableEqNat))
+      x y)
+    (@Decidable.decide (@Eq.{1} (Prod.{0, 0} Nat Nat) x y)
+      (@instDecidableEqProd.{0, 0} Nat Nat instDecidableEqNat instDecidableEqNat x y))
+
+Traceback (most recent call last):
+  File "<stdin>", line 10, in <module>
+  File "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-intrinsic-motion-frame/replace/../../work-intrinsic-paired-recovery/legacy/scan.py", line 44, in run
+    ret.check_returncode()
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 502, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+subprocess.CalledProcessError: Command '['/Users/socrates/.elan/manual-toolchains/lean-4.29.1-direct/bin/lean', '-s', '131072', '-DwarningAsError=true', '--stdin']' returned non-zero exit status 1.

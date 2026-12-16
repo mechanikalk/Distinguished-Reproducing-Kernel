@@ -1,0 +1,734 @@
+{
+ "archive": "2d3661bd9a689651d0e9026d1630a5b4c9b879f705cb280d2e6b4d082b1f8e41",
+ "original": {
+  "Concise.CompatibleCertificate.atomEquality_meaning": {
+   "statement": "Concise.CompatibleCertificate.atomEquality_meaning : ∀ (a b : Concise.CompatibleCertificate.Expr) (i : Fin 3)\n  (ρ : Nat → Nat),\n  Iff (Drk.Logicality.NativeArithmetic.numberFormula ρ (Concise.CompatibleCertificate.atomEquality a b i))\n    (Eq.{1} (Concise.CompatibleCertificate.bit a i) (Concise.CompatibleCertificate.bit b i))",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "propext"
+   ]
+  },
+  "Concise.CompatibleCertificate.polarity_meaning": {
+   "statement": "Concise.CompatibleCertificate.polarity_meaning : ∀ (e : Concise.CompatibleCertificate.Expr) (i : Fin 3) (b : Bool)\n  (ρ : Nat → Nat),\n  Iff (Drk.Logicality.NativeArithmetic.numberFormula ρ (Concise.CompatibleCertificate.polarity e i b))\n    (Eq.{1} (Concise.CompatibleCertificate.bit e i) b)",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "propext"
+   ]
+  },
+  "Concise.ConstructiveScope.check_of_supported": {
+   "statement": "@Concise.ConstructiveScope.check_of_supported : ∀ {φ : Drk.Logicality.NativeArithmetic.NFormula},\n  Concise.ConstructiveScope.Supported φ → Eq.{1} (Concise.ConstructiveScope.traceSupported φ) true",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "propext"
+   ]
+  },
+  "Concise.ConstructiveScope.closedValue_of_registers_nil": {
+   "statement": "Concise.ConstructiveScope.closedValue_of_registers_nil : ∀ (ρ : Nat → Nat) (a : Drk.Logicality.NativeArithmetic.ATerm),\n  Eq.{1} (Concise.ConstructiveScope.termRegisters a) List.nil.{0} →\n    Eq.{1} (Drk.Logicality.NativeArithmetic.closedValue a) (some.{0} (Drk.Logicality.NativeArithmetic.evalNumber ρ a))",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Concise.ConstructiveScope.formulaNodes_substitute": {
+   "statement": "Concise.ConstructiveScope.formulaNodes_substitute : ∀ (i n : Nat) (φ : Drk.Logicality.NativeArithmetic.NFormula),\n  Eq.{1} (Concise.ConstructiveScope.formulaNodes (Drk.Logicality.NativeArithmetic.substituteNFormula i n φ))\n    (Concise.ConstructiveScope.formulaNodes φ)",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "propext"
+   ]
+  },
+  "Concise.ConstructiveScope.formulaRegisters_substitute": {
+   "statement": "Concise.ConstructiveScope.formulaRegisters_substitute : ∀ (i n : Nat) (φ : Drk.Logicality.NativeArithmetic.NFormula),\n  Eq.{1} (Concise.ConstructiveScope.formulaRegisters (Drk.Logicality.NativeArithmetic.substituteNFormula i n φ))\n    (Concise.ConstructiveScope.removeRegister i (Concise.ConstructiveScope.formulaRegisters φ))",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "propext"
+   ]
+  },
+  "Concise.ConstructiveScope.remove_absent": {
+   "statement": "Concise.ConstructiveScope.remove_absent : ∀ (i : Nat) (xs : List.{0} Nat),\n  i ∉ xs → Eq.{1} (Concise.ConstructiveScope.removeRegister i xs) xs",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "propext"
+   ]
+  },
+  "Concise.ConstructiveScope.remove_append": {
+   "statement": "Concise.ConstructiveScope.remove_append : ∀ (i : Nat) (xs ys : List.{0} Nat),\n  Eq.{1} (Concise.ConstructiveScope.removeRegister i (HAppend.hAppend.{0, 0, 0} xs ys))\n    (HAppend.hAppend.{0, 0, 0} (Concise.ConstructiveScope.removeRegister i xs)\n      (Concise.ConstructiveScope.removeRegister i ys))",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "propext"
+   ]
+  },
+  "Concise.ConstructiveScope.remove_commute": {
+   "statement": "Concise.ConstructiveScope.remove_commute : ∀ (i j : Nat) (xs : List.{0} Nat),\n  Eq.{1} (Concise.ConstructiveScope.removeRegister i (Concise.ConstructiveScope.removeRegister j xs))\n    (Concise.ConstructiveScope.removeRegister j (Concise.ConstructiveScope.removeRegister i xs))",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "propext"
+   ]
+  },
+  "Concise.ConstructiveScope.remove_idempotent": {
+   "statement": "Concise.ConstructiveScope.remove_idempotent : ∀ (i : Nat) (xs : List.{0} Nat),\n  Eq.{1} (Concise.ConstructiveScope.removeRegister i (Concise.ConstructiveScope.removeRegister i xs))\n    (Concise.ConstructiveScope.removeRegister i xs)",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "propext"
+   ]
+  },
+  "Concise.ConstructiveScope.substituteA_of_not_mem": {
+   "statement": "Concise.ConstructiveScope.substituteA_of_not_mem : ∀ (i n : Nat) (a : Drk.Logicality.NativeArithmetic.ATerm),\n  i ∉ Concise.ConstructiveScope.termRegisters a →\n    Eq.{1} (Drk.Logicality.NativeArithmetic.substituteA i (Drk.Logicality.NativeArithmetic.ATerm.lit n) a) a",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "propext"
+   ]
+  },
+  "Concise.ConstructiveScope.supported_of_check": {
+   "statement": "Concise.ConstructiveScope.supported_of_check : ∀ (φ : Drk.Logicality.NativeArithmetic.NFormula),\n  Eq.{1} (Concise.ConstructiveScope.traceSupported φ) true → Concise.ConstructiveScope.Supported φ",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Concise.ConstructiveScope.supported_substitute": {
+   "statement": "@Concise.ConstructiveScope.supported_substitute : ∀ {φ : Drk.Logicality.NativeArithmetic.NFormula},\n  Concise.ConstructiveScope.Supported φ →\n    ∀ (j n : Nat), Concise.ConstructiveScope.Supported (Drk.Logicality.NativeArithmetic.substituteNFormula j n φ)",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "propext"
+   ]
+  },
+  "Concise.ConstructiveScope.termRegisters_substitute": {
+   "statement": "Concise.ConstructiveScope.termRegisters_substitute : ∀ (i n : Nat) (a : Drk.Logicality.NativeArithmetic.ATerm),\n  Eq.{1}\n    (Concise.ConstructiveScope.termRegisters\n      (Drk.Logicality.NativeArithmetic.substituteA i (Drk.Logicality.NativeArithmetic.ATerm.lit n) a))\n    (Concise.ConstructiveScope.removeRegister i (Concise.ConstructiveScope.termRegisters a))",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "propext"
+   ]
+  },
+  "Concise.CubicCertificate.certified_coefficients": {
+   "statement": "Concise.CubicCertificate.certified_coefficients : ∀ (e : Concise.CompactCubicCore.Exponent),\n  Eq.{1} (Concise.CompactCubicCore.multiplicity e Concise.CompactCubicCore.expanded)\n    (Concise.CompactCubicCore.multiplicity e (Concise.CompactCubicCore.inflate Concise.CompactCubicCore.table))",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Concise.CubicCertificate.coefficientFormulas_meaning": {
+   "statement": "Concise.CubicCertificate.coefficientFormulas_meaning : ∀ (ρ : Nat → Nat)\n  (es : List.{0} Concise.CompactCubicCore.Exponent),\n  Iff (Drk.Logicality.NativeArithmetic.numberFormula ρ (Concise.CubicCertificate.coefficientFormulas es))\n    (∀ (e : Concise.CompactCubicCore.Exponent),\n      Membership.mem.{0, 0} es e →\n        Eq.{1} (Concise.CompactCubicCore.multiplicity e Concise.CompactCubicCore.expanded)\n          (Concise.CubicCertificate.claimedCoefficient e))",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Concise.CubicCertificate.countTerm_closedValue": {
+   "statement": "Concise.CubicCertificate.countTerm_closedValue : ∀ (e : Concise.CompactCubicCore.Exponent)\n  (p : Concise.CompactCubicCore.Polynomial),\n  Eq.{1} (Drk.Logicality.NativeArithmetic.closedValue (Concise.CubicCertificate.countTerm e p))\n    (some.{0} (Concise.CompactCubicCore.multiplicity e p))",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Concise.CubicCertificate.countTerm_meaning": {
+   "statement": "Concise.CubicCertificate.countTerm_meaning : ∀ (ρ : Nat → Nat) (e : Concise.CompactCubicCore.Exponent)\n  (p : Concise.CompactCubicCore.Polynomial),\n  Eq.{1} (Drk.Logicality.NativeArithmetic.evalNumber ρ (Concise.CubicCertificate.countTerm e p))\n    (Concise.CompactCubicCore.multiplicity e p)",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "propext"
+   ]
+  },
+  "Concise.CubicCertificate.expanded_support": {
+   "statement": "Concise.CubicCertificate.expanded_support : ∀ (e : Concise.CompactCubicCore.Exponent),\n  Membership.mem.{0, 0} Concise.CompactCubicCore.expanded e →\n    Membership.mem.{0, 0} Concise.CompactCubicCore.candidates e",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Concise.CubicCertificate.formula_meaning": {
+   "statement": "Concise.CubicCertificate.formula_meaning : ∀ (ρ : Nat → Nat),\n  Iff (Drk.Logicality.NativeArithmetic.numberFormula ρ Concise.CubicCertificate.formula)\n    (∀ (e : Concise.CompactCubicCore.Exponent),\n      Membership.mem.{0, 0} Concise.CompactCubicCore.candidates e →\n        Eq.{1} (Concise.CompactCubicCore.multiplicity e Concise.CompactCubicCore.expanded)\n          (Concise.CompactCubicCore.multiplicity e (Concise.CompactCubicCore.inflate Concise.CompactCubicCore.table)))",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Concise.CubicCertificate.formula_meaning_all": {
+   "statement": "Concise.CubicCertificate.formula_meaning_all : ∀ (ρ : Nat → Nat),\n  Iff (Drk.Logicality.NativeArithmetic.numberFormula ρ Concise.CubicCertificate.formula)\n    (∀ (e : Concise.CompactCubicCore.Exponent),\n      Eq.{1} (Concise.CompactCubicCore.multiplicity e Concise.CompactCubicCore.expanded)\n        (Concise.CompactCubicCore.multiplicity e (Concise.CompactCubicCore.inflate Concise.CompactCubicCore.table)))",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Concise.CubicCertificate.outside_candidates": {
+   "statement": "Concise.CubicCertificate.outside_candidates : ∀ e ∉ Concise.CompactCubicCore.candidates,\n  And (Eq.{1} (Concise.CompactCubicCore.multiplicity e Concise.CompactCubicCore.expanded) 0)\n    (Eq.{1} (Concise.CompactCubicCore.multiplicity e (Concise.CompactCubicCore.inflate Concise.CompactCubicCore.table))\n      0)",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Concise.CubicCertificate.table_support": {
+   "statement": "Concise.CubicCertificate.table_support : ∀ (e : Concise.CompactCubicCore.Exponent),\n  Membership.mem.{0, 0} (Concise.CompactCubicCore.inflate Concise.CompactCubicCore.table) e →\n    Membership.mem.{0, 0} Concise.CompactCubicCore.candidates e",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Concise.CubicCheckerBridge.certificate_translation": {
+   "statement": "Concise.CubicCheckerBridge.certificate_translation : Eq.{1}\n  (Concise.CubicCheckerBridge.proof Concise.CubicCheckerCore.certificate) Concise.CubicCertificate.certificate",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "propext"
+   ]
+  },
+  "Concise.CubicCheckerBridge.coefficientCertificates_translation": {
+   "statement": "Concise.CubicCheckerBridge.coefficientCertificates_translation : ∀ (es : List.{0} Concise.CompactCubicCore.Exponent),\n  Eq.{1} (Concise.CubicCheckerBridge.proof (Concise.CubicCheckerCore.coefficientCertificates es))\n    (Concise.CubicCertificate.coefficientCertificates es)",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "propext"
+   ]
+  },
+  "Concise.CubicCheckerBridge.coefficientFormulas_translation": {
+   "statement": "Concise.CubicCheckerBridge.coefficientFormulas_translation : ∀ (es : List.{0} Concise.CompactCubicCore.Exponent),\n  Eq.{1} (Concise.CubicCheckerBridge.sentence (Concise.CubicCheckerCore.coefficientFormulas es))\n    (Concise.CubicCertificate.coefficientFormulas es)",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "propext"
+   ]
+  },
+  "Concise.CubicCheckerBridge.countTerm_translation": {
+   "statement": "Concise.CubicCheckerBridge.countTerm_translation : ∀ (e : Concise.CompactCubicCore.Exponent)\n  (p : Concise.CompactCubicCore.Polynomial),\n  Eq.{1} (Concise.CubicCheckerBridge.term (Concise.CubicCheckerCore.countTerm e p))\n    (Concise.CubicCertificate.countTerm e p)",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "propext"
+   ]
+  },
+  "Concise.CubicCheckerBridge.formula_translation": {
+   "statement": "Concise.CubicCheckerBridge.formula_translation : Eq.{1}\n  (Concise.CubicCheckerBridge.sentence Concise.CubicCheckerCore.formula) Concise.CubicCertificate.formula",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "propext"
+   ]
+  },
+  "Concise.CubicCheckerBridge.sentence_meaning": {
+   "statement": "Concise.CubicCheckerBridge.sentence_meaning : ∀ (ρ : Nat → Nat) (φ : Concise.CubicCheckerCore.Formula),\n  Iff (Drk.Logicality.NativeArithmetic.numberFormula ρ (Concise.CubicCheckerBridge.sentence φ))\n    (Concise.CubicCheckerCore.Holds φ)",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "propext"
+   ]
+  },
+  "Concise.CubicCheckerBridge.term_closedValue": {
+   "statement": "Concise.CubicCheckerBridge.term_closedValue : ∀ (a : Concise.CubicCheckerCore.Term),\n  Eq.{1} (Drk.Logicality.NativeArithmetic.closedValue (Concise.CubicCheckerBridge.term a))\n    (some.{0} (Concise.CubicCheckerCore.evalTerm a))",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Concise.CubicCheckerBridge.term_value": {
+   "statement": "Concise.CubicCheckerBridge.term_value : ∀ (ρ : Nat → Nat) (a : Concise.CubicCheckerCore.Term),\n  Eq.{1} (Drk.Logicality.NativeArithmetic.evalNumber ρ (Concise.CubicCheckerBridge.term a))\n    (Concise.CubicCheckerCore.evalTerm a)",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "propext"
+   ]
+  },
+  "Concise.CubicSolution.multiplicity_eq_count": {
+   "statement": "Concise.CubicSolution.multiplicity_eq_count : ∀ (e : Concise.CompactCubicCore.Exponent)\n  (p : Concise.CompactCubicCore.Polynomial), Eq.{1} (Concise.CompactCubicCore.multiplicity e p) (List.count.{0} e p)",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Concise.NativeFiniteSumSemantics.scope_independent": {
+   "statement": "Concise.NativeFiniteSumSemantics.scope_independent : ∀ (p : Concise.NativeFiniteSumCore.Problem),\n  Eq.{1} (Concise.NativeFiniteSumCore.wellScoped p) true →\n    ∀ (t : Concise.NativeGeometryCore.Term),\n      Membership.mem.{0, 0} (Concise.NativeFiniteSumCore.scopeTerms p) t →\n        ∀ (i : Nat),\n          Membership.mem.{0, 0} (Concise.NativeFiniteSumCore.Problem.binders p) i →\n            Eq.{1} (Concise.NativeGeometryCore.occurs i t) false",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Concise.NativeUniquePairSemantics.equationTerms_mem": {
+   "statement": "Concise.NativeUniquePairSemantics.equationTerms_mem : ∀ (e : Concise.NativeIdealCore.Equation)\n  (es : List.{0} Concise.NativeIdealCore.Equation),\n  Membership.mem.{0, 0} es e →\n    And (Membership.mem.{0, 0} (Concise.NativeUniquePairCore.equationTerms es) e.1)\n      (Membership.mem.{0, 0} (Concise.NativeUniquePairCore.equationTerms es) e.2)",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "propext"
+   ]
+  },
+  "Concise.NativeUniquePairSemantics.independent_not_occurs": {
+   "statement": "Concise.NativeUniquePairSemantics.independent_not_occurs : ∀ (i : Nat) (ts : List.{0} Concise.NativeGeometryCore.Term)\n  (t : Concise.NativeGeometryCore.Term),\n  Eq.{1} (Concise.NativeGeometryCore.independent i ts) true →\n    Membership.mem.{0, 0} ts t → Eq.{1} (Concise.NativeGeometryCore.occurs i t) false",
+   "report": 0,
+   "reason": "historical_axioms",
+   "module": null,
+   "axioms": [
+    "propext"
+   ]
+  }
+ },
+ "reproduced": {
+  "Concise.CompatibleCertificate.atomEquality_meaning": "Concise.CompatibleCertificate.atomEquality_meaning : ∀ (a b : Concise.CompatibleCertificate.Expr) (i : Fin 3)\n  (ρ : Nat → Nat),\n  Iff (Drk.Logicality.NativeArithmetic.numberFormula ρ (Concise.CompatibleCertificate.atomEquality a b i))\n    (Eq.{1} (Concise.CompatibleCertificate.bit a i) (Concise.CompatibleCertificate.bit b i))",
+  "Concise.CompatibleCertificate.polarity_meaning": "Concise.CompatibleCertificate.polarity_meaning : ∀ (e : Concise.CompatibleCertificate.Expr) (i : Fin 3) (b : Bool)\n  (ρ : Nat → Nat),\n  Iff (Drk.Logicality.NativeArithmetic.numberFormula ρ (Concise.CompatibleCertificate.polarity e i b))\n    (Eq.{1} (Concise.CompatibleCertificate.bit e i) b)",
+  "Concise.ConstructiveScope.check_of_supported": "@Concise.ConstructiveScope.check_of_supported : ∀ {φ : Drk.Logicality.NativeArithmetic.NFormula},\n  Concise.ConstructiveScope.Supported φ → Eq.{1} (Concise.ConstructiveScope.traceSupported φ) true",
+  "Concise.ConstructiveScope.closedValue_of_registers_nil": "Concise.ConstructiveScope.closedValue_of_registers_nil : ∀ (ρ : Nat → Nat) (a : Drk.Logicality.NativeArithmetic.ATerm),\n  Eq.{1} (Concise.ConstructiveScope.termRegisters a) List.nil.{0} →\n    Eq.{1} (Drk.Logicality.NativeArithmetic.closedValue a) (some.{0} (Drk.Logicality.NativeArithmetic.evalNumber ρ a))",
+  "Concise.ConstructiveScope.formulaNodes_substitute": "Concise.ConstructiveScope.formulaNodes_substitute : ∀ (i n : Nat) (φ : Drk.Logicality.NativeArithmetic.NFormula),\n  Eq.{1} (Concise.ConstructiveScope.formulaNodes (Drk.Logicality.NativeArithmetic.substituteNFormula i n φ))\n    (Concise.ConstructiveScope.formulaNodes φ)",
+  "Concise.ConstructiveScope.formulaRegisters_substitute": "Concise.ConstructiveScope.formulaRegisters_substitute : ∀ (i n : Nat) (φ : Drk.Logicality.NativeArithmetic.NFormula),\n  Eq.{1} (Concise.ConstructiveScope.formulaRegisters (Drk.Logicality.NativeArithmetic.substituteNFormula i n φ))\n    (Concise.ConstructiveScope.removeRegister i (Concise.ConstructiveScope.formulaRegisters φ))",
+  "Concise.ConstructiveScope.remove_absent": "Concise.ConstructiveScope.remove_absent : ∀ (i : Nat) (xs : List.{0} Nat),\n  i ∉ xs → Eq.{1} (Concise.ConstructiveScope.removeRegister i xs) xs",
+  "Concise.ConstructiveScope.remove_append": "Concise.ConstructiveScope.remove_append : ∀ (i : Nat) (xs ys : List.{0} Nat),\n  Eq.{1} (Concise.ConstructiveScope.removeRegister i (HAppend.hAppend.{0, 0, 0} xs ys))\n    (HAppend.hAppend.{0, 0, 0} (Concise.ConstructiveScope.removeRegister i xs)\n      (Concise.ConstructiveScope.removeRegister i ys))",
+  "Concise.ConstructiveScope.remove_commute": "Concise.ConstructiveScope.remove_commute : ∀ (i j : Nat) (xs : List.{0} Nat),\n  Eq.{1} (Concise.ConstructiveScope.removeRegister i (Concise.ConstructiveScope.removeRegister j xs))\n    (Concise.ConstructiveScope.removeRegister j (Concise.ConstructiveScope.removeRegister i xs))",
+  "Concise.ConstructiveScope.remove_idempotent": "Concise.ConstructiveScope.remove_idempotent : ∀ (i : Nat) (xs : List.{0} Nat),\n  Eq.{1} (Concise.ConstructiveScope.removeRegister i (Concise.ConstructiveScope.removeRegister i xs))\n    (Concise.ConstructiveScope.removeRegister i xs)",
+  "Concise.ConstructiveScope.substituteA_of_not_mem": "Concise.ConstructiveScope.substituteA_of_not_mem : ∀ (i n : Nat) (a : Drk.Logicality.NativeArithmetic.ATerm),\n  i ∉ Concise.ConstructiveScope.termRegisters a →\n    Eq.{1} (Drk.Logicality.NativeArithmetic.substituteA i (Drk.Logicality.NativeArithmetic.ATerm.lit n) a) a",
+  "Concise.ConstructiveScope.supported_of_check": "Concise.ConstructiveScope.supported_of_check : ∀ (φ : Drk.Logicality.NativeArithmetic.NFormula),\n  Eq.{1} (Concise.ConstructiveScope.traceSupported φ) true → Concise.ConstructiveScope.Supported φ",
+  "Concise.ConstructiveScope.supported_substitute": "@Concise.ConstructiveScope.supported_substitute : ∀ {φ : Drk.Logicality.NativeArithmetic.NFormula},\n  Concise.ConstructiveScope.Supported φ →\n    ∀ (j n : Nat), Concise.ConstructiveScope.Supported (Drk.Logicality.NativeArithmetic.substituteNFormula j n φ)",
+  "Concise.ConstructiveScope.termRegisters_substitute": "Concise.ConstructiveScope.termRegisters_substitute : ∀ (i n : Nat) (a : Drk.Logicality.NativeArithmetic.ATerm),\n  Eq.{1}\n    (Concise.ConstructiveScope.termRegisters\n      (Drk.Logicality.NativeArithmetic.substituteA i (Drk.Logicality.NativeArithmetic.ATerm.lit n) a))\n    (Concise.ConstructiveScope.removeRegister i (Concise.ConstructiveScope.termRegisters a))",
+  "Concise.CubicCertificate.certified_coefficients": "Concise.CubicCertificate.certified_coefficients : ∀ (e : Concise.CompactCubicCore.Exponent),\n  Eq.{1} (Concise.CompactCubicCore.multiplicity e Concise.CompactCubicCore.expanded)\n    (Concise.CompactCubicCore.multiplicity e (Concise.CompactCubicCore.inflate Concise.CompactCubicCore.table))",
+  "Concise.CubicCertificate.coefficientFormulas_meaning": "Concise.CubicCertificate.coefficientFormulas_meaning : ∀ (ρ : Nat → Nat)\n  (es : List.{0} Concise.CompactCubicCore.Exponent),\n  Iff (Drk.Logicality.NativeArithmetic.numberFormula ρ (Concise.CubicCertificate.coefficientFormulas es))\n    (∀ (e : Concise.CompactCubicCore.Exponent),\n      Membership.mem.{0, 0} es e →\n        Eq.{1} (Concise.CompactCubicCore.multiplicity e Concise.CompactCubicCore.expanded)\n          (Concise.CubicCertificate.claimedCoefficient e))",
+  "Concise.CubicCertificate.countTerm_closedValue": "Concise.CubicCertificate.countTerm_closedValue : ∀ (e : Concise.CompactCubicCore.Exponent)\n  (p : Concise.CompactCubicCore.Polynomial),\n  Eq.{1} (Drk.Logicality.NativeArithmetic.closedValue (Concise.CubicCertificate.countTerm e p))\n    (some.{0} (Concise.CompactCubicCore.multiplicity e p))",
+  "Concise.CubicCertificate.countTerm_meaning": "Concise.CubicCertificate.countTerm_meaning : ∀ (ρ : Nat → Nat) (e : Concise.CompactCubicCore.Exponent)\n  (p : Concise.CompactCubicCore.Polynomial),\n  Eq.{1} (Drk.Logicality.NativeArithmetic.evalNumber ρ (Concise.CubicCertificate.countTerm e p))\n    (Concise.CompactCubicCore.multiplicity e p)",
+  "Concise.CubicCertificate.expanded_support": "Concise.CubicCertificate.expanded_support : ∀ (e : Concise.CompactCubicCore.Exponent),\n  Membership.mem.{0, 0} Concise.CompactCubicCore.expanded e →\n    Membership.mem.{0, 0} Concise.CompactCubicCore.candidates e",
+  "Concise.CubicCertificate.formula_meaning": "Concise.CubicCertificate.formula_meaning : ∀ (ρ : Nat → Nat),\n  Iff (Drk.Logicality.NativeArithmetic.numberFormula ρ Concise.CubicCertificate.formula)\n    (∀ (e : Concise.CompactCubicCore.Exponent),\n      Membership.mem.{0, 0} Concise.CompactCubicCore.candidates e →\n        Eq.{1} (Concise.CompactCubicCore.multiplicity e Concise.CompactCubicCore.expanded)\n          (Concise.CompactCubicCore.multiplicity e (Concise.CompactCubicCore.inflate Concise.CompactCubicCore.table)))",
+  "Concise.CubicCertificate.formula_meaning_all": "Concise.CubicCertificate.formula_meaning_all : ∀ (ρ : Nat → Nat),\n  Iff (Drk.Logicality.NativeArithmetic.numberFormula ρ Concise.CubicCertificate.formula)\n    (∀ (e : Concise.CompactCubicCore.Exponent),\n      Eq.{1} (Concise.CompactCubicCore.multiplicity e Concise.CompactCubicCore.expanded)\n        (Concise.CompactCubicCore.multiplicity e (Concise.CompactCubicCore.inflate Concise.CompactCubicCore.table)))",
+  "Concise.CubicCertificate.outside_candidates": "Concise.CubicCertificate.outside_candidates : ∀ e ∉ Concise.CompactCubicCore.candidates,\n  And (Eq.{1} (Concise.CompactCubicCore.multiplicity e Concise.CompactCubicCore.expanded) 0)\n    (Eq.{1} (Concise.CompactCubicCore.multiplicity e (Concise.CompactCubicCore.inflate Concise.CompactCubicCore.table))\n      0)",
+  "Concise.CubicCertificate.table_support": "Concise.CubicCertificate.table_support : ∀ (e : Concise.CompactCubicCore.Exponent),\n  Membership.mem.{0, 0} (Concise.CompactCubicCore.inflate Concise.CompactCubicCore.table) e →\n    Membership.mem.{0, 0} Concise.CompactCubicCore.candidates e",
+  "Concise.CubicCheckerBridge.certificate_translation": "Concise.CubicCheckerBridge.certificate_translation : Eq.{1}\n  (Concise.CubicCheckerBridge.proof Concise.CubicCheckerCore.certificate) Concise.CubicCertificate.certificate",
+  "Concise.CubicCheckerBridge.coefficientCertificates_translation": "Concise.CubicCheckerBridge.coefficientCertificates_translation : ∀ (es : List.{0} Concise.CompactCubicCore.Exponent),\n  Eq.{1} (Concise.CubicCheckerBridge.proof (Concise.CubicCheckerCore.coefficientCertificates es))\n    (Concise.CubicCertificate.coefficientCertificates es)",
+  "Concise.CubicCheckerBridge.coefficientFormulas_translation": "Concise.CubicCheckerBridge.coefficientFormulas_translation : ∀ (es : List.{0} Concise.CompactCubicCore.Exponent),\n  Eq.{1} (Concise.CubicCheckerBridge.sentence (Concise.CubicCheckerCore.coefficientFormulas es))\n    (Concise.CubicCertificate.coefficientFormulas es)",
+  "Concise.CubicCheckerBridge.countTerm_translation": "Concise.CubicCheckerBridge.countTerm_translation : ∀ (e : Concise.CompactCubicCore.Exponent)\n  (p : Concise.CompactCubicCore.Polynomial),\n  Eq.{1} (Concise.CubicCheckerBridge.term (Concise.CubicCheckerCore.countTerm e p))\n    (Concise.CubicCertificate.countTerm e p)",
+  "Concise.CubicCheckerBridge.formula_translation": "Concise.CubicCheckerBridge.formula_translation : Eq.{1}\n  (Concise.CubicCheckerBridge.sentence Concise.CubicCheckerCore.formula) Concise.CubicCertificate.formula",
+  "Concise.CubicCheckerBridge.sentence_meaning": "Concise.CubicCheckerBridge.sentence_meaning : ∀ (ρ : Nat → Nat) (φ : Concise.CubicCheckerCore.Formula),\n  Iff (Drk.Logicality.NativeArithmetic.numberFormula ρ (Concise.CubicCheckerBridge.sentence φ))\n    (Concise.CubicCheckerCore.Holds φ)",
+  "Concise.CubicCheckerBridge.term_closedValue": "Concise.CubicCheckerBridge.term_closedValue : ∀ (a : Concise.CubicCheckerCore.Term),\n  Eq.{1} (Drk.Logicality.NativeArithmetic.closedValue (Concise.CubicCheckerBridge.term a))\n    (some.{0} (Concise.CubicCheckerCore.evalTerm a))",
+  "Concise.CubicCheckerBridge.term_value": "Concise.CubicCheckerBridge.term_value : ∀ (ρ : Nat → Nat) (a : Concise.CubicCheckerCore.Term),\n  Eq.{1} (Drk.Logicality.NativeArithmetic.evalNumber ρ (Concise.CubicCheckerBridge.term a))\n    (Concise.CubicCheckerCore.evalTerm a)",
+  "Concise.CubicSolution.multiplicity_eq_count": "Concise.CubicSolution.multiplicity_eq_count : ∀ (e : Concise.CompactCubicCore.Exponent)\n  (p : Concise.CompactCubicCore.Polynomial), Eq.{1} (Concise.CompactCubicCore.multiplicity e p) (List.count.{0} e p)",
+  "Concise.NativeFiniteSumSemantics.scope_independent": "Concise.NativeFiniteSumSemantics.scope_independent : ∀ (p : Concise.NativeFiniteSumCore.Problem),\n  Eq.{1} (Concise.NativeFiniteSumCore.wellScoped p) true →\n    ∀ (t : Concise.NativeGeometryCore.Term),\n      Membership.mem.{0, 0} (Concise.NativeFiniteSumCore.scopeTerms p) t →\n        ∀ (i : Nat),\n          Membership.mem.{0, 0} (Concise.NativeFiniteSumCore.Problem.binders p) i →\n            Eq.{1} (Concise.NativeGeometryCore.occurs i t) false",
+  "Concise.NativeUniquePairSemantics.equationTerms_mem": "Concise.NativeUniquePairSemantics.equationTerms_mem : ∀ (e : Concise.NativeIdealCore.Equation)\n  (es : List.{0} Concise.NativeIdealCore.Equation),\n  Membership.mem.{0, 0} es e →\n    And (Membership.mem.{0, 0} (Concise.NativeUniquePairCore.equationTerms es) e.1)\n      (Membership.mem.{0, 0} (Concise.NativeUniquePairCore.equationTerms es) e.2)",
+  "Concise.NativeUniquePairSemantics.independent_not_occurs": "Concise.NativeUniquePairSemantics.independent_not_occurs : ∀ (i : Nat) (ts : List.{0} Concise.NativeGeometryCore.Term)\n  (t : Concise.NativeGeometryCore.Term),\n  Eq.{1} (Concise.NativeGeometryCore.independent i ts) true →\n    Membership.mem.{0, 0} ts t → Eq.{1} (Concise.NativeGeometryCore.occurs i t) false"
+ },
+ "remaining": [
+  "Concise.ConstructiveScope.complete",
+  "Concise.ConstructiveScope.derivation"
+ ],
+ "imports": [
+  "Concise.CubicCheckerBridge",
+  "Concise.CompatibleCertificate",
+  "Concise.NativeUniquePairSemantics",
+  "Concise.NativeFiniteSumSemantics",
+  "Concise.ConstructiveScope",
+  "Concise.ConstructiveScopeCompleteness",
+  "Concise.ConstructiveWitness"
+ ],
+ "declarations": {
+  "Concise.CubicCheckerBridge.term_value_clean": {
+   "file": "Cubic.lean",
+   "line": 14
+  },
+  "Concise.CubicCheckerBridge.term_closedValue_clean": {
+   "file": "Cubic.lean",
+   "line": 20
+  },
+  "Concise.CubicCheckerBridge.sentence_meaning_clean": {
+   "file": "Cubic.lean",
+   "line": 30
+  },
+  "Concise.CubicCheckerBridge.countTerm_translation_clean": {
+   "file": "Cubic.lean",
+   "line": 40
+  },
+  "Concise.CubicCheckerBridge.coefficientFormulas_translation_clean": {
+   "file": "Cubic.lean",
+   "line": 46
+  },
+  "Concise.CubicCheckerBridge.coefficientCertificates_translation_clean": {
+   "file": "Cubic.lean",
+   "line": 55
+  },
+  "Concise.CubicCheckerBridge.formula_translation_clean": {
+   "file": "Cubic.lean",
+   "line": 64
+  },
+  "Concise.CubicCheckerBridge.certificate_translation_clean": {
+   "file": "Cubic.lean",
+   "line": 67
+  },
+  "Concise.CubicCertificate.countTerm_meaning_clean": {
+   "file": "Cubic.lean",
+   "line": 86
+  },
+  "Concise.CubicCertificate.countTerm_closedValue_clean": {
+   "file": "Cubic.lean",
+   "line": 91
+  },
+  "Concise.CubicCertificate.coefficientFormulas_meaning_clean": {
+   "file": "Cubic.lean",
+   "line": 96
+  },
+  "Concise.CubicCertificate.formula_meaning_clean": {
+   "file": "Cubic.lean",
+   "line": 102
+  },
+  "Concise.CubicCertificate.expanded_support_clean": {
+   "file": "Cubic.lean",
+   "line": 107
+  },
+  "Concise.CubicCertificate.table_support_clean": {
+   "file": "Cubic.lean",
+   "line": 110
+  },
+  "Concise.CubicCertificate.outside_candidates_clean": {
+   "file": "Cubic.lean",
+   "line": 113
+  },
+  "Concise.CubicCertificate.formula_meaning_all_clean": {
+   "file": "Cubic.lean",
+   "line": 117
+  },
+  "Concise.CubicCertificate.certified_coefficients_clean": {
+   "file": "Cubic.lean",
+   "line": 123
+  },
+  "Concise.CubicSolution.cubClean_pair_beq": {
+   "file": "Cubic.lean",
+   "line": 145
+  },
+  "Concise.CubicSolution.cubClean_count_acc": {
+   "file": "Cubic.lean",
+   "line": 162
+  },
+  "Concise.CubicSolution.multiplicity_eq_count_clean": {
+   "file": "Cubic.lean",
+   "line": 180
+  },
+  "Concise.NativeUniquePairSemantics.natvClean_and": {
+   "file": "Native.lean",
+   "line": 10
+  },
+  "Concise.NativeUniquePairSemantics.independent_not_occurs_clean": {
+   "file": "Native.lean",
+   "line": 14
+  },
+  "Concise.NativeUniquePairSemantics.equationTerms_mem_clean": {
+   "file": "Native.lean",
+   "line": 24
+  },
+  "Concise.NativeFiniteSumSemantics.natvClean_all": {
+   "file": "Native.lean",
+   "line": 38
+  },
+  "Concise.NativeFiniteSumSemantics.scope_independent_clean": {
+   "file": "Native.lean",
+   "line": 44
+  },
+  "Concise.CompatibleCertificate.natvClean_conj": {
+   "file": "Native.lean",
+   "line": 59
+  },
+  "Concise.CompatibleCertificate.natvClean_disj": {
+   "file": "Native.lean",
+   "line": 64
+  },
+  "Concise.CompatibleCertificate.polarity_meaning_clean": {
+   "file": "Native.lean",
+   "line": 69
+  },
+  "Concise.CompatibleCertificate.atomEquality_meaning_clean": {
+   "file": "Native.lean",
+   "line": 91
+  },
+  "Concise.ConstructiveScope.scClean_nil": {
+   "file": "Scope.lean",
+   "line": 15
+  },
+  "Concise.ConstructiveScope.scClean_take": {
+   "file": "Scope.lean",
+   "line": 22
+  },
+  "Concise.ConstructiveScope.scClean_drop": {
+   "file": "Scope.lean",
+   "line": 26
+  },
+  "Concise.ConstructiveScope.remove_append_clean": {
+   "file": "Scope.lean",
+   "line": 30
+  },
+  "Concise.ConstructiveScope.remove_absent_clean": {
+   "file": "Scope.lean",
+   "line": 42
+  },
+  "Concise.ConstructiveScope.remove_idempotent_clean": {
+   "file": "Scope.lean",
+   "line": 51
+  },
+  "Concise.ConstructiveScope.remove_commute_clean": {
+   "file": "Scope.lean",
+   "line": 55
+  },
+  "Concise.ConstructiveScope.scClean_ref": {
+   "file": "Scope.lean",
+   "line": 71
+  },
+  "Concise.ConstructiveScope.scClean_bind": {
+   "file": "Scope.lean",
+   "line": 74
+  },
+  "Concise.ConstructiveScope.termRegisters_substitute_clean": {
+   "file": "Scope.lean",
+   "line": 78
+  },
+  "Concise.ConstructiveScope.formulaRegisters_substitute_clean": {
+   "file": "Scope.lean",
+   "line": 95
+  },
+  "Concise.ConstructiveScope.substituteA_of_not_mem_clean": {
+   "file": "Scope.lean",
+   "line": 116
+  },
+  "Concise.ConstructiveScope.formulaNodes_substitute_clean": {
+   "file": "Scope.lean",
+   "line": 132
+  },
+  "Concise.ConstructiveScope.closedValue_of_registers_nil_clean": {
+   "file": "Scope.lean",
+   "line": 145
+  },
+  "Concise.ConstructiveScope.scClean_both": {
+   "file": "Scope.lean",
+   "line": 161
+  },
+  "Concise.ConstructiveScope.scClean_no": {
+   "file": "Scope.lean",
+   "line": 164
+  },
+  "Concise.ConstructiveScope.scClean_out": {
+   "file": "Scope.lean",
+   "line": 167
+  },
+  "Concise.ConstructiveScope.check_of_supported_clean": {
+   "file": "Scope.lean",
+   "line": 172
+  },
+  "Concise.ConstructiveScope.supported_of_check_clean": {
+   "file": "Scope.lean",
+   "line": 187
+  },
+  "Concise.ConstructiveScope.scClean_keep": {
+   "file": "Scope.lean",
+   "line": 262
+  },
+  "Concise.ConstructiveScope.scClean_subLess": {
+   "file": "Scope.lean",
+   "line": 267
+  },
+  "Concise.ConstructiveScope.supported_substitute_clean": {
+   "file": "Scope.lean",
+   "line": 276
+  },
+  "Concise.ConstructiveScope.scClean_lessRegs": {
+   "file": "Scope.lean",
+   "line": 319
+  },
+  "Concise.ConstructiveScope.scClean_boundRegs": {
+   "file": "Scope.lean",
+   "line": 332
+  },
+  "Concise.ConstructiveScope.scClean_lessIntro": {
+   "file": "Scope.lean",
+   "line": 351
+  },
+  "Concise.ConstructiveScope.scClean_boundElim": {
+   "file": "Scope.lean",
+   "line": 360
+  },
+  "Concise.ConstructiveScope.scClean_equal": {
+   "file": "Scope.lean",
+   "line": 376
+  },
+  "Concise.ConstructiveScope.scClean_unequal": {
+   "file": "Scope.lean",
+   "line": 391
+  },
+  "Concise.ConstructiveScope.scClean_finite": {
+   "file": "Scope.lean",
+   "line": 401
+  },
+  "Concise.ConstructiveScope.scClean_build": {
+   "file": "Scope.lean",
+   "line": 419
+  },
+  "Concise.ConstructiveScope.scClean_weak": {
+   "file": "Scope.lean",
+   "line": 509
+  },
+  "Concise.ConstructiveScope.scClean_noBase": {
+   "file": "Scope.lean",
+   "line": 516
+  },
+  "Concise.ConstructiveScope.scClean_child": {
+   "file": "Scope.lean",
+   "line": 544
+  },
+  "Concise.ConstructiveScope.scClean_fresh": {
+   "file": "Scope.lean",
+   "line": 586
+  },
+  "Concise.ConstructiveScope.scClean_closed": {
+   "file": "Scope.lean",
+   "line": 610
+  },
+  "Concise.ConstructiveScope.scClean_checked": {
+   "file": "Scope.lean",
+   "line": 616
+  },
+  "Concise.ConstructiveScope.scClean_complete_weak": {
+   "file": "Scope.lean",
+   "line": 619
+  },
+  "Concise.ConstructiveScope.scClean_derivation_iff": {
+   "file": "Scope.lean",
+   "line": 626
+  },
+  "Concise.ConstructiveScope.scClean_complete_iff": {
+   "file": "Scope.lean",
+   "line": 656
+  },
+  "Concise.ConstructiveScope.scClean_code": {
+   "file": "Scope.lean",
+   "line": 665
+  },
+  "Concise.ConstructiveScope.scClean_search_iff": {
+   "file": "Scope.lean",
+   "line": 685
+  }
+ },
+ "printed": [
+  "Concise.CubicCheckerBridge.term_value_clean",
+  "Concise.CubicCheckerBridge.term_closedValue_clean",
+  "Concise.CubicCheckerBridge.sentence_meaning_clean",
+  "Concise.CubicCheckerBridge.countTerm_translation_clean",
+  "Concise.CubicCheckerBridge.coefficientFormulas_translation_clean",
+  "Concise.CubicCheckerBridge.coefficientCertificates_translation_clean",
+  "Concise.CubicCheckerBridge.formula_translation_clean",
+  "Concise.CubicCheckerBridge.certificate_translation_clean",
+  "Concise.CubicCertificate.countTerm_meaning_clean",
+  "Concise.CubicCertificate.countTerm_closedValue_clean",
+  "Concise.CubicCertificate.coefficientFormulas_meaning_clean",
+  "Concise.CubicCertificate.formula_meaning_clean",
+  "Concise.CubicCertificate.expanded_support_clean",
+  "Concise.CubicCertificate.table_support_clean",
+  "Concise.CubicCertificate.outside_candidates_clean",
+  "Concise.CubicCertificate.formula_meaning_all_clean",
+  "Concise.CubicCertificate.certified_coefficients_clean",
+  "Concise.CubicSolution.cubClean_pair_beq",
+  "Concise.CubicSolution.cubClean_count_acc",
+  "Concise.CubicSolution.multiplicity_eq_count_clean",
+  "Concise.NativeUniquePairSemantics.independent_not_occurs_clean",
+  "Concise.NativeUniquePairSemantics.equationTerms_mem_clean",
+  "Concise.NativeFiniteSumSemantics.scope_independent_clean",
+  "Concise.CompatibleCertificate.polarity_meaning_clean",
+  "Concise.CompatibleCertificate.atomEquality_meaning_clean",
+  "Concise.ConstructiveScope.scClean_nil",
+  "Concise.ConstructiveScope.scClean_take",
+  "Concise.ConstructiveScope.scClean_drop",
+  "Concise.ConstructiveScope.remove_append_clean",
+  "Concise.ConstructiveScope.remove_absent_clean",
+  "Concise.ConstructiveScope.remove_idempotent_clean",
+  "Concise.ConstructiveScope.remove_commute_clean",
+  "Concise.ConstructiveScope.scClean_ref",
+  "Concise.ConstructiveScope.scClean_bind",
+  "Concise.ConstructiveScope.termRegisters_substitute_clean",
+  "Concise.ConstructiveScope.formulaRegisters_substitute_clean",
+  "Concise.ConstructiveScope.substituteA_of_not_mem_clean",
+  "Concise.ConstructiveScope.formulaNodes_substitute_clean",
+  "Concise.ConstructiveScope.closedValue_of_registers_nil_clean",
+  "Concise.ConstructiveScope.scClean_both",
+  "Concise.ConstructiveScope.scClean_no",
+  "Concise.ConstructiveScope.scClean_out",
+  "Concise.ConstructiveScope.check_of_supported_clean",
+  "Concise.ConstructiveScope.supported_of_check_clean",
+  "Concise.ConstructiveScope.scClean_keep",
+  "Concise.ConstructiveScope.scClean_subLess",
+  "Concise.ConstructiveScope.supported_substitute_clean",
+  "Concise.ConstructiveScope.scClean_lessRegs",
+  "Concise.ConstructiveScope.scClean_boundRegs",
+  "Concise.ConstructiveScope.scClean_lessIntro",
+  "Concise.ConstructiveScope.scClean_boundElim",
+  "Concise.ConstructiveScope.scClean_equal",
+  "Concise.ConstructiveScope.scClean_unequal",
+  "Concise.ConstructiveScope.scClean_finite",
+  "Concise.ConstructiveScope.scClean_build",
+  "Concise.ConstructiveScope.scClean_weak",
+  "Concise.ConstructiveScope.scClean_noBase",
+  "Concise.ConstructiveScope.scClean_child",
+  "Concise.ConstructiveScope.scClean_fresh",
+  "Concise.ConstructiveScope.scClean_closed",
+  "Concise.ConstructiveScope.scClean_checked",
+  "Concise.ConstructiveScope.scClean_complete_weak",
+  "Concise.ConstructiveScope.scClean_derivation_iff",
+  "Concise.ConstructiveScope.scClean_complete_iff",
+  "Concise.ConstructiveScope.scClean_code",
+  "Concise.ConstructiveScope.scClean_search_iff"
+ ]
+}

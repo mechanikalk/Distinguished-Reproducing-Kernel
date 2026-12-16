@@ -1,0 +1,774 @@
+import Concise
+import TurnAdjoint
+import GrowthModel
+import Lean
+
+set_option linter.all false
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 0
+set_option maxRecDepth 16000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+variable {X : Type} {K : X → X → X → Prop} {e f o : X}
+
+def fold_record (K : X → X → X → Prop) (n : Nat) (P : Prop) : Prop :=
+  Nat.rec (motive := fun _ => Prop) P (fun _ A => Range.Early K (VerifiedBit K A)) n
+
+theorem fold_write (r : ReturnsAt K e f o) (n : Nat) (P : Prop) (hp : P) :
+    fold_record K n P := by
+  induction n with
+  | zero => exact hp
+  | succ n ih =>
+    exact (Range.early_iff r _).mpr ((r.source.verified _).mpr ih)
+
+theorem contact_register (P : Prop) (hp : P) :
+    ∀ (X : Type) (K : X → X → X → Prop), WholeComparison K → ∀ n : Nat, fold_record K n P := by
+  intro X K w n
+  obtain ⟨e,f,o,test,prod⟩ := w.trial
+  exact fold_write (w.returns test prod) n P hp
+
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+section
+set_option format.width 120
+set_option pp.universes true
+#check @Concise.CompatibleCertificate.atomCertificate_infers
+#check @Concise.CompatibleCertificate.certificate_indices
+#check @Concise.CompatibleCertificate.certificate_infers
+#check @Concise.CompatibleCertificate.code_eq_legacy
+#check @Concise.CompatibleCertificate.corrupt_rejected
+#check @Concise.CompatibleCertificate.equalityFormula_indices
+#check @Concise.CompatibleCertificate.witness_infers
+#check @Concise.ConstructiveEncoders.encodeTraceChildren_eq
+#check @Concise.ConstructiveEncoders.encodeTraceProof_eq
+#check @Concise.ConstructiveTraceChecker.accepted_exactly
+#check @Concise.ConstructiveTraceChecker.check_eq
+#check @Concise.ConstructiveTraceChecker.children_eq
+#check @Concise.ConstructiveTraceChecker.infer_eq
+#check @Concise.ConstructiveTreeChecker.accepted_exactly
+#check @Concise.ConstructiveTreeChecker.checkClosedNe_eq
+#check @Concise.ConstructiveTreeChecker.checkClosed_eq
+#check @Concise.ConstructiveTreeChecker.inferAProof_eq
+#check @Concise.ConstructiveTreeChecker.inferNProof_eq
+#check @Concise.ConstructiveWitness.accepted_encoded
+#check @Concise.CrossPole.crossPole_eq_zero_iff._simp_1_2
+#check @Concise.CubicBridge.first_degree
+#check @Concise.CubicBridge.second_degree
+#check @Concise.CubicCertificate.certificateCode_eq_legacy
+#check @Concise.CubicCertificate.certificate_accepted
+#check @Concise.CubicCertificate.certificate_infers
+#check @Concise.CubicCertificate.coefficientCalculations_checked
+#check @Concise.CubicCertificate.coefficientCertificates_infer
+#check @Concise.CubicCertificate.wrong_mixed_coefficient_rejected
+#check @Concise.CubicCheckerBridge.certificate_accepted_from_core
+#check @Concise.CubicCheckerBridge.check_compatibility
+#check @Concise.CubicCheckerBridge.closed_check
+#check @Concise.CubicCheckerBridge.infer_compatibility
+#check @Concise.FrameCompletion.completion._sparseCasesOn_1.else_eq
+#check @Concise.FrameCompletionExtension.auxiliaryFrame_general_position._simp_1_8
+#check @Concise.ProductSolution.code_eq_legacy
+#check @Concise.ProjectiveArithmetic.add_valid._simp_1_32
+#check @Concise.ProjectiveArithmetic.frame_domains._simp_1_5
+#check @Concise.ProjectiveArithmetic.mul_valid._simp_1_33
+#check @Concise.ProjectiveArithmetic.neg_valid._simp_1_31
+#check @Concise.ProjectiveArithmetic.sub_valid._simp_1_33
+#check @Concise.ProjectiveReciprocal.division_valid._simp_1_7
+#check @Concise.ProjectiveReciprocal.reciprocal_valid._simp_1_7
+end
+
+/-! Proof-only replacements. The elaborator retrieves the exact historical type,
+    without taking any part of the proof. The separate kernel run keeps every
+    definition and constructor unchanged. -/
+set_option autoImplicit false
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 4000
+set_option backward.match.sparseCases false
+set_option linter.all false
+
+namespace Concise.TypeRepair
+open Lean Elab Term Meta in
+elab "formerType% " n:ident : term => do
+  return (← getConstInfo (← realizeGlobalConstNoOverloadWithInfo n)).type
+
+universe u_1
+
+theorem successor : formerType% Nat.succ_ne_zero :=
+  fun _ h => Nat.noConfusion h
+
+theorem division : formerType% Nat.div_lt_self := by
+  intro n k hn hk
+  cases h : n / k with
+  | zero => exact hn
+  | succ q =>
+    have pos : 0 < k := Nat.lt_trans (Nat.succ_pos 0) hk
+    have step := ConstructiveRoundtrip.division_decomposition n k pos
+    rw [h] at step
+    have inc := Nat.mul_lt_mul_of_pos_right hk (Nat.succ_pos q)
+    rw [Nat.one_mul] at inc
+    have s := Nat.lt_of_lt_of_le inc (Nat.le_add_right _ (n % k))
+    rw [step] at s
+    exact s
+
+theorem negZero : formerType% SubtractionMonoid.toSubNegZeroMonoid._proof_1 :=
+  fun {α} [_] => SubtractionMonoid.neg_eq_of_add 0 0 (AddZeroClass.zero_add _)
+
+open Drk.Logicality.NativeArithmetic
+open ConstructiveTreeChecker
+
+theorem leaf : formerType% Concise.ConstructiveTreeChecker.checkClosed_eq := by
+  intro e
+  unfold checkClosedConstructive checkClosed
+  cases closedValue e.1 <;> cases closedValue e.2 <;> rfl
+
+theorem negLeaf : formerType% Concise.ConstructiveTreeChecker.checkClosedNe_eq := by
+  intro a b
+  unfold checkClosedNeConstructive checkClosedNe
+  cases closedValue a <;> cases closedValue b <;> rfl
+
+theorem arithmetic : formerType% Concise.ConstructiveTreeChecker.inferAProof_eq := by
+  intro p
+  induction p with
+  | refl a | addComm a b => rfl
+  | closed e =>
+    exact congrArg (fun b : Bool => if b then some e else none) (leaf e)
+  | symm p ih =>
+    exact congrArg (fun x : Option Equation => do let e ← x; return (e.2,e.1)) ih
+  | trans p q h k =>
+    exact congrArg₂ (fun x y : Option Equation => do
+      let e ← x
+      let f ← y
+      if e.2 = f.1 then some (e.1,f.2) else none) h k
+  | plus p q h k =>
+    exact congrArg₂ (fun x y : Option Equation => do
+      let e ← x
+      let f ← y
+      return (ATerm.plus e.1 f.1,ATerm.plus e.2 f.2)) h k
+  | times p q h k =>
+    exact congrArg₂ (fun x y : Option Equation => do
+      let e ← x
+      let f ← y
+      return (ATerm.times e.1 f.1,ATerm.times e.2 f.2)) h k
+  | inst i a p h =>
+    exact congrArg (fun x : Option Equation => do let e ← x; return substituteEquation i a e) h
+
+theorem number : formerType% Concise.ConstructiveTreeChecker.inferNProof_eq := by
+  intro p
+  induction p with
+  | eq p =>
+    exact congrArg (fun x : Option Equation => do let e ← x; return NFormula.equal e.1 e.2)
+      (arithmetic p)
+  | neqClosed a b =>
+    exact congrArg (fun x : Bool => if x then some (NFormula.neg (.equal a b)) else none)
+      (negLeaf a b)
+  | conj p q h k =>
+    exact congrArg₂ (fun x y : Option NFormula => do return NFormula.conj (← x) (← y)) h k
+  | disjLeft p ψ h =>
+    exact congrArg (fun x : Option NFormula => do return NFormula.disj (← x) ψ) h
+  | disjRight φ p h =>
+    exact congrArg (fun x : Option NFormula => do return NFormula.disj φ (← x)) h
+  | existsIntro i n body p h =>
+    exact congrArg (fun x : Option NFormula => do
+      let φ ← x
+      if φ = substituteNFormula i n body then some (NFormula.existsReg i body) else none) h
+  | allIntro i p h =>
+    exact congrArg (fun x : Option NFormula => do return NFormula.neg (.existsReg i (.neg (← x)))) h
+
+theorem accepted : formerType% Concise.ConstructiveTreeChecker.accepted_exactly := by
+  intro p φ
+  unfold checkNProofTreeConstructive
+  rw [number]
+  exact ⟨of_decide_eq_true,fun h => decide_eq_true h⟩
+
+open CompactCubicCore
+
+theorem allTrue {α : Type} (f : α → Bool) (xs : List α) (h : xs.all f = true)
+    (x : α) (m : x ∈ xs) : f x = true := by
+  induction xs with
+  | nil => cases m
+  | cons a l ih =>
+    have p := ConstructiveSoundness.and_true (f a) (l.all f) h
+    cases m with
+    | head => exact p.1
+    | tail _ g => exact ih p.2 g
+
+theorem coefficients : formerType% Concise.CubicCertificate.coefficientCalculations_checked :=
+  allTrue (fun e => checkClosed (CubicCertificate.coefficientEquation e)) candidates (by decide)
+
+open CubicCheckerBridge
+theorem translated (a : CubicCheckerCore.Term) :
+    closedValue (term a) = some (CubicCheckerCore.evalTerm a) := by
+  induction a with
+  | lit n => rfl
+  | plus a b ha hb =>
+    change (closedValue (term a) >>= fun i =>
+      closedValue (term b) >>= fun j => some (i + j)) = _
+    rw [ha,hb]
+    rfl
+
+theorem bridge : formerType% Concise.CubicCheckerBridge.closed_check := by
+  intro a b
+  unfold checkClosed
+  change Drk.Logicality.NativeArithmetic.checkClosed.match_1 _ (closedValue (term a))
+      (closedValue (term b)) _ _ = _
+  rw [translated,translated]
+  rfl
+
+theorem ten (P : Fin 10 → Prop)
+    (p0 : P 0) (p1 : P 1) (p2 : P 2) (p3 : P 3) (p4 : P 4)
+    (p5 : P 5) (p6 : P 6) (p7 : P 7) (p8 : P 8) (p9 : P 9) : ∀ i, P i := by
+  refine fun i => Fin.cases p0 ?_ i
+  refine fun i => Fin.cases p1 ?_ i
+  refine fun i => Fin.cases p2 ?_ i
+  refine fun i => Fin.cases p3 ?_ i
+  refine fun i => Fin.cases p4 ?_ i
+  refine fun i => Fin.cases p5 ?_ i
+  refine fun i => Fin.cases p6 ?_ i
+  refine fun i => Fin.cases p7 ?_ i
+  refine fun i => Fin.cases p8 ?_ i
+  refine fun i => Fin.cases p9 ?_ i
+  exact fun i => Fin.elim0 i
+
+theorem first : formerType% Concise.CubicBridge.first_degree := by
+  apply ten <;> rfl
+
+theorem second : formerType% Concise.CubicBridge.second_degree := by
+  apply ten <;> rfl
+
+open CompatibleCertificate
+
+theorem conjStep {p q : NProof} {a b : NFormula} (h : inferNProof p = some a)
+    (k : inferNProof q = some b) : inferNProof (.conj p q) = some (.conj a b) :=
+  congrArg₂ (fun x y : Option NFormula => do return NFormula.conj (← x) (← y)) h k
+
+theorem leftStep {p : NProof} {a : NFormula} (b : NFormula) (h : inferNProof p = some a) :
+    inferNProof (.disjLeft p b) = some (.disj a b) :=
+  congrArg (fun x : Option NFormula => do return NFormula.disj (← x) b) h
+
+theorem rightStep {p : NProof} (a : NFormula) {b : NFormula} (h : inferNProof p = some b) :
+    inferNProof (.disjRight a p) = some (.disj a b) :=
+  congrArg (fun x : Option NFormula => do return NFormula.disj a (← x)) h
+
+theorem certificate : formerType% Concise.CompatibleCertificate.witness_infers := by
+  intro e i
+  induction e with
+  | select m =>
+    unfold bit witness
+    cases h : m i <;> unfold polarity <;> rw [h] <;> rfl
+  | meet a b ha hb =>
+    unfold bit witness
+    cases h : bit a i <;> cases k : bit b i <;> rw [h] at ha <;> rw [k] at hb
+    · exact leftStep (polarity b i false) ha
+    · exact leftStep (polarity b i false) ha
+    · exact rightStep (polarity a i false) hb
+    · exact conjStep ha hb
+  | join a b ha hb =>
+    unfold bit witness
+    cases h : bit a i <;> cases k : bit b i <;> rw [h] at ha <;> rw [k] at hb
+    · exact conjStep ha hb
+    · exact rightStep (polarity a i true) hb
+    · exact leftStep (polarity b i true) ha
+    · exact leftStep (polarity b i true) ha
+
+theorem atom : formerType% Concise.CompatibleCertificate.atomCertificate_infers := by
+  intro a b i e
+  have ha := certificate a i
+  have hb := certificate b i
+  unfold atomCertificate atomEquality
+  rw [← e] at hb
+  cases h : bit a i <;> rw [h] at ha hb
+  · exact rightStep (.conj (polarity a i true) (polarity b i true)) (conjStep ha hb)
+  · exact leftStep (.conj (polarity a i false) (polarity b i false)) (conjStep ha hb)
+
+theorem traceLeft (a b : Nat) : a < 1 + a + b :=
+  Nat.lt_of_lt_of_le (Nat.lt_add_of_pos_left (Nat.succ_pos _)) (Nat.le_add_right _ _)
+
+theorem traceRight (a b : Nat) : b < 1 + a + b :=
+  Nat.lt_add_of_pos_left (Nat.lt_of_lt_of_le (Nat.succ_pos _) (Nat.le_add_right _ _))
+
+theorem traceEnd (a b c d : Nat) : d < 1 + a + b + c + d :=
+  Nat.lt_add_of_pos_left (Nat.lt_of_lt_of_le (Nat.succ_pos _)
+    (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_add_right _ _))))
+
+theorem traceList (ps : List TraceProof) : sizeOf ps = TraceProof._sizeOf_2 ps := by
+  induction ps with
+  | nil => rfl
+  | cons p ps ih => exact congrArg (Nat.add (1+sizeOf p)) ih
+
+theorem traceBound (a b c d : Nat) (ps : List TraceProof) :
+    sizeOf ps < 1 + a + b + c + d + TraceProof._sizeOf_2 ps := by
+  rw [traceList]
+  exact Nat.lt_add_of_pos_left (Nat.lt_of_lt_of_le (Nat.succ_pos _)
+    (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_trans (Nat.le_add_right _ _)
+      (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_add_right _ _)))))
+
+theorem encode1 : formerType% Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_1 :=
+  fun p q => traceLeft (sizeOf p) (sizeOf q)
+
+theorem encode2 : formerType% Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_2 :=
+  fun p q => traceRight (sizeOf p) (sizeOf q)
+
+theorem encode3 : formerType% Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_3 :=
+  fun p ψ => traceLeft (sizeOf p) (sizeOf ψ)
+
+theorem encode4 : formerType% Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_4 :=
+  fun φ q => traceRight (sizeOf φ) (sizeOf q)
+
+theorem encode5 : formerType% Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_5 :=
+  fun i n body p => traceEnd (sizeOf i) (sizeOf n) (sizeOf body) (sizeOf p)
+
+theorem encode6 : formerType% Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_6 :=
+  fun i k b r ps => traceBound (sizeOf i) (sizeOf k) (sizeOf b) (sizeOf r) ps
+
+theorem encode7 : formerType% Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_7 :=
+  fun p ps => traceLeft (sizeOf p) (sizeOf ps)
+
+theorem encode8 : formerType% Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_8 :=
+  fun p ps => traceRight (sizeOf p) (sizeOf ps)
+
+theorem infer1 : formerType% Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_1 :=
+  fun p q => traceLeft (sizeOf p) (sizeOf q)
+
+theorem infer2 : formerType% Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_2 :=
+  fun p q => traceRight (sizeOf p) (sizeOf q)
+
+theorem infer3 : formerType% Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_3 :=
+  fun p ψ => traceLeft (sizeOf p) (sizeOf ψ)
+
+theorem infer4 : formerType% Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_4 :=
+  fun φ q => traceRight (sizeOf φ) (sizeOf q)
+
+theorem infer5 : formerType% Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_5 :=
+  fun i n body p => traceEnd (sizeOf i) (sizeOf n) (sizeOf body) (sizeOf p)
+
+theorem infer6 : formerType% Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_6 :=
+  fun i k b r ps => traceBound (sizeOf i) (sizeOf k) (sizeOf b) (sizeOf r) ps
+
+theorem infer7 : formerType% Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_7 :=
+  fun _ _ _ p ps => traceLeft (sizeOf p) (sizeOf ps)
+
+theorem infer8 : formerType% Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_8 :=
+  fun _ _ _ p ps => traceRight (sizeOf p) (sizeOf ps)
+
+/- The following declarations expose historical types as propositions.
+   They are separate from the proofs and do not assert the propositions. -/
+def inspect1 : Prop := formerType% Concise.CrossPole.crossPole_eq_zero_iff._simp_1_2
+def inspect2 : Prop := formerType% Concise.FrameCompletionExtension.auxiliaryFrame_general_position._simp_1_8
+def inspect3 : Prop := formerType% Concise.ProjectiveArithmetic.add_valid._simp_1_32
+def inspect4 : Prop := formerType% Concise.ProjectiveArithmetic.frame_domains._simp_1_5
+def inspect5 : Prop := formerType% Concise.ProjectiveArithmetic.mul_valid._simp_1_33
+def inspect6 : Prop := formerType% Concise.ProjectiveArithmetic.neg_valid._simp_1_31
+def inspect7 : Prop := formerType% Concise.ProjectiveArithmetic.sub_valid._simp_1_33
+def inspect8 : Prop := formerType% Concise.ProjectiveReciprocal.division_valid._simp_1_7
+def inspect9 : Prop := formerType% Concise.ProjectiveReciprocal.reciprocal_valid._simp_1_7
+def inspect10 : Prop := formerType% Concise.CompatibleCertificate.certificate_infers
+def inspect11 : Prop := formerType% Concise.CompatibleCertificate.code_eq_legacy
+def inspect12 : Prop := formerType% Concise.CompatibleCertificate.corrupt_rejected
+def inspect13 : Prop := formerType% Concise.ConstructiveEncoders.encodeTraceChildren_eq
+def inspect14 : Prop := formerType% Concise.ConstructiveEncoders.encodeTraceProof_eq
+def inspect15 : Prop := formerType% Concise.ConstructiveTraceChecker.accepted_exactly
+def inspect16 : Prop := formerType% Concise.ConstructiveTraceChecker.check_eq
+def inspect17 : Prop := formerType% Concise.ConstructiveTraceChecker.children_eq
+def inspect18 : Prop := formerType% Concise.ConstructiveTraceChecker.infer_eq
+def inspect19 : Prop := formerType% Concise.ConstructiveWitness.accepted_encoded
+def inspect20 : Prop := formerType% Concise.CubicCertificate.certificateCode_eq_legacy
+def inspect21 : Prop := formerType% Concise.CubicCertificate.certificate_accepted
+def inspect22 : Prop := formerType% Concise.CubicCertificate.certificate_infers
+def inspect23 : Prop := formerType% Concise.CubicCertificate.coefficientCertificates_infer
+def inspect24 : Prop := formerType% Concise.CubicCheckerBridge.certificate_accepted_from_core
+def inspect25 : Prop := formerType% Concise.CubicCheckerBridge.check_compatibility
+def inspect26 : Prop := formerType% Concise.CubicCheckerBridge.infer_compatibility
+def inspect27 : Prop := formerType% Concise.ProductSolution.code_eq_legacy
+
+end Concise.TypeRepair
+
+/-! Construct a new, empty kernel environment for each family of proofs.
+Collect the subterms from the source environment, which is discarded as
+a source of typing judgments when replay starts. Reject all axiom,
+quotient, partial and unsafe declarations. The kernel itself regenerates
+the constructors and recursors. The audit compares the requested ones.
+-/
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+open Lean
+
+private def named (ns : List Name) : Json :=
+  toJson ((ns.toArray.qsort Name.lt).map Name.toString)
+
+/- The elaborator normalizes private names from different modules to
+the same short name. Submit directly to the type-checking kernel with
+the original full names, including all private module components. -/
+private def checkKernel (input : Std.HashMap Name ConstantInfo) (start : Environment) :
+    IO Environment := do
+  let mut pending : Array (Name × NameSet × Declaration) := #[]
+  for (n, c) in input.toList do
+    let mut deps := c.getUsedConstantsAsSet
+    let decl : Declaration ← match c with
+      | .thmInfo v => pure (.thmDecl v)
+      | .defnInfo v => pure (.defnDecl v)
+      | .opaqueInfo v => pure (.opaqueDecl v)
+      | .inductInfo v => do
+        if v.all.head? != some n then continue
+        deps := {}
+        let mut types := #[]
+        for name in v.all do
+          let info := input[name]!.inductiveVal!
+          let mut ctors := #[]
+          for dep in info.type.getUsedConstants do deps := deps.insert dep
+          for key in info.ctors do
+            let typ := input[key]!.type
+            for dep in typ.getUsedConstants do deps := deps.insert dep
+            ctors := ctors.push ({ name := key, type := typ } : Constructor)
+          types := types.push ({ name, type := info.type, ctors := ctors.toList } : InductiveType)
+        for name in v.all do deps := deps.erase name
+        pure (.inductDecl v.levelParams v.numParams types.toList false)
+      | .ctorInfo _ | .recInfo _ => continue
+      | _ => throw (IO.userError s!"Unsupported {n}")
+    pending := pending.push (n, deps, decl)
+  let mut k := start.toKernelEnv
+  while !pending.isEmpty do
+    let mut todo := #[]
+    for (n, deps, decl) in pending do
+      if deps.toList.all (fun m => (k.find? m).isSome) then
+        match k.addDeclCore 0 decl none with
+        | .ok after => k := after
+        | .error ex => throw (IO.userError s!"Kernel rejected {n}: {← ex.toMessageData {} |>.toString}")
+      else
+        todo := todo.push (n, deps, decl)
+    if todo.size == pending.size then
+      for (n, deps, decl) in todo do
+        if let .inductDecl .. := decl then
+          IO.println s!"Blocked {n} on {deps.toList.filter (fun m => (k.find? m).isNone)}"
+      throw (IO.userError s!"Unresolved kernel dependencies for {todo[0]!.1} ({todo.size} pending)")
+    pending := todo
+  return Environment.ofKernelEnv k
+
+private def kindOf : ConstantInfo → String
+  | .thmInfo _ => "theorem"
+  | .defnInfo _ => "definition"
+  | .inductInfo _ => "inductive"
+  | .ctorInfo _ => "constructor"
+  | .recInfo _ => "recursor"
+  | .axiomInfo _ => "axiom"
+  | .quotInfo _ => "quotient"
+  | .opaqueInfo _ => "opaque"
+
+private def source? (env : Environment) (n : Name) : Option Name := do
+  let some i := env.getModuleIdxFor? n |
+    if (`Concise.TypeRepair).isPrefixOf n then some `Repair else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.fold_record, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.fold_write, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.contact_register].contains n then some `Recording else some `LegacyGenerated
+  return env.header.moduleNames[i]!
+
+private def allowedEnergy : List Name := []
+
+private def forbidden (n : Name) : Bool :=
+  n.toString.contains "LegacyCapture" || n == `sorryAx
+
+private def directRoot := `Concise.TypeRepair.division
+
+private def forbiddenDirect (n : Name) : Bool :=
+  let u := privateToUserName n
+  [`Classical.choice, `Quot.sound, `propext,
+   `Concise.FieldModel, `Concise.ClaudeModel].any (fun p => p.isPrefixOf u)
+
+/- A module can occur on the import path without contributing to a proof.
+Check the actual owner of every constant in the transitive closure, including
+private helpers and declarations whose namespace spans multiple modules. -/
+private def repairs : List (Name × Name) := [(`Concise.CompatibleCertificate.atomCertificate_infers, `Concise.TypeRepair.atom), (`Concise.CompatibleCertificate.witness_infers, `Concise.TypeRepair.certificate), (`Concise.ConstructiveTreeChecker.accepted_exactly, `Concise.TypeRepair.accepted), (`Concise.ConstructiveTreeChecker.checkClosedNe_eq, `Concise.TypeRepair.negLeaf), (`Concise.ConstructiveTreeChecker.checkClosed_eq, `Concise.TypeRepair.leaf), (`Concise.ConstructiveTreeChecker.inferAProof_eq, `Concise.TypeRepair.arithmetic), (`Concise.ConstructiveTreeChecker.inferNProof_eq, `Concise.TypeRepair.number), (`Concise.CubicBridge.first_degree, `Concise.TypeRepair.first), (`Concise.CubicBridge.second_degree, `Concise.TypeRepair.second), (`Concise.CubicCertificate.coefficientCalculations_checked, `Concise.TypeRepair.coefficients), (`Concise.CubicCheckerBridge.closed_check, `Concise.TypeRepair.bridge), (`Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_1, `Concise.TypeRepair.encode1), (`Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_2, `Concise.TypeRepair.encode2), (`Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_3, `Concise.TypeRepair.encode3), (`Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_4, `Concise.TypeRepair.encode4), (`Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_5, `Concise.TypeRepair.encode5), (`Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_6, `Concise.TypeRepair.encode6), (`Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_7, `Concise.TypeRepair.encode7), (`Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_8, `Concise.TypeRepair.encode8), (`Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_1, `Concise.TypeRepair.infer1), (`Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_2, `Concise.TypeRepair.infer2), (`Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_3, `Concise.TypeRepair.infer3), (`Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_4, `Concise.TypeRepair.infer4), (`Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_5, `Concise.TypeRepair.infer5), (`Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_6, `Concise.TypeRepair.infer6), (`Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_7, `Concise.TypeRepair.infer7), (`Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_8, `Concise.TypeRepair.infer8), (`Nat.div_lt_self, `Concise.TypeRepair.division), (`Nat.succ_ne_zero, `Concise.TypeRepair.successor), (`SubtractionMonoid.toSubNegZeroMonoid._proof_1, `Concise.TypeRepair.negZero)]
+private def inspectPairs : List (Name × Name) := [(`Concise.CompatibleCertificate.certificate_infers, `Concise.TypeRepair.inspect10), (`Concise.CompatibleCertificate.code_eq_legacy, `Concise.TypeRepair.inspect11), (`Concise.CompatibleCertificate.corrupt_rejected, `Concise.TypeRepair.inspect12), (`Concise.ConstructiveEncoders.encodeTraceChildren_eq, `Concise.TypeRepair.inspect13), (`Concise.ConstructiveEncoders.encodeTraceProof_eq, `Concise.TypeRepair.inspect14), (`Concise.ConstructiveTraceChecker.accepted_exactly, `Concise.TypeRepair.inspect15), (`Concise.ConstructiveTraceChecker.check_eq, `Concise.TypeRepair.inspect16), (`Concise.ConstructiveTraceChecker.children_eq, `Concise.TypeRepair.inspect17), (`Concise.ConstructiveTraceChecker.infer_eq, `Concise.TypeRepair.inspect18), (`Concise.ConstructiveWitness.accepted_encoded, `Concise.TypeRepair.inspect19), (`Concise.CrossPole.crossPole_eq_zero_iff._simp_1_2, `Concise.TypeRepair.inspect1), (`Concise.CubicCertificate.certificateCode_eq_legacy, `Concise.TypeRepair.inspect20), (`Concise.CubicCertificate.certificate_accepted, `Concise.TypeRepair.inspect21), (`Concise.CubicCertificate.certificate_infers, `Concise.TypeRepair.inspect22), (`Concise.CubicCertificate.coefficientCertificates_infer, `Concise.TypeRepair.inspect23), (`Concise.CubicCheckerBridge.certificate_accepted_from_core, `Concise.TypeRepair.inspect24), (`Concise.CubicCheckerBridge.check_compatibility, `Concise.TypeRepair.inspect25), (`Concise.CubicCheckerBridge.infer_compatibility, `Concise.TypeRepair.inspect26), (`Concise.FrameCompletionExtension.auxiliaryFrame_general_position._simp_1_8, `Concise.TypeRepair.inspect2), (`Concise.ProductSolution.code_eq_legacy, `Concise.TypeRepair.inspect27), (`Concise.ProjectiveArithmetic.add_valid._simp_1_32, `Concise.TypeRepair.inspect3), (`Concise.ProjectiveArithmetic.frame_domains._simp_1_5, `Concise.TypeRepair.inspect4), (`Concise.ProjectiveArithmetic.mul_valid._simp_1_33, `Concise.TypeRepair.inspect5), (`Concise.ProjectiveArithmetic.neg_valid._simp_1_31, `Concise.TypeRepair.inspect6), (`Concise.ProjectiveArithmetic.sub_valid._simp_1_33, `Concise.TypeRepair.inspect7), (`Concise.ProjectiveReciprocal.division_valid._simp_1_7, `Concise.TypeRepair.inspect8), (`Concise.ProjectiveReciprocal.reciprocal_valid._simp_1_7, `Concise.TypeRepair.inspect9)]
+private def intact : List Name := [`Concise.CompatibleCertificate.certificate_indices, `Concise.CompatibleCertificate.equalityFormula_indices, `Concise.CubicCertificate.wrong_mixed_coefficient_rejected, `Concise.FrameCompletion.completion._sparseCasesOn_1.else_eq]
+
+private def repaired (env : Environment) (n : Name) : IO ConstantInfo := do
+  let some c := env.checked.get.find? n | throw (IO.userError s!"Missing {n}")
+  -- New statement probes carry the original type expression verbatim, including
+  -- all auxiliary metadata, rather than a re-elaborated presentation.
+  for (old,m) in inspectPairs do
+    if m == n then
+      let .defnInfo v := c | throw (IO.userError s!"Expected probe {m}")
+      let some (.thmInfo u) := env.checked.get.find? old | throw (IO.userError s!"No historical proof {old}")
+      return .defnInfo {v with value := u.type, levelParams := u.levelParams}
+  let some m := repairs.lookup n | return c
+  let .thmInfo u := c | throw (IO.userError s!"Expected theorem {n}")
+  let some (.thmInfo v) := env.checked.get.find? m | throw (IO.userError s!"Missing proof {m}")
+  unless u.levelParams == v.levelParams && u.type == v.type do
+    throw (IO.userError s!"Type or parameters changed {n}")
+  return .thmInfo {u with value := mkConst m (u.levelParams.map Level.param)}
+
+private def collectChecked (env : Environment) (roots : List Name) (blocked : Array Name)
+    (direct : Bool) : IO (Std.HashMap Name ConstantInfo × NameSet) := do
+
+  let mut input : Std.HashMap Name ConstantInfo := {}
+  let mut owners : NameSet := {}
+  let mut pending := roots.toArray
+  let mut i := 0
+  while i < pending.size do
+    let n := pending[i]!
+    i := i + 1
+    if input.contains n then continue
+    let c ← repaired env n
+    pending := pending ++ c.getUsedConstantsAsSet.toList.toArray
+    if let .inductInfo v := c then
+      pending := pending ++ v.all.toArray ++ v.ctors.toArray
+    let some m := source? env n | throw (IO.userError s!"Unknown source module for {n}")
+    if m.toString.startsWith "Energy" && !allowedEnergy.contains m then
+      throw (IO.userError s!"Unexpected energy law {n} from {m}")
+    if blocked.contains m || forbidden m then
+      throw (IO.userError s!"Rejected dependency {n} from module {m}")
+    if direct && forbiddenDirect n then
+      throw (IO.userError s!"Rejected direct selection dependency {n} from module {m}")
+    owners := owners.insert m
+    if forbidden n || c.isAxiom || c.isUnsafe || c.isPartial then
+      throw (IO.userError s!"Rejected dependency {n}")
+    if let .quotInfo _ := c then throw (IO.userError s!"Quotient primitive {n}")
+    input := input.insert n c
+  return (input, owners)
+
+private def moduleList (path : String) : IO (Array Name) := do
+  let names := ((← IO.FS.lines path).map (fun s => s.trimAscii.toString))
+    |>.filter (fun s => !s.isEmpty) |>.map String.toName
+  if names.isEmpty || names.contains Name.anonymous || names.toList.eraseDups.length != names.size then
+    throw (IO.userError s!"Expected a nonempty list of distinct modules in {path}")
+  return names
+
+open Elab Command in
+run_cmd do
+  let env ← getEnv
+  let blocked ← moduleList "forbidden.txt"
+  for m in env.header.moduleNames do
+    if forbidden m || (m.toString.startsWith "Energy" && !allowedEnergy.contains m) then
+      throwError "Unexpected import {m}"
+  let names : Array Name := #[`Concise.CompatibleCertificate.atomCertificate_infers, `Concise.CompatibleCertificate.certificate_indices, `Concise.CompatibleCertificate.equalityFormula_indices, `Concise.CompatibleCertificate.witness_infers, `Concise.ConstructiveTreeChecker.accepted_exactly, `Concise.ConstructiveTreeChecker.checkClosedNe_eq, `Concise.ConstructiveTreeChecker.checkClosed_eq, `Concise.ConstructiveTreeChecker.inferAProof_eq, `Concise.ConstructiveTreeChecker.inferNProof_eq, `Concise.CubicBridge.first_degree, `Concise.CubicBridge.second_degree, `Concise.CubicCertificate.coefficientCalculations_checked, `Concise.CubicCertificate.wrong_mixed_coefficient_rejected, `Concise.CubicCheckerBridge.closed_check, `Concise.FrameCompletion.completion._sparseCasesOn_1.else_eq, `Concise.TypeRepair.accepted, `Concise.TypeRepair.allTrue, `Concise.TypeRepair.arithmetic, `Concise.TypeRepair.atom, `Concise.TypeRepair.bridge, `Concise.TypeRepair.certificate, `Concise.TypeRepair.coefficients, `Concise.TypeRepair.conjStep, `Concise.TypeRepair.division, `Concise.TypeRepair.encode1, `Concise.TypeRepair.encode2, `Concise.TypeRepair.encode3, `Concise.TypeRepair.encode4, `Concise.TypeRepair.encode5, `Concise.TypeRepair.encode6, `Concise.TypeRepair.encode7, `Concise.TypeRepair.encode8, `Concise.TypeRepair.first, `Concise.TypeRepair.infer1, `Concise.TypeRepair.infer2, `Concise.TypeRepair.infer3, `Concise.TypeRepair.infer4, `Concise.TypeRepair.infer5, `Concise.TypeRepair.infer6, `Concise.TypeRepair.infer7, `Concise.TypeRepair.infer8, `Concise.TypeRepair.inspect1, `Concise.TypeRepair.inspect10, `Concise.TypeRepair.inspect11, `Concise.TypeRepair.inspect12, `Concise.TypeRepair.inspect13, `Concise.TypeRepair.inspect14, `Concise.TypeRepair.inspect15, `Concise.TypeRepair.inspect16, `Concise.TypeRepair.inspect17, `Concise.TypeRepair.inspect18, `Concise.TypeRepair.inspect19, `Concise.TypeRepair.inspect2, `Concise.TypeRepair.inspect20, `Concise.TypeRepair.inspect21, `Concise.TypeRepair.inspect22, `Concise.TypeRepair.inspect23, `Concise.TypeRepair.inspect24, `Concise.TypeRepair.inspect25, `Concise.TypeRepair.inspect26, `Concise.TypeRepair.inspect27, `Concise.TypeRepair.inspect3, `Concise.TypeRepair.inspect4, `Concise.TypeRepair.inspect5, `Concise.TypeRepair.inspect6, `Concise.TypeRepair.inspect7, `Concise.TypeRepair.inspect8, `Concise.TypeRepair.inspect9, `Concise.TypeRepair.leaf, `Concise.TypeRepair.leftStep, `Concise.TypeRepair.negLeaf, `Concise.TypeRepair.negZero, `Concise.TypeRepair.number, `Concise.TypeRepair.rightStep, `Concise.TypeRepair.second, `Concise.TypeRepair.successor, `Concise.TypeRepair.ten, `Concise.TypeRepair.traceBound, `Concise.TypeRepair.traceEnd, `Concise.TypeRepair.traceLeft, `Concise.TypeRepair.traceList, `Concise.TypeRepair.traceRight, `Concise.TypeRepair.translated, `Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_1, `Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_2, `Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_3, `Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_4, `Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_5, `Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_6, `Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_7, `Drk.Logicality.NativeArithmetic.encodeTraceProof._mutual._proof_8, `Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_1, `Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_2, `Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_3, `Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_4, `Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_5, `Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_6, `Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_7, `Drk.Logicality.NativeArithmetic.inferTraceProof._mutual._proof_8, `Nat.div_lt_self, `Nat.succ_ne_zero, `SubtractionMonoid.toSubNegZeroMonoid._proof_1]
+  let mods := (names.filterMap (source? env)).toList.eraseDups.toArray
+  let mut rows := #[]
+  let mut proofs : Array Name := #[]
+  let mut types : Std.HashMap Name String := {}
+  for n in names.qsort Name.lt do
+    let some c := env.checked.get.find? n | throwError "Missing owned declaration {n}"
+    let some m := source? env n | throwError "Missing source module for {n}"
+    if c.isAxiom || forbidden n then throwError "Rejected owned declaration {n}"
+    let k := kindOf c
+    let fields := [("name", toJson n.toString), ("module", toJson m.toString), ("kind", toJson k)]
+
+    let isProof := k == "theorem"
+    if isProof then proofs := proofs.push n
+    let statement ← liftTermElabM do
+      withOptions (fun opt => opt.setBool `pp.proofs true) do
+        return (← Meta.ppExpr c.type).pretty 110
+    types := types.insert n statement
+    rows := rows.push (Json.mkObj (fields ++ [("type", toJson statement),
+      ("is_theorem", toJson isProof)]))
+  unless rows.size == names.size do throwError "Incomplete ownership inventory"
+  IO.println s!"Verified {rows.size} declarations including {proofs.size} theorem roots in {mods.size} modules"
+
+  unless proofs.size == 75 && types.size == 102 do throwError "Wrong root inventory"
+  let (input, owners) ← collectChecked env (types.keys ++ [`Concise.FieldModel.early_constructed, `Concise.FieldModel.verify_proof, `Concise.FieldModel.early_complex, `Concise.FieldModel.record_temperature, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.record_early, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Release.record, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.contact_register]) blocked false
+  let proofNames := input.toList.filterMap fun (n,c) =>
+    match c with
+    | .thmInfo _ => some n
+    | _ => none
+  let mut inds : List Name := []
+  for (n, c) in input.toList do
+    if let .inductInfo i := c then
+      inds := n :: inds
+      for m in i.all ++ i.ctors do
+        unless input.contains m do throwError s!"Incomplete family {n}, missing {m}"
+  let start ← mkEmptyEnvironment 0
+  unless start.constants.toList.isEmpty && start.header.moduleNames.isEmpty &&
+      start.header.trustLevel == 0 do throwError "Expected empty environment"
+  let checked ← checkKernel input start
+  unless checked.header.moduleNames.isEmpty && checked.header.trustLevel == 0 do
+    throwError "Unexpected kernel configuration"
+  for (n, c) in input.toList do
+    let some d := checked.checked.get.find? n | throwError s!"Not replayed {n}"
+    match c, d with
+    | .ctorInfo a, .ctorInfo b => unless a == b do throwError s!"Constructor {n}"
+    | .recInfo a, .recInfo b => unless a == b do throwError s!"Recursor {n}"
+    | .ctorInfo _, _ | .recInfo _, _ => throwError s!"Wrong kind {n}"
+    | _, _ => pure ()
+    unless kindOf c == kindOf d && c.type == d.type && c.levelParams == d.levelParams &&
+        c.value? true == d.value? true do throwError s!"Changed constant {n}"
+  let mut generated := []
+  for (n, c) in checked.constants.toList do
+    if !input.contains n then
+      match c with
+      | .recInfo _ => generated := n :: generated
+      | _ => throwError s!"Unexpected additional declaration {n}"
+  unless checked.constants.toList.length == input.size + generated.length do
+    throwError "Unexpected kernel size"
+
+  -- A second axiom audit runs on the checked environment, after replay.
+  let mut axisAudit := #[]
+  for n in names do
+    let (_,scan) := ((CollectAxioms.collect n).run checked).run {}
+    unless scan.axioms.isEmpty do throwError "Axioms in {n}: {scan.axioms}"
+    axisAudit := axisAudit.push (toJson #[toJson n.toString,named scan.axioms.toList])
+  for (n,m) in repairs do
+    let some (.thmInfo v) := checked.checked.get.find? n | throwError "Not restored {n}"
+    let some (.thmInfo u) := env.checked.get.find? n | throwError "No historical declaration {n}"
+    unless v.type == u.type && v.levelParams == u.levelParams &&
+        v.value == mkConst m (u.levelParams.map Level.param) do
+      throwError "Replacement changed target {n}"
+  for n in intact do
+    let some (.thmInfo v) := checked.checked.get.find? n | throwError "No theorem {n}"
+    let some (.thmInfo u) := env.checked.get.find? n | throwError "No historical declaration {n}"
+    unless v.type == u.type && v.levelParams == u.levelParams && v.value == u.value do
+      throwError "Unchanged term differs {n}"
+  for (n,m) in inspectPairs do
+    let some (.defnInfo v) := checked.checked.get.find? m | throwError "No statement {m}"
+    let some (.thmInfo u) := env.checked.get.find? n | throwError "No historical declaration {n}"
+    unless v.value == u.type && v.levelParams == u.levelParams && v.type == mkSort .zero do
+      throwError "Statement changed {m}"
+    unless (checked.checked.get.find? n).isNone do throwError "Unexpected proof {n}"
+    if n.toString.contains "._simp_" then liftTermElabM do
+      Meta.forallTelescope u.type fun _ result => do
+        let some (ty,l,r) := result.eq? | throwError "Expected equality in {n}"
+        unless ty == mkSort .zero do throwError "Expected equality at Prop in {n}"
+        if ← Meta.isDefEq l r then throwError "Try reflexivity for {n}"
+  IO.println s!"Checked {repairs.length} exact proof replacements, {intact.length} unchanged historical proofs and {inspectPairs.length} statement-only declarations"
+  IO.println s!"All {names.size} roots have empty axiom lists after replay"
+  let mut entries := #[]
+  let mut statements := #[]
+  let mut paths := #[]
+  for n in names.qsort Name.lt do
+    let (deps,_) ← collectChecked env [n] blocked true
+    paths := paths.push (Json.mkObj [("root",toJson n.toString),("deps",named deps.keys)])
+  let mut external := #[]
+  let (legacy, legacyOwners) ← collectChecked env types.keys blocked true
+  for n in input.keys.toArray.qsort Name.lt do
+    let some m := source? env n | throwError "Unknown owner {n}"
+    let c := input[n]!
+    if ["Drk","Mathlib","Batteries"].any (fun lib => m.toString.startsWith lib) then
+      let signature ← liftTermElabM do
+        withOptions (fun opt => opt.setBool `pp.proofs true) do
+          return (← Meta.ppExpr c.type).pretty 110
+      external := external.push (toJson #[n.toString, m.toString, kindOf c,signature])
+    let ty ← liftTermElabM do
+      withOptions (fun opt => opt.setBool `pp.proofs true) do
+        return (← Meta.ppExpr c.type).pretty 110
+    statements := statements.push (toJson #[n.toString,ty])
+    entries := entries.push (toJson #[n.toString, m.toString, kindOf c])
+  let report := Json.mkObj [("rows", Json.arr rows), ("axes", Json.arr axisAudit), ("external",Json.arr external), ("legacy",named legacy.keys), ("legacyOwners",named legacyOwners.toList), ("entries", Json.arr entries), ("types",Json.arr statements), ("paths",Json.arr paths),
+    ("imports",toJson checked.header.moduleNames.size),("trust",toJson checked.header.trustLevel.toNat),
+    ("theorems",toJson proofs.size),("declarations",toJson input.size),
+    ("checked",toJson checked.constants.toList.length),("generated",named generated),
+    ("proofs",toJson proofNames.length),("owners",named owners.toList),
+    ("excluded",toJson (blocked.map Name.toString)),("source_imports",named env.header.moduleNames.toList)]
+  IO.println ("TYPE_REPORT " ++ report.compress)
+  IO.println s!"Replayed {input.size} submitted declarations with {proofNames.length} proofs and {generated.length} additional recursors"
+  IO.println s!"Checked {checked.constants.toList.length} declarations at trust level zero."
+  let roots := proofs
+  let allProofs := proofNames.length
+  let some (.thmInfo original) := input[directRoot]? | throwError "Missing control"
+  let bad := Declaration.thmDecl {original with name := `ReversalChecked.bad, value := mkSort .zero}
+  match checked.toKernelEnv.addDeclCore 0 bad none with
+  | .ok _ => throwError "Invalid control passed"
+  | .error _ => IO.println "Corrupted proof rejected"
+  -- Rebuild the receipts from the checked environment independently in each pass.
+  for early in [false, true] do
+    let mut recorded : List Name := []
+    let mut universal : List Name := []
+    let mut k := checked.toKernelEnv
+    let rule := if early then `Concise.FieldModel.early_constructed else `Concise.FieldModel.verify_proof
+    let some (.thmInfo rv) := k.find? rule | throwError "Missing recording theorem"
+    unless rv.levelParams.isEmpty do throwError "Polymorphic recording theorem"
+    let bit := if early then `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.Early else `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.VerifiedBit
+    let full := if early then `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.record_early else `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Release.record
+    let some (.thmInfo sv) := k.find? full | throwError "Bad solution rule"
+    unless sv.levelParams.isEmpty do throwError "Polymorphic solution rule"
+    let mut idx := 0
+    for n in input.keys.toArray.qsort Name.lt do
+      let some (.thmInfo v) := k.find? n | continue
+      let arg := mkConst n (v.levelParams.map Level.param)
+      let value := mkApp2 (mkConst rule) v.type arg
+      let applied := rv.type.bindingBody!.instantiate1 v.type
+      let ty := applied.bindingBody!.instantiate1 arg
+      unless ty.isAppOfArity bit 3 && ty.appArg! == v.type &&
+          ty.appFn!.appArg!.isConstOf `Concise.FieldModel.constructedTable do
+        throwError s!"Unexpected membership type for {n}"
+      let name := Name.num `ReversalChecked.membership idx
+      let decl : Declaration := .thmDecl {name, levelParams := v.levelParams, type := ty, value}
+      match k.addDeclCore 0 decl none with
+      | .ok after => k := after
+      | .error ex => throwError s!"Recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+      recorded := n :: recorded
+      let model := if early then `Concise.FieldModel.early_complex else `Concise.FieldModel.record_temperature
+      let some (.thmInfo mv) := k.find? model | throwError "Missing model rule"
+      let mt := (mv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+      unless mt.isAppOfArity bit 3 && mt.appArg! == v.type &&
+          mt.appFn!.appArg!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries 2 &&
+          mt.appFn!.appArg!.appArg!.isAppOfArity `Concise.FieldModel.compactPoint 2 do
+        throwError s!"Incorrect model table for {n}"
+      let note : Declaration := .thmDecl {
+        name := Name.num `ReversalChecked.complex idx
+        levelParams := v.levelParams, type := mt, value := mkApp2 (mkConst model) v.type arg }
+      match k.addDeclCore 0 note none with
+      | .ok after => k := after
+      | .error _ => throwError s!"Model recording rejected for {n}"
+      -- Instantiate the result for every table passing WholeComparison.
+      -- The proof argument is the original theorem, never its fixed-table receipt.
+      let sol := (sv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+      let mut body := sol
+      for i in [:3] do
+        unless body.isForall do throwError s!"Missing solution binder for {n}"
+        if i == 2 then
+          unless body.bindingDomain!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison 2 &&
+              body.bindingDomain!.appArg! == mkBVar 0 do
+            throwError "Unexpected universal premise"
+        body := body.bindingBody!
+      unless body.isAppOfArity bit 3 && body.appArg! == v.type &&
+          body.appFn!.appArg! == mkBVar 1 && body.appFn!.appFn!.appArg! == mkBVar 2 do
+        throwError s!"Incorrect solution attribution for {n}"
+      let check : Declaration := .thmDecl {
+        name := Name.num `ReversalChecked.everyRealization idx
+        levelParams := v.levelParams
+        type := sol
+        value := mkApp2 (mkConst full) v.type arg }
+      match k.addDeclCore 0 check none with
+      | .ok after => k := after
+      | .error ex => throwError s!"Universal recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+      universal := n :: universal
+      idx := idx + 1
+    unless recorded.length == allProofs && roots.all (fun n => recorded.contains n) do
+      throwError "Missing theorem membership"
+    unless universal == recorded do throwError "Unequal membership scopes"
+    unless k.constants.toList.length == checked.constants.toList.length + 2 * recorded.length + universal.length do
+      throwError "Unexpected post-recording kernel size"
+    let scope := if early then "first-step and all radial fixed-state" else "verified-bit"
+    IO.println s!"Verified {recorded.length} {scope} memberships each on the constructed table, on the countable complex model and universally under WholeComparison"
+
+  -- Check a universal finite-depth instance for each original theorem, including the recording rule.
+  let mut kernel := checked.toKernelEnv
+  let rule := `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.contact_register
+  let some (.thmInfo fv) := kernel.find? rule | throwError "Missing finite recording theorem"
+  unless fv.levelParams.isEmpty do throwError "Unexpected finite recording universes"
+  let mut count := 0
+  for n in input.keys.toArray.qsort Name.lt do
+    let some (.thmInfo v) := kernel.find? n | continue
+    let arg := mkConst n (v.levelParams.map Level.param)
+    let ty := (fv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+    let mut body := ty
+    for i in [:4] do
+      unless body.isForall do throwError s!"Missing finite recording binder for {n}"
+      if i == 2 then
+        unless body.bindingDomain!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison 2 &&
+            body.bindingDomain!.appArg! == mkBVar 0 &&
+            body.bindingDomain!.appFn!.appArg! == mkBVar 1 do
+          throwError "Unexpected condition"
+      if i == 3 then
+        unless body.bindingDomain!.isConstOf `Nat do throwError "Expected finite depth"
+      body := body.bindingBody!
+    unless body.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.fold_record 4 && body.appArg! == v.type &&
+        body.appFn!.appArg! == mkBVar 0 && body.appFn!.appFn!.appArg! == mkBVar 2 &&
+        body.appFn!.appFn!.appFn!.appArg! == mkBVar 3 do
+      throwError s!"Bad finite recording attribution for {n}"
+    let decl : Declaration := .thmDecl {
+      name := Name.num `ReversalChecked.allDepths count
+      levelParams := v.levelParams
+      type := ty
+      value := mkApp2 (mkConst rule) v.type arg }
+    match kernel.addDeclCore 0 decl none with
+    | .ok after => kernel := after
+    | .error ex => throwError s!"Finite recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+    count := count + 1
+  unless count == allProofs && kernel.constants.toList.length == checked.constants.toList.length + count do
+    throwError "Incomplete finite recording"
+  IO.println s!"Verified {count} finite-depth memberships each universally under WholeComparison"

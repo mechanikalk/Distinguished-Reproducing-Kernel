@@ -1,0 +1,1469 @@
+import Concise
+import TurnAdjoint
+import GrowthModel
+import Lean
+
+set_option linter.all false
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 0
+set_option maxRecDepth 16000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+variable {X : Type} {K : X → X → X → Prop} {e f o : X}
+
+def fold_record (K : X → X → X → Prop) (n : Nat) (P : Prop) : Prop :=
+  Nat.rec (motive := fun _ => Prop) P (fun _ A => Range.Early K (VerifiedBit K A)) n
+
+theorem fold_write (r : ReturnsAt K e f o) (n : Nat) (P : Prop) (hp : P) :
+    fold_record K n P := by
+  induction n with
+  | zero => exact hp
+  | succ n ih =>
+    exact (Range.early_iff r _).mpr ((r.source.verified _).mpr ih)
+
+theorem contact_register (P : Prop) (hp : P) :
+    ∀ (X : Type) (K : X → X → X → Prop), WholeComparison K → ∀ n : Nat, fold_record K n P := by
+  intro X K w n
+  obtain ⟨e,f,o,test,prod⟩ := w.trial
+  exact fold_write (w.returns test prod) n P hp
+
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+section
+set_option format.width 120
+set_option pp.universes true
+#check @Concise.CompatibleCertificate.atomEquality_meaning
+#check @Concise.CompatibleCertificate.polarity_meaning
+#check @Concise.ConstructiveScope.check_of_supported
+#check @Concise.ConstructiveScope.closedValue_of_registers_nil
+#check @Concise.ConstructiveScope.formulaNodes_substitute
+#check @Concise.ConstructiveScope.formulaRegisters_substitute
+#check @Concise.ConstructiveScope.remove_absent
+#check @Concise.ConstructiveScope.remove_append
+#check @Concise.ConstructiveScope.remove_commute
+#check @Concise.ConstructiveScope.remove_idempotent
+#check @Concise.ConstructiveScope.substituteA_of_not_mem
+#check @Concise.ConstructiveScope.supported_of_check
+#check @Concise.ConstructiveScope.supported_substitute
+#check @Concise.ConstructiveScope.termRegisters_substitute
+#check @Concise.CubicCertificate.certified_coefficients
+#check @Concise.CubicCertificate.coefficientFormulas_meaning
+#check @Concise.CubicCertificate.countTerm_closedValue
+#check @Concise.CubicCertificate.countTerm_meaning
+#check @Concise.CubicCertificate.expanded_support
+#check @Concise.CubicCertificate.formula_meaning
+#check @Concise.CubicCertificate.formula_meaning_all
+#check @Concise.CubicCertificate.outside_candidates
+#check @Concise.CubicCertificate.table_support
+#check @Concise.CubicCheckerBridge.certificate_translation
+#check @Concise.CubicCheckerBridge.coefficientCertificates_translation
+#check @Concise.CubicCheckerBridge.coefficientFormulas_translation
+#check @Concise.CubicCheckerBridge.countTerm_translation
+#check @Concise.CubicCheckerBridge.formula_translation
+#check @Concise.CubicCheckerBridge.sentence_meaning
+#check @Concise.CubicCheckerBridge.term_closedValue
+#check @Concise.CubicCheckerBridge.term_value
+#check @Concise.CubicSolution.multiplicity_eq_count
+#check @Concise.NativeFiniteSumSemantics.scope_independent
+#check @Concise.NativeUniquePairSemantics.equationTerms_mem
+#check @Concise.NativeUniquePairSemantics.independent_not_occurs
+end
+
+/-!
+Exact translations from the checked finite certificate into the inherited
+arithmetic language. Every translation uses constructor congruence or
+substitution. The accepted core certificate supplies the coefficient result.
+-/
+
+namespace Concise.CubicCheckerBridge
+
+open Drk.Logicality Drk.Logicality.NativeEquations Drk.Logicality.NativeArithmetic
+open CompactCubicCore
+
+theorem term_value_clean (ρ : Nat → Nat) (a : CubicCheckerCore.Term) :
+    evalNumber ρ (term a) = CubicCheckerCore.evalTerm a := by
+  induction a with
+  | lit n => rfl
+  | plus a b ha hb => exact congrArg₂ Nat.add ha hb
+
+theorem term_closedValue_clean (a : CubicCheckerCore.Term) :
+    closedValue (term a) = some (CubicCheckerCore.evalTerm a) := by
+  induction a with
+  | lit n => rfl
+  | plus a b ha hb =>
+    change (closedValue (term a) >>= fun i =>
+      closedValue (term b) >>= fun j => some (i + j)) = _
+    rw [ha,hb]
+    rfl
+
+theorem sentence_meaning_clean (ρ : Nat → Nat) (φ : CubicCheckerCore.Formula) :
+    numberFormula ρ (sentence φ) ↔ CubicCheckerCore.Holds φ := by
+  induction φ with
+  | equal a b =>
+    have h := term_value_clean ρ a
+    have k := term_value_clean ρ b
+    exact ⟨fun g => h.symm.trans (g.trans k), fun g => h.trans (g.trans k.symm)⟩
+  | conj a b ha hb =>
+    exact ⟨fun g => ⟨ha.mp g.1,hb.mp g.2⟩,fun g => ⟨ha.mpr g.1,hb.mpr g.2⟩⟩
+
+theorem countTerm_translation_clean (e : Exponent) (p : Polynomial) :
+    term (CubicCheckerCore.countTerm e p) = CubicCertificate.countTerm e p := by
+  induction p with
+  | nil => rfl
+  | cons a p ih => exact congrArg (ATerm.plus (.lit (if a = e then 1 else 0))) ih
+
+theorem coefficientFormulas_translation_clean (es : List Exponent) :
+    sentence (CubicCheckerCore.coefficientFormulas es) = CubicCertificate.coefficientFormulas es := by
+  induction es with
+  | nil => rfl
+  | cons e es ih =>
+    exact congrArg₂ (fun a b => NFormula.conj
+      (.equal a (.lit (CubicCertificate.claimedCoefficient e))) b)
+      (countTerm_translation_clean e expanded) ih
+
+theorem coefficientCertificates_translation_clean (es : List Exponent) :
+    proof (CubicCheckerCore.coefficientCertificates es) = CubicCertificate.coefficientCertificates es := by
+  induction es with
+  | nil => rfl
+  | cons e es ih =>
+    exact congrArg₂ (fun a b => TraceProof.conj
+      (.base (.eq (.closed (a,.lit (CubicCertificate.claimedCoefficient e))))) b)
+      (countTerm_translation_clean e expanded) ih
+
+theorem formula_translation_clean : sentence CubicCheckerCore.formula = CubicCertificate.formula :=
+  coefficientFormulas_translation_clean candidates
+
+theorem certificate_translation_clean : proof CubicCheckerCore.certificate = CubicCertificate.certificate :=
+  coefficientCertificates_translation_clean candidates
+
+#print axioms term_value_clean
+#print axioms term_closedValue_clean
+#print axioms sentence_meaning_clean
+#print axioms countTerm_translation_clean
+#print axioms coefficientFormulas_translation_clean
+#print axioms coefficientCertificates_translation_clean
+#print axioms formula_translation_clean
+#print axioms certificate_translation_clean
+
+end Concise.CubicCheckerBridge
+
+namespace Concise.CubicCertificate
+
+open Drk.Logicality Drk.Logicality.NativeEquations Drk.Logicality.NativeArithmetic
+open CompactCubicCore CubicCheckerBridge
+
+theorem countTerm_meaning_clean (ρ : ℕ → ℕ) (e : Exponent) (p : Polynomial) :
+    evalNumber ρ (countTerm e p) = multiplicity e p :=
+  (congrArg (evalNumber ρ) (countTerm_translation_clean e p)).symm.trans
+    ((term_value_clean ρ _).trans (CubicCheckerCore.countTerm_meaning e p))
+
+theorem countTerm_closedValue_clean (e : Exponent) (p : Polynomial) :
+    closedValue (countTerm e p) = some (multiplicity e p) :=
+  (congrArg closedValue (countTerm_translation_clean e p)).symm.trans
+    ((term_closedValue_clean _).trans (congrArg some (CubicCheckerCore.countTerm_meaning e p)))
+
+theorem coefficientFormulas_meaning_clean (ρ : ℕ → ℕ) (es : List Exponent) :
+    numberFormula ρ (coefficientFormulas es) ↔
+      ∀ e ∈ es, multiplicity e expanded = claimedCoefficient e := by
+  rw [← coefficientFormulas_translation_clean es]
+  exact (sentence_meaning_clean ρ _).trans (CubicCheckerCore.coefficientFormulas_meaning es)
+
+theorem formula_meaning_clean (ρ : ℕ → ℕ) :
+    numberFormula ρ formula ↔
+      ∀ e ∈ candidates, multiplicity e expanded = multiplicity e (inflate table) :=
+  coefficientFormulas_meaning_clean ρ candidates
+
+theorem expanded_support_clean : ∀ e ∈ expanded, e ∈ candidates :=
+  CubicCheckerCore.expanded_support
+
+theorem table_support_clean : ∀ e ∈ inflate table, e ∈ candidates :=
+  CubicCheckerCore.table_support
+
+theorem outside_candidates_clean (e : Exponent) (h : e ∉ candidates) :
+    multiplicity e expanded = 0 ∧ multiplicity e (inflate table) = 0 :=
+  CubicCheckerCore.outside_candidates e h
+
+theorem formula_meaning_all_clean (ρ : ℕ → ℕ) :
+    numberFormula ρ formula ↔
+      ∀ e, multiplicity e expanded = multiplicity e (inflate table) := by
+  rw [← formula_translation_clean]
+  exact (sentence_meaning_clean ρ _).trans CubicCheckerCore.formula_meaning_all
+
+theorem certified_coefficients_clean :
+    ∀ e, multiplicity e expanded = multiplicity e (inflate table) := by
+  apply (formula_meaning_all_clean (fun _ => 0)).mp
+  rw [← formula_translation_clean]
+  exact (sentence_meaning_clean _ _).mpr CubicCheckerCore.certified_formula
+
+#print axioms countTerm_meaning_clean
+#print axioms countTerm_closedValue_clean
+#print axioms coefficientFormulas_meaning_clean
+#print axioms formula_meaning_clean
+#print axioms expanded_support_clean
+#print axioms table_support_clean
+#print axioms outside_candidates_clean
+#print axioms formula_meaning_all_clean
+#print axioms certified_coefficients_clean
+
+end Concise.CubicCertificate
+
+namespace Concise.CubicSolution
+
+open CompactCubicCore
+
+theorem cubClean_pair_beq (a e : Exponent) : (a == e) = true ↔ a = e := by
+  have split (x y : Bool) (h : (x && y) = true) : x = true ∧ y = true := by
+    cases x <;> cases y <;> cases h
+    exact ⟨rfl,rfl⟩
+  obtain ⟨a,b⟩ := a
+  obtain ⟨c,d⟩ := e
+  constructor
+  · intro h
+    have w := split (decide (a = c)) (decide (b = d)) h
+    exact congrArg₂ Prod.mk (of_decide_eq_true w.1) (of_decide_eq_true w.2)
+  · intro h
+    change (decide (a = c) && decide (b = d)) = true
+    have ac : a = c := congrArg Prod.fst h
+    have bd : b = d := congrArg Prod.snd h
+    exact congrArg₂ Bool.and (decide_eq_true ac) (decide_eq_true bd)
+
+/-- Compare the tail-recursive count with the structural sum at any accumulator. -/
+theorem cubClean_count_acc (e : Exponent) (p : Polynomial) (n : Nat) :
+    List.countP.go (fun a => a == e) p n = n + multiplicity e p := by
+  induction p generalizing n with
+  | nil => rfl
+  | cons a p ih =>
+    change (bif (a == e) then List.countP.go (fun x => x == e) p (n + 1)
+      else List.countP.go (fun x => x == e) p n) =
+        n + ((if a = e then 1 else 0) + multiplicity e p)
+    cases h : a == e with
+    | true =>
+      have eq : a = e := (cubClean_pair_beq a e).mp h
+      rw [if_pos eq]
+      exact (ih (n + 1)).trans (Nat.add_assoc n 1 _)
+    | false =>
+      have ne : a ≠ e := fun eq => Bool.noConfusion (h.symm.trans ((cubClean_pair_beq a e).mpr eq))
+      rw [if_neg ne, Nat.zero_add]
+      exact ih n
+
+theorem multiplicity_eq_count_clean (e : Exponent) (p : Polynomial) :
+    multiplicity e p = p.count e :=
+  (Nat.zero_add _).symm.trans (cubClean_count_acc e p 0).symm
+
+#print axioms cubClean_pair_beq
+#print axioms cubClean_count_acc
+#print axioms multiplicity_eq_count_clean
+
+end Concise.CubicSolution
+
+
+/-! Proofs on the original syntax. Decompose Boolean and list evidence
+    directly and transport propositions only by implication in each direction. -/
+namespace Concise.NativeUniquePairSemantics
+open NativeGeometryCore NativeIdealCore NativeUniquePairCore
+
+theorem natvClean_and (x y : Bool) (h : (x && y) = true) : x = true ∧ y = true := by
+  cases x <;> cases y <;> cases h
+  exact ⟨rfl,rfl⟩
+
+theorem independent_not_occurs_clean (i : Nat) (ts : List Term) (t : Term)
+    (h : independent i ts = true) (ht : t ∈ ts) : occurs i t = false := by
+  induction ht with
+  | head as =>
+    have ne := (natvClean_and (!occurs i t) (independent i as) h).1
+    cases e : occurs i t with
+    | false => rfl
+    | true => exact Bool.noConfusion (congrArg Bool.not e.symm |>.trans ne)
+  | tail a mem ih => exact ih (natvClean_and (!occurs i a) _ h).2
+
+theorem equationTerms_mem_clean (e : Equation) (es : List Equation) (h : e ∈ es) :
+    e.1 ∈ equationTerms es ∧ e.2 ∈ equationTerms es := by
+  induction h with
+  | head es => exact ⟨List.Mem.head _,List.Mem.tail _ (List.Mem.head _)⟩
+  | tail a mem ih =>
+    exact ⟨List.Mem.tail _ (List.Mem.tail _ ih.1),List.Mem.tail _ (List.Mem.tail _ ih.2)⟩
+
+#print axioms independent_not_occurs_clean
+#print axioms equationTerms_mem_clean
+end Concise.NativeUniquePairSemantics
+
+namespace Concise.NativeFiniteSumSemantics
+open NativeGeometryCore NativeUniquePairSemantics NativeFiniteSumCore
+
+theorem natvClean_all (is : List Nat) (f : Nat → Bool) (h : is.all f = true)
+    (i : Nat) (hi : i ∈ is) : f i = true := by
+  induction hi with
+  | head is => exact (natvClean_and (f i) (is.all f) h).1
+  | tail a mem ih => exact ih (natvClean_and (f a) _ h).2
+
+theorem scope_independent_clean (p : Problem) (h : wellScoped p = true)
+    (t : Term) (ht : t ∈ scopeTerms p) :
+    ∀ i ∈ p.binders, occurs i t = false := by
+  have b := natvClean_and (p.parameters.all (fun i => !p.binders.contains i))
+    (p.binders.all (fun i => independent i (scopeTerms p))) h
+  intro i hi
+  exact independent_not_occurs_clean i (scopeTerms p) t
+    (natvClean_all _ _ b.2 i hi) ht
+
+#print axioms scope_independent_clean
+end Concise.NativeFiniteSumSemantics
+
+namespace Concise.CompatibleCertificate
+open Drk.Logicality Drk.Logicality.NativeEquations Drk.Logicality.NativeArithmetic
+
+theorem natvClean_conj {P Q : Prop} {x y b : Bool} (hx : P ↔ x=b) (hy : Q ↔ y=b)
+    {w : Bool} (h : (x=b ∧ y=b) ↔ w=b) : P ∧ Q ↔ w=b :=
+  ⟨fun p => h.mp ⟨hx.mp p.1,hy.mp p.2⟩,
+    fun p => ⟨hx.mpr (h.mpr p).1,hy.mpr (h.mpr p).2⟩⟩
+
+theorem natvClean_disj {P Q : Prop} {x y b : Bool} (hx : P ↔ x=b) (hy : Q ↔ y=b)
+    {w : Bool} (h : (x=b ∨ y=b) ↔ w=b) : P ∨ Q ↔ w=b :=
+  ⟨fun p => h.mp (p.elim (fun l => .inl (hx.mp l)) (fun r => .inr (hy.mp r))),
+    fun p => (h.mpr p).elim (fun l => .inl (hx.mpr l)) (fun r => .inr (hy.mpr r))⟩
+
+theorem polarity_meaning_clean (e : Expr) (i : Fin 3) (b : Bool) (ρ : Nat → Nat) :
+    numberFormula ρ (polarity e i b) ↔ bit e i = b := by
+  induction e with
+  | select m =>
+    cases b
+    · change (¬ (m i).toNat = 1) ↔ m i = false
+      cases m i <;> decide
+    · change (m i).toNat = 1 ↔ m i = true
+      cases m i <;> decide
+  | meet a c ha hc =>
+    cases b
+    · exact natvClean_disj (w:=bit a i && bit c i) ha hc
+        (by cases bit a i <;> cases bit c i <;> decide)
+    · exact natvClean_conj (w:=bit a i && bit c i) ha hc
+        (by cases bit a i <;> cases bit c i <;> decide)
+  | join a c ha hc =>
+    cases b
+    · exact natvClean_conj (w:=bit a i || bit c i) ha hc
+        (by cases bit a i <;> cases bit c i <;> decide)
+    · exact natvClean_disj (w:=bit a i || bit c i) ha hc
+        (by cases bit a i <;> cases bit c i <;> decide)
+
+theorem atomEquality_meaning_clean (a b : Expr) (i : Fin 3) (ρ : Nat → Nat) :
+    numberFormula ρ (atomEquality a b i) ↔ bit a i = bit b i := by
+  have pos := fun e => polarity_meaning_clean e i true ρ
+  have neg := fun e => polarity_meaning_clean e i false ρ
+  constructor
+  · rintro (⟨p,q⟩|⟨p,q⟩)
+    · exact ((pos a).mp p).trans ((pos b).mp q).symm
+    · exact ((neg a).mp p).trans ((neg b).mp q).symm
+  intro h
+  cases e : bit a i with
+  | false => exact Or.inr ⟨(neg a).mpr e,(neg b).mpr (h.symm.trans e)⟩
+  | true => exact Or.inl ⟨(pos a).mpr e,(pos b).mpr (h.symm.trans e)⟩
+
+#print axioms polarity_meaning_clean
+#print axioms atomEquality_meaning_clean
+end Concise.CompatibleCertificate
+
+
+/-! Fresh proofs on the old formula syntax. All occurrences of equality between
+propositions are avoided, including in proofs of syntactic substitution laws. -/
+set_option autoImplicit false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+set_option genInjectivity false
+namespace Concise.ConstructiveScope
+open Drk.Logicality.NativeArithmetic Drk.Logicality.NativeEquations
+open ConstructiveTreeChecker
+
+theorem scClean_nil {xs ys : List Nat} (h : xs ++ ys = []) : xs = [] ∧ ys = [] := by
+  cases xs with
+  | nil => exact ⟨rfl,h⟩
+  | cons j js =>
+    change j :: (js ++ ys) = [] at h
+    cases h
+
+theorem scClean_take {i j : Nat} (xs : List Nat) (h : j ≠ i) :
+    removeRegister i (j :: xs) = j :: removeRegister i xs :=
+  if_neg h
+
+theorem scClean_drop (i : Nat) (xs : List Nat) :
+    removeRegister i (i :: xs) = removeRegister i xs :=
+  if_pos rfl
+
+theorem remove_append_clean (i : Nat) (xs ys : List Nat) :
+    removeRegister i (xs ++ ys) = removeRegister i xs ++ removeRegister i ys := by
+  induction xs with
+  | nil => rfl
+  | cons j js ih =>
+    change removeRegister i (j :: (js ++ ys)) = _
+    by_cases h : j = i
+    · subst j
+      rw [scClean_drop,scClean_drop,ih]
+    rw [scClean_take _ h,scClean_take _ h,ih]
+    rfl
+
+theorem remove_absent_clean (i : Nat) (xs : List Nat) (h : i ∉ xs) :
+    removeRegister i xs = xs := by
+  induction xs with
+  | nil => rfl
+  | cons j js ih =>
+    have hji : j ≠ i := fun e => h ((mem_cons_iff _ _ _).2 (.inl e.symm))
+    have hj : i ∉ js := fun hi => h ((mem_cons_iff _ _ _).2 (.inr hi))
+    rw [scClean_take _ hji,ih hj]
+
+theorem remove_idempotent_clean (i : Nat) (xs : List Nat) :
+    removeRegister i (removeRegister i xs) = removeRegister i xs :=
+  remove_absent_clean _ _ (fun h => ((mem_removeRegister _ _ _).mp h).1 rfl)
+
+theorem remove_commute_clean (i j : Nat) (xs : List Nat) :
+    removeRegister i (removeRegister j xs) = removeRegister j (removeRegister i xs) := by
+  induction xs with
+  | nil => rfl
+  | cons k ks ih =>
+    by_cases ki : k = i
+    · subst k
+      by_cases ij : i = j
+      · subst j
+        rfl
+      rw [scClean_take _ ij,scClean_drop,scClean_drop,ih]
+    by_cases kj : k = j
+    · subst k
+      rw [scClean_drop,scClean_take _ ki,scClean_drop,ih]
+    rw [scClean_take _ kj,scClean_take _ ki,scClean_take _ ki,scClean_take _ kj,ih]
+
+theorem scClean_ref (i n j : Nat) :
+    substituteA i (.lit n) (.ref j) = if j = i then .lit n else .ref j := rfl
+
+theorem scClean_bind (i n j : Nat) (body : NFormula) :
+    substituteNFormula i n (.existsReg j body) =
+    (if j = i then .existsReg j body else .existsReg j (substituteNFormula i n body)) := rfl
+
+theorem termRegisters_substitute_clean (i n : Nat) (a : ATerm) :
+    termRegisters (substituteA i (.lit n) a) = removeRegister i (termRegisters a) := by
+  induction a with
+  | lit m => rfl
+  | ref j =>
+    change _ = removeRegister i [j]
+    rw [scClean_ref]
+    by_cases h : j = i
+    · subst j
+      rw [if_pos rfl,scClean_drop]
+      rfl
+    rw [if_neg h,scClean_take _ h]
+    rfl
+  | plus a b ha hb | times a b ha hb =>
+    exact (congrArg₂ (fun a b : List Nat => a ++ b) ha hb).trans
+      (remove_append_clean i (termRegisters a) (termRegisters b)).symm
+
+theorem formulaRegisters_substitute_clean (i n : Nat) (φ : NFormula) :
+    formulaRegisters (substituteNFormula i n φ) = removeRegister i (formulaRegisters φ) := by
+  induction φ with
+  | equal a b =>
+    exact (congrArg₂ (fun a b : List Nat => a ++ b)
+      (termRegisters_substitute_clean i n a) (termRegisters_substitute_clean i n b)).trans
+        (remove_append_clean i (termRegisters a) (termRegisters b)).symm
+  | conj a b ha hb | disj a b ha hb =>
+    exact (congrArg₂ (fun a b : List Nat => a ++ b) ha hb).trans
+      (remove_append_clean i (formulaRegisters a) (formulaRegisters b)).symm
+  | neg a ha => exact ha
+  | existsReg j body ih =>
+    rw [scClean_bind]
+    by_cases h : j = i
+    · subst j
+      rw [if_pos rfl]
+      exact (remove_idempotent_clean i (formulaRegisters body)).symm
+    rw [if_neg h]
+    exact (congrArg (removeRegister j) ih).trans
+      (remove_commute_clean j i (formulaRegisters body))
+
+theorem substituteA_of_not_mem_clean (i n : Nat) (a : ATerm)
+    (hi : i ∉ termRegisters a) : substituteA i (.lit n) a = a := by
+  induction a with
+  | lit m => rfl
+  | ref j =>
+    have h : j ≠ i := fun e => hi (e ▸ List.Mem.head [])
+    rw [scClean_ref,if_neg h]
+  | plus a b ha hb =>
+    exact congrArg₂ ATerm.plus
+      (ha fun x => hi (List.mem_append_left (termRegisters b) x))
+      (hb fun x => hi (List.mem_append_right (termRegisters a) x))
+  | times a b ha hb =>
+    exact congrArg₂ ATerm.times
+      (ha fun x => hi (List.mem_append_left (termRegisters b) x))
+      (hb fun x => hi (List.mem_append_right (termRegisters a) x))
+
+theorem formulaNodes_substitute_clean (i n : Nat) (φ : NFormula) :
+    formulaNodes (substituteNFormula i n φ) = formulaNodes φ := by
+  induction φ with
+  | equal a b => rfl
+  | conj a b ha hb | disj a b ha hb => exact congrArg Nat.succ (congrArg₂ Nat.add ha hb)
+  | neg a ha => exact congrArg Nat.succ ha
+  | existsReg j body ih =>
+    rw [scClean_bind]
+    by_cases h : j = i
+    · rw [if_pos h]
+    rw [if_neg h]
+    exact congrArg Nat.succ ih
+
+theorem closedValue_of_registers_nil_clean (ρ : Nat → Nat) (a : ATerm)
+    (h : termRegisters a = []) : closedValue a = some (evalNumber ρ a) := by
+  induction a with
+  | lit n => rfl
+  | ref i =>
+    change [i] = [] at h
+    cases h
+  | plus a b ha hb =>
+    obtain ⟨x,y⟩ := scClean_nil (xs := termRegisters a) (ys := termRegisters b) h
+    rw [closedValue,ha x,hb y]
+    rfl
+  | times a b ha hb =>
+    obtain ⟨x,y⟩ := scClean_nil (xs := termRegisters a) (ys := termRegisters b) h
+    rw [closedValue,ha x,hb y]
+    rfl
+
+theorem scClean_both {a b : Bool} (ha : a = true) (hb : b = true) :
+    (a && b) = true := by rw [ha,hb]; rfl
+
+theorem scClean_no {i : Nat} {xs : List Nat} (h : i ∉ xs) : (!member i xs) = true :=
+  congrArg Bool.not ((not_member_iff i xs).mpr h)
+
+theorem scClean_out {i : Nat} {xs : List Nat} (h : (!member i xs) = true) : i ∉ xs := by
+  intro mem
+  rw [(member_iff i xs).mpr mem] at h
+  exact Bool.noConfusion h
+
+theorem check_of_supported_clean {φ : NFormula} (h : Supported φ) : traceSupported φ = true := by
+  induction h with
+  | equal a b => rfl
+  | notEqual a b => rfl
+  | notLess k a b ha hb =>
+    exact scClean_both (scClean_both (decide_eq_true (Eq.refl k)) (scClean_no ha)) (scClean_no hb)
+  | conj ha hb iha ihb | disj ha hb iha ihb => exact scClean_both iha ihb
+  | existsReg i h ih => exact ih
+  | bounded i k bound hik hi hk h ih =>
+    exact scClean_both (scClean_both (scClean_both (scClean_both (scClean_both
+      (decide_eq_true (Eq.refl k)) (decide_eq_true (Eq.refl i))) (decide_eq_true hik))
+       (scClean_no hi)) (scClean_no hk)) ih
+
+/-- Course-of-values recursion supplies the innermost row proof directly,
+    without any separate equality between proposition-valued checks. -/
+theorem supported_of_check_clean (φ : NFormula) (h : traceSupported φ = true) : Supported φ := by
+  refine NFormula.brecOn (motive := fun ψ => traceSupported ψ = true → Supported ψ) φ ?_ h
+  intro ψ ih
+  cases ψ with
+  | equal a b => exact fun _ => .equal a b
+  | conj a b =>
+    intro chk
+    have g := ConstructiveSoundness.and_true (traceSupported a) (traceSupported b) chk
+    exact .conj (ih.1.1 g.1) (ih.2.1 g.2)
+  | disj a b =>
+    intro chk
+    have g := ConstructiveSoundness.and_true (traceSupported a) (traceSupported b) chk
+    exact .disj (ih.1.1 g.1) (ih.2.1 g.2)
+  | existsReg i body => exact fun chk => .existsReg i (ih.1 chk)
+  | neg a =>
+    cases a <;> intro chk <;> try exact Bool.noConfusion chk
+    case equal a b => exact .notEqual _ _
+    case existsReg i body =>
+      cases body <;> try exact Bool.noConfusion chk
+      case equal a b =>
+        cases a <;> try exact Bool.noConfusion chk
+        case plus a c =>
+          cases a <;> try exact Bool.noConfusion chk
+          case plus a r =>
+            cases r <;> try exact Bool.noConfusion chk
+            case ref r =>
+              cases c <;> try exact Bool.noConfusion chk
+              case lit m =>
+                cases m <;> try exact Bool.noConfusion chk
+                case succ m =>
+                  cases m <;> try exact Bool.noConfusion chk
+                  change (decide (r = i) && !(member i (termRegisters a)) &&
+                    !(member i (termRegisters b))) = true at chk
+                  obtain ⟨e,hb⟩ := ConstructiveSoundness.and_true _ _ chk
+                  obtain ⟨g,ha⟩ := ConstructiveSoundness.and_true _ _ e
+                  have ri := of_decide_eq_true g
+                  subst r
+                  exact .notLess i a b (scClean_out ha) (scClean_out hb)
+      case conj a b =>
+        cases a <;> try exact Bool.noConfusion chk
+        case neg a =>
+          cases a <;> try exact Bool.noConfusion chk
+          case existsReg k a =>
+            cases a <;> try exact Bool.noConfusion chk
+            case equal a s =>
+              cases a <;> try exact Bool.noConfusion chk
+              case plus a c =>
+                cases a <;> try exact Bool.noConfusion chk
+                case plus bound r =>
+                  cases r <;> try exact Bool.noConfusion chk
+                  case ref r =>
+                    cases c <;> try exact Bool.noConfusion chk
+                    case lit m =>
+                      cases m <;> try exact Bool.noConfusion chk
+                      case succ m =>
+                        cases m <;> try exact Bool.noConfusion chk
+                        cases s <;> try exact Bool.noConfusion chk
+                        case ref s =>
+                          cases b <;> try exact Bool.noConfusion chk
+                          case neg row =>
+                            change (decide (r = k) && decide (s = i) && decide (k ≠ i) &&
+                              !(member i (termRegisters bound)) &&
+                              !(member k (termRegisters bound)) && traceSupported row) = true at chk
+                            obtain ⟨e,hr⟩ := ConstructiveSoundness.and_true _ _ chk
+                            obtain ⟨d,hk⟩ := ConstructiveSoundness.and_true _ _ e
+                            obtain ⟨c,hi⟩ := ConstructiveSoundness.and_true _ _ d
+                            obtain ⟨b,ne⟩ := ConstructiveSoundness.and_true _ _ c
+                            obtain ⟨eqr,eqs⟩ := ConstructiveSoundness.and_true _ _ b
+                            have rk := of_decide_eq_true eqr
+                            have si := of_decide_eq_true eqs
+                            subst r
+                            subst s
+                            exact .bounded i k bound (of_decide_eq_true ne)
+                              (scClean_out hi) (scClean_out hk) (ih.2.2.2.2.1 hr)
+
+theorem scClean_keep {k : Nat} {a : ATerm} (h : k ∉ termRegisters a) (i n : Nat) :
+    k ∉ termRegisters (substituteA i (.lit n) a) := by
+  rw [termRegisters_substitute_clean]
+  exact fun v => h ((mem_removeRegister _ _ _).mp v).2
+
+theorem scClean_subLess {k i : Nat} (h : k ≠ i) (n : Nat) (a b : ATerm) :
+    substituteNFormula i n (lessAt k a b) =
+      lessAt k (substituteA i (.lit n) a) (substituteA i (.lit n) b) := by
+  unfold lessAt
+  rw [scClean_bind,if_neg h]
+  change NFormula.existsReg k (.equal (.plus (.plus (substituteA i (.lit n) a)
+    (substituteA i (.lit n) (.ref k))) (.lit 1)) (substituteA i (.lit n) b)) = _
+  rw [scClean_ref,if_neg h]
+
+theorem supported_substitute_clean {φ : NFormula} (h : Supported φ) (j n : Nat) :
+    Supported (substituteNFormula j n φ) := by
+  induction h with
+  | equal a b => exact .equal _ _
+  | notEqual a b => exact .notEqual _ _
+  | notLess k a b ha hb =>
+    change Supported (.neg (substituteNFormula j n (lessAt k a b)))
+    by_cases hkj : k = j
+    · unfold lessAt
+      rw [scClean_bind,if_pos hkj]
+      exact .notLess k a b ha hb
+    rw [scClean_subLess hkj]
+    exact .notLess k _ _ (scClean_keep ha j n) (scClean_keep hb j n)
+  | conj ha hb iha ihb => exact .conj iha ihb
+  | disj ha hb iha ihb => exact .disj iha ihb
+  | existsReg i h ih =>
+    rw [scClean_bind]
+    by_cases hij : i = j
+    · rw [if_pos hij]
+      exact .existsReg i h
+    rw [if_neg hij]
+    exact .existsReg i ih
+  | @bounded i k bound row hik hi hk h ih =>
+    change Supported (.neg (substituteNFormula j n (.existsReg i
+      (.conj (.neg (lessAt k bound (.ref i))) (.neg row)))))
+    rw [scClean_bind]
+    by_cases hij : i = j
+    · rw [if_pos hij]
+      exact .bounded i k bound hik hi hk h
+    rw [if_neg hij]
+    change Supported (.neg (.existsReg i (.conj
+      (.neg (substituteNFormula j n (lessAt k bound (.ref i))))
+      (.neg (substituteNFormula j n row)))))
+    by_cases hkj : k = j
+    · unfold lessAt
+      rw [scClean_bind,if_pos hkj]
+      exact .bounded i k bound hik hi hk ih
+    rw [scClean_subLess hkj,scClean_ref,if_neg hij]
+    exact .bounded i k _ hik (scClean_keep hi j n) (scClean_keep hk j n) ih
+
+open ConstructiveTraceChecker
+open ConstructiveSoundness
+
+theorem scClean_lessRegs {k : Nat} {a b : ATerm}
+    (ha : k ∉ termRegisters a) (hb : k ∉ termRegisters b) :
+    formulaRegisters (lessAt k a b) = termRegisters a ++ termRegisters b := by
+  change removeRegister k (((termRegisters a ++ [k]) ++ []) ++ termRegisters b) = _
+  rw [remove_append_clean,remove_append_clean,remove_append_clean,scClean_drop,
+    remove_absent_clean _ _ ha,remove_absent_clean _ _ hb]
+  have nil (xs : List Nat) : xs ++ [] = xs := by
+    induction xs with
+    | nil => rfl
+    | cons x xs ih => exact congrArg (List.cons x) ih
+  exact congrArg (fun xs => xs ++ termRegisters b)
+    ((nil (termRegisters a ++ [])).trans (nil (termRegisters a)))
+
+theorem scClean_boundRegs {i k : Nat} {bound : ATerm} (row : NFormula)
+    (hik : k ≠ i) (hi : i ∉ termRegisters bound) (hk : k ∉ termRegisters bound) :
+    formulaRegisters (boundedAt i k bound row) =
+      termRegisters bound ++ removeRegister i (formulaRegisters row) := by
+  have href : k ∉ termRegisters (.ref i) := by
+    intro g
+    cases (mem_cons_iff k i []).mp g with
+    | inl h => exact hik h
+    | inr h => exact List.not_mem_nil h
+  change removeRegister i (formulaRegisters (lessAt k bound (.ref i)) ++ formulaRegisters row) = _
+  rw [scClean_lessRegs hk href,remove_append_clean,remove_append_clean,remove_absent_clean _ _ hi]
+  change (termRegisters bound ++ removeRegister i [i]) ++ _ = _
+  rw [scClean_drop]
+  have nil (xs : List Nat) : xs ++ [] = xs := by
+    induction xs with
+    | nil => rfl
+    | cons x xs ih => exact congrArg (List.cons x) ih
+  exact congrArg (fun xs => xs ++ removeRegister i (formulaRegisters row)) (nil (termRegisters bound))
+
+theorem scClean_lessIntro (ρ : Nat → Nat) (k : Nat) (a b : ATerm) (m n : Nat)
+    (ha : closedValue a = some m) (hb : closedValue b = some n)
+    (hlt : m < n) : numberFormula ρ (lessAt k a b) := by
+  obtain ⟨v,h⟩ := le_add_witness hlt
+  refine ⟨v,?_⟩
+  exact (congrArg (fun x => x + 1) (congrArg₂ Nat.add
+    (eval_closed (Function.update ρ k v) a m ha) (Function.update_self k v ρ))).trans
+    ((Nat.add_right_comm m v 1).trans (h.symm.trans (eval_closed (Function.update ρ k v) b n hb).symm))
+
+theorem scClean_boundElim (ρ : Nat → Nat) (i k : Nat) (bound : ATerm)
+    (row : NFormula) (B : Nat) (hb : closedValue bound = some B) (hk : k ≠ i)
+    (ht : numberFormula ρ (boundedAt i k bound row)) (j : Nat) (hj : j ≤ B) :
+    ¬¬ numberFormula (Function.update ρ i j) row := by
+  intro f
+  apply ht
+  refine ⟨j,?_,f⟩
+  rintro ⟨v,hv⟩
+  have hi := (Function.update_of_ne hk.symm v (Function.update ρ i j)).trans
+    (Function.update_self i j ρ)
+  have e : B + v + 1 = j :=
+    (congrArg (fun x => x + 1) (congrArg₂ Nat.add
+      (eval_closed (Function.update (Function.update ρ i j) k v) bound B hb)
+      (Function.update_self k v (Function.update ρ i j)))).symm.trans (hv.trans hi)
+  exact Nat.not_lt_of_ge hj (e ▸ Nat.lt_succ_of_le (Nat.le_add_right B v))
+
+theorem scClean_equal (ρ : Nat → Nat) (a b : ATerm)
+    (ha : termRegisters a = []) (hb : termRegisters b = [])
+    (ht : evalNumber ρ a = evalNumber ρ b) :
+    infer (.base (.eq (.closed (a,b)))) = some (.equal a b) := by
+  have hc : checkClosedConstructive (a,b) = true := by
+    change OptionLeafCore.checkEq (closedValue a) (closedValue b) = true
+    rw [closedValue_of_registers_nil_clean ρ _ ha,closedValue_of_registers_nil_clean ρ _ hb,ht]
+    exact decide_eq_true (Eq.refl (evalNumber ρ b))
+  have me : inferAProofConstructive (.closed (a,b)) = some (a,b) := if_pos hc
+  change (do
+    let e ← inferAProofConstructive (.closed (a,b))
+    pure (NFormula.equal e.1 e.2)) = _
+  rw [me]
+  rfl
+
+theorem scClean_unequal (ρ : Nat → Nat) (a b : ATerm)
+    (ha : termRegisters a = []) (hb : termRegisters b = [])
+    (ht : evalNumber ρ a ≠ evalNumber ρ b) :
+    infer (.base (.neqClosed a b)) = some (.neg (.equal a b)) := by
+  have hc : checkClosedNeConstructive a b = true := by
+    change OptionLeafCore.checkNe (closedValue a) (closedValue b) = true
+    rw [closedValue_of_registers_nil_clean ρ _ ha,closedValue_of_registers_nil_clean ρ _ hb]
+    exact decide_eq_true ht
+  exact if_pos hc
+
+theorem scClean_finite (M : Prop → Prop) (put : ∀ {A}, A → M A)
+    (bind : ∀ {A B}, M A → (A → M B) → M B) (P : Nat → Prop) (n : Nat)
+    (h : ∀ j, j < n → M (P j)) : M (∀ j, j < n → P j) := by
+  induction n with
+  | zero => exact put (fun j hj => (Nat.not_lt_zero j hj).elim)
+  | succ n ih =>
+    apply bind (ih (fun j hj => h j (Nat.lt_succ_of_lt hj)))
+    intro prior
+    apply bind (h n (Nat.lt_succ_self n))
+    intro last
+    apply put
+    intro j hj
+    rcases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hj) with rfl|lt
+    · exact last
+    exact prior j lt
+
+/-- The only use of stability below is at instantiated bounded rows.
+    The same structural proof constructs either actual or double-negated evidence. -/
+theorem scClean_build (M : Prop → Prop) (put : ∀ {A}, A → M A)
+    (bind : ∀ {A B}, M A → (A → M B) → M B)
+    (ρ : Nat → Nat)
+    (recover : ∀ φ, Supported φ → formulaRegisters φ = [] →
+      (¬¬numberFormula ρ φ) → M (numberFormula ρ φ))
+    (φ : NFormula) (hs : Supported φ) (hc : formulaRegisters φ = [])
+    (ht : numberFormula ρ φ) :
+    M (∃ p : TraceProof, infer p = some φ) := by
+  suffices gen : ∀ n ψ, formulaNodes ψ = n → Supported ψ → formulaRegisters ψ = [] →
+      numberFormula ρ ψ → M (∃ p : TraceProof, infer p = some ψ) from
+    gen _ φ rfl hs hc ht
+  intro n
+  refine Nat.strongRecOn n ?_
+  intro n ih ψ hn hs hc ht
+  subst n
+  cases hs with
+  | equal a b =>
+    obtain ⟨ca,cb⟩ := scClean_nil (xs := termRegisters a) (ys := termRegisters b) hc
+    exact put ⟨_,scClean_equal ρ a b ca cb ht⟩
+  | notEqual a b =>
+    obtain ⟨ca,cb⟩ := scClean_nil (xs := termRegisters a) (ys := termRegisters b) hc
+    exact put ⟨_,scClean_unequal ρ a b ca cb ht⟩
+  | notLess k a b ha hb =>
+    obtain ⟨ca,cb⟩ := scClean_nil ((scClean_lessRegs ha hb).symm.trans hc)
+    have va := closedValue_of_registers_nil_clean ρ a ca
+    have vb := closedValue_of_registers_nil_clean ρ b cb
+    have le : evalNumber ρ b ≤ evalNumber ρ a :=
+      Nat.le_of_not_gt (fun g => ht (scClean_lessIntro ρ k a b _ _ va vb g))
+    exact put ⟨_,infer_closed_of_values k a b _ _ va vb le⟩
+  | @conj a b ha hb =>
+    obtain ⟨ca,cb⟩ := scClean_nil (xs := formulaRegisters a) (ys := formulaRegisters b) hc
+    apply bind (ih _ (Nat.lt_succ_of_le (Nat.le_add_right (formulaNodes a) (formulaNodes b)))
+      a rfl ha ca ht.1)
+    rintro ⟨pa,ea⟩
+    apply bind (ih _ (Nat.lt_succ_of_le (Nat.le_add_left (formulaNodes b) (formulaNodes a)))
+      b rfl hb cb ht.2)
+    rintro ⟨pb,eb⟩
+    exact put ⟨.conj pa pb,by rw [infer_conj,ea,eb]; rfl⟩
+  | @disj a b ha hb =>
+    obtain ⟨ca,cb⟩ := scClean_nil (xs := formulaRegisters a) (ys := formulaRegisters b) hc
+    cases ht with
+    | inl g =>
+      apply bind (ih _ (Nat.lt_succ_of_le (Nat.le_add_right (formulaNodes a) (formulaNodes b)))
+        a rfl ha ca g)
+      rintro ⟨pa,ea⟩
+      exact put ⟨.disjLeft pa b,by rw [infer_left,ea]; rfl⟩
+    | inr g =>
+      apply bind (ih _ (Nat.lt_succ_of_le (Nat.le_add_left (formulaNodes b) (formulaNodes a)))
+        b rfl hb cb g)
+      rintro ⟨pb,eb⟩
+      exact put ⟨.disjRight a pb,by rw [infer_right,eb]; rfl⟩
+  | @existsReg i body h =>
+    obtain ⟨j,hj⟩ := ht
+    have cs := (formulaRegisters_substitute_clean i j body).trans hc
+    have ts := (formula_substitution ρ i j body).mpr hj
+    apply bind (ih _ (Nat.lt_succ_self (formulaNodes body)) _ (formulaNodes_substitute_clean i j body)
+      (supported_substitute_clean h i j) cs ts)
+    rintro ⟨p,e⟩
+    apply put
+    refine ⟨.existsIntro i j body p,?_⟩
+    rw [infer_exists,e]
+    exact if_pos (Eq.refl (substituteNFormula i j body))
+  | @bounded i k b row hik hi hk hs =>
+    obtain ⟨cb,cr⟩ := scClean_nil ((scClean_boundRegs row hik hi hk).symm.trans hc)
+    let B := evalNumber ρ b
+    have hb : closedValue b = some B := closedValue_of_registers_nil_clean ρ b cb
+    have smaller : formulaNodes row < formulaNodes (boundedAt i k b row) := by
+      have g := Nat.le_add_left (formulaNodes row + 1) (formulaNodes (.neg (lessAt k b (.ref i))))
+      exact Nat.lt_succ_of_lt (Nat.lt_succ_of_lt (Nat.lt_succ_of_lt g))
+    have each (j : Nat) (hj : j < B+1) :
+        M (∃ p : TraceProof, infer p = some (substituteNFormula i j row)) := by
+      have cs := (formulaRegisters_substitute_clean i j row).trans cr
+      have sub := supported_substitute_clean hs i j
+      have nn := scClean_boundElim ρ i k b row B hb hik ht j (Nat.le_of_lt_succ hj)
+      have dt : ¬¬ numberFormula ρ (substituteNFormula i j row) :=
+        fun deny => nn (fun t => deny ((formula_substitution ρ i j row).mpr t))
+      exact bind (recover _ sub cs dt) (fun t =>
+        ih _ smaller _ (formulaNodes_substitute_clean i j row) sub cs t)
+    apply bind (scClean_finite M put bind
+      (fun j => ∃ p : TraceProof, infer p = some (substituteNFormula i j row)) (B+1) each)
+    intro hall
+    obtain ⟨children,len,check⟩ := children_from_derivations i row 0 (B+1)
+      (fun j hj => by rw [Nat.zero_add]; exact hall j hj)
+    apply put
+    refine ⟨.bounded i k b row children,?_⟩
+    rw [infer_bounded,hb]
+    change (if k ≠ i ∧ children.length = B+1 ∧ checkChildren i row 0 children = true
+      then some (boundedAt i k b row) else none) = _
+    exact if_pos ⟨hik,len,check⟩
+
+theorem scClean_weak (φ : NFormula) (hs : Supported φ)
+    (hclosed : formulaRegisters φ = []) (ρ : Nat → Nat) (htrue : numberFormula ρ φ) :
+    ¬¬ ∃ p : TraceProof, infer p = some φ :=
+  scClean_build (fun A => ¬¬ A) (fun x d => d x) (fun h f d => h (fun x => f x d))
+    ρ (fun _ _ _ h => h) φ hs hclosed htrue
+
+/-- An ordinary arithmetic leaf cannot produce the bounded syntax. -/
+theorem scClean_noBase (q : NProof) (i k : Nat) (b : ATerm) (row : NFormula)
+    (h : inferNProofConstructive q = some (boundedAt i k b row)) : False := by
+  cases q with
+  | eq t =>
+    obtain ⟨_,_,he⟩ := bind_some _ _ _ h
+    cases Option.some.inj he
+  | neqClosed x y =>
+    obtain ⟨_,he⟩ := if_some _ (NFormula.neg (.equal x y)) _ h
+    cases NFormula.neg.inj he
+  | conj p q =>
+    obtain ⟨_,_,hr⟩ := bind_some _ _ _ h
+    obtain ⟨_,_,he⟩ := bind_some _ _ _ hr
+    cases Option.some.inj he
+  | disjLeft p ψ =>
+    obtain ⟨_,_,he⟩ := bind_some _ _ _ h
+    cases Option.some.inj he
+  | disjRight ψ p =>
+    obtain ⟨_,_,he⟩ := bind_some _ _ _ h
+    cases Option.some.inj he
+  | existsIntro j n body p =>
+    obtain ⟨_,_,hr⟩ := bind_some _ _ _ h
+    obtain ⟨_,he⟩ := if_some _ (NFormula.existsReg j body) _ hr
+    cases he
+  | allIntro j p =>
+    obtain ⟨_,_,he⟩ := bind_some _ _ _ h
+    cases (NFormula.existsReg.inj (NFormula.neg.inj (Option.some.inj he))).2
+
+/-- A proof of a bounded test necessarily includes an accepted child at zero. -/
+theorem scClean_child (p : TraceProof) (i k : Nat) (b : ATerm) (row : NFormula)
+    (h : infer p = some (boundedAt i k b row)) :
+    ∃ q : TraceProof, infer q = some (substituteNFormula i 0 row) := by
+  cases p with
+  | base q => exact (scClean_noBase q i k b row h).elim
+  | closedNotLess j a c =>
+    change (do
+      let m ← closedValue a
+      let n ← closedValue c
+      if n ≤ m then some (NFormula.neg (lessAt j a c)) else none) = _ at h
+    obtain ⟨_,_,hr⟩ := bind_some _ _ _ h
+    obtain ⟨_,_,ht⟩ := bind_some _ _ _ hr
+    obtain ⟨_,he⟩ := if_some _ (NFormula.neg (lessAt j a c)) _ ht
+    cases (NFormula.existsReg.inj (NFormula.neg.inj he)).2
+  | conj p q =>
+    obtain ⟨_,_,hr⟩ := bind_some _ _ _ h
+    obtain ⟨_,_,he⟩ := bind_some _ _ _ hr
+    cases Option.some.inj he
+  | disjLeft p ψ =>
+    obtain ⟨_,_,he⟩ := bind_some _ _ _ h
+    cases Option.some.inj he
+  | disjRight ψ p =>
+    obtain ⟨_,_,he⟩ := bind_some _ _ _ h
+    cases Option.some.inj he
+  | existsIntro j n body p =>
+    obtain ⟨_,_,hr⟩ := bind_some _ _ _ h
+    obtain ⟨_,he⟩ := if_some _ (NFormula.existsReg j body) _ hr
+    cases he
+  | bounded j l a r ps =>
+    obtain ⟨m,_,ht⟩ := bind_some _ _ _ h
+    obtain ⟨hc,he⟩ := if_some _ (boundedAt j l a r) _ ht
+    obtain ⟨ji,g⟩ := NFormula.existsReg.inj (NFormula.neg.inj he)
+    have rr := NFormula.neg.inj (NFormula.conj.inj g).2
+    subst j
+    subst r
+    cases ps with
+    | nil => exact (Nat.noConfusion hc.2.1)
+    | cons q qs =>
+      have good := hc.2.2
+      rw [children_cons] at good
+      exact ⟨q,of_decide_eq_true (and_true _ _ good).1⟩
+
+theorem scClean_fresh (i n : Nat) (φ : NFormula)
+    (h : i ∉ formulaRegisters φ) : substituteNFormula i n φ = φ := by
+  induction φ with
+  | equal a b =>
+    exact congrArg₂ NFormula.equal
+      (substituteA_of_not_mem_clean i n a fun x => h (List.mem_append_left (termRegisters b) x))
+      (substituteA_of_not_mem_clean i n b fun x => h (List.mem_append_right (termRegisters a) x))
+  | conj a b ha hb =>
+    exact congrArg₂ NFormula.conj
+      (ha fun x => h (List.mem_append_left (formulaRegisters b) x))
+      (hb fun x => h (List.mem_append_right (formulaRegisters a) x))
+  | disj a b ha hb =>
+    exact congrArg₂ NFormula.disj
+      (ha fun x => h (List.mem_append_left (formulaRegisters b) x))
+      (hb fun x => h (List.mem_append_right (formulaRegisters a) x))
+  | neg a ha => exact congrArg NFormula.neg (ha h)
+  | existsReg j body ih =>
+    rw [scClean_bind]
+    by_cases ji : j = i
+    · exact if_pos ji
+    rw [if_neg ji]
+    exact congrArg (NFormula.existsReg j)
+      (ih fun x => h ((mem_removeRegister j i _).mpr ⟨fun e => ji e.symm,x⟩))
+
+theorem scClean_closed (φ : NFormula) : formulaClosed φ = true ↔ formulaRegisters φ = [] := by
+  unfold formulaClosed
+  cases formulaRegisters φ with
+  | nil => exact ⟨fun _ => rfl, fun _ => rfl⟩
+  | cons j js => exact ⟨fun h => Bool.noConfusion h, fun h => by cases h⟩
+
+theorem scClean_checked (φ : NFormula) : traceSupported φ = true ↔ Supported φ :=
+  ⟨supported_of_check_clean φ,check_of_supported_clean⟩
+
+theorem scClean_complete_weak (φ : NFormula) (hclosed : formulaClosed φ = true)
+    (hsupported : traceSupported φ = true) (ρ : Nat → Nat) (htrue : numberFormula ρ φ) :
+    ¬¬ ∃ p : TraceProof, infer p = some φ :=
+  scClean_weak φ ((scClean_checked φ).mp hsupported) ((scClean_closed φ).mp hclosed) ρ htrue
+
+/-- Forcing all bounded checks to return actual proof trees already
+    forces stability of closed supported truth at bound zero. -/
+theorem scClean_derivation_iff (ρ : Nat → Nat) :
+    (∀ φ, Supported φ → formulaRegisters φ = [] → numberFormula ρ φ →
+      ∃ p : TraceProof, infer p = some φ) ↔
+    (∀ φ, Supported φ → formulaRegisters φ = [] →
+      (¬¬ numberFormula ρ φ) → numberFormula ρ φ) := by
+  constructor
+  · intro derive φ hs hc nn
+    have fresh (j : Nat) : substituteNFormula 0 j φ = φ :=
+      scClean_fresh 0 j φ (by rw [hc]; exact List.not_mem_nil)
+    have nz : (1 : Nat) ≠ 0 := fun h => Nat.noConfusion h
+    have lo : 0 ∉ termRegisters (.lit 0) := List.not_mem_nil
+    have hi : 1 ∉ termRegisters (.lit 0) := List.not_mem_nil
+    have cs : formulaRegisters (boundedAt 0 1 (.lit 0) φ) = [] := by
+      rw [scClean_boundRegs φ nz lo hi,hc]
+      rfl
+    have ts : numberFormula ρ (boundedAt 0 1 (.lit 0) φ) := by
+      rintro ⟨j,_,neg⟩
+      apply nn
+      intro truth
+      apply neg
+      apply (formula_substitution ρ 0 j φ).mp
+      rw [fresh]
+      exact truth
+    obtain ⟨p,hp⟩ := derive _ (.bounded 0 1 (.lit 0) nz lo hi hs) cs ts
+    obtain ⟨q,hq⟩ := scClean_child _ _ _ _ _ hp
+    rw [fresh] at hq
+    exact trace_sound q φ hq ρ
+  intro stable
+  exact scClean_build (fun A => A) (fun x => x) (fun h f => f h) ρ stable
+
+theorem scClean_complete_iff (ρ : Nat → Nat) :
+    (∀ φ, formulaClosed φ = true → traceSupported φ = true → numberFormula ρ φ →
+      ∃ p : TraceProof, infer p = some φ) ↔
+    (∀ φ, Supported φ → formulaRegisters φ = [] →
+      (¬¬ numberFormula ρ φ) → numberFormula ρ φ) := by
+  apply Iff.trans _ (scClean_derivation_iff ρ)
+  exact ⟨fun d φ hs hc => d φ ((scClean_closed φ).mpr hc) ((scClean_checked φ).mpr hs),
+    fun d φ hc hs => d φ ((scClean_checked φ).mp hs) ((scClean_closed φ).mp hc)⟩
+
+theorem scClean_code (φ : NFormula) :
+    (∃ p : TraceProof, infer p = some φ) ↔
+    ∃ n : Nat, ConstructiveCodecs.checkTraceProofCode n (encodeNFormula φ) = true := by
+  constructor
+  · rintro ⟨p,h⟩
+    exact ⟨_,(ConstructiveWitness.accepted_encoded_structural p φ).mpr h⟩
+  rintro ⟨n,h⟩
+  unfold ConstructiveCodecs.checkTraceProofCode at h
+  rw [ConstructiveRoundtrip.decodeNFormula_encode] at h
+  cases e : ConstructiveCodecs.decodeTraceProof n with
+  | none =>
+    rw [e] at h
+    exact Bool.noConfusion h
+  | some p =>
+    rw [e] at h
+    exact ⟨p,(accepted_iff_infer p φ).mp h⟩
+
+/-- The remaining unrestricted completeness assertion coincides exactly with
+    double-negation elimination for success of the existing Boolean code search,
+    restricted to closed, supported inputs. -/
+theorem scClean_search_iff (ρ : Nat → Nat) :
+    (∀ φ, formulaClosed φ = true → traceSupported φ = true → numberFormula ρ φ →
+      ∃ p : TraceProof, infer p = some φ) ↔
+    (∀ φ, formulaClosed φ = true → traceSupported φ = true →
+      (¬¬ ∃ n : Nat, ConstructiveCodecs.checkTraceProofCode n (encodeNFormula φ) = true) →
+      ∃ n : Nat, ConstructiveCodecs.checkTraceProofCode n (encodeNFormula φ) = true) := by
+  constructor
+  · intro d φ hc hs nn
+    apply (scClean_code φ).mp
+    apply d φ hc hs
+    apply (scClean_complete_iff ρ).mp d φ ((scClean_checked φ).mp hs) ((scClean_closed φ).mp hc)
+    intro deny
+    apply nn
+    intro witness
+    obtain ⟨p,h⟩ := (scClean_code φ).mpr witness
+    exact deny (trace_sound p φ h ρ)
+  intro recover φ hc hs ht
+  apply (scClean_code φ).mpr
+  apply recover φ hc hs
+  exact fun deny => scClean_complete_weak φ hc hs ρ ht (fun p => deny ((scClean_code φ).mp p))
+
+#print axioms scClean_nil
+#print axioms scClean_take
+#print axioms scClean_drop
+#print axioms remove_append_clean
+#print axioms remove_absent_clean
+#print axioms remove_idempotent_clean
+#print axioms remove_commute_clean
+#print axioms scClean_ref
+#print axioms scClean_bind
+#print axioms termRegisters_substitute_clean
+#print axioms formulaRegisters_substitute_clean
+#print axioms substituteA_of_not_mem_clean
+#print axioms formulaNodes_substitute_clean
+#print axioms closedValue_of_registers_nil_clean
+#print axioms scClean_both
+#print axioms scClean_no
+#print axioms scClean_out
+#print axioms check_of_supported_clean
+#print axioms supported_of_check_clean
+#print axioms scClean_keep
+#print axioms scClean_subLess
+#print axioms supported_substitute_clean
+#print axioms scClean_lessRegs
+#print axioms scClean_boundRegs
+#print axioms scClean_lessIntro
+#print axioms scClean_boundElim
+#print axioms scClean_equal
+#print axioms scClean_unequal
+#print axioms scClean_finite
+#print axioms scClean_build
+#print axioms scClean_weak
+#print axioms scClean_noBase
+#print axioms scClean_child
+#print axioms scClean_fresh
+#print axioms scClean_closed
+#print axioms scClean_checked
+#print axioms scClean_complete_weak
+#print axioms scClean_derivation_iff
+#print axioms scClean_complete_iff
+#print axioms scClean_code
+#print axioms scClean_search_iff
+end Concise.ConstructiveScope
+
+
+/-! Construct a new, empty kernel environment for each family of proofs.
+Collect the subterms from the source environment, which is discarded as
+a source of typing judgments when replay starts. Reject all axiom,
+quotient, partial and unsafe declarations. The kernel itself regenerates
+the constructors and recursors. The audit compares the requested ones.
+-/
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+open Lean
+
+private def named (ns : List Name) : Json :=
+  toJson ((ns.toArray.qsort Name.lt).map Name.toString)
+
+/- The elaborator normalizes private names from different modules to
+the same short name. Submit directly to the type-checking kernel with
+the original full names, including all private module components. -/
+private def checkKernel (input : Std.HashMap Name ConstantInfo) (start : Environment) :
+    IO Environment := do
+  let mut pending : Array (Name × NameSet × Declaration) := #[]
+  for (n, c) in input.toList do
+    let mut deps := c.getUsedConstantsAsSet
+    let decl : Declaration ← match c with
+      | .thmInfo v => pure (.thmDecl v)
+      | .defnInfo v => pure (.defnDecl v)
+      | .opaqueInfo v => pure (.opaqueDecl v)
+      | .inductInfo v => do
+        if v.all.head? != some n then continue
+        deps := {}
+        let mut types := #[]
+        for name in v.all do
+          let info := input[name]!.inductiveVal!
+          let mut ctors := #[]
+          for dep in info.type.getUsedConstants do deps := deps.insert dep
+          for key in info.ctors do
+            let typ := input[key]!.type
+            for dep in typ.getUsedConstants do deps := deps.insert dep
+            ctors := ctors.push ({ name := key, type := typ } : Constructor)
+          types := types.push ({ name, type := info.type, ctors := ctors.toList } : InductiveType)
+        for name in v.all do deps := deps.erase name
+        pure (.inductDecl v.levelParams v.numParams types.toList false)
+      | .ctorInfo _ | .recInfo _ => continue
+      | _ => throw (IO.userError s!"Unsupported {n}")
+    pending := pending.push (n, deps, decl)
+  let mut k := start.toKernelEnv
+  while !pending.isEmpty do
+    let mut todo := #[]
+    for (n, deps, decl) in pending do
+      if deps.toList.all (fun m => (k.find? m).isSome) then
+        match k.addDeclCore 0 decl none with
+        | .ok after => k := after
+        | .error ex => throw (IO.userError s!"Kernel rejected {n}: {← ex.toMessageData {} |>.toString}")
+      else
+        todo := todo.push (n, deps, decl)
+    if todo.size == pending.size then
+      for (n, deps, decl) in todo do
+        if let .inductDecl .. := decl then
+          IO.println s!"Blocked {n} on {deps.toList.filter (fun m => (k.find? m).isNone)}"
+      throw (IO.userError s!"Unresolved kernel dependencies for {todo[0]!.1} ({todo.size} pending)")
+    pending := todo
+  return Environment.ofKernelEnv k
+
+private def kindOf : ConstantInfo → String
+  | .thmInfo _ => "theorem"
+  | .defnInfo _ => "definition"
+  | .inductInfo _ => "inductive"
+  | .ctorInfo _ => "constructor"
+  | .recInfo _ => "recursor"
+  | .axiomInfo _ => "axiom"
+  | .quotInfo _ => "quotient"
+  | .opaqueInfo _ => "opaque"
+
+private def source? (env : Environment) (n : Name) : Option Name := do
+  let some i := env.getModuleIdxFor? n |
+    if [`Concise.CubicCertificate.certified_coefficients_clean, `Concise.CubicCertificate.coefficientFormulas_meaning_clean, `Concise.CubicCertificate.countTerm_closedValue_clean, `Concise.CubicCertificate.countTerm_meaning_clean, `Concise.CubicCertificate.expanded_support_clean, `Concise.CubicCertificate.formula_meaning_all_clean, `Concise.CubicCertificate.formula_meaning_clean, `Concise.CubicCertificate.outside_candidates_clean, `Concise.CubicCertificate.table_support_clean, `Concise.CubicCheckerBridge.certificate_translation_clean, `Concise.CubicCheckerBridge.coefficientCertificates_translation_clean, `Concise.CubicCheckerBridge.coefficientFormulas_translation_clean, `Concise.CubicCheckerBridge.countTerm_translation_clean, `Concise.CubicCheckerBridge.formula_translation_clean, `Concise.CubicCheckerBridge.sentence_meaning_clean, `Concise.CubicCheckerBridge.term_closedValue_clean, `Concise.CubicCheckerBridge.term_value_clean, `Concise.CubicSolution.cubClean_count_acc, `Concise.CubicSolution.cubClean_pair_beq, `Concise.CubicSolution.multiplicity_eq_count_clean].any (fun t => t.isPrefixOf n) then some `Replace.Cubic else
+    if [`Concise.CompatibleCertificate.atomEquality_meaning_clean, `Concise.CompatibleCertificate.natvClean_conj, `Concise.CompatibleCertificate.natvClean_disj, `Concise.CompatibleCertificate.polarity_meaning_clean, `Concise.NativeFiniteSumSemantics.natvClean_all, `Concise.NativeFiniteSumSemantics.scope_independent_clean, `Concise.NativeUniquePairSemantics.equationTerms_mem_clean, `Concise.NativeUniquePairSemantics.independent_not_occurs_clean, `Concise.NativeUniquePairSemantics.natvClean_and].any (fun t => t.isPrefixOf n) then some `Replace.Native else
+    if [`Concise.ConstructiveScope.check_of_supported_clean, `Concise.ConstructiveScope.closedValue_of_registers_nil_clean, `Concise.ConstructiveScope.formulaNodes_substitute_clean, `Concise.ConstructiveScope.formulaRegisters_substitute_clean, `Concise.ConstructiveScope.remove_absent_clean, `Concise.ConstructiveScope.remove_append_clean, `Concise.ConstructiveScope.remove_commute_clean, `Concise.ConstructiveScope.remove_idempotent_clean, `Concise.ConstructiveScope.scClean_bind, `Concise.ConstructiveScope.scClean_both, `Concise.ConstructiveScope.scClean_boundElim, `Concise.ConstructiveScope.scClean_boundRegs, `Concise.ConstructiveScope.scClean_build, `Concise.ConstructiveScope.scClean_checked, `Concise.ConstructiveScope.scClean_child, `Concise.ConstructiveScope.scClean_closed, `Concise.ConstructiveScope.scClean_code, `Concise.ConstructiveScope.scClean_complete_iff, `Concise.ConstructiveScope.scClean_complete_weak, `Concise.ConstructiveScope.scClean_derivation_iff, `Concise.ConstructiveScope.scClean_drop, `Concise.ConstructiveScope.scClean_equal, `Concise.ConstructiveScope.scClean_finite, `Concise.ConstructiveScope.scClean_fresh, `Concise.ConstructiveScope.scClean_keep, `Concise.ConstructiveScope.scClean_lessIntro, `Concise.ConstructiveScope.scClean_lessRegs, `Concise.ConstructiveScope.scClean_nil, `Concise.ConstructiveScope.scClean_no, `Concise.ConstructiveScope.scClean_noBase, `Concise.ConstructiveScope.scClean_out, `Concise.ConstructiveScope.scClean_ref, `Concise.ConstructiveScope.scClean_search_iff, `Concise.ConstructiveScope.scClean_subLess, `Concise.ConstructiveScope.scClean_take, `Concise.ConstructiveScope.scClean_unequal, `Concise.ConstructiveScope.scClean_weak, `Concise.ConstructiveScope.substituteA_of_not_mem_clean, `Concise.ConstructiveScope.supported_of_check_clean, `Concise.ConstructiveScope.supported_substitute_clean, `Concise.ConstructiveScope.termRegisters_substitute_clean].any (fun t => t.isPrefixOf n) then some `Replace.Scope else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.fold_record, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.fold_write, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.contact_register].contains n then some `Recording else some `ReplaceGenerated
+  return env.header.moduleNames[i]!
+
+private def allowedEnergy : List Name := []
+
+private def forbidden (n : Name) : Bool :=
+  n.toString.contains "LegacyCapture" || n == `sorryAx
+
+private def directRoot := `Concise.CompatibleCertificate.atomEquality_meaning_clean
+
+private def forbiddenDirect (n : Name) : Bool :=
+  let u := privateToUserName n
+  [`Classical.choice, `Quot.sound, `propext,
+   `Concise.FieldModel, `Concise.ClaudeModel].any (fun p => p.isPrefixOf u)
+
+/- A module can occur on the import path without contributing to a proof.
+Check the actual owner of every constant in the transitive closure, including
+private helpers and declarations whose namespace spans multiple modules. -/
+private def collectChecked (env : Environment) (roots : List Name) (blocked : Array Name)
+    (direct : Bool) : IO (Std.HashMap Name ConstantInfo × NameSet) := do
+  let mut closure : CollectAxioms.State := {}
+  for r in roots do
+    let (_, next) := ((CollectAxioms.collect r).run env).run closure
+    unless next.axioms.isEmpty do throw (IO.userError s!"Axioms in {r}: {next.axioms}")
+    closure := next
+  let mut input : Std.HashMap Name ConstantInfo := {}
+  let mut owners : NameSet := {}
+  for n in closure.visited.toList do
+    let some c := env.checked.get.find? n | throw (IO.userError s!"Missing {n}")
+    let some m := source? env n | throw (IO.userError s!"Unknown source module for {n}")
+    if m.toString.startsWith "Energy" && !allowedEnergy.contains m then
+      throw (IO.userError s!"Unexpected energy law {n} from {m}")
+    if blocked.contains m || forbidden m then
+      throw (IO.userError s!"Rejected dependency {n} from module {m}")
+    if direct && forbiddenDirect n then
+      throw (IO.userError s!"Rejected direct selection dependency {n} from module {m}")
+    owners := owners.insert m
+    if forbidden n || c.isAxiom || c.isUnsafe || c.isPartial then
+      throw (IO.userError s!"Rejected dependency {n}")
+    if let .quotInfo _ := c then throw (IO.userError s!"Quotient primitive {n}")
+    input := input.insert n c
+  return (input, owners)
+
+private def moduleList (path : String) : IO (Array Name) := do
+  let names := ((← IO.FS.lines path).map (fun s => s.trimAscii.toString))
+    |>.filter (fun s => !s.isEmpty) |>.map String.toName
+  if names.isEmpty || names.contains Name.anonymous || names.toList.eraseDups.length != names.size then
+    throw (IO.userError s!"Expected a nonempty list of distinct modules in {path}")
+  return names
+
+open Elab Command in
+run_cmd do
+  let env ← getEnv
+  let blocked ← moduleList "forbidden.txt"
+  for m in env.header.moduleNames do
+    if forbidden m || (m.toString.startsWith "Energy" && !allowedEnergy.contains m) then
+      throwError "Unexpected import {m}"
+  let names : Array Name := #[`Concise.CompatibleCertificate.atomEquality_meaning_clean, `Concise.CompatibleCertificate.natvClean_conj, `Concise.CompatibleCertificate.natvClean_disj, `Concise.CompatibleCertificate.polarity_meaning_clean, `Concise.ConstructiveScope.check_of_supported_clean, `Concise.ConstructiveScope.closedValue_of_registers_nil_clean, `Concise.ConstructiveScope.formulaNodes_substitute_clean, `Concise.ConstructiveScope.formulaRegisters_substitute_clean, `Concise.ConstructiveScope.remove_absent_clean, `Concise.ConstructiveScope.remove_append_clean, `Concise.ConstructiveScope.remove_commute_clean, `Concise.ConstructiveScope.remove_idempotent_clean, `Concise.ConstructiveScope.scClean_bind, `Concise.ConstructiveScope.scClean_both, `Concise.ConstructiveScope.scClean_boundElim, `Concise.ConstructiveScope.scClean_boundRegs, `Concise.ConstructiveScope.scClean_build, `Concise.ConstructiveScope.scClean_checked, `Concise.ConstructiveScope.scClean_child, `Concise.ConstructiveScope.scClean_closed, `Concise.ConstructiveScope.scClean_code, `Concise.ConstructiveScope.scClean_complete_iff, `Concise.ConstructiveScope.scClean_complete_weak, `Concise.ConstructiveScope.scClean_derivation_iff, `Concise.ConstructiveScope.scClean_drop, `Concise.ConstructiveScope.scClean_equal, `Concise.ConstructiveScope.scClean_finite, `Concise.ConstructiveScope.scClean_fresh, `Concise.ConstructiveScope.scClean_keep, `Concise.ConstructiveScope.scClean_lessIntro, `Concise.ConstructiveScope.scClean_lessRegs, `Concise.ConstructiveScope.scClean_nil, `Concise.ConstructiveScope.scClean_no, `Concise.ConstructiveScope.scClean_noBase, `Concise.ConstructiveScope.scClean_out, `Concise.ConstructiveScope.scClean_ref, `Concise.ConstructiveScope.scClean_search_iff, `Concise.ConstructiveScope.scClean_subLess, `Concise.ConstructiveScope.scClean_take, `Concise.ConstructiveScope.scClean_unequal, `Concise.ConstructiveScope.scClean_weak, `Concise.ConstructiveScope.substituteA_of_not_mem_clean, `Concise.ConstructiveScope.supported_of_check_clean, `Concise.ConstructiveScope.supported_substitute_clean, `Concise.ConstructiveScope.termRegisters_substitute_clean, `Concise.CubicCertificate.certified_coefficients_clean, `Concise.CubicCertificate.coefficientFormulas_meaning_clean, `Concise.CubicCertificate.countTerm_closedValue_clean, `Concise.CubicCertificate.countTerm_meaning_clean, `Concise.CubicCertificate.expanded_support_clean, `Concise.CubicCertificate.formula_meaning_all_clean, `Concise.CubicCertificate.formula_meaning_clean, `Concise.CubicCertificate.outside_candidates_clean, `Concise.CubicCertificate.table_support_clean, `Concise.CubicCheckerBridge.certificate_translation_clean, `Concise.CubicCheckerBridge.coefficientCertificates_translation_clean, `Concise.CubicCheckerBridge.coefficientFormulas_translation_clean, `Concise.CubicCheckerBridge.countTerm_translation_clean, `Concise.CubicCheckerBridge.formula_translation_clean, `Concise.CubicCheckerBridge.sentence_meaning_clean, `Concise.CubicCheckerBridge.term_closedValue_clean, `Concise.CubicCheckerBridge.term_value_clean, `Concise.CubicSolution.cubClean_count_acc, `Concise.CubicSolution.cubClean_pair_beq, `Concise.CubicSolution.multiplicity_eq_count_clean, `Concise.NativeFiniteSumSemantics.natvClean_all, `Concise.NativeFiniteSumSemantics.scope_independent_clean, `Concise.NativeUniquePairSemantics.equationTerms_mem_clean, `Concise.NativeUniquePairSemantics.independent_not_occurs_clean, `Concise.NativeUniquePairSemantics.natvClean_and]
+  let replacements : Array (Name × Name) := #[(`Concise.CompatibleCertificate.atomEquality_meaning, `Concise.CompatibleCertificate.atomEquality_meaning_clean), (`Concise.CompatibleCertificate.polarity_meaning, `Concise.CompatibleCertificate.polarity_meaning_clean), (`Concise.ConstructiveScope.check_of_supported, `Concise.ConstructiveScope.check_of_supported_clean), (`Concise.ConstructiveScope.closedValue_of_registers_nil, `Concise.ConstructiveScope.closedValue_of_registers_nil_clean), (`Concise.ConstructiveScope.formulaNodes_substitute, `Concise.ConstructiveScope.formulaNodes_substitute_clean), (`Concise.ConstructiveScope.formulaRegisters_substitute, `Concise.ConstructiveScope.formulaRegisters_substitute_clean), (`Concise.ConstructiveScope.remove_absent, `Concise.ConstructiveScope.remove_absent_clean), (`Concise.ConstructiveScope.remove_append, `Concise.ConstructiveScope.remove_append_clean), (`Concise.ConstructiveScope.remove_commute, `Concise.ConstructiveScope.remove_commute_clean), (`Concise.ConstructiveScope.remove_idempotent, `Concise.ConstructiveScope.remove_idempotent_clean), (`Concise.ConstructiveScope.substituteA_of_not_mem, `Concise.ConstructiveScope.substituteA_of_not_mem_clean), (`Concise.ConstructiveScope.supported_of_check, `Concise.ConstructiveScope.supported_of_check_clean), (`Concise.ConstructiveScope.supported_substitute, `Concise.ConstructiveScope.supported_substitute_clean), (`Concise.ConstructiveScope.termRegisters_substitute, `Concise.ConstructiveScope.termRegisters_substitute_clean), (`Concise.CubicCertificate.certified_coefficients, `Concise.CubicCertificate.certified_coefficients_clean), (`Concise.CubicCertificate.coefficientFormulas_meaning, `Concise.CubicCertificate.coefficientFormulas_meaning_clean), (`Concise.CubicCertificate.countTerm_closedValue, `Concise.CubicCertificate.countTerm_closedValue_clean), (`Concise.CubicCertificate.countTerm_meaning, `Concise.CubicCertificate.countTerm_meaning_clean), (`Concise.CubicCertificate.expanded_support, `Concise.CubicCertificate.expanded_support_clean), (`Concise.CubicCertificate.formula_meaning, `Concise.CubicCertificate.formula_meaning_clean), (`Concise.CubicCertificate.formula_meaning_all, `Concise.CubicCertificate.formula_meaning_all_clean), (`Concise.CubicCertificate.outside_candidates, `Concise.CubicCertificate.outside_candidates_clean), (`Concise.CubicCertificate.table_support, `Concise.CubicCertificate.table_support_clean), (`Concise.CubicCheckerBridge.certificate_translation, `Concise.CubicCheckerBridge.certificate_translation_clean), (`Concise.CubicCheckerBridge.coefficientCertificates_translation, `Concise.CubicCheckerBridge.coefficientCertificates_translation_clean), (`Concise.CubicCheckerBridge.coefficientFormulas_translation, `Concise.CubicCheckerBridge.coefficientFormulas_translation_clean), (`Concise.CubicCheckerBridge.countTerm_translation, `Concise.CubicCheckerBridge.countTerm_translation_clean), (`Concise.CubicCheckerBridge.formula_translation, `Concise.CubicCheckerBridge.formula_translation_clean), (`Concise.CubicCheckerBridge.sentence_meaning, `Concise.CubicCheckerBridge.sentence_meaning_clean), (`Concise.CubicCheckerBridge.term_closedValue, `Concise.CubicCheckerBridge.term_closedValue_clean), (`Concise.CubicCheckerBridge.term_value, `Concise.CubicCheckerBridge.term_value_clean), (`Concise.CubicSolution.multiplicity_eq_count, `Concise.CubicSolution.multiplicity_eq_count_clean), (`Concise.NativeFiniteSumSemantics.scope_independent, `Concise.NativeFiniteSumSemantics.scope_independent_clean), (`Concise.NativeUniquePairSemantics.equationTerms_mem, `Concise.NativeUniquePairSemantics.equationTerms_mem_clean), (`Concise.NativeUniquePairSemantics.independent_not_occurs, `Concise.NativeUniquePairSemantics.independent_not_occurs_clean)]
+  for (old,n) in replacements do
+    let some (.thmInfo v) := env.checked.get.find? n | throwError "Missing replacement {n}"
+    let some (.thmInfo u) := env.checked.get.find? old | throwError "Missing original {old}"
+    unless u.levelParams == v.levelParams && u.type == v.type do
+      throwError "Exact type mismatch {old}"
+  IO.println s!"Compared {replacements.size} original theorem types and universe parameters"
+  let mods := (names.filterMap (source? env)).toList.eraseDups.toArray
+  let mut rows := #[]
+  let mut proofs : Array Name := #[]
+  let mut types : Std.HashMap Name String := {}
+  for n in names.qsort Name.lt do
+    let some c := env.checked.get.find? n | throwError "Missing owned declaration {n}"
+    let some m := source? env n | throwError "Missing source module for {n}"
+    if c.isAxiom || forbidden n then throwError "Rejected owned declaration {n}"
+    let k := kindOf c
+    let fields := [("name", toJson n.toString), ("module", toJson m.toString), ("kind", toJson k)]
+    let axes ← collectAxioms n
+    unless axes.isEmpty do throwError "Axioms in {n}: {axes}"
+    let isProof := k == "theorem"
+    if isProof then proofs := proofs.push n
+    let statement ← liftTermElabM do
+      withOptions (fun opt => opt.setBool `pp.proofs true) do
+        return (← Meta.ppExpr c.type).pretty 110
+    types := types.insert n statement
+    rows := rows.push (Json.mkObj (fields ++ [("type", toJson statement),
+      ("is_theorem", toJson isProof), ("axioms", named axes.toList)]))
+  unless rows.size == names.size do throwError "Incomplete ownership inventory"
+  IO.println s!"Verified {rows.size} declarations including {proofs.size} theorem roots in {mods.size} modules"
+
+  unless proofs.size == 70 && types.size == 70 do throwError "Wrong root inventory"
+  let (input, owners) ← collectChecked env (types.keys ++ [`Concise.FieldModel.early_constructed, `Concise.FieldModel.verify_proof, `Concise.FieldModel.early_complex, `Concise.FieldModel.record_temperature, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.record_early, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Release.record, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.contact_register]) blocked false
+  let proofNames := input.toList.filterMap fun (n,c) =>
+    match c with
+    | .thmInfo _ => some n
+    | _ => none
+  let mut inds : List Name := []
+  for (n, c) in input.toList do
+    if let .inductInfo i := c then
+      inds := n :: inds
+      for m in i.all ++ i.ctors do
+        unless input.contains m do throwError s!"Incomplete family {n}, missing {m}"
+  let start ← mkEmptyEnvironment 0
+  unless start.constants.toList.isEmpty && start.header.moduleNames.isEmpty &&
+      start.header.trustLevel == 0 do throwError "Expected empty environment"
+  let checked ← checkKernel input start
+  unless checked.header.moduleNames.isEmpty && checked.header.trustLevel == 0 do
+    throwError "Unexpected kernel configuration"
+  for (n, c) in input.toList do
+    let some d := checked.checked.get.find? n | throwError s!"Not replayed {n}"
+    match c, d with
+    | .ctorInfo a, .ctorInfo b => unless a == b do throwError s!"Constructor {n}"
+    | .recInfo a, .recInfo b => unless a == b do throwError s!"Recursor {n}"
+    | .ctorInfo _, _ | .recInfo _, _ => throwError s!"Wrong kind {n}"
+    | _, _ => pure ()
+    unless kindOf c == kindOf d && c.type == d.type && c.levelParams == d.levelParams &&
+        c.value? true == d.value? true do throwError s!"Changed constant {n}"
+  let mut generated := []
+  for (n, c) in checked.constants.toList do
+    if !input.contains n then
+      match c with
+      | .recInfo _ => generated := n :: generated
+      | _ => throwError s!"Unexpected additional declaration {n}"
+  unless checked.constants.toList.length == input.size + generated.length do
+    throwError "Unexpected kernel size"
+  -- Fresh kernel branch, with each original theorem supplied by its new proof.
+  let mut restored := checked.toKernelEnv
+  let mut substitutions := #[]
+  for (old,n) in replacements do
+    unless (restored.find? old).isNone do throwError "Prior proof leaked into closure {old}"
+    let some (.thmInfo u) := env.checked.get.find? old | throwError "Missing original {old}"
+    let v := mkConst n (u.levelParams.map Level.param)
+    let d := Declaration.thmDecl {name := old, type := u.type, levelParams := u.levelParams, value := v}
+    match restored.addDeclCore 0 d none with
+    | .ok after => restored := after
+    | .error ex => throwError s!"Replacement rejected for {old}: {← ex.toMessageData {} |>.toString}"
+    substitutions := substitutions.push (toJson #[old.toString,n.toString])
+  unless restored.constants.toList.length == checked.constants.toList.length + replacements.size do
+    throwError "Original name count"
+  IO.println s!"Restored {replacements.size} original names by the new proof constants"
+  let mut entries := #[]
+  let mut statements := #[]
+  let mut paths := #[]
+  for n in names.qsort Name.lt do
+    let (deps,_) ← collectChecked env [n] blocked true
+    paths := paths.push (Json.mkObj [("root",toJson n.toString),("deps",named deps.keys)])
+  let mut external := #[]
+  let (legacy, legacyOwners) ← collectChecked env types.keys blocked true
+  for n in input.keys.toArray.qsort Name.lt do
+    let some m := source? env n | throwError "Unknown owner {n}"
+    let c := input[n]!
+    if ["Drk","Mathlib","Batteries"].any (fun lib => m.toString.startsWith lib) then
+      let signature ← liftTermElabM do
+        withOptions (fun opt => opt.setBool `pp.proofs true) do
+          return (← Meta.ppExpr c.type).pretty 110
+      external := external.push (toJson #[n.toString, m.toString, kindOf c,signature])
+    let ty ← liftTermElabM do
+      withOptions (fun opt => opt.setBool `pp.proofs true) do
+        return (← Meta.ppExpr c.type).pretty 110
+    statements := statements.push (toJson #[n.toString,ty])
+    entries := entries.push (toJson #[n.toString, m.toString, kindOf c])
+  let report := Json.mkObj [("rows", Json.arr rows), ("restored",Json.arr substitutions), ("external",Json.arr external), ("legacy",named legacy.keys), ("legacyOwners",named legacyOwners.toList), ("entries", Json.arr entries), ("types",Json.arr statements), ("paths",Json.arr paths),
+    ("imports",toJson checked.header.moduleNames.size),("trust",toJson checked.header.trustLevel.toNat),
+    ("theorems",toJson proofs.size),("declarations",toJson input.size),
+    ("checked",toJson checked.constants.toList.length),("generated",named generated),
+    ("proofs",toJson proofNames.length),("owners",named owners.toList),
+    ("excluded",toJson (blocked.map Name.toString)),("source_imports",named env.header.moduleNames.toList)]
+  IO.println ("REPLACE_REPORT " ++ report.compress)
+  IO.println s!"Replayed {input.size} submitted declarations with {proofNames.length} proofs and {generated.length} additional recursors"
+  IO.println s!"Checked {checked.constants.toList.length} declarations at trust level zero."
+  let roots := proofs
+  let allProofs := proofNames.length
+  let some (.thmInfo original) := input[directRoot]? | throwError "Missing control"
+  let bad := Declaration.thmDecl {original with name := `ReversalChecked.bad, value := mkSort .zero}
+  match checked.toKernelEnv.addDeclCore 0 bad none with
+  | .ok _ => throwError "Invalid control passed"
+  | .error _ => IO.println "Corrupted proof rejected"
+  -- Rebuild the receipts from the checked environment independently in each pass.
+  for early in [false, true] do
+    let mut recorded : List Name := []
+    let mut universal : List Name := []
+    let mut k := checked.toKernelEnv
+    let rule := if early then `Concise.FieldModel.early_constructed else `Concise.FieldModel.verify_proof
+    let some (.thmInfo rv) := k.find? rule | throwError "Missing recording theorem"
+    unless rv.levelParams.isEmpty do throwError "Polymorphic recording theorem"
+    let bit := if early then `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.Early else `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.VerifiedBit
+    let full := if early then `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.record_early else `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Release.record
+    let some (.thmInfo sv) := k.find? full | throwError "Bad solution rule"
+    unless sv.levelParams.isEmpty do throwError "Polymorphic solution rule"
+    let mut idx := 0
+    for n in input.keys.toArray.qsort Name.lt do
+      let some (.thmInfo v) := k.find? n | continue
+      let arg := mkConst n (v.levelParams.map Level.param)
+      let value := mkApp2 (mkConst rule) v.type arg
+      let applied := rv.type.bindingBody!.instantiate1 v.type
+      let ty := applied.bindingBody!.instantiate1 arg
+      unless ty.isAppOfArity bit 3 && ty.appArg! == v.type &&
+          ty.appFn!.appArg!.isConstOf `Concise.FieldModel.constructedTable do
+        throwError s!"Unexpected membership type for {n}"
+      let name := Name.num `ReversalChecked.membership idx
+      let decl : Declaration := .thmDecl {name, levelParams := v.levelParams, type := ty, value}
+      match k.addDeclCore 0 decl none with
+      | .ok after => k := after
+      | .error ex => throwError s!"Recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+      recorded := n :: recorded
+      let model := if early then `Concise.FieldModel.early_complex else `Concise.FieldModel.record_temperature
+      let some (.thmInfo mv) := k.find? model | throwError "Missing model rule"
+      let mt := (mv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+      unless mt.isAppOfArity bit 3 && mt.appArg! == v.type &&
+          mt.appFn!.appArg!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries 2 &&
+          mt.appFn!.appArg!.appArg!.isAppOfArity `Concise.FieldModel.compactPoint 2 do
+        throwError s!"Incorrect model table for {n}"
+      let note : Declaration := .thmDecl {
+        name := Name.num `ReversalChecked.complex idx
+        levelParams := v.levelParams, type := mt, value := mkApp2 (mkConst model) v.type arg }
+      match k.addDeclCore 0 note none with
+      | .ok after => k := after
+      | .error _ => throwError s!"Model recording rejected for {n}"
+      -- Instantiate the result for every table passing WholeComparison.
+      -- The proof argument is the original theorem, never its fixed-table receipt.
+      let sol := (sv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+      let mut body := sol
+      for i in [:3] do
+        unless body.isForall do throwError s!"Missing solution binder for {n}"
+        if i == 2 then
+          unless body.bindingDomain!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison 2 &&
+              body.bindingDomain!.appArg! == mkBVar 0 do
+            throwError "Unexpected universal premise"
+        body := body.bindingBody!
+      unless body.isAppOfArity bit 3 && body.appArg! == v.type &&
+          body.appFn!.appArg! == mkBVar 1 && body.appFn!.appFn!.appArg! == mkBVar 2 do
+        throwError s!"Incorrect solution attribution for {n}"
+      let check : Declaration := .thmDecl {
+        name := Name.num `ReversalChecked.everyRealization idx
+        levelParams := v.levelParams
+        type := sol
+        value := mkApp2 (mkConst full) v.type arg }
+      match k.addDeclCore 0 check none with
+      | .ok after => k := after
+      | .error ex => throwError s!"Universal recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+      universal := n :: universal
+      idx := idx + 1
+    unless recorded.length == allProofs && roots.all (fun n => recorded.contains n) do
+      throwError "Missing theorem membership"
+    unless universal == recorded do throwError "Unequal membership scopes"
+    unless k.constants.toList.length == checked.constants.toList.length + 2 * recorded.length + universal.length do
+      throwError "Unexpected post-recording kernel size"
+    let scope := if early then "first-step and all radial fixed-state" else "verified-bit"
+    IO.println s!"Verified {recorded.length} {scope} memberships each on the constructed table, on the countable complex model and universally under WholeComparison"
+
+  -- Check a universal finite-depth instance for each original theorem, including the recording rule.
+  let mut kernel := checked.toKernelEnv
+  let rule := `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.contact_register
+  let some (.thmInfo fv) := kernel.find? rule | throwError "Missing finite recording theorem"
+  unless fv.levelParams.isEmpty do throwError "Unexpected finite recording universes"
+  let mut count := 0
+  for n in input.keys.toArray.qsort Name.lt do
+    let some (.thmInfo v) := kernel.find? n | continue
+    let arg := mkConst n (v.levelParams.map Level.param)
+    let ty := (fv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+    let mut body := ty
+    for i in [:4] do
+      unless body.isForall do throwError s!"Missing finite recording binder for {n}"
+      if i == 2 then
+        unless body.bindingDomain!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison 2 &&
+            body.bindingDomain!.appArg! == mkBVar 0 &&
+            body.bindingDomain!.appFn!.appArg! == mkBVar 1 do
+          throwError "Unexpected condition"
+      if i == 3 then
+        unless body.bindingDomain!.isConstOf `Nat do throwError "Expected finite depth"
+      body := body.bindingBody!
+    unless body.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.fold_record 4 && body.appArg! == v.type &&
+        body.appFn!.appArg! == mkBVar 0 && body.appFn!.appFn!.appArg! == mkBVar 2 &&
+        body.appFn!.appFn!.appFn!.appArg! == mkBVar 3 do
+      throwError s!"Bad finite recording attribution for {n}"
+    let decl : Declaration := .thmDecl {
+      name := Name.num `ReversalChecked.allDepths count
+      levelParams := v.levelParams
+      type := ty
+      value := mkApp2 (mkConst rule) v.type arg }
+    match kernel.addDeclCore 0 decl none with
+    | .ok after => kernel := after
+    | .error ex => throwError s!"Finite recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+    count := count + 1
+  unless count == allProofs && kernel.constants.toList.length == checked.constants.toList.length + count do
+    throwError "Incomplete finite recording"
+  IO.println s!"Verified {count} finite-depth memberships each universally under WholeComparison"

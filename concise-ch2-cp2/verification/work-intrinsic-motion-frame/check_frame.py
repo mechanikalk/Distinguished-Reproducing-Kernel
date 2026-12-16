@@ -1,0 +1,152 @@
+"""Offline audit and optional packaging. A new kernel check is replay_frame.py."""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import zipfile
+import textwrap
+from replay_frame import ROOT, PREV, DIGEST, NS, MODULES, sha, assemble, require
+
+EXTRAS = ['replace/'+n for n in (
+    'Cubic.lean Native.lean Scope.lean replay_replace.py check_replace.py replace-input.txt '
+    'replace-replay.log replace-audit.json replace-history.json replace-external.md replace-index.md README.md').split()]
+FILES = ([m+'.lean' for m in MODULES] + EXTRAS +
+    'PairedRecovery.zip README.md replay_frame.py check_frame.py lean.sh lean_path.txt forbidden.txt '
+    'frame-input.txt frame-replay.log frame-audit.json frame-inventory.md frame-basis.md frame-history.json'.split())
+
+def history(a):
+    with zipfile.ZipFile(ROOT/'PairedRecovery.zip') as z:
+        def read(s):
+            return json.loads(z.read(PREV+s))
+        c = read('candidates.json')
+        old = read('remaining-axioms.json')['rows']
+        groups = dict(primary=set(c['previous'])|set(c['selected']),
+            energy={r['name'] for r in read('energy/energy-audit.json')['rows']},
+            legacy={r['name'] for r in read('legacy/legacy-audit.json')['rows']})
+    hist = json.loads((ROOT/'replace/replace-history.json').read_bytes())
+    tidy = {n for n,r in old.items() if not r['type']}
+    helpers = ('_simp_', '_proof_', 'eq_', 'injEq', '_unary', 'induct_unfolding')
+    filtered = {n for n in tidy if any(p.startswith(helpers) for p in n.split('.'))}
+    groups.update(replaced=set(hist['original']),open_search=set(hist['remaining']),
+        open_filtered=filtered,open_types=set(old)-tidy)
+    all_names = {n:k for k,g in groups.items() for n in g}
+    counts = {k:len(g) for k,g in groups.items()}
+    require(list(counts.values())==[4269,36,320,35,2,265,2416] and
+        len(all_names)==sum(counts.values())==7343 and
+        groups['open_search'] | groups['replaced'] == tidy-filtered, 'historical partition')
+    require(set(old).isdisjoint(n for n,m,k,t in a['entries']), 'old axiom-dependent proof')
+    return json.dumps(dict(archive=DIGEST,counts=counts,classes=all_names),sort_keys=True,indent=1)+'\n'
+
+def short(text):
+    stripped = re.sub(r'Concise\.NativeIncidence(?:Plane|Diagram)\.(?:[a-zA-Z0-9_]+\.)*([a-zA-Z0-9_]+)', r'\1', text)
+
+    return textwrap.fill(' '.join(stripped.split()), width=98, subsequent_indent='  ',
+        break_long_words=False,break_on_hyphens=False)
+
+def inventory(a):
+    out = ['# New statements and definitions', '',
+        'The statements use the notation of the source modules. The proof links give the source lines. '
+        'Every entry has an empty axiom list. The full dependency signatures, including imported '
+        'declarations, are in [frame-audit.json](frame-audit.json).', '']
+    for m in MODULES:
+        lines=(ROOT/(m+'.lean')).read_text().splitlines()
+        out += ['## '+m,'']
+        for row in a['rows']:
+            if row['module'] != m:
+                continue
+            ident=row['name'].removeprefix(NS)
+            i=next(i for i,l in enumerate(lines,1) if re.match(r'^(?:theorem|def) '+ident+r'\b',l))
+            signature='\n'.join(lines[i-1:]).split(' := by\n',1)[0].split(' :=\n  ',1)[0]
+            if row['kind']=='definition':
+                signature='\n'.join(lines[i-1:]).split('\n\n',1)[0]
+            out+=['### ['+ident+']('+m+'.lean#L'+str(i)+')', '', row['kind'].capitalize(),
+                '', '```lean', signature, '```','']
+    return '\n'.join(out)
+
+def basis(a, entries):
+    out=['# The table tests expanded','',
+        'Lean follows both types and values from `mf_input`. The resulting '+str(len(a['basis']))+
+        ' declarations include core logic. Below are all '+str(len(a['bodies']))+
+        ' definitions and the four structure constructors that give the remaining premises. '+
+        'The other 14 declarations are core logic. Long namespaces are shortened for display. '
+        'The complete names and dependency types appear in [frame-audit.json](frame-audit.json).','']
+    def order(pair):
+        n=pair[0]
+        return (0 if n.endswith('.mf_input') else 1 if n.endswith('.mf_contacts') else 2,n)
+    for n,b in sorted(a['bodies'],key=order):
+        m,k,t=entries[n]
+        out+=['## '+n.split('.')[-1], '', '`'+m+'` · '+k, '', '```lean',short(t),short(b),'```','']
+    ctor=[n for n in a['basis'] if n.endswith('.mk')]
+    require(len(ctor)==4 and len(a['bodies'])==52 and len(a['basis'])==74, 'input scope')
+    for n in ctor:
+        m,k,t=entries[n]
+        out+=['## '+n.split('.')[-2], '', '`'+m+'` · constructor signature', '', '```lean',short(t),'```','']
+    return '\n'.join(out)
+
+def check(write):
+    src,roots=assemble()
+    log=(ROOT/'frame-replay.log').read_text().splitlines()
+    d=json.loads((ROOT/'frame-audit.json').read_bytes())
+    require(src==(ROOT/'frame-input.txt').read_text() and sha(src.encode())==d['input_sha256']
+        and d['parent_sha256']==DIGEST and log[0]=='Combined input '+d['input_sha256'],'combined source')
+    require([m+'.lean' for m in MODULES] == sorted((p.name for p in ROOT.glob('MotionFrame*.lean')),
+            key=lambda n: MODULES.index(n[:-5])), 'module coverage')
+    require({r['name']:[r['module'],r['kind']] for r in d['rows']}==roots and
+        all(not r['axioms'] and r['type'] for r in d['rows']) and
+        d['theorems']==sum(r['is_theorem'] for r in d['rows']) and
+        len(d['rows'])==len(roots)==d['theorems']+2,'root declarations')
+    require(all("'"+n+"' does not depend on any axioms" in log for n in roots),'printed axiom lists')
+    entries={n:(m,k,s) for n,m,k,s in d['entries']}
+    owners=set(d['owners'])
+    counts=Counter(k for m,k,t in entries.values())
+    require(len(entries)==len(d['entries'])==d['declarations'] and set(m for m,k,t in entries.values())==owners
+        and d['proofs']==counts['theorem'] and not (set(counts)-{'theorem','definition','opaque','constructor','inductive','recursor'})
+        and all(s.strip() for m,k,s in entries.values()),'submitted entries')
+    require(set(roots) <= entries.keys() and set(d['basis'])<=set(d['direct'])<=entries.keys()
+        and {n for n,b in d['bodies']}<=set(d['basis']) and NS+'mf_input' in d['basis'] and
+        set(roots)-set(d['direct'])=={NS+'mf_exists',NS+'mf_gap'},'coverage of abstract results')
+    require(not any(n.startswith(('Concise.FieldModel.','Concise.ClaudeModel.')) for n in d['direct']), 'model in general result')
+    require(not any(n.startswith(('Mathlib','Drk','Energy')) for n in owners|set(d['source_imports'])|entries.keys())
+        and not {'Classical.choice','Quot.sound','propext','sorryAx'} & entries.keys()
+        and set(d['excluded'])==set((ROOT/'forbidden.txt').read_text().split())
+        and owners.isdisjoint(d['excluded']+['thermal.ThermalUnit','thermal.ReturnBudget']),'exclusions')
+    require(d['imports']==d['trust']==0 and len(entries)+len(set(d['generated']))==d['checked'] and
+        not set(d['generated']) & entries.keys() and 'Corrupted proof rejected' in log and
+        'Checked '+str(d['checked'])+' declarations at trust level zero.' in log,'replay')
+    require(all(any(l.startswith('Verified '+str(d['proofs'])+' '+s) for l in log)
+        for s in ['verified-bit','first-step','finite-depth']),'proof recording')
+    subprocess.run([sys.executable,'-B','replace/check_replace.py'],cwd=ROOT,check=True)
+    for f,s in [('frame-inventory.md',inventory(d)),('frame-basis.md',basis(d,entries)),('frame-history.json',history(d))]:
+        if write:
+            (ROOT/f).write_text(s)
+        require((ROOT/f).read_text()==s,f)
+    manifest=''.join(sha((ROOT/f).read_bytes())+'  '+f+'\n' for f in sorted(FILES))
+    if write:
+        (ROOT/'SHA256SUMS').write_text(manifest)
+    require(manifest==(ROOT/'SHA256SUMS').read_text(),'file hashes')
+    print(f"Checked {len(roots)} roots and {len(entries)} submitted declarations including {d['proofs']} proofs.")
+    print('Reconciled 7,343 historical names. Verified archive inputs and checksums.')
+
+def pack():
+    path=ROOT/'MotionFrame.zip'
+    prefix='work-intrinsic-motion-frame/'
+    names=sorted(FILES+['SHA256SUMS'])
+    with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+        for f in names:
+            z.write(ROOT/f,prefix+f)
+    with zipfile.ZipFile(path) as z:
+        require(z.testzip() is None and z.namelist()==[prefix+f for f in names] and
+            all(z.read(prefix+f)==(ROOT/f).read_bytes() for f in names),'archive integrity')
+    print(len(names),'files',sha(path.read_bytes()),path.name)
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--save',action='store_true',help='regenerate inventories and checksums')
+    p.add_argument('--pack',action='store_true')
+    args=p.parse_args()
+    check(args.save)
+    if args.pack:
+        pack()

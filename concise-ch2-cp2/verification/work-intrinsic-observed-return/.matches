@@ -1,0 +1,26 @@
+def Variation (K : X → X → X → Prop) (e f x y : X) :=
+  Role K x y ∨ (Same (Links K) e x y ∧ Same (Links K) f x y)
+
+def Rereading (K : X → X → X → Prop) (e f : X) (L : X → X → X → Prop) (x y z : X) :=
+  ∃ u v, Variation K e f x u ∧ Variation K e f y v ∧ L u v z
+
+def Reply (K L : X → X → X → Prop) :=
+--
+def SaturatedRead (K : X → X → X → Prop) (e f : X) (L : X → X → X → Prop) (x y z : X) :=
+  ∃ u v, ChainAt K e f x u ∧ ChainAt K e f y v ∧ L u v z
+
+theorem chain_at_self (K : X → X → X → Prop) (e f x : X) : ChainAt K e f x x :=
+  fun _ _ h => h
+
+theorem chain_at_prepend (a : Variation K e f x y) (c : ChainAt K e f y u) :
+--
+theorem OrbitEquation.motion (g : OrbitEquation K e f o) : Transport K (Variation K e f) :=
+  saturated_motion g
+
+theorem OrbitEquation.joint (g : OrbitEquation K e f o) (a : Same (Links K) e x y)
+    (b : Same (Links K) f x y) : SameRow (Links K) x y :=
+  fun t => (Transport.links g.motion).edge (.inr ⟨a,b⟩) (variation_self _ _ _ t)
+
+theorem OrbitEquation.rows (g : OrbitEquation K e f o) : Transport K (SameRow (Links K)) := by
+  have j {x y : X} (r : SameRow (Links K) x y) : Variation K e f x y :=
+    .inr ⟨fun t _ => r t,fun t _ => r t⟩

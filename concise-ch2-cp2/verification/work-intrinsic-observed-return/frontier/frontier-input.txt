@@ -1,0 +1,1486 @@
+import Concise
+import TurnAdjoint
+import GrowthModel
+import Lean
+
+set_option linter.all false
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 0
+set_option maxRecDepth 16000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+variable {X : Type} {K : X → X → X → Prop} {e f o : X}
+
+def fold_record (K : X → X → X → Prop) (n : Nat) (P : Prop) : Prop :=
+  Nat.rec (motive := fun _ => Prop) P (fun _ A => Range.Early K (VerifiedBit K A)) n
+
+theorem fold_write (r : ReturnsAt K e f o) (n : Nat) (P : Prop) (hp : P) :
+    fold_record K n P := by
+  induction n with
+  | zero => exact hp
+  | succ n ih =>
+    exact (Range.early_iff r _).mpr ((r.source.verified _).mpr ih)
+
+theorem contact_register (P : Prop) (hp : P) :
+    ∀ (X : Type) (K : X → X → X → Prop), WholeComparison K → ∀ n : Nat, fold_record K n P := by
+  intro X K w n
+  obtain ⟨e,f,o,test,prod⟩ := w.trial
+  exact fold_write (w.returns test prod) n P hp
+
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+attribute [-instance] LieRing.ofAssociativeRing Field.toEuclideanDomain
+set_option autoImplicit false
+set_option linter.all false
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 4000
+
+namespace Concise.Front
+open Lean Elab Term Meta in
+elab "oldType% " n:ident : term => do
+  return (← getConstInfo (← realizeGlobalConstNoOverloadWithInfo n)).type
+
+universe u_1 u_2 u_3 u_4 u_5 u_6
+
+theorem negZero : oldType% SubtractionMonoid.toSubNegZeroMonoid._proof_1 :=
+  fun {α} [_] => SubtractionMonoid.neg_eq_of_add 0 0 (AddZeroClass.zero_add _)
+
+section
+attribute [local instance 2200] LinearOrder.toPartialOrder
+
+theorem lowLeft : oldType% min_le_left := by
+  intro α inst a b
+  rw [min_def]
+  by_cases h : a ≤ b
+  · rw [if_pos h]
+  · rw [if_neg h]; exact le_of_not_ge h
+
+theorem lowRight : oldType% min_le_right := by
+  intro α inst a b
+  rw [min_def]
+  by_cases h : a ≤ b
+  · rw [if_pos h]; exact h
+  · rw [if_neg h]
+
+theorem highLeft : oldType% le_max_left := by
+  intro α inst a b
+  rw [max_def]
+  by_cases h : a ≤ b
+  · rw [if_pos h]; exact h
+  · rw [if_neg h]
+
+theorem highRight : oldType% le_max_right := by
+  intro α inst a b
+  rw [max_def]
+  by_cases h : a ≤ b
+  · rw [if_pos h]
+  · rw [if_neg h]; exact le_of_not_ge h
+
+theorem highBound : oldType% max_le := by
+  intro α inst a b c h k
+  rw [max_def]
+  by_cases e : a ≤ b
+  · rw [if_pos e]; exact k
+  · rw [if_neg e]; exact h
+
+end
+
+/- The Euclidean recursion with its budget exposed. -/
+abbrev measure (u : (_ : Nat) ×' Nat) : Nat := PSigma.casesOn u fun m _ => m
+def step (u : (_ : Nat) ×' Nat) :
+    (∀ y, measure y < measure u → Nat) → Nat :=
+  PSigma.casesOn (motive := fun x => (∀ y, measure y < measure x → Nat) → Nat)
+    u fun m n f => if h : m = 0 then n else f ⟨n % m, m⟩ (Nat.mod_lt _ (Nat.pos_of_ne_zero h))
+
+def run (f m n : Nat) (h : m < f) : Nat :=
+  WellFounded.Nat.fix.go (motive := fun _ => Nat) measure step f ⟨m,n⟩ h
+
+theorem unfoldRun (f m n : Nat) (h : m < f+1) (p : m ≠ 0) :
+    run (f+1) m n h = run f (n%m) m
+      (Nat.lt_of_lt_of_le (Nat.mod_lt _ (Nat.pos_of_ne_zero p)) (Nat.le_of_lt_succ h)) := by
+  change (if k : m = 0 then n else run f (n % m) m
+    (Nat.lt_of_lt_of_le (Nat.mod_lt _ (Nat.pos_of_ne_zero k)) (Nat.le_of_lt_succ h))) = _
+  rw [dif_neg p]
+
+theorem agree (f g m n : Nat) (hf : m < f) (hg : m < g) :
+    run f m n hf = run g m n hg := by
+  induction f generalizing g m n with
+  | zero => exact False.elim (Nat.not_lt_zero _ hf)
+  | succ f ih =>
+    cases g with
+    | zero => exact False.elim (Nat.not_lt_zero _ hg)
+    | succ g =>
+      cases m with
+      | zero => rfl
+      | succ m =>
+        rw [unfoldRun f _ _ _ (Nat.succ_ne_zero _),unfoldRun g _ _ _ (Nat.succ_ne_zero _)]
+        exact ih _ _ _ _ _
+
+theorem runGcd (m n : Nat) : Nat.gcd m n = run (m+1) m n (Nat.lt_succ_self _) := by
+  delta Nat.gcd Nat.gcd._unary WellFounded.Nat.fix
+  apply agree
+
+theorem zeroGcd : oldType% Nat.gcd_zero_left := by
+  intro m
+  delta Nat.gcd
+  rfl
+
+theorem succGcd : oldType% Nat.gcd_succ := by
+  intro m n
+  rw [runGcd,runGcd]
+  rw [unfoldRun _ _ _ _ (Nat.succ_ne_zero _)]
+  exact agree _ _ _ _ _ _
+
+theorem unitGcd : oldType% Nat.gcd_one_right := by
+  intro n
+  cases n with
+  | zero => exact zeroGcd _
+  | succ n =>
+    rw [succGcd]
+    cases n with
+    | zero => rfl
+    | succ n =>
+      change Nat.gcd 1 (n+2) = 1
+      rw [succGcd, Nat.mod_one, zeroGcd]
+
+theorem oneCoprime : oldType% Rat.ofInt._proof_1 := fun n => unitGcd n.natAbs
+
+theorem successor : oldType% Nat.succ_ne_zero := fun _ h => Nat.noConfusion h
+
+end Concise.Front
+
+namespace Concise.Front
+
+universe u_1 u_2 u_5
+
+theorem weak {R : Type u_1} [AddCommMonoid R] [PartialOrder R] [IsOrderedCancelAddMonoid R]
+    {a b c d : R} (h : a ≤ b) (k : c ≤ d) : a+c ≤ b+d :=
+  le_trans (IsOrderedAddMonoid.add_le_add_left a b h c)
+    (IsOrderedAddMonoid.add_le_add_right c d k b)
+
+theorem strict {R : Type u_1} [AddCommMonoid R] [LinearOrder R] [IsOrderedCancelAddMonoid R]
+    {a b c d : R} (h : a < b) (k : c < d) : a+c < b+d := by
+  apply lt_of_not_ge
+  intro bad
+  have step := le_trans (IsOrderedAddMonoid.add_le_add_right c d (le_of_lt k) b) bad
+  exact not_lt_of_ge (IsOrderedCancelAddMonoid.le_of_add_le_add_right _ _ _ step) h
+
+theorem splitRadius {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+    {ε : F} (p : 0 < ε) : ∃ δ : F, 0 < δ ∧ δ + δ = ε := by
+  have z : (0:F) < 1 := by
+    apply lt_of_le_of_ne ZeroLEOneClass.zero_le_one
+    intro e
+    have b := mul_one ε
+    rw [← e,mul_zero] at b
+    exact (ne_of_gt p) b.symm
+  have t := strict z z
+  rw [zero_add] at t
+  obtain ⟨r,hr⟩ : ∃ r : F, (1+1)*r=1 := ⟨_,Field.mul_inv_cancel _ (ne_of_gt t)⟩
+  let δ := r * ε
+  have h : δ + δ = ε := by
+    calc
+      δ + δ = (1+1)*δ := by rw [add_mul,one_mul]
+      _ = ε := by unfold δ; rw [← mul_assoc,hr,one_mul]
+  refine ⟨δ,lt_of_not_ge ?_,h⟩
+  intro g
+  have he := weak g g
+  rw [h,zero_add] at he
+  exact (not_lt_of_ge he) p
+
+theorem negDiff {R : Type u_1} [Ring R] (x y : R) :
+    -(x - y) = y - x := by
+  rw [sub_eq_add_neg,sub_eq_add_neg,neg_add_rev,neg_neg]
+
+theorem addDiff {R : Type u_1} [Ring R] (a b c d : R) :
+    (a+b) - (c+d) = (a-c)+(b-d) := by
+  rw [sub_eq_add_neg,sub_eq_add_neg,sub_eq_add_neg,neg_add_rev,add_comm (-d)]
+  rw [add_assoc,← add_assoc b,add_comm b (-c),add_assoc,add_assoc]
+
+theorem squareOrder {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+    {x y : F} (a : 0 ≤ x) (b : x*x = y*y) : y ≤ x := by
+  apply le_of_not_gt
+  intro p
+  have h := mul_lt_mul_of_pos_left p (lt_of_le_of_lt a p)
+  have k : x*x ≤ y*x := by
+    cases le_total x 0 with
+    | inl hx =>
+      have e := le_antisymm hx a
+      rw [e,mul_zero,mul_zero]
+    | inr hx =>
+      by_cases q : x = 0
+      · rw [q,mul_zero,mul_zero]
+      · exact le_of_lt (mul_lt_mul_of_pos_right p (lt_of_le_of_ne hx (Ne.symm q)))
+  rw [b] at k
+  exact not_lt_of_ge k h
+
+theorem negNorm {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+    {R : Type u_2} [Ring R] (v : R → F) [IsAbsoluteValue v] (x : R) : v (-x) = v x := by
+  have h : v (-x) * v (-x) = v x * v x := by
+    rw [← IsAbsoluteValue.abv_mul v,← IsAbsoluteValue.abv_mul v,neg_mul,mul_neg,neg_neg]
+  exact le_antisymm (squareOrder (IsAbsoluteValue.abv_nonneg v x) h.symm)
+    (squareOrder (IsAbsoluteValue.abv_nonneg v (-x)) h)
+
+theorem symmetric {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+    {R : Type u_2} [Ring R] (v : R → F) [IsAbsoluteValue v] (x y : R) :
+    v (x-y) = v (y-x) := by rw [← negDiff,negNorm v]
+
+theorem closeSum {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+    {R : Type u_2} [Ring R] (v : R → F) [IsAbsoluteValue v]
+    {ε δ : F} (q : δ+δ = ε) {x y : R} (a : v x < δ) (b : v y < δ) :
+    v (x+y) < ε := by
+  rw [← q]
+  exact lt_of_le_of_lt (IsAbsoluteValue.abv_add v _ _) (strict a b)
+
+theorem pairClose {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+    {R : Type u_2} [Ring R] {v : R → F} [IsAbsoluteValue v] {f : Nat → R}
+    (h : IsCauSeq v f) {ε : F} (p : 0 < ε) :
+    ∃ i, ∀ j, i ≤ j → ∀ k, i ≤ k → v (f j - f k) < ε := by
+  obtain ⟨δ,q,e⟩ := splitRadius p
+  obtain ⟨i,hi⟩ := h δ q
+  refine ⟨i, fun j hj k hk => ?_⟩
+  rw [← sub_add_sub_cancel (f j) (f i)]
+  apply closeSum v e (hi j hj)
+  rw [symmetric v]
+  exact hi k hk
+
+theorem sumCauchy : oldType% IsCauSeq.add := by
+  intro F R f₁ f₂ f₃ r v iv a b ha hb ε p
+  obtain ⟨δ,q,e⟩ := splitRadius p
+  obtain ⟨i,hi⟩ := pairClose ha q
+  obtain ⟨j,hj⟩ := pairClose hb q
+  let k := i+j
+  have ik : i ≤ k := Nat.le_add_right i j
+  have jk : j ≤ k := Nat.le_add_left j i
+  refine ⟨k, fun n hn => ?_⟩
+  change v ((a n+b n)-(a k+b k)) < ε
+  rw [addDiff]
+  exact closeSum v e (hi n (Nat.le_trans ik hn) k ik) (hj n (Nat.le_trans jk hn) k jk)
+
+theorem negCauchy : oldType% IsCauSeq.neg := by
+  intro F R f₁ f₂ f₃ r v iv a ha ε p
+  obtain ⟨i,hi⟩ := ha ε p
+  refine ⟨i, fun j hj => ?_⟩
+  change v (-a j - -a i) < ε
+  have e : -a j - -a i = -(a j - a i) := by
+    rw [negDiff,sub_eq_add_neg,neg_neg,add_comm,sub_eq_add_neg]
+  rw [e,negNorm v]
+  exact hi j hj
+
+theorem pointwise : oldType% CauSeq.ofEq._proof_1 := by
+  intro F R f₁ f₂ f₃ r v a b h ε p
+  obtain ⟨i,hi⟩ := a.2 ε p
+  refine ⟨i, fun j hj => ?_⟩
+  rw [← h j,← h i]
+  exact hi j hj
+
+theorem difference : oldType% CauSeq.instSub._proof_1 := by
+  intro F R f₁ f₂ f₃ r v iv a b i
+  exact (sub_eq_add_neg (a i) (b i)).symm
+
+theorem equivalent : oldType% CauSeq.equiv._proof_1 := by
+  intro F R f₁ f₂ f₃ r v iv
+  constructor
+  · intro a ε p
+    refine ⟨0,fun n _ => ?_⟩
+    change v (a n - a n) < ε
+    rw [sub_self,IsAbsoluteValue.abv_zero v]
+    exact p
+  · intro a b h ε p
+    obtain ⟨i,hi⟩ := h ε p
+    refine ⟨i,fun n hn => ?_⟩
+    change v (b n - a n) < ε
+    rw [symmetric v]
+    exact hi n hn
+  · intro a b c h₁ h₂ ε p
+    obtain ⟨δ,q,e⟩ := splitRadius p
+    obtain ⟨i,hi⟩ := h₁ δ q
+    obtain ⟨j,hj⟩ := h₂ δ q
+    refine ⟨i+j,fun n hn => ?_⟩
+    change v (a n - c n) < ε
+    rw [← sub_add_sub_cancel (a n) (b n)]
+    exact closeSum v e (hi n (Nat.le_trans (Nat.le_add_right _ _) hn))
+      (hj n (Nat.le_trans (Nat.le_add_left _ _) hn))
+
+theorem signMax {R : Type u_1} [Ring R] [LinearOrder R] [IsStrictOrderedRing R]
+    (x : R) (p : 0 ≤ x) : |x| = x := by
+  have h := weak p (le_refl (-x))
+  rw [zero_add,add_neg_cancel] at h
+  exact le_antisymm (highBound (le_refl x) (le_trans h p)) (highLeft x (-x))
+
+theorem flipMax {R : Type u_1} [Ring R] [LinearOrder R] [IsStrictOrderedRing R]
+    (x : R) : |-x| = |x| := by
+  change max (-x) (- -x) = max x (-x)
+  rw [neg_neg]
+  exact le_antisymm (highBound (highRight _ _) (highLeft _ _))
+    (highBound (highRight _ _) (highLeft _ _))
+
+theorem signCase {R : Type u_1} [Ring R] [LinearOrder R] [IsStrictOrderedRing R]
+    (x : R) : 0 ≤ x ∨ 0 ≤ -x := by
+  cases le_total 0 x with
+  | inl h => exact .inl h
+  | inr h =>
+    have e := weak h (le_refl (-x))
+    rw [zero_add,add_neg_cancel] at e
+    exact .inr e
+
+theorem absProduct {R : Type u_1} [Ring R] [LinearOrder R] [IsStrictOrderedRing R]
+    (x y : R) : |x*y| = |x| * |y| := by
+  have pos (a b : R) (p : 0 ≤ a) (q : 0 ≤ b) : |a*b| = |a| * |b| := by
+    have r : 0 ≤ a*b := by
+      by_cases ea : 0 = a
+      · rw [← ea,zero_mul]
+      by_cases eb : 0 = b
+      · rw [← eb,mul_zero]
+      exact le_of_lt (mul_pos (lt_of_le_of_ne p ea) (lt_of_le_of_ne q eb))
+    rw [signMax _ r,signMax _ p,signMax _ q]
+  have right (a : R) (p : 0 ≤ a) : |a*y| = |a| * |y| := by
+    cases signCase y with
+    | inl h => exact pos _ _ p h
+    | inr h =>
+      have k := pos a (-y) p h
+      rw [mul_neg,flipMax,flipMax] at k
+      exact k
+  cases signCase x with
+  | inl h => exact right x h
+  | inr h =>
+    have k := right (-x) h
+    rw [neg_mul,flipMax,flipMax] at k
+    exact k
+
+theorem absolute : oldType% IsAbsoluteValue.abs_isAbsoluteValue := by
+  intro R r o i
+  constructor
+  · intro x
+    cases signCase x with
+    | inl h => exact le_trans h (highLeft x (-x))
+    | inr h => exact le_trans h (highRight x (-x))
+  · intro x
+    constructor
+    · intro h
+      cases signCase x with
+      | inl p => exact (signMax x p).symm.trans h
+      | inr p =>
+        have g := ((signMax _ p).symm.trans (flipMax x)).trans h
+        exact (neg_neg x).symm.trans ((congrArg Neg.neg g).trans neg_zero)
+    · intro h
+      rw [h]
+      exact signMax 0 (le_refl _)
+  · intro x y
+    change max (x+y) (-(x+y)) ≤ max x (-x) + max y (-y)
+    rw [neg_add_rev,add_comm (-y)]
+    exact highBound (weak (highLeft _ _) (highLeft _ _)) (weak (highRight _ _) (highRight _ _))
+  · exact absProduct
+
+end Concise.Front
+
+namespace Concise.Front
+open ConstructiveRoundtrip (division_decomposition)
+
+theorem cancel {a b c : Nat} (e : a+b = a+c) : b = c := by
+  rw [Nat.add_comm a b,Nat.add_comm a c] at e
+  induction a with
+  | zero => exact e
+  | succ a ih => exact ih (Nat.succ.inj e)
+
+theorem extend {a b : Nat} (h : a ≤ b) : ∃ c, b = a+c := by
+  induction h with
+  | refl => exact ⟨0,rfl⟩
+  | step _ ih =>
+    obtain ⟨c,e⟩ := ih
+    exact ⟨c+1,congrArg Nat.succ e⟩
+
+theorem times {a b : Nat} (h : a ∣ b) (k : Nat) : a ∣ b*k := by
+  obtain ⟨t,e⟩ := h
+  refine ⟨t*k,?_⟩
+  rw [e]
+  clear e
+  induction k with
+  | zero => rfl
+  | succ k ih => rw [Nat.mul_succ,Nat.mul_succ t,ih,Nat.mul_add]
+
+theorem euclidDvd : oldType% Nat.gcd_dvd := by
+  intro a
+  induction a using Nat.strongRecOn with
+  | ind a ih =>
+    intro b
+    cases a with
+    | zero =>
+      rw [zeroGcd]
+      exact ⟨⟨0,rfl⟩,⟨1,(Nat.mul_one _).symm⟩⟩
+    | succ a =>
+      have p := Nat.succ_pos a
+      rw [succGcd]
+      have h := ih _ (Nat.mod_lt b p) (a+1)
+      obtain ⟨r,u⟩ := times h.2 (b/(a+1))
+      obtain ⟨s,v⟩ := h.1
+      refine ⟨h.2, r+s, ?_⟩
+      rw [Nat.mul_add,← u,← v]
+      exact (division_decomposition b _ p).symm
+
+theorem greatest : oldType% Nat.dvd_gcd := by
+  intro g a
+  induction a using Nat.strongRecOn with
+  | ind a ih =>
+    intro b h k
+    cases a with
+    | zero => rw [zeroGcd]; exact k
+    | succ a =>
+      have p := Nat.succ_pos a
+      rw [succGcd]
+      refine ih _ (Nat.mod_lt b p) ?_ h
+      obtain ⟨s,e⟩ := k
+      obtain ⟨r,t⟩ := times h (b/(a+1))
+      have u := division_decomposition b _ p
+      rw [t] at u
+      have gp : 0 < g := by
+        obtain ⟨z,hz⟩ := h
+        cases g with
+        | zero => rw [Nat.zero_mul] at hz; exact False.elim (successor a hz)
+        | succ _ => exact Nat.succ_pos _
+      have le : g*r ≤ g*s := by rw [← e, ← u]; exact Nat.le_add_right _ _
+      obtain ⟨w,hw⟩ := extend (Nat.le_of_mul_le_mul_left le gp)
+      refine ⟨w,cancel (a := g*r) ?_⟩
+      rw [u,← Nat.mul_add,← hw,e]
+
+theorem dvdBound {a b : Nat} (p : 0 < b) (h : a ∣ b) : a ≤ b := by
+  obtain ⟨x,e⟩ := h
+  rw [e] at p ⊢
+  cases x with
+  | zero => exact False.elim (Nat.lt_irrefl 0 p)
+  | succ x => exact Nat.le_mul_of_pos_right _ (Nat.succ_pos _)
+
+theorem flipGcd : oldType% Nat.gcd_comm := by
+  intro a b
+  have pos (x y : Nat) (p : 0 < x) : 0 < Nat.gcd x y := by
+    obtain ⟨u,e⟩ := (euclidDvd x y).1
+    cases h : Nat.gcd x y with
+    | zero => rw [h,Nat.zero_mul] at e; rw [e] at p; exact False.elim (Nat.lt_irrefl 0 p)
+    | succ _ => exact Nat.succ_pos _
+  cases a with
+  | zero =>
+    cases b with
+    | zero => rfl
+    | succ b => rw [zeroGcd,succGcd]; exact (zeroGcd _).symm
+  | succ a =>
+    cases b with
+    | zero => rw [zeroGcd,succGcd]; exact zeroGcd _
+    | succ b =>
+      have x := euclidDvd (a+1) (b+1)
+      have y := euclidDvd (b+1) (a+1)
+      exact Nat.le_antisymm
+        (dvdBound (pos _ _ (Nat.succ_pos _)) (greatest x.2 x.1))
+        (dvdBound (pos _ _ (Nat.succ_pos _)) (greatest y.2 y.1))
+
+theorem divDvd {a b : Nat} (p : 0 < b) (h : a ∣ b) : 0 < b/a := by
+  have ap : 0 < a := by
+    obtain ⟨z,hz⟩ := h
+    cases a with
+    | zero => rw [Nat.zero_mul] at hz; rw [hz] at p; exact False.elim (Nat.lt_irrefl 0 p)
+    | succ _ => exact Nat.succ_pos _
+  have le := dvdBound p h
+  cases e : b/a with
+  | succ _ => exact Nat.succ_pos _
+  | zero =>
+    have u := division_decomposition b a ap
+    rw [e,Nat.mul_zero,Nat.zero_add] at u
+    have f := Nat.mod_lt b ap
+    rw [u] at f
+    exact False.elim (Nat.not_lt_of_ge le f)
+
+theorem divPosL : oldType% Nat.div_gcd_pos_of_pos_left :=
+  fun b h => divDvd h (euclidDvd _ b).1
+
+theorem divPosR : oldType% Nat.div_gcd_pos_of_pos_right :=
+  fun a h => divDvd h (euclidDvd a _).2
+
+theorem divUnit : oldType% Nat.div_one := by
+  intro n
+  have e := division_decomposition n 1 (Nat.succ_pos _)
+  rw [Nat.one_mul,Nat.mod_one] at e
+  exact e
+
+theorem edivUnit : oldType% Int.ediv_one := by
+  intro a
+  cases a with
+  | ofNat a => exact congrArg Int.ofNat (divUnit a)
+  | negSucc a => exact congrArg Int.negSucc (divUnit a)
+
+theorem ratDivides : oldType% Rat.normalize.dvd_num := by
+  intro num den g e
+  obtain ⟨u,h⟩ := (euclidDvd num.natAbs den).1
+  rw [← e] at h
+  cases num with
+  | ofNat a => exact ⟨Int.ofNat u,congrArg Int.ofNat h⟩
+  | negSucc a =>
+    refine ⟨-Int.ofNat u,?_⟩
+    change a.succ = g*u at h
+    cases u with
+    | zero => exact False.elim (successor a h)
+    | succ u =>
+      change Int.negOfNat (a+1) = Int.negOfNat (g*(u+1))
+      exact congrArg Int.negOfNat h
+
+theorem negative : oldType% Rat.inv._proof_1 := by
+  intro a h e
+  cases g : a.num with
+  | ofNat i =>
+    rw [g] at h e
+    change i = 0 at e
+    rw [e] at h
+    exact (by decide : ¬ (0:Int) < 0) h
+  | negSucc i => rw [g] at e; exact successor i e
+
+theorem positive : oldType% Rat.inv._proof_3 := by
+  intro a h e
+  cases g : a.num with
+  | ofNat i =>
+    rw [g] at h e
+    change i = 0 at e
+    rw [e] at h
+    exact (by decide : ¬ (0:Int) < 0) h
+  | negSucc i => rw [g] at e; exact successor i e
+
+theorem powerDen : oldType% Rat.pow._proof_1 :=
+  fun q n => Nat.ne_of_gt (Nat.pow_pos q.den_pos)
+
+end Concise.Front
+
+namespace Concise.Front
+open ConstructiveRoundtrip (division_decomposition)
+
+theorem tight (n d : Nat) (p : 0 < d) :
+    d*(n/d) ≤ n ∧ n < d*((n/d)+1) := by
+  have e := division_decomposition n d p
+  constructor
+  · exact Nat.le_trans (Nat.le_add_right _ _) (Nat.le_of_eq e)
+  rw [Nat.mul_succ]
+  exact Nat.lt_of_le_of_lt (Nat.le_of_eq e.symm) (Nat.add_lt_add_left (Nat.mod_lt n p) _)
+
+theorem exactQuotient {d n : Nat} (p : 0 < d) (h : d ∣ n) : d*(n/d)=n := by
+  have t := tight n d p
+  obtain ⟨k,e⟩ := h
+  have lt : k < n/d+1 := by
+    apply Nat.lt_of_not_ge
+    intro g
+    exact Nat.not_lt_of_ge (Nat.le_trans (Nat.mul_le_mul_left d g) (Nat.le_of_eq e.symm)) t.2
+  exact Nat.le_antisymm t.1 (Nat.le_trans (Nat.le_of_eq e)
+    (Nat.mul_le_mul_left d (Nat.le_of_lt_succ lt)))
+
+theorem shrink {m n g : Nat} (p : 0 < g) (e : g=m.gcd n) :
+    (m/g).Coprime (n/g) := by
+  let h := Nat.gcd (m/g) (n/g)
+  have gh (x : Nat) (a : g ∣ x) (b : h ∣ x/g) : g*h ∣ x := by
+    have z := exactQuotient p a
+    obtain ⟨u,w⟩ := b
+    rw [w] at z
+    refine ⟨u,z.symm.trans ?_⟩
+    clear w z
+    induction u with
+    | zero => rfl
+    | succ u ih => rw [Nat.mul_succ h,Nat.mul_add,ih,Nat.mul_succ]
+  have q := euclidDvd m n
+  rw [← e] at q
+  have u := euclidDvd (m/g) (n/g)
+  have v := greatest (gh m q.1 u.1) (gh n q.2 u.2)
+  rw [← e] at v
+  have small := dvdBound p v
+  have k : h ≤ 1 := Nat.le_of_mul_le_mul_left (Nat.le_trans small (Nat.le_of_eq (Nat.mul_one _).symm)) p
+  have nz : h ≠ 0 := by
+    intro z
+    obtain ⟨a,w⟩ := v
+    rw [z,Nat.mul_zero,Nat.zero_mul] at w
+    exact Nat.ne_of_gt p w
+  exact Nat.le_antisymm k (Nat.pos_of_ne_zero nz)
+
+theorem reduced : oldType% Rat.normalize.reduced := by
+  intro num den g dn e
+  have q := euclidDvd num.natAbs den
+  rw [← e] at q
+  have p : 0 < g := by
+    obtain ⟨u,w⟩ := q.2
+    cases g with
+    | zero => rw [Nat.zero_mul] at w; exact False.elim (dn w)
+    | succ _ => exact Nat.succ_pos _
+  have eq : (num / (g : Int)).natAbs = num.natAbs/g := by
+    cases num with
+    | ofNat n => rfl
+    | negSucc n =>
+      have t := tight n g p
+      have w : g*((n+1)/g) = n+1 := exactQuotient p q.1
+      have x : (n+1)/g ≤ n/g+1 := Nat.le_of_mul_le_mul_left
+        (Nat.le_trans (Nat.le_of_eq w) t.2) p
+      have y : n/g < (n+1)/g := by
+        apply Nat.lt_of_not_ge
+        intro k
+        exact Nat.not_lt_of_ge (Nat.le_trans (Nat.mul_le_mul_left g k) t.1)
+          (Nat.lt_of_lt_of_eq (Nat.lt_succ_self _) w.symm)
+      cases g with
+      | zero => exact False.elim (Nat.lt_irrefl 0 p)
+      | succ g => exact Nat.le_antisymm y x
+  rw [eq]
+  exact shrink p e
+
+end Concise.Front
+
+namespace Concise.Front
+attribute [local instance 2000] instPowNat instNatPowNat
+open ConstructiveRoundtrip (division_decomposition)
+
+theorem assoc (x y z : Nat) : x*y*z = x*(y*z) := by
+  induction z with
+  | zero => rfl
+  | succ z h => rw [Nat.mul_succ,Nat.mul_succ y,Nat.mul_add,h]
+
+theorem plusTimes (x y z : Nat) : (x+y)*z = x*z+y*z := by
+  rw [Nat.mul_comm _ z,Nat.mul_add,Nat.mul_comm z x,Nat.mul_comm z y]
+
+theorem chain {d x y : Nat} (a : d ∣ x) (b : x ∣ y) : d ∣ y := by
+  obtain ⟨t,h⟩ := b
+  rw [h]
+  exact times a _
+
+theorem removeLeft {d x y : Nat} (a : d ∣ x) (b : d ∣ x+y) : d ∣ y := by
+  obtain ⟨r,e⟩ := a
+  obtain ⟨s,w⟩ := b
+  cases d with
+  | zero =>
+    rw [Nat.zero_mul] at e w
+    rw [e,Nat.zero_add] at w
+    exact ⟨0,w⟩
+  | succ d =>
+    have q : (d+1)*r ≤ (d+1)*s := by rw [← e,← w]; exact Nat.le_add_right _ _
+    obtain ⟨z,hz⟩ := extend (Nat.le_of_mul_le_mul_left q (Nat.succ_pos _))
+    refine ⟨z,cancel (a:=x) ?_⟩
+    rw [w,hz,Nat.mul_add,← e]
+
+theorem bezout (x y : Nat) :
+    ∃ r s, x*r = x.gcd y + y*s ∨ y*s = x.gcd y + x*r := by
+  induction x using Nat.strongRecOn generalizing y with
+  | ind x ih =>
+    cases x with
+    | zero =>
+      refine ⟨0,1,.inr ?_⟩
+      rw [zeroGcd,Nat.mul_one]; rfl
+    | succ x =>
+      let m := x+1
+      have p : 0 < m := Nat.succ_pos x
+      have e := division_decomposition y m p
+      obtain ⟨r,s,h⟩ := ih _ (Nat.mod_lt y p) m
+      rw [succGcd]
+      refine ⟨s+(y/m)*r,r,?_⟩
+      have yr : y*r = m*(y/m)*r + y%m*r := by
+        rw [← plusTimes,e]
+      rw [yr,assoc m,Nat.mul_add]
+      cases h with
+      | inl q =>
+        right
+        rw [q,Nat.add_left_comm,Nat.add_comm (m*(y/m*r))]
+      | inr q =>
+        left
+        rw [q,Nat.add_assoc,Nat.add_comm (y%m*r)]
+
+theorem dropCoprime {x y z d : Nat} (cop : Nat.Coprime x y)
+    (a : d ∣ x*z) (b : d ∣ y) : d ∣ z := by
+  obtain ⟨r,s,h⟩ := bezout x y
+  have l : d ∣ x*r*z := by
+    rw [assoc,Nat.mul_comm r,← assoc]
+    exact times a _
+  have k := times (times b s) z
+  cases h with
+  | inl e =>
+    rw [e,plusTimes,cop,Nat.one_mul,Nat.add_comm] at l
+    exact removeLeft k l
+  | inr e =>
+    rw [e,plusTimes,cop,Nat.one_mul,Nat.add_comm] at k
+    exact removeLeft l k
+
+theorem unitOfDvd {u : Nat} (h : u ∣ 1) : u = 1 := by
+  have le := dvdBound (Nat.succ_pos _) h
+  have p : u ≠ 0 := by
+    intro e
+    obtain ⟨k,hk⟩ := h
+    rw [e,Nat.zero_mul] at hk
+    exact successor _ hk
+  exact Nat.le_antisymm le (Nat.pos_of_ne_zero p)
+
+theorem copFlip {a b : Nat} (h : Nat.Coprime a b) : Nat.Coprime b a :=
+  (flipGcd b a).trans h
+
+theorem copTimes {x y z : Nat} (a : Nat.Coprime x z) (b : Nat.Coprime y z) :
+    Nat.Coprime (x*y) z := by
+  have e := euclidDvd (x*y) z
+  have f := greatest (dropCoprime a e.1 e.2) e.2
+  rw [b] at f
+  exact unitOfDvd f
+
+theorem copRight {x y z : Nat} (a : Nat.Coprime x y) (b : Nat.Coprime x z) :
+    Nat.Coprime x (y*z) := copFlip (copTimes (copFlip a) (copFlip b))
+
+theorem copParts {x y a b : Nat} (p : Nat.Coprime x y) (h : a ∣ x) (k : b ∣ y) :
+    Nat.Coprime a b := by
+  have e := euclidDvd a b
+  have f := greatest (chain e.1 h) (chain e.2 k)
+  rw [p] at f
+  exact unitOfDvd f
+
+theorem copPowR {a b : Nat} (p : Nat.Coprime a b) (n : Nat) : Nat.Coprime a (b^n) := by
+  induction n with
+  | zero => exact unitGcd a
+  | succ n h => exact copRight h p
+
+theorem powGcd : oldType% Nat.Coprime.pow :=
+  fun m n h => copFlip (copPowR (copFlip (copPowR h n)) m)
+
+theorem intAbsPow : oldType% Int.natAbs_pow := by
+  intro a n
+  cases a with
+  | ofNat a => rfl
+  | negSucc a =>
+    change (if n%2 = 0 then Int.ofNat ((a+1)^n) else -Int.ofNat ((a+1)^n)).natAbs = (a+1)^n
+    by_cases h : n%2 = 0
+    · rw [if_pos h]; rfl
+    · rw [if_neg h,Int.natAbs_neg]; rfl
+
+theorem intAbsMul : oldType% Int.natAbs_mul := by
+  intro a b
+  cases a <;> cases b
+  · rfl
+  · exact Int.natAbs_negOfNat _
+  · exact Int.natAbs_negOfNat _
+  · rfl
+
+theorem powZero : oldType% Rat.pow_zero := by
+  intro a
+  cases a using Rat.casesOn with
+  | mk' n d h r =>
+    cases n <;> rfl
+
+theorem gcdPos {a d : Nat} (p : d ≠ 0) : 0 < a.gcd d := by
+  obtain ⟨r,e⟩ := (euclidDvd a d).2
+  cases h : a.gcd d with
+  | zero => rw [h,Nat.zero_mul] at e; exact False.elim (p e)
+  | succ _ => exact Nat.succ_pos _
+
+theorem exactAbs (num : Int) (den : Nat) (dn : den ≠ 0) :
+    (num / (num.natAbs.gcd den : Int)).natAbs = num.natAbs / num.natAbs.gcd den := by
+  have q := euclidDvd num.natAbs den
+  have p : 0 < num.natAbs.gcd den := gcdPos dn
+  generalize num.natAbs.gcd den = g at q p ⊢
+  have eq : (num / (g : Int)).natAbs = num.natAbs/g := by
+    cases num with
+    | ofNat n => rfl
+    | negSucc n =>
+      have t := tight n g p
+      have w : g*((n+1)/g) = n+1 := exactQuotient p q.1
+      have x : (n+1)/g ≤ n/g+1 := Nat.le_of_mul_le_mul_left
+        (Nat.le_trans (Nat.le_of_eq w) t.2) p
+      have y : n/g < (n+1)/g := by
+        apply Nat.lt_of_not_ge
+        intro k
+        exact Nat.not_lt_of_ge (Nat.le_trans (Nat.mul_le_mul_left g k) t.1)
+          (Nat.lt_of_lt_of_eq (Nat.lt_succ_self _) w.symm)
+      cases g with
+      | zero => exact False.elim (Nat.lt_irrefl 0 p)
+      | succ g => exact Nat.le_antisymm y x
+  exact eq
+
+theorem crossReduced (a b : Rat) :
+    (a.num.natAbs / a.num.natAbs.gcd b.den).Coprime
+      (a.den / b.num.natAbs.gcd a.den * (b.den / a.num.natAbs.gcd b.den)) := by
+  apply copRight
+  · apply copParts a.reduced
+    · exact ⟨_, (exactQuotient (gcdPos b.den_nz) (euclidDvd _ _).1).symm.trans (Nat.mul_comm _ _)⟩
+    · exact ⟨_, (exactQuotient (gcdPos a.den_nz) (euclidDvd _ _).2).symm.trans (Nat.mul_comm _ _)⟩
+  · exact shrink (gcdPos b.den_nz) rfl
+
+theorem productReduced : oldType% Rat.mul._proof_3 := by
+  intro a b
+  change (a.num / (a.num.natAbs.gcd b.den : Int) * (b.num / (b.num.natAbs.gcd a.den : Int))).natAbs.Coprime
+    (a.den / b.num.natAbs.gcd a.den * (b.den / a.num.natAbs.gcd b.den))
+  rw [intAbsMul,exactAbs _ _ b.den_nz,exactAbs _ _ a.den_nz]
+  apply copTimes (crossReduced a b)
+  rw [Nat.mul_comm]
+  exact crossReduced b a
+
+theorem nontrivial : oldType% Rat.commGroupWithZero._proof_6 :=
+  ⟨0, 1, fun h => Nat.noConfusion (congrArg (fun a : Rat => a.num.natAbs) h)⟩
+
+end Concise.Front
+
+namespace Concise.Front
+
+theorem sumDvd {d x y : Nat} (h : d ∣ x) (k : d ∣ y) : d ∣ x+y := by
+  obtain ⟨a,e⟩ := h
+  obtain ⟨b,f⟩ := k
+  exact ⟨a+b, by rw [e,f,Nat.mul_add]⟩
+
+theorem distance (x y : Nat) :
+    x = y + (Int.subNatNat x y).natAbs ∨ y = x + (Int.subNatNat x y).natAbs := by
+  induction x generalizing y with
+  | zero =>
+    cases y with
+    | zero => exact .inl rfl
+    | succ y => exact .inr (Nat.zero_add _).symm
+  | succ x ih =>
+    cases y with
+    | zero =>
+      left
+      unfold Int.subNatNat
+      rw [Nat.zero_sub,Nat.zero_add]
+      rfl
+    | succ y =>
+      have e : Int.subNatNat (x+1) (y+1) = Int.subNatNat x y := by
+        unfold Int.subNatNat
+        rw [Nat.succ_sub_succ,Nat.succ_sub_succ]
+      rw [e,Nat.succ_add,Nat.succ_add]
+      cases ih y with
+      | inl z => exact .inl (congrArg Nat.succ z)
+      | inr z => exact .inr (congrArg Nat.succ z)
+
+theorem sumAbs (x y : Int) :
+    (x+y).natAbs = x.natAbs + y.natAbs ∨
+    x.natAbs = y.natAbs + (x+y).natAbs ∨ y.natAbs = x.natAbs + (x+y).natAbs := by
+  cases x with
+  | ofNat x =>
+    cases y with
+    | ofNat y => exact .inl rfl
+    | negSucc y => exact .inr (distance _ _)
+  | negSucc x =>
+    cases y with
+    | ofNat y =>
+      cases distance y (x+1) with
+      | inl h => exact .inr (.inr h)
+      | inr h => exact .inr (.inl h)
+    | negSucc y =>
+      left
+      change (x+y).succ.succ = x.succ + y.succ
+      rw [Nat.succ_add]; rfl
+
+theorem stripSum {d : Nat} {x y : Int} (h : d ∣ (x+y).natAbs) :
+    (d ∣ x.natAbs → d ∣ y.natAbs) ∧ (d ∣ y.natAbs → d ∣ x.natAbs) := by
+  cases sumAbs x y with
+  | inl e =>
+    rw [e] at h
+    exact ⟨fun k => removeLeft k h,fun k => removeLeft k (by rw [Nat.add_comm]; exact h)⟩
+  | inr e =>
+    cases e with
+    | inl a =>
+      constructor
+      · intro k
+        rw [a,Nat.add_comm] at k
+        exact removeLeft h k
+      · intro k
+        exact Eq.mpr (congrArg (fun t => d ∣ t) a) (sumDvd k h)
+    | inr a =>
+      constructor
+      · intro k
+        exact Eq.mpr (congrArg (fun t => d ∣ t) a) (sumDvd k h)
+      · intro k
+        rw [a,Nat.add_comm] at k
+        exact removeLeft h k
+
+theorem gcdSame {x y z : Nat} (p : y ≠ 0) (q : z ≠ 0) (h : y ∣ z)
+    (r : Nat.gcd x z ∣ y) : Nat.gcd x y = Nat.gcd x z := by
+  have a := euclidDvd x y
+  exact Nat.le_antisymm
+    (dvdBound (gcdPos q) (greatest a.1 (chain a.2 h)))
+    (dvdBound (gcdPos p) (greatest (euclidDvd x z).1 r))
+
+theorem jointGcd (a b : Rat) (g ad bd : Nat) (hg : g = a.den.gcd b.den)
+    (had : ad = a.den/g) (hbd : bd = b.den/g) (x y : Int)
+    (hx : x.natAbs = a.num.natAbs*bd) (hy : y.natAbs = b.num.natAbs*ad) :
+    (x+y).natAbs.gcd g = (x+y).natAbs.gcd (ad*b.den) := by
+  have gp : 0 < g := hg.symm ▸ gcdPos b.den_nz
+  have d := euclidDvd a.den b.den
+  rw [← hg] at d
+  have ea : ad*g = a.den := by rw [Nat.mul_comm,had,exactQuotient gp d.1]
+  have eb : bd*g = b.den := by rw [Nat.mul_comm,hbd,exactQuotient gp d.2]
+  have rel : ad.Coprime bd := by rw [had,hbd]; exact shrink gp hg
+  let n := (x+y).natAbs
+  have na : Nat.Coprime n ad := by
+    have t := euclidDvd n ad
+    have ky : n.gcd ad ∣ y.natAbs := by rw [hy,Nat.mul_comm]; exact times t.2 _
+    have kx := (stripSum (x:=x) (y:=y) t.1).2 ky
+    rw [hx,Nat.mul_comm] at kx
+    have u := greatest (dropCoprime (copFlip rel) kx t.2) (times t.2 g)
+    rw [ea,a.reduced] at u
+    exact unitOfDvd u
+  have nb : Nat.Coprime n bd := by
+    have t := euclidDvd n bd
+    have kx : n.gcd bd ∣ x.natAbs := by rw [hx,Nat.mul_comm]; exact times t.2 _
+    have ky := (stripSum (x:=x) (y:=y) t.1).1 kx
+    rw [hy,Nat.mul_comm] at ky
+    have u := greatest (dropCoprime rel ky t.2) (times t.2 g)
+    rw [eb,b.reduced] at u
+    exact unitOfDvd u
+  have adp : 0 < ad := by rw [had]; exact divDvd a.den_pos d.1
+  apply gcdSame (Nat.ne_of_gt gp) (Nat.ne_of_gt (Nat.mul_pos adp b.den_pos))
+  · rw [Nat.mul_comm]; exact times d.2 _
+  · have z := euclidDvd n (ad*b.den)
+    have w := z.2
+    have e : ad*b.den = ad*bd*g := by rw [assoc,eb]
+    have q : Nat.gcd n (ad*b.den) ∣ ad*bd*g := by
+      rw [← e]; exact w
+    exact dropCoprime (copFlip (copRight na nb)) q z.1
+
+theorem addReduced : oldType% Rat.add.aux := by
+  intro a b g ad bd hg ha hb
+  exact jointGcd a b g ad bd hg ha hb _ _ (intAbsMul _ _) (intAbsMul _ _)
+
+theorem subReduced : oldType% Rat.sub.aux := by
+  intro a b g ad bd hg ha hb
+  exact jointGcd a b g ad bd hg ha hb _ (-(b.num*(ad:Int))) (intAbsMul _ _)
+    ((Int.natAbs_neg _).trans (intAbsMul _ _))
+
+end Concise.Front
+
+namespace Concise.Front
+
+theorem nonnegativeDistance {a b : Nat} (h : (Int.subNatNat a b).NonNeg) : b ≤ a := by
+  unfold Int.subNatNat at h
+  cases e : b-a with
+  | zero => exact Nat.le_of_sub_eq_zero e
+  | succ d => rw [e] at h; cases h
+
+theorem bothPositive {a b : Nat} (h : Int.ofNat a < Int.ofNat b) : a < b :=
+  nonnegativeDistance (a := b) (b := a+1) h
+
+theorem bothNegative {a b : Nat} (h : Int.negSucc a < Int.negSucc b) : b < a := by
+  cases a with
+  | zero => change (Int.negSucc b).NonNeg at h; cases h
+  | succ a => exact nonnegativeDistance (a:=a+1) (b:=b+1) h
+
+theorem apart {a b : Nat} (h : Int.ofNat a < Int.negSucc b) : False := by
+  change (Int.negSucc (b+a+1)).NonNeg at h
+  cases h
+
+theorem intAsym (x y : Int) (p : x < y) (q : y < x) : False := by
+  cases x with
+  | ofNat a =>
+    cases y with
+    | ofNat b => exact Nat.not_lt_of_ge (Nat.le_of_lt (bothPositive p)) (bothPositive q)
+    | negSucc _ => exact apart p
+  | negSucc a =>
+    cases y with
+    | ofNat _ => exact apart q
+    | negSucc b => exact Nat.not_lt_of_ge (Nat.le_of_lt (bothNegative p)) (bothNegative q)
+
+theorem positiveTest (a : Nat) :
+    decide (0 < Int.ofNat a.succ) = true := by
+  apply decide_eq_true
+  change (Int.subNatNat a.succ 1).NonNeg
+  unfold Int.subNatNat
+  rw [Nat.succ_sub_succ,Nat.zero_sub]
+  exact Int.NonNeg.mk _
+
+theorem negTest (a : Nat) : decide (Int.negSucc a < 0) = true := by
+  cases a <;> rfl
+
+theorem noPositive (a : Nat) : decide (0 < Int.negSucc a) = false := by rfl
+
+theorem noNegative (a : Nat) : decide (Int.ofNat a < 0) = false := by rfl
+
+theorem nonPos (a : Nat) : decide (Int.negSucc a ≤ 0) = true := by rfl
+
+theorem nonNeg (a : Nat) : decide (0 ≤ Int.ofNat a) = true := by rfl
+
+theorem asym (a b : Rat) (h : a.blt b = true) (k : b.blt a = true) : False := by
+  unfold Rat.blt at h k
+  have bottom (s t : Int) (x : decide (s<t) = true) (y : decide (t<s) = true) := intAsym s t (of_decide_eq_true x) (of_decide_eq_true y)
+  cases p : a.num <;> cases q : b.num <;> rw [p,q] at h k
+  · rename_i m n
+    cases m <;> cases n
+    · contradiction
+    · rw [positiveTest] at k; contradiction
+    · rw [positiveTest] at h; contradiction
+    · rw [positiveTest,positiveTest] at h k
+      exact bottom _ _ h k
+  · rename_i m n
+    cases m with
+    | zero => contradiction
+    | succ m => rw [positiveTest] at h; contradiction
+  · rename_i m n
+    cases n with
+    | zero => contradiction
+    | succ n => rw [positiveTest] at k; contradiction
+  · rename_i m n
+    rw [negTest] at h k
+    exact bottom _ _ h k
+
+theorem total : oldType% Rat.le_total := by
+  intro a b
+  change b.blt a = false ∨ a.blt b = false
+  cases h : b.blt a with
+  | false => exact .inl rfl
+  | true =>
+    cases k : a.blt b with
+    | false => exact .inr rfl
+    | true => exact False.elim (asym _ _ h k)
+
+theorem reflexive : oldType% Rat.le_refl := fun {_} => Or.elim total id id
+
+theorem strictOrder : oldType% Rat.lt_iff_le_not_ge := by
+  intro a b
+  change a.blt b = true ↔ b.blt a = false ∧ ¬ a.blt b = false
+  constructor
+  · intro h
+    constructor
+    · cases q : b.blt a with
+      | false => rfl
+      | true => exact False.elim (asym a b h q)
+    · rw [h]; exact fun e => Bool.noConfusion e
+  · intro p
+    cases e : a.blt b with
+    | true => rfl
+    | false => exact False.elim (p.2 e)
+
+end Concise.Front
+
+namespace Concise.Front
+
+theorem exchange : oldType% Int.mul_comm := by
+  intro a b
+  cases a <;> cases b
+  · exact congrArg Int.ofNat (Nat.mul_comm _ _)
+  · exact congrArg Int.negOfNat (Nat.mul_comm _ _)
+  · exact congrArg Int.negOfNat (Nat.mul_comm _ _)
+  · exact congrArg Int.ofNat (Nat.mul_comm _ _)
+
+theorem sameRat {a b : Rat} (h : a.num = b.num) (k : a.den = b.den) : a = b := by
+  cases a using Rat.casesOn with
+  | mk' x d p q =>
+    cases b using Rat.casesOn with
+    | mk' y e r s =>
+      change x=y at h
+      change d=e at k
+      cases h
+      cases k
+      rfl
+
+theorem numTimes (a b : Rat) :
+    (a*b).num = a.num / (a.num.natAbs.gcd b.den : Int) *
+      (b.num / (b.num.natAbs.gcd a.den : Int)) := by
+  change (Rat.mul a b).num = _
+  delta Rat.mul
+  rfl
+
+theorem denTimes (a b : Rat) :
+    (a*b).den = a.den / b.num.natAbs.gcd a.den * (b.den / a.num.natAbs.gcd b.den) := by
+  change (Rat.mul a b).den = _
+  delta Rat.mul
+  rfl
+
+theorem commute : oldType% Rat.mul_comm := by
+  intro a b
+  apply sameRat
+  · rw [numTimes,numTimes,exchange]
+  · rw [denTimes,denTimes,Nat.mul_comm]
+
+theorem noReduction (a b : Rat) (h : a.num.natAbs.Coprime b.den)
+    (k : b.num.natAbs.Coprime a.den) :
+    (a*b).num = a.num * b.num ∧ (a*b).den = a.den * b.den := by
+  change a.num.natAbs.gcd b.den = 1 at h
+  change b.num.natAbs.gcd a.den = 1 at k
+  rw [numTimes,denTimes,h,k,divUnit,divUnit]
+  change a.num / (1:Int) * (b.num / (1:Int)) = _ ∧ _
+  rw [edivUnit,edivUnit]
+  exact ⟨rfl,rfl⟩
+
+theorem unitTimes : oldType% Rat.one_mul := by
+  intro a
+  have h := noReduction 1 a (copFlip (unitGcd _)) (unitGcd _)
+  exact sameRat (h.1.trans (Int.one_mul _)) (h.2.trans (Nat.one_mul _))
+
+theorem timesUnit : oldType% Rat.mul_one := fun a => (commute a 1).trans (unitTimes a)
+
+theorem selfDiv {d : Nat} (p : 0 < d) : d/d = 1 := by
+  have h := exactQuotient p (show d ∣ d from ⟨1,(Nat.mul_one d).symm⟩)
+  have t : d*(d/d)=d*1 := h.trans (Nat.mul_one _).symm
+  exact Nat.le_antisymm (Nat.le_of_mul_le_mul_left (Nat.le_of_eq t) p)
+    (Nat.le_of_mul_le_mul_left (Nat.le_of_eq t.symm) p)
+
+theorem zeroProduct (x : Int) : (0:Int)*x=0 := by
+  cases x with
+  | ofNat a => exact congrArg Int.ofNat (Nat.zero_mul a)
+  | negSucc a => exact congrArg Int.negOfNat (Nat.zero_mul (a+1))
+
+theorem zeroTimes : oldType% Rat.zero_mul := by
+  intro b
+  apply sameRat
+  · rw [numTimes]
+    change (0:Int) / (Nat.gcd 0 b.den : Int) * (b.num / (b.num.natAbs.gcd 1 : Int)) = 0
+    have z : (0:Nat)/b.den = 0 := Nat.le_antisymm
+      (Nat.le_of_mul_le_mul_left (a:=0/b.den) (b:=0) (tight 0 b.den b.den_pos).1 b.den_pos) (Nat.zero_le _)
+    have w : (0:Int) / (b.den:Int) = 0 := congrArg Int.ofNat z
+    rw [zeroGcd,w]
+    exact zeroProduct _
+  · rw [denTimes]
+    change (1:Nat) / b.num.natAbs.gcd 1 * (b.den / Nat.gcd 0 b.den) = 1
+    rw [unitGcd,divUnit,zeroGcd,selfDiv b.den_pos]
+
+theorem timesZero : oldType% Rat.mul_zero := fun a => (commute a 0).trans (zeroTimes a)
+
+theorem intSwapSum : oldType% Int.add_comm := by
+  intro a b
+  cases a <;> cases b
+  · exact congrArg Int.ofNat (Nat.add_comm _ _)
+  · rfl
+  · rfl
+  · exact congrArg (fun x => Int.negSucc x.succ) (Nat.add_comm _ _)
+
+theorem sumWhenReduced (a b : Rat) (p : a.den.gcd b.den = 1) :
+    (a+b).num = a.num*(b.den:Int)+b.num*(a.den:Int) ∧ (a+b).den = a.den*b.den := by
+  change (Rat.add a b).num = _ ∧ (Rat.add a b).den = _
+  delta Rat.add
+  dsimp only
+  rw [dif_pos p]
+  exact ⟨rfl,rfl⟩
+
+theorem rightUnit (a : Int) : a*1 = a := (exchange a 1).trans (Int.one_mul a)
+
+theorem plusZero : oldType% Rat.add_zero := by
+  intro a
+  have h := sumWhenReduced a 0 (unitGcd _)
+  apply sameRat
+  · exact h.1.trans (by change a.num * 1 + 0 * (a.den : Int) = _
+                        rw [rightUnit,zeroProduct,Int.add_zero])
+  · exact h.2.trans (Nat.mul_one _)
+
+theorem zeroPlus : oldType% Rat.zero_add := by
+  intro a
+  have h := sumWhenReduced 0 a ((flipGcd _ _).trans (unitGcd _))
+  apply sameRat
+  · exact h.1.trans (by change 0 * (a.den:Int) + a.num * 1 = _
+                        rw [intSwapSum,rightUnit,zeroProduct,Int.add_zero])
+  · exact h.2.trans (Nat.one_mul _)
+
+theorem normalizeSame {x y : Int} {a b g h : Nat} {m n p q r s t u}
+    (e : x=y) (f : a=b) (z : g=h) :
+    Rat.maybeNormalize x a g m n p q = Rat.maybeNormalize y b h r s t u := by
+  cases e
+  cases f
+  cases z
+  rfl
+
+theorem addCommute : oldType% Rat.add_comm := by
+  intro a b
+  change Rat.add a b = Rat.add b a
+  delta Rat.add
+  dsimp only
+  have flip := flipGcd b.den a.den
+  by_cases p : a.den.gcd b.den = 1
+  · rw [dif_pos p,dif_pos (flip.trans p)]
+    exact sameRat (intSwapSum _ _) (Nat.mul_comm _ _)
+  · rw [dif_neg p,dif_neg (show b.den.gcd a.den ≠ 1 from fun h => p (flip.symm.trans h))]
+    apply normalizeSame
+    · rw [flip,intSwapSum]
+    · rw [flip]
+      let g := a.den.gcd b.den
+      have d := euclidDvd a.den b.den
+      have pg : 0 < g := gcdPos b.den_nz
+      have e : ∀ m n : Nat, g ∣ m → g ∣ n → m/g*n=n/g*m := by
+        intro m n hm hn
+        calc
+          _ = m/g*(g*(n/g)) := by rw [exactQuotient pg hn]
+          _ = n/g*m := by rw [← assoc,Nat.mul_comm _ g, exactQuotient pg hm,Nat.mul_comm]
+      exact e a.den b.den d.1 d.2
+    · rw [flip,intSwapSum]
+
+theorem negTimesNat (x : Int) (n : Nat) : -x*(n:Int) = -(x*(n:Int)) := by
+  cases x with
+  | ofNat a =>
+    cases a with
+    | zero =>
+      change (0:Int)*(n:Int) = -((0:Int)*(n:Int))
+      rw [zeroProduct]
+      rfl
+    | succ a => rfl
+  | negSucc a =>
+    change Int.ofNat ((a+1)*n) = -Int.negOfNat ((a+1)*n)
+    cases (a+1)*n <;> rfl
+
+theorem subtract : oldType% Rat.sub_eq_add_neg := by
+  intro a b
+  change Rat.sub a b = Rat.add a (-b)
+  delta Rat.sub Rat.add
+  dsimp only
+  by_cases p : a.den.gcd b.den = 1
+  · rw [dif_pos p,dif_pos (show a.den.gcd (-b).den = 1 from p)]
+    exact sameRat (congrArg (fun x => _ + x) (negTimesNat b.num a.den).symm) rfl
+  · rw [dif_neg p,dif_neg (show a.den.gcd (-b).den ≠ 1 from p)]
+    have e : a.num*(↑(b.den/(a.den.gcd b.den))) - b.num*(↑(a.den/(a.den.gcd b.den))) =
+             a.num*(↑(b.den/(a.den.gcd b.den))) + -b.num*(↑(a.den/(a.den.gcd b.den))) := by
+      rw [negTimesNat]
+      rfl
+    exact normalizeSame e rfl (congrArg (fun x : Int => x.natAbs.gcd _) e)
+
+end Concise.Front
+
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+open Lean
+private def named (ns : List Name) : Json :=
+  toJson ((ns.toArray.qsort Name.lt).map Name.toString)
+
+/- The elaborator normalizes private names from different modules to
+the same short name. Submit directly to the type-checking kernel with
+the original full names, including all private module components. -/
+private def checkKernel (input : Std.HashMap Name ConstantInfo) (start : Environment) :
+    IO Environment := do
+  let mut pending : Array (Name × NameSet × Declaration) := #[]
+  for (n, c) in input.toList do
+    let mut deps := c.getUsedConstantsAsSet
+    let decl : Declaration ← match c with
+
+      | .quotInfo _ =>
+        if n != `Quot then continue
+        deps := ({} : NameSet).insert `Eq
+        pure .quotDecl
+      | .thmInfo v => pure (.thmDecl v)
+      | .defnInfo v => pure (.defnDecl v)
+      | .opaqueInfo v => pure (.opaqueDecl v)
+      | .inductInfo v => do
+        if v.all.head? != some n then continue
+        deps := {}
+        let mut types := #[]
+        for name in v.all do
+          let info := input[name]!.inductiveVal!
+          let mut ctors := #[]
+          for dep in info.type.getUsedConstants do deps := deps.insert dep
+          for key in info.ctors do
+            let typ := input[key]!.type
+            for dep in typ.getUsedConstants do deps := deps.insert dep
+            ctors := ctors.push ({ name := key, type := typ } : Constructor)
+          types := types.push ({ name, type := info.type, ctors := ctors.toList } : InductiveType)
+        for name in v.all do deps := deps.erase name
+        pure (.inductDecl v.levelParams v.numParams types.toList false)
+      | .ctorInfo _ | .recInfo _ => continue
+      | _ => throw (IO.userError s!"Unsupported {n}")
+    pending := pending.push (n, deps, decl)
+  let mut k := start.toKernelEnv
+  while !pending.isEmpty do
+    let mut todo := #[]
+    for (n, deps, decl) in pending do
+      if deps.toList.all (fun m => (k.find? m).isSome) then
+        match k.addDeclCore 0 decl none with
+        | .ok after => k := after
+        | .error ex => throw (IO.userError s!"Kernel rejected {n}: {← ex.toMessageData {} |>.toString}")
+      else
+        todo := todo.push (n, deps, decl)
+    if todo.size == pending.size then
+      for (n, deps, decl) in todo do
+        if true then
+          IO.println s!"Blocked {n} on {deps.toList.filter (fun m => (k.find? m).isNone)}"
+      throw (IO.userError s!"Unresolved kernel dependencies for {todo[0]!.1} ({todo.size} pending)")
+    pending := todo
+  return Environment.ofKernelEnv k
+
+private def kindOf : ConstantInfo → String
+  | .thmInfo _ => "theorem"
+  | .defnInfo _ => "definition"
+  | .inductInfo _ => "inductive"
+  | .ctorInfo _ => "constructor"
+  | .recInfo _ => "recursor"
+  | .axiomInfo _ => "axiom"
+  | .quotInfo _ => "quotient"
+  | .opaqueInfo _ => "opaque"
+
+
+open Elab Command in
+run_cmd do
+  let env ← getEnv
+
+  let roots := ("Concise.Front.negZero Concise.Front.lowLeft Concise.Front.lowRight Concise.Front.highLeft Concise.Front.highRight Concise.Front.highBound Concise.Front.measure Concise.Front.step Concise.Front.run Concise.Front.unfoldRun Concise.Front.agree Concise.Front.runGcd Concise.Front.zeroGcd Concise.Front.succGcd Concise.Front.unitGcd Concise.Front.oneCoprime Concise.Front.successor Concise.Front.weak Concise.Front.strict Concise.Front.splitRadius Concise.Front.negDiff Concise.Front.addDiff Concise.Front.squareOrder Concise.Front.negNorm Concise.Front.symmetric Concise.Front.closeSum Concise.Front.pairClose Concise.Front.sumCauchy Concise.Front.negCauchy Concise.Front.pointwise Concise.Front.difference Concise.Front.equivalent Concise.Front.signMax Concise.Front.flipMax Concise.Front.signCase Concise.Front.absProduct Concise.Front.absolute Concise.Front.cancel Concise.Front.extend Concise.Front.times Concise.Front.euclidDvd Concise.Front.greatest Concise.Front.dvdBound Concise.Front.flipGcd Concise.Front.divDvd Concise.Front.divPosL Concise.Front.divPosR Concise.Front.divUnit Concise.Front.edivUnit Concise.Front.ratDivides Concise.Front.negative Concise.Front.positive Concise.Front.powerDen Concise.Front.tight Concise.Front.exactQuotient Concise.Front.shrink Concise.Front.reduced Concise.Front.assoc Concise.Front.plusTimes Concise.Front.chain Concise.Front.removeLeft Concise.Front.bezout Concise.Front.dropCoprime Concise.Front.unitOfDvd Concise.Front.copFlip Concise.Front.copTimes Concise.Front.copRight Concise.Front.copParts Concise.Front.copPowR Concise.Front.powGcd Concise.Front.intAbsPow Concise.Front.intAbsMul Concise.Front.powZero Concise.Front.gcdPos Concise.Front.exactAbs Concise.Front.crossReduced Concise.Front.productReduced Concise.Front.nontrivial Concise.Front.sumDvd Concise.Front.distance Concise.Front.sumAbs Concise.Front.stripSum Concise.Front.gcdSame Concise.Front.jointGcd Concise.Front.addReduced Concise.Front.subReduced Concise.Front.nonnegativeDistance Concise.Front.bothPositive Concise.Front.bothNegative Concise.Front.apart Concise.Front.intAsym Concise.Front.positiveTest Concise.Front.negTest Concise.Front.noPositive Concise.Front.noNegative Concise.Front.nonPos Concise.Front.nonNeg Concise.Front.asym Concise.Front.total Concise.Front.reflexive Concise.Front.strictOrder Concise.Front.exchange Concise.Front.sameRat Concise.Front.numTimes Concise.Front.denTimes Concise.Front.commute Concise.Front.noReduction Concise.Front.unitTimes Concise.Front.timesUnit Concise.Front.selfDiv Concise.Front.zeroProduct Concise.Front.zeroTimes Concise.Front.timesZero Concise.Front.intSwapSum Concise.Front.sumWhenReduced Concise.Front.rightUnit Concise.Front.plusZero Concise.Front.zeroPlus Concise.Front.normalizeSame Concise.Front.addCommute Concise.Front.negTimesNat Concise.Front.subtract".splitOn " ").toArray.map String.toName
+  let supported := ("CauSeq.Completion.Cauchy CauSeq.Completion.Cauchy.ring._proof_28 CauSeq.Completion.mk CauSeq.LimZero CauSeq.Pos CauSeq.addGroup._proof_3 CauSeq.cauchy CauSeq.coe_add CauSeq.coe_neg CauSeq.coe_sub CauSeq.equiv CauSeq.equiv._proof_1 CauSeq.instAdd CauSeq.instAdd._proof_1 CauSeq.instLEAbs CauSeq.instLTAbs CauSeq.instLTAbs._proof_1 CauSeq.instMaxAbs.match_1 CauSeq.instNeg CauSeq.instNeg._proof_1 CauSeq.instPreorderAbs._proof_1 CauSeq.instPreorderAbs.match_1 CauSeq.instPreorderAbs.match_3 CauSeq.instSMul._proof_1 CauSeq.instSub CauSeq.instSub._proof_1 CauSeq.ofEq CauSeq.ofEq._proof_1 CauSeq.sub_apply Concise.AffineStabilizerMoment.feature._proof_1 Concise.CompactProjectionOptimality.feature._proof_1 Concise.CrossPole.alternatingProduct._proof_1 Concise.CubicBridge.monomial._proof_1 Concise.HermitianCycles.affineLift._proof_1 Concise.HyperbolicMetric.affinePoint._proof_1 Concise.HyperbolicPositiveCone.tailFeature._proof_1 Concise.HyperbolicPositiveCone.tailFeature._proof_2 Concise.HyperbolicTopology.Ball._proof_1 Concise.NativeFrameKernelMeaning.valuation._proof_1 Concise.NativeKernelReturnMeaning.valuation._proof_1 Concise.NoncompactPairing.tail._proof_1 Concise.ProjectiveArithmetic.Number._proof_1 Concise.RadialMoment.radialLift._proof_1 Concise.SignedMetricReadout.Ball._proof_1 Concise.TrianglePhase.pairPacket._proof_1 Drk.FPL.CompactCubicSections.monomial._proof_1 Drk.FPL.CompactCubicSections.weights._proof_1 Drk.FPL.CompactCubicSections.weights._proof_2 Field Field.div_eq_mul_inv Field.inv_zero Field.mul_inv_cancel Field.nnqsmul_def Field.nnratCast_def Field.qsmul_def Field.ratCast_def Field.toNontrivial Field.toSemifield._proof_1 Field.zpow_neg' Field.zpow_succ' Field.zpow_zero' Fin.cons._proof_1 Fin.induction.go._proof_1 Fin.succRec._proof_1 Int.add_comm Int.ediv_one Int.mul_comm Int.natAbs_mul Int.natAbs_pow IsAbsoluteValue.abs_isAbsoluteValue IsCauSeq IsCauSeq.add IsCauSeq.neg LinearOrder.toLattice Nat.Coprime.pow Nat.div_gcd_pos_of_pos_left Nat.div_gcd_pos_of_pos_right Nat.div_one Nat.dvd_gcd Nat.gcd_comm Nat.gcd_dvd Nat.gcd_one_right Nat.gcd_succ Nat.gcd_zero_left Nat.instNeZeroSucc Nat.succ_ne_zero PiLp.innerProductSpace._proof_1 Rat.add Rat.add._proof_2 Rat.add._proof_3 Rat.add._proof_4 Rat.add.aux Rat.add_comm Rat.add_zero Rat.cast_def Rat.commGroupWithZero._proof_3 Rat.commGroupWithZero._proof_6 Rat.commRing._proof_3 Rat.commRing._proof_7 Rat.den_intCast Rat.div Rat.divInt Rat.div_def Rat.instAdd Rat.instDistribSMul Rat.instDistribSMul._proof_1 Rat.instDistribSMul._proof_2 Rat.instDiv Rat.instIntCast Rat.instInv Rat.instMul Rat.instNNRatCast Rat.instNatCast Rat.instOfNat Rat.instPowInt Rat.instPowNat Rat.instSub Rat.instZeroLEOneClass Rat.intCast_neg Rat.intCast_one Rat.inv Rat.inv._proof_1 Rat.inv._proof_2 Rat.inv._proof_3 Rat.inv._proof_4 Rat.inv_zero Rat.le_refl Rat.le_total Rat.lt_iff_le_not_ge Rat.maybeNormalize Rat.maybeNormalize._proof_1 Rat.maybeNormalize._proof_2 Rat.mkRat_eq_divInt Rat.mul Rat.mul._proof_1 Rat.mul._proof_2 Rat.mul._proof_3 Rat.mul._proof_4 Rat.mul._proof_5 Rat.mul._proof_6 Rat.mul_comm Rat.mul_one Rat.mul_zero Rat.nontrivial Rat.normalize Rat.normalize._proof_1 Rat.normalize._proof_2 Rat.normalize._proof_3 Rat.normalize._proof_4 Rat.normalize.den_nz Rat.normalize.dvd_den Rat.normalize.dvd_num Rat.normalize.reduced Rat.numDenCasesOn.match_1 Rat.num_intCast Rat.ofInt Rat.ofInt._proof_1 Rat.one_mul Rat.pow Rat.pow._proof_1 Rat.pow._proof_2 Rat.pow_def._proof_2 Rat.pow_zero Rat.rawCast Rat.smulDivisionRing Rat.smul_def Rat.smul_one_eq_cast Rat.sub Rat.sub._proof_1 Rat.sub._proof_2 Rat.sub.aux Rat.sub_eq_add_neg Rat.zero_add Rat.zero_mul Rat.zpow Rat.zpow_natCast Rat.zpow_zero Semifield Semifield.div_eq_mul_inv Semifield.inv_zero Semifield.mul_inv_cancel Semifield.nnqsmul_def Semifield.nnratCast_def Semifield.toNontrivial Semifield.zpow_neg' Semifield.zpow_succ' Semifield.zpow_zero' SubtractionMonoid.toSubNegZeroMonoid._proof_1 crossProduct._proof_1 instDistribLatticeOfLinearOrder._proof_1 instDistribLatticeOfLinearOrder._proof_2 instDistribLatticeOfLinearOrder._proof_3 instDistribLatticeOfLinearOrder._proof_4 le_max_left le_max_right max_le min_le_left min_le_right".splitOn " ").toArray.map String.toName
+  let fixes : List (Name × Name) := #[(`SubtractionMonoid.toSubNegZeroMonoid._proof_1, `Concise.Front.negZero), (`min_le_left, `Concise.Front.lowLeft), (`min_le_right, `Concise.Front.lowRight), (`le_max_left, `Concise.Front.highLeft), (`le_max_right, `Concise.Front.highRight), (`max_le, `Concise.Front.highBound), (`Nat.gcd_zero_left, `Concise.Front.zeroGcd), (`Nat.gcd_succ, `Concise.Front.succGcd), (`Nat.gcd_one_right, `Concise.Front.unitGcd), (`Rat.ofInt._proof_1, `Concise.Front.oneCoprime), (`Nat.succ_ne_zero, `Concise.Front.successor), (`IsCauSeq.add, `Concise.Front.sumCauchy), (`IsCauSeq.neg, `Concise.Front.negCauchy), (`CauSeq.ofEq._proof_1, `Concise.Front.pointwise), (`CauSeq.instSub._proof_1, `Concise.Front.difference), (`CauSeq.equiv._proof_1, `Concise.Front.equivalent), (`IsAbsoluteValue.abs_isAbsoluteValue, `Concise.Front.absolute), (`Nat.gcd_dvd, `Concise.Front.euclidDvd), (`Nat.dvd_gcd, `Concise.Front.greatest), (`Nat.gcd_comm, `Concise.Front.flipGcd), (`Nat.div_gcd_pos_of_pos_left, `Concise.Front.divPosL), (`Nat.div_gcd_pos_of_pos_right, `Concise.Front.divPosR), (`Nat.div_one, `Concise.Front.divUnit), (`Int.ediv_one, `Concise.Front.edivUnit), (`Rat.normalize.dvd_num, `Concise.Front.ratDivides), (`Rat.inv._proof_1, `Concise.Front.negative), (`Rat.inv._proof_3, `Concise.Front.positive), (`Rat.pow._proof_1, `Concise.Front.powerDen), (`Rat.normalize.reduced, `Concise.Front.reduced), (`Nat.Coprime.pow, `Concise.Front.powGcd), (`Int.natAbs_pow, `Concise.Front.intAbsPow), (`Int.natAbs_mul, `Concise.Front.intAbsMul), (`Rat.pow_zero, `Concise.Front.powZero), (`Rat.mul._proof_3, `Concise.Front.productReduced), (`Rat.commGroupWithZero._proof_6, `Concise.Front.nontrivial), (`Rat.add.aux, `Concise.Front.addReduced), (`Rat.sub.aux, `Concise.Front.subReduced), (`Rat.le_total, `Concise.Front.total), (`Rat.le_refl, `Concise.Front.reflexive), (`Rat.lt_iff_le_not_ge, `Concise.Front.strictOrder), (`Int.mul_comm, `Concise.Front.exchange), (`Rat.mul_comm, `Concise.Front.commute), (`Rat.one_mul, `Concise.Front.unitTimes), (`Rat.mul_one, `Concise.Front.timesUnit), (`Rat.zero_mul, `Concise.Front.zeroTimes), (`Rat.mul_zero, `Concise.Front.timesZero), (`Int.add_comm, `Concise.Front.intSwapSum), (`Rat.add_zero, `Concise.Front.plusZero), (`Rat.zero_add, `Concise.Front.zeroPlus), (`Rat.add_comm, `Concise.Front.addCommute), (`Rat.sub_eq_add_neg, `Concise.Front.subtract)].toList
+  let mut pending := supported ++ roots ++ #[`Concise.FieldModel.early_constructed, `Concise.FieldModel.verify_proof, `Concise.FieldModel.early_complex, `Concise.FieldModel.record_temperature, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.record_early, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Release.record, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.contact_register, `Eq, `Quot, `Quot.mk, `Quot.ind, `Quot.lift]
+  let mut fromNode : Std.HashMap Name Name := {}
+  let mut input : Std.HashMap Name ConstantInfo := {}
+  let mut pendingPos := 0
+  while pendingPos < pending.size do
+    let n := pending[pendingPos]!
+    pendingPos := pendingPos + 1
+    if input.contains n then continue
+    let some c := env.checked.get.find? n | throwError "Missing source {n}"
+
+    let c ← match fixes.lookup n with
+      | none => pure c
+      | some m => do
+        let .thmInfo orig := c | throwError "Original theorem {n}"
+        let some (.thmInfo helper) := env.checked.get.find? m | throwError "Helper theorem {m}"
+        unless orig.type == helper.type && orig.levelParams == helper.levelParams do
+          throwError "Type mismatch for {n}"
+        pure (.thmInfo {orig with value := mkConst m (orig.levelParams.map Level.param)})
+
+    if c.isAxiom then
+      let mut trail := [n]
+      let mut last := n
+      for _ in [:20] do
+        let some q := fromNode[last]? | break
+        trail := q :: trail
+        last := q
+      throwError "Excluded path {trail}"
+    for m in c.getUsedConstantsAsSet.toList do
+      unless fromNode.contains m || input.contains m do fromNode := fromNode.insert m n
+    if c.isAxiom || c.isUnsafe || c.isPartial || n == `sorryAx then throwError "Excluded {n}"
+    input := input.insert n c
+    pending := pending ++ c.getUsedConstantsAsSet.toList.toArray
+    if let .inductInfo v := c then pending := pending ++ v.all.toArray ++ v.ctors.toArray
+  let start ← mkEmptyEnvironment 0
+  unless start.constants.toList.isEmpty && start.header.moduleNames.isEmpty &&
+      start.header.trustLevel == 0 do throwError "Expected empty environment"
+  let checked ← checkKernel input start
+  unless checked.header.moduleNames.isEmpty && checked.header.trustLevel == 0 do throwError "Kernel config"
+  let mut table := #[]
+  for (n,c) in input.toList do
+    let some z := checked.checked.get.find? n | throwError "Not replayed {n}"
+    unless kindOf c == kindOf z && c.type == z.type && c.levelParams == z.levelParams &&
+        c.value? true == z.value? true do throwError "Changed declaration {n}"
+
+    let owner := match env.getModuleIdxFor? n with
+      | some i => env.header.moduleNames[i]!.toString
+      | none => "Local"
+    table := table.push (toJson #[n.toString, kindOf c, owner])
+  for (n,c) in checked.constants.toList do
+    unless input.contains n do
+      unless kindOf c == "recursor" do throwError "Additional declaration {n}"
+  let mut summary := #[]
+  for n in roots ++ supported do
+    let (_,scan) := ((CollectAxioms.collect n).run checked).run {}
+    unless scan.axioms.isEmpty do throwError "Unexpected axioms {n}"
+    let some c := checked.checked.get.find? n | throwError "Missing root {n}"
+    let ty ← liftTermElabM do return (← Meta.ppExpr c.type).pretty 110
+    summary := summary.push (toJson #[toJson n.toString,toJson (kindOf c),toJson ty,named scan.axioms.toList])
+
+  for n in supported do
+    let some c := checked.checked.get.find? n | throwError "Missing checked support {n}"
+    let some old := env.checked.get.find? n | throwError "Missing historical support {n}"
+    unless old.type == c.type && old.levelParams == c.levelParams do throwError "Changed type {n}"
+    match fixes.lookup n with
+    | some m =>
+      unless c.value? true == some (mkConst m (old.levelParams.map Level.param)) do throwError "Wrong proof {n}"
+    | none =>
+      unless old.value? true == c.value? true do throwError "Changed value {n}"
+  let some (.thmInfo solv) := env.checked.get.find? `Concise.Front.equivalent
+    | throwError "Missing equivalence"
+  let bad := Declaration.thmDecl {solv with name := `Frontier.bad, value := mkSort .zero}
+  match checked.toKernelEnv.addDeclCore 0 bad none with
+  | .ok _ => throwError "Corrupted equivalence accepted"
+  | .error _ => IO.println "Corrupted equivalence rejected"
+  let result := Json.mkObj [("table", Json.arr table), ("roots", Json.arr summary),
+    ("checked", toJson checked.constants.toList.length), ("trust",toJson checked.header.trustLevel.toNat),
+    ("imports",toJson checked.header.moduleNames.size)]
+  IO.println ("FRONTIER " ++ result.compress)
+
+  let allProofs := (input.toList.filter fun (_, c) => kindOf c == "theorem").length
+  -- Rebuild the receipts from the checked environment independently in each pass.
+  for early in [false, true] do
+    let mut recorded : List Name := []
+    let mut universal : List Name := []
+    let mut k := checked.toKernelEnv
+    let rule := if early then `Concise.FieldModel.early_constructed else `Concise.FieldModel.verify_proof
+    let some (.thmInfo rv) := k.find? rule | throwError "Missing recording theorem"
+    unless rv.levelParams.isEmpty do throwError "Polymorphic recording theorem"
+    let bit := if early then `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.Early else `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.VerifiedBit
+    let full := if early then `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.record_early else `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Release.record
+    let some (.thmInfo sv) := k.find? full | throwError "Bad solution rule"
+    unless sv.levelParams.isEmpty do throwError "Polymorphic solution rule"
+    let mut idx := 0
+    for n in input.keys.toArray.qsort Name.lt do
+      let some (.thmInfo v) := k.find? n | continue
+      let arg := mkConst n (v.levelParams.map Level.param)
+      let value := mkApp2 (mkConst rule) v.type arg
+      let applied := rv.type.bindingBody!.instantiate1 v.type
+      let ty := applied.bindingBody!.instantiate1 arg
+      unless ty.isAppOfArity bit 3 && ty.appArg! == v.type &&
+          ty.appFn!.appArg!.isConstOf `Concise.FieldModel.constructedTable do
+        throwError s!"Unexpected membership type for {n}"
+      let name := Name.num `ReversalChecked.membership idx
+      let decl : Declaration := .thmDecl {name, levelParams := v.levelParams, type := ty, value}
+      match k.addDeclCore 0 decl none with
+      | .ok after => k := after
+      | .error ex => throwError s!"Recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+      recorded := n :: recorded
+      let model := if early then `Concise.FieldModel.early_complex else `Concise.FieldModel.record_temperature
+      let some (.thmInfo mv) := k.find? model | throwError "Missing model rule"
+      let mt := (mv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+      unless mt.isAppOfArity bit 3 && mt.appArg! == v.type &&
+          mt.appFn!.appArg!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries 2 &&
+          mt.appFn!.appArg!.appArg!.isAppOfArity `Concise.FieldModel.compactPoint 2 do
+        throwError s!"Incorrect model table for {n}"
+      let note : Declaration := .thmDecl {
+        name := Name.num `ReversalChecked.complex idx
+        levelParams := v.levelParams, type := mt, value := mkApp2 (mkConst model) v.type arg }
+      match k.addDeclCore 0 note none with
+      | .ok after => k := after
+      | .error _ => throwError s!"Model recording rejected for {n}"
+      -- Instantiate the result for every table passing WholeComparison.
+      -- The proof argument is the original theorem, never its fixed-table receipt.
+      let sol := (sv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+      let mut body := sol
+      for i in [:3] do
+        unless body.isForall do throwError s!"Missing solution binder for {n}"
+        if i == 2 then
+          unless body.bindingDomain!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison 2 &&
+              body.bindingDomain!.appArg! == mkBVar 0 do
+            throwError "Unexpected universal premise"
+        body := body.bindingBody!
+      unless body.isAppOfArity bit 3 && body.appArg! == v.type &&
+          body.appFn!.appArg! == mkBVar 1 && body.appFn!.appFn!.appArg! == mkBVar 2 do
+        throwError s!"Incorrect solution attribution for {n}"
+      let check : Declaration := .thmDecl {
+        name := Name.num `ReversalChecked.everyRealization idx
+        levelParams := v.levelParams
+        type := sol
+        value := mkApp2 (mkConst full) v.type arg }
+      match k.addDeclCore 0 check none with
+      | .ok after => k := after
+      | .error ex => throwError s!"Universal recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+      universal := n :: universal
+      idx := idx + 1
+    unless recorded.length == allProofs && roots.all (fun n => kindOf input[n]! != "theorem" || recorded.contains n) do
+      throwError "Missing theorem membership"
+    unless universal == recorded do throwError "Unequal membership scopes"
+    unless k.constants.toList.length == checked.constants.toList.length + 2 * recorded.length + universal.length do
+      throwError "Unexpected post-recording kernel size"
+    let scope := if early then "first-step and all radial fixed-state" else "verified-bit"
+    IO.println s!"Verified {recorded.length} {scope} memberships each on the constructed table, on the countable complex model and universally under WholeComparison"
+
+  -- Check a universal finite-depth instance for each original theorem, including the recording rule.
+  let mut kernel := checked.toKernelEnv
+  let rule := `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.contact_register
+  let some (.thmInfo fv) := kernel.find? rule | throwError "Missing finite recording theorem"
+  unless fv.levelParams.isEmpty do throwError "Unexpected finite recording universes"
+  let mut count := 0
+  for n in input.keys.toArray.qsort Name.lt do
+    let some (.thmInfo v) := kernel.find? n | continue
+    let arg := mkConst n (v.levelParams.map Level.param)
+    let ty := (fv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+    let mut body := ty
+    for i in [:4] do
+      unless body.isForall do throwError s!"Missing finite recording binder for {n}"
+      if i == 2 then
+        unless body.bindingDomain!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison 2 &&
+            body.bindingDomain!.appArg! == mkBVar 0 &&
+            body.bindingDomain!.appFn!.appArg! == mkBVar 1 do
+          throwError "Unexpected condition"
+      if i == 3 then
+        unless body.bindingDomain!.isConstOf `Nat do throwError "Expected finite depth"
+      body := body.bindingBody!
+    unless body.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.fold_record 4 && body.appArg! == v.type &&
+        body.appFn!.appArg! == mkBVar 0 && body.appFn!.appFn!.appArg! == mkBVar 2 &&
+        body.appFn!.appFn!.appFn!.appArg! == mkBVar 3 do
+      throwError s!"Bad finite recording attribution for {n}"
+    let decl : Declaration := .thmDecl {
+      name := Name.num `ReversalChecked.allDepths count
+      levelParams := v.levelParams
+      type := ty
+      value := mkApp2 (mkConst rule) v.type arg }
+    match kernel.addDeclCore 0 decl none with
+    | .ok after => kernel := after
+    | .error ex => throwError s!"Finite recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+    count := count + 1
+  unless count == allProofs && kernel.constants.toList.length == checked.constants.toList.length + count do
+    throwError "Incomplete finite recording"
+  IO.println s!"Verified {count} finite-depth memberships each universally under WholeComparison"

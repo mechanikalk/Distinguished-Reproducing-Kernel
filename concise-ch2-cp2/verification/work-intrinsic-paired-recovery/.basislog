@@ -1,0 +1,40 @@
+39
+And Init.Prelude inductive Prop → Prop → Prop
+Eq Init.Prelude inductive {α : Sort u_1} → α → α → Prop
+Exists Init.Core inductive {α : Sort u} → (α → Prop) → Prop
+False Init.Prelude inductive Prop
+Iff Init.Core inductive Prop → Prop → Prop
+Ne Init.Core definition fun {α} a b => ¬a = b
+Not Init.Prelude definition fun a => a → False
+Or Init.Prelude inductive Prop → Prop → Prop
+intro Init.Prelude constructor ∀ {a b : Prop}, a → b → a ∧ b
+refl Init.Prelude constructor ∀ {α : Sort u_1} (a : α), a = a
+intro Init.Core constructor ∀ {α : Sort u} {p : α → Prop} (w : α),
+intro Init.Core constructor ∀ {a b : Prop}, (a → b) → (b → a) → (a
+inl Init.Prelude constructor ∀ {a b : Prop}, a → a ∨ b
+inr Init.Prelude constructor ∀ {a b : Prop}, b → a ∨ b
+Corner NativeIncidenceGrid definition fun {X} P e f d => Same P e e d ∧ Same
+Origin NativeRadial definition fun {X} P x => ∀ (y : X), ¬P x y
+Radial NativeRadial definition fun {X} P x y => x = y ∨ ¬∃ z, P x z ∧
+Same NativeIncidenceGrid definition fun {X} P e x y => ∀ (w : X), Radial P
+SameRow NativePolarNames definition fun {X} Q x y => ∀ (z : X), Q x z ↔ Q 
+Bridge NativeProfileBridge inductive {X Y : Type} → (X → X → Prop) → (Y → Y
+Dilation NativeFrameDilation inductive {X : Type} → (X → X → Prop) → (X → X →
+mk NativeProfileBridge constructor ∀ {X Y : Type} {Q : X → X → Prop} {R :
+mk NativeFrameDilation constructor ∀ {X : Type} {Q T : X → X → Prop},   (
+Homogeneous NativeDirectionPlane definition fun {X} Q e => ∀ (x : X), ∃ S y, Bridg
+Parallel NativeGenerationShiftCore inductive {X : Type} → (X → X → Prop) → (X → X →
+ProbeHit NativeGenerationProbesCore definition fun {X} Q D x y => ∃ t, D y t ∧ Q x t
+SameProbes NativeGenerationProbesCore definition fun {X} Q x y u v => ∀ (D : X → X → Pr
+Slide NativeGenerationShiftCore inductive {X : Type} → (X → X → Prop) → X → (X →
+Aligned NativePencilOrbitBase definition fun {X} Q x y => ∃ z, Radial Q x z ∧ S
+ExchangeAxes NativePencilOrbitBase definition fun {X} Q e f =>   ∃ S,     Bridge Q Q
+mk NativeGenerationShiftCore constructor ∀ {X : Type} {Q M : X → X → Prop},   (
+mk NativeGenerationShiftCore constructor ∀ {X : Type} {Q : X → X → Prop} {k : X
+Detects NativeRelationalFrameDetection definition fun {X} Q e f => ∀ (x : X), (∀ (t : X)
+Covers NativeStateSymmetryRelation definition fun {X} D => (∀ (x : X), ∃ y, D x y) ∧
+DistinctAxis NativeStateSymmetryAcross definition fun {X} Q e => ∀ {x y : X}, Radial Q e
+LineMotion NativeTotalPairs definition fun {X} Q T =>   (∀ (x : X), ∃ y, T x 
+pr_basis PairedRecoverBuild definition fun {X} Q e f o =>   Origin Q o ∧     
+pr_repeat PairedRecoverPivot definition fun {X} Q e => ∀ (a : X), Radial Q e a
+pr_trial PairedRecoverPivot definition fun {X} Q e z a =>   ∃ M N,     Covers

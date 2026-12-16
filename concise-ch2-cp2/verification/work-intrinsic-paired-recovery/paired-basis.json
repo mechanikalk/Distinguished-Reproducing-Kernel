@@ -1,0 +1,392 @@
+{
+ "digest": "6e9e87a43506574d295c771bafdf7e0f546f8fd1615ac90e63174a87abdf141a",
+ "root": "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.pr_basis",
+ "entries": {
+  "And": {
+   "module": "Init.Prelude",
+   "kind": "inductive",
+   "expression": "Prop → Prop → Prop",
+   "dependencies": [
+    "And.intro"
+   ]
+  },
+  "Eq": {
+   "module": "Init.Prelude",
+   "kind": "inductive",
+   "expression": "{α : Sort u_1} → α → α → Prop",
+   "dependencies": [
+    "Eq.refl"
+   ]
+  },
+  "Exists": {
+   "module": "Init.Core",
+   "kind": "inductive",
+   "expression": "{α : Sort u} → (α → Prop) → Prop",
+   "dependencies": [
+    "Exists.intro"
+   ]
+  },
+  "False": {
+   "module": "Init.Prelude",
+   "kind": "inductive",
+   "expression": "Prop",
+   "dependencies": []
+  },
+  "Iff": {
+   "module": "Init.Core",
+   "kind": "inductive",
+   "expression": "Prop → Prop → Prop",
+   "dependencies": [
+    "Iff.intro"
+   ]
+  },
+  "Ne": {
+   "module": "Init.Core",
+   "kind": "definition",
+   "expression": "fun {α} a b => ¬a = b",
+   "dependencies": [
+    "Eq",
+    "Not"
+   ]
+  },
+  "Not": {
+   "module": "Init.Prelude",
+   "kind": "definition",
+   "expression": "fun a => a → False",
+   "dependencies": [
+    "False"
+   ]
+  },
+  "Or": {
+   "module": "Init.Prelude",
+   "kind": "inductive",
+   "expression": "Prop → Prop → Prop",
+   "dependencies": [
+    "Or.inl",
+    "Or.inr"
+   ]
+  },
+  "And.intro": {
+   "module": "Init.Prelude",
+   "kind": "constructor",
+   "expression": "∀ {a b : Prop}, a → b → a ∧ b",
+   "dependencies": [
+    "And",
+    "And.intro"
+   ]
+  },
+  "Eq.refl": {
+   "module": "Init.Prelude",
+   "kind": "constructor",
+   "expression": "∀ {α : Sort u_1} (a : α), a = a",
+   "dependencies": [
+    "Eq",
+    "Eq.refl"
+   ]
+  },
+  "Exists.intro": {
+   "module": "Init.Core",
+   "kind": "constructor",
+   "expression": "∀ {α : Sort u} {p : α → Prop} (w : α), p w → Exists p",
+   "dependencies": [
+    "Exists",
+    "Exists.intro"
+   ]
+  },
+  "Iff.intro": {
+   "module": "Init.Core",
+   "kind": "constructor",
+   "expression": "∀ {a b : Prop}, (a → b) → (b → a) → (a ↔ b)",
+   "dependencies": [
+    "Iff",
+    "Iff.intro"
+   ]
+  },
+  "Or.inl": {
+   "module": "Init.Prelude",
+   "kind": "constructor",
+   "expression": "∀ {a b : Prop}, a → a ∨ b",
+   "dependencies": [
+    "Or",
+    "Or.inl"
+   ]
+  },
+  "Or.inr": {
+   "module": "Init.Prelude",
+   "kind": "constructor",
+   "expression": "∀ {a b : Prop}, b → a ∨ b",
+   "dependencies": [
+    "Or",
+    "Or.inr"
+   ]
+  },
+  "Concise.NativeIncidencePlane.Corner": {
+   "module": "NativeIncidenceGrid",
+   "kind": "definition",
+   "expression": "fun {X} P e f d => Same P e e d ∧ Same P f f d",
+   "dependencies": [
+    "And",
+    "Concise.NativeIncidencePlane.Same"
+   ]
+  },
+  "Concise.NativeIncidencePlane.Origin": {
+   "module": "NativeRadial",
+   "kind": "definition",
+   "expression": "fun {X} P x => ∀ (y : X), ¬P x y",
+   "dependencies": [
+    "Not"
+   ]
+  },
+  "Concise.NativeIncidencePlane.Radial": {
+   "module": "NativeRadial",
+   "kind": "definition",
+   "expression": "fun {X} P x y => x = y ∨ ¬∃ z, P x z ∧ P y z",
+   "dependencies": [
+    "And",
+    "Eq",
+    "Exists",
+    "Not",
+    "Or"
+   ]
+  },
+  "Concise.NativeIncidencePlane.Same": {
+   "module": "NativeIncidenceGrid",
+   "kind": "definition",
+   "expression": "fun {X} P e x y => ∀ (w : X), Radial P e w → (P x w ↔ P y w)",
+   "dependencies": [
+    "Iff",
+    "Concise.NativeIncidencePlane.Radial"
+   ]
+  },
+  "Concise.NativeIncidenceDiagram.LocalBook.SameRow": {
+   "module": "NativePolarNames",
+   "kind": "definition",
+   "expression": "fun {X} Q x y => ∀ (z : X), Q x z ↔ Q y z",
+   "dependencies": [
+    "Iff"
+   ]
+  },
+  "Concise.NativeIncidenceDiagram.LocalBook.Profile.Bridge": {
+   "module": "NativeProfileBridge",
+   "kind": "inductive",
+   "expression": "{X Y : Type} → (X → X → Prop) → (Y → Y → Prop) → (X → Y → Prop) → Prop",
+   "dependencies": [
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.Bridge.mk"
+   ]
+  },
+  "Concise.NativeIncidenceDiagram.LocalBook.Profile.Dilation": {
+   "module": "NativeFrameDilation",
+   "kind": "inductive",
+   "expression": "{X : Type} → (X → X → Prop) → (X → X → Prop) → Prop",
+   "dependencies": [
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.Dilation.mk"
+   ]
+  },
+  "Concise.NativeIncidenceDiagram.LocalBook.Profile.Bridge.mk": {
+   "module": "NativeProfileBridge",
+   "kind": "constructor",
+   "expression": "∀ {X Y : Type} {Q : X → X → Prop} {R : Y → Y → Prop} {G : X → Y → Prop},\n  (∀ (x : X), ∃ y, G x y) →\n    (∀ (y : Y), ∃ x, G x y) →\n      (∀ {x y : X} {p q : Y}, G x p → G y q → (Q x y ↔ R p q)) → Bridge Q R G",
+   "dependencies": [
+    "Exists",
+    "Iff",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.Bridge",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.Bridge.mk"
+   ]
+  },
+  "Concise.NativeIncidenceDiagram.LocalBook.Profile.Dilation.mk": {
+   "module": "NativeFrameDilation",
+   "kind": "constructor",
+   "expression": "∀ {X : Type} {Q T : X → X → Prop},\n  (∀ (x : X), ∃ y, T x y) →\n    (∀ {x y : X}, T x y → Radial Q x y) →\n      (∀ {k x y u v : X}, ¬Origin Q k → Same Q k x y → T x u → T y v → Same Q k u v) →\n        Dilation Q T",
+   "dependencies": [
+    "Exists",
+    "Not",
+    "Concise.NativeIncidencePlane.Origin",
+    "Concise.NativeIncidencePlane.Radial",
+    "Concise.NativeIncidencePlane.Same",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.Dilation",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.Dilation.mk"
+   ]
+  },
+  "Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Homogeneous": {
+   "module": "NativeDirectionPlane",
+   "kind": "definition",
+   "expression": "fun {X} Q e => ∀ (x : X), ∃ S y, Bridge Q Q S ∧ S x y ∧ Radial Q e y ∧ ∀ (z : X), S z y → ¬x ≠ z",
+   "dependencies": [
+    "And",
+    "Exists",
+    "Ne",
+    "Not",
+    "Concise.NativeIncidencePlane.Radial",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.Bridge"
+   ]
+  },
+  "Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.Parallel": {
+   "module": "NativeGenerationShiftCore",
+   "kind": "inductive",
+   "expression": "{X : Type} → (X → X → Prop) → (X → X → Prop) → Prop",
+   "dependencies": [
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.Parallel.mk"
+   ]
+  },
+  "Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.ProbeHit": {
+   "module": "NativeGenerationProbesCore",
+   "kind": "definition",
+   "expression": "fun {X} Q D x y => ∃ t, D y t ∧ Q x t",
+   "dependencies": [
+    "And",
+    "Exists"
+   ]
+  },
+  "Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.SameProbes": {
+   "module": "NativeGenerationProbesCore",
+   "kind": "definition",
+   "expression": "fun {X} Q x y u v => ∀ (D : X → X → Prop), Dilation Q D → (ProbeHit Q D x y ↔ ProbeHit Q D u v)",
+   "dependencies": [
+    "Iff",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.Dilation",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.ProbeHit"
+   ]
+  },
+  "Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.Slide": {
+   "module": "NativeGenerationShiftCore",
+   "kind": "inductive",
+   "expression": "{X : Type} → (X → X → Prop) → X → (X → X → Prop) → Prop",
+   "dependencies": [
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.Slide.mk"
+   ]
+  },
+  "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Aligned": {
+   "module": "NativePencilOrbitBase",
+   "kind": "definition",
+   "expression": "fun {X} Q x y => ∃ z, Radial Q x z ∧ SameRow Q z y",
+   "dependencies": [
+    "And",
+    "Exists",
+    "Concise.NativeIncidencePlane.Radial",
+    "Concise.NativeIncidenceDiagram.LocalBook.SameRow"
+   ]
+  },
+  "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.ExchangeAxes": {
+   "module": "NativePencilOrbitBase",
+   "kind": "definition",
+   "expression": "fun {X} Q e f =>\n  ∃ S,\n    Bridge Q Q S ∧\n      S e f ∧ S f e ∧ ∀ {k x : X}, NativeIncidencePlane.Corner Q e f k → Radial Q k x → S x x",
+   "dependencies": [
+    "And",
+    "Exists",
+    "Concise.NativeIncidencePlane.Corner",
+    "Concise.NativeIncidencePlane.Radial",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.Bridge"
+   ]
+  },
+  "Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.Parallel.mk": {
+   "module": "NativeGenerationShiftCore",
+   "kind": "constructor",
+   "expression": "∀ {X : Type} {Q M : X → X → Prop},\n  (∀ (x : X), ∃ y, M x y) →\n    (∀ (y : X), ∃ x, M x y) →\n      (∀ {k x y u v : X}, ¬Origin Q k → M x u → M y v → (Same Q k x y ↔ Same Q k u v)) →\n        Generation.Parallel Q M",
+   "dependencies": [
+    "Exists",
+    "Iff",
+    "Not",
+    "Concise.NativeIncidencePlane.Origin",
+    "Concise.NativeIncidencePlane.Same",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.Parallel",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.Parallel.mk"
+   ]
+  },
+  "Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.Slide.mk": {
+   "module": "NativeGenerationShiftCore",
+   "kind": "constructor",
+   "expression": "∀ {X : Type} {Q : X → X → Prop} {k : X} {M : X → X → Prop},\n  Generation.Parallel Q M → (∀ {x y : X}, M x y → Same Q k x y) → Slide Q k M",
+   "dependencies": [
+    "Concise.NativeIncidencePlane.Same",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.Parallel",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.Slide",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.Slide.mk"
+   ]
+  },
+  "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Detects": {
+   "module": "NativeRelationalFrameDetection",
+   "kind": "definition",
+   "expression": "fun {X} Q e f => ∀ (x : X), (∀ (t : X), Radial Q e t ∨ Radial Q f t → ¬Q x t) → Origin Q x",
+   "dependencies": [
+    "Not",
+    "Or",
+    "Concise.NativeIncidencePlane.Origin",
+    "Concise.NativeIncidencePlane.Radial"
+   ]
+  },
+  "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Covers": {
+   "module": "NativeStateSymmetryRelation",
+   "kind": "definition",
+   "expression": "fun {X} D => (∀ (x : X), ∃ y, D x y) ∧ ∀ (y : X), ∃ x, D x y",
+   "dependencies": [
+    "And",
+    "Exists"
+   ]
+  },
+  "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.DistinctAxis": {
+   "module": "NativeStateSymmetryAcross",
+   "kind": "definition",
+   "expression": "fun {X} Q e => ∀ {x y : X}, Radial Q e x → SameRow Q y x → y = x",
+   "dependencies": [
+    "Eq",
+    "Concise.NativeIncidencePlane.Radial",
+    "Concise.NativeIncidenceDiagram.LocalBook.SameRow"
+   ]
+  },
+  "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.LineMotion": {
+   "module": "NativeTotalPairs",
+   "kind": "definition",
+   "expression": "fun {X} Q T =>\n  (∀ (x : X), ∃ y, T x y) ∧\n    (∀ (y : X), ∃ x, T x y) ∧ ∀ {x y : X}, T x y → ∀ (k : X), Aligned Q k x ↔ Aligned Q k y",
+   "dependencies": [
+    "And",
+    "Exists",
+    "Iff",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Aligned"
+   ]
+  },
+  "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.pr_basis": {
+   "module": "PairedRecoverBuild",
+   "kind": "definition",
+   "expression": "fun {X} Q e f o =>\n  Origin Q o ∧\n    (∀ {a x : X}, Radial Q e a → Q a x → Q x a) ∧\n      DistinctAxis Q e ∧\n        Detects Q e f ∧\n          ExchangeAxes Q e f ∧\n            Homogeneous Q e ∧\n              (∃ M, Slide Q f M ∧ M o e) ∧\n                (∀ (x : X), ∃ a, Radial Q e a ∧ Same Q e a x) ∧\n                  pr_repeat Q e ∧ ∃ z a, pr_trial Q e z a ∧ Q e a ∧ ¬Q z z",
+   "dependencies": [
+    "And",
+    "Exists",
+    "Not",
+    "Concise.NativeIncidencePlane.Origin",
+    "Concise.NativeIncidencePlane.Radial",
+    "Concise.NativeIncidencePlane.Same",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.Direction.Homogeneous",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.Slide",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.ExchangeAxes",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Detects",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.DistinctAxis",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.pr_repeat",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.pr_trial"
+   ]
+  },
+  "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.pr_repeat": {
+   "module": "PairedRecoverPivot",
+   "kind": "definition",
+   "expression": "fun {X} Q e => ∀ (a : X), Radial Q e a → ¬Origin Q a → ∃ z, pr_trial Q e z a",
+   "dependencies": [
+    "Exists",
+    "Not",
+    "Concise.NativeIncidencePlane.Origin",
+    "Concise.NativeIncidencePlane.Radial",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.pr_trial"
+   ]
+  },
+  "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.pr_trial": {
+   "module": "PairedRecoverPivot",
+   "kind": "definition",
+   "expression": "fun {X} Q e z a =>\n  ∃ M N,\n    Covers M ∧\n      LineMotion Q N ∧ (∀ {x y u v : X}, M x u → N y v → SameProbes Q x y u v) ∧ M e z ∧ M z a",
+   "dependencies": [
+    "And",
+    "Exists",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.Generation.SameProbes",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Covers",
+    "Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.LineMotion"
+   ]
+  }
+ }
+}

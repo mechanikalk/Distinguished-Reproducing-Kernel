@@ -1,0 +1,347 @@
+
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+set_option genInjectivity false
+set_option autoImplicit false
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Release
+open Seed Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Numeral)
+open PencilMoves (zero_axis)
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.Projective (Mark)
+open ContactsTest Fibres MotionTest ExtensionTest RealAxis
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Drk.Logicality.NativeArithmetic
+open Drk.Logicality.NativeEquations
+open Concise.ConstructiveScope Concise.ConstructiveTraceChecker
+variable {X : Type} {Q U : X → X → Prop} {K : X → X → X → Prop}
+variable {e f o i x : X}
+
+/-- Freeze the reciprocal sequence at the first true bit. The repeated
+    sample itself supplies a nonzero limit and its convergence proof. -/
+theorem scGeo_arrives (h : Basis.Basic Q e f i) (m : Mobile Q e f i)
+    (bits : Nat → Bool)
+    (idx : Flow.Indexed Q e f i (fun n => ⟨1,0,refined (stopAt bits n)⟩) U)
+    (samples : Readings.Samples Q e U)
+    (found : ∃ n, bits n=true) :
+    ∃ x, Flow.End Q e U x ∧ Radial Q e x ∧ ¬ Origin Q x := by
+  obtain ⟨n,bit⟩ := found
+  have yes : bits (stopAt bits n) = true := (stop_cases bits n).elim
+    (fun eq => (congrArg bits eq).trans bit) id
+  obtain ⟨j,nj⟩ := h.number n
+  have mj := (Basis.mark_iff_numeral h _).mpr ⟨_,nj⟩
+  obtain ⟨v,val⟩ := samples j mj
+  have cv := (idx nj v).mp val
+  have ev : Flow.End Q e U v := by
+    intro _ _
+    refine ⟨j,mj,?_⟩
+    intro k mk jk u hu
+    obtain ⟨l,nk⟩ := (Basis.mark_iff_numeral h _).mp mk
+    have cu := (idx nk u).mp hu
+    change NativeIncidenceDiagram.PointEncoded Q e f i ⟨1,0,refined (stopAt bits l)⟩ u at cu
+    rw [stop_fixed yes ((Basis.later_iff h nj nk).mp jk)] at cu
+    exact .inl (Basis.view_single h (Basis.sound h cu) (Basis.sound h cv))
+  obtain ⟨_,nw⟩ := h.number (refined (stopAt bits n))
+  have pv := radius_positive m ((Basis.mark_iff_numeral h _).mpr ⟨_,nw⟩)
+    (Repeat.code_radius h m nw cv)
+  exact ⟨v,ev,pos_axis m pv,pos_nonzero m pv⟩
+
+/-- A nonzero radial endpoint of a sampled fast graph.
+    The graph is constrained by its Gaussian codes for every numeral. -/
+def scGeo_end (Q : X → X → Prop) (e f i : X) (bits : Nat → Bool) :=
+  ∃ U, Flow.Indexed Q e f i (fun n => ⟨1,0,refined (stopAt bits n)⟩) U ∧
+      Readings.Samples Q e U ∧ Flow.FastGraph Q e U ∧
+      ∃ x, Flow.End Q e U x ∧ Radial Q e x ∧ ¬ Origin Q x
+
+theorem scGeo_stream (h : Basis.Basic Q e f i) (p : Spine Q e f o) (anc : Anchor Q e)
+    (m : Mobile Q e f i) (bounded : ∀ a, Radial Q e a → Continuity.Finite Q e f a)
+    (bits : Nat → Bool) :
+    scGeo_end Q e f i bits ↔ ∃ n, bits n=true := by
+  constructor
+  · rintro ⟨_,idx,samples,_,x,ev,rx,nz⟩
+    exact frozen_witness h p anc m bounded bits idx samples ev rx nz
+  intro found
+  obtain ⟨V,pr,ind⟩ := Basis.trace_of_stream h (fun n => ⟨1,0,refined (stopAt bits n)⟩)
+  have samples := Readings.printed_samples h pr
+  exact ⟨V,ind,samples,Repeat.frozen_fast h p anc m bits ind,
+    scGeo_arrives h m bits ind samples found⟩
+
+theorem scGeo_flag (r : ReturnsAt K e f o) (uniq : Range.Unique K)
+    {j : Flag (Links K) e f} (gj : Generator (FlagPlane (Links K) e f) (east r.spine) j)
+    (bits : Nat → Bool) :
+    scGeo_end (FlagPlane (Links K) e f) (east r.spine) (north r.spine) j bits ↔
+      ∃ n, bits n=true := by
+  have d := r.source.diagonal.tests
+  have g := d.1.geometry.spine
+  have finite := (OrbitTest.flag_bound_iff d).mp
+    (fun x sx => (mark_bound_iff_ratio d).mp ((Range.unique_bound r).mp uniq _ sx))
+  have df := flag_tests d
+  have m := twin_mobile df (flag_twin d)
+  have turn := (generator_iff m).mp gj
+  have geom := df.1.geometry
+  have b : Basis.Basic (FlagPlane (Links K) e f) (east g) (north g) j :=
+    ⟨turn.panel,turn.panel.no_return (Polar.clean geom.spine geom.anchor),turn.turn⟩
+  exact scGeo_stream b geom.spine geom.anchor (on_turn m turn) finite bits
+
+theorem scGeo_generator (r : ReturnsAt K e f o) (hist : ScriptSign.script_sign_history K) :
+    ∃ j, Generator (FlagPlane (Links K) e f) (east r.spine) j := by
+  have d := r.source.diagonal.tests
+  have anc := d.1.geometry.anchor
+  have cycle := ((ScriptSign.script_sign_classify r).mp hist).1
+  obtain ⟨a,b,orth⟩ := (Cycle.roots r).mpr ((Ordered.ordered_cycle_iff r).mp cycle)
+  have phi := (phase_image_iff r.spine anc).mp ((Cycle.phase_iff r).mp ⟨b,orth⟩)
+  have gen := phase_generator r.spine anc phi
+  obtain ⟨k,rfl⟩ := (flag_lift r.spine).onto a
+  exact ⟨k,(flag_generator_iff d (flag_tests d) k).mpr gen⟩
+
+def scGeo_bits (φ : NFormula) (n : Nat) : Bool :=
+  Concise.ConstructiveCodecs.checkTraceProofCode n (encodeNFormula φ)
+
+/-- Double negation elimination on live radial endpoints only for stopped
+    streams generated by the proof checker on closed supported formulas. -/
+def scGeo_stable (Q : X → X → Prop) (e f i : X) : Prop :=
+  ∀ φ, formulaClosed φ = true → traceSupported φ = true →
+    (¬¬ scGeo_end Q e f i (scGeo_bits φ)) → scGeo_end Q e f i (scGeo_bits φ)
+
+theorem scGeo_complete (r : ReturnsAt K e f o) (uniq : Range.Unique K)
+    {j : Flag (Links K) e f} (gj : Generator (FlagPlane (Links K) e f) (east r.spine) j)
+    (ρ : Nat → Nat) :
+    (∀ φ, formulaClosed φ = true → traceSupported φ = true → numberFormula ρ φ →
+      ∃ p : TraceProof, infer p = some φ) ↔
+    scGeo_stable (FlagPlane (Links K) e f) (east r.spine) (north r.spine) j := by
+  apply Iff.trans (scClean_search_iff ρ)
+  constructor
+  · intro d φ hc hs nn
+    have eq := scGeo_flag r uniq gj (scGeo_bits φ)
+    exact eq.mpr (d φ hc hs fun deny => nn fun v => deny (eq.mp v))
+  intro d φ hc hs nn
+  have eq := scGeo_flag r uniq gj (scGeo_bits φ)
+  exact eq.mp (d φ hc hs fun deny => nn fun v => deny (eq.mpr v))
+
+theorem scGeo_derivation (r : ReturnsAt K e f o) (uniq : Range.Unique K)
+    {j : Flag (Links K) e f} (gj : Generator (FlagPlane (Links K) e f) (east r.spine) j)
+    (ρ : Nat → Nat) :
+    (∀ φ, Supported φ → Concise.ConstructiveScope.formulaRegisters φ = [] → numberFormula ρ φ →
+      ∃ p : TraceProof, infer p = some φ) ↔
+    scGeo_stable (FlagPlane (Links K) e f) (east r.spine) (north r.spine) j :=
+  (scClean_derivation_iff ρ).trans ((scClean_complete_iff ρ).symm.trans
+    (scGeo_complete r uniq gj ρ))
+
+theorem scGeo_under_repeat (law : Repeat.Law K e f o) (uniq : Range.Unique K)
+    (ρ : Nat → Nat) :
+    ∀ φ, formulaClosed φ = true → traceSupported φ = true → numberFormula ρ φ →
+      ∃ p : TraceProof, infer p = some φ :=
+  (scClean_search_iff ρ).mpr fun φ _ _ =>
+    (ScriptLimit.unique_markov law).mp uniq (scGeo_bits φ)
+
+
+/-- A sampled graph for these readings has an origin endpoint exactly
+    when every bit is false. A common late mark separates distinct limits. -/
+theorem scGeo_zero_iff (h : Basis.Basic Q e f i) (p : Spine Q e f o) (anc : Anchor Q e)
+    (m : Mobile Q e f i) (bounded : ∀ a, Radial Q e a → Continuity.Finite Q e f a)
+    (bits : Nat → Bool)
+    (idx : Flow.Indexed Q e f i (fun n => ⟨1,0,refined (stopAt bits n)⟩) U)
+    (samples : Readings.Samples Q e U) :
+    (∃ x, Flow.End Q e U x ∧ Origin Q x) ↔ ∀ n, bits n=false := by
+  constructor
+  · rintro ⟨x,ex,zx⟩ n
+    cases bit : bits n with
+    | false => rfl
+    | true =>
+      obtain ⟨y,ey,ry,ny⟩ := scGeo_arrives h m bits idx samples ⟨n,bit⟩
+      obtain ⟨t,pt,gap⟩ := OrbitTest.inverse_gap p anc m bounded ry (zero_axis zx)
+        (fun eq => ny (eq.symm ▸ zx))
+      obtain ⟨j,mj,ty⟩ := ey t pt
+      obtain ⟨k,mk,tx⟩ := ex t pt
+      obtain ⟨a,na⟩ := (Basis.mark_iff_numeral h _).mp mj
+      obtain ⟨b,nb⟩ := (Basis.mark_iff_numeral h _).mp mk
+      obtain ⟨l,nl⟩ := h.number (a+b)
+      have ml := (Basis.mark_iff_numeral h _).mpr ⟨_,nl⟩
+      obtain ⟨u,hu⟩ := samples l ml
+      exact False.elim (gap u (ty l ml ((Basis.later_iff h na nl).mpr
+        (Nat.le_add_right a b)) u hu) (tx l ml ((Basis.later_iff h nb nl).mpr
+        (Nat.le_add_left b a)) u hu))
+  intro all
+  refine ⟨o,?_,p.origin⟩
+  intro t ht
+  obtain ⟨j,a,mj,ra,inside⟩ := radius_cofinal m ht
+  obtain ⟨n,nj⟩ := (Basis.mark_iff_numeral h _).mp mj
+  refine ⟨j,mj,?_⟩
+  intro k mk jk u hu
+  obtain ⟨l,nk⟩ := (Basis.mark_iff_numeral h _).mp mk
+  have free := (stop_cases bits l).resolve_right
+    (fun yes => Bool.noConfusion ((all _).symm.trans yes))
+  have cu : NativeIncidenceDiagram.PointEncoded Q e f i ⟨1,0,refined (stopAt bits l)⟩ u :=
+    (idx nk u).mp hu
+  rw [free] at cu
+  exact inside (Repeat.code_ball h p m nj ra
+    (Nat.le_trans ((Basis.later_iff h nj nk).mp jk) (refined_le l)) cu)
+
+/-- The restricted geometric test asks only for a radial limit of each
+    sampled fast graph whose limit cannot be the origin. The conclusion
+    contains neither a proof tree nor a requirement to decide all streams. -/
+def scGeo_closes (Q : X → X → Prop) (e f i : X) : Prop :=
+  ∀ φ, formulaClosed φ = true → traceSupported φ = true →
+  ∀ U, Flow.Indexed Q e f i (fun n => ⟨1,0,refined (stopAt (scGeo_bits φ) n)⟩) U →
+    Readings.Samples Q e U → Flow.FastGraph Q e U →
+    (¬ ∃ x, Flow.End Q e U x ∧ Origin Q x) → ∃ x, Flow.End Q e U x ∧ Radial Q e x
+
+theorem scGeo_closure (h : Basis.Basic Q e f i) (p : Spine Q e f o) (anc : Anchor Q e)
+    (m : Mobile Q e f i) (bounded : ∀ a, Radial Q e a → Continuity.Finite Q e f a) :
+    scGeo_closes Q e f i ↔ scGeo_stable Q e f i := by
+  constructor
+  · intro limits φ hc hs nn
+    let bits := scGeo_bits φ
+    obtain ⟨V,pr,ind⟩ := Basis.trace_of_stream h (fun n => ⟨1,0,refined (stopAt bits n)⟩)
+    have samples := Readings.printed_samples h pr
+    have fast := Repeat.frozen_fast h p anc m bits ind
+    have no : ¬ ∃ x, Flow.End Q e V x ∧ Origin Q x := by
+      intro z
+      have all := (scGeo_zero_iff h p anc m bounded bits ind samples).mp z
+      apply nn
+      intro v
+      obtain ⟨n,hit⟩ := (scGeo_stream h p anc m bounded bits).mp v
+      exact Bool.noConfusion ((all n).symm.trans hit)
+    obtain ⟨x,ex,rx⟩ := limits φ hc hs V ind samples fast no
+    exact ⟨V,ind,samples,fast,x,ex,rx,fun z => no ⟨x,ex,z⟩⟩
+  intro d φ hc hs V ind samples _ no
+  let bits := scGeo_bits φ
+  have eq := scGeo_stream h p anc m bounded bits
+  have nn : ¬¬ scGeo_end Q e f i bits := by
+    intro deny
+    apply no
+    apply (scGeo_zero_iff h p anc m bounded bits ind samples).mpr
+    intro n
+    cases bit : bits n with
+    | false => rfl
+    | true => exact False.elim (deny (eq.mpr ⟨n,bit⟩))
+  obtain ⟨x,ex,rx,_⟩ := scGeo_arrives h m bits ind samples (eq.mp (d φ hc hs nn))
+  exact ⟨x,ex,rx⟩
+
+theorem scGeo_limits (r : ReturnsAt K e f o) (uniq : Range.Unique K)
+    {j : Flag (Links K) e f} (gj : Generator (FlagPlane (Links K) e f) (east r.spine) j) :
+    scGeo_closes (FlagPlane (Links K) e f) (east r.spine) (north r.spine) j ↔
+    scGeo_stable (FlagPlane (Links K) e f) (east r.spine) (north r.spine) j := by
+  have d := r.source.diagonal.tests
+  have g := d.1.geometry.spine
+  have finite := (OrbitTest.flag_bound_iff d).mp
+    (fun x sx => (mark_bound_iff_ratio d).mp ((Range.unique_bound r).mp uniq _ sx))
+  have df := flag_tests d
+  have m := twin_mobile df (flag_twin d)
+  have turn := (generator_iff m).mp gj
+  have geom := df.1.geometry
+  have b : Basis.Basic (FlagPlane (Links K) e f) (east g) (north g) j :=
+    ⟨turn.panel,turn.panel.no_return (Polar.clean geom.spine geom.anchor),turn.turn⟩
+  exact scGeo_closure b geom.spine geom.anchor (on_turn m turn) finite
+/-- One actual model realizes both equivalences without the law of return
+    for arbitrary scripts. This supplies no positive endpoint stability. -/
+theorem scGeo_model :
+    ∃ (X : Type) (K : X → X → X → Prop) (e f o : X) (r : ReturnsAt K e f o),
+      WholeComparison K ∧ Range.Unique K ∧ ScriptSign.script_sign_history K ∧
+      ¬ Repeat.Law K e f o ∧ ¬ Flow.ClosedTable K ∧
+      ∃ j, Generator (FlagPlane (Links K) e f) (east r.spine) j ∧
+        ∀ ρ : Nat → Nat,
+        ((∀ φ, formulaClosed φ = true → traceSupported φ = true → numberFormula ρ φ →
+          ∃ p : TraceProof, infer p = some φ) ↔
+          scGeo_closes (FlagPlane (Links K) e f) (east r.spine) (north r.spine) j) ∧
+        ((∀ φ, Supported φ → Concise.ConstructiveScope.formulaRegisters φ = [] → numberFormula ρ φ →
+          ∃ p : TraceProof, infer p = some φ) ↔
+          scGeo_closes (FlagPlane (Links K) e f) (east r.spine) (north r.spine) j) := by
+  obtain ⟨_,_,_,_,_,law,whole,uniq,_,hist,_,_,miss,no⟩ :=
+    Concise.FieldModel.ScriptSignExamples.script_sign_model
+  obtain ⟨j,gj⟩ := scGeo_generator law hist
+  exact ⟨_,_,_,_,_,law,whole,uniq,hist,miss,no,j,gj,
+    fun ρ => ⟨(scGeo_complete law uniq gj ρ).trans (scGeo_limits law uniq gj).symm,
+      (scGeo_derivation law uniq gj ρ).trans (scGeo_limits law uniq gj).symm⟩⟩
+
+/-- The finite scan is inclusive, including when the bound is zero. -/
+theorem scGeo_stop_le (bits : Nat → Bool) (k : Nat) : stopAt bits k ≤ k := by
+  induction k with
+  | zero => exact Nat.le.refl
+  | succ k ih =>
+    change (if bits (stopAt bits k) then stopAt bits k else k.succ) ≤ k.succ
+    cases bits (stopAt bits k) with
+    | true => exact Nat.le.step ih
+    | false => exact Nat.le.refl
+
+theorem scGeo_finite (bits : Nat → Bool) (k : Nat) :
+    bits (stopAt bits k) = true ↔ ∃ j, j ≤ k ∧ bits j = true := by
+  constructor
+  · exact fun yes => ⟨_,scGeo_stop_le bits k,yes⟩
+  rintro ⟨j,le,hit⟩
+  have yes : bits (stopAt bits j)=true := (stop_cases bits j).elim
+    (fun eq => (congrArg bits eq).trans hit) id
+  rw [stop_fixed yes le]
+  exact yes
+
+def scGeo_cut (bits : Nat → Bool) (k n : Nat) : Bool :=
+  if n ≤ k then bits n else false
+
+theorem scGeo_capped (r : ReturnsAt K e f o) (uniq : Range.Unique K)
+    {j : Flag (Links K) e f} (gj : Generator (FlagPlane (Links K) e f) (east r.spine) j)
+    (bits : Nat → Bool) (k : Nat) :
+    scGeo_end (FlagPlane (Links K) e f) (east r.spine) (north r.spine) j
+      (scGeo_cut bits k) ↔ bits (stopAt bits k)=true := by
+  apply Iff.trans (scGeo_flag r uniq gj _)
+  apply Iff.trans _ (scGeo_finite bits k).symm
+  constructor
+  · rintro ⟨n,h⟩
+    unfold scGeo_cut at h
+    cases Nat.decLe n k with
+    | isTrue le => rw [if_pos le] at h; exact ⟨_,le,h⟩
+    | isFalse gt => rw [if_neg gt] at h; exact Bool.noConfusion h
+  rintro ⟨n,le,hit⟩
+  exact ⟨n,(if_pos le).trans hit⟩
+
+/-- At a finite proof-code bound there is an actual Boolean decision, with
+    a checked proof tree on success and simultaneous exclusion on failure. -/
+theorem scGeo_decide (r : ReturnsAt K e f o) (uniq : Range.Unique K)
+    {j : Flag (Links K) e f} (gj : Generator (FlagPlane (Links K) e f) (east r.spine) j)
+    (φ : NFormula) (k : Nat) :
+    let endpoint := scGeo_end (FlagPlane (Links K) e f) (east r.spine) (north r.spine) j
+      (scGeo_cut (scGeo_bits φ) k)
+    let n := stopAt (scGeo_bits φ) k
+    (endpoint ∧ n ≤ k ∧ scGeo_bits φ n = true ∧
+      ∃ p : TraceProof, Concise.ConstructiveCodecs.decodeTraceProof n = some p ∧
+        infer p = some φ) ∨
+    (¬ endpoint ∧ ∀ m, m ≤ k → scGeo_bits φ m = false) := by
+  intro endpoint n
+  have iff := scGeo_capped r uniq gj (scGeo_bits φ) k
+  cases b : scGeo_bits φ n with
+  | true =>
+    refine .inl ⟨iff.mpr b,scGeo_stop_le _ _,rfl,?_⟩
+    unfold scGeo_bits Concise.ConstructiveCodecs.checkTraceProofCode at b
+    rw [Concise.ConstructiveRoundtrip.decodeNFormula_encode] at b
+    cases hp : Concise.ConstructiveCodecs.decodeTraceProof n with
+    | none => rw [hp] at b; exact Bool.noConfusion b
+    | some p => rw [hp] at b; exact ⟨p,rfl,(Concise.ConstructiveSoundness.accepted_iff_infer p φ).mp b⟩
+  | false =>
+    have fail : scGeo_bits φ n ≠ true := fun h => Bool.noConfusion (b.symm.trans h)
+    refine .inr ⟨fun h => fail (iff.mp h),?_⟩
+    intro m le
+    cases hm : scGeo_bits φ m with
+    | false => rfl
+    | true => exact False.elim (fail ((scGeo_finite _ _).mpr ⟨_,le,hm⟩))
+
+#print axioms scGeo_arrives
+#print axioms scGeo_end
+#print axioms scGeo_stream
+#print axioms scGeo_flag
+#print axioms scGeo_generator
+#print axioms scGeo_bits
+#print axioms scGeo_stable
+#print axioms scGeo_complete
+#print axioms scGeo_derivation
+#print axioms scGeo_under_repeat
+#print axioms scGeo_zero_iff
+#print axioms scGeo_closes
+#print axioms scGeo_closure
+#print axioms scGeo_limits
+#print axioms scGeo_model
+#print axioms scGeo_stop_le
+#print axioms scGeo_finite
+#print axioms scGeo_cut
+#print axioms scGeo_capped
+#print axioms scGeo_decide
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Release

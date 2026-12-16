@@ -1,0 +1,679 @@
+import Concise
+import TurnAdjoint
+import GrowthModel
+import Lean
+
+set_option linter.all false
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 0
+set_option maxRecDepth 16000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+variable {X : Type} {K : X → X → X → Prop} {e f o : X}
+
+def fold_record (K : X → X → X → Prop) (n : Nat) (P : Prop) : Prop :=
+  Nat.rec (motive := fun _ => Prop) P (fun _ A => Range.Early K (VerifiedBit K A)) n
+
+theorem fold_write (r : ReturnsAt K e f o) (n : Nat) (P : Prop) (hp : P) :
+    fold_record K n P := by
+  induction n with
+  | zero => exact hp
+  | succ n ih =>
+    exact (Range.early_iff r _).mpr ((r.source.verified _).mpr ih)
+
+theorem contact_register (P : Prop) (hp : P) :
+    ∀ (X : Type) (K : X → X → X → Prop), WholeComparison K → ∀ n : Nat, fold_record K n P := by
+  intro X K w n
+  obtain ⟨e,f,o,test,prod⟩ := w.trial
+  exact fold_write (w.returns test prod) n P hp
+
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+private def LegacyCapture.a0 := @Concise.CompatibleCertificate.Expr.brecOn.eq
+private def LegacyCapture.a1 := @Concise.CompatibleCertificate.Expr.join.inj
+private def LegacyCapture.a2 := @Concise.CompatibleCertificate.Expr.join.sizeOf_spec
+private def LegacyCapture.a3 := @Concise.CompatibleCertificate.Expr.meet.inj
+private def LegacyCapture.a4 := @Concise.CompatibleCertificate.Expr.meet.sizeOf_spec
+private def LegacyCapture.a5 := @Concise.CompatibleCertificate.Expr.select.inj
+private def LegacyCapture.a6 := @Concise.CompatibleCertificate.Expr.select.sizeOf_spec
+private def LegacyCapture.a7 := @Concise.CompatibleCertificate.atomCertificate.eq_1
+private def LegacyCapture.a8 := @Concise.CompatibleCertificate.atomEquality.eq_1
+private def LegacyCapture.a9 := @Concise.CompatibleCertificate.bit.eq_1
+private def LegacyCapture.a10 := @Concise.CompatibleCertificate.bit.eq_2
+private def LegacyCapture.a11 := @Concise.CompatibleCertificate.bit.eq_3
+private def LegacyCapture.a12 := @Concise.CompatibleCertificate.bit.eq_def
+private def LegacyCapture.a13 := @Concise.CompatibleCertificate.certificate.eq_1
+private def LegacyCapture.a14 := @Concise.CompatibleCertificate.distributeLeft.eq_1
+private def LegacyCapture.a15 := @Concise.CompatibleCertificate.distributeRight.eq_1
+private def LegacyCapture.a16 := @Concise.CompatibleCertificate.dualLeft.eq_1
+private def LegacyCapture.a17 := @Concise.CompatibleCertificate.dualRight.eq_1
+private def LegacyCapture.a18 := @Concise.CompatibleCertificate.equalityFormula._proof_1
+private def LegacyCapture.a19 := @Concise.CompatibleCertificate.equalityFormula._proof_2
+private def LegacyCapture.a20 := @Concise.CompatibleCertificate.equalityFormula._proof_3
+private def LegacyCapture.a21 := @Concise.CompatibleCertificate.equalityFormula.eq_1
+private def LegacyCapture.a22 := @Concise.CompatibleCertificate.polarity.eq_1
+private def LegacyCapture.a23 := @Concise.CompatibleCertificate.polarity.eq_2
+private def LegacyCapture.a24 := @Concise.CompatibleCertificate.polarity.eq_3
+private def LegacyCapture.a25 := @Concise.CompatibleCertificate.polarity.eq_4
+private def LegacyCapture.a26 := @Concise.CompatibleCertificate.polarity.eq_5
+private def LegacyCapture.a27 := @Concise.CompatibleCertificate.polarity.eq_6
+private def LegacyCapture.a28 := @Concise.CompatibleCertificate.polarity.eq_def
+private def LegacyCapture.a29 := @Concise.CompatibleCertificate.support.eq_1
+private def LegacyCapture.a30 := @Concise.CompatibleCertificate.witness.eq_1
+private def LegacyCapture.a31 := @Concise.CompatibleCertificate.witness.eq_2
+private def LegacyCapture.a32 := @Concise.CompatibleCertificate.witness.eq_3
+private def LegacyCapture.a33 := @Concise.CompatibleCertificate.witness.eq_def
+private def LegacyCapture.a34 := @Concise.ConstructiveCertifiedSoundness.encoded_sound
+private def LegacyCapture.a35 := @Concise.ConstructiveCodecs.checkTraceProofCode.eq_1
+private def LegacyCapture.a36 := @Concise.ConstructiveCodecs.decodeAProofFuel.eq_1
+private def LegacyCapture.a37 := @Concise.ConstructiveCodecs.decodeAProofFuel.eq_2
+private def LegacyCapture.a38 := @Concise.ConstructiveCodecs.decodeAProofFuel.eq_def
+private def LegacyCapture.a39 := @Concise.ConstructiveCodecs.decodeATermFuel.eq_1
+private def LegacyCapture.a40 := @Concise.ConstructiveCodecs.decodeATermFuel.eq_2
+private def LegacyCapture.a41 := @Concise.ConstructiveCodecs.decodeATermFuel.eq_def
+private def LegacyCapture.a42 := @Concise.ConstructiveCodecs.decodeEquation.eq_1
+private def LegacyCapture.a43 := @Concise.ConstructiveCodecs.decodeNFormulaFuel.eq_1
+private def LegacyCapture.a44 := @Concise.ConstructiveCodecs.decodeNFormulaFuel.eq_2
+private def LegacyCapture.a45 := @Concise.ConstructiveCodecs.decodeNFormulaFuel.eq_def
+private def LegacyCapture.a46 := @Concise.ConstructiveCodecs.decodeNProofFuel.eq_1
+private def LegacyCapture.a47 := @Concise.ConstructiveCodecs.decodeNProofFuel.eq_2
+private def LegacyCapture.a48 := @Concise.ConstructiveCodecs.decodeNProofFuel.eq_def
+private def LegacyCapture.a49 := @Concise.ConstructiveCodecs.decodeTraceChildrenFuel.eq_1
+private def LegacyCapture.a50 := @Concise.ConstructiveCodecs.decodeTraceChildrenFuel.eq_2
+private def LegacyCapture.a51 := @Concise.ConstructiveCodecs.decodeTraceChildrenFuel.eq_def
+private def LegacyCapture.a52 := @Concise.ConstructiveCodecs.decodeTraceProofFuel.eq_1
+private def LegacyCapture.a53 := @Concise.ConstructiveCodecs.decodeTraceProofFuel.eq_2
+private def LegacyCapture.a54 := @Concise.ConstructiveCodecs.decodeTraceProofFuel.eq_def
+private def LegacyCapture.a55 := @Concise.ConstructiveCompleteness.children_from_derivations
+private def LegacyCapture.a56 := @Concise.ConstructiveCompleteness.infer_closed_of_values
+private def LegacyCapture.a57 := @Concise.ConstructiveEncoders.children_cons
+private def LegacyCapture.a58 := @Concise.ConstructiveEncoders.children_nil
+private def LegacyCapture.a59 := @Concise.ConstructiveEncoders.encode_base
+private def LegacyCapture.a60 := @Concise.ConstructiveEncoders.encode_bounded
+private def LegacyCapture.a61 := @Concise.ConstructiveEncoders.encode_closed
+private def LegacyCapture.a62 := @Concise.ConstructiveEncoders.encode_conj
+private def LegacyCapture.a63 := @Concise.ConstructiveEncoders.encode_exists
+private def LegacyCapture.a64 := @Concise.ConstructiveEncoders.encode_left
+private def LegacyCapture.a65 := @Concise.ConstructiveEncoders.encode_right
+private def LegacyCapture.a66 := @Concise.ConstructiveRoundtrip.add_mul
+private def LegacyCapture.a67 := @Concise.ConstructiveRoundtrip.amgm_left_expand
+private def LegacyCapture.a68 := @Concise.ConstructiveRoundtrip.amgm_right_expand
+private def LegacyCapture.a69 := @Concise.ConstructiveRoundtrip.arithmetic_amgm
+private def LegacyCapture.a70 := @Concise.ConstructiveRoundtrip.code_child_lt
+private def LegacyCapture.a71 := @Concise.ConstructiveRoundtrip.decodeATermFuel_encode
+private def LegacyCapture.a72 := @Concise.ConstructiveRoundtrip.decodeATerm_encode
+private def LegacyCapture.a73 := @Concise.ConstructiveRoundtrip.decodeEquation_encode
+private def LegacyCapture.a74 := @Concise.ConstructiveRoundtrip.decodeNFormulaFuel_encode
+private def LegacyCapture.a75 := @Concise.ConstructiveRoundtrip.decodeNFormula_encode
+private def LegacyCapture.a76 := @Concise.ConstructiveRoundtrip.div_go_congr
+private def LegacyCapture.a77 := @Concise.ConstructiveRoundtrip.div_small
+private def LegacyCapture.a78 := @Concise.ConstructiveRoundtrip.div_unroll
+private def LegacyCapture.a79 := @Concise.ConstructiveRoundtrip.division_decomposition
+private def LegacyCapture.a80 := @Concise.ConstructiveRoundtrip.half_lt
+private def LegacyCapture.a81 := @Concise.ConstructiveRoundtrip.half_upper
+private def LegacyCapture.a82 := @Concise.ConstructiveRoundtrip.initial_sqrt_guess_upper
+private def LegacyCapture.a83 := @Concise.ConstructiveRoundtrip.le_add_witness
+private def LegacyCapture.a84 := @Concise.ConstructiveRoundtrip.log2_upper
+private def LegacyCapture.a85 := @Concise.ConstructiveRoundtrip.log_fuel_upper
+private def LegacyCapture.a86 := @Concise.ConstructiveRoundtrip.mod_go_congr
+private def LegacyCapture.a87 := @Concise.ConstructiveRoundtrip.mod_small
+private def LegacyCapture.a88 := @Concise.ConstructiveRoundtrip.mod_unroll
+private def LegacyCapture.a89 := @Concise.ConstructiveRoundtrip.modcore_eq_mod
+private def LegacyCapture.a90 := @Concise.ConstructiveRoundtrip.modcore_small
+private def LegacyCapture.a91 := @Concise.ConstructiveRoundtrip.modcore_unroll
+private def LegacyCapture.a92 := @Concise.ConstructiveRoundtrip.mul_assoc
+private def LegacyCapture.a93 := @Concise.ConstructiveRoundtrip.mul_le_from_div
+private def LegacyCapture.a94 := @Concise.ConstructiveRoundtrip.mul_self_strict
+private def LegacyCapture.a95 := @Concise.ConstructiveRoundtrip.newton_go_congr
+private def LegacyCapture.a96 := @Concise.ConstructiveRoundtrip.newton_go_eq_iter
+private def LegacyCapture.a97 := @Concise.ConstructiveRoundtrip.newton_upper
+private def LegacyCapture.a98 := @Concise.ConstructiveRoundtrip.one_shiftLeft
+private def LegacyCapture.a99 := @Concise.ConstructiveRoundtrip.pair_left_le
+private def LegacyCapture.a100 := @Concise.ConstructiveRoundtrip.pair_right_le
+private def LegacyCapture.a101 := @Concise.ConstructiveRoundtrip.pow_add
+private def LegacyCapture.a102 := @Concise.ConstructiveRoundtrip.quotient_upper
+private def LegacyCapture.a103 := @Concise.ConstructiveRoundtrip.self_le_square
+private def LegacyCapture.a104 := @Concise.ConstructiveRoundtrip.shift_left_eq
+private def LegacyCapture.a105 := @Concise.ConstructiveRoundtrip.sqrt_iter_lower
+private def LegacyCapture.a106 := @Concise.ConstructiveRoundtrip.sqrt_iter_unroll
+private def LegacyCapture.a107 := @Concise.ConstructiveRoundtrip.sqrt_iter_upper
+private def LegacyCapture.a108 := @Concise.ConstructiveRoundtrip.sqrt_lower
+private def LegacyCapture.a109 := @Concise.ConstructiveRoundtrip.sqrt_square_band
+private def LegacyCapture.a110 := @Concise.ConstructiveRoundtrip.sqrt_unique
+private def LegacyCapture.a111 := @Concise.ConstructiveRoundtrip.sqrt_unique_of_upper
+private def LegacyCapture.a112 := @Concise.ConstructiveRoundtrip.sqrt_upper
+private def LegacyCapture.a113 := @Concise.ConstructiveRoundtrip.sqrt_upper_of_initial
+private def LegacyCapture.a114 := @Concise.ConstructiveRoundtrip.square_add_one
+private def LegacyCapture.a115 := @Concise.ConstructiveRoundtrip.square_add_two
+private def LegacyCapture.a116 := @Concise.ConstructiveRoundtrip.square_mul
+private def LegacyCapture.a117 := @Concise.ConstructiveRoundtrip.sub_add_of_le
+private def LegacyCapture.a118 := @Concise.ConstructiveRoundtrip.sub_added_left
+private def LegacyCapture.a119 := @Concise.ConstructiveRoundtrip.sub_added_right
+private def LegacyCapture.a120 := @Concise.ConstructiveRoundtrip.tagged_div
+private def LegacyCapture.a121 := @Concise.ConstructiveRoundtrip.tagged_mod
+private def LegacyCapture.a122 := @Concise.ConstructiveRoundtrip.two_mul
+private def LegacyCapture.a123 := @Concise.ConstructiveRoundtrip.unpair_pair
+private def LegacyCapture.a124 := @Concise.ConstructiveScope.Supported.brecOn
+private def LegacyCapture.a125 := @Concise.ConstructiveScope.children_from_derivations
+private def LegacyCapture.a126 := @Concise.ConstructiveScope.formulaClosed.eq_1
+private def LegacyCapture.a127 := @Concise.ConstructiveScope.formulaClosed_iff
+private def LegacyCapture.a128 := @Concise.ConstructiveScope.formulaNodes.eq_1
+private def LegacyCapture.a129 := @Concise.ConstructiveScope.formulaNodes.eq_2
+private def LegacyCapture.a130 := @Concise.ConstructiveScope.formulaNodes.eq_3
+private def LegacyCapture.a131 := @Concise.ConstructiveScope.formulaNodes.eq_4
+private def LegacyCapture.a132 := @Concise.ConstructiveScope.formulaNodes.eq_5
+private def LegacyCapture.a133 := @Concise.ConstructiveScope.formulaNodes.eq_def
+private def LegacyCapture.a134 := @Concise.ConstructiveScope.formulaRegisters.eq_1
+private def LegacyCapture.a135 := @Concise.ConstructiveScope.formulaRegisters.eq_2
+private def LegacyCapture.a136 := @Concise.ConstructiveScope.formulaRegisters.eq_3
+private def LegacyCapture.a137 := @Concise.ConstructiveScope.formulaRegisters.eq_4
+private def LegacyCapture.a138 := @Concise.ConstructiveScope.formulaRegisters.eq_5
+private def LegacyCapture.a139 := @Concise.ConstructiveScope.formulaRegisters.eq_def
+private def LegacyCapture.a140 := @Concise.ConstructiveScope.infer_closed_of_values
+private def LegacyCapture.a141 := @Concise.ConstructiveScope.isEmpty_iff
+private def LegacyCapture.a142 := @Concise.ConstructiveScope.mem_cons_iff
+private def LegacyCapture.a143 := @Concise.ConstructiveScope.mem_removeRegister
+private def LegacyCapture.a144 := @Concise.ConstructiveScope.member_iff
+private def LegacyCapture.a145 := @Concise.ConstructiveScope.not_member_iff
+private def LegacyCapture.a146 := @Concise.ConstructiveScope.or_true_iff
+private def LegacyCapture.a147 := @Concise.ConstructiveScope.removeRegister.eq_1
+private def LegacyCapture.a148 := @Concise.ConstructiveScope.removeRegister.eq_2
+private def LegacyCapture.a149 := @Concise.ConstructiveScope.removeRegister.eq_def
+private def LegacyCapture.a150 := @Concise.ConstructiveScope.termClosed_iff
+private def LegacyCapture.a151 := @Concise.ConstructiveScope.termRegisters.eq_1
+private def LegacyCapture.a152 := @Concise.ConstructiveScope.termRegisters.eq_2
+private def LegacyCapture.a153 := @Concise.ConstructiveScope.termRegisters.eq_3
+private def LegacyCapture.a154 := @Concise.ConstructiveScope.termRegisters.eq_4
+private def LegacyCapture.a155 := @Concise.ConstructiveScope.termRegisters.eq_def
+private def LegacyCapture.a156 := @Concise.ConstructiveScope.traceSupported.match_1.congr_eq_1
+private def LegacyCapture.a157 := @Concise.ConstructiveScope.traceSupported.match_1.congr_eq_2
+private def LegacyCapture.a158 := @Concise.ConstructiveScope.traceSupported.match_1.congr_eq_3
+private def LegacyCapture.a159 := @Concise.ConstructiveScope.traceSupported.match_1.congr_eq_4
+private def LegacyCapture.a160 := @Concise.ConstructiveScope.traceSupported.match_1.congr_eq_5
+private def LegacyCapture.a161 := @Concise.ConstructiveScope.traceSupported.match_1.congr_eq_6
+private def LegacyCapture.a162 := @Concise.ConstructiveScope.traceSupported.match_1.congr_eq_7
+private def LegacyCapture.a163 := @Concise.ConstructiveScope.traceSupported.match_1.congr_eq_8
+private def LegacyCapture.a164 := @Concise.ConstructiveSoundness.accepted_iff_infer
+private def LegacyCapture.a165 := @Concise.ConstructiveSoundness.and_true
+private def LegacyCapture.a166 := @Concise.ConstructiveSoundness.arithmetic_sound
+private def LegacyCapture.a167 := @Concise.ConstructiveSoundness.bind_some
+private def LegacyCapture.a168 := @Concise.ConstructiveSoundness.bounded_order_intro
+private def LegacyCapture.a169 := @Concise.ConstructiveSoundness.check_sound
+private def LegacyCapture.a170 := @Concise.ConstructiveSoundness.checked_pair
+private def LegacyCapture.a171 := @Concise.ConstructiveSoundness.eval_closed
+private def LegacyCapture.a172 := @Concise.ConstructiveSoundness.eval_congr
+private def LegacyCapture.a173 := @Concise.ConstructiveSoundness.eval_substitution
+private def LegacyCapture.a174 := @Concise.ConstructiveSoundness.formula_congr
+private def LegacyCapture.a175 := @Concise.ConstructiveSoundness.formula_sound
+private def LegacyCapture.a176 := @Concise.ConstructiveSoundness.formula_substitution
+private def LegacyCapture.a177 := @Concise.ConstructiveSoundness.if_some
+private def LegacyCapture.a178 := @Concise.ConstructiveSoundness.le_add_witness
+private def LegacyCapture.a179 := @Concise.ConstructiveSoundness.less_closed_elim
+private def LegacyCapture.a180 := @Concise.ConstructiveSoundness.raw_acceptance_sound
+private def LegacyCapture.a181 := @Concise.ConstructiveSoundness.raw_sound
+private def LegacyCapture.a182 := @Concise.ConstructiveSoundness.trace_sound
+private def LegacyCapture.a183 := @Concise.ConstructiveTraceChecker.check.eq_1
+private def LegacyCapture.a184 := @Concise.ConstructiveTraceChecker.children_cons
+private def LegacyCapture.a185 := @Concise.ConstructiveTraceChecker.children_nil
+private def LegacyCapture.a186 := @Concise.ConstructiveTraceChecker.infer_base
+private def LegacyCapture.a187 := @Concise.ConstructiveTraceChecker.infer_bounded
+private def LegacyCapture.a188 := @Concise.ConstructiveTraceChecker.infer_closed
+private def LegacyCapture.a189 := @Concise.ConstructiveTraceChecker.infer_conj
+private def LegacyCapture.a190 := @Concise.ConstructiveTraceChecker.infer_exists
+private def LegacyCapture.a191 := @Concise.ConstructiveTraceChecker.infer_left
+private def LegacyCapture.a192 := @Concise.ConstructiveTraceChecker.infer_right
+private def LegacyCapture.a193 := @Concise.ConstructiveTreeChecker.checkClosedConstructive.eq_1
+private def LegacyCapture.a194 := @Concise.ConstructiveTreeChecker.checkClosedNeConstructive.eq_1
+private def LegacyCapture.a195 := @Concise.ConstructiveTreeChecker.checkNProofTreeConstructive.eq_1
+private def LegacyCapture.a196 := @Concise.ConstructiveTreeChecker.inferAProofConstructive.eq_1
+private def LegacyCapture.a197 := @Concise.ConstructiveTreeChecker.inferAProofConstructive.eq_2
+private def LegacyCapture.a198 := @Concise.ConstructiveTreeChecker.inferAProofConstructive.eq_3
+private def LegacyCapture.a199 := @Concise.ConstructiveTreeChecker.inferAProofConstructive.eq_4
+private def LegacyCapture.a200 := @Concise.ConstructiveTreeChecker.inferAProofConstructive.eq_5
+private def LegacyCapture.a201 := @Concise.ConstructiveTreeChecker.inferAProofConstructive.eq_6
+private def LegacyCapture.a202 := @Concise.ConstructiveTreeChecker.inferAProofConstructive.eq_7
+private def LegacyCapture.a203 := @Concise.ConstructiveTreeChecker.inferAProofConstructive.eq_8
+private def LegacyCapture.a204 := @Concise.ConstructiveTreeChecker.inferAProofConstructive.eq_def
+private def LegacyCapture.a205 := @Concise.ConstructiveTreeChecker.inferNProofConstructive.eq_1
+private def LegacyCapture.a206 := @Concise.ConstructiveTreeChecker.inferNProofConstructive.eq_2
+private def LegacyCapture.a207 := @Concise.ConstructiveTreeChecker.inferNProofConstructive.eq_3
+private def LegacyCapture.a208 := @Concise.ConstructiveTreeChecker.inferNProofConstructive.eq_4
+private def LegacyCapture.a209 := @Concise.ConstructiveTreeChecker.inferNProofConstructive.eq_5
+private def LegacyCapture.a210 := @Concise.ConstructiveTreeChecker.inferNProofConstructive.eq_6
+private def LegacyCapture.a211 := @Concise.ConstructiveTreeChecker.inferNProofConstructive.eq_7
+private def LegacyCapture.a212 := @Concise.ConstructiveTreeChecker.inferNProofConstructive.eq_def
+private def LegacyCapture.a213 := @Concise.ConstructiveWitness.accepted_encoded_structural
+private def LegacyCapture.a214 := @Concise.ConstructiveWitness.check_encoded
+private def LegacyCapture.a215 := @Concise.ConstructiveWitness.decodeAProofFuel_encode
+private def LegacyCapture.a216 := @Concise.ConstructiveWitness.decodeAProof_encode
+private def LegacyCapture.a217 := @Concise.ConstructiveWitness.decodeNProofFuel_encode
+private def LegacyCapture.a218 := @Concise.ConstructiveWitness.decodeNProof_encode
+private def LegacyCapture.a219 := @Concise.ConstructiveWitness.decodeTraceChildrenFuel_encode
+private def LegacyCapture.a220 := @Concise.ConstructiveWitness.decodeTraceProofFuel_encode
+private def LegacyCapture.a221 := @Concise.ConstructiveWitness.decode_children_encoded
+private def LegacyCapture.a222 := @Concise.ConstructiveWitness.decode_encoded
+private def LegacyCapture.a223 := @Concise.CubicCertificate.claimedCoefficient.eq_1
+private def LegacyCapture.a224 := @Concise.CubicCertificate.coefficientCertificates.eq_1
+private def LegacyCapture.a225 := @Concise.CubicCertificate.coefficientCertificates.eq_2
+private def LegacyCapture.a226 := @Concise.CubicCertificate.coefficientCertificates.eq_def
+private def LegacyCapture.a227 := @Concise.CubicCertificate.coefficientEquation.eq_1
+private def LegacyCapture.a228 := @Concise.CubicCertificate.coefficientFormulas.eq_1
+private def LegacyCapture.a229 := @Concise.CubicCertificate.coefficientFormulas.eq_2
+private def LegacyCapture.a230 := @Concise.CubicCertificate.coefficientFormulas.eq_def
+private def LegacyCapture.a231 := @Concise.CubicCertificate.countTerm.eq_1
+private def LegacyCapture.a232 := @Concise.CubicCertificate.countTerm.eq_2
+private def LegacyCapture.a233 := @Concise.CubicCertificate.countTerm.eq_def
+private def LegacyCapture.a234 := @Concise.CubicCheckerBridge.proof.eq_1
+private def LegacyCapture.a235 := @Concise.CubicCheckerBridge.proof.eq_2
+private def LegacyCapture.a236 := @Concise.CubicCheckerBridge.proof.eq_3
+private def LegacyCapture.a237 := @Concise.CubicCheckerBridge.proof.eq_def
+private def LegacyCapture.a238 := @Concise.CubicCheckerBridge.sentence.eq_1
+private def LegacyCapture.a239 := @Concise.CubicCheckerBridge.sentence.eq_2
+private def LegacyCapture.a240 := @Concise.CubicCheckerBridge.sentence.eq_def
+private def LegacyCapture.a241 := @Concise.CubicCheckerBridge.sentence_injective
+private def LegacyCapture.a242 := @Concise.CubicCheckerBridge.term.eq_1
+private def LegacyCapture.a243 := @Concise.CubicCheckerBridge.term.eq_2
+private def LegacyCapture.a244 := @Concise.CubicCheckerBridge.term.eq_def
+private def LegacyCapture.a245 := @Concise.CubicCheckerBridge.term_injective
+private def LegacyCapture.a246 := @Concise.CubicSolution.compact_kernel_of_accepted._simp_1_1
+private def LegacyCapture.a247 := @Concise.FieldIncidenceSolution.jointCore_accepted
+private def LegacyCapture.a248 := @Concise.IncidenceCoordinates.addition_exact_syntax
+private def LegacyCapture.a249 := @Concise.IncidenceCoordinates.geometryAtom.eq_1
+private def LegacyCapture.a250 := @Concise.IncidenceCoordinates.geometryAtom.eq_2
+private def LegacyCapture.a251 := @Concise.IncidenceCoordinates.geometryAtom.eq_3
+private def LegacyCapture.a252 := @Concise.IncidenceCoordinates.geometryAtom.eq_4
+private def LegacyCapture.a253 := @Concise.IncidenceCoordinates.geometryAtom.eq_5
+private def LegacyCapture.a254 := @Concise.IncidenceCoordinates.geometryAtom.eq_6
+private def LegacyCapture.a255 := @Concise.IncidenceCoordinates.multiplication_exact_syntax
+private def LegacyCapture.a256 := @Concise.IncidenceNegSubCoordinates.negation_exact_syntax
+private def LegacyCapture.a257 := @Concise.IncidenceNegSubCoordinates.subtraction_exact_syntax
+private def LegacyCapture.a258 := @Concise.IncidenceReciprocalCoordinates.division_exact_syntax
+private def LegacyCapture.a259 := @Concise.IncidenceReciprocalCoordinates.reciprocal_exact_syntax
+private def LegacyCapture.a260 := @Concise.IncidenceSolution.jointCore_accepted
+private def LegacyCapture.a261 := @Concise.KernelFromCore.compact_kernel._simp_1_1
+private def LegacyCapture.a262 := @Concise.NativeCompanionMembership.code_accepted
+private def LegacyCapture.a263 := @Concise.NativeEqualitySemantics.lookup_mem
+private def LegacyCapture.a264 := @Concise.NativeExpansionMembership.code_accepted
+private def LegacyCapture.a265 := @Concise.NativeFrameKernelMembership.code_accepted
+private def LegacyCapture.a266 := @Concise.NativeGeometrySemantics.rationalAdd_guards
+private def LegacyCapture.a267 := @Concise.NativeKernelReturnMembership.code_accepted
+private def LegacyCapture.a268 := @Concise.NativeQuadranceMembership.code_accepted
+private def LegacyCapture.a269 := @Concise.NoncompactPairing.opposite_scales_in_ball._simp_1_1
+private def LegacyCapture.a270 := @Concise.PowerCertificateSemantics.powerConstruction.eq_1
+private def LegacyCapture.a271 := @Concise.PowerCertificateSemantics.powerConstruction.eq_2
+private def LegacyCapture.a272 := @Concise.PowerCertificateSemantics.powerConstruction.eq_def
+private def LegacyCapture.a273 := @Concise.PowerCertificateSemantics.unit_exact_syntax
+private def LegacyCapture.a274 := @Concise.ProductSolution.jointCore_accepted
+private def LegacyCapture.a275 := @Concise.ProjectiveArithmetic.A.eq_1
+private def LegacyCapture.a276 := @Concise.ProjectiveArithmetic.Atom.calibration.sizeOf_spec
+private def LegacyCapture.a277 := @Concise.ProjectiveArithmetic.Atom.left.sizeOf_spec
+private def LegacyCapture.a278 := @Concise.ProjectiveArithmetic.Atom.origin.sizeOf_spec
+private def LegacyCapture.a279 := @Concise.ProjectiveArithmetic.Atom.right.sizeOf_spec
+private def LegacyCapture.a280 := @Concise.ProjectiveArithmetic.Atom.xInfinity.sizeOf_spec
+private def LegacyCapture.a281 := @Concise.ProjectiveArithmetic.Atom.yInfinity.sizeOf_spec
+private def LegacyCapture.a282 := @Concise.ProjectiveArithmetic.B.eq_1
+private def LegacyCapture.a283 := @Concise.ProjectiveArithmetic.Construction.atom.inj
+private def LegacyCapture.a284 := @Concise.ProjectiveArithmetic.Construction.atom.sizeOf_spec
+private def LegacyCapture.a285 := @Concise.ProjectiveArithmetic.Construction.brecOn.eq
+private def LegacyCapture.a286 := @Concise.ProjectiveArithmetic.Construction.join.inj
+private def LegacyCapture.a287 := @Concise.ProjectiveArithmetic.Construction.join.sizeOf_spec
+private def LegacyCapture.a288 := @Concise.ProjectiveArithmetic.Construction.meet.inj
+private def LegacyCapture.a289 := @Concise.ProjectiveArithmetic.Construction.meet.sizeOf_spec
+private def LegacyCapture.a290 := @Concise.ProjectiveArithmetic.I.eq_1
+private def LegacyCapture.a291 := @Concise.ProjectiveArithmetic.Kind.line.sizeOf_spec
+private def LegacyCapture.a292 := @Concise.ProjectiveArithmetic.Kind.point.sizeOf_spec
+private def LegacyCapture.a293 := @Concise.ProjectiveArithmetic.O.eq_1
+private def LegacyCapture.a294 := @Concise.ProjectiveArithmetic.S.eq_1
+private def LegacyCapture.a295 := @Concise.ProjectiveArithmetic.U.eq_1
+private def LegacyCapture.a296 := @Concise.ProjectiveArithmetic.X.eq_1
+private def LegacyCapture.a297 := @Concise.ProjectiveArithmetic.Y.eq_1
+private def LegacyCapture.a298 := @Concise.ProjectiveArithmetic.addConstruction.eq_1
+private def LegacyCapture.a299 := @Concise.ProjectiveArithmetic.addRecipe.eq_1
+private def LegacyCapture.a300 := @Concise.ProjectiveArithmetic.infinity.eq_1
+private def LegacyCapture.a301 := @Concise.ProjectiveArithmetic.mulConstruction.eq_1
+private def LegacyCapture.a302 := @Concise.ProjectiveArithmetic.mulRecipe.eq_1
+private def LegacyCapture.a303 := @Concise.ProjectiveArithmetic.negConstruction.eq_1
+private def LegacyCapture.a304 := @Concise.ProjectiveArithmetic.negRecipe.eq_1
+private def LegacyCapture.a305 := @Concise.ProjectiveArithmetic.raise.eq_1
+private def LegacyCapture.a306 := @Concise.ProjectiveArithmetic.subConstruction.eq_1
+private def LegacyCapture.a307 := @Concise.ProjectiveArithmetic.upper.eq_1
+private def LegacyCapture.a308 := @Concise.ProjectiveArithmetic.xAxis.eq_1
+private def LegacyCapture.a309 := @Concise.ProjectiveArithmetic.yAxis.eq_1
+private def LegacyCapture.a310 := @Concise.ProjectiveReciprocal.divisionConstruction.eq_1
+private def LegacyCapture.a311 := @Concise.ProjectiveReciprocal.negativeDiagonal.eq_1
+private def LegacyCapture.a312 := @Concise.ProjectiveReciprocal.reciprocalConstruction.eq_1
+private def LegacyCapture.a313 := @Concise.ProjectiveReciprocal.reciprocalOrdinate.eq_1
+private def LegacyCapture.a314 := @Concise.ProjectiveReciprocal.reciprocalPivot.eq_1
+private def LegacyCapture.a315 := @Concise.ProjectiveReciprocal.reciprocalRecipe.eq_1
+private def LegacyCapture.a316 := @Concise.ProjectiveReciprocal.verticalUnit.eq_1
+private def LegacyCapture.a317 := @Concise.ProjectorCovariance.coadjoint_lift_independent._simp_1_1
+private def LegacyCapture.a318 := @Concise.ProjectorCovariance.conjugation_lift_independent._simp_1_1
+private def LegacyCapture.a319 := @Concise.SignedIncidenceSolution.jointCore_accepted
+
+/-! Construct a new, empty kernel environment for each family of proofs.
+Collect the subterms from the source environment, which is discarded as
+a source of typing judgments when replay starts. Reject all axiom,
+quotient, partial and unsafe declarations. The kernel itself regenerates
+the constructors and recursors. The audit compares the requested ones.
+-/
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+open Lean
+
+private def named (ns : List Name) : Json :=
+  toJson ((ns.toArray.qsort Name.lt).map Name.toString)
+
+/- The elaborator normalizes private names from different modules to
+the same short name. Submit directly to the type-checking kernel with
+the original full names, including all private module components. -/
+private def checkKernel (input : Std.HashMap Name ConstantInfo) (start : Environment) :
+    IO Environment := do
+  let mut pending : Array (Name × NameSet × Declaration) := #[]
+  for (n, c) in input.toList do
+    let mut deps := c.getUsedConstantsAsSet
+    let decl : Declaration ← match c with
+      | .thmInfo v => pure (.thmDecl v)
+      | .defnInfo v => pure (.defnDecl v)
+      | .opaqueInfo v => pure (.opaqueDecl v)
+      | .inductInfo v => do
+        if v.all.head? != some n then continue
+        deps := {}
+        let mut types := #[]
+        for name in v.all do
+          let info := input[name]!.inductiveVal!
+          let mut ctors := #[]
+          for dep in info.type.getUsedConstants do deps := deps.insert dep
+          for key in info.ctors do
+            let typ := input[key]!.type
+            for dep in typ.getUsedConstants do deps := deps.insert dep
+            ctors := ctors.push ({ name := key, type := typ } : Constructor)
+          types := types.push ({ name, type := info.type, ctors := ctors.toList } : InductiveType)
+        for name in v.all do deps := deps.erase name
+        pure (.inductDecl v.levelParams v.numParams types.toList false)
+      | .ctorInfo _ | .recInfo _ => continue
+      | _ => throw (IO.userError s!"Unsupported {n}")
+    pending := pending.push (n, deps, decl)
+  let mut k := start.toKernelEnv
+  while !pending.isEmpty do
+    let mut todo := #[]
+    for (n, deps, decl) in pending do
+      if deps.toList.all (fun m => (k.find? m).isSome) then
+        match k.addDeclCore 0 decl none with
+        | .ok after => k := after
+        | .error ex => throw (IO.userError s!"Kernel rejected {n}: {← ex.toMessageData {} |>.toString}")
+      else
+        todo := todo.push (n, deps, decl)
+    if todo.size == pending.size then
+      for (n, deps, decl) in todo do
+        if let .inductDecl .. := decl then
+          IO.println s!"Blocked {n} on {deps.toList.filter (fun m => (k.find? m).isNone)}"
+      throw (IO.userError s!"Unresolved kernel dependencies for {todo[0]!.1} ({todo.size} pending)")
+    pending := todo
+  return Environment.ofKernelEnv k
+
+private def kindOf : ConstantInfo → String
+  | .thmInfo _ => "theorem"
+  | .defnInfo _ => "definition"
+  | .inductInfo _ => "inductive"
+  | .ctorInfo _ => "constructor"
+  | .recInfo _ => "recursor"
+  | .axiomInfo _ => "axiom"
+  | .quotInfo _ => "quotient"
+  | .opaqueInfo _ => "opaque"
+
+private def source? (env : Environment) (n : Name) : Option Name := do
+  let some i := env.getModuleIdxFor? n |
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.fold_record, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.fold_write, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.contact_register].contains n then some `Recording else some `LegacyGenerated
+  return env.header.moduleNames[i]!
+
+private def allowedEnergy : List Name := []
+
+private def forbidden (n : Name) : Bool :=
+  n.toString.contains "LegacyCapture" || n == `sorryAx
+
+private def directRoot := `Concise.CompatibleCertificate.Expr.brecOn.eq
+
+private def forbiddenDirect (n : Name) : Bool :=
+  let u := privateToUserName n
+  [`Classical.choice, `Quot.sound, `propext,
+   `Concise.FieldModel, `Concise.ClaudeModel].any (fun p => p.isPrefixOf u)
+
+/- A module can occur on the import path without contributing to a proof.
+Check the actual owner of every constant in the transitive closure, including
+private helpers and declarations whose namespace spans multiple modules. -/
+private def collectChecked (env : Environment) (roots : List Name) (blocked : Array Name)
+    (direct : Bool) : IO (Std.HashMap Name ConstantInfo × NameSet) := do
+  let mut closure : CollectAxioms.State := {}
+  for r in roots do
+    let (_, next) := ((CollectAxioms.collect r).run env).run closure
+    unless next.axioms.isEmpty do throw (IO.userError s!"Axioms in {r}: {next.axioms}")
+    closure := next
+  let mut input : Std.HashMap Name ConstantInfo := {}
+  let mut owners : NameSet := {}
+  for n in closure.visited.toList do
+    let some c := env.checked.get.find? n | throw (IO.userError s!"Missing {n}")
+    let some m := source? env n | throw (IO.userError s!"Unknown source module for {n}")
+    if m.toString.startsWith "Energy" && !allowedEnergy.contains m then
+      throw (IO.userError s!"Unexpected energy law {n} from {m}")
+    if blocked.contains m || forbidden m then
+      throw (IO.userError s!"Rejected dependency {n} from module {m}")
+    if direct && forbiddenDirect n then
+      throw (IO.userError s!"Rejected direct selection dependency {n} from module {m}")
+    owners := owners.insert m
+    if forbidden n || c.isAxiom || c.isUnsafe || c.isPartial then
+      throw (IO.userError s!"Rejected dependency {n}")
+    if let .quotInfo _ := c then throw (IO.userError s!"Quotient primitive {n}")
+    input := input.insert n c
+  return (input, owners)
+
+private def moduleList (path : String) : IO (Array Name) := do
+  let names := ((← IO.FS.lines path).map (fun s => s.trimAscii.toString))
+    |>.filter (fun s => !s.isEmpty) |>.map String.toName
+  if names.isEmpty || names.contains Name.anonymous || names.toList.eraseDups.length != names.size then
+    throw (IO.userError s!"Expected a nonempty list of distinct modules in {path}")
+  return names
+
+open Elab Command in
+run_cmd do
+  let env ← getEnv
+  let blocked ← moduleList "forbidden.txt"
+  for m in env.header.moduleNames do
+    if forbidden m || (m.toString.startsWith "Energy" && !allowedEnergy.contains m) then
+      throwError "Unexpected import {m}"
+  let names : Array Name := #[`Concise.CompatibleCertificate.Expr.brecOn.eq, `Concise.CompatibleCertificate.Expr.join.inj, `Concise.CompatibleCertificate.Expr.join.sizeOf_spec, `Concise.CompatibleCertificate.Expr.meet.inj, `Concise.CompatibleCertificate.Expr.meet.sizeOf_spec, `Concise.CompatibleCertificate.Expr.select.inj, `Concise.CompatibleCertificate.Expr.select.sizeOf_spec, `Concise.CompatibleCertificate.atomCertificate.eq_1, `Concise.CompatibleCertificate.atomEquality.eq_1, `Concise.CompatibleCertificate.bit.eq_1, `Concise.CompatibleCertificate.bit.eq_2, `Concise.CompatibleCertificate.bit.eq_3, `Concise.CompatibleCertificate.bit.eq_def, `Concise.CompatibleCertificate.certificate.eq_1, `Concise.CompatibleCertificate.distributeLeft.eq_1, `Concise.CompatibleCertificate.distributeRight.eq_1, `Concise.CompatibleCertificate.dualLeft.eq_1, `Concise.CompatibleCertificate.dualRight.eq_1, `Concise.CompatibleCertificate.equalityFormula._proof_1, `Concise.CompatibleCertificate.equalityFormula._proof_2, `Concise.CompatibleCertificate.equalityFormula._proof_3, `Concise.CompatibleCertificate.equalityFormula.eq_1, `Concise.CompatibleCertificate.polarity.eq_1, `Concise.CompatibleCertificate.polarity.eq_2, `Concise.CompatibleCertificate.polarity.eq_3, `Concise.CompatibleCertificate.polarity.eq_4, `Concise.CompatibleCertificate.polarity.eq_5, `Concise.CompatibleCertificate.polarity.eq_6, `Concise.CompatibleCertificate.polarity.eq_def, `Concise.CompatibleCertificate.support.eq_1, `Concise.CompatibleCertificate.witness.eq_1, `Concise.CompatibleCertificate.witness.eq_2, `Concise.CompatibleCertificate.witness.eq_3, `Concise.CompatibleCertificate.witness.eq_def, `Concise.ConstructiveCertifiedSoundness.encoded_sound, `Concise.ConstructiveCodecs.checkTraceProofCode.eq_1, `Concise.ConstructiveCodecs.decodeAProofFuel.eq_1, `Concise.ConstructiveCodecs.decodeAProofFuel.eq_2, `Concise.ConstructiveCodecs.decodeAProofFuel.eq_def, `Concise.ConstructiveCodecs.decodeATermFuel.eq_1, `Concise.ConstructiveCodecs.decodeATermFuel.eq_2, `Concise.ConstructiveCodecs.decodeATermFuel.eq_def, `Concise.ConstructiveCodecs.decodeEquation.eq_1, `Concise.ConstructiveCodecs.decodeNFormulaFuel.eq_1, `Concise.ConstructiveCodecs.decodeNFormulaFuel.eq_2, `Concise.ConstructiveCodecs.decodeNFormulaFuel.eq_def, `Concise.ConstructiveCodecs.decodeNProofFuel.eq_1, `Concise.ConstructiveCodecs.decodeNProofFuel.eq_2, `Concise.ConstructiveCodecs.decodeNProofFuel.eq_def, `Concise.ConstructiveCodecs.decodeTraceChildrenFuel.eq_1, `Concise.ConstructiveCodecs.decodeTraceChildrenFuel.eq_2, `Concise.ConstructiveCodecs.decodeTraceChildrenFuel.eq_def, `Concise.ConstructiveCodecs.decodeTraceProofFuel.eq_1, `Concise.ConstructiveCodecs.decodeTraceProofFuel.eq_2, `Concise.ConstructiveCodecs.decodeTraceProofFuel.eq_def, `Concise.ConstructiveCompleteness.children_from_derivations, `Concise.ConstructiveCompleteness.infer_closed_of_values, `Concise.ConstructiveEncoders.children_cons, `Concise.ConstructiveEncoders.children_nil, `Concise.ConstructiveEncoders.encode_base, `Concise.ConstructiveEncoders.encode_bounded, `Concise.ConstructiveEncoders.encode_closed, `Concise.ConstructiveEncoders.encode_conj, `Concise.ConstructiveEncoders.encode_exists, `Concise.ConstructiveEncoders.encode_left, `Concise.ConstructiveEncoders.encode_right, `Concise.ConstructiveRoundtrip.add_mul, `Concise.ConstructiveRoundtrip.amgm_left_expand, `Concise.ConstructiveRoundtrip.amgm_right_expand, `Concise.ConstructiveRoundtrip.arithmetic_amgm, `Concise.ConstructiveRoundtrip.code_child_lt, `Concise.ConstructiveRoundtrip.decodeATermFuel_encode, `Concise.ConstructiveRoundtrip.decodeATerm_encode, `Concise.ConstructiveRoundtrip.decodeEquation_encode, `Concise.ConstructiveRoundtrip.decodeNFormulaFuel_encode, `Concise.ConstructiveRoundtrip.decodeNFormula_encode, `Concise.ConstructiveRoundtrip.div_go_congr, `Concise.ConstructiveRoundtrip.div_small, `Concise.ConstructiveRoundtrip.div_unroll, `Concise.ConstructiveRoundtrip.division_decomposition, `Concise.ConstructiveRoundtrip.half_lt, `Concise.ConstructiveRoundtrip.half_upper, `Concise.ConstructiveRoundtrip.initial_sqrt_guess_upper, `Concise.ConstructiveRoundtrip.le_add_witness, `Concise.ConstructiveRoundtrip.log2_upper, `Concise.ConstructiveRoundtrip.log_fuel_upper, `Concise.ConstructiveRoundtrip.mod_go_congr, `Concise.ConstructiveRoundtrip.mod_small, `Concise.ConstructiveRoundtrip.mod_unroll, `Concise.ConstructiveRoundtrip.modcore_eq_mod, `Concise.ConstructiveRoundtrip.modcore_small, `Concise.ConstructiveRoundtrip.modcore_unroll, `Concise.ConstructiveRoundtrip.mul_assoc, `Concise.ConstructiveRoundtrip.mul_le_from_div, `Concise.ConstructiveRoundtrip.mul_self_strict, `Concise.ConstructiveRoundtrip.newton_go_congr, `Concise.ConstructiveRoundtrip.newton_go_eq_iter, `Concise.ConstructiveRoundtrip.newton_upper, `Concise.ConstructiveRoundtrip.one_shiftLeft, `Concise.ConstructiveRoundtrip.pair_left_le, `Concise.ConstructiveRoundtrip.pair_right_le, `Concise.ConstructiveRoundtrip.pow_add, `Concise.ConstructiveRoundtrip.quotient_upper, `Concise.ConstructiveRoundtrip.self_le_square, `Concise.ConstructiveRoundtrip.shift_left_eq, `Concise.ConstructiveRoundtrip.sqrt_iter_lower, `Concise.ConstructiveRoundtrip.sqrt_iter_unroll, `Concise.ConstructiveRoundtrip.sqrt_iter_upper, `Concise.ConstructiveRoundtrip.sqrt_lower, `Concise.ConstructiveRoundtrip.sqrt_square_band, `Concise.ConstructiveRoundtrip.sqrt_unique, `Concise.ConstructiveRoundtrip.sqrt_unique_of_upper, `Concise.ConstructiveRoundtrip.sqrt_upper, `Concise.ConstructiveRoundtrip.sqrt_upper_of_initial, `Concise.ConstructiveRoundtrip.square_add_one, `Concise.ConstructiveRoundtrip.square_add_two, `Concise.ConstructiveRoundtrip.square_mul, `Concise.ConstructiveRoundtrip.sub_add_of_le, `Concise.ConstructiveRoundtrip.sub_added_left, `Concise.ConstructiveRoundtrip.sub_added_right, `Concise.ConstructiveRoundtrip.tagged_div, `Concise.ConstructiveRoundtrip.tagged_mod, `Concise.ConstructiveRoundtrip.two_mul, `Concise.ConstructiveRoundtrip.unpair_pair, `Concise.ConstructiveScope.Supported.brecOn, `Concise.ConstructiveScope.children_from_derivations, `Concise.ConstructiveScope.formulaClosed.eq_1, `Concise.ConstructiveScope.formulaClosed_iff, `Concise.ConstructiveScope.formulaNodes.eq_1, `Concise.ConstructiveScope.formulaNodes.eq_2, `Concise.ConstructiveScope.formulaNodes.eq_3, `Concise.ConstructiveScope.formulaNodes.eq_4, `Concise.ConstructiveScope.formulaNodes.eq_5, `Concise.ConstructiveScope.formulaNodes.eq_def, `Concise.ConstructiveScope.formulaRegisters.eq_1, `Concise.ConstructiveScope.formulaRegisters.eq_2, `Concise.ConstructiveScope.formulaRegisters.eq_3, `Concise.ConstructiveScope.formulaRegisters.eq_4, `Concise.ConstructiveScope.formulaRegisters.eq_5, `Concise.ConstructiveScope.formulaRegisters.eq_def, `Concise.ConstructiveScope.infer_closed_of_values, `Concise.ConstructiveScope.isEmpty_iff, `Concise.ConstructiveScope.mem_cons_iff, `Concise.ConstructiveScope.mem_removeRegister, `Concise.ConstructiveScope.member_iff, `Concise.ConstructiveScope.not_member_iff, `Concise.ConstructiveScope.or_true_iff, `Concise.ConstructiveScope.removeRegister.eq_1, `Concise.ConstructiveScope.removeRegister.eq_2, `Concise.ConstructiveScope.removeRegister.eq_def, `Concise.ConstructiveScope.termClosed_iff, `Concise.ConstructiveScope.termRegisters.eq_1, `Concise.ConstructiveScope.termRegisters.eq_2, `Concise.ConstructiveScope.termRegisters.eq_3, `Concise.ConstructiveScope.termRegisters.eq_4, `Concise.ConstructiveScope.termRegisters.eq_def, `Concise.ConstructiveScope.traceSupported.match_1.congr_eq_1, `Concise.ConstructiveScope.traceSupported.match_1.congr_eq_2, `Concise.ConstructiveScope.traceSupported.match_1.congr_eq_3, `Concise.ConstructiveScope.traceSupported.match_1.congr_eq_4, `Concise.ConstructiveScope.traceSupported.match_1.congr_eq_5, `Concise.ConstructiveScope.traceSupported.match_1.congr_eq_6, `Concise.ConstructiveScope.traceSupported.match_1.congr_eq_7, `Concise.ConstructiveScope.traceSupported.match_1.congr_eq_8, `Concise.ConstructiveSoundness.accepted_iff_infer, `Concise.ConstructiveSoundness.and_true, `Concise.ConstructiveSoundness.arithmetic_sound, `Concise.ConstructiveSoundness.bind_some, `Concise.ConstructiveSoundness.bounded_order_intro, `Concise.ConstructiveSoundness.check_sound, `Concise.ConstructiveSoundness.checked_pair, `Concise.ConstructiveSoundness.eval_closed, `Concise.ConstructiveSoundness.eval_congr, `Concise.ConstructiveSoundness.eval_substitution, `Concise.ConstructiveSoundness.formula_congr, `Concise.ConstructiveSoundness.formula_sound, `Concise.ConstructiveSoundness.formula_substitution, `Concise.ConstructiveSoundness.if_some, `Concise.ConstructiveSoundness.le_add_witness, `Concise.ConstructiveSoundness.less_closed_elim, `Concise.ConstructiveSoundness.raw_acceptance_sound, `Concise.ConstructiveSoundness.raw_sound, `Concise.ConstructiveSoundness.trace_sound, `Concise.ConstructiveTraceChecker.check.eq_1, `Concise.ConstructiveTraceChecker.children_cons, `Concise.ConstructiveTraceChecker.children_nil, `Concise.ConstructiveTraceChecker.infer_base, `Concise.ConstructiveTraceChecker.infer_bounded, `Concise.ConstructiveTraceChecker.infer_closed, `Concise.ConstructiveTraceChecker.infer_conj, `Concise.ConstructiveTraceChecker.infer_exists, `Concise.ConstructiveTraceChecker.infer_left, `Concise.ConstructiveTraceChecker.infer_right, `Concise.ConstructiveTreeChecker.checkClosedConstructive.eq_1, `Concise.ConstructiveTreeChecker.checkClosedNeConstructive.eq_1, `Concise.ConstructiveTreeChecker.checkNProofTreeConstructive.eq_1, `Concise.ConstructiveTreeChecker.inferAProofConstructive.eq_1, `Concise.ConstructiveTreeChecker.inferAProofConstructive.eq_2, `Concise.ConstructiveTreeChecker.inferAProofConstructive.eq_3, `Concise.ConstructiveTreeChecker.inferAProofConstructive.eq_4, `Concise.ConstructiveTreeChecker.inferAProofConstructive.eq_5, `Concise.ConstructiveTreeChecker.inferAProofConstructive.eq_6, `Concise.ConstructiveTreeChecker.inferAProofConstructive.eq_7, `Concise.ConstructiveTreeChecker.inferAProofConstructive.eq_8, `Concise.ConstructiveTreeChecker.inferAProofConstructive.eq_def, `Concise.ConstructiveTreeChecker.inferNProofConstructive.eq_1, `Concise.ConstructiveTreeChecker.inferNProofConstructive.eq_2, `Concise.ConstructiveTreeChecker.inferNProofConstructive.eq_3, `Concise.ConstructiveTreeChecker.inferNProofConstructive.eq_4, `Concise.ConstructiveTreeChecker.inferNProofConstructive.eq_5, `Concise.ConstructiveTreeChecker.inferNProofConstructive.eq_6, `Concise.ConstructiveTreeChecker.inferNProofConstructive.eq_7, `Concise.ConstructiveTreeChecker.inferNProofConstructive.eq_def, `Concise.ConstructiveWitness.accepted_encoded_structural, `Concise.ConstructiveWitness.check_encoded, `Concise.ConstructiveWitness.decodeAProofFuel_encode, `Concise.ConstructiveWitness.decodeAProof_encode, `Concise.ConstructiveWitness.decodeNProofFuel_encode, `Concise.ConstructiveWitness.decodeNProof_encode, `Concise.ConstructiveWitness.decodeTraceChildrenFuel_encode, `Concise.ConstructiveWitness.decodeTraceProofFuel_encode, `Concise.ConstructiveWitness.decode_children_encoded, `Concise.ConstructiveWitness.decode_encoded, `Concise.CubicCertificate.claimedCoefficient.eq_1, `Concise.CubicCertificate.coefficientCertificates.eq_1, `Concise.CubicCertificate.coefficientCertificates.eq_2, `Concise.CubicCertificate.coefficientCertificates.eq_def, `Concise.CubicCertificate.coefficientEquation.eq_1, `Concise.CubicCertificate.coefficientFormulas.eq_1, `Concise.CubicCertificate.coefficientFormulas.eq_2, `Concise.CubicCertificate.coefficientFormulas.eq_def, `Concise.CubicCertificate.countTerm.eq_1, `Concise.CubicCertificate.countTerm.eq_2, `Concise.CubicCertificate.countTerm.eq_def, `Concise.CubicCheckerBridge.proof.eq_1, `Concise.CubicCheckerBridge.proof.eq_2, `Concise.CubicCheckerBridge.proof.eq_3, `Concise.CubicCheckerBridge.proof.eq_def, `Concise.CubicCheckerBridge.sentence.eq_1, `Concise.CubicCheckerBridge.sentence.eq_2, `Concise.CubicCheckerBridge.sentence.eq_def, `Concise.CubicCheckerBridge.sentence_injective, `Concise.CubicCheckerBridge.term.eq_1, `Concise.CubicCheckerBridge.term.eq_2, `Concise.CubicCheckerBridge.term.eq_def, `Concise.CubicCheckerBridge.term_injective, `Concise.CubicSolution.compact_kernel_of_accepted._simp_1_1, `Concise.FieldIncidenceSolution.jointCore_accepted, `Concise.IncidenceCoordinates.addition_exact_syntax, `Concise.IncidenceCoordinates.geometryAtom.eq_1, `Concise.IncidenceCoordinates.geometryAtom.eq_2, `Concise.IncidenceCoordinates.geometryAtom.eq_3, `Concise.IncidenceCoordinates.geometryAtom.eq_4, `Concise.IncidenceCoordinates.geometryAtom.eq_5, `Concise.IncidenceCoordinates.geometryAtom.eq_6, `Concise.IncidenceCoordinates.multiplication_exact_syntax, `Concise.IncidenceNegSubCoordinates.negation_exact_syntax, `Concise.IncidenceNegSubCoordinates.subtraction_exact_syntax, `Concise.IncidenceReciprocalCoordinates.division_exact_syntax, `Concise.IncidenceReciprocalCoordinates.reciprocal_exact_syntax, `Concise.IncidenceSolution.jointCore_accepted, `Concise.KernelFromCore.compact_kernel._simp_1_1, `Concise.NativeCompanionMembership.code_accepted, `Concise.NativeEqualitySemantics.lookup_mem, `Concise.NativeExpansionMembership.code_accepted, `Concise.NativeFrameKernelMembership.code_accepted, `Concise.NativeGeometrySemantics.rationalAdd_guards, `Concise.NativeKernelReturnMembership.code_accepted, `Concise.NativeQuadranceMembership.code_accepted, `Concise.NoncompactPairing.opposite_scales_in_ball._simp_1_1, `Concise.PowerCertificateSemantics.powerConstruction.eq_1, `Concise.PowerCertificateSemantics.powerConstruction.eq_2, `Concise.PowerCertificateSemantics.powerConstruction.eq_def, `Concise.PowerCertificateSemantics.unit_exact_syntax, `Concise.ProductSolution.jointCore_accepted, `Concise.ProjectiveArithmetic.A.eq_1, `Concise.ProjectiveArithmetic.Atom.calibration.sizeOf_spec, `Concise.ProjectiveArithmetic.Atom.left.sizeOf_spec, `Concise.ProjectiveArithmetic.Atom.origin.sizeOf_spec, `Concise.ProjectiveArithmetic.Atom.right.sizeOf_spec, `Concise.ProjectiveArithmetic.Atom.xInfinity.sizeOf_spec, `Concise.ProjectiveArithmetic.Atom.yInfinity.sizeOf_spec, `Concise.ProjectiveArithmetic.B.eq_1, `Concise.ProjectiveArithmetic.Construction.atom.inj, `Concise.ProjectiveArithmetic.Construction.atom.sizeOf_spec, `Concise.ProjectiveArithmetic.Construction.brecOn.eq, `Concise.ProjectiveArithmetic.Construction.join.inj, `Concise.ProjectiveArithmetic.Construction.join.sizeOf_spec, `Concise.ProjectiveArithmetic.Construction.meet.inj, `Concise.ProjectiveArithmetic.Construction.meet.sizeOf_spec, `Concise.ProjectiveArithmetic.I.eq_1, `Concise.ProjectiveArithmetic.Kind.line.sizeOf_spec, `Concise.ProjectiveArithmetic.Kind.point.sizeOf_spec, `Concise.ProjectiveArithmetic.O.eq_1, `Concise.ProjectiveArithmetic.S.eq_1, `Concise.ProjectiveArithmetic.U.eq_1, `Concise.ProjectiveArithmetic.X.eq_1, `Concise.ProjectiveArithmetic.Y.eq_1, `Concise.ProjectiveArithmetic.addConstruction.eq_1, `Concise.ProjectiveArithmetic.addRecipe.eq_1, `Concise.ProjectiveArithmetic.infinity.eq_1, `Concise.ProjectiveArithmetic.mulConstruction.eq_1, `Concise.ProjectiveArithmetic.mulRecipe.eq_1, `Concise.ProjectiveArithmetic.negConstruction.eq_1, `Concise.ProjectiveArithmetic.negRecipe.eq_1, `Concise.ProjectiveArithmetic.raise.eq_1, `Concise.ProjectiveArithmetic.subConstruction.eq_1, `Concise.ProjectiveArithmetic.upper.eq_1, `Concise.ProjectiveArithmetic.xAxis.eq_1, `Concise.ProjectiveArithmetic.yAxis.eq_1, `Concise.ProjectiveReciprocal.divisionConstruction.eq_1, `Concise.ProjectiveReciprocal.negativeDiagonal.eq_1, `Concise.ProjectiveReciprocal.reciprocalConstruction.eq_1, `Concise.ProjectiveReciprocal.reciprocalOrdinate.eq_1, `Concise.ProjectiveReciprocal.reciprocalPivot.eq_1, `Concise.ProjectiveReciprocal.reciprocalRecipe.eq_1, `Concise.ProjectiveReciprocal.verticalUnit.eq_1, `Concise.ProjectorCovariance.coadjoint_lift_independent._simp_1_1, `Concise.ProjectorCovariance.conjugation_lift_independent._simp_1_1, `Concise.SignedIncidenceSolution.jointCore_accepted]
+  let mods := (names.filterMap (source? env)).toList.eraseDups.toArray
+  let mut rows := #[]
+  let mut proofs : Array Name := #[]
+  let mut types : Std.HashMap Name String := {}
+  for n in names.qsort Name.lt do
+    let some c := env.checked.get.find? n | throwError "Missing owned declaration {n}"
+    let some m := source? env n | throwError "Missing source module for {n}"
+    if c.isAxiom || forbidden n then throwError "Rejected owned declaration {n}"
+    let k := kindOf c
+    let fields := [("name", toJson n.toString), ("module", toJson m.toString), ("kind", toJson k)]
+    let axes ← collectAxioms n
+    unless axes.isEmpty do throwError "Axioms in {n}: {axes}"
+    let isProof := k == "theorem"
+    if isProof then proofs := proofs.push n
+    let statement ← liftTermElabM do
+      withOptions (fun opt => opt.setBool `pp.proofs true) do
+        return (← Meta.ppExpr c.type).pretty 110
+    types := types.insert n statement
+    rows := rows.push (Json.mkObj (fields ++ [("type", toJson statement),
+      ("is_theorem", toJson isProof), ("axioms", named axes.toList)]))
+  unless rows.size == names.size do throwError "Incomplete ownership inventory"
+  IO.println s!"Verified {rows.size} declarations including {proofs.size} theorem roots in {mods.size} modules"
+
+  unless proofs.size == 320 && types.size == 320 do throwError "Wrong root inventory"
+  let (input, owners) ← collectChecked env (types.keys ++ [`Concise.FieldModel.early_constructed, `Concise.FieldModel.verify_proof, `Concise.FieldModel.early_complex, `Concise.FieldModel.record_temperature, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.record_early, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Release.record, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.contact_register]) blocked false
+  let proofNames := input.toList.filterMap fun (n,c) =>
+    match c with
+    | .thmInfo _ => some n
+    | _ => none
+  let mut inds : List Name := []
+  for (n, c) in input.toList do
+    if let .inductInfo i := c then
+      inds := n :: inds
+      for m in i.all ++ i.ctors do
+        unless input.contains m do throwError s!"Incomplete family {n}, missing {m}"
+  let start ← mkEmptyEnvironment 0
+  unless start.constants.toList.isEmpty && start.header.moduleNames.isEmpty &&
+      start.header.trustLevel == 0 do throwError "Expected empty environment"
+  let checked ← checkKernel input start
+  unless checked.header.moduleNames.isEmpty && checked.header.trustLevel == 0 do
+    throwError "Unexpected kernel configuration"
+  for (n, c) in input.toList do
+    let some d := checked.checked.get.find? n | throwError s!"Not replayed {n}"
+    match c, d with
+    | .ctorInfo a, .ctorInfo b => unless a == b do throwError s!"Constructor {n}"
+    | .recInfo a, .recInfo b => unless a == b do throwError s!"Recursor {n}"
+    | .ctorInfo _, _ | .recInfo _, _ => throwError s!"Wrong kind {n}"
+    | _, _ => pure ()
+    unless kindOf c == kindOf d && c.type == d.type && c.levelParams == d.levelParams &&
+        c.value? true == d.value? true do throwError s!"Changed constant {n}"
+  let mut generated := []
+  for (n, c) in checked.constants.toList do
+    if !input.contains n then
+      match c with
+      | .recInfo _ => generated := n :: generated
+      | _ => throwError s!"Unexpected additional declaration {n}"
+  unless checked.constants.toList.length == input.size + generated.length do
+    throwError "Unexpected kernel size"
+  let mut entries := #[]
+  let mut external := #[]
+  let (legacy, legacyOwners) ← collectChecked env types.keys blocked false
+  for n in input.keys.toArray.qsort Name.lt do
+    let some m := source? env n | throwError "Unknown owner {n}"
+    let c := input[n]!
+    if m.toString.startsWith "Drk" || m.toString.startsWith "Mathlib" then
+      let signature ← liftTermElabM do
+        withOptions (fun opt => opt.setBool `pp.proofs true) do
+          return (← Meta.ppExpr c.type).pretty 110
+      external := external.push (toJson #[n.toString, m.toString, kindOf c,signature])
+    entries := entries.push (toJson #[n.toString, m.toString, kindOf c])
+  let report := Json.mkObj [("rows", Json.arr rows), ("external",Json.arr external), ("legacy",named legacy.keys), ("legacyOwners",named legacyOwners.toList), ("entries", Json.arr entries),
+    ("imports",toJson checked.header.moduleNames.size),("trust",toJson checked.header.trustLevel.toNat),
+    ("theorems",toJson proofs.size),("declarations",toJson input.size),
+    ("checked",toJson checked.constants.toList.length),("generated",named generated),
+    ("proofs",toJson proofNames.length),("owners",named owners.toList),
+    ("excluded",toJson (blocked.map Name.toString)),("source_imports",named env.header.moduleNames.toList)]
+  IO.println ("LEGACY_REPORT " ++ report.compress)
+  IO.println s!"Replayed {input.size} submitted declarations with {proofNames.length} proofs and {generated.length} additional recursors"
+  IO.println s!"Checked {checked.constants.toList.length} declarations at trust level zero."
+  let roots := proofs
+  let allProofs := proofNames.length
+  let some (.thmInfo original) := input[directRoot]? | throwError "Missing control"
+  let bad := Declaration.thmDecl {original with name := `ReversalChecked.bad, value := mkSort .zero}
+  match checked.toKernelEnv.addDeclCore 0 bad none with
+  | .ok _ => throwError "Invalid control passed"
+  | .error _ => IO.println "Corrupted proof rejected"
+  -- Rebuild the receipts from the checked environment independently in each pass.
+  for early in [false, true] do
+    let mut recorded : List Name := []
+    let mut universal : List Name := []
+    let mut k := checked.toKernelEnv
+    let rule := if early then `Concise.FieldModel.early_constructed else `Concise.FieldModel.verify_proof
+    let some (.thmInfo rv) := k.find? rule | throwError "Missing recording theorem"
+    unless rv.levelParams.isEmpty do throwError "Polymorphic recording theorem"
+    let bit := if early then `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.Early else `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.VerifiedBit
+    let full := if early then `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.record_early else `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Release.record
+    let some (.thmInfo sv) := k.find? full | throwError "Bad solution rule"
+    unless sv.levelParams.isEmpty do throwError "Polymorphic solution rule"
+    let mut idx := 0
+    for n in input.keys.toArray.qsort Name.lt do
+      let some (.thmInfo v) := k.find? n | continue
+      let arg := mkConst n (v.levelParams.map Level.param)
+      let value := mkApp2 (mkConst rule) v.type arg
+      let applied := rv.type.bindingBody!.instantiate1 v.type
+      let ty := applied.bindingBody!.instantiate1 arg
+      unless ty.isAppOfArity bit 3 && ty.appArg! == v.type &&
+          ty.appFn!.appArg!.isConstOf `Concise.FieldModel.constructedTable do
+        throwError s!"Unexpected membership type for {n}"
+      let name := Name.num `ReversalChecked.membership idx
+      let decl : Declaration := .thmDecl {name, levelParams := v.levelParams, type := ty, value}
+      match k.addDeclCore 0 decl none with
+      | .ok after => k := after
+      | .error ex => throwError s!"Recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+      recorded := n :: recorded
+      let model := if early then `Concise.FieldModel.early_complex else `Concise.FieldModel.record_temperature
+      let some (.thmInfo mv) := k.find? model | throwError "Missing model rule"
+      let mt := (mv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+      unless mt.isAppOfArity bit 3 && mt.appArg! == v.type &&
+          mt.appFn!.appArg!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries 2 &&
+          mt.appFn!.appArg!.appArg!.isAppOfArity `Concise.FieldModel.compactPoint 2 do
+        throwError s!"Incorrect model table for {n}"
+      let note : Declaration := .thmDecl {
+        name := Name.num `ReversalChecked.complex idx
+        levelParams := v.levelParams, type := mt, value := mkApp2 (mkConst model) v.type arg }
+      match k.addDeclCore 0 note none with
+      | .ok after => k := after
+      | .error _ => throwError s!"Model recording rejected for {n}"
+      -- Instantiate the result for every table passing WholeComparison.
+      -- The proof argument is the original theorem, never its fixed-table receipt.
+      let sol := (sv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+      let mut body := sol
+      for i in [:3] do
+        unless body.isForall do throwError s!"Missing solution binder for {n}"
+        if i == 2 then
+          unless body.bindingDomain!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison 2 &&
+              body.bindingDomain!.appArg! == mkBVar 0 do
+            throwError "Unexpected universal premise"
+        body := body.bindingBody!
+      unless body.isAppOfArity bit 3 && body.appArg! == v.type &&
+          body.appFn!.appArg! == mkBVar 1 && body.appFn!.appFn!.appArg! == mkBVar 2 do
+        throwError s!"Incorrect solution attribution for {n}"
+      let check : Declaration := .thmDecl {
+        name := Name.num `ReversalChecked.everyRealization idx
+        levelParams := v.levelParams
+        type := sol
+        value := mkApp2 (mkConst full) v.type arg }
+      match k.addDeclCore 0 check none with
+      | .ok after => k := after
+      | .error ex => throwError s!"Universal recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+      universal := n :: universal
+      idx := idx + 1
+    unless recorded.length == allProofs && roots.all (fun n => recorded.contains n) do
+      throwError "Missing theorem membership"
+    unless universal == recorded do throwError "Unequal membership scopes"
+    unless k.constants.toList.length == checked.constants.toList.length + 2 * recorded.length + universal.length do
+      throwError "Unexpected post-recording kernel size"
+    let scope := if early then "first-step and all radial fixed-state" else "verified-bit"
+    IO.println s!"Verified {recorded.length} {scope} memberships each on the constructed table, on the countable complex model and universally under WholeComparison"
+
+  -- Check a universal finite-depth instance for each original theorem, including the recording rule.
+  let mut kernel := checked.toKernelEnv
+  let rule := `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.contact_register
+  let some (.thmInfo fv) := kernel.find? rule | throwError "Missing finite recording theorem"
+  unless fv.levelParams.isEmpty do throwError "Unexpected finite recording universes"
+  let mut count := 0
+  for n in input.keys.toArray.qsort Name.lt do
+    let some (.thmInfo v) := kernel.find? n | continue
+    let arg := mkConst n (v.levelParams.map Level.param)
+    let ty := (fv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+    let mut body := ty
+    for i in [:4] do
+      unless body.isForall do throwError s!"Missing finite recording binder for {n}"
+      if i == 2 then
+        unless body.bindingDomain!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison 2 &&
+            body.bindingDomain!.appArg! == mkBVar 0 &&
+            body.bindingDomain!.appFn!.appArg! == mkBVar 1 do
+          throwError "Unexpected condition"
+      if i == 3 then
+        unless body.bindingDomain!.isConstOf `Nat do throwError "Expected finite depth"
+      body := body.bindingBody!
+    unless body.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.fold_record 4 && body.appArg! == v.type &&
+        body.appFn!.appArg! == mkBVar 0 && body.appFn!.appFn!.appArg! == mkBVar 2 &&
+        body.appFn!.appFn!.appFn!.appArg! == mkBVar 3 do
+      throwError s!"Bad finite recording attribution for {n}"
+    let decl : Declaration := .thmDecl {
+      name := Name.num `ReversalChecked.allDepths count
+      levelParams := v.levelParams
+      type := ty
+      value := mkApp2 (mkConst rule) v.type arg }
+    match kernel.addDeclCore 0 decl none with
+    | .ok after => kernel := after
+    | .error ex => throwError s!"Finite recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+    count := count + 1
+  unless count == allProofs && kernel.constants.toList.length == checked.constants.toList.length + count do
+    throwError "Incomplete finite recording"
+  IO.println s!"Verified {count} finite-depth memberships each universally under WholeComparison"
