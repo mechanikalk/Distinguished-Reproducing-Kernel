@@ -1,0 +1,31 @@
+ReturnOrbitBoth.lean:53:41: error: Application type mismatch: The argument
+  cf_of_base g.left
+has type
+  cf_seed P e o N
+but is expected to have type
+  uc_base P e o ?m.147
+in the application
+  cf_calibrated (cf_of_base g.left)
+ReturnOrbitBoth.lean:46:94: error: unsolved goals
+X : Type
+K : X → X → X → Prop
+e o : X
+N P : X → X → Prop
+L : X → X → X → Prop
+g : uc_process P e o N
+k : Equivalent P (Links K)
+l : Agree L (Dual P e false)
+p : Equivalent (po_flip P o) (Links (Dual P e false))
+opp : Equivalent (po_flip P o) (Links L)
+first : uc_base (Links K) e o N
+second : cf_frame (Links L) e o (Chain (po_neg P o) N)
+live : ∀ (x : X), ¬Links K x x
+⊢ Equivalent (po_flip P o) (Links L) ∧
+    oc_frame (Links K) e o N ∧
+      oc_frame (Links L) e o (Chain (po_neg P o) N) ∧
+        (∀ (x : X), ¬Links K x x) ∧
+          Links L e e ∧
+            (∀ (x y z : X), N x y → IntrinsicSum (Links K) e x z → SameRow (Links K) y z) ∧
+              ∀ (x y z : X), Chain (po_neg P o) N x y → Chain (po_neg P o) N y z → SameRow (Links L) x z
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.oc_both' depends on axioms: [sorryAx]
+'Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.oc_again' depends on axioms: [sorryAx]

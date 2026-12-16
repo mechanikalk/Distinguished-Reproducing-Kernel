@@ -1,0 +1,88 @@
+"""Isolate propagation before calibration. Neither input sentence occurs in the extracted proof graph."""
+from pathlib import Path
+import argparse, gzip, hashlib, json, os, shutil, subprocess, tempfile, zipfile
+from replay import ROOT, NS, scopes, sha, require
+from layers import program, carve, quote, root_names, execute
+
+def rows_program(expected):
+    roots = scopes()['repeatrow']
+    src = program('pure',expected)
+    out = 'import Lean\n'+src[src.index('/-! Construct a new'):src.index('  let dn :=')]
+    out = out.replace(NS+'op_recovery',NS+'ls_every')
+    out += '  for n in '+quote(roots)+' do\n'
+    out += src[src.index('    unless input.contains n do throwError s!"Missing root'):src.index('  -- Each checked theorem')]
+    out += src[src.index('  unless input.size =='):]
+    return out
+
+def package(folder,expected,checker,log,graph):
+    runner=(ROOT/'squares_runner.txt').read_text().replace('the square and recovery theorems','the propagation theorem')
+    runner=runner[:runner.index("print('Checked all three inputs")]+"print('Local propagation replay passed.')\n"
+    roots=set(scopes()['repeatrow'])
+    return {
+        'Check.lean':checker.encode(),
+        'run.py':runner.encode(),
+        'compiler.txt':(ROOT/'compiler.txt').read_bytes(),
+        'expected.log':log.encode(),
+        'README.md':(ROOT/'Rows.md').read_bytes(),
+        'statements.txt':''.join(n+'\n'+t+'\n\n' for n,m,k,t,d in graph['entries'] if n in roots).encode(),
+        'proofs.gz':gzip.compress((folder/'proofs').read_bytes(),compresslevel=6,mtime=0),
+        'edges.json.gz':gzip.compress(json.dumps(expected,separators=(',',':')).encode(),mtime=0),
+        **{'source/'+m+'.lean':(ROOT/'prior'/(m+'.lean')).read_bytes() for m in ['ReturnBareOrder','ReturnBareCycle']}
+    }
+
+def save_or_check(files,save):
+    files['SHA256SUMS']=''.join(hashlib.sha256(data).hexdigest()+'  '+name+'\n'
+                               for name,data in sorted(files.items())).encode()
+    target=ROOT/'Rows.zip'
+    if save:
+        with zipfile.ZipFile(target,'w',compression=zipfile.ZIP_DEFLATED) as z:
+            for n,data in files.items():
+                z.writestr(n,data)
+    with zipfile.ZipFile(target) as z:
+        require(z.testzip() is None and sorted(z.namelist())==sorted(files),'Incomplete row archive')
+        for n,data in files.items():
+            actual=z.read(n)
+            if n.endswith('.gz'):
+                require(gzip.decompress(actual)==gzip.decompress(data),n)
+            elif n!='SHA256SUMS':
+                require(actual==data,n)
+        for line in z.read('SHA256SUMS').decode().splitlines():
+            h,n=line.split('  ',1)
+            require(hashlib.sha256(z.read(n)).hexdigest()==h,n)
+    print('Rows.zip',sha(target))
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--lean',default='lean')
+    ap.add_argument('--save',action='store_true')
+    args=ap.parse_args()
+    env={k:v for k,v in os.environ.items() if k not in
+         ('LEAN_PATH','LEAN_SRC_PATH','LEAN_SYSROOT','LEAN_PLUGIN_PATH','LEAN_PACKAGE_NAME')}
+    prefix=subprocess.check_output([args.lean,'--print-prefix'],text=True,env=env,cwd=ROOT).strip()
+    lean=str(Path(prefix)/'bin'/'lean')
+    graph=json.load(gzip.open(ROOT/'audit.json.gz'))
+    values=set(graph['repeatrow'])
+    expected=[[n,k,edges] for n,m,k,t,edges in graph['entries'] if n in values]
+    require({n.split('.')[-1] for n in values}.isdisjoint({
+        'Nat','Bool','Plus','Times','IntrinsicSum','ProjectiveScale','datum','squares',
+        'sgl_frame','sgl_datum','ls_marked','rg_recur','rf_solution','pure_register','Start'
+    }),'Unexpected primitive or downstream dependence')
+    checker=rows_program(expected)
+    cutter=carve('pure').replace(quote(root_names('pure')),quote(scopes()['repeatrow']))
+    with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as dst:
+        folder=Path(tmp)
+        with gzip.open(ROOT/'kernel-terms.gz') as src,(folder/'combined').open('wb') as target:
+            shutil.copyfileobj(src,target)
+        execute(lean,env,folder,cutter)
+        work=Path(dst)
+        shutil.move(str(folder/'proofs'),str(work/'proofs'))
+        result=execute(lean,env,work,checker)
+        require('Corrupted proof rejected' in result,'Missing negative control')
+        require(json.loads((work/'entries.json').read_text())==expected,'Graph mismatch')
+        for name,data in [('row-kernel.txt',checker),('row-kernel.log',result)]:
+            if args.save: (ROOT/name).write_text(data)
+            else: require((ROOT/name).read_text()==data,'Changed evidence '+name)
+        save_or_check(package(work,expected,checker,result,graph),args.save)
+
+if __name__=='__main__':
+    main()

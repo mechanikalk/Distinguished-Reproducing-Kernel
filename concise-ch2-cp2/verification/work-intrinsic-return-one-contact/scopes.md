@@ -1,0 +1,60 @@
+# What each proof uses
+
+Each row counts a transitive dependency closure. The rows overlap. A check mark means the indicated declaration occurs somewhere in the closure. The full names and edges are stored in [the graph](audit.json.gz).
+
+| Scope | Declarations | Theorem proofs | Nat | Bool | Constructed field |
+|---|---:|---:|:---:|:---:|:---:|
+| Standalone input | 14 | 0 | – | – | – |
+| Modular input | 31 | 0 | – | – | – |
+| Elimination of stationary geometry | 1,448 | 1,137 | – | – | – |
+| Metric calibration and derived asymmetry | 1,472 | 1,152 | – | – | – |
+| One positive contact and radial restoration | 354 | 244 | – | – | – |
+| Transverse rotation and individual contacts | 1,425 | 1,111 | – | – | – |
+| Equivalent frame at fixed marks | 1,500 | 1,175 | – | – | – |
+| Equivalence of the standalone statements | 1,508 | 1,177 | – | – | – |
+| Pair actions and a distinguished cell | 1,603 | 1,271 | – | – | – |
+| One common positive probe for each pair of motions | 1,682 | 1,331 | – | – | – |
+| Arithmetic from the standalone input | 1,680 | 1,326 | – | – | – |
+| Selection of both tables at the marked point | 7,401 | 5,780 | ✓ | ✓ | – |
+| Full recovery and paired recording | 7,575 | 5,915 | ✓ | ✓ | – |
+| Meaning of membership | 7,522 | 5,870 | ✓ | ✓ | – |
+| Unconditional existence | 10,490 | 8,113 | ✓ | ✓ | ✓ |
+| Three coordinates over commutative skew scalars | 1,692 | 1,305 | – | – | – |
+| Constructed three-coordinate example and growth | 2,767 | 1,968 | ✓ | ✓ | ✓ |
+| Growing quaternion example | 8,407 | 6,443 | ✓ | ✓ | ✓ |
+| All 221 local declarations | 10,934 | 8,475 | ✓ | ✓ | ✓ |
+| Abstract proofs and conditional comparisons | 7,888 | 6,163 | ✓ | ✓ | – |
+| Combined replay | 11,588 | 8,961 | ✓ | ✓ | ✓ |
+
+The arithmetic proof avoids both Nat and Bool. Full recovery uses natural numbers for paths and recording depths, and a Boolean to label the signs. The skew plane interface occurs only in the model comparisons.
+
+## What enters the datum
+
+The modular presentation uses 16 definitions and the Bridge structure with its constructor. The standalone presentation uses one definition plus the 13 core declarations listed below. The table lists the project constants in the type and body of sgl_datum, including their transitive dependencies. The last column lists the project names used directly.
+
+| Declaration | Module | Direct project dependencies |
+|---|---|---|
+| Bridge | NativeProfileBridge | mk |
+| Bridge.mk | NativeProfileBridge | Bridge, mk |
+| Aligned | NativePencilOrbitBase | Radial, SameRow |
+| Chain | NativeStateSymmetryGroup | – |
+| ent_same | ReturnEntryValue | Chain, pmv_pair |
+| pmv_pair | ReturnPositiveLabMotion | LineMotion |
+| pmx_map | ReturnParallelLabShift | Origin, Same |
+| sgl_axis | ReturnSingleAxis | Aligned, Chain, Radial, pmv_pair |
+| sgl_datum | ReturnSingleReduced | pmv_pair, sgl_frame, sgl_row |
+| sgl_frame | ReturnSingleFrame | Bridge, pmx_map, sgl_axis, sgl_row, sgl_step, sx_quiet |
+| sgl_row | ReturnSingleFrame | ent_same |
+| sgl_step | ReturnSingleStep | Bridge, Radial, ent_same |
+| sx_quiet | SymmetryTrackHidden | Radial |
+| LineMotion | NativeTotalPairs | Aligned |
+| SameRow | NativePolarNames | – |
+| Origin | NativeRadial | – |
+| Radial | NativeRadial | – |
+| Same | NativeIncidenceGrid | Radial |
+
+The remaining 13 names are And, And.intro, Eq, Eq.refl, Exists, Exists.intro, False, Iff, Iff.intro, Not, Or, Or.inl, Or.inr.
+
+The exact proof type of every new theorem, including every hypothesis, is in the [inventory](inventory.md).
+
+The [proof index](proof-index.tsv) gives the full printed theorem types and scope membership. A 1 means the proof occurs in that dependency closure. A 0 says nothing about whether the theorem can be derived by another proof.

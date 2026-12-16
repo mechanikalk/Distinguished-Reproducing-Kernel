@@ -1,0 +1,2784 @@
+import PairedRecoverEntry
+import Lean
+import Concise.ConstructiveScope
+import Concise.ConstructiveScopeCompleteness
+import Concise.ConstructiveWitness
+
+/-! Fresh proofs on the old formula syntax. All occurrences of equality between
+propositions are avoided, including in proofs of syntactic substitution laws. -/
+set_option autoImplicit false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+set_option genInjectivity false
+namespace Concise.ConstructiveScope
+open Drk.Logicality.NativeArithmetic Drk.Logicality.NativeEquations
+open ConstructiveTreeChecker
+
+theorem scClean_nil {xs ys : List Nat} (h : xs ++ ys = []) : xs = [] ∧ ys = [] := by
+  cases xs with
+  | nil => exact ⟨rfl,h⟩
+  | cons j js =>
+    change j :: (js ++ ys) = [] at h
+    cases h
+
+theorem scClean_take {i j : Nat} (xs : List Nat) (h : j ≠ i) :
+    removeRegister i (j :: xs) = j :: removeRegister i xs :=
+  if_neg h
+
+theorem scClean_drop (i : Nat) (xs : List Nat) :
+    removeRegister i (i :: xs) = removeRegister i xs :=
+  if_pos rfl
+
+theorem remove_append_clean (i : Nat) (xs ys : List Nat) :
+    removeRegister i (xs ++ ys) = removeRegister i xs ++ removeRegister i ys := by
+  induction xs with
+  | nil => rfl
+  | cons j js ih =>
+    change removeRegister i (j :: (js ++ ys)) = _
+    by_cases h : j = i
+    · subst j
+      rw [scClean_drop,scClean_drop,ih]
+    rw [scClean_take _ h,scClean_take _ h,ih]
+    rfl
+
+theorem remove_absent_clean (i : Nat) (xs : List Nat) (h : i ∉ xs) :
+    removeRegister i xs = xs := by
+  induction xs with
+  | nil => rfl
+  | cons j js ih =>
+    have hji : j ≠ i := fun e => h ((mem_cons_iff _ _ _).2 (.inl e.symm))
+    have hj : i ∉ js := fun hi => h ((mem_cons_iff _ _ _).2 (.inr hi))
+    rw [scClean_take _ hji,ih hj]
+
+theorem remove_idempotent_clean (i : Nat) (xs : List Nat) :
+    removeRegister i (removeRegister i xs) = removeRegister i xs :=
+  remove_absent_clean _ _ (fun h => ((mem_removeRegister _ _ _).mp h).1 rfl)
+
+theorem remove_commute_clean (i j : Nat) (xs : List Nat) :
+    removeRegister i (removeRegister j xs) = removeRegister j (removeRegister i xs) := by
+  induction xs with
+  | nil => rfl
+  | cons k ks ih =>
+    by_cases ki : k = i
+    · subst k
+      by_cases ij : i = j
+      · subst j
+        rfl
+      rw [scClean_take _ ij,scClean_drop,scClean_drop,ih]
+    by_cases kj : k = j
+    · subst k
+      rw [scClean_drop,scClean_take _ ki,scClean_drop,ih]
+    rw [scClean_take _ kj,scClean_take _ ki,scClean_take _ ki,scClean_take _ kj,ih]
+
+theorem scClean_ref (i n j : Nat) :
+    substituteA i (.lit n) (.ref j) = if j = i then .lit n else .ref j := rfl
+
+theorem scClean_bind (i n j : Nat) (body : NFormula) :
+    substituteNFormula i n (.existsReg j body) =
+    (if j = i then .existsReg j body else .existsReg j (substituteNFormula i n body)) := rfl
+
+theorem termRegisters_substitute_clean (i n : Nat) (a : ATerm) :
+    termRegisters (substituteA i (.lit n) a) = removeRegister i (termRegisters a) := by
+  induction a with
+  | lit m => rfl
+  | ref j =>
+    change _ = removeRegister i [j]
+    rw [scClean_ref]
+    by_cases h : j = i
+    · subst j
+      rw [if_pos rfl,scClean_drop]
+      rfl
+    rw [if_neg h,scClean_take _ h]
+    rfl
+  | plus a b ha hb | times a b ha hb =>
+    exact (congrArg₂ (fun a b : List Nat => a ++ b) ha hb).trans
+      (remove_append_clean i (termRegisters a) (termRegisters b)).symm
+
+theorem formulaRegisters_substitute_clean (i n : Nat) (φ : NFormula) :
+    formulaRegisters (substituteNFormula i n φ) = removeRegister i (formulaRegisters φ) := by
+  induction φ with
+  | equal a b =>
+    exact (congrArg₂ (fun a b : List Nat => a ++ b)
+      (termRegisters_substitute_clean i n a) (termRegisters_substitute_clean i n b)).trans
+        (remove_append_clean i (termRegisters a) (termRegisters b)).symm
+  | conj a b ha hb | disj a b ha hb =>
+    exact (congrArg₂ (fun a b : List Nat => a ++ b) ha hb).trans
+      (remove_append_clean i (formulaRegisters a) (formulaRegisters b)).symm
+  | neg a ha => exact ha
+  | existsReg j body ih =>
+    rw [scClean_bind]
+    by_cases h : j = i
+    · subst j
+      rw [if_pos rfl]
+      exact (remove_idempotent_clean i (formulaRegisters body)).symm
+    rw [if_neg h]
+    exact (congrArg (removeRegister j) ih).trans
+      (remove_commute_clean j i (formulaRegisters body))
+
+theorem substituteA_of_not_mem_clean (i n : Nat) (a : ATerm)
+    (hi : i ∉ termRegisters a) : substituteA i (.lit n) a = a := by
+  induction a with
+  | lit m => rfl
+  | ref j =>
+    have h : j ≠ i := fun e => hi (e ▸ List.Mem.head [])
+    rw [scClean_ref,if_neg h]
+  | plus a b ha hb =>
+    exact congrArg₂ ATerm.plus
+      (ha fun x => hi (List.mem_append_left (termRegisters b) x))
+      (hb fun x => hi (List.mem_append_right (termRegisters a) x))
+  | times a b ha hb =>
+    exact congrArg₂ ATerm.times
+      (ha fun x => hi (List.mem_append_left (termRegisters b) x))
+      (hb fun x => hi (List.mem_append_right (termRegisters a) x))
+
+theorem formulaNodes_substitute_clean (i n : Nat) (φ : NFormula) :
+    formulaNodes (substituteNFormula i n φ) = formulaNodes φ := by
+  induction φ with
+  | equal a b => rfl
+  | conj a b ha hb | disj a b ha hb => exact congrArg Nat.succ (congrArg₂ Nat.add ha hb)
+  | neg a ha => exact congrArg Nat.succ ha
+  | existsReg j body ih =>
+    rw [scClean_bind]
+    by_cases h : j = i
+    · rw [if_pos h]
+    rw [if_neg h]
+    exact congrArg Nat.succ ih
+
+theorem closedValue_of_registers_nil_clean (ρ : Nat → Nat) (a : ATerm)
+    (h : termRegisters a = []) : closedValue a = some (evalNumber ρ a) := by
+  induction a with
+  | lit n => rfl
+  | ref i =>
+    change [i] = [] at h
+    cases h
+  | plus a b ha hb =>
+    obtain ⟨x,y⟩ := scClean_nil (xs := termRegisters a) (ys := termRegisters b) h
+    rw [closedValue,ha x,hb y]
+    rfl
+  | times a b ha hb =>
+    obtain ⟨x,y⟩ := scClean_nil (xs := termRegisters a) (ys := termRegisters b) h
+    rw [closedValue,ha x,hb y]
+    rfl
+
+theorem scClean_both {a b : Bool} (ha : a = true) (hb : b = true) :
+    (a && b) = true := by rw [ha,hb]; rfl
+
+theorem scClean_no {i : Nat} {xs : List Nat} (h : i ∉ xs) : (!member i xs) = true :=
+  congrArg Bool.not ((not_member_iff i xs).mpr h)
+
+theorem scClean_out {i : Nat} {xs : List Nat} (h : (!member i xs) = true) : i ∉ xs := by
+  intro mem
+  rw [(member_iff i xs).mpr mem] at h
+  exact Bool.noConfusion h
+
+theorem check_of_supported_clean {φ : NFormula} (h : Supported φ) : traceSupported φ = true := by
+  induction h with
+  | equal a b => rfl
+  | notEqual a b => rfl
+  | notLess k a b ha hb =>
+    exact scClean_both (scClean_both (decide_eq_true (Eq.refl k)) (scClean_no ha)) (scClean_no hb)
+  | conj ha hb iha ihb | disj ha hb iha ihb => exact scClean_both iha ihb
+  | existsReg i h ih => exact ih
+  | bounded i k bound hik hi hk h ih =>
+    exact scClean_both (scClean_both (scClean_both (scClean_both (scClean_both
+      (decide_eq_true (Eq.refl k)) (decide_eq_true (Eq.refl i))) (decide_eq_true hik))
+       (scClean_no hi)) (scClean_no hk)) ih
+
+/-- Course-of-values recursion supplies the innermost row proof directly,
+    without any separate equality between proposition-valued checks. -/
+theorem supported_of_check_clean (φ : NFormula) (h : traceSupported φ = true) : Supported φ := by
+  refine NFormula.brecOn (motive := fun ψ => traceSupported ψ = true → Supported ψ) φ ?_ h
+  intro ψ ih
+  cases ψ with
+  | equal a b => exact fun _ => .equal a b
+  | conj a b =>
+    intro chk
+    have g := ConstructiveSoundness.and_true (traceSupported a) (traceSupported b) chk
+    exact .conj (ih.1.1 g.1) (ih.2.1 g.2)
+  | disj a b =>
+    intro chk
+    have g := ConstructiveSoundness.and_true (traceSupported a) (traceSupported b) chk
+    exact .disj (ih.1.1 g.1) (ih.2.1 g.2)
+  | existsReg i body => exact fun chk => .existsReg i (ih.1 chk)
+  | neg a =>
+    cases a <;> intro chk <;> try exact Bool.noConfusion chk
+    case equal a b => exact .notEqual _ _
+    case existsReg i body =>
+      cases body <;> try exact Bool.noConfusion chk
+      case equal a b =>
+        cases a <;> try exact Bool.noConfusion chk
+        case plus a c =>
+          cases a <;> try exact Bool.noConfusion chk
+          case plus a r =>
+            cases r <;> try exact Bool.noConfusion chk
+            case ref r =>
+              cases c <;> try exact Bool.noConfusion chk
+              case lit m =>
+                cases m <;> try exact Bool.noConfusion chk
+                case succ m =>
+                  cases m <;> try exact Bool.noConfusion chk
+                  change (decide (r = i) && !(member i (termRegisters a)) &&
+                    !(member i (termRegisters b))) = true at chk
+                  obtain ⟨e,hb⟩ := ConstructiveSoundness.and_true _ _ chk
+                  obtain ⟨g,ha⟩ := ConstructiveSoundness.and_true _ _ e
+                  have ri := of_decide_eq_true g
+                  subst r
+                  exact .notLess i a b (scClean_out ha) (scClean_out hb)
+      case conj a b =>
+        cases a <;> try exact Bool.noConfusion chk
+        case neg a =>
+          cases a <;> try exact Bool.noConfusion chk
+          case existsReg k a =>
+            cases a <;> try exact Bool.noConfusion chk
+            case equal a s =>
+              cases a <;> try exact Bool.noConfusion chk
+              case plus a c =>
+                cases a <;> try exact Bool.noConfusion chk
+                case plus bound r =>
+                  cases r <;> try exact Bool.noConfusion chk
+                  case ref r =>
+                    cases c <;> try exact Bool.noConfusion chk
+                    case lit m =>
+                      cases m <;> try exact Bool.noConfusion chk
+                      case succ m =>
+                        cases m <;> try exact Bool.noConfusion chk
+                        cases s <;> try exact Bool.noConfusion chk
+                        case ref s =>
+                          cases b <;> try exact Bool.noConfusion chk
+                          case neg row =>
+                            change (decide (r = k) && decide (s = i) && decide (k ≠ i) &&
+                              !(member i (termRegisters bound)) &&
+                              !(member k (termRegisters bound)) && traceSupported row) = true at chk
+                            obtain ⟨e,hr⟩ := ConstructiveSoundness.and_true _ _ chk
+                            obtain ⟨d,hk⟩ := ConstructiveSoundness.and_true _ _ e
+                            obtain ⟨c,hi⟩ := ConstructiveSoundness.and_true _ _ d
+                            obtain ⟨b,ne⟩ := ConstructiveSoundness.and_true _ _ c
+                            obtain ⟨eqr,eqs⟩ := ConstructiveSoundness.and_true _ _ b
+                            have rk := of_decide_eq_true eqr
+                            have si := of_decide_eq_true eqs
+                            subst r
+                            subst s
+                            exact .bounded i k bound (of_decide_eq_true ne)
+                              (scClean_out hi) (scClean_out hk) (ih.2.2.2.2.1 hr)
+
+theorem scClean_keep {k : Nat} {a : ATerm} (h : k ∉ termRegisters a) (i n : Nat) :
+    k ∉ termRegisters (substituteA i (.lit n) a) := by
+  rw [termRegisters_substitute_clean]
+  exact fun v => h ((mem_removeRegister _ _ _).mp v).2
+
+theorem scClean_subLess {k i : Nat} (h : k ≠ i) (n : Nat) (a b : ATerm) :
+    substituteNFormula i n (lessAt k a b) =
+      lessAt k (substituteA i (.lit n) a) (substituteA i (.lit n) b) := by
+  unfold lessAt
+  rw [scClean_bind,if_neg h]
+  change NFormula.existsReg k (.equal (.plus (.plus (substituteA i (.lit n) a)
+    (substituteA i (.lit n) (.ref k))) (.lit 1)) (substituteA i (.lit n) b)) = _
+  rw [scClean_ref,if_neg h]
+
+theorem supported_substitute_clean {φ : NFormula} (h : Supported φ) (j n : Nat) :
+    Supported (substituteNFormula j n φ) := by
+  induction h with
+  | equal a b => exact .equal _ _
+  | notEqual a b => exact .notEqual _ _
+  | notLess k a b ha hb =>
+    change Supported (.neg (substituteNFormula j n (lessAt k a b)))
+    by_cases hkj : k = j
+    · unfold lessAt
+      rw [scClean_bind,if_pos hkj]
+      exact .notLess k a b ha hb
+    rw [scClean_subLess hkj]
+    exact .notLess k _ _ (scClean_keep ha j n) (scClean_keep hb j n)
+  | conj ha hb iha ihb => exact .conj iha ihb
+  | disj ha hb iha ihb => exact .disj iha ihb
+  | existsReg i h ih =>
+    rw [scClean_bind]
+    by_cases hij : i = j
+    · rw [if_pos hij]
+      exact .existsReg i h
+    rw [if_neg hij]
+    exact .existsReg i ih
+  | @bounded i k bound row hik hi hk h ih =>
+    change Supported (.neg (substituteNFormula j n (.existsReg i
+      (.conj (.neg (lessAt k bound (.ref i))) (.neg row)))))
+    rw [scClean_bind]
+    by_cases hij : i = j
+    · rw [if_pos hij]
+      exact .bounded i k bound hik hi hk h
+    rw [if_neg hij]
+    change Supported (.neg (.existsReg i (.conj
+      (.neg (substituteNFormula j n (lessAt k bound (.ref i))))
+      (.neg (substituteNFormula j n row)))))
+    by_cases hkj : k = j
+    · unfold lessAt
+      rw [scClean_bind,if_pos hkj]
+      exact .bounded i k bound hik hi hk ih
+    rw [scClean_subLess hkj,scClean_ref,if_neg hij]
+    exact .bounded i k _ hik (scClean_keep hi j n) (scClean_keep hk j n) ih
+
+open ConstructiveTraceChecker
+open ConstructiveSoundness
+
+theorem scClean_lessRegs {k : Nat} {a b : ATerm}
+    (ha : k ∉ termRegisters a) (hb : k ∉ termRegisters b) :
+    formulaRegisters (lessAt k a b) = termRegisters a ++ termRegisters b := by
+  change removeRegister k (((termRegisters a ++ [k]) ++ []) ++ termRegisters b) = _
+  rw [remove_append_clean,remove_append_clean,remove_append_clean,scClean_drop,
+    remove_absent_clean _ _ ha,remove_absent_clean _ _ hb]
+  have nil (xs : List Nat) : xs ++ [] = xs := by
+    induction xs with
+    | nil => rfl
+    | cons x xs ih => exact congrArg (List.cons x) ih
+  exact congrArg (fun xs => xs ++ termRegisters b)
+    ((nil (termRegisters a ++ [])).trans (nil (termRegisters a)))
+
+theorem scClean_boundRegs {i k : Nat} {bound : ATerm} (row : NFormula)
+    (hik : k ≠ i) (hi : i ∉ termRegisters bound) (hk : k ∉ termRegisters bound) :
+    formulaRegisters (boundedAt i k bound row) =
+      termRegisters bound ++ removeRegister i (formulaRegisters row) := by
+  have href : k ∉ termRegisters (.ref i) := by
+    intro g
+    cases (mem_cons_iff k i []).mp g with
+    | inl h => exact hik h
+    | inr h => exact List.not_mem_nil h
+  change removeRegister i (formulaRegisters (lessAt k bound (.ref i)) ++ formulaRegisters row) = _
+  rw [scClean_lessRegs hk href,remove_append_clean,remove_append_clean,remove_absent_clean _ _ hi]
+  change (termRegisters bound ++ removeRegister i [i]) ++ _ = _
+  rw [scClean_drop]
+  have nil (xs : List Nat) : xs ++ [] = xs := by
+    induction xs with
+    | nil => rfl
+    | cons x xs ih => exact congrArg (List.cons x) ih
+  exact congrArg (fun xs => xs ++ removeRegister i (formulaRegisters row)) (nil (termRegisters bound))
+
+theorem scClean_lessIntro (ρ : Nat → Nat) (k : Nat) (a b : ATerm) (m n : Nat)
+    (ha : closedValue a = some m) (hb : closedValue b = some n)
+    (hlt : m < n) : numberFormula ρ (lessAt k a b) := by
+  obtain ⟨v,h⟩ := le_add_witness hlt
+  refine ⟨v,?_⟩
+  exact (congrArg (fun x => x + 1) (congrArg₂ Nat.add
+    (eval_closed (Function.update ρ k v) a m ha) (Function.update_self k v ρ))).trans
+    ((Nat.add_right_comm m v 1).trans (h.symm.trans (eval_closed (Function.update ρ k v) b n hb).symm))
+
+theorem scClean_boundElim (ρ : Nat → Nat) (i k : Nat) (bound : ATerm)
+    (row : NFormula) (B : Nat) (hb : closedValue bound = some B) (hk : k ≠ i)
+    (ht : numberFormula ρ (boundedAt i k bound row)) (j : Nat) (hj : j ≤ B) :
+    ¬¬ numberFormula (Function.update ρ i j) row := by
+  intro f
+  apply ht
+  refine ⟨j,?_,f⟩
+  rintro ⟨v,hv⟩
+  have hi := (Function.update_of_ne hk.symm v (Function.update ρ i j)).trans
+    (Function.update_self i j ρ)
+  have e : B + v + 1 = j :=
+    (congrArg (fun x => x + 1) (congrArg₂ Nat.add
+      (eval_closed (Function.update (Function.update ρ i j) k v) bound B hb)
+      (Function.update_self k v (Function.update ρ i j)))).symm.trans (hv.trans hi)
+  exact Nat.not_lt_of_ge hj (e ▸ Nat.lt_succ_of_le (Nat.le_add_right B v))
+
+theorem scClean_equal (ρ : Nat → Nat) (a b : ATerm)
+    (ha : termRegisters a = []) (hb : termRegisters b = [])
+    (ht : evalNumber ρ a = evalNumber ρ b) :
+    infer (.base (.eq (.closed (a,b)))) = some (.equal a b) := by
+  have hc : checkClosedConstructive (a,b) = true := by
+    change OptionLeafCore.checkEq (closedValue a) (closedValue b) = true
+    rw [closedValue_of_registers_nil_clean ρ _ ha,closedValue_of_registers_nil_clean ρ _ hb,ht]
+    exact decide_eq_true (Eq.refl (evalNumber ρ b))
+  have me : inferAProofConstructive (.closed (a,b)) = some (a,b) := if_pos hc
+  change (do
+    let e ← inferAProofConstructive (.closed (a,b))
+    pure (NFormula.equal e.1 e.2)) = _
+  rw [me]
+  rfl
+
+theorem scClean_unequal (ρ : Nat → Nat) (a b : ATerm)
+    (ha : termRegisters a = []) (hb : termRegisters b = [])
+    (ht : evalNumber ρ a ≠ evalNumber ρ b) :
+    infer (.base (.neqClosed a b)) = some (.neg (.equal a b)) := by
+  have hc : checkClosedNeConstructive a b = true := by
+    change OptionLeafCore.checkNe (closedValue a) (closedValue b) = true
+    rw [closedValue_of_registers_nil_clean ρ _ ha,closedValue_of_registers_nil_clean ρ _ hb]
+    exact decide_eq_true ht
+  exact if_pos hc
+
+theorem scClean_finite (M : Prop → Prop) (put : ∀ {A}, A → M A)
+    (bind : ∀ {A B}, M A → (A → M B) → M B) (P : Nat → Prop) (n : Nat)
+    (h : ∀ j, j < n → M (P j)) : M (∀ j, j < n → P j) := by
+  induction n with
+  | zero => exact put (fun j hj => (Nat.not_lt_zero j hj).elim)
+  | succ n ih =>
+    apply bind (ih (fun j hj => h j (Nat.lt_succ_of_lt hj)))
+    intro prior
+    apply bind (h n (Nat.lt_succ_self n))
+    intro last
+    apply put
+    intro j hj
+    rcases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hj) with rfl|lt
+    · exact last
+    exact prior j lt
+
+/-- The only use of stability below is at instantiated bounded rows.
+    The same structural proof constructs either actual or double-negated evidence. -/
+theorem scClean_build (M : Prop → Prop) (put : ∀ {A}, A → M A)
+    (bind : ∀ {A B}, M A → (A → M B) → M B)
+    (ρ : Nat → Nat)
+    (recover : ∀ φ, Supported φ → formulaRegisters φ = [] →
+      (¬¬numberFormula ρ φ) → M (numberFormula ρ φ))
+    (φ : NFormula) (hs : Supported φ) (hc : formulaRegisters φ = [])
+    (ht : numberFormula ρ φ) :
+    M (∃ p : TraceProof, infer p = some φ) := by
+  suffices gen : ∀ n ψ, formulaNodes ψ = n → Supported ψ → formulaRegisters ψ = [] →
+      numberFormula ρ ψ → M (∃ p : TraceProof, infer p = some ψ) from
+    gen _ φ rfl hs hc ht
+  intro n
+  refine Nat.strongRecOn n ?_
+  intro n ih ψ hn hs hc ht
+  subst n
+  cases hs with
+  | equal a b =>
+    obtain ⟨ca,cb⟩ := scClean_nil (xs := termRegisters a) (ys := termRegisters b) hc
+    exact put ⟨_,scClean_equal ρ a b ca cb ht⟩
+  | notEqual a b =>
+    obtain ⟨ca,cb⟩ := scClean_nil (xs := termRegisters a) (ys := termRegisters b) hc
+    exact put ⟨_,scClean_unequal ρ a b ca cb ht⟩
+  | notLess k a b ha hb =>
+    obtain ⟨ca,cb⟩ := scClean_nil ((scClean_lessRegs ha hb).symm.trans hc)
+    have va := closedValue_of_registers_nil_clean ρ a ca
+    have vb := closedValue_of_registers_nil_clean ρ b cb
+    have le : evalNumber ρ b ≤ evalNumber ρ a :=
+      Nat.le_of_not_gt (fun g => ht (scClean_lessIntro ρ k a b _ _ va vb g))
+    exact put ⟨_,infer_closed_of_values k a b _ _ va vb le⟩
+  | @conj a b ha hb =>
+    obtain ⟨ca,cb⟩ := scClean_nil (xs := formulaRegisters a) (ys := formulaRegisters b) hc
+    apply bind (ih _ (Nat.lt_succ_of_le (Nat.le_add_right (formulaNodes a) (formulaNodes b)))
+      a rfl ha ca ht.1)
+    rintro ⟨pa,ea⟩
+    apply bind (ih _ (Nat.lt_succ_of_le (Nat.le_add_left (formulaNodes b) (formulaNodes a)))
+      b rfl hb cb ht.2)
+    rintro ⟨pb,eb⟩
+    exact put ⟨.conj pa pb,by rw [infer_conj,ea,eb]; rfl⟩
+  | @disj a b ha hb =>
+    obtain ⟨ca,cb⟩ := scClean_nil (xs := formulaRegisters a) (ys := formulaRegisters b) hc
+    cases ht with
+    | inl g =>
+      apply bind (ih _ (Nat.lt_succ_of_le (Nat.le_add_right (formulaNodes a) (formulaNodes b)))
+        a rfl ha ca g)
+      rintro ⟨pa,ea⟩
+      exact put ⟨.disjLeft pa b,by rw [infer_left,ea]; rfl⟩
+    | inr g =>
+      apply bind (ih _ (Nat.lt_succ_of_le (Nat.le_add_left (formulaNodes b) (formulaNodes a)))
+        b rfl hb cb g)
+      rintro ⟨pb,eb⟩
+      exact put ⟨.disjRight a pb,by rw [infer_right,eb]; rfl⟩
+  | @existsReg i body h =>
+    obtain ⟨j,hj⟩ := ht
+    have cs := (formulaRegisters_substitute_clean i j body).trans hc
+    have ts := (formula_substitution ρ i j body).mpr hj
+    apply bind (ih _ (Nat.lt_succ_self (formulaNodes body)) _ (formulaNodes_substitute_clean i j body)
+      (supported_substitute_clean h i j) cs ts)
+    rintro ⟨p,e⟩
+    apply put
+    refine ⟨.existsIntro i j body p,?_⟩
+    rw [infer_exists,e]
+    exact if_pos (Eq.refl (substituteNFormula i j body))
+  | @bounded i k b row hik hi hk hs =>
+    obtain ⟨cb,cr⟩ := scClean_nil ((scClean_boundRegs row hik hi hk).symm.trans hc)
+    let B := evalNumber ρ b
+    have hb : closedValue b = some B := closedValue_of_registers_nil_clean ρ b cb
+    have smaller : formulaNodes row < formulaNodes (boundedAt i k b row) := by
+      have g := Nat.le_add_left (formulaNodes row + 1) (formulaNodes (.neg (lessAt k b (.ref i))))
+      exact Nat.lt_succ_of_lt (Nat.lt_succ_of_lt (Nat.lt_succ_of_lt g))
+    have each (j : Nat) (hj : j < B+1) :
+        M (∃ p : TraceProof, infer p = some (substituteNFormula i j row)) := by
+      have cs := (formulaRegisters_substitute_clean i j row).trans cr
+      have sub := supported_substitute_clean hs i j
+      have nn := scClean_boundElim ρ i k b row B hb hik ht j (Nat.le_of_lt_succ hj)
+      have dt : ¬¬ numberFormula ρ (substituteNFormula i j row) :=
+        fun deny => nn (fun t => deny ((formula_substitution ρ i j row).mpr t))
+      exact bind (recover _ sub cs dt) (fun t =>
+        ih _ smaller _ (formulaNodes_substitute_clean i j row) sub cs t)
+    apply bind (scClean_finite M put bind
+      (fun j => ∃ p : TraceProof, infer p = some (substituteNFormula i j row)) (B+1) each)
+    intro hall
+    obtain ⟨children,len,check⟩ := children_from_derivations i row 0 (B+1)
+      (fun j hj => by rw [Nat.zero_add]; exact hall j hj)
+    apply put
+    refine ⟨.bounded i k b row children,?_⟩
+    rw [infer_bounded,hb]
+    change (if k ≠ i ∧ children.length = B+1 ∧ checkChildren i row 0 children = true
+      then some (boundedAt i k b row) else none) = _
+    exact if_pos ⟨hik,len,check⟩
+
+theorem scClean_weak (φ : NFormula) (hs : Supported φ)
+    (hclosed : formulaRegisters φ = []) (ρ : Nat → Nat) (htrue : numberFormula ρ φ) :
+    ¬¬ ∃ p : TraceProof, infer p = some φ :=
+  scClean_build (fun A => ¬¬ A) (fun x d => d x) (fun h f d => h (fun x => f x d))
+    ρ (fun _ _ _ h => h) φ hs hclosed htrue
+
+/-- An ordinary arithmetic leaf cannot produce the bounded syntax. -/
+theorem scClean_noBase (q : NProof) (i k : Nat) (b : ATerm) (row : NFormula)
+    (h : inferNProofConstructive q = some (boundedAt i k b row)) : False := by
+  cases q with
+  | eq t =>
+    obtain ⟨_,_,he⟩ := bind_some _ _ _ h
+    cases Option.some.inj he
+  | neqClosed x y =>
+    obtain ⟨_,he⟩ := if_some _ (NFormula.neg (.equal x y)) _ h
+    cases NFormula.neg.inj he
+  | conj p q =>
+    obtain ⟨_,_,hr⟩ := bind_some _ _ _ h
+    obtain ⟨_,_,he⟩ := bind_some _ _ _ hr
+    cases Option.some.inj he
+  | disjLeft p ψ =>
+    obtain ⟨_,_,he⟩ := bind_some _ _ _ h
+    cases Option.some.inj he
+  | disjRight ψ p =>
+    obtain ⟨_,_,he⟩ := bind_some _ _ _ h
+    cases Option.some.inj he
+  | existsIntro j n body p =>
+    obtain ⟨_,_,hr⟩ := bind_some _ _ _ h
+    obtain ⟨_,he⟩ := if_some _ (NFormula.existsReg j body) _ hr
+    cases he
+  | allIntro j p =>
+    obtain ⟨_,_,he⟩ := bind_some _ _ _ h
+    cases (NFormula.existsReg.inj (NFormula.neg.inj (Option.some.inj he))).2
+
+/-- A proof of a bounded test necessarily includes an accepted child at zero. -/
+theorem scClean_child (p : TraceProof) (i k : Nat) (b : ATerm) (row : NFormula)
+    (h : infer p = some (boundedAt i k b row)) :
+    ∃ q : TraceProof, infer q = some (substituteNFormula i 0 row) := by
+  cases p with
+  | base q => exact (scClean_noBase q i k b row h).elim
+  | closedNotLess j a c =>
+    change (do
+      let m ← closedValue a
+      let n ← closedValue c
+      if n ≤ m then some (NFormula.neg (lessAt j a c)) else none) = _ at h
+    obtain ⟨_,_,hr⟩ := bind_some _ _ _ h
+    obtain ⟨_,_,ht⟩ := bind_some _ _ _ hr
+    obtain ⟨_,he⟩ := if_some _ (NFormula.neg (lessAt j a c)) _ ht
+    cases (NFormula.existsReg.inj (NFormula.neg.inj he)).2
+  | conj p q =>
+    obtain ⟨_,_,hr⟩ := bind_some _ _ _ h
+    obtain ⟨_,_,he⟩ := bind_some _ _ _ hr
+    cases Option.some.inj he
+  | disjLeft p ψ =>
+    obtain ⟨_,_,he⟩ := bind_some _ _ _ h
+    cases Option.some.inj he
+  | disjRight ψ p =>
+    obtain ⟨_,_,he⟩ := bind_some _ _ _ h
+    cases Option.some.inj he
+  | existsIntro j n body p =>
+    obtain ⟨_,_,hr⟩ := bind_some _ _ _ h
+    obtain ⟨_,he⟩ := if_some _ (NFormula.existsReg j body) _ hr
+    cases he
+  | bounded j l a r ps =>
+    obtain ⟨m,_,ht⟩ := bind_some _ _ _ h
+    obtain ⟨hc,he⟩ := if_some _ (boundedAt j l a r) _ ht
+    obtain ⟨ji,g⟩ := NFormula.existsReg.inj (NFormula.neg.inj he)
+    have rr := NFormula.neg.inj (NFormula.conj.inj g).2
+    subst j
+    subst r
+    cases ps with
+    | nil => exact (Nat.noConfusion hc.2.1)
+    | cons q qs =>
+      have good := hc.2.2
+      rw [children_cons] at good
+      exact ⟨q,of_decide_eq_true (and_true _ _ good).1⟩
+
+theorem scClean_fresh (i n : Nat) (φ : NFormula)
+    (h : i ∉ formulaRegisters φ) : substituteNFormula i n φ = φ := by
+  induction φ with
+  | equal a b =>
+    exact congrArg₂ NFormula.equal
+      (substituteA_of_not_mem_clean i n a fun x => h (List.mem_append_left (termRegisters b) x))
+      (substituteA_of_not_mem_clean i n b fun x => h (List.mem_append_right (termRegisters a) x))
+  | conj a b ha hb =>
+    exact congrArg₂ NFormula.conj
+      (ha fun x => h (List.mem_append_left (formulaRegisters b) x))
+      (hb fun x => h (List.mem_append_right (formulaRegisters a) x))
+  | disj a b ha hb =>
+    exact congrArg₂ NFormula.disj
+      (ha fun x => h (List.mem_append_left (formulaRegisters b) x))
+      (hb fun x => h (List.mem_append_right (formulaRegisters a) x))
+  | neg a ha => exact congrArg NFormula.neg (ha h)
+  | existsReg j body ih =>
+    rw [scClean_bind]
+    by_cases ji : j = i
+    · exact if_pos ji
+    rw [if_neg ji]
+    exact congrArg (NFormula.existsReg j)
+      (ih fun x => h ((mem_removeRegister j i _).mpr ⟨fun e => ji e.symm,x⟩))
+
+theorem scClean_closed (φ : NFormula) : formulaClosed φ = true ↔ formulaRegisters φ = [] := by
+  unfold formulaClosed
+  cases formulaRegisters φ with
+  | nil => exact ⟨fun _ => rfl, fun _ => rfl⟩
+  | cons j js => exact ⟨fun h => Bool.noConfusion h, fun h => by cases h⟩
+
+theorem scClean_checked (φ : NFormula) : traceSupported φ = true ↔ Supported φ :=
+  ⟨supported_of_check_clean φ,check_of_supported_clean⟩
+
+theorem scClean_complete_weak (φ : NFormula) (hclosed : formulaClosed φ = true)
+    (hsupported : traceSupported φ = true) (ρ : Nat → Nat) (htrue : numberFormula ρ φ) :
+    ¬¬ ∃ p : TraceProof, infer p = some φ :=
+  scClean_weak φ ((scClean_checked φ).mp hsupported) ((scClean_closed φ).mp hclosed) ρ htrue
+
+/-- Forcing all bounded checks to return actual proof trees already
+    forces stability of closed supported truth at bound zero. -/
+theorem scClean_derivation_iff (ρ : Nat → Nat) :
+    (∀ φ, Supported φ → formulaRegisters φ = [] → numberFormula ρ φ →
+      ∃ p : TraceProof, infer p = some φ) ↔
+    (∀ φ, Supported φ → formulaRegisters φ = [] →
+      (¬¬ numberFormula ρ φ) → numberFormula ρ φ) := by
+  constructor
+  · intro derive φ hs hc nn
+    have fresh (j : Nat) : substituteNFormula 0 j φ = φ :=
+      scClean_fresh 0 j φ (by rw [hc]; exact List.not_mem_nil)
+    have nz : (1 : Nat) ≠ 0 := fun h => Nat.noConfusion h
+    have lo : 0 ∉ termRegisters (.lit 0) := List.not_mem_nil
+    have hi : 1 ∉ termRegisters (.lit 0) := List.not_mem_nil
+    have cs : formulaRegisters (boundedAt 0 1 (.lit 0) φ) = [] := by
+      rw [scClean_boundRegs φ nz lo hi,hc]
+      rfl
+    have ts : numberFormula ρ (boundedAt 0 1 (.lit 0) φ) := by
+      rintro ⟨j,_,neg⟩
+      apply nn
+      intro truth
+      apply neg
+      apply (formula_substitution ρ 0 j φ).mp
+      rw [fresh]
+      exact truth
+    obtain ⟨p,hp⟩ := derive _ (.bounded 0 1 (.lit 0) nz lo hi hs) cs ts
+    obtain ⟨q,hq⟩ := scClean_child _ _ _ _ _ hp
+    rw [fresh] at hq
+    exact trace_sound q φ hq ρ
+  intro stable
+  exact scClean_build (fun A => A) (fun x => x) (fun h f => f h) ρ stable
+
+theorem scClean_complete_iff (ρ : Nat → Nat) :
+    (∀ φ, formulaClosed φ = true → traceSupported φ = true → numberFormula ρ φ →
+      ∃ p : TraceProof, infer p = some φ) ↔
+    (∀ φ, Supported φ → formulaRegisters φ = [] →
+      (¬¬ numberFormula ρ φ) → numberFormula ρ φ) := by
+  apply Iff.trans _ (scClean_derivation_iff ρ)
+  exact ⟨fun d φ hs hc => d φ ((scClean_closed φ).mpr hc) ((scClean_checked φ).mpr hs),
+    fun d φ hc hs => d φ ((scClean_checked φ).mp hs) ((scClean_closed φ).mp hc)⟩
+
+theorem scClean_code (φ : NFormula) :
+    (∃ p : TraceProof, infer p = some φ) ↔
+    ∃ n : Nat, ConstructiveCodecs.checkTraceProofCode n (encodeNFormula φ) = true := by
+  constructor
+  · rintro ⟨p,h⟩
+    exact ⟨_,(ConstructiveWitness.accepted_encoded_structural p φ).mpr h⟩
+  rintro ⟨n,h⟩
+  unfold ConstructiveCodecs.checkTraceProofCode at h
+  rw [ConstructiveRoundtrip.decodeNFormula_encode] at h
+  cases e : ConstructiveCodecs.decodeTraceProof n with
+  | none =>
+    rw [e] at h
+    exact Bool.noConfusion h
+  | some p =>
+    rw [e] at h
+    exact ⟨p,(accepted_iff_infer p φ).mp h⟩
+
+/-- The remaining unrestricted completeness assertion coincides exactly with
+    double-negation elimination for success of the existing Boolean code search,
+    restricted to closed, supported inputs. -/
+theorem scClean_search_iff (ρ : Nat → Nat) :
+    (∀ φ, formulaClosed φ = true → traceSupported φ = true → numberFormula ρ φ →
+      ∃ p : TraceProof, infer p = some φ) ↔
+    (∀ φ, formulaClosed φ = true → traceSupported φ = true →
+      (¬¬ ∃ n : Nat, ConstructiveCodecs.checkTraceProofCode n (encodeNFormula φ) = true) →
+      ∃ n : Nat, ConstructiveCodecs.checkTraceProofCode n (encodeNFormula φ) = true) := by
+  constructor
+  · intro d φ hc hs nn
+    apply (scClean_code φ).mp
+    apply d φ hc hs
+    apply (scClean_complete_iff ρ).mp d φ ((scClean_checked φ).mp hs) ((scClean_closed φ).mp hc)
+    intro deny
+    apply nn
+    intro witness
+    obtain ⟨p,h⟩ := (scClean_code φ).mpr witness
+    exact deny (trace_sound p φ h ρ)
+  intro recover φ hc hs ht
+  apply (scClean_code φ).mpr
+  apply recover φ hc hs
+  exact fun deny => scClean_complete_weak φ hc hs ρ ht (fun p => deny ((scClean_code φ).mp p))
+
+#print axioms scClean_nil
+#print axioms scClean_take
+#print axioms scClean_drop
+#print axioms remove_append_clean
+#print axioms remove_absent_clean
+#print axioms remove_idempotent_clean
+#print axioms remove_commute_clean
+#print axioms scClean_ref
+#print axioms scClean_bind
+#print axioms termRegisters_substitute_clean
+#print axioms formulaRegisters_substitute_clean
+#print axioms substituteA_of_not_mem_clean
+#print axioms formulaNodes_substitute_clean
+#print axioms closedValue_of_registers_nil_clean
+#print axioms scClean_both
+#print axioms scClean_no
+#print axioms scClean_out
+#print axioms check_of_supported_clean
+#print axioms supported_of_check_clean
+#print axioms scClean_keep
+#print axioms scClean_subLess
+#print axioms supported_substitute_clean
+#print axioms scClean_lessRegs
+#print axioms scClean_boundRegs
+#print axioms scClean_lessIntro
+#print axioms scClean_boundElim
+#print axioms scClean_equal
+#print axioms scClean_unequal
+#print axioms scClean_finite
+#print axioms scClean_build
+#print axioms scClean_weak
+#print axioms scClean_noBase
+#print axioms scClean_child
+#print axioms scClean_fresh
+#print axioms scClean_closed
+#print axioms scClean_checked
+#print axioms scClean_complete_weak
+#print axioms scClean_derivation_iff
+#print axioms scClean_complete_iff
+#print axioms scClean_code
+#print axioms scClean_search_iff
+end Concise.ConstructiveScope
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 20000000
+set_option maxRecDepth 20000
+namespace Concise.ConstructiveScope
+open Drk.Logicality.NativeArithmetic Drk.Logicality.NativeEquations
+open ConstructiveTreeChecker ConstructiveTraceChecker ConstructiveSoundness
+
+theorem scFin_absent (ρ : Nat → Nat) (i j : Nat) (a : ATerm) (h : i ∉ termRegisters a) :
+    evalNumber (Function.update ρ i j) a = evalNumber ρ a :=
+  (eval_substitution ρ i (.lit j) a).symm.trans
+    (congrArg (evalNumber ρ) (substituteA_of_not_mem_clean i j a h))
+
+theorem scFin_guard (ρ : Nat → Nat) (k : Nat) (a b : ATerm)
+    (ha : k ∉ termRegisters a) (hb : k ∉ termRegisters b) :
+    numberFormula ρ (.neg (lessAt k a b)) ↔ evalNumber ρ b ≤ evalNumber ρ a := by
+  have eq (v : Nat) :
+      evalNumber (Function.update ρ k v) (.plus (.plus a (.ref k)) (.lit 1)) =
+        evalNumber ρ a + v + 1 :=
+    congrArg (fun x => x+1) (congrArg₂ Nat.add (scFin_absent ρ k v a ha)
+      (show (Function.update ρ k v) k = v from Function.update_self k v ρ))
+  constructor
+  · intro no
+    apply Nat.le_of_not_gt
+    intro lt
+    obtain ⟨v,hv⟩ := le_add_witness lt
+    exact no ⟨v,(eq v).trans ((Nat.add_right_comm _ _ 1).trans
+      (hv.symm.trans (scFin_absent ρ k v b hb).symm))⟩
+  rintro le ⟨v,hv⟩
+  have e := (eq v).symm.trans (hv.trans (scFin_absent ρ k v b hb))
+  exact Nat.not_lt_of_ge le (e ▸ Nat.lt_succ_of_le (Nat.le_add_right (evalNumber ρ a) v))
+
+theorem scFin_ref {i k : Nat} (hk : k ≠ i) : k ∉ termRegisters (.ref i) := by
+  intro h
+  exact ((mem_cons_iff k i []).mp h).elim hk List.not_mem_nil
+
+theorem scFin_limit (ρ : Nat → Nat) (i j k : Nat) (b : ATerm) (ne : k ≠ i)
+    (hi : i ∉ termRegisters b) (hk : k ∉ termRegisters b) :
+    numberFormula (Function.update ρ i j) (.neg (lessAt k b (.ref i))) ↔
+      j ≤ evalNumber ρ b := by
+  apply Iff.trans (scFin_guard _ k _ _ hk (scFin_ref ne))
+  change ((Function.update ρ i j) i ≤ evalNumber (Function.update ρ i j) b) ↔ _
+  rw [Function.update_self,scFin_absent _ _ _ _ hi]
+
+theorem scFin_bound (ρ : Nat → Nat) (i k : Nat) (b : ATerm) (row : NFormula)
+    (ne : k ≠ i) (hi : i ∉ termRegisters b) (hk : k ∉ termRegisters b) :
+    numberFormula ρ (boundedAt i k b row) ↔
+    ∀ j, j ≤ evalNumber ρ b → ¬¬ numberFormula (Function.update ρ i j) row :=
+  ⟨fun t j le deny => t ⟨j,(scFin_limit ρ i j k b ne hi hk).mpr le,deny⟩,
+   fun rows ⟨j,guard,deny⟩ => rows j ((scFin_limit ρ i j k b ne hi hk).mp guard) deny⟩
+
+def scFin_any (B : Nat) (f : Nat → Bool) : Bool :=
+  Nat.rec (f 0) (fun n prev => prev || f n.succ) B
+
+def scFin_all (B : Nat) (f : Nat → Bool) : Bool :=
+  Nat.rec (f 0) (fun n prev => prev && f n.succ) B
+
+theorem scFin_some (B : Nat) (f : Nat → Bool) :
+    scFin_any B f = true ↔ ∃ j, j ≤ B ∧ f j = true := by
+  induction B with
+  | zero =>
+    refine ⟨fun h => ⟨0,Nat.le.refl,h⟩,?_⟩
+    rintro ⟨j,le,h⟩
+    rw [Nat.eq_zero_of_le_zero le] at h
+    exact h
+  | succ n ih =>
+    apply Iff.trans (or_true_iff (scFin_any n f) (f n.succ))
+    constructor
+    · rintro (h|h)
+      · obtain ⟨j,le,g⟩ := ih.mp h
+        exact ⟨_,Nat.le.step le,g⟩
+      exact ⟨_,Nat.le.refl,h⟩
+    rintro ⟨j,le,g⟩
+    rcases Nat.eq_or_lt_of_le le with rfl|lt
+    · exact .inr g
+    exact .inl (ih.mpr ⟨_,Nat.le_of_lt_succ lt,g⟩)
+
+theorem scFin_every (B : Nat) (f : Nat → Bool) :
+    scFin_all B f = true ↔ ∀ j, j ≤ B → f j = true := by
+  induction B with
+  | zero =>
+    refine ⟨fun h j le => ?_,fun h => h 0 Nat.le.refl⟩
+    rw [Nat.eq_zero_of_le_zero le]
+    exact h
+  | succ n ih =>
+    constructor
+    · intro h j le
+      have g := and_true (scFin_all n f) (f n.succ) h
+      rcases Nat.eq_or_lt_of_le le with rfl|lt
+      · exact g.2
+      exact ih.mp g.1 j (Nat.le_of_lt_succ lt)
+    intro h
+    exact scClean_both (ih.mpr fun j le => h j (Nat.le.step le)) (h _ Nat.le.refl)
+
+/- A leading non-strict upper bound serves as a search limit when the
+    index and freshness guards hold. Outside that syntax this reads zero. -/
+set_option backward.match.sparseCases false in
+def scFin_upper (ρ : Nat → Nat) : NFormula → Nat
+  | .conj (.neg (.existsReg _ (.equal (.plus (.plus a _) _) _))) _ => evalNumber ρ a
+  | _ => 0
+
+set_option backward.match.sparseCases false in
+def scFin_eval (ρ : Nat → Nat) : NFormula → Bool
+  | .equal a b => decide (evalNumber ρ a = evalNumber ρ b)
+  | .conj a b => scFin_eval ρ a && scFin_eval ρ b
+  | .disj a b => scFin_eval ρ a || scFin_eval ρ b
+  | .existsReg i body =>
+      scFin_any (scFin_upper ρ body) (fun n => scFin_eval (Function.update ρ i n) body)
+  | .neg (.equal a b) => decide (evalNumber ρ a ≠ evalNumber ρ b)
+  | .neg (.existsReg _ (.equal (.plus (.plus a _) _) b)) =>
+      decide (evalNumber ρ b ≤ evalNumber ρ a)
+  | .neg (.existsReg i (.conj (.neg (.existsReg _ (.equal (.plus (.plus b _) _) _))) (.neg row))) =>
+      scFin_all (evalNumber ρ b) (fun n => scFin_eval (Function.update ρ i n) row)
+  | _ => false
+termination_by structural φ => φ
+
+/-- Finite rows permit alternating bounded universal and guarded
+    existential quantifiers. Each bound may use the outer registers. -/
+inductive scFin_Row : NFormula → Prop where
+  | equal (a b : ATerm) : scFin_Row (.equal a b)
+  | notEqual (a b : ATerm) : scFin_Row (.neg (.equal a b))
+  | notLess (k : Nat) (a b : ATerm)
+      (ha : k ∉ termRegisters a) (hb : k ∉ termRegisters b) :
+      scFin_Row (.neg (lessAt k a b))
+  | conj {a b : NFormula} : scFin_Row a → scFin_Row b → scFin_Row (.conj a b)
+  | disj {a b : NFormula} : scFin_Row a → scFin_Row b → scFin_Row (.disj a b)
+  | guarded (i k : Nat) (bound : ATerm) {row : NFormula}
+      (hik : k ≠ i) (hi : i ∉ termRegisters bound) (hk : k ∉ termRegisters bound) :
+      scFin_Row row → scFin_Row (.existsReg i (.conj (.neg (lessAt k bound (.ref i))) row))
+  | bounded (i k : Nat) (bound : ATerm) {row : NFormula}
+      (hik : k ≠ i) (hi : i ∉ termRegisters bound) (hk : k ∉ termRegisters bound) :
+      scFin_Row row → scFin_Row (boundedAt i k bound row)
+
+theorem scFin_support {φ : NFormula} (h : scFin_Row φ) : Supported φ := by
+  induction h with
+  | equal a b => exact .equal _ _
+  | notEqual a b => exact .notEqual _ _
+  | notLess k a b ha hb => exact .notLess k a b ha hb
+  | conj _ _ ha hb => exact .conj ha hb
+  | disj _ _ ha hb => exact .disj ha hb
+  | guarded i k b ne hi hk _ h =>
+    exact .existsReg i (.conj (.notLess _ _ _ hk (scFin_ref ne)) h)
+  | bounded i k b ne hi hk _ h => exact .bounded _ _ _ ne hi hk h
+
+theorem scFin_decided {P : Prop} {b : Bool} (ok : b = true ↔ P) (nn : ¬¬ P) : P := by
+  cases e : b with
+  | true => exact ok.mp e
+  | false => exact False.elim (nn (fun p => Bool.noConfusion (e.symm.trans (ok.mpr p))))
+
+theorem scFin_eval_iff {φ : NFormula} (h : scFin_Row φ) (ρ : Nat → Nat) :
+    scFin_eval ρ φ = true ↔ numberFormula ρ φ := by
+  induction h generalizing ρ with
+  | equal a b =>
+    change _ ↔ evalNumber ρ a = evalNumber ρ b
+    exact ⟨of_decide_eq_true,decide_eq_true⟩
+  | notEqual a b =>
+    change _ ↔ evalNumber ρ a ≠ evalNumber ρ b
+    exact ⟨of_decide_eq_true,decide_eq_true⟩
+  | notLess k a b ha hb =>
+    apply Iff.trans _ (scFin_guard ρ k a b ha hb).symm
+    exact ⟨of_decide_eq_true,decide_eq_true⟩
+  | @conj a b _ _ f g =>
+    constructor
+    · intro h
+      have t := and_true (scFin_eval ρ a) (scFin_eval ρ b) h
+      exact ⟨(f ρ).mp t.1,(g ρ).mp t.2⟩
+    exact fun h => scClean_both ((f ρ).mpr h.1) ((g ρ).mpr h.2)
+  | @disj a b _ _ f g =>
+    apply Iff.trans (or_true_iff (scFin_eval ρ a) (scFin_eval ρ b))
+    exact ⟨Or.imp (f ρ).mp (g ρ).mp,Or.imp (f ρ).mpr (g ρ).mpr⟩
+  | @guarded i k b row ne hi hk _ ih =>
+    let body := NFormula.conj (.neg (lessAt k b (.ref i))) row
+    have eq (n : Nat) : scFin_eval (Function.update ρ i n) body = true ↔
+        numberFormula (Function.update ρ i n) body := by
+      let σ := Function.update ρ i n
+      have left : scFin_eval σ (.neg (lessAt k b (.ref i))) = true ↔
+          numberFormula σ (.neg (lessAt k b (.ref i))) :=
+        Iff.trans ⟨of_decide_eq_true,decide_eq_true⟩ (scFin_guard σ k _ _ hk (scFin_ref ne)).symm
+      constructor
+      · intro h
+        have u := and_true (scFin_eval σ (.neg (lessAt k b (.ref i)))) (scFin_eval σ row) h
+        exact ⟨left.mp u.1,(ih σ).mp u.2⟩
+      exact fun h => scClean_both (left.mpr h.1) ((ih σ).mpr h.2)
+    apply Iff.trans (scFin_some (evalNumber ρ b)
+      (fun n => scFin_eval (Function.update ρ i n) body))
+    exact ⟨fun ⟨j,_,t⟩ => ⟨_,(eq j).mp t⟩,
+      fun ⟨j,t⟩ => ⟨_,(scFin_limit ρ i j k b ne hi hk).mp t.1,(eq j).mpr t⟩⟩
+  | @bounded i k b row ne hi hk _ ih =>
+    apply Iff.trans (scFin_every (evalNumber ρ b)
+      (fun n => scFin_eval (Function.update ρ i n) row))
+    apply Iff.trans _ (scFin_bound ρ i k b row ne hi hk).symm
+    exact ⟨fun checks j le deny => deny ((ih _).mp (checks j le)),
+      fun rows j le => (ih _).mpr (scFin_decided (ih _) (rows j le))⟩
+
+theorem scFin_sub {φ : NFormula} (h : scFin_Row φ) (j n : Nat) :
+    scFin_Row (substituteNFormula j n φ) := by
+  induction h with
+  | equal a b => exact .equal _ _
+  | notEqual a b => exact .notEqual _ _
+  | notLess k a b ha hb =>
+    change scFin_Row (.neg (substituteNFormula j n (lessAt k a b)))
+    by_cases hkj : k = j
+    · unfold lessAt
+      rw [scClean_bind,if_pos hkj]
+      exact .notLess k a b ha hb
+    rw [scClean_subLess hkj]
+    exact .notLess k _ _ (scClean_keep ha j n) (scClean_keep hb j n)
+  | conj ha hb iha ihb => exact .conj iha ihb
+  | disj ha hb iha ihb => exact .disj iha ihb
+  | @guarded i k bound row hik hi hk h ih =>
+    rw [scClean_bind]
+    by_cases hij : i = j
+    · rw [if_pos hij]
+      exact .guarded i k bound hik hi hk h
+    rw [if_neg hij]
+    change scFin_Row (.existsReg i (.conj
+      (.neg (substituteNFormula j n (lessAt k bound (.ref i)))) (substituteNFormula j n row)))
+    by_cases hkj : k = j
+    · unfold lessAt
+      rw [scClean_bind,if_pos hkj]
+      exact .guarded i k bound hik hi hk ih
+    rw [scClean_subLess hkj,scClean_ref,if_neg hij]
+    exact .guarded i k _ hik (scClean_keep hi j n) (scClean_keep hk j n) ih
+  | @bounded i k bound row hik hi hk h ih =>
+    change scFin_Row (.neg (substituteNFormula j n (.existsReg i
+      (.conj (.neg (lessAt k bound (.ref i))) (.neg row)))))
+    rw [scClean_bind]
+    by_cases hij : i = j
+    · rw [if_pos hij]
+      exact .bounded i k bound hik hi hk h
+    rw [if_neg hij]
+    change scFin_Row (.neg (.existsReg i (.conj
+      (.neg (substituteNFormula j n (lessAt k bound (.ref i))))
+      (.neg (substituteNFormula j n row)))))
+    by_cases hkj : k = j
+    · unfold lessAt
+      rw [scClean_bind,if_pos hkj]
+      exact .bounded i k bound hik hi hk ih
+    rw [scClean_subLess hkj,scClean_ref,if_neg hij]
+    exact .bounded i k _ hik (scClean_keep hi j n) (scClean_keep hk j n) ih
+
+/-- Only the rows below bounded universals need to be finite.
+    Other existential witnesses are supplied by the truth hypothesis. -/
+inductive scFin_Wide : NFormula → Prop where
+  | equal (a b : ATerm) : scFin_Wide (.equal a b)
+  | notEqual (a b : ATerm) : scFin_Wide (.neg (.equal a b))
+  | notLess (k : Nat) (a b : ATerm)
+      (ha : k ∉ termRegisters a) (hb : k ∉ termRegisters b) :
+      scFin_Wide (.neg (lessAt k a b))
+  | conj {a b : NFormula} : scFin_Wide a → scFin_Wide b → scFin_Wide (.conj a b)
+  | disj {a b : NFormula} : scFin_Wide a → scFin_Wide b → scFin_Wide (.disj a b)
+  | existsReg (i : Nat) {body : NFormula} : scFin_Wide body → scFin_Wide (.existsReg i body)
+  | bounded (i k : Nat) (bound : ATerm) {row : NFormula}
+      (hik : k ≠ i) (hi : i ∉ termRegisters bound) (hk : k ∉ termRegisters bound) :
+      scFin_Row row → scFin_Wide (boundedAt i k bound row)
+
+theorem scFin_widen {φ : NFormula} (h : scFin_Row φ) : scFin_Wide φ := by
+  induction h with
+  | equal a b => exact .equal _ _
+  | notEqual a b => exact .notEqual _ _
+  | notLess k a b ha hb => exact .notLess k a b ha hb
+  | conj _ _ ha hb => exact .conj ha hb
+  | disj _ _ ha hb => exact .disj ha hb
+  | guarded i k b ne hi hk _ h =>
+    exact .existsReg i (.conj (.notLess _ _ _ hk (scFin_ref ne)) h)
+  | bounded i k b ne hi hk h _ => exact .bounded _ _ _ ne hi hk h
+
+theorem scFin_supported {φ : NFormula} (h : scFin_Wide φ) : Supported φ := by
+  induction h with
+  | equal a b => exact .equal _ _
+  | notEqual a b => exact .notEqual _ _
+  | notLess k a b ha hb => exact .notLess k a b ha hb
+  | conj _ _ ha hb => exact .conj ha hb
+  | disj _ _ ha hb => exact .disj ha hb
+  | existsReg i _ h => exact .existsReg i h
+  | bounded i k b ne hi hk h => exact .bounded _ _ _ ne hi hk (scFin_support h)
+
+theorem scFin_wide_sub {φ : NFormula} (h : scFin_Wide φ) (j n : Nat) :
+    scFin_Wide (substituteNFormula j n φ) := by
+  induction h with
+  | equal a b => exact .equal _ _
+  | notEqual a b => exact .notEqual _ _
+  | notLess k a b ha hb =>
+    change scFin_Wide (.neg (substituteNFormula j n (lessAt k a b)))
+    by_cases hkj : k = j
+    · unfold lessAt
+      rw [scClean_bind,if_pos hkj]
+      exact .notLess k a b ha hb
+    rw [scClean_subLess hkj]
+    exact .notLess k _ _ (scClean_keep ha j n) (scClean_keep hb j n)
+  | conj ha hb iha ihb => exact .conj iha ihb
+  | disj ha hb iha ihb => exact .disj iha ihb
+  | existsReg i h ih =>
+    rw [scClean_bind]
+    by_cases hij : i = j
+    · rw [if_pos hij]
+      exact .existsReg i h
+    rw [if_neg hij]
+    exact .existsReg i ih
+  | @bounded i k bound row hik hi hk h =>
+    have ih := scFin_sub h j n
+    change scFin_Wide (.neg (substituteNFormula j n (.existsReg i
+      (.conj (.neg (lessAt k bound (.ref i))) (.neg row)))))
+    rw [scClean_bind]
+    by_cases hij : i = j
+    · rw [if_pos hij]
+      exact .bounded i k bound hik hi hk h
+    rw [if_neg hij]
+    change scFin_Wide (.neg (.existsReg i (.conj
+      (.neg (substituteNFormula j n (lessAt k bound (.ref i))))
+      (.neg (substituteNFormula j n row)))))
+    by_cases hkj : k = j
+    · unfold lessAt
+      rw [scClean_bind,if_pos hkj]
+      exact .bounded i k bound hik hi hk ih
+    rw [scClean_subLess hkj,scClean_ref,if_neg hij]
+    exact .bounded i k _ hik (scClean_keep hi j n) (scClean_keep hk j n) ih
+
+/-- The historical derivation statement on the guarded-row fragment.
+    The finite evaluator discharges every double negation at a bounded test. -/
+theorem scFin_derivation (ρ : Nat → Nat)
+    (φ : NFormula) (hs : scFin_Wide φ) (hc : formulaRegisters φ = [])
+    (ht : numberFormula ρ φ) : ∃ p : TraceProof, infer p = some φ := by
+  suffices gen : ∀ n ψ, formulaNodes ψ = n → scFin_Wide ψ → formulaRegisters ψ = [] →
+      numberFormula ρ ψ → (∃ p : TraceProof, infer p = some ψ) from
+    gen _ φ rfl hs hc ht
+  intro n
+  refine Nat.strongRecOn n ?_
+  intro n ih ψ hn hs hc ht
+  subst n
+  cases hs with
+  | equal a b =>
+    obtain ⟨ca,cb⟩ := scClean_nil (xs := termRegisters a) (ys := termRegisters b) hc
+    exact ⟨_,scClean_equal ρ a b ca cb ht⟩
+  | notEqual a b =>
+    obtain ⟨ca,cb⟩ := scClean_nil (xs := termRegisters a) (ys := termRegisters b) hc
+    exact ⟨_,scClean_unequal ρ a b ca cb ht⟩
+  | notLess k a b ha hb =>
+    obtain ⟨ca,cb⟩ := scClean_nil ((scClean_lessRegs ha hb).symm.trans hc)
+    have va := closedValue_of_registers_nil_clean ρ a ca
+    have vb := closedValue_of_registers_nil_clean ρ b cb
+    have le : evalNumber ρ b ≤ evalNumber ρ a :=
+      Nat.le_of_not_gt (fun g => ht (scClean_lessIntro ρ k a b _ _ va vb g))
+    exact ⟨_,infer_closed_of_values k a b _ _ va vb le⟩
+  | @conj a b ha hb =>
+    obtain ⟨ca,cb⟩ := scClean_nil (xs := formulaRegisters a) (ys := formulaRegisters b) hc
+    obtain ⟨pa,ea⟩ := ih _ (Nat.lt_succ_of_le (Nat.le_add_right (formulaNodes a) (formulaNodes b)))
+      a rfl ha ca ht.1
+    obtain ⟨pb,eb⟩ := ih _ (Nat.lt_succ_of_le (Nat.le_add_left (formulaNodes b) (formulaNodes a)))
+      b rfl hb cb ht.2
+    exact ⟨.conj pa pb,by rw [infer_conj,ea,eb]; rfl⟩
+  | @disj a b ha hb =>
+    obtain ⟨ca,cb⟩ := scClean_nil (xs := formulaRegisters a) (ys := formulaRegisters b) hc
+    cases ht with
+    | inl g =>
+      obtain ⟨pa,ea⟩ := ih _ (Nat.lt_succ_of_le (Nat.le_add_right (formulaNodes a) (formulaNodes b)))
+        a rfl ha ca g
+      exact ⟨.disjLeft pa b,by rw [infer_left,ea]; rfl⟩
+    | inr g =>
+      obtain ⟨pb,eb⟩ := ih _ (Nat.lt_succ_of_le (Nat.le_add_left (formulaNodes b) (formulaNodes a)))
+        b rfl hb cb g
+      exact ⟨.disjRight a pb,by rw [infer_right,eb]; rfl⟩
+  | @existsReg i body h =>
+    obtain ⟨j,hj⟩ := ht
+    have cs := (formulaRegisters_substitute_clean i j body).trans hc
+    have ts := (formula_substitution ρ i j body).mpr hj
+    obtain ⟨p,e⟩ := ih _ (Nat.lt_succ_self (formulaNodes body)) _ (formulaNodes_substitute_clean i j body)
+      (scFin_wide_sub h i j) cs ts
+    refine ⟨.existsIntro i j body p,?_⟩
+    rw [infer_exists,e]
+    exact if_pos (Eq.refl (substituteNFormula i j body))
+  | @bounded i k b row hik hi hk hs =>
+    obtain ⟨cb,cr⟩ := scClean_nil ((scClean_boundRegs row hik hi hk).symm.trans hc)
+    let B := evalNumber ρ b
+    have hb : closedValue b = some B := closedValue_of_registers_nil_clean ρ b cb
+    have smaller : formulaNodes row < formulaNodes (boundedAt i k b row) := by
+      have g := Nat.le_add_left (formulaNodes row + 1) (formulaNodes (.neg (lessAt k b (.ref i))))
+      exact Nat.lt_succ_of_lt (Nat.lt_succ_of_lt (Nat.lt_succ_of_lt g))
+    have each (j : Nat) (hj : j < B+1) :
+        (∃ p : TraceProof, infer p = some (substituteNFormula i j row)) := by
+      have cs := (formulaRegisters_substitute_clean i j row).trans cr
+      have sub := scFin_sub hs i j
+      have nn := scClean_boundElim ρ i k b row B hb hik ht j (Nat.le_of_lt_succ hj)
+      have dt : ¬¬ numberFormula ρ (substituteNFormula i j row) :=
+        fun deny => nn (fun t => deny ((formula_substitution ρ i j row).mpr t))
+      have t := scFin_decided (scFin_eval_iff sub ρ) dt
+      exact ih _ smaller _ (formulaNodes_substitute_clean i j row) (scFin_widen sub) cs t
+    obtain ⟨children,len,check⟩ := children_from_derivations i row 0 (B+1)
+      (fun j hj => by rw [Nat.zero_add]; exact each j hj)
+    refine ⟨.bounded i k b row children,?_⟩
+    rw [infer_bounded,hb]
+    change (if k ≠ i ∧ children.length = B+1 ∧ checkChildren i row 0 children = true
+      then some (boundedAt i k b row) else none) = _
+    exact if_pos ⟨hik,len,check⟩
+
+theorem scFin_complete (ρ : Nat → Nat)
+    (φ : NFormula) (hc : formulaClosed φ = true) (hw : scFin_Wide φ)
+    (ht : numberFormula ρ φ) : ∃ p : TraceProof, infer p = some φ :=
+  scFin_derivation ρ φ hw ((scClean_closed φ).mp hc) ht
+
+/-- No cap on proof codes. The finite row computation decides whether
+    there exists any accepted trace, as well as arithmetic truth. -/
+theorem scFin_check (ρ : Nat → Nat) (φ : NFormula) (h : scFin_Row φ)
+    (hc : formulaClosed φ = true) :
+    scFin_eval ρ φ = true ↔ ∃ n : Nat,
+      ConstructiveCodecs.checkTraceProofCode n (encodeNFormula φ) = true := by
+  apply Iff.trans _ (scClean_code φ)
+  apply Iff.trans (scFin_eval_iff h ρ)
+  exact ⟨scFin_complete ρ φ hc (scFin_widen h),fun ⟨p,hp⟩ => trace_sound p φ hp ρ⟩
+
+/- Replace every unguarded positive existential with a witness through
+    the same numeral B. The original bounded universals keep their bounds. -/
+set_option backward.match.sparseCases false in
+def scFin_cut (B : Nat) : NFormula → NFormula
+  | .equal a b => .equal a b
+  | .conj a b => .conj (scFin_cut B a) (scFin_cut B b)
+  | .disj a b => .disj (scFin_cut B a) (scFin_cut B b)
+  | .existsReg i body =>
+    .existsReg i (.conj (.neg (lessAt i.succ (.lit B) (.ref i))) (scFin_cut B body))
+  | .neg (.existsReg i (.conj g (.neg row))) =>
+    .neg (.existsReg i (.conj g (.neg (scFin_cut B row))))
+  | .neg a => .neg a
+termination_by structural φ => φ
+
+theorem scFin_cut_row {φ : NFormula} (h : Supported φ) (B : Nat) :
+    scFin_Row (scFin_cut B φ) := by
+  induction h with
+  | equal a b => exact .equal _ _
+  | notEqual a b => exact .notEqual _ _
+  | notLess k a b ha hb => exact .notLess k a b ha hb
+  | conj _ _ ha hb => exact .conj ha hb
+  | disj _ _ ha hb => exact .disj ha hb
+  | existsReg i _ h =>
+    exact .guarded i i.succ (.lit B) (Nat.succ_ne_self i) List.not_mem_nil List.not_mem_nil h
+  | bounded i k b ne hi hk _ h => exact .bounded _ _ _ ne hi hk h
+
+theorem scFin_cut_sound {φ : NFormula} (h : Supported φ) (B : Nat) (ρ : Nat → Nat) :
+    numberFormula ρ (scFin_cut B φ) → numberFormula ρ φ := by
+  induction h generalizing ρ with
+  | equal a b => exact id
+  | notEqual a b => exact id
+  | notLess k a b ha hb => exact id
+  | conj _ _ ha hb => exact fun h => ⟨ha ρ h.1,hb ρ h.2⟩
+  | disj _ _ ha hb => exact Or.imp (ha ρ) (hb ρ)
+  | existsReg i _ h => exact fun ⟨j,t⟩ => ⟨j,h _ t.2⟩
+  | bounded i k b ne hi hk _ h =>
+    exact fun t ⟨j,g,d⟩ => t ⟨j,g,fun c => d (h _ c)⟩
+
+theorem scFin_open (ρ : Nat → Nat)
+    (st : ∀ φ, Supported φ → formulaRegisters φ = [] →
+      (¬¬ numberFormula ρ φ) → numberFormula ρ φ)
+    (φ : NFormula) (h : Supported φ) (σ : Nat → Nat)
+    (nn : ¬¬ numberFormula σ φ) : numberFormula σ φ := by
+  suffices g : ∀ xs : List Nat, ∀ ψ, Supported ψ →
+      (∀ i, i ∈ formulaRegisters ψ → i ∈ xs) → (¬¬ numberFormula σ ψ) → numberFormula σ ψ from
+    g (formulaRegisters φ) φ h (fun _ e => e) nn
+  intro xs
+  induction xs with
+  | nil =>
+    intro ψ hs closed nn
+    have nil := (scClean_closed ψ).mp ((formulaClosed_iff ψ).mpr
+      (fun i e => List.not_mem_nil (closed i e)))
+    have double : ¬¬ numberFormula ρ ψ := by
+      intro no
+      apply nn
+      intro t
+      apply scClean_weak ψ hs nil σ t
+      exact fun ⟨p,hp⟩ => no (trace_sound p ψ hp ρ)
+    obtain ⟨p,hp⟩ := (scClean_derivation_iff ρ).mpr st ψ hs nil (st ψ hs nil double)
+    exact trace_sound p ψ hp σ
+  | cons i xs ih =>
+    intro ψ hs cover nn
+    have eq : numberFormula σ (substituteNFormula i (σ i) ψ) ↔ numberFormula σ ψ := by
+      apply Iff.trans (formula_substitution σ _ _ _)
+      apply formula_congr
+      intro j
+      by_cases ji : j=i
+      · subst j
+        exact Function.update_self i (σ i) σ
+      exact Function.update_of_ne ji _ _
+    apply eq.mp
+    refine ih _ (supported_substitute_clean hs _ _) ?_ (fun deny => nn (fun t => deny (eq.mpr t)))
+    intro j mem
+    rw [formulaRegisters_substitute_clean] at mem
+    obtain ⟨ne,yes⟩ := (mem_removeRegister _ _ _).mp mem
+    exact ((mem_cons_iff _ _ _).mp (cover j yes)).resolve_left ne
+
+/-- A finite list of eventual bounds admits one common bound.
+    No choice function over the unbounded naturals is needed. -/
+theorem scFin_joint (M : Prop → Prop) (put : ∀ {A}, A → M A)
+    (bind : ∀ {A B}, M A → (A → M B) → M B) (P : Nat → Nat → Prop) (n : Nat)
+    (h : ∀ j, j < n → M (∃ k, ∀ t, k ≤ t → P j t)) :
+    M (∃ k, ∀ t, k ≤ t → ∀ j, j < n → P j t) := by
+  induction n with
+  | zero => exact put ⟨0,fun _ _ j hj => (Nat.not_lt_zero j hj).elim⟩
+  | succ n ih =>
+    apply bind (ih (fun j hj => h j (Nat.lt_succ_of_lt hj)))
+    rintro ⟨k,prior⟩
+    apply bind (h n (Nat.lt_succ_self n))
+    rintro ⟨l,last⟩
+    apply put
+    refine ⟨k+l,?_⟩
+    intro t ht j hj
+    rcases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hj) with rfl|lt
+    · exact last t (Nat.le_trans (Nat.le_add_left l k) ht)
+    exact prior t (Nat.le_trans (Nat.le_add_right k l) ht) j lt
+
+theorem scFin_eventually (M : Prop → Prop) (put : ∀ {A}, A → M A)
+    (bind : ∀ {A B}, M A → (A → M B) → M B)
+    (recover : ∀ φ, Supported φ → ∀ σ, (¬¬numberFormula σ φ) → M (numberFormula σ φ))
+    {φ : NFormula} (h : Supported φ) (ρ : Nat → Nat) (t : numberFormula ρ φ) :
+    M (∃ k, ∀ B, k ≤ B → numberFormula ρ (scFin_cut B φ)) := by
+  induction h generalizing ρ with
+  | equal a b => exact put ⟨0,fun _ _ => t⟩
+  | notEqual a b => exact put ⟨0,fun _ _ => t⟩
+  | notLess k a b ha hb => exact put ⟨0,fun _ _ => t⟩
+  | conj _ _ f g =>
+    apply bind (f ρ t.1)
+    rintro ⟨k,a⟩
+    apply bind (g ρ t.2)
+    rintro ⟨l,b⟩
+    exact put ⟨k+l,fun B le => ⟨a B (Nat.le_trans (Nat.le_add_right k l) le),
+      b B (Nat.le_trans (Nat.le_add_left l k) le)⟩⟩
+  | disj _ _ f g =>
+    cases t with
+    | inl a =>
+      apply bind (f ρ a)
+      rintro ⟨k,r⟩
+      exact put ⟨k,fun B le => .inl (r B le)⟩
+    | inr b =>
+      apply bind (g ρ b)
+      rintro ⟨k,r⟩
+      exact put ⟨k,fun B le => .inr (r B le)⟩
+  | existsReg i _ ih =>
+    obtain ⟨j,w⟩ := t
+    apply bind (ih _ w)
+    rintro ⟨k,r⟩
+    exact put ⟨j+k,fun B le => ⟨j,(scFin_limit ρ i j i.succ (.lit B) (Nat.succ_ne_self _)
+      List.not_mem_nil List.not_mem_nil).mpr (Nat.le_trans (Nat.le_add_right j k) le),
+      r B (Nat.le_trans (Nat.le_add_left k j) le)⟩⟩
+  | @bounded i k b row ne hi hk hs ih =>
+    have rows := (scFin_bound ρ i k b row ne hi hk).mp t
+    apply bind (scFin_joint M put bind
+      (fun j B => numberFormula (Function.update ρ i j) (scFin_cut B row))
+      (evalNumber ρ b + 1) (fun j le =>
+        bind (recover row hs _ (rows j (Nat.le_of_lt_succ le))) (ih _)))
+    rintro ⟨K,r⟩
+    apply put
+    refine ⟨K,?_⟩
+    intro B le
+    apply (scFin_bound ρ i k b (scFin_cut B row) ne hi hk).mpr
+    exact fun j hj deny => deny (r B le j (Nat.lt_succ_of_le hj))
+
+theorem scFin_cut_regs {φ : NFormula} (h : Supported φ) (B : Nat) :
+    formulaRegisters (scFin_cut B φ) = formulaRegisters φ := by
+  induction h with
+  | equal a b => rfl
+  | notEqual a b => rfl
+  | notLess k a b ha hb => rfl
+  | conj _ _ ha hb | disj _ _ ha hb =>
+    exact congrArg₂ (fun a b : List Nat => a ++ b) ha hb
+  | @existsReg i body _ ih =>
+    change removeRegister i (formulaRegisters (lessAt i.succ (.lit B) (.ref i)) ++
+      formulaRegisters (scFin_cut B body)) = removeRegister i (formulaRegisters body)
+    rw [scClean_lessRegs (show i.succ ∉ termRegisters (.lit B) from List.not_mem_nil)
+      (scFin_ref (Nat.succ_ne_self i)),ih,remove_append_clean]
+    change removeRegister i [i] ++ _ = _
+    rw [scClean_drop]
+    rfl
+  | @bounded i k b row ne hi hk h ih =>
+    change formulaRegisters (boundedAt i k b (scFin_cut B row)) = _
+    rw [scClean_boundRegs _ ne hi hk,scClean_boundRegs row ne hi hk,ih]
+
+theorem scFin_above (xs : List Nat) : ∃ l, ∀ i, l ≤ i → i ∉ xs := by
+  induction xs with
+  | nil => exact ⟨0,fun _ _ => List.not_mem_nil⟩
+  | cons x xs ih =>
+    obtain ⟨l,ok⟩ := ih
+    refine ⟨x.succ+l,?_⟩
+    intro i le mem
+    rcases (mem_cons_iff _ _ _).mp mem with rfl|inTail
+    · exact Nat.lt_irrefl _ (Nat.le_trans (Nat.le_add_right _ _) le)
+    exact ok i (Nat.le_trans (Nat.le_add_left _ _) le) inTail
+
+/-- A single new register suffices to hold every positive witness limit.
+    Substitution of that register gives exactly the finite cut, even
+    through repeated binders and varying universal row bounds. -/
+theorem scFin_abstract {φ : NFormula} (h : Supported φ) :
+    ∃ l, ∀ j, l ≤ j → ∃ row, scFin_Row row ∧
+      ∀ n, substituteNFormula j n row = scFin_cut n φ := by
+  have leaf (ψ : NFormula) (d : scFin_Row ψ) (fix : ∀ n, ψ = scFin_cut n ψ) :
+      ∃ l, ∀ j, l ≤ j → ∃ row, scFin_Row row ∧
+        ∀ n, substituteNFormula j n row = scFin_cut n ψ := by
+    obtain ⟨l,a⟩ := scFin_above (formulaRegisters ψ)
+    exact ⟨l,fun j le => ⟨ψ,d,fun n => (scClean_fresh j n ψ (a j le)).trans (fix n)⟩⟩
+  induction h with
+  | equal a b => exact leaf _ (.equal _ _) (fun _ => rfl)
+  | notEqual a b => exact leaf _ (.notEqual _ _) (fun _ => rfl)
+  | notLess k a b ha hb => exact leaf _ (.notLess _ _ _ ha hb) (fun _ => rfl)
+  | conj _ _ ha hb =>
+    obtain ⟨l,f⟩ := ha
+    obtain ⟨r,g⟩ := hb
+    refine ⟨l+r,?_⟩
+    intro j le
+    obtain ⟨a,d,ea⟩ := f j (Nat.le_trans (Nat.le_add_right l r) le)
+    obtain ⟨b,e,eb⟩ := g j (Nat.le_trans (Nat.le_add_left r l) le)
+    exact ⟨_,.conj d e,fun n => congrArg₂ NFormula.conj (ea n) (eb n)⟩
+  | disj _ _ ha hb =>
+    obtain ⟨l,f⟩ := ha
+    obtain ⟨r,g⟩ := hb
+    refine ⟨l+r,?_⟩
+    intro j le
+    obtain ⟨a,d,ea⟩ := f j (Nat.le_trans (Nat.le_add_right l r) le)
+    obtain ⟨b,e,eb⟩ := g j (Nat.le_trans (Nat.le_add_left r l) le)
+    exact ⟨_,.disj d e,fun n => congrArg₂ NFormula.disj (ea n) (eb n)⟩
+  | @existsReg i body _ ih =>
+    obtain ⟨l,f⟩ := ih
+    refine ⟨i.succ.succ+l,?_⟩
+    intro j le
+    have lt : i.succ < j := Nat.le_trans (Nat.le_add_right _ _) le
+    have ij := Nat.ne_of_lt (Nat.lt_trans (Nat.lt_succ_self i) lt)
+    have sj := Nat.ne_of_lt lt
+    obtain ⟨a,d,ea⟩ := f j (Nat.le_trans (Nat.le_add_left _ _) le)
+    refine ⟨_,.guarded i i.succ (.ref j) (Nat.succ_ne_self _) (scFin_ref ij) (scFin_ref sj) d,?_⟩
+    intro n
+    rw [scClean_bind,if_neg ij]
+    change NFormula.existsReg i (.conj
+      (.neg (substituteNFormula j n (lessAt i.succ (.ref j) (.ref i))))
+      (substituteNFormula j n a)) = _
+    rw [scClean_subLess sj,scClean_ref,if_pos rfl,scClean_ref,if_neg ij,ea]
+    rfl
+  | @bounded i k b row ne hi hk _ ih =>
+    obtain ⟨l,f⟩ := ih
+    obtain ⟨m,free⟩ := scFin_above (i :: k :: termRegisters b)
+    refine ⟨m+l,?_⟩
+    intro j le
+    obtain ⟨a,d,ea⟩ := f j (Nat.le_trans (Nat.le_add_left _ _) le)
+    have nj := free j (Nat.le_trans (Nat.le_add_right _ _) le)
+    have ij : i ≠ j := fun e => nj (e ▸ List.Mem.head _)
+    have kj : k ≠ j := fun e => nj (.tail _ (e ▸ List.Mem.head _))
+    have jb : j ∉ termRegisters b := fun m => nj (.tail _ (.tail _ m))
+    refine ⟨_,.bounded i k b ne hi hk d,?_⟩
+    intro n
+    change NFormula.neg (substituteNFormula j n (.existsReg i
+      (.conj (.neg (lessAt k b (.ref i))) (.neg a)))) = _
+    rw [scClean_bind,if_neg ij]
+    change NFormula.neg (.existsReg i (.conj
+      (.neg (substituteNFormula j n (lessAt k b (.ref i))))
+      (.neg (substituteNFormula j n a)))) = _
+    rw [scClean_subLess kj,substituteA_of_not_mem_clean j n b jb,scClean_ref,if_neg ij,ea]
+    rfl
+
+theorem scFin_compile {φ : NFormula} (h : Supported φ)
+    (hc : formulaRegisters φ = []) :
+    ∃ j row, scFin_Row row ∧ formulaRegisters (.existsReg j row) = [] ∧
+      ∀ (ρ : Nat → Nat) (B : Nat), scFin_eval (Function.update ρ j B) row = true ↔
+        numberFormula ρ (scFin_cut B φ) := by
+  obtain ⟨l,build⟩ := scFin_abstract h
+  obtain ⟨row,fin,eq⟩ := build l Nat.le.refl
+  refine ⟨l,row,fin,?_,?_⟩
+  · exact (formulaRegisters_substitute_clean l 0 row).symm.trans
+      ((congrArg formulaRegisters (eq 0)).trans ((scFin_cut_regs h 0).trans hc))
+  intro ρ B
+  rw [← eq B]
+  exact (scFin_eval_iff fin _).trans (formula_substitution ρ l B row).symm
+
+/-- Only one natural remains to be found, against a finite Boolean test.
+    All references in the row other than that index are locally bound. -/
+def scFin_search (ρ : Nat → Nat) : Prop :=
+  ∀ j row, scFin_Row row → formulaRegisters (.existsReg j row) = [] →
+    (¬¬ ∃ B : Nat, scFin_eval (Function.update ρ j B) row = true) →
+      ∃ B : Nat, scFin_eval (Function.update ρ j B) row = true
+
+theorem scFin_exact (ρ : Nat → Nat) :
+    (∀ φ, Supported φ → formulaRegisters φ = [] → numberFormula ρ φ →
+      ∃ p : TraceProof, infer p = some φ) ↔ scFin_search ρ := by
+  apply Iff.trans (scClean_derivation_iff ρ)
+  constructor
+  · intro stable j row h closed nn
+    have t : numberFormula ρ (.existsReg j row) := by
+      apply stable _ (.existsReg j (scFin_support h)) closed
+      intro no
+      apply nn
+      exact fun ⟨n,hit⟩ => no ⟨n,(scFin_eval_iff h _).mp hit⟩
+    obtain ⟨n,val⟩ := t
+    exact ⟨n,(scFin_eval_iff h _).mpr val⟩
+  intro search φ hs hc nn
+  obtain ⟨j,row,fin,closed,eq⟩ := scFin_compile hs hc
+  have double : ¬¬ ∃ B : Nat, scFin_eval (Function.update ρ j B) row = true := by
+    intro deny
+    apply nn
+    intro t
+    apply scFin_eventually (fun A => ¬¬ A) (fun x d => d x) (fun h f d => h (fun x => f x d))
+      (fun _ _ _ h => h) hs ρ t
+    exact fun ⟨n,w⟩ => deny ⟨n,(eq ρ n).mpr (w n Nat.le.refl)⟩
+  obtain ⟨B,hit⟩ := search j row fin closed double
+  exact scFin_cut_sound hs B ρ ((eq ρ B).mp hit)
+
+theorem scFin_exact_complete (ρ : Nat → Nat) :
+    (∀ φ, formulaClosed φ = true → traceSupported φ = true → numberFormula ρ φ →
+      ∃ p : TraceProof, infer p = some φ) ↔ scFin_search ρ :=
+  (scClean_complete_iff ρ).trans ((scClean_derivation_iff ρ).symm.trans (scFin_exact ρ))
+
+/-- The original two schemas are already forced by just a single outer
+    universal through zero and a single existential over a finite row. -/
+theorem scFin_zero_iff (ρ : Nat → Nat) :
+    (∀ φ, formulaClosed φ = true → traceSupported φ = true → numberFormula ρ φ →
+      ∃ p : TraceProof, infer p = some φ) ↔
+    ∀ j row, scFin_Row row → formulaRegisters (.existsReg j row) = [] →
+      numberFormula ρ (boundedAt 0 1 (.lit 0) (.existsReg j row)) →
+      ∃ p : TraceProof, infer p = some (boundedAt 0 1 (.lit 0) (.existsReg j row)) := by
+  constructor
+  · intro d j row fin hc
+    have lo : 0 ∉ termRegisters (.lit 0) := List.not_mem_nil
+    have hi : 1 ∉ termRegisters (.lit 0) := List.not_mem_nil
+    have ne := Nat.succ_ne_self 0
+    apply d
+    · apply (scClean_closed _).mpr
+      rw [scClean_boundRegs _ ne lo hi,hc]
+      rfl
+    exact check_of_supported_clean (.bounded 0 1 (.lit 0) ne lo hi (.existsReg j (scFin_support fin)))
+  intro d
+  apply (scFin_exact_complete ρ).mpr
+  intro j row fin hc nn
+  have fresh (n : Nat) : substituteNFormula 0 n (.existsReg j row) = .existsReg j row :=
+    scClean_fresh _ _ _ (by rw [hc]; exact List.not_mem_nil)
+  have t : numberFormula ρ (boundedAt 0 1 (.lit 0) (.existsReg j row)) := by
+    rintro ⟨n,_,deny⟩
+    apply nn
+    rintro ⟨v,hit⟩
+    apply deny
+    apply (formula_substitution ρ 0 n _).mp
+    rw [fresh]
+    exact ⟨v,(scFin_eval_iff fin _).mp hit⟩
+  obtain ⟨p,hp⟩ := d j row fin hc t
+  obtain ⟨q,hq⟩ := scClean_child _ _ _ _ _ hp
+  rw [fresh] at hq
+  obtain ⟨v,hit⟩ := trace_sound q _ hq ρ
+  exact ⟨v,(scFin_eval_iff fin _).mpr hit⟩
+
+/-- Completeness would produce a common numerical bound on positive
+    existential choices, simultaneously across every finite row. -/
+theorem scFin_uniform_iff (ρ : Nat → Nat) :
+    (∀ φ, Supported φ → formulaRegisters φ = [] → numberFormula ρ φ →
+      ∃ p : TraceProof, infer p = some φ) ↔
+    ∀ φ, Supported φ → formulaRegisters φ = [] → numberFormula ρ φ →
+      ∃ k, ∀ B, k ≤ B → scFin_eval ρ (scFin_cut B φ) = true := by
+  constructor
+  · intro d φ hs _ t
+    obtain ⟨k,r⟩ := scFin_eventually (fun A => A) (fun x => x) (fun h f => f h)
+      (scFin_open ρ ((scClean_derivation_iff ρ).mp d)) hs ρ t
+    exact ⟨k,fun B le => (scFin_eval_iff (scFin_cut_row hs B) ρ).mpr (r B le)⟩
+  intro caps
+  apply (scClean_derivation_iff ρ).mpr
+  intro φ hs hc nn
+  let ψ := boundedAt 0 1 (.lit 0) φ
+  have lo : 0 ∉ termRegisters (.lit 0) := List.not_mem_nil
+  have hi : 1 ∉ termRegisters (.lit 0) := List.not_mem_nil
+  have ne := Nat.succ_ne_self 0
+  have ok : Supported ψ := .bounded 0 1 (.lit 0) ne lo hi hs
+  have cs : formulaRegisters ψ = [] := by
+    unfold ψ
+    rw [scClean_boundRegs _ ne lo hi,hc]
+    rfl
+  have fresh (n : Nat) : substituteNFormula 0 n φ = φ :=
+    scClean_fresh _ _ _ (by rw [hc]; exact List.not_mem_nil)
+  have t : numberFormula ρ ψ := by
+    rintro ⟨n,_,deny⟩
+    apply nn
+    intro v
+    apply deny
+    apply (formula_substitution ρ 0 n _).mp
+    rw [fresh]
+    exact v
+  obtain ⟨k,r⟩ := caps ψ ok cs t
+  have tested := (scFin_eval_iff (scFin_cut_row ok k) ρ).mp (r k Nat.le.refl)
+  have rows := (scFin_bound ρ 0 1 (.lit 0) (scFin_cut k φ) ne lo hi).mp tested
+  have val := scFin_decided (scFin_eval_iff (scFin_cut_row hs k) _)
+    (rows 0 Nat.le.refl)
+  have lift := (formula_substitution ρ 0 0 φ).mpr (scFin_cut_sound hs k _ val)
+  rw [fresh] at lift
+  exact lift
+
+/-- Raising the common numerical ceiling never loses a successful test. -/
+theorem scFin_cut_mono {φ : NFormula} (h : Supported φ) {B C : Nat} (le : B ≤ C)
+    (ρ : Nat → Nat) : numberFormula ρ (scFin_cut B φ) → numberFormula ρ (scFin_cut C φ) := by
+  induction h generalizing ρ with
+  | equal a b => exact id
+  | notEqual a b => exact id
+  | notLess k a b ha hb => exact id
+  | conj _ _ ha hb => exact fun h => ⟨ha ρ h.1,hb ρ h.2⟩
+  | disj _ _ ha hb => exact Or.imp (ha ρ) (hb ρ)
+  | existsReg i _ ih =>
+    rintro ⟨j,guard,ok⟩
+    have lim (b : Nat) := scFin_limit ρ i j i.succ (.lit b)
+      (Nat.succ_ne_self _) List.not_mem_nil List.not_mem_nil
+    exact ⟨j,(lim C).mpr (Nat.le_trans ((lim B).mp guard) le),ih _ ok⟩
+  | bounded i k b ne hi hk _ ih =>
+    exact fun t ⟨j,g,d⟩ => t ⟨j,g,fun c => d (ih _ c)⟩
+
+/-- It suffices to find the threshold of a nondecreasing finite row
+    with one free numerical register. -/
+theorem scFin_threshold_iff (ρ : Nat → Nat) :
+    (∀ φ, formulaClosed φ = true → traceSupported φ = true → numberFormula ρ φ →
+      ∃ p : TraceProof, infer p = some φ) ↔
+    ∀ j row, scFin_Row row → formulaRegisters (.existsReg j row) = [] →
+      let test := fun B : Nat => scFin_eval (Function.update ρ j B) row
+      (∀ B C, B ≤ C → test B = true → test C = true) →
+      (¬ ∀ B, test B = false) → ∃ B, ∀ C, B ≤ C → test C = true := by
+  constructor
+  · intro d j row fin hc test mono no
+    have hit := (scFin_exact_complete ρ).mp d j row fin hc (by
+      intro none
+      apply no
+      intro B
+      cases e : test B with
+      | false => rfl
+      | true => exact False.elim (none ⟨B,e⟩))
+    obtain ⟨B,yes⟩ := hit
+    exact ⟨B,fun C le => mono B C le yes⟩
+  intro search
+  apply (scClean_complete_iff ρ).mpr
+  intro φ hs hc nn
+  obtain ⟨j,row,fin,closed,eq⟩ := scFin_compile hs hc
+  let test := fun B : Nat => scFin_eval (Function.update ρ j B) row
+  have mono : ∀ B C, B ≤ C → test B = true → test C = true :=
+    fun B C le hit => (eq ρ C).mpr (scFin_cut_mono hs le ρ ((eq ρ B).mp hit))
+  have no : ¬ ∀ B, test B = false := by
+    intro never
+    apply nn
+    intro t
+    apply scFin_eventually (fun A => ¬¬ A) (fun x d => d x) (fun h f d => h (fun x => f x d))
+      (fun _ _ _ h => h) hs ρ t
+    rintro ⟨k,r⟩
+    exact Bool.noConfusion ((never k).symm.trans ((eq ρ k).mpr (r k Nat.le.refl)))
+  obtain ⟨B,ok⟩ := search j row fin closed mono no
+  exact scFin_cut_sound hs B ρ ((eq ρ B).mp (ok B Nat.le.refl))
+
+/-- Even a single equation can first succeed at any prescribed number.
+    The index of the first success cannot be bounded by one global constant. -/
+theorem scFin_delayed (ρ : Nat → Nat) (n : Nat) :
+    ∃ row, scFin_Row row ∧ formulaRegisters (.existsReg 0 row) = [] ∧
+      ∀ B, scFin_eval (Function.update ρ 0 B) row = true ↔ n ≤ B := by
+  let row := NFormula.neg (lessAt 1 (.ref 0) (.lit n))
+  have h : scFin_Row row := .notLess _ _ _ (scFin_ref (Nat.succ_ne_self 0)) List.not_mem_nil
+  refine ⟨row,h,?_,?_⟩
+  · rfl
+  intro B
+  apply Iff.trans (scFin_eval_iff h _)
+  apply Iff.trans (scFin_guard _ 1 (.ref 0) (.lit n) (scFin_ref (Nat.succ_ne_self 0)) List.not_mem_nil)
+  change (n ≤ (Function.update ρ 0 B) 0) ↔ _
+  rw [Function.update_self]
+
+#print axioms scFin_absent
+#print axioms scFin_guard
+#print axioms scFin_ref
+#print axioms scFin_limit
+#print axioms scFin_bound
+#print axioms scFin_any
+#print axioms scFin_all
+#print axioms scFin_some
+#print axioms scFin_every
+#print axioms scFin_upper
+#print axioms scFin_eval
+#print axioms scFin_Row
+#print axioms scFin_support
+#print axioms scFin_decided
+#print axioms scFin_eval_iff
+#print axioms scFin_sub
+#print axioms scFin_Wide
+#print axioms scFin_widen
+#print axioms scFin_supported
+#print axioms scFin_wide_sub
+#print axioms scFin_derivation
+#print axioms scFin_complete
+#print axioms scFin_check
+#print axioms scFin_cut
+#print axioms scFin_cut_row
+#print axioms scFin_cut_sound
+#print axioms scFin_open
+#print axioms scFin_joint
+#print axioms scFin_eventually
+#print axioms scFin_cut_regs
+#print axioms scFin_above
+#print axioms scFin_abstract
+#print axioms scFin_compile
+#print axioms scFin_search
+#print axioms scFin_exact
+#print axioms scFin_exact_complete
+#print axioms scFin_zero_iff
+#print axioms scFin_uniform_iff
+#print axioms scFin_cut_mono
+#print axioms scFin_threshold_iff
+#print axioms scFin_delayed
+end Concise.ConstructiveScope
+
+set_option autoImplicit false
+set_option linter.unusedVariables false
+set_option genInjectivity false
+set_option maxHeartbeats 20000000
+set_option maxRecDepth 20000
+namespace Concise.ConstructiveScope
+open Drk.Logicality.NativeArithmetic Drk.Logicality.NativeEquations
+open ConstructiveTreeChecker ConstructiveTraceChecker ConstructiveSoundness
+
+/-- The original order of all binders is preserved. These definitions only
+    name the open statements. The replay checks them against the archive. -/
+def scOne_derivation : Prop :=
+  ∀ (φ : NFormula) (hs : Supported φ) (hclosed : formulaRegisters φ = [])
+    (ρ : Nat → Nat) (htrue : numberFormula ρ φ),
+    ∃ p : TraceProof, ConstructiveTraceChecker.infer p = some φ
+
+def scOne_complete : Prop :=
+  ∀ (φ : NFormula) (hclosed : formulaClosed φ = true) (hsupported : traceSupported φ = true)
+    (ρ : Nat → Nat) (htrue : numberFormula ρ φ),
+    ∃ p : TraceProof, ConstructiveTraceChecker.infer p = some φ
+
+theorem scOne_agree : scOne_derivation ↔ scOne_complete :=
+  ⟨fun d φ hc hs => d φ ((scClean_checked _).mp hs) ((scClean_closed _).mp hc),
+   fun c φ hs hc => c φ ((scClean_closed _).mpr hc) ((scClean_checked _).mpr hs)⟩
+
+theorem scOne_search : scOne_complete ↔ scFin_search (fun _ => 0) := by
+  let ρ : Nat → Nat := fun _ => 0
+  constructor
+  · exact fun c => (scFin_exact_complete ρ).mp (fun φ hc hs => c φ hc hs ρ)
+  intro h φ hc hs σ
+  exact (scClean_search_iff σ).mpr
+    ((scClean_search_iff ρ).mp ((scFin_exact_complete ρ).mpr h)) φ hc hs
+
+theorem scOne_append {i : Nat} {xs ys : List Nat} (h : i ∈ xs ++ ys) :
+    i ∈ xs ∨ i ∈ ys := by
+  induction xs with
+  | nil => exact .inr h
+  | cons j xs ih =>
+    rcases (mem_cons_iff _ j (xs ++ ys)).mp h with e|m
+    · exact .inl ((mem_cons_iff _ _ _).mpr (.inl e))
+    exact Or.imp (fun a => List.Mem.tail _ a) id (ih m)
+
+def scOne_subset (xs ys : List Nat) : Prop := ∀ i, i ∈ xs → i ∈ ys
+
+theorem scOne_join {a b c d : List Nat} (ac : scOne_subset a c) (bd : scOne_subset b d) :
+    scOne_subset (a ++ b) (c ++ d) := by
+  intro i h
+  exact (scOne_append h).elim (fun t => List.mem_append_left _ (ac i t))
+    (fun t => List.mem_append_right _ (bd i t))
+
+theorem scOne_bind {a b : List Nat} (j : Nat) (sub : scOne_subset a b) :
+    scOne_subset (removeRegister j a) (removeRegister j b) := by
+  intro i h
+  obtain ⟨ne,m⟩ := (mem_removeRegister j i a).mp h
+  exact (mem_removeRegister j i b).mpr ⟨ne,sub i m⟩
+
+theorem scOne_cases {φ : NFormula} (h : scFin_Row φ) (ρ : Nat → Nat) :
+    numberFormula ρ φ ∨ ¬ numberFormula ρ φ := by
+  cases e : scFin_eval ρ φ with
+  | true => exact .inl ((scFin_eval_iff h ρ).mp e)
+  | false => exact .inr fun v => Bool.noConfusion (e.symm.trans ((scFin_eval_iff h ρ).mpr v))
+
+/-- Bounded formulas have bounded complements. No new free registers
+    appear, even for nested alternating guards with dependent bounds. -/
+theorem scOne_dual {φ : NFormula} (h : scFin_Row φ) :
+    ∃ ψ, scFin_Row ψ ∧ scOne_subset (formulaRegisters ψ) (formulaRegisters φ) ∧
+      ∀ ρ, numberFormula ρ ψ ↔ ¬ numberFormula ρ φ := by
+  induction h with
+  | equal a b => exact ⟨_,.notEqual a b,fun _ => id,fun _ => Iff.rfl⟩
+  | notEqual a b =>
+    refine ⟨_,.equal a b,fun _ => id,fun ρ => ⟨fun p d => d p,?_⟩⟩
+    exact scFin_decided (scFin_eval_iff (.equal a b) ρ)
+  | notLess k a b ha hb =>
+    have ka : k ∉ termRegisters (.plus a (.lit 1)) :=
+      fun h => (scOne_append (xs := termRegisters a) (ys := []) h).elim ha List.not_mem_nil
+    refine ⟨_,.notLess k b (.plus a (.lit 1)) hb ka,?_,?_⟩
+    · change scOne_subset (formulaRegisters (lessAt k b (.plus a (.lit 1))))
+        (formulaRegisters (lessAt k a b))
+      rw [scClean_lessRegs hb ka,scClean_lessRegs ha hb]
+      intro i m
+      rcases scOne_append m with z|z
+      · exact List.mem_append_right _ z
+      exact (scOne_append (xs := termRegisters a) (ys := []) z).elim
+        (fun v => List.mem_append_left _ v) (fun m => (List.not_mem_nil m).elim)
+    intro ρ
+    apply Iff.trans (scFin_guard ρ k _ _ hb ka)
+    exact ⟨fun lt t => Nat.not_le_of_lt lt ((scFin_guard ρ k a b ha hb).mp t),
+      fun d => Nat.lt_of_not_ge fun le => d ((scFin_guard ρ k a b ha hb).mpr le)⟩
+  | @conj a b ha hb ih ig =>
+    obtain ⟨u,hu,su,eu⟩ := ih
+    obtain ⟨v,hv,sv,ev⟩ := ig
+    refine ⟨_,.disj hu hv,scOne_join su sv,fun ρ => ⟨?_,?_⟩⟩
+    · exact fun p t => Or.elim p (fun x => (eu ρ).mp x t.1) (fun y => (ev ρ).mp y t.2)
+    intro no
+    exact (scOne_cases ha ρ).elim (fun t => .inr ((ev ρ).mpr fun z => no ⟨t,z⟩))
+      (fun f => .inl ((eu ρ).mpr f))
+  | disj _ _ ih ig =>
+    obtain ⟨u,hu,su,eu⟩ := ih
+    obtain ⟨v,hv,sv,ev⟩ := ig
+    exact ⟨_,.conj hu hv,scOne_join su sv,fun ρ =>
+      ⟨fun p t => Or.elim t ((eu ρ).mp p.1) ((ev ρ).mp p.2),
+       fun no => ⟨(eu ρ).mpr (fun x => no (.inl x)),(ev ρ).mpr (fun x => no (.inr x))⟩⟩⟩
+  | @guarded i k b a ne hi hk ha ih =>
+    obtain ⟨u,hu,su,eu⟩ := ih
+    refine ⟨_,.bounded i k b ne hi hk hu,scOne_bind i
+      (scOne_join (a := formulaRegisters (lessAt k b (.ref i))) (fun _ => id) su),?_⟩
+    refine fun ρ => ⟨?_,?_⟩
+    · rintro t ⟨n,g,x⟩
+      exact t ⟨n,g,fun y => (eu _).mp y x⟩
+    rintro no ⟨n,g,d⟩
+    exact d ((eu _).mpr fun x => no ⟨n,g,x⟩)
+  | @bounded i k b a ne hi hk ha ih =>
+    obtain ⟨u,hu,su,eu⟩ := ih
+    refine ⟨_,.guarded i k b ne hi hk hu,scOne_bind i
+      (scOne_join (a := formulaRegisters (lessAt k b (.ref i))) (fun _ => id) su),?_⟩
+    refine fun ρ => ⟨?_,?_⟩
+    · rintro ⟨n,g,y⟩ t
+      exact t ⟨n,g,(eu _).mp y⟩
+    intro no
+    apply scFin_decided (scFin_eval_iff (.guarded i k b ne hi hk hu) ρ)
+    rintro fail
+    apply no
+    rintro ⟨n,g,d⟩
+    exact fail ⟨n,g,(eu _).mpr d⟩
+
+def scOne_hit (i : Nat) (ψ : NFormula) (n : Nat) : Prop :=
+  numberFormula (Function.update (fun _ => 0) i n) ψ
+
+def scOne_first (P : Nat → Prop) (n : Nat) : Prop :=
+  P n ∧ ∀ m, m < n → ¬ P m
+
+theorem scOne_only {P : Nat → Prop} {n m : Nat} (a : scOne_first P n) (b : scOne_first P m) :
+    n = m := by
+  rcases Nat.lt_trichotomy n m with lt|e|gt
+  · exact (b.2 n lt a.1).elim
+  · exact e
+  exact (a.2 m gt b.1).elim
+
+theorem scOne_single {i : Nat} {φ : NFormula} (hc : formulaRegisters (.existsReg i φ) = [])
+    {k : Nat} (ki : k ≠ i) : k ∉ formulaRegisters φ := by
+  intro m
+  have f : k ∈ formulaRegisters (.existsReg i φ) := (mem_removeRegister i k _).mpr ⟨ki,m⟩
+  rw [hc] at f
+  exact List.not_mem_nil f
+
+/-- Arbitrary values in a fresh register do not affect this row. -/
+theorem scOne_ignore {i k : Nat} {φ : NFormula} (hc : formulaRegisters (.existsReg i φ) = [])
+    (ki : k ≠ i) (n m : Nat) :
+    numberFormula (Function.update (Function.update (fun _ => 0) k n) i m) φ ↔ scOne_hit i φ m := by
+  let ρ : Nat → Nat := fun _ => 0
+  apply Iff.trans (formula_substitution _ i m _).symm
+  apply Iff.trans (formula_substitution ρ k n _).symm
+  have e : k ∉ formulaRegisters (substituteNFormula i m φ) := by
+    rw [formulaRegisters_substitute_clean]
+    exact fun v => scOne_single hc ki ((mem_removeRegister _ _ _).mp v).2
+  rw [scClean_fresh k n _ e]
+  exact formula_substitution ρ i m _
+
+/-- Compile first success into the bounded language itself. At the inclusive
+    last index the row must hold, and at every earlier index its dual must hold. -/
+theorem scOne_sparse {j : Nat} {φ : NFormula} (h : scFin_Row φ)
+    (hc : formulaRegisters (.existsReg j φ) = []) :
+    ∃ ψ, scFin_Row ψ ∧ formulaRegisters (.existsReg j.succ ψ) = [] ∧
+      ∀ n, scOne_hit j.succ ψ n ↔ scOne_first (scOne_hit j φ) n := by
+  obtain ⟨v,hv,sv,ev⟩ := scOne_dual h
+  have vc : removeRegister j (formulaRegisters v) = [] := by
+    apply (scClean_closed (.existsReg j v)).mp
+    apply (formulaClosed_iff _).mpr
+    intro i m
+    obtain ⟨ne,a⟩ := (mem_removeRegister _ _ _).mp m
+    exact scOne_single hc ne (sv i a)
+  let i := j.succ
+  let k := i.succ
+  have ij : i ≠ j := Nat.succ_ne_self _
+  have ji := Ne.symm ij
+  have ki : k ≠ i := Nat.succ_ne_self _
+  have kj : k ≠ j := Ne.symm (Nat.ne_of_lt (Nat.lt_trans (Nat.lt_succ_self j) (Nat.lt_succ_self i)))
+  let e := NFormula.equal (.ref j) (.ref i)
+  let row := NFormula.conj (.disj (.neg e) φ) (.disj e v)
+  have fin : scFin_Row row := .conj (.disj (.notEqual _ _) h) (.disj (.equal _ _) hv)
+  refine ⟨_,.bounded j k (.ref i) kj (scFin_ref ji) (scFin_ref ki) fin,?_,?_⟩
+  · change removeRegister i (formulaRegisters (boundedAt j k (.ref i) row)) = []
+    rw [scClean_boundRegs row kj (scFin_ref ji) (scFin_ref ki)]
+    change removeRegister i ([i] ++ removeRegister j (([j,i] ++ formulaRegisters φ) ++
+      ([j,i] ++ formulaRegisters v))) = []
+    change removeRegister j (formulaRegisters φ) = [] at hc
+    rw [remove_append_clean j,remove_append_clean j,remove_append_clean j,hc,vc,scClean_drop,
+      scClean_take _ ij]
+    change removeRegister i [i,i,i] = []
+    rw [scClean_drop,scClean_drop,scClean_drop]
+    rfl
+  intro n
+  let ρ := Function.update (fun _ => 0) i n
+  let σ := fun m : Nat => Function.update ρ j m
+  have val : evalNumber ρ (.ref i) = n := by
+    change Function.update (fun _ : Nat => (0:Nat)) i n i = n
+    exact Function.update_self i n (fun _ : Nat => (0:Nat))
+  have eq (m : Nat) : numberFormula (σ m) e ↔ m = n := by
+    change Function.update ρ j m j = Function.update ρ j m i ↔ _
+    rw [Function.update_self,Function.update_of_ne ij]
+    exact Iff.of_eq (congrArg (fun x => m=x) val)
+  apply Iff.trans (scFin_bound ρ j k (.ref i) row kj (scFin_ref ji) (scFin_ref ki))
+  rw [val]
+  constructor
+  · intro tests
+    have holds (m : Nat) (le : m ≤ n) := scFin_decided (scFin_eval_iff fin (σ m)) (tests m le)
+    refine ⟨(scOne_ignore hc ij n n).mp (Or.resolve_left (holds n Nat.le.refl).1
+      (fun neg => neg ((eq n).mpr rfl))),?_⟩
+    intro m lt t
+    have dual : numberFormula (σ m) v := Or.resolve_left (holds m (Nat.le_of_lt lt)).2
+      (fun z => Nat.ne_of_lt lt ((eq m).mp z))
+    exact (ev _).mp dual ((scOne_ignore hc ij n m).mpr t)
+  rintro ⟨hit,nothing⟩ m le d
+  apply d
+  rcases Nat.eq_or_lt_of_le le with rfl|lt
+  · exact ⟨.inr ((scOne_ignore hc ij _ _).mpr hit),.inl ((eq _).mpr rfl)⟩
+  exact ⟨.inl fun z => Nat.ne_of_lt lt ((eq m).mp z),
+    .inr ((ev _).mpr fun z => nothing m lt ((scOne_ignore hc ij _ _).mp z))⟩
+
+/-- A failed test advances to the next index. -/
+def scOne_next (b : Nat → Bool) (m n : Nat) : Prop := m = n.succ ∧ b n = false
+
+theorem scOne_access (b : Nat → Bool) (h : ∃ n, b n = true) : Acc (scOne_next b) 0 := by
+  have endAt : ∀ d k, b (k+d) = true → Acc (scOne_next b) k := by
+    intro d
+    induction d with
+    | zero =>
+      intro k hit
+      exact .intro _ fun _ e => (Bool.noConfusion (e.2.symm.trans hit))
+    | succ d ih =>
+      intro k hit
+      refine .intro _ ?_
+      rintro m ⟨rfl,_⟩
+      apply ih
+      rw [Nat.succ_add]
+      exact hit
+  obtain ⟨n,yes⟩ := h
+  exact endAt n 0 (by rw [Nat.zero_add]; exact yes)
+
+
+def scOne_scan (b : Nat → Bool) (k : Nat) (ok : Acc (scOne_next b) k) :
+    {n : Nat // k ≤ n ∧ b n = true ∧ ∀ j, k ≤ j → j < n → b j ≠ true} :=
+  by
+    cases e : b k with
+    | true =>
+      exact ⟨k,Nat.le.refl,e,fun _ le lt => (Nat.not_lt_of_ge le lt).elim⟩
+    | false =>
+      obtain ⟨m,le,hit,min⟩ := scOne_scan b k.succ (ok.inv (show scOne_next b k.succ k from ⟨rfl,e⟩))
+      refine ⟨m,Nat.le_of_succ_le le,hit,?_⟩
+      intro j ij lt
+      rcases Nat.eq_or_lt_of_le ij with rfl|gt
+      · exact fun yes => Bool.noConfusion (e.symm.trans yes)
+      exact min j gt lt
+termination_by (⟨k,ok⟩ : {n // Acc (scOne_next b) n})
+decreasing_by exact (show scOne_next b k.succ k from ⟨rfl,e⟩)
+
+/-- Extract an actual number from a positive existence proof. Only an
+    accessibility proof is eliminated to data. There is no choice function. -/
+def scOne_least (b : Nat → Bool) (h : ∃ n, b n = true) :
+    {n : Nat // scOne_first (fun k => b k = true) n} :=
+  let sol := scOne_scan b 0 (scOne_access b h)
+  ⟨sol.val,sol.property.2.1,fun j => sol.property.2.2 j (Nat.zero_le _)⟩
+
+def scOne_unique (P : Nat → Prop) : Prop := ∀ x y, P x → P y → x = y
+
+/-- Restricted stability of nonempty subsingletons. Each predicate is
+    tested by a closed bounded formula with one free register. -/
+def scOne_law : Prop :=
+  ∀ i φ, scFin_Row φ → formulaRegisters (.existsReg i φ) = [] →
+    scOne_unique (scOne_hit i φ) →
+    (¬ ∀ n, ¬ scOne_hit i φ n) → ∃ n, scOne_hit i φ n
+
+theorem scOne_exact : scOne_complete ↔ scOne_law := by
+  apply Iff.trans scOne_search
+  constructor
+  · intro search i φ h c _ no
+    obtain ⟨n,t⟩ := search i φ h c (fun d => no fun k hit =>
+      d ⟨k,(scFin_eval_iff h _).mpr hit⟩)
+    exact ⟨n,(scFin_eval_iff h _).mp t⟩
+  intro law j φ h c nn
+  obtain ⟨ψ,fin,closed,eq⟩ := scOne_sparse h c
+  have uniq : scOne_unique (scOne_hit j.succ ψ) :=
+    fun x y u v => scOne_only ((eq x).mp u) ((eq y).mp v)
+  let b := fun n : Nat => scFin_eval (Function.update (fun _ => 0) j n) φ
+  have no : ¬ ∀ n, ¬ scOne_hit j.succ ψ n := by
+    intro never
+    apply nn
+    intro witness
+    obtain ⟨n,yes,min⟩ := scOne_least b witness
+    exact never n ((eq n).mpr ⟨(scFin_eval_iff h _).mp yes,
+      fun m lt hit => min m lt ((scFin_eval_iff h _).mpr hit)⟩)
+  obtain ⟨n,t⟩ := law j.succ ψ fin closed uniq no
+  exact ⟨n,(scFin_eval_iff h _).mpr ((eq n).mp t).1⟩
+
+theorem scOne_derivation_exact : scOne_derivation ↔ scOne_law := scOne_agree.trans scOne_exact
+
+def scOne_bit (φ : NFormula) (n : Nat) :=
+  ConstructiveCodecs.checkTraceProofCode n (encodeNFormula φ)
+
+/-- Actual data include the least accepted integer and its decoded proof.
+    Minimality ranges over all smaller integers, including malformed codes. -/
+def scOne_output (φ : NFormula) : Type :=
+  {r : Nat × TraceProof // scOne_first (fun n => scOne_bit φ n = true) r.1 ∧
+    ConstructiveCodecs.decodeTraceProof r.1 = some r.2 ∧ infer r.2 = some φ}
+
+def scOne_decode (φ : NFormula) (n : Nat) (yes : scOne_bit φ n = true) :
+    {p : TraceProof // ConstructiveCodecs.decodeTraceProof n = some p ∧ infer p = some φ} := by
+  unfold scOne_bit ConstructiveCodecs.checkTraceProofCode at yes
+  rw [ConstructiveRoundtrip.decodeNFormula_encode] at yes
+  cases d : ConstructiveCodecs.decodeTraceProof n with
+  | none =>
+    rw [d] at yes
+    exact Bool.noConfusion yes
+  | some p =>
+    rw [d] at yes
+    exact ⟨p,rfl,(accepted_iff_infer p φ).mp yes⟩
+
+def scOne_run (φ : NFormula) (h : ∃ p : TraceProof, infer p = some φ) :
+    scOne_output φ := by
+  let least := scOne_least (scOne_bit φ) ((scClean_code φ).mp h)
+  let p := scOne_decode φ least.val least.property.1
+  exact ⟨(least.val,p.val),least.property,p.property⟩
+
+theorem scOne_canonical (φ : NFormula) (x y : scOne_output φ) : x = y := by
+  obtain ⟨⟨n,p⟩,a,h,_⟩ := x
+  obtain ⟨⟨m,q⟩,b,g,_⟩ := y
+  have eq : n = m := scOne_only a b
+  subst m
+  have same : p = q := Option.some.inj (h.symm.trans g)
+  subst q
+  rfl
+
+/-- A guarded row already admits the canonical producer unconditionally,
+    given a proof of the original truth hypothesis. -/
+def scOne_guarded (φ : NFormula) (hc : formulaClosed φ = true) (hw : scFin_Wide φ)
+    (ρ : Nat → Nat) (ht : numberFormula ρ φ) : scOne_output φ :=
+  scOne_run φ (scFin_complete ρ φ hc hw ht)
+
+def scOne_selector : Type :=
+  ∀ (φ : NFormula), formulaClosed φ = true → traceSupported φ = true →
+    ∀ (ρ : Nat → Nat), numberFormula ρ φ → scOne_output φ
+
+def scOne_produce (h : scOne_complete) : scOne_selector :=
+  fun φ hc hs ρ t => scOne_run φ (h φ hc hs ρ t)
+
+theorem scOne_data : Nonempty scOne_selector ↔ scOne_law := by
+  apply Iff.trans _ scOne_exact
+  constructor
+  · rintro ⟨f⟩ φ hc hs ρ t
+    exact ⟨_,(f φ hc hs ρ t).property.2.2⟩
+  exact fun h => ⟨scOne_produce h⟩
+
+/-- Before the first success, swap the false and true copies of each
+    number. From the first success on, pair the true copy with the next
+    false copy. A first success leaves just one unpaired point. -/
+def scOne_turn (b : Nat → Bool) : Nat × Bool → Nat × Bool
+  | (n,true) => if scFin_any n b = true then (n.succ,false) else (n,false)
+  | (0,false) => if scFin_any 0 b = true then (0,false) else (0,true)
+  | (n+1,false) =>
+    if scFin_any n b = true then (n,true)
+    else if scFin_any n.succ b = true then (n.succ,false) else (n.succ,true)
+
+theorem scOne_down {b : Nat → Bool} {n : Nat} (q : ¬scFin_any n.succ b = true) :
+    ¬scFin_any n b = true := by
+  intro y
+  obtain ⟨k,l,e⟩ := (scFin_some _ _).mp y
+  exact q ((scFin_some _ _).mpr ⟨k,Nat.le.step l,e⟩)
+
+theorem scOne_involution (b : Nat → Bool) (x : Nat × Bool) :
+    scOne_turn b (scOne_turn b x) = x := by
+  obtain ⟨n,a⟩ := x
+  cases a with
+  | true =>
+    rw [scOne_turn]
+    by_cases t : scFin_any n b = true
+    · rw [if_pos t,scOne_turn,if_pos t]
+    rw [if_neg t]
+    cases n with
+    | zero => rw [scOne_turn,if_neg t]
+    | succ n => rw [scOne_turn,if_neg (scOne_down t),if_neg t]
+  | false =>
+    cases n with
+    | zero =>
+      by_cases t : scFin_any 0 b = true
+      · rw [scOne_turn,if_pos t,scOne_turn,if_pos t]
+      rw [scOne_turn,if_neg t,scOne_turn,if_neg t]
+    | succ n =>
+      by_cases t : scFin_any n b = true
+      · rw [scOne_turn,if_pos t,scOne_turn,if_pos t]
+      rw [scOne_turn,if_neg t]
+      by_cases u : scFin_any n.succ b = true
+      · rw [if_pos u,scOne_turn,if_neg t,if_pos u]
+      rw [if_neg u,scOne_turn,if_neg u]
+
+theorem scOne_fixed (b : Nat → Bool) (x : Nat × Bool) :
+    scOne_turn b x = x ↔ x.2 = false ∧ scOne_first (fun n => b n = true) x.1 := by
+  obtain ⟨n,a⟩ := x
+  cases a with
+  | true =>
+    refine ⟨?_,fun t => Bool.noConfusion t.1⟩
+    intro fixed
+    rw [scOne_turn] at fixed
+    by_cases hit : scFin_any n b = true
+    · rw [if_pos hit] at fixed
+      exact Bool.noConfusion (congrArg Prod.snd fixed)
+    rw [if_neg hit] at fixed
+    exact Bool.noConfusion (congrArg Prod.snd fixed)
+  | false =>
+    change _ ↔ false = false ∧ scOne_first (fun n => b n = true) n
+    cases n with
+    | zero =>
+      constructor
+      · intro h
+        rw [scOne_turn] at h
+        by_cases hit : scFin_any 0 b = true
+        · exact ⟨rfl,hit,fun _ lt => (Nat.not_lt_zero _ lt).elim⟩
+        rw [if_neg hit] at h
+        exact Bool.noConfusion (congrArg Prod.snd h)
+      rintro ⟨_,yes,_⟩
+      rw [scOne_turn,if_pos (show scFin_any 0 b = true from yes)]
+    | succ n =>
+      constructor
+      · intro h
+        rw [scOne_turn] at h
+        by_cases prev : scFin_any n b = true
+        · rw [if_pos prev] at h
+          exact Bool.noConfusion (congrArg Prod.snd h)
+        rw [if_neg prev] at h
+        by_cases next : scFin_any n.succ b = true
+        · exact ⟨rfl,((or_true_iff (scFin_any n b) (b n.succ)).mp next).resolve_left prev,
+            fun j lt y => prev ((scFin_some _ _).mpr ⟨j,Nat.le_of_lt_succ lt,y⟩)⟩
+        rw [if_neg next] at h
+        exact Bool.noConfusion (congrArg Prod.snd h)
+      rintro ⟨_,yes,first⟩
+      have prev : ¬scFin_any n b = true := by
+        intro y
+        obtain ⟨i,le,t⟩ := (scFin_some _ _).mp y
+        exact first i (Nat.lt_succ_of_le le) t
+      rw [scOne_turn,if_neg prev,if_pos ((scFin_some _ _).mpr ⟨_,Nat.le.refl,yes⟩)]
+
+theorem scOne_unique_fixed (b : Nat → Bool) {x y : Nat × Bool}
+    (u : scOne_turn b x = x) (v : scOne_turn b y = y) : x=y :=
+  Prod.ext (scOne_only ((scOne_fixed b x).mp u).2 ((scOne_fixed b y).mp v).2)
+    (((scOne_fixed b x).mp u).1.trans ((scOne_fixed b y).mp v).1.symm)
+
+theorem scOne_point (b : Nat → Bool) :
+    (∃ x, scOne_turn b x = x) ↔ (∃ n, b n = true) := by
+  constructor
+  · rintro ⟨x,e⟩
+    exact ⟨_,((scOne_fixed b x).mp e).2.1⟩
+  intro yes
+  let first := scOne_least b yes
+  exact ⟨(first.val,false),(scOne_fixed _ _).mpr ⟨rfl,first.property⟩⟩
+
+theorem scOne_proof_point (φ : NFormula) :
+    (∃ x, scOne_turn (scOne_bit φ) x = x) ↔ ∃ p : TraceProof, infer p = some φ :=
+  (scOne_point _).trans (scClean_code _).symm
+
+/-- For every original input the all-moving case is excluded. -/
+theorem scOne_nonnull (φ : NFormula) (hc : formulaClosed φ = true)
+    (hs : traceSupported φ = true) (ρ : Nat → Nat) (ht : numberFormula ρ φ) :
+    ¬ ∀ x, scOne_turn (scOne_bit φ) x ≠ x := by
+  intro all
+  apply scClean_complete_weak φ hc hs ρ ht
+  intro h
+  obtain ⟨x,f⟩ := (scOne_proof_point φ).mpr h
+  exact all x f
+
+/-- The proof-search principle left after proving involutivity, uniqueness
+    and non-nullity. The implication asks for a point from those data. -/
+def scOne_return : Prop :=
+  ∀ φ, formulaClosed φ = true → traceSupported φ = true →
+    let T := scOne_turn (scOne_bit φ)
+    (¬ ∀ x, T x ≠ x) → ∃ x, T x = x
+
+theorem scOne_return_exact : scOne_complete ↔ scOne_return := by
+  constructor
+  · intro c φ hc hs T nonnull
+    apply (scOne_point _).mpr
+    apply (scClean_search_iff (fun _ => 0)).mp
+      (fun ψ a b => c ψ a b (fun _ => 0)) φ hc hs
+    exact fun deny => nonnull fun x e => deny ((scOne_point _).mp ⟨x,e⟩)
+  intro law φ hc hs ρ t
+  exact (scOne_proof_point φ).mp (law φ hc hs (scOne_nonnull φ hc hs ρ t))
+
+theorem scOne_derivation_return : scOne_derivation ↔ scOne_return :=
+  scOne_agree.trans scOne_return_exact
+
+/-- If the principle is extended to every Boolean stream, its exact
+    strength is the full binary version of Markov's principle. -/
+theorem scOne_unrestricted :
+    (∀ b, (¬ ∀ x, scOne_turn b x ≠ x) → ∃ x, scOne_turn b x = x) ↔
+    (∀ b : Nat → Bool, (¬¬ ∃ n, b n = true) → ∃ n, b n = true) := by
+  constructor
+  · intro d b nn
+    apply (scOne_point b).mp
+    apply d
+    intro all
+    apply nn
+    intro found
+    obtain ⟨x,e⟩ := (scOne_point b).mpr found
+    exact all x e
+  intro mp b none
+  apply (scOne_point b).mpr
+  exact mp b (fun no => none fun x e => no ((scOne_point b).mp ⟨x,e⟩))
+
+def scOne_literal (k : Nat) : NFormula := .equal (.lit k) (.lit k)
+
+theorem scOne_separate (k l n : Nat) (x : scOne_bit (scOne_literal k) n = true)
+    (y : scOne_bit (scOne_literal l) n = true) : k=l := by
+  obtain ⟨p,a,h⟩ := scOne_decode _ _ x
+  obtain ⟨q,d,g⟩ := scOne_decode _ _ y
+  have e : p = q := Option.some.inj (a.symm.trans d)
+  subst q
+  have eq : scOne_literal k = scOne_literal l := Option.some.inj (h.symm.trans g)
+  exact ATerm.lit.inj (NFormula.equal.inj eq).1
+
+/-- Every finite scan misses true closed equations, even literal
+    reflexivities with the same formula shape and no quantifiers. -/
+theorem scOne_late (N : Nat) :
+    ∃ M, ∀ k, M ≤ k → ∀ n, n ≤ N → scOne_bit (scOne_literal k) n = false := by
+  have fresh (n : Nat) : ∃ M, ∀ k, M ≤ k → scOne_bit (scOne_literal k) n = false := by
+    cases e : ConstructiveCodecs.decodeTraceProof n with
+    | none =>
+      refine ⟨0,fun k _ => ?_⟩
+      unfold scOne_bit ConstructiveCodecs.checkTraceProofCode
+      rw [e]
+    | some p =>
+      let read : Option NFormula → Nat := fun t =>
+        Option.casesOn (motive := fun _ => Nat) t 0 (fun f =>
+          NFormula.casesOn (motive := fun _ => Nat) f
+            (fun a _ => ATerm.casesOn (motive := fun _ => Nat) a (fun n => n)
+              (fun _ => 0) (fun _ _ => 0) (fun _ _ => 0))
+            (fun _ _ => 0) (fun _ _ => 0) (fun _ => 0) (fun _ _ => 0))
+      refine ⟨(read (infer p)).succ,?_⟩
+      intro k le
+      cases bit : scOne_bit (scOne_literal k) n with
+      | false => rfl
+      | true =>
+        obtain ⟨q,d,hq⟩ := scOne_decode _ _ bit
+        have pq : p = q := Option.some.inj (e.symm.trans d)
+        subst q
+        have same : read (infer p) = k := congrArg read hq
+        rw [same] at le
+        exact (Nat.lt_irrefl k le).elim
+  induction N with
+  | zero =>
+    obtain ⟨M,all⟩ := fresh 0
+    exact ⟨M,fun k le n z => by rw [Nat.eq_zero_of_le_zero z]; exact all k le⟩
+  | succ N ih =>
+    obtain ⟨M,prev⟩ := ih
+    obtain ⟨L,next⟩ := fresh N.succ
+    refine ⟨M+L,?_⟩
+    intro k le n lim
+    rcases Nat.eq_or_lt_of_le lim with rfl|lt
+    · exact next k (Nat.le_trans (Nat.le_add_left _ _) le)
+    exact prev k (Nat.le_trans (Nat.le_add_right _ _) le) n (Nat.le_of_lt_succ lt)
+
+/-- No bound on first acceptance that reads only the checker stream
+    and is continuous at the all-false stream can work even for literal
+    reflexivities. This includes adaptive finite observation at that stream. -/
+theorem scOne_obstruction (B : (Nat → Bool) → Nat)
+    (localAtNull : ∃ L, ∀ b, (∀ n, n ≤ L → b n = false) → B b = B (fun _ => false)) :
+    ¬ ∀ φ, formulaClosed φ = true → traceSupported φ = true →
+       numberFormula (fun _ => 0) φ →
+       ∃ n, n ≤ B (scOne_bit φ) ∧ scOne_bit φ n = true := by
+  rintro bound
+  obtain ⟨L,reads⟩ := localAtNull
+  let R := B (fun _ => false)
+  obtain ⟨M,late⟩ := scOne_late (L+R)
+  have fail := late M Nat.le.refl
+  obtain ⟨n,le,hit⟩ := bound (scOne_literal M) rfl rfl rfl
+  rw [reads _ (fun j hj => fail j (Nat.le_trans hj (Nat.le_add_right _ _)))] at le
+  exact Bool.noConfusion ((fail n (Nat.le_trans le (Nat.le_add_left _ _))).symm.trans hit)
+
+def scOne_false : NFormula := .equal (.lit 0) (.lit 1)
+
+theorem scOne_empty : formulaClosed scOne_false = true ∧ traceSupported scOne_false = true ∧
+    ∀ n, scOne_bit scOne_false n = false := by
+  refine ⟨rfl,rfl,?_⟩
+  intro n
+  cases bit : scOne_bit scOne_false n with
+  | false => rfl
+  | true =>
+    have h := (scOne_decode _ n bit).property.2
+    have bad : (0:Nat) = 1 := trace_sound _ _ h (fun _ => 0)
+    exact Nat.noConfusion bad
+
+theorem scOne_unseen (b : Nat → Bool) (x : Nat × Bool)
+    (fail : ∀ n, n ≤ x.1 → b n = false) : scOne_turn b x = (x.1,!x.2) := by
+  have no : ¬scFin_any x.1 b = true := by
+    intro yes
+    obtain ⟨j,le,t⟩ := (scFin_some _ _).mp yes
+    exact Bool.noConfusion ((fail j le).symm.trans t)
+  obtain ⟨n,s⟩ := x
+  change ¬scFin_any n b = true at no
+  cases s with
+  | true => rw [scOne_turn,if_neg no]; rfl
+  | false =>
+    cases n with
+    | zero => rw [scOne_turn,if_neg no]; rfl
+    | succ n => rw [scOne_turn,if_neg (scOne_down no),if_neg no]; rfl
+
+/-- For every observation radius and every proposed witness bound, a
+    true closed literal equation agrees inside the entire radius with the
+    no-solution example. Its unique fixed point is beyond the bound. -/
+theorem scOne_late_fixed (L R : Nat) :
+    ∃ φ, formulaClosed φ = true ∧ traceSupported φ = true ∧
+      numberFormula (fun _ => 0) φ ∧
+      (∀ x : Nat × Bool, x.1 ≤ L →
+        scOne_turn (scOne_bit φ) x = scOne_turn (scOne_bit scOne_false) x) ∧
+      ∃ x, scOne_turn (scOne_bit φ) x = x ∧ R < x.1 := by
+  obtain ⟨M,late⟩ := scOne_late (L+R)
+  let φ := scOne_literal M
+  have fail := late M Nat.le.refl
+  refine ⟨φ,rfl,rfl,rfl,?_,?_⟩
+  · intro x le
+    exact (scOne_unseen _ _ (fun j lt =>
+      fail j (Nat.le_trans (Nat.le_trans lt le) (Nat.le_add_right _ _)))).trans
+      (scOne_unseen _ _ (fun j _ => scOne_empty.2.2 j)).symm
+  obtain ⟨x,h⟩ := (scOne_proof_point φ).mpr (scFin_complete (fun _ => 0) φ rfl
+    (scFin_widen (.equal _ _)) rfl)
+  refine ⟨x,h,Nat.lt_of_not_ge ?_⟩
+  intro le
+  exact Bool.noConfusion ((fail x.1 (Nat.le_trans le (Nat.le_add_left _ _))).symm.trans
+    ((scOne_fixed _ _).mp h).2.1)
+
+/-- This excludes even an observation-based bound defined only on
+    historical inputs, if finite information suffices at the false input. -/
+theorem scOne_no_local_bound (B : NFormula → Nat)
+    (localAtFalse : ∃ L, ∀ φ, formulaClosed φ = true → traceSupported φ = true →
+      (∀ x : Nat × Bool, x.1 ≤ L →
+        scOne_turn (scOne_bit φ) x = scOne_turn (scOne_bit scOne_false) x) →
+      B φ = B scOne_false) :
+    ¬ ∀ φ, formulaClosed φ = true → traceSupported φ = true →
+      numberFormula (fun _ => 0) φ →
+      ∃ x, scOne_turn (scOne_bit φ) x = x ∧ x.1 ≤ B φ := by
+  intro bound
+  obtain ⟨L,reads⟩ := localAtFalse
+  obtain ⟨φ,hc,hs,ht,same,x,u,lt⟩ := scOne_late_fixed L (B scOne_false)
+  obtain ⟨y,v,le⟩ := bound φ hc hs ht
+  rw [reads _ hc hs same,scOne_unique_fixed _ v u] at le
+  exact Nat.not_lt_of_ge le lt
+
+#print axioms scOne_derivation
+#print axioms scOne_complete
+#print axioms scOne_agree
+#print axioms scOne_search
+#print axioms scOne_append
+#print axioms scOne_subset
+#print axioms scOne_join
+#print axioms scOne_bind
+#print axioms scOne_cases
+#print axioms scOne_dual
+#print axioms scOne_hit
+#print axioms scOne_first
+#print axioms scOne_only
+#print axioms scOne_single
+#print axioms scOne_ignore
+#print axioms scOne_sparse
+#print axioms scOne_next
+#print axioms scOne_access
+#print axioms scOne_scan
+#print axioms scOne_least
+#print axioms scOne_unique
+#print axioms scOne_law
+#print axioms scOne_exact
+#print axioms scOne_derivation_exact
+#print axioms scOne_bit
+#print axioms scOne_output
+#print axioms scOne_decode
+#print axioms scOne_run
+#print axioms scOne_canonical
+#print axioms scOne_guarded
+#print axioms scOne_selector
+#print axioms scOne_produce
+#print axioms scOne_data
+#print axioms scOne_turn
+#print axioms scOne_down
+#print axioms scOne_involution
+#print axioms scOne_fixed
+#print axioms scOne_unique_fixed
+#print axioms scOne_point
+#print axioms scOne_proof_point
+#print axioms scOne_nonnull
+#print axioms scOne_return
+#print axioms scOne_return_exact
+#print axioms scOne_derivation_return
+#print axioms scOne_unrestricted
+#print axioms scOne_literal
+#print axioms scOne_separate
+#print axioms scOne_late
+#print axioms scOne_obstruction
+#print axioms scOne_false
+#print axioms scOne_empty
+#print axioms scOne_unseen
+#print axioms scOne_late_fixed
+#print axioms scOne_no_local_bound
+end Concise.ConstructiveScope
+
+set_option autoImplicit false
+set_option linter.unusedVariables false
+set_option genInjectivity false
+set_option maxHeartbeats 20000000
+set_option maxRecDepth 20000
+namespace Concise.ConstructiveScope
+open Drk.Logicality.NativeArithmetic Drk.Logicality.NativeEquations
+open ConstructiveTreeChecker ConstructiveTraceChecker ConstructiveSoundness
+
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Joint
+
+/-- Rename just the unused existential register. Every literal stays fixed. -/
+def scBound_form (k : Nat) : NFormula := .existsReg k (.equal (.lit 0) (.lit 0))
+
+theorem scBound_witness (k : Nat) :
+    formulaClosed (scBound_form k) = true ∧ traceSupported (scBound_form k) = true ∧
+    (∀ ρ, numberFormula ρ (scBound_form k)) ∧
+    (∃ t : TraceProof, infer t = some (scBound_form k)) ∧
+    ∃ n, scOne_bit (scBound_form k) n = true := by
+  have valid (ρ) : numberFormula ρ (scBound_form k) := ⟨0,rfl⟩
+  have t := scFin_complete (fun _ => 0) (scBound_form k) rfl
+    (.existsReg k (.equal _ _)) (valid _)
+  exact ⟨rfl,rfl,valid,t,(scClean_code _).mp t⟩
+
+def scBound_records {X : Type} (K : X → X → X → Prop) (φ : NFormula) :=
+  fun (ρ : Nat → Nat) (n : Nat) => fold_record K n (numberFormula ρ φ)
+
+theorem scBound_same {X : Type} (K : X → X → X → Prop) (i j : Nat) :
+    scBound_records K (scBound_form i) = scBound_records K (scBound_form j) := rfl
+
+theorem scBound_present {X : Type} (K : X → X → X → Prop) (w : WholeComparison K)
+    (k : Nat) (ρ : Nat → Nat) (n : Nat) :
+    scBound_records K (scBound_form k) ρ n :=
+  contact_register _ ((scBound_witness k).2.2.1 ρ) X K w n
+
+theorem scBound_late (N : Nat) :
+    ∃ M, ∀ k, M ≤ k → ∀ n, n ≤ N → scOne_bit (scBound_form k) n = false := by
+  have fresh (n : Nat) : ∃ M, ∀ k, M ≤ k → scOne_bit (scBound_form k) n = false := by
+    cases e : ConstructiveCodecs.decodeTraceProof n with
+    | none =>
+      refine ⟨0,fun k _ => ?_⟩
+      unfold scOne_bit ConstructiveCodecs.checkTraceProofCode
+      rw [e]
+    | some p =>
+      let read : Option NFormula → Nat := fun t =>
+        Option.casesOn (motive := fun _ => Nat) t 0 (fun f =>
+          NFormula.casesOn (motive := fun _ => Nat) f
+            (fun _ _ => 0) (fun _ _ => 0) (fun _ _ => 0) (fun _ => 0) (fun k _ => k))
+      refine ⟨(read (infer p)).succ,?_⟩
+      intro k le
+      cases bit : scOne_bit (scBound_form k) n with
+      | false => rfl
+      | true =>
+        obtain ⟨q,d,hq⟩ := scOne_decode _ _ bit
+        have pq : p = q := Option.some.inj (e.symm.trans d)
+        subst q
+        have same : read (infer p) = k := congrArg read hq
+        rw [same] at le
+        exact (Nat.lt_irrefl k le).elim
+  induction N with
+  | zero =>
+    obtain ⟨M,all⟩ := fresh 0
+    exact ⟨M,fun k le n z => by rw [Nat.eq_zero_of_le_zero z]; exact all k le⟩
+  | succ N ih =>
+    obtain ⟨M,prev⟩ := ih
+    obtain ⟨L,next⟩ := fresh N.succ
+    refine ⟨M+L,?_⟩
+    intro k le n lim
+    rcases Nat.eq_or_lt_of_le lim with rfl|lt
+    · exact next k (Nat.le_trans (Nat.le_add_left _ _) le)
+    exact prev k (Nat.le_trans (Nat.le_add_right _ _) le) n (Nat.le_of_lt_succ lt)
+
+/-- Even an arbitrary multivalued observer defined only on recorded true inputs
+    cannot supply sound finite bounds on codes from semantic records alone. -/
+theorem scBound_obstruction {X : Type} (K : X → X → X → Prop)
+    (B : ((Nat → Nat) → Nat → Prop) → Nat → Prop)
+    (defined : ∃ N, B (scBound_records K (scBound_form 0)) N) :
+    ¬ ∀ φ, formulaClosed φ = true → traceSupported φ = true →
+      (∀ ρ, numberFormula ρ φ) → (∃ t : TraceProof, infer t = some φ) →
+      ∀ N, B (scBound_records K φ) N → ∃ n, n ≤ N ∧ scOne_bit φ n = true := by
+  intro sound
+  obtain ⟨N,b⟩ := defined
+  obtain ⟨k,late⟩ := scBound_late N
+  obtain ⟨hc,hs,ht,hp,_⟩ := scBound_witness k
+  obtain ⟨n,le,accepted⟩ := sound _ hc hs ht hp N b
+  exact Bool.noConfusion ((late k Nat.le.refl n le).symm.trans accepted)
+
+#print axioms scBound_form
+#print axioms scBound_witness
+#print axioms scBound_records
+#print axioms scBound_same
+#print axioms scBound_present
+#print axioms scBound_late
+#print axioms scBound_obstruction
+end Concise.ConstructiveScope
+
+/-! Construct a new, empty kernel environment for each family of proofs.
+Collect the subterms from the source environment, which is discarded as
+a source of typing judgments when replay starts. Reject all axiom,
+quotient, partial and unsafe declarations. The kernel itself regenerates
+the constructors and recursors. The audit compares the requested ones.
+-/
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+open Lean
+
+private def named (ns : List Name) : Json :=
+  toJson ((ns.toArray.qsort Name.lt).map Name.toString)
+
+/- The elaborator normalizes private names from different modules to
+the same short name. Submit directly to the type-checking kernel with
+the original full names, including all private module components. -/
+private def checkKernel (input : Std.HashMap Name ConstantInfo) (start : Environment) :
+    IO Environment := do
+  let mut pending : Array (Name × NameSet × Declaration) := #[]
+  for (n, c) in input.toList do
+    let mut deps := c.getUsedConstantsAsSet
+    let decl : Declaration ← match c with
+      | .thmInfo v => pure (.thmDecl v)
+      | .defnInfo v => pure (.defnDecl v)
+      | .opaqueInfo v => pure (.opaqueDecl v)
+      | .inductInfo v => do
+        if v.all.head? != some n then continue
+        deps := {}
+        let mut types := #[]
+        for name in v.all do
+          let info := input[name]!.inductiveVal!
+          let mut ctors := #[]
+          for dep in info.type.getUsedConstants do deps := deps.insert dep
+          for key in info.ctors do
+            let typ := input[key]!.type
+            for dep in typ.getUsedConstants do deps := deps.insert dep
+            ctors := ctors.push ({ name := key, type := typ } : Constructor)
+          types := types.push ({ name, type := info.type, ctors := ctors.toList } : InductiveType)
+        for name in v.all do deps := deps.erase name
+        pure (.inductDecl v.levelParams v.numParams types.toList false)
+      | .ctorInfo _ | .recInfo _ => continue
+      | _ => throw (IO.userError s!"Unsupported {n}")
+    pending := pending.push (n, deps, decl)
+  let mut k := start.toKernelEnv
+  while !pending.isEmpty do
+    let mut todo := #[]
+    for (n, deps, decl) in pending do
+      if deps.toList.all (fun m => (k.find? m).isSome) then
+        match k.addDeclCore 0 decl none with
+        | .ok after => k := after
+        | .error ex => throw (IO.userError s!"Kernel rejected {n}: {← ex.toMessageData {} |>.toString}")
+      else
+        todo := todo.push (n, deps, decl)
+    if todo.size == pending.size then
+      for (n, deps, decl) in todo do
+        if let .inductDecl .. := decl then
+          IO.println s!"Blocked {n} on {deps.toList.filter (fun m => (k.find? m).isNone)}"
+      throw (IO.userError s!"Unresolved kernel dependencies for {todo[0]!.1} ({todo.size} pending)")
+    pending := todo
+  return Environment.ofKernelEnv k
+
+private def kindOf : ConstantInfo → String
+  | .thmInfo _ => "theorem"
+  | .defnInfo _ => "definition"
+  | .inductInfo _ => "inductive"
+  | .ctorInfo _ => "constructor"
+  | .recInfo _ => "recursor"
+  | .axiomInfo _ => "axiom"
+  | .quotInfo _ => "quotient"
+  | .opaqueInfo _ => "opaque"
+
+private def source? (env : Environment) (n : Name) : Option Name := do
+  let some i := env.getModuleIdxFor? n |
+    if [`Concise.ConstructiveScope.scBound_form, `Concise.ConstructiveScope.scBound_late, `Concise.ConstructiveScope.scBound_obstruction, `Concise.ConstructiveScope.scBound_present, `Concise.ConstructiveScope.scBound_records, `Concise.ConstructiveScope.scBound_same, `Concise.ConstructiveScope.scBound_witness].any (fun t => t.isPrefixOf n) then some `RecordLimit else
+    if (`Concise.ConstructiveScope).isPrefixOf n then some `ArchivedScope else
+    some `RecordLimitGenerated
+  return env.header.moduleNames[i]!
+
+private def allowedEnergy : List Name := []
+
+private def forbidden (n : Name) : Bool :=
+  n.toString.contains "LegacyCapture" || n == `sorryAx
+
+private def directRoot := `Concise.ConstructiveScope.scBound_obstruction
+
+private def forbiddenDirect (n : Name) : Bool :=
+  let u := privateToUserName n
+  [`Classical.choice, `Quot.sound, `propext,
+   `Concise.FieldModel, `Concise.ClaudeModel].any (fun p => p.isPrefixOf u)
+
+/- A module can occur on the import path without contributing to a proof.
+Check the actual owner of every constant in the transitive closure, including
+private helpers and declarations whose namespace spans multiple modules. -/
+private def collectChecked (env : Environment) (roots : List Name) (blocked : Array Name)
+    (direct : Bool) : IO (Std.HashMap Name ConstantInfo × NameSet) := do
+  let mut closure : CollectAxioms.State := {}
+  for r in roots do
+    let (_, next) := ((CollectAxioms.collect r).run env).run closure
+    unless next.axioms.isEmpty do throw (IO.userError s!"Axioms in {r}: {next.axioms}")
+    closure := next
+  let mut input : Std.HashMap Name ConstantInfo := {}
+  let mut owners : NameSet := {}
+  for n in closure.visited.toList do
+    let some c := env.checked.get.find? n | throw (IO.userError s!"Missing {n}")
+    let some m := source? env n | throw (IO.userError s!"Unknown source module for {n}")
+    if m.toString.startsWith "Energy" && !allowedEnergy.contains m then
+      throw (IO.userError s!"Unexpected energy law {n} from {m}")
+    if blocked.contains m || forbidden m then
+      throw (IO.userError s!"Rejected dependency {n} from module {m}")
+    if direct && forbiddenDirect n then
+      throw (IO.userError s!"Rejected direct selection dependency {n} from module {m}")
+    owners := owners.insert m
+    if forbidden n || c.isAxiom || c.isUnsafe || c.isPartial then
+      throw (IO.userError s!"Rejected dependency {n}")
+    if let .quotInfo _ := c then throw (IO.userError s!"Quotient primitive {n}")
+    input := input.insert n c
+  return (input, owners)
+
+private def moduleList (path : String) : IO (Array Name) := do
+  let names := ((← IO.FS.lines path).map (fun s => s.trimAscii.toString))
+    |>.filter (fun s => !s.isEmpty) |>.map String.toName
+  if names.isEmpty || names.contains Name.anonymous || names.toList.eraseDups.length != names.size then
+    throw (IO.userError s!"Expected a nonempty list of distinct modules in {path}")
+  return names
+
+open Elab Command in
+run_cmd do
+  let env ← getEnv
+  let blocked ← moduleList "forbidden.txt"
+  for m in env.header.moduleNames do
+    if forbidden m || (m.toString.startsWith "Energy" && !allowedEnergy.contains m) then
+      throwError "Unexpected import {m}"
+  let names : Array Name := #[`Concise.ConstructiveScope.scBound_form, `Concise.ConstructiveScope.scBound_late, `Concise.ConstructiveScope.scBound_obstruction, `Concise.ConstructiveScope.scBound_present, `Concise.ConstructiveScope.scBound_records, `Concise.ConstructiveScope.scBound_same, `Concise.ConstructiveScope.scBound_witness]
+
+  let mut targets := #[]
+  for (original,statement) in [(`Concise.ConstructiveScope.complete, `Concise.ConstructiveScope.scOne_complete),
+      (`Concise.ConstructiveScope.derivation, `Concise.ConstructiveScope.scOne_derivation)] do
+    let some (.thmInfo th) := env.checked.get.find? original | throwError "Missing {original}"
+    let some (.defnInfo ty) := env.checked.get.find? statement | throwError "Missing {statement}"
+    unless th.levelParams == ty.levelParams && th.type == ty.value do
+      throwError "Legacy binder mismatch at {original}"
+    targets := targets.push (toJson #[toJson original.toString, toJson statement.toString,
+      toJson (toString (repr th.type))])
+  IO.println "Checked exact historical types for derivation and complete"
+  let mods := (names.filterMap (source? env)).toList.eraseDups.toArray
+  let mut rows := #[]
+  let mut proofs : Array Name := #[]
+  let mut types : Std.HashMap Name String := {}
+  for n in names.qsort Name.lt do
+    let some c := env.checked.get.find? n | throwError "Missing owned declaration {n}"
+    let some m := source? env n | throwError "Missing source module for {n}"
+    if c.isAxiom || forbidden n then throwError "Rejected owned declaration {n}"
+    let k := kindOf c
+    let fields := [("name", toJson n.toString), ("module", toJson m.toString), ("kind", toJson k)]
+    let axes ← collectAxioms n
+    unless axes.isEmpty do throwError "Axioms in {n}: {axes}"
+    let isProof := k == "theorem"
+    if isProof then proofs := proofs.push n
+    let statement ← liftTermElabM do
+      withOptions (fun opt => opt.setBool `pp.proofs true) do
+        return (← Meta.ppExpr c.type).pretty 110
+    types := types.insert n statement
+    rows := rows.push (Json.mkObj (fields ++ [("type", toJson statement),
+      ("is_theorem", toJson isProof), ("axioms", named axes.toList)]))
+  unless rows.size == names.size do throwError "Incomplete ownership inventory"
+  IO.println s!"Verified {rows.size} declarations including {proofs.size} theorem roots in {mods.size} modules"
+
+  unless proofs.size == 5 && types.size == 7 do throwError "Wrong root inventory"
+  let (input, owners) ← collectChecked env (types.keys ++ [`Concise.FieldModel.early_constructed, `Concise.FieldModel.verify_proof, `Concise.FieldModel.early_complex, `Concise.FieldModel.record_temperature, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.record_early, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Release.record, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.contact_register]) blocked false
+  let proofNames := input.toList.filterMap fun (n,c) =>
+    match c with
+    | .thmInfo _ => some n
+    | _ => none
+  let mut inds : List Name := []
+  for (n, c) in input.toList do
+    if let .inductInfo i := c then
+      inds := n :: inds
+      for m in i.all ++ i.ctors do
+        unless input.contains m do throwError s!"Incomplete family {n}, missing {m}"
+  let start ← mkEmptyEnvironment 0
+  unless start.constants.toList.isEmpty && start.header.moduleNames.isEmpty &&
+      start.header.trustLevel == 0 do throwError "Expected empty environment"
+  let checked ← checkKernel input start
+  unless checked.header.moduleNames.isEmpty && checked.header.trustLevel == 0 do
+    throwError "Unexpected kernel configuration"
+  for (n, c) in input.toList do
+    let some d := checked.checked.get.find? n | throwError s!"Not replayed {n}"
+    match c, d with
+    | .ctorInfo a, .ctorInfo b => unless a == b do throwError s!"Constructor {n}"
+    | .recInfo a, .recInfo b => unless a == b do throwError s!"Recursor {n}"
+    | .ctorInfo _, _ | .recInfo _, _ => throwError s!"Wrong kind {n}"
+    | _, _ => pure ()
+    unless kindOf c == kindOf d && c.type == d.type && c.levelParams == d.levelParams &&
+        c.value? true == d.value? true do throwError s!"Changed constant {n}"
+  let mut generated := []
+  for (n, c) in checked.constants.toList do
+    if !input.contains n then
+      match c with
+      | .recInfo _ => generated := n :: generated
+      | _ => throwError s!"Unexpected additional declaration {n}"
+  unless checked.constants.toList.length == input.size + generated.length do
+    throwError "Unexpected kernel size"
+  let mut entries := #[]
+  let mut external := #[]
+  let (legacy, legacyOwners) ← collectChecked env types.keys blocked true
+  for n in input.keys.toArray.qsort Name.lt do
+    let some m := source? env n | throwError "Unknown owner {n}"
+    let c := input[n]!
+    if ["Drk","Mathlib","Batteries"].any (fun lib => m.toString.startsWith lib) then
+      let signature ← liftTermElabM do
+        withOptions (fun opt => opt.setBool `pp.proofs true) do
+          return (← Meta.ppExpr c.type).pretty 110
+      external := external.push (toJson #[n.toString, m.toString, kindOf c,signature])
+    entries := entries.push (toJson #[n.toString, m.toString, kindOf c])
+  let report := Json.mkObj [("targets", Json.arr targets), ("rows", Json.arr rows), ("external",Json.arr external), ("legacy",named legacy.keys), ("legacyOwners",named legacyOwners.toList), ("entries", Json.arr entries),
+    ("imports",toJson checked.header.moduleNames.size),("trust",toJson checked.header.trustLevel.toNat),
+    ("theorems",toJson proofs.size),("declarations",toJson input.size),
+    ("checked",toJson checked.constants.toList.length),("generated",named generated),
+    ("proofs",toJson proofNames.length),("owners",named owners.toList),
+    ("excluded",toJson (blocked.map Name.toString)),("source_imports",named env.header.moduleNames.toList)]
+  IO.println ("SEARCH_REPORT " ++ report.compress)
+  IO.println s!"Replayed {input.size} submitted declarations with {proofNames.length} proofs and {generated.length} additional recursors"
+  IO.println s!"Checked {checked.constants.toList.length} declarations at trust level zero."
+  let roots := proofs
+  let allProofs := proofNames.length
+  let some (.thmInfo original) := input[directRoot]? | throwError "Missing control"
+  let bad := Declaration.thmDecl {original with name := `ReversalChecked.bad, value := mkSort .zero}
+  match checked.toKernelEnv.addDeclCore 0 bad none with
+  | .ok _ => throwError "Invalid control passed"
+  | .error _ => IO.println "Corrupted proof rejected"
+  -- Rebuild the receipts from the checked environment independently in each pass.
+  for early in [false, true] do
+    let mut recorded : List Name := []
+    let mut universal : List Name := []
+    let mut k := checked.toKernelEnv
+    let rule := if early then `Concise.FieldModel.early_constructed else `Concise.FieldModel.verify_proof
+    let some (.thmInfo rv) := k.find? rule | throwError "Missing recording theorem"
+    unless rv.levelParams.isEmpty do throwError "Polymorphic recording theorem"
+    let bit := if early then `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.Early else `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.VerifiedBit
+    let full := if early then `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.record_early else `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Release.record
+    let some (.thmInfo sv) := k.find? full | throwError "Bad solution rule"
+    unless sv.levelParams.isEmpty do throwError "Polymorphic solution rule"
+    let mut idx := 0
+    for n in input.keys.toArray.qsort Name.lt do
+      let some (.thmInfo v) := k.find? n | continue
+      let arg := mkConst n (v.levelParams.map Level.param)
+      let value := mkApp2 (mkConst rule) v.type arg
+      let applied := rv.type.bindingBody!.instantiate1 v.type
+      let ty := applied.bindingBody!.instantiate1 arg
+      unless ty.isAppOfArity bit 3 && ty.appArg! == v.type &&
+          ty.appFn!.appArg!.isConstOf `Concise.FieldModel.constructedTable do
+        throwError s!"Unexpected membership type for {n}"
+      let name := Name.num `ReversalChecked.membership idx
+      let decl : Declaration := .thmDecl {name, levelParams := v.levelParams, type := ty, value}
+      match k.addDeclCore 0 decl none with
+      | .ok after => k := after
+      | .error ex => throwError s!"Recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+      recorded := n :: recorded
+      let model := if early then `Concise.FieldModel.early_complex else `Concise.FieldModel.record_temperature
+      let some (.thmInfo mv) := k.find? model | throwError "Missing model rule"
+      let mt := (mv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+      unless mt.isAppOfArity bit 3 && mt.appArg! == v.type &&
+          mt.appFn!.appArg!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries 2 &&
+          mt.appFn!.appArg!.appArg!.isAppOfArity `Concise.FieldModel.compactPoint 2 do
+        throwError s!"Incorrect model table for {n}"
+      let note : Declaration := .thmDecl {
+        name := Name.num `ReversalChecked.complex idx
+        levelParams := v.levelParams, type := mt, value := mkApp2 (mkConst model) v.type arg }
+      match k.addDeclCore 0 note none with
+      | .ok after => k := after
+      | .error _ => throwError s!"Model recording rejected for {n}"
+      -- Instantiate the result for every table passing WholeComparison.
+      -- The proof argument is the original theorem, never its fixed-table receipt.
+      let sol := (sv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+      let mut body := sol
+      for i in [:3] do
+        unless body.isForall do throwError s!"Missing solution binder for {n}"
+        if i == 2 then
+          unless body.bindingDomain!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison 2 &&
+              body.bindingDomain!.appArg! == mkBVar 0 do
+            throwError "Unexpected universal premise"
+        body := body.bindingBody!
+      unless body.isAppOfArity bit 3 && body.appArg! == v.type &&
+          body.appFn!.appArg! == mkBVar 1 && body.appFn!.appFn!.appArg! == mkBVar 2 do
+        throwError s!"Incorrect solution attribution for {n}"
+      let check : Declaration := .thmDecl {
+        name := Name.num `ReversalChecked.everyRealization idx
+        levelParams := v.levelParams
+        type := sol
+        value := mkApp2 (mkConst full) v.type arg }
+      match k.addDeclCore 0 check none with
+      | .ok after => k := after
+      | .error ex => throwError s!"Universal recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+      universal := n :: universal
+      idx := idx + 1
+    unless recorded.length == allProofs && roots.all (fun n => recorded.contains n) do
+      throwError "Missing theorem membership"
+    unless universal == recorded do throwError "Unequal membership scopes"
+    unless k.constants.toList.length == checked.constants.toList.length + 2 * recorded.length + universal.length do
+      throwError "Unexpected post-recording kernel size"
+    let scope := if early then "first-step and all radial fixed-state" else "verified-bit"
+    IO.println s!"Verified {recorded.length} {scope} memberships each on the constructed table, on the countable complex model and universally under WholeComparison"
+
+  -- Check a universal finite-depth instance for each original theorem, including the recording rule.
+  let mut kernel := checked.toKernelEnv
+  let rule := `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.contact_register
+  let some (.thmInfo fv) := kernel.find? rule | throwError "Missing finite recording theorem"
+  unless fv.levelParams.isEmpty do throwError "Unexpected finite recording universes"
+  let mut count := 0
+  for n in input.keys.toArray.qsort Name.lt do
+    let some (.thmInfo v) := kernel.find? n | continue
+    let arg := mkConst n (v.levelParams.map Level.param)
+    let ty := (fv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+    let mut body := ty
+    for i in [:4] do
+      unless body.isForall do throwError s!"Missing finite recording binder for {n}"
+      if i == 2 then
+        unless body.bindingDomain!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison 2 &&
+            body.bindingDomain!.appArg! == mkBVar 0 &&
+            body.bindingDomain!.appFn!.appArg! == mkBVar 1 do
+          throwError "Unexpected condition"
+      if i == 3 then
+        unless body.bindingDomain!.isConstOf `Nat do throwError "Expected finite depth"
+      body := body.bindingBody!
+    unless body.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.fold_record 4 && body.appArg! == v.type &&
+        body.appFn!.appArg! == mkBVar 0 && body.appFn!.appFn!.appArg! == mkBVar 2 &&
+        body.appFn!.appFn!.appFn!.appArg! == mkBVar 3 do
+      throwError s!"Bad finite recording attribution for {n}"
+    let decl : Declaration := .thmDecl {
+      name := Name.num `ReversalChecked.allDepths count
+      levelParams := v.levelParams
+      type := ty
+      value := mkApp2 (mkConst rule) v.type arg }
+    match kernel.addDeclCore 0 decl none with
+    | .ok after => kernel := after
+    | .error ex => throwError s!"Finite recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+    count := count + 1
+  unless count == allProofs && kernel.constants.toList.length == checked.constants.toList.length + count do
+    throwError "Incomplete finite recording"
+  IO.println s!"Verified {count} finite-depth memberships each universally under WholeComparison"
