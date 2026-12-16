@@ -1,0 +1,74 @@
+{
+  "status": "Independent intrinsic bits gates review passed",
+  "unresolved": [],
+  "findings": [
+    "strip_truth takes Spine Q e f o and ShearArithmetic Q e f. It separates o from e and identifies the strip bits exactly with these two points. For every candidate output z, the four input pairs (o,o), (o,e), (e,o), (e,e) have respective (StripBoth, StripEither) outputs (o,o), (o,e), (o,e), (e,e). The proof uses uniqueness of products and cancellation in the sum to identify outputs, then sum existence for the converse.",
+    "StripComplement requires a strip bit x and the strip difference e minus x. strip_algebra takes StripTruth together with Spine and ShearArithmetic at the same marks. Addition to e and cancellation exchange o and e. StripBitValue provides a bit witness and an equivalence on all candidate outputs. This gives total, unique unary and binary outputs on the bit domain without choosing a function on the whole carrier.",
+    "BitAlgebra also proves involution, meet with the complement at the origin, join with the complement at e, both De Morgan laws and both distributive laws. De Morgan uses supplied complements and existentially composes output relations. Each distributive law assumes the three intermediate operation judgments and compares the two final relations at every candidate point.",
+    "With StripTruth, at_zero uses a refutation of P and at_one uses a proof of P. The binary theorem requires BitValue witnesses for both input propositions and identifies the two output graphs with the values of conjunction and disjunction. Negation uses one input witness and additionally requires Spine and ShearArithmetic. These proofs split on represented points and give no decision procedure for arbitrary propositions or construction of the geometric hypotheses."
+  ],
+  "verification": {
+    "mode": "Read the three assigned mathematical sources and checked current files against existing strict build receipts, theorem and dependency inventories, axiom reports and three recorded kernel replays. No rebuild.",
+    "modules": 3,
+    "theorems": 6,
+    "definitions": 4,
+    "structures": 0,
+    "generated_matchers": 0,
+    "empty_owner_axiom_lists": 10,
+    "strict_log_axiom_reports": 10,
+    "direct_dependency_hashes_including_Init": 7,
+    "distinct_direct_dependencies": 5,
+    "latest_attempts": {
+      "NativeIntrinsicBitsAlgebra.lean": "0001",
+      "NativeIntrinsicBitsConnect.lean": "0001",
+      "NativeIntrinsicBitsTruth.lean": "0001"
+    },
+    "dependencies_including_root": {
+      "StripTruth.at_one": 60,
+      "StripTruth.at_zero": 60,
+      "StripTruth.binary": 67,
+      "StripTruth.negation": 405,
+      "strip_algebra": 401,
+      "strip_truth": 406
+    },
+    "assigned_dependency_union": 420,
+    "dependency_modules": 63,
+    "recorded_kernel_runs": {
+      "initial": {
+        "roots": 18,
+        "submitted": 92,
+        "inductives": 13,
+        "extra_recursors": 13,
+        "checked_size": 105,
+        "assigned_declarations": 1
+      },
+      "intrinsic": {
+        "roots": 1,
+        "submitted": 1253,
+        "inductives": 34,
+        "extra_recursors": 29,
+        "checked_size": 1282,
+        "assigned_declarations": 10
+      },
+      "all": {
+        "roots": 41,
+        "submitted": 1257,
+        "inductives": 34,
+        "extra_recursors": 29,
+        "checked_size": 1286,
+        "assigned_declarations": 10
+      }
+    },
+    "checks": [
+      "Matched current sources and snapshots, active and archived artifacts, compiler hashes, warning-as-error commands, input hashes, search paths, direct dependency resolutions and hashes, empty dependency error streams, logs, unchanged inputs and successful exits. Both inventory tools also have matching successful strict receipts.",
+      "Matched all six public theorem names, source lines, elaborated statements and empty axiom lists. All ten declarations match owner modules, kinds, types and individual printed axiom reports. The audit import list contains no Mathlib or Drk module.",
+      "The six proof closures contain 420 distinct declarations, including 373 names containing Concise. Checked project subsets and inclusion of the dependencies of other indexed roots used by these proofs. The closures omit OrbitSource, UnitCoverage, Settled, Cover, AxisCover, Three, Scan and CubicProbe. Neither Bool nor Nat nor Int nor List occurs as a declaration prefix or type token in these closures. This checks proof dependencies separately from the imports used by the audit tools.",
+      "Matched the three recorded root sets and kinds, dependency unions, inductives, generated recursors, final sizes and replay log. Each run starts with zero declarations, zero imports and zero trust. No axiom, opaque or quotient occurs in the transitive inventory. StripComplement is the only assigned declaration in the initial run. The intrinsic_recovery and full runs both include all ten assigned declarations."
+    ]
+  },
+  "reviewed_files": {
+    "NativeIntrinsicBitsAlgebra.lean": "2f3e15a1f0f47cfa89b5f73e2904c534d9984c9c79d7e1f30db74b687a2537d8",
+    "NativeIntrinsicBitsConnect.lean": "025ddc3abdc613c93955f727a9ad290e9d0ceb5647df83929c1f089e0e7f2814",
+    "NativeIntrinsicBitsTruth.lean": "c87997d85fe0731944ac86785bc28da4fdfa1adcbd23d8330274ce265f049032"
+  }
+}

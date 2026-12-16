@@ -4,6 +4,10 @@
 
 The gap is visible in a single row. A symmetry can carry an existing witness to its image. A grid needs a witness with a particular pattern of incidences. That pattern can be absent from the entire state.
 
+## Does reproducing every symmetry force completeness?
+
+The [completeness investigation](completeness/README.md) uses the newer ternary comparison and the same three geometric tests. The countable complex example recovers the full symmetry of the state while a particular construction lacks an endpoint. [One exchange of points](completeness/OneSwap.lean) detects the gap when the reconstructed table is considered on its own. The separate check in that directory covers both implications and distinguishes the constructive results from those using classical logic.
+
 ## Can the points themselves emerge as primitive relationships?
 
 [The primitive-point investigation](PRIMITIVE-POINTS.md) proves that a primitive idempotent and an irreducible principal left ideal give equivalent tests in the finite setting. On the paper's compact cubic kernel, even the primitive projections that overlap the origin contain a filled rectangle. [CubicResults.lean](CubicResults.lean) checks the failure against the three requirements. Seven additional identities on readings of sections select exactly the affine evaluation points. [CubicSymmetry.lean](CubicSymmetry.lean) exhibits an algebra symmetry fixing the origin that violates this selection. Deriving the extra identities from the datum is open.

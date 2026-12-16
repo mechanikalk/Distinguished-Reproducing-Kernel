@@ -1,0 +1,2083 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcommand{\fp}{\mathbb F_p}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ev}[2]{\par\medskip\noindent\textbf{#1.} #2\par}
+\newtheorem{obs}{Observation}
+\newtheorem{conj}{Conjecture}
+\title{P-256 structure search: running summary}
+\author{}
+\date{Started 14 December 2026}
+\begin{document}
+\maketitle
+
+\section*{Goal and standard of evidence}
+Find usable structure in P-256 that permits practical determination of a private key. A result counts only if it gives an explicit, reproducible method with a credible path to beating generic ECDLP cost. Static identities, small-field analogies, and bounded negative searches are recorded as evidence, not as a solution.
+
+The baseline is optimized Pollard rho on the prime-order group, including the standard negation equivalence class, at approximately $\sqrt2\,2^{127}$ group operations. Any proposed method must include target reduction and an operation/memory cost model.
+
+\section*{Established exact structure}
+\begin{itemize}
+\item The curve is $E:y^2=x^3-3x+b$ over $\fp$, with $p\equiv1\pmod3$, $p\equiv3\pmod4$, and generator $G$ of prime order $n$.
+\item The 3-division polynomial has one $\fp$-rational root and an irreducible cubic factor. The resulting rational 3-isogeny has kernel over $\F_{p^2}$. Its dual cycle computes $[3]$, not an order-three endomorphism.
+\item For the correct isogenous codomain, the Hesse model is over $\F_{p^3}$ and the isomorphism uses $\F_{p^6}$. The exact norm-resolvent relation is
+  \[
+  N_aN_b^3=J,\qquad (N_a-1)(N_b-1)=9,\qquad J=j/27,
+  \]
+  equivalently $N_a(N_a+8)^3-J(N_a-1)^3=0$. For $E$ the norm pair is
+  \[
+  \begin{aligned}
+  N_a&=107807080891843724922407784051855081398293165765820407522862820170645500310544,\\
+  N_b&=5019659513154138269482469555817434613096095524314751753797426566941982923330,\\
+  S_{\mathrm{orig}}&=N_a+N_b=112826740404997863191890253607672516011389261290135159276660246737587483233874.
+  \end{aligned}
+  \]
+  For $E'$ the norm pair is
+  \[
+  \begin{aligned}
+  N_a'&=39155103016024764950841645600448906133706058418909521593377591165949252942799,\\
+  N_b'&=43927014343743534200090480871435144343949344570061154141496331064872719963280,\\
+  S(E')&=N_a'+N_b'=83082117359768299150932126471884050477655402988970675734873922230821972906079.
+  \end{aligned}
+  \]
+  Both $J(E)$ and $J(E')$ are non-cubes in $\fp$, so the same norm construction applies to both. The norm pairs are different solutions of the norm-resolvent equations, so the norm sums differ. The original norm sum $S_{\mathrm{orig}}$ is a $10$th power but not a sixth power; $S(E')$ is a sixth power but not a $10$th power. The $10$th-power condition is a $1$-in-$5$ arithmetic condition and a structural fingerprint of $b$, not a rational formula for the norm sum.
+\item The norm pair has exact Fricke--Hesse closed forms. Let $r^2$ be the root of
+  \[
+  (3+6r^2-r^4)^2-16b^2r^2=0
+  \]
+  determined by $A'=27-30r^2$ for the 3-isogeny codomain. For P-256,
+  \[
+  r^2=74867602368915039844168376876958405755946998779831779147091645395356062379294.
+  \]
+  Then
+  \[
+  \begin{aligned}
+  N_a(E)&=\frac{8}{r^2-1}, & N_b(E)&=\frac{8r^2}{9-r^2}, & S_{\mathrm{orig}}&=\frac{8(r^4-2r^2+9)}{(9-r^2)(r^2-1)},\\
+  N_a(E')&=\frac{8(10r^2-9)}{9-r^2}, & N_b(E')&=\frac{8r^2}{9(r^2-1)}, & S(E')&=\frac{8(89r^4-162r^2+81)}{9(9-r^2)(r^2-1)}.
+  \end{aligned}
+  \]
+  These give the norm pairs above with $N_a$ and $N_b$ interchanged, and the sums agree exactly. The $r^2$ normalization is important: it is determined by $A'=27-30r^2$, not by the standard $\psi_3$ polynomial $3x^4-18x^2+12bx-9$. The latter has a different rational root, so the two $r$'s must not be conflated. The closed forms are exact, but they are parameter identities and do not give a scalar readout.
+\item The chord lift satisfies $z+z^{-1}=x$ and $y^2=z^3+z^{-3}+b$. If $\omega^3=1$, then
+\[
+ P(z)+P(\omega z)+P(\omega^2z)=\OO.
+\]
+\item A closed torus factor base of 120 points in 40 blocks gave relation rank 40 and nullity 80. This is closure, not target reduction.
+\item Bounded tests found no low-degree rational dynamics for the Hesse parameter under translation by $G$, doubling, or a two-variable group law.
+\end{itemize}
+
+\section*{The missing link}
+Find a computable target-reduction mechanism: an expression for $z([k]G)$, or another relation that places a target public key in the span of known multiples of $G$. Equivalently, find an explicitly computable endomorphism or isogeny whose total cost improves ECDLP.
+
+\section*{Running log}
+
+\subsection*{14 December 2026: setup and baseline}
+\begin{itemize}
+\item Created a dependency-free P-256 arithmetic library and verified the group law, the correct 3-isogeny codomain, and the parameter characters.
+\item Reconfirmed the exact torus closure and the rank-40 experiment. The factor-base points are random torus points with unknown discrete logs; the target is not in their span by construction.
+\item The next experiments will test whether the torus coordinate of $[k]G$ has a computable relation to the torus coordinate of $G$, and whether mixed chord relations can include a target with known multiples of $G$.
+\end{itemize}
+
+\subsection*{14 December 2026: target-reduction probes}
+\begin{itemize}
+\item Built a dependency-free P-256 library and an exact horizontal-chord partner routine. For $Q=[k]G$, the partners have abscissas
+\[
+ x_{2,3}=\frac{-x\pm\sqrt{3(4-x^2)}}2
+\]
+and the same ordinate. Verified $Q+R+S=\OO$ whenever the partners are rational.
+\item Searched for a target $[k]G$ whose two partners are both known multiples $[a]G,[b]G$ with $|a|,|b|\le B$. For $k<200$ and $B=1000$, no target had both partners in the known set. For $k<1000$ and $B=10^5$, no target had both partners in the known set. The scalar relation would be $a+b+k\equiv0\pmod n$.
+\item The negative search is expected if partners are random points: the chance that a random partner lies in a known set of size $2B+1$ is about $(2B+1)/n$. The tested ranges are far too small to distinguish structure from randomness. The search is useful only because it establishes a baseline for a more algebraic approach.
+\end{itemize}
+
+\subsection*{14 December 2026: algebraic form of the chord condition}
+For three collinear points with abscissas $x,u,v$ on $E$, comparing
+\[
+ X^3-3X+b-y^2=(X-x)(X-u)(X-v)
+\]
+gives the exact identities
+\[
+ x+u+v=0,\qquad uv=x^2-3,\qquad xuv=y^2-b.
+\]
+Thus, if a target $Q=[k]G$ has partners $R=[a]G$ and $S=[b]G$, then
+\[
+ a+b+k\equiv0\pmod n,\qquad x_Rx_S=x_Q^2-3.
+\]
+The first relation is the scalar target-reduction condition; the second is an algebraic condition on the two known points. This gives a more useful search: enumerate pairs $[a]G,[b]G$ with $a+b=-k$ and test whether their abscissa product matches. It avoids requiring both partners to be found by point lookup independently.
+
+A direct search over $|a|,|b|\le B$ with $a+b+k\equiv0\pmod n$ found no solution for $k<1000$ and $B=1000$ or $B=5000$. This remains a small-range test; the algebraic condition is necessary and sufficient for the two points to be horizontal partners, so it is a valid target-reduction test.
+
+\subsection*{14 December 2026: the difference point and the $L$-map}
+The addition law gives a useful simplification. For $P=(x_1,y_1)$ and $R=(x_2,y_2)$ with $x_1\ne x_2$,
+\[
+ x(P+R)x(P-R)=\frac{(x_1x_2-A)^2-4B(x_1+x_2)}{(x_1-x_2)^2},
+\]
+where $A=-3$ and $B=b$. If $P,R$ are the two horizontal partners of $Q=[k]G$, then
+\[
+ x_P+x_R=-x_Q,\qquad x_Px_R=x_Q^2-3,\qquad P+R=[-k]G.
+\]
+Substitution gives
+\[
+ \boxed{x(P-R)=L(x_Q)=\frac{x_Q^3+4b}{3(4-x_Q^2)}}.
+\]
+This is exactly the chord map from the earlier twist-transition analysis. It is a genuine target-reduction formula: if $P=[a]G$ and $R=[b]G$ with $a+b=-k$, then
+\[
+ x([a-b]G)=L(x([k]G)).
+\]
+Thus the difference scalar $d=a-b$ is determined, up to sign, by the target. If $d$ is known, then $a=(-k+d)/2$ and $b=(-k-d)/2$, so the target is $-(P+R)$.
+
+A search for $|d|\le10^4$ with $x([d]G)=L(x([k]G))$ for $k<1000$ found no hits. This is again consistent with random behavior, but the formula converts the two-dimensional partner search into a one-dimensional scalar condition.
+
+The $L$-map was tested against simple scalar relations. For $k<20$, $L(x_k)$ did not match $x([k]G)$, $x([-k]G)$, $x([2k]G)$, $x([3k]G)$, $x([k\pm1]G)$, or $x([k]G\pm T)$ for the fixed point $T=(0,\sqrt b)$. For $k<50$, no match was found with $x([ak+b]G)$ for $|a|,|b|\le20$. For $k<30$, no match was found with $x([m]Q)$ for $|m|\le20$. These are small bounded tests, not structural exclusions.
+
+\subsection*{14 December 2026: algebraic dynamics of $L$}
+The map $L$ has degree three. Its fixed-point equation is
+\[
+ x=L(x)\quad\Longleftrightarrow\quad x^3-3x+b=0,
+\]
+so its fixed points are the $2$-torsion abscissas; P-256 has none rational. Its critical points satisfy
+\[
+ x^3-12x-8b=0.
+\]
+The discriminant of this cubic is
+\[
+ -\bigl(4(-12)^3+27(-8b)^2\bigr)=6912-1728b^2=1728(4-b^2),
+\]
+which is a square for P-256 because $b^2-4$ is a square. A finite-field computation shows the critical cubic is irreducible over $\fp$: $x^{p^3}\equiv x$ modulo it, while $\gcd(x^p-x,x^3-12x-8b)=1$. Its roots therefore lie in $\F_{p^3}$. The cubic factor of $\psi_3$ obtained by removing the rational root $r$ also has square discriminant and defines a cyclic cubic extension. Both cubics split in $\F_{p^3}$, the same field that appears in the Hesse model.
+
+Using an explicit $\F_{p^3}$ model, the critical-cubic roots and the quotient-cubic roots were computed. A small search found no relation of the form $\alpha=(at+b)/(ct+d)$ with $|a|,|b|,|c|,|d|\le20$ between a critical root $\alpha$ and a quotient root $t$, and no relation $\alpha=at+b$ with $|a|,|b|\le1000$. This does not exclude a higher-degree relation, but it gives no immediate identification of the two cubic fields' roots.
+
+The critical cubic also appears in the $y$-coordinate of the difference point. If $P,R$ are the partners of $Q=(x,y)$ and $D=P-R$, then
+\[
+ x_D=L(x)=\frac{x^3+4b}{3(4-x^2)},\qquad
+ y_D=\frac{y\,(x^3-12x-8b)}{s^3},\qquad s^2=3(4-x^2),
+\]
+with the sign determined by the ordering of the partners. This is a stronger target-reduction identity: the difference point $D$ is an explicit rational function of $Q$. If $D=[d]G$ with $d$ known, then the two partner scalars are $(-k\pm d)/2$ and $Q$ is recovered from them. The remaining problem is to compute $d$ from $D$, or to choose $d$ so that the partner scalars are known.
+
+The map $D(Q)$ was computed for $k<50$. No relation $D([k]G)=[a]G+[b]([k]G)$ was found for $|a|,|b|\le20$, and no relation $D([k]G)=[m]([k]G)$ was found for $|m|\le10$. Iterating $D$ did not produce $\pm Q$ or $\pm D$ in the tested range. For $k,l<20$, no additive relation $D(P+Q)=D(P)+D(Q)$ held when all three values were defined. For $|a|\le20$ and $k<30$, $D([k]G)-[a]([k]G)$ was not constant, and no representation $D(Q)=[a]Q+T$ was found for $T$ a small multiple of $G$ or $(0,\pm\sqrt b)$. No representation $D(Q)=[a]Q+[b][\lambda]Q$ was found for $|a|,|b|\le20$, where $\lambda$ is an order-three scalar root modulo $n$. These are bounded negative results only.
+
+The map $D$ is odd and has degree three in $x$ and $y$. It is not additive on the tested subgroup, so it is not an isogeny or endomorphism. Its value is that it gives an explicit rational function of the target. A relation $D([k]G)=[d]G$ would yield the partner scalars $(-k\pm d)/2$, but finding such a relation is still a discrete-logarithm problem. The map does not by itself reduce the target.
+
+For $d<200$ and $k<500$, no pair was found with $D([k]G)=[d]G$. This is a small inverse test of the $D$ map; it does not address the general fiber structure. No polynomial scalar model $D([k]G)=[ak^2+bk+c]G$ with $|a|,|b|,|c|\le20$ held on the tested range, and no Möbius scalar model $D([k]G)=[(ak+b)/(ck+d)]G$ with $|a|,|b|,|c|,|d|\le10$ held on the tested range. No monomial-plus-linear model $D([k]G)=[ak^j+bk+c]G$ for $j=3,4,5$ and $|a|,|b|,|c|\le5$ held on the tested range.
+
+The fiber equation is useful. If $D(Q)=(u,v)$, then the abscissa $x$ of $Q$ satisfies
+\[
+ x^3+3u x^2+4b-12u=0.
+\]
+For a root $x$, the ordinate is recovered by
+\[
+ y=\frac{v\,s^3}{x^3-12x-8b},\qquad s^2=3(4-x^2).
+\]
+Thus a point $D$ in the image of the map can be inverted by solving a cubic, not by a discrete logarithm. The fiber equation and ordinate recovery were verified for $D([k]G)$ with $k<10$: the target abscissa is a root of the cubic and the ordinate formula returns the target ordinate.
+
+This is the first concrete target-reduction mechanism in the search: if a target-related $D$ can be chosen as a known multiple of $G$, then candidate preimages $Q$ can be constructed and tested. The remaining issue is that the target $Q$ is given, not $D$; the map is easy to evaluate forward, and the fiber equation describes the inverse.
+
+The map $D$ is a new algebraic structure, but it is not yet a key-recovery method. It gives an explicit degree-three function of the public key with an algebraic inverse. A scalar relation $D([k]G)=[f(k)]G$ with low-complexity $f$ would be sufficient, but polynomial, Möbius, and small monomial models have not held. The next direction is to determine whether $D$ is a known type of map (for example, a Lattès-type or quotient map) and whether its fiber structure can generate relations with known scalars.
+
+A separate route is the rational 3-isogeny graph. The known two-step cycle gives $[3]$. A longer cycle returning to $E$ would give an endomorphism of degree $3^k$; the norm bound requires $k$ around 162 for a non-scalar endomorphism. Such a cycle would be a concrete candidate for an efficiently computable equivalence-class map, but constructing it is a substantial computation.
+
+The next curve in the graph was computed. The 3-division polynomial of $E'$ has one rational root $r_2$ and an irreducible cubic factor. Velu's formulas give a codomain $E''$ with $j(E'')=j(E)$. Thus $E''$ is isomorphic to $E$ over an extension, and the two-step isogeny is the known cycle. The codomain coefficients are
+\[
+ a''=115792089210356248762697446949407573530086143415290314195533631308867097853708,\\
+ b''=57188139363999431502807296707304699482202499514524867027224975247060489221781.
+\]
+In fact $a''=3^4a$ and $b''=3^6b$, so $E''$ is the scaling of $E$ by $u=3$. The isomorphism $(x,y)\mapsto(x/9,y/27)$ returns to $E$, and the composite is $[3]$.
+
+The rational 3-isogeny graph therefore collapses to the two-cycle $E\to E'\to E$. The remaining roots of the 3-division polynomial of $E'$ form an irreducible cubic, so they give kernels over $\F_{p^3}$, not additional rational isogenies. There is no longer rational 3-isogeny cycle in this branch.
+
+A rational 5-isogeny was found by computing the 5-division polynomial. The corrected normalization is $\psi_4=4y(x^6+5ax^4+20bx^3-5a^2x^2-4abx-8b^2-a^3)$ and $\psi_5=\psi_4\psi_2^3-\psi_3^3$ with $\psi_2=2y$. The polynomial $\psi_5$ has a quadratic rational factor; its two roots are the abscissas of a rational 5-torsion subgroup. Velu's formulas give the codomain
+\[
+ a_5=23643462309635287340016905673684259979745174726766287203780741213355282164398,\\
+ b_5=46026778009794976779385698901038426309522042671564328240958685554714847405974.
+\]
+A point on this codomain was multiplied by $n$ and gave $O$, consistent with the isogeny preserving the group order. The explicit map $(x,y)\mapsto(X,yX')$ with $X=x+\sum_Q[t_Q/(x-x_Q)+u_Q/(x-x_Q)^2]$ was verified to be additive on $[k]G$ for $k<10$ and to send $G$ to a point of order $n$. This is a new explicit 5-isogeny, but its codomain is not $E$ or $E'$.
+
+The codomain also has a rational 5-isogeny: its 5-division polynomial has a quadratic rational factor. Its coefficient $b_5$ satisfies $\chi(b_5^2-4)=1$, but $\chi(b_5-2)=\chi(b_5+2)=1$, unlike P-256. The 5-isogeny graph therefore continues beyond the first codomain.
+
+The next codomain $E_6$ has $j(E_6)=j(E)$ and is the scaling of $E$ by $u=5$: $a_6=5^4a$, $b_6=5^6b$. The two-step 5-isogeny cycle returns to $E$ and computes $[5]$. This parallels the 3-isogeny cycle and does not give a new endomorphism.
+
+The same two-step pattern holds for both 3- and 5-isogenies: the first codomain is new, and the second is a scaling of $E$ by the isogeny degree. This suggests that small rational isogenies give scalar multiplication rather than new endomorphisms. It also means the isogeny graph does not immediately provide a longer cycle.
+
+The 7-division polynomial was computed with the recurrence
+\[
+ \psi_7=\psi_5\psi_3^3-\psi_2\psi_4^3,\qquad
+ \psi_6=2\psi_3(\psi_5-4\psi_4^2),
+\]
+where $\psi_4$ is the $x$-polynomial in $\psi_4=4y\cdot\mathrm{inner}_4$. It has degree 24 and no rational roots. This does not rule out a rational 7-isogeny with a Frobenius-stable kernel over an extension, but it means there is no 7-torsion point with rational abscissa.
+
+The fiber of $D$ over $D(G)$ was computed explicitly. It consists of $G$ and two points over $\F_{p^2}$; the three points do not form a coset of a 3-torsion subgroup. This rules out the simplest quotient interpretation of the degree-three map.
+
+The fiber cubic has a useful discriminant identity. For $D(Q)=(u,v)$, the cubic $x^3+3ux^2+4b-12u=0$ has discriminant
+\[
+ \Delta=-432(b-3u)(u^3-3u+b)=-432(b-3u)v^2.
+\]
+Thus its square class is determined by $-432(b-3u)$, and $\sqrt{\Delta}=v\sqrt{-432(b-3u)}$. After $x=z-u$, the cubic becomes $z^3-3u^2z+2u^3-12u+4b=0$. This gives an explicit radical parametrization of the fiber, but not a scalar relation.
+
+The discriminant square classes of the critical cubic $x^3-12x-8b$ and the quotient 3-division cubic are equal. Both have square discriminant; the ratio is a square in $\F_p$. This is consistent with a 3-descent interpretation, but no scalar relation follows.
+
+The fiber cubic of the 3-isogeny $\phi$ was compared with the $D$-fiber cubic. Their discriminants both have degree four in the target abscissa, but the $\phi$-fiber discriminant has one rational root and an irreducible cubic factor, while the $D$-fiber discriminant is $-432(b-3u)f(u)$. No scaling or translation identifying the two families was found.
+
+A bounded recurrence search was also made. For the points $[k]G$ where $D$ is defined, no relation $D([k+2]G)=aD([k+1]G)+bD([k]G)$ was found for $|a|,|b|\le50$, and no affine recurrence with $cG$ was found for $|a|,|b|,|c|\le20$. This rules out only those small linear recurrences.
+
+The torus coordinate $z+z^{-1}=x$ was tested as a possible linearizing coordinate. No multiplicative relation $z(P+Q)=z(P)z(Q)$ or quotient relation held on the tested points. A degree-two rational translation model $z([k+1]G)=R(z([k]G))$ was fitted on small multiples, but no consistent model was found over all branch choices $z\leftrightarrow z^{-1}$. This does not rule out a higher-degree correspondence.
+
+This gives a torus-coordinate DLP, but not a multiplicative torus-group DLP. For a target with $z+z^{-1}=x_Q$, the problem is to find $k$ with $z([k]G)=z$ up to inversion; since $x=z+z^{-1}$, this is equivalent to the original DLP. The coordinate is only in $\F_p$ when $x^2-4$ is a square, and it is not defined for every multiple. Direct tests on $k<2000$ found no relation $z([a+b]G)=z([a]G)z([b]G)$, no normalized multiplicative relation, and no M\"obius composition law. The $x$-coordinate also does not satisfy a Lucas recurrence $x_{k+1}=cx_k-x_{k-1}$. Thus the torus coordinate does not reduce the DLP to exponentiation in $\F_p^\times$.
+
+A higher-degree relation was found for the abscissas of consecutive multiples. There is a symmetric biquadratic relation
+\[
+ c_{00}+c_{01}(u+v)+c_{02}(u^2+v^2)+c_{11}uv+c_{12}uv(u+v)+u^2v^2=0
+\]
+satisfied by $u=x([k]G)$, $v=x([k+1]G)$. It was verified for $k<20000$. This is the Semaev summation polynomial $f_3(u,x_G,v)=0$:
+\[
+ (x_G(u+v)+uv-a)^2-4(u+v+x_G)(x_Guv+b)=0.
+\]
+Equivalently, the abscissas satisfy the exact recurrence
+\[
+ x_{k+1}=S(x_k)-x_{k-1},\qquad
+ S(x)=-\frac{c_{01}+c_{11}x+c_{12}x^2}{c_{02}+c_{12}x+x^2},
+\]
+which was verified for $k<10^4$ and used to generate $x([k]G)$ correctly up to $k=200000$. The two roots of the quadratic in $v$ are $x([k+1]G)$ and $x([k-1]G)$.
+
+This is a real algebraic relation, not a low-order accident. It is also the relation underlying summation-polynomial index calculus. It gives an $O(k)$ recurrence for consecutive multiples, but not a global relation for the scalar. It was verified for random 256-bit scalars as well as for the consecutive range. No linear recurrence with constant coefficients up to order $100$ was found for $x([k]G)$, no P-recursive relation of order at most $6$ and polynomial degree at most $5$ was found, and no polynomial relation between $k$ and $x([k]G)$ of total degree at most $20$ was found on the tested range. A search for a time-dependent invariant involving $k$ found only the Semaev relation itself. The relation does not by itself expose $k$.
+
+The isogeny and Semaev structures can be combined. For the rational 3-isogeny $\phi:E\to E'$, the pullback of the codomain Semaev relation is
+\[
+ f_3'(X(u),X(v),X(w))=0,\qquad X(x)=x+\frac{t}{x-r}+\frac{u_0}{(x-r)^2}.
+\]
+Its numerator factors as $f_3(u,v,w)Q(u,v,w)$, where $Q$ has degree four in each variable and 125 terms. The original Semaev relation is one factor; the quotient $Q$ supplies additional relations. Specializations of $Q$ to quartics in one variable split completely over $\F_{p^2}$, consistent with two biquadratic factors over $\F_{p^2}$. This gives a relation-yield improvement for summation-polynomial index calculus: three Semaev-like relations per triple instead of one, at the cost of extension-field arithmetic.
+
+This is a constant-factor improvement in relation collection, not a faster scalar computation. The isogeny transports the recurrence exactly, and the factor base and linear-algebra costs are unchanged. Higher-degree isogenies give higher-degree pullbacks and more relations, but the extension degree and relation degree grow as well. No asymptotic improvement over the generic $O(\sqrt n)$ baseline follows.
+
+The tower can be extended to much larger isogenies. The kernel field degree is the smallest $d$ with $(p/\lambda)^d=\pm1\pmod\ell$, where $\lambda$ is a Frobenius eigenvalue. For $\ell=179$, the eigenvalue $\lambda=45$ gives $p/\lambda=-1\pmod{179}$, so the degree-89 kernel polynomial splits over $\F_p$. The other eigenvalue gives degree 89. For $\ell=13$, the eigenvalue $\lambda=5$ gives $d=1$, so the degree-six kernel polynomial splits over $\F_p$. The same holds for $\ell=5$.
+
+These are all the rational-kernel isogenies. The condition $d=1$ means $\lambda=\pm p\pmod\ell$. Substitution into $\lambda^2-t\lambda+p=0$ shows that $\ell$ must divide $n$ or the twist order $2p+2-n$. Since $\ell\neq n$, only prime factors of the twist order occur. The factorization
+\[
+ 2p+2-n=3\cdot5\cdot13\cdot179\cdot q,
+\]
+with $q$ a 191-bit prime, therefore gives the complete tower $\{3,5,13,179\}$. No larger rational-kernel isogeny exists.
+
+The pullback of the Semaev relation under an $\ell$-isogeny has degree $2\ell$ in each variable and gives $2\ell$ relations over the kernel field. The kernel points may require a quadratic extension for their $y$-coordinates, so the relations are over $\F_{p^2}$ in the worst case. The resulting tower is
+\[
+\begin{array}{c|c|c|c}
+\ell & \text{kernel polynomial degree} & \text{relations} & \text{relation field}\\ \hline
+3 & 1 & 6 & \F_{p^2}\\\\
+5 & 2 & 10 & \F_{p^2}\\\\
+13 & 6 & 26 & \F_{p^2}\\\\
+179 & 89 & 358 & \F_{p^2}
+\end{array}
+\]
+The pullback factors are alternative relations, not simultaneous relations. For a triple with $P+Q+R=O$, the original Semaev relation $f_3=0$ holds, and the pullback $f_3Q_3$ vanishes automatically. The quotient $Q_3$ is generally nonzero on such triples, so its factors give relations for other triples, not additional relations for the same triple. The tower therefore increases the density of usable triples rather than producing $401$ independent relations per triple. This distinction is essential for the linear-algebra rank.
+
+The shared tower computation is still useful: the alternative relations are precomputed for the factor base, and a triple is accepted if any factor vanishes. The 179-isogeny increases the relation density by a factor of $358$, and the full tower by $400$ alternative relations. The per-triple cost is approximately $16+8\cdot400=3216$ base-field multiplications if the relations are over $\F_{p^2}$, or $16+2\cdot400=816$ if they are over $\F_p$. This is about $8.0$ or $2.0$ multiplications per accepted relation, respectively, compared with $16$ for the original Semaev relation. The tower therefore gives a two- to eightfold reduction in relation-collection cost per accepted relation, with the larger figure applying when the relations descend to $\F_p$.
+
+Higher isogenies with $d>1$ extend the tower further. The best candidates by relation yield per extension-field cost are
+\[
+\begin{array}{c|c|c}
+\ell & d & \text{relations}\\ \hline
+1289 & 4 & 2578\\\\
+6917 & 7 & 13834\\\\
+2647 & 7 & 5294\\\\
+4159 & 11 & 8318\\\\
+9829 & 14 & 19658
+\end{array}
+\]
+These give many more relations per triple, but over $\F_{p^d}$ (or $\F_{p^{2d}}$ for kernel points). With schoolbook extension-field arithmetic, the cost per relation is proportional to $d^2$ (or $4d^2$). The rational tower $\{3,5,13,179\}$ remains the most efficient per relation: about $4$ base-field multiplications per relation over $\F_{p^2}$, compared with $64$ for the 1289-isogeny and $196$ for the 6917-isogeny. Higher isogenies increase the yield per triple but not the yield per unit cost. They are useful only when the number of triples, rather than the arithmetic cost, is the bottleneck.
+
+This is a substantial constant-factor improvement in relation collection, but it is not a faster scalar computation and does not change the index-calculus exponent. The factor base and linear-algebra costs are unchanged. It does not beat the $O(\sqrt n)$ Pollard rho baseline asymptotically, and the memory cost of the linear algebra remains the practical obstacle.
+
+A hybrid with Pollard rho is possible. A pseudorandom walk can generate candidate triples, and the tower increases the acceptance density by $400$ alternative relations. In the standard Semaev cost model, relation collection scales as $p/(Dq^2)$ and linear algebra as $q^2$, where $D$ is the relation density. The tower's per-triple cost is $201$ times the baseline over $\F_{p^2}$ (or $51$ times over $\F_p$), so the net density improvement is $400/201\approx2$ (or $400/51\approx7.8$). The optimal factor-base size and total cost improve by the square root of this factor: about $1.4\times$ over $\F_{p^2}$ or $2.8\times$ over $\F_p$. The hybrid reduces the time-memory product, but it does not beat rho's $O(\sqrt n)$ time with $O(1)$ memory by a practical margin.
+
+The torus coordinate gives a further factorization. Substituting $x_i=z_i+z_i^{-1}$ into the Semaev relation and clearing denominators gives a polynomial of degree four in each $z_i$ with $61$ terms. It is symmetric and palindromic under $z_i\mapsto z_i^{-1}$. For generic $z_2,z_3$, it splits into four linear factors over $\F_{p^2}$, and the same holds in each variable. Thus the torus gives four alternative relations per triple over $\F_{p^2}$, each linear in the $z_i$ separately. Every $x\in\F_p$ has $z\in\F_{p^2}$ with $z+z^{-1}=x$, so there is no loss of coverage. The torus relation density per unit cost is four times the Semaev baseline, before including the isogeny tower. Substituting the tower relations into the torus coordinate may double the density again at twice the cost, leaving the density per unit cost unchanged. The combined improvement is therefore about fourfold in relation density, or twofold in the index-calculus time-memory tradeoff.
+
+The tower also has exploitable symmetry for memory. The relations are evaluations of a fixed low-degree polynomial at factor-base triples, so they can be regenerated on the fly instead of stored. Matrix-free linear algebra then uses $O(B)$ memory for the factor base and $O(1)$ memory per generated relation, rather than $O(B^2)$ for a stored relation matrix. The torus identification $z\sim z^{-1}$ halves the factor-base representatives, and the tower relations come in compatible pairs, so the rank is halved as well. These are constant-factor symmetries; the larger memory gain is the matrix-free structure. The linear-algebra time remains $O(B^2)$, and $B$ is still on the order of $p^{1/4}$.
+
+The P-256 parameter choice $a=-3$ interacts with the tower. The 5-isogeny codomain and the $K_2$ 11-isogeny codomain can be scaled over $\F_p$ to $a=-3$; the 3-isogeny and $K_8$ codomains cannot. The scalings change $b$, so these are not isomorphisms to $E$. The $a=-3$ form gives faster arithmetic on those levels, and the $K_8$ codomain has a scaling with a 186-bit $a$-coefficient. The curve $E$ itself has $j\neq0,1728$, so there is no extra CM endomorphism. The generator can be normalized to $x=1$ on both 11-isogeny codomains, but this is just a scaling and does not expose the scalar. The parameter-dependent structure is the tower itself: $p$ and $n$ determine the complete rational tower $\{3,5,13,179\}$ through the twist order. No additional endomorphism follows from $a$, $b$, or $G$.
+
+The binary expansion $p=2^{256}-2^{224}+2^{192}+2^{96}-1$ has five terms, and the twist order has five prime factors $3,5,13,179,q$. This suggests including $q$, but its kernel polynomial has degree $(q-1)/2\approx2^{240}$, so the $q$-isogeny is not practical to construct. The quotient $q$ is dense (241 bits, Hamming weight 117), and the sparse form of $p$ does not make the $q$-division polynomial sparse. The division polynomial can be evaluated implicitly, but the kernel polynomial coefficients are required for the relation system. The effective tower remains $\{3,5,13,179\}$. The matching counts are a structural curiosity, not a usable endomorphism.
+
+The tower does not yield a practical endomorphism on the rational subgroup. Frobenius acts as $1$ on $G$, and $E$ has no small CM discriminant, so the endomorphism ring over $\F_p$ is $\mathbb{Z}[\pi]$ and every endomorphism acts as a scalar on $\langle G\rangle$. The isogeny cycles give $[3]$, $[5]$, and $[11]$, not a non-scalar endomorphism. The $a=-3$ normalization and the generator normalization are arithmetic optimizations, not scalar-revealing maps. The remaining structure is the relation system itself: a fourfold relation-density improvement from the torus, a two- to eightfold improvement from the tower, and matrix-free linear algebra with $O(B)$ memory. This is a real constant-factor improvement in index calculus, not a tens-of-dollars key-recovery method.
+
+The compact-dual construction is consistent with these findings. Its chord-lift identity $P(z)+P(\omega z)+P(\omega^2z)=O$ and its explicit 3-isogeny are the same structures used here. Its Hesse pencil has shared 3-torsion, but the higher isogenies $5,11,13,179$ are not projective transformations of that pencil. The 70-mode encoding has an exact two-mode inverse for its signed parameter, but the scalar readout has degree at least $n/138$ for a rational quotient and $n/69$ for a polynomial. The shared $\C^2$ and $\C^3$ planes may provide a common geometric model for the tower relations, but they do not reduce the scalar readout degree. The most promising use is a common extension-field model for the tower arithmetic, not a new scalar formula.
+
+A review of all relations reveals a stronger coefficient compatibility. The critical cubic of the chord map is exactly $-2$ times the 2-torsion cubic:
+\[
+ x^3-12x-8b=(-2r)^3-12(-2r)-8b=0\quad\Longleftrightarrow\quad r^3-3r+b=0.
+\]
+The 2-torsion cubic has square discriminant $27(4-b^2)$, so its splitting field is $\F_{p^3}$. The quotient cubic of the 3-division polynomial also splits in $\F_{p^3}$. Thus the 2-torsion and 3-torsion fields coincide, and the chord map is ramified at the 2-torsion points. This is the $\C^2/\C^3$ compatibility: the chord map, the 2-torsion, and the 3-isogeny share the same cubic field. The 5-, 11-, 13-, and 179-isogeny kernels have $x$-coordinates in $\F_{p^2}$, so the compositum with the cubic field is $\F_{p^6}$. This gives a common extension-field model for the chord, torus, and isogeny relations. The critical values of the chord map are not rational, so it is not a Belyi map with rational critical values. The shared field is a real coefficient relation, but it has not yet produced a scalar-compatible composition.
+
+The chord map and the 3-isogeny are also algebraically related. Let $X(x)$ be the $x$-coordinate of the 3-isogeny and $L(x)$ the chord map. There is an exact polynomial relation $F(L,X)=0$ of total degree five, with $15$ terms, degree three in $L$ and degree two in $X$. It was fitted on $500$ abscissas and verified on $477$ held-out abscissas and on random inputs. Thus the chord map is a cubic algebraic function of the 3-isogeny $x$-map, and the 3-isogeny $x$-map is a quadratic algebraic function of the chord map. The relation is a correspondence, not a scalar formula. It gives a way to eliminate one map from the combined relation system and may reduce the relation-generation cost. The leading term is $L^3X^2$ with coefficient one. The full polynomial is recorded in \texttt{p256work/relation\_LX.py}.
+
+The endomorphism ring can be constructed from isogeny cycles, but P-256 is ordinary, not supersingular. Its endomorphism ring over $\F_p$ is an order in the imaginary quadratic field $\Q(\sqrt{-D})$, where $D=4p-\tau^2$. The isogeny cycles give the scalar endomorphisms $[3]$, $[5]$, and $[11]$. The full ring is $\Z[\pi]$ (or an order), with $\pi^2-\tau\pi+p=0$. Since $\pi$ acts as $1$ on $E(\F_p)$, every endomorphism $a+b\pi$ acts as $[a+b]$ on $G$. The endomorphism ring is commutative and rank two over $\Z$, not a quaternion order. Different round trips in the ordinary isogeny volcano give elements $a+b\pi$, but their action on the rational subgroup is scalar. There is no non-commutative structure and no non-trivial endomorphism action on $\langle G\rangle$.
+
+The quadratic twist has order $2p+2-n=3\cdot5\cdot13\cdot179\cdot q$ with $q=3317349640749355357762425066592395746459685764401801118712075735758936647$ prime. A scalar-preserving map to the twist would still leave a 191-bit prime-order DLP, so it would not by itself give a practical method.
+
+The map has poles at $x=\pm2$, where the two horizontal partners coalesce. At those points the geometric difference $P-R$ is $O$, but the rational formula for $D$ has a pole; the formula is valid only on the pole-free locus. This is consistent with $D$ being a rational map rather than a group homomorphism. No relation $x_D=x([m]Q)$ was found for $|m|\le20$ on the tested points.
+
+The derivative identity explains the critical cubic:
+\[
+ L'(x)=-\frac{3(x^3-12x-8b)}{(3(4-x^2))^2}.
+\]
+Thus $y_D=-yL'(x)s/3$ with $s^2=3(4-x^2)$. The map $D$ is built from the chord map and its derivative. Direct computation confirms that $(L(x),y_D)$ lies on $E$ whenever $s^2$ is a square, so $D$ is a lift of $L$ to the curve.
+
+For a known point $R=[d]G$, the equation $L(x)=x_R$ becomes the cubic
+\[
+ x^3+3x_Rx^2+4b-12x_R=0.
+\]
+A rational root gives a point $Q$ whose horizontal partners include $R$. This generates chord relations, but the scalar of $Q$ is not known from the construction. It therefore does not by itself give a scalar relation. The construction is useful only if $Q$ can be chosen with a known scalar, which returns to the original target-reduction condition.
+
+For $d=10$ and $d=11$, the cubic has three rational roots. None of the six roots was the abscissa of $[k]G$ for $k<10^5$, and none matched $k=d^2,d^3,2d,3d,d\pm1$. This is another small-range negative result, but it also shows that the cubic can produce explicit points with a prescribed partner. Four of the six roots lift to points on $E$; pairwise differences of those points were not small multiples of $G$ in the range $|t|\le100$.
+
+\subsection*{Higher-order isogenies and Frobenius eigenvalues}
+For a prime $\ell$, a rational $\ell$-isogeny exists when the Frobenius characteristic polynomial has a root modulo $\ell$. Writing $t=p+1-n$, this condition is
+\[
+ \Delta_\ell=t^2-4p \pmod \ell
+\]
+being a square. For P-256, $\Delta_3=\Delta_5=0$, giving the repeated-eigenvalue isogenies already constructed. The next primes with square discriminant include
+\[
+ 11,13,17,23,29,37,41,43,47,59,97.
+\]
+For $\ell=7$, $\Delta_7=6$ is a nonsquare, so there is no rational 7-isogeny. This also explains why $\psi_7$ has three irreducible degree-eight factors and no rational kernel factor.
+
+Two rational 11-isogenies were constructed. The Frobenius eigenvalues modulo 11 are $\lambda=2$ and $\lambda=8$. The corresponding degree-five kernel polynomials are
+\[
+\begin{aligned}
+K_2(x)={}&x^5+67365152264111178098972010238208369038004370008719715001604891858417024639168x^4\\
+&+66623462699530473373641389161987889308883723478093760349898291102264868431024x^3\\
+&+94823855261478068227267025902372395365167912386168021555169395318244250824783x^2\\
+&+44874154041996420137019477546372430257441173179712498710239949757158386732538x\\
+&+87024998666328551954333194306738747678431913161632861627507026068197436227917,
+\end{aligned}
+\]
+and
+\[
+\begin{aligned}
+K_8(x)={}&x^5+21902121224836675602177140281008726464049282191712776125949633560644707209602x^4\\
+&+57654613711972258379137615000659520226897930185047927041151802591163734614702x^3\\
+&+103003164831971882113776194224317042293370455532290287839570998633106895664106x^2\\
+&+51846926160236575967224218283555860374310356421230584898326313149927648798112x\\
+&+109104406684439763144783041604182341777189981339899932932535308674175452624201.
+\end{aligned}
+\]
+Velu's formulas give the codomains
+\[
+\begin{aligned}
+K_2:&\quad a_{11}=90578991976036187271117687029269596261945914214682480958778567988525380596943,\\\\
+&\quad b_{11}=37071334664009944921239062352919473870121446511105312869666936897005184676647;\\[4pt]
+K_8:&\quad a_{11}=110557359030075035096915896804835625460337865251418199318503177327020621863787,\\\\
+&\quad b_{11}=62939391719923311692971021794591752073153223937054961545225006050941459281367.
+\end{aligned}
+\]
+with $j$-invariants $109225070561023008161323688605008470428375667987805144733166525528610783034304$ and $13802265986001085673402330047349929816474586846200109061563831181382204587912$. Both codomains have points of order $n$, and neither is isomorphic to $E$, $E'$, or the 5-isogeny codomain.
+
+The scalar-compatible structure is the Frobenius action on the kernels: roots of $K_2$ satisfy $r^p=x([2]T)$, and roots of $K_8$ satisfy $r^p=x([8]T)$. Thus Frobenius acts as the known scalars $2$ and $8$ on the two rational 11-isogeny kernels. This is a genuine scalar compatibility, but it is on 11-torsion. The codomains are not $E$, so the isogenies do not act directly on $\langle G\rangle$; the dual cycle gives $[11]$ and no new scalar relation.
+
+The explicit 11-isogeny maps were constructed using symmetric functions of the kernel roots. For a degree-five kernel polynomial $K$, the abscissa map is
+\[
+ X=x+\frac{6N_2+2aN_0}{K}+4\frac{T_3+aT_1+bT_0}{K^2},
+\]
+where $S_j=N_j/K=\sum_i x_i^j/(x-x_i)$ and $T_j=-S_j'$. The ordinate map is $Y=yX'$. The maps are additive on $[k]G$ for $k<10$ and satisfy the scalar-preservation identity
+\[
+ \phi([k]G)=[k]\phi(G)
+\]
+for $k<20$. The images of $G$ are
+\[
+\begin{aligned}
+\phi_2(G)&=(70432832821194874492818806937555194278976837777082478017801730766866338329723,\\
+&\quad 11907005056434385167141064822067588924743928339769282987151249935041343022073),\\
+\phi_8(G)&=(34850843450826736760074296655212310365456840318144292564390987273321614381928,\\
+&\quad 103153285098835150874308807803562165210626277012707032815975331113919531377076).
+\end{aligned}
+\]
+The relationship between the isogeny structure and the scalar is therefore exact: the isogeny transports the same scalar $k$ to the codomain. It does not reduce the scalar or the group order. The Frobenius eigenvalue is a separate action on the torsion kernel, and it does not act on the rational point $Q$.
+
+To make the transported generator as simple as possible, the codomains were rescaled by $(x,y)\mapsto(u^2x,u^3y)$ so that $\phi(G)$ has abscissa $1$. The resulting models are
+\[
+\begin{aligned}
+E_{11,2}':\quad a={}&108979050615295667860185813187993523261895885611404203819347553337486985463856,\\
+b={}&79676798250634473871068356217590592587327090069899599464834594408153204284843,\\
+G'={}&(1,27407674280032067432415350815935958311914245600165832704828945341559498106054),\\[4pt]
+E_{11,8}':\quad a={}&56568654144344603044140599694806514369697099242961389961525490315186988335156,\\
+b={}&1442789851644173665530659726540687171005182345934632494525610062420002645522,\\
+G'={}&(1,30725054944432941608083881033882104958346289597898724932133184488587419454887).
+\end{aligned}
+\]
+Both generators have order $n$, and the scaling is an isomorphism, so the DLP is unchanged. In the first model, $x([k]G')$ was computed for $k<100$. It is not a polynomial or M\"obius function of $k$, not a low-degree algebraic relation in $k$ and $x$, and not a low-order linear recurrence. Making the generator $(1,y)$ does not by itself expose the scalar.
+
+\ev{Current status}{No practical private-key determination method has been established. The $L$-map gives a valid target-reduction identity, but it requires the discrete log of a point with x-coordinate $L(x_Q)$. The 3- and 5-isogeny cycles compute $[3]$ and $[5]$, not new endomorphisms. Higher-order rational isogenies exist: the Frobenius discriminant criterion gives rational isogenies in degrees 11, 13, 17, 23, 29, 37, 41, 43, 47, 59, 97, and the two 11-isogenies have Frobenius-compatible kernels with eigenvalues 2 and 8. These are scalar-compatible on torsion, but their codomains are not $E$, so they do not yet give a scalar relation on $\langle G\rangle$.}
+
+\section*{Current assessment}
+The exact structures found so far are real but mostly static: chord/torus relations, the $D$-map and its fiber cubic, and 3- and 5-isogenies with scalar two-step cycles. None gives a scalar-compatible map or a relation system with target reduction. The next phase needs a genuinely new mechanism, not more small-range searches. Candidates are:
+\begin{itemize}
+\item determine whether the degree-three $D$-map is a known quotient, descent, or Lattès-type map and use its fiber structure to generate relations;
+\item find a scalar-compatible isogeny or endomorphism outside the small 3- and 5-isogeny cycles;
+\item find a direct algebraic relation between $k$ and a computable coordinate that can be inverted without a generic DLP.
+\end{itemize}
+The 5-isogeny computation also corrected a normalization error in the experimental division-polynomial code: the consistent choice is $\psi_4=4y\cdot\mathrm{inner}_4$, not $2y\cdot\mathrm{inner}_4$. After the correction, the same 5-isogeny codomain was reproduced from the quadratic rational factor of $\psi_5$. The final 3- and 5-isogeny codomains were verified by direct point arithmetic.
+
+For higher degrees, the Frobenius discriminant criterion gives a complete test for prime-degree rational isogenies. The 11-isogeny computation is the first genuinely higher-order case: two distinct codomains, both with points of order $n$, and kernel polynomials whose roots satisfy the scalar Frobenius relations $r^p=x([2]T)$ and $r^p=x([8]T)$. This is the scalar-compatible structure that was missing from the 3- and 5-isogeny cycles, but it acts on torsion rather than on the prime-order subgroup.
+
+\end{document}
+
+\subsection*{14 December 2026: shared $(C_2,C_3)$ tower and the Prym}
+The horizontal-chord difference map factors through a genus-$2$ curve
+$C_2$ and a genus-$3$ curve $C_3$ with a $(\Z/2)^2$ action:
+\[
+ C_3:\quad y^2=x^3-3x+b,\qquad s^2=3(4-x^2),
+\]
+\[
+ C_2:\quad u^2=\frac{x^3-3x+b}{3(4-x^2)},\qquad u=y/s.
+\]
+The quotient maps give $\operatorname{Jac}(C_3)\sim E\times
+\operatorname{Jac}(C_2)$. The map
+\[
+ \bar D(x,u)=\left(L(x),\frac{u(x^3-12x-8b)}{3(4-x^2)}\right),
+ \qquad L(x)=\frac{x^3+4b}{3(4-x^2)},
+\]
+is a degree-$3$ morphism $C_2\to E$. It was verified on random points
+of $C_2$.
+
+The key new identity is
+\[
+ L(x)\equiv x\pmod{x^3-3x+b}.
+\]
+Thus $\bar D$ fixes the three $2$-torsion points of $E$ (which lie in
+$\F_{p^3}$). The Prym of $\bar D:C_2\to E$ therefore has the same
+$2$-torsion as $E$. Since $E$ has no rational $2$-isogeny, the Prym is
+isogenous to $E$, and the $(3,3)$-isogeny is
+$\operatorname{Jac}(C_2)\sim E\times E$. The two degree-$3$ maps give
+an endomorphism of degree $9$ of $E$; on $E(\fp)$ it acts as $[\pm3]$.
+This is exact structure, but it does not give a non-scalar action or
+a target reduction.
+
+The norm-resolvent involution and the chord-partner involution were
+also shown to be the same torus symmetry. The norm pair satisfies
+$(N_a-1)(N_b-1)=9$, while chord partners satisfy $u^2+uv+v^2=3$.
+These conics are isomorphic over $\fp$, and the partner swap becomes
+$T(N)=1+9/(N-1)$. At the target level the two norm-sum branches are
+linear in the torus coordinate:
+\[
+ S_{1,2}=\frac{4-Cx\pm\delta(z-z^{-1})}{2},\qquad x=z+z^{-1}.
+\]
+Thus the norm/chord structure is absorbed into the torus
+parametrization and gives no scalar readout.
+
+The Prym is in fact the diagonal copy of $E$. The hyperelliptic
+involution $\iota$ of $C_2$ acts as $[-1]$ on $\operatorname{Jac}(C_2)$,
+and $\bar D\circ\iota=[-1]\circ\bar D$. Since the Prym $2$-torsion is
+$E[2]$ and $E$ has no rational $2$-isogeny, the Prym is $E$ with
+$\iota$ acting as $[-1]$. The two projections differ by $[-1]$, so
+the degree-$9$ endomorphism is $[-3]$. The $(C_2,C_3)$ tower is
+therefore a diagonal $(3,3)$-isogeny, not a new endomorphism or a
+scalar-compatible map.
+
+The norm form has a further exact simplification. With
+$A=40384410542375595730064211489897828034749335296391668789420320821654964225398$
+and
+$B=111711891062049154738986133273358901446378078808949995867310314888339299142940$,
+one has $AB=9$, so the norm form is
+\[
+ S(z)=Az+Bz^{-1}+2=w+9w^{-1}+2,\qquad w=Az.
+\]
+This is the trace on the norm hyperbola $(w-1)(w'-1)=9$. The
+$10$th-power condition on $S$ is a residue fingerprint of $b$, not a
+scalar relation. Since $5\mid p-1$ but $5\nmid p+1$, the norm-one
+torus has a unique fifth root; this explains the residue structure
+without giving a multiplicative scalar law.
+
+A degree-four conserved quantity was also fitted to the torus
+sequence $z([k]G)$. It held through $k=999$ and was independent of
+the torus root choice, but it failed for random points, so it is a
+small-range artifact rather than a group-theoretic invariant. It
+does not give a scalar readout.
+
+The power-residue characters of public coordinates do not reveal a
+scalar pattern. For $1\le k<1000$, the fifth-power character of
+$x([k]G)$ is approximately equidistributed across $k\bmod5$, and the
+tenth-power values $k=7,10,12,25,26,27,39,45,51,70,73$ show no
+obvious arithmetic progression. The fifth-power condition on $b$ is
+a parameter fingerprint, not a scalar character.
+
+The exact structures found so far are real but static: chord/torus
+relations, the $D$-map and its fiber cubic, the diagonal
+$(3,3)$-isogeny $\operatorname{Jac}(C_2)\sim E\times E$, the norm
+form $S(z)=w+9w^{-1}+2$, and the isogeny tower. None gives a
+computable target reduction or a scalar readout. The remaining
+obstacle is the original ECDLP, not a missing algebraic identity.
+
+The fifth roots of $b$ were computed explicitly. They are
+\[
+76421688373152685614193809892941635567611648983589894356995602583652141674618,
+34435615014151445118212654616300050885152836368268129254242715834257650365879,
+39778868876334200440637362307063749355539378208084599662370713937515121309434,
+11354649538545051279156125569562859658814041571753772102153456497250589739298,
+69593356618529115073194941512946851593054381698884233015304773765058692618673.
+\]
+All are dense 253--256-bit field elements, so the fifth-power
+condition is not a small-integer or sparse-$2^{32}$ backdoor.
+
+The tenth roots of the norm-form coefficient $C$ were also computed;
+they are dense 253--256-bit field elements, so the tenth-power
+condition is not a small-integer backdoor either.
+
+A torus-subgroup factor base does not improve the relation
+probability. The norm-one torus has order $p+1$, and roughly half of
+the multiples of $G$ have torus coordinate in it, but the factor
+base must consist of points with known discrete logs. Membership in
+the torus subgroup does not make a point a small multiple of $G$,
+so the usual relation probability $\sim B/n$ remains.
+
+At this point the exact structures are consistent with generic
+ECDLP. They do not give a practical private-key recovery method.
+
+The tenth roots of the original norm sum $S_{\mathrm{orig}}$ were
+computed as well; they are dense 254--256-bit field elements. The
+tenth-power condition is a residue coincidence, not a small or
+sparse representation.
+
+No P-recursive relation was found for $x([k]G)$ through order $10$
+and degree $10$, or for the torus coordinate $z([k]G)$ through order
+$8$ and degree $5$. The torus sequence is not D-finite of low order.
+The norm form has no linear recurrence through order $20$ and no
+polynomial recurrence of total degree $\le4$ in consecutive values.
+These are bounded negative results, not impossibility proofs, but
+they give no scalar readout.
+
+The compact-dual paper's readout bounds are consistent with these
+negative results. For the seventy-mode encoding, an exact rational
+quotient for the scalar requires degree $d\ge(n-1)/138$, and a
+polynomial requires $d\ge(n-1)/69$. The joint-action theorem gives
+$\operatorname{ord}_n(2)=(n-1)/2$ as the least dimension for a
+nonconstant encoding with translation and doubling by fixed
+projectivities. These are encoding-specific bounds, not general
+ECDLP lower bounds, but they show that the compact-dual model does
+not supply a cheap scalar readout.
+
+The paper's own synthesis is that no improvement over Pollard rho
+follows. My additional computations (the diagonal $(3,3)$-isogeny,
+the norm form $AB=9$, the fifth/tenth-power fingerprints, and the
+bounded recurrence searches) do not change that conclusion.
+
+The 5-isogeny codomain has dense 256-bit coefficients.  Its
+$b$-coefficient $b_5$ is in fact a fifth power and a tenth power,
+with the same quadratic, cubic, and quintic residue characters as the
+original $b$.  More precisely, $b_5/b$ is a tenth power: its ten
+roots were computed and verified.  This corrects the earlier
+statement that $b_5$ was not a fifth power.  The 3-isogeny codomain's
+$b$-coefficient, by contrast, is not a fifth power.  These residue
+conditions are parameter fingerprints, not scalar structure.
+
+A direct search for a polynomial relation $P(k,x([k]G))=0$ found
+none of total degree $\le30$ using $k<500$. This is a bounded
+negative result. A low-degree relation would give a scalar readout;
+the paper's encoding-specific bounds suggest that any exact readout
+in the seventy-mode model has degree on the order of $n$, which is
+not computationally useful.
+
+A direct search for a polynomial relation $P(k,x([k]G),y([k]G))=0$
+found none of total degree $\le15$ using $k<300$. Together with the
+$P(k,x)$ search through degree $30$, this gives no low-degree scalar
+readout. These are bounded negative results, not impossibility
+proofs.
+
+No polynomial relation involving $k^{-1}\bmod n$ and $x([k]G)$ was
+found through total degree $6$ using $k<300$. This is another
+bounded negative result; it does not give a scalar readout.
+
+The fifth-power character of $x([k]G)$ is not periodic with any
+period $m<100$ and is not a function of $k\bmod m$ for $m<50$ on
+$1\le k\le10000$. It does not leak a small scalar congruence.
+
+An isogeny-kernel congruence attack does not give $k\bmod\ell$.
+For $[\ell]T=Q$, the lift is $T=[\ell^{-1}k]G+T_0$ with $T_0$ an
+$\ell$-torsion point. Since $E(\fp)$ has no $\ell$-torsion for
+$\ell\ne n$, the lifts live in extension fields and Frobenius mixes
+them. The Frobenius eigenvalue is a property of the kernel, not of
+$k$, so it gives no scalar congruence.
+
+The fifth-power character of $x([k]G)$ is not a polynomial function
+of $k$ of degree $<20$ over $\fp$ on $1\le k\le100$. It is not a
+simple scalar character.
+
+No further scalar relation was found in the power-residue or
+smoothness characters of the public coordinates. The exact
+structures are algebraic identities on the curve, not functions of
+the scalar. The goal remains open.
+
+Isogeny cycles give scalar endomorphisms. A cycle of length $m$ in
+the $\ell$-isogeny graph gives an endomorphism of degree $\ell^m$
+that acts as a scalar $\lambda$ on $E(\fp)$ with $\lambda^2=\ell^m$
+mod $n$. For even $m$ this is $[\pm\ell^{m/2}]$; for odd $m$ it is a
+square root of $\ell^m$ modulo $n$. In either case it is a known
+scalar action, not a target reduction.
+
+The $D$-map does not give a useful rho equivalence class. It is a
+degree-$3$ rational correspondence, not a group homomorphism, and
+no low-degree scalar model $D([k]G)=[f(k)]G$ was found. An
+equivalence used in a random walk must be compatible with the group
+law; the chord correspondence does not provide one.
+
+The norm involution $T(N)=1+9/(N-1)$ is the partner-swap
+involution, and under the torus coordinate it is $z\mapsto z^{-1}$,
+i.e. the usual negation map. It gives no new rho equivalence beyond
+the standard factor of two.
+
+No biased key generation or interval structure was established.
+The private key is a uniform scalar modulo $n$ in the standard
+P-256 setting. Pollard rho remains the baseline at approximately
+$\sqrt2\,2^{127}$ group operations.
+
+P-256 has no embedding degree $<100$, so MOV/Frey--R"uck reduction
+to a small finite-field DLP is not available. The norm-one torus has
+order $p+1$, which is not divisible by $n$, so the norm form does not
+provide a torsion pairing either.
+
+The isogeny tower gives related DLP instances on codomain curves,
+but it does not amortize a single-target attack. The scalar is
+preserved, and a relation on one curve transports to the others.
+No single-target speedup follows.
+
+The scalar group $\Z/n\Z$ is prime, so it has no proper subgroups.
+Isogeny scalar actions are automorphisms, not interval or subgroup
+reductions. No kangaroo speedup follows.
+
+P-256 has cofactor $1$, so there is no small-subgroup attack. The
+prime is close to $2^{256}$ and the group order is close to $p$, but
+neither gives a scalar relation. Invalid-curve attacks require an
+implementation fault and are outside the mathematical DLP model.
+
+The torus/norm sequences have Laurent-phenomenon interpretations,
+but the degree or denominator exponent is not observable from a
+single field element. The cluster-algebra structure does not give a
+scalar readout.
+
+The norm-form automorphisms do not linearize the scalar. The trace
+$w+9w^{-1}$ is invariant under $w\mapsto9w^{-1}$, and the norm
+hyperbola has the expected multiplicative symmetry, but $w([k]G)$
+does not follow a M"obius or multiplicative orbit. No scalar readout
+follows.
+
+The norm form $S(z)$ is not a Latt\`es map: no polynomial
+$R$ of degree $\le5$ satisfies $S([2k]G)=R(S([k]G))$ on the tested
+range. It does not linearize doubling.
+
+The fiber product of the norm-form traces is the Semaev relation,
+which is the group law. It gives no new scalar structure.
+
+The monodromy of the norm-form fibers is the involution
+$w\mapsto9w^{-1}$, which is the negation map. It does not give
+scalar bits: the scalar group has odd order, and the parity of an
+integer representative is not a group invariant.
+
+The norm form is not a Chebyshev structure: no polynomial $R$ of
+degree $\le5$ satisfies $S([2k]G)=R(S([k]G))$ on the tested range.
+The quadratic-form interpretation does not linearize doubling.
+
+No Markov-type relation was found among the norm-form constants
+$A,B,C,N_a,N_b,r$. The $AB=9$ identity is a hyperbola relation,
+not a Markov triple.
+
+The discriminants are in the same square class. The curve
+discriminant is $432(4-b^2)$, while the $2$-torsion cubic
+discriminant is $27(4-b^2)$, so their ratio is $16$. The norm-form
+discriminant $-32$ is also in this square class:
+\[
+ \frac{4p-\tau^2}{-32}
+\]
+is a square in $\fp$. This is a structural quadratic-character
+relation, not a scalar readout.
+
+Explicitly,
+\[
+ \sqrt{\frac{4p-\tau^2}{-32}}
+ =50182838792384091502868482182433918401594982241660530519517161976672486578267 .
+\]
+This is a dense field element, not a small integer.
+
+The discriminant square-class relation suggests a binary-quadratic-
+form interpretation, but the class group of discriminant $4p-\tau^2$
+is the isogeny-graph structure, not the scalar group. It does not
+give a target reduction.
+
+The binary-quadratic-form interpretation does not represent the
+scalar. The class group acts on isogenous curves, while the private
+key is a scalar in $\Z/n\Z$. No target reduction follows.
+
+The quadratic twist has order $3\cdot5\cdot13\cdot179\cdot q$ with
+$q$ a 241-bit prime. Its small factors give only about 15 bits of
+scalar information even if a twist DLP were solved, and the twist
+isomorphism does not preserve the scalar in a useful way.
+
+The twist's small factors give at most about 15 bits of scalar
+information, which is insufficient for key recovery. The remaining
+241-bit prime-order DLP is still hard.
+
+The class group of discriminant $4p-\tau^2$ acts on the isogeny
+graph, not on the scalar. The principal ideal $(k)$ acts trivially,
+so the private key is not a nontrivial class-group element. The
+discriminant square-class relation does not give a class-group DLP
+reduction.
+
+Final curve-property audit: $\tau\ne1$ (not anomalous), $j\ne0,1728$
+(no extra CM), no embedding degree $<100$, cofactor $1$, and a
+241-bit prime factor in the twist order. These standard properties
+rule out the usual small-field, CM, pairing, and small-subgroup
+shortcuts. The endomorphism ring is $\Z[\pi]$ with $\pi=1$ on
+$E(\fp)$, so every endomorphism acts as a scalar on the rational
+group.
+
+No standard curve weakness applies: P-256 is not anomalous, has no
+extra CM, has no small embedding degree, has cofactor $1$, and its
+twist has a large prime factor. The exact structures found in this
+work are algebraic identities, not a practical private-key recovery
+method. The goal remains open.
+
+The quadratic twist has no embedding degree $<100$ either, so
+MOV/Frey--R"uck does not apply to the twist. The twist isomorphism
+over $\F_{p^2}$ does not preserve the scalar in a useful way.
+
+The norm form is a trace on a conic, not a multiplicative scalar
+coordinate. The norm on the hyperbola is constant ($9$), and
+$w([k]G)$ does not follow a multiplicative orbit. The quaternion or
+Lucas-sequence interpretation does not give a readout.
+
+The spinor-norm interpretation does not give a scalar bit. The
+scalar group has odd order, so quadratic residuosity of an integer
+representative is not a group invariant. The discriminant and
+spinor structures are static.
+
+Since $n\bmod5=4$, $\gcd(n,5)=1$, so there is no nontrivial
+homomorphism from $E(\fp)$ to the fifth roots of unity. The
+fifth-power character of $x([k]G)$ is not a group character, which
+is consistent with its lack of periodicity and scalar structure.
+
+Descent quotients are trivial: $\gcd(n,\ell)=1$ for every isogeny
+degree $\ell$ in the tower, so $\ell E(\fp)=E(\fp)$. The isogenies do
+not produce a nontrivial descent or a scalar congruence.
+
+The Galois-cohomology torsors are trivial: the isogenies are
+surjective on $E(\fp)$ because $\gcd(n,\ell)=1$. The connecting
+homomorphisms give no scalar information.
+
+The Shafarevich--Tate group of an elliptic curve over a finite field
+is trivial by Lang's theorem, so there is no torsor or cohomology
+class encoding the scalar.
+
+Target reduction via subset sums does not beat rho. A $3$-sum in a
+known set of size $B$ costs $O(B^{3/2})$ with meet-in-the-middle,
+and the Semaev relation is equivalent to the group law, so it does
+not reduce that cost. The norm form is not additive under the group
+law.
+
+The torus relation is linear in each variable, but it is equivalent
+to the group law and does not give a cheaper subset-sum. The factor
+base must consist of known multiples, and the scalar sum is still
+the group law. No target reduction follows.
+
+Lattice subset-sum formulations are equivalent to the original DLP.
+The Semaev relation is the group law, so it does not give a
+low-dimensional lattice with a short vector encoding the scalar.
+
+No sparse low-degree polynomial relation in $(k,x([k]G),y([k]G))$ was
+found. Sparse high-degree relations are not ruled out, but they would
+not automatically give an efficient readout.
+
+Theta-function and modular-form interpretations of the norm form do
+not give a finite-field scalar readout. The norm form is a conic
+trace, and its Fourier coefficients are not defined over $\fp$ in a
+useful way.
+
+Hecke eigenvalues are Frobenius traces, not private scalars. The
+isogeny graph is a Hecke correspondence, but the scalar $k$ is not a
+Hecke eigenvalue.
+
+Modular-unit interpretations of the norm form do not give a
+finite-field scalar readout. The conic trace has no useful
+$q$-expansion over $\fp$.
+
+Modular-unit divisors do not give a scalar readout. The order of
+vanishing is not the private scalar, and the modular parametrization
+is equivalent to the original DLP.
+
+Lacunary modular-form interpretations are not applicable to the
+finite-field norm form. The conic trace has no $q$-expansion, and
+the scalar is not a Fourier exponent.
+
+The P-256 parameter seed is public and independent of any private
+key. No relation between the seed and a private scalar was
+established.
+
+Frobenius cycles give scalar endomorphisms, not target relations.
+A fixed point of such an endomorphism would have a known scalar,
+but a random target is not a fixed point.
+
+The fixed points of $L(x)=x$ are the roots of $x^3-3x+b$, i.e. the
+$2$-torsion points, which lie in $\F_{p^3}$ and not in $E(\fp)$.
+They do not give known-scalar rational points.
+
+\subsection*{15 December 2026: coefficient-fingerprint follow-up}
+The P-256 coefficient conditions were rechecked directly:
+\[
+ b^2-4=C^6,\qquad b\ \text{is a 10th power},\qquad
+ \chi(b-2)=\chi(b+2)=-1,
+\]
+with $C$ as above, and the original Hesse norm sum $S_{\mathrm{orig}}$ is a
+$10$th power but not a sixth power.  The norm form simplifies to
+$S(z)=w+9w^{-1}+2$ with $w=Az$ and $AB=9$.  These are exact parameter
+identities, but they are static: they do not give a scalar-compatible map
+or a target reduction.
+
+The follow-up tested the natural scalar-readout consequences of these
+fingerprints.  The norm-form value $S([k]G)$ was computed for the
+$k$ for which the torus coordinate lies in $\fp$.  Its $10$th-power
+indicator has density $107/1030\approx0.104$, its fifth-power density is
+$210/1030\approx0.204$, and its square density is approximately $1/2$;
+these match independent random residues, not a scalar law.  No
+low-degree polynomial relation $P(k,S([k]G))=0$ was found through total
+degree $10$, and no low-degree consecutive relation in the norm
+coordinate was found beyond the known group-law relations.
+
+The coefficient-derived point $T=(0,\sqrt b)$ is rational because $b$
+is a square.  It has order $n$, and no small or simple scalar relation
+to $G$ was found.  Translation by $T$ does not linearize the scalar.
+The $10$th roots of $b$ and the roots of the norm-sum power conditions
+are dense field elements, so they do not give a small-parameter model.
+
+The Semaev relation was re-examined for coefficient-specific
+factorization.  Its discriminant in one variable is, up to a square
+factor, the $2$-torsion cubic $v^3-3v+b$.  This is the expected group-law
+identity, not a new relation.  The isogeny-tower and torus relation
+structures remain constant-factor index-calculus improvements, not a
+practical $256$-bit key-recovery method.
+
+Finally, the possibility of a larger rho equivalence class was checked.
+P-256 has $j\ne0,1728$, so its only rational automorphism is negation.
+Any endomorphism over $\fp$ lies in $\Z[\pi]$ and acts as a scalar on
+$E(\fp)$.  A scalar equivalence class $[\lambda]P$ with $\lambda$ of
+small order modulo $n$ would require $\lambda$ of order dividing $n-1$;
+the order-$3$ roots are dense $255$-bit scalars, so evaluating the class
+costs hundreds of group operations and does not repay the $\sqrt3$
+gain.  The existing negation class remains the only practical one.
+
+No efficient mechanism for recovering $k$ follows from the
+coefficient-specific structure.  The best generic baseline remains
+Pollard rho with negation, approximately $\sqrt2\,2^{127}$ group
+operations.
+
+\subsection*{15 December 2026: Hesse root and translation correspondence}
+The Hesse parameter equation was rechecked.  With $J=j/27$, the
+quartic
+\[
+ t(t+8)^3=J(t-1)^3
+\]
+has one rational root $t=N_a$.  Since $N_a$ is not a cube in $\fp$, the
+Hesse parameter $\mu$ with $\mu^3=N_a$ lies in $\F_{p^3}$, consistent
+with the earlier Hesse-model computation.  This does not give an
+$\fp$-rational Hesse model or a cheaper scalar map.
+
+Because $b$ is a square, $T=(0,\sqrt b)$ is a rational point of order
+$n$.  For $P=(x,y)$, the two abscissas $x(P+T)$ and $x(-P+T)$ satisfy
+the exact identities
+\[
+ x(P+T)+x(-P+T)=\frac{-6x+4b}{x^2},\qquad
+ x(P+T)x(-P+T)=\frac{9-4bx}{x^2}.
+\]
+Thus they are the roots of
+\[
+ Z^2-\frac{-6x+4b}{x^2}Z+\frac{9-4bx}{x^2}=0.
+\]
+These formulas were verified on small multiples of $G$.  They are a
+biquadratic form of the group law.  The discriminant is
+$16b\,y^2/x^4$, so the correspondence splits over $\fp$ precisely when
+the two points are rational.  It gives no scalar readout: $T$ has
+unknown discrete log, and the correspondence is just translation by
+$T$.
+
+The torus lift of a collinear triple was also factored.  For a line
+$y=\lambda x+\mu$, the six torus roots satisfy a palindromic sextic
+whose coefficients are the elementary symmetric functions of the three
+abscissas.  It factors into quadratics $z^2-xz+1$ for the three
+abscissas, with linear factors when a torus coordinate is rational.
+This is the expected Semaev/torus structure and gives no new relation
+among the scalar multiples.
+
+\subsection*{15 December 2026: chord involution through $T$}
+For $T=(0,\sqrt b)$, the chord map through $T$ is the involution
+\[
+ R(P)=-(P+T).
+\]
+It was verified on small multiples of $G$.  The group generated by $R$
+and negation is dihedral, with $R\circ[-1]$ equal to translation by $T$.
+Since $T$ has order $n$, the only small equivalence classes are the
+size-two classes $\{P,R(P)\}$ and $\{P,-P\}$; there is no larger
+practical rho class.
+
+The $2$-covering interpretation is also trivial: $E(\fp)$ has odd
+prime order, so $E(\fp)/2E(\fp)=0$.  The covering does not give a new
+curve or a $2$-descent.
+
+\subsection*{15 December 2026: 5-isogeny power-residue correction}
+The 5-isogeny codomain coefficient was recomputed from the explicit
+map and its power residues were checked independently.  For
+\[
+ b_5=46026778009794976779385698901038426309522042671564328240958685554714847405974,
+\]
+the fifth-power character is trivial, and five fifth roots were
+computed and verified.  The ratio $b_5/b$ is a tenth power, with ten
+verified roots.  Thus the 5-isogeny preserves the quadratic, cubic,
+and quintic residue characters of $b$.  This is a parameter
+fingerprint, not a scalar readout, and it does not give a
+key-recovery mechanism.
+
+\subsection*{15 December 2026: critical values of the chord map}
+The chord map
+\[
+ L(x)=\frac{x^3+4b}{3(4-x^2)}
+\]
+has a stronger exact property than previously recorded.  Its
+critical points satisfy $x^3-12x-8b=0$, and its critical values are
+precisely the roots of the $2$-torsion cubic $X^3-3X+b=0$.  In fact,
+if $r^3-3r+b=0$, then
+\[
+ L(-2r)=r.
+\]
+This was verified symbolically and in an explicit $\F_{p^3}$ model.
+The critical-value cubic has trace $0$, second elementary symmetric
+function $-3$, and norm $-b$.  Thus the chord map is a degree-three
+map ramified over the $2$-torsion abscissas, with the $2$-torsion
+abscissas as critical values.  Bounded searches found no M"obius or
+low-degree rational semiconjugacy from $L$ to scalar multiplication
+on $\langle G\rangle$, so this is a Belyi/Lattès-like parameter
+structure, not a scalar readout.
+
+\subsection*{15 December 2026: auxiliary-input estimate}
+A Cheon-style auxiliary-input estimate is available from the
+factorization of $n-1$.  The largest relevant divisor near $n^{1/3}$
+is
+\[
+ d=49571454140583150212974473\approx2^{85.3}.
+\]
+With $d$ auxiliary inputs, the online cost is $O(\sqrt{n/d})$ and
+the total cost is $O(d+\sqrt{n/d})$, approximately $2^{86.3}$ group
+operations.  This is a real asymptotic improvement over
+$\sqrt2\,2^{127}$, but it is not a practical key-recovery method:
+the auxiliary inputs themselves require about $2^{85}$ operations.
+The estimate is recorded for completeness, not as a solution.
+
+\subsection*{15 December 2026: Jacobian verification of the $C_2$ model}
+The $C_2$ model and its degree-three map to $E$ were implemented
+independently in \texttt{p256work/c2\_jacobian.py}, using
+$\F_{p^2}=\F_p[i]$ and Cantor arithmetic on Mumford divisors.  The
+correct model is
+\[
+ C_2:\quad Y^2=3(4-x^2)(x^3-3x+b),
+\]
+with the degree-three map
+\[
+ \bar D(x,Y)=\left(L(x),\frac{Y(x^3-12x-8b)}{(3(4-x^2))^2}\right),
+ \qquad L(x)=\frac{x^3+4b}{3(4-x^2)}.
+\]
+An earlier implementation used the quartic-looking factor $12-3x^2$
+instead of $3(4-x^2)$; that model is wrong by a factor of four and
+does not admit the stated map.  With the corrected model, random
+points of $C_2$ map to $E$, and the Mumford condition, commutativity,
+associativity, inverse, and doubling identities were verified.
+
+The fiber $\bar D^{-1}(P)$ for $P=[k]G$ was constructed from the
+roots of $L(x)=x(P)$.  For $k=4,6,10$, the fiber cubic
+$x^3+3x(P)x^2+4b-12x(P)$ splits over $\F_p$, and the three fiber
+points sum to $[3]P$, confirming $\bar D_*\bar D^*=[3]$ on these
+points.  This validates the degree-three map and the Jacobian
+arithmetic, but it does not give an additive map $E\to E$ or a
+scalar readout.  The remaining question is whether the Prym
+structure yields a computable relation between the target and known
+multiples of $G$.
+
+The pullback $\bar D^*$ was then tested for scalar compatibility.
+For $P=[k]G$ with $k=4,6$, the fiber $\bar D^{-1}([3]P)$ equals
+$[3]\bar D^{-1}(P)$ in $\operatorname{Jac}(C_2)$.  However, for
+$k=6$,
+\[
+ \bar D^{-1}([2]P)\ne[2]\bar D^{-1}(P).
+\]
+Thus $\bar D^*$ is not a group homomorphism $E\to\operatorname{Jac}(C_2)$
+and the $(3,3)$-isogeny does not make scalar multiplication commute
+with the pullback.  The relation $\bar D_*\bar D^*=[3]$ is a norm
+identity, not a target reduction.  This rules out the simplest
+scalar-compatible interpretation of the diagonal Prym structure.
+
+The fiber structure of the $D$-map was examined for a possible
+known-scalar relation.  For $k=6,8,9,12,15,17$, the two non-target
+roots of the $D$-fiber cubic were computed when they are rational.
+They are not the horizontal chord partners of $[k]G$, and for
+$k=6,8,9,12,15,17$ they are not small multiples $[a]G$ with
+$|a|<5000$ (when the roots lift to $E$).  For $k=9,15,17$, all three
+fiber points are rational; their sum is not $[a]G$ for $|a|<10^4$,
+not $[a]D([k]G)$ for $|a|\le20$, and not $[a]Q+[b]G$ for
+$|a|,|b|\le10$.  Thus the fiber does not immediately give a
+known-scalar relation or a quotient-by-torsion interpretation.
+
+The $D$-map was also compared with the explicit rational $3$-isogeny
+$\phi:E\to E'$.  No relation $D([k]G)=[a]\phi([k]G)$ was found for
+$|a|\le10$, and no polynomial relation $F(x(\phi(Q)),x(D(Q)))=0$ of
+total degree at most $7$ held on the tested points.  Thus the
+$D$-map is not a low-degree algebraic function of the $3$-isogeny
+abscissa, and the chord/$3$-isogeny relation does not immediately
+produce a scalar-compatible map.
+
+A further bounded relation search found a degree-two polynomial
+relation among $x(Q)$, $x(D(Q))$, and $x(\phi(Q))$ for the explicit
+$3$-isogeny $\phi$.  It is linear in $x(D(Q))$ and $x(\phi(Q))$ and
+quadratic in $x(Q)$, so it is an algebraic correspondence among the
+three abscissas, not a scalar relation.  No polynomial relation
+involving the ordinates and all three abscissas was found through
+total degree $4$.  This is consistent with the earlier
+$F(L,X)=0$ correspondence and does not give a target reduction.
+
+The $D$-map was checked for the simplest Latt\`es/quotient behavior:
+$D([k]G)=[m]([k]G)$ for $|m|\le1000$ on $k=1,\ldots,10$ (where
+defined).  No such relation held, so $D$ is not a small scalar
+multiple on the tested subgroup and is not a low-degree Latt\`es
+map in that range.
+
+The $D$-map was tested for Latt\`es-type behavior up to small
+torsion: for $k<20$ and $|a|\le10$, the difference
+$D([k]G)-[a]([k]G)$ is not killed by $[\ell]$ for any
+$2\le\ell<20$.  Thus $D$ is not a small scalar multiple plus
+$\ell$-torsion on the tested points, and the simplest quotient
+interpretation remains unsupported.
+
+The fixed-point multipliers of $L$ were computed.  At a fixed point
+$r$ (a root of $r^3-3r+b$), $L'(r)=3(r+b)/(4-r^2)^2$.  The multipliers
+are not all equal, so $L$ is not conjugate to $z\mapsto z^3$ with
+the standard fixed-point multiplier pattern.  This does not rule
+out a more general Latt\`es construction, but it gives no immediate
+scalar dynamics.
+
+The rationality of the $D$-map was clarified.  For
+$s^2=3(4-x^2)$, the map is $\F_p$-rational when $s^2$ is a square;
+when $s^2$ is a nonsquare, the point lies on the quadratic twist,
+with the Frobenius conjugate giving the negative.  Thus $D$ splits
+targets between $E$ and its quadratic twist according to the square
+class of $3(4-x^2)$.  Since the twist DLP still has a $241$-bit
+prime-order factor and the twist isomorphism does not preserve the
+scalar, this gives no practical target reduction.
+
+The auxiliary-input estimate was optimized over all divisors of
+$n-1$ and $n+1$.  For $d\mid n-1$, the best total cost
+$d+\sqrt{n/d}$ occurs at
+\[
+ d=30655662190454198787036144\approx2^{84.7},
+\]
+with total cost about $2^{86.3}$ group operations.  For $d\mid n+1$,
+the best divisor is $d=3313383710690\approx2^{41.6}$, with total
+cost about $2^{107.4}$.  The $n-1$ case remains the better
+auxiliary-input tradeoff, but it is still not a practical
+single-target method because constructing the auxiliary inputs
+requires about $2^{85}$ operations.
+
+The fiber-sum relation was searched more broadly.  For
+$k<200$ with three rational fiber points, no relation
+\[
+ S_k=[a]Q+[b]D(Q)+[c]T+[d]G
+\]
+was found with $|a|,|b|,|c|,|d|\le100$, where $S_k$ is the sum of
+the three fiber points and $T=(0,\sqrt b)$.  Thus the fiber sum is
+not a small linear combination of the target, its $D$-image, the
+coefficient point, and the generator in this bounded range.
+
+The fiber-sum relation was also tested modulo the $3$-isogeny
+kernel.  For $k<100$ with three rational fiber points, no relation
+\[
+ S_k-[a]Q-[b]D(Q)\in\ker\phi
+\]
+was found for $|a|,|b|\le20$, where $\phi$ is the rational
+$3$-isogeny.  Equivalently, $\phi(S_k)\ne[a]\phi(Q)+[b]\phi(D(Q))$
+for those coefficients, so the $3$-isogeny does not linearize the
+fiber sum in this bounded range.
+
+For $k<200$ with three rational $D$-fiber points, the two non-target
+fiber points $R,S$ were tested for small linear relations.  No
+relation $R=[a]Q+[b]G$ or $R=[a]S+[b]G$ was found for
+$|a|,|b|\le10$.  Thus the fiber points are not small linear
+combinations of the target or of each other with the generator in
+this bounded range.
+
+For $k<100$ with three rational $D$-fiber points, no relation
+$R=[a]Q+[b]S$ was found for $|a|,|b|\le10$, where $R,S$ are the
+two non-target fiber points.  Thus the fiber points do not satisfy
+a small linear relation with the target in this bounded range.
+
+For $k<100$ with three rational $D$-fiber points, the sum $R+S$ of
+the two non-target fiber points is not $[a]Q$ or $[a]G$ for
+$|a|\le20$.  Thus the non-target fiber points do not collapse to a
+small multiple of the target or generator in this bounded range.
+
+The $D$-map was tested for additivity and affine additivity on
+small multiples: for $1\le a,b<20$ with all values defined, no
+relation $D([a+b]G)=D([a]G)+D([b]G)$ or
+$D([a+b]G)=D([a]G)+D([b]G)\pm T$ held, where $T=(0,\sqrt b)$.
+Thus the $D$-map is not additive or affine over the coefficient
+point on the tested subgroup.
+
+The difference $D(Q+T)-D(Q)$ was computed for $Q=[k]G$,
+$k<200$, with $T=(0,\sqrt b)$.  All $41$ defined differences are
+distinct, so translation by $T$ does not act as a constant or
+low-order translation on the $D$-image in this range.
+
+No relation $D(Q+T)=[a]D(Q)+[b]T$ was found for $k<100$ and
+$|a|,|b|\le10$.  Thus translation by the coefficient point does not
+act as a small affine map on the $D$-image in this range.
+
+The $D$-map is odd and factors through the Kummer line, but it is
+not induced by an $\F_p$-endomorphism: the endomorphism ring is
+$\Z[\pi]$ and $\pi$ acts as $1$ on $E(\F_p)$, so any such map would
+be scalar on $\langle G\rangle$, which the bounded tests exclude.
+Thus $D$ is a non-endomorphic Kummer map, not a new scalar
+endomorphism.
+
+The $D$-map has modular characteristics: it is a degree-three
+Kummer map ramified over the $2$-torsion abscissas, and the
+$2$-torsion and $3$-isogeny fields share the cubic field
+$\F_{p^3}$.  This suggests a level-$6$ modular interpretation, but
+it does not produce a scalar-compatible map on $\langle G\rangle$.
+The modular structure is a parameter/torsion relation, not a target
+reduction.
+
+The modular interpretation was made more precise.  Over $\F_{p^3}$,
+$E$ has full $2$-torsion, and $L$ is ramified over the three
+$2$-torsion abscissas.  Together with the rational $3$-isogeny,
+this gives a level-$6$ modular reading of the chord/$3$-isogeny
+correspondence.  The modular data describes torsion and isogeny
+structure, not the scalar $k$ of a point in $E(\F_p)$, so it does
+not supply a target reduction.
+
+For $k=9,15,17$, the differences between the non-target $D$-fiber
+points and the target are not killed by $[\ell]$ for
+$2\le\ell<30$.  Thus the fiber is not a coset of a small torsion
+subgroup in this bounded range, and the degree-three map is not a
+quotient by such a subgroup.
+
+For $k=9,15,17$, the non-target $D$-fiber points $R,S$ were tested
+under the rational $3$-isogeny: no relation
+$\phi(R)=[a]\phi(Q)+[b]\phi(G)$ was found for $|a|,|b|\le10$.
+Thus the $3$-isogeny does not linearize the fiber points in this
+bounded range.
+
+A scalar M"obius model
+$D([k]G)=[(ak+b)/(ck+d)]G$ was tested for $k<30$ and
+$|a|,|b|,|c|,|d|\le10$.  The only solutions are degenerate
+(proportional numerator and denominator factors), so no
+non-trivial M"obius scalar model holds in this range.
+
+The chord map $L$ and the $x$-map $X$ of the rational $3$-isogeny
+satisfy the previously found degree-five correspondence
+$F(L,X)=0$.  It is not a M"obius relation, and no lower-degree
+relation holds.  Thus $L$ is not the Kummer map of the $3$-isogeny
+up to a M"obius transformation; it is a separate degree-three
+Kummer map with the same $2$-torsion fixed/critical structure.
+
+The fixed-point identity for $L$ is exact at the polynomial level:
+\[
+ L(x)-x=\frac{4(x^3-3x+b)}{3(4-x^2)}.
+\]
+Thus $L(x)\equiv x\pmod{x^3-3x+b}$, so $L$ fixes the entire
+$2$-torsion algebra, not merely the three geometric points.  This
+explains the fixed/critical structure and is a parameter identity;
+it does not give a scalar relation on $\langle G\rangle$.
+
+On $E$, the identity becomes
+$L(x)-x=4y^2/(3(4-x^2))$.  This suggests a trace interpretation
+over the $2$-torsion field, but $D$ is not a simple trace by
+$2$-torsion translations: such a trace would be additive and would
+land in the appropriate extension field, whereas $D$ is
+non-additive and $\F_p$-rational on the square locus.  No scalar
+relation follows from the trace interpretation.
+
+The abscissa $L(x(Q))$ is not a small linear combination of
+$x(Q+T)$ and $x(Q-T)$: for $k<20$, no relation
+$L(x(Q))=a\,x(Q+T)+b\,x(Q-T)+c$ held for $|a|,|b|,|c|\le5$.
+Thus the chord map is not a simple translation-by-$T$ combination
+on the tested points.
+
+The $3$-isogeny $x$-map does not share the $2$-torsion fixed
+property: $X(x)-x$ has numerator $T_3(x-R_3)+4FR$, which is linear
+and not divisible by $x^3-3x+b$.  Thus $L$ is distinguished from
+the $3$-isogeny by its action on the $2$-torsion algebra.  This is
+another parameter-level distinction, not a scalar relation.
+
+The identity $L(x)-x=4y^2/(3(4-x^2))$ gives the target-reduction
+equation directly: if $D(Q)=[d]G$ for a known $d$, then
+$x([d]G)-x(Q)=4y(Q)^2/(3(4-x(Q)^2))$, and $Q$ is recovered from
+the fiber cubic.  The obstacle remains finding such a $d$; the
+identity does not make the discrete log of $D(Q)$ computable.
+
+The target-reduction condition is therefore equivalent to finding a
+known scalar $d$ with $[d]G=D(Q)$ (or a small relation involving
+it).  Bounded searches for $d$ and for small linear/M"obius
+relations have not found such a representation.  The chord/D-map
+structure gives a valid reduction only after a discrete log on the
+$D$-image is solved, so it does not improve the generic
+$\sqrt2\,2^{127}$ baseline.
+
+The fixed-point identity also has a Galois interpretation: the
+$2$-torsion cubic is irreducible over $\F_p$, so its roots generate
+$\F_{p^3}$, and $L$ acts as the identity on that field.  The chord
+map is therefore Frobenius-compatible on the $2$-torsion algebra.
+This is a Galois/modular property of the parameter, not a relation
+between the scalar $k$ and a computable coordinate of $[k]G$.
+
+The identity $L(x)=x$ on $\F_{p^3}$ is exact for the $2$-torsion
+field, but a target abscissa lies in $\F_p$, not in that cubic
+field.  The identity therefore does not evaluate the target or its
+scalar; it only describes the parameter's torsion field.
+
+The $2$-torsion cover satisfies a further exact identity:
+\[
+ f(L(x))=\frac{(x^3-12x-8b)^2}{27(4-x^2)^3}\,f(x),
+ \qquad f(x)=x^3-3x+b.
+\]
+Thus $L$ preserves the $2$-torsion cover up to the square of the
+critical polynomial.  This explains the critical-value structure
+and is another parameter identity, not a scalar relation.
+
+The identity shows that $L$ preserves the square class of the
+$2$-torsion cubic: $f(L(x))/f(x)$ is a square in the function
+field.  On $E$, $f(x)=y^2$ is already a square, so this is
+consistent with the $D$-map landing on $E$ or its quadratic twist
+according to the square class of $3(4-x^2)$.  It gives no scalar
+information.
+
+The $D$-map is the natural lift of $L$ to $E$:
+$D(Q)=(L(x),y_D)$ with $y_D^2=f(L(x))$, where the sign is fixed by
+$y_D=y(x^3-12x-8b)/s^3$ and $s^2=3(4-x^2)$.  This is exactly the
+content of the $f(L)$ identity.  It confirms the algebraic
+consistency of the chord/D-map construction, but it does not give
+a scalar relation.
+
+\subsection*{15 December 2026: Newton power-sum list merging}
+A remaining non-generic direction is the additively separated
+Riemann--Roch/Newton power-sum formulation of the Semaev relation,
+with Wagner/Becker--Coron--Joux representation trees and
+non-polynomial integer window sorting modulo $2^{64}$ or $2^{128}$.
+The idea is to use the power sums $p_1,\ldots,p_5$ as additive
+coordinates for five points, so that a five-point relation becomes
+a matching problem on a four-dimensional Semaev hypersurface.
+This is a relation-search technique, not by itself a sub-$\sqrt n$
+ECDLP mechanism.
+
+The relation is not a low-degree linear system.  For three points,
+the Semaev relation in elementary-symmetric coordinates is the
+classical
+\[
+ (e_2+3)^2-4e_1(e_3+b)=0,
+\]
+verified on a small-field analogue.  For five points, the Semaev
+polynomial has degree $2^{5-2}=8$ in each abscissa and total degree
+up to $40$; in power-sum or elementary-symmetric coordinates its
+weighted degree can be correspondingly large.  Small-field fits
+($p=101$, $b=1$) found the four-point relation at weighted degree
+$12$ and no five-point relation through weighted degree $12$.  The
+five-point variety is a double cover in $e_5$ of
+$(e_1,\ldots,e_4)$-space, and no quadratic relation with
+$A,B$ of weighted degree at most $32$ or rational relation of
+weighted degree at most $9$ was found.  Thus an explicit
+$S(c_1,c_2,c_3,c_4)$ parameterization and its degree remain
+necessary inputs for the list-merging approach.
+
+The complexity must be separated into relation search and linear
+algebra.  For a factor base of size $B$, a random $k$-tuple sums to
+$\mathcal O$ with probability about $1/p$, so the number of
+unordered $k$-tuple relations is about $B^k/(k!p)$.  Requiring $B$
+independent relations gives $B^{k-1}\approx k!p$.  For $k=5$ this
+is $B\approx2^{65.7}$ for P-256; a $2+3$ representation tree has
+pair lists of size $B^2\approx2^{131.5}$ and triple lists of size
+$B^3\approx2^{197.2}$, already at or above the
+$\sqrt2\,2^{127}$ rho baseline before linear algebra.  For ordered
+tuples the count is $B^k/p$ and $B^{k-1}\approx p$; for odd
+$k=2m+1$, a balanced $m+(m+1)$ tree has intermediate lists of size
+$B^m=p^{1/2}$.  Thus balanced Semaev trees naturally sit at the
+$\sqrt p$ scale.  Beating $\sqrt2\,2^{127}$ requires an unbalanced
+or clamped tree with smaller intermediate lists, together with a
+matching rule for the Semaev hypersurface.
+
+The non-polynomial window sorting modulo $2^{64}$ or $2^{128}$ is a
+proposed way to clamp the Semaev parameters and enable such
+unbalanced trees.  Its correctness and cost depend on how the
+integer windows interact with the relation modulo $p$, the number
+of independent relations produced, and the memory for the windowed
+lists.  Small prime-order analogues ($p=131,149$) confirm the
+standard relation density $B^5/(120p)$ for unordered $5$-tuples,
+with no hidden excess from the power-sum formulation.  The
+direction remains a research heuristic until an explicit
+$S(c_1,\ldots,c_4)$, its degree, the windowed relation density,
+and a structured linear-algebra cost model are supplied.
+
+The pair-list count is a useful benchmark for the $5$-point tree.
+A factor base of size $B$ must satisfy $B\gtrsim p^{1/4}$ to supply
+enough independent relations, so a $2+3$ tree has pair lists of
+size $B^2\gtrsim p^{1/2}$.  Windowing the triple list can reduce
+its size, but it does not reduce the pair list without also
+reducing the relation count.  Thus the $2+3$ power-sum tree is
+naturally at the $\sqrt p$ scale.  This is not a lower bound for
+all possible trees: an unbalanced or sequential matching rule
+might avoid forming the full pair list.  The proposed window
+sorting would need to provide such a rule and its cost model to
+give a clear sub-$\sqrt n$ algorithm.
+
+\subsection*{15 December 2026: secret rational-lift backdoor}
+A proposed backdoor is to choose a secret elliptic curve
+$\mathcal E/\Q$ and a secret rational point $\widetilde G$, then
+reduce modulo $p$ to obtain P-256 parameters.  The lift is not
+unique: any integers $A\equiv a\pmod p$ and $B\equiv b\pmod p$
+give a lift, and the public P-256 coefficients already give the
+simplest one $y^2=x^3-3x+B$.  The standard generator is not a
+rational point on that lift, since
+\[
+ G_y^2-(G_x^3-3G_x+B)=kp\ne0
+\]
+for an integer $k$; a lift with $\widetilde G=G$ rational requires
+$B_{\mathrm{lift}}=G_y^2-G_x^3+3G_x$, which has about $765$ bits,
+or balanced coefficients of about $510$ bits.
+
+Lifts and rational points are easy to construct.  Since $b$ is a
+square modulo $p$, choose $y_0^2\equiv b\pmod p$ and set
+\[
+ \mathcal E:\quad y^2=x^3-3x+y_0^2.
+\]
+Then $\widetilde G=(0,y_0)$ is rational, and reduction modulo $p$
+gives P-256 and the public point $T=(0,\sqrt b)$, which has order
+$n$ and no known small discrete logarithm relative to $G$.  Thus
+the construction does not give a new generator with a known scalar
+relation.
+
+A high-rank lift with secret rational generators does not by
+itself give a canonical lift of a target.  Reduction modulo $p$
+is a group homomorphism whose kernel contains the formal-group
+points, and a target with one rational lift has infinitely many
+lifts with different Mordell--Weil coordinates.  A more specific
+formulation takes a secret subgroup
+$L=\bigoplus_{i=1}^r\Z P_i\subset\mathcal E(\Q)$ whose reductions
+are known multiples $[a_i]G$.  If reduction $L\to E(\F_p)$ is
+surjective, the kernel is a rank-$r$ lattice of index $n$, and a
+target lift $\sum b_iP_i$ would give $Q=[\sum a_ib_i]G$.  Finding a
+short coefficient vector is a closest-vector problem in dimension
+$r$, but the backdoor must first produce one rational lift of the
+target in $L$; the short-vector problem only chooses among lifts
+after that.  Constructing a lift of an arbitrary mod-$p$ point is
+a Diophantine problem, and the Mordell--Weil structure does not
+give an efficient algorithm for it.
+
+A small analogue exposes the same circularity.  For $p=101$, the
+lift $y^2=x^3-3x+102$ has rational points $P_1=(-2,10)$ and
+$P_2=(1,10)$, whose reductions satisfy $Q_2=49Q_1$ in a group of
+order $99$.  The kernel lattice is
+$\{(a,b):a+49b\equiv0\pmod{99}\}$, with basis $(50,1),(99,0)$.
+Finding a target's lift coordinates requires solving
+$a+49b\equiv k\pmod{99}$, which is exactly the discrete-log
+problem.  The kernel lattice describes relations among known
+points; it does not lift a target without knowing its scalar.
+
+An efficient target-lifting method would be a section of reduction
+$\mathcal E(\Q)\to E(\F_p)$ on the relevant subgroup.  A
+group-theoretic section would require a rational subgroup of order
+$n$, impossible for a $256$-bit $n$ by the torsion bounds; a
+set-theoretic section would require about $n$ lifts.  If reduction
+is surjective and a rational preimage of $G$ is known, then
+$L/K\cong\Z/n\Z$, and computing the preimage coordinates of a
+target is precisely the DLP in that cyclic group.  $p$-adic
+lifting and the formal logarithm do not help: the formal group is
+pro-$p$, while the scalar is modulo the prime $n\ne p$.
+
+The rational-lift backdoor is therefore not a practical DLP method
+as stated.  Lifts and rational points are easy to construct, but
+the target-lifting/section problem is equivalent to the original
+DLP, and neither the high-rank lattice formulation nor $p$-adic
+lifting removes it.  No P-256-specific structure or cost advantage
+has been demonstrated.
+
+The endomorphism norm bound gives a precise negative result.  For
+$\alpha=u+v\pi$ in the Frobenius order, the degree is
+$N(\alpha)=u^2+\tau uv+pv^2$.  If $v\ne0$, the minimum is
+$(D+1)/4$, where $D=4p-\tau^2$; for P-256 this is a $256$-bit
+integer.  Thus every non-scalar endomorphism has degree about
+$2^{256}$, and there is no low-degree endomorphism giving a useful
+equivalence class or scalar relation.  This complements the
+bounded searches for small endomorphisms and isogeny cycles.
+
+The minimum-norm endomorphism
+$\omega=\pi-(\tau-1)/2$ acts on $E(\F_p)$ as the scalar
+$(3-\tau)/2$, which is about $2^{127}$.  Its degree is about
+$2^{256}$, so it is not a cheap scalar map, and there is no reason
+for its scalar to have small order modulo $n$.  High-degree
+endomorphisms therefore do not give a practical equivalence class
+or target reduction.
+
+The scalar $(3-\tau)/2$ has multiplicative order
+$38597363070118749587565815649802524509998985074711920114140753020356170681456$
+modulo $n$, a $255$-bit number.  Thus the minimum-norm
+endomorphism does not give a small-order scalar equivalence class.
+
+More generally, an endomorphism acting as a small-order scalar
+$\lambda$ on $E(\F_p)$ has degree
+$\lambda^2+\lambda(\tau-2)v+(p-\tau+1)v^2$ for some integer $v$.
+For $\lambda=\pm1$ and $v\ne0$, this is about $p$ or larger, so
+non-scalar endomorphisms with small-order action have large
+degree.  They do not give a cheap equivalence class.
+
+An isogeny cycle returning to $E$ with total degree at least
+$(D+1)/4$ would give a non-scalar endomorphism, but its action on
+$E(\F_p)$ is still a scalar $[u+v]$.  Evaluating that scalar via
+the cycle is a scalar multiplication, and the norm/small-order
+analysis gives no reason for it to be cheaper than ordinary
+scalar multiplication or to yield a useful equivalence class.
+The endomorphism/isogeny route therefore does not improve the
+DLP baseline.
+
+The scalar $(3-\tau)/2$ has about $127$ bits, so the minimum-norm
+endomorphism acts as a half-size scalar on $E(\F_p)$.  If it could
+be evaluated efficiently, it would give at most a constant-factor
+speedup for scalar multiplication, not for Pollard rho, whose walk
+uses group additions.  It does not give a DLP relation or a
+target reduction.
+
+The minimum-norm endomorphism is simply
+$\omega(P)=\pi(P)-[(\tau-1)/2]P=[(3-\tau)/2]P$ on $E(\F_p)$, so it
+requires no isogeny evaluation.  It is a $127$-bit scalar
+multiplication, and its large degree is an artifact of the
+Frobenius representation, not a new map.
+
+Frobenius acts as the identity on $E(\F_p)$, so its nontrivial
+action is visible only after base extension.  P-256 has no small
+embedding degree or Weil-descent structure that would make this
+useful, and the relation $\pi^2-\tau\pi+p=0$ gives scalar identities
+rather than a DLP algorithm.
+
+Base extension adds points and endomorphisms, but the target stays
+in the original prime-order subgroup.  Without a Weil-descent
+covering or a compatible map back to a lower-dimensional
+Jacobian, the extra structure does not reduce the DLP.  P-256 has
+no such covering in the structures examined.
+
+The $(C_2,C_3)$ tower is the natural covering in this setting:
+$\operatorname{Jac}(C_3)\sim E\times\operatorname{Jac}(C_2)$ and
+$\operatorname{Jac}(C_2)\sim E\times E$.  It is a diagonal
+$(3,3)$-isogeny over $\F_p$, not a descent to a lower-dimensional
+Jacobian, and the verified scalar-compatibility tests do not give
+a target reduction.
+
+The diagonal $(3,3)$-isogeny preserves the scalar in each
+component; it does not identify the target with a smaller or
+more tractable scalar.  The two projections differ by $[-1]$, so
+the isogeny is an embedding of the same DLP, not a reduction.
+
+P-256 has no quartic or sextic twists because $j\ne0,1728$, and
+its only geometric automorphisms are $\pm1$.  The quadratic twist
+has order $3\cdot5\cdot13\cdot179\cdot q$ with a $241$-bit prime
+factor $q$, so its small factors give at most about $15$ bits of
+scalar information.  Twists do not provide a practical target
+reduction.
+
+Even if a scalar-compatible map to the quadratic twist existed,
+the small factors $3\cdot5\cdot13\cdot179$ would give only about
+$15$ bits of scalar information, leaving a $241$-bit prime-order
+DLP.  The twist isomorphism is over $\F_{p^2}$ and does not
+preserve the scalar in a useful way, so this is not a practical
+attack.
+
+Pohlig--Hellman on the twist leaves a $241$-bit prime-order DLP,
+so even a scalar-compatible twist map would give only a modest
+constant-factor improvement and no practical attack.  The twist
+is not a route to a sub-$\sqrt n$ method.
+
+No GHS/Weil-descent covering with a lower-dimensional Jacobian
+factor was found.  The quadratic twist is an elliptic curve, not
+a covering, and the $(C_2,C_3)$ tower has Jacobian $E\times E$,
+so it does not reduce the DLP dimension.
+
+No GLV-style endomorphism is available: the endomorphism ring is
+$\Z[\pi]$ with $\pi$ acting as $1$ on $E(\F_p)$, and the diagonal
+$(3,3)$-isogeny does not produce a new endomorphism.  Scalar
+decomposition and equivalence-class speedups are therefore
+limited to the existing negation class.
+
+Every $\F_p$-endomorphism lies in the imaginary quadratic field
+$\Q(\pi)$ and acts as a scalar on $E(\F_p)$, because $\pi$ acts as
+$1$.  Even if the endomorphism order is larger than $\Z[\pi]$,
+there is no non-scalar action to exploit.  GLV-style decompositions
+would require an efficiently computable endomorphism with a
+useful eigenvalue, and none is available beyond scalar
+multiplication itself.
+
+Scalar endomorphisms could enlarge rho equivalence classes only
+if their scalar action has small order and is efficient to
+evaluate.  The minimum-norm scalar has order about $2^{255}$, and
+the other small-order actions require large-degree
+endomorphisms.  The practical equivalence class remains
+$\{P,-P\}$.
+
+Endomorphisms acting as $-1$ on $E(\F_p)$ include negation and
+large-degree variants such as $\pi-2$, whose degree is
+$p-2\tau+4$.  They do not give a new automorphism or a larger
+practical equivalence class.
+
+Large-degree endomorphisms with scalar action can be evaluated
+directly as scalar multiplication once their eigenvalue is known;
+their degree does not require a large isogeny computation.  This
+does not help the DLP, since the eigenvalue is the scalar action
+and the endomorphism gives no new relation.
+
+The $3$-adic Tate module and the Frobenius representation act on
+$3$-power torsion, while the target scalar is modulo the prime
+$n\ne3$.  The $3$-isogeny and $3$-torsion structures therefore do
+not give the mod-$n$ scalar, and the Tate-module action does not
+provide a target reduction.
+
+The mod-$n$ Galois representation is reducible because
+$E(\F_p)$ is a rational cyclic subgroup of $E[n]$.  Frobenius has
+eigenvalues $1$ and $p$, and the representation gives no
+information about the discrete log of a target within that
+subgroup.
+
+The Weil/Tate pairing is trivial on the cyclic rational subgroup
+$E(\F_p)$, so it does not give a distortion map or a scalar readout.
+The small embedding degree needed for a pairing-based reduction
+is absent in any case.
+
+The Tate pairing with a non-rational point could in principle
+map the rational subgroup to a finite-field multiplicative
+group, but P-256 has no small embedding degree, so the extension
+field and Miller computation are not practical.  The pairing
+route does not give a target reduction.
+
+The embedding degree $\operatorname{ord}_n(p)$ was checked through
+$k=1000$ and no small value was found.  Pairing-based reductions
+to finite fields are therefore not practical for P-256.
+
+The exact embedding degree is
+$38597363070118749587565815649802524509998985074711920114140753020356170681456$,
+a $255$-bit divisor of $n-1$.  Thus pairing-based reductions are
+completely impractical for P-256.
+
+The multiplicative order of $p$ modulo $n$ is $(n-1)/3$, the same
+as the order of the minimum-norm scalar $(3-\tau)/2$.  The latter
+ lies in the subgroup generated by $p$, but it is not a small
+power of $p$ (checked through $10^6$).  This is a number-theoretic
+coincidence of the P-256 parameters, not a DLP relation: finding
+the exponent would itself be a $255$-bit discrete log.
+
+The Frobenius relation gives $p\equiv\tau-1\pmod n$, and
+$\tau-1$ has multiplicative order $(n-1)/3$ modulo $n$.  Thus
+$[p]$ acts as the $128$-bit scalar $\tau-1$ on $E(\F_p)$, and the
+large embedding degree is a consequence of this order.  This is a
+parameter identity, not a DLP relation: the scalar is public and
+its action is ordinary scalar multiplication.
+
+The order of $\tau-1$ modulo $n$ was verified to be exactly
+$(n-1)/3$.  This explains the large embedding degree and is a
+special parameter property, but it does not give a scalar
+relation for a target.
+
+Since $\tau-1$ has order $(n-1)/3$, it generates the cubic
+residues modulo $n$; in particular $p\equiv\tau-1$ is a cubic
+residue.  This is a parameter property, not a scalar relation for
+a target, and it does not reduce the DLP.
+
+Modulo $3$, $p\equiv n\equiv\tau\equiv1$, so the Frobenius
+characteristic polynomial has a repeated eigenvalue $1$ and the
+rational $3$-isogeny exists.  This is the origin of the
+$3$-isogeny cycle; it does not give a non-scalar endomorphism or
+a target reduction.
+
+Among primes below $200$, the Frobenius discriminant
+$\tau^2-4p$ vanishes only modulo $3$ and $5$.  These are the two
+primes with repeated-eigenvalue rational isogenies; the
+higher-degree rational isogenies come from square but nonzero
+discriminants.  The $3$- and $5$-isogeny cycles are therefore the
+only repeated-eigenvalue cases in this range.
+
+The repeated-eigenvalue primes $3$ and $5$ give a local algebra
+$\F_\ell[\pi]$ rather than new semisimple endomorphisms.  The
+corresponding rational isogenies are Frobenius eigenspaces and
+do not yield non-scalar endomorphisms or scalar relations.
+
+The local $\F_\ell[\pi]$ extension gives one rational
+$\ell$-isogeny for $\ell=3,5$, but the extension class is a curve
+parameter and does not encode the target scalar.  The
+$3$- and $5$-isogeny cycles are therefore structural consequences
+of the Frobenius representation, not target-reduction maps.
+
+The extension class of the mod-$\ell$ Galois representation is
+public curve data.  It does not depend on the target scalar and
+cannot be used as a scalar readout, even though it determines the
+rational $\ell$-isogeny.
+
+Galois acts trivially on the rational target point, so the
+mod-$\ell$ representation cannot distinguish $[k]G$ from another
+rational point.  The representation is public curve data and
+gives no scalar information.
+
+The target abscissa is an element of $\F_p$, so it has no
+nontrivial algebraic structure over $\Q$ beyond its integer
+representative.  Lifting it to a number field gives a large-height
+object whose Galois action does not encode the scalar.
+
+The height of an arbitrary rational lift is not $k^2$ times the
+height of a base lift; it depends on the chosen lift and on
+cross terms in the Mordell--Weil lattice.  A canonical lift would
+make the height quadratic in $k$, but constructing it is the
+target-lifting problem and is as hard as the DLP.
+
+A canonical lift would make the height a quadratic polynomial
+in $k$ and could in principle give a real-valued equation.  An
+arbitrary lift has unknown Mordell--Weil coordinates, so its
+height is not determined by $k$.  Constructing the canonical lift
+is the target-lifting problem and has no known efficient method.
+
+The high-rank construction has a fundamental tradeoff: independent
+rational generators give short lifts but their scalar logarithms
+are unknown; choosing generators with known logarithms makes them
+dependent multiples of one rational point.  The short-lift
+coordinates therefore do not give a known scalar representation
+of $k$.  This is the precise obstruction to the proposed
+high-rank rational-lift backdoor.
+
+The tradeoff is not absolute: kernel points can be constructed as
+$[n]Q$ for rational $Q$, so a constructor can choose independent
+generators $P_i=[k_i]\widetilde G+[n]Q_i$ with known scalar
+logarithms $k_i$.  A short lift of the target in the lattice
+generated by the $P_i$ would then give a small linear combination
+of the $k_i$ equal to $k\bmod n$.  This is a plausible
+constructor-side backdoor, but it requires the secret rational
+lift, a basis of the Mordell--Weil lattice, and an efficient
+short-vector/closest-vector computation in the target coset.
+The public cannot use it without the lift.  The backdoor is
+therefore a trapdoor for the constructor, not a public attack on
+P-256.
+
+A small analogue ($p=101$, lift $y^2=x^3-3x+102$) confirmed that
+kernel points $[n]Q$ can be used to build independent rational
+generators with known scalar logarithms.  The target lift
+coordinates then give a small linear representation of $k$ modulo
+$n$.  This validates the constructor-side trapdoor mechanism,
+but the public cannot use it without the secret lift and
+Mordell--Weil basis.
+
+The target coset is the affine lattice
+$\{a:\sum_i a_i k_i\equiv k\pmod n\}$, whose offset depends on the
+unknown scalar $k$.  A short vector in this coset gives a small
+representation of $k$, but finding the coset requires a particular
+lift of the target.  The constructor can choose the $k_i$ and the
+lift, but cannot compute the target's coset without solving the
+same scalar equation.  The high-rank construction is therefore
+not a trapdoor for arbitrary targets; it only gives a
+representation after the scalar is known.
+
+A rational lift of the target need not have an integral
+abscissa; the $x$-coordinate can have a denominator.  Searching
+integer lifts $x+t p$ is therefore incomplete, and finding a
+rational point on the lift with prescribed reduction is the
+target-lifting problem.  The high-rank construction does not
+solve this problem, so it is not a practical trapdoor.
+
+Target lifting may be easier than DLP because many rational
+points can reduce to the same target, but finding one requires
+either a rational point in a specific coset or an $x$-lift with
+$f(x+tp)$ a square.  The latter has density about $p^{-3/2}$ for
+integral $x$-lifts, and allowing denominators gives a genus-one
+search rather than a guaranteed efficient algorithm.  The
+high-rank construction does not provide a practical target lift.
+
+Enumerating short vectors in a rank-$r$ Mordell--Weil lattice
+requires about $n$ candidates to hit a given target coset when
+the coefficient bound is $n^{1/r}$.  Lattice reduction can find a
+short vector in a known coset, but the target coset is unknown
+without a particular lift.  The high-rank construction therefore
+does not give an efficient target lift.
+
+Allowing denominators in the $x$-lift gives a weighted genus-one
+equation, not a conic.  Finding a rational point on it is the
+target-lifting problem and is not solved by the high-rank
+construction.  The proposed rational-lift backdoor therefore
+remains a reformulation of the DLP rather than an efficient
+attack.
+
+Making the lift and Mordell--Weil basis public would remove the
+trapdoor but would not solve target lifting.  The target coset
+still requires a rational point with prescribed reduction, and
+the known rational generators only give lifts of their own
+multiples.  The construction does not yield a public DLP
+algorithm.
+
+There is no algebraic section of reduction $E(\Q)\to E(\F_p)$:
+a rational map section would force $\phi(P)-P$ into the discrete
+kernel for all $P$, which is impossible nontrivially.  A
+set-theoretic section exists only by enumeration.  This is the
+precise obstruction to a rational-lift backdoor.
+
+A deterministic section, such as the lexicographically smallest
+rational lift, requires enumerating the lifts and is exponential
+in $\log p$.  Hash-based or canonical choices do not avoid the
+enumeration because generating a lift of a given target is the
+underlying problem.
+
+Choosing a different rational lift for each target does not help:
+the lift must reduce to the target, and finding it is target
+lifting.  Generating the target as a known multiple of a rational
+base point makes its lift known but also makes the scalar known
+by construction.  The rational-lift idea gives no advantage for
+recovering an independently generated public key.
+
+Generating a public key from a random rational point with known
+Mordell--Weil coordinates gives the scalar as a known linear
+combination of the generator logarithms.  This is ordinary key
+generation with a known private key, not a backdoor.  The
+rational-lift construction does not provide a hidden scalar
+recovery mechanism.
+
+Mordell--Weil coordinates of a known rational point may be
+recoverable by lattice reduction when the basis is reduced and
+the coordinates are small.  This does not help the public DLP:
+the target is only known modulo $p$, and a rational lift with
+known coordinates is not available.  The constructor can choose
+such a lift, but then the scalar is known by construction.
+
+A good lift of P-256 has good reduction at $p$, so it is not a
+Tate curve with multiplicative reduction and has no $p$-adic
+uniformization $E(\Q_p)\cong\Q_p^*/q^\Z$.  The formal group is
+pro-$p$ and does not see the mod-$n$ scalar.  $p$-adic methods do
+not give a target reduction.
+
+Bad reduction cannot give P-256: the smooth locus of
+multiplicative reduction has $p\pm1$ points, and additive
+reduction has $p$ points, while $\#E(\F_p)=n\ne p,p\pm1$.  Every
+rational lift with the P-256 reduction has good reduction at
+$p$, so Tate uniformization is unavailable.
+
+For a good lift, the $p$-adic logarithm can be extended to
+$E(\Q_p)$ by dividing the formal logarithm of $[n]R$ by $n$.  If
+a rational lift $R$ of the target were known, the ratio
+$\log(R)/\log(\widetilde G)$ would give $k$ as a $p$-adic integer.
+The obstruction is again target lifting, not the logarithm.
+Without a rational lift, the $p$-adic method does not apply.
+
+The $p$-adic ratio is valid for a known lift: $[n]R$ and
+$[n]\widetilde G$ lie in the formal group, and linearity gives
+$\log([n]R)=k\log([n]\widetilde G)$ when $R=[k]\widetilde G$.
+Thus a known rational lift would make the scalar a $p$-adic
+quotient.  The entire difficulty is constructing that lift from
+the mod-$p$ target.
+
+Hensel lifting gives a $p$-adic lift $R$ of the target, but
+$R-[k]\widetilde G$ is an unknown formal-group element.  The
+$p$-adic logarithm ratio therefore differs from $k$ by an
+unknown $p$-adic term, and there is no natural reduction from
+$\Z_p$ to $\Z/n\Z$.  The $p$-adic logarithm does not give the
+mod-$n$ scalar even with a $p$-adic lift.
+
+The Hensel-lift error term is a $p$-adic analytic function of the
+target, and $n$ is a unit in $\Z_p$, so there is no natural
+mod-$n$ reduction that removes it.  A canonical Hensel section
+does not yield the scalar modulo $n$.  The $p$-adic approach is
+closed.
+
+Using the formal group at a prime other than $p$ does not help:
+the target is a mod-$p$ point, and a lift to $\Q_\ell$ has no
+relation to the mod-$p$ scalar.  The $p$-adic approach is specific
+to the reduction prime and fails for the reasons above.
+
+The $p$-adic sigma function and elliptic dilogarithm give height
+pairings on rational points, but the target is only known modulo
+$p$ and has no canonical rational lift.  These tools do not
+provide a mod-$n$ scalar readout.
+
+The $p$-adic height of a mod-$p$ target is not well-defined
+without a canonical lift, since different rational lifts differ
+by kernel points and have different heights.  Height pairings do
+not give a scalar invariant of the target.
+
+Néron-model heights are defined on sections, not on arbitrary
+points of the special fiber.  The target does not lift
+canonically to a section, so the height is not a scalar invariant
+of the mod-$p$ target.  Arithmetic-geometry heights do not give a
+DLP reduction.
+
+Local heights on $E(\Q_p)$ can be evaluated on Hensel lifts, but
+they are lift-dependent and non-linear.  Different lifts of the
+same mod-$p$ target give different local heights, so they do not
+define a scalar invariant or a DLP relation.
+
+A canonical Hensel section is not a group homomorphism, so the
+local height of a canonical lift is not a quadratic function of
+$k$ and cannot be inverted to give the scalar.  The
+arithmetic-geometry approach does not yield a DLP relation.
+
+The $p$-adic logarithm is linear only on the formal group, and
+the group-theoretic lift $R=[k]\widetilde G$ is precisely what
+is unknown.  A canonical Hensel lift is not a homomorphism, so
+neither the logarithm nor the local height gives a linear
+function of $k$ on the target.
+
+The group-theoretic lift $[k]\widetilde G$ is exactly the
+unknown scalar multiple, so the $p$-adic logarithm approach is
+circular.  Hensel lifts are computable but not group-theoretic,
+and their logarithms do not give $k$.  The $p$-adic route is
+closed.
+
+The Hensel-lift logarithm gives one $p$-adic equation with both
+$k$ and an unknown formal-group correction.  Different Hensel
+lifts give related corrections and do not eliminate the
+unknown.  The $p$-adic logarithm is underdetermined and does not
+recover $k$.
+
+Using two primes does not eliminate the formal-group correction:
+the target is only defined modulo $p$, and other primes do not
+see it.  The $p$-adic logarithm approach has no additional
+equation to determine the correction.
+
+Using $T$ and $[m]T$ gives dependent $p$-adic equations: the
+Hensel lifts differ by the known point $R'-[m]R$, so the second
+equation is a multiple of the first.  The formal-group correction
+cannot be eliminated.  The $p$-adic logarithm approach is closed.
+
+The $p$-adic logarithm on $\operatorname{Jac}(C_2)\simeq E\times E$
+has the same formal-group correction in each component, and the
+diagonal $(3,3)$-isogeny preserves it.  The higher-genus tower
+does not eliminate the correction or give a scalar readout.
+
+The two Jacobian components have corrections of opposite sign
+because the projections differ by $[-1]$.  Summing eliminates the
+correction but also eliminates the scalar; differencing leaves
+the correction.  The diagonal isogeny gives no independent
+$p$-adic equation.
+
+The Prym component of a diagonal target is $(R,-R)$, whose
+$p$-adic logarithm is zero.  The Prym coordinate therefore does
+not see the scalar, and the anti-diagonal correction is
+irrelevant.  The $(C_2,C_3)$ tower gives no $p$-adic scalar
+readout.
+
+For a general target, $\bar D^*$ is a degree-three divisor, not a
+point, and its Prym component need not vanish.  However,
+$\bar D^*$ is not additive and is not scalar-compatible, so the
+Prym coordinate does not give a linear function of $k$.  The
+tower gives no scalar readout.
+
+The Prym coordinate is a nonlinear function of the target and is
+not additive in $k$.  Even if a low-degree relation existed, it
+would require constructing the $\bar D^*$ divisor, which needs
+the target lift.  The Prym route does not give an efficiently
+computable scalar invariant.
+
+The Prym coordinate of the fiber divisor was computed explicitly:
+the two degree-three projections have sums $S$ and $-S$, so the
+Prym coordinate is $S=[3]\bar D(P)$, not $[3]P$.  The Prym
+coordinate is a degree-three rational function of the target,
+not a scalar-compatible linear map.  This confirms the earlier
+non-additivity result and rules out the simplest Prym readout.
+
+The identity $S=[3]\bar D(P)$ was verified for $k=1,\dots,5$ on
+P-256 using the Fp2 Cantor implementation.  The Prym coordinate
+is therefore the degree-three map $[3]\bar D$, not a linear
+scalar multiple of $P$.  No Prym-based scalar readout exists in
+this model.
+
+The Prym coordinate $[3]\bar D(P)$ is a degree-nine rational map
+of $P$.  Inverting it would recover $P$, but the discrete log
+would remain.  The Prym coordinate is not a scalar relation and
+does not reduce the DLP.
+
+The degree-three map $\bar D:E\to E$ is not additive:
+$\bar D(P+Q)\ne\bar D(P)+\bar D(Q)$ for tested small multiples.
+It is a rational map, not an isogeny, so it does not preserve the
+scalar.  The Prym coordinate $[3]\bar D(P)$ is therefore a
+nonlinear invariant and gives no scalar relation.
+
+The additivity defect $\bar D(P+Q)-\bar D(P)-\bar D(Q)$ is not
+constant for tested small multiples, so $\bar D$ is not an
+isogeny composed with a translation.  It is a genuinely nonlinear
+rational map and cannot be corrected to a scalar-compatible
+isogeny.
+
+The $\bar D$-map may be a Lattès-type quotient map, which would
+explain its nonlinear degree-three behavior.  Lattès structure
+gives quotient dynamics, not a group homomorphism or a scalar
+relation, so it does not reduce the DLP.
+
+Lattès dynamics is a quotient of the same elliptic-group action,
+so it does not provide a faster discrete log.  The $\bar D$-map's
+nonlinear behavior is consistent with a quotient map, but the
+underlying scalar problem is unchanged.
+
+The $\bar D$-quotient is not compatible with scalar multiplication,
+so it does not give a larger equivalence class for Pollard rho.
+The only practical quotient remains $\{P,-P\}$ from the
+automorphism $[-1]$.
+
+The $\bar D$-map could define alternative relation sets for index
+calculus, but its nonlinearity means the relations are not
+additive in the scalar.  Semaev summation polynomials remain the
+natural additive relations, and their list-merging cost is at the
+$\sqrt p$ scale for the balanced $2+3$ tree.
+
+The $\bar D$-fiber equation is a cubic relation among
+abscissas, comparable to a $3$-Semaev relation.  It does not give
+lower-degree additive relations among points, so it does not
+improve the power-sum/index-calculus cost model.
+
+The $\bar D$-fiber relation is among abscissas of points with the
+same image, not among points summing to $O$.  It is not an
+additive relation in the group and cannot directly be used in
+index-calculus linear algebra.  The Semaev relations remain the
+relevant additive relations.
+
+Transporting the group law through $\bar D$ gives an isomorphic
+group when $\bar D$ is invertible, and DLP is invariant under
+group isomorphism.  A non-invertible quotient would identify
+points and lose scalar information.  The $\bar D$-map does not
+change the DLP.
+
+The $\bar D$-map is three-to-one, so it is not invertible and
+cannot transport the group law isomorphically.  Its fibers
+identify triples of points, and the quotient loses scalar
+information.  The $\bar D$-map does not provide a new group
+structure for the DLP.
+
+Even a scalar-compatible three-to-one quotient would give only a
+constant-factor reduction in the search space, not an asymptotic
+improvement.  The $\bar D$-quotient is not scalar-compatible in
+any case.  No practical DLP gain results.
+
+No large scalar-compatible quotient is available.  The
+endomorphism ring is $\Z[\pi]$ with $\pi$ acting as $1$ on
+$E(\F_p)$, and higher-degree rational maps such as $\bar D$ are
+not group-compatible.  The practical rho equivalence class
+remains $\{P,-P\}$.
+
+The Frobenius discriminant $D=4p-\tau^2$ is
+$455213823400003756884736869668539463648899917731097708475249543966132856781915$,
+which is squarefree and $\equiv3\pmod4$.  It is therefore the
+fundamental discriminant of the endomorphism field, and
+$\operatorname{End}(E)=\Z[\pi]$ is maximal.  There are no extra
+endomorphisms beyond Frobenius, and no GLV decomposition.
+
+The discriminant factors as
+$3\cdot5\cdot456597257999\cdot1428624589419343516204097\cdot46523541035814968339936406074986559003387$.
+The small factors $3$ and $5$ are exactly the repeated-eigenvalue
+primes found earlier, so the small rational isogenies are
+explained by the discriminant's small prime factors.  The
+remaining factors are large, and the norm form
+$N(a+b\pi)=a^2+ab\tau+b^2p$ has minimum nonzero value
+$(D+1)/4\approx2^{254}$ on non-scalar elements.  Every
+non-scalar endomorphism therefore has degree at least about
+$2^{254}$, and there are no small-degree isogenies beyond the
+$3$- and $5$-isogeny structures.
+
+The minimum-norm elements are $a+\pi$ with $a=(1-\tau)/2$ or
+$(-1-\tau)/2$, of norm $(D+1)/4$.  They act on $E(\F_p)$ as the
+scalars $(3-\tau)/2$ and $(1-\tau)/2$, both of size about
+$2^{127}$ and both of large multiplicative order modulo $n$.
+The smallest-degree non-scalar endomorphisms therefore give the
+smallest scalar actions, but those actions have large order and
+do not yield small rho equivalence classes.
+
+The scalar $(3-\tau)/2$ has order $(n-1)/3$ modulo $n$, and
+$(1-\tau)/2$ has order
+$115792089210356248762697446949407573529996955224135760342422259061068512044368$.
+Both are large, so the minimum-norm endomorphisms do not give
+small equivalence classes.  The norm-form/order relationship is
+now explicit.
+
+Every small scalar $\lambda$ can be represented by a
+large-degree endomorphism $a+b\pi$ with $a+b=\lambda$ and
+norm about $p$.  For example, $\pi-2$ acts as $-1$ and $\pi+1$
+acts as $2$.  These endomorphisms have degree about $p$, so they
+cannot be evaluated as small isogenies, but their scalar action
+is known.  The norm-form relation shows that small scalar
+actions and small-degree endomorphisms are unrelated.
+
+For an endomorphism $\alpha=a+b\pi$ acting as $\lambda=a+b$ on
+$E(\F_p)$, its degree is
+$n b^2+\lambda(\tau-2)b+\lambda^2$, a quadratic form in $b$
+with discriminant $-D\lambda^2$.  The minimum over $b$ is
+approximately $\lambda^2D/(4n)\approx\lambda^2$.  Scalar
+multiplication $[\lambda]$ is therefore essentially the
+minimum-degree endomorphism with that action; no lower-degree
+endomorphism represents the same scalar.
+
+The degree formula was verified symbolically for small
+$\lambda$ and $b$.  The minimum ratio is $D/(4n)\approx0.983$,
+so scalar multiplication is within about $2\%$ of the
+minimum-degree representative.  This is a precise structural
+optimality result for the scalar action.
+
+The optimality result means there is no lower-degree isogeny
+representing the same scalar action.  It does not make scalar
+multiplication cheaper, but it rules out an isogeny shortcut for
+that action.  The minimum-norm non-scalar endomorphisms have
+degree about $p/4$ and scalar action about $\sqrt p$, so they do
+not give small equivalence classes.
+
+The minimum non-scalar norm $(D+1)/4$ is about $2^{256}$, not
+$2^{254}$; it is a $256$-bit degree.  The scalar action is about
+$2^{127}\approx\sqrt p$.  The norm-min endomorphisms are
+full-degree and do not give small isogenies.
+
+The exact minimum non-scalar norm is
+$113803455850000939221184217417134865912224979432774427118812385991533214195479$.
+The corresponding scalar actions are
+$115792089210356248762697446949407573529952361128558483415866572937169219139579$
+and
+$115792089210356248762697446949407573529952361128558483415866572937169219139578$.
+These are full-size scalars with large order, so the norm-min
+endomorphisms give no practical equivalence class.
+
+The endomorphism $\pi-1$ acts as $0$ on $E(\F_p)$ and has degree
+$n$, so its kernel is exactly $E(\F_p)$.  The endomorphism
+$2-\pi$ acts as $1$ and has degree $p-2\tau+4$.  These are
+large-degree representatives of the same scalar actions,
+consistent with the degree-quadratic relation.  They give no
+new scalar information.
+
+The Frobenius-minus-one isogeny has kernel $E(\F_p)$ and degree
+$n$, and it acts as the identity on the group of interest.  Its
+dual is another degree-$n$ isogeny, and the factorization gives
+no new scalar relation.  The Frobenius structure is fully
+accounted for by the endomorphism ring.
+
+The Frobenius quotient $E/E(\F_p)$ collapses the group of
+interest to a single point, and the dual isogeny does not give a
+new coordinate system for the rational subgroup.  The
+Frobenius structure is trivial from the DLP perspective.
+
+The horizontal isogeny graph is determined by the Kronecker
+symbol $(-D/\ell)$.  Primes $3$ and $5$ are ramified, consistent
+with the rational isogenies; $11,13,17,23,29,37,41,43,47,59,97$
+are split and give horizontal isogenies, while
+$7,19,31,53,61,67,71,73,79,83,89$ are inert.  These isogenies
+preserve the DLP and do not give scalar relations, but the
+Kronecker-symbol structure is now explicit.
+
+Split primes give horizontal isogenies to other curves, not
+endomorphisms of $E$, because the norm equation
+$a^2+ab\tau+b^2p=\ell$ has no small solutions.  The $3$- and
+$5$-isogenies are ramified and return to $E$ in cycles.  The
+isogeny graph structure is consistent with the norm-form
+analysis and gives no scalar relation.
+
+The $5$-isogeny cycle returns to $E$ after two steps, and the
+$3$-isogeny cycle after three steps.  Both are ramified-prime
+structures.  Split primes lead to distinct curves and do not
+return in small cycles.  The isogeny graph is consistent with
+the discriminant and norm-form analysis.

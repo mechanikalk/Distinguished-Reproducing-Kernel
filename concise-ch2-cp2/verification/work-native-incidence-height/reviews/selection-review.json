@@ -1,0 +1,107 @@
+{
+  "status": "Independent incidence height selection, joint recovery and partner review passed",
+  "unresolved": [],
+  "findings": [
+    "WithinHeight requires a reachable reading for every observed label at every recognized unit. FillsHeight rules out each such reading while any member of its family can be narrowed. Alone it allows unreachable labels. The two predicates supply no unit or diagonal label by themselves. With an OrbitSource, unit_only identifies the unit and the two tests put every observed diagonal label in HeightTable.",
+    "unit_suffices needs only inclusion of the observed unit diagonal in the constructed one, given an OrbitSource. The expansion supplies live diagonal witnesses. Forward inclusion transports a path to height evolution. Reverse inclusion uses the constructed table's unique diagonal value to transport the stop condition back to the original path. Neither direction assumes that K is single valued.",
+    "stage_cases assumes an OrbitSource and arithmetic witnesses h = e + e, a = h times h and b = a times h. Its invariant allows e, h, a, or b with a terminal family in the last case. height_gap uses a spine and anchor to separate b from all three earlier values. Thus agreement with HeightTable excludes early labels and gives reachability. joint_height proves necessity and sufficiency of both tests under the source hypothesis.",
+    "With an OrbitSource, height_dual and height_orbit identify the constructed table with the positive dual and the orbit table. The conjunction of the two tests is equivalent to ReturnsAt for K. The projected table itself satisfies ReturnsAt from the source alone. joint_height_iff requires ProbeFrame, DistinctAxis, absence of a Box, the path equation stopped at K e e and both tests. height_equation_iff keeps the first three conditions and uses a path equation stopped at HeightTable K e e. whole_joint_height still requires existence of source marks.",
+    "HeightPartner reverses the second argument by intrinsic addition and uses a separate origin case alongside symmetry inversion. Under an OrbitSource it agrees with ChartPartner and the negative dual. HeightTable and HeightPartner form a pair without either test on K. For the input K itself, joint_partners_iff characterizes Partners K L e f o by the orbit source, both tests on K and pointwise agreement of L with HeightPartner K.",
+    "joint_height_recovery takes all six input hypotheses. It yields IntrinsicChart, pointwise agreement, preservation of links, idempotence up to agreement, conditional uniqueness and two verified propositions. The competitor is on the same type, shares the unit e, has equivalent links and satisfies its own orbit source and both tests. Its other marks may vary. height_unique alone compares such a competitor with HeightTable K without imposing either test on K.",
+    "output_readback concerns T = HeightTable K. Its verified propositions express the six conditions on T, its fixed point property and its own verification equivalence. This does not provide a decision procedure for arbitrary propositions. independent_bounds gives two witnesses conditional on a source. They retain the marks, links, Transport, Coupled and LinkedPair tests. Each satisfies exactly one height test and fails ReturnsAt at the given marks. This is relative independence and supplies no unconditional existence theorem for a source."
+  ],
+  "verification": {
+    "mode": "Read the five assigned sources and checked the recorded strict builds, fresh compilation log, theorem and owner inventories, proof dependencies and three empty kernel replays. No rebuild.",
+    "modules": 5,
+    "theorems": 25,
+    "definitions": 3,
+    "structures": 0,
+    "generated_matchers": 1,
+    "empty_owner_axiom_lists": 29,
+    "strict_log_axiom_reports": 28,
+    "direct_dependency_hashes_including_Init": 15,
+    "distinct_direct_dependencies": 11,
+    "latest_attempts": {
+      "NativeIncidenceHeightBounds.lean": "0002",
+      "NativeIncidenceHeightDual.lean": "0003",
+      "NativeIncidenceHeightEntry.lean": "0003",
+      "NativeIncidenceHeightSelection.lean": "0004",
+      "NativeIncidenceHeightTests.lean": "0003"
+    },
+    "selection_dependency_union": 3417,
+    "selection_project_dependencies": 3321,
+    "selection_dependency_modules": 638,
+    "dependencies_including_root": {
+      "OrbitSource.stage_cases": 841,
+      "height_gap": 481,
+      "OrbitSource.full_of_fixed": 1036,
+      "OrbitSource.within_of_fixed": 939,
+      "OrbitSource.joint_height": 1060,
+      "OrbitSource.height_volume": 2389,
+      "OrbitSource.height_opposite": 2426,
+      "OrbitSource.height_negative": 2428,
+      "OrbitSource.height_partners": 2483,
+      "OrbitSource.joint_partners": 3074,
+      "joint_partners_iff": 3077,
+      "OrbitSource.height_unique": 1082,
+      "joint_height_recovery": 1337,
+      "OrbitSource.output_readback": 3108,
+      "OrbitSource.independent_bounds": 3190,
+      "OrbitSource.height_dual": 1003,
+      "OrbitSource.height_orbit": 2783,
+      "OrbitSource.height_iff": 3020,
+      "OrbitSource.bounds_iff": 3036,
+      "OrbitSource.height_output": 2835,
+      "joint_height_iff": 3049,
+      "height_equation_iff": 3051,
+      "whole_joint_height": 3058,
+      "OrbitSource.unit_suffices": 1051,
+      "OrbitSource.height_sufficient": 1054
+    },
+    "definitions_including_root": {
+      "HeightPartner": 43,
+      "WithinHeight": 37,
+      "FillsHeight": 37
+    },
+    "kernel_replays": {
+      "initial": {
+        "roots": 7,
+        "submitted": 45,
+        "inductives": 8,
+        "extra_recursors": 8,
+        "checked_size": 53,
+        "assigned_declarations": 3
+      },
+      "intrinsic": {
+        "roots": 1,
+        "submitted": 1337,
+        "inductives": 34,
+        "extra_recursors": 29,
+        "checked_size": 1366,
+        "assigned_declarations": 6
+      },
+      "all": {
+        "roots": 120,
+        "submitted": 3935,
+        "inductives": 69,
+        "extra_recursors": 59,
+        "checked_size": 3994,
+        "assigned_declarations": 29
+      }
+    },
+    "checks": [
+      "Checked each recorded strict command with warningAsError, compiler hash, source snapshot, working directory, search order, direct import resolutions and hashes, archived and active artifacts, unchanged inputs, log hashes and successful exit. Both audit collectors passed at 0002. The fresh log records strict compilation of all 20 modules and both inventory matches.",
+      "Matched the explicit theorem names, line numbers, elaborated statements and empty axiom lists with the index and owner rows. Every explicit declaration appears once in each corresponding strict and fresh axiom log. All 29 owner rows agree with the transitive inventory, including the generated matcher for OrbitSource.joint_partners. The audit import list omits Mathlib and Drk.",
+      "Checked the 25 theorem closures against their boundary fingerprints, project subsets, required dependencies and excluded paths. The union omits Nat, Int, List, Float, Rat and Classical. Nine of the 25 closures also omit Bool. The intrinsic proof uses AxisCover, Direction.Sweep and BitCoverage. Its closure omits Cube, Dual, DualTests, Scan, JointStop, OrbitTable, ReturnsAt and WholeComparison. The positive and negative dual comparisons are separate proofs.",
+      "Matched the three recorded runs with their roots, closure unions, inductives, additional recursors, checked sizes and both replay logs. Initial sizes, import counts and trust levels were all zero. The inventory contains no axiom, quotient or opaque declaration. The seven-definition replay includes all three group definitions. The sole intrinsic root joint_height_recovery uses WithinHeight, FillsHeight, unit_suffices, height_sufficient and height_unique from this group. The 120-proof replay covers all 29 assigned declarations.",
+      "Compared this group with the archived snapshot. The only source change is the new import of NativeIncidenceHeightDimension in Entry. The four Entry theorem locations moved by one line. All 25 theorem statements and proof dependency sets are unchanged. Neither NativeIncidenceHeightDimension nor NativeIncidenceHeightState supplies any declaration to these proofs. The definition and intrinsic replays are unchanged. The complete replay adds 12 theorem roots from those two modules."
+    ]
+  },
+  "reviewed_files": {
+    "NativeIncidenceHeightBounds.lean": "bf1907a867e49e208956a2bce217e170a935221e010fc33b4d3a3391254b704e",
+    "NativeIncidenceHeightDual.lean": "f8ecbea9c4980bb3ac975bc3dc3772e8a85367ebcde33f0f69a74c6d3f672e82",
+    "NativeIncidenceHeightEntry.lean": "ab075c479983500e61c4f1b1fc892c2083708ea96a666cd16f9b4bc0682755cb",
+    "NativeIncidenceHeightSelection.lean": "c834b49d8436a63a55e1fb6c704e5d5b8b0c8f1a548d92b096650e839223eaa0",
+    "NativeIncidenceHeightTests.lean": "239120660561efa3e944f6911bbfbe86a60637acf9077b5e72baf356b8b7e3e8"
+  }
+}

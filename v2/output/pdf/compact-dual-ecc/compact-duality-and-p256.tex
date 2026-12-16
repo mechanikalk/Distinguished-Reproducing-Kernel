@@ -103,6 +103,7 @@ Can a symmetry visible in a larger space become a simple operation on one ellipt
 We follow this question from the coefficient $-3$ in P-256 to three different constructions.
 A reciprocal cubic organizes horizontal chords and predicts when the difference of two chord partners lands on the quadratic twist.
 Cyclically ordered chords lead to a K3 surface whose horizontal fiber is the Hessian companion of the original curve.
+An explicit rational $3$-isogeny leads to a Hesse parameterization with a universal norm identity and a parameter-generation fingerprint for P-256.
 On the $3$-adic Tate module, the full family of order-three operators carries a Frobenius action with eighteen persistent angular classes in each fixed nonzero norm fiber of a marked chart.
 
 A second line of inquiry uses the complex hyperbolic ball $\CH^2$ and its compact dual $\CP^2$ to encode the finite point set. The seventy-mode construction has an exact inverse for its signed parameter using only two modes. We prove a general rigidity statement for rational moment coordinates and give degree bounds for two kinds of scalar readout. These results distinguish preservation of information from preservation of the group law and from the cost of inverting an encoding.
@@ -123,7 +124,7 @@ A second line of inquiry uses the complex hyperbolic ball $\CH^2$ and its compac
 \vspace{6pt}
 
 \hd{Guide to the paper.}
-Sections~\ref{sec:duality}--\ref{sec:period} develop the geometry of the order-three symmetry.
+Sections~\ref{sec:duality}--\ref{sec:period} develop the geometry of the order-three symmetry, including an explicit isogeny, its Hesse norm pair and the chord-lift closure.
 Sections~\ref{sec:pencil}--\ref{sec:metric} examine what a tower of torsion operators retains.
 Sections~\ref{sec:ball}--\ref{sec:degree} study the complex encodings and their inverses.
 The closing sections give open problems, proof status and a reproducibility guide.
@@ -294,6 +295,164 @@ For integer rows this gives $S=-(a^2-ac+c^2)$ and $S/d=-1/2$. In general,
 \]
 for nonzero rows, by the same field obstruction. Thus the normalized return cannot have order three. For the row $(1,-1)$ the unnormalized return is $[-3]$. This value appears again in the geometry of oriented chords.
 \ev{Lean evidence}{PrimeEndomorphismP256 proves the norm minimum. PrimeJacobianCM, PrimeJacobianCompression and PrimeJacobianSharp treat the row identities. The endomorphism-algebra interpretation is external. Algebraic degree alone supplies no running-time estimate.}
+
+\partpage{I \enspace Chords and covers}{An explicit isogeny and its Hesse norm pair}\label{sec:isogeny}
+The chord and Jacobian constructions in Sections~\ref{sec:jac}--\ref{sec:glue} are algebraic. We now make one of their isogenies completely explicit and follow the resulting Hesse parameter. This computation is independent of the Lean development: it uses finite-field arithmetic, and the conclusions are bounded by the degree of the models tested.
+
+\sh{The rational $3$-isogeny}
+For $E:y^2=x^3-3x+b$, the $3$-division polynomial is
+\[
+ \psi_3(x)=3x^4-18x^2+12bx-9.
+\]
+It has exactly one root in $\fp$,
+\[
+ r=\texttt{0xEFDDE3B32872A9EFFCF3B94CB73AA7B39F9683ECE9121B9852167F4E3DA609B}.
+\]
+The remaining factor is an irreducible cubic. Since $f(r)=r^3-3r+b$ is a nonsquare, the corresponding $3$-torsion point is $(r,s)\in E(\F_{p^2})$ with $s^2=f(r)$. Frobenius sends $s$ to $-s$, so the kernel $\{O,(r,s),(r,-s)\}$ is rational. Velu's formulas give the codomain
+\[
+ \begin{aligned}
+ E'&:Y^2=X^3+a'X+b',\\
+ a'&=69813713139673779928897632679399297923312904910852909497923264316660085700227,\\
+ b'&=46459849483693785433638644630303853891775023127090599264446658487217616473547.
+ \end{aligned}
+\]
+On sample points the map is additive, $[n]\phi(G)=O$, and a second isogeny followed by an isomorphism gives $\widehat\phi\circ\phi=[3]$. Thus the isogeny cycle computes tripling; it is not an order-three endomorphism. The codomain has $a'\ne-3$, so the isogeny also loses the tangent factorization that motivated the inquiry.
+
+\sh{A general norm identity for the Hesse parameterization}
+The Hesse family and its $j$-invariant are
+\[
+ H(\mu):X^3+Y^3+Z^3=3\mu XYZ,\qquad
+ j(H(\mu))=27\mu^3\left(\frac{\mu^3+8}{\mu^3-1}\right)^3 .
+\]
+For a short Weierstrass curve, $j(E)=6912a^3/(4a^3+27b^2)$. Putting $t^3=j(E)/27$ gives the universal quartic
+\[
+ f_t(\mu)=\mu^4-t\mu^3+8\mu+t=0.
+\]
+The coefficients $a,b$ have disappeared: they enter only through $t$. If $t$ lies in a nontrivial Frobenius eigenspace, $t^p=\omega t$ or $t^p=\omega^2t$, the roots lie in $\F_{p^3}$. The two distinct norms $N(\mu)=\mu^{1+p+p^2}$ in $\fp$ satisfy
+\[
+ \boxed{(N_a-1)(N_b-1)=f_t(1)=9,}\qquad
+ N_aN_b=S+8,\qquad N_a-N_b=\sqrt{(S-8)(S+4)},
+\]
+where $S=N_a+N_b$. The identity is a property of the Hesse quartic, not of $a=-3$; small-prime tests with arbitrary $a,b$ gave the same value. It is not universal across all eigenspaces: for $t\in\fp$, one test gave $(N_a-1)(N_b-1)=-4$.
+
+\sh{The P-256 values}
+The correct isogenous codomain has
+{\small
+\[
+ \begin{aligned}
+ j(E')={}&60359795834994757875819835712620686501669024665003573244969414519504858434740,\\
+ \chi(j(E'))={}&-1,\\
+ j(E')^{(p-1)/3}={}&\omega^2.
+ \end{aligned}
+\]
+}
+Hence its Hesse model is over $\F_{p^3}$, not $\F_{p^2}$; the short-form Hesse curve is a quadratic twist of $E'$ over $\F_{p^3}$ and the isomorphism uses $\F_{p^6}$. The norms are
+{\small
+\[
+ N_a=\texttt{43927014343743534200090480871435144343949344570061154141496331064872719963280},
+\]
+\[
+ N_b=\texttt{39155103016024764950841645600448906133706058418909521593377591165949252942799}.
+\]
+}
+They satisfy $(N_a-1)(N_b-1)=9$ and
+{\small
+\[
+ \begin{aligned}
+ S&=N_a+N_b\\
+ &=\texttt{83082117359768299150932126471884050477655402988970675734873922230821972906079}.
+ \end{aligned}
+\]
+}
+which is a sixth power, while $S-8$ and $S+4$ are nonsquares. The sixth roots of $S$ are full-size field elements; none was a small power of $2,3,5,7,b,C,b\pm C,bC$ through exponent $2{,}000{,}000$. For the original curve the corresponding norm sum is
+{\small
+\[
+ S_{\mathrm{orig}}=\texttt{112826740404997863191890253607672516011389261290135159276660246737587483233874}.
+\]
+}
+which is a $10$th power but not a sixth power.
+
+\sh{A parameter-generation fingerprint}
+Write $\chi_q(S)=S^{(p-1)/q}$ for prime $q\mid p-1$. Prime-power conditions are independent characters and composite powers are their conjunctions. For P-256,
+\[
+ b^2-4=C^6,\qquad \chi(b-2)=\chi(b+2)=-1,
+\]
+with
+{\small
+\[
+ C=\texttt{26793394747384301176816197482992819680445815685675400079375036076621395266004}.
+\]
+}
+The isogenous $S$ satisfies $\chi_2=\chi_3=1$, hence is a sixth power; the original $S$ satisfies $\chi_2=\chi_5=1$ but $\chi_3\ne1$, hence has maximal power $10$. Among the NIST prime curves, the combined conditions distinguish P-256:
+\begin{center}\smalltab
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Curve & Obstruction or difference\\\midrule
+P-224 & $b^2-4$ is not a sixth power.\\
+P-256 & The full combination above.\\
+P-384 & $p\equiv2\pmod3$; $b^2-4$ is not a sixth power.\\
+P-521 & $b^2-4$ is a sixth power, but $b-2$ and $b+2$ are squares.\\
+secp256k1 & $j=0$, the trivial-eigenspace case; $a=0$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+This is a structural fingerprint, not evidence of deliberate parameter selection. The standard generation process is public, and the conditions may be accidental.
+
+\sh{Bounded dynamic tests}
+For the Hesse parameter $\mu(P)=(x^3+y^3+1)/(3xy)$ on the isogenous curve, tested on $\phi([k]G)$ for $k\le500$ and on random points, no low-degree rational dynamics were found:
+\begin{center}\smalltab
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Test & Result\\\midrule
+Translation $\mu([k+1]G)=T(\mu([k]G))$ & No rational $T$ of degree $\le4$.\\
+Doubling $\mu([2]P)=T(\mu(P))$ & No rational $T$ of degree $\le8$.\\
+Group law $\mu(P+Q)=F(\mu(P),\mu(Q))$ & No bilinear or bidegree-$\le3$ rational $F$.\\
+Seven alternative linear embeddings & No translation map of degree $\le3$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+These are bounded negative results, not proofs that no higher-degree map exists. They do show that a change of model alone does not supply a scalar-compatible torus action.
+\ev{Evidence status}{The isogeny, norms, character conditions and negative fits are direct finite-field computations from the exploration. The general norm identity is supported by the Hesse quartic and small-prime tests; it is not one of the archived Lean declarations. No key-recovery speedup follows from these results.}
+
+\partpage{I \enspace Chords and covers}{The chord lift and its closure}\label{sec:torus}
+There is a second exact coordinate on the same curve. For $P=(x,y)$ write $D=y^2-b=x^3-3x$. Then
+\[
+ D^2-4=(x^2-1)^2(x^2-4).
+\]
+When $s(x)=\chi(x^2-4)=1$, choose $s^2=x^2-4$ and set $z=(x+s)/2$. The chord lift satisfies
+\[
+ z+z^{-1}=x,\qquad y^2=z^3+z^{-3}+b.
+\]
+The horizontal partners have a particularly simple form. Since $4-(z+z^{-1})^2=-(z-z^{-1})^2$ and $\delta^2=-3$ with $\delta\in\fp$, the two partners are
+\[
+ x_2=\frac{(\delta-1)z+(-\delta-1)z^{-1}}2,\qquad
+ x_3=\frac{(-\delta-1)z+(\delta-1)z^{-1}}2.
+\]
+They are exactly $x(\omega z)$ and $x(\omega^2z)$ for $\omega^3=1$, and the three points sum to the identity:
+\[
+ P(z)+P(\omega z)+P(\omega^2z)=O,\qquad P(z)=(z+z^{-1},y).
+\]
+The torus factorization behind this identity is also explicit. For the conic $u^2+uv+v^2=3$, put $\delta=\omega^2-\omega$ and
+\[
+ u=\frac{\omega^2z-3\omega z^{-1}}{\delta},\qquad
+ v=\frac{z-3z^{-1}}{\delta}.
+\]
+Then
+\[
+ u^3-3u+b=\frac{z^6-3b\delta z^3-27}{\delta^3z^3}
+ =\frac{(z^3-r_1)(z^3-r_2)}{\delta^3z^3},
+\]
+where
+\[
+ r_{1,2}=\frac{3\delta}{2}\bigl(b\pm\sqrt{b^2-4}\bigr).
+\]
+For P-256, $b^2-4$ and $-3$ are squares, so $r_1,r_2\in\fp$ and the factorization is over $\fp$.
+
+\sh{Closure is not target reduction}
+The closed factor-base experiment used $120$ points in $40$ blocks $\{P(z),P(\omega z),P(\omega^2z)\}$. Each block gives one exact relation among the three unknown discrete logs. The relation matrix had rank $40$, leaving nullity $80$. The points themselves were random torus points, not known multiples of $G$.
+
+This is the precise limitation. The torus gives closure under chord partners, but it does not express the target's torus coordinate $z([k]G)$ in terms of $z(G)$ or of $k$. A relation among factor-base points is useful only after a target-reduction step writes $[k]G$ in terms of them. No such step has been found.
+\ev{Evidence status}{Direct finite-field computations from the exploration. The horizontal chord identity, the factorization and the rank-$40$ experiment are exact for the tested inputs. The missing target reduction is an algorithmic gap, not a proved impossibility.}
 
 \partpage{I \enspace Chords and covers}{The gluing hidden by the isogeny}\label{sec:glue}
 The symbol $\sim$ in $\Jac(C)\sim E^2\times B$ suppresses a small kernel. Recovering it clarifies why $3$-torsion keeps appearing even though $\A$ has no nonzero points of order three.
@@ -676,6 +835,8 @@ The coefficient $-3$ led us to three operations of order three. Their common pol
 \toprule
 Setting & What survives & What limits the inference\\\midrule
 Ordered chords on $E^2$ & Rotation and a two-step return by $[-3]$ on the quotient & Forgetting the ordering destroys the rotation itself.\\[2pt]
+Explicit $3$-isogeny and Hesse model & Universal norm identity $(N_a-1)(N_b-1)=9$ and a P-256 power-residue fingerprint & The norm pair is a curve invariant, not a function of the scalar $k$.\\[2pt]
+Chord-lift torus & Exact closure $P(z)+P(\omega z)+P(\omega^2z)=O$ & Closure among unknown logs does not reduce the target $[k]G$.\\[2pt]
 Finite group $\A$ & Two inverse scalar actions of order three & Each traverses exactly the same triples. The scalar is built into the projection.\\[2pt]
 Tate module $T_3E$ & Two distinguished compatible orientations & A local endomorphism need not be an algebraic endomorphism of $E$.\\[2pt]
 Complex K3 periods & A disk and a compact conic & The period parameter varies a marked complex family.\\[2pt]
@@ -693,7 +854,9 @@ There is a direct way to isolate the information in this symmetry. Exchange the 
 \hd{Separate the intrinsic geometry from the chart.} Determine which separation and conditioning estimates survive a change of projective frame or a change of normalization. The two-mode ratio is scale invariant. The numerical error bound in Section~\ref{sec:rigid} depends on a chosen representative.
 
 \hd{Sharpen the algebraic bounds.} Determine the minimal interpolation degrees in Proposition~\ref{prop:cost}, especially for ordinary representatives with the identity omitted. The obstruction from parity and the one from field automorphisms apply to different targets.
-\ev{Conclusion}{Compact duality supplies explicit probes, a useful conic and a way to compare symmetry across models. The present results establish neither efficient inversion of the complete composition nor a general computational lower bound. No improvement over Pollard's rho follows.}
+
+\hd{Find a target reduction for the chord lift.} The torus relations are exact and closed under chord partners. A useful relation-based method would need a computable expression for $z([k]G)$ in terms of known multiples of $G$, or a different construction that puts the target in the span of the factor base.
+\ev{Conclusion}{Compact duality supplies explicit probes, a useful conic and a way to compare symmetry across models. The explicit isogeny, Hesse norm relation and chord-lift closure are exact, but no scalar-compatible dynamic map or target reduction has been found. The present results establish neither efficient inversion of the complete composition nor a general computational lower bound. No improvement over Pollard's rho follows.}
 
 \partpage{IV \enspace Synthesis}{Verification and replication}\label{sec:audit}
 The companion project collects 222 local Lean modules from eighteen earlier builds. The combined project was built with Lean and mathlib 4.29.1 with warnings treated as errors. Its 1,063 axiom reports list only propositional extensionality, classical choice and quotient soundness when axioms are used. These are checks of the displayed Lean declarations. They do not certify the mathematical interpretation of a hypothesis supplied to a theorem.
@@ -707,6 +870,7 @@ Claim & Module or declaration & Scope\\\midrule
 Generator and cardinality & PrimeTransportGenerator, PrimeTransportCard & Actual nonsingular point group over the stated field.\\
 Twist count and chord selection & PrimeTransitionCount, PrimeHorizontalSelector & Character sums and the two-point obstruction.\\
 Jacobian factors and K3 & PrimeJacobianGluing, PrimeK3Count & Algebraic implications given the geometric input.\\
+Explicit isogeny and chord lift & Finite-field computations in Sections~\ref{sec:isogeny} and \ref{sec:torus} & Direct exploration, not archived Lean.\\
 Marked operators & PrimeTowerFixed, PrimeFamilyP256 & Matrices, valuations and reachability at finite precision.\\
 Dimension thresholds & PrimePlane, PrimeTight, PrimeSeventyPeriod & Each theorem has its own action and coordinate field.\\
 Exact parameter & PrimeReadoutPair, \texttt{two\_modes} & All points, all nonzero scales, fixed length 70.\\
@@ -718,6 +882,8 @@ Rational moment rigidity & Theorem~\ref{thm:rigid} of this paper & General argum
 
 \sh{Independent finite checks}
 Eight Python programs use integer or finite-ring arithmetic. The twist check covers 24 small fields. The K3 check covers 21,600 fibers in 330 eligible pencils over 11 fields, and separately matches 452 bad directions with flexes in excluded pencils. The full marked family at $3^6$ has 472,392 matrices. In one distinguished reduction, its 59,049 operators split into 3 fixed points, 728 cycles of length 3, 1,944 of length 9 and 1,458 of length 27. This tests the formulas at finite levels.
+
+The later exploration adds direct P-256 computations: the rational $3$-isogeny and its codomain, the Hesse norm pair and character conditions, the parameter-generation comparison, the bounded rational-dynamics fits, and the closed chord-lift relation matrix of rank $40$ on $120$ points. These are reported in Sections~\ref{sec:isogeny} and \ref{sec:torus}; they are not part of the archived Lean build.
 
 \hd{Replication.} In the extracted archive, run \texttt{lake exe cache get} and \texttt{lake build} from \texttt{Proofs}. The scripts in \texttt{Checks} run with Python 3.10 or later. Their recorded outputs, the Lean build log and checksums are included. The manuscript is a single \LaTeX{} file with inline vector drawings and bibliography. Compile it twice with pdf\LaTeX{}.
 \ev{Reading convention}{Finite tests record coverage. The K3 resolution, Jacobian geometry and monodromy argument are outside the scope of the Lean build.}
