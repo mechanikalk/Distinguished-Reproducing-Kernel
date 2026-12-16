@@ -1,0 +1,387 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=435pt,textheight=634pt,top=81pt,headheight=15pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxtext,newpxmath}
+\usepackage[final,tracking=true]{microtype}
+\usepackage{enumitem,fancyhdr,xcolor}
+\usepackage[bookmarksnumbered=true,hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact Return and the Reconstruction of a Hermitian Plane},pdfsubject={The compact-dual problem for complex hyperbolic and complex projective geometry},pdfauthor={}}
+\definecolor{ink}{HTML}{193D50}
+\definecolor{lead}{HTML}{3B545D}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\running}[1]{\fancyhead[L]{\color{lead}\footnotesize\textsc{\textls[75]{Exact return and Hermitian geometry}}}\fancyhead[R]{\footnotesize\color{lead}\itshape #1\hspace{1.35em}\textup{\thepage}}}
+\fancypagestyle{opening}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.16em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\skip\footins}{13pt plus 2pt}
+\setlength{\footnotesep}{9pt}
+\raggedbottom
+\linespread{1.085}
+\newcommand{\secpage}[2]{\newpage\running{#1}\section{#2}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-13pt plus -1pt minus -1pt}{7pt}{\color{ink}\fontsize{15}{18}\selectfont\bfseries}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\makeatother
+\newcommand{\topic}[1]{\par\addvspace{7pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\result}[2]{\par\addvspace{8pt}\noindent\textbf{\color{ink}Theorem #1}\enspace\textit{(#2).}\enspace\ignorespaces}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\CP}{\mathbb{CP}^{2}}
+\newcommand{\CH}{\mathbb{CH}^{2}}
+\newcommand{\Rows}{\mathsf{Rows}}
+\newcommand{\Links}{\mathcal L}
+\newcommand{\ax}[1]{A_{#1}}
+\newcommand{\mov}[3]{#1\mathrel{\xrightarrow{\;#2\;}}#3}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cK}{K_{\mathrm c}}
+\newcommand{\hK}{K_{\mathrm h}}
+\newcommand{\rc}{\operatorname{rcp}}
+\newcommand{\adj}{^{*}}
+\newcommand{\Pair}{\operatorname{Pair}}
+\newcommand{\Tr}{\operatorname{Turn}}
+\newcommand{\Const}{\operatorname{Const}}
+\newcommand{\knot}{\mathcal K}
+\newcommand{\record}{\operatorname{Rec}}
+\newcommand{\code}[1]{{\ttfamily\small #1}}
+\begin{document}
+\fontsize{11.45}{13.65}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\thispagestyle{opening}
+\pdfbookmark[1]{Abstract}{abstract}
+\begin{center}
+{\fontsize{22.4}{25.9}\selectfont\bfseries\color{ink}
+Exact Return and the Reconstruction\\[2pt] of a Hermitian Plane\par}
+\vspace{7pt}
+{\large\itshape The compact-dual problem for \(\CH\) and \(\CP\)\par}
+\end{center}
+\vspace{3pt}
+
+\begingroup
+\small
+\leftskip=15pt\rightskip=15pt
+\noindent\textsc{\textls[70]{Abstract.}}\enspace
+We study the recovery of a Hermitian plane from a single level
+of its pairing. We give a condition on a binary relation under which the
+rows of its contact table form a two-dimensional space over a commutative
+field with a nontrivial involution. The relation determines an anisotropic Hermitian
+pairing relative to a choice of marks. From this pairing we construct two
+comparison tables. One of them recovers the input relation, from which
+both tables can be reconstructed entry by entry. The Lean proof leaves open which further constraints
+select the complex numbers and the analytic compact dual.
+\par\endgroup
+
+\section{What returns when a state changes?}
+
+A quarter turn moves every nonzero vector in a Euclidean plane. Turn two
+vectors together and their inner product stays fixed. Imagine writing all
+these inner products in a table and moving the row and column labels by the
+same quarter turn. Every entry follows its labels without changing value.
+Could the relationships in the table supply the arithmetic used to write
+its entries?
+
+Write \(\knot(\Sigma)=K\) for the rule expressed by the relationships in a
+state \(\Sigma\). Exact return allows a change of state,
+\begin{equation}
+  T_K(\Sigma)=(K,\Sigma'),\qquad \knot(\Sigma')=\knot(\Sigma).
+  \label{state}
+\end{equation}
+The distinction between the rule and its symmetries matters here. A map
+\(g\) preserving \(K\) satisfies \(K(gx,gy)=K(x,y)\). Over the complex
+numbers, \(K\) and \(2K\) admit exactly the same such maps. A list of these
+maps alone cannot tell us which value to enter in a particular cell.
+
+We study a precise reconstruction question suggested by \eqref{state}.
+Keep just a relation \(Q(x,y)\), called \emph{contact}. For each \(x\),
+the complete list of answers \(Q(x,t)\) as \(t\) varies is its \emph{row}.
+Two names that agree on every test represent the same point. The task is
+to assign a value to each pair using rows of this very table as the values.
+An output can then serve as the input to another comparison.
+
+The compact dual suggests where to look. In affine coordinates, complex
+projective and complex hyperbolic geometry use the same Hermitian pairing
+\(h\). One comparison involves \(1+h\), the other \(1-h\). If the rows
+supply both the pairing and the arithmetic of its values, we can evaluate
+both expressions within the original table.
+
+The decisive test comes after reconstruction. Erase the original contact
+table, read contacts from the newly constructed values, and repeat the
+construction with the same marks. Do all the values return? We give a
+positive answer under the simultaneous incidence conditions of
+\S\ref{datum}. Whether a more primitive account of state change forces
+those conditions is a separate question.
+
+
+\secpage{Reading a comparison}{How a single level determines a value}
+\label{example}
+
+Work for a moment in \(\CC^2\), with unit vectors \(e=(1,0)\) and \(f=(0,1)\).
+Write
+\[
+ h(x,y)=x_1\overline{y_1}+x_2\overline{y_2},
+ \qquad Q(x,y)\ \Longleftrightarrow\ h(x,y)=1 .
+\]
+The table reports only whether \(h\) takes the value \(1\). For
+\(x=e+f\) and \(y=e+\ii f\), the answer is negative. It is also negative
+for \(e\) and \(f\). The single entry fails to distinguish an oblique
+pair from an orthogonal one.
+
+The rest of the table makes the distinction. Hold \(x\) fixed and let the
+second argument run through the multiples \(ty\). For the oblique pair,
+\[
+ Q(x,ty)\ \Longleftrightarrow\ (1-\ii)\overline t=1
+ \ \Longleftrightarrow\ t=\tfrac12(1-\ii).
+\]
+For the orthogonal pair no multiple succeeds. More generally, seek a
+point \(ae\) on the first axis whose answers reproduce the whole test,
+\begin{equation}
+   \text{for every }t,\qquad Q(x,ty)\ \Longleftrightarrow\ Q(ae,te).
+   \label{read}
+\end{equation}
+If \(h(x,y)\ne0\), the unique successful test fixes \(a=h(x,y)\).
+If every test fails, \(a=0\). In our example the answer to the original
+comparison is the row of \((1-\ii)e\). A single level can therefore carry a
+full scalar value, provided we can identify the test points \(ty\) and \(te\).
+
+\topic{The common object}
+The same \(h\) occurs in the two projective geometries. Represent a line
+in an affine chart by \(X=(x_1,x_2,1)\), and similarly for \(Y\).
+With these representatives the two forms are
+\[
+ \widehat h_+(X,Y)=h(x,y)+1,\qquad
+ \widehat h_-(X,Y)=h(x,y)-1 .
+\]
+In the second case the negative lines satisfy \(h(x,x)<1\), the ball model of \(\CH\).
+The positive form gives the affine chart of \(\CP\).
+Thus the contact test in this example is exactly the vanishing of the
+second form. Replacing \(y\) by \(-y\) gives the vanishing test for the first.
+This distinction of domains is essential. Inside the open ball
+\(\lvert h(x,y)\rvert<1\) by Cauchy--Schwarz, so the contact relation there
+would be empty. We use the full affine plane for reconstruction.
+
+\topic{An intrinsic measurement}
+For nonzero \(x,y\) the same readings give
+\begin{equation}
+ q(x,y)=
+ \frac{h(x,x)h(y,y)-h(x,y)h(y,x)}{h(x,x)h(y,y)}.
+ \label{spread}
+\end{equation}
+Independent rescaling of the two vectors cancels from this ratio.
+It is the projective quadrance of their lines, equivalently the spread of
+the two directions. For our oblique pair \(q=(4-2)/4=1/2\), whereas
+\(q(e,f)=1\).
+
+In \eqref{read} we borrowed multiplication to ask the questions. We now
+discard the coordinates and recover multiplication from contacts.
+
+
+\secpage{The relational datum}{The formal datum}
+\label{datum}
+
+Let \(X\) be a type of names and \(Q\) a binary relation on \(X\).
+Write \(x\sim y\) if \(Q(x,t)\leftrightarrow Q(y,t)\) for every \(t\).
+A row is \emph{blank} if it has no contacts. Define the direction of \(k\)
+and the agreement of two readings in that direction by
+\begin{align}
+ x\in A_k &\ \Longleftrightarrow\
+   x\sim k\ \lor\ \neg\exists t\,\bigl(Q(k,t)\land Q(x,t)\bigr), \label{direction}\\
+ x\equiv_k y &\ \Longleftrightarrow\
+   \forall t\in A_k,\ \bigl(Q(x,t)\leftrightarrow Q(y,t)\bigr). \label{same}
+\end{align}
+Write \(B_k(x)\) for \(\exists t\in A_k\,Q(x,t)\).
+In the example of \S\ref{example}, \(A_e\) is the line through \(e\).
+Indeed, if \(x\) and \(e\) are independent, the simultaneous equations
+\(h(x,t)=h(e,t)=1\) have a solution. For \(x=ae\) with \(a\ne1\) they are inconsistent,
+and \(e\) itself enters by row agreement.
+
+\topic{Admissible changes}
+An arrow \(\mov xUu\) means \(U(x,u)\). Each motion,
+turn or shift must be total and onto, so every name has both an incoming
+and an outgoing arrow. A \emph{motion} preserves membership
+in each \(A_k\) in both directions. Two motions \(H,J\) form a \emph{pair}
+when every \(\mov xHu\) and \(\mov yJv\) satisfy
+\begin{equation}
+                   Q(x,y)\ \Longrightarrow\ Q(u,v).
+                   \label{pair}
+\end{equation}
+A \emph{turn} \(D\) uses \(D\) on both arguments and requires equivalence
+of the two contacts. A \emph{shift} \(M\) carries \(x\equiv_k y\) to
+\(u\equiv_k v\) whenever \(\mov xMu\), \(\mov yMv\) and the row of \(k\)
+is not blank. Arrows need not be functions on names.
+
+\topic{Definition}
+The condition \(\Rows(Q)\) requires symmetry of \(Q\) and a single choice
+of \(e,o,f,M,D,P\) satisfying all four clauses below.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.15em,labelsep=0.55em,topsep=5pt,itemsep=5pt,parsep=0pt]
+\item \(M\) is a shift with \(\mov oMe\). The row of \(f\) misses
+\(A_e\), and \(D\) is a turn with \(\mov fDe\).
+\item For every \(\mov xMu\), either \(B_e(u)\) holds or we have \(Q(x,e)\)
+and one of two further conditions. Either \(x\in A_e\), or \(B_f(u)\)
+holds and some turn takes \(x\) into \(A_e\).
+\item There exist \(T,r,s\) such that \((P,T)\) is a pair,
+\(\mov ePr\), \(\mov sTe\), and \(r\not\sim s\).
+\item For each \(a\in A_e\), either \(a\sim o\) or there exist a pair
+\((H,J)\) and names \(i,u,v\) with
+\[
+ e\xrightarrow{H}i\xrightarrow{H}a,\qquad
+ e\xrightarrow{D}u\xrightarrow{H}v,\qquad i\xrightarrow{D}v .
+\]
+If \(Q(a,e)\), we require \(\mov a{H^2}e\). In addition, some
+\(b,c,d,z\) satisfy
+\begin{equation}
+ b\xrightarrow{J^2}e,\quad b\xrightarrow{P}c\xrightarrow{H^2}z,
+ \qquad d\xrightarrow{J^2}a,\quad d\xrightarrow{P}z .
+ \label{cycle}
+\end{equation}
+Here \(H^2\) and \(J^2\) denote two successive arrows.
+\end{enumerate}
+The pair in (iv) may vary with \(a\). The same \(P\) must work in
+every instance of \eqref{cycle}. This is how a test at one marked point
+constrains the order of multiplication throughout the axis. No scalar
+operation occurs in the condition.
+
+
+\secpage{Reconstruction}{From paired motions to a field}
+\label{recovery}
+
+In what follows, equality of points means agreement of rows. This
+convention allows the proof to work with all names of a point at once.
+
+\result{A}{Reconstruction}
+\emph{Suppose \(\Rows(Q)\) holds. The rows on \(A_e\) carry a commutative
+field \(F\) with zero \(o\), unit \(e\), and a nontrivial involution
+\(a\mapsto a\adj\). Every point has a unique expression \(ae+bf\) over
+\(F\). The test \eqref{read} defines an anisotropic Hermitian pairing}
+\begin{equation}
+  h(ae+bf,ce+df)=ac\adj+bd\adj .
+  \label{pairing}
+\end{equation}
+\emph{A scalar \(\iota\) with \(\iota^2=-1\) and
+\(\iota\adj=-\iota\) acts with order four on every nonzero row.}
+
+\topic{Where the operations come from}
+The first step proves that \(o\) has a blank row. Consider any total
+ternary relation \(S(x,y,z)\) with every blank row acting as a two-sided
+identity. Require that agreement of both inputs under \(\equiv_k\)
+imply agreement of any two outputs under \(\equiv_k\), for each nonblank
+reference \(k\). Define \(x+y=z\) by the existence of such an \(S\)
+relating \(x,y,z\). Translations along each direction, constructed from the
+simultaneous conditions, supply such relations. The proof shows that they agree on output
+rows and give an abelian group.
+
+For \(a\ne0\) on the axis, composing the pair in (iv) with itself
+supplies a pair \((H,J)\) with \(\mov eHa\).
+Read the two operations in opposite directions,
+\begin{equation}
+  ax=u\quad\text{from }\mov xHu,\qquad
+  a\adj=b\quad\text{from }\mov bJe .
+  \label{operations}
+\end{equation}
+Set \(0x=0\) and \(0\adj=0\). The readings are independent of the pair.
+Composition gives associativity, and reversing the arrows gives two-sided
+inverses for nonzero scalars. Both distributive laws and the identity
+\((ab)\adj=b\adj a\adj\) follow before commutativity.
+
+\topic{Why multiplication commutes}
+The coordinate calculation \eqref{pairing}
+works before commutativity is known. Reading the pair \((a,b),(1,1)\)
+in opposite orders gives the values \(a+b\) and \(a\adj+b\adj\).
+Interchanging arguments takes the adjoint, so
+\((a+b)\adj=a\adj+b\adj\). The return paths in \eqref{cycle} imply that \(P\) commutes on rows
+with the square of every first motion of a pair. By (iv) these squares
+reach every nonzero scalar from \(e\). This gives centrality of \(r\)
+and its partner reading \(s=r\adj\). The same paths yield normality
+\(aa\adj=a\adj a\) for every scalar.
+
+Here is the decisive cancellation. Expand normality for \(a+b\) and
+cancel the diagonal terms to get
+\[
+       ab\adj+ba\adj=b\adj a+a\adj b .
+\]
+Put \(U=ab\adj-b\adj a\) and \(V=a\adj b-ba\adj\). Repeat the expansion
+with \(ra\) in place of \(a\). Since \((ra)\adj=a\adj s\) and both
+\(r,s\) commute with every scalar, the calculations give
+\begin{equation}
+                 U=V,\qquad rU=sV .
+                 \label{cancel}
+\end{equation}
+Thus \((r-s)U=0\). Clause (iii) gives \(r\ne s\), so \(U=0\).
+As \(b\adj\) runs through
+all scalars, this proves commutativity. A trivial involution would identify the very
+readings that (iii) requires us to distinguish.
+
+
+\secpage{Exact return}{Recovering the relation from its values}
+\label{closure}
+
+Use the pairing of Theorem A to define two tables with values on the
+scalar axis. Write \(\rc(t)=t^{-1}\) for \(t\ne0\) and \(\rc(0)=0\).
+We choose the cubic responses
+\begin{equation}
+ \cK(x,y)=(1+h(x,y))^3,\qquad
+ \hK(x,y)=\rc\bigl((1-h(x,y))^3\bigr).
+ \label{responses}
+\end{equation}
+Thus \(\hK(x,y)=\rc(\cK(-x,y))\). Extending the reciprocal at zero
+lets us test the entire plane, including pairs outside the hyperbolic ball.
+
+For either table let \(K(x,y,z)\) mean that \(z\) is an output name.
+The following test uses the table alone, without a distinguished zero.
+\begin{align}
+ E_K(x,y)&\ \Longleftrightarrow\
+   \exists z,w\,\bigl(K(x,y,z)\land\forall t\,K(z,t,w)\bigr),\nonumber\\
+ \Links(K)(x,y)&\ \Longleftrightarrow\ E_K(x,y)\lor E_K(y,x).
+ \label{links}
+\end{align}
+In words, the output of the first comparison must itself have a constant
+row in the same table.
+
+\result{B}{Exact return}
+\emph{Set \(Q^\vee(x,y)=Q(x,-y)\). Under \(\Rows(Q)\) the relations
+decoded from \eqref{responses} satisfy}
+\begin{equation}
+ \bigl(\Links(\cK),\Links(\hK)\bigr)=
+ \begin{cases}
+    (Q^\vee,Q) & \text{if }Q(e,e),\\
+    (Q,Q^\vee) & \text{otherwise}.
+ \end{cases}
+ \label{recover}
+\end{equation}
+\emph{Reconstruction from the indicated copy of \(Q\), with the original
+marks, reproduces both tables at every triple of names.}
+
+\begin{proof}
+The zero row gives the same unit name \(e\) in every column of both tables. Conversely,
+a constant row must have value \(1\) by evaluation at \(o\). By anisotropy a nonzero
+row \(z\) satisfies \(h(z,z)\ne0\). By scaling the second argument one
+can therefore make \(h(z,t)\) equal to either \(1\) or \(-1\).
+Each table then has a zero somewhere in that row, ruling out constancy.
+Thus \eqref{links} detects precisely the zero outputs.
+
+These occur at \(h=-1\) and \(h=1\), respectively. The scalar contact
+test gives \(Q(x,y)\leftrightarrow Q(h(x,y)e,e)\), and the only scalar row contacting \(e\) is \(e\) if \(Q(e,e)\)
+and \(-e\) otherwise. This gives \eqref{recover}.
+Pointwise equivalence preserves every test in \S\ref{datum}, hence the
+same witnesses, operations and output predicates on reevaluation.
+\end{proof}
+
+\topic{What the return establishes}
+The exponent in \eqref{responses} matters for the values. It is invisible
+to the zero test. Over a field, replacing the cube by any positive integral
+power leaves the zero sets unchanged. Selecting the cubic requires an
+argument sensitive to the nonzero values as well.
+
+The construction can also record its own recovery rule. For a solution
+as above, writing a proposition \(Z\) to both tables and reading it back
+gives \(\record_{\cK}(\record_{\hK}(Z))\leftrightarrow Z\).
+Here a record certifies a reading at the unit. The equivalence preserves
+every premise of the recorded theorem.\footnote{The direct Lean replay covers 494 theorems in an initially
+empty kernel at trust level zero. It uses no Mathlib declarations or
+additional axioms. The main results are \texttt{ah\_arithmetic},
+\texttt{ah\_geometry}, \texttt{au\_iff} and \texttt{au\_return}.}
+\end{document}

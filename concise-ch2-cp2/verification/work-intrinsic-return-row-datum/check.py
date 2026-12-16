@@ -1,0 +1,163 @@
+"""Offline consistency checks. Use replay.py or isolated.py for kernel checks."""
+from replay import (ROOT, BASE, NS, INHERITED, checked_input, declarations, modules,
+                    scopes, require, sha)
+import argparse, gzip, json, subprocess, sys, re, collections
+
+def read():
+    d=json.load(gzip.open(ROOT/'audit.json.gz'))
+    entries={r[0]:r for r in d['entries']}
+    members=set(d['members'])
+    local=declarations()
+    own={n for n,(m,k) in local.items() if m not in INHERITED}
+    prior=json.load(gzip.open(BASE/'audit.json.gz'))
+    inherited=set(prior['members'])
+    require(all(r==entries[r[0]] for r in prior['entries']),'Changed prior type, owner, kind or edges')
+    require(sha(BASE/'ReturnSingleInput.lean')=='9998cc0f028955010bfe0eca93e887ce11e632dad8b19b391389babf66b932ec','Changed standalone input')
+    require(checked_input()==(ROOT/'replay-input.txt').read_text(),'Changed replay program')
+    log=(ROOT/'replay.log').read_text().splitlines()
+    require(log==["'"+n+"' does not depend on any axioms" for n in local]+[
+        'Corrupted proof rejected',
+        'Verified '+str(len(members))+' arbitrary recording chains under rw_solution',
+        'Verified '+str(len(members))+' paired memberships under rf_solution for all n and m'],
+        'Axiom, negative control or recording evidence incomplete')
+    require(d['trust']==0 and len(entries)==len(d['entries'])==12805,'Replay scope')
+    require(len(set(d['generated']))==len(d['generated'])==106 and
+            set(d['generated']).isdisjoint(entries),'Unexpected additional recursors')
+    require(members=={n for n,r in entries.items() if r[2]=='theorem'} and
+            len(d['members'])==len(members)==9983,'Proof coverage')
+    require(len(prior['entries'])==12695 and len(inherited)==9895 and inherited<=members,'Prior names missing')
+    require(len(own)==97 and len(members&own)==88,'Extension coverage')
+    require(len(modules())==14 and len(local)==97,'Module inventory')
+    require(len(members-inherited-own)==9983-9895-88, 'Additional inherited proofs')
+    blocked=set((ROOT/'forbidden.txt').read_text().splitlines())
+    for n,(key,m,k,t,edges) in entries.items():
+        require(k in {'definition','theorem','constructor','inductive','recursor','opaque'} and
+            not n.startswith(('Mathlib','Drk','sorryAx')) and m not in blocked and
+            not m.startswith(('Mathlib','Drk','Energy')) and n not in
+            {'Classical.choice','Quot.sound','propext'} and set(edges)<=entries.keys(), n)
+    for n,(m,k) in local.items():
+        require(entries[n][1]==m and (k=='theorem')==(n in members),'Wrong owner or kind '+n)
+    sets={k:set(d[k]) for k in [*scopes(),'direct']}
+    for k,names in sets.items():
+        require(len(names)==len(d[k]) and names<=entries.keys() and
+                all(set(entries[n][4])<=names for n in names),'Broken graph '+k)
+    for k,roots in scopes().items():
+        seen=set()
+        work=list(roots)
+        while work:
+            n=work.pop()
+            if n not in seen:
+                seen.add(n)
+                work.extend(entries[n][4])
+        require(seen==sets[k],'Not the dependency closure of '+k)
+    require(sets['pure']==sets['direct'],'Abstract replay scope')
+    for key in ['pure','direct','motion']:
+        require(not any(n.startswith(('Nat.', 'Bool.', 'Concise.ClaudeModel.',
+            'Concise.FieldModel.', 'Concise.ThirdLab.', 'Concise.ThreeField.',
+            'Concise.Hamilton.')) or n in ('Nat','Bool') for n in sets[key]), 'Model '+key)
+    literal={'And','Or','Exists','Iff','Not','False','And.intro','Or.inl','Or.inr',
+             'Exists.intro','Iff.intro','Concise.ContactInput.rows'}
+    require(sets['literal']==literal,'Literal uses extra constants')
+    banned={'DistinctAxis','rw_indexed','rw_solution','rw_axis_codes','sgl_frame','sgl_datum',
+            'datum','phase','squares','Start','Plus','Times','rf_solution','IntrinsicSum'}
+    require(sets['literal']<=sets['motion'] and
+            not {n.split('.')[-1] for n in sets['motion']} & banned, 'Motion premises')
+    require(sets['cyclic']<=sets['motion'] and sets['reflection']<=sets['motion'],'Motion coverage')
+    require(sets['pure']<=sets['alllocal'] and sets['models'].isdisjoint({NS+'rw_recovery'}),
+            'Example scope')
+    return d,entries,sets,members,local,{n for n,m,k,t,e in prior['entries']}
+
+def inventory(d,entries,sets,members,local,prior):
+    answers={}
+    rows=['name\tmodule\tkind\torigin\tchecked_recording\tscopes\tstatement']
+    for n,m,k,t,edges in d['entries']:
+        tag='predecessor' if n in prior else 'local' if n in local else 'dependency'
+        proofs='both checks' if n in members else '-'
+        ss=','.join(key for key,v in sets.items() if n in v)
+        rows.append('\t'.join([n,m,k,tag,proofs,ss,' '.join(t.split())]))
+    answers['proof-index.tsv']='\n'.join(rows)+'\n'
+    out=['# Inventory of proof dependencies','','Each row is the full transitive closure of the indicated roots. Counts overlap. See [proof-index.tsv](proof-index.tsv) for every statement and its scopes.','','| Scope | Declarations | Theorems |','|---|---:|---:|']
+    for key,v in [*sets.items(),('cumulative',set(entries))]:
+        out.append(f'| {key} | {len(v):,} | {len(members&v):,} |')
+    out.extend(['','## Local declarations','','These statements are printed from Lean. Types retain the quantifiers and premises in the checked terms.',''])
+    for n,(m,k) in local.items():
+        lines=(ROOT/(m+'.lean')).read_text().splitlines()
+        name=n.rsplit('.',1)[1]
+        line=next(i for i,t in enumerate(lines,1) if t.startswith(k+' '+name+' ') or t==k+' '+name)
+        out.extend([f'### [{name}]({m}.lean#L{line})','','```lean',entries[n][3],'```',''])
+    answers['Inventory.md']='\n'.join(out)+'\n'
+    return answers
+
+def validate_files(d,sets,members):
+    from isolated import scripts
+    from layers import program
+    from motion import rows_program
+    from zipfile import ZipFile
+    import hashlib
+    writer,checker=scripts()
+    require((ROOT/'kernel-export.txt').read_text()==writer and
+            (ROOT/'kernel-check.txt').read_text()==checker,'Cumulative checker drift')
+    for key,archive in [('motion','Motion.zip'),('pure','RowDatum.zip')]:
+        expected=[[n,k,es] for n,m,k,t,es in d['entries'] if n in sets[key]]
+        src=rows_program(expected) if key=='motion' else program(key,expected)
+        log=(ROOT/(key+'-kernel.log')).read_text()
+        require(src==(ROOT/(key+'-kernel.txt')).read_text(),'Reduced program mismatch '+key)
+        require('Corrupted proof rejected' in log and
+            f"Replayed {len(expected)} declarations, {len(sets[key]&members)} theorems," in log and
+            'at trust level zero' in log,'Missing reduced replay '+key)
+        if key=='pure':
+            require(f'Verified {len(sets[key]&members)} arbitrary recording chains under rw_solution' in log,
+                    'Abstract recording coverage')
+        with ZipFile(ROOT/archive) as z:
+            require(z.testzip() is None and z.read('Check.lean')==src.encode() and
+                    z.read('expected.log')==log.encode() and
+                    json.loads(gzip.decompress(z.read('edges.json.gz')))==expected,
+                    'Reduced evidence '+key)
+            for line in z.read('SHA256SUMS').decode().splitlines():
+                digest,path=line.split('  ',1)
+                require(hashlib.sha256(z.read(path)).hexdigest()==digest,path)
+            for path in z.namelist():
+                if path.startswith('source/'):
+                    name=path.split('/')[-1]
+                    loc=ROOT/name if (ROOT/name).is_file() else BASE/name
+                    require(z.read(path)==loc.read_bytes(),name)
+    independent=(ROOT/'independent.log').read_text()
+    require('All four standalone statements match the proof data' in independent and
+            'Corrupted proof rejected' in independent and
+            f'Verified {len(members)} arbitrary recording chains under rw_solution' in independent and
+            f'Verified {len(members)} paired memberships under rf_solution for all n and m' in independent and
+            f"Replayed {len(d['entries']):,} declarations and matched the saved dependency graph at trust level zero." in independent,
+            'Independent replay coverage')
+    fresh=(ROOT/'fresh-build.log').read_text()
+    require(set(re.findall(r'^Building (\w+)$',fresh,re.M))==set(modules()) and
+            'Traceback' not in fresh and 'Verified ' in fresh, 'Fresh build coverage')
+    from premises import program as premise_program, check as premise_check
+    rows=json.load(gzip.open(ROOT/'binders.json.gz'))
+    require((ROOT/'premise-check.txt').read_text()==premise_program() and
+            (ROOT/'premises.tsv').read_text()==premise_check(rows),'Binder evidence drift')
+    require(sum(any(a[1] for a in args) for n,args,_ in rows)==8744 and
+            sum(not args for n,args,_ in rows)==120,'Outer argument count')
+    require('Stored proof data rejected' in (ROOT/'mutation.log').read_text(),'Missing input control')
+    for k in ('motion','pure'):
+        require((ROOT/(k+'-kernel.log')).read_text() in (ROOT/'archives.log').read_text(),
+                'Packaged replay log mismatch '+k)
+    for script in ['ledger.py','historical.py','history/inspect_types.py','history/axioms.py']:
+        subprocess.run([sys.executable,'-B',script],cwd=ROOT,check=True)
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--inventory',action='store_true',help='Update the generated inventory only')
+    a=p.parse_args()
+    d,entries,sets,members,local,prior=read()
+    for path,body in inventory(d,entries,sets,members,local,prior).items():
+        if a.inventory: (ROOT/path).write_text(body)
+        else: require((ROOT/path).read_text()==body,'Changed inventory '+path)
+    if not a.inventory:
+        validate_files(d,sets,members)
+        manifest=ROOT/'SHA256SUMS'
+        if manifest.exists():
+            for line in manifest.read_text().splitlines():
+                digest,name=line.split('  ',1)
+                require(sha(ROOT/name)==digest,name)
+    print(len(entries),'declarations,',len(members),'theorems,',len(local),'local declarations')
+    print('Inventory written' if a.inventory else 'Offline evidence checks passed')
