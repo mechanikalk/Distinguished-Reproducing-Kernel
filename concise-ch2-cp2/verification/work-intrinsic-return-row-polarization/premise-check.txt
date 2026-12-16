@@ -1,0 +1,461 @@
+import Lean
+namespace Concise.ContactInput
+
+def datum {X : Type} (Q : X → X → Prop) : Prop :=
+  let axis (x y : X) := x=y ∨ ¬ ∃ z, Q x z ∧ Q y z
+  let same (k x y : X) := ∀ w, axis k w → (Q x w ↔ Q y w)
+  let aligned (k y : X) := ∃ z, axis k z ∧ ∀ w, Q z w ↔ Q y w
+  let quiet (k x : X) := ∀ t, axis k t → ¬ Q x t
+  let motion (T : X → X → Prop) :=
+    (∀ x, ∃ y, T x y) ∧ (∀ y, ∃ x, T x y) ∧
+    ∀ {x y}, T x y → ∀ k, aligned k x ↔ aligned k y
+  let pair (H J : X → X → Prop) :=
+    motion H ∧ motion J ∧ ∀ {x y u v}, H x u → J y v → Q x y → Q u v
+  let hit (H : X → X → Prop) (x y : X) := ∃ z, H x z ∧ Q z y
+  let equal (x y u v : X) := ∀ H J, pair H J → (hit H x y ↔ hit H u v)
+  let turn (D : X → X → Prop) :=
+    (∀ x, ∃ y, D x y) ∧ (∀ y, ∃ x, D x y) ∧
+    ∀ {x y u v}, D x u → D y v → (Q x y ↔ Q u v)
+  let shift (M : X → X → Prop) :=
+    (∀ x, ∃ y, M x y) ∧ (∀ y, ∃ x, M x y) ∧
+    ∀ {k x y u v}, ¬ (∀ w, ¬ Q k w) → M x u → M y v → same k x y → same k u v
+  let returns (e : X) (D : X → X → Prop) :=
+    ∀ x u v, D e u → D x v → equal e x u v
+  let frame (e o : X) (M : X → X → Prop) :=
+    (∀ x y, Q x y → Q y x) ∧ shift M ∧ M o e ∧
+    (∀ a, axis e a → a=o ∨ ∃ H J x y, pair H J ∧ hit H e x ∧ J x y ∧
+      ∀ z, aligned e z → Q z y → z=a) ∧
+    ∃ f D, quiet e f ∧ turn D ∧ D f e ∧ returns e D ∧
+      ∀ x u, M x u → (∃ t, axis e t ∧ Q u t) ∨ Q x e ∧
+        ((axis e x ∧ equal e e x x) ∨
+          ∃ t a V, axis f t ∧ Q u t ∧ turn V ∧ V x a ∧ axis e a)
+  ∃ e o M, frame e o M ∧ ∀ D, pair D D → returns e D
+
+#print axioms datum
+end Concise.ContactInput
+
+namespace Concise.ContactInput
+
+def squares {X : Type} (Q : X → X → Prop) : Prop :=
+  let axis (x y : X) := x=y ∨ ¬ ∃ z, Q x z ∧ Q y z
+  let row (x y : X) := ∀ t, Q x t ↔ Q y t
+  let same (k x y : X) := ∀ w, axis k w → (Q x w ↔ Q y w)
+  let aligned (k y : X) := ∃ z, axis k z ∧ row z y
+  let motion (T : X → X → Prop) :=
+    (∀ x, ∃ y, T x y) ∧ (∀ y, ∃ x, T x y) ∧ ∀ {x y}, T x y → ∀ k, aligned k x ↔ aligned k y
+  let pair (H J : X → X → Prop) :=
+    motion H ∧ motion J ∧ ∀ {x y u v}, H x u → J y v → Q x y → Q u v
+  let turn (D : X → X → Prop) :=
+    (∀ x, ∃ y, D x y) ∧ (∀ y, ∃ x, D x y) ∧ ∀ {x y u v}, D x u → D y v → (Q x y ↔ Q u v)
+  let shift (M : X → X → Prop) :=
+    (∀ x, ∃ y, M x y) ∧ (∀ y, ∃ x, M x y) ∧ ∀ {k x y u v}, ¬ (∀ w, ¬ Q k w) →
+      M x u → M y v → same k x y → same k u v
+  ∃ e o M f D, (∀ x y, Q x y → Q y x) ∧ shift M ∧ M o e ∧
+    (∀ t, axis e t → ¬ Q f t) ∧ turn D ∧ D f e ∧
+    (∀ x u, M x u → (∃ t, axis e t ∧ Q u t) ∨ Q x e ∧
+      (axis e x ∨ ∃ t a V, axis f t ∧ Q u t ∧ turn V ∧ V x a ∧ axis e a)) ∧
+    (∀ {x y}, axis e x → row y x → y=x) ∧
+    ∀ a, axis e a → a=o ∨
+      ∃ H J i u v, pair H J ∧ H e i ∧ H i a ∧
+        D e u ∧ D i v ∧ H u v ∧
+        (M a o → ∃ j, H a j ∧ H j e) ∧
+        ∀ b, axis e b → b=o ∨
+          ∃ P T c, pair P T ∧ P e b ∧ P i c ∧ H b c
+
+#print axioms squares
+end Concise.ContactInput
+
+namespace Concise.ContactInput
+
+def phase {X : Type} (Q : X → X → Prop) : Prop :=
+  let axis (x y : X) := x=y ∨ ¬ ∃ z, Q x z ∧ Q y z
+  let row (x y : X) := ∀ t, Q x t ↔ Q y t
+  let same (k x y : X) := ∀ w, axis k w → (Q x w ↔ Q y w)
+  let aligned (k y : X) := ∃ z, axis k z ∧ row z y
+  let motion (T : X → X → Prop) :=
+    (∀ x, ∃ y, T x y) ∧ (∀ y, ∃ x, T x y) ∧ ∀ {x y}, T x y → ∀ k, aligned k x ↔ aligned k y
+  let pair (H J : X → X → Prop) :=
+    motion H ∧ motion J ∧ ∀ {x y u v}, H x u → J y v → Q x y → Q u v
+  let turn (D : X → X → Prop) :=
+    (∀ x, ∃ y, D x y) ∧ (∀ y, ∃ x, D x y) ∧ ∀ {x y u v}, D x u → D y v → (Q x y ↔ Q u v)
+  let seen (B : X → X → Prop) (x u : X) := ∀ t, B x t ↔ Q u t
+  let twice (A : X → X → Prop) (x y : X) := ∃ z, A x z ∧ A z y
+  ∃ e o B f D, (∀ x y, Q x y → Q y x) ∧
+    ((∀ x, ∃ u, seen B x u) ∧ (∀ u, ∃ x, seen B x u) ∧
+      ∀ {k x y t}, axis k t → same k x y → B x t → B y t) ∧ seen B o e ∧
+    (∀ t, axis e t → ¬ Q f t) ∧ turn D ∧ D f e ∧
+    (∀ x, (∃ t, axis e t ∧ B x t) ∨ Q x e ∧
+      (axis e x ∨ ∃ t a V, axis f t ∧ B x t ∧ turn V ∧ V x a ∧ axis e a)) ∧
+    ∃ P, (∀ x y t, aligned e x → aligned e y → Q x t → Q y t → x=y) ∧
+      (∃ T i j, pair P T ∧ P e i ∧ T j e ∧ i≠j) ∧
+      ∀ a, axis e a → a=o ∨
+        ∃ H J i u v, pair H J ∧ H e i ∧ H i a ∧ D e u ∧ D i v ∧ H u v ∧
+          (Q a e → twice H a e) ∧
+          ∃ b c d z, twice J b e ∧ P b c ∧ twice H c z ∧ twice J d a ∧ P d z
+
+#print axioms phase
+end Concise.ContactInput
+
+namespace Concise.ContactInput
+
+def rows {X : Type} (Q : X → X → Prop) : Prop :=
+  let row (x y : X) := ∀ t, Q x t ↔ Q y t
+  let along (x y : X) := row x y ∨ ¬ ∃ z, Q x z ∧ Q y z
+  let same (k x y : X) := ∀ w, along k w → (Q x w ↔ Q y w)
+  let motion (T : X → X → Prop) :=
+    (∀ x, ∃ y, T x y) ∧ (∀ y, ∃ x, T x y) ∧ ∀ {x y}, T x y → ∀ k, along k x ↔ along k y
+  let pair (H J : X → X → Prop) :=
+    motion H ∧ motion J ∧ ∀ {x y u v}, H x u → J y v → Q x y → Q u v
+  let turn (D : X → X → Prop) :=
+    (∀ x, ∃ y, D x y) ∧ (∀ y, ∃ x, D x y) ∧ ∀ {x y u v}, D x u → D y v → (Q x y ↔ Q u v)
+  let shift (M : X → X → Prop) :=
+    (∀ x, ∃ y, M x y) ∧ (∀ y, ∃ x, M x y) ∧ ∀ {k x y u v}, ¬ (∀ w, ¬ Q k w) →
+      M x u → M y v → same k x y → same k u v
+  let twice (A : X → X → Prop) (x y : X) := ∃ z, A x z ∧ A z y
+  ∃ e o f M D P, (∀ x y, Q x y → Q y x) ∧ shift M ∧ M o e ∧
+    (∀ t, along e t → ¬ Q f t) ∧ turn D ∧ D f e ∧
+    (∀ x u, M x u → (∃ t, along e t ∧ Q u t) ∨ Q x e ∧
+      (along e x ∨ ∃ t a V, along f t ∧ Q u t ∧ turn V ∧ V x a ∧ along e a)) ∧
+    (∃ T i j, pair P T ∧ P e i ∧ T j e ∧ ¬ row i j) ∧
+    ∀ a, along e a → row a o ∨
+      ∃ H J i u v, pair H J ∧ H e i ∧ H i a ∧ D e u ∧ D i v ∧ H u v ∧
+        (Q a e → twice H a e) ∧
+        ∃ b c d z, twice J b e ∧ P b c ∧ twice H c z ∧ twice J d a ∧ P d z
+
+#print axioms rows
+end Concise.ContactInput
+
+namespace Concise.ContactInput
+
+/-- Read two tables in the same units using only contacts between names.
+    The marks, comparison tests and entry names all live on X. -/
+def observe {X : Type} (Q : X → X → Prop) (e : X) (K L : X → X → X → Prop) : Prop :=
+  let row (x y : X) := ∀ t, Q x t ↔ Q y t
+  let blank (x : X) := ∀ t, ¬ Q x t
+  let along (x y : X) := row x y ∨ ¬ ∃ z, Q x z ∧ Q y z
+  let same (k x y : X) := ∀ t, along k t → (Q x t ↔ Q y t)
+  let quiet (k y : X) := ∀ t, along k t → ¬ Q y t
+  let step (x y u : X) := ∀ k, quiet k y → same k x u
+  let test (B : X → X → Prop) :=
+    (∀ x y u, step x y u → B x y → B u y) ∧
+    (∀ x y v, step y x v → B x y → B x v) ∧
+    ∀ x y, B x x → B y y
+  let link (x y u v : X) := ∀ B, test B → B x y → B u v
+  let read (T : X → X → Prop) (x z : X) :=
+    ∀ k u v, T x u → T k v → link z k u v
+  let cycle (Z : X → X → X → X → Prop) (x t : X) :=
+    ∃ k i u v, Q i k ∧ Q u k ∧ Z x k i u ∧ Z t k u v ∧ row v i
+  let action (Z : X → X → X → X → Prop) (x y v z : X) :=
+    ∃ u, Z x y v u ∧ read (Z x y) u z
+  let inverse (T : X → X → Prop) (z : X) :=
+    (blank z ∧ read T e z) ∨ read T z e
+  let allowed (Z : X → X → X → X → Prop) :=
+    ∀ o, blank o →
+    ((∀ x y v, ∃ u, Z x y v u) ∧
+     (∀ k x a y v u b, ¬ blank k → Z x y v u → Z a y v b →
+       same k x a → same k u b) ∧
+     (∀ y v u, Z o y v u → row u v) ∧
+     (∀ x y v k u t, Z x y v u → Z y x k t → (Q u k ↔ Q v t))) ∧
+     ∀ n z, cycle Z e n → Z n e e z → blank z
+  ∃ Z, allowed Z ∧
+    (∀ x y z, K x y z ↔ read (action Z x y) e z) ∧
+    (∀ x y z, L x y z ↔ ∃ t, cycle Z x t ∧ inverse (action Z t y) z)
+
+#print axioms observe
+end Concise.ContactInput
+
+namespace Concise.ContactInput
+
+/-- The value carried by neutral, direction-preserving operations. -/
+def shiftBy {X : Type} (Q : X → X → Prop) (x y z : X) :=
+  let row (x y : X) := ∀ t, Q x t ↔ Q y t
+  let blank (x : X) := ∀ t, ¬ Q x t
+  let along (x y : X) := row x y ∨ ¬ ∃ z, Q x z ∧ Q y z
+  let same (k x y : X) := ∀ t, along k t → (Q x t ↔ Q y t)
+  ∃ T : X → X → X → Prop,
+    (∀ a b, ∃ c, T a b c) ∧
+    (∀ o, blank o → ∀ a, T o a a ∧ T a o a) ∧
+    (∀ k a b c d i j, ¬ blank k → same k a b → same k c d → T a c i → T b d j → same k i j) ∧
+    T x y z
+
+/-- Move all the labels in one column argument and preserve the entire row. -/
+def translateAll {X : Type} (Q : X → X → Prop) (b x u : X) :=
+  ∀ k j, shiftBy Q k b j → (Q x k ↔ Q u j)
+
+/-- Compare two cells after each common paired motion. -/
+def matched {X : Type} (Q : X → X → Prop) (x k y l : X) :=
+  let row (x y : X) := ∀ t, Q x t ↔ Q y t
+  let along (x y : X) := row x y ∨ ¬ ∃ z, Q x z ∧ Q y z
+  let motion (T : X → X → Prop) :=
+    (∀ x, ∃ y, T x y) ∧ (∀ y, ∃ x, T x y) ∧ ∀ {x y}, T x y → ∀ k, along k x ↔ along k y
+  let pair (H J : X → X → Prop) :=
+    motion H ∧ motion J ∧ ∀ {x y u v}, H x u → J y v → Q x y → Q u v
+  ∀ H J, pair H J → ∀ i j, H k i → H l j → (Q x i ↔ Q y j)
+
+/-- The scalar line at a unit mark, specified before arithmetic. -/
+def complexRow {X : Type} (Q : X → X → Prop) (e x : X) :=
+  (∀ t, Q e t ↔ Q x t) ∨ ¬ ∃ k, Q e k ∧ Q x k
+
+/-- Real scalars are exactly those scalar rows unchanged by exchange
+    of the two comparison cells with the unit. -/
+def realRow {X : Type} (Q : X → X → Prop) (e x : X) :=
+  complexRow Q e x ∧ matched Q x e e x
+
+/-- Retain matched comparisons, subdivide translations, undo a change,
+    and reflect the displacement and its base together. -/
+def coherent {X : Type} (Q : X → X → Prop) (o : X) (R₀ : X → X → X → X → Prop) :=
+  (∀ b x u v d k j l, translateAll Q b x u → R₀ b x v d →
+    Q x k → shiftBy Q k b j → matched Q v j u l → matched Q d k x l) ∧
+  (∀ b c a x u v d, shiftBy Q b c a → translateAll Q b x u →
+    R₀ a x v d → ∃ z, R₀ c u v z ∧ R₀ b x z d) ∧
+  (∀ b c x u v d z, shiftBy Q b c o → translateAll Q b x u →
+    R₀ b x v d → R₀ c u d z → (∀ k, Q z k ↔ Q v k)) ∧
+  ∀ b c x t v d, shiftBy Q b c o → shiftBy Q x t o →
+    R₀ b x v d → R₀ c t v d
+
+/-- Form the relation of all coherent answers on the finite charts.
+    Missing chart images are represented by the blank row. -/
+def variation {X : Type} (Q : X → X → Prop) (b x v d : X) :=
+  let blank (i : X) := ∀ t, ¬ Q i t
+  ((∃ u, translateAll Q b x u) ∧ ∃ n R, blank n ∧ coherent Q n R ∧ R b x v d) ∨
+  ((¬ ∃ u, translateAll Q b x u) ∧ blank d)
+
+/-- Hold a common mark. Compare two simultaneous variations at once,
+    reading the opposite input backwards for the second table. -/
+def readings {X : Type} (Q : X → X → Prop) (e : X) (K L : X → X → X → Prop) :=
+  let row (x y : X) := ∀ t, Q x t ↔ Q y t
+  let blank (x : X) := ∀ t, ¬ Q x t
+  let along (x y : X) := row x y ∨ ¬ ∃ z, Q x z ∧ Q y z
+  let same (k x y : X) := ∀ t, along k t → (Q x t ↔ Q y t)
+  let quiet (k y : X) := ∀ t, along k t → ¬ Q y t
+  let step (x y u : X) := ∀ k, quiet k y → same k x u
+  let test (B : X → X → Prop) :=
+    (∀ x y u, step x y u → B x y → B u y) ∧
+    (∀ x y v, step y x v → B x y → B x v) ∧
+    ∀ x y, B x x → B y y
+  let link (x y u v : X) := ∀ B, test B → B x y → B u v
+  let read (T : X → X → Prop) (x z : X) :=
+    ∀ k u v, T x u → T k v → link z k u v
+  let opposite (x t : X) := ∃ n, blank n ∧ shiftBy Q x t n
+  let push (x y v d : X) :=
+    ∃ b, ((Q e e ∧ row b y) ∨ (¬ Q e e ∧ opposite y b)) ∧ variation Q b x v d
+  let back (T : X → X → Prop) (z : X) := (blank z ∧ read T e z) ∨ read T z e
+  (∀ x y z, K x y z ↔ read (push x y) e z) ∧
+  (∀ x y z, L x y z ↔ ∃ t, opposite x t ∧ back (push t y) z)
+
+#print axioms shiftBy
+#print axioms translateAll
+#print axioms matched
+#print axioms complexRow
+#print axioms realRow
+#print axioms coherent
+#print axioms variation
+#print axioms readings
+end Concise.ContactInput
+
+namespace Concise.ContactInput
+
+/-- One pair of readings in the same column with opposite inputs.
+    The blank row and the sum are recognized from contacts. -/
+def oppositeTotal {X : Type} (Q : X → X → Prop) (e : X) (K : X → X → X → Prop) (c : X) :=
+  ∃ x n o a b, complexRow Q e x ∧ (∀ k, ¬ Q o k) ∧ shiftBy Q x n o ∧
+    K x e a ∧ K n e b ∧ shiftBy Q a b c
+
+/-- Test whether each such total can be returned as a single reading. -/
+def singleReturn {X : Type} (Q : X → X → Prop) (e : X) (K : X → X → X → Prop) :=
+  ∀ c, oppositeTotal Q e K c → ∃ y, K y e c
+
+/-- Move an output label by the first half of a paired motion of the
+    contacts. Does the result still occur in the original unit column? -/
+def stableColumn {X : Type} (Q : X → X → Prop) (e : X) (K : X → X → X → Prop) :=
+  let along (x y : X) := (∀ t, Q x t ↔ Q y t) ∨ ¬ ∃ z, Q x z ∧ Q y z
+  let motion (T : X → X → Prop) :=
+    (∀ x, ∃ y, T x y) ∧ (∀ y, ∃ x, T x y) ∧ ∀ {x y}, T x y → ∀ k, along k x ↔ along k y
+  ∀ H J : X → X → Prop, motion H → motion J →
+    (∀ {x y u v}, H x u → J y v → Q x y → Q u v) →
+    ∀ x a b, K x e a → H a b → ∃ y, K y e b
+
+#print axioms oppositeTotal
+#print axioms singleReturn
+#print axioms stableColumn
+end Concise.ContactInput
+
+/-! Construct a new, empty kernel environment for each family of proofs.
+Collect the subterms from the source environment, which is discarded as
+a source of typing judgments when replay starts. Reject all axiom,
+quotient, partial and unsafe declarations. The kernel itself regenerates
+the constructors and recursors. The audit compares the requested ones.
+-/
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+open Lean
+
+private def named (ns : List Name) : Json :=
+  toJson ((ns.toArray.qsort Name.lt).map Name.toString)
+
+/- The elaborator normalizes private names from different modules to
+the same short name. Submit directly to the type-checking kernel with
+the original full names, including all private module components. -/
+private def checkKernel (input : Std.HashMap Name ConstantInfo) (start : Environment) :
+    IO Environment := do
+  let mut pending : Array (Name × NameSet × Declaration) := #[]
+  for (n, c) in input.toList do
+    let mut deps := c.getUsedConstantsAsSet
+    let decl : Declaration ← match c with
+      | .thmInfo v => pure (.thmDecl v)
+      | .defnInfo v => pure (.defnDecl v)
+      | .opaqueInfo v => pure (.opaqueDecl v)
+      | .inductInfo v => do
+        if v.all.head? != some n then continue
+        deps := {}
+        let mut types := #[]
+        for name in v.all do
+          let info := input[name]!.inductiveVal!
+          let mut ctors := #[]
+          for dep in info.type.getUsedConstants do deps := deps.insert dep
+          for key in info.ctors do
+            let typ := input[key]!.type
+            for dep in typ.getUsedConstants do deps := deps.insert dep
+            ctors := ctors.push ({ name := key, type := typ } : Constructor)
+          types := types.push ({ name, type := info.type, ctors := ctors.toList } : InductiveType)
+        for name in v.all do deps := deps.erase name
+        pure (.inductDecl v.levelParams v.numParams types.toList false)
+      | .ctorInfo _ | .recInfo _ => continue
+      | _ => throw (IO.userError s!"Unsupported {n}")
+    pending := pending.push (n, deps, decl)
+  let mut k := start.toKernelEnv
+  while !pending.isEmpty do
+    let mut todo := #[]
+    for (n, deps, decl) in pending do
+      if deps.toList.all (fun m => (k.find? m).isSome) then
+        match k.addDeclCore 0 decl none with
+        | .ok after => k := after
+        | .error ex => throw (IO.userError s!"Kernel rejected {n}: {← ex.toMessageData {} |>.toString}")
+      else
+        todo := todo.push (n, deps, decl)
+    if todo.size == pending.size then
+      for (n, deps, decl) in todo do
+        if let .inductDecl .. := decl then
+          IO.println s!"Blocked {n} on {deps.toList.filter (fun m => (k.find? m).isNone)}"
+      throw (IO.userError s!"Unresolved kernel dependencies for {todo[0]!.1} ({todo.size} pending)")
+    pending := todo
+  return Environment.ofKernelEnv k
+
+private def kindOf : ConstantInfo → String
+  | .thmInfo _ => "theorem"
+  | .defnInfo _ => "definition"
+  | .inductInfo _ => "inductive"
+  | .ctorInfo _ => "constructor"
+  | .recInfo _ => "recursor"
+  | .axiomInfo _ => "axiom"
+  | .quotInfo _ => "quotient"
+  | .opaqueInfo _ => "opaque"
+
+private def forbidden (n : Name) : Bool :=
+  n.toString.startsWith "Mathlib" || n.toString.startsWith "Drk" || n == `sorryAx
+
+private def directRoot := `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.pz_return
+
+open Elab Command in
+run_cmd do
+  let (data, _) ← readModuleData "proofs"
+  unless data.imports.isEmpty && data.entries.isEmpty && data.extraConstNames.isEmpty &&
+      !data.isModule && data.constants.size == 13767 &&
+      data.constNames == data.constants.map ConstantInfo.name do
+    throwError "Unexpected content in proof data"
+  let mut input : Std.HashMap Name ConstantInfo := {}
+  for c in data.constants do
+    let n := c.name
+    if input.contains n || forbidden n || c.isAxiom || c.isUnsafe || c.isPartial then
+      throwError s!"Rejected declaration {n}"
+    if let .quotInfo _ := c then throwError "Quotient primitive"
+    input := input.insert n c
+  let datumName := `Concise.ContactInput.datum
+  let some fresh := (← getEnv).checked.get.find? datumName | throwError "No source statement"
+  let some stored := input[datumName]? | throwError "No stored statement"
+  unless fresh.type == stored.type && fresh.value? true == stored.value? true &&
+      fresh.levelParams == stored.levelParams do throwError "The formal datum changed"
+  let squareName := `Concise.ContactInput.squares
+  let some newBody := (← getEnv).checked.get.find? squareName | throwError "Missing local input"
+  let some pastBody := input[squareName]? | throwError "Missing stored local input"
+  unless newBody.type == pastBody.type && newBody.value? true == pastBody.value? true &&
+      newBody.levelParams == pastBody.levelParams do throwError "Changed local input"
+  let phaseName := `Concise.ContactInput.phase
+  let some phaseBody := (← getEnv).checked.get.find? phaseName | throwError "Missing phase input"
+  let some phaseStored := input[phaseName]? | throwError "Missing stored phase input"
+  unless phaseBody.type == phaseStored.type && phaseBody.value? true == phaseStored.value? true &&
+      phaseBody.levelParams == phaseStored.levelParams do throwError "Changed phase input"
+  let rowsName := `Concise.ContactInput.rows
+  let some rowsBody := (← getEnv).checked.get.find? rowsName | throwError "Missing rows input"
+  let some rowsStored := input[rowsName]? | throwError "Missing stored rows input"
+  unless rowsBody.type == rowsStored.type && rowsBody.value? true == rowsStored.value? true &&
+      rowsBody.levelParams == rowsStored.levelParams do throwError "Changed rows input"
+  let observeName := `Concise.ContactInput.observe
+  let some obs := (← getEnv).checked.get.find? observeName | throwError "Missing literal observation"
+  let some storedObs := input[observeName]? | throwError "Missing stored observation"
+  unless obs.type == storedObs.type && obs.value? true == storedObs.value? true &&
+      obs.levelParams == storedObs.levelParams do throwError "Changed observation"
+  for n in [`Concise.ContactInput.shiftBy, `Concise.ContactInput.translateAll, `Concise.ContactInput.matched, `Concise.ContactInput.complexRow, `Concise.ContactInput.realRow, `Concise.ContactInput.coherent, `Concise.ContactInput.variation, `Concise.ContactInput.readings, `Concise.ContactInput.oppositeTotal, `Concise.ContactInput.singleReturn, `Concise.ContactInput.stableColumn] do
+    let some v := (← getEnv).checked.get.find? n | throwError s!"Missing input {n}"
+    let some p := input[n]? | throwError s!"Missing stored input {n}"
+    unless v.type == p.type && v.value? true == p.value? true &&
+        v.levelParams == p.levelParams do throwError s!"Changed input {n}"
+  IO.println "All sixteen standalone statements match the proof data"
+  let proofNames := input.toList.filterMap fun (n,c) =>
+    match c with
+    | .thmInfo _ => some n
+    | _ => none
+  let mut inds : List Name := []
+  for (n, c) in input.toList do
+    if let .inductInfo i := c then
+      inds := n :: inds
+      for m in i.all ++ i.ctors do
+        unless input.contains m do throwError s!"Incomplete family {n}, missing {m}"
+  let start ← mkEmptyEnvironment 0
+  unless start.constants.toList.isEmpty && start.header.moduleNames.isEmpty &&
+      start.header.trustLevel == 0 do throwError "Expected empty environment"
+  let checked ← checkKernel input start
+  unless checked.header.moduleNames.isEmpty && checked.header.trustLevel == 0 do
+    throwError "Unexpected kernel configuration"
+  for (n, c) in input.toList do
+    let some d := checked.checked.get.find? n | throwError s!"Not replayed {n}"
+    match c, d with
+    | .ctorInfo a, .ctorInfo b => unless a == b do throwError s!"Constructor {n}"
+    | .recInfo a, .recInfo b => unless a == b do throwError s!"Recursor {n}"
+    | .ctorInfo _, _ | .recInfo _, _ => throwError s!"Wrong kind {n}"
+    | _, _ => pure ()
+    unless kindOf c == kindOf d && c.type == d.type && c.levelParams == d.levelParams &&
+        c.value? true == d.value? true do throwError s!"Changed constant {n}"
+  let mut generated := []
+  for (n, c) in checked.constants.toList do
+    if !input.contains n then
+      match c with
+      | .recInfo _ => generated := n :: generated
+      | _ => throwError s!"Unexpected additional declaration {n}"
+  unless checked.constants.toList.length == input.size + generated.length do
+    throwError "Unexpected kernel size"
+  let mut records := #[]
+  for n in proofNames.toArray.qsort Name.lt do
+    let some (.thmInfo h) := checked.checked.get.find? n | throwError "Expected theorem"
+    let mut ctx : LocalContext := {}
+    let mut target := h.type
+    let mut args := #[]
+    while target.isForall do
+      let ty := target.bindingDomain!
+      let nm := target.bindingName!
+      let .ok sort := Kernel.check checked ctx ty
+        | throwError s!"Kernel could not type the binder {nm} of {n}"
+      let .ok p := Kernel.isDefEq checked ctx sort (mkSort .zero)
+        | throwError s!"Kernel could not check the sort of {nm} in {n}"
+      let head := match ty.getAppFn.constName? with
+        | some c => c.toString
+        | none => if ty.isForall then "forall" else if ty.isSort then "sort" else "other"
+      args := args.push (Json.arr #[toJson nm.eraseMacroScopes.toString, toJson p,
+        toJson head, named ty.getUsedConstantsAsSet.toList])
+      let id : FVarId := ⟨.num n args.size⟩
+      ctx := ctx.mkLocalDecl id nm ty target.binderInfo
+      target := target.bindingBody!.instantiate1 (mkFVar id)
+    records := records.push (Json.arr #[toJson n.toString, Json.arr args, named target.getUsedConstantsAsSet.toList])
+  let result := Json.arr records
+  IO.FS.writeFile "binders.json" result.compress
+  IO.println s!"Classified {proofNames.length} theorem telescopes after independent replay"

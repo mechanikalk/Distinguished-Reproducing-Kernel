@@ -1,0 +1,95 @@
+"""Extract the outer telescope of every theorem from the independently replayed environment."""
+from replay import ROOT, require, NS
+from isolated import scripts
+import gzip, json, os, shutil, subprocess, tempfile, argparse
+from pathlib import Path
+
+def program():
+    _,s=scripts()
+    return s[:s.index('  let mut entries := #[]')]+'''  let mut records := #[]
+  for n in proofNames.toArray.qsort Name.lt do
+    let some (.thmInfo h) := checked.checked.get.find? n | throwError "Expected theorem"
+    let mut ctx : LocalContext := {}
+    let mut target := h.type
+    let mut args := #[]
+    while target.isForall do
+      let ty := target.bindingDomain!
+      let nm := target.bindingName!
+      let .ok sort := Kernel.check checked ctx ty
+        | throwError s!"Kernel could not type the binder {nm} of {n}"
+      let .ok p := Kernel.isDefEq checked ctx sort (mkSort .zero)
+        | throwError s!"Kernel could not check the sort of {nm} in {n}"
+      let head := match ty.getAppFn.constName? with
+        | some c => c.toString
+        | none => if ty.isForall then "forall" else if ty.isSort then "sort" else "other"
+      args := args.push (Json.arr #[toJson nm.eraseMacroScopes.toString, toJson p,
+        toJson head, named ty.getUsedConstantsAsSet.toList])
+      let id : FVarId := ⟨.num n args.size⟩
+      ctx := ctx.mkLocalDecl id nm ty target.binderInfo
+      target := target.bindingBody!.instantiate1 (mkFVar id)
+    records := records.push (Json.arr #[toJson n.toString, Json.arr args, named target.getUsedConstantsAsSet.toList])
+  let result := Json.arr records
+  IO.FS.writeFile "binders.json" result.compress
+  IO.println s!"Classified {proofNames.length} theorem telescopes after independent replay"
+'''
+
+def check(rows):
+    graph=json.load(gzip.open(ROOT/'audit.json.gz'))
+    theorem={n:(m,typ,set(ds)) for n,m,k,typ,ds in graph['entries'] if k=='theorem'}
+    require(len(rows)==len(theorem) and {r[0] for r in rows}==set(theorem),'Incomplete telescope coverage')
+    keyed={n:args for n,args,_ in rows}
+    for n,expected in {
+        **{n:['Concise.ContactInput.rows'] for n in ('ro_from_rows','ri_from_rows',
+            'rc_from_rows','rpow_from_rows','rpow_readings','rball_from_rows','rbit_from_rows',
+            'rnum_from_rows','rgc_from_rows','rret_from_rows','rord_return')},
+        'rord_exists':[], 'rbit_limit':[NS+'au_solution'],
+        'rmark_unit':[NS+'au_solution'], 'roc_live':[NS+'rw_marked',NS+'rc_count',
+            'Concise.NativeIncidenceDiagram.LocalBook.Profile.IntrinsicSum'],
+        'ah_arithmetic':['Concise.ContactInput.rows'], 'ah_geometry':['Concise.ContactInput.rows'],
+        'au_return':['Concise.ContactInput.rows'], 'an_from_rows':['Concise.ContactInput.rows'],
+        'ac_from_rows':['Concise.ContactInput.rows'], 'au_iff':[], 'au_criterion':[],
+        'au_exists':[], 'au_alias':[], 'au_recorded':[], 'au_failure':[],
+        'rw_motion':['Concise.ContactInput.rows'],
+        'rw_calibrated':[NS+'sgl_frame','Concise.ContactInput.rows'],
+        'op_recovery':['Concise.ContactInput.phase'],
+        'rw_recovery':[], 'rw_recorded':[], 'rw_exists':[], 'rw_answer_iff':[],
+        'rw_alias':[], 'rw_failure':[], 'rw_read':[NS+'rw_solution']
+    }.items():
+        require([h for _,p,h,_ in keyed[NS+n] if p]==expected,'Premise mismatch '+n)
+    out=['name\tmodule\touter_parameters\tproposition_valued_premises\tpremise_heads\tstatement']
+    for n,args,target in rows:
+        m,typ,ds=theorem[n]
+        require(set(target).union(*(set(a[3]) for a in args))<=ds,'Type references outside full closure '+n)
+        ps=[h for name,p,h,c in args if p]
+        out.append('\t'.join((n,m,str(len(args)),str(len(ps)),','.join(ps),' '.join(typ.split()))))
+    return '\n'.join(out)+'\n'
+
+def run(lean,save):
+    env={k:v for k,v in os.environ.items() if k not in
+          ('LEAN_PATH','LEAN_SRC_PATH','LEAN_SYSROOT','LEAN_PLUGIN_PATH','LEAN_PACKAGE_NAME')}
+    pref=subprocess.check_output([lean,'--print-prefix'],env=env,text=True).strip()
+    lean=str(Path(pref)/'bin'/'lean')
+    with tempfile.TemporaryDirectory() as t:
+        require(subprocess.check_output([lean,'--version'],cwd=t,env=env,text=True)==(ROOT/'compiler.txt').read_text(),'Compiler mismatch')
+        with gzip.open(ROOT/'kernel-terms.gz') as src, (Path(t)/'proofs').open('wb') as dst:
+            shutil.copyfileobj(src,dst)
+        p=subprocess.run([lean,'-DwarningAsError=true','-s','131072','--stdin'],env=env,cwd=t,text=True,
+                         input=program(),capture_output=True)
+        print(p.stdout[:2000],flush=True)
+        require(p.returncode==0 and not p.stderr,p.stderr[:1500] or 'Binder inspection failed')
+        raw=(Path(t)/'binders.json').read_bytes()
+        out=check(json.loads(raw))
+        if save:
+            (ROOT/'binders.json.gz').write_bytes(gzip.compress(raw,mtime=0))
+            (ROOT/'premises.tsv').write_text(out)
+            (ROOT/'premise-check.txt').write_text(program())
+        else:
+            require(json.loads(raw)==json.load(gzip.open(ROOT/'binders.json.gz')) and
+                    out==(ROOT/'premises.tsv').read_text() and program()==(ROOT/'premise-check.txt').read_text(),'Changed premises')
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--lean',default='lean')
+    parser.add_argument('--save',action='store_true')
+    args=parser.parse_args()
+    run(args.lean,args.save)

@@ -1,0 +1,127 @@
+# Recovering a proof code from a compact reading
+
+**Draft, awaiting Lean verification.** The last verified result is in the [separate orbit package](../work-intrinsic-return-row-orbit/README.md). The nine geometric modules and the legacy comparison contain 43 proposed theorems and 12 definitions. The two original proof-search statements remain open.
+
+## Signed projective geometry
+
+The [two-target test](signed/README.md#two-targets-with-a-shared-corner) asks for a common endpoint when two placements are mixed. The [proposed equivalence](signed/SignedAltReport.lean#L103) takes a contact symmetry perpendicular at one pair. The [six placements](signed/SignedAltRectangle.lean#L23) yield the order law, and the [translated corner](signed/SignedAltCorner.lean#L25) separates an action from its adjoint. The [return](signed/SignedAltReport.lean#L138) includes a global perpendicular motion and the test on all live axes. The initial geometry, movement and simultaneous placements still need a joint derivation from primitive reproduction.
+
+The [joint criterion](signed/SignedColReport.lean#L110) combines [ordinary geometric access](signed/SignedShiftPlane.lean#L25), movement under [symmetries of triples](signed/SignedColLiteral.lean#L11) and two placements sharing a column on any one live axis. The [derivation and examples](signed/README.md#from-the-symmetry-of-triples-to-translations) explain why both additional tests matter. A square with a blank has the shared placements and fails movement. An earlier field model has movement and a skew imaginary unit but fails the shared placements on every live axis. The [fold](signed/SignedColReport.lean#L127) retains the actual starting witnesses and recovers a uniform motion and placements on every live axis. The derivation of these inputs from primitive reproduction remains open.
+
+The [slide construction](signed/README.md#deriving-the-slide-from-point-comparisons) uses an [existence test on points](signed/SignedShiftCorner.lean#L28). On a site with two distinct directions, the draft derives the translation, coverage in both directions and [both inverse identities on rows](signed/SignedShiftPoint.lean#L109). A [five-point example](signed/SignedShiftFive.lean#L25) has candidate answers everywhere, with incompatible answers at one input. The [proposed equivalence](signed/SignedShiftReport.lean#L44) leaves the geometric site and simultaneous compatibility to be obtained from primitive reproduction. These thirteen modules propose 67 theorems and five definitions.
+
+The [unit construction](signed/README.md#recovering-the-unit-from-an-arbitrary-direction) removes the prescribed incident level from the geometric frame. When the two directions are distinct, the proposed [middle point calculation](signed/SignedRayMiddle.lean#L57) gives exactly two opposite rows of the same unit length. Changing the sign [negates both tables' output labels](signed/SignedRayReturn.lean#L27). The [four-point example](signed/SignedRayReport.lean#L26) explains why a nonempty set of contacts alone cannot replace separation. These nine modules propose 34 theorems and one definition. The motion and cover conditions still need a derivation from the primitive datum.
+
+The [two comparisons](signed/README.md#two-comparisons-with-a-shared-column) draft replaces the closure condition on all classes with two moves sharing a column. On the same geometric frame this yields [one pair of motions](signed/SignedOrbitForce.lean#L88) that works at every input and [preserves both tables](signed/SignedOrbitTables.lean#L77). The [field example](signed/SignedFieldInterchange.lean#L62) identifies a particular target that can be reached by an ordinary move and fails the shared condition. The primitive preservation principle still needs to supply the frame and those two moves. These seven modules propose 32 theorems and one definition.
+
+The [direct construction](signed/README.md#closing-paths-on-both-faces) derives the point and path clauses on both faces of a nonempty fixed comparison, with any number of names per row. [Reflecting the outer points](signed/SignedRawBoth.lean#L62) gives opposite closing points. [Requiring the same reply](signed/SignedRawConflict.lean#L94) at the opposite of the unit fails even up to equality of rows. The chart in the rebuilding rule still supplies square roots. These ten modules add 36 proposed theorems and no new definitions.
+
+The [return from the table](signed/README.md#recovering-the-return-from-the-table) draft replaces the marked return in the record with two conditions on point names. On distinct rows, [eight compact readings](signed/SignedNameProbes.lean#L95) supply codes if the scalar unit column is single-valued. [The construction](signed/SignedNameReport.lean#L45) carries both tables to those rows. The fixed rebuilding rule still requires geometric admission. The six additional modules propose 21 theorems and introduce no new definitions.
+
+The [column test](signed/README.md#two-readings-in-one-column) uses one table and point quantifiers. Under a marked return it would recover all path tests by comparing the original label and its opposite at a single column. The [recording argument](signed/SignedPointReport.lean#L129) relates that clause and whole comparison to the joint product and temperature laws recorded with the marked return.
+
+The [path test](signed/README.md#closing-a-path-on-one-table) asks for a single closed path whose readings agree under all central motions of the table. The draft retains whole comparison as a separate condition. The [model comparison](signed/SignedPathModels.lean#L68) proposes two examples meeting both conditions that disagree on whether the doubled unit has a cube root. This would leave scalar selection open.
+
+The [contact comparison](signed/README.md#recovering-the-comparison-from-contact-symmetries) obtains the ordered area test by turning one input of the original contact relation. The [return criterion](signed/SignedMotionReturn.lean#L56) uses every perpendicular contact symmetry. The [reverse implication](signed/SignedReversingTurn.lean#L86) recovers exactly these motions by combining order reversal with the half turn obtained from either table. The chart construction and comparison of entire rows remain part of the rule.
+
+The [chart translation](signed/README.md#recovering-the-cubic-from-a-chart-translation) gives a proposed route to the cubic without prescribing an exponent or a step per cut. The [return equivalence](signed/SignedChartReturn.lean#L68) retains the marked geometry, an exact homogeneous displacement and an ordered comparison on the plane. The [finite tests](signed/chart_examples.py) include the hyperplanes where the chart cannot be normalized.
+
+The [contact exchange test](signed/README.md#recovering-the-pairing-from-contact-exchanges) reads the pairing from the binary relation and a unit. In the marked geometry, the two polarities give the same family of tests. Two reversible exchanges reduce a nonzero pairing to the unit column. The [orthogonality test](signed/SignedReversibleZero.lean#L21) handles zero. The [new column criterion](signed/SignedColumnReturn.lean#L22) removes the earlier need to compare against the output partition of a reference table.
+
+The [response reconstructed from labels](signed/SignedLabelMove.lean#L22) recovers the entire family of tests used to read those labels. The [one-table equation](signed/SignedLabelMove.lean#L86) keeps the marked geometry and the observation rule, with the response itself now derived.
+
+The [displacement observation](signed/README.md#reading-the-response-from-displacements) derives the trace recurrence from two successive responses. In the draft, one response per strict contact cut reproduces the earlier area calculation. The [joint column criterion](signed/SignedColumnJoint.lean#L68) combines the trace and the quarter-turn law for candidates with the same pattern of equal outputs. The [mixed cubic](signed/mixed_cubic_examples.py) shows why the turn law alone leaves room for other readings. That displacement formulation still requires the marked geometry and the rule coupling motion to cuts.
+
+The [reconstruction from lengths](signed/README.md#rebuilding-from-lengths-and-contact-cuts) takes two diagonal measurements and updates each once per strict contact cut. In the draft the [nonempty fixed tables](signed/SignedRebuild.lean#L108) are exactly the valid faces. A [contact relation and one unit name](signed/SignedRebuildInput.lean#L43) give a unique such table precisely when the relation admits the existing marked geometry at that name. The reconstruction still tests for that geometry. The [finite checks](signed/length_examples.py) include earlier alterations preserving the bare double return.
+
+The [standalone dual formula](signed/SignedLiteralDual.lean#L10) imports only Init. The [proposed derivation](signed/README.md#from-symmetry-to-the-second-table) uses the central turns of exact order four to locate opposites, point stabilizers to find lines and reflections to test orthogonality. Together with the entries of one table this gives [scalar operations](signed/SignedSymmetryDual.lean#L22) and [a return after two applications](signed/SignedSymmetryDual.lean#L109). The argument applies to a valid face and still uses the existing geometric conditions in its proof.
+
+The [converse draft](signed/README.md#what-double-return-leaves-open) tests the weaker requirement of exact return after two applications. Swapping the input order only at outputs \(i,-i\) preserves the point group, contacts, diagonals and both round trips. A [quarter-turn law](signed/SignedTurnColumn.lean#L83) derived from the compact response distinguishes the original within the stated class of alterations. The [finite tests](signed/converse_examples.py) compare all 128 ways to reverse the seven conjugate pairs in a sample. This leaves open how to obtain the response law from the primitive datum.
+
+The [single-table draft](signed/SignedFace.lean#L34) starts with either face. A [constant row](signed/SignedConstant.lean#L47) supplies both zero and one. [Negating one argument and taking the reciprocal](signed/SignedMate.lean#L24) reconstructs the other face. The [equivalence with the original input](signed/SignedFaceReturn.lean#L65) and [recorded geometry](signed/SignedReport.lean#L524) retain the existing motion and observation requirements. The [strength statement](signed/SignedFaceReturn.lean#L97) separates recording a proof from establishing its conclusion.
+
+The [reduced observation test](signed/SignedReadBoth.lean#L66) uses a marked presentation, four response conditions and one output selected by the unit loop. The draft recovers the cycle condition and the untested table. With those response and readout tests in place, [one shared contact and one missing output contact](signed/SignedCalibration.lean#L42) suffice to fix the scale relative to the marked unit. The [negative-unit example](signed/SignedSwitch.lean#L27) explains why the choice of readout matters. [Finite coordinate trials](signed/calibration_examples.py) cover both starting signs.
+
+The [fixed point draft](signed/SignedFixedFace.lean#L72) allows either direction of the full readout. For a nonzero interior point, the [diagonal output](signed/SignedBallDirection.lean#L58) distinguishes the intended table from its entrywise reciprocal. The [recovery operation](signed/SignedResolve.lean#L26) uses only the table. Within the marked response domain its proposed fixed points are the valid faces, with uniqueness for a given incidence and unit on a fixed type.
+
+The [single-table symmetry test](signed/SignedOneTable.lean#L46) uses a normalized column and the opposite point to recover both tables from a total relation preserving either one. The [unique extension](signed/SignedSingleAction.lean#L135) includes all names for each image point. Both faces give the [same point group](signed/SignedPointGroup.lean#L31), with the converse relation as inverse and row agreement as identity. The [finite tests](signed/symmetry_examples.py) exhibit extra symmetries on a restricted sample and test which extend when the normalized columns are added. These results still require the existing geometry of a valid face.
+
+The [growth and return comparison](signed/README.md#what-growth-must-reproduce) starts with a marked return. The draft relates closure of the axis to a joint test of the ordered products and the temperature response. [Delayed reversal of successful comparisons](signed/SignedStages.lean#L65) would suffice for joint storage along a nested exhaustive sequence of finite states. The [recovery theorem](signed/SignedReport.lean#L680) retains the given table and computes the other face directly from it. Strict growth alone leaves a gap.
+
+The [frame draft](signed/README.md#recovering-the-separating-pair-and-the-paths) derives the separating pair, the repeated motions and the cyclic paths from a [geometric frame](signed/SignedFrameData.lean#L34) and [closure under two crossings](signed/SignedFrameData.lean#L27). The [comparison with field planes](signed/README.md#which-field-planes-pass-the-return-test) gives the exact scalar test in those models. One constructed complex plane has a skew unit but fails the test. A [second construction](signed/SignedReport.lean#L650) supplies the recorded geometry at its coordinate mark. These drafts await Lean verification.
+
+The [homogeneous construction](signed/README.md) relates both returned tables to a common pairing. It derives the two normalized ratios from an orthogonal projection and constructs the signed pole by three alternating minors. The [historical comparison](signed/history.tsv) keeps the original statuses separate from the proposed row analogues. The proposed volume and Gram identities connect the signed pole to line spread and its invariance under changes of spanning pair. The [orientation test](signed/SignedSkew.lean#L128) compares two interior triangles sharing both faces’ pair measurements while their ordered cells and normalized cyclic products differ. The [joint comparison](signed/SignedAxis.lean#L83) identifies the leading axis by equal self-readings and reconstructs the second form using any common unit on that axis. A [whole-state action](signed/SignedRigidity.lean#L36) preserving or reversing all homogeneous comparisons would have to reach every row. The [two orientations](signed/SignedJoint.lean#L57) must agree across signs. The [three basis images](signed/SignedRepresentation.lean#L102) determine the preserving matrix on rows. The [determinant calculation](signed/SignedPhases.lean#L45) shows that every unit phase occurs even among actions preserving both forms and both ordered tables. The [five-position test](signed/SignedProbe.lean#L67) recovers the pairing from a total action on the two tables. The [unit test](signed/SignedDecoder.lean#L24) uses a constant row of the compact table. The [comparison of presentations](signed/SignedComparison.lean#L29) asks whether the same two tables determine the arithmetic and signed measurements even when the unit, origin and contact relation are named differently. All 1,154 theorem drafts and 117 definitions in that branch await verification.
+
+## Witness bounds and fixed points
+
+The [independent arithmetic draft](core/README.md) uses a finite bound on the numerals in a proof tree. The first bound that passes is a candidate for both the minimum witness bound and the unique attracting index of an explicit search map. The [standalone source](core/SearchCore.lean) imports only `Init`. The [comparison](core/Contact.lean) connects each sample to a bounded proof and uses the same separator 2 and endpoint 8. The [row interpretation](core/ROWS.md) connects arithmetic formulas to both faces, including the complete finite cubic calculation. The [search inventory](core/inventory.tsv) and [row inventory](core/row-inventory.tsv) together list 304 explicit declarations awaiting verification.
+
+## Historical proposition equalities
+
+The [logical comparison](logic/README.md) isolates the remaining test on rows that still contain both a pass and a failure after every finite deletion. Its [crosswalk](logic/helpers.tsv) distinguishes 153 open literal equalities from the status of their biconditional counterparts. This separate draft adds 20 proposed theorems and three definitions. All await verification.
+
+## Local resource limits
+
+Earlier parallel elaboration put the host under severe memory pressure. All local Lean entry points in this copy now use [one guard](lean_guard.py). The build traverses the import graph serially. A shared nonblocking lock prevents a second guarded compiler from starting. The guard sets one worker and a 1,024 MiB Lean allocation limit. It checks system pressure and samples process resident memory, stopping its own child if usage reaches 1,536 MiB or monitoring fails. Before startup and at each sample, the guard also checks for another visible Lean or Lake job. A detected overlap prevents startup or stops only the guarded child. The checks are sampled and cannot enforce a hard operating-system ceiling. On macOS the guard requires access to the pressure indicator and the child RSS. A refused or failed build should remain stopped.
+
+These limits cover this copy's scripts. Direct compiler invocations, editors, Lake, other workspaces and older archives have separate launch paths. Full geometry and legacy comparison loads remain large. The archived declarations used for comparison have their own dependencies. No full verification is claimed for this draft.
+
+The [mock guard tests](test_lean_guard.py) include three simultaneous 22 GiB jobs and a single abrupt rise to 22 GiB. They use simulated process readings. The following checks run without starting Lean.
+
+~~~sh
+python3 -B test_lean_guard.py
+python3 -B check_source.py
+python3 -B core/check.py
+python3 -B core/check_rows.py
+python3 -B logic/check.py
+python3 -B signed/check.py
+python3 -B signed/examples.py
+python3 -B signed/polar_examples.py
+python3 -B signed/cycle_examples.py
+python3 -B signed/frame_examples.py
+python3 -B signed/volume_examples.py
+python3 -B signed/cell_examples.py
+python3 -B signed/face_examples.py
+python3 -B signed/calibration_examples.py
+python3 -B signed/orientation_examples.py
+python3 -B signed/symmetry_examples.py
+python3 -B signed/center_examples.py
+python3 -B signed/converse_examples.py
+python3 -B signed/length_examples.py
+python3 -B signed/feedback_examples.py
+python3 -B signed/mixed_cubic_examples.py
+python3 -B signed/transport_examples.py
+python3 -B signed/chart_examples.py
+python3 -B signed/section_examples.py
+python3 -B signed/slide_examples.py
+python3 -B signed/crossing_examples.py
+python3 -B signed/revisit_examples.py
+python3 -B signed/path_examples.py
+python3 -B signed/point_examples.py
+python3 -B signed/name_examples.py
+python3 -B signed/raw_examples.py
+python3 -B signed/orbit_examples.py
+python3 -B signed/ray_examples.py
+python3 -B signed/shift_examples.py
+python3 -B signed/col_examples.py
+python3 -B signed/alt_examples.py
+~~~
+
+The guard tests use mock jobs. The source checks validate local imports, declaration inventory, axiom-report commands, the two replay program generators and the finite cases below. They do not check Lean proof terms. For a resource-limited verification effort the first two modules to consider in isolation are [finite search](ProbeSignal.lean) and [the order argument](ProbeLogic.lean). They depend only on Init. Loading the full predecessor is unnecessary for those two.
+
+## How the test works
+
+Start with the previous positive orbit, x₀ = 1 and xₙ₊₁⁴ = 2xₙ. At stage j, let a = xⱼ₊₁³ and b = a³. Evaluate the same compact unit column twice at appropriately shifted inputs. The [paired observations](ProbeSample.lean) include the reciprocals from the opposite table. Each candidate uses the recovered multiplication. The external index and Boolean stream describe a search experiment.
+
+At stage j the selected observation is a unless one of the indices 0 through j has passed the test. Once an index passes, use b. The proposed inequalities a < 2 < b < 8 separate the branches, and both branches increase. Seeing a reading above 2 gives a finite index that passed. A finite simulation checks all 4,096 streams of length 12, totaling 49,152 stage comparisons. In the numerical simulation alone, the base-two exponents of a and b are 1 − 4⁻⁽ʲ⁺¹⁾ and three times that value. The simulation uses rational exponents exactly and imports no numerical facts into Lean.
+
+The [upper endpoint argument](ProbeLimits.lean#L89) uses the already defined condition that ordinary orbit readings pass every fixed threshold below 2. Write H for existence of a successful test index. The proposed conclusion distinguishes two questions.
+
+| Statement about the selected readings | Logical condition |
+|---|---|
+| 8 is the least upper bound | ¬¬H |
+| A reading can be supplied above each threshold below 8 | H |
+
+For the first implication, if no test passes, 2 is an upper bound. Conversely, a candidate upper bound below 8 would refute every hit, because after a hit the higher readings approach 8. For the second question the threshold 2 already extracts a witness. The [window argument](ProbeDecide.lean#L58) proposes a finite membership test for each fixed row independent of any decision about the entire stream.
+
+The [two models](ProbeModels.lean) use the prior examples with different answers to whether 2 is in the unit column. The [historical comparison](legacy/Bridge.lean) restricts the Boolean streams to those of the original checker. Its goal is to identify exactly what the two original statements require if all their input hypotheses hold. It supplies no general rule for turning a least upper bound into a witness. Neither historical proof has been counted as recovered.
