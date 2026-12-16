@@ -1,0 +1,28 @@
+"""Replay the scalar comparison from the supplied proof terms with stock Lean."""
+from pathlib import Path
+import gzip,hashlib,json,os,shutil,subprocess,sys,tempfile
+
+root=Path(__file__).resolve().parent
+for line in (root/'SHA256SUMS').read_text().splitlines():
+    digest,name=line.split('  ',1)
+    if hashlib.sha256((root/name).read_bytes()).hexdigest()!=digest:
+        raise ValueError('Hash mismatch '+name)
+lean=sys.argv[1] if len(sys.argv)>1 else 'lean'
+env={k:v for k,v in os.environ.items() if k not in
+     ('LEAN_PATH','LEAN_SRC_PATH','LEAN_SYSROOT','LEAN_PLUGIN_PATH','LEAN_PACKAGE_NAME')}
+prefix=subprocess.check_output([lean,'--print-prefix'],text=True,env=env).strip()
+lean=str(Path(prefix)/'bin'/'lean')
+if subprocess.check_output([lean,'--version'],text=True,env=env)!=(root/'compiler.txt').read_text():
+    raise ValueError('Use the build in compiler.txt for this native Lean data')
+with tempfile.TemporaryDirectory() as tmp:
+    d=Path(tmp)
+    with gzip.open(root/'proofs.gz') as src,(d/'proofs').open('wb') as dst:
+        shutil.copyfileobj(src,dst)
+    result=subprocess.run([lean,'-DwarningAsError=true','-s','131072','--stdin'],
+        input=(root/'Check.lean').read_text(),text=True,capture_output=True,cwd=d,env=env)
+    print(result.stdout,end='')
+    if result.stderr or result.returncode or result.stdout!=(root/'expected.log').read_text():
+        raise ValueError(result.stderr or 'Kernel check failed')
+    if json.loads((d/'entries.json').read_text())!=json.load(gzip.open(root/'edges.json.gz')):
+        raise ValueError('Dependency graph changed')
+print('Checked the datum, solution, generated geometry, signed transport, recording chains and rejection of the negative control.')

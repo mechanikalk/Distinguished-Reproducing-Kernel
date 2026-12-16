@@ -1,0 +1,165 @@
+def dg_base (Q : X → X → Prop) (e o : X) :=
+  sc_base Q e o ∧ (∀ x, sx_next Q (sx_quiet Q e) x ↔ Aligned Q e x) ∧
+    sc_read Q e o (fun M => M)
+
+/-- One transport in every paired frame is equivalent to the original
+    geometry supplied by Start, with the auxiliary mark existential. -/
+theorem dg_start : dg_base Q e o ↔ ∃ f, Start Q e f o := by
+  constructor
+  · rintro ⟨g,turn,one⟩
+--
+def ptl_sentence {X : Type} (Q : X → X → Prop) : Prop :=
+  let empty (x : X) := ∀ y, ¬ Q x y
+  let radial (x y : X) := x = y ∨ ¬ ∃ t, Q x t ∧ Q y t
+  let same (k x y : X) := ∀ t, radial k t → (Q x t ↔ Q y t)
+  let row (x y : X) := ∀ t, Q x t ↔ Q y t
+  let aligned (x y : X) := ∃ z, radial x z ∧ row z y
+  let quiet (k x : X) := ∀ t, radial k t → ¬ Q x t
+
+  -- An arrow x → y agrees with k → a at every common neighbor.
+--
+def sx_quiet (Q : X → X → Prop) (e x : X) :=
+  ∀ t, Radial Q e t → ¬ Q x t
+
+def sx_free (Q : X → X → Prop) (e : X) :=
+  ∃ D x y, ProbeSymmetry Q D ∧ D e e ∧ D x y ∧ ¬ SameRow Q x y
+
+theorem sx_free_of (p : Spine Q e f o) : sx_free Q e := by
+  have k : PreservesProbes Q (Projective.pairing Q e) :=
+    fun _ _ _ _ r => probe_pair p r
+--
+def sc_base (Q : X → X → Prop) (e o : X) :=
+  (∀ x y, Q x y → Q y x) ∧ Thin Q ∧ Origin Q o ∧ sc_shift Q e o ∧
+  (∀ x, ∃ y D, sc_turn Q D ∧ D x y ∧ Aligned Q e y) ∧
+  (∀ x, (∃ t, Radial Q e t ∧ Q x t) ∨ sx_quiet Q e x)
+
+theorem sc_base_of (st : Start Q e f o) : sc_base Q e o := by
+  obtain ⟨sym,thin,zero,_,turn,test⟩ := sx_env_of st
+  have s := sx_graph sym zero (sx_mark (sx_env_of st))
+  refine ⟨sym,thin,zero,sc_shift_of st,?_,test⟩
+--
+def sc_pair (Q M N : X → X → Prop) :=
+  LineMotion Q M ∧ LineMotion Q N ∧
+  ∀ {x y u v}, M x u → N y v → (Q x y ↔ Q u v)
+
+/-- Read the graph after applying the first half of any pair.
+    A turn respects all those readings at once. -/
+def sc_turn (Q D : X → X → Prop) :=
+  (∀ x, ∃ y, D x y) ∧ (∀ y, ∃ x, D x y) ∧
+    ∀ {x y u v}, D x u → D y v → ∀ M N, sc_pair Q M N →
+      (ProbeHit Q M x y ↔ ProbeHit Q M u v)
+
+/-- The two applications of M must reproduce the target in
+    every frame U. The same M serves the entire orbit. -/
+def sc_repeat (Q : X → X → Prop) (e o : X) :=
+  ∀ a, Radial Q e a → a=o ∨ ∃ M N, sc_pair Q M N ∧
+    ∀ U V, sc_pair Q U V → ∀ b,
+      U a b ↔ ∃ t u v, U e t ∧ M t u ∧ M u v ∧ SameRow Q v b
+
+theorem sc_refl (Q : X → X → Prop) : sc_pair Q Eq Eq := by
+  have m : LineMotion Q Eq := ⟨fun x => ⟨x,rfl⟩,fun x => ⟨x,rfl⟩,
+    fun h k => h ▸ Iff.rfl⟩
+  exact ⟨m,m,fun a b => by cases a; cases b; exact Iff.rfl⟩
+--
+def sc_read (Q : (X → X → Prop)) (e o : X) (W : (X → X → Prop) → (X → X → Prop)) :=
+  ∀ a, Radial Q e a → a=o ∨ ∃ M N, sc_pair Q M N ∧
+    ∀ U V, sc_pair Q U V → ∀ b,
+      U a b ↔ ∃ t v, U e t ∧ W M t v ∧ SameRow Q v b
+
+def sc_cycle (Q : (X → X → Prop)) (e o : X) :=
+  ∃ S W, sc_run Q e S W ∧ S e ∧ (∀ x, S x → Aligned Q e x) ∧ sc_read Q e o W
+
+theorem sc_layer (run : sc_run Q e S W) : sx_layer Q e S :=
+  fun P first step => run (fun A _ => P A) first (fun A _ => step A)
+
+theorem sc_join {U V : (X → X → Prop)} (m : sc_pair Q M N) (n : sc_pair Q U V) :
+    sc_pair Q (Chain M U) (Chain N V) := by
+  have move {C D : (X → X → Prop)} (c : LineMotion Q C) (d : LineMotion Q D) :
+--
+def sx_next (Q : X → X → Prop) (S : X → Prop) (z : X) :=
+  ∃ y, ¬ Origin Q y ∧ S y ∧ sx_quiet Q y z
+
+/-- A positive iterate. The length is unspecified and there is
+    no arithmetic on the points or on an external index. -/
+def sx_layer (Q : X → X → Prop) (e : X) (S : X → Prop) :=
+  ∀ P : (X → Prop) → Prop, P (sx_quiet Q e) → (∀ U, P U → P (sx_next Q U)) → P S
+
+def sx_return (Q : X → X → Prop) (e : X) :=
+--
+def ir_base (Q : X → X → Prop) (e o : X) :=
+  (∀ x y, Q x y → Q y x) ∧ Origin Q o ∧ sc_shift Q e o ∧
+  (∀ x, ∃ y D, sc_turn Q D ∧ D x y ∧ Aligned Q e y) ∧
+  (∀ x, (∃ t, Radial Q e t ∧ Q x t) ∨ sx_quiet Q e x)
+
+def ir_datum (Q : X → X → Prop) :=
+  ∃ e o, ir_base Q e o ∧ sc_cycle Q e o
+
+theorem ir_relax : sc_base Q e o ↔ Thin Q ∧ ir_base Q e o :=
+--
+def cl_larger (K : X → X → X → Prop) (S T : X → Prop) :=
+  Batch T ∧ (∀ x, Growth.Step K S x → T x) ∧
+    ∃ y, cl_bound K S y ∧ (∀ x, S x → ¬ SameRow (Links K) y x) ∧ cl_store K S T y
+
+theorem cl_extend (r : ReturnsAt K e f o) (full : cl_full K)
+    (fs : Batch S) (live : ∃ x, S x) : ∃ T, cl_larger K S T := by
+  obtain ⟨y,top⟩ := cl_top r full fs live
+  obtain ⟨m,sm,mm⟩ := top.1
+  have hy : Growth.Step K S y := .inr ⟨m,m,sm,sm,mm⟩
+--
+def Expands (K L : X → X → X → Prop) :=
+  ∀ S, Batch S → (∃ x, S x) →
+    Batch (Growth.Step K S) ∧
+    (∀ x y z, S x → S y → S z → (Growth.Seen L (Growth.Step K S) x y z ↔ Growth.Seen K S x y z)) ∧
+    ∃ x y, S x ∧ ¬ S y ∧ Growth.Seen K (Growth.Step K S) x x y ∧
+      Growth.Seen L (Growth.Step K S) x x y
+
+theorem expands (w : WholeComparison K) (ag : Agree K L) : Expands K L := by
+  obtain ⟨e,f,o,r⟩ := comparison_one.mp w
+--
+def ReturnsAt (K : X → X → X → Prop) (e f o : X) :=
+  Trial K e f o ∧ Agree K (SaturatedRead K e f (JointRead K e f o))
+
+def Productive (K : X → X → X → Prop) (e f o : X) := Populated (JointRead K e f o)
+
+def FullReply (K L : X → X → X → Prop) :=
+  ∃ e f o, Trial K e f o ∧ Productive K e f o ∧ L=SaturatedRead K e f (JointRead K e f o)
+
+def WholeComparison (K : X → X → X → Prop) := MatchesAll K (FullReply K)
+
+theorem address_rows (e : X) (l : SameRow (Links K) x u) : Address K e x ↔ Address K e u :=
+  exists_congr fun _ => ⟨joint_pair_rows l (fun _ => Iff.rfl),
+    joint_pair_rows (fun t => (l t).symm) (fun _ => Iff.rfl)⟩
+
+theorem joint_read_rows (e f o : X) (l : SameRow (Links K) x u) (r : SameRow (Links K) y v)
+    (z : X) : JointRead K e f o x y z ↔ JointRead K e f o u v z :=
+  and_congr (address_rows e l) (and_congr (address_rows e r)
+--
+def Start (Q : X → X → Prop) (e f o : X) :=
+  WeakSketch Q e f o ∧ Commute Q ∧ ContactUnit Q e
+
+def ReturnsAll (K : X → X → X → Prop) :=
+  ∃ e f o, Start (KernelEdges K) e f o ∧ Agree K (Build (KernelEdges K) e f o)
+
+theorem start_iff : Start Q e f o ↔ Presents Q e f o := by
+  constructor
+  · rintro ⟨s,c,r⟩
+--
+def Partners (K L : X → X → X → Prop) (e f o : X) :=
+  Datum K e f o ∧ Survey (KernelEdges K) e f L false
+
+theorem Datum.spine (h : Datum K e f o) : Spine (KernelEdges K) e f o := by
+  obtain ⟨m,n,s,⟨_,d,u,v,test⟩,reach⟩ := h.1
+  refine m.spine ⟨_,d.bridge,u,v,fun k r => test _ _ k r⟩ ?_ n s
+  intro x
+  obtain ⟨_,_,act,rest⟩ := reach x
+  exact ⟨_,_,act.bridge,rest⟩
+--
+def SameRow (Q : X → X → Prop) (x y : X) := ∀ z, Q x z ↔ Q y z
+
+def PointNames (Q : X → X → Prop) (e f x : X) (v : X × X) := Grid Q e f v.1 v.2 x
+
+/-- Simultaneous witnesses on any finite prefix. The same witness for
+the sum is shared by both symmetry tests and the pairing test. -/
+def FiniteReadings (Q : X → X → Prop) (e f : X) :=
+  ∀ (x y : Nat → X) (n : Nat), ∃ a b c d : Nat → X, ∀ m, m < n →
+    AddPoint Q e f (x m) (y m) (a m) ∧ Turn Q e f (a m) (b m) ∧

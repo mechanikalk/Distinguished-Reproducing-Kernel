@@ -1,0 +1,2110 @@
+import ReturnEdgeRecord
+import ReturnEdgeExamples
+import Lean
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+variable {A B C G H J P T U V : X → X → Prop} {S : X → Prop}
+variable {Y : Type} {R : Y → Y → Prop} {F : X → Y → Prop} {E I O : Y}
+
+/-- Two ways to repeat a composite can produce a single common incidence.
+The start, the outputs and the column are all unmarked. -/
+def co_overlap (Q D H : X → X → Prop) :=
+  ∃ x y z k, Chain (Chain D H) (Chain D H) x y ∧
+    Chain (Chain D D) (Chain H H) x z ∧ Q y k ∧ Q z k
+
+/-- A single target, a single trajectory and one isolated positive answer.
+Only the generator of the chosen trajectory is tested against D. -/
+def co_trials (Q : X → X → Prop) (e o : X) (D : X → X → Prop) :=
+  ∀ a, Radial Q e a → a=o ∨ ∃ H J S k, sc_pair Q H J ∧ ge_walk Q e H S a ∧
+    S a ∧ Q a k ∧ (∀ z, S z → Q z k → z=a) ∧ co_overlap Q D H
+
+/-- Each point can be aligned by an incidence bridge. Only one bridge
+from a perpendicular point to e is tested on products. -/
+def co_turns (Q : X → X → Prop) (e o : X) :=
+  (∀ x, ∃ y D, Bridge Q Q D ∧ D x y ∧ Aligned Q e y) ∧
+  ∃ f D, sx_quiet Q e f ∧ Bridge Q Q D ∧ D f e ∧ co_trials Q e o D
+
+def co_process (Q : X → X → Prop) (e o : X) (M : X → X → Prop) :=
+  (∀ x y, Q x y → Q y x) ∧ ex_shift Q e o M ∧ er_fresh Q e M ∧
+  (∀ x, ∃ t, Radial Q e t ∧ Radial Q x t) ∧ co_turns Q e o ∧
+  ∀ D, sc_pair Q D D → co_trials Q e o D
+
+theorem co_trace (m : sc_pair Q H J) (w : ge_walk Q e H S a) :
+    ∃ W, sc_run Q e S W ∧ W H e a := by
+  obtain ⟨_,r⟩ := ge_follow m w e
+  obtain ⟨W,p,q,_⟩ := rb_trace r
+  exact ⟨W,p,q⟩
+
+theorem co_axis (t : co_trials Q e o D) : pj_axis Q e o := by
+  intro a ra
+  rcases t a ra with eq|⟨H,J,S,k,m,w,sa,ak,pin,_⟩
+  · exact .inl eq
+  obtain ⟨W,r,ea⟩ := co_trace m w
+  exact .inr ⟨⟨_,_,sc_pair_run r m,ea⟩,
+    fun z row => pin z (rb_layer_row (sc_layer r) row sa) ((row k).mp ak)⟩
+
+theorem co_ref (t : co_trials Q e o D) (ne : e≠o) :
+    ∃ S k, sx_layer Q e S ∧ S e ∧ Q e k ∧ ∀ z, S z → Q z k → z=e := by
+  obtain ⟨_,_,S,k,m,w,se,ek,pin,_⟩ := (t e (.inl rfl)).resolve_left ne
+  obtain ⟨_,r,_⟩ := co_trace m w
+  exact ⟨S,k,sc_layer r,se,ek,pin⟩
+
+theorem co_outside (sy : ∀ x y, Q x y → Q y x) (t : co_trials Q e o D)
+    (ne : e≠o) : ¬ ∀ y, Aligned Q e y := by
+  intro all
+  obtain ⟨S,k,r,se,ek,_⟩ := co_ref t ne
+  apply r (fun U => ∀ z, U z → Origin Q z) _ _ e se k ek
+  · intro z ez y zy
+    exact ge_off sy (fun h => h y zy) ez all
+  rintro U ih z ⟨y,ny,uy,_⟩
+  exact (ny (ih y uy)).elim
+
+#print axioms co_overlap
+#print axioms co_trials
+#print axioms co_turns
+#print axioms co_process
+#print axioms co_trace
+#print axioms co_axis
+#print axioms co_ref
+#print axioms co_outside
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+variable {A B C G H J P T U V : X → X → Prop} {S : X → Prop}
+variable {Y : Type} {R : Y → Y → Prop} {F : X → Y → Prop} {E I O : Y}
+
+theorem co_radial (axis : pj_axis Q e o) (ne : e≠o)
+    (al : Aligned Q e x) : Radial Q e x := by
+  obtain ⟨z,r,row⟩ := al
+  rcases r with rfl|miss
+  · exact .inl (((axis _ (.inl rfl)).resolve_left ne).2 _ row).symm
+  exact .inr fun ⟨w,ew,xw⟩ => miss ⟨w,ew,(row w).mpr xw⟩
+
+/-- If an axis intersects every direction, the exceptional label lies
+on every direction. No particular intersection point was required. -/
+theorem co_common (axis : pj_axis Q e o)
+    (meet : ∀ x, ∃ t, Radial Q e t ∧ Radial Q x t) (x : X) : Aligned Q x o := by
+  have eo : Aligned Q e o := by
+    obtain ⟨t,et,ot⟩ := meet o
+    rcases axis _ et with rfl|⟨⟨_,_,p,ea⟩,_⟩
+    · exact ⟨_,et,fun _ => Iff.rfl⟩
+    exact total_aligned_flip ((p.1.2.2 ea o).mpr ⟨_,ot,fun _ => Iff.rfl⟩)
+  obtain ⟨t,et,xt⟩ := meet x
+  rcases axis _ et with rfl|⟨⟨_,_,p,ea⟩,_⟩
+  · exact ⟨_,xt,fun _ => Iff.rfl⟩
+  have xe := (p.1.2.2 ea x).mpr ⟨_,xt,fun _ => Iff.rfl⟩
+  have ex := total_aligned_flip xe
+  obtain ⟨b,rb,row⟩ := ex
+  rcases axis _ rb with rfl|⟨⟨_,_,d,eb⟩,_⟩
+  · exact total_aligned_flip ⟨_,.inl rfl,row⟩
+  obtain ⟨c,rc,s⟩ := (d.1.2.2 eb o).mp (total_aligned_flip eo)
+  exact total_aligned_flip ⟨c,rc,fun k => (s k).trans (row k)⟩
+
+theorem co_only (axis : pj_axis Q e o) (ne : e≠o)
+    (out : ¬ ∀ y, Aligned Q e y) (all : ∀ x, Aligned Q x a) : a=o := by
+  rcases axis _ (co_radial axis ne (all e)) with eq|⟨⟨_,_,p,ea⟩,_⟩
+  · exact eq
+  exact (out fun y => total_aligned_flip ((p.1.2.2 ea y).mpr (all y))).elim
+
+theorem co_fixed (sy : ∀ x y, Q x y → Q y x) (t : co_trials Q e o H) (ne : e≠o)
+    (meet : ∀ x, ∃ t, Radial Q e t ∧ Radial Q x t) (d : Bridge Q Q D) :
+    ∀ z, D o z → z=o := by
+  intro z oz
+  apply co_only (co_axis t) ne (co_outside sy t ne)
+  intro x
+  obtain ⟨y,yx⟩ := d.right x
+  exact (ir_aligned d yx oz).mp (co_common (co_axis t) meet y)
+
+#print axioms co_radial
+#print axioms co_common
+#print axioms co_only
+#print axioms co_fixed
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+variable {A B C G H J P T U V : X → X → Prop} {S : X → Prop}
+variable {Y : Type} {R : Y → Y → Prop} {F : X → Y → Prop} {E I O : Y}
+
+variable {M₀ : X → X → Prop}
+
+theorem co_id (g : co_process Q e o M₀) : co_trials Q e o Eq :=
+  g.2.2.2.2.2 _ (sc_refl Q)
+
+theorem co_ne (g : co_process Q e o M₀) : e≠o :=
+  fun eq => er_never g.1 g.2.1.1 g.2.2.1 e (.inl rfl) (eq ▸ g.2.1.2.1)
+
+theorem co_all (g : co_process Q e o M₀) (x : X) : Aligned Q x o :=
+  co_common (co_axis (co_id g)) g.2.2.2.1 x
+
+theorem co_rotate (g : co_process Q e o M₀) (x : X) :
+    ∃ y D, Bridge Q Q D ∧ D o o ∧ D x y ∧ Aligned Q e y := by
+  obtain ⟨y,D,d,xy,ey⟩ := g.2.2.2.2.1.1 x
+  obtain ⟨z,oz⟩ := d.left o
+  exact ⟨y,D,d,co_fixed g.1 (co_id g) (co_ne g) g.2.2.2.1 d z oz ▸ oz,xy,ey⟩
+
+theorem co_row (g : co_process Q e o M₀) (ok : Q o k) (xk : Q x k) :
+    SameRow Q x o := by
+  obtain ⟨t,r,row⟩ := co_all g x
+  obtain rfl := r.resolve_right (fun n => n ⟨k,xk,(row k).mpr ok⟩)
+  exact row
+
+
+/-- The last transition reaching the reference supplies a live
+    label whose direction the reference misses. No previously
+    witnessed transverse contact of the shift is used. -/
+theorem co_rich (g : co_process Q e o M₀) :
+    ¬ (∀ x y, Q e x → Q e y → SameRow Q x y) := by
+  intro pin
+  have sy := g.1
+  obtain ⟨S,u,r,se,entry,_⟩ := co_ref (co_id g) (co_ne g)
+  obtain ⟨f,_,q,_⟩ := er_last r (ex_live_e sy g.2.1) se
+  apply q u _ entry
+  right
+  rintro ⟨k,fk,uk⟩
+  obtain ⟨t,D,d,oo,kt,a,ra,r⟩ := co_rotate g k
+  have br := d
+  rcases co_axis (co_id g) a ra with eq|⟨⟨_,_,p,ea⟩,_⟩
+  · subst a
+    have ko : SameRow Q k o :=
+      (ir_push_row br kt oo).mpr (fun z => (r z).symm)
+    have eo := co_row g ((ko u).mp (sy _ _ uk)) entry
+    exact q f (.inl rfl) ((eo f).mpr ((ko f).mp (sy _ _ fk)))
+  obtain ⟨x,ex⟩ := br.left f
+  obtain ⟨y,uy⟩ := br.left u
+  have xy := lm_anchor_neighbors sy p ea pin x y
+    ((r x).mpr ((br.edge kt ex).mp (sy _ _ fk))) ((r y).mpr ((br.edge kt uy).mp (sy _ _ uk)))
+  have row := (ir_push_row br ex uy).mpr xy
+  exact q f (.inl rfl) (sy _ _ ((row e).mpr (sy _ _ entry)))
+
+theorem co_off (g : co_process Q e o M₀) (p : sc_pair Q M N) (ea : M e a) : ¬ Q o a := by
+  intro hit
+  apply co_rich g
+  apply lm_anchor_neighbors g.1 (rb_shift_back p) ea
+  intro x y ax ay t
+  exact (co_row g hit (g.1 _ _ ax) t).trans (co_row g hit (g.1 _ _ ay) t).symm
+
+/-- If the mark had a loop, its own projection on the reference
+    direction would identify its entire row. The shift transfers this
+    property to the reference, collapsing its neighboring rows. -/
+theorem co_loop (g : co_process Q e o M₀) : ¬ Q o o := by
+  intro loop
+  have sy := g.1
+  have m := g.2.1
+  have off := co_off g (sc_refl Q) (rfl : e=e)
+  obtain ⟨t,rt,et⟩ := (m.2.2 o e m.2.1).resolve_left off
+  obtain ⟨⟨P,S,p,e_t⟩,_⟩ := (co_axis (co_id g) t rt).resolve_left (fun eq => off (eq ▸ sy _ _ et))
+  have pin {x} (tx : Q t x) : SameRow Q x e := by
+    have same := rb_shift_meet sy (sy _ _ tx) et
+    have xe : Same Q e x e := by
+      intro w rw
+      have we : Aligned Q w e := total_aligned_flip ⟨_,rw,fun _ => Iff.rfl⟩
+      exact fj_probe sy same (total_aligned_flip ((p.1.2.2 e_t w).mp we))
+    obtain ⟨b,bx⟩ := m.1.onto x
+    have bo := (m.1.compare (fun z => z t et) bx m.2.1).mpr xe
+    have hit := (fj_probe sy bo (co_all g e)).mpr loop
+    exact dc_parallel_row sy m.1 bx m.2.1 (co_row g loop hit)
+  apply co_rich g
+  apply lm_anchor_neighbors sy (rb_shift_back p) e_t
+  exact fun _ _ tx ty z => (pin tx z).trans (pin ty z).symm
+
+theorem co_origin (g : co_process Q e o M₀) : Origin Q o := by
+  intro x ox
+  obtain ⟨y,_,d,oo,xy,a,ra,r⟩ := co_rotate g x
+  have oa := g.1 _ _ ((r o).mpr (d.edge xy oo |>.mp (g.1 _ _ ox)))
+  rcases co_axis (co_id g) a ra with eq|⟨⟨_,_,p,m⟩,_⟩
+  · exact co_loop g (eq ▸ oa)
+  exact co_off g p m oa
+
+#print axioms co_id
+#print axioms co_ne
+#print axioms co_all
+#print axioms co_rotate
+#print axioms co_row
+#print axioms co_rich
+#print axioms co_off
+#print axioms co_loop
+#print axioms co_origin
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+variable {A B C G H J P T U V : X → X → Prop} {S : X → Prop}
+variable {Y : Type} {R : Y → Y → Prop} {F : X → Y → Prop} {E I O : Y}
+
+/-- Cancel the outer actions of the two repeated products by taking
+a preimage of the comparison column. This works with many names per row. -/
+theorem co_cancel (d : Bridge Q Q D) (m : sc_pair Q H J) (h : co_overlap Q D H) :
+    rs_edge Q H J D := by
+  obtain ⟨x,y,z,k,⟨c,⟨b,xb,bc⟩,r,cr,ry⟩,⟨a,⟨u,xu,ua⟩,v,av,vz⟩,yk,zk⟩ := h
+  obtain ⟨j,jk⟩ := m.2.1.2.1 k
+  obtain ⟨i,ij⟩ := m.2.1.2.1 j
+  obtain ⟨l,li⟩ := d.right i
+  have ul := (d.edge ua li).mpr ((m.2.2 av ij).mpr ((m.2.2 vz jk).mpr zk))
+  exact ⟨b,l,r,j,(d.same_row xu xb l).mp ul,⟨c,bc,cr⟩,⟨i,li,ij⟩,(m.2.2 ry jk).mpr yk⟩
+
+/-- Conversely a single crossed edge always gives a common incidence
+of the two composites. No unit, axis, symmetry or displacement is used. -/
+theorem co_expand (d : Bridge Q Q D) (m : sc_pair Q H J) (h : rs_edge Q H J D) :
+    co_overlap Q D H := by
+  obtain ⟨b,l,r,j,bl,⟨c,bc,cr⟩,⟨i,li,ij⟩,rj⟩ := h
+  obtain ⟨x,xb⟩ := d.right b
+  obtain ⟨a,ba⟩ := d.left b
+  obtain ⟨v,av⟩ := m.1.1 a
+  obtain ⟨z,vz⟩ := m.1.1 v
+  obtain ⟨y,ry⟩ := m.1.1 r
+  obtain ⟨k,jk⟩ := m.2.1.1 j
+  exact ⟨x,y,z,k,⟨c,⟨b,xb,bc⟩,r,cr,ry⟩,⟨a,⟨b,xb,ba⟩,v,av,vz⟩,
+    (m.2.2 ry jk).mp rj,(m.2.2 vz jk).mp ((m.2.2 av ij).mp ((d.edge ba li).mp bl))⟩
+
+theorem co_product_iff (d : Bridge Q Q D) (m : sc_pair Q H J) :
+    co_overlap Q D H ↔ rs_edge Q H J D := ⟨co_cancel d m,co_expand d m⟩
+
+theorem co_of_natural (d : Bridge Q Q D) (m : sc_pair Q H J)
+    (r : rs_natural Q D H) (ek : Q e k) : co_overlap Q D H := by
+  obtain ⟨x,ex⟩ := d.left e
+  obtain ⟨y,ey⟩ := m.1.1 e
+  obtain ⟨z,yz⟩ := d.left y
+  obtain ⟨w,xw⟩ := m.1.1 x
+  obtain ⟨i,ki⟩ := d.left k
+  obtain ⟨j,ij⟩ := m.2.1.1 i
+  exact co_expand d m ⟨e,k,z,j,ek,⟨y,ey,yz⟩,⟨i,ki,ij⟩,
+    (r ex ey yz xw j).mpr ((m.2.2 xw ij).mp ((d.edge ex ki).mp ek))⟩
+
+theorem co_iterate {W : (X → X → Prop) → X → X → Prop}
+    (d : Bridge Q Q D) (m : sc_pair Q H J) (r : rs_natural Q D H)
+    (run : sc_run Q e S W) : rs_natural Q D (W H) :=
+  run (fun _ L => rs_natural Q D (L H)) r fun _ _ ih => rs_compose d m ih r
+
+#print axioms co_cancel
+#print axioms co_expand
+#print axioms co_product_iff
+#print axioms co_of_natural
+#print axioms co_iterate
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+variable {A B C G H J P T U V : X → X → Prop} {S : X → Prop}
+variable {Y : Type} {R : Y → Y → Prop} {F : X → Y → Prop} {E I O : Y}
+
+theorem co_faithful (sym : ∀ x y, Q x y → Q y x) (zero : Origin Q o)
+    (ne : ¬ Origin Q e) (axis : pj_axis Q e o) (out : ¬ ∀ y, Aligned Q e y)
+    (rot : ∀ x, ∃ y D, Bridge Q Q D ∧ D x y ∧ Aligned Q e y)
+    (m : sc_pair Q M N) (p : sc_pair Q P T) (nx : ¬ Origin Q x)
+    (xa : M x a) (xb : P x b) (row : SameRow Q a b)
+    (yu : M y u) (yv : P y v) : SameRow Q u v := by
+  obtain ⟨w,D,d,xw,al⟩ := rot x
+  have neq : e≠o := fun eq => ne (eq.symm ▸ zero)
+  obtain ⟨⟨U,V,h,ew⟩,_⟩ := (axis _ (co_radial axis neq al)).resolve_left
+    (fun eq => nx ((d.origin xw).mpr (eq.symm ▸ zero)))
+  obtain ⟨a',aa⟩ := d.left a
+  obtain ⟨b',bb⟩ := d.left b
+  obtain ⟨y',yy⟩ := d.left y
+  obtain ⟨u',uu⟩ := d.left u
+  obtain ⟨v',vv⟩ := d.left v
+  obtain ⟨k,ky⟩ := h.1.2.1 y'
+  exact (ir_push_row d uu vv).mpr (ge_determined sym (fun _ r => (axis _ r).imp id And.left)
+    (fun _ => co_radial axis neq) out
+    (sc_join h (ir_pair d m)) (sc_join h (ir_pair d p))
+    ⟨w,ew,x,a,xw,aa,xa⟩ ⟨w,ew,x,b,xw,bb,xb⟩ ((ir_push_row d aa bb).mp row)
+    (x:=k) ⟨y',ky,y,u,yy,uu,yu⟩ ⟨y',ky,y,v,yy,vv,yv⟩)
+
+theorem co_natural (sym : ∀ x y, Q x y → Q y x) (zero : Origin Q o)
+    (ne : ¬ Origin Q e) (axis : pj_axis Q e o) (out : ¬ ∀ y, Aligned Q e y)
+    (rot : ∀ x, ∃ y D, Bridge Q Q D ∧ D x y ∧ Aligned Q e y)
+    (d : Bridge Q Q D) (m : sc_pair Q M N) (test : co_overlap Q D M) :
+    rs_natural Q D M := by
+  obtain ⟨j,u,v,w,ju,⟨y,jy,yv⟩,⟨l,ul,lw⟩,vw⟩ := co_cancel d m test
+  obtain ⟨z,zw⟩ := d.right w
+  have p := ir_pair d.flip m
+  obtain ⟨k,jk⟩ := p.1.1 j
+  have uz : ir_push (Reverse D) N u z := ⟨l,w,ul,zw,lw⟩
+  have eq := ge_touch (ge_same_direction m p jy jk)
+    ((d.edge yv zw).mpr vw) ((p.2.2 jk uz).mp ju)
+  intro x a b c t xb xa at' bc
+  obtain ⟨h,hc⟩ := d.right c
+  exact (ir_push_row d at' hc).mp (co_faithful sym zero ne axis out rot m p
+    (fun silent => silent _ ju) jy jk eq xa ⟨b,c,xb,hc,bc⟩)
+
+
+/-- First extend compatibility along the chosen trajectory. Its endpoint
+determines the action on all rows, including motions never tested. -/
+theorem co_every (g : co_process Q e o G) (d : Bridge Q Q D)
+    (t : co_trials Q e o D) (m : sc_pair Q M N) : rs_natural Q D M := by
+  have ne := ex_live_e g.1 g.2.1
+  have neq := co_ne g
+  have ax := co_axis t
+  have out := co_outside g.1 t neq
+  obtain ⟨a,ea⟩ := m.1.1 e
+  have ra := co_radial ax neq (m.1.aligned ea)
+  obtain ⟨H,J,_,_,p,w,_,_,_,c⟩ := (t _ ra).resolve_left
+    (fun eq => ne ((sc_origin m ea).mpr (eq.symm ▸ co_origin g)))
+  obtain ⟨W,r,ha⟩ := co_trace p w
+  have l : rs_natural Q D H := by
+    intro x y i j k xi xy yk ij
+    exact co_natural g.1 (co_origin g) ne ax out g.2.2.2.2.1.1 d p c xi xy yk ij
+  have u := sc_pair_run r p
+  intro x y i j k xi xy yk ij
+  exact rs_transfer d u (fun xy xz => ge_determined g.1
+    (fun _ q => (ax _ q).imp id And.left) (fun _ => co_radial ax neq)
+    out m u ea ha (fun _ => Iff.rfl) xy xz) (co_iterate d p l r) xi xy yk ij
+
+theorem co_probes (g : co_process Q e o G) (d : Bridge Q Q D)
+    (t : co_trials Q e o D) : sc_turn Q D := by
+  refine ⟨d.left,d.right,?_⟩
+  intro x y u v xu yv M N m
+  obtain ⟨a,ya⟩ := m.1.1 y
+  obtain ⟨b,vb⟩ := m.1.1 v
+  obtain ⟨c,ac⟩ := d.left a
+  have row := co_every g d t m yv ya ac vb
+  have move : Q u c ↔ Q u b :=
+    ⟨fun r => g.1 _ _ ((row u).mp (g.1 _ _ r)),fun r => g.1 _ _ ((row u).mpr (g.1 _ _ r))⟩
+  exact (rb_hit g.1 m ya x).trans ((d.edge xu ac).trans (move.trans (rb_hit g.1 m vb u).symm))
+
+
+theorem co_one (g : co_process Q e o G) :
+    ∃ f D, ¬ Origin Q f ∧ sx_quiet Q e f ∧ sc_turn Q D ∧ D f e := by
+  obtain ⟨f,D,ef,d,fe,t⟩ := g.2.2.2.2.1.2
+  exact ⟨f,D,fun z => ex_live_e g.1 g.2.1 ((d.origin fe).mp z),ef,co_probes g d t,fe⟩
+
+#print axioms co_faithful
+#print axioms co_natural
+#print axioms co_every
+#print axioms co_probes
+#print axioms co_one
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+variable {A B C G H J P T U V : X → X → Prop} {S : X → Prop}
+variable {Y : Type} {R : Y → Y → Prop} {F : X → Y → Prop} {E I O : Y}
+
+/-- Intermediate geometry uses ordinary incidence bridges. -/
+def co_stage (Q : X → X → Prop) (e o : X) :=
+  (∀ x y, Q x y → Q y x) ∧ Origin Q o ∧ (∃ M, ex_shift Q e o M) ∧
+    (∀ x, ∃ y D, Bridge Q Q D ∧ D x y ∧ Aligned Q e y) ∧ pj_axis Q e o
+
+theorem co_stage_of (g : co_process Q e o G) : co_stage Q e o :=
+  ⟨g.1,co_origin g,⟨G,g.2.1⟩,g.2.2.2.2.1.1,co_axis (co_id g)⟩
+
+theorem co_axes (g : co_stage Q e o) : AxisOrbit (sx_edges Q e o) e o := by
+  obtain ⟨sym,zero,⟨_,step⟩,_,axis⟩ := g
+  have ne := ex_live_e sym step
+  have h := sx_graph sym zero ne
+  apply rl_axes_from _ ((h.origin o).mp zero) (fun z => ne ((h.origin e).mpr z))
+  intro a ra
+  rcases axis a ((h.radial _ _).mpr ra) with eq|⟨⟨_,_,m,ea⟩,pin⟩
+  · exact .inl eq
+  exact .inr ⟨⟨_,_,sc_link sym h m,ea⟩,fun b row =>
+    pin b fun t => (h a t).trans ((row t).trans (h b t).symm)⟩
+
+theorem co_distinct (g : co_stage Q e o) : DistinctAxis Q e := by
+  have ax := co_axes g
+  obtain ⟨sym,zero,⟨_,step⟩,_,axis⟩ := g
+  have ne := ex_live_e sym step
+  have h := sx_graph sym zero ne
+  intro x y rx row
+  rcases axis x rx with eq|⟨_,pin⟩
+  · subst x
+    exact ax.pin (fun z => ne ((h.origin _).mpr z))
+      ((h.origin y).mp (fun t u => zero t ((row t).mp u)))
+  exact pin y fun t => (row t).symm
+
+/-- Move to the reference axis to decide whether a row is empty.
+    The displacement gives a contact at the reference. -/
+theorem co_split (g : co_stage Q e o) (x : X) :
+    Origin Q x ∨ ¬ Origin Q x := by
+  obtain ⟨sym,zero,⟨_,step⟩,turn,axis⟩ := g
+  obtain ⟨a,_,d,xa,b,rb,row⟩ := turn x
+  have move := d.origin xa
+  rcases axis b rb with eq|⟨⟨_,_,m,eb⟩,_⟩
+  · subst b
+    exact .inl (move.mpr (fun t h => zero t ((row t).mpr h)))
+  exact .inr fun z => ex_live_e sym step
+    ((sc_origin m eb).mpr (fun t h => move.mp z t ((row t).mp h)))
+
+theorem co_resolve (g : co_stage Q e o) (y : X) :
+    (∃ t, Radial Q e t ∧ Q y t) ∨ sx_quiet Q e y := by
+  obtain ⟨_,d⟩ := g.2.2.1
+  obtain ⟨x,xy⟩ := d.1.onto y
+  rcases d.2.2 x y xy with xe|h
+  · exact .inr (((ex_contact_of g.1 d (fun t _ => g.2.1 t)).2 _ _ xy).mp xe)
+  exact .inl h
+
+#print axioms co_stage
+#print axioms co_stage_of
+#print axioms co_axes
+#print axioms co_distinct
+#print axioms co_split
+#print axioms co_resolve
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+variable {A B C G H J P T U V : X → X → Prop} {S : X → Prop}
+variable {Y : Type} {R : Y → Y → Prop} {F : X → Y → Prop} {E I O : Y}
+
+theorem co_reverse (g : co_stage Q e o) (ny : ¬ Origin Q y)
+    (xy : sx_quiet Q x y) : sx_quiet Q y x := by
+  obtain ⟨_,step⟩ := g.2.2.1
+  have s := sx_graph g.1 g.2.1 (ex_live_e g.1 step)
+  exact (sc_transfer s).mpr (sc_reverse ((s.origin _).mp g.2.1) (co_axes g)
+    (gr_orient s g.2.2.2.1) (fun z => ny ((s.origin _).mpr z))
+    ((sc_transfer s).mp xy))
+
+theorem co_line_test (g : co_stage Q e o) (nx : ¬ Origin Q x) (k : X) :
+    (∃ t, Radial Q x t ∧ Q k t) ∨ sx_quiet Q x k := by
+  obtain ⟨_,step⟩ := g.2.2.1
+  have ne := ex_live_e g.1 step
+  have s := sx_graph g.1 g.2.1 ne
+  have zero := (s.origin _).mp g.2.1
+  have test (z : X) :
+      (∃ t, Radial (Links (sx_edges Q e o)) e t ∧ Links (sx_edges Q e o) z t) ∨
+      sx_quiet (Links (sx_edges Q e o)) e z :=
+    (co_resolve g z).imp (fun ⟨t,rt,zt⟩ => ⟨t,(s.radial _ _).mp rt,(s _ _).mp zt⟩)
+      (sc_transfer s).mp
+  have rot := gr_orient s g.2.2.2.1
+  rcases tr_test zero (fun z => ne ((s.origin _).mpr z)) (co_axes g) rot test
+      (fun z => nx ((s.origin _).mpr z)) k with ⟨t,r,u⟩|q
+  · exact .inl ⟨_,(s.radial _ _).mpr r,(s _ _).mpr u⟩
+  exact .inr ((sc_transfer s).mpr q)
+
+theorem co_along (g : co_stage Q e o) (nx : ¬ Origin Q x)
+    (nt : ¬ Origin Q t) (xt : Radial Q x t) (q : sx_quiet Q f x) : sx_quiet Q f t := by
+  obtain ⟨_,step⟩ := g.2.2.1
+  have s := sx_graph g.1 g.2.1 (ex_live_e g.1 step)
+  have rot := gr_orient s g.2.2.2.1
+  obtain ⟨M,N,m,tx⟩ := sc_orbit ((s.origin _).mp g.2.1) (co_axes g) rot
+    (fun z => nt ((s.origin _).mpr z)) (fun z => nx ((s.origin _).mpr z))
+    (total_aligned_flip ⟨_,(s.radial _ _).mp xt,fun _ => Iff.rfl⟩)
+  have p := sc_pair_of s m
+  intro u ru tu
+  obtain ⟨v,uv⟩ := p.2.1.1 u
+  obtain ⟨w,rw,row⟩ := (p.2.1.2.2 uv f).mp ⟨_,ru,fun _ => Iff.rfl⟩
+  exact q w rw (g.1 _ _ ((row x).mpr (g.1 _ _ ((p.2.2 tx uv).mp tu))))
+
+theorem co_one_line (g : co_stage Q e o) (ek : Q e k)
+    (nf : ¬ Origin Q f) (fe : sx_quiet Q f e)
+    (pin : ∀ z, sx_quiet Q f z → Q z k → z=e) :
+    ∀ z, sx_quiet Q f z → Aligned Q e z := by
+  intro x fx
+  rcases co_split g x with ox|nx
+  · exact ⟨x,zero_axis ox,fun _ => Iff.rfl⟩
+  rcases co_line_test g nx k with ⟨t,xt,kt⟩|q
+  · have nt : ¬ Origin Q t := fun z => z k (g.1 _ _ kt)
+    have te := pin t (co_along g nx nt xt fx) (g.1 _ _ kt)
+    exact total_aligned_flip ⟨t,xt,fun _ => te ▸ Iff.rfl⟩
+  have nk : ¬ Origin Q k := fun z => z _ (g.1 _ _ ek)
+  obtain ⟨M,step⟩ := g.2.2.1
+  obtain ⟨y,xy⟩ := step.1.total x
+  have se {b} (nb : ¬ Origin Q b) (bx : sx_quiet Q b x) : Same Q b y e :=
+    (step.1.compare nb xy step.2.1).mp
+      (fun t rt => ⟨fun u => (bx t rt u).elim,fun u => (g.2.1 t u).elim⟩)
+  have fy : sx_quiet Q f y := fun t rt u => fe _ rt ((se nf fx t rt).mp u)
+  have yk := (se nk (co_reverse g nk q) k (.inl rfl)).mpr ek
+  obtain rfl := pin y fy yk
+  apply False.elim
+  apply nx
+  intro t xt
+  have nt : ¬ Origin Q t := fun z => z _ (g.1 _ _ xt)
+  have xo := (step.1.compare nt xy step.2.1).mpr (fun _ _ => Iff.rfl)
+  exact g.2.1 _ ((xo t (.inl rfl)).mp xt)
+
+theorem co_on_line (g : co_stage Q e o) (x y : X)
+    (ex : Aligned Q e x) (ey : Aligned Q e y) : Aligned Q x y := by
+  rcases co_split g x with ox|nx
+  · exact total_aligned_flip ⟨x,zero_axis ox,fun _ => Iff.rfl⟩
+  obtain ⟨t,rt,row⟩ := ex
+  have eq : x=t := co_distinct g rt (fun z => (row z).symm)
+  subst t
+  obtain ⟨⟨_,_,m,ex⟩,_⟩ := (g.2.2.2.2 x rt).resolve_left (fun eq => nx (eq.symm ▸ g.2.1))
+  exact total_aligned_flip ((m.1.2.2 ex y).mp (total_aligned_flip ey))
+
+/-- Put any live middle label on the reference line. -/
+theorem co_turn_quiet (g : co_stage Q e o) (nf : ¬ Origin Q f) :
+    ∃ D, Bridge Q Q D ∧ ∀ x u, D x u → (sx_quiet Q f x ↔ sx_quiet Q e u) := by
+  obtain ⟨a,D,d,fa,ea⟩ := g.2.2.2.1 f
+  have br := d
+  have na : ¬ Origin Q a := fun z => nf ((br.origin fa).mpr z)
+  obtain ⟨_,step⟩ := g.2.2.1
+  have s := sx_graph g.1 g.2.1 (ex_live_e g.1 step)
+  refine ⟨D,br,fun x u xu => ?_⟩
+  have q : sx_quiet Q f x ↔ sx_quiet Q a u :=
+    ⟨sn_move_quiet br fa xu,sn_move_quiet br.flip fa xu⟩
+  exact q.trans ((sc_transfer s).trans ((ev_axis_quiet (co_axes g) ((s.origin _).mp g.2.1)
+    ((aligned_change s _ _).mp ea) (fun t => na ((s.origin _).mpr t)) u).trans
+      (sc_transfer s).symm))
+
+/-- Once a single live middle has only one perpendicular
+    direction, transitivity propagates it to every live middle. -/
+theorem co_propagate (g : co_stage Q e o) (nf : ¬ Origin Q f)
+    (only : ∀ z, sx_quiet Q f z → Aligned Q e z) :
+    ∀ z, sx_next Q (sx_quiet Q e) z → Aligned Q e z := by
+  obtain ⟨D,d,fd⟩ := co_turn_quiet g nf
+  rintro z ⟨y,ny,ey,yz⟩
+  obtain ⟨A,r,ay⟩ := co_turn_quiet g ny
+  obtain ⟨a,ea⟩ := r.left e
+  obtain ⟨b,zb⟩ := r.left z
+  obtain ⟨x,xa⟩ := d.right a
+  obtain ⟨w,wb⟩ := d.right b
+  have fx := (fd _ _ xa).mpr ((ay _ _ ea).mp (co_reverse g ny ey))
+  have fw := (fd _ _ wb).mpr ((ay _ _ zb).mp yz)
+  exact four_aligned r.flip ea zb (four_aligned d xa wb
+    (co_on_line g _ _ (only x fx) (only w fw)))
+
+theorem co_one_time (g : co_stage Q e o) {S : X → Prop}
+    (r : sx_layer Q e S) (se : S e) (ek : Q e k)
+    (pin : ∀ z, S z → Q z k → z=e) :
+    ∀ z, sx_next Q (sx_quiet Q e) z → Aligned Q e z := by
+  obtain ⟨_,step⟩ := g.2.2.1
+  obtain ⟨f,nf,fe,incl⟩ := er_last r (ex_live_e g.1 step) se
+  exact co_propagate g nf (co_one_line g ek nf fe (fun z q => pin z (incl z q)))
+
+#print axioms co_reverse
+#print axioms co_line_test
+#print axioms co_along
+#print axioms co_one_line
+#print axioms co_on_line
+#print axioms co_turn_quiet
+#print axioms co_propagate
+#print axioms co_one_time
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+variable {A B C G H J P T U V : X → X → Prop} {S : X → Prop}
+variable {Y : Type} {R : Y → Y → Prop} {F : X → Y → Prop} {E I O : Y}
+
+theorem co_angles (g : co_process Q e o G) :
+    ∀ z, sx_next Q (sx_quiet Q e) z → Aligned Q e z := by
+  obtain ⟨_,_,r,se,ek,pin⟩ := co_ref (co_id g) (co_ne g)
+  exact co_one_time (co_stage_of g) r se ek pin
+
+theorem co_initial (g : co_process Q e o G) : ct_axis Q e o := by
+  obtain ⟨_,_,r,se,_,_⟩ := co_ref (co_id g) (co_ne g)
+  have ne := ex_live_e g.1 g.2.1
+  obtain ⟨f,nf,fe,_⟩ := er_last r ne se
+  have ef := co_reverse (co_stage_of g) ne fe
+  exact ⟨⟨_,sc_layer (sc_twice Q e),⟨f,nf,ef,fe⟩,co_angles g⟩,co_axis (co_id g)⟩
+
+theorem co_step (g : co_process Q e o G) : tr_step Q e o G := by
+  rcases gr_step_or g.1 g.2.1 (co_initial g) (g.2.2.2.2.1.1) with ⟨x,rx,xx⟩|step
+  · exact (er_never g.1 g.2.1.1 g.2.2.1 x rx xx).elim
+  exact step
+
+
+theorem co_away (g : co_process Q e o G) (nx : ¬ Origin Q x) (q : sx_quiet Q e x) :
+    ¬ Aligned Q e x := by
+  have h := sx_graph g.1 (co_origin g) (ex_live_e g.1 g.2.1)
+  exact fun a => tr_away ((h.origin _).mp (co_origin g)) (co_axes (co_stage_of g))
+    (fun k => tr_self g.1 (co_origin g) (co_step g) ((sc_transfer h).mpr k))
+    (fun z => nx ((h.origin _).mpr z)) ((sc_transfer h).mp q) ((aligned_change h _ _).mp a)
+
+theorem co_next (g : co_process Q e o G) (ny : ¬ Origin Q y) (ey : Aligned Q e y)
+    (yx : sx_quiet Q y x) : sx_quiet Q e x := by
+  have s := sx_graph g.1 (co_origin g) (ex_live_e g.1 g.2.1)
+  exact (sc_transfer s).mpr ((ev_axis_quiet (co_axes (co_stage_of g))
+    ((s.origin _).mp (co_origin g)) ((aligned_change s _ _).mp ey)
+    (fun z => ny ((s.origin _).mpr z)) x).mp ((sc_transfer s).mp yx))
+
+/-- Moving one layer exchanges perpendicular and reference directions.
+Factor the action at the same time without introducing a counter. -/
+theorem co_factor (g : co_process Q e o G) {W : (X → X → Prop) → X → X → Prop}
+    (run : sc_run Q e S W) (sa : S a) (na : ¬ Origin Q a) (ea : Aligned Q e a)
+    (m : sc_pair Q M N) : sc_factor Q M (W M) := by
+  have h := run (fun A B =>
+    ((∀ x, A x → sx_quiet Q e x) ∧ sc_factor Q M (Chain (B M) M)) ∨
+    ((∀ x, A x → Aligned Q e x) ∧ sc_factor Q M (B M)))
+    (.inl ⟨fun _ a => a,M,N,m,fun _ _ => Iff.rfl,fun _ _ => Iff.rfl⟩)
+    (by
+      rintro A B (⟨one,sq⟩|⟨two,sq⟩)
+      · refine .inr ⟨?_,sq⟩
+        rintro x ⟨y,ny,ay,yx⟩
+        exact co_angles g x ⟨y,ny,one _ ay,yx⟩
+      refine .inl ⟨?_,sc_extend m sq⟩
+      rintro x ⟨y,ny,ay,yx⟩
+      exact co_next g ny (two _ ay) yx)
+  exact (h.resolve_left fun k => co_away g na (k.1 a sa) ea).2
+
+theorem co_units (g : co_process Q e o G) :
+    ∀ D M N, sc_pair Q D D → sc_pair Q M N → rs_natural Q D M := by
+  intro D M N d p x y u v t xu xy yt uv
+  have f : Bridge Q Q D := ⟨d.1.1,d.1.2.1,fun a b => d.2.2 a b⟩
+  exact co_every g f (g.2.2.2.2.2 D d) p xu xy yt uv
+
+theorem co_square (g : co_process Q e o G) (ra : Radial Q e a) :
+    a=o ∨ ∃ H J t, sc_pair Q H J ∧ H e t ∧ H t a := by
+  rcases co_id g _ ra with eq|⟨M,N,_,k,m,w,sa,ak,_⟩
+  · exact .inl eq
+  obtain ⟨_,r,ea⟩ := co_trace m w
+  obtain ⟨H,J,p,_,sq⟩ := co_factor g r sa
+    (fun z => z k ak) ⟨a,ra,fun _ => Iff.rfl⟩ m
+  obtain ⟨t,et,ta⟩ := (sq _ _).mp ea
+  exact .inr ⟨H,J,t,p,et,ta⟩
+
+theorem co_roots (g : co_process Q e o G) (d : Bridge Q R F)
+    (de : F e E) (dz : F o O) (sep : ∀ a b, SameRow R a b → a=b)
+    (p : Spine R E I O) {a : Y} (ra : Radial R E a) :
+    ∃ t, Times R E I t t a := by
+  obtain ⟨x,dx,_,rx⟩ := d.flip.ray de ra
+  rcases co_square g rx with rfl|⟨H,J,t,m,et,tx⟩
+  · obtain rfl := sep _ _ (d.same_row dx dz)
+    exact ⟨_,p.times_zero_left (zero_axis p.origin)⟩
+  obtain ⟨b,db⟩ := d.left t
+  have u := ir_pair d m
+  have eb : ir_push F H E b := ⟨_,_,de,db,et⟩
+  exact ⟨b,sc_product p u eb ((p.aligned_axis _).mp (u.1.aligned eb)) ⟨_,_,db,dx,tx⟩⟩
+
+#print axioms co_angles
+#print axioms co_initial
+#print axioms co_step
+#print axioms co_away
+#print axioms co_next
+#print axioms co_factor
+#print axioms co_units
+#print axioms co_square
+#print axioms co_roots
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+variable {A B C G H J P T U V : X → X → Prop} {S : X → Prop}
+variable {Y : Type} {R : Y → Y → Prop} {F : X → Y → Prop} {E I O : Y}
+
+/-- Separate rows before reconstructing arithmetic. Only the one
+transverse symmetry has been proved to preserve the probe tables. -/
+theorem co_plane (g : co_process Q e o M) :
+    ∃ (Y : Type) (R : Y → Y → Prop) (G : X → Y → Prop) (E I O : Y),
+      Bridge Q R G ∧ (∀ p q, SameRow R p q → p=q) ∧ DistinctAxis Q e ∧
+      G e E ∧ G o O ∧ Spine R E I O ∧ Anchor R E := by
+  have sym := g.1
+  have zero := co_origin g
+  have ne := ex_live_e sym g.2.1
+  have loc := co_initial g
+  have ax := co_axes (co_stage_of g)
+  have s := sx_graph sym zero ne
+  have ret := loc.1
+  have turn := g.2.2.2.2.1.1
+  have step := gr_turn_step sym zero (co_step g) turn ax ret
+  have test := tr_resolve sym zero (co_step g)
+  obtain ⟨f,U,nf,ef,r,fe⟩ := co_one g
+  have reach := sc_reach sym zero ne step ret s ax (gr_orient s turn) test nf ef
+  obtain ⟨M,a,m,ao,oe,ae,keep⟩ := step
+  have sl : Slide Q f M := ⟨m,fun {x y} => keep f ef nf x y⟩
+  obtain ⟨Y,R,G,d,sep⟩ := gr_rows sym zero ne ax turn nf sl ao oe ae reach
+  obtain ⟨E,de⟩ := d.left e
+  obtain ⟨F,df⟩ := d.left f
+  obtain ⟨O,dz⟩ := d.left o
+  obtain ⟨A,da⟩ := d.left a
+  have sy := ir_push_sym d sym
+  have zo := (d.origin dz).mp zero
+  have live : ¬ Origin R E := fun silent => ne ((d.origin de).mpr silent)
+  have eq := sx_graph sy zo live
+  have axis := rs_orbit sy zo live (rs_orbit_map d de dz sep loc)
+  have rot : Orient (sx_edges R E O) E := by
+    apply gr_orient eq
+    intro b
+    obtain ⟨x,xb⟩ := d.right b
+    obtain ⟨y,T,m,xy,h⟩ := turn x
+    obtain ⟨c,yc⟩ := d.left y
+    have br : Bridge R R (ir_push G T) := by
+      refine ⟨ir_total d m.left,ir_onto d m.right,?_⟩
+      rintro _ _ _ _ ⟨a,u,xa,uc,r⟩ ⟨b,v,yb,vd,s⟩
+      exact (d.edge xa yb).symm.trans ((m.edge r s).trans (d.edge uc vd))
+    exact ⟨c,_,br,⟨x,y,xb,yc,xy⟩,(ir_aligned d de yc).mp h⟩
+  have thin : Thin R := fun row no => no (sep _ _ row)
+  have x0 : ir_push G M A O := ⟨_,_,da,dz,ao⟩
+  have x1 : ir_push G M O E := ⟨_,_,dz,de,oe⟩
+  obtain ⟨I,p,anc⟩ := gr_spine sy zo thin eq axis rot
+    (rb_slide_map d df sl) x1 x0 ((d.edge da de).mp ae) (rb_reach_map d de df reach)
+    ⟨E,_,ir_turn d sym r,⟨_,_,df,de,fe⟩,⟨E,.inl rfl,fun _ => Iff.rfl⟩⟩
+  exact ⟨Y,R,G,E,I,O,d,sep,co_distinct (co_stage_of g),de,dz,p,anc⟩
+
+#print axioms co_plane
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+variable {A B C G H J P T U V : X → X → Prop} {S : X → Prop}
+variable {Y : Type} {R : Y → Y → Prop} {F : X → Y → Prop} {E I O : Y}
+
+/-- The only order information used here concerns a simultaneous
+symmetry against a paired motion. No square roots or phase are used. -/
+theorem co_unit (p : Spine Q e f o) (anc : Anchor Q e) (ax : ct_axis Q e o)
+    (sep : ∀ x y, SameRow Q x y → x=y)
+    (test : ∀ D M N, sc_pair Q D D → sc_pair Q M N → rs_natural Q D M)
+    (rt : Radial Q e t) (ua : UnitFactor Q e f a) : CommutesAt Q e f t a := by
+  obtain ⟨D,d,ea⟩ := rs_common p anc ax ua
+  rcases ct_partner ax rt with rfl|⟨M,N,m,et⟩
+  · exact ⟨_,p.times_zero_left ua.radial,p.times_zero_right ua.radial⟩
+  obtain ⟨y,ty⟩ := d.1.1 t
+  obtain ⟨z,az⟩ := m.1.1 a
+  obtain rfl := sep _ _ (test D M N d m ea et ty az)
+  exact ⟨_,sc_product p m et ua.radial az,sc_product p d ea rt ty⟩
+
+/-- Use the Cayley transform for skew terms. Commutation between
+self-adjoint and skew terms centralizes traces. Recombine and halve. -/
+theorem co_abelian (p : Spine Q e f o)
+    (h : ∀ {t a}, Radial Q e t → UnitFactor Q e f a → CommutesAt Q e f t a) :
+    Abelian Q e f := by
+  have skew {t x y} (rt : Radial Q e t) (a : Adjoint Q e f x y) (s : Plus Q e f x y o) :
+      CommutesAt Q e f t x :=
+    skew_commute p rt (fun {i j} b m => h rt ⟨j,b,m⟩) a s
+  have mixed : MixedCommute Q e f o := fun a k s => skew a.radial k s
+  have ops := Seed.moves p.incidence p.moves
+  intro t x y tx
+  obtain ⟨rt,rx⟩ := product_axes tx
+  obtain ⟨_,a⟩ := adjoint_exists p rx
+  obtain ⟨_,tr⟩ := ops.sum_exists p.origin rx a.1
+  obtain ⟨_,double⟩ := ops.sum_exists p.origin rx rx
+  obtain ⟨_,_,bd,z,rest⟩ := skew_split p a tr double
+  obtain ⟨_,v⟩ := p.product tr.1 rt
+  have u := mixed_centre p mixed (a.add p (a.reverse p) tr (ops.commute p.origin tr)) v
+  obtain ⟨_,tx',xt⟩ := skew_halve p rt double (skew_sum p rest ⟨_,u,v⟩ (skew rt bd z))
+  exact p.incidence.rays.single tx' tx ▸ xt
+
+theorem co_transfer (d : Bridge Q R F)
+    (test : ∀ D M N, sc_pair Q D D → sc_pair Q M N → rs_natural Q D M) :
+    ∀ D M N, sc_pair R D D → sc_pair R M N → rs_natural R D M := by
+  intro D M N h m x y u v t xu xy yt uv
+  obtain ⟨a,ax⟩ := d.right x
+  obtain ⟨b,by'⟩ := d.right y
+  obtain ⟨c,cu⟩ := d.right u
+  obtain ⟨i,iv⟩ := d.right v
+  obtain ⟨j,jt⟩ := d.right t
+  exact (ir_push_row d jt iv).mp (test _ _ _ (ir_pair d.flip h) (ir_pair d.flip m)
+    (x:=a) (y:=b) (u:=c) ⟨_,_,ax,cu,xu⟩ ⟨_,_,ax,by',xy⟩ ⟨_,_,by',jt,yt⟩ ⟨_,_,cu,iv,uv⟩)
+
+#print axioms co_unit
+#print axioms co_abelian
+#print axioms co_transfer
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+variable {A B C G H J P T U V : X → X → Prop} {S : X → Prop}
+variable {Y : Type} {R : Y → Y → Prop} {F : X → Y → Prop} {E I O : Y}
+
+theorem co_start (g : co_process Q e o G) (d : Bridge Q R F)
+    (de : F e E) (dz : F o O) (sep : ∀ a b, SameRow R a b → a=b)
+    (p : Spine R E I O) (anc : Anchor R E) :
+    Start R E I O ∧ rl_round R E O := by
+  have ax := rs_orbit_map d de dz sep (co_initial g)
+  have ab : Abelian R E I :=
+    co_abelian p (fun rt u => co_unit p anc ax sep (co_transfer d (co_units g)) rt u)
+  have st : Start R E I O := start_iff.mpr ((commute_presents p).mpr
+    ⟨anc,(commute_abelian p).mpr ab⟩)
+  refine ⟨st,?_⟩
+  obtain ⟨r,s,_⟩ := sx_dual st
+  apply (bn_move_round s _ _).mpr
+  apply (rl_history r).mpr
+  apply (script_sign_history_iff r).mpr
+  apply (script_sign_squares_iff r).mpr
+  intro x rx
+  obtain ⟨a,t⟩ := co_roots g d de dz sep p ((s.radial _ _).mpr rx)
+  exact ⟨a,(r.spine.incidence.projective_times r.spine.moves _ _ _).mp
+    ((s.times _ _ _ _).mp ((p.incidence.projective_times p.moves _ _ _).mpr t))⟩
+
+theorem co_return (g : co_process Q e o G) : ir_base Q e o ∧ sc_cycle Q e o := by
+  obtain ⟨Y,R,F,E,I,O,d,sep,pin,de,dz,p,anc⟩ := co_plane g
+  exact ir_iff.mpr ⟨pin,Y,R,F,E,I,O,d,sep,de,dz,co_start g d de dz sep p anc⟩
+
+/-- The original joint experiment, with a second target and a second
+reading at that same time, is a consequence of the unary tests. -/
+theorem co_answers (g : co_process Q e o G) : er_answers Q e o :=
+  er_answers_of (lm_marked.mpr (co_return g))
+
+theorem co_forward (g : co_process Q e o G) : er_process Q e o G :=
+  ⟨g.1,g.2.1,(lm_anchor_iff.mpr (lm_marked.mpr (co_return g)).1).2.2.1,co_answers g,g.2.2.1⟩
+
+theorem co_trials_of (h : er_answers Q e o) (d : Bridge Q Q D)
+    (cross : ge_cross Q e D D) : co_trials Q e o D := by
+  intro a ra
+  rcases h a a ra ra with eq|eq|⟨H,J,_,_,S,k,_,u,_,m,_,_,w,su,uk,pin,_⟩
+  · exact .inl eq
+  · exact .inl eq
+  obtain rfl := pin u su uk
+  exact .inr ⟨H,J,S,k,m,ge_walk_of w,su,uk,pin,
+    co_expand d m (rs_weaken cross m)⟩
+
+theorem co_backward (g : er_process Q e o G) : co_process Q e o G := by
+  have h := er_same_motion.mp g
+  obtain ⟨old,c⟩ := lm_marked.mp (lm_growth.mpr ⟨_,h⟩)
+  have z := old.2.1
+  refine ⟨g.1,g.2.1,g.2.2.2.2,fun _ => ⟨_,zero_axis z,zero_axis z⟩,?_,?_⟩
+  · refine ⟨h.1.2.2.2.1,?_⟩
+    obtain ⟨f,y,D,nf,ef,d,fy,ey,r⟩ := gr_one_of (gr_exact.mp h)
+    have stage := er_stage_of (lm_growth.mpr ⟨_,h⟩).1
+    have neq := (ex_projections (gr_exact.mp h)).2.2.2.1
+    have ye : Radial Q y e := by
+      rcases co_radial (er_axis_of g.2.2.2.1) neq ey with eq|miss
+      · exact .inl eq.symm
+      exact .inr fun ⟨k,yk,ek⟩ => miss ⟨k,ek,yk⟩
+    obtain ⟨t,te,_,ft⟩ := d.flip.ray fy ye
+    have nt : ¬ Origin Q t := fun p => ex_live_e g.1 g.2.1 ((d.origin te).mp p)
+    exact ⟨t,D,er_along stage nf nt ft ef,d,te,co_trials_of g.2.2.2.1 d r⟩
+  intro D d
+  exact co_trials_of g.2.2.2.1 ⟨d.1.1,d.1.2.1,fun l r => d.2.2 l r⟩ (rs_cross old c d)
+
+theorem co_equivalent : co_process Q e o G ↔ er_process Q e o G :=
+  ⟨co_forward,co_backward⟩
+
+theorem co_motion : co_process Q e o G ↔ gr_return Q e o G :=
+  co_equivalent.trans er_same_motion
+
+#print axioms co_start
+#print axioms co_return
+#print axioms co_answers
+#print axioms co_forward
+#print axioms co_trials_of
+#print axioms co_backward
+#print axioms co_equivalent
+#print axioms co_motion
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+variable {A B C G H J P T U V : X → X → Prop} {S : X → Prop}
+variable {Y : Type} {R : Y → Y → Prop} {F : X → Y → Prop} {E I O : Y}
+
+/-- The one-target test after erasing the product observation. -/
+def co_single (Q : X → X → Prop) (e o : X) :=
+  ∀ a, Radial Q e a → a=o ∨ ∃ H J S k, sc_pair Q H J ∧ ge_walk Q e H S a ∧
+    S a ∧ Q a k ∧ ∀ z, S z → Q z k → z=a
+
+theorem co_erase (h : co_trials Q e o D) : co_single Q e o := by
+  intro a ra
+  rcases h _ ra with eq|⟨H,J,S,k,p,w,sa,ak,pin,_⟩
+  · exact .inl eq
+  exact .inr ⟨H,J,S,k,p,w,sa,ak,pin⟩
+
+theorem co_all_products (st : Start Q e f o) (d : sc_pair Q D D)
+    (m : sc_pair Q M N) : co_overlap Q D M := by
+  have p := st.1.spine
+  have ab : Abelian Q e f := by
+    intro x y z xy
+    exact (commute_abelian p).mp ((commute_presents p).mp (start_iff.mp st)).2 xy
+  obtain ⟨_,_,_,_,_,xe⟩ := ((commute_presents p).mp (start_iff.mp st)).1
+  have br : Bridge Q Q D := ⟨d.1.1,d.1.2.1,fun a b => d.2.2 a b⟩
+  apply co_expand br m
+  refine rs_weaken (ge_pair_cross (p.symmetric xe) ?_ d) m
+  intro A B C T a b y z l r ea eb by' az
+  have ay := sc_product p l ea ((p.aligned_axis _).mp (r.1.aligned eb)) by'
+  have bz := sc_product p r eb ((p.aligned_axis _).mp (l.1.aligned ea)) az
+  obtain rfl := p.incidence.rays.single (ab ay) bz
+  exact fun _ => Iff.rfl
+
+theorem co_single_roots (st : Start Q e f o) (h : co_single Q e o)
+    (a : X) (ra : Radial Q e a) : ∃ t, Times Q e f t t a := by
+  have p := st.1.spine
+  rcases h _ ra with eq|⟨M,N,_,k,m,w,sa,ak,_⟩
+  · subst a
+    exact ⟨_,p.times_zero_left (zero_axis p.origin)⟩
+  obtain ⟨_,r,ea⟩ := co_trace m w
+  have g := (lm_start_back st).2.1
+  have base := pj_start.mpr ⟨f,st⟩
+  have ang := (pj_angle base.1 base.2).1
+  obtain ⟨H,J,b,_,sq⟩ := er_square g (fun z => (ang z).mp) r sa (fun z => z k ak)
+    ⟨a,ra,fun _ => Iff.rfl⟩ M N m
+  obtain ⟨t,et,ta⟩ := (sq _ _).mp ea
+  exact ⟨_,sc_product p b et ((p.aligned_axis _).mp (b.1.aligned et)) ta⟩
+
+theorem co_of_roots (st : Start Q e f o)
+    (roots : ∀ a, Radial Q e a → ∃ t, Times Q e f t t a) : lm_law Q e o := by
+  have p := st.1.spine
+  have round : rl_round Q e o := by
+    obtain ⟨r,s,_⟩ := sx_dual st
+    apply (bn_move_round s _ _).mpr
+    apply (rl_history r).mpr
+    apply (script_sign_history_iff r).mpr
+    apply (script_sign_squares_iff r).mpr
+    intro x rx
+    obtain ⟨a,t⟩ := roots x ((s.radial _ _).mpr rx)
+    exact ⟨a,(r.spine.incidence.projective_times r.spine.moves _ _ _).mp
+      ((s.times _ _ _ _).mp ((p.incidence.projective_times p.moves _ _ _).mpr t))⟩
+  obtain ⟨g,c⟩ := sc_recover.mpr ⟨f,st,round⟩
+  exact lm_marked.mpr ⟨(ir_relax.mp g).2,c⟩
+
+theorem co_single_iff (st : Start Q e f o) :
+    co_single Q e o ↔ ∃ M, co_process Q e o M := by
+  constructor
+  · intro s
+    obtain ⟨M,h⟩ := lm_growth.mp (co_of_roots st (co_single_roots st s))
+    exact ⟨M,co_motion.mpr h⟩
+  rintro ⟨_,h⟩
+  exact co_erase (co_id h)
+
+theorem co_single_iff_roots (st : Start Q e f o) :
+    co_single Q e o ↔ ∀ a, Radial Q e a → ∃ t, Times Q e f t t a := by
+  refine ⟨co_single_roots st,fun r => (co_single_iff st).mpr ?_⟩
+  obtain ⟨M,h⟩ := lm_growth.mp (co_of_roots st r)
+  exact ⟨M,co_motion.mpr h⟩
+
+#print axioms co_single
+#print axioms co_erase
+#print axioms co_all_products
+#print axioms co_single_roots
+#print axioms co_of_roots
+#print axioms co_single_iff
+#print axioms co_single_iff_roots
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+variable {A B C G H J P T U V : X → X → Prop} {S : X → Prop}
+variable {Y : Type} {R : Y → Y → Prop} {F : X → Y → Prop} {E I O : Y}
+
+def co_test (Q : X → X → Prop) (e o : X) (D M : X → X → Prop) :=
+  (∀ x y, Q x y → Q y x) ∧ sc_pair Q D D ∧ co_process (ProbeHit Q D) e o M
+
+def co_datum (Q : X → X → Prop) := ∃ e o D M, co_test Q e o D M
+
+variable {L : X → X → X → Prop}
+
+theorem co_marked : co_test Q e o D M ↔ er_test Q e o D M :=
+  and_congr Iff.rfl (and_congr Iff.rfl co_equivalent)
+
+theorem co_exact : co_datum Q ↔ er_datum Q :=
+  exists_congr fun _ => exists_congr fun _ => exists_congr fun _ =>
+    exists_congr fun _ => co_marked
+
+theorem co_projective : co_datum Q ↔ pj_datum Q := co_exact.trans er_projective
+
+theorem co_solution : co_datum Q ↔ ∃ e K, rf_solution Q e K (cs_face_other K) :=
+  co_exact.trans er_solution
+
+theorem co_equation :
+    rf_solution Q e K L ↔ (∃ o D M, co_test Q e o D M) ∧
+      Agree K (Dual Q e true) ∧ Agree L (Dual Q e false) :=
+  er_equation.trans (and_congr (exists_congr fun _ => exists_congr fun _ =>
+    exists_congr fun _ => co_marked.symm) Iff.rfl)
+
+theorem co_respond (h : co_test Q e o D M) :
+    rf_solution Q e (Dual Q e true) (Dual Q e false) :=
+  er_respond (co_marked.mp h)
+
+theorem co_invert (h : rf_solution Q e K L) : ∃ o D M, co_test Q e o D M :=
+  (co_equation.mp h).1
+
+theorem co_unique (p : co_test Q e o D M) (q : co_test Q a b H J) :
+    o=b ∧ (∃ T, Bridge Q Q T ∧ T e a) ∧
+    ∀ x y z, D x y → H x z → SameRow Q y z :=
+  er_unique (co_marked.mp p) (co_marked.mp q)
+
+#print axioms co_test
+#print axioms co_datum
+#print axioms co_marked
+#print axioms co_exact
+#print axioms co_projective
+#print axioms co_solution
+#print axioms co_equation
+#print axioms co_respond
+#print axioms co_invert
+#print axioms co_unique
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+variable {A B C G H J P T U V : X → X → Prop} {S : X → Prop}
+variable {Y : Type} {R : Y → Y → Prop} {F : X → Y → Prop} {E I O : Y}
+
+theorem co_exact_product (p : sc_pair Q H J) (d : Bridge Q Q D)
+    (n : rs_natural Q D H) (a : Chain (Chain D H) (Chain D H) x y)
+    (b : Chain (Chain D D) (Chain H H) x z) : SameRow Q y z := by
+  obtain ⟨i,⟨r,xr,ri⟩,l,il,ly⟩ := a
+  obtain ⟨k,⟨s,xs,sk⟩,v,kv,vz⟩ := b
+  obtain ⟨u,su⟩ := p.1.1 s
+  have eq := (ge_rows p ri su).mp (d.same_row xr xs)
+  obtain ⟨j,uj⟩ := d.left u
+  have lj := (ir_push_row d il uj).mp eq
+  have jv := n sk su uj kv
+  exact (ge_rows p ly vz).mp (fun t => (lj t).trans (jv t))
+
+/-- For a tested symmetry, even pairs never chosen in a trial agree on
+all rows and columns at every start, including different names of a row. -/
+theorem co_universal (g : co_process Q e o G) (d : Bridge Q Q D)
+    (s : co_trials Q e o D) (p : sc_pair Q H J)
+    (a : Chain (Chain D H) (Chain D H) x y)
+    (b : Chain (Chain D D) (Chain H H) x z) :
+    ∀ k, Q y k ↔ Q z k :=
+  co_exact_product p d (co_every g d s p) a b
+
+/-- After recovery D itself may have a different incidence partner. -/
+theorem co_two_pairs (g : co_process Q e o G) (d : sc_pair Q D T) (p : sc_pair Q H J)
+    (a : Chain (Chain D H) (Chain D H) x y)
+    (b : Chain (Chain D D) (Chain H H) x z) : SameRow Q y z := by
+  obtain ⟨old,c⟩ := co_return g
+  have atRef := ge_axis_of old c
+  obtain ⟨i,⟨r,xr,ri⟩,l,il,ly⟩ := a
+  obtain ⟨k,⟨s,xs,sk⟩,v,kv,vz⟩ := b
+  obtain ⟨u,su⟩ := p.1.1 s
+  obtain ⟨j,uj⟩ := d.1.1 u
+  have lu := (ge_rows d il uj).mp ((ge_rows p ri su).mp (sc_row d xr xs))
+  have jv := ge_commute g.1 (ex_live_e g.1 g.2.1) (co_ne g) atRef d (rs_cross old c d)
+    p (x:=s) (y:=j) (z:=v) ⟨u,su,uj⟩ ⟨k,sk,kv⟩
+  exact (ge_rows p ly vz).mp (fun t => (lu t).trans (jv t))
+
+variable {L : X → X → X → Prop}
+
+theorem co_record (h : rf_solution Q e K L) (n m : Nat) :
+    fold_record K n (fold_record L m (
+      (∃ o D M, co_test Q e o D M ∧ Equivalent (ProbeHit Q D) (Links K) ∧
+        tr_step (ProbeHit Q D) e o M ∧ sc_read (ProbeHit Q D) e o (fun H => Chain H H) ∧
+        ∀ x i, ∃ j y t, (j=i+1 ∨ j=i+2) ∧ gr_path M x j y ∧ Radial (ProbeHit Q D) e t ∧
+          ProbeHit Q D y t ∧ ∀ z, gr_past (ProbeHit Q D) M x i z → ¬ ProbeHit Q D z t) ∧
+      (∃ a D M, co_test (Links K) e a D M) ∧ (∃ b D M, co_test (Links L) e b D M) ∧
+      Agree (ReadQ L) (ReadQ K) ∧ Agree (ReadS L) (ReadS K) ∧
+      (∀ (Y : Type) (R : Y → Y → Prop), co_datum R ↔ pj_datum R) ∧
+      (∀ (Y : Type) (R : Y → Y → Prop) (E : Y) (A B : Y → Y → Y → Prop),
+        rf_solution R E A B ↔ (∃ O D M, co_test R E O D M) ∧
+          Agree A (Dual R E true) ∧ Agree B (Dual R E false)) ∧
+      (∀ (Y : Type) (R : Y → Y → Prop) (E O : Y) (M : Y → Y → Prop),
+        co_process R E O M ↔ er_process R E O M) ∧
+      (∀ j P, (fold_record K j P ↔ P) ∧ (fold_record L j P ↔ P)))) := by
+  have fold := po_fold (ev_solution_iff.mp (rf_solution_iff.mp h))
+  apply (fold n _).1.mpr
+  apply (fold m _).2.mpr
+  obtain ⟨o,D,M,u⟩ := co_invert h
+  obtain ⟨p,q,_,_,a,b⟩ := rf_again h
+  obtain ⟨_,step,_,_,_,_,_,_,_,read,_⟩ := er_joint (co_forward u.2.2)
+  refine ⟨⟨o,D,M,u,(lm_output (er_marked.mp ⟨M,co_marked.mp u⟩) h).1,step,read,?_⟩,
+    co_invert p,co_invert q,a,b,fun _ _ => co_projective,fun _ _ _ _ _ => co_equation,fun _ _ _ _ _ => co_equivalent,fold⟩
+  intro x i
+  obtain ⟨j,y,t,win,path,rt,hit,old,_⟩ := er_past (co_motion.mp u.2.2) x i
+  exact ⟨j,y,t,win,path,rt,hit,old⟩
+
+#print axioms co_exact_product
+#print axioms co_universal
+#print axioms co_two_pairs
+#print axioms co_record
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+variable {A B C G H J P T U V : X → X → Prop} {S : X → Prop}
+variable {Y : Type} {R : Y → Y → Prop} {F : X → Y → Prop} {E I O : Y}
+
+/-- One specified target with no second trajectory or product comparison. -/
+def co_target (Q : X → X → Prop) (e o a : X) :=
+  a=o ∨ ∃ H J S k, sc_pair Q H J ∧ ge_walk Q e H S a ∧
+    S a ∧ Q a k ∧ ∀ z, S z → Q z k → z=a
+
+theorem co_target_iff (st : Start Q e f o) (ra : Radial Q e a) :
+    co_target Q e o a ↔ ∃ t, Times Q e f t t a := by
+  have p := st.1.spine
+  have g := (lm_start_back st).2.1
+  have base := pj_start.mpr ⟨f,st⟩
+  have ang := (pj_angle base.1 base.2).1
+  constructor
+  · rintro (eq|⟨M,N,_,k,m,w,sa,ak,_⟩)
+    · subst a
+      exact ⟨_,p.times_zero_left (zero_axis p.origin)⟩
+    obtain ⟨_,r,ea⟩ := co_trace m w
+    obtain ⟨H,J,b,_,sq⟩ := er_square g (fun z => (ang z).mp) r sa (fun z => z k ak)
+      ⟨a,ra,fun _ => Iff.rfl⟩ M N m
+    obtain ⟨t,et,ta⟩ := (sq _ _).mp ea
+    exact ⟨_,sc_product p b et ((p.aligned_axis _).mp (b.1.aligned et)) ta⟩
+  rintro ⟨t,tt⟩
+  have rt := (product_axes tt).1
+  rcases pj_axis_of st t rt with eq|⟨⟨H,J,m,et⟩,_⟩
+  · subst t
+    exact .inl (p.incidence.rays.single tt (p.times_zero_left (zero_axis p.origin)))
+  obtain ⟨z,tz⟩ := m.1.1 t
+  obtain rfl := p.incidence.rays.single tt (sc_product p m et rt tz)
+  obtain ⟨_,w,_,_,_,we⟩ := ((commute_presents p).mp (start_iff.mp st)).1
+  obtain ⟨k,wk⟩ := (sc_double m).2.1.1 w
+  have ak := ((sc_double m).2.2 (show Chain H H e a from ⟨t,et,tz⟩) wk).mp (p.symmetric we)
+  have ea : Aligned Q e a := ⟨a,ra,fun _ => Iff.rfl⟩
+  refine .inr ⟨H,J,sx_next Q (sx_quiet Q e),k,m,?_,(ang _).mpr ea,ak,?_⟩
+  · exact fun _ first next => next _ _ _ (first _ et) tz
+  exact fun z sz zk => er_project g ((ang z).mp sz) ea zk ak
+
+/-- A successful single trial at the additive opposite of the unit
+detects precisely the quarter-turn obstruction. -/
+theorem co_negative (r : ReturnsAt K e f o) (neg : Plus (Links K) e f e a o) :
+    co_target (Links K) e o a ↔ ordered_cycle K := by
+  have st := dual_tests_start.mp (links_tests r.datum)
+  have ra := ((r.spine.incidence.projective_plus r.spine.moves _ _ _).mpr neg).2.1
+  exact (co_target_iff st ra).trans ((dr_quarter r neg).2.2.symm.trans
+    ((dr_quarter_cycle r neg).trans (cl_cycle r r.spine.unit)))
+
+/-- One specified target and the temperature responses on a returned
+chart suffice for the full process, including both transported readings. -/
+theorem co_balance (r : ReturnsAt K e f o) (neg : Plus (Links K) e f e a o) :
+    (∃ M, co_process (Links K) e o M) ↔ co_target (Links K) e o a ∧
+      ∀ x, ∃ w, Temperature.Response K e f x 3 2 w := by
+  have st := dual_tests_start.mp (links_tests r.datum)
+  exact (co_single_iff st).symm.trans ((co_single_iff_roots st).trans
+    ((script_sign_squares_iff r).symm.trans ((positive_cycle_iff r).trans
+      (and_congr (co_negative r neg).symm Iff.rfl))))
+
+#print axioms co_target
+#print axioms co_target_iff
+#print axioms co_negative
+#print axioms co_balance
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+variable {A B C G H J P T U V : X → X → Prop} {S : X → Prop}
+variable {Y : Type} {R : Y → Y → Prop} {F : X → Y → Prop} {E I O : Y}
+
+theorem co_closure (r : ReturnsAt K e f o) :
+    (∃ M, co_process (Links K) e o M) ↔ cl_full K := by
+  have st := dual_tests_start.mp (links_tests r.datum)
+  exact (co_single_iff st).symm.trans ((co_single_iff_roots st).trans
+    ((script_sign_squares_iff r).symm.trans
+      ((script_sign_history_iff r).symm.trans (cl_iff r).symm)))
+
+theorem co_at_ceiling (r : ReturnsAt K e f o) (neg : Plus (Links K) e f e a o) :
+    (∃ M, co_process (Links K) e o M) ↔ co_target (Links K) e o a ∧
+      ∀ x (N : Nat), ∃ k : Nat, N ≤ k ∧
+        ∃ w, Temperature.Response K e f x (2^(k+1)+1) (2^(k+1)) w :=
+  (co_closure r).trans ((cl_cycle_ceiling r r.spine.unit).trans
+    (and_congr ((cl_cycle r r.spine.unit).trans (co_negative r neg).symm) Iff.rfl))
+
+/-- Force the two pieces of information simultaneously. The cycle
+provides a skew-adjoint phase. The response indices may depend on x. -/
+theorem co_thermal (r : ReturnsAt K e f o) (neg : Plus (Links K) e f e a o) :
+    (∃ M, co_process (Links K) e o M) ↔ co_target (Links K) e o a ∧
+      ∀ x, ∃ (n m : Nat) (w : X), 0 < m ∧ m+m < n+n+1 ∧
+        Temperature.Response K e f x (n+n+1) (m+m) w :=
+  (co_closure r).trans ((cl_star_iff r r.spine.unit).symm.trans
+    ((cl_thermal r r.spine.unit).trans
+      (and_congr ((cl_cycle r r.spine.unit).trans (co_negative r neg).symm) Iff.rfl)))
+
+theorem co_phase (r : ReturnsAt K e f o) (neg : Plus (Links K) e f e a o)
+    (h : co_target (Links K) e o a) :
+    ∃ i, AxialPhase (Links K) e f o i := by
+  obtain ⟨i,j,v⟩ := (Cycle.roots r).mpr ((ordered_cycle_iff r).mp ((co_negative r neg).mp h))
+  exact ⟨i,j,(Cycle.output_iff r).mp v⟩
+
+theorem co_balance_record (r : ReturnsAt K e f o) (neg : Plus (Links K) e f e a o) (n : Nat) :
+    fold_record K n (
+      ((∃ M, co_process (Links K) e o M) ↔ co_target (Links K) e o a ∧
+        ∀ x, ∃ w, Temperature.Response K e f x 3 2 w) ∧
+      ((∃ M, co_process (Links K) e o M) ↔ cl_full K) ∧
+      (co_target (Links K) e o a → ∃ i, AxialPhase (Links K) e f o i)) :=
+  (fold_iff r n _).mpr ⟨co_balance r neg,co_closure r,co_phase r neg⟩
+
+#print axioms co_closure
+#print axioms co_at_ceiling
+#print axioms co_thermal
+#print axioms co_phase
+#print axioms co_balance_record
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+variable {A B C G H J P T U V : X → X → Prop} {S : X → Prop}
+variable {Y : Type} {R : Y → Y → Prop} {F : X → Y → Prop} {E I O : Y}
+
+/-- Growth, all uniform line tests and all the 3/2 responses hold.
+The target that fails is the additive opposite of the unit. -/
+theorem co_real_gap :
+    ∃ (X : Type) (K : X → X → X → Prop) (e f o a : X) (M : X → X → Prop),
+      ReturnsAt K e f o ∧ Plus (Links K) e f e a o ∧
+      ex_shift (Links K) e o M ∧ er_fresh (Links K) e M ∧
+      Expands K K ∧ (∀ u, dg_uniform K u ↔ u=e) ∧
+      (∀ x, ∃ w, Temperature.Response K e f x 3 2 w) ∧
+      (∀ D H J, sc_pair (Links K) D D → sc_pair (Links K) H J → co_overlap (Links K) D H) ∧
+      ¬ co_target (Links K) e o a ∧ ¬ ∃ M, co_process (Links K) e o M := by
+  obtain ⟨X,K,e,f,o,r,ex,_,heat,_,no,_⟩ := cl_real
+  have st := dual_tests_start.mp (links_tests r.datum)
+  have p := r.spine
+  obtain ⟨a,neg⟩ := (Seed.moves p.incidence p.moves).solve p.origin (.inl rfl) (zero_axis p.origin)
+  obtain ⟨M,c⟩ := tr_chart_of st
+  have bad : ¬ co_target (Links K) e o a :=
+    fun t => no e p.unit ((cl_cycle r p.unit).mpr ((co_negative r neg).mp t))
+  exact ⟨X,K,e,f,o,a,M,r,neg,ex_shift_of c.2.2.2.1,er_chart_fresh st c,ex,
+    dg_uniform_iff r,heat,fun _ _ _ => co_all_products st,bad,fun h => bad ((co_balance r neg).mp h).1⟩
+
+/-- Conversely a returned chart can have the phase, all comparison
+growth above, the sharp decay threshold and all integer responses,
+yet no odd-over-even response at the unit. -/
+theorem co_skew_gap :
+    ∃ (X : Type) (K : X → X → X → Prop) (e f o a i : X) (M : X → X → Prop),
+      ReturnsAt K e f o ∧ Plus (Links K) e f e a o ∧
+      ex_shift (Links K) e o M ∧ er_fresh (Links K) e M ∧
+      Expands K K ∧ (∀ u, dg_uniform K u ↔ u=e) ∧
+      (∀ D H J, sc_pair (Links K) D D → sc_pair (Links K) H J → co_overlap (Links K) D H) ∧
+      co_target (Links K) e o a ∧ AxialPhase (Links K) e f o i ∧
+      (∀ n m, Temperature.Decays K e f n m ↔ m < n) ∧
+      (∀ x n, ∃ w, Temperature.Response K e f x (n+2) 1 w) ∧
+      (∀ (n m : Nat) (w : X), ¬ Temperature.Response K e f e (n+n+1) (m+m) w) ∧
+      ¬ ∃ M, co_process (Links K) e o M := by
+  obtain ⟨X,K,e,f,o,r,ex,_,_,all,dec,whole,gap,_,_⟩ := cl_skew
+  have st := dual_tests_start.mp (links_tests r.datum)
+  have p := r.spine
+  obtain ⟨a,neg⟩ := (Seed.moves p.incidence p.moves).solve p.origin (.inl rfl) (zero_axis p.origin)
+  obtain ⟨M,c⟩ := tr_chart_of st
+  have t := (co_negative r neg).mpr ((cl_cycle r p.unit).mp (all e p.unit))
+  obtain ⟨i,phase⟩ := co_phase r neg t
+  refine ⟨X,K,e,f,o,a,i,M,r,neg,ex_shift_of c.2.2.2.1,er_chart_fresh st c,ex,
+    dg_uniform_iff r,fun _ _ _ => co_all_products st,t,phase,dec,whole,gap,?_⟩
+  intro h
+  obtain ⟨w,u⟩ := ((co_balance r neg).mp h).2 e
+  exact gap 1 1 w u
+
+theorem co_missing :
+    ∃ (X : Type) (Q : X → X → Prop) (e f o i : X),
+      co_datum Q ∧ rf_law Q e o ∧ Start Q e f o ∧ AxialPhase Q e f o i ∧
+      hr_unbounded Q e f ∧ ¬ (hr_hit Q e o ∧ sd_fixed Q e f o) := by
+  obtain ⟨X,Q,e,f,o,i,d,h⟩ := lm_missing
+  exact ⟨X,Q,e,f,o,i,(co_exact.trans er_exact).mpr d,h⟩
+
+theorem co_examples :
+    ∃ (X Y : Type) (K : X → X → X → Prop) (C : Y → Y → Y → Prop)
+      (e f d : X) (E F b : Y),
+      co_datum (Links K) ∧ co_datum (Links C) ∧
+      rf_solution (Links K) e K (cs_face_other K) ∧
+      rf_solution (Links C) E C (cs_face_other C) ∧
+      Plus (Links K) e f e e d ∧ Plus (Links C) E F E E b ∧
+      ¬ bs_open (Links K) (cs_face_other K) d ∧ bs_open (Links C) (cs_face_other C) b := by
+  obtain ⟨X,Y,K,C,e,f,d,E,F,b,p,q,h⟩ := lm_examples
+  exact ⟨X,Y,K,C,e,f,d,E,F,b,(co_exact.trans er_exact).mpr p,(co_exact.trans er_exact).mpr q,h⟩
+
+#print axioms co_real_gap
+#print axioms co_skew_gap
+#print axioms co_missing
+#print axioms co_examples
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+/-! Construct a new, empty kernel environment for each family of proofs.
+Collect the subterms from the source environment, which is discarded as
+a source of typing judgments when replay starts. Reject all axiom,
+quotient, partial and unsafe declarations. The kernel itself regenerates
+the constructors and recursors. The audit compares the requested ones.
+-/
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+open Lean
+
+private def named (ns : List Name) : Json :=
+  toJson ((ns.toArray.qsort Name.lt).map Name.toString)
+
+/- The elaborator normalizes private names from different modules to
+the same short name. Submit directly to the type-checking kernel with
+the original full names, including all private module components. -/
+private def checkKernel (input : Std.HashMap Name ConstantInfo) (start : Environment) :
+    IO Environment := do
+  let mut pending : Array (Name × NameSet × Declaration) := #[]
+  for (n, c) in input.toList do
+    let mut deps := c.getUsedConstantsAsSet
+    let decl : Declaration ← match c with
+      | .thmInfo v => pure (.thmDecl v)
+      | .defnInfo v => pure (.defnDecl v)
+      | .opaqueInfo v => pure (.opaqueDecl v)
+      | .inductInfo v => do
+        if v.all.head? != some n then continue
+        deps := {}
+        let mut types := #[]
+        for name in v.all do
+          let info := input[name]!.inductiveVal!
+          let mut ctors := #[]
+          for dep in info.type.getUsedConstants do deps := deps.insert dep
+          for key in info.ctors do
+            let typ := input[key]!.type
+            for dep in typ.getUsedConstants do deps := deps.insert dep
+            ctors := ctors.push ({ name := key, type := typ } : Constructor)
+          types := types.push ({ name, type := info.type, ctors := ctors.toList } : InductiveType)
+        for name in v.all do deps := deps.erase name
+        pure (.inductDecl v.levelParams v.numParams types.toList false)
+      | .ctorInfo _ | .recInfo _ => continue
+      | _ => throw (IO.userError s!"Unsupported {n}")
+    pending := pending.push (n, deps, decl)
+  let mut k := start.toKernelEnv
+  while !pending.isEmpty do
+    let mut todo := #[]
+    for (n, deps, decl) in pending do
+      if deps.toList.all (fun m => (k.find? m).isSome) then
+        match k.addDeclCore 0 decl none with
+        | .ok after => k := after
+        | .error ex => throw (IO.userError s!"Kernel rejected {n}: {← ex.toMessageData {} |>.toString}")
+      else
+        todo := todo.push (n, deps, decl)
+    if todo.size == pending.size then
+      for (n, deps, decl) in todo do
+        if let .inductDecl .. := decl then
+          IO.println s!"Blocked {n} on {deps.toList.filter (fun m => (k.find? m).isNone)}"
+      throw (IO.userError s!"Unresolved kernel dependencies for {todo[0]!.1} ({todo.size} pending)")
+    pending := todo
+  return Environment.ofKernelEnv k
+
+private def kindOf : ConstantInfo → String
+  | .thmInfo _ => "theorem"
+  | .defnInfo _ => "definition"
+  | .inductInfo _ => "inductive"
+  | .ctorInfo _ => "constructor"
+  | .recInfo _ => "recursor"
+  | .axiomInfo _ => "axiom"
+  | .quotInfo _ => "quotient"
+  | .opaqueInfo _ => "opaque"
+
+private def source? (env : Environment) (n : Name) : Option Name := do
+  let some i := env.getModuleIdxFor? n |
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_overlap, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_trials, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_turns, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_process, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_trace, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_axis, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_ref, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_outside].any (fun p => p.isPrefixOf n) then some `ReturnCoTest else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_radial, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_common, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_only, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_fixed].any (fun p => p.isPrefixOf n) then some `ReturnCoAxis else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_id, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_ne, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_all, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_rotate, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_row, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_rich, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_off, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_loop, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_origin].any (fun p => p.isPrefixOf n) then some `ReturnCoOrigin else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_cancel, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_expand, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_product_iff, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_of_natural, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_iterate].any (fun p => p.isPrefixOf n) then some `ReturnCoProduct else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_faithful, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_natural, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_every, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_probes, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_one].any (fun p => p.isPrefixOf n) then some `ReturnCoRigid else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_stage, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_stage_of, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_axes, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_distinct, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_split, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_resolve].any (fun p => p.isPrefixOf n) then some `ReturnCoDirection else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_reverse, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_line_test, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_along, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_one_line, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_on_line, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_turn_quiet, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_propagate, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_one_time].any (fun p => p.isPrefixOf n) then some `ReturnCoRank else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_angles, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_initial, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_step, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_away, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_next, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_factor, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_units, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_square, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_roots].any (fun p => p.isPrefixOf n) then some `ReturnCoChart else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_plane].any (fun p => p.isPrefixOf n) then some `ReturnCoPlane else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_unit, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_abelian, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_transfer].any (fun p => p.isPrefixOf n) then some `ReturnCoAlgebra else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_start, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_return, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_answers, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_forward, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_trials_of, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_backward, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_equivalent, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_motion].any (fun p => p.isPrefixOf n) then some `ReturnCoRecover else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_single, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_erase, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_all_products, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_single_roots, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_of_roots, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_single_iff, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_single_iff_roots].any (fun p => p.isPrefixOf n) then some `ReturnCoSingle else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_test, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_datum, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_marked, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_exact, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_projective, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_solution, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_equation, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_respond, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_invert, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_unique].any (fun p => p.isPrefixOf n) then some `ReturnCoDatum else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_exact_product, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_universal, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_two_pairs, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_record].any (fun p => p.isPrefixOf n) then some `ReturnCoRecord else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_target, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_target_iff, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_negative, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_balance].any (fun p => p.isPrefixOf n) then some `ReturnCoTarget else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_closure, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_at_ceiling, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_thermal, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_phase, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_balance_record].any (fun p => p.isPrefixOf n) then some `ReturnCoThermal else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_real_gap, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_skew_gap, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_missing, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_examples].any (fun p => p.isPrefixOf n) then some `ReturnCoExamples else
+    none
+  return env.header.moduleNames[i]!
+
+private def allowedEnergy : List Name := []
+
+private def forbidden (n : Name) : Bool :=
+  n.toString.startsWith "Mathlib" || n.toString.startsWith "Drk" || n == `sorryAx
+
+private def directRoot := `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_trace
+
+private def forbiddenDirect (n : Name) : Bool :=
+  let u := privateToUserName n
+  [`Classical.choice, `Quot.sound, `propext,
+   `Concise.FieldModel, `Concise.ClaudeModel].any (fun p => p.isPrefixOf u)
+
+/- A module can occur on the import path without contributing to a proof.
+Check the actual owner of every constant in the transitive closure, including
+private helpers and declarations whose namespace spans multiple modules. -/
+private def collectChecked (env : Environment) (roots : List Name) (blocked : Array Name)
+    (direct : Bool) : IO (Std.HashMap Name ConstantInfo × NameSet) := do
+  let mut closure : CollectAxioms.State := {}
+  for r in roots do
+    let (_, next) := ((CollectAxioms.collect r).run env).run closure
+    unless next.axioms.isEmpty do throw (IO.userError s!"Axioms in {r}: {next.axioms}")
+    closure := next
+  let mut input : Std.HashMap Name ConstantInfo := {}
+  let mut owners : NameSet := {}
+  for n in closure.visited.toList do
+    let some c := env.checked.get.find? n | throw (IO.userError s!"Missing {n}")
+    let some m := source? env n | throw (IO.userError s!"Unknown source module for {n}")
+    if m.toString.startsWith "Energy" || [`thermal.ThermalUnit, `thermal.ReturnBudget].contains m then
+      throw (IO.userError s!"Unexpected energy law {n} from {m}")
+    if blocked.contains m || forbidden m then
+      throw (IO.userError s!"Rejected dependency {n} from module {m}")
+    if direct && forbiddenDirect n then
+      throw (IO.userError s!"Rejected direct selection dependency {n} from module {m}")
+    owners := owners.insert m
+    if forbidden n || c.isAxiom || c.isUnsafe || c.isPartial then
+      throw (IO.userError s!"Rejected dependency {n}")
+    if let .quotInfo _ := c then throw (IO.userError s!"Quotient primitive {n}")
+    input := input.insert n c
+  return (input, owners)
+
+private def moduleList (path : String) : IO (Array Name) := do
+  let names := ((← IO.FS.lines path).map (fun s => s.trimAscii.toString))
+    |>.filter (fun s => !s.isEmpty) |>.map String.toName
+  if names.isEmpty || names.contains Name.anonymous || names.toList.eraseDups.length != names.size then
+    throw (IO.userError s!"Expected a nonempty list of distinct modules in {path}")
+  return names
+
+open Elab Command in
+run_cmd do
+  let env ← getEnv
+  let blocked ← moduleList "forbidden.txt"
+  for m in env.header.moduleNames do
+    if forbidden m || (m.toString.startsWith "Energy" && !allowedEnergy.contains m) then
+      throwError "Unexpected import {m}"
+  let names : Array Name := #[`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_overlap, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_trials, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_turns, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_process, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_trace, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_axis, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_ref, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_outside, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_radial, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_common, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_only, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_fixed, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_id, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_ne, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_all, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_rotate, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_row, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_rich, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_off, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_loop, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_origin, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_cancel, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_expand, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_product_iff, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_of_natural, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_iterate, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_faithful, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_natural, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_every, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_probes, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_one, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_stage, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_stage_of, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_axes, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_distinct, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_split, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_resolve, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_reverse, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_line_test, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_along, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_one_line, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_on_line, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_turn_quiet, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_propagate, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_one_time, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_angles, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_initial, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_step, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_away, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_next, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_factor, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_units, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_square, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_roots, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_plane, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_unit, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_abelian, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_transfer, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_start, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_return, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_answers, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_forward, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_trials_of, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_backward, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_equivalent, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_motion, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_single, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_erase, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_all_products, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_single_roots, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_of_roots, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_single_iff, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_single_iff_roots, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_test, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_datum, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_marked, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_exact, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_projective, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_solution, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_equation, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_respond, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_invert, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_unique, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_exact_product, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_universal, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_two_pairs, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_record, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_target, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_target_iff, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_negative, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_balance, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_closure, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_at_ceiling, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_thermal, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_phase, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_balance_record, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_real_gap, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_skew_gap, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_missing, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_examples]
+  let mods : Array Name := #[`ReturnCoTest, `ReturnCoAxis, `ReturnCoOrigin, `ReturnCoProduct, `ReturnCoRigid, `ReturnCoDirection, `ReturnCoRank, `ReturnCoChart, `ReturnCoPlane, `ReturnCoAlgebra, `ReturnCoRecover, `ReturnCoSingle, `ReturnCoDatum, `ReturnCoRecord, `ReturnCoTarget, `ReturnCoThermal, `ReturnCoExamples]
+  let mut rows := #[]
+  let mut proofs : Array Name := #[]
+  let mut types : Std.HashMap Name String := {}
+  for n in names.qsort Name.lt do
+    let some c := env.checked.get.find? n | throwError "Missing owned declaration {n}"
+    let some m := source? env n | throwError "Missing source module for {n}"
+    if c.isAxiom || forbidden n then throwError "Rejected owned declaration {n}"
+    let k := kindOf c
+    let fields := [("name", toJson n.toString), ("module", toJson m.toString), ("kind", toJson k)]
+    let axes ← collectAxioms n
+    unless axes.isEmpty do throwError "Axioms in {n}: {axes}"
+    let isProof := k == "theorem"
+    if isProof then proofs := proofs.push n
+    let statement ← liftTermElabM do
+      withOptions (fun opt => opt.setBool `pp.proofs true) do
+        return (← Meta.ppExpr c.type).pretty 110
+    types := types.insert n statement
+    rows := rows.push (Json.mkObj (fields ++ [("type", toJson statement),
+      ("is_theorem", toJson isProof), ("axioms", named axes.toList)]))
+  unless rows.size == names.size do throwError "Incomplete ownership inventory"
+  IO.println s!"Verified {rows.size} declarations including {proofs.size} theorem roots in {mods.size} modules"
+
+  unless proofs.size == 91 && types.size == 100 do throwError "Wrong root inventory"
+  let abstractRoots := types.keys.filter fun n => ![`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_examples, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_missing, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_real_gap, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_skew_gap].contains n
+  let (direct, _) ← collectChecked env abstractRoots blocked true
+  let (input, owners) ← collectChecked env (types.keys ++ [`Concise.FieldModel.early_constructed, `Concise.FieldModel.verify_proof, `Concise.FieldModel.early_complex, `Concise.FieldModel.record_temperature, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.record_early, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Release.record, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.contact_register]) blocked false
+  let proofNames := input.toList.filterMap fun (n,c) =>
+    match c with
+    | .thmInfo _ => some n
+    | _ => none
+  let mut inds : List Name := []
+  for (n, c) in input.toList do
+    if let .inductInfo i := c then
+      inds := n :: inds
+      for m in i.all ++ i.ctors do
+        unless input.contains m do throwError s!"Incomplete family {n}, missing {m}"
+  let start ← mkEmptyEnvironment 0
+  unless start.constants.toList.isEmpty && start.header.moduleNames.isEmpty &&
+      start.header.trustLevel == 0 do throwError "Expected empty environment"
+  let checked ← checkKernel input start
+  unless checked.header.moduleNames.isEmpty && checked.header.trustLevel == 0 do
+    throwError "Unexpected kernel configuration"
+  for (n, c) in input.toList do
+    let some d := checked.checked.get.find? n | throwError s!"Not replayed {n}"
+    match c, d with
+    | .ctorInfo a, .ctorInfo b => unless a == b do throwError s!"Constructor {n}"
+    | .recInfo a, .recInfo b => unless a == b do throwError s!"Recursor {n}"
+    | .ctorInfo _, _ | .recInfo _, _ => throwError s!"Wrong kind {n}"
+    | _, _ => pure ()
+    unless kindOf c == kindOf d && c.type == d.type && c.levelParams == d.levelParams &&
+        c.value? true == d.value? true do throwError s!"Changed constant {n}"
+  let mut generated := []
+  for (n, c) in checked.constants.toList do
+    if !input.contains n then
+      match c with
+      | .recInfo _ => generated := n :: generated
+      | _ => throwError s!"Unexpected additional declaration {n}"
+  unless checked.constants.toList.length == input.size + generated.length do
+    throwError "Unexpected kernel size"
+  let mut entries := #[]
+  for n in input.keys.toArray.qsort Name.lt do
+    let some m := source? env n | throwError "Unknown owner {n}"
+    let c := input[n]!
+    let sig ← liftTermElabM do
+      withOptions (fun opt => opt.setBool `pp.proofs true) do
+        return (← Meta.ppExpr c.type).pretty 110
+    entries := entries.push (toJson #[n.toString, m.toString, kindOf c, sig])
+  let (basis, _) ← collectChecked env [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_overlap, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_trials, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_turns, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_process, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_stage, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_single, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_test, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_datum, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_target] blocked true
+  let (plain, _) ← collectChecked env [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_trials, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_single] blocked true
+  let (readings, _) ← collectChecked env [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_natural, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_product_iff, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_every, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_probes, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_one, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_exact_product, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_universal] blocked false
+  let (line, _) ← collectChecked env [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_unit, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_abelian, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_transfer, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_roots, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_plane, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_start, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_return, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_answers] blocked false
+  let (weak, _) ← collectChecked env [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_origin, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_axes, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_angles, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_initial, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_step, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_one_time] blocked false
+  let (chain, _) ← collectChecked env [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_single_roots, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_single_iff, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_single_iff_roots, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_all_products, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_of_roots, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_target_iff, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_negative, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_balance, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_phase, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_thermal, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_at_ceiling, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_closure] blocked false
+  let (operators, _) ← collectChecked env [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_record, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_real_gap, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_skew_gap, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_missing, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_examples, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_balance_record] blocked false
+  let (datum, _) ← collectChecked env [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_datum] blocked true
+  let (start, _) ← collectChecked env [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_solution, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_equation, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_motion, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_projective, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_unique, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.co_two_pairs] blocked false
+  let mut bodies := #[]
+  for n in basis.keys.toArray.qsort Name.lt do
+    let c := basis[n]!
+    unless (privateToUserName n).toString.startsWith "Concise." do continue
+    let some expr := c.value? true | continue
+    let body ← liftTermElabM do
+      return (← Meta.ppExpr expr).pretty 110
+    bodies := bodies.push (toJson #[n.toString,body])
+  let report := Json.mkObj [("rows", Json.arr rows), ("entries", Json.arr entries), ("direct", named direct.keys), ("basis", named basis.keys), ("datum", named datum.keys), ("start", named start.keys), ("plain", named plain.keys), ("readings", named readings.keys), ("weak", named weak.keys), ("line", named line.keys), ("chain", named chain.keys), ("operators", named operators.keys), ("bodies", Json.arr bodies),
+    ("imports",toJson checked.header.moduleNames.size),("trust",toJson checked.header.trustLevel.toNat),
+    ("theorems",toJson proofs.size),("declarations",toJson input.size),
+    ("checked",toJson checked.constants.toList.length),("generated",named generated),
+    ("proofs",toJson proofNames.length),("owners",named owners.toList),
+    ("excluded",toJson (blocked.map Name.toString)),("source_imports",named env.header.moduleNames.toList)]
+  IO.println ("COHERENCE_REPORT " ++ report.compress)
+  IO.println s!"Replayed {input.size} submitted declarations with {proofNames.length} proofs and {generated.length} additional recursors"
+  IO.println s!"Checked {checked.constants.toList.length} declarations at trust level zero."
+  let roots := proofs
+  let allProofs := proofNames.length
+  let some (.thmInfo original) := input[directRoot]? | throwError "Missing control"
+  let bad := Declaration.thmDecl {original with name := `ReversalChecked.bad, value := mkSort .zero}
+  match checked.toKernelEnv.addDeclCore 0 bad none with
+  | .ok _ => throwError "Invalid control passed"
+  | .error _ => IO.println "Corrupted proof rejected"
+  -- Rebuild the receipts from the checked environment independently in each pass.
+  for early in [false, true] do
+    let mut recorded : List Name := []
+    let mut universal : List Name := []
+    let mut k := checked.toKernelEnv
+    let rule := if early then `Concise.FieldModel.early_constructed else `Concise.FieldModel.verify_proof
+    let some (.thmInfo rv) := k.find? rule | throwError "Missing recording theorem"
+    unless rv.levelParams.isEmpty do throwError "Polymorphic recording theorem"
+    let bit := if early then `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.Early else `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.VerifiedBit
+    let full := if early then `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.record_early else `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Release.record
+    let some (.thmInfo sv) := k.find? full | throwError "Bad solution rule"
+    unless sv.levelParams.isEmpty do throwError "Polymorphic solution rule"
+    let mut idx := 0
+    for n in input.keys.toArray.qsort Name.lt do
+      let some (.thmInfo v) := k.find? n | continue
+      let arg := mkConst n (v.levelParams.map Level.param)
+      let value := mkApp2 (mkConst rule) v.type arg
+      let applied := rv.type.bindingBody!.instantiate1 v.type
+      let ty := applied.bindingBody!.instantiate1 arg
+      unless ty.isAppOfArity bit 3 && ty.appArg! == v.type &&
+          ty.appFn!.appArg!.isConstOf `Concise.FieldModel.constructedTable do
+        throwError s!"Unexpected membership type for {n}"
+      let name := Name.num `ReversalChecked.membership idx
+      let decl : Declaration := .thmDecl {name, levelParams := v.levelParams, type := ty, value}
+      match k.addDeclCore 0 decl none with
+      | .ok after => k := after
+      | .error ex => throwError s!"Recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+      recorded := n :: recorded
+      let model := if early then `Concise.FieldModel.early_complex else `Concise.FieldModel.record_temperature
+      let some (.thmInfo mv) := k.find? model | throwError "Missing model rule"
+      let mt := (mv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+      unless mt.isAppOfArity bit 3 && mt.appArg! == v.type &&
+          mt.appFn!.appArg!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries 2 &&
+          mt.appFn!.appArg!.appArg!.isAppOfArity `Concise.FieldModel.compactPoint 2 do
+        throwError s!"Incorrect model table for {n}"
+      let note : Declaration := .thmDecl {
+        name := Name.num `ReversalChecked.complex idx
+        levelParams := v.levelParams, type := mt, value := mkApp2 (mkConst model) v.type arg }
+      match k.addDeclCore 0 note none with
+      | .ok after => k := after
+      | .error _ => throwError s!"Model recording rejected for {n}"
+      -- Instantiate the result for every table passing WholeComparison.
+      -- The proof argument is the original theorem, never its fixed-table receipt.
+      let sol := (sv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+      let mut body := sol
+      for i in [:3] do
+        unless body.isForall do throwError s!"Missing solution binder for {n}"
+        if i == 2 then
+          unless body.bindingDomain!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison 2 &&
+              body.bindingDomain!.appArg! == mkBVar 0 do
+            throwError "Unexpected universal premise"
+        body := body.bindingBody!
+      unless body.isAppOfArity bit 3 && body.appArg! == v.type &&
+          body.appFn!.appArg! == mkBVar 1 && body.appFn!.appFn!.appArg! == mkBVar 2 do
+        throwError s!"Incorrect solution attribution for {n}"
+      let check : Declaration := .thmDecl {
+        name := Name.num `ReversalChecked.everyRealization idx
+        levelParams := v.levelParams
+        type := sol
+        value := mkApp2 (mkConst full) v.type arg }
+      match k.addDeclCore 0 check none with
+      | .ok after => k := after
+      | .error ex => throwError s!"Universal recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+      universal := n :: universal
+      idx := idx + 1
+    unless recorded.length == allProofs && roots.all (fun n => recorded.contains n) do
+      throwError "Missing theorem membership"
+    unless universal == recorded do throwError "Unequal membership scopes"
+    unless k.constants.toList.length == checked.constants.toList.length + 2 * recorded.length + universal.length do
+      throwError "Unexpected post-recording kernel size"
+    let scope := if early then "first-step and all radial fixed-state" else "verified-bit"
+    IO.println s!"Verified {recorded.length} {scope} memberships each on the constructed table, on the countable complex model and universally under WholeComparison"
+
+  -- Check a universal finite-depth instance for each original theorem, including the recording rule.
+  let mut kernel := checked.toKernelEnv
+  let rule := `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.contact_register
+  let some (.thmInfo fv) := kernel.find? rule | throwError "Missing finite recording theorem"
+  unless fv.levelParams.isEmpty do throwError "Unexpected finite recording universes"
+  let mut count := 0
+  for n in input.keys.toArray.qsort Name.lt do
+    let some (.thmInfo v) := kernel.find? n | continue
+    let arg := mkConst n (v.levelParams.map Level.param)
+    let ty := (fv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+    let mut body := ty
+    for i in [:4] do
+      unless body.isForall do throwError s!"Missing finite recording binder for {n}"
+      if i == 2 then
+        unless body.bindingDomain!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison 2 &&
+            body.bindingDomain!.appArg! == mkBVar 0 &&
+            body.bindingDomain!.appFn!.appArg! == mkBVar 1 do
+          throwError "Unexpected condition"
+      if i == 3 then
+        unless body.bindingDomain!.isConstOf `Nat do throwError "Expected finite depth"
+      body := body.bindingBody!
+    unless body.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.fold_record 4 && body.appArg! == v.type &&
+        body.appFn!.appArg! == mkBVar 0 && body.appFn!.appFn!.appArg! == mkBVar 2 &&
+        body.appFn!.appFn!.appFn!.appArg! == mkBVar 3 do
+      throwError s!"Bad finite recording attribution for {n}"
+    let decl : Declaration := .thmDecl {
+      name := Name.num `ReversalChecked.allDepths count
+      levelParams := v.levelParams
+      type := ty
+      value := mkApp2 (mkConst rule) v.type arg }
+    match kernel.addDeclCore 0 decl none with
+    | .ok after => kernel := after
+    | .error ex => throwError s!"Finite recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+    count := count + 1
+  unless count == allProofs && kernel.constants.toList.length == checked.constants.toList.length + count do
+    throwError "Incomplete finite recording"
+  IO.println s!"Verified {count} finite-depth memberships each universally under WholeComparison"

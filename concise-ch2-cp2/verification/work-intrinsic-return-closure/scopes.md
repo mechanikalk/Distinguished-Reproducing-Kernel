@@ -1,0 +1,96 @@
+# What each proof uses
+
+Each row counts a transitive dependency closure. The rows overlap. A check mark means the indicated declaration occurs somewhere in the closure. The full names and edges are stored in [the graph](audit.json.gz).
+
+| Scope | Declarations | Theorem proofs | Nat | Bool | Field model code |
+|---|---:|---:|:---:|:---:|:---:|
+| Standalone input | 14 | 0 | – | – | – |
+| Modular input | 31 | 0 | – | – | – |
+| Elimination of stationary geometry | 1,448 | 1,137 | – | – | – |
+| Metric calibration and derived asymmetry | 1,472 | 1,152 | – | – | – |
+| One positive contact and radial restoration | 354 | 244 | – | – | – |
+| Transverse rotation and individual contacts | 1,425 | 1,111 | – | – | – |
+| Equivalent frame at fixed marks | 1,500 | 1,175 | – | – | – |
+| Equivalence of the standalone statements | 1,508 | 1,177 | – | – | – |
+| Pair actions and a distinguished cell | 1,603 | 1,271 | – | – | – |
+| One common positive probe for each pair of motions | 1,682 | 1,331 | – | – | – |
+| Arithmetic from the standalone input | 1,680 | 1,326 | – | – | – |
+| Selection of both tables at the marked point | 7,401 | 5,780 | ✓ | ✓ | – |
+| Full recovery and paired recording | 7,575 | 5,915 | ✓ | ✓ | – |
+| Meaning of membership | 7,522 | 5,870 | ✓ | ✓ | – |
+| Unconditional existence | 10,490 | 8,113 | ✓ | ✓ | ✓ |
+| Three coordinates over commutative skew scalars | 1,692 | 1,305 | – | – | – |
+| Constructed three-coordinate example and growth | 2,767 | 1,968 | ✓ | ✓ | ✓ |
+| Growing quaternion example | 8,407 | 6,443 | ✓ | ✓ | ✓ |
+| Finite incidence test | 8 | 0 | – | – | – |
+| Transport between the two faces and obstruction to maps | 7,280 | 5,677 | ✓ | ✓ | – |
+| Pattern and doubled unit in complexified plane models | 3,045 | 2,287 | – | ✓ | ✓ |
+| Three successive moves in any frame | 7,871 | 6,137 | ✓ | ✓ | – |
+| Unmarked relations and the three-move separation | 9,711 | 7,458 | ✓ | ✓ | ✓ |
+| Projection and measurements on homogeneous triples from the datum | 1,754 | 1,362 | – | ✓ | – |
+| Nonzero rescaling and adjoint invariance from the datum | 1,776 | 1,383 | – | ✓ | – |
+| Visibility on an induced finite stage of the history | 288 | 24 | ✓ | ✓ | – |
+| Transfer to the actual subset | 7,013 | 5,406 | ✓ | ✓ | – |
+| Intrinsic image, iteration and measurements along a given axis correspondence | 7,206 | 5,573 | ✓ | ✓ | – |
+| Original-label restriction along a given axis correspondence | 8,049 | 6,294 | ✓ | ✓ | – |
+| Existence of the common induced solution | 9,946 | 7,685 | ✓ | ✓ | ✓ |
+| Explicit proper induced solution and finite distinction | 10,027 | 7,734 | ✓ | ✓ | ✓ |
+| Recording across the two levels | 10,079 | 7,772 | ✓ | ✓ | ✓ |
+| Earlier comparison using a generated reference plane | 8,871 | 6,820 | ✓ | ✓ | ✓ |
+| Shared marks and signed differences | 563 | 422 | – | – | – |
+| Extension by an inverse or nonnegative root | 616 | 468 | – | – | – |
+| Unique arithmetic comparison of generated fixed axes | 679 | 521 | – | – | – |
+| Unique comparison from the literal datum | 1,833 | 1,460 | – | – | – |
+| Generated coordinates in one plane | 1,152 | 888 | – | – | – |
+| Two arithmetic comparisons given a fixed-line match | 1,265 | 960 | – | ✓ | – |
+| The two orientations including both signed tables | 7,184 | 5,564 | ✓ | ✓ | – |
+| Arithmetic and idempotence on the generated restriction | 3,853 | 2,923 | – | ✓ | – |
+| Restriction of one literal input to its original labels | 8,039 | 6,283 | ✓ | ✓ | – |
+| Direct comparison on original labels from any two inputs | 8,222 | 6,445 | ✓ | ✓ | – |
+| Signed exterior pairing and polar-line spread | 1,847 | 1,440 | – | ✓ | – |
+| Frame and return law on a source | 1,196 | 922 | – | – | – |
+| The exact action and its two readings | 728 | 548 | – | – | – |
+| A solution on the original names | 2,058 | 1,633 | – | – | – |
+| The generated chart repeats the input | 2,064 | 1,645 | – | – | – |
+| Two orientations on the generated part | 1,452 | 1,142 | – | – | – |
+| Both readings on the names of two inputs | 2,291 | 1,837 | – | – | – |
+| Arbitrary sequences of recordings | 2,095 | 1,658 | – | – | – |
+| Equivalence at the same marked unit | 2,105 | 1,675 | – | – | – |
+| Logical strength of a recording | 2,138 | 1,696 | – | – | – |
+| All 126 local declarations | 2,439 | 1,960 | – | – | – |
+| Reduced replay without Nat, Bool or field models | 2,540 | 2,046 | – | – | – |
+| Field-model-free part checked separately | 8,850 | 6,950 | ✓ | ✓ | – |
+| Combined replay | 12,195 | 9,495 | ✓ | ✓ | ✓ |
+
+The reduced replay includes every local result and the earlier generated scalar comparison. Both the full graph and the larger field-model-free replay also retain older paths through natural numbers and Boolean signs. The field column covers the abstract field interface and the constructed field. No field model occurs in either separately extracted replay.
+
+## What enters the datum
+
+The modular presentation uses 16 definitions and the Bridge structure with its constructor. The standalone presentation uses one definition plus the 13 core declarations listed below. The table lists the project constants in the type and body of sgl_datum, including their transitive dependencies. The last column lists the project names used directly.
+
+| Declaration | Module | Direct project dependencies |
+|---|---|---|
+| Bridge | NativeProfileBridge | mk |
+| Bridge.mk | NativeProfileBridge | Bridge, mk |
+| Aligned | NativePencilOrbitBase | Radial, SameRow |
+| Chain | NativeStateSymmetryGroup | – |
+| ent_same | ReturnEntryValue | Chain, pmv_pair |
+| pmv_pair | ReturnPositiveLabMotion | LineMotion |
+| pmx_map | ReturnParallelLabShift | Origin, Same |
+| sgl_axis | ReturnSingleAxis | Aligned, Chain, Radial, pmv_pair |
+| sgl_datum | ReturnSingleReduced | pmv_pair, sgl_frame, sgl_row |
+| sgl_frame | ReturnSingleFrame | Bridge, pmx_map, sgl_axis, sgl_row, sgl_step, sx_quiet |
+| sgl_row | ReturnSingleFrame | ent_same |
+| sgl_step | ReturnSingleStep | Bridge, Radial, ent_same |
+| sx_quiet | SymmetryTrackHidden | Radial |
+| LineMotion | NativeTotalPairs | Aligned |
+| SameRow | NativePolarNames | – |
+| Origin | NativeRadial | – |
+| Radial | NativeRadial | – |
+| Same | NativeIncidenceGrid | Radial |
+
+The remaining 13 names are And, And.intro, Eq, Eq.refl, Exists, Exists.intro, False, Iff, Iff.intro, Not, Or, Or.inl, Or.inr.
+
+The exact proof type of every new theorem, including every hypothesis, is in the [inventory](inventory.md).
+
+The [proof index](proof-index.tsv) gives the full printed theorem types and scope membership. A 1 means the proof occurs in that dependency closure. A 0 says nothing about whether the theorem can be derived by another proof.
