@@ -1,0 +1,11 @@
+import HamiltonTables
+import Lean
+open Lean
+open Elab Command in
+run_cmd do
+  let env ← getEnv
+  let some thm := env.find? `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.hqm_tables | return
+  for n in thm.getUsedConstantsAsSet.toList do
+    let (_, st) := ((CollectAxioms.collect n).run env).run {}
+    unless st.axioms.isEmpty do IO.println s!"{n} uses {st.axioms}"
+  IO.println s!"{thm.getUsedConstantsAsSet.toList}"
