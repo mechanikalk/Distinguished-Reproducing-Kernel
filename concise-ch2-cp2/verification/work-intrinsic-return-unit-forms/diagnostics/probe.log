@@ -1,0 +1,51 @@
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.square_inverse
+  {X : Type} {Q : X → X → Prop} {e f o a b : X} (p : Spine Q e f o) (m : NormsCentral Q e f) (l : SquareValue Q e f a)
+  (t : Times Q e f a b e) : SquareValue Q e f b
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.square_product
+  {X : Type} {Q : X → X → Prop} {e f z o a b : X} (p : Spine Q e f o) (m : NormsCentral Q e f) (l : SquareValue Q e f a)
+  (r : SquareValue Q e f b) (t : Times Q e f a b z) : SquareValue Q e f z
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.NormsCentral
+  {X : Type} (Q : X → X → Prop) (e f : X) : Prop
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Spine.left_dist {X : Type} {Q : X → X → Prop}
+  {e f o x a b c u v w : X} (p : Spine Q e f o) (s : Plus Q e f a b c) (xa : Times Q e f x a u) (xb : Times Q e f x b v)
+  (xc : Times Q e f x c w) : Plus Q e f u v w
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Spine.right_dist {X : Type} {Q : X → X → Prop}
+  {e f o x a b c u v w : X} (p : Spine Q e f o) (s : Plus Q e f a b c) (ax : Times Q e f a x u) (bx : Times Q e f b x v)
+  (cx : Times Q e f c x w) : Plus Q e f u v w
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Spine.product_nonzero {X : Type} {Q : X → X → Prop}
+  {e f o x y z : X} (p : Spine Q e f o) (nx : ¬Origin Q x) (ny : ¬Origin Q y) (xy : Times Q e f x y z) : ¬Origin Q z
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Spine.plus_assoc {X : Type} {Q : X → X → Prop}
+  {e f x y o a b c u v : X} (p : Spine Q e f o) (ab : Plus Q e f a b u) (bc : Plus Q e f b c v) (uc : Plus Q e f u c x)
+  (av : Plus Q e f a v y) : x = y
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.adjoint_zero {X : Type} {Q : X → X → Prop} {e f o : X}
+  (p : Spine Q e f o) : Adjoint Q e f o o
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Adjoint.reverse {X : Type} {Q : X → X → Prop}
+  {e f x o u : X} (p : Spine Q e f o) (h : Adjoint Q e f x u) : Adjoint Q e f u x
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.norm_square_fixed
+  {X : Type} {Q : X → X → Prop} {e f o x : X} (p : Spine Q e f o) (h : SquareValue Q e f x) : Adjoint Q e f x x
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.norm_sum_live
+  {X : Type} {Q : X → X → Prop} {e f o x y r : X} (p : Spine Q e f o) (sx : SquareValue Q e f x)
+  (sy : SquareValue Q e f y) (lx : ¬Origin Q x) (add : Plus Q e f x y r) : ¬Origin Q r
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.norm_mul
+  {X : Type} {Q : X → X → Prop} {e f o x y z u v : X} (p : Spine Q e f o) (m : NormsCentral Q e f)
+  (sq : SquareValue Q e f z) (l : Times Q e f z x u) (r : Times Q e f z y v) (xy : NormBelow Q e f x y) :
+  NormBelow Q e f u v
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.norm_refl
+  {X : Type} {Q : X → X → Prop} {e f o x : X} (p : Spine Q e f o) (rx : Radial Q e x) : NormBelow Q e f x x
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.norm_fixed_gap
+  {X : Type} {Q : X → X → Prop} {e f o x y r : X} (p : Spine Q e f o) (hx : Adjoint Q e f x x) (hy : Adjoint Q e f y y)
+  (g : Plus Q e f x r y) : Adjoint Q e f r r
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.mg_domain
+  {X : Type} {Q : X → X → Prop} {e f o u v : X} {s : mg_side Q e f} {A B : X × X × X} (p : Spine Q e f o)
+  (comm : Abelian Q e f) (ha : hg_vector Q e A) (hb : hg_vector Q e B) (aa : mg_form Q e f s A A u)
+  (bb : mg_form Q e f s B B v) :
+  ¬Origin Q u ∧ ¬Origin Q v ↔
+    ∃ q t,
+      mg_read Q e f o s A B q t ∧
+        (∀ (x y : X), mg_read Q e f o s A B x y → x = q ∧ y = t) ∧
+          Plus Q e f q t e ∧ Adjoint Q e f q q ∧ Adjoint Q e f t t ∧ (Origin Q t ↔ mg_form Q e f s A B o)
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.NormLess
+  {X : Type} (Q : X → X → Prop) (e x y : X) : Prop
+Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.norm_test
+  {X : Type} {Q : X → X → Prop} {e f o : X} (p : Spine Q e f o) (anc : Anchor Q e) (x y : X) :
+  NormTest Q e x y ↔ NormBelow Q e f x y

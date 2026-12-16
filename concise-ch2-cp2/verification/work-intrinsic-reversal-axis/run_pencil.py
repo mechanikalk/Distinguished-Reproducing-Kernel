@@ -1,0 +1,98 @@
+"""Recheck these theorems and the prior replay without writing any Lean objects."""
+from pathlib import Path
+import sys,hashlib,subprocess,re,json
+root=Path(__file__).resolve().parent
+prev=root.parent/'work-intrinsic-script-limits'
+def sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+if sha(prev/'checkpoint.json')!='9b67397c2ff62939ef64102ae8564c3427a657a417e0014e969cebd8e7f501fa':
+    raise RuntimeError('predecessor')
+if sha(prev/'TurnAdjoint.olean')!='c69e99434ac0eb7bf6afc2d90494ff1ca1f4b1abc0493ec0d521d6c70a4692ac':
+    raise RuntimeError('compiled import')
+for p,d in json.loads((prev/'checkpoint.json').read_text())['local_files'].items():
+    if sha(prev/p)!=d:raise RuntimeError(p)
+model=prev.parent/'work-intrinsic-phase-growth'/'GrowthModel.olean'
+if sha(model)!='a6066d55e461e571a511da5bc1b6de5fb29aeee59419f8629af700d1992cecc8':
+    raise RuntimeError('signed countermodel import')
+extra='FibreReversal FibreMatch FibreRadius FibreThermal FibreEscape FibreScaleSelection FibreModels AngularReadMoments AngularReadQuartic AngularReadTest AngularReadAll AngularReadLogic AngularReadAdjoint AngularReadPair AngularReadCases AngularPairMoment AngularPairBit AngularSpread AngularMetric AngularRowReturn AngularRetain AngularProbes AngularProbesForward AngularSupport AngularUnit AngularDefect AngularOne AngularMark AngularSelection AngularOrder GaugeMass GaugeLift GaugeLoss LiftCubic SliceBase SliceNodes SliceFour SliceSix PencilAngular PencilMoments PencilLift PencilLive PencilPath PencilRule PencilCancel PencilSelection PencilSpread PencilLoss PencilPair PencilSupport PencilSigned PencilCycle PencilEdge PencilTable'.split()
+def source(k):
+    return (root/k).read_text()
+mods=source("growth-modules.txt").splitlines()+extra
+if len(mods)!=73 or len(set(mods))!=73:
+    raise RuntimeError("module inventory")
+headers=[]
+state="Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.ReturnFibre"
+names=set()
+parts=['import TurnAdjoint\nimport GrowthModel\nimport Lean\n']
+for m in mods:
+    src=source(m+'.lean')
+    th=re.findall(r'^theorem (\w+)',src,re.M)
+    owned=re.findall(r'^(?:theorem|def) (\w+)',src,re.M)
+    if owned!=re.findall(r'^#print axioms (\w+)',src,re.M) or names.intersection(th):
+        raise RuntimeError('audit list mismatch for '+m)
+    if re.search(r'\b(sorry|admit|axiom|unsafe|partial)\b',src):
+        raise RuntimeError('unsupported source declaration in '+m)
+    names.update(th)
+    if '--inventory' in sys.argv:
+        print(m)
+        for t in th:
+            start=src.index('theorem '+t+' ')
+            lines=[]
+            for line in src[start:].splitlines():
+                if line.startswith('theorem ') and lines:
+                    raise RuntimeError("unterminated statement "+t)
+                if ' :=' in line and not line.lstrip().startswith('let '):
+                    lines.append(line.rsplit(' :=',1)[0])
+                    break
+                lines.append(line)
+            print('\n'.join(lines)+'\n')
+    if m in extra:
+        ns=re.search(r'^namespace (\S+)',src,re.M)[1]
+        members=', '.join('`'+ns+'.'+t for t in owned)
+        headers.append('      if ['+members+'].any (fun u => u.isPrefixOf n) then some `'+m+' else')
+    parts.append(re.sub(r'^(?:import [^\n]*\n)+','',src))
+audit=source('GrowthReplay.txt')
+audit=audit.replace('    | _ =>\n      if [','    | _ =>\n'+'\n'.join(headers)+'\n      if [',1)
+audit=re.sub(r'let mods : Array Name := #\[.*\]','let mods : Array Name := #['+', '.join('`'+m for m in mods)+']',audit)
+old=state.rsplit('.',1)[0]+'.OrbitGrowth'
+for x,y in [('cycle_global','recovered_cycle'),('split_iff','selected_scale')]:
+    a='\n  `'+old+'.'+x
+    if audit.count(a)!=1: raise RuntimeError(x)
+    audit=audit.replace(a,'\n  `'+state+'.'+y)
+audit=audit.replace('One closed path to full invariance and growth uses','Recovery from persistent visibility uses').replace('the two-step criterion uses','the scale theorem uses')
+audit=audit.replace('  for m in env.header.moduleNames do', '  for m in env.header.moduleNames do\n    if mods.contains m then throwError "Name collision {m}"')
+audit=audit.replace('  let previous :=', '  unless proofs.size == 251 do throwError "Wrong theorem count {proofs.size}"\n  let previous :=')
+marker='  unless report.compress.length > 0 do throwError "Bad inventory"'
+if audit.count(marker)!=1: raise RuntimeError("missing inventory")
+audit=audit.replace(marker,'  IO.println ("PENCIL_REPORT " ++ report.compress)')
+parts.append(audit)
+if len(names)!=251: raise RuntimeError('theorem inventory')
+if '--inventory' in sys.argv: raise SystemExit(0)
+digest=hashlib.sha256('\n'.join(parts).encode()).hexdigest()
+print('Replay input',digest,flush=True)
+ret=subprocess.run(['sh','lean.sh','--stdin'],input='\n'.join(parts),text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,cwd=prev)
+print('\n'.join(q for q in ret.stdout.splitlines() if 'does not depend on any axioms' not in q and not q.startswith('PENCIL_REPORT ')))
+if 'including 251 theorem roots' not in ret.stdout or ret.returncode or 'Corrupted proof rejected' not in ret.stdout or 'depends on axioms:' in ret.stdout or ret.stdout.count('does not depend on any axioms')!=259:
+    raise SystemExit(1)
+
+items=[json.loads(q[len("PENCIL_REPORT "):]) for q in ret.stdout.splitlines() if q.startswith("PENCIL_REPORT ")]
+if len(items)!=1: raise RuntimeError('kernel inventory')
+report=items[0]
+if report['theorems']!=len(names) or report['imports'] or report['trust']: raise RuntimeError('root check')
+if {t['name'].split('.')[-1] for t in report['rows'] if t['is_theorem']}!=names: raise RuntimeError('theorem names')
+if any(t['axioms'] for t in report['rows']): raise RuntimeError('axiom check')
+if set(mods)!={t['module'] for t in report['rows']}: raise RuntimeError('coverage')
+for stage in ('verified-bit','first-step and all radial fixed-state'):
+    if f"Verified {report['proofs']} {stage} memberships" not in ret.stdout: raise RuntimeError(stage)
+report['replay_input']=digest
+report['control_rejected']='Corrupted proof rejected' in ret.stdout
+report['memberships']=[s for s in ret.stdout.splitlines() if ' memberships each on ' in s]
+report['sources']={m+'.lean':sha(root/(m+'.lean')) for m in mods}
+for f in ('GrowthReplay.txt','growth-modules.txt','run_pencil.py'):
+    report['sources'][f]=sha(root/f)
+if '--save' in sys.argv:
+    path=root/'pencil-audit.json'
+    tmp=path.with_suffix('.json.tmp')
+    tmp.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+    tmp.replace(path)
+print(f"Confirmed {len(names)} theorem statements across {len(mods)} modules, all axiom lists empty.")

@@ -1,0 +1,189 @@
+"""Offline verification of the support repairs and their precise historical scope."""
+from replay_support import *
+
+PINS = {
+    "support-audit.json": "3a62fa8e3577c9963873423dff3f597cbb178befa056dfce23a995549319b147",
+    "support-index.md": "74cb48ee19c8e448ab31351b95df4e267c404125d7568ebcd0e6d12c6fc280c5",
+    "support-input.txt": "d988f522e64d2e32cc4e4466a996142bdd750f74597474fcd97db55cb9567d4e",
+    "support-replay.log": "8026497e0def42f57fe2791c3e5386d2709555cfabf229eccb7831d15a6a258e"
+}
+SIZES = {"helper": 253, "supported": 519, "roots": 663, "fixes": 290, "table": 7975, "kernel": 8212, "theorems": 5201}
+GROUPS = {'proved':63, 'residual':8, 'matrix':2, 'multiset':16, 'both':282, 'binary':8, 'unary':7}
+
+RETAINED=('unaryCompatibility','orderTarget','memLaw','nodupLaw')
+DEDUCED=('binaryCompatibility','forgetInverse','zeroLeftLaw','zeroRightLaw','scalarOneLaw',
+         'addAssocLaw','commuteLaw','negativeLaw','actionLaw','mapAction','mapIdentity','arrowLeft',
+         'arrowRight','arrowSum','consLaw','mapLaw','eraseLaw','unionLaw','chartConclusion')
+
+def index(s,d,p):
+    new=set(s['groups']['proved'])
+    rows=['# Arithmetic support and remaining types','',
+        'The [kernel report](support-audit.json) records each root type, level-sensitive replacement '
+        'checks, declarations and residual proof dependencies. The arithmetic lemmas and support '
+        'repairs carry no credit toward the count of 63 recovered historical theorems.','']
+    rows+=['## Nine open direct proofs reduced to single axiom references','',
+        'Each remaining reference occurs in the old proof body. All its other dependencies pass the new checks. '
+        'No open proof is imported into the verified environment.', '',
+        '| Open proof | Remaining axiom |','|---|---|']
+    for n,axes in sorted(s['residual_by_axiom'].items()):
+        rows+=['| '+chr(96)+n+chr(96)+' | '+chr(96)+axes[0]+chr(96)+' |']
+    rows+=['']
+    names={m.removeprefix(NS):n for n,m in s['boundaries'].items()}
+    rows+=['## The 23 supporting statements with clear types','',
+           'The earlier theorem twoRules derives the 19 listed consequences and all '
+           'eight arithmetic statements. The earlier equivalence fourRules retains two '
+           'further multiset equalities. All four retained premises remain open.','',
+           '| Role | Original name | Checked proposition |','|---|---|---|']
+    for role,group in [('Premise',RETAINED[:2]),('Also open',RETAINED[2:]),('Consequence',DEDUCED)]:
+        for m in group:
+            rows.append('| '+role+' | '+chr(96)+names[m]+chr(96)+' | '+chr(96)+m+chr(96)+' |')
+    rows+=['']
+    for title,ns in [('50 additional supporting declarations',s['new_support']),('Previously proved original statements',sorted(new)),
+                     ('Previously unresolved common rational obligations',p['previous']['common_remaining']),
+                     ('Other shared obligations',sorted(set(s['common'])-set(p['previous']['common_remaining']))),
+                     ('Further checked obligations',sorted(set(p['scalars']['selection']['helper'])-set(s['common']))),
+                     ('Further checked declarations',sorted(set(s['supported'])-set(s['helper'])-new-set(s['new_support'])))]:
+        rows+=['## '+title,'','| Historical declaration | Kind | Checked body |','|---|---|---|']
+        for n in ns:
+            fix=s['fixes'].get(n)
+            kind='theorem' if n in new else d[n][0]
+            rows.append('| '+chr(96)+n+chr(96)+' | '+kind+' | '+
+                (chr(96)+fix+chr(96) if fix else 'Original')+' |')
+        rows+=['']
+    rows+=['## Propositions used in the conditional reductions', '',
+        'These expressions are checked against the original types. Their historical proofs '
+        'are absent from the replay.', '']
+    for n,m in s['boundaries'].items():
+        rows+=['- '+chr(96)+m.removeprefix(NS)+chr(96)+' records '+chr(96)+n+chr(96)]
+    rows+=['']
+    for k,t in [('residual','Statements with cleared type dependencies and open proofs'),
+                ('matrix','Matrix statements requiring the generic equivalence projection proof'),
+                ('multiset','Finite set and multiset dependencies'),
+                ('unary','Unary quotient compatibility'),
+                ('binary','Binary quotient compatibility'),
+                ('both','Both quotient compatibility statements')]:
+        ns=s['groups'][k]
+        rows+=['## '+t+' ('+str(len(ns))+')','']
+        rows+=['- '+chr(96)+n+chr(96) for n in ns]
+        rows+=['']
+    return '\n'.join(rows)+'\n'
+
+def check():
+    for f,h in PINS.items(): require(sha((HERE/f).read_bytes())==h,'changed file '+f)
+    p=baseline()
+    d,r=graph(p)
+    s=plan(p,d,r)
+    text=source(p,s)
+    s.pop('body')
+    a=json.loads((HERE/'support-audit.json').read_bytes())
+    require(a['archive']==PIN and a['sources']=={f:sha((HERE/f).read_bytes())
+            for f in (*FILES,'archive.py','replay_support.py')},'source checksums')
+    old=p['previous']
+    new=set(s['groups']['proved'])
+    require(a['selection']==s and a['newly_proved']==[] and new==set(p['parent']['newly_proved']) and
+        {k:len(v) for k,v in s['groups'].items()}==GROUPS and
+        sorted(n for ns in s['groups'].values() for n in ns)==sorted(p['reach']['frontier']) and
+        len(s['blocked'])==386 and new==set(s['fixes'])&set(s['blocked']),'historical partition')
+    require(all(p['observed']['classes'][n]=='open_types' and p['rows'][n]['axioms']
+                for n in new),'prior status')
+    last=p['scalars']['selection']
+    require(set(last['fixes'].items())<=set(s['fixes'].items()) and
+        set(last['helper']) == set(s['helper']) and set(last['roots']) < set(s['roots']) and
+        set(PARENT)==set(p['scripts']) and last['groups']==s['groups'],'parent extension')
+    require(len(s['common'])==113 and not s['common_remaining'] and len(old['common_remaining'])==33
+        and set(old['common_remaining'])<=set(s['common']) and set(old['helper'])<=set(s['helper'])
+        and len(set.union(*(set(xs) for xs in p['reach']['frontier_proofs'].values())))==470
+        and set(old['fixes'].items())<=set(s['fixes'].items()),'support progression')
+    require((HERE/'support-input.txt').read_text()==text and sha(text.encode())==a['input_sha256'],'combined input')
+    require((HERE/'support-index.md').read_text()==index(s,d,p),'index')
+    table={n:(k,m) for n,k,m in a['table']}
+    roots={n:(k,t,axes) for n,k,t,axes in a['roots']}
+    count=sum(k=='theorem' for k,m in table.values())
+    sizes={k:len(s[k]) for k in ('helper','supported','roots','fixes')}
+    sizes.update(table=len(table),kernel=a['checked'],theorems=count)
+    require(sizes==SIZES and a['imports']==a['trust']==0 and a['control_rejected'] and
+            len(table)==len(a['table']),'kernel configuration')
+    require(set(roots)==set(s['roots'])|set(s['supported']) and len(roots)==len(a['roots']) and
+        all(not ax and table[n][0]==k and t.strip() for n,(k,t,ax) in roots.items()),'root types')
+    require(all(roots[n][:2]==roots[m][:2] and roots[n][0]=='theorem'
+                for n,m in s['fixes'].items()),'proof replacements')
+    require(all(d[n][0]==roots[n][0] for n in set(s['supported'])-new),'historical kinds')
+    require(set(s['blocked'])&set(table)==new and not set(table)&set(AX) and 'sorryAx' not in table
+        and all(k in ('theorem','definition','constructor','inductive','opaque','recursor','quotient')
+            for k,m in table.values()),'historical names and axiom exclusions')
+    require({n for n in table if p['observed']['classes'].get(n,'').startswith('open_')}==new,'unresolved name')
+    require(not {n for n in table if p['ledger']['classes'].get(n,'').startswith('open_')},
+            'unresolved historical theorem')
+    require({n for n,(k,m) in table.items() if k=='quotient'}==set(QUOT) and
+            {'Rat.linearOrder','Rat.instField','Rat.instIsStrictOrderedRing','Real','Complex'}<=set(table),
+            'primitive and arithmetic dependencies')
+    require(all(NS+n in roots for n in ('tripleStable','eightOfThree','threeEnough','ruleSequence','sectionLeft','sectionRight','scalarSection','projectionSection','projectionFull',
+            'oneTestEight','oneTestAll','testClass','equalityReadback','reciprocalCauchy',
+            'directComplex','discriminate','readbackResidual','eightSufficient','graphExt',
+            'firstPieces','belowRadicand','dropTag','decAProof8','inferTrace8',
+            'residualReduction','binaryBoundary','unaryBoundary',
+            'inverseBoundary','binaryResidual','binaryInversion','inverse','power','transitive','antisymm')),'boundary proofs')
+    boundaries=s['boundaries']
+    require(all(NS+n in roots for n in ('orderReads','orderEight','zeroOrderTests','squareDetects',
+        'cauchyStable','identifyEveryClass','reducedRules','threeInstances','sectionsFromBinary',
+        'linearConsequence','sectionPackageExact','permutationRules','twoRules','fourRules','allFiniteIndices',
+        'noRepeatedIndices','linearComposeAdd','inverseMapScale','cancelUnit','integerUnitReverse',
+        'unionFirst','unionSecond','erasingPerm','bitwiseDecrease')), 'new checked reductions')
+    require(len(boundaries)==a['boundaries']==39 and set(boundaries.values())<=set(roots)
+        and not set(boundaries)&set(table) and set(s['groups']['residual'])<=set(boundaries)
+        and len([n for n in boundaries if p['ledger']['classes'].get(n,'').startswith('open_')])==11,
+        'conditional targets')
+    dirty=set().union(*(set(xs) for xs in backpaths(d,set(s['fixes']),AX).values()))
+    require({n for n,ds in r.items() if not set(ds)&dirty}==new|set(s['groups']['residual']),
+            'all prior open types checked')
+    pending=set.union(*(set(xs) for xs in p['reach']['frontier_proofs'].values()))-set(s['helper'])
+    clear={n for n in pending if not any(t and x in dirty for x,t in d[n][1].items())}
+    require(len(clear)==23 and clear==set(boundaries)&pending and len(s['helper'])==253 and
+        len(last['helper'])==253 and p['scalars']['newly_proved']==[], 'support types')
+    require({boundaries[n].removeprefix(NS) for n in clear}==set(RETAINED+DEDUCED)
+        and len(DEDUCED)==19 and len(RETAINED)==4 and len(clear & set(s['groups']['residual']))==1
+        and len(set(s['fixes'])-set(last['fixes']))==47,'joint reduction inventory')
+    added=set(s['new_support'])
+    require(len(added)==50 and added==set(s['supported'])-set(last['supported']) and
+        not added & {n for n,k,m in p['scalars']['table']} and not added&set(p['ledger']['classes']) and
+        all(d[n][2] for n in added) and Counter(d[n][0] for n in added)=={'theorem':48,'definition':2}
+        and Counter(tuple(d[n][2]) for n in added)=={
+            ('Classical.choice','Quot.sound','propext'):36, ('Quot.sound','propext'):4, ('propext',):10},
+        'new declarations and original dependencies')
+    direct=set.union(*(set(xs) for xs in p['reach']['frontier_proofs'].values()))
+    used=set(direct)
+    pending=list(direct)
+    for n in pending:
+        for m in d[n][1]:
+            if m not in used:
+                used.add(m)
+                pending.append(m)
+    require(not added & direct and added-used=={'CauSeq.const_le','List.Perm.foldl_eq'} and
+        {n for n in added if n not in s['fixes']}==
+            {'CauSeq.instPreorderAbs','CauSeq.instPowNat','CauSeq.coe_pow'},
+        'location of the 50 repairs')
+    remaining=s['residual_by_axiom']
+    require(len(remaining)==9 and set(remaining)<=clear and
+        all(axes==sorted(set(d[n][1]) & dirty) for n,axes in remaining.items()) and
+        {boundaries[n].removeprefix(NS) for n,axes in remaining.items() if axes==['propext']}==
+            {'orderTarget','memLaw','nodupLaw'} and
+        {boundaries[n].removeprefix(NS) for n,axes in remaining.items() if axes==['Quot.sound']}==
+            {'unaryCompatibility','binaryCompatibility','consLaw','mapLaw','unionLaw','eraseLaw'},
+        'direct axiom leftovers')
+    require(all(NS+n in roots for n in ('quotientDouble','effectiveIffStable','quotientReject',
+        'vanishingStable','sixCompletionLaws','completedExact','compareRepresentatives',
+        'literalConsequences','remainingConsequences','permUnique','permMem','strictBefore','strictAfter')),
+        'new reductions')
+    lines=(HERE/'support-replay.log').read_text().splitlines()
+    require(lines==['Corrupted equivalence rejected']+a['memberships'] and len(lines)==4 and
+        all(any(l.startswith(f'Verified {count} {tag} memberships each') and 'universally under WholeComparison' in l
+        for l in a['memberships']) for tag in ('verified-bit','first-step and all radial fixed-state','finite-depth')),
+        'membership checks')
+    print('Verified all 113 common Cauchy support obligations and',len(s['helper']),'of 470 total.')
+    print('Verified 50 additional support declarations outside the 470 direct obligations.')
+    print('Verified 39 conditional targets at their original types and universe parameters.')
+    print('No new historical credit. 63 original proofs retained, 323 outstanding targets.')
+    print('Saved replay verified for',count,'proofs with zero imports, zero trust and no axiom declarations.')
+
+if __name__=='__main__':
+    check()
