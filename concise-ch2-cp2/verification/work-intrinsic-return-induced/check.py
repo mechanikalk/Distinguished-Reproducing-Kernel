@@ -1,0 +1,203 @@
+"""Offline consistency checks. Use replay.py or isolated.py for kernel checks."""
+from replay import (ROOT, BASE, NS, INHERITED, checked_input, declarations, modules,
+                    scopes, require, sha)
+import argparse, gzip, json, subprocess, sys, re, collections
+
+def read():
+    d=json.load(gzip.open(ROOT/'audit.json.gz'))
+    entries={r[0]:r for r in d['entries']}
+    members=set(d['members'])
+    local=declarations()
+    own={n for n,(m,k) in local.items() if m not in INHERITED}
+    prior=json.load(gzip.open(BASE/'audit.json.gz'))
+    inherited=set(prior['members'])
+    require(all(r==entries[r[0]] for r in prior['entries']),'Changed prior type, owner, kind or edges')
+    require(sha(BASE/'ReturnSingleInput.lean')=='9998cc0f028955010bfe0eca93e887ce11e632dad8b19b391389babf66b932ec','Changed standalone input')
+    require(checked_input()==(ROOT/'replay-input.txt').read_text(),'Changed replay program')
+    log=(ROOT/'replay.log').read_text().splitlines()
+    require(log==["'"+n+"' does not depend on any axioms" for n in local]+[
+        'Corrupted proof rejected',
+        'Verified '+str(len(members))+' paired memberships under rf_solution for all n and m'],
+        'Axiom, negative control or recording evidence incomplete')
+    require(d['trust']==0 and len(entries)==len(d['entries'])==11798,'Replay scope')
+    require(len(set(d['generated']))==len(d['generated'])==106 and
+            set(d['generated']).isdisjoint(entries),'Unexpected additional recursors')
+    require(members=={n for n,r in entries.items() if r[2]=='theorem'} and
+            len(d['members'])==len(members)==9139,'Proof coverage')
+    require(len(prior['entries'])==11588 and len(inherited)==8961 and inherited<=members,'Prior names missing')
+    require(len(own)==185 and len(members&own)==156,'Extension coverage')
+    require(len(modules())==40 and len(local)==185,'Module inventory')
+    additional=members-inherited-own
+    require(len(additional)==22,'Unexpected additional theorem count')
+    require(sha(ROOT/'extra.tsv')=='2d7df336d8940a90e4bc44ea3fdb3111e14e74963a8851220e68357dd472628d','Changed extra names')
+    require((ROOT/'extra.tsv').read_text()=='name\tmodule\n'+''.join(
+            n+'\t'+entries[n][1]+'\n' for n in sorted(additional)),'Additional theorem inventory')
+    blocked=set((ROOT/'forbidden.txt').read_text().splitlines())
+    for n,(key,m,k,t,edges) in entries.items():
+        require(k in {'definition','theorem','constructor','inductive','recursor','opaque'} and
+            not n.startswith(('Mathlib','Drk','sorryAx')) and m not in blocked and
+            not m.startswith(('Mathlib','Drk','Energy')) and n not in
+            {'Classical.choice','Quot.sound','propext'} and set(edges)<=entries.keys(), n)
+    for n,(m,k) in local.items():
+        require(entries[n][1]==m and (k=='theorem')==(n in members),'Wrong owner or kind '+n)
+    sets={k:set(d[k]) for k in [*scopes(),'direct']}
+    for k,names in sets.items():
+        require(len(names)==len(d[k]) and names<=entries.keys() and
+                all(set(entries[n][4])<=names for n in names),'Broken graph '+k)
+    for k,roots in scopes().items():
+        seen=set()
+        work=list(roots)
+        while work:
+            n=work.pop()
+            if n not in seen:
+                seen.add(n)
+                work.extend(entries[n][4])
+        require(seen==sets[k],'Not the dependency closure of '+k)
+    elementary=['literal','basis','motion','metric','radial','turn','frame','equivalence',
+                'central','cell','arithmetic','geometry']
+    for k in elementary+['solution','recording','recovery','geometrynew','readscale','sides',
+                         'repeat','pattern','localtest','cut','minimal','actual']:
+        if k in prior:
+            require(d[k]==prior[k] and sets[k]<=set(prior['direct']),'Changed abstract scope '+k)
+        else:
+            require(sets[k]<=sets['direct'],'Missing abstract scope '+k)
+        require(not any(n.startswith(('Concise.FieldModel.', 'Concise.ClaudeModel.',
+                         'Concise.Hamilton.', 'Concise.ThirdLab.', 'Concise.ThreeField.'))
+                        for n in sets[k]),'Model used by '+k)
+    require(not any('Concise.'+p in n for n in sets['direct'] for p in
+            ['FieldModel.','ClaudeModel.','Hamilton.','ThirdLab.','ThreeField.']),'Model used by abstract proof')
+    for k in ['geometrynew','readscale']:
+        require('Nat' not in sets[k] and 'Concise.ContactInput.datum' in sets[k],k)
+    for k in ['frame','cell','arithmetic','solution','recovery','geometrynew','readscale']:
+        require(not any('TransverseLab' in n for n in sets[k]),'Skew interface used by recovery')
+    require(NS+'sgl_datum' in sets['recovery'] and NS+'ent_inhabited' not in sets['recovery'] and
+            'Concise.ContactInput.datum' in sets['recovery'],'Recovery input')
+    for k in elementary:
+        require(not {'Nat','Bool'}&sets[k],k)
+        require(not {'rf_solution','fold_record','Dual'} & {n.split('.')[-1] for n in sets[k]},k)
+    for k in ['motion','metric','radial','turn','frame']:
+        require(not {'ent_datum','sgl_datum','pmx_datum','cpx_datum','rs_test','uc_process','gr_return','ex_joint'} &
+            {n.split('.')[-1] for n in sets[k]},'Cyclic dependency '+k)
+    for k in ['inhabited','dimension','independence','universal','strict','folded','gap','comparison']:
+        require(any('Concise.FieldModel.' in n for n in sets[k]),'Missing concrete witness')
+    for name in ['geometrynew','readscale','universal','strict','folded']:
+        require('Concise.ContactInput.datum' in sets[name],'Missing datum in '+name)
+    pattern={n for n in sets['pattern'] if n.startswith('Concise.')}
+    require(pattern=={'Concise.FiniteGrid.test','Concise.FiniteGrid.parallel'} and
+            not sets['pattern'] & {'Nat','Bool','Eq'} and
+            sets['pattern'].isdisjoint(members),'Diagram is not purely relational')
+    require(all(sets[k]==set(prior[k]) for k in set(prior)&set(scopes())-{'newproofs'}),
+            'Changed original inputs or recovery scope')
+    basis=sets['basis']
+    definitions={n for n in basis if n.startswith('Concise.')}
+    require(len(definitions)==18 and len(basis)==31 and basis.isdisjoint(members) and
+            collections.Counter(entries[n][2] for n in definitions)==
+            {'definition':16,'inductive':1,'constructor':1},'Unexpected modular datum')
+    require(sets['literal']==(basis-definitions)|{'Concise.ContactInput.datum'} and
+            all(entries[n][1] in {'Init.Prelude','Init.Core'} for n in basis-definitions),
+            'Independent statement has extra dependencies')
+    require(sha(BASE/'coherence-history.json')=='433f8caf16841e4ed6e759955a36368d878804f4468d339916f25e7510abdcf3',
+            'Changed historical ledger')
+    print('Checked',len(entries),'submitted declarations +',len(d['generated']),'recursors,',
+          len(members),'theorems including',len(inherited),'prior proofs')
+    return entries,members,sets,local,own
+
+def documents(e,members,sets,local,own):
+    labels={
+        "literal": "Standalone input",
+        "basis": "Modular input",
+        "motion": "Elimination of stationary geometry",
+        "metric": "Metric calibration and derived asymmetry",
+        "radial": "One positive contact and radial restoration",
+        "turn": "Transverse rotation and individual contacts",
+        "frame": "Equivalent frame at fixed marks",
+        "equivalence": "Equivalence of the standalone statements",
+        "central": "Pair actions and a distinguished cell",
+        "cell": "One common positive probe for each pair of motions",
+        "arithmetic": "Arithmetic from the standalone input",
+        "solution": "Selection of both tables at the marked point",
+        "recovery": "Full recovery and paired recording",
+        "recording": "Meaning of membership",
+        "inhabited": "Unconditional existence",
+        "geometry": "Three coordinates over commutative skew scalars",
+        "dimension": "Constructed three-coordinate example and growth",
+        "independence": "Growing quaternion example",
+        "pattern": "Finite incidence test",
+        "sides": "Transport between the two faces and obstruction to maps",
+        "fieldtest": "Pattern and doubled unit in complexified plane models",
+        "repeat": "Three successive moves in any frame",
+        "gap": "Unmarked relations and the three-move separation",
+        "geometrynew": "Projection and measurements on homogeneous triples from the datum",
+        "readscale": "Nonzero rescaling and adjoint invariance from the datum",
+        "localtest": "Visibility on an induced finite stage of the history",
+        "cut": "Transfer to the actual subset",
+        "minimal": "Intrinsic image, iteration and measurements along a given axis correspondence",
+        "actual": "Original-label restriction along a given axis correspondence",
+        "universal": "Existence of the common induced solution",
+        "strict": "Explicit proper induced solution and finite distinction",
+        "folded": "Recording across the two levels",
+        "comparison": "Common comparison of restrictions in different planes",
+        "newproofs": "All 185 local declarations",
+        "direct": "Abstract proofs and conditional comparisons"
+    }
+    scope=['# What each proof uses','',
+        'Each row counts a transitive dependency closure. The rows overlap. A check mark means the indicated declaration occurs somewhere in the closure. The full names and edges are stored in [the graph](audit.json.gz).','',
+        '| Scope | Declarations | Theorem proofs | Nat | Bool | Field model code |',
+        '|---|---:|---:|:---:|:---:|:---:|']
+    for k,label in labels.items():
+        group=sets[k]
+        flags=['✓' if i else '–' for i in ['Nat' in group,'Bool' in group,
+           any('Concise.FieldModel.' in n or 'Concise.ClaudeModel.' in n for n in group)]]
+        scope.append(f'| {label} | {len(group):,} | {len(group&members):,} | '+ ' | '.join(flags)+' |')
+    scope+=[f'| Combined replay | {len(e):,} | {len(members):,} | ✓ | ✓ | ✓ |','',
+      'The arithmetic proof avoids both Nat and Bool. Full recovery uses natural numbers for paths and recording depths, and a Boolean to label the signs. The field column includes both the abstract ClaudeModel field interface and the constructed field. The direct image argument assumes an axis correspondence. Existence of such a correspondence between the generated reference and an arbitrary frame uses the internal field construction.','',
+      '## What enters the datum','',
+      'The modular presentation uses 16 definitions and the Bridge structure with its constructor. The standalone presentation uses one definition plus the 13 core declarations listed below. The table lists the project constants in the type and body of sgl_datum, including their transitive dependencies. The last column lists the project names used directly.','',
+      '| Declaration | Module | Direct project dependencies |','|---|---|---|']
+    project={n for n in sets['basis'] if n.startswith('Concise.')}
+    for n in sorted(project):
+        mod=e[n][1]
+        name='Bridge.mk' if n.endswith('.Bridge.mk') else n.split('.')[-1]
+        deps=', '.join(sorted(x.split('.')[-1] for x in set(e[n][4])&project)) or '–'
+        scope.append(f'| {name} | {mod} | {deps} |')
+    scope+=['','The remaining 13 names are '+', '.join(sorted(sets['basis']-project))+'.','',
+        'The exact proof type of every new theorem, including every hypothesis, is in the [inventory](inventory.md).']
+    short=lambda s:s.replace(NS,'').replace('Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.','State.')
+    def role(n):
+        return ', '.join(labels[k] for k,g in sets.items() if k not in ('newproofs','direct') and n in g) or 'Supporting result'
+    inventory=['# Local declarations','',
+        'The 156 named theorems and 29 other declarations in the new modules are listed here. Namespaces are shortened for display. The [complete graph](audit.json.gz) retains the original types and edges, including all predecessors and generated helpers.','']
+    for mod in sorted(set(modules())-INHERITED):
+        inventory+=['## '+mod,'']
+        path=modules()[mod]
+        lines=path.read_text().splitlines()
+        for n,(m,k) in local.items():
+            if m!=mod: continue
+            name=n.split('.')[-1]
+            line=next(i+1 for i,s in enumerate(lines) if re.match('^'+k+' '+name+r'\b',s))
+            inventory+=[f'### [{name}]({mod}.lean#L{line})','',k.capitalize()+' · '+role(n),'',
+                chr(96)*3+'lean',short(e[n][3]),chr(96)*3,'']
+    ordered=[k for k in labels if k not in ('literal','basis','newproofs')]
+    body=['theorem\tmodule\t'+'\t'.join(ordered)+'\tpaired_recording\tstatement_json']
+    for name in sorted(members):
+        body.append('\t'.join([name,e[name][1]]+[str(int(name in sets[k])) for k in ordered]+
+                  ['1',json.dumps(e[name][3],ensure_ascii=False)]))
+    scope+=['','The [proof index](proof-index.tsv) gives the full printed theorem types and scope membership. A 1 means the proof occurs in that dependency closure. A 0 says nothing about whether the theorem can be derived by another proof.']
+    return {'proof-index.tsv':'\n'.join(body)+'\n','scopes.md':'\n'.join(scope)+'\n','inventory.md':'\n'.join(inventory)+'\n'}
+
+if __name__=='__main__':
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--save',action='store_true')
+    args=ap.parse_args()
+    for f,data in documents(*read()).items():
+        if args.save:
+            (ROOT/f).write_text(data)
+        else:
+            require((ROOT/f).read_text()==data,'Report changed '+f)
+    subprocess.run([sys.executable,'-B','ledger.py'],cwd=ROOT,check=True)
+    subprocess.run([sys.executable,'-B','evidence.py'],cwd=ROOT,check=True)
+    if not args.save:
+        for line in (ROOT/'SHA256SUMS').read_text().splitlines():
+            checksum,path=line.split('  ',1)
+            require(sha(ROOT/path)==checksum,'File changed '+path)
+    print('Verified saved evidence and historical comparison')

@@ -1,0 +1,3214 @@
+import ReturnCompletionRecord
+import Lean
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+/-- A countable presentation of the generated line. Several indices may give the same value. -/
+def lim_listing (Q : X → X → Prop) (e f o : X) (D : Nat → X → Prop) :=
+  (∀ n, ∃ z, D n z ∧ ∀ w, D n w → w=z) ∧
+  (∀ n z, D n z → cb_constructible Q e f o z) ∧
+  ∀ z, cb_constructible Q e f o z → ∃ n, D n z
+
+/-- Weak limited principle of omniscience, for pointwise decidable predicates. -/
+def lim_wlpo : Prop :=
+  ∀ P : Nat → Prop, (∀ n, P n ∨ ¬ P n) → (∀ n, ¬ P n) ∨ ¬ (∀ n, ¬ P n)
+
+/-- A sequence of points given by its graph, without a choice function. -/
+def lim_sequence (S : Nat → X → Prop) :=
+  ∀ n, ∃ z, S n z ∧ ∀ w, S n w → w=z
+
+/-- The order limit test for increasing compact radial readings in a frame. -/
+def lim_rise (Q : X → X → Prop) (e f o : X) :=
+  ∀ S : Nat → X → Prop, lim_sequence S →
+    (∀ n z, S n z → ∃ x, Projective.quadrance Q e true o x z) →
+    (∀ n z w, S n z → S (n+1) w → NormBelow Q e f z w) →
+    ∃ a, lub_upper Q e f (fun z => ∃ n, S n z) a ∧
+      ∀ b, lub_upper Q e f (fun z => ∃ n, S n z) b → NormBelow Q e f a b
+
+#print axioms lim_listing
+#print axioms lim_wlpo
+#print axioms lim_sequence
+#print axioms lim_rise
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+open Concise.FieldModel.Ordered
+
+/-- The previously constructed tower supplies codes for all generated
+    points of any accepted frame, even if the frame itself is uncountable. -/
+theorem lim_codes (h : rf_law Q e o) (s : Start Q e f o) :
+    ∃ D, lim_listing Q e f o D := by
+  refine ⟨fun n x => ge_read Q e f o (series.put n) x,?_,?_,?_⟩
+  · intro n
+    obtain ⟨x,v⟩ := ge_total h s (series.put n)
+    exact ⟨x,v,fun _ w => ge_read_single h s w v⟩
+  · exact fun _ _ v => (ge_iff h s _).mp ⟨_,v⟩
+  intro x cx
+  obtain ⟨a,p⟩ := (ge_iff h s x).mpr cx
+  refine ⟨series.key a,?_⟩
+  change ge_read Q e f o (series.put (series.key a)) x
+  rw [series.put_key]
+  exact p
+
+#print axioms lim_codes
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+/-- Search a finite prefix. A hit furnishes the first such index in
+    the whole sequence, even when the sequence has repetitions. -/
+theorem lim_logic_search (P : Nat → Prop) (dec : ∀ n, P n ∨ ¬ P n) (k : Nat) :
+    (∀ n, n < k → ¬ P n) ∨ ∃ n, n < k ∧ P n ∧ ∀ i, P i → n ≤ i := by
+  induction k with
+  | zero => exact .inl (fun n hn => False.elim (Nat.not_lt_zero n hn))
+  | succ k ih =>
+    rcases ih with no|⟨n,nk,pn,first⟩
+    · rcases dec k with yes|bad
+      · exact .inr ⟨k,Nat.lt_succ_self k,yes,fun i pi =>
+          (Nat.lt_or_ge i k).resolve_left (fun lt => no i lt pi)⟩
+      refine .inl ?_
+      intro n hn pn
+      rcases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hn) with eq|lt
+      · exact bad (eq ▸ pn)
+      exact no n lt pn
+    exact .inr ⟨n,Nat.lt_succ_of_lt nk,pn,first⟩
+
+/-- For a generated value, test whether P has occurred by its first
+    appearance. One listing index bounds both finite searches. -/
+theorem lim_logic_test (h : rf_law Q e o) (s : Start Q e f o)
+    {D : Nat → X → Prop} (d : lim_listing Q e f o D)
+    (P : Nat → Prop) (dec : ∀ n, P n ∨ ¬ P n) (cz : cb_constructible Q e f o z) :
+    (∀ m, D m z → ∃ i, i ≤ m ∧ P i) ∨ ¬ (∀ m, D m z → ∃ i, i ≤ m ∧ P i) := by
+  have fz := cb_real s cz
+  have listed (m : Nat) : D m z ∨ ¬ D m z := by
+    obtain ⟨w,dw,only⟩ := d.1 m
+    have fw := cb_real s (d.2.1 m w dw)
+    rcases lub_cases h s fz fw with lt|wz
+    · exact .inr (fun dz => lt.2 (only z dz))
+    rcases lub_cases h s fw fz with lt|zw
+    · exact .inr (fun dz => lt.2 (only z dz).symm)
+    exact .inl (norm_antisymm s.1.spine wz zw ▸ dw)
+  obtain ⟨k,dk⟩ := d.2.2 z cz
+  rcases lim_logic_search (fun n => D n z) listed (k+1) with no|⟨n,_,dn,first⟩
+  · exact False.elim (no k (Nat.lt_succ_self k) dk)
+  rcases lim_logic_search P dec (n+1) with none|⟨i,hi,pi,_⟩
+  · exact .inr (fun ok => (ok n dn).elim fun i hit =>
+      none i (Nat.lt_succ_of_le hit.1) hit.2)
+  exact .inl (fun m dm => ⟨i,Nat.le_trans (Nat.le_of_lt_succ hi) (first m dm),pi⟩)
+
+/-- A positive lower bound for all positive entries in any given finite
+    prefix, also bounded by the unit. The empty prefix starts at the unit. -/
+theorem lim_logic_floor (h : rf_law Q e o) (s : Start Q e f o)
+    {D : Nat → X → Prop} (d : lim_listing Q e f o D) (n : Nat) :
+    ∃ b, Adjoint Q e f b b ∧ NormLess Q e o b ∧ NormBelow Q e f b e ∧
+      ∀ m, m < n → ∀ z, D m z → NormLess Q e o z → NormBelow Q e f b z := by
+  have p := s.1.spine
+  induction n with
+  | zero =>
+    exact ⟨e,adjoint_unit p,lub_unit_positive s,norm_refl p (.inl rfl),
+      fun m hm => False.elim (Nat.not_lt_zero m hm)⟩
+  | succ n ih =>
+    obtain ⟨b,fb,ob,be,prev⟩ := ih
+    obtain ⟨w,dw,only⟩ := d.1 n
+    have fw := cb_real s (d.2.1 n w dw)
+    have next : ∃ a, Adjoint Q e f a a ∧ NormLess Q e o a ∧ NormBelow Q e f a b ∧
+        (NormLess Q e o w → NormBelow Q e f a w) := by
+      rcases lub_cases h s (adjoint_zero p) fw with ow|wo
+      · rcases lub_total h s fw fb with wb|bw
+        · exact ⟨w,fw,ow,wb,fun _ => norm_refl p fw.1⟩
+        exact ⟨b,fb,ob,norm_refl p fb.1,fun _ => bw⟩
+      exact ⟨b,fb,ob,norm_refl p fb.1,fun ow => False.elim (lub_absurd s ow wo)⟩
+    obtain ⟨a,fa,oa,ab,aw⟩ := next
+    refine ⟨a,fa,oa,norm_trans p s.from_contact ab be,?_⟩
+    intro m hm z dz oz
+    rcases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hm) with eq|lt
+    · obtain rfl := eq
+      obtain rfl := only z dz
+      exact aw oz
+    exact norm_trans p s.from_contact ab (prev m lt z dz oz)
+
+/-- Include the nonpositive generated values and admit each positive
+    generated value up to the unit only if P has appeared by its first
+    listing. A hit of P admits every generated point sufficiently close
+    to zero from above. Density rules out zero as an upper bound then. -/
+theorem lim_logic (h : rf_law Q e o) (s : Start Q e f o) (c : lub_decided Q e f o)
+    {D : Nat → X → Prop} (d : lim_listing Q e f o D) : lim_wlpo := by
+  intro P dec
+  have p := s.1.spine
+  have fo := adjoint_zero p
+  let U := fun z => cb_constructible Q e f o z ∧ NormBelow Q e f z e ∧
+    (NormBelow Q e f z o ∨ ∀ m, D m z → ∃ i, i ≤ m ∧ P i)
+  have pop : U o := ⟨cb_zero,lub_le s (lub_unit_positive s),.inl (norm_refl p fo.1)⟩
+  have decide : ∀ z, cb_constructible Q e f o z → U z ∨ ¬ U z := by
+    intro z cz
+    have fz := cb_real s cz
+    rcases lub_decide_le h s fz (adjoint_unit p) with ze|no
+    · rcases lub_decide_le h s fz fo with zo|pos
+      · exact .inl ⟨cz,ze,.inl zo⟩
+      rcases lim_logic_test h s d P dec cz with yes|bad
+      · exact .inl ⟨cz,ze,.inr yes⟩
+      exact .inr (fun uz => bad (uz.2.2.resolve_left pos))
+    exact .inr (fun uz => no uz.2.1)
+  obtain ⟨a,up,least⟩ := c U (fun _ uz => uz.1) decide ⟨o,pop⟩
+    ⟨e,adjoint_unit p,fun _ uz => uz.2.1⟩
+  rcases lub_cases h s fo up.1 with oa|ao
+  · refine .inr ?_
+    intro no
+    apply lub_absurd s oa
+    refine least o ⟨fo,?_⟩
+    rintro z ⟨cz,_,zo|hit⟩
+    · exact zo
+    obtain ⟨m,dm⟩ := d.2.2 z cz
+    obtain ⟨i,_,pi⟩ := hit m dm
+    exact False.elim (no i pi)
+  refine .inl ?_
+  intro n pn
+  obtain ⟨b,fb,ob,be,prev⟩ := lim_logic_floor h s d n
+  apply lub_decided_dense h s c fo fb ob
+  intro z cz oz zb
+  have ze := norm_trans p s.from_contact (lub_le s zb) be
+  have hit (m : Nat) (dm : D m z) : ∃ i, i ≤ m ∧ P i :=
+    ⟨n,(Nat.lt_or_ge m n).resolve_left (fun lt => lub_absurd s zb (prev m lt z dm oz)),pn⟩
+  exact lub_absurd s oz (norm_trans p s.from_contact (up.2 z ⟨cz,ze,.inr hit⟩) ao)
+
+#print axioms lim_logic_search
+#print axioms lim_logic_test
+#print axioms lim_logic_floor
+#print axioms lim_logic
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+/-- For a generated threshold, comparison with any single term is
+    decidable. WLPO settles whether all those comparisons fail. -/
+theorem lim_bounds_decide (h : rf_law Q e o) (s : Start Q e f o) (p : lim_wlpo)
+    (S : Nat → X → Prop) (seq : lim_sequence S)
+    (fixed : ∀ n z, S n z → Adjoint Q e f z z) (ca : cb_constructible Q e f o a) :
+    lub_split_cut Q e f o (fun z => ∃ n, S n z) a ∨
+      ¬ lub_split_cut Q e f o (fun z => ∃ n, S n z) a := by
+  let P := fun n => ∃ z, S n z ∧ NormBelow Q e f a z
+  have dec : ∀ n, P n ∨ ¬ P n := by
+    intro n
+    obtain ⟨z,sz,only⟩ := seq n
+    rcases lub_decide_le h s (cb_real s ca) (fixed n z sz) with az|no
+    · exact .inl ⟨z,sz,az⟩
+    exact .inr (fun ⟨w,sw,aw⟩ => no (only w sw ▸ aw))
+  rcases p P dec with none|some
+  · exact .inr (fun cut => cut.2 (fun ⟨z,⟨n,sz⟩,az⟩ => none n ⟨z,sz,az⟩))
+  exact .inl ⟨ca,fun no => some (fun n ⟨z,sz,az⟩ => no ⟨z,⟨n,sz⟩,az⟩)⟩
+
+/-- With a zero term the generated cut is inhabited at zero. Density
+    transfers the upper bounds of that cut back to the sequence. -/
+theorem lim_bounds_zero (h : rf_law Q e o) (s : Start Q e f o)
+    (c : lub_decided Q e f o) (p : lim_wlpo) (S : Nat → X → Prop) (seq : lim_sequence S)
+    (fixed : ∀ n z, S n z → Adjoint Q e f z z) (start : S 0 o)
+    (bound : ∃ b, lub_upper Q e f (fun z => ∃ n, S n z) b) :
+    ∃ a, lub_upper Q e f (fun z => ∃ n, S n z) a ∧
+      ∀ b, lub_upper Q e f (fun z => ∃ n, S n z) b → NormBelow Q e f a b := by
+  let U := fun z => ∃ n, S n z
+  have fix : ∀ z, U z → Adjoint Q e f z z := fun z ⟨n,sz⟩ => fixed n z sz
+  have eq := lub_split_upper h s (lub_decided_dense h s c) fix
+  have lo : lub_split_cut Q e f o U o :=
+    ⟨cb_zero,fun no => no ⟨o,⟨0,start⟩,norm_refl s.1.spine (fixed 0 o start).1⟩⟩
+  obtain ⟨b,ub⟩ := bound
+  obtain ⟨z,up,least⟩ := c (lub_split_cut Q e f o U) (fun _ u => u.1)
+    (fun _ ca => lim_bounds_decide h s p S seq fixed ca) ⟨o,lo⟩ ⟨b,(eq b).mp ub⟩
+  exact ⟨z,(eq z).mpr up,fun w uw => least w ((eq w).mp uw)⟩
+
+/-- Translate by the first term. The translated sequence starts at
+    zero, even if the original sequence is entirely negative. -/
+theorem lim_bounds (h : rf_law Q e o) (s : Start Q e f o)
+    (c : lub_decided Q e f o) (p : lim_wlpo) (S : Nat → X → Prop) (seq : lim_sequence S)
+    (fixed : ∀ n z, S n z → Adjoint Q e f z z)
+    (bound : ∃ b, lub_upper Q e f (fun z => ∃ n, S n z) b) :
+    ∃ a, lub_upper Q e f (fun z => ∃ n, S n z) a ∧
+      ∀ b, lub_upper Q e f (fun z => ∃ n, S n z) b → NormBelow Q e f a b := by
+  have g := s.1.spine
+  have op := Seed.moves g.incidence g.moves
+  obtain ⟨a,sa,_⟩ := seq 0
+  have fa := fixed 0 a sa
+  let V := fun n y => ∃ x, S n x ∧ Plus Q e f a y x
+  have sv : lim_sequence V := by
+    intro n
+    obtain ⟨x,sx,only⟩ := seq n
+    obtain ⟨y,ay⟩ := op.solve g.origin fa.1 (fixed n x sx).1
+    refine ⟨y,⟨x,sx,ay⟩,?_⟩
+    rintro w ⟨z,sz,aw⟩
+    exact op.cancel g.origin (only z sz ▸ aw : Plus Q e f a w x) ay
+  have fv : ∀ n y, V n y → Adjoint Q e f y y :=
+    fun n _ ⟨x,sx,ay⟩ => norm_fixed_gap g fa (fixed n x sx) ay
+  have start : V 0 o := ⟨a,sa,op.plus_zero fa.1 g.origin⟩
+  have move {b : X} (ub : lub_upper Q e f (fun z => ∃ n, S n z) b) :
+      ∃ d, Plus Q e f a d b ∧ lub_upper Q e f (fun z => ∃ n, V n z) d := by
+    obtain ⟨d,ad⟩ := op.solve g.origin fa.1 ub.1.1
+    refine ⟨d,ad,norm_fixed_gap g fa ub.1 ad,?_⟩
+    rintro y ⟨n,x,sx,ay⟩
+    exact (norm_add_iff g ay ad).mp (ub.2 x ⟨n,sx⟩)
+  obtain ⟨b,ub⟩ := bound
+  obtain ⟨d,_,ud⟩ := move ub
+  obtain ⟨u,up,least⟩ := lim_bounds_zero h s c p V sv fv start ⟨d,ud⟩
+  obtain ⟨w,au⟩ := op.sum_exists g.origin fa.1 up.1.1
+  refine ⟨w,⟨fa.add g up.1 au au,?_⟩,?_⟩
+  · rintro x ⟨n,sx⟩
+    obtain ⟨y,ay⟩ := op.solve g.origin fa.1 (fixed n x sx).1
+    exact (norm_add_iff g ay au).mpr (up.2 y ⟨n,x,sx,ay⟩)
+  intro r ur
+  obtain ⟨v,av,uv⟩ := move ur
+  exact (norm_add_iff g au av).mpr (least v uv)
+
+#print axioms lim_bounds_decide
+#print axioms lim_bounds_zero
+#print axioms lim_bounds
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+variable {S : Nat → X → Prop} {i₀ j₀ : Nat}
+
+/-- Running maximum of a sequence, described by membership in the
+    prefix and domination of all members of that prefix. -/
+def lim_peak (Q : X → X → Prop) (e f : X) (S : Nat → X → Prop) (n : Nat) (x : X) :=
+  (∃ i, i ≤ n ∧ S i x) ∧ ∀ j y, j ≤ n → S j y → NormBelow Q e f y x
+
+theorem lim_peak_monotone (le : i₀ ≤ j₀)
+    (p : lim_peak Q e f S i₀ x) (q : lim_peak Q e f S j₀ y) : NormBelow Q e f x y := by
+  obtain ⟨i,hi,ix⟩ := p.1
+  exact q.2 i x (Nat.le_trans hi le) ix
+
+theorem lim_peak_fixed (fixed : ∀ n z, S n z → Adjoint Q e f z z)
+    (p : lim_peak Q e f S i₀ x) : Adjoint Q e f x x := by
+  obtain ⟨i,_,ix⟩ := p.1
+  exact fixed i x ix
+
+theorem lim_peak_exists (h : rf_law Q e o) (s : Start Q e f o)
+    (seq : lim_sequence S) (fixed : ∀ n z, S n z → Adjoint Q e f z z) (n : Nat) :
+    ∃ x, lim_peak Q e f S n x := by
+  have p := s.1.spine
+  induction n with
+  | zero =>
+    obtain ⟨x,hx,only⟩ := seq 0
+    refine ⟨x,⟨0,Nat.le_refl _,hx⟩,?_⟩
+    intro i y hi hy
+    obtain rfl := Nat.eq_zero_of_le_zero hi
+    obtain rfl := only _ hy
+    exact norm_refl p (fixed _ _ hx).1
+  | succ n ih =>
+    obtain ⟨x,hx⟩ := ih
+    obtain ⟨y,hy,only⟩ := seq (n+1)
+    have fy := fixed _ _ hy
+    rcases lub_total h s (lim_peak_fixed fixed hx) fy with xy|yx
+    · refine ⟨y,⟨n+1,Nat.le_refl _,hy⟩,?_⟩
+      intro i z hi hz
+      rcases Nat.lt_or_eq_of_le hi with lt|rfl
+      · exact norm_trans p s.from_contact (hx.2 _ _ (Nat.le_of_lt_succ lt) hz) xy
+      obtain rfl := only _ hz
+      exact norm_refl p fy.1
+    obtain ⟨i,le,ix⟩ := hx.1
+    refine ⟨x,⟨i,Nat.le.step le,ix⟩,?_⟩
+    intro j z hj hz
+    rcases Nat.lt_or_eq_of_le hj with lt|rfl
+    · exact hx.2 _ _ (Nat.le_of_lt_succ lt) hz
+    exact (only _ hz).symm ▸ yx
+
+/-- Normalize the running maxima into the compact radial interval.
+    The origin represents the first value and the unit represents one
+    above an upper bound. Restore the least upper bound on the line. -/
+theorem lim_recover (h : rf_law Q e o) (s : Start Q e f o) (r : lim_rise Q e f o)
+    (S : Nat → X → Prop) (seq : lim_sequence S)
+    (fixed : ∀ n z, S n z → Adjoint Q e f z z)
+    (bound : ∃ b, lub_upper Q e f (fun z => ∃ n, S n z) b) :
+    ∃ a, lub_upper Q e f (fun z => ∃ n, S n z) a ∧
+      ∀ b, lub_upper Q e f (fun z => ∃ n, S n z) b → NormBelow Q e f a b := by
+  have p := s.1.spine
+  obtain ⟨a,ha,_⟩ := seq 0
+  have fa := fixed _ _ ha
+  obtain ⟨b,fb,upper⟩ := bound
+  obtain ⟨d,z,sd,nd,bz,ao,ze⟩ := lub_int_window s fa fb (upper a ⟨0,ha⟩)
+  let M := fun n y => Adjoint Q e f y y ∧ ∃ x, lim_peak Q e f S n x ∧ lub_int_coord Q e f a d x y
+  have total (n) : ∃ y, M n y := by
+    obtain ⟨x,mx⟩ := lim_peak_exists h s seq fixed n
+    obtain ⟨y,fy,xy⟩ := lub_int_normalize s fa sd nd (lim_peak_fixed fixed mx)
+    exact ⟨y,fy,x,mx,xy⟩
+  have mono {i j u v} (le : i ≤ j) (iu : M i u) (jv : M j v) : NormBelow Q e f u v := by
+    obtain ⟨_,_,mx,xu⟩ := iu
+    obtain ⟨_,_,my,yv⟩ := jv
+    exact (lub_int_compare s sd nd xu yv).mp (lim_peak_monotone le mx my)
+  have runs : lim_sequence M := by
+    intro i
+    obtain ⟨y,my⟩ := total i
+    exact ⟨y,my,fun _ mv => norm_antisymm p (mono (Nat.le_refl _) mv my)
+      (mono (Nat.le_refl _) my mv)⟩
+  have read : ∀ n y, M n y → ∃ w, Projective.quadrance Q e true o w y := by
+    rintro n y ⟨fy,x,mx,xy⟩
+    obtain ⟨i,_,ix⟩ := mx.1
+    exact (lub_radial s).mpr ⟨fy,lub_int_bounds s sd nd bz ao ze xy
+      (mx.2 _ _ (Nat.zero_le n) ha) (upper x ⟨i,ix⟩)⟩
+  obtain ⟨v,hv,least⟩ := r M runs read (fun n _ _ => mono (Nat.le_succ n))
+  obtain ⟨w,fw,wv⟩ := lub_int_restore s fa sd hv.1
+  refine ⟨w,⟨fw,?_⟩,?_⟩
+  · rintro x ⟨n,nx⟩
+    obtain ⟨y,fy,u,mu,uy⟩ := total n
+    have uv := (lub_int_compare s sd nd uy wv).mpr (hv.2 y ⟨n,fy,u,mu,uy⟩)
+    exact norm_trans p s.from_contact (mu.2 n x (Nat.le_refl n) nx) uv
+  rintro t ⟨ft,ut⟩
+  obtain ⟨l,fl,tl⟩ := lub_int_normalize s fa sd nd ft
+  apply (lub_int_compare s sd nd wv tl).mpr
+  apply least l
+  refine ⟨fl,?_⟩
+  rintro y ⟨_,_,x,mx,xy⟩
+  obtain ⟨i,_,ix⟩ := mx.1
+  exact (lub_int_compare s sd nd xy tl).mp (ut x ⟨i,ix⟩)
+
+/-- A decided predicate on the generated line has a sequential
+    presentation whenever it is inhabited. Replace excluded entries
+    by one witnessed member, allowing repetitions. -/
+theorem lim_filter_listing {D : Nat → X → Prop} (d : lim_listing Q e f o D)
+    (inside : ∀ x, U x → cb_constructible Q e f o x)
+    (test : ∀ x, cb_constructible Q e f o x → U x ∨ ¬ U x) (pop : ∃ x, U x) :
+    ∃ S : Nat → X → Prop, lim_sequence S ∧ ∀ x, (∃ n, S n x) ↔ U x := by
+  obtain ⟨a,ha⟩ := pop
+  let S := fun n x => ∃ y, D n y ∧ ((U y ∧ x=y) ∨ (¬ U y ∧ x=a))
+  refine ⟨S,?_,?_⟩
+  · intro n
+    obtain ⟨y,hy,only⟩ := d.1 n
+    rcases test y (d.2.1 n y hy) with u|v
+    · refine ⟨y,⟨y,hy,.inl ⟨u,rfl⟩⟩,?_⟩
+      rintro w ⟨z,hz,alt⟩
+      obtain rfl := only _ hz
+      exact (alt.resolve_right (fun k => k.1 u)).2
+    refine ⟨a,⟨y,hy,.inr ⟨v,rfl⟩⟩,?_⟩
+    rintro w ⟨z,hz,alt⟩
+    obtain rfl := only _ hz
+    exact (alt.resolve_left (fun k => v k.1)).2
+  intro x
+  constructor
+  · rintro ⟨_,_,_,⟨ux,rfl⟩|⟨_,rfl⟩⟩
+    · exact ux
+    exact ha
+  intro ux
+  obtain ⟨i,ix⟩ := d.2.2 x (inside x ux)
+  exact ⟨i,x,ix,.inl ⟨ux,rfl⟩⟩
+
+theorem lim_from_rise (h : rf_law Q e o) (s : Start Q e f o)
+    {D : Nat → X → Prop} (d : lim_listing Q e f o D) (r : lim_rise Q e f o) :
+    lub_decided Q e f o := by
+  rintro U inside test pop ⟨b,fb,top⟩
+  obtain ⟨S,seq,eq⟩ := lim_filter_listing d inside test pop
+  have same (x : X) : lub_upper Q e f (fun y => ∃ n, S n y) x ↔ lub_upper Q e f U x := by
+    exact and_congr Iff.rfl (forall_congr' fun y => imp_congr (eq y) Iff.rfl)
+  have fixed : ∀ n z, S n z → Adjoint Q e f z z :=
+    fun n z nz => cb_real s (inside z ((eq z).mp ⟨n,nz⟩))
+  obtain ⟨a,up,least⟩ := lim_recover h s r S seq fixed ⟨b,(same b).mpr ⟨fb,top⟩⟩
+  exact ⟨a,(same a).mp up,fun y hy => least y ((same y).mpr hy)⟩
+
+#print axioms lim_peak
+#print axioms lim_peak_monotone
+#print axioms lim_peak_fixed
+#print axioms lim_peak_exists
+#print axioms lim_recover
+#print axioms lim_filter_listing
+#print axioms lim_from_rise
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+variable {S : Nat → X → Prop} {i₀ j₀ : Nat}
+
+/-- The order limit test with a strictly larger compact radial
+    reading at every step. -/
+def lim_strict (Q : X → X → Prop) (e f o : X) :=
+  ∀ S : Nat → X → Prop, lim_sequence S →
+    (∀ n z, S n z → ∃ x, Projective.quadrance Q e true o x z) →
+    (∀ n z w, S n z → S (n+1) w → NormLess Q e z w) →
+    ∃ a, lub_upper Q e f (fun z => ∃ n, S n z) a ∧
+      ∀ b, lub_upper Q e f (fun z => ∃ n, S n z) b → NormBelow Q e f a b
+
+theorem lim_scale_mono (s : Start Q e f o) (seq : lim_sequence S)
+    (fixed : ∀ n z, S n z → Adjoint Q e f z z)
+    (step : ∀ n z w, S n z → S (n+1) w → NormBelow Q e f z w)
+    (le : i₀ ≤ j₀) (ix : S i₀ x) (jy : S j₀ y) : NormBelow Q e f x y := by
+  have p := s.1.spine
+  induction le generalizing y with
+  | refl =>
+    obtain ⟨_,_,single⟩ := seq i₀
+    obtain rfl := (single _ jy).trans (single _ ix).symm
+    exact norm_refl p (fixed _ _ ix).1
+  | @step j _ ih =>
+    obtain ⟨u,ju,_⟩ := seq j
+    exact norm_trans p s.from_contact (ih ju) (step _ _ _ ju jy)
+
+theorem lim_scale_lt (s : Start Q e f o)
+    (sd : SquareValue Q e f d) (nd : ¬ Origin Q d)
+    (xu : lub_int_coord Q e f a d x u) (yv : lub_int_coord Q e f a d y v)
+    (lt : NormLess Q e x y) : NormLess Q e u v := by
+  have le := (lub_int_compare s sd nd xu yv).mp (lub_le s lt)
+  apply lub_lt s le
+  intro eq
+  apply lub_absurd s lt
+  apply (lub_int_compare s sd nd yv xu).mpr
+  subst v
+  exact le
+
+/-- An affine change of coordinates sends the first term to zero and
+    one above a given bound to the unit. It preserves strict increase,
+    so the radial test supplies a supremum in the new coordinates. -/
+theorem lim_scale (s : Start Q e f o) (r : lim_strict Q e f o)
+    (S : Nat → X → Prop) (seq : lim_sequence S)
+    (fixed : ∀ n z, S n z → Adjoint Q e f z z)
+    (step : ∀ n z w, S n z → S (n+1) w → NormLess Q e z w)
+    (bound : ∃ b, lub_upper Q e f (fun z => ∃ n, S n z) b) :
+    ∃ a, lub_upper Q e f (fun z => ∃ n, S n z) a ∧
+      ∀ b, lub_upper Q e f (fun z => ∃ n, S n z) b → NormBelow Q e f a b := by
+  have p := s.1.spine
+  obtain ⟨a,ha,_⟩ := seq 0
+  have fa := fixed _ _ ha
+  obtain ⟨b,fb,upper⟩ := bound
+  obtain ⟨d,z,sd,nd,bz,ao,ze⟩ := lub_int_window s fa fb (upper a ⟨0,ha⟩)
+  let M := fun n y => Adjoint Q e f y y ∧ ∃ x, S n x ∧ lub_int_coord Q e f a d x y
+  have runs : lim_sequence M := by
+    intro n
+    obtain ⟨x,nx,only⟩ := seq n
+    have fx := fixed n x nx
+    obtain ⟨y,fy,xy⟩ := lub_int_normalize s fa sd nd fx
+    refine ⟨y,⟨fy,x,nx,xy⟩,?_⟩
+    rintro w ⟨_,u,nu,uw⟩
+    obtain rfl := only _ nu
+    exact norm_antisymm p
+      ((lub_int_compare s sd nd uw xy).mp (norm_refl p fx.1))
+      ((lub_int_compare s sd nd xy uw).mp (norm_refl p fx.1))
+  have read : ∀ n y, M n y → ∃ w, Projective.quadrance Q e true o w y := by
+    rintro n y ⟨fy,x,nx,xy⟩
+    have ax := lim_scale_mono s seq fixed (fun n z w a b => lub_le s (step n z w a b)) (Nat.zero_le n) ha nx
+    exact (lub_radial s).mpr ⟨fy,lub_int_bounds s sd nd bz ao ze xy ax (upper x ⟨n,nx⟩)⟩
+  have grow : ∀ n y w, M n y → M (n+1) w → NormLess Q e y w := by
+    rintro n y w ⟨_,x,nx,xy⟩ ⟨_,u,nu,uw⟩
+    exact lim_scale_lt s sd nd xy uw (step n x u nx nu)
+  obtain ⟨v,hv,least⟩ := r M runs read grow
+  obtain ⟨w,fw,wv⟩ := lub_int_restore s fa sd hv.1
+  refine ⟨w,⟨fw,?_⟩,?_⟩
+  · rintro x ⟨n,nx⟩
+    obtain ⟨y,fy,xy⟩ := lub_int_normalize s fa sd nd (fixed _ _ nx)
+    exact (lub_int_compare s sd nd xy wv).mpr (hv.2 y ⟨n,fy,x,nx,xy⟩)
+  rintro t ⟨ft,ut⟩
+  obtain ⟨l,fl,tl⟩ := lub_int_normalize s fa sd nd ft
+  apply (lub_int_compare s sd nd wv tl).mpr
+  apply least l
+  refine ⟨fl,?_⟩
+  rintro y ⟨n,_,x,nx,xy⟩
+  exact (lub_int_compare s sd nd xy tl).mp (ut x ⟨n,nx⟩)
+
+#print axioms lim_strict
+#print axioms lim_scale_mono
+#print axioms lim_scale_lt
+#print axioms lim_scale
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+variable {S A : Nat → X → Prop}
+
+theorem lim_plus (s : Start Q e f o) (fx : Adjoint Q e f x x)
+    (fv : Adjoint Q e f v v) (a : Plus Q e f x y z) (b : Plus Q e f u v w)
+    (xu : NormBelow Q e f x u) :
+    (NormBelow Q e f y v → NormBelow Q e f z w) ∧ (NormLess Q e y v → NormLess Q e z w) := by
+  have p := s.1.spine
+  have g := Seed.moves p.incidence p.moves
+  obtain ⟨_,xv⟩ := g.sum_exists p.origin fx.1 fv.1
+  have le := (norm_add_iff p (g.commute p.origin xv) (g.commute p.origin b)).mpr xu
+  exact ⟨fun l => norm_trans p s.from_contact ((norm_add_iff p a xv).mpr l) le,
+    fun l => norm_strict_left p s.from_contact ((lub_add_shift s a xv).mpr l) le⟩
+
+/-- If A and S+A have least upper bounds, subtract to recover the
+    bound of S. Only pointwise sums are required. -/
+theorem lim_subtract (s : Start Q e f o)
+    (i : lim_sequence S) (j : lim_sequence A)
+    (fi : ∀ n z, S n z → Adjoint Q e f z z)
+    (fj : ∀ n z, A n z → Adjoint Q e f z z)
+    (si : ∀ n z w, S n z → S (n+1) w → NormBelow Q e f z w)
+    (sj : ∀ n z w, A n z → A (n+1) w → NormBelow Q e f z w)
+    (ua : lub_upper Q e f (fun z => ∃ n, A n z) a)
+    (la : ∀ b, lub_upper Q e f (fun z => ∃ n, A n z) b → NormBelow Q e f a b)
+    (ur : lub_upper Q e f (fun z => ∃ n x y, S n x ∧ A n y ∧ Plus Q e f x y z) r)
+    (lr : ∀ b, lub_upper Q e f (fun z => ∃ n x y, S n x ∧ A n y ∧ Plus Q e f x y z) b →
+      NormBelow Q e f r b) :
+    ∃ c, lub_upper Q e f (fun z => ∃ n, S n z) c ∧
+      ∀ b, lub_upper Q e f (fun z => ∃ n, S n z) b → NormBelow Q e f c b := by
+  have p := s.1.spine
+  have g := Seed.moves p.incidence p.moves
+  obtain ⟨c,ac⟩ := g.solve p.origin ua.1.1 ur.1.1
+  refine ⟨c,⟨norm_fixed_gap p ua.1 ur.1 ac,?_⟩,?_⟩
+  · rintro x ⟨n,nx⟩
+    have fx := fi n x nx
+    obtain ⟨b,xb⟩ := g.solve p.origin fx.1 ur.1.1
+    obtain ⟨_,xa⟩ := g.sum_exists p.origin fx.1 ua.1.1
+    apply (norm_add_iff p (g.commute p.origin xa) ac).mp
+    refine (norm_add_iff p xa xb).mpr (la b ⟨norm_fixed_gap p fx ur.1 xb,?_⟩)
+    rintro y ⟨m,my⟩
+    obtain ⟨u,hu,_⟩ := i (n+m)
+    obtain ⟨v,hv,_⟩ := j (n+m)
+    obtain ⟨z,xy⟩ := g.sum_exists p.origin fx.1 (fj _ _ my).1
+    obtain ⟨w,uv⟩ := g.sum_exists p.origin (fi _ _ hu).1 (fj _ _ hv).1
+    have step := (lim_plus s fx (fj _ _ hv) xy uv
+      (lim_scale_mono s i fi si (Nat.le_add_right n m) nx hu)).1
+      (lim_scale_mono s j fj sj (Nat.le_add_left m n) my hv)
+    exact (norm_add_iff p xy xb).mp
+      (norm_trans p s.from_contact step (ur.2 w ⟨n+m,u,v,hu,hv,uv⟩))
+  rintro b ⟨fb,ub⟩
+  obtain ⟨z,ba⟩ := g.sum_exists p.origin fb.1 ua.1.1
+  apply (norm_add_iff p ac (g.commute p.origin ba)).mp
+  refine lr z ⟨fb.add p ua.1 ba ba,?_⟩
+  rintro _ ⟨n,x,y,hx,hy,xy⟩
+  exact (lim_plus s (fi n x hx) ua.1 xy ba (ub x ⟨n,hx⟩)).1 (ua.2 y ⟨n,hy⟩)
+
+#print axioms lim_plus
+#print axioms lim_subtract
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+/-- Taking the middle third moves the left endpoint strictly forward,
+    even when the current batch is empty. -/
+theorem lim_avoid_strict (s : Start Q e f o) (ax : Adjoint Q e f x x)
+    (step : lub_avoid Q e f o U x y u v) : NormLess Q e x u := by
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,ow,xw,_⟩ := step
+  have g := s.1.spine
+  have xo := (Seed.moves g.incidence g.moves).plus_zero ax.1 g.origin
+  exact (lub_add_shift s xo xw).mpr ow
+
+/-- Track the left endpoint at each finite stage of the nested intervals
+    inside the band from zero to one half. The resulting sequence is
+    strictly increasing. Any supremum escapes every scheduled batch. -/
+theorem lim_avoid (h : rf_law Q e o) (s : Start Q e f o)
+    (B : Nat → X → Prop) (fin : ∀ n, Batch (B n))
+    (fixed : ∀ n z, B n z → Adjoint Q e f z z) :
+    ∃ S : Nat → X → Prop, lim_sequence S ∧
+      (∀ n z, S n z → ∃ x, Projective.quadrance Q e true o x z) ∧
+      (∀ n z w, S n z → S (n+1) w → NormLess Q e z w) ∧
+      (∀ n z, B n z → (∃ u, S (n+1) u ∧ NormLess Q e z u) ∨
+        ∃ v, lub_upper Q e f (fun z => ∃ n, S n z) v ∧ NormLess Q e v z) ∧
+      ∀ a, lub_upper Q e f (fun z => ∃ n, S n z) a →
+        (∀ b, lub_upper Q e f (fun z => ∃ n, S n z) b → NormBelow Q e f a b) →
+        (∃ x, Projective.quadrance Q e true o x a) ∧ ∀ n, ¬ B n a := by
+  have p := s.1.spine
+  obtain ⟨y,ay,xy,ye⟩ := lub_nest_half s
+  have ax := adjoint_zero p
+  let D := fun n => lub_avoid Q e f o (B n)
+  have step (n : Nat) {a b : X} (fa : Adjoint Q e f a a) (fb : Adjoint Q e f b b)
+      (lt : NormLess Q e a b) := lub_avoid_step h s (fin n) (fixed n) fa fb lt
+  let I := Nat.rec (motive := fun _ => X → X → Prop)
+    (fun a b => a=o ∧ b=y) (fun n old u v => ∃ a b, old a b ∧ D n a b u v)
+  have start : I 0 o y := ⟨rfl,rfl⟩
+  have stages (n : Nat) :
+      ∃ a b, I n a b ∧ Adjoint Q e f a a ∧ Adjoint Q e f b b ∧ NormLess Q e a b ∧
+        ∀ u v, I n u v → u=a ∧ v=b := by
+    induction n with
+    | zero => exact ⟨o,y,start,ax,ay,xy,fun _ _ q => q⟩
+    | succ n ih =>
+      obtain ⟨a,b,ab,fa,fb,lt,pin⟩ := ih
+      obtain ⟨u,v,next,fu,fv,uv,_,_,_,uniq⟩ := step n fa fb lt
+      refine ⟨u,v,⟨a,b,ab,next⟩,fu,fv,uv,?_⟩
+      rintro r t ⟨i,j,ij,rt⟩
+      obtain ⟨rfl,rfl⟩ := pin i j ij
+      exact uniq r t rt
+  have valid {n : Nat} {a b : X} (i : I n a b) :
+      Adjoint Q e f a a ∧ Adjoint Q e f b b ∧ NormLess Q e a b := by
+    obtain ⟨_,_,_,fa,fb,lt,pin⟩ := stages n
+    obtain ⟨rfl,rfl⟩ := pin a b i
+    exact ⟨fa,fb,lt⟩
+  have nested {n m : Nat} (le : n ≤ m) :
+      ∀ {a b u v}, I n a b → I m u v → NormBelow Q e f a u ∧ NormBelow Q e f v b := by
+    induction le with
+    | refl =>
+      intro a b u v ab uv
+      obtain ⟨_,_,_,fa,fb,_,pin⟩ := stages n
+      obtain ⟨rfl,rfl⟩ := pin a b ab
+      obtain ⟨rfl,rfl⟩ := pin u v uv
+      exact ⟨norm_refl p fa.1,norm_refl p fb.1⟩
+    | @step m _ ih =>
+      rintro a b u v ab ⟨i,j,ij,next⟩
+      obtain ⟨ai,jb⟩ := ih ab ij
+      obtain ⟨fi,fj,lt⟩ := valid ij
+      obtain ⟨_,_,_,_,_,_,iu,vj,_,pin⟩ := step m fi fj lt
+      obtain ⟨rfl,rfl⟩ := pin u v next
+      exact ⟨norm_trans p s.from_contact ai iu,norm_trans p s.from_contact vj jb⟩
+  let U := fun a => ∃ n b, I n a b
+  have upper {m : Nat} {u v : X} (uv : I m u v) : lub_upper Q e f U v := by
+    refine ⟨(valid uv).2.1,?_⟩
+    rintro a ⟨n,b,ab⟩
+    rcases Nat.le_total n m with nm|mn
+    · exact norm_trans p s.from_contact (nested nm ab uv).1 (lub_le s (valid uv).2.2)
+    exact norm_trans p s.from_contact (lub_le s (valid ab).2.2) (nested mn uv ab).2
+  let S := fun n a => ∃ b, I n a b
+  have seq : lim_sequence S := by
+    intro n
+    obtain ⟨a,b,ab,_,_,_,pin⟩ := stages n
+    exact ⟨a,⟨b,ab⟩,fun w ⟨v,wv⟩ => (pin _ _ wv).1⟩
+  have first := upper (m:=0) (u:=o) start
+  have sides : ∀ n z, B n z → (∃ u, S (n+1) u ∧ NormLess Q e z u) ∨
+      ∃ v, lub_upper Q e f U v ∧ NormLess Q e v z := by
+    intro n z hit
+    obtain ⟨a,b,ab,fa,fb,lt,_⟩ := stages n
+    obtain ⟨u,v,next,fu,fv,_,_,_,avoid,_⟩ := step n fa fb lt
+    have uv : I (n+1) u v := ⟨a,b,ab,next⟩
+    have fz := fixed n z hit
+    rcases lub_cases h s fz fu with zu|uz
+    · exact .inl ⟨u,⟨v,uv⟩,zu⟩
+    exact .inr ⟨v,upper (m:=n+1) (u:=u) uv,(lub_cases h s fv fz).resolve_right (avoid z hit uz)⟩
+  refine ⟨S,seq,?_,?_,sides,?_⟩
+  · rintro n z ⟨b,zb⟩
+    have oz := (nested (Nat.zero_le n) (a:=o) (b:=y) start zb).1
+    have zy := first.2 z ⟨n,b,zb⟩
+    exact (lub_radial s).mpr ⟨(valid zb).1,oz,norm_strict_right p s.from_contact zy ye⟩
+  · rintro n z w sz ⟨v,a,b,ab,next⟩
+    obtain ⟨r,_,pin⟩ := seq n
+    have eq := (pin a ⟨b,ab⟩).trans (pin z sz).symm
+    exact eq ▸ lim_avoid_strict s (valid ab).1 next
+  intro z bound least
+  refine ⟨(lub_radial s).mpr ⟨bound.1,bound.2 o ⟨0,y,start⟩,
+    norm_strict_right p s.from_contact (least y first) ye⟩,?_⟩
+  intro n hit
+  rcases sides n z hit with ⟨u,hu,zu⟩|⟨v,up,vz⟩
+  · exact lub_absurd s zu (bound.2 u ⟨n+1,hu⟩)
+  exact lub_absurd s vz (least v up)
+
+#print axioms lim_avoid_strict
+#print axioms lim_avoid
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+/-- Strict growth is enough. Add one strictly rising sequence to a
+    weakly rising one, take the two bounds, then subtract the first. -/
+theorem lim_weaken (h : rf_law Q e o) (s : Start Q e f o)
+    (r : lim_strict Q e f o) : lim_rise Q e f o := by
+  intro S i m si
+  have p := s.1.spine
+  have g := Seed.moves p.incidence p.moves
+  obtain ⟨A,j,l,sj,_,_⟩ := lim_avoid h s (fun _ z => z=o)
+    (fun _ => Release.single o) (fun _ _ eq => eq.symm ▸ adjoint_zero p)
+  have fi := fun n z u => ((lub_radial s).mp (m n z u)).1
+  have fj := fun n z u => ((lub_radial s).mp (l n z u)).1
+  obtain ⟨a,ua,la⟩ := r A j l sj
+  let W := fun n z => ∃ x y, S n x ∧ A n y ∧ Plus Q e f x y z
+  have seq : lim_sequence W := by
+    intro n
+    obtain ⟨x,hx,px⟩ := i n
+    obtain ⟨y,hy,py⟩ := j n
+    obtain ⟨z,xy⟩ := g.sum_exists p.origin (fi n x hx).1 (fj n y hy).1
+    refine ⟨z,⟨x,y,hx,hy,xy⟩,?_⟩
+    rintro _ ⟨u,v,hu,hv,uv⟩
+    obtain rfl := px u hu
+    obtain rfl := py v hv
+    exact g.single p.origin uv xy
+  have fix : ∀ n z, W n z → Adjoint Q e f z z := by
+    rintro n _ ⟨x,y,hx,hy,xy⟩
+    exact (fi n x hx).add p (fj n y hy) xy xy
+  have step : ∀ n z w, W n z → W (n+1) w → NormLess Q e z w := by
+    rintro n _ _ ⟨x,y,hx,hy,xy⟩ ⟨u,v,hu,hv,uv⟩
+    exact (lim_plus s (fi n x hx) (fj _ v hv) xy uv (si _ _ _ hx hu)).2 (sj _ _ _ hy hv)
+  have fe := adjoint_unit p
+  obtain ⟨b,ea⟩ := g.sum_exists p.origin fe.1 ua.1.1
+  have upper : lub_upper Q e f (fun z => ∃ n, W n z) b := by
+    refine ⟨fe.add p ua.1 ea ea,?_⟩
+    rintro _ ⟨n,x,y,hx,hy,xy⟩
+    have xe := lub_le s ((lub_radial s).mp (m n x hx)).2.2
+    exact (lim_plus s (fi n x hx) ua.1 xy ea xe).1 (ua.2 y ⟨n,hy⟩)
+  obtain ⟨u,up,least⟩ := lim_scale s r W seq fix step ⟨b,upper⟩
+  exact lim_subtract s i j fi fj si (fun _ _ _ x y => lub_le s (sj _ _ _ x y)) ua la up least
+
+theorem lim_decided_logic (h : rf_law Q e o) (s : Start Q e f o) (c : lub_decided Q e f o) :
+    lim_wlpo := by
+  obtain ⟨D,d⟩ := lim_codes h s
+  exact lim_logic h s c d
+
+theorem lim_equivalence (h : rf_law Q e o) (s : Start Q e f o) :
+    lim_strict Q e f o ↔ lub_decided Q e f o := by
+  constructor
+  · intro r
+    obtain ⟨D,d⟩ := lim_codes h s
+    exact lim_from_rise h s d (lim_weaken h s r)
+  intro c S i m _
+  apply lim_bounds h s c (lim_decided_logic h s c) S i
+  · exact fun n z a => ((lub_radial s).mp (m n z a)).1
+  refine ⟨e,adjoint_unit s.1.spine,?_⟩
+  rintro z ⟨n,a⟩
+  exact lub_le s ((lub_radial s).mp (m n z a)).2.2
+
+theorem lim_rise_iff (h : rf_law Q e o) (s : Start Q e f o) :
+    lim_rise Q e f o ↔ lim_strict Q e f o :=
+  ⟨fun r S i m u => r S i m (fun n z w a b => lub_le s (u n z w a b)),lim_weaken h s⟩
+
+#print axioms lim_weaken
+#print axioms lim_decided_logic
+#print axioms lim_equivalence
+#print axioms lim_rise_iff
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+/-- At each stage there is a largest radial reading. All earlier readings
+    persist and the next stage contains a reading strictly above them all.
+    Ask whether one value, allowing the unit endpoint, reproduces the
+    entire list of upper comparisons at once. -/
+def lim_profile (Q : X → X → Prop) (e o : X) :=
+  ∀ S : Nat → X → Prop,
+    (∀ n z, S n z → ∃ x, Projective.quadrance Q e true o x z) →
+    (∀ n, ∃ z, S n z ∧ ∀ w, S n w → NormTest Q e w z) →
+    (∀ n z, S n z → S (n+1) z) →
+    (∀ n, ∃ z, S (n+1) z ∧ ∀ w, S n w → ¬ NormTest Q e z w) →
+    ∃ a, lub_cap Q e o a ∧ ∀ b, lub_cap Q e o b →
+      (NormTest Q e a b ↔ ∀ n z, S n z → NormTest Q e z b)
+
+def lim_table (K : X → X → X → Prop) (e : X) :=
+  ∃ o, Origin (Links K) o ∧ lim_profile (Links K) e o
+
+/-- A correspondence need not be functional. Pull back every name for
+    every reading, and preserve all comparisons including the strict one. -/
+theorem lim_forward (a : DistinctAxis Q e) (b : DistinctAxis R E)
+    (d : Bridge Q R T) (g : T e E) (z : T o O)
+    (h : lim_profile Q e o) : lim_profile R E O := by
+  intro S read top keep grow
+  let A := fun n x => ∃ y, T x y ∧ S n y
+  have val : ∀ n x, A n x → ∃ u, Projective.quadrance Q e true o u x := by
+    rintro n _ ⟨y,i,v⟩
+    exact (lub_bridge_read a b d g z i).mpr (read n y v)
+  have peak : ∀ n, ∃ x, A n x ∧ ∀ w, A n w → NormTest Q e w x := by
+    intro n
+    obtain ⟨y,t,ub⟩ := top n
+    obtain ⟨x,i⟩ := d.right y
+    refine ⟨x,⟨y,i,t⟩,?_⟩
+    rintro _ ⟨v,j,u⟩
+    exact (lub_bridge_norm a b d g j i).mpr (ub v u)
+  have hold : ∀ n x, A n x → A (n+1) x := by
+    rintro n x ⟨y,i,v⟩
+    exact ⟨y,i,keep n y v⟩
+  have up : ∀ n, ∃ x, A (n+1) x ∧ ∀ w, A n w → ¬ NormTest Q e x w := by
+    intro n
+    obtain ⟨y,t,lt⟩ := grow n
+    obtain ⟨x,i⟩ := d.right y
+    refine ⟨x,⟨y,i,t⟩,?_⟩
+    rintro _ ⟨v,j,u⟩ le
+    exact lt v u ((lub_bridge_norm a b d g i j).mp le)
+  obtain ⟨l,cap,eq⟩ := h A val peak hold up
+  obtain ⟨L,lL⟩ := d.left l
+  refine ⟨L,(lub_bridge_cap a b d g z lL).mp cap,?_⟩
+  intro B cb
+  obtain ⟨r,rB⟩ := d.right B
+  apply (lub_bridge_norm a b d g lL rB).symm.trans
+  apply (eq r ((lub_bridge_cap a b d g z rB).mpr cb)).trans
+  constructor
+  · intro bound n y v
+    obtain ⟨x,i⟩ := d.right y
+    exact (lub_bridge_norm a b d g i rB).mp (bound n x ⟨y,i,v⟩)
+  rintro bound n _ ⟨y,i,v⟩
+  exact (lub_bridge_norm a b d g i rB).mpr (bound n y v)
+
+#print axioms lim_profile
+#print axioms lim_table
+#print axioms lim_forward
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+/-- A largest reading at each stage is a strictly increasing sequence
+    in a frame. Its least upper bound reproduces the upper comparisons. -/
+theorem lim_reproduce (h : rf_law Q e o) (s : Start Q e f o) (r : lim_strict Q e f o) :
+    lim_profile Q e o := by
+  intro S read top _ grow
+  have p := s.1.spine
+  have test := norm_test p s.from_contact
+  let A := fun n z => S n z ∧ ∀ w, S n w → NormTest Q e w z
+  have runs : lim_sequence A := by
+    intro n
+    obtain ⟨z,t,ub⟩ := top n
+    refine ⟨z,⟨t,ub⟩,?_⟩
+    rintro w ⟨u,v⟩
+    exact norm_antisymm p ((test w z).mp (ub w u)) ((test z w).mp (v z t))
+  have step : ∀ n z w, A n z → A (n+1) w → NormLess Q e z w := by
+    intro n z w hz hw
+    obtain ⟨u,su,lt⟩ := grow n
+    have fz := ((lub_radial s).mp (read n z hz.1)).1
+    have fw := ((lub_radial s).mp (read _ w hw.1)).1
+    apply (lub_cases h s fz fw).resolve_right
+    exact fun wz => lt z hz.1 ((test u z).mpr
+      (norm_trans p s.from_contact ((test u w).mp (hw.2 u su)) wz))
+  obtain ⟨a,up,least⟩ := r A runs (fun n z hz => read n z hz.1) step
+  obtain ⟨t,ht,_⟩ := runs 0
+  have oa := norm_trans p s.from_contact ((lub_radial s).mp (read 0 t ht.1)).2.1
+    (up.2 t ⟨0,ht⟩)
+  have ae : NormBelow Q e f a e := by
+    refine least e ⟨adjoint_unit p,?_⟩
+    rintro z ⟨n,hz⟩
+    exact lub_le s ((lub_radial s).mp (read n z hz.1)).2.2
+  refine ⟨a,(lub_cap_iff h s).mpr ⟨up.1,oa,ae⟩,?_⟩
+  intro b cb
+  constructor
+  · intro ab n z sz
+    obtain ⟨w,hw,_⟩ := runs n
+    have za := norm_trans p s.from_contact ((test z w).mp (hw.2 z sz)) (up.2 w ⟨n,hw⟩)
+    exact (test z b).mpr (norm_trans p s.from_contact za ((test a b).mp ab))
+  intro ub
+  refine (test a b).mpr (least b ⟨((lub_cap_iff h s).mp cb).1,?_⟩)
+  rintro z ⟨n,hz⟩
+  exact (test z b).mp (ub n z hz.1)
+
+/-- Retain all earlier readings. Passing to finite prefixes preserves
+    the answers to all upper comparisons. -/
+theorem lim_prefix (s : Start Q e f o) (S : Nat → X → Prop)
+    (seq : lim_sequence S) (read : ∀ n z, S n z → ∃ x, Projective.quadrance Q e true o x z)
+    (step : ∀ n z w, S n z → S (n+1) w → NormLess Q e z w) :
+    ∃ A : Nat → X → Prop,
+      (∀ n z, A n z → ∃ x, Projective.quadrance Q e true o x z) ∧
+      (∀ n, ∃ z, A n z ∧ ∀ w, A n w → NormTest Q e w z) ∧
+      (∀ n z, A n z → A (n+1) z) ∧
+      (∀ n, ∃ z, A (n+1) z ∧ ∀ w, A n w → ¬ NormTest Q e z w) ∧
+      ∀ b, (∀ n z, A n z → NormTest Q e z b) ↔ (∀ n z, S n z → NormTest Q e z b) := by
+  have p := s.1.spine
+  have test := norm_test p s.from_contact
+  have fix := fun n x hx => ((lub_radial s).mp (read n x hx)).1
+  let A := fun (n : Nat) z => ∃ j, j ≤ n ∧ S j z
+  have top : ∀ n, ∃ z, A n z ∧ ∀ w, A n w → NormTest Q e w z := by
+    intro n
+    obtain ⟨z,nz,_⟩ := seq n
+    refine ⟨z,⟨n,Nat.le_refl n,nz⟩,?_⟩
+    rintro w ⟨k,le,kw⟩
+    exact (test w z).mpr (lim_scale_mono s seq fix
+      (fun _ _ _ i j => lub_le s (step _ _ _ i j)) le kw nz)
+  have grow : ∀ n, ∃ z, A (n+1) z ∧ ∀ w, A n w → ¬ NormTest Q e z w := by
+    intro n
+    obtain ⟨z,hz,_⟩ := seq (n+1)
+    obtain ⟨v,hv,_⟩ := seq n
+    refine ⟨z,⟨n+1,Nat.le_refl _,hz⟩,?_⟩
+    rintro w ⟨k,le,kw⟩ zw
+    have wv := lim_scale_mono s seq fix (fun _ _ _ i j => lub_le s (step _ _ _ i j)) le kw hv
+    exact lub_absurd s (step n v z hv hz) (norm_trans p s.from_contact ((test _ _).mp zw) wv)
+  have keep : ∀ n z, A n z → A (n+1) z := by
+    rintro _ _ ⟨k,le,t⟩
+    exact ⟨k,Nat.le.step le,t⟩
+  have val : ∀ n z, A n z → ∃ x, Projective.quadrance Q e true o x z := by
+    rintro _ _ ⟨k,_,t⟩
+    exact read k _ t
+  exact ⟨A,val,top,keep,grow,fun _ =>
+    ⟨fun ok n z t => ok n z ⟨n,Nat.le_refl n,t⟩,fun ok _ z ⟨i,_,iz⟩ => ok i z iz⟩⟩
+
+/-- Conversely apply the comparison requirement to all finite prefixes.
+    The equality of the upper tests forces the ordinary order bound. -/
+theorem lim_profile_iff (h : rf_law Q e o) (s : Start Q e f o) :
+    lim_profile Q e o ↔ lim_strict Q e f o := by
+  refine ⟨?_,lim_reproduce h s⟩
+  intro pr S seq read step
+  have p := s.1.spine
+  have test := norm_test p s.from_contact
+  obtain ⟨A,val,top,keep,grow,same⟩ := lim_prefix s S seq read step
+  obtain ⟨a,ca,eq⟩ := pr A val top keep grow
+  obtain ⟨fa,_,ae⟩ := (lub_cap_iff h s).mp ca
+  have all := (eq a ca).mp ((test _ _).mpr (norm_refl p fa.1))
+  refine ⟨a,⟨fa,?_⟩,?_⟩
+  · rintro z ⟨n,hz⟩
+    exact (test _ _).mp ((same a).mp all n z hz)
+  rintro b ⟨fb,ub⟩
+  rcases lub_total h s fb (adjoint_unit p) with be|eb
+  · obtain ⟨z,hz,_⟩ := seq 0
+    have ob := norm_trans p s.from_contact ((lub_radial s).mp (read 0 z hz)).2.1 (ub z ⟨0,hz⟩)
+    apply (test _ _).mp
+    apply (eq b ((lub_cap_iff h s).mpr ⟨fb,ob,be⟩)).mpr
+    apply (same b).mpr
+    intro i z iz
+    exact (test _ _).mpr (ub z ⟨i,iz⟩)
+  exact norm_trans p s.from_contact ae eb
+
+#print axioms lim_reproduce
+#print axioms lim_prefix
+#print axioms lim_profile_iff
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+/-- Monotonicity of the cube on the cone of represented norms. -/
+theorem lim_cube_mono (s : Start Q e f o) (sx : SquareValue Q e f x)
+    (sy : SquareValue Q e f y) (xx : Times Q e f x x a) (ax : Times Q e f a x b)
+    (yy : Times Q e f y y u) (uy : Times Q e f u y v) (xy : NormBelow Q e f x y) :
+    NormBelow Q e f b v := by
+  have p := s.1.spine
+  have nc : NormsCentral Q e f := unit_central (cx_ab s)
+  have sa : SquareValue Q e f a := ⟨x,x,norm_square_fixed p sx,xx⟩
+  obtain ⟨_,ay⟩ := p.product (product_axis xx) (norm_square_fixed p sy).1
+  have au := (Range.sq_order p s.from_contact (cx_ab s) sx sy xx yy).mpr xy
+  exact norm_trans p s.from_contact (norm_mul p nc sa ax ay xy)
+    (norm_mul p nc sy (cx_ab s ay) (cx_ab s uy) au)
+
+/-- Cubing contracts below the unit and expands above the unit. -/
+theorem lim_cube_unit (s : Start Q e f o) (sx : SquareValue Q e f x)
+    (xx : Times Q e f x x a) (ax : Times Q e f a x b) :
+    (NormBelow Q e f x e → NormBelow Q e f b x) ∧
+    (NormBelow Q e f e x → NormBelow Q e f x b) := by
+  have p := s.1.spine
+  have nc : NormsCentral Q e f := unit_central (cx_ab s)
+  have ee := p.unit_right (show Radial Q e e from .inl rfl)
+  have se : SquareValue Q e f e := ⟨e,e,adjoint_unit p,ee⟩
+  have xe := p.unit_right (norm_square_fixed p sx).1
+  exact ⟨fun l => norm_mul p nc sx (cx_ab s ax) xe
+      ((Range.sq_order p s.from_contact (cx_ab s) sx se xx ee).mpr l),
+    fun l => norm_mul p nc sx xe (cx_ab s ax)
+      ((Range.sq_order p s.from_contact (cx_ab s) se sx ee xx).mpr l)⟩
+
+/-- For positive x and t take r² = t/x and w² = xr. Then t = w²r.
+    Comparing x³ with t is equivalent both to comparing x with w and
+    to comparing w³ with t. The two square roots suffice to push any
+    strict inequality toward equality without a continuity hypothesis. -/
+theorem lim_cube_step (h : rf_law Q e o) (s : Start Q e f o)
+    (ox : NormLess Q e o x) (ot : NormLess Q e o t)
+    (xx : Times Q e f x x a) (ax : Times Q e f a x b) :
+    ∃ w v z, SquareValue Q e f w ∧ Times Q e f w w v ∧ Times Q e f v w z ∧
+      (NormBelow Q e f b t ↔ NormBelow Q e f x w) ∧
+      (NormBelow Q e f t b ↔ NormBelow Q e f w x) ∧
+      (NormBelow Q e f b t ↔ NormBelow Q e f z t) := by
+  have p := s.1.spine
+  have nc : NormsCentral Q e f := unit_central (cx_ab s)
+  have sx := lub_cone s (lub_le s ox)
+  have st := lub_cone s (lub_le s ot)
+  have nx := lub_live s ox
+  have fx := norm_square_fixed p sx
+  obtain ⟨u,_,xu,_⟩ := p.divide_left fx.1 nx (norm_square_fixed p st).1
+  have su := square_remove p nc sx nx xu st
+  obtain ⟨r,sr,rr⟩ := ge_root h s su
+  obtain ⟨v,xr⟩ := p.product fx.1 (norm_square_fixed p sr).1
+  have sv := square_product p nc sx sr xr
+  obtain ⟨w,sw,ww⟩ := ge_root h s sv
+  obtain ⟨z,vw⟩ := p.product (product_axis xr) (norm_square_fixed p sw).1
+  have vr := p.associate xr rr xu
+  obtain ⟨nv,nr⟩ := live_factors p ((p.incidence.projective_times p.moves _ _ _).mpr vr)
+    (lub_live s ot)
+  have xr_le := (norm_mul_iff p nc sx nx (cx_ab s ax) xu).trans
+    (Range.sq_order p s.from_contact (cx_ab s) sx sr xx rr)
+  have rx_le := (norm_mul_iff p nc sx nx xu (cx_ab s ax)).trans
+    (Range.sq_order p s.from_contact (cx_ab s) sr sx rr xx)
+  refine ⟨w,v,z,sw,ww,vw,?_,?_,?_⟩
+  · exact xr_le.trans ((norm_mul_iff p nc sx nx xx xr).symm.trans
+      (Range.sq_order p s.from_contact (cx_ab s) sx sw xx ww))
+  · exact rx_le.trans ((norm_mul_iff p nc sx nx xr xx).symm.trans
+      (Range.sq_order p s.from_contact (cx_ab s) sw sx ww xx))
+  have wr_le := (norm_mul_iff p nc sr nr (cx_ab s xr) rr).symm.trans
+    (Range.sq_order p s.from_contact (cx_ab s) sw sr ww rr)
+  exact xr_le.trans (wr_le.trans (norm_mul_iff p nc sv nv vw vr).symm)
+
+#print axioms lim_cube_mono
+#print axioms lim_cube_unit
+#print axioms lim_cube_step
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+/-- Take the supremum of generated nonnegative w with w³ ≤ t.
+    Every nonnegative w on either side of that test bounds the
+    supremum from below or above, even when w is not generated. -/
+theorem lim_cube_cut (h : rf_law Q e o) (s : Start Q e f o) (c : lub_decided Q e f o)
+    (st : SquareValue Q e f t) :
+    ∃ x, Adjoint Q e f x x ∧
+      ∀ w v z, SquareValue Q e f w → Times Q e f w w v → Times Q e f v w z →
+        (NormBelow Q e f z t → NormBelow Q e f w x) ∧
+        (¬ NormBelow Q e f z t → NormBelow Q e f x w) := by
+  have p := s.1.spine
+  have fe := adjoint_unit p
+  have ft := norm_square_fixed p st
+  let U := fun w => cb_constructible Q e f o w ∧ SquareValue Q e f w ∧
+    ∃ v z, Times Q e f w w v ∧ Times Q e f v w z ∧ NormBelow Q e f z t
+  have oo := p.times_zero_right (zero_axis p.origin)
+  have pop : U o := ⟨cb_zero,⟨o,o,adjoint_zero p,oo⟩,o,o,oo,oo,lub_nonneg s st⟩
+  have test : ∀ w, cb_constructible Q e f o w → U w ∨ ¬ U w := by
+    intro w cw
+    have fw := cb_real s cw
+    rcases lub_decide_le h s (adjoint_zero p) fw with ow|bad
+    · obtain ⟨v,ww⟩ := p.product fw.1 fw.1
+      obtain ⟨z,vw⟩ := p.product (product_axis ww) fw.1
+      have fz := (fw.product p fw ww ww).product p fw vw (cx_ab s vw)
+      rcases lub_decide_le h s fz ft with zt|no
+      · exact .inl ⟨cw,lub_cone s ow,v,z,ww,vw,zt⟩
+      refine .inr ?_
+      rintro ⟨_,_,_,_,aa,ba,le⟩
+      obtain rfl := p.incidence.rays.single aa ww
+      exact no (p.incidence.rays.single ba vw ▸ le)
+    exact .inr (fun uw => bad (lub_nonneg s uw.2.1))
+  have top : ∃ b, Adjoint Q e f b b ∧ NormBelow Q e f e b ∧ NormBelow Q e f t b := by
+    rcases lub_total h s fe ft with et|te
+    · exact ⟨t,ft,et,norm_refl p ft.1⟩
+    exact ⟨e,fe,norm_refl p fe.1,te⟩
+  obtain ⟨b,fb,eb,tb⟩ := top
+  have ub : lub_upper Q e f U b := by
+    refine ⟨fb,?_⟩
+    rintro w ⟨_,sw,v,z,ww,vw,zt⟩
+    rcases lub_total h s (norm_square_fixed p sw) fe with we|ew
+    · exact norm_trans p s.from_contact we eb
+    exact norm_trans p s.from_contact ((lim_cube_unit s sw ww vw).2 ew)
+      (norm_trans p s.from_contact zt tb)
+  obtain ⟨x,up,least⟩ := c U (fun _ uw => uw.1) test ⟨o,pop⟩ ⟨b,ub⟩
+  refine ⟨x,up.1,?_⟩
+  intro w v z sw ww vw
+  have fw := norm_square_fixed p sw
+  constructor
+  · intro zt
+    rcases lub_cases h s up.1 fw with xw|wx
+    · apply False.elim
+      apply lub_decided_dense h s c up.1 fw xw
+      intro a ca xa aw
+      have fa := cb_real s ca
+      have oa := norm_trans p s.from_contact (up.2 o pop) (lub_le s xa)
+      have sa := lub_cone s oa
+      obtain ⟨j,aa⟩ := p.product fa.1 fa.1
+      obtain ⟨k,ja⟩ := p.product (product_axis aa) fa.1
+      have kz := lim_cube_mono s sa sw aa ja ww vw (lub_le s aw)
+      exact lub_absurd s xa (up.2 a ⟨ca,sa,j,k,aa,ja,norm_trans p s.from_contact kz zt⟩)
+    exact wx
+  intro no
+  refine least w ⟨fw,?_⟩
+  rintro a ⟨_,sa,_,_,aa,ja,kt⟩
+  rcases lub_total h s (norm_square_fixed p sa) fw with aw|wa
+  · exact aw
+  exact False.elim (no (norm_trans p s.from_contact (lim_cube_mono s sw sa ww vw aa ja wa) kt))
+
+/-- The separator is positive when the target is positive, since it
+    dominates the smaller of the target and the unit. A geometric mean
+    refinement then forces equality of the cube and the target. -/
+theorem lim_cube_positive (h : rf_law Q e o) (s : Start Q e f o) (c : lub_decided Q e f o)
+    (ot : NormLess Q e o t) :
+    ∃ x a, NormLess Q e o x ∧ Times Q e f x x a ∧ Times Q e f a x t := by
+  have p := s.1.spine
+  have st := lub_cone s (lub_le s ot)
+  have ft := norm_square_fixed p st
+  obtain ⟨x,fx,sep⟩ := lim_cube_cut h s c st
+  have ox : NormLess Q e o x := by
+    rcases lub_total h s ft (adjoint_unit p) with te|et
+    · obtain ⟨u,tt⟩ := p.product ft.1 ft.1
+      obtain ⟨v,ut⟩ := p.product (product_axis tt) ft.1
+      exact norm_strict_left p s.from_contact ot
+        ((sep t u v st tt ut).1 ((lim_cube_unit s st tt ut).1 te))
+    have ee := p.unit_right (show Radial Q e e from .inl rfl)
+    have se : SquareValue Q e f e := ⟨e,e,adjoint_unit p,ee⟩
+    exact norm_strict_left p s.from_contact (lub_unit_positive s) ((sep e e e se ee ee).1 et)
+  obtain ⟨a,xx⟩ := p.product fx.1 fx.1
+  obtain ⟨b,ax⟩ := p.product (product_axis xx) fx.1
+  obtain ⟨w,v,z,sw,ww,vw,lo,hi,same⟩ := lim_cube_step h s ox ot xx ax
+  have side := sep w v z sw ww vw
+  have fb := (fx.product p fx xx xx).product p fx ax (cx_ab s ax)
+  rcases lub_decide_le h s fb ft with bt|no
+  · have eq := norm_antisymm p bt (hi.mpr (side.1 (same.mp bt)))
+    exact ⟨x,a,ox,xx,eq ▸ ax⟩
+  exact False.elim (no (lo.mpr (side.2 (fun zt => no (same.mpr zt)))))
+
+theorem lim_cube_nonneg (h : rf_law Q e o) (s : Start Q e f o) (c : lub_decided Q e f o)
+    (st : SquareValue Q e f t) :
+    ∃ x a, SquareValue Q e f x ∧ Times Q e f x x a ∧ Times Q e f a x t := by
+  have p := s.1.spine
+  rcases lub_cases h s (adjoint_zero p) (norm_square_fixed p st) with ot|to
+  · obtain ⟨x,a,ox,xx,ax⟩ := lim_cube_positive h s c ot
+    exact ⟨x,a,lub_cone s (lub_le s ox),xx,ax⟩
+  have oo := p.times_zero_right (zero_axis p.origin)
+  have eq := norm_antisymm p (lub_nonneg s st) to
+  exact ⟨o,o,⟨o,o,adjoint_zero p,oo⟩,oo,eq ▸ oo⟩
+
+/-- Every self-adjoint scalar has a self-adjoint cube root. -/
+theorem lim_cube_root (h : rf_law Q e o) (s : Start Q e f o) (c : lub_decided Q e f o)
+    (ft : Adjoint Q e f t t) :
+    ∃ x a, Adjoint Q e f x x ∧ Times Q e f x x a ∧ Times Q e f a x t := by
+  have p := s.1.spine
+  rcases cb_sign h s ft with st|⟨u,tu,su⟩
+  · obtain ⟨x,a,sx,xx,ax⟩ := lim_cube_nonneg h s c st
+    exact ⟨x,a,norm_square_fixed p sx,xx,ax⟩
+  obtain ⟨y,a,sy,yy,ay⟩ := lim_cube_nonneg h s c su
+  obtain ⟨x,fx,yx⟩ := cx_mirror p (norm_square_fixed p sy)
+  obtain ⟨b,ax⟩ := p.product (product_axis yy) fx.1
+  have ub := p.left_dist yx ay ax (p.times_zero_right (product_axis yy))
+  have g := Seed.moves p.incidence p.moves
+  have eq := g.cancel p.origin ub (g.commute p.origin tu)
+  exact ⟨x,a,fx,cx_negative_mul p yx yx yy,eq ▸ ax⟩
+
+theorem lim_cube (h : rf_law Q e o) (s : Start Q e f o) (c : lub_decided Q e f o) :
+    cb_cube Q e f := by
+  have p := s.1.spine
+  have fe := adjoint_unit p
+  obtain ⟨d,ee⟩ := (Seed.moves p.incidence p.moves).sum_exists p.origin fe.1 fe.1
+  obtain ⟨x,y,_,xx,yx⟩ := lim_cube_root h s c (fe.add p fe ee ee)
+  exact ⟨x,y,d,xx,yx,ee⟩
+
+#print axioms lim_cube_cut
+#print axioms lim_cube_positive
+#print axioms lim_cube_nonneg
+#print axioms lim_cube_root
+#print axioms lim_cube
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+/-- The reciprocal convention on the fixed line, including the pole. -/
+theorem lim_reciprocal (h : rf_law Q e o) (s : Start Q e f o)
+    (ft : Adjoint Q e f t t) :
+    ∃ u, Adjoint Q e f u u ∧ ((Origin Q u ∧ Origin Q t) ∨ Projective.inverse Q e u t) := by
+  have p := s.1.spine
+  have active (n : ¬ Origin Q t) :
+      ∃ u, Adjoint Q e f u u ∧ ((Origin Q u ∧ Origin Q t) ∨ Projective.inverse Q e u t) := by
+    obtain ⟨u,_,_,tu,_,_⟩ := p.two_sided_inverse ft.1 n
+    exact ⟨u,nr_fixed_div p (cx_ab s) ft (adjoint_unit p) n tu,
+      .inr ((p.incidence.projective_times p.moves _ _ _).mpr (cx_ab s tu))⟩
+  rcases lub_cases h s (adjoint_zero p) ft with ot|to
+  · exact active (lub_live s ot)
+  rcases lub_cases h s ft (adjoint_zero p) with lt|ot
+  · exact active (fun z => lt.2 (p.pin z))
+  have z : Origin Q t := (norm_antisymm p ot to) ▸ p.origin
+  exact ⟨t,ft,.inl ⟨z,z⟩⟩
+
+/-- Every self-adjoint scalar occurs in the unit column of either
+    table. Both preimages can be taken self-adjoint. -/
+theorem lim_columns (h : rf_law Q e o) (s : Start Q e f o) (c : lub_decided Q e f o)
+    (ft : Adjoint Q e f t t) :
+    (∃ x, Adjoint Q e f x x ∧ Dual Q e true x e t) ∧
+    (∃ y, Adjoint Q e f y y ∧ Dual Q e false y e t) := by
+  have p := s.1.spine
+  have g := Seed.moves p.incidence p.moves
+  have fe := adjoint_unit p
+  have mul := p.incidence.projective_times p.moves
+  have add := p.incidence.projective_plus p.moves
+  constructor
+  · obtain ⟨x,y,fx,xx,yx⟩ := lim_cube_root h s c ft
+    obtain ⟨v,ev⟩ := g.solve p.origin fe.1 fx.1
+    have fv := norm_fixed_gap p fe fx ev
+    exact ⟨v,fv,x,⟨v,line_pair p fv.1 fe (p.unit_right fv.1),(add _ _ _).mpr ev⟩,
+      y,(mul _ _ _).mpr xx,(mul _ _ _).mpr yx⟩
+  obtain ⟨u,fu,ut⟩ := lim_reciprocal h s ft
+  obtain ⟨x,y,fx,xx,yx⟩ := lim_cube_root h s c fu
+  obtain ⟨v,xv⟩ := g.solve p.origin fx.1 fe.1
+  have fv := norm_fixed_gap p fx fe xv
+  exact ⟨v,fv,x,⟨v,line_pair p fv.1 fe (p.unit_right fv.1),
+    (add _ _ _).mpr (g.commute p.origin xv)⟩,u,⟨y,(mul _ _ _).mpr xx,(mul _ _ _).mpr yx⟩,ut⟩
+
+#print axioms lim_reciprocal
+#print axioms lim_columns
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+/-- Transport the increasing table test to any recovered frame. -/
+theorem lim_frame (h : rf_solution Q e K L) (u : cx_frame K e R E F O) :
+    lim_table K e ↔ lim_strict R E F O := by
+  have a : DistinctAxis (Links K) e := (rf_again h).1.1
+  obtain ⟨r,s,T,d,g⟩ := u
+  apply Iff.trans _ (lim_profile_iff r s)
+  constructor
+  · rintro ⟨x,t,w⟩
+    obtain ⟨y,i⟩ := d.left x
+    have eq := s.1.spine.pin ((d.origin i).mp t)
+    exact lim_forward a s.1.axis d g (eq ▸ i : T x O) w
+  intro w
+  obtain ⟨x,i⟩ := d.right O
+  exact ⟨x,(d.origin i).mpr s.1.spine.origin,lim_forward s.1.axis a d.flip g i w⟩
+
+theorem lim_table_iff (h : rf_solution Q e K L) :
+    lim_table K e ↔ lub_test K e := by
+  obtain ⟨_,_,_,_,_,u⟩ := cx_source h
+  exact (lim_frame h u).trans ((lim_equivalence u.1 u.2.1).trans (lub_test_frame u).symm)
+
+theorem lim_necessary (h : rf_solution Q e K L) (a : lim_table K e) :
+    lim_wlpo ∧ cb_target K e := by
+  obtain ⟨_,_,_,_,_,u⟩ := cx_source h
+  have c := (lub_test_frame u).mp ((lim_table_iff h).mp a)
+  exact ⟨lim_decided_logic u.1 u.2.1 c,(cb_frame h u).mpr (lim_cube u.1 u.2.1 c)⟩
+
+theorem lim_class (h : rf_solution Q e K L) (j : rf_solution R E C D') (a : lim_table K e) :
+    lim_table C E ↔ ∃ G, Bridge (Links K) (Links C) G ∧ G e E ∧
+      ir_carry_ops G (Links K) (Links C) e E ∧ ir_carry G K C ∧ ir_carry G L D' ∧
+      ∀ i, ir_carry G (Projective.quadrance (Links K) e i) (Projective.quadrance (Links C) E i) ∧
+        ir_carry G (Projective.spread (Links K) e i) (Projective.spread (Links C) E i) :=
+  (lim_table_iff j).trans (lub_class h j ((lim_table_iff h).mp a))
+
+/-- Every possible endpoint is an actual output of both tables, even
+    on the original names. The inputs need not be the same. -/
+theorem lim_labels (h : rf_solution Q e K L) (a : lim_table K e)
+    (z : Origin (Links K) o) (b : lub_cap (Links K) e o t) :
+    (∃ x, K x e t) ∧ (∃ y, L y e t) := by
+  obtain ⟨Y,R,E,F,O,u⟩ := cx_source h
+  obtain ⟨T,d,g,k,l,_⟩ := gp_frame h u
+  obtain ⟨v,i⟩ := d.left o
+  obtain ⟨w,j⟩ := d.left t
+  have p : DistinctAxis (Links K) e := (rf_again h).1.1
+  have zo : T o O := u.2.1.1.spine.pin ((d.origin i).mp z) ▸ i
+  have cw := (lub_bridge_cap p u.2.1.1.axis d g zo j).mp b
+  have fw := ((lub_cap_iff u.1 u.2.1).mp cw).1
+  have c := (lub_test_frame u).mp ((lim_table_iff h).mp a)
+  obtain ⟨⟨x,_,kx⟩,y,_,ly⟩ := lim_columns u.1 u.2.1 c fw
+  obtain ⟨_,ix⟩ := d.right x
+  obtain ⟨_,iy⟩ := d.right y
+  exact ⟨⟨_,(k ix g j).mpr kx⟩,_,(l iy g j).mpr ly⟩
+
+#print axioms lim_frame
+#print axioms lim_table_iff
+#print axioms lim_necessary
+#print axioms lim_class
+#print axioms lim_labels
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+/-- Send each point name to the nonnegative square root of its diagonal
+    pairing in a frame. This map fixes nonnegative scalar values. -/
+def lim_size (R : Y → Y → Prop) (E F : Y) (T : X → Y → Prop) (x : X) (z : Y) :=
+  ∃ y d, T x y ∧ Projective.pairing R E y y d ∧ SquareValue R E F z ∧ Times R E F z z d
+
+theorem lim_size_self (s : Start R E F O) (a : T x z') (sz : SquareValue R E F z') :
+    lim_size R E F T x z' := by
+  have p := s.1.spine
+  have fz := norm_square_fixed p sz
+  obtain ⟨d,zz⟩ := p.product fz.1 fz.1
+  exact ⟨z',d,a,line_pair p fz.1 fz zz,sz,zz⟩
+
+theorem lim_size_batch (h : rf_law R E O) (s : Start R E F O)
+    (a : DistinctAxis Q e) (d : Bridge Q R T) (g : T e E) (fin : Batch U) :
+    Batch (fun z => ∃ x, U x ∧ lim_size R E F T x z) := by
+  have p := s.1.spine
+  apply lub_rad_send (lim_size R E F T) fin
+  intro x
+  obtain ⟨y,i⟩ := d.left x
+  obtain ⟨c,_,yy,_⟩ := pair_value p y y
+  obtain ⟨z,sz,zz⟩ := ge_root h s (diagonal_square p s.from_contact yy)
+  refine ⟨z,⟨y,c,i,yy,sz,zz⟩,?_⟩
+  rintro w ⟨u,b,j,uu,sw,ww⟩
+  obtain ⟨v,k⟩ := d.right c
+  have uc := (ir_carry_pairing a s.1.axis d g j j k).mp
+    ((ir_carry_pairing a s.1.axis d g i i k).mpr yy)
+  obtain rfl := pair_unique p uu uc
+  exact ordered_heat_root_unique p (cx_ab s) sw sz ww zz
+
+#print axioms lim_size
+#print axioms lim_size_self
+#print axioms lim_size_batch
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+/-- A new reading outside a countable schedule. It occurs in both
+    unit columns. Both its name and its radial value evade the batches. -/
+theorem lim_escape (h : rf_solution Q e K L) (c : lim_table K e)
+    (S : Nat → X → Prop) (fin : ∀ n, Batch (S n)) :
+    ∃ o x z u v, Origin (Links K) o ∧ ReadQ K o x z ∧ ReadQ L o x z ∧
+      K u e z ∧ L v e z ∧ ∀ n, ¬ S n z ∧
+        ∀ y, S n y → ¬ ReadQ K o y z ∧ ¬ ReadQ L o y z := by
+  obtain ⟨Y,R,E,F,O,w⟩ := cx_source h
+  obtain ⟨T,d,g,_,_,_,_,m,_⟩ := gp_frame_readings h w
+  obtain ⟨o,a⟩ := d.right O
+  have law := w.1
+  have s := w.2.1
+  have ax : DistinctAxis (Links K) e := (rf_again h).1.1
+  let B := fun n z => (∃ x, S n x ∧ lim_size R E F T x z) ∨
+    (∃ x y, S n x ∧ T x y ∧ Projective.quadrance R E true O y z)
+  have batch : ∀ n, Batch (B n) := by
+    intro n
+    apply cl_union (lim_size_batch law s ax d g (fin n))
+    apply lub_rad_image d m a (fin n)
+    intro x
+    obtain ⟨z,t,r,only⟩ := metric_value s.1.spine s.from_contact O x
+    exact ⟨z,⟨t,r⟩,fun _ ⟨_,j⟩ => (only _ _ j).1⟩
+  have fixed : ∀ n z, B n z → Adjoint R E F z z := by
+    rintro _ _ (⟨_,_,_,_,_,_,sz,_⟩|⟨_,_,_,_,_,q⟩)
+    · exact norm_square_fixed s.1.spine sz
+    exact (lub_rad_bounds s q).1
+  obtain ⟨A,i,read,step,_,skip⟩ := lim_avoid law s B batch fixed
+  obtain ⟨t,up,least⟩ := (lim_frame h w).mp c A i read step
+  obtain ⟨val,miss⟩ := skip t up least
+  have st := lub_cone s ((lub_radial s).mp val).2.1
+  obtain ⟨y,q⟩ := val
+  obtain ⟨x,j⟩ := d.right y
+  obtain ⟨z,k⟩ := d.right t
+  have r := (m a j k).mpr q
+  have same := (rf_again h).2.2.2.2.1
+  have zero := (d.origin a).mpr s.1.spine.origin
+  have cap : lub_cap (Links K) e o z := .inl ⟨x,((gp_frame_native h).1 _ _ _).mp r⟩
+  obtain ⟨⟨u,ku⟩,v,lv⟩ := lim_labels h c zero cap
+  refine ⟨o,x,z,u,v,zero,r,(same _ _ _).mpr r,ku,lv,?_⟩
+  intro n
+  refine ⟨fun nz => miss n (.inl ⟨z,nz,lim_size_self s k st⟩),?_⟩
+  intro b nb
+  obtain ⟨p,bp⟩ := d.left b
+  have no : ¬ ReadQ K o b z := fun bz => miss n (.inr ⟨b,p,nb,bp,(m a bp k).mp bz⟩)
+  exact ⟨no,fun l => no ((same _ _ _).mp l)⟩
+
+#print axioms lim_escape
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+/-- A legal next state can contain a new value missed by a given
+    countable schedule, including all pairs evaluated within each
+    scheduled batch. That same value occurs as a joint quadrance and
+    in both unit columns, with all witnesses in the new state. -/
+theorem lim_fresh (r : ReturnsAt K e f o) (h : rf_law (Links K) e o)
+    (c : lim_table K e) (small : Batch U) (live : ∃ x, U x)
+    (S : Nat → X → Prop) (fin : ∀ n, Batch (S n)) :
+    let L := Dual (Links K) e false
+    ∃ W x z u v, cl_larger K U W ∧ nx_stage K L U W ∧ ro_keep (Links K) U W ∧
+      W o ∧ W e ∧ W x ∧ W z ∧ W u ∧ W v ∧
+      ReadQ K o x z ∧ ReadQ L o x z ∧ K u e z ∧ L v e z ∧
+      ¬ U z ∧ ¬ nx_labels K L U z ∧
+      ∀ n, ¬ S n z ∧ ¬ nx_labels K L (S n) z ∧
+        ∀ y, S n y → ¬ ReadQ K o y z ∧ ¬ ReadQ L o y z := by
+  intro L
+  have q := rf_exist.mpr ⟨_,_,_,tn_direct h⟩
+  obtain ⟨axis,unit,_⟩ := (rf_selection q).mp (tn_direct h)
+  have b : rf_solution (Links K) e K L :=
+    (rf_selection q).mpr ⟨axis,unit,(geometry r).2.2.2,fun _ _ _ => Iff.rfl⟩
+  let A := fun n x => U x ∨ S n x
+  let B := fun n x => A n x ∨ nx_labels K L (A n) x
+  have many : ∀ n, Batch (B n) := by
+    intro n
+    have a := cl_union small (fin n)
+    exact cl_union a (nx_finite (nx_partner r) a)
+  obtain ⟨p,x,z,u,v,zero,read,other,ku,lv,miss⟩ := lim_escape b c B many
+  have eq := r.spine.pin zero
+  subst p
+  have keep : ∀ n V, (∀ a, V a → A n a) → ¬ nx_labels K L V z := by
+    rintro n V inc (⟨a,b,ha,hb,k⟩|⟨a,b,ha,hb,l⟩)
+    · exact (miss n).1 (.inr (.inl ⟨a,b,inc a ha,inc b hb,k⟩))
+    exact (miss n).1 (.inr (.inr ⟨a,b,inc a ha,inc b hb,l⟩))
+  obtain ⟨W,l,n,k,t⟩ := lub_extend r h small live
+    (Release.insert o (Release.insert e (Release.insert x (Release.insert z
+      (Release.insert u (Release.single v))))))
+  refine ⟨W,x,z,u,v,l,n,k,t _ (.inr rfl),t _ (.inl (.inr rfl)),t _ (.inl (.inl (.inr rfl))),
+    t _ (.inl (.inl (.inl (.inr rfl)))),t _ (.inl (.inl (.inl (.inl (.inr rfl))))),
+    t _ (.inl (.inl (.inl (.inl (.inl rfl))))),read,other,ku,lv,
+    fun hit => (miss 0).1 (.inl (.inl hit)),keep 0 U (fun _ a => .inl a),?_⟩
+  exact fun m => ⟨fun hit => (miss m).1 (.inl (.inr hit)),keep m (S m) (fun _ a => .inr a),
+    fun y hy => (miss m).2 y (.inl (.inr hy))⟩
+
+#print axioms lim_fresh
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+variable {S : Nat → X → Prop}
+
+/-- A point that agrees with the whole sequence on the designated probes. -/
+def lim_agrees (Q : X → X → Prop) (e o : X) (S : Nat → X → Prop) (U : X → Prop) (a : X) :=
+  ∀ b, U b → lub_cap Q e o b →
+    (NormTest Q e a b ↔ ∀ n z, S n z → NormTest Q e z b)
+
+/-- On a plane covered by finite stages one can arrange that all probes
+    read at stage n settle by reading n+1. A single returning value matching
+    the answers for the whole plane is impossible. -/
+theorem lim_break (h : rf_law Q e o) (s : Start Q e f o) (A : Nat → X → Prop)
+    (fin : ∀ n, Batch (A n)) (all : ∀ x, ∃ n, A n x) :
+    ∃ S : Nat → X → Prop, lim_sequence S ∧
+      (∀ n z, S n z → ∃ x, Projective.quadrance Q e true o x z) ∧
+      (∀ n z w, S n z → S (n+1) w → NormLess Q e z w) ∧
+      (∀ n x b, A n x → Projective.quadrance Q e true o x b →
+        ∀ m, n < m → ∀ z, S m z →
+          (NormTest Q e z b ↔ ∀ j w, S j w → NormTest Q e w b)) ∧
+      ¬ ∃ a, lub_cap Q e o a ∧ lim_agrees Q e o S (fun _ => True) a := by
+  have p := s.1.spine
+  have test := norm_test p s.from_contact
+  let B := fun n z => ∃ x, A n x ∧ Projective.quadrance Q e true o x z
+  have fixed : ∀ n z, B n z → Adjoint Q e f z z := by
+    rintro _ _ ⟨_,_,_,g⟩
+    exact (lub_rad_bounds s g).1
+  obtain ⟨S,i,read,step,side,gap⟩ := lim_avoid h s B (fun n => lub_rad_batch s (fin n)) fixed
+  have fix := fun n z x => ((lub_radial s).mp (read n z x)).1
+  have mono := fun n z w x y => lub_le s (step n z w x y)
+  refine ⟨S,i,read,step,?_,?_⟩
+  · intro n x b nx q m lt z zm
+    refine ⟨?_,fun u => u m z zm⟩
+    intro zb j w wj
+    rcases side n b ⟨x,nx,q⟩ with ⟨u,hu,bu⟩|⟨v,up,vb⟩
+    · have uz := lim_scale_mono s i fix mono lt hu zm
+      exact False.elim (lub_absurd s bu (norm_trans p s.from_contact uz ((test _ _).mp zb)))
+    exact (test w b).mpr (norm_trans p s.from_contact (up.2 w ⟨j,wj⟩) (lub_le s vb))
+  rintro ⟨a,ca,agree⟩
+  obtain ⟨fa,_,ae⟩ := (lub_cap_iff h s).mp ca
+  have bound : lub_upper Q e f (fun z => ∃ n, S n z) a := by
+    have self := (agree a True.intro ca).mp ((test a a).mpr (norm_refl p fa.1))
+    exact ⟨fa,fun z ⟨n,nz⟩ => (test z a).mp (self n z nz)⟩
+  have least : ∀ b, lub_upper Q e f (fun z => ∃ n, S n z) b → NormBelow Q e f a b := by
+    rintro b ⟨fb,ub⟩
+    rcases lub_total h s fb (adjoint_unit p) with be|eb
+    · obtain ⟨z,hz,_⟩ := i 0
+      have ob := norm_trans p s.from_contact ((lub_radial s).mp (read 0 z hz)).2.1 (ub z ⟨0,hz⟩)
+      have cb := (lub_cap_iff h s).mpr ⟨fb,ob,be⟩
+      exact (test a b).mp ((agree b True.intro cb).mpr fun j w jw => (test w b).mpr (ub w ⟨j,jw⟩))
+    exact norm_trans p s.from_contact ae eb
+  obtain ⟨⟨x,q⟩,miss⟩ := gap a bound least
+  obtain ⟨n,nx⟩ := all x
+  exact miss n ⟨x,nx,q⟩
+
+#print axioms lim_agrees
+#print axioms lim_break
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+/-- Combining finitely many stabilization indices needs no infinite
+    choice of points or a decidability test on the entire plane. -/
+theorem lim_together {P : Nat → X → Prop} {W : X → Prop}
+    (event : ∀ z, W z → ∃ n, ∀ m, n ≤ m → P m z)
+    (fin : Batch U) (cap : ∀ z, U z → W z) :
+    ∃ n, ∀ m, n ≤ m → ∀ z, U z → P m z := by
+  obtain ⟨S,finite,same⟩ := fin
+  have r : (∀ z, S z → W z) → ∃ n, ∀ m, n ≤ m → ∀ z, S z → P m z := by
+    refine finite (fun A => (∀ z, A z → W z) → ∃ n, ∀ m, n ≤ m → ∀ z, A z → P m z) ?_ ?_
+    · exact fun _ => ⟨0,fun _ _ _ no => False.elim no⟩
+    intro A a ih ok
+    obtain ⟨n,hn⟩ := ih (fun z t => ok z (.inl t))
+    obtain ⟨k,hk⟩ := event a (ok a (.inr rfl))
+    refine ⟨n+k,?_⟩
+    rintro m le z (h|rfl)
+    · exact hn m (Nat.le_trans (Nat.le_add_right n k) le) z h
+    exact hk m (Nat.le_trans (Nat.le_add_left k n) le)
+  obtain ⟨n,hn⟩ := r (fun z a => cap z ((same z).mpr a))
+  exact ⟨n,fun m l z b => hn m l z ((same z).mp b)⟩
+
+/-- Every finite list of comparison probes eventually gets exactly its
+    final answers from one and the same realized reading, at every later
+    stage. No admissible endpoint gets the final answers on all probes. -/
+theorem lim_finite (h : rf_law Q e o) (s : Start Q e f o) (A : Nat → X → Prop)
+    (fin : ∀ n, Batch (A n)) (all : ∀ x, ∃ n, A n x) :
+    ∃ S : Nat → X → Prop, lim_sequence S ∧
+      (∀ n z, S n z → ∃ x, Projective.quadrance Q e true o x z) ∧
+      (∀ n z w, S n z → S (n+1) w → NormLess Q e z w) ∧
+      (∀ U, Batch U → (∀ b, U b → lub_cap Q e o b) →
+        ∃ n, ∀ m, n ≤ m → ∀ a, S m a → lim_agrees Q e o S U a) ∧
+      ¬ ∃ a, lub_cap Q e o a ∧ lim_agrees Q e o S (fun _ => True) a := by
+  obtain ⟨S,i,read,step,settle,no⟩ := lim_break h s A fin all
+  refine ⟨S,i,read,step,?_,no⟩
+  let P := fun n b => ∀ z, S n z →
+    (NormTest Q e z b ↔ ∀ j w, S j w → NormTest Q e w b)
+  have event : ∀ b, lub_cap Q e o b → ∃ n, ∀ m, n ≤ m → P m b := by
+    rintro b (⟨x,q⟩|⟨eb,_⟩)
+    · obtain ⟨k,kx⟩ := all x
+      exact ⟨k+1,fun m lt => settle k x b kx q m lt⟩
+    have p := s.1.spine
+    have test := norm_test p s.from_contact
+    have yes : ∀ j w, S j w → NormTest Q e w b := by
+      intro j w jw
+      have we := lub_le s ((lub_radial s).mp (read j w jw)).2.2
+      exact (test w b).mpr (norm_trans p s.from_contact we ((test _ _).mp eb))
+    exact ⟨0,fun m _ z hz => ⟨fun _ => yes,fun _ => yes m z hz⟩⟩
+  intro U small cap
+  obtain ⟨n,update⟩ := lim_together event small cap
+  exact ⟨n,fun m le z hz b u _ => update m le b u z hz⟩
+
+#print axioms lim_together
+#print axioms lim_finite
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+/-- Each finite probe batch receives its final answers from a reading
+    realized at a finite state. Its input, output and all the probes
+    then persist. No single value answers every probe. -/
+def lim_failure (K L : X → X → X → Prop) (e o : X) (A : Nat → X → Prop) :=
+  ∃ S : Nat → X → Prop, lim_sequence S ∧
+    (∀ n z, S n z → ∃ x, ReadQ K o x z ∧ ReadQ L o x z) ∧
+    (∀ n z w, S n z → S (n+1) w → NormLess (Links K) e z w) ∧
+    (∀ U, Batch U → (∀ b, U b → lub_cap (Links K) e o b) →
+      ∃ n a x m, S n a ∧ ReadQ K o x a ∧ ReadQ L o x a ∧
+        lim_agrees (Links K) e o S U a ∧
+        ∀ j, m ≤ j → A j o ∧ A j e ∧ A j x ∧ A j a ∧ ∀ b, U b → A j b) ∧
+    ¬ ∃ a, lub_cap (Links K) e o a ∧ lim_agrees (Links K) e o S (fun _ => True) a
+
+theorem lim_history {A : Nat → X → Prop} (j : cu_history K L e f o A) :
+    lim_failure K L e o A := by
+  have h := j.2.2.2.1
+  obtain ⟨fin,all⟩ := lub_coverage j
+  obtain ⟨S,i,read,step,yes,no⟩ := lim_finite j.2.1 j.2.2.1 A fin all
+  obtain ⟨k,_,l,_⟩ := gp_frame_native h
+  have both : ∀ n z, S n z → ∃ x, ReadQ K o x z ∧ ReadQ L o x z := by
+    intro n z nz
+    obtain ⟨x,q⟩ := read n z nz
+    exact ⟨x,(k _ _ _).mpr q,(l _ _ _).mpr q⟩
+  refine ⟨S,i,both,step,?_,no⟩
+  intro U small cap
+  obtain ⟨n,ok⟩ := yes U small cap
+  obtain ⟨a,na,_⟩ := i n
+  obtain ⟨x,q,t⟩ := both n a na
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,cover,_⟩ := j
+  obtain ⟨m,later⟩ := cover _ (Release.insert o (Release.insert e
+    (Release.insert x (Release.insert a small))))
+  refine ⟨n,a,x,m,na,q,t,ok n (Nat.le_refl n) a na,?_⟩
+  intro j le
+  have p := later j le
+  exact ⟨p _ (.inr rfl),p _ (.inl (.inr rfl)),p _ (.inl (.inl (.inr rfl))),
+    p _ (.inl (.inl (.inl (.inr rfl)))),fun _ u => p _ (.inl (.inl (.inl (.inl u))))⟩
+
+#print axioms lim_failure
+#print axioms lim_history
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+/-- On two readings, sequential completeness is exactly weak limited
+    omniscience. The initial zero ensures the set of terms is inhabited. -/
+theorem lim_binary (h : rf_law Q e o) (s : Start Q e f o)
+    (ax : Adjoint Q e f x x) (ox : NormLess Q e o x) :
+    lim_wlpo ↔ ∀ P : Nat → Prop, (∀ n, P n ∨ ¬ P n) →
+      ∃ a, lub_upper Q e f (lub_binary o x (∃ n, P n)) a ∧
+        ∀ b, lub_upper Q e f (lub_binary o x (∃ n, P n)) b → NormBelow Q e f a b := by
+  constructor
+  · intro w P dec
+    apply (lub_binary_iff h s ax ox _).mpr
+    exact (w P dec).elim (fun no => .inl (fun ⟨n,p⟩ => no n p))
+      (fun yes => .inr (fun no => yes (fun n p => no ⟨n,p⟩)))
+  intro f P dec
+  exact ((lub_binary_iff h s ax ox _).mp (f P dec)).elim
+    (fun no => .inl (fun n p => no ⟨n,p⟩))
+    (fun yes => .inr (fun no => yes (fun ⟨n,p⟩ => no n p)))
+
+/-- Derive the logical consequence without any listing of the generated
+    scalars, using only the tests on compact readings. -/
+theorem lim_strict_logic (h : rf_law Q e o) (s : Start Q e f o)
+    (r : lim_strict Q e f o) : lim_wlpo := by
+  obtain ⟨x,fx,ox,_⟩ := lub_nest_half s
+  apply (lim_binary h s fx ox).mpr
+  intro P dec
+  let S : Nat → X → Prop := fun n y => match n with
+    | 0 => y=o
+    | m+1 => (P m ∧ y=x) ∨ (¬ P m ∧ y=o)
+  have seq : lim_sequence S := by
+    intro n
+    cases n with
+    | zero => exact ⟨o,rfl,fun _ a => a⟩
+    | succ n =>
+      rcases dec n with t|u
+      · exact ⟨x,.inl ⟨t,rfl⟩,fun _ a => (Or.resolve_right a (fun p => p.1 t)).2⟩
+      exact ⟨o,.inr ⟨u,rfl⟩,fun _ a => (Or.resolve_left a (fun p => u p.1)).2⟩
+  have image (z : X) : (∃ n, S n z) ↔ lub_binary o x (∃ n, P n) z := by
+    constructor
+    · rintro ⟨n,t⟩
+      cases n with
+      | zero => exact .inl t
+      | succ i => exact Or.elim t (fun p => .inr ⟨p.2,i,p.1⟩) (fun p => .inl p.2)
+    exact fun | .inl a => ⟨0,a⟩ | .inr ⟨a,n,t⟩ => ⟨n+1,.inl ⟨t,a⟩⟩
+  have eq (z : X) : lub_upper Q e f (fun y => ∃ n, S n y) z ↔
+      lub_upper Q e f (lub_binary o x (∃ n, P n)) z :=
+    and_congr Iff.rfl (forall_congr' fun y => imp_congr (image y) Iff.rfl)
+  have fixed : ∀ n z, S n z → Adjoint Q e f z z := by
+    intro n z t
+    rcases (image z).mp ⟨n,t⟩ with rfl|⟨rfl,_⟩
+    · exact adjoint_zero s.1.spine
+    exact fx
+  obtain ⟨a,up,least⟩ := lim_recover h s (lim_weaken h s r) S seq fixed
+    ⟨x,(eq x).mpr (lub_binary_bound s fx ox _)⟩
+  exact ⟨a,(eq a).mp up,fun b ub => least b ((eq b).mpr ub)⟩
+
+#print axioms lim_binary
+#print axioms lim_strict_logic
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+/-- Ask only for reproduction of profiles whose complete answer at
+    every individual probe has already been decided. -/
+def lim_checked (Q : X → X → Prop) (e o : X) :=
+  ∀ S : Nat → X → Prop,
+    (∀ n z, S n z → ∃ x, Projective.quadrance Q e true o x z) →
+    (∀ n, ∃ z, S n z ∧ ∀ w, S n w → NormTest Q e w z) →
+    (∀ n z, S n z → S (n+1) z) →
+    (∀ n, ∃ z, S (n+1) z ∧ ∀ w, S n w → ¬ NormTest Q e z w) →
+    (∀ b, lub_cap Q e o b → (∀ n z, S n z → NormTest Q e z b) ∨
+      ¬ (∀ n z, S n z → NormTest Q e z b)) →
+    ∃ a, lub_cap Q e o a ∧ ∀ b, lub_cap Q e o b →
+      (NormTest Q e a b ↔ ∀ n z, S n z → NormTest Q e z b)
+
+def lim_ready (K : X → X → X → Prop) (e : X) :=
+  ∃ o, Origin (Links K) o ∧ lim_checked (Links K) e o
+
+theorem lim_or_all (w : lim_wlpo) (P : Nat → Prop) (dec : ∀ n, P n ∨ ¬ P n) :
+    (∀ n, P n) ∨ ¬ (∀ n, P n) := by
+  have d : ∀ n, (¬ P n) ∨ ¬ ¬ P n := by
+    intro n
+    exact (dec n).elim (fun a => .inr (fun no => no a)) Or.inl
+  rcases w _ d with yes|no
+  · exact .inl fun n => (dec n).resolve_right (yes n)
+  exact .inr fun ok => no (fun n bad => bad (ok n))
+
+theorem lim_decide (h : rf_solution Q e K L) (z : Origin (Links K) o)
+    (a : lub_cap (Links K) e o x) (b : lub_cap (Links K) e o y) :
+    NormTest (Links K) e x y ∨ ¬ NormTest (Links K) e x y := by
+  obtain ⟨Y,R,E,F,O,u⟩ := cx_source h
+  obtain ⟨law,s,T,d,g⟩ := u
+  obtain ⟨v,i⟩ := d.left o
+  obtain ⟨X₁,j⟩ := d.left x
+  obtain ⟨X₂,k⟩ := d.left y
+  have ax : DistinctAxis (Links K) e := (rf_again h).1.1
+  have zo : T o O := s.1.spine.pin ((d.origin i).mp z) ▸ i
+  have fx := ((lub_cap_iff law s).mp ((lub_bridge_cap ax s.1.axis d g zo j).mp a)).1
+  have fy := ((lub_cap_iff law s).mp ((lub_bridge_cap ax s.1.axis d g zo k).mp b)).1
+  have eq := (lub_bridge_norm ax s.1.axis d g j k).trans (norm_test s.1.spine s.from_contact _ _)
+  exact (lub_decide_le law s fx fy).elim (fun t => .inl (eq.mpr t)) (fun t => .inr (fun p => t (eq.mp p)))
+
+theorem lim_trans (h : rf_solution Q e K L) (xy : NormTest (Links K) e x y)
+    (yz : NormTest (Links K) e y z) : NormTest (Links K) e x z := by
+  obtain ⟨_,_,_,_,_,_,s,T,d,g⟩ := cx_source h
+  have ax : DistinctAxis (Links K) e := (rf_again h).1.1
+  obtain ⟨_,i⟩ := d.left x
+  obtain ⟨_,j⟩ := d.left y
+  obtain ⟨_,k⟩ := d.left z
+  have test := norm_test s.1.spine s.from_contact
+  exact (lub_bridge_norm ax s.1.axis d g i k).mpr ((test _ _).mpr
+    (norm_trans s.1.spine s.from_contact
+      ((test _ _).mp ((lub_bridge_norm ax s.1.axis d g i j).mp xy))
+      ((test _ _).mp ((lub_bridge_norm ax s.1.axis d g j k).mp yz))))
+
+/-- Separate deciding all upper tests from representing those answers
+    by one value. The choice of origin is internal to the table. -/
+theorem lim_split (h : rf_solution Q e K L) :
+    lim_table K e ↔ lim_ready K e ∧ lim_wlpo := by
+  constructor
+  · intro c
+    obtain ⟨_,_,_,_,_,u⟩ := cx_source h
+    have w := lim_strict_logic u.1 u.2.1 ((lim_frame h u).mp c)
+    obtain ⟨o,z,p⟩ := c
+    exact ⟨⟨o,z,fun S a b d g _ => p S a b d g⟩,w⟩
+  rintro ⟨⟨o,z,p⟩,w⟩
+  refine ⟨o,z,?_⟩
+  intro S read top keep grow
+  refine p S read top keep grow ?_
+  intro b cb
+  apply lim_or_all w
+  intro n
+  obtain ⟨x,hx,ub⟩ := top n
+  rcases lim_decide h z (.inl (read n x hx)) cb with yes|no
+  · exact .inl (fun v hv => lim_trans h (ub v hv) yes)
+  exact .inr (fun all => no (all x hx))
+
+theorem lim_full_split (h : rf_solution Q e K L) :
+    lub_table K e ↔ lim_ready K e ∧ (∀ P : Prop, ¬ P ∨ ¬ ¬ P) := by
+  apply (lub_logic_split h).trans
+  constructor
+  · rintro ⟨t,w⟩
+    exact ⟨((lim_split h).mp ((lim_table_iff h).mpr t)).1,w⟩
+  rintro ⟨r,w⟩
+  have p : lim_wlpo := by
+    intro P _
+    rcases w (∃ n, P n) with no|yes
+    · exact .inl (fun i pi => no ⟨i,pi⟩)
+    exact .inr (fun none => yes (fun ⟨i,pi⟩ => none i pi))
+  exact ⟨(lim_table_iff h).mp ((lim_split h).mpr ⟨r,p⟩),w⟩
+
+#print axioms lim_checked
+#print axioms lim_ready
+#print axioms lim_or_all
+#print axioms lim_decide
+#print axioms lim_trans
+#print axioms lim_split
+#print axioms lim_full_split
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+/-- Express a full answer as one and the same entry value in both
+    unit columns, tested against every admissible upper probe. -/
+def lim_joint (K L : X → X → X → Prop) (e : X) :=
+  ∃ o, Origin (Links K) o ∧
+  ∀ S : Nat → X → Prop,
+    (∀ n z, S n z → ∃ x, Projective.quadrance (Links K) e true o x z) →
+    (∀ n, ∃ z, S n z ∧ ∀ w, S n w → NormTest (Links K) e w z) →
+    (∀ n z, S n z → S (n+1) z) →
+    (∀ n, ∃ z, S (n+1) z ∧ ∀ w, S n w → ¬ NormTest (Links K) e z w) →
+    ∃ a x y, K x e a ∧ L y e a ∧ lub_cap (Links K) e o a ∧ ∀ b, lub_cap (Links K) e o b →
+      (NormTest (Links K) e a b ↔ ∀ n z, S n z → NormTest (Links K) e z b)
+
+theorem lim_joint_iff (h : rf_solution Q e K L) :
+    lim_joint K L e ↔ lim_table K e := by
+  constructor
+  · rintro ⟨o,z,all⟩
+    refine ⟨o,z,?_⟩
+    intro S r p u g
+    obtain ⟨a,_,_,_,_,ca,t⟩ := all S r p u g
+    exact ⟨a,ca,t⟩
+  intro c
+  obtain ⟨o,z,all⟩ := c
+  refine ⟨o,z,?_⟩
+  intro S r p u g
+  obtain ⟨a,ca,t⟩ := all S r p u g
+  obtain ⟨⟨x,k⟩,y,l⟩ := lim_labels h ⟨o,z,all⟩ z ca
+  exact ⟨a,x,y,k,l,ca,t⟩
+
+/-- Even the part of the test with the individual answers supplied is
+    refuted by each exhaustive history. No logical principle is used. -/
+theorem lim_unready {A : Nat → X → Prop} (j : cu_history K L e f o A) :
+    ¬ lim_ready K e := by
+  rintro ⟨v,z,ready⟩
+  have h := j.2.2.2.1
+  have s := j.2.2.1
+  have eq := s.1.spine.pin z
+  subst v
+  obtain ⟨S,i,read,step,finite,no⟩ := lim_history j
+  have val : ∀ n z, S n z → ∃ x, Projective.quadrance (Links K) e true o x z := by
+    intro n w nw
+    obtain ⟨x,k,_⟩ := read n w nw
+    exact ⟨x,((gp_frame_native h).1 _ _ _).mp k⟩
+  obtain ⟨B,vals,top,keep,grow,same⟩ := lim_prefix s S i val step
+  have decide : ∀ b, lub_cap (Links K) e o b →
+      (∀ n z, B n z → NormTest (Links K) e z b) ∨
+      ¬ (∀ n z, B n z → NormTest (Links K) e z b) := by
+    intro b cb
+    obtain ⟨n,a,_,_,na,_,_,good,_⟩ := finite _ (Release.single b) (fun _ t => t.symm ▸ cb)
+    have equiv := (good b rfl cb).trans (same b).symm
+    exact (lim_decide h z (.inl (val n a na)) cb).elim
+      (fun t => .inl (equiv.mp t)) (fun t => .inr (fun u => t (equiv.mpr u)))
+  obtain ⟨a,ca,answer⟩ := ready B vals top keep grow decide
+  exact no ⟨a,ca,fun b _ cb => (answer b cb).trans (same b)⟩
+
+theorem lim_two :
+    ∃ (X Y : Type) (K L : X → X → X → Prop) (C D : Y → Y → Y → Prop)
+      (e f o : X) (E F O : Y) (S : Nat → X → Prop) (A : Nat → Y → Prop),
+      cu_history K L e f o S ∧ cu_history C D E F O A ∧
+      ¬ cb_target K e ∧ cb_target C E ∧
+      lim_failure K L e o S ∧ lim_failure C D E O A ∧ ¬ lim_ready K e ∧ ¬ lim_ready C E := by
+  obtain ⟨X,Y,K,L,C,D,e,f,o,E,F,O,S,A,h,k,miss,hit,_⟩ := lub_counter
+  exact ⟨X,Y,K,L,C,D,e,f,o,E,F,O,S,A,h,k,miss,hit,lim_history h,lim_history k,lim_unready h,lim_unready k⟩
+
+#print axioms lim_joint
+#print axioms lim_joint_iff
+#print axioms lim_unready
+#print axioms lim_two
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 20000
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane OrbitPlane.Polar OrbitPlane.Polar.Reproduction
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Direction Generation Continuity AreaLaw
+open NativeIncidencePlane (Origin Radial Grid Plus Times)
+open PencilMoves (zero_axis product_axis)
+
+variable {X : Type} {K : X → X → X → Prop} {Q : X → X → Prop}
+variable {e f o a b c d h i j k l m x y z w u v t : X}
+
+open NativeIncidenceDiagram (Area)
+
+open MotionTest Fibres ContactsTest Readings Probes
+open RootCell Cycle ScriptLimit OrbitTest SymmetryTest RankTest ReflectionTest
+open Release RayCycle RowsTurn Temperature Ordered PolarCode
+open NativeIncidencePlane (Power Same)
+open EdgeTest
+
+open Positive ScriptSign
+open ReversalAxis
+variable {D : X → X → Prop}
+
+variable {M N : X → X → Prop}
+
+
+variable {L : X → X → X → Prop}
+variable {s n g : X}
+
+
+variable {A B : X → X → X → X → Prop} {r q : X}
+
+variable {Y : Type} {R : Y → Y → Prop} {T : X → Y → Prop}
+variable {E F O I J : Y} {U : X → Prop} {V : Y → Prop}
+variable {x' y' z' a' b' c' d' u' v' w' k' l' r' t' q' : Y}
+variable {C D' : Y → Y → Y → Prop}
+
+/-- The conditional comparison, logical cost, return of the doubled
+    unit and the finite recording rules on the two actual tables. -/
+theorem lim_record (h : rf_solution Q e K L) (n m : Nat) :
+    fold_record K n (fold_record L m
+      (Agree K (Dual Q e true) ∧ Agree L (Dual Q e false) ∧
+       (lim_table K e ↔ lim_ready K e ∧ lim_wlpo) ∧
+       (lim_joint K L e ↔ lim_table K e) ∧
+       (lim_table K e → cb_target K e) ∧
+       (∀ (Y : Type) (R : Y → Y → Prop) (E : Y) C D, rf_solution R E C D → lim_table K e →
+         (lim_table C E ↔ ∃ G : X → Y → Prop, (∀ x, ∃ y, G x y) ∧
+            (∀ y, ∃ x, G x y) ∧ ir_carry G K C ∧ ir_carry G L D)) ∧
+       (∀ j P, (fold_record K j P ↔ P) ∧ (fold_record L j P ↔ P)))) := by
+  have fold := po_fold (ev_solution_iff.mp (rf_solution_iff.mp h))
+  obtain ⟨_,_,a,b⟩ := (rf_selection (rf_exist.mpr ⟨e,K,L,h⟩)).mp h
+  refine (fold n _).1.mpr ((fold m _).2.mpr ⟨a,b,lim_split h,lim_joint_iff h,
+    fun c => (lim_necessary h c).2,?_,fold⟩)
+  intro Y R E C D j t
+  constructor
+  · intro u
+    obtain ⟨G,d,_,_,k,l,_⟩ := (lim_class h j t).mp u
+    exact ⟨G,d.left,d.right,k,l⟩
+  rintro ⟨G,i,p,k,_⟩
+  exact (lim_table_iff j).mpr ((lub_one h j ((lim_table_iff h).mp t)).mpr ⟨G,i,p,k⟩)
+
+#print axioms lim_record
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint
+
+
+/-! Construct a new, empty kernel environment for each family of proofs.
+Collect the subterms from the source environment, which is discarded as
+a source of typing judgments when replay starts. Reject all axiom,
+quotient, partial and unsafe declarations. The kernel itself regenerates
+the constructors and recursors. The audit compares the requested ones.
+-/
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+open Lean
+
+private def named (ns : List Name) : Json :=
+  toJson ((ns.toArray.qsort Name.lt).map Name.toString)
+
+/- The elaborator normalizes private names from different modules to
+the same short name. Submit directly to the type-checking kernel with
+the original full names, including all private module components. -/
+private def checkKernel (input : Std.HashMap Name ConstantInfo) (start : Environment) :
+    IO Environment := do
+  let mut pending : Array (Name × NameSet × Declaration) := #[]
+  for (n, c) in input.toList do
+    let mut deps := c.getUsedConstantsAsSet
+    let decl : Declaration ← match c with
+      | .thmInfo v => pure (.thmDecl v)
+      | .defnInfo v => pure (.defnDecl v)
+      | .opaqueInfo v => pure (.opaqueDecl v)
+      | .inductInfo v => do
+        if v.all.head? != some n then continue
+        deps := {}
+        let mut types := #[]
+        for name in v.all do
+          let info := input[name]!.inductiveVal!
+          let mut ctors := #[]
+          for dep in info.type.getUsedConstants do deps := deps.insert dep
+          for key in info.ctors do
+            let typ := input[key]!.type
+            for dep in typ.getUsedConstants do deps := deps.insert dep
+            ctors := ctors.push ({ name := key, type := typ } : Constructor)
+          types := types.push ({ name, type := info.type, ctors := ctors.toList } : InductiveType)
+        for name in v.all do deps := deps.erase name
+        pure (.inductDecl v.levelParams v.numParams types.toList false)
+      | .ctorInfo _ | .recInfo _ => continue
+      | _ => throw (IO.userError s!"Unsupported {n}")
+    pending := pending.push (n, deps, decl)
+  let mut k := start.toKernelEnv
+  while !pending.isEmpty do
+    let mut todo := #[]
+    for (n, deps, decl) in pending do
+      if deps.toList.all (fun m => (k.find? m).isSome) then
+        match k.addDeclCore 0 decl none with
+        | .ok after => k := after
+        | .error ex => throw (IO.userError s!"Kernel rejected {n}: {← ex.toMessageData {} |>.toString}")
+      else
+        todo := todo.push (n, deps, decl)
+    if todo.size == pending.size then
+      for (n, deps, decl) in todo do
+        if let .inductDecl .. := decl then
+          IO.println s!"Blocked {n} on {deps.toList.filter (fun m => (k.find? m).isNone)}"
+      throw (IO.userError s!"Unresolved kernel dependencies for {todo[0]!.1} ({todo.size} pending)")
+    pending := todo
+  return Environment.ofKernelEnv k
+
+private def kindOf : ConstantInfo → String
+  | .thmInfo _ => "theorem"
+  | .defnInfo _ => "definition"
+  | .inductInfo _ => "inductive"
+  | .ctorInfo _ => "constructor"
+  | .recInfo _ => "recursor"
+  | .axiomInfo _ => "axiom"
+  | .quotInfo _ => "quotient"
+  | .opaqueInfo _ => "opaque"
+
+private def source? (env : Environment) (n : Name) : Option Name := do
+  let some i := env.getModuleIdxFor? n |
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_listing, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_wlpo, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_sequence, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_rise].any (fun p => p.isPrefixOf n) then some `ReturnLimitBase else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_codes].any (fun p => p.isPrefixOf n) then some `ReturnLimitListing else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_logic_search, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_logic_test, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_logic_floor, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_logic].any (fun p => p.isPrefixOf n) then some `ReturnLimitLogic else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_bounds_decide, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_bounds_zero, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_bounds].any (fun p => p.isPrefixOf n) then some `ReturnLimitBounds else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_peak, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_peak_monotone, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_peak_fixed, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_peak_exists, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_recover, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_filter_listing, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_from_rise].any (fun p => p.isPrefixOf n) then some `ReturnLimitRecover else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_strict, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_scale_mono, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_scale_lt, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_scale].any (fun p => p.isPrefixOf n) then some `ReturnLimitScale else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_plus, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_subtract].any (fun p => p.isPrefixOf n) then some `ReturnLimitSum else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_avoid_strict, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_avoid].any (fun p => p.isPrefixOf n) then some `ReturnLimitAvoid else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_weaken, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_decided_logic, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_equivalence, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_rise_iff].any (fun p => p.isPrefixOf n) then some `ReturnLimitStrict else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_profile, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_table, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_forward].any (fun p => p.isPrefixOf n) then some `ReturnLimitProfiles else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_reproduce, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_prefix, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_profile_iff].any (fun p => p.isPrefixOf n) then some `ReturnLimitReturn else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_cube_mono, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_cube_unit, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_cube_step].any (fun p => p.isPrefixOf n) then some `ReturnLimitCubeOrder else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_cube_cut, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_cube_positive, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_cube_nonneg, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_cube_root, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_cube].any (fun p => p.isPrefixOf n) then some `ReturnLimitCube else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_reciprocal, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_columns].any (fun p => p.isPrefixOf n) then some `ReturnLimitColumn else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_frame, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_table_iff, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_necessary, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_class, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_labels].any (fun p => p.isPrefixOf n) then some `ReturnLimitTable else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_size, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_size_self, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_size_batch].any (fun p => p.isPrefixOf n) then some `ReturnLimitSize else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_escape].any (fun p => p.isPrefixOf n) then some `ReturnLimitEscape else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_fresh].any (fun p => p.isPrefixOf n) then some `ReturnLimitGrowth else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_agrees, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_break].any (fun p => p.isPrefixOf n) then some `ReturnLimitBreak else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_together, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_finite].any (fun p => p.isPrefixOf n) then some `ReturnLimitFinite else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_failure, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_history].any (fun p => p.isPrefixOf n) then some `ReturnLimitHistory else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_binary, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_strict_logic].any (fun p => p.isPrefixOf n) then some `ReturnLimitBinary else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_checked, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_ready, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_or_all, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_decide, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_trans, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_split, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_full_split].any (fun p => p.isPrefixOf n) then some `ReturnLimitSplit else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_joint, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_joint_iff, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_unready, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_two].any (fun p => p.isPrefixOf n) then some `ReturnLimitJoint else
+    if [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_record].any (fun p => p.isPrefixOf n) then some `ReturnLimitRecord else
+    none
+  return env.header.moduleNames[i]!
+
+private def allowedEnergy : List Name := []
+
+private def forbidden (n : Name) : Bool :=
+  n.toString.startsWith "Mathlib" || n.toString.startsWith "Drk" || n == `sorryAx
+
+private def directRoot := `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_split
+
+private def forbiddenDirect (n : Name) : Bool :=
+  let u := privateToUserName n
+  [`Classical.choice, `Quot.sound, `propext,
+   `Concise.FieldModel, `Concise.ClaudeModel].any (fun p => p.isPrefixOf u)
+
+/- A module can occur on the import path without contributing to a proof.
+Check the actual owner of every constant in the transitive closure, including
+private helpers and declarations whose namespace spans multiple modules. -/
+private def collectChecked (env : Environment) (roots : List Name) (blocked : Array Name)
+    (direct : Bool) : IO (Std.HashMap Name ConstantInfo × NameSet) := do
+  let mut closure : CollectAxioms.State := {}
+  for r in roots do
+    let (_, next) := ((CollectAxioms.collect r).run env).run closure
+    unless next.axioms.isEmpty do throw (IO.userError s!"Axioms in {r}: {next.axioms}")
+    closure := next
+  let mut input : Std.HashMap Name ConstantInfo := {}
+  let mut owners : NameSet := {}
+  for n in closure.visited.toList do
+    let some c := env.checked.get.find? n | throw (IO.userError s!"Missing {n}")
+    let some m := source? env n | throw (IO.userError s!"Unknown source module for {n}")
+    if m.toString.startsWith "Energy" || [`thermal.ThermalUnit, `thermal.ReturnBudget].contains m then
+      throw (IO.userError s!"Unexpected energy law {n} from {m}")
+    if blocked.contains m || forbidden m then
+      throw (IO.userError s!"Rejected dependency {n} from module {m}")
+    if direct && forbiddenDirect n then
+      throw (IO.userError s!"Rejected direct selection dependency {n} from module {m}")
+    owners := owners.insert m
+    if forbidden n || c.isAxiom || c.isUnsafe || c.isPartial then
+      throw (IO.userError s!"Rejected dependency {n}")
+    if let .quotInfo _ := c then throw (IO.userError s!"Quotient primitive {n}")
+    input := input.insert n c
+  return (input, owners)
+
+private def moduleList (path : String) : IO (Array Name) := do
+  let names := ((← IO.FS.lines path).map (fun s => s.trimAscii.toString))
+    |>.filter (fun s => !s.isEmpty) |>.map String.toName
+  if names.isEmpty || names.contains Name.anonymous || names.toList.eraseDups.length != names.size then
+    throw (IO.userError s!"Expected a nonempty list of distinct modules in {path}")
+  return names
+
+open Elab Command in
+run_cmd do
+  let env ← getEnv
+  let blocked ← moduleList "forbidden.txt"
+  for m in env.header.moduleNames do
+    if forbidden m || (m.toString.startsWith "Energy" && !allowedEnergy.contains m) then
+      throwError "Unexpected import {m}"
+  let names : Array Name := #[`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_listing, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_wlpo, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_sequence, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_rise, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_codes, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_logic_search, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_logic_test, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_logic_floor, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_logic, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_bounds_decide, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_bounds_zero, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_bounds, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_peak, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_peak_monotone, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_peak_fixed, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_peak_exists, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_recover, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_filter_listing, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_from_rise, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_strict, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_scale_mono, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_scale_lt, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_scale, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_plus, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_subtract, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_avoid_strict, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_avoid, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_weaken, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_decided_logic, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_equivalence, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_rise_iff, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_profile, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_table, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_forward, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_reproduce, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_prefix, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_profile_iff, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_cube_mono, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_cube_unit, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_cube_step, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_cube_cut, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_cube_positive, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_cube_nonneg, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_cube_root, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_cube, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_reciprocal, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_columns, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_frame, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_table_iff, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_necessary, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_class, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_labels, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_size, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_size_self, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_size_batch, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_escape, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_fresh, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_agrees, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_break, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_together, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_finite, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_failure, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_history, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_binary, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_strict_logic, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_checked, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_ready, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_or_all, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_decide, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_trans, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_split, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_full_split, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_joint, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_joint_iff, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_unready, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_two, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_record]
+  let mods : Array Name := #[`ReturnLimitBase, `ReturnLimitListing, `ReturnLimitLogic, `ReturnLimitBounds, `ReturnLimitRecover, `ReturnLimitScale, `ReturnLimitSum, `ReturnLimitAvoid, `ReturnLimitStrict, `ReturnLimitProfiles, `ReturnLimitReturn, `ReturnLimitCubeOrder, `ReturnLimitCube, `ReturnLimitColumn, `ReturnLimitTable, `ReturnLimitSize, `ReturnLimitEscape, `ReturnLimitGrowth, `ReturnLimitBreak, `ReturnLimitFinite, `ReturnLimitHistory, `ReturnLimitBinary, `ReturnLimitSplit, `ReturnLimitJoint, `ReturnLimitRecord]
+  let mut rows := #[]
+  let mut proofs : Array Name := #[]
+  let mut types : Std.HashMap Name String := {}
+  for n in names.qsort Name.lt do
+    let some c := env.checked.get.find? n | throwError "Missing owned declaration {n}"
+    let some m := source? env n | throwError "Missing source module for {n}"
+    if c.isAxiom || forbidden n then throwError "Rejected owned declaration {n}"
+    let k := kindOf c
+    let fields := [("name", toJson n.toString), ("module", toJson m.toString), ("kind", toJson k)]
+    let axes ← collectAxioms n
+    unless axes.isEmpty do throwError "Axioms in {n}: {axes}"
+    let isProof := k == "theorem"
+    if isProof then proofs := proofs.push n
+    let statement ← liftTermElabM do
+      withOptions (fun opt => opt.setBool `pp.proofs true) do
+        return (← Meta.ppExpr c.type).pretty 110
+    types := types.insert n statement
+    rows := rows.push (Json.mkObj (fields ++ [("type", toJson statement),
+      ("is_theorem", toJson isProof), ("axioms", named axes.toList)]))
+  unless rows.size == names.size do throwError "Incomplete ownership inventory"
+  IO.println s!"Verified {rows.size} declarations including {proofs.size} theorem roots in {mods.size} modules"
+
+  unless proofs.size == 63 && types.size == 77 do throwError "Wrong root inventory"
+  let abstractRoots := types.keys.filter fun n => ![`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_codes, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_decided_logic, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_equivalence, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_table_iff, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_necessary, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_class, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_labels, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_escape, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_fresh, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_full_split, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_joint_iff, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_two, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_record].contains n
+  let (direct, _) ← collectChecked env abstractRoots blocked true
+  let (input, owners) ← collectChecked env (types.keys ++ [`Concise.FieldModel.early_constructed, `Concise.FieldModel.verify_proof, `Concise.FieldModel.early_complex, `Concise.FieldModel.record_temperature, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.record_early, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Release.record, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.contact_register]) blocked false
+  let proofNames := input.toList.filterMap fun (n,c) =>
+    match c with
+    | .thmInfo _ => some n
+    | _ => none
+  let mut inds : List Name := []
+  for (n, c) in input.toList do
+    if let .inductInfo i := c then
+      inds := n :: inds
+      for m in i.all ++ i.ctors do
+        unless input.contains m do throwError s!"Incomplete family {n}, missing {m}"
+  let start ← mkEmptyEnvironment 0
+  unless start.constants.toList.isEmpty && start.header.moduleNames.isEmpty &&
+      start.header.trustLevel == 0 do throwError "Expected empty environment"
+  let checked ← checkKernel input start
+  unless checked.header.moduleNames.isEmpty && checked.header.trustLevel == 0 do
+    throwError "Unexpected kernel configuration"
+  for (n, c) in input.toList do
+    let some d := checked.checked.get.find? n | throwError s!"Not replayed {n}"
+    match c, d with
+    | .ctorInfo a, .ctorInfo b => unless a == b do throwError s!"Constructor {n}"
+    | .recInfo a, .recInfo b => unless a == b do throwError s!"Recursor {n}"
+    | .ctorInfo _, _ | .recInfo _, _ => throwError s!"Wrong kind {n}"
+    | _, _ => pure ()
+    unless kindOf c == kindOf d && c.type == d.type && c.levelParams == d.levelParams &&
+        c.value? true == d.value? true do throwError s!"Changed constant {n}"
+  let mut generated := []
+  for (n, c) in checked.constants.toList do
+    if !input.contains n then
+      match c with
+      | .recInfo _ => generated := n :: generated
+      | _ => throwError s!"Unexpected additional declaration {n}"
+  unless checked.constants.toList.length == input.size + generated.length do
+    throwError "Unexpected kernel size"
+  let mut entries := #[]
+  for n in input.keys.toArray.qsort Name.lt do
+    let some m := source? env n | throwError "Unknown owner {n}"
+    let c := input[n]!
+    let sig ← liftTermElabM do
+      withOptions (fun opt => opt.setBool `pp.proofs true) do
+        return (← Meta.ppExpr c.type).pretty 110
+    entries := entries.push (toJson #[n.toString, m.toString, kindOf c, sig])
+  let (basis, _) ← collectChecked env [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_table] blocked true
+  let (plain, _) ← collectChecked env [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_ready] blocked true
+  let (readings, _) ← collectChecked env [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_class, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_joint_iff, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_necessary] blocked false
+  let (weak, _) ← collectChecked env [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_split, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_unready, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_logic, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_columns, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_finite] blocked false
+  let (chain, _) ← collectChecked env [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_equivalence, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_fresh, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_full_split] blocked false
+  let (operators, _) ← collectChecked env [`Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_two, `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.lim_record] blocked false
+  let mut bodies := #[]
+  for n in basis.keys.toArray.qsort Name.lt do
+    let c := basis[n]!
+    unless (privateToUserName n).toString.startsWith "Concise." do continue
+    let some expr := c.value? true | continue
+    let body ← liftTermElabM do
+      return (← Meta.ppExpr expr).pretty 110
+    bodies := bodies.push (toJson #[n.toString,body])
+  let report := Json.mkObj [("rows", Json.arr rows), ("entries", Json.arr entries), ("direct", named direct.keys), ("basis", named basis.keys), ("plain", named plain.keys), ("readings", named readings.keys), ("weak", named weak.keys), ("chain", named chain.keys), ("operators", named operators.keys), ("bodies", Json.arr bodies),
+    ("imports",toJson checked.header.moduleNames.size),("trust",toJson checked.header.trustLevel.toNat),
+    ("theorems",toJson proofs.size),("declarations",toJson input.size),
+    ("checked",toJson checked.constants.toList.length),("generated",named generated),
+    ("proofs",toJson proofNames.length),("owners",named owners.toList),
+    ("excluded",toJson (blocked.map Name.toString)),("source_imports",named env.header.moduleNames.toList)]
+  IO.println ("LIMITS_REPORT " ++ report.compress)
+  IO.println s!"Replayed {input.size} submitted declarations with {proofNames.length} proofs and {generated.length} additional recursors"
+  IO.println s!"Checked {checked.constants.toList.length} declarations at trust level zero."
+  let roots := proofs
+  let allProofs := proofNames.length
+  let some (.thmInfo original) := input[directRoot]? | throwError "Missing control"
+  let bad := Declaration.thmDecl {original with name := `ReversalChecked.bad, value := mkSort .zero}
+  match checked.toKernelEnv.addDeclCore 0 bad none with
+  | .ok _ => throwError "Invalid control passed"
+  | .error _ => IO.println "Corrupted proof rejected"
+  -- Rebuild the receipts from the checked environment independently in each pass.
+  for early in [false, true] do
+    let mut recorded : List Name := []
+    let mut universal : List Name := []
+    let mut k := checked.toKernelEnv
+    let rule := if early then `Concise.FieldModel.early_constructed else `Concise.FieldModel.verify_proof
+    let some (.thmInfo rv) := k.find? rule | throwError "Missing recording theorem"
+    unless rv.levelParams.isEmpty do throwError "Polymorphic recording theorem"
+    let bit := if early then `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.Early else `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.VerifiedBit
+    let full := if early then `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Range.record_early else `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Release.record
+    let some (.thmInfo sv) := k.find? full | throwError "Bad solution rule"
+    unless sv.levelParams.isEmpty do throwError "Polymorphic solution rule"
+    let mut idx := 0
+    for n in input.keys.toArray.qsort Name.lt do
+      let some (.thmInfo v) := k.find? n | continue
+      let arg := mkConst n (v.levelParams.map Level.param)
+      let value := mkApp2 (mkConst rule) v.type arg
+      let applied := rv.type.bindingBody!.instantiate1 v.type
+      let ty := applied.bindingBody!.instantiate1 arg
+      unless ty.isAppOfArity bit 3 && ty.appArg! == v.type &&
+          ty.appFn!.appArg!.isConstOf `Concise.FieldModel.constructedTable do
+        throwError s!"Unexpected membership type for {n}"
+      let name := Name.num `ReversalChecked.membership idx
+      let decl : Declaration := .thmDecl {name, levelParams := v.levelParams, type := ty, value}
+      match k.addDeclCore 0 decl none with
+      | .ok after => k := after
+      | .error ex => throwError s!"Recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+      recorded := n :: recorded
+      let model := if early then `Concise.FieldModel.early_complex else `Concise.FieldModel.record_temperature
+      let some (.thmInfo mv) := k.find? model | throwError "Missing model rule"
+      let mt := (mv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+      unless mt.isAppOfArity bit 3 && mt.appArg! == v.type &&
+          mt.appFn!.appArg!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Probes.Entries 2 &&
+          mt.appFn!.appArg!.appArg!.isAppOfArity `Concise.FieldModel.compactPoint 2 do
+        throwError s!"Incorrect model table for {n}"
+      let note : Declaration := .thmDecl {
+        name := Name.num `ReversalChecked.complex idx
+        levelParams := v.levelParams, type := mt, value := mkApp2 (mkConst model) v.type arg }
+      match k.addDeclCore 0 note none with
+      | .ok after => k := after
+      | .error _ => throwError s!"Model recording rejected for {n}"
+      -- Instantiate the result for every table passing WholeComparison.
+      -- The proof argument is the original theorem, never its fixed-table receipt.
+      let sol := (sv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+      let mut body := sol
+      for i in [:3] do
+        unless body.isForall do throwError s!"Missing solution binder for {n}"
+        if i == 2 then
+          unless body.bindingDomain!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison 2 &&
+              body.bindingDomain!.appArg! == mkBVar 0 do
+            throwError "Unexpected universal premise"
+        body := body.bindingBody!
+      unless body.isAppOfArity bit 3 && body.appArg! == v.type &&
+          body.appFn!.appArg! == mkBVar 1 && body.appFn!.appFn!.appArg! == mkBVar 2 do
+        throwError s!"Incorrect solution attribution for {n}"
+      let check : Declaration := .thmDecl {
+        name := Name.num `ReversalChecked.everyRealization idx
+        levelParams := v.levelParams
+        type := sol
+        value := mkApp2 (mkConst full) v.type arg }
+      match k.addDeclCore 0 check none with
+      | .ok after => k := after
+      | .error ex => throwError s!"Universal recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+      universal := n :: universal
+      idx := idx + 1
+    unless recorded.length == allProofs && roots.all (fun n => recorded.contains n) do
+      throwError "Missing theorem membership"
+    unless universal == recorded do throwError "Unequal membership scopes"
+    unless k.constants.toList.length == checked.constants.toList.length + 2 * recorded.length + universal.length do
+      throwError "Unexpected post-recording kernel size"
+    let scope := if early then "first-step and all radial fixed-state" else "verified-bit"
+    IO.println s!"Verified {recorded.length} {scope} memberships each on the constructed table, on the countable complex model and universally under WholeComparison"
+
+  -- Check a universal finite-depth instance for each original theorem, including the recording rule.
+  let mut kernel := checked.toKernelEnv
+  let rule := `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.contact_register
+  let some (.thmInfo fv) := kernel.find? rule | throwError "Missing finite recording theorem"
+  unless fv.levelParams.isEmpty do throwError "Unexpected finite recording universes"
+  let mut count := 0
+  for n in input.keys.toArray.qsort Name.lt do
+    let some (.thmInfo v) := kernel.find? n | continue
+    let arg := mkConst n (v.levelParams.map Level.param)
+    let ty := (fv.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+    let mut body := ty
+    for i in [:4] do
+      unless body.isForall do throwError s!"Missing finite recording binder for {n}"
+      if i == 2 then
+        unless body.bindingDomain!.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison 2 &&
+            body.bindingDomain!.appArg! == mkBVar 0 &&
+            body.bindingDomain!.appFn!.appArg! == mkBVar 1 do
+          throwError "Unexpected condition"
+      if i == 3 then
+        unless body.bindingDomain!.isConstOf `Nat do throwError "Expected finite depth"
+      body := body.bindingBody!
+    unless body.isAppOfArity `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.fold_record 4 && body.appArg! == v.type &&
+        body.appFn!.appArg! == mkBVar 0 && body.appFn!.appFn!.appArg! == mkBVar 2 &&
+        body.appFn!.appFn!.appFn!.appArg! == mkBVar 3 do
+      throwError s!"Bad finite recording attribution for {n}"
+    let decl : Declaration := .thmDecl {
+      name := Name.num `ReversalChecked.allDepths count
+      levelParams := v.levelParams
+      type := ty
+      value := mkApp2 (mkConst rule) v.type arg }
+    match kernel.addDeclCore 0 decl none with
+    | .ok after => kernel := after
+    | .error ex => throwError s!"Finite recording rejected for {n}: {← ex.toMessageData {} |>.toString}"
+    count := count + 1
+  unless count == allProofs && kernel.constants.toList.length == checked.constants.toList.length + count do
+    throwError "Incomplete finite recording"
+  IO.println s!"Verified {count} finite-depth memberships each universally under WholeComparison"

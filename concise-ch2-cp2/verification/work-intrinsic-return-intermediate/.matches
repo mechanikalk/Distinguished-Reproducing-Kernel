@@ -1,0 +1,51 @@
+def ro_law (Q : X → X → Prop) :=
+  ∀ S, ro_blind Q S → ∀ M N, sc_pair Q M N → ∀ x y, M x y → S x → S y
+
+variable {S : X → Prop}
+
+theorem ro_inverse (m : sc_pair Q M N) : sc_pair Q (Reverse M) (Reverse N) := by
+  have rev {T} (t : LineMotion Q T) : LineMotion Q (Reverse T) :=
+--
+def sc_pair (Q M N : X → X → Prop) :=
+  LineMotion Q M ∧ LineMotion Q N ∧
+  ∀ {x y u v}, M x u → N y v → (Q x y ↔ Q u v)
+
+/-- Read the graph after applying the first half of any pair.
+    A turn respects all those readings at once. -/
+def sc_turn (Q D : X → X → Prop) :=
+--
+def positive_return (K : X → X → X → Prop) (e f : X) :=
+  ∃ L, positive_mix K e f L ∧ Agree K L
+
+/-- Require the same mixture on just the four indicated cells. -/
+def positive_four (K : X → X → X → Prop) (e f o : X) :=
+  ∃ m L d, Plus (Links K) e f e m o ∧ positive_mix K e f L ∧
+    L o o e ∧ L o e e ∧ L o m e ∧ L e e d ∧ K e e d
+
+#print axioms positive_mix
+#print axioms positive_return
+#print axioms positive_four
+--
+def NormComparison (Q : X → X → Prop) (e f : X) :=
+  ∀ a b, SquareValue Q e f a → SquareValue Q e f b →
+    NormBelow Q e f a b ∨ NormBelow Q e f b a
+
+theorem unit_central (c : Abelian Q e f) : NormsCentral Q e f :=
+  fun {_ _ _ _ _} _ _ _ m => c m
+
+--
+def positive_joint (K : X → X → X → Prop) :=
+  (∃ x y u v, K x y u ∧ K y x v ∧ u≠v) ∧
+    ∃ b e, (∀ x, K b x e) ∧ positive_ladder K e
+
+theorem positive_joint_iff (r : ReturnsAt K e f o) :
+    positive_joint K ↔ positive_four K e f o ∧ positive_ladder K e := by
+  constructor
+--
+def positive_ladder (K : X → X → X → Prop) (e : X) :=
+  ∀ x d, K x x d → ∃ y t u, K y y t ∧ K t t u ∧ K d e u
+
+/-- Landing on a first diagonal needs no temperature or phase. -/
+theorem positive_first (r : ReturnsAt K e f o) (xx : K x x d) :
+    ∃ y u, K y y u ∧ K d e u := by
+  obtain ⟨p,anc,_⟩ := geometry r
