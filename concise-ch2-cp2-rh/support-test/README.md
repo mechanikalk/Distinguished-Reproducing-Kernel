@@ -1,6 +1,6 @@
 # When a nonblank row has a contact
 
-These three modules extend the [polarization calculation](../polarization/README.md). They are separate from its archived kernel replay. The twelve theorems were compiled serially with empty axiom reports. Their verification uses the same guarded Lean executable and the existing compiled modules.
+These three modules extend the [polarization calculation](../polarization/README.md). The [subsequent kernel replay](../verification/residual/replay.txt) checks all twelve theorems with empty axiom reports and checks `support_stability` separately.
 
 Under the weaker entry equations with one contact, [row classification is equivalent to stability of row inhabitation](RHSupportDecide.lean#L67).
 

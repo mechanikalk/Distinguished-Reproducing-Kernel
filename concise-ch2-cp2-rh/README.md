@@ -28,6 +28,8 @@ For the intermediate equivalent formulations see the [full directional test](dir
 
 ## Applications of the selected equation
 
+**[Prime traces from the same local return test](residual/README.md).** [The entry theorem](residual/RHResidualReturn.lean#L20) constructs a finite trace root for each recovered Gaussian prime. Every finite trace zero and every measured limit of such roots satisfies the critical-line equation. The proof uses equality of scalar rows throughout. The [sharp error bound](residual/RHResidualIdentity.lean#L19) also applies at a fixed parameter. Connecting analytic zeta zeros to these traces remains open.
+
 **[The shared determinant](determinant-lock/README.md).** In ranks three and two the two phase factors give the same sixth power. [The identity fibre](determinant-lock/RHLockMap.lean#L74) is parametrized by the norm-one sixth roots. [The image](determinant-lock/RHLockRange.lean#L62) depends on whether the shared determinant admits a sixth root of norm one. [The index](verification/determinant-lock/claims.tsv) links 196 of 198 named assertions to internal work, including partial results. [The replay](verification/determinant-lock/totals.json) records 13,466 complete Lean theorem statements.
 
 **[Finite trace closure](trace-closure/README.md).** [The same evaluation](trace-closure/RHTraceSelection.lean#L95) gives both graphs and the matrix laws over the recovered scalars. For any finite square matrix the first $N$ traces determine all principal-minor sums and all later traces. The proof derives Newton's identities, the characteristic polynomial and the Cayley–Hamilton identity entry by entry. [The joint audit](verification/trace-closure/totals.json) checks 13,331 complete theorem recordings.
