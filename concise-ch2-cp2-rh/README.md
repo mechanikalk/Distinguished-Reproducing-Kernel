@@ -10,23 +10,58 @@ $$
 
 Here $\Sigma'$ is the result of evaluating $\Sigma$ by its own rule. Every earlier comparison has the same value in the same unit. The states may differ.
 
+## The main proof
+
+[**Exact return**](ExactReturn.lean#L15) combines selection, recovery and existence in one theorem. Write $D(Q)$ for a positive entry and the [two return equalities](polarization/README.md#the-two-equalities). Then
+
+$$
+D(Q)\quad\Longleftrightarrow\quad
+\text{a unit exists and each unit admits exactly one solution pair.}
+$$
+
+[Selection](polarization/RHPolarSelection.lean#L46) constructs both faces from $a=b(1+x)^3$. Uniqueness means agreement at every entry for fixed $Q,e$. In reverse, [one solution at one unit](polarization/RHPolarSelection.lean#L34) already recovers $D(Q)$.
+
+[Existence](polarization/RHPolarSelection.lean#L111) supplies a concrete pair. Its own recording rule stores $D(Q)$, the equivalence above for **all** relations, and the rule itself. The proof establishes the equivalence before recording it.
+
+The [kernel inventory](verification/exact-line/return-kernel.json.gz) covers 5,158 theorem statements. Of these, 4,655 retain proposition arguments, 483 have only parameters and 20 have no outer arguments. The last group includes `exact_return`. Its proof uses no Lean axioms or Mathlib. It uses Lean's type theory and, for the concrete example, inductive natural numbers. The RH application is separate.
+
 ## What the proof starts from
 
 **[The two return equalities](polarization/README.md#the-two-equalities).** Start with one positive entry, the projection equality for every probe, and exact return of comparisons with both arguments in the same unit direction. The [axis restriction](polarization/RHPolarLocal.lean#L95) accepts the same tables as the [previous criterion](stable/RHStableReturn.lean#L133) and the December 17 tests.
 
 [The motion proof](polarization/RHPolarSelection.lean#L17) gives a displacement and a perpendicular output at every point. Displacement preserves and reflects directional agreement. With the identical input, [selection](polarization/RHPolarSelection.lean#L46) recovers both graphs of the cubic, their uniqueness at each unit, and the input itself.
 
-**[What the weaker equations still need](polarization/RHPolarSelection.lean#L95).** With a positive entry and the [weaker entry equations](pencil/README.md#what-the-entry-equations-already-give), existence of a solution is equivalent to proving for each row that it has a contact or that it has none. The two return equalities above [give the disjunction](polarization/RHPolarLocal.lean#L19). Its derivation from the weaker equations alone remains open.
+**[What the weaker equations still need](polarization/RHPolarSelection.lean#L95).** With a positive entry and the [weaker entry equations](pencil/README.md#what-the-entry-equations-already-give), existence of a solution is equivalent to proving for each row that it has a contact or that it has none. The two return equalities above [give the disjunction](polarization/RHPolarLocal.lean#L19). An [external two-stage example](adjoint-kernel/WEAK-ENTRIES.md) satisfies the weaker equations while a contact becomes available only at the second stage. It concerns the displayed formulas in intuitionistic semantics. No independence theorem about Lean is claimed.
 
 **[The role of the unit](polarization/RHPolarReturn.lean#L128).** The same condition is equivalent to $ae=a$ for every scalar on every unit axis. The [earlier geometric argument](affine/README.md) supplies the abelian group of rows. [Polarization](polarization/README.md#how-the-diagonal-gives-the-mixed-entry) then recovers all mixed readings and every projection before selection. The [earlier criterion at a single unit](affine/RHAffineReturn.lean#L119) still calls for both the unit law and projection there.
 
 **The English principle.** What forces the particular evaluation used in the formal test? [A four-point example](checkpoint/RHMotionComparison.lean#L60) satisfies boxed point recognition and its exact iteration while failing that test.
 
-**[Checking the return from either face](trace-powers/RHPowersFace.lean).** Each normalized face recovers the original comparisons and the two return equalities, with both selected tables unchanged. The [full inventory](verification/trace-powers/theorems.tsv.gz) lists 13,874 theorem statements. Each was written and read back at [a constructed solution](trace-powers/RHPowersReturn.lean#L60) with all hypotheses intact. The [scope table](verification/trace-powers/scope.tsv) distinguishes the dependencies of the general theorem from the full replay. See the [earlier selection inventory](verification/polarization/hypotheses.tsv) for the local selection proofs.
+**[Checking the return from either face](trace-powers/RHPowersFace.lean).** Each normalized face recovers the original comparisons and the two return equalities, with both selected tables unchanged. The [combined inventory](verification/adjoint-kernel/theorems.tsv.gz) lists 13,984 theorem statements. The replay [recovers the reader and writer from their records](adjoint-kernel/Readback.lean.inc) and checks all statements with their hypotheses intact. The [scope table](verification/adjoint-kernel/scope.tsv) distinguishes the dependencies of the general theorem from the full replay. See the [earlier selection inventory](verification/polarization/hypotheses.tsv) for the local selection proofs.
+
+**[Selection without built-in arithmetic](audit/direct-cycle.patch).** Two proofs used the four-cycle component of a theorem that also proved growth by induction on Lean's natural numbers. The direct build applies [the four-cycle theorem](RHEarlyCycle.lean#L23) itself. The [checked dependency list](verification/exact-line/direct-kernel.json.gz) contains neither `Nat` nor Lean's addition classes. It covers 2,712 theorem statements for selection and 2,715 through the line test. The input and all retained statements are unchanged. The construction of a concrete example still uses natural numbers to index series.
+
+Run `python3 -B audit/check_exact_line.py --return` to check the saved main proof. Omit `--return` for the line test alone. With the [base prepared](polarization/README.md#verification), add `--replay` to apply the two edits in a temporary directory and run the kernel again. The ordinary source tree retains the historical version.
 
 For the intermediate equivalent formulations see the [full directional test](directional/README.md), [local comparison test](overlap/README.md) and [historical comparison](checkpoint/DECEMBER-17.md).
 
 ## Applications of the selected equation
+
+**[The direct line test](RHExactLine.lean#L16).** Set $y=1-s^*$ and $N(s)=ss^*$. The same product appears twice,
+
+$$
+N(s)+sy=s,\qquad N(y)+sy=y.
+$$
+
+So equality of the two norms is equivalent to $s=y$. The [existing orbit theorem](RHFrameOrbit.lean#L21) identifies equal norms with a shared diagonal value on either face, or equivalently with a symmetry of both faces carrying $s$ to $y$. For this pair all four tests are equivalent to $s+s^*=1$. Exact return preserves the comparison under a symmetry. To apply the test to RH one still needs to prove that every nontrivial zero and its reflection share a diagonal value. The [kernel replay](verification/exact-line/summary.json) adds three theorem dependencies to selection, including the new theorem itself.
+
+**[Self-adjointness holds for every pair](adjoint-kernel/README.md).** Swapping the two points conjugates each face and their combination $C=K+L^{-1}$. For $y=1-s^*$ the [four readings](adjoint-kernel/RHJoinedScalar.lean) give $C(s,s)+C(y,y)-C(s,y)-C(y,s)=6N(s+s^*-1)(1+N(s-s^*))$. This nonnegative quantity vanishes exactly when the entire two rows agree, equivalently $s+s^*=1$. No zero or radius assumption enters. The missing step for RH is to show that every nontrivial zero forces this quantity to vanish.
+
+**[An earlier test of one entry](joint-reflection/README.md).** At $d=2s-1$ the entry $C(d,d^*)$ is $2+6d^4$. [Lean](joint-reflection/RHJointSolution.lean#L47) proves that in the open strip with $|d|^2\ge2$, this individual value is real exactly when $s+s^*=1$. The [external calculation](joint-reflection/STRIP.md) places all strip zeros above the radius threshold. See the [exceptional case to revisit](joint-reflection/EXCEPTION.md) and the [earlier kernel inventory](verification/joint-reflection/scope.tsv).
+
+**[The ordinary Riemann series directly from the compact diagonal](zeta-axis/README.md).** After $n$ unit steps the row $x_n$ has $K(x_n,x_n)=(1+n^2)^3$. [Lean proves the finite comparison](zeta-axis/RHZetaDiagonal.lean) for every evaluation of these outputs. Reading the recovered length to the power $-s$ gives $n^{-s}$ once per positive index. The [external calculation](zeta-axis/IDENTIFICATION.md) identifies the series, continues it into the strip and gives a necessary and sufficient condition on its finite sums for a zero.
+
+**[The first two trace bands](trace-window/README.md).** The [same formal input](trace-window/RHWindowReturn.lean) supplies both calculations on one pair of tables. The interval test forces every local split to be adjoint. In the constructed model the two bands cover the critical line where $(\sqrt2-1)^2\le N(2s-1)\le(\sqrt5+1)^2$. The external estimate excludes zeta zeros in this range. A [two-step example](trace-window/RHWindowSample.lean) shows why the two zero sets cannot be identified at the same parameter. The one-way implication needed for RH remains open.
 
 **[Can finite traces approach the endpoint?](trace-powers/README.md)** At $s_0=(1+i(\sqrt2-1))/2$, no finite prime path has zero trace. In [the constructed model](trace-powers/RHPowersReturn.lean#L60), the endpoint can nevertheless be approached by exact prime-power zeros within every positive tolerance. This holds throughout each band where the local roots are adjoints. [The general theorem](trace-powers/RHPowersSolution.lean) gives the quantitative bound $2kN(r-s)\le1$ at every dyadic exponent $k$. Transfer from analytic zeta zeros remains open.
 

@@ -32,6 +32,8 @@ class Audit:
     preceding: tuple = ()
     readback: Path | None = None
     model_modules: tuple = ()
+    sibling_sources: tuple = ()
+    pooled_reader: str | None = None
 
     @property
     def entry(self):
@@ -43,7 +45,10 @@ class Audit:
 
 
 def sources(audit):
-    require(set(audit.proofs) == set((ROOT / audit.package).glob("*.lean")),
+    expected = {path for directory in (audit.package, *audit.sibling_sources)
+                for path in (ROOT / directory).glob("*.lean")}
+    require(len(audit.proofs) == len(expected) and set(audit.proofs) == expected
+            and len({path.name for path in expected}) == len(expected),
             "Unlisted or missing Lean file in " + audit.package)
     for earlier in audit.preceding:
         totals = json.loads((ROOT / "verification" / earlier.package / "totals.json").read_bytes())
@@ -79,7 +84,12 @@ def with_readback(driver, audit):
     start = "/-- The hypothesis of the recording rule"
     end = '    throwError "Unexpected recording count"\n  return count'
     require(driver.count(start) == driver.count(end) == 1, "Unexpected recording driver")
-    return driver.replace(start, audit.readback.read_text() + "\n" + start).replace(
+    reader = audit.readback.read_text()
+    if audit.pooled_reader:
+        prior_target = NS + "joined_model"
+        require(reader.count(prior_target) == 1, "Missing negative readback test")
+        reader = reader.replace(prior_target, NS + audit.model)
+    return driver.replace(start, reader + "\n" + start).replace(
         end, '    throwError "Unexpected recording count"\n'
              '  let restored ← readRecords input (Environment.ofKernelEnv k)\n'
              '  unless restored == count do throwError "Incomplete readback"\n'
@@ -239,9 +249,20 @@ def run(audit):
                 and all(log.count("'" + n + "' does not depend on any axioms") == 1 for n in names),
                 "Missing axiom or corruption check")
         if audit.readback:
-            require(f"Read back {count} entire theorem statements using {audit.model}" in log
-                    and "Changed readback type rejected" in log
-                    and "'ModularAudit.recoverRecorded' does not depend on any axioms" in log,
+            reader = audit.pooled_reader
+            if reader:
+                # A later stage may reuse the same reader from the pinned
+                # ledger. inspect checks every prior theorem and dependency.
+                require((NS + reader in names or NS + reader in {r[0] for r in bind})
+                        and NS + reader in {r[0] for r in statements}
+                        and "Recorded reader and writer recovered" in log
+                        and "Interchanged rule records rejected" in log,
+                        "Missing recovery of the recording rules")
+            else:
+                require("'ModularAudit.recoverRecorded' does not depend on any axioms" in log,
+                        "Unverified external reader")
+            require(f"Read back {count} entire theorem statements using {reader or audit.model}" in log
+                    and "Changed readback type rejected" in log,
                     "Incomplete readback evidence")
         print("Checked the saved kernel inventory and source hashes.")
         return
