@@ -1,5 +1,7 @@
 # How small can an actual prime trace be?
 
+The [subsequent radius argument](../trace-radius/README.md) shows that the line equation alone cannot supply the decay condition studied here.
+
 [The entry theorem](RHGapReturn.lean#L22) takes the **same input** as [local selection](../polarization/RHPolarSelection.lean#L46). It requires one positive entry and the two local return equalities. For each unit it recovers the two tables and proves the result for every recovered quarter turn. The proof then records the result in the solution.
 
 Write $N(x)=xx^*$, $d=2s-1$, $z=1-4s(1-s)=d^2$ and $R=(d+d^*)^2$. For a finite [path trace](../RHColumns.lean#L31) $\tau$ let $D=N(y)$ be the norm of its endpoint. [The bound](RHGapBound.lean#L22) has two cases.

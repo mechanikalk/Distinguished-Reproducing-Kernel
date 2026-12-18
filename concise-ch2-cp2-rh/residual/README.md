@@ -4,7 +4,7 @@
 
 * Each internal Gaussian prime gives an actual finite trace zero on the two tables.
 * Every finite trace zero is nonreal and satisfies $s+s^*=1$. A trace having the zero **row** suffices.
-* Every parameter approached by these roots in the recovered compact distance satisfies the same line equation. The limit may be real.
+* Every parameter approached by these roots in the recovered compact distance satisfies the same line equation. The [subsequent radius theorem](../trace-radius/RHRadiusCritical.lean#L23) also excludes a real limit.
 * The theorem records these conclusions in the selected pair after proving them.
 
 [An unconditional example](RHResidualReturn.lean#L70) realizes the prime $1+i$, its norm two, a trace zero, and the line equation. The statement quantifies over its carrier and tables. It requires no external scalar field.
