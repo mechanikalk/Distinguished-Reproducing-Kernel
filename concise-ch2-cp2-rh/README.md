@@ -10,7 +10,7 @@ $$
 
 Here $\Sigma'$ is the result of evaluating $\Sigma$ by its own rule. Every earlier comparison has the same value in the same unit. The states may differ.
 
-**Open proof obligation.** Derive the geometry of the comparison from this principle. The [kernel selection audit](CANCEL.md) gives the remaining tests and proves which implication fails for the boxed point law alone.
+**Open proof obligation.** Derive the geometry of the comparison from this principle. [Recovering the frame and motion](MOTION-RECOVERY.md) gives the local tests that suffice, proves their equivalence to the archived formulation with its presentation and naming conditions, and identifies a four-coordinate obstruction. The [kernel selection audit](CANCEL.md) separates the boxed point law from the other conditions.
 
 ## Kernel selection from the formal datum
 
