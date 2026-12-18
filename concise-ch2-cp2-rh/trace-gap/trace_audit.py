@@ -30,6 +30,8 @@ class Audit:
     definitions: set[str]
     check_links: Callable
     preceding: tuple = ()
+    readback: Path | None = None
+    model_modules: tuple = ()
 
     @property
     def entry(self):
@@ -66,7 +68,22 @@ def sources(audit):
         return src.split("theorem " + n + " (given : ", 1)[1].split(") :\n", 1)[0]
     require(hypothesis(audit.proofs[-1].read_text(), audit.entry) ==
             hypothesis(prior.SOURCES[-1].read_text(), "polar_select"), "Different input")
+    if audit.readback:
+        hashes[str(audit.readback.relative_to(ROOT))] = hashlib.sha256(audit.readback.read_bytes()).hexdigest()
     return hashes, names
+
+
+def with_readback(driver, audit):
+    if not audit.readback:
+        return driver
+    start = "/-- The hypothesis of the recording rule"
+    end = '    throwError "Unexpected recording count"\n  return count'
+    require(driver.count(start) == driver.count(end) == 1, "Unexpected recording driver")
+    return driver.replace(start, audit.readback.read_text() + "\n" + start).replace(
+        end, '    throwError "Unexpected recording count"\n'
+             '  let restored ← readRecords input (Environment.ofKernelEnv k)\n'
+             '  unless restored == count do throwError "Incomplete readback"\n'
+             '  return count')
 
 
 def replay(audit, names, earlier):
@@ -96,6 +113,7 @@ def replay(audit, names, earlier):
                 "".join("import " + name + "\n" for name in imports))
     driver = driver.replace(pivot.TARGET, NS + audit.entry).replace("selected_inverse", audit.entry)
     require(audit.entry + "]?" in driver, "Missing corruption test")
+    driver = with_readback(driver, audit)
     print("One guarded worker,", base.BUDGET, "MiB maximum", flush=True)
     with TemporaryDirectory(dir=ROOT / ".build") as tmp:
         os.environ["LEAN_PATH"] = os.pathsep.join([tmp, str(base.BUILD)])
@@ -146,7 +164,10 @@ def inspect(audit, raw, hashes, names, old, bind):
         require(not deps[key] & {"DistinctAxis", "trace_line", "trace_closed", "first_trace",
                                  "edge_positive", "image_cover", "cover_iff"}, "Name equality used in " + key)
     audit.check_links(deps)
-    require(set(n.split(".")[-1] for n in names) <= deps[audit.entry] | {audit.model},
+    model_only = {n.removeprefix(NS) for n, file in names.items() if file in audit.model_modules}
+    require(model_only <= deps[audit.model] and not model_only & deps[audit.entry],
+            "Expected model-specific lemmas only in the closed example")
+    require(set(n.removeprefix(NS) for n in names) <= deps[audit.entry] | model_only | {audit.model},
             "Unused source declaration")
     require(not any(n.startswith("support_") for n in deps[audit.entry]), "Imported support test")
     entry = types[NS + audit.entry][1]
@@ -163,6 +184,17 @@ def inspect(audit, raw, hashes, names, old, bind):
                                               for n in names if n in types},
                    no_outer_proposition_binders=sum(not any(b[1] for b in row[1]) for row in statements),
                    new_definitions=sorted(audit.definitions))
+
+    if audit.readback:
+        require("hs_member_read" in deps[audit.model] and "hs_member_write" in deps[audit.model],
+                "Missing membership rules in the example")
+        require(not any("DistinctAxis" in part for part in deps.values()),
+                "Expected even the model to avoid DistinctAxis")
+        zero = sum(not args for _, args, _ in statements)
+        simple = summary["no_outer_proposition_binders"]
+        summary["binder_counts"] = dict(no_binders=zero, parameters_only=simple - zero,
+                                        with_proposition_binders=count - simple)
+        summary["readback_statements"] = count
 
     def table(local):
         lines = ["declaration\tproposition_binders\tother_binders\ttype"]
@@ -206,6 +238,11 @@ def run(audit):
         require(f"Corrupted {audit.entry} proof rejected" in log and "depends on axioms:" not in log
                 and all(log.count("'" + n + "' does not depend on any axioms") == 1 for n in names),
                 "Missing axiom or corruption check")
+        if audit.readback:
+            require(f"Read back {count} entire theorem statements using {audit.model}" in log
+                    and "Changed readback type rejected" in log
+                    and "'ModularAudit.recoverRecorded' does not depend on any axioms" in log,
+                    "Incomplete readback evidence")
         print("Checked the saved kernel inventory and source hashes.")
         return
     require(len(sys.argv) == 1, "Expected --inventory or no arguments")

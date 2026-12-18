@@ -22,11 +22,13 @@ Here $\Sigma'$ is the result of evaluating $\Sigma$ by its own rule. Every earli
 
 **The English principle.** What forces the particular evaluation used in the formal test? [A four-point example](checkpoint/RHMotionComparison.lean#L60) satisfies boxed point recognition and its exact iteration while failing that test.
 
-**[Proof inventory](verification/polarization/hypotheses.tsv).** The [full list](verification/polarization/theorems.tsv.gz) includes the outer hypotheses and complete types of the 13,722 theorems in the [replay](verification/polarization/replay.txt).
+**[Checking the return from either face](trace-powers/RHPowersFace.lean).** Each normalized face recovers the original comparisons and the two return equalities, with both selected tables unchanged. The [full inventory](verification/trace-powers/theorems.tsv.gz) lists 13,874 theorem statements. Each was written and read back at [a constructed solution](trace-powers/RHPowersReturn.lean#L60) with all hypotheses intact. The [scope table](verification/trace-powers/scope.tsv) distinguishes the dependencies of the general theorem from the full replay. See the [earlier selection inventory](verification/polarization/hypotheses.tsv) for the local selection proofs.
 
 For the intermediate equivalent formulations see the [full directional test](directional/README.md), [local comparison test](overlap/README.md) and [historical comparison](checkpoint/DECEMBER-17.md).
 
 ## Applications of the selected equation
+
+**[Can finite traces approach the endpoint?](trace-powers/README.md)** At $s_0=(1+i(\sqrt2-1))/2$, no finite prime path has zero trace. In [the constructed model](trace-powers/RHPowersReturn.lean#L60), the endpoint can nevertheless be approached by exact prime-power zeros within every positive tolerance. This holds throughout each band where the local roots are adjoints. [The general theorem](trace-powers/RHPowersSolution.lean) gives the quantitative bound $2kN(r-s)\le1$ at every dyadic exponent $k$. Transfer from analytic zeta zeros remains open.
 
 **[Which part of the line can prime traces reach?](trace-radius/README.md)** For measured trace decay, the [same local input](trace-radius/RHRadiusReturn.lean#L21) now forces both $s+s^*=1$ and $N(2s-1)\ge (\sqrt{2}-1)^2$. The [closed example](trace-radius/RHRadiusReturn.lean#L79) realizes a trace zero and a critical midpoint that cannot even be approached by these zeros. See the [new theorem hypotheses](verification/trace-radius/hypotheses.tsv) and [combined proof inventory](verification/trace-radius/theorems.tsv.gz).
 

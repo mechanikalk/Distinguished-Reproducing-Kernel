@@ -20,7 +20,7 @@ $$
 
 The [first constraint](../trace-gap/RHGapLimit.lean#L32) places the parameter on the critical line. The [second](RHRadiusLimit.lean#L23) excludes a neighborhood of its midpoint. Since approach by exact trace roots implies decay, the same exclusion holds for such limits. With ordinary complex coordinates $s=1/2+it$ the second constraint reads $2|t|\ge\sqrt{2}-1$.
 
-Neither implication asserts that every point satisfying these constraints is reached. The bound uses the smallest prime norm. This proof gives no sufficiency test for the other intervals discussed in [the earlier external calculation](../LOOPS.md#how-restrictive-is-approximation).
+Neither implication asserts that every point satisfying these constraints is reached. The [subsequent prime-power construction](../trace-powers/README.md) reaches the boundary within every positive tolerance in a constructed solution, while excluding an exact zero there for every finite path. The bound uses the smallest prime norm. This proof gives no sufficiency test for the other intervals discussed in [the earlier external calculation](../LOOPS.md#how-restrictive-is-approximation).
 
 ## Where the constant comes from
 
