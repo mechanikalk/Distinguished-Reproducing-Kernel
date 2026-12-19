@@ -537,6 +537,55 @@ class Boundary(unittest.TestCase):
                               ("complexity_return", "branch_support_gap")):
             self.check_missing_link(theorem, rule)
 
+    def test_pooled_match_uses_incidence_and_both_contacts(self):
+        for theorem, rule in (("branch_included_rows", "branch_match"),
+                              ("branch_joined_views", "branch_identify"),
+                              ("branch_joined_read", "branch_included_rows"),
+                              ("branch_overlay_cells", "branch_query"),
+                              ("branch_overlay_agreement", "branch_exchange"),
+                              ("branch_overlay_return", "branch_joined_read"),
+                              ("branch_overlay_return", "branch_overlay_agreement")):
+            self.check_missing_link(theorem, rule)
+
+    def test_replacements_must_reproduce_the_probes(self):
+        for theorem, rule in (("branch_shared_probe", "branch_paired_reading"),
+                              ("branch_named_return", "branch_shared_probe"),
+                              ("branch_named_return", "branch_overlay_return"),
+                              ("branch_restored", "branch_uniform_choice"),
+                              ("branch_restored", "branch_named_return"),
+                              ("complexity_return", "branch_named_return")):
+            self.check_missing_link(theorem, rule)
+
+    def test_preserving_one_positive_contact(self):
+        for theorem, rule in (("branch_overlay_support", "branch_query_test"),
+                              ("branch_overlay_support", "branch_answer_support"),
+                              ("branch_kept_contact", "branch_product_contact"),
+                              ("branch_return_support", "branch_one_survivor"),
+                              ("branch_return_support", "branch_named_return"),
+                              ("branch_return_support", "branch_restored"),
+                              ("complexity_return", "branch_return_support")):
+            self.check_missing_link(theorem, rule)
+
+    def test_binary_product_uses_the_actual_split(self):
+        for theorem, rule in (("branch_repeatable", "branch_cancel_table"),
+                              ("branch_repeatable", "branch_product_contact"),
+                              ("branch_combine", "branch_exchange"),
+                              ("branch_combine", "rpow_induct"),
+                              ("branch_combine_sound", "branch_front"),
+                              ("branch_combine_sound", "branch_cover"),
+                              ("branch_combine_sound", "branch_repeatable"),
+                              ("branch_combine_return", "branch_combine_sound"),
+                              ("branch_combine_return", "branch_overlay_return"),
+                              ("complexity_return", "branch_combine_return")):
+            self.check_missing_link(theorem, rule)
+
+    def test_binary_product_independent_of_the_other_decision_proofs(self):
+        for name in ("branch_combine", "branch_combine_sound", "branch_combine_return"):
+            cone = check.lock.closure(self.data, check.NS + name)
+            for other in ("branch_uniform_choice", "branch_decision", "branch_restored",
+                          "branch_subtree", "branch_fold", "branch_return_support"):
+                self.assertNotIn(check.NS + other, cone)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

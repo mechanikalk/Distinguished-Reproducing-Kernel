@@ -137,7 +137,18 @@ where the mathematical inputs enter.
 | [Deletion](BranchDeletion.lean) | Count successors split the initial interval into the preceding interval and its last row. Reassign that last row to the deleted row when needed. Saturation of the original index relation is unnecessary. The resulting index relation is total, onto and faithful for the complement. |
 | [Minimal supports](BranchSharpSupport.lean) | Test the complement of a proposed support by the uniform operation. If it is inhabited the operation returns a missing parent. If it is empty every parent is retained. The numerical count of the resulting complement enters only after the two support criteria are proved. |
 | [Other parents](BranchSpareParents.lean) and [strict gap](BranchSupportGap.lean) | At the next two splits, exchange a parent and separately exchange its predecessor and lift. Distinctness follows from the exchange and uniqueness of the predecessor. The sum of two units, the zero count, higher powers, successors, unit returns and the support tests are all produced in the derivation. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L989) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [Included rows](BranchJoined.lean) and [two-sided reading](BranchJoinedRead.lean) | Transfer a live contact using the column view. Two distinct contacts of each row then fix its match. A shared contact identifies entire tables. A positive one-sided or two-sided response supplies liveness. The empty family and the blank case are checked separately. |
+| [Pool by target](BranchOverlay.lean) | A cell determines the only eligible table that could add that contact, up to agreement. The pool is the least relation covering the reference and all passing terminals. Any passing terminal brings the other root of its square. Earlier-answer invariance makes that root pass too. |
+| [Raw response](BranchOverlayReturn.lean) | For every reference and every probe with the original views, a response is possible only under total rejection. In that case the pooled table equals the reference. In the other direction any enlargement of the supplied form forces total rejection. The pooled relation itself is never assumed to have that form. |
+| [Positive probes](BranchSharedProbe.lean) and [all replacements](BranchNamedReturn.lean) | A shared positive unit response identifies the square via its target. The paired reading gives precisely the two representatives. A blank replacement agrees just when the absence of witnesses is contradictory. No double negation elimination is used. |
+| [Individual cells](BranchOverlaySupport.lean) | Decide level membership of a proposed target by the pairing. An ineligible target contributes nothing. Otherwise its square supplies a single parent and its unit contact supplies a column. Both are fixed independently of the prohibitions. |
+| [Read back through the unit](BranchRestored.lean) | Apply the earlier rule to the definite question on parents. Its success equivalence proves the required disjunction. This licenses recovery of an actual witness from blankness on this domain. |
+| [Positive products](BranchKeptContact.lean) | A return through two tables of the supplied form with a positive output gives two incoming contacts. Preserving the first identifies the first table. The second then supplies the output. In the two-sided reading a single preserved unit contact of the varying table gives agreement for every fixed probe. |
+| [Support at total rejection](BranchReturnSupport.lean) | Construct the all-rejecting input and release one omitted parent. Every matching replacement on the changed input is blank. Each positive contact of any rule therefore requires every parent. The unit reading supplies one such rule and attains this bound. |
+| [Repeatable tables](BranchRepeatable.lean) | Cancellation forces a repeatable table with the original views to agree with the unit. The product contact theorem excludes positive products with a blank factor on either side. This determines multiplication of both possibilities. |
+| [Binary construction](BranchCombine.lean) and [soundness](BranchCombineSound.lean) | Power induction supplies an operation on all inputs at once. A unit contact reads the prohibition at one split. Each further step uses the two distinct roots of the same parent. The front decomposition and root coverage pass the single-column property down both subtrees. A blank product supplies a blank factor and hence a witness. |
+| [Comparison with the whole row](BranchCombineReturn.lean) | For reference $Q$ every generated operation agrees with the reading through the unit. The affirmative witness follows from the product proof. The checker excludes the earlier witness selector, decision proof and restored-table theorem from this derivation. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L1147) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -309,7 +320,7 @@ predicates distinguish three levels of information.
   exclusions. Its sufficiency is proved by a rule which also returns
   a terminal on negative inputs without promising success there.
 
-[The final clauses](BranchReturn.lean#L836) require no arbitrary
+[The support gap clauses](BranchReturn.lean#L836) require no arbitrary
 predicate or retained collection to produce the gap. For every
 submitted candidate the singleton containing its square and the
 complement of that singleton are both definite. The proof constructs
@@ -318,6 +329,34 @@ excludes terminal indexing and the earlier two-subtree decision
 theorem from both support criteria. The uniform selection operation
 uses its own power induction and may still inspect both children.
 Indexing occurs in the separate quantitative step.
+
+The [whole-row comparison](BranchReturn.lean#L850) reuses exactly the
+two alternatives of the locked input in `named`. It also considers
+arbitrary relations as arguments to `ReadThrough`. Writing that
+expression is permitted by its type. Treating an arbitrary relation
+as a reversible table would need a further proof.
+
+* `joined` pools positive contacts. `overlay` uses the pairing at
+  the requested cell. Their agreement is proved. Neither the
+  definition of `overlay` nor the test of a cell quantifies over
+  passing terminals.
+* `records` requires the supplied form and agreement with the unit
+  responses. It contains no existential answer or chosen orientation.
+  The proof determines exactly when the replacement must be blank
+  and how the two orientations arise when it is live.
+* `keeps` asks about preserving one contact under changes to the
+  prohibitions relative to one specified input. The retained parents
+  need not be chosen uniformly. `available` limits the composition
+  statement to maps of the supplied form on single-column inputs.
+* `repeats` asks for agreement after self-composition.
+  [The generation rule](BranchReturn.lean#L891) for `combines` uses
+  the inherited quantification over predicates. Its two clauses
+  contain a literal column reading and the original row product on
+  a genuine split. They contain no decision or witness. Power
+  induction supplies a generated operation. Induction on these
+  clauses proves the answer and constructs a terminal from blankness.
+  This tests one construction. There is no assumption that all
+  algorithms follow these clauses.
 
 The [earlier iteration](../RHRepeatBranches.lean) and
 [axis count arithmetic](../RHWhole.lean) guided the comparison.
@@ -334,7 +373,7 @@ closure, including the definitions of directions and views. Outside this
 closure it allows only the new named general theorems. It checks both
 complete root statements and rejects hidden changes to the conclusion.
 The reporting driver enables full printing for both roots and the
-support gap, and rejects any local statement containing an omission
+longer support and composition statements. It rejects any local statement containing an omission
 marker. The selection keeps its original printing settings.
 The model cannot introduce a path into the general proof.
 
@@ -449,8 +488,15 @@ provides an example where those requirements agree exactly.
 For the variable family of simultaneous exclusions, the number
 of retained parents necessary for a single supplied candidate differs
 from the number necessary for a common construction rule. This is a
-statement about changing the input outside a fixed support. An
-operation on the whole input could depend on all those answers while
-combining them in a single return. What the datum forces about such
-operations is still open. No step identifies support cardinality with
-intrinsic computational cost or with an external complexity bound.
+statement about changing the input outside a fixed support.
+
+For the particular operation pooling passing contacts, the global
+comparison fails to give an intermediate of the supplied form on
+every positive input. The binary product construction gives the same
+response for reference $Q$ using only tables of that form. Its blank
+factors are irreversible. At total rejection even a single positive
+contact of any matching replacement requires all parents. These
+results leave open which other representations and operations can
+combine the same information and how much intrinsic branching they
+require. No step identifies support cardinality with computational
+cost or an external complexity bound.

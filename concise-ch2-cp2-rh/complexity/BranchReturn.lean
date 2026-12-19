@@ -1,4 +1,4 @@
-import BranchSupportGap
+import BranchCombineReturn
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -847,6 +847,147 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
               ¬ decidesOne q h R (equal (square U)) ∧
               constructs q h R (fun A => ¬ equal (square U) A) ∧
               ¬ decides q h R (fun A => ¬ equal (square U) A))) ∧
+      (let equal := fun A B : X → X → Prop => ∀ i j, A i j ↔ B i j
+       let move := fun (A : X → X → Prop) i j => ∀ k, A i k ↔ Q j k
+       let stage := fun d x T => SameViews Q T ∧ ∃ a, move T e a ∧ rpow_at Q e o a d x
+       let level := fun d R T => SameViews Q R ∧ ∃ x, move R e x ∧ stage d x T
+       let stable := fun F : (X → X → Prop) → Prop => ∀ U V, equal U V → (F U ↔ F V)
+       let binary := fun d R (F : (X → X → Prop) → Prop) =>
+         stable F ∧ ∀ U, level d R U → F U ∨ ¬ F U
+       let finds := fun d R (P : (X → X → Prop) → Prop) => ∃ U, level d R U ∧ P U
+       let opposite := fun x y => ∃ a b c g,
+         ap_value Q e o x e a ∧ ap_value Q e o x f b ∧
+         ap_value Q e o y e c ∧ ap_value Q e o y f g ∧
+         IntrinsicSum Q a c o ∧ IntrinsicSum Q b g o
+       let cross := fun (U : X → X → Prop) i j => ∃ x, opposite i x ∧ U x j
+       let fits := fun F : (X → X → Prop) → Prop => ∀ U, F U → SameViews Q U
+       let joined := fun (F : (X → X → Prop) → Prop) i j => ∃ U, F U ∧ U i j
+       let agree := fun F : (X → X → Prop) → Prop => ∀ U V, F U → F V → equal U V
+       let blank := fun T : X → X → Prop => ∀ i j, ¬ T i j
+       let named := fun T => SameViews Q T ∨ blank T
+       let covers := fun A B : X → X → Prop => ∀ i j, B i j → A i j
+       let query := fun S i j V => ReadThrough Q V (ReadThrough Q S V) i j
+       let target := fun S i j u v =>
+         ∃ x p, move S i x ∧ ap_value Q e o x j p ∧ ap_value Q e o u v p
+       let avoids := fun (B : X → Prop) U => ∀ j, B j → ¬ query Q e j U
+       let seen := fun d R (H : (X → X → Prop) → Prop) (B C : X → Prop) =>
+         ∀ j, level d R (target Q e j) → H (target Q e j) → (B j ↔ C j)
+       let single := fun m R (B : X → Prop) =>
+         binary m R (avoids B) ∧ (∀ j, B j ∨ ¬ B j) ∧
+         ∀ U, level m R U → (∃ j, query Q e j U) ∧
+           ∀ j, query Q e j U → (avoids B U ↔ ¬ B j)
+       let family := fun m R B T U => equal T U ∨ level m R U ∧ avoids B U
+       let overlay := fun m R B (T : X → X → Prop) i j =>
+         T i j ∨ level m R (target Q i j) ∧ avoids B (target Q i j)
+       let records := fun m R B T A => named A ∧
+         ∀ j, query Q e j A ↔ query Q e j (overlay m R B T)
+       let restored := fun m R B T => ReadThrough Q (overlay m R B T) Q
+       let keeps := fun d m R B H (W : (X → Prop) → X → X → Prop) i j =>
+         ∀ C, single m R C → seen d R H B C → W C i j
+       let available := fun m R (W : (X → Prop) → X → X → Prop) =>
+         ∀ C, single m R C → named (W C)
+       let root := fun A B => SameViews Q B ∧ equal (ReadThrough Q B B) A
+       let repeats := fun A => named A ∧ equal (ReadThrough Q A A) A
+       let combines := fun m R W =>
+         ∀ H : X → (X → X → Prop) → ((X → Prop) → X → X → Prop) → Prop,
+           (∀ k A j, IntrinsicSum Q e e k → SameViews Q A → A e j →
+             H k A (fun B i u => Q i u ∧ B j)) →
+           (∀ k l A S T Y Z, IntrinsicSum Q k k l → SameViews Q A →
+             root A S → root A T → ¬ equal S T → H k S Y → H k T Z →
+             H l A (fun B => ReadThrough Q (Y B) (Z B))) →
+           H m R W
+       (∀ U V, SameViews Q U → SameViews Q V → ∀ i j, U i j →
+          ∀ z, (∀ k, U i k → Q z k) → (∀ k, V i k → Q z k) → equal U V) ∧
+       (∀ F, fits F →
+          (∀ T, covers T (joined F) ↔ ∀ U, F U → covers T U) ∧
+          (blank (joined F) ↔ ¬ ∃ U, F U) ∧
+          (SameViews Q (joined F) ↔ (∃ U, F U) ∧ agree F) ∧
+          (∀ T, named T → covers T (joined F) → agree F) ∧
+          ∀ U, F U → (equal (joined F) U ↔ agree F)) ∧
+       (∀ F, fits F → ∀ S, SameViews Q S → ∀ i j,
+          (ReadThrough Q (joined F) S i j ↔
+            agree F ∧ ∃ U, F U ∧ ReadThrough Q U S i j) ∧
+          (query S i j (joined F) ↔ agree F ∧ ∃ U, F U ∧ query S i j U)) ∧
+       (∀ m R B T, SameViews Q T →
+          fits (family m R B T) ∧ equal (overlay m R B T) (joined (family m R B T))) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R B T,
+            (agree (family m R B T) ↔ ¬ finds m R (avoids B))) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R B T, SameViews Q T →
+            (named (overlay m R B T) ↔ ¬ finds m R (avoids B)) ∧
+            (equal (overlay m R B T) T ↔ ¬ finds m R (avoids B)) ∧
+            (∀ A, named A → covers A (overlay m R B T) → ¬ finds m R (avoids B)) ∧
+            ∀ S, SameViews Q S → ∀ i j,
+              (ReadThrough Q (overlay m R B T) S i j ↔
+                ¬ finds m R (avoids B) ∧ ReadThrough Q T S i j) ∧
+              (query S i j (overlay m R B T) ↔ ¬ finds m R (avoids B) ∧ query S i j T)) ∧
+       (∀ T, SameViews Q T →
+          (∃ j, query Q e j T) ∧
+          ∀ A, SameViews Q A →
+            ((∃ j, query Q e j T ∧ query Q e j A) ↔ equal T A ∨ equal (cross T) A) ∧
+            ((equal T A ∨ equal (cross T) A) ↔
+              ∀ S, SameViews Q S → ∀ i j, query S i j T ↔ query S i j A)) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R B T, SameViews Q T → ∀ A,
+            (records m R B T A ↔
+              (¬ finds m R (avoids B) ∧ (equal T A ∨ equal (cross T) A)) ∨
+              (¬ ¬ finds m R (avoids B) ∧ blank A)) ∧
+            (records m R B T A ↔ named A ∧
+              ∀ S, SameViews Q S → ∀ i j, query S i j A ↔ query S i j (overlay m R B T))) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R → ∀ T i j,
+            (∀ B, overlay m R B T i j ↔ T i j) ∨
+            ∃ A k, level d R A ∧ equal (target Q e k) A ∧
+              (∀ B, single m R B → (overlay m R B T i j ↔ T i j ∨ ¬ B k)) ∧
+              ∀ B C, binary m R (avoids B) → binary m R (avoids C) →
+                seen d R (equal A) B C → (overlay m R B T i j ↔ overlay m R C T i j)) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+          ∀ R B T, SameViews Q R → binary m R (avoids B) → SameViews Q T →
+            records m R B T (restored m R B T) ∧
+            (finds m R (avoids B) ↔ blank (restored m R B T)) ∧
+            (finds m R (avoids B) ↔ ¬ named (overlay m R B T)) ∧
+            (¬ finds m R (avoids B) ↔ equal (restored m R B T) T)) ∧
+       (∀ U V, named U → named V → ∀ i j, ReadThrough Q U V i j →
+          ∃ k z, U i k ∧ V z j ∧
+            ∀ A (C : X → X → Prop), named A → A i k → C z j → ReadThrough Q A C i j) ∧
+       (∀ d m R B, single m R B → ∀ W Z, available m R W → available m R Z →
+          (∀ i j, ReadThrough Q (W B) (Z B) i j →
+            ∃ k z, W B i k ∧ Z B z j ∧
+              ∀ F G, keeps d m R B F W i k → keeps d m R B G Z z j →
+                keeps d m R B (fun A => F A ∨ G A) (fun C => ReadThrough Q (W C) (Z C)) i j) ∧
+          (∀ S, SameViews Q S → ∀ i j, query S i j (W B) →
+            ∃ k, W B e k ∧ ∀ H, keeps d m R B H W e k →
+              ∀ C, single m R C → seen d R H B C →
+                ∀ T, SameViews Q T → ∀ x y, query T x y (W B) ↔ query T x y (W C))) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R → ∃ B, single m R B ∧ ¬ finds m R (avoids B) ∧
+            ∀ T, SameViews Q T →
+              (∀ W, (∀ C, single m R C → records m R C T (W C)) →
+                SameViews Q (W B) ∧ (∃ k, W B e k) ∧
+                ∀ i j, W B i j → ∀ H, binary d R H →
+                  keeps d m R B H W i j → ∀ A, level d R A → H A) ∧
+              (∀ C, single m R C → records m R C T (restored m R C T)) ∧
+              ∀ i j, T i j → ∀ H, binary d R H →
+                (keeps d m R B H (fun C => restored m R C T) i j ↔
+                  ∀ A, level d R A → H A)) ∧
+       ((∀ A, repeats A ↔ equal A Q ∨ blank A) ∧
+        ∀ A B, repeats A → repeats B →
+          repeats (ReadThrough Q A B) ∧
+          ∀ i j, ReadThrough Q A B i j ↔ Q i j ∧ A e e ∧ B e e) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R → ∃ W, combines m R W) ∧
+       (∀ m R W, combines m R W → rc_count Q e o m ∧
+          ∀ B, single m R B → repeats (W B) ∧ (blank (W B) → finds m R (avoids B)) ∧
+            ∀ i j, W B i j ↔ Q i j ∧ ¬ finds m R (avoids B)) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R →
+            (∃ W, combines m R W) ∧
+            ∀ W, combines m R W → ∀ B, single m R B →
+              repeats (W B) ∧ equal (W B) (restored m R B Q) ∧
+              records m R B Q (W B) ∧
+              (finds m R (avoids B) ↔ blank (W B)) ∧
+              (¬ finds m R (avoids B) ↔ W B e e))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -982,6 +1123,23 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
       branch_sharp_support w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_spare_parents w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_support_gap w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
+    ⟨branch_included_rows w ee,
+      branch_joined_views w ee,
+      branch_joined_read w ee,
+      branch_overlay_cells w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_overlay_agreement w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_overlay_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_shared_probe w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_named_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_overlay_support w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_restored w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_product_contact w ee,
+      branch_kept_contact w ee,
+      branch_return_support w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_repeatable w ee,
+      branch_combine w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_combine_sound w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_combine_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -1812,6 +1970,147 @@ theorem complexity_model :
               ¬ decidesOne q h R (equal (square U)) ∧
               constructs q h R (fun A => ¬ equal (square U) A) ∧
               ¬ decides q h R (fun A => ¬ equal (square U) A))) ∧
+      (let equal := fun A B : X → X → Prop => ∀ i j, A i j ↔ B i j
+       let move := fun (A : X → X → Prop) i j => ∀ k, A i k ↔ Q j k
+       let stage := fun d x T => SameViews Q T ∧ ∃ a, move T e a ∧ rpow_at Q e o a d x
+       let level := fun d R T => SameViews Q R ∧ ∃ x, move R e x ∧ stage d x T
+       let stable := fun F : (X → X → Prop) → Prop => ∀ U V, equal U V → (F U ↔ F V)
+       let binary := fun d R (F : (X → X → Prop) → Prop) =>
+         stable F ∧ ∀ U, level d R U → F U ∨ ¬ F U
+       let finds := fun d R (P : (X → X → Prop) → Prop) => ∃ U, level d R U ∧ P U
+       let opposite := fun x y => ∃ a b c g,
+         ap_value Q e o x e a ∧ ap_value Q e o x f b ∧
+         ap_value Q e o y e c ∧ ap_value Q e o y f g ∧
+         IntrinsicSum Q a c o ∧ IntrinsicSum Q b g o
+       let cross := fun (U : X → X → Prop) i j => ∃ x, opposite i x ∧ U x j
+       let fits := fun F : (X → X → Prop) → Prop => ∀ U, F U → SameViews Q U
+       let joined := fun (F : (X → X → Prop) → Prop) i j => ∃ U, F U ∧ U i j
+       let agree := fun F : (X → X → Prop) → Prop => ∀ U V, F U → F V → equal U V
+       let blank := fun T : X → X → Prop => ∀ i j, ¬ T i j
+       let named := fun T => SameViews Q T ∨ blank T
+       let covers := fun A B : X → X → Prop => ∀ i j, B i j → A i j
+       let query := fun S i j V => ReadThrough Q V (ReadThrough Q S V) i j
+       let target := fun S i j u v =>
+         ∃ x p, move S i x ∧ ap_value Q e o x j p ∧ ap_value Q e o u v p
+       let avoids := fun (B : X → Prop) U => ∀ j, B j → ¬ query Q e j U
+       let seen := fun d R (H : (X → X → Prop) → Prop) (B C : X → Prop) =>
+         ∀ j, level d R (target Q e j) → H (target Q e j) → (B j ↔ C j)
+       let single := fun m R (B : X → Prop) =>
+         binary m R (avoids B) ∧ (∀ j, B j ∨ ¬ B j) ∧
+         ∀ U, level m R U → (∃ j, query Q e j U) ∧
+           ∀ j, query Q e j U → (avoids B U ↔ ¬ B j)
+       let family := fun m R B T U => equal T U ∨ level m R U ∧ avoids B U
+       let overlay := fun m R B (T : X → X → Prop) i j =>
+         T i j ∨ level m R (target Q i j) ∧ avoids B (target Q i j)
+       let records := fun m R B T A => named A ∧
+         ∀ j, query Q e j A ↔ query Q e j (overlay m R B T)
+       let restored := fun m R B T => ReadThrough Q (overlay m R B T) Q
+       let keeps := fun d m R B H (W : (X → Prop) → X → X → Prop) i j =>
+         ∀ C, single m R C → seen d R H B C → W C i j
+       let available := fun m R (W : (X → Prop) → X → X → Prop) =>
+         ∀ C, single m R C → named (W C)
+       let root := fun A B => SameViews Q B ∧ equal (ReadThrough Q B B) A
+       let repeats := fun A => named A ∧ equal (ReadThrough Q A A) A
+       let combines := fun m R W =>
+         ∀ H : X → (X → X → Prop) → ((X → Prop) → X → X → Prop) → Prop,
+           (∀ k A j, IntrinsicSum Q e e k → SameViews Q A → A e j →
+             H k A (fun B i u => Q i u ∧ B j)) →
+           (∀ k l A S T Y Z, IntrinsicSum Q k k l → SameViews Q A →
+             root A S → root A T → ¬ equal S T → H k S Y → H k T Z →
+             H l A (fun B => ReadThrough Q (Y B) (Z B))) →
+           H m R W
+       (∀ U V, SameViews Q U → SameViews Q V → ∀ i j, U i j →
+          ∀ z, (∀ k, U i k → Q z k) → (∀ k, V i k → Q z k) → equal U V) ∧
+       (∀ F, fits F →
+          (∀ T, covers T (joined F) ↔ ∀ U, F U → covers T U) ∧
+          (blank (joined F) ↔ ¬ ∃ U, F U) ∧
+          (SameViews Q (joined F) ↔ (∃ U, F U) ∧ agree F) ∧
+          (∀ T, named T → covers T (joined F) → agree F) ∧
+          ∀ U, F U → (equal (joined F) U ↔ agree F)) ∧
+       (∀ F, fits F → ∀ S, SameViews Q S → ∀ i j,
+          (ReadThrough Q (joined F) S i j ↔
+            agree F ∧ ∃ U, F U ∧ ReadThrough Q U S i j) ∧
+          (query S i j (joined F) ↔ agree F ∧ ∃ U, F U ∧ query S i j U)) ∧
+       (∀ m R B T, SameViews Q T →
+          fits (family m R B T) ∧ equal (overlay m R B T) (joined (family m R B T))) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R B T,
+            (agree (family m R B T) ↔ ¬ finds m R (avoids B))) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R B T, SameViews Q T →
+            (named (overlay m R B T) ↔ ¬ finds m R (avoids B)) ∧
+            (equal (overlay m R B T) T ↔ ¬ finds m R (avoids B)) ∧
+            (∀ A, named A → covers A (overlay m R B T) → ¬ finds m R (avoids B)) ∧
+            ∀ S, SameViews Q S → ∀ i j,
+              (ReadThrough Q (overlay m R B T) S i j ↔
+                ¬ finds m R (avoids B) ∧ ReadThrough Q T S i j) ∧
+              (query S i j (overlay m R B T) ↔ ¬ finds m R (avoids B) ∧ query S i j T)) ∧
+       (∀ T, SameViews Q T →
+          (∃ j, query Q e j T) ∧
+          ∀ A, SameViews Q A →
+            ((∃ j, query Q e j T ∧ query Q e j A) ↔ equal T A ∨ equal (cross T) A) ∧
+            ((equal T A ∨ equal (cross T) A) ↔
+              ∀ S, SameViews Q S → ∀ i j, query S i j T ↔ query S i j A)) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R B T, SameViews Q T → ∀ A,
+            (records m R B T A ↔
+              (¬ finds m R (avoids B) ∧ (equal T A ∨ equal (cross T) A)) ∨
+              (¬ ¬ finds m R (avoids B) ∧ blank A)) ∧
+            (records m R B T A ↔ named A ∧
+              ∀ S, SameViews Q S → ∀ i j, query S i j A ↔ query S i j (overlay m R B T))) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R → ∀ T i j,
+            (∀ B, overlay m R B T i j ↔ T i j) ∨
+            ∃ A k, level d R A ∧ equal (target Q e k) A ∧
+              (∀ B, single m R B → (overlay m R B T i j ↔ T i j ∨ ¬ B k)) ∧
+              ∀ B C, binary m R (avoids B) → binary m R (avoids C) →
+                seen d R (equal A) B C → (overlay m R B T i j ↔ overlay m R C T i j)) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+          ∀ R B T, SameViews Q R → binary m R (avoids B) → SameViews Q T →
+            records m R B T (restored m R B T) ∧
+            (finds m R (avoids B) ↔ blank (restored m R B T)) ∧
+            (finds m R (avoids B) ↔ ¬ named (overlay m R B T)) ∧
+            (¬ finds m R (avoids B) ↔ equal (restored m R B T) T)) ∧
+       (∀ U V, named U → named V → ∀ i j, ReadThrough Q U V i j →
+          ∃ k z, U i k ∧ V z j ∧
+            ∀ A (C : X → X → Prop), named A → A i k → C z j → ReadThrough Q A C i j) ∧
+       (∀ d m R B, single m R B → ∀ W Z, available m R W → available m R Z →
+          (∀ i j, ReadThrough Q (W B) (Z B) i j →
+            ∃ k z, W B i k ∧ Z B z j ∧
+              ∀ F G, keeps d m R B F W i k → keeps d m R B G Z z j →
+                keeps d m R B (fun A => F A ∨ G A) (fun C => ReadThrough Q (W C) (Z C)) i j) ∧
+          (∀ S, SameViews Q S → ∀ i j, query S i j (W B) →
+            ∃ k, W B e k ∧ ∀ H, keeps d m R B H W e k →
+              ∀ C, single m R C → seen d R H B C →
+                ∀ T, SameViews Q T → ∀ x y, query T x y (W B) ↔ query T x y (W C))) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R → ∃ B, single m R B ∧ ¬ finds m R (avoids B) ∧
+            ∀ T, SameViews Q T →
+              (∀ W, (∀ C, single m R C → records m R C T (W C)) →
+                SameViews Q (W B) ∧ (∃ k, W B e k) ∧
+                ∀ i j, W B i j → ∀ H, binary d R H →
+                  keeps d m R B H W i j → ∀ A, level d R A → H A) ∧
+              (∀ C, single m R C → records m R C T (restored m R C T)) ∧
+              ∀ i j, T i j → ∀ H, binary d R H →
+                (keeps d m R B H (fun C => restored m R C T) i j ↔
+                  ∀ A, level d R A → H A)) ∧
+       ((∀ A, repeats A ↔ equal A Q ∨ blank A) ∧
+        ∀ A B, repeats A → repeats B →
+          repeats (ReadThrough Q A B) ∧
+          ∀ i j, ReadThrough Q A B i j ↔ Q i j ∧ A e e ∧ B e e) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R → ∃ W, combines m R W) ∧
+       (∀ m R W, combines m R W → rc_count Q e o m ∧
+          ∀ B, single m R B → repeats (W B) ∧ (blank (W B) → finds m R (avoids B)) ∧
+            ∀ i j, W B i j ↔ Q i j ∧ ¬ finds m R (avoids B)) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R →
+            (∃ W, combines m R W) ∧
+            ∀ W, combines m R W → ∀ B, single m R B →
+              repeats (W B) ∧ equal (W B) (restored m R B Q) ∧
+              records m R B Q (W B) ∧
+              (finds m R (avoids B) ↔ blank (W B)) ∧
+              (¬ finds m R (avoids B) ↔ W B e e))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧

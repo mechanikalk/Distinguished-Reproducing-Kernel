@@ -80,6 +80,15 @@ retain at least $2^n-1$ parents. Existence requires all $2^n$.
 These counts measure dependence on the supplied prohibitions. They
 do not count operations.
 
+[Can a whole row combine all the answers?](BranchReturn.lean#L850)
+A comparison of complete rows detects the absence of a passing
+terminal. If one passes, the proposed intermediate relation fails
+both alternatives of the original return law. A second construction
+uses [the only two supplied tables](BranchRepeatable.lean) unchanged
+by self-composition, up to entrywise agreement. They are the unit and
+the blank table. [Combining them at each split](BranchCombineReturn.lean)
+reproduces the result of the global comparison.
+
 **The internal P versus NP question stays open.** The tree and both
 tests come from the return law. No general costing rule has been
 derived.
@@ -923,6 +932,135 @@ for the variable family whenever verification has small intrinsic
 branching. A proof about retaining a fixed set of answers alone would
 not settle that question.
 
+## Can the whole-row return combine all the answers?
+
+The original return clause supplies a table with the same views as
+$Q$ or a table with no positive entries. We call these two possibilities
+the **supplied form**. Only the first gives a reversible change of
+rows. [ReadThrough](../profiles/RHViews.lean) itself can be written
+down for any two relations. Its definition compares an entire row.
+
+### What can travel together?
+
+[Pool the positive entries](BranchJoined.lean) of any family of
+tables with the same views as $Q$. Inclusion determines this relation
+uniquely as the least one covering every member. The pool is blank
+exactly for an empty family. It has the same views as $Q$ exactly
+when there is a member and all members agree.
+
+Write $A\star S$ for reading $A$ through $Q$ in $S$. Take $S$ with
+the same views as $Q$. If the pool is $J$, a [positive entry](BranchJoinedRead.lean)
+of either $J\star S$ or $J\star(S\star J)$ requires all members to
+agree. The continuation makes the matching row live. Each member
+then has two distinct contacts there. Those contacts pin the same
+matching row, and a shared positive entry identifies whole tables.
+Conversely, if the members agree and one gives the requested entry,
+so does the pool. A match on a silent row alone gives no such conclusion.
+
+### A local input with a global response
+
+Fix any reference $T$ with the original views. For a requested cell
+$(i,j)$, form its target $U_{ij}$ from the pairing before looking
+at the prohibitions $B$. Write $M_B$ for the [following relation](BranchOverlay.lean).
+
+$$
+ M_B(i,j) \iff T(i,j) \ \lor\
+  \bigl(U_{ij}\text{ is eligible and avoids }B\bigr).
+$$
+
+An ineligible target leaves the reference entry unchanged.
+Otherwise only its parent $U_{ij}^2$ matters. For inputs with
+[single-column verification](BranchOverlaySupport.lean) there is
+a column $k$, fixed before $B$ is given, at which the extra term is
+exactly $\neg B(k)$. The construction uses no existence test over
+the passing terminals.
+
+The target property identifies $M_B$ with the pool of $T$ and all
+passing terminals. A single success brings its **distinct sibling**
+with it. The two terminals have the same square, so they answer
+every prohibition alike. This works for every reference, including
+one that agrees with a passing terminal.
+
+| State of the family | $M_B$ | $M_B\star S$ | $M_B\star(S\star M_B)$ |
+| --- | --- | --- | --- |
+| No terminal passes | $T$ | $T\star S$ | $T\star(S\star T)$ |
+| A terminal passes | No enlargement has the supplied form | Blank | Blank |
+
+[The identities](BranchOverlayReturn.lean) hold for every probe $S$
+with the original views. With $T=S=Q$, the unit contact of the
+response is present exactly when all fail. The global comparison
+takes place in matching the entire row. On a positive instance the
+intermediate $M_B$ lacks the same views that guarantee an inverse.
+
+For the smallest example, take one split over $Q$ and reference $Q$.
+The two [roots](BranchAdditive.lean#L42) are $Q$ and the compact table
+$\mathrm{Links}\,K$, up to agreement. They differ at $(e,e)$ and
+both square to $Q$. Use the [two inputs](BranchOneSurvivor.lean)
+that first forbid and then release the only parent. On the first
+input the pool and its return both equal $Q$. On the second the
+pool is $Q\cup\mathrm{Links}\,K$. Each of its two members admits a
+reversible crossing separately, yet the pool gives a blank return.
+This is already a failure of the proposed common route at one split.
+
+### Could another table carry the same answers?
+
+Require a replacement to have the supplied form and to reproduce
+the two-sided responses on the **unit row of the unit probe**.
+[These responses already fix every probe](BranchNamedReturn.lean).
+If all fail, the replacement must agree with $T$ or its crossing
+$C(T)$. Either orientation works. A [single common positive unit
+response](BranchSharedProbe.lean) identifies the square. If a terminal
+passes, every replacement is blank. For arbitrary prohibitions the
+exact criterion for a blank replacement is double negation of
+existence. [For definite combined answers at a doubling depth](BranchRestored.lean)
+the earlier witness rule removes the double negation. The concrete
+replacement $M_B\star Q$ then gives $T$ or the blank table.
+
+The [support test](BranchReturnSupport.lean) lets the retained
+parents depend on the input **and on the particular contact**.
+Start with the constructed input on which all fail. Every replacement
+rule that works on all single-column inputs gives a live table here.
+Pick *any* positive entry of that table. If agreement on a definite,
+agreement-stable set of parents preserves that entry, then the set
+contains every parent. Releasing just one missing parent makes all
+replacements blank. Full support suffices for $M_B\star Q$. A
+different rule could use irrelevant columns to change its orientation.
+
+[Composition](BranchKeptContact.lean) gives a way to trace such a
+contact. For factors of the supplied form, one incoming contact on
+each side suffices to preserve a positive product entry. The union
+of their supports therefore suffices. In a positive two-sided reading
+of one varying table against a fixed probe, preserving a single
+positive unit-row entry of the varying table preserves all its probe answers.
+
+### Build the same response from the actual splits
+
+[Ask which supplied tables satisfy $A\star A=A$](BranchRepeatable.lean).
+Cancellation forces a live one to be $Q$. The blank table is the
+other possibility. Their product has a positive unit contact exactly
+when both inputs have one. This gives the two values and their
+composition law directly from the return operation.
+
+[Construct one rule before receiving any prohibitions](BranchCombine.lean).
+With one split remaining, take any positive unit contact $j$ of the
+parent. Keep $Q$ at that leaf when $B(j)$ holds and leave it blank
+otherwise. Higher up, compose the two results from the distinct
+children of the same parent. This uses every split of the parent
+tree. No instruction in the construction asks whether a witness exists.
+
+[Every permitted choice](BranchCombineSound.lean) of contacts and
+order gives the same answer on the single-column inputs. A blank
+product has a blank factor, and tracing that factor yields a
+passing terminal. The unit survives exactly when every terminal
+fails. [The result agrees entry by entry](BranchCombineReturn.lean)
+with $M_B\star Q$ for reference $Q$. This second derivation needs
+neither the previous witness rule nor its decision theorem.
+
+The binary construction uses the supplied form throughout. A blank
+result is still irreversible. The comparison leaves open whether
+all ways of finding a witness must use the same splits and what
+intrinsic branching the whole-row test requires.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -1144,9 +1282,9 @@ answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 114 files add 235 theorems and no mathematical definitions. The
-general proof has 3,500 declarations, exactly the 3,266 in the locked
-selection plus 234 named theorems. The [closed example](BranchReturn.lean#L989)
+The 128 files add 252 theorems and no mathematical definitions. The
+general proof has 3,517 declarations, exactly the 3,266 in the locked
+selection plus 251 named theorems. The [closed example](BranchReturn.lean#L1147)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -1165,7 +1303,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 179 files in a temporary directory under the
+The last command builds the 193 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

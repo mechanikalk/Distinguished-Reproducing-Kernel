@@ -46,7 +46,11 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchExclusions", "BranchRootChoice", "BranchSingleAnswer", "BranchNegativeForm",
     "BranchUniformChoice", "BranchEarlierAnswers", "BranchDeletion", "BranchOneSurvivor",
     "BranchAnswerSupport", "BranchRestrictedChoice", "BranchChoiceSupport", "BranchSharpSupport",
-    "BranchSpareParents", "BranchSupportGap", "BranchReturn")]
+    "BranchSpareParents", "BranchSupportGap",
+    "BranchJoined", "BranchJoinedRead", "BranchOverlay", "BranchOverlayReturn",
+    "BranchSharedProbe", "BranchNamedReturn", "BranchOverlaySupport", "BranchRestored",
+    "BranchKeptContact", "BranchReturnSupport", "BranchRepeatable", "BranchCombine",
+    "BranchCombineSound", "BranchCombineReturn", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -83,6 +87,11 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_single_answer", "branch_negative_form", "branch_uniform_choice", "branch_earlier_answers",
           "branch_table_test", "branch_one_survivor", "branch_answer_support", "branch_restricted_choice",
           "branch_choice_support", "branch_sharp_support", "branch_spare_parents", "branch_support_gap",
+          "branch_included_rows", "branch_joined_views", "branch_joined_read", "branch_overlay_cells",
+          "branch_overlay_agreement", "branch_overlay_return", "branch_shared_probe", "branch_named_return",
+          "branch_overlay_support", "branch_restored", "branch_product_contact", "branch_kept_contact",
+          "branch_return_support", "branch_repeatable", "branch_combine", "branch_combine_sound",
+          "branch_combine_return",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -97,8 +106,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "ba575db36e641cd1bef42ca34e4de528a627f1a67f1c26db08aea067e4306ebc",
-    MODEL: "9184fa058baafc90dec53cf0cf86bdc35dc9535541331f9141e1e160a4d90b4d",
+    ENTRY: "d2e03e21b97ae71ac550eee3f80afcb78dc5de2c9fe5dd384e5dc52fa89b67b2",
+    MODEL: "64abd261242211bfa06ad5e2a39de6f3f334f7e08a5542a1f9cbf786751a2cc5",
 }
 
 
@@ -174,13 +183,15 @@ def driver(stage):
         "Missing constructed solution", "Missing complexity_return")
     marker = "  let (checked, generated) ← replay input\n"
     require(ENTRY + "]?" in script and script.count(marker) == 1, "Check audit hooks")
-    # Print the complete conclusions of the two roots and the support gap. Keep the
+    # Print the complete conclusions of the roots and the longer support comparisons. Keep the
     # locked selection's original rendering for bytewise comparisons.
     printer = "opt.setBool `pp.proofs true"
     require(script.count(printer) == 1, "Check statement printer")
     script = script.replace(printer, f"""
         let opt := opt.setBool `pp.proofs true
-        if n == `{ENTRY} || n == `{MODEL} || n == `{NS}branch_support_gap then
+        if n == `{ENTRY} || n == `{MODEL} || n == `{NS}branch_support_gap ||
+            n == `{NS}branch_kept_contact || n == `{NS}branch_return_support ||
+            n == `{NS}branch_combine_return then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -515,7 +526,37 @@ def validate(data, args, names):
         "branch_support_gap": {"branch_double_depth", "branch_spare_parents", "branch_unit_return",
                                "branch_answer_support", "branch_choice_support", "branch_table_test",
                                "branch_sharp_support", "rpow_total"},
-        "complexity_return": {"branch_target_cover", "branch_orientation", "branch_exclusions",
+        "branch_included_rows": {"branch_identify", "branch_match", "views_transpose"},
+        "branch_joined_views": {"branch_identify", "views_congr"},
+        "branch_joined_read": {"branch_included_rows", "branch_joined_views", "branch_product_congr"},
+        "branch_overlay_cells": {"branch_query", "branch_last", "branch_change", "branch_product_congr"},
+        "branch_overlay_agreement": {"branch_exchange", "branch_root_level", "branch_project",
+                                     "branch_earlier_answers"},
+        "branch_overlay_return": {"branch_overlay_cells", "branch_overlay_agreement", "branch_joined_read",
+                                  "branch_joined_views", "branch_product_congr"},
+        "branch_shared_probe": {"branch_query", "branch_target_cover", "branch_paired_reading"},
+        "branch_named_return": {"branch_shared_probe", "branch_overlay_return", "branch_crossing"},
+        "branch_overlay_support": {"branch_query_test", "branch_project", "branch_table_test",
+                                   "branch_query", "branch_target_cover", "branch_answer_support"},
+        "branch_restored": {"branch_earlier_answers", "branch_uniform_choice", "branch_named_return",
+                            "branch_overlay_return", "views_right_unit"},
+        "branch_product_contact": {"branch_identify", "views_transpose"},
+        "branch_kept_contact": {"branch_product_contact", "branch_identify", "branch_product_congr"},
+        "branch_return_support": {"branch_one_survivor", "branch_named_return", "branch_restored",
+                                  "branch_answer_support", "branch_crossing", "branch_identify"},
+        "branch_repeatable": {"branch_cancel_table", "branch_product_contact", "views_right_unit"},
+        "branch_combine": {"branch_orientation", "branch_exchange", "branch_identify", "rpow_induct"},
+        "branch_combine_sound": {"branch_repeatable", "branch_front", "branch_cover", "branch_orientation",
+                                 "branch_root_level", "branch_target_cover", "branch_query", "branch_project"},
+        "branch_combine_return": {"branch_combine", "branch_combine_sound", "branch_named_return",
+                                  "branch_repeatable", "branch_overlay_return"},
+        "complexity_return": {"branch_included_rows", "branch_joined_views", "branch_joined_read",
+                              "branch_overlay_cells", "branch_overlay_agreement", "branch_overlay_return",
+                              "branch_shared_probe", "branch_named_return", "branch_overlay_support",
+                              "branch_restored", "branch_product_contact", "branch_kept_contact",
+                              "branch_return_support", "branch_repeatable", "branch_combine",
+                              "branch_combine_sound", "branch_combine_return",
+                              "branch_target_cover", "branch_orientation", "branch_exclusions",
                               "branch_root_choice", "branch_single_answer", "branch_negative_form",
                               "branch_uniform_choice", "branch_earlier_answers", "branch_table_test",
                               "branch_one_survivor", "branch_answer_support", "branch_restricted_choice",
@@ -634,6 +675,27 @@ def validate(data, args, names):
             excluded.add("branch_uniform_choice")
         require(not cone.intersection(NS + k for k in excluded),
                 "Support proof depends on a separate search or enumeration in " + name)
+    # Only the restored witness and its sharp example need the earlier
+    # selection rule. Whole-row agreement itself makes no existence decision.
+    for name in ("branch_included_rows", "branch_joined_views", "branch_joined_read",
+                 "branch_overlay_cells", "branch_overlay_agreement", "branch_overlay_return",
+                 "branch_shared_probe", "branch_named_return", "branch_overlay_support",
+                 "branch_restored", "branch_product_contact", "branch_kept_contact",
+                 "branch_return_support", "branch_repeatable", "branch_combine",
+                 "branch_combine_sound", "branch_combine_return"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_join", "branch_count", "branch_tables", "branch_context_count",
+                    "branch_delete", "branch_omit", "branch_fold", "branch_cutoff",
+                    "branch_subtree", "branch_decision", "branch_choice_decision"}
+        if name not in ("branch_restored", "branch_return_support"):
+            excluded.add("branch_uniform_choice")
+        if name in ("branch_repeatable", "branch_combine", "branch_combine_sound", "branch_combine_return"):
+            excluded.update(("branch_restored", "branch_return_support", "branch_root_choice"))
+        if name in ("branch_overlay_cells", "branch_shared_probe", "branch_joined_read",
+                    "branch_product_contact", "branch_kept_contact"):
+            excluded.update(("branch_earlier_answers", "branch_answer_support", "branch_one_survivor"))
+        require(not cone.intersection(NS + k for k in excluded),
+                "Whole-row comparison uses a separate search or support proof in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)
