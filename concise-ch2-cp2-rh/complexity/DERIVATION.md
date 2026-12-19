@@ -178,7 +178,19 @@ where the mathematical inputs enter.
 | [Witness bound](BranchCertificateDepth.lean) and [failure bound](BranchScanFailure.lean) | Use a singleton at each unvisited parent. A witness permits at most one omission. Separation from the all-off output requires every parent even in the absence of a decoder. The lower bounds use no premise supplying a scan or a product construction. |
 | [Prefixes](BranchScanPrefix.lean), [fallback](BranchScanWitness.lean) and [tagged output](BranchScanReport.lean) | Recover a prefix chain. Use the newly included parent at each step. Stop before the final parent for witness production, or include it and recover the tag by comparing roots. The tagged output is live for both answers. |
 | [Exact depths](BranchScanReturn.lean) | Recover the doubled unit, every power, its predecessor and the next doubled family. Apply both depth bounds and both constructions to the same exclusions. The witness theorem uses the previously proved equivalence with parent choice. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L1890) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [Retained readings](BranchReuseBundle.lean) and [binary joins](BranchJoinBundle.lean) | Begin with the output. When undoing a join, replace each use of the new table by one predecessor and add its other predecessor once. The result is a family of at most one more initial readings than joins. |
+| [Support](BranchBundleSupport.lean) and [the common bound](BranchJoinSupport.lean) | Collect the parents of the retained readings. The recovered insertion lemma adds only a previously absent agreement class. The same support works for all input pairs. |
+| [Sequential composition](BranchJoinAppend.lean), [renaming](BranchJoinRow.lean) and [two sequences](BranchJoinTwo.lean) | Induction keeps earlier results in the extended collection. Changing the name of the final count preserves the construction. The successor of the number of joins after combining both results is the sum of the two successors. |
+| [Layer expansion](BranchExpandLayers.lean) and [the walk](BranchWalkLayers.lean) | Recover the doubling power from the layer count. Both children of the walk lie in the same ambient family. The original whole-row product combines them. |
+| [Indexing in reverse](BranchIndexBundle.lean) | Delete one member at the predecessor count or fill an unused place with an eligible parent. The proof uses a supplied parent only for an inhabited domain. The final theorem exhibits such a parent above every live base. |
+| [Extending a mark](BranchAppendMark.lean), [one further reading](BranchRecordNext.lean) and [the full product](BranchRecordBundle.lean) | The two intervals of marks distinguish the added answer and the previous product. Build the sequence by the unit and actual products of gates. The bound on marks keeps track of the interval occupied at each stage. |
+| [Returning through the pair](BranchMarkReturn.lean) | All intermediate products used for the return have the original views. The paired comparison recovers the square, whose agreement detects agreement of marked tables. The same result works for both implications. |
+| [Counting factors](BranchFactorCount.lean), [unary readings](BranchJoinRead.lean) and [equivalence](BranchJoinExact.lean) | The first factor already gives a one-parent result. Count every further binary product. The output may be any reading respecting agreement of the final carrier. No work bound is supplied for that reading. |
+| [Counting support](BranchSupportCount.lean), [its bound](BranchCoverLower.lean) and [shorter layers](BranchShortLayer.lean) | The all-off input compared to singleton inputs gives the two lower bounds, including separation alone without a selector. Compare the doubling powers at the proposed and actual depths. A saving of a layer for witness production forces two parents. |
+| [All outputs at full depth](BranchFullLayers.lean) and [the three descriptions](BranchFullCapacity.lean) | Apply the previous encoding of all answers to each child. Their agreement jointly determines every output depending on the parent family. The reverse implications use layer expansion and support extraction. |
+| [The omitted parent](BranchOmittedSupport.lean) and [the paired report](BranchAfterPair.lean) | Delete any chosen parent from the indexing. When the remainder has zero or one member its reading already depends on at most one parent. Otherwise the shorter product carries every required answer. |
+| [Lower bounds](BranchJoinLower.lean) and [attainment](BranchSharedReturn.lean) | Recover the counts, a live unit case, a parent for each live base, a walk and a witness report. The walk product distinguishes failure. The report before and after pairing supplies both witness bounds for the same family of prohibitions. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L2155) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -485,6 +497,29 @@ them. It includes the zero depth, the live unit input and every live
 base table. The entry condition has not been imposed on arbitrary
 operations in the solution.
 
+The [comparison with reuse](BranchReturn.lean#L1674) uses local
+predicates in the proposition. `initial` asks for dependence on one
+parent. `derives` and `combines` compare inputs under which one or
+two available tables agree. `put` retains the previous tables and
+every reading determined by the new one. `joins` counts successive
+binary combinations and `layers` compares simultaneous formation.
+`bundle` records a finite conjunction of agreements on available
+tables. An indexing and an explicit support are proved from this
+conjunction. No outside graph, arithmetic or independence premise
+enters the proof.
+
+`factors` starts at the unit and appends conditional live factors
+by the original return product. `small` bounds the indices of the
+resulting marks. `records` asks this product to distinguish the
+required readings, and `carries` asks for the same information
+after crossing on the same table. The [equivalence](BranchReturn.lean#L1853)
+proves necessity and constructs a product without requiring any of
+these tests as an extra input to the datum. The [joint result](BranchReturn.lean#L1881)
+supplies all count and domain conditions in the witness application.
+The upper and lower bounds refer to the dependence of two inputs
+at a time. They leave arbitrary processing of a single available
+reading unmeasured.
+
 The [earlier iteration](../RHRepeatBranches.lean) and
 [axis count arithmetic](../RHWhole.lean) guided the comparison.
 Their extra imports and definitions are absent from this package.
@@ -638,7 +673,11 @@ individual entries only need one parent cannot combine several
 answers even through the two-coordinate crossing. With both requirements
 on each comparison, the exact depths are $d-1$ for a witness and $d$
 for failure or a joint report. The live product violates the entry
-condition once the family splits. What remains open is how to derive
-a common accounting for obtaining and combining its factors, including
-possible sharing between comparisons. No premise equates one crossing,
-one parent or one composition with an intrinsic unit of cost.
+condition once the family splits. For arbitrary reuse by binary combinations, the
+proof now determines the least number of combinations and the least
+depth for the same presentation. The common support comparison is
+exact even with arbitrary readings of individual available tables.
+A bound on such combinations does not bound the work inside a
+reading. It remains to determine which ways of joining and reading
+tables are forced and what they require together. No premise equates
+these counts with the paper's sectoral cost.

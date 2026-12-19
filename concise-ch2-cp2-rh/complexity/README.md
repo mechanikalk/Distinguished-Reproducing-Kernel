@@ -117,6 +117,14 @@ With both conditions at each step, [exact depth](BranchReturn.lean#L1643)
 is **$2^n-1$** for a witness and **$2^n$** even for failure alone.
 The product used above shows why the entry condition needs checking.
 
+[Can sharing the product save combinations?](BranchReturn.lean#L1881)
+A live product that detects failure needs **$d-1$ binary
+combinations** even with unrestricted reuse of earlier results.
+The same product takes **$n$ layers** when the two children can
+be formed together. Both counts are sharp. For a witness alone,
+pairing can remove one more combination when $d$ exceeds one.
+That saves a whole layer only at the first split.
+
 **The internal P versus NP question stays open.** The depth and
 parent counts answer different questions. A general law relating
 them to intrinsic cost remains to be derived.
@@ -1476,6 +1484,127 @@ datum. What remains is to determine which compositions can share
 the work of obtaining the parent answers and what the datum forces
 for those compositions.
 
+## What does reuse change when forming the product?
+
+For eight parents, the three answers that guide a walk can refer
+to products of four, two and one parent factors. A product that
+compares all eight at once has a different structure. Its first
+layer combines four pairs. Its second combines two pairs of
+results. Its last combines the remaining two tables. That is
+seven binary combinations in three layers. Could the same result
+be recovered with fewer combinations by retaining and reusing
+intermediate tables?
+
+### What counts as a combination?
+
+The first tables each depend on at most one parent. This is exactly
+what the preceding [entry comparison](BranchSuppliedCells.lean)
+forces for tables of the supplied form passing that test. For the
+lower bound we even allow any initial table determined by one
+parent. A constant table qualifies over an inhabited family.
+
+A [binary combination](BranchReturn.lean#L1674) takes two available
+tables. Equal inputs must give equal outputs on every pair of
+presentations. This includes the recovered product and allows any
+other operation with the same dependence on two tables. All earlier
+results remain available. A reading depending only on a single
+available table needs no **additional binary** combination.
+This last convention concerns dependence. It gives no bound on the
+work of evaluating such a reading. In particular, the proof does
+not assign a runtime to a whole-row comparison or to a decoder.
+
+The [layer comparison](BranchExpandLayers.lean) takes two results
+from the preceding layer. They can be the same result. The initial
+tables have depth zero. [Concatenating two sequences](BranchJoinTwo.lean)
+retains the first result while forming the second. This converts
+$h$ layers to a sequence of $2^h-1$ combinations by expanding
+both sides. The proof uses the doubling power of the recovered
+unit and compares counts by agreement of rows.
+
+### A common support is both necessary and sufficient
+
+The [equivalence](BranchJoinExact.lean) holds for **any output
+table** on an inhabited family, including outputs without the
+original views. For a recovered count $k$, the following three
+tests agree.
+
+1. A sequence of $k$ binary combinations with reuse gives the output.
+2. Agreement on some fixed set of at most $k+1$ parents determines
+   the entire output on all inputs. This set has a recovered indexing.
+   Membership respects table agreement and is definite at each parent.
+3. A product of $k+1$ live factors, each controlled by one parent,
+   carries the output through pairing. The product uses the recovered
+   marks. Agreement after pairing determines the requested output.
+
+The [support proof](BranchJoinSupport.lean) works backward. Begin
+with the final reading. At the most recent combination, several
+required readings may come from the very same new table. Replace
+each of them by its first input and [add the second input once](BranchReuseBundle.lean).
+Agreement on these tables recovers all the requested readings
+together. Each step adds at most one place. [Collecting their
+parents](BranchBundleSupport.lean) counts a repeated parent only once.
+This argument does not assume an unshared tree of operations.
+
+For the converse, [take the indexed support](BranchIndexBundle.lean).
+If there is room to spare, repeat an eligible parent. [Append a
+new mark](BranchAppendMark.lean) by multiplying the old live table
+by a factor that switches between a recovered mark and the unit.
+The two resulting intervals of marks are disjoint. Agreement of the
+new products is equivalent to agreement on both the new answer
+and the old product. The [first factor](BranchFactorCount.lean)
+already depends on just one parent. Each further factor uses
+one binary product.
+
+The [round trip](BranchMarkReturn.lean) works on this **same**
+product. Crossing back from the paired table gives its square.
+Two marked tables have equal squares exactly when they agree.
+Consequently the paired table and the product determine each other
+up to agreement. This proves preservation of all the required
+distinctions. The theorem permits a separate reading of that
+information to supply the requested output.
+
+### What does this give for the simultaneous prohibitions?
+
+Keep the presentation `forbid d R F` fixed throughout the comparison.
+In the [joint theorem](BranchSharedReturn.lean), $d=2^n$ and $p+1=d$.
+The columns give separate minima for the same output. They allow
+separate constructions to attain the two bounds.
+
+| Required result | Binary combinations | Layers |
+| --- | --- | --- |
+| Distinguish failure from every success | $d-1$ | $n$ |
+| Choose a terminal and distinguish failure | $d-1$ | $n$ |
+| Choose a terminal whenever possible, $n\ge 2$ | $d-2$ | $n$ |
+| Choose a terminal whenever possible, $n=0$ or $1$ | $0$ | $0$ |
+
+The [first lower bound](BranchSupportCount.lean) uses the all-off
+input and the singleton at each parent. Every omission would hide a
+success. [The walk product](BranchWalkLayers.lean) attains both
+bounds using actual whole-row products and the unit query. At
+[the full depth](BranchFullCapacity.lean) every output determined
+by the parents fits the same two bounds. The two halves can each
+be represented by a table that distinguishes their answers.
+
+For the last two rows, start with a witness report carrying every
+answer. Its paired output forgets exactly one parent, which may be
+chosen in advance. Total failure and success only at that parent
+now agree. A common reading of those equal outputs supplies one
+terminal that must work on the singleton input. On total failure
+no terminal can work. For this output [the smaller support suffices](BranchAfterPair.lean).
+Every retained parent is necessary. The [layer bound](BranchShortLayer.lean)
+says that a shorter route for a witness forces $p=1$ and depth zero.
+In particular, with eight parents, the best witness result takes
+six binary combinations and still needs three layers. These bounds
+compare ways to obtain the two outputs separately. Applying pairing
+to an already computed report does not undo the work spent on it.
+
+A single crossing can therefore preserve the information of many
+branches. The amount of branching needed to assemble the table and
+the number of layers it occupies can grow differently. These
+comparisons leave open which operations and readings can be
+evaluated at low intrinsic cost. In particular the bound on binary
+combinations alone does not measure the interior of a reading.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -1697,9 +1826,9 @@ answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 196 files add 329 theorems and no mathematical definitions. The
-general proof has 3,594 declarations, exactly the 3,266 in the locked
-selection plus 328 named theorems. The [closed example](BranchReturn.lean#L1890)
+The 222 files add 355 theorems and no mathematical definitions. The
+general proof has 3,620 declarations, exactly the 3,266 in the locked
+selection plus 354 named theorems. The [closed example](BranchReturn.lean#L2155)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -1718,7 +1847,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 261 files in a temporary directory under the
+The last command builds the 287 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at
