@@ -114,3 +114,4 @@ if __name__ == "__main__":
     saved("hp-transport", ["ht_return"])
     saved("hp-observable", ["ho_return"])
     saved("hp-prime", ["hj_return"])
+    saved("hp-join", ["hk_return"])

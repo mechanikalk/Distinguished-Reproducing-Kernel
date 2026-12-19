@@ -44,7 +44,9 @@ The [public theorem](HPReturn.lean#L19) starts from [polar_select](../polarizati
 
 The [paired transport](../hp-transport/README.md) retains both signs as orthogonal states at nonzero displacement. On the [repeated edge](../hp-transport/HTEdge.lean#L56), it also admits an extra zero and distinguishable outputs for a single input. The [observable restriction](../hp-observable/README.md) tests each slot against the directions missed by its original family. On this edge those two families [coincide with the domain and range](../hp-observable/HOForth.lean#L54) of the old forward relation. The [resulting action](../hp-observable/HOReturn.lean#L27) agrees with its algebraic adjoint and has exactly the two signed values satisfying $h^2=1+pp^*$. The independent one-step diagonal sum vanishes at exactly the same shifts $d=ih$.
 
-The [prime-walk result](../hp-prime/README.md) identifies those signed states with the original trace zeros at a prime endpoint. It [constructs](../hp-prime/HJCenter.lean#L32) the centered ordinate $\lambda=h/2$ and point $s=\tfrac12+i\lambda$. At either signed value, every odd power of that prime repeats the zero and every even power misses it. Counting returns as separate states would count the same value repeatedly without a proof of independence. Next, determine how the two observable families change at a shared vertex.
+The [prime-walk result](../hp-prime/README.md) identifies those signed states with the original trace zeros at a prime endpoint. It [constructs](../hp-prime/HJCenter.lean#L32) the centered ordinate $\lambda=h/2$ and point $s=\tfrac12+i\lambda$. At either signed value, every odd power of that prime repeats the zero and every even power misses it. Counting returns as separate states would count the same value repeatedly without a proof of independence.
+
+The [joined action](../hp-join/README.md) now gives a graph for each doubled finite order, fixed before any spectral test. Keeping the common vertex free supplies both partners on the observable space. The action is total, is single-valued by rows and equals its algebraic adjoint there. At $d=ih$ [the finite trace vanishes](../hp-join/HKTrace.lean#L54) exactly when some order has an eigenstate at $h$ with scalar weighted inputs and a live midpoint. Next, follow the midpoint through successive applications of the action and determine which directions escape every reading.
 
 The eventual target is one densely defined self-adjoint operator $H$ with discrete spectrum determined independently of the zeros. In conventional notation its spectrum must equal the following multiset, including both signs, orders of vanishing and no extra spectrum.
 
@@ -53,7 +55,7 @@ $$
   \zeta(\rho)=0,\quad 0<\Re\rho<1\right\}.
 $$
 
-With $d=2s-1$ our signed scalar $h$ has **twice** the target normalization. Extending the single-edge action to one common domain, proving full adjoint equality there and establishing the correspondence with multiplicities remain open. An arithmetic comparison must account for the [extra finite trace zero](../zeta-axis/IDENTIFICATION.md#L72) and separate the Riemann factor if a Gaussian product occurs. The cyclic determinant is an exploratory calculation. There is no assumption that a cyclic family, a particular refinement or any external spectral theory is selected.
+With $d=2s-1$ our signed scalar $h$ has **twice** the target normalization. Extending the finite actions to one common domain, proving full adjoint equality there and establishing the correspondence with multiplicities remain open. An arithmetic comparison must account for the [extra finite trace zero](../zeta-axis/IDENTIFICATION.md#L72) and separate the Riemann factor if a Gaussian product occurs. The cyclic determinant is an exploratory calculation. There is no assumption that a cyclic family, a particular refinement or any external spectral theory is selected.
 
 ## Verification
 

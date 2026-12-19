@@ -47,7 +47,7 @@ The right side uses only the original transport. The input and response can come
 
 [One direction holds for any relation](HOForth.lean#L28) admitting the original finite sum. A direction missed by all inputs gives a valid reverse comparison with a blank response. Testing a forward pair against it forces the input reading to vanish in that direction. Exchanging which column is blank gives the response test. For the converse on this edge, realize the join for each surviving slot and [return through the original columns](HOConstruct.lean#L28). This supplies both forward witnesses before considering any eigenvalue.
 
-This proves equivalence of two tests. Whether the converse holds for longer strings and which observations survive a shared vertex remain open.
+This proves equivalence of two tests on the repeated edge. For longer strings [every seen input has a forward partner](../hp-join/HKInput.lean#L48). The [reverse construction](../hp-join/HKReverse.lean#L107) supplies a reverse partner for each seen response. Whether every such response also lies in the forward range remains open.
 
 ## Why the action is determined
 
@@ -105,11 +105,11 @@ For example, take $p=1+i$ in the [earlier coordinate example](../incidence-line/
 
 ## Next implication
 
-The first unresolved step is composition at a shared vertex. The tests on two pieces must share a single value there. Derive the observable directions after joining and compare them with the result of taking the observed spaces separately and then joining. Check the doubled string with a midpoint invisible to the join, already detected in the [incidence argument](../incidence-line/README.md#why-the-midpoint-matters). A blanket rule retaining every nonzero mode would miss this obstruction.
+The [joined action](../hp-join/README.md) keeps the common vertex free until the outer endpoints close. Its seen inputs are exactly those with blank weighted first entry. Matching the two boundary coefficients supplies the reverse partner. The midpoint can still miss a stationary trial, as the [incidence argument](../incidence-line/README.md#why-the-midpoint-matters) anticipates. Which directions do all successive midpoint comparisons miss?
 
 The [prime-walk comparison](../hp-prime/README.md) extends the [one-step diagonal](HOCompare.lean#L25) to the original [trace](../prime-selection/RHProbeWalk.lean#L35). At a prime endpoint either signed value yields a walk with zero trace at $d=ih$. At that same displacement the trace vanishes exactly at the odd powers. The [arithmetic recurrence](../hp-prime/HJRecurrence.lean#L37) is derived independently of the action.
 
-Longer strings, their multiplicities and the selection of a common space under refinement still require proofs. The global objective also needs a Hilbert space, a densely defined self-adjoint operator, discreteness, and independent identification with precisely the nontrivial Riemann zeros and their orders of vanishing.
+Multiplicities across strings and the selection of a common space under refinement still require proofs. The global objective also needs a Hilbert space, a densely defined self-adjoint operator, discreteness, and independent identification with precisely the nontrivial Riemann zeros and their orders of vanishing.
 
 ## Verification
 

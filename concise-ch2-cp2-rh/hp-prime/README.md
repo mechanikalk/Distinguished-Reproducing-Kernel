@@ -52,7 +52,7 @@ A single signed value returns at every odd power. The endpoint label alone canno
 
 There is a separate test for whether the midpoint can carry a nonblank value. The earlier [incidence equivalence](../incidence-line/RHIncidenceReturn.lean#L48) tests a stationary trial on two copies of a string with blank outer endpoints. [Combining it with parity](HJSight.lean#L21) gives a visible midpoint at $p^a$ exactly when $a$ is odd, at either signed value of $p$. For even $a$ the exclusion concerns visibility at that midpoint. It permits a stationary trial which is blank there, as in the [two-edge example](../incidence-line/README.md#why-the-midpoint-matters).
 
-The next comparison is at a shared vertex. Which observable inputs and responses survive the join, and which closed readings come from the same state? The global domain, completion, self-adjointness on that domain, discreteness and comparison with the Riemann zeros including orders of vanishing remain open. The centered points here are attached to finite prime walks.
+The [shared vertex comparison](../hp-join/README.md) now gives a total action and an exact visible eigenvalue test for each doubled order. At the norm-two prime the [closed example](../hp-join/HKExample.lean#L70) realizes both signs together at the prime and again at the cube. How states in those two realizations are related remains open. The global domain, completion, self-adjointness on that domain, discreteness and comparison with the Riemann zeros including orders of vanishing remain open. The centered points here are attached to finite prime walks.
 
 ## Verification
 
