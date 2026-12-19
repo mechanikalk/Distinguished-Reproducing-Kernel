@@ -50,7 +50,14 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchJoined", "BranchJoinedRead", "BranchOverlay", "BranchOverlayReturn",
     "BranchSharedProbe", "BranchNamedReturn", "BranchOverlaySupport", "BranchRestored",
     "BranchKeptContact", "BranchReturnSupport", "BranchRepeatable", "BranchCombine",
-    "BranchCombineSound", "BranchCombineReturn", "BranchReturn")]
+    "BranchCombineSound", "BranchCombineReturn",
+    "BranchMarks", "BranchShuffle", "BranchNestedInputs", "BranchInputChain",
+    "BranchNewFactor", "BranchFactorization", "BranchBoundAdd", "BranchLiveJoin",
+    "BranchLiveProduct", "BranchChainOutputs", "BranchAnswerRecovery", "BranchSetAnswer",
+    "BranchIndexOutput", "BranchAppendBit", "BranchDoubleRange", "BranchAllAnswers",
+    "BranchOutputCounts", "BranchAcrossProduct", "BranchLiftOutput", "BranchAcrossSize",
+    "BranchReversible", "BranchOneBit", "BranchPartialWitness", "BranchLocalInterval",
+    "BranchFixedBit", "BranchSignOutput", "BranchWitnessReturn", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -92,6 +99,15 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_overlay_support", "branch_restored", "branch_product_contact", "branch_kept_contact",
           "branch_return_support", "branch_repeatable", "branch_combine", "branch_combine_sound",
           "branch_combine_return",
+          "branch_marks_move", "branch_marks", "branch_four", "branch_shuffle",
+          "branch_nested_inputs", "branch_bounds", "branch_input_chain", "branch_new_factor",
+          "branch_factorization", "branch_bound_add", "branch_live_join", "branch_live_product",
+          "branch_chain_outputs", "branch_chain_marks", "branch_test_difference", "branch_disjoint_inputs",
+          "branch_output_witness", "branch_set_answer", "branch_index_output", "branch_append_bit",
+          "branch_double_range", "branch_all_answers", "branch_detector_size", "branch_selector_size",
+          "branch_across_product", "branch_lift_output", "branch_across_size", "branch_reversible",
+          "branch_one_bit", "branch_partial_witness", "branch_local_interval", "branch_fixed_bit",
+          "branch_sign_output", "branch_witness_return",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -106,8 +122,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "d2e03e21b97ae71ac550eee3f80afcb78dc5de2c9fe5dd384e5dc52fa89b67b2",
-    MODEL: "64abd261242211bfa06ad5e2a39de6f3f334f7e08a5542a1f9cbf786751a2cc5",
+    ENTRY: "711e9e99686f77357301dcf2d32ae4814c8179a7313c3c5a331bd58837fb9117",
+    MODEL: "3b742fcd67c8901db5d023bf167c83edd755f6e6645500c4215ab3d326da981a",
 }
 
 
@@ -191,7 +207,9 @@ def driver(stage):
         let opt := opt.setBool `pp.proofs true
         if n == `{ENTRY} || n == `{MODEL} || n == `{NS}branch_support_gap ||
             n == `{NS}branch_kept_contact || n == `{NS}branch_return_support ||
-            n == `{NS}branch_combine_return then
+            n == `{NS}branch_combine_return || n == `{NS}branch_reversible ||
+            n == `{NS}branch_detector_size || n == `{NS}branch_selector_size ||
+            n == `{NS}branch_witness_return || n == `{NS}branch_sign_output then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -550,7 +568,72 @@ def validate(data, args, names):
                                  "branch_root_level", "branch_target_cover", "branch_query", "branch_project"},
         "branch_combine_return": {"branch_combine", "branch_combine_sound", "branch_named_return",
                                   "branch_repeatable", "branch_overlay_return"},
-        "complexity_return": {"branch_included_rows", "branch_joined_views", "branch_joined_read",
+        "branch_marks_move": {"views_congr"},
+        "branch_marks": {"branch_positive_cancel", "branch_positive_power", "rpow_faithful",
+                         "branch_product", "rpow_add", "ro_proper", "views_inverse", "branch_realize"},
+        "branch_four": {"branch_commute", "views_associate", "branch_product_congr"},
+        "branch_shuffle": {"branch_gate", "branch_four", "views_product", "branch_commute"},
+        "branch_nested_inputs": {"branch_cancel_table", "branch_product_congr"},
+        "branch_bounds": {"branch_lower", "ro_trans"},
+        "branch_input_chain": {"branch_tables", "branch_bounds", "branch_cut_successor",
+                               "branch_lift", "ro_total"},
+        "branch_new_factor": {"branch_table_test", "branch_cancel_table", "views_associate"},
+        "branch_factorization": {"branch_input_chain", "branch_edge", "branch_new_factor",
+                                 "branch_nested_inputs", "branch_gate", "branch_shuffle", "rc_induct"},
+        "branch_bound_add": {"branch_add", "branch_lower", "raq_medial"},
+        "branch_live_join": {"branch_front", "branch_cover", "branch_bound_add", "branch_marks",
+                             "branch_table_test", "branch_leaf"},
+        "branch_live_product": {"branch_live_join", "branch_marks", "branch_gate", "branch_exchange",
+                                "branch_orientation", "rpow_induct"},
+        "branch_chain_outputs": {"branch_nested_inputs", "ro_total"},
+        "branch_chain_marks": {"branch_new_factor", "branch_marks", "branch_marks_move", "rc_induct"},
+        "branch_disjoint_inputs": {"branch_test_difference", "branch_cancel_table",
+                                   "branch_nested_inputs"},
+        "branch_output_witness": {"branch_disjoint_inputs", "branch_uniform_choice"},
+        "branch_set_answer": {"branch_table_test"},
+        "branch_index_output": {"branch_marks"},
+        "branch_append_bit": {"branch_marks", "branch_lower", "branch_cancel_table", "branch_gate"},
+        "branch_double_range": {"branch_append_bit", "branch_set_answer", "branch_cut", "branch_shift",
+                                "branch_realize"},
+        "branch_all_answers": {"branch_input_chain", "branch_double_range", "branch_first",
+                               "branch_marks", "rpow_induct"},
+        "branch_detector_size": {"branch_input_chain", "branch_chain_outputs", "branch_chain_marks",
+                                 "branch_live_product", "branch_index_output", "branch_shuffle"},
+        "branch_selector_size": {"branch_disjoint_inputs", "branch_output_witness", "branch_all_answers",
+                                 "branch_index_output", "branch_shuffle"},
+        "branch_across_product": {"branch_factorization", "branch_crossing", "branch_paired_reading",
+                                  "branch_positive_cancel"},
+        "branch_lift_output": {"branch_exclusions", "branch_orientation", "branch_root_level",
+                               "branch_project"},
+        "branch_across_size": {"branch_across_product", "branch_index_output", "branch_marks"},
+        "branch_reversible": {"branch_detector_size", "branch_selector_size", "branch_output_witness",
+                              "branch_chain_marks", "branch_across_size", "branch_across_product",
+                              "branch_lift_output", "branch_exclusions", "branch_single_answer",
+                              "branch_unit_return", "branch_marks", "branch_table_test", "branch_query"},
+        "branch_one_bit": {"branch_nested_inputs", "branch_test_difference", "branch_cancel_table"},
+        "branch_partial_witness": {"branch_restricted_choice"},
+        "branch_local_interval": {"branch_marks", "branch_double_range", "branch_bounds",
+                                  "branch_cut_successor", "rpow_induct"},
+        "branch_fixed_bit": {"branch_index_output", "branch_table_test", "branch_test_difference"},
+        "branch_sign_output": {"branch_gate", "branch_crossing", "branch_paired_reading",
+                               "branch_cross_congr", "branch_cancel_table", "branch_across_size"},
+        "branch_witness_return": {"branch_omit", "branch_local_interval", "branch_lift_output",
+                                  "branch_one_bit", "branch_fixed_bit", "branch_sign_output",
+                                  "branch_output_witness", "branch_index_output",
+                                  "branch_partial_witness", "branch_across_product"},
+        "complexity_return": {"branch_marks_move", "branch_marks", "branch_four",
+                              "branch_shuffle", "branch_nested_inputs", "branch_bounds",
+                              "branch_input_chain", "branch_new_factor", "branch_factorization",
+                              "branch_bound_add", "branch_live_join", "branch_live_product",
+                              "branch_chain_outputs", "branch_chain_marks", "branch_test_difference",
+                              "branch_disjoint_inputs", "branch_output_witness", "branch_set_answer",
+                              "branch_index_output", "branch_append_bit", "branch_double_range",
+                              "branch_all_answers", "branch_detector_size", "branch_selector_size",
+                              "branch_across_product", "branch_lift_output", "branch_across_size",
+                              "branch_reversible", "branch_one_bit", "branch_partial_witness",
+                              "branch_local_interval", "branch_fixed_bit", "branch_sign_output",
+                              "branch_witness_return",
+                              "branch_included_rows", "branch_joined_views", "branch_joined_read",
                               "branch_overlay_cells", "branch_overlay_agreement", "branch_overlay_return",
                               "branch_shared_probe", "branch_named_return", "branch_overlay_support",
                               "branch_restored", "branch_product_contact", "branch_kept_contact",
@@ -696,6 +779,29 @@ def validate(data, args, names):
             excluded.update(("branch_earlier_answers", "branch_answer_support", "branch_one_survivor"))
         require(not cone.intersection(NS + k for k in excluded),
                 "Whole-row comparison uses a separate search or support proof in " + name)
+    # Separate algebraic necessity, construction and decoding. The
+    # selector enters only when decoding the output.
+    for name in ("branch_marks", "branch_shuffle", "branch_nested_inputs", "branch_new_factor",
+                 "branch_factorization", "branch_disjoint_inputs", "branch_output_witness",
+                 "branch_live_product", "branch_chain_outputs", "branch_chain_marks",
+                 "branch_all_answers", "branch_detector_size", "branch_selector_size",
+                 "branch_across_product", "branch_lift_output", "branch_across_size", "branch_reversible",
+                 "branch_one_bit", "branch_partial_witness", "branch_local_interval",
+                 "branch_fixed_bit", "branch_sign_output", "branch_witness_return"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_combine", "branch_combine_return", "branch_decision", "branch_subtree",
+                    "branch_fold", "branch_restored", "branch_return_support", "branch_answer_support"}
+        if name not in ("branch_output_witness", "branch_selector_size", "branch_reversible",
+                        "branch_partial_witness", "branch_witness_return"):
+            excluded.add("branch_uniform_choice")
+        if name in ("branch_shuffle", "branch_nested_inputs", "branch_new_factor", "branch_live_product",
+                    "branch_chain_outputs", "branch_chain_marks", "branch_disjoint_inputs",
+                    "branch_one_bit", "branch_local_interval", "branch_fixed_bit", "branch_partial_witness"):
+            excluded.update(("branch_tables", "branch_count", "branch_input_chain", "branch_all_answers"))
+        if name in ("branch_one_bit", "branch_disjoint_inputs", "branch_nested_inputs", "branch_shuffle"):
+            excluded.update(("branch_marks", "branch_double_range", "branch_live_product", "branch_root_choice"))
+        require(not cone.intersection(NS + k for k in excluded),
+                "Reversible product uses a separate construction or search in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)

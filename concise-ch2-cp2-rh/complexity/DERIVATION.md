@@ -148,7 +148,20 @@ where the mathematical inputs enter.
 | [Repeatable tables](BranchRepeatable.lean) | Cancellation forces a repeatable table with the original views to agree with the unit. The product contact theorem excludes positive products with a blank factor on either side. This determines multiplication of both possibilities. |
 | [Binary construction](BranchCombine.lean) and [soundness](BranchCombineSound.lean) | Power induction supplies an operation on all inputs at once. A unit contact reads the prohibition at one split. Each further step uses the two distinct roots of the same parent. The front decomposition and root coverage pass the single-column property down both subtrees. A blank product supplies a blank factor and hence a witness. |
 | [Comparison with the whole row](BranchCombineReturn.lean) | For reference $Q$ every generated operation agrees with the reading through the unit. The affirmative witness follows from the product proof. The checker excludes the earlier witness selector, decision proof and restored-table theorem from this derivation. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L1147) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [Live powers](BranchMarks.lean) | Apply the selected sum to the unit twice as summands. The resulting scale has faithful powers. Each acting table admits an inverse and has a diagonal contact. The contact at the unit detects exponent zero, even after squaring. |
+| [Exchange](BranchShuffle.lean) and [factorization](BranchFactorization.lean) | Regrouping four factors makes the exchange law necessary. [Cancelling at one parent](BranchNewFactor.lean) gives a factor independent of the other answers. The [chain](BranchInputChain.lean) from the recovered indexing supplies all parents, so count induction gives sufficiency on definite inputs. |
+| [Detection](BranchNestedInputs.lean) and [chain of outputs](BranchChainOutputs.lean) | Exchanging and cancelling the common part identifies detection with separation of every nested pair. All prefixes can therefore be distinguished. Incrementing a prefix multiplies its output by the same factor as for the corresponding singleton. |
+| [Reversible detector](BranchLiveProduct.lean) | At a single parent choose between the unit and its doubled scale. [Joining subtrees](BranchLiveJoin.lean) uses both distinct roots and the inherited product. [Bounds for the sum](BranchBoundAdd.lean) and the prefix calculation fill exactly the successor interval. No enumeration theorem enters construction of the detector. |
+| [Recovery](BranchAnswerRecovery.lean) | Equal products give equal products on the disjoint differences. A common choice and detection force both differences empty. Conversely recover a test on the parents from the output and apply the earlier uniform witness theorem. |
+| [All patterns](BranchAllAnswers.lean) | [Set one answer](BranchSetAnswer.lean) without changing the others. [Appending it](BranchAppendBit.lean) shifts or preserves the previous interval. [Both halves occur](BranchDoubleRange.lean) and the two intervals are disjoint. No decoder enters this construction. |
+| [Count output tables](BranchOutputCounts.lean) | [Index the outputs](BranchIndexOutput.lean) by their distinct powers up to agreement. The smaller construction attains the chain bound. Transport the indexing of the larger construction to every detector with a witness using agreement of its inputs. |
+| [Paired outputs](BranchAcrossProduct.lean) and [ranges](BranchAcrossSize.lean) | Pairing preserves exchange, and agreement after pairing identifies exactly agreement or opposition before pairing. On both constructed ranges a diagonal contact excludes the extra ambiguity. |
+| [Return to the terminal](BranchReversible.lean) | [Lift or project](BranchLiftOutput.lean) to equate choice of a parent with choice for the simultaneous prohibitions. Both constructions and the comparison apply at every recovered depth over the same reference. The unit contact of the original return tests total rejection for the smaller product. |
+| [Witness without detection](BranchOneBit.lean) | Apply the selector to the empty input and retain its answer as the fallback parent. The two disjoint differences cannot both pass. Any nonempty one must contain this same fallback parent. Within a fixed answer there, all remaining answers are therefore distinguished. |
+| [The remaining interval](BranchLocalInterval.lean) and [its lower bound](BranchFixedBit.lean) | Recover an indexing after deletion. Power induction realizes every setting of the retained answers. Fix rejection at the fallback and transfer this indexing to a subfamily of the original output tables. |
+| [Opposite outputs](BranchSignOutput.lean) | Encode the omitted answer with a choice of the two faces. The original product distinguishes both orientations by cancellation. The paired product agrees with that of the positive factors alone and therefore distinguishes all the other answers. |
+| [A witness after pairing](BranchWitnessReturn.lean) | [Recover the retained test](BranchPartialWitness.lean) and discharge the restricted selector's condition by removing exactly one parent. Lift the answer back to a terminal. Compare the empty and singleton inputs to prove failure of detection after pairing. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L1431) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -358,6 +371,42 @@ as a reversible table would need a further proof.
   This tests one construction. There is no assumption that all
   algorithms follow these clauses.
 
+* [`built`](BranchReturn.lean#L1004) uses the inherited quantification
+  over predicates. Its clauses allow live constants, a choice between
+  two live factors at a single parent, and row composition. No clause
+  performs a search. [`balanced`](BranchReturn.lean#L1012) checks a
+  different property of a map on definite inputs. It tests the views
+  of its values and one identity between products. Both implications
+  relating these properties are proved up to agreement on that domain.
+  Neither property is assumed for all operations of the datum.
+* `detects` compares an output to that for the constantly false test.
+  `selects` and `produces` ask for one function of the returned table
+  working on every representative. The witness condition applies only
+  on positive inputs. Its combination with detection is essential to
+  the proof of `reflects`. The converse uses existential quantification
+  over possible original tests. It supplies no bound on decoding.
+* `indexed` compares recovered count rows with whole output tables
+  entry by entry. `fills` requires every exponent in the interval to
+  occur. Both existence and uniqueness up to the stated agreements
+  are proved. The powers mark distinctions using a scale already
+  selected by doubling. No uniqueness of the labelling is claimed.
+* [The comparison with detection](BranchReturn.lean#L1186) supplies the scales,
+  the intervals, an inhabited level, and both operations. The
+  simultaneous prohibitions are constructed from each test. The
+  conclusions for arbitrary maps are implications with precisely the
+  exchange and readout conditions shown there. No such map or
+  hypothesis is passed into `complexity_return`.
+
+* [Witness recovery alone](BranchReturn.lean#L1226) leaves the
+  answer on the empty input unconstrained apart from eligibility.
+  The lower bound uses that actual answer. It does not require an
+  external choice of fallback. For the converse every possible
+  fallback is covered. The proof recovers the predecessor $p$ with
+  $p+1=d$ and the resulting $2^p$ indices even when $p=0$.
+  A single extra answer suffices to recover distinctions in the
+  sense of agreement of two inputs. This result has no general
+  decoder cost claim.
+
 The [earlier iteration](../RHRepeatBranches.lean) and
 [axis count arithmetic](../RHWhole.lean) guided the comparison.
 Their extra imports and definitions are absent from this package.
@@ -500,3 +549,10 @@ results leave open which other representations and operations can
 combine the same information and how much intrinsic branching they
 require. No step identifies support cardinality with computational
 cost or an external complexity bound.
+
+Requiring each table to have an inverse still permits both decision
+and witness recovery. For a single product of local factors the
+distinctions required of its output are now determined. This does
+not bound branching across a sequence of returns whose later factors
+depend on prior readings. Whether that freedom changes the smallest
+branching required to obtain a witness remains open.

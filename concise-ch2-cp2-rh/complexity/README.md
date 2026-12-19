@@ -89,6 +89,16 @@ by self-composition, up to entrywise agreement. They are the unit and
 the blank table. [Combining them at each split](BranchCombineReturn.lean)
 reproduces the result of the global comparison.
 
+[What if every factor has an inverse?](BranchReturn.lean#L1186)
+With $d=2^n$ parents, a product of local reversible tables needs at
+least **$d+1$ distinct outputs** to detect whether any parent passes.
+That bound is attained. If the same output must also give a passing
+terminal whenever possible, the exact number is **$2^d$**. [A witness alone](BranchReturn.lean#L1226)
+needs only **$2^{d-1}$** outputs. Pairing can erase one answer
+while preserving the ability to select a witness. These are counts
+of whole tables across inputs. A single entry can still give the
+decision for the first construction.
+
 **The internal P versus NP question stays open.** The tree and both
 tests come from the return law. No general costing rule has been
 derived.
@@ -1061,6 +1071,140 @@ result is still irreversible. The comparison leaves open whether
 all ways of finding a witness must use the same splits and what
 intrinsic branching the whole-row test requires.
 
+## What survives a reversible product?
+
+Take the same $d=2^n$ parents over a table $R$ and their $2d$ terminal
+children. A test $F$ on the parents respects entrywise agreement and
+gives a definite answer at each parent. [Forbid the columns](BranchExclusions.lean)
+whose targets fail $F$. Exactly the children of passing parents survive.
+This gives us two questions about **the same input**. Does any child
+survive? Can the output supply one when it does?
+
+Call a table live here if it has the views of $Q$. Each such table
+has an inverse for $\star$. Multiplying live tables therefore allows
+a common factor to be removed. Several inputs might still yield the
+same output.
+
+### Which operations does the comparison cover?
+
+At a parent $A$ let the answer $F(A)$ choose between two fixed live
+tables. Compose such tables and constants in any order, with repetition
+allowed. The [test for this form](BranchFactorization.lean) requires
+live outputs and compares **two inputs at once**. At each parent
+independently, keep the two answers or swap them, changing $F,G$ into
+$H,J$. For all such exchanges require
+
+$$
+W(F)\star W(G) \simeq W(H)\star W(J).
+$$
+
+Here $\simeq$ means entrywise agreement. Every local factor passes
+this test. [Commutation and regrouping](BranchShuffle.lean) pass it
+to a product. Conversely, [turn on just one parent](BranchNewFactor.lean)
+starting with the empty input. The transition from the empty input's
+output to this new output multiplies by the same table whenever that
+parent is added to **any** input missing it. [Release the parents one by
+one](BranchInputChain.lean) and this reconstructs the entire operation
+up to agreement on definite inputs. The order of release is free.
+
+### How small can the set of outputs be?
+
+A detector returns the empty input's output exactly when no parent
+passes. Suppose two nested inputs have the same output. Exchanging
+their common part with an empty input and cancelling shows that the
+difference has the empty input's output. [The inputs therefore agree](BranchNestedInputs.lean)
+at every parent. Along the increasing chain from none to all, each
+step must have a different output. That gives $d+1$ distinctions.
+
+[An actual product](BranchLiveProduct.lean) realizes the bound.
+The unit $e$ and its recovered sum $t=e+e$ give two live tables
+with unit-row scales $1$ and $2$. Use the first for a failure and
+the second for a success. At each split compose the results of
+the two children. The unit-row scale of the result is a power of
+$t$. [Composition adds the exponents](BranchMarks.lean), and the
+exponent runs from zero through $d$. Every value occurs on the
+chain. [This gives exactly $d+1$ outputs](BranchOutputCounts.lean).
+The original return at the unit has a positive entry precisely when
+no terminal survives. For distinct parents, allowing either one alone
+gives the same output. The decision survives, but the location of the
+passing parent is lost.
+
+### When can the output also supply a witness?
+
+A single rule must work from **any representative** of the output,
+without consulting the input again. Suppose two inputs have equal
+outputs. [Remove their intersection](BranchAnswerRecovery.lean).
+The two remaining parts are disjoint and still have equal outputs.
+If one had a passing parent, detection would require a pass in the
+other. The rule would have to supply a common passing parent, which
+is impossible. Hence the original inputs agree on every parent.
+
+Conversely, if the output distinguishes all answer patterns,
+collect the parents that pass for some definite input giving this
+output. On an actual output that test agrees with the input on
+every parent. The earlier witness rule now applies, and [lifting
+the parent](BranchLiftOutput.lean) gives a surviving terminal.
+This existence proof does not bound the work of decoding.
+
+[All patterns are realized](BranchAllAnswers.lean). Starting with a
+single value, let the next parent leave the exponent unchanged or
+add the size of the current interval. [Both halves occur](BranchDoubleRange.lean)
+because the new answer can change independently of all previous
+ones. Each new parent therefore doubles the output range. Every
+detector of this form that also supplies a witness has exactly $2^d$
+distinguishable outputs. The construction gives one such product.
+
+### Through the opposite and back
+
+[Pairing](BranchAcrossProduct.lean) an output $U$ with its opposite
+gives $U\star C(U)$. Two outputs coalesce precisely when they agree
+or are opposite. The tables used for both constructions have diagonal
+contacts, so [pairing preserves their distinctions](BranchAcrossSize.lean).
+For any operation passing the exchange test, its paired output passes
+the same test. The bounds apply directly to that output if it detects
+emptiness.
+
+### How much can the crossing erase if only a witness is needed?
+
+Drop the requirement to detect failure. The rule still supplies a
+parent on the empty input, where any eligible parent will do. Call
+that parent $A$. [The output and the answer at $A$](BranchOneBit.lean)
+together determine **every** parent answer. To see why, again
+cancel the common part of two inputs giving the same output. If
+one difference contains a passing parent, the other has none.
+Both now give the empty input's output. The rule must therefore
+return $A$ for the nonempty difference, so the two original answers
+at $A$ disagree. [Holding the answer at $A$ fixed](BranchFixedBit.lean)
+forces at least $2^{d-1}$ outputs.
+
+[This bound can be attained for any chosen $A$](BranchWitnessReturn.lean).
+Record all the other answers by [positive powers](BranchLocalInterval.lean).
+Use the answer at $A$ to [leave the result alone or cross it to
+its opposite](BranchSignOutput.lean). The unpaired table distinguishes
+every input pattern. Pairing erases precisely the distinction at $A$.
+[Read the retained answers](BranchPartialWitness.lean) and take a
+passing parent from them if possible. Otherwise return $A$. That
+works whenever any parent passes. The empty input and the input
+passing only $A$ now have the same output, so detection fails.
+
+| Parents $d$ | Detection | Witness alone | Detection and witness |
+| ---: | ---: | ---: | ---: |
+| 1 | 2 | 1 | 2 |
+| 2 | 3 | 2 | 4 |
+| 4 | 5 | 8 | 16 |
+| 8 | 9 | 128 | 256 |
+
+Each column gives the smallest number of distinguishable paired
+outputs for that requirement. The constructions differ. With one
+parent a witness rule can always return a child of that parent,
+while detection still has to distinguish two possibilities.
+
+[The comparison](BranchReversible.lean) counts outputs across inputs.
+It does not establish how many branches must be visited to create
+one output. In particular, a later choice of which subtree to read
+could depend on an earlier answer. The exchange identity for one
+product supplies no such restriction on successive choices.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -1282,9 +1426,9 @@ answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 128 files add 252 theorems and no mathematical definitions. The
-general proof has 3,517 declarations, exactly the 3,266 in the locked
-selection plus 251 named theorems. The [closed example](BranchReturn.lean#L1147)
+The 155 files add 286 theorems and no mathematical definitions. The
+general proof has 3,551 declarations, exactly the 3,266 in the locked
+selection plus 285 named theorems. The [closed example](BranchReturn.lean#L1431)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -1303,7 +1447,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 193 files in a temporary directory under the
+The last command builds the 220 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

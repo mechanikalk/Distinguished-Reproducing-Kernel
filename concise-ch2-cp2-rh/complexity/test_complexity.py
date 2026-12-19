@@ -586,6 +586,100 @@ class Boundary(unittest.TestCase):
                           "branch_subtree", "branch_fold", "branch_return_support"):
                 self.assertNotIn(check.NS + other, cone)
 
+    def test_exchange_law_characterizes_local_products(self):
+        for theorem, rule in (("branch_four", "branch_commute"),
+                              ("branch_shuffle", "branch_four"),
+                              ("branch_input_chain", "branch_tables"),
+                              ("branch_new_factor", "branch_cancel_table"),
+                              ("branch_factorization", "branch_new_factor"),
+                              ("branch_factorization", "branch_shuffle"),
+                              ("branch_factorization", "branch_input_chain"),
+                              ("complexity_return", "branch_factorization")):
+            self.check_missing_link(theorem, rule)
+
+    def test_live_detector_needs_upper_and_lower_bounds(self):
+        for theorem, rule in (("branch_marks", "rpow_faithful"),
+                              ("branch_live_join", "branch_cover"),
+                              ("branch_live_product", "branch_live_join"),
+                              ("branch_live_product", "branch_exchange"),
+                              ("branch_chain_outputs", "branch_nested_inputs"),
+                              ("branch_chain_marks", "branch_new_factor"),
+                              ("branch_detector_size", "branch_chain_outputs"),
+                              ("branch_detector_size", "branch_chain_marks"),
+                              ("branch_detector_size", "branch_live_product"),
+                              ("branch_detector_size", "branch_index_output")):
+            self.check_missing_link(theorem, rule)
+
+    def test_output_separates_all_answers_and_realizes_both_halves(self):
+        for theorem, rule in (("branch_disjoint_inputs", "branch_test_difference"),
+                              ("branch_output_witness", "branch_disjoint_inputs"),
+                              ("branch_output_witness", "branch_uniform_choice"),
+                              ("branch_append_bit", "branch_cancel_table"),
+                              ("branch_double_range", "branch_append_bit"),
+                              ("branch_double_range", "branch_set_answer"),
+                              ("branch_all_answers", "branch_double_range"),
+                              ("branch_selector_size", "branch_all_answers"),
+                              ("branch_selector_size", "branch_output_witness"),
+                              ("branch_selector_size", "branch_disjoint_inputs")):
+            self.check_missing_link(theorem, rule)
+
+    def test_sizes_and_witnesses_pass_through_the_same_crossing(self):
+        for theorem, rule in (("branch_across_product", "branch_factorization"),
+                              ("branch_across_product", "branch_positive_cancel"),
+                              ("branch_lift_output", "branch_exclusions"),
+                              ("branch_lift_output", "branch_orientation"),
+                              ("branch_across_size", "branch_across_product"),
+                              ("branch_reversible", "branch_detector_size"),
+                              ("branch_reversible", "branch_selector_size"),
+                              ("branch_reversible", "branch_lift_output"),
+                              ("branch_reversible", "branch_query"),
+                              ("branch_reversible", "branch_across_size"),
+                              ("complexity_return", "branch_reversible")):
+            self.check_missing_link(theorem, rule)
+
+    def test_reversible_constructions_do_not_presuppose_the_decoder(self):
+        for name in ("branch_live_product", "branch_all_answers", "branch_detector_size",
+                     "branch_disjoint_inputs", "branch_factorization"):
+            cone = check.lock.closure(self.data, check.NS + name)
+            for rule in ("branch_uniform_choice", "branch_combine", "branch_decision",
+                         "branch_restored", "branch_output_witness"):
+                self.assertNotIn(check.NS + rule, cone)
+            if name in ("branch_live_product", "branch_disjoint_inputs"):
+                for rule in ("branch_tables", "branch_count", "branch_input_chain"):
+                    self.assertNotIn(check.NS + rule, cone)
+
+    def test_witness_only_completes_the_information_with_one_answer(self):
+        for theorem, rule in (("branch_one_bit", "branch_test_difference"),
+                              ("branch_one_bit", "branch_nested_inputs"),
+                              ("branch_one_bit", "branch_cancel_table"),
+                              ("branch_fixed_bit", "branch_index_output"),
+                              ("branch_local_interval", "branch_double_range"),
+                              ("branch_witness_return", "branch_omit"),
+                              ("branch_witness_return", "branch_one_bit"),
+                              ("branch_witness_return", "branch_fixed_bit"),
+                              ("branch_witness_return", "branch_local_interval")):
+            self.check_missing_link(theorem, rule)
+
+    def test_pairing_erases_the_answer_without_losing_the_witness(self):
+        for theorem, rule in (("branch_sign_output", "branch_gate"),
+                              ("branch_sign_output", "branch_crossing"),
+                              ("branch_sign_output", "branch_paired_reading"),
+                              ("branch_sign_output", "branch_cancel_table"),
+                              ("branch_sign_output", "branch_across_size"),
+                              ("branch_partial_witness", "branch_restricted_choice"),
+                              ("branch_witness_return", "branch_sign_output"),
+                              ("branch_witness_return", "branch_partial_witness"),
+                              ("branch_witness_return", "branch_lift_output"),
+                              ("complexity_return", "branch_witness_return")):
+            self.check_missing_link(theorem, rule)
+
+    def test_one_bit_argument_does_not_require_detection_or_indexing(self):
+        cone = check.lock.closure(self.data, check.NS + "branch_one_bit")
+        for name in ("branch_disjoint_inputs", "branch_output_witness", "branch_detector_size",
+                     "branch_uniform_choice", "branch_tables", "branch_count", "branch_marks",
+                     "branch_across_product", "branch_live_product"):
+            self.assertNotIn(check.NS + name, cone)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]
