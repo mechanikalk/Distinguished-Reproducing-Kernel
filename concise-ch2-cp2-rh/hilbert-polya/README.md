@@ -58,6 +58,8 @@ The [finite converse](../hp-return/README.md) recovers every visible eigenpair i
 
 [Signed projections](../hp-weight/README.md) recover the original trial as the first slot of both eigenstates. Each slot carries equal mass. The unit observation projected onto either sign has weight $v/(2t)$, independent of the representative. The two components add to the position component against every test. Their total weight is at most one. Equality means the two components together recover the entire observation. At $1+i$ each contributes exactly $1/2$. The [seventh-power calculation](../hp-weight/SEVENTH.md) gives a concrete test for the completion. In coordinates built by successive quadratic extensions, the visible pair carries weight $1/7$ and recovering more eigenvalues requires a cubic root outside that tower.
 
+[Prime repetition](../hp-repetition/README.md) determines the weight at every zero of a prime power. For count $a$ the two arithmetic readings satisfy $t=av$ even away from zeros. At a zero this forces $1/(2a)$ per sign. The [seventh power](../hp-repetition/HXSeventh.lean#L42) leaves exactly $6/7$ of the unit mass. For every finite order the [trial tested against itself](../hp-repetition/HXLift.lean#L19) also supplies a self-conjugate signed lift at each aligned trace zero. Next, determine which sums of distinct signed components reproduce the unit against every test on the same graph.
+
 The eventual target is one densely defined self-adjoint operator $H$ with discrete spectrum determined independently of the zeros. In conventional notation its spectrum must equal the following multiset, including both signs, orders of vanishing and no extra spectrum.
 
 $$

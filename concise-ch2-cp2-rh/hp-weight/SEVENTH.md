@@ -4,7 +4,7 @@
 
 **The scalar domain matters for completeness even on a finite order.** With $p=1+i$ repeated seven times, the original signed pair accounts for $1/7$ of the midpoint mass. Every additional zero of this trace would supply a root of a particular irreducible cubic. The phenomenon appears before considering an infinite collection of orders.
 
-This is a coordinate argument using the recovered recurrence, with exact arithmetic checks. The cubic exclusion and its application to the scalar domain of a particular Lean model are outside the kernel replay of this package.
+The [repetition theorem](../hp-repetition/HXReturn.lean#L32) now proves the mass law in Lean for all prime powers. Its [seventh-power witness](../hp-repetition/HXSeventh.lean#L42) gives $1/14$ per sign and a strict residual of $6/7$. The calculation below gives the polynomial in coordinates. The cubic exclusion and its application to the scalar domain of a particular Lean model remain outside the kernel replay.
 
 ## What the walk measures
 
@@ -42,6 +42,8 @@ A rational root of the monic cubic $f$ would be an integer dividing seven. None 
 In such coordinates a zero with $x\ne 0$ would give the forbidden root $x^2/2$. Only $z=-3$ remains. An observed eigenvalue would force a trace zero and the two available signs already have their uniquely measured components. Extending this order by treating every repetition as a new independent state cannot remove the gap.
 
 The connection to the missing cube root of two is the same degree obstruction. Here the obstructing polynomial is $f$, whereas the earlier problem asks for a root of $y^3-2$. No equality between those roots is suggested. The argument is specific to the stated scalar construction. It makes no claim that every realization of the datum omits either root.
+
+The [exact quotient calculation](../hp-repetition/test_coordinates.py) retains the entire trace polynomial. In that calculation the six other position projections add up to the missing component at every coordinate. It gives a test for any proposed extension that supplies the roots and preserves the measured columns.
 
 ## Consequence for the research plan
 

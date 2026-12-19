@@ -1,0 +1,33 @@
+# Premises of the prime repetition theorem
+
+[Derivation](README.md) · [General result](HXReturn.lean#L32) · [Closed instance](HXReturn.lean#L89)
+
+## Input and choice of question
+
+The input is exactly the three clauses of [polar_select](../polarization/RHPolarSelection.lean#L46) at `4fe8bb34e237fd70fa1e1bedb40c763a40bf5e69`. The [direction](../Directions.lean#L8) and [view](../profiles/RHViews.lean) definitions are unchanged. Selection constructs a solution at each loop. Its criterion supplies the marked plane, origin and identifications of both faces. The proof constructs a turn, works at every turn and records the result only after proving it.
+
+The [old weight comparison](../hp-weight/HWZero.lean#L29) leaves the ratio of two measured rows to be determined. The [odd return](../hp-prime/HJParity.lean#L50) makes it possible to ask how that ratio changes at a fixed square on different orders. The count is a parameter of the recovered power relation. The proof never supplies an exponent from a native integer or prescribes a component mass.
+
+## Discharge of the intermediate premises
+
+| Question | Supplier and scope |
+|---|---|
+| Why does one norm suffice? | [Strip the actual last prime](HXStrip.lean#L53). The prime divisor argument forces its norm and an associate of the preceding endpoint. Both changed columns and both original columns are retained. [At a unit](HXStrip.lean#L36) the walk has only its initial entries. |
+| What fixes the coefficient? | [At the start](HXAdvance.lean#L28) both changes are zero. [The turn comparison](HXTurn.lean#L18) propagates the two original column identities. [Elimination](HXScale.lean#L52) and the [source readings](HXSource.lean#L18) propagate both diagonal comparisons. [Induction](HXPower.lean#L20) uses the actual recovered power and arbitrary aligned shift. No live entry or zero test is used. |
+| Which trial is measured? | [From the arithmetic zero](../hp-weight/HWRoot.lean#L45) the previous construction obtains its actual order, paired graph and trial. The empty order has nonzero trace. [The two implications](HXCompare.lean#L56) use the same square through the original probe. |
+| Does a lift exist? | [The self-test](HXLift.lean#L19) uses the closed trial, its mass from the slope comparison and the real square of its response. The quotient rule uses the positive input mass. The turn supplies the displacement. No prime-power condition is needed here. |
+| Can the position be cancelled? | [The joint comparison](HXCompare.lean#L30) reads its liveness from the slope and the equality of the midpoint with the measured row. The product equation uses the same $v,t,s$ as the coefficient and projection. [The inverse](HXMass.lean#L30) and [the half](HXMass.lean#L38) give both uniqueness tests. |
+| Are the signed weights realized? | [Both components](HXComponents.lean#L47) come from the existing signed construction on the same joined tables. The comparison applies to all representatives of each mode. The [position gap](HXMass.lean#L54) passes to the measured square. Its vanishing is tested by agreement on the observed rows. [The visible witness](HXVisible.lean#L48) keeps all these choices together. |
+| Is there a nontrivial example? | [Seven steps](HXSeventh.lean#L42) use the norm-two prime, the recovered sums and the old odd-power result. The powers exist by the earlier totality theorem. Positivity of the gap follows from the measured equation and the nonzero count six. [The closed proof](HXReturn.lean#L89) instantiates the general result through `polar_closed` and `polar_recover`. |
+
+Every definition in the new package names a comparison, a proof invariant or the data of a conclusion. In particular [HXMass](HXMass.lean#L19) packages equations that [hx_compare](HXCompare.lean#L30) proves. The public theorem takes no weight, trial, prime, signed root, graph, spectral correspondence or external RH result as a premise. Agreement of readings uses `SameRow`. Agreement of aggregate columns uses the prior weighted row relation `HKSame`. Neither implies uniqueness of names, a preferred turn, a universal graph or a preferred scalar extension.
+
+## Dependency audit
+
+The sole direct mathematical import from outside this package is [HWReturn](../hp-weight/HWReturn.lean). The [checker](check_repetition.py) pins the [272 predecessor sources](../verification/hp-weight/summary.json), inherited kernel rows, theorem recordings, compiler, archive and direct-cycle patch. The [controls](test_repetition.py) remove required dependencies, inject forbidden ones and change the input, norm, selected columns, factors, signed slots, join, gap criterion and seventh-power witness. The [coordinate checks](test_coordinates.py) are separate from the proof.
+
+The arithmetic identity has no dependency on the trace-zero predicate, signed action or mass law. The lift has no dependency on the power calculation. The signed comparison has no dependency on the walk, the lift proof or the arithmetic derivation. The public theorem applies those results to common readings. The audit checks these boundaries using the transitive kernel dependencies. The critical-line conclusion and any external identification of zeros are unnecessary.
+
+The [kernel ledger](../verification/hp-repetition/kernel.json.gz) traces 4,001 declarations from the public result. The preceding weight package supplies 3,913. Another 55 come from the earlier [prime package](../verification/hp-prime/kernel.json.gz), including the prime divisor, continuant and parity arguments. The other 33 are local. The 34th local declaration is the separate closed model. The [replay](../verification/hp-repetition/replay.txt) counts 501 theorems under the arithmetic identity, 398 under the signed lift, 509 under the comparison with the projection and 1,090 under the seventh-power example. Those sets overlap. The general proof retains the selection baseline of 82 host declarations, 14 project primitives and 13 additional generated recursors.
+
+The original [Directions](../Directions.lean#L1) imports Lean's `Init`. The [inventory](../verification/hp-repetition/summary.json) lists inherited host declarations, project primitives, generated recursors and their users. Lean still supplies type formation, binding, reduction, propositions and their eliminators, equality and products. The two columns are compared by quantified predicates and the recovered power and walk relations supply the inductions. Native arithmetic occurs in the separate closed field model through the earlier construction. The general proof is replayed separately. Full independence from the host logic remains open. Replacing it requires deriving the relevant rules internally and replaying with the old suppliers disabled.
