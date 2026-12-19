@@ -207,7 +207,18 @@ where the mathematical inputs enter.
 | [Nonconstant answers](BranchRunNonconstant.lean), [one question](BranchRunOne.lean), [a supplied terminal](BranchRunCheck.lean) and [existence](BranchRunDecision.lean) | The unit and a live mark carry a definite answer. Constant and singleton inputs realize the two outcomes. For existence the whole product precedes its one question. |
 | [Equality of the exact counts](BranchRunEqual.lean), [scans](BranchRunScan.lean) and [later checks](BranchRunAll.lean) | With equal exact counts a combination is impossible. Conversely the live table of a scan is determined by one parent. Apply this to the earlier construction retaining every check. |
 | [Mixed paths](BranchInterleavedReturn.lean) and [paired questions](BranchRunRoute.lean) | Construct the counts and a live case from the original unit. The walk produces the terminal itself. For arbitrary questions, availability is closed under readings of a single available table. The resulting recoding preserves both counts without proving that evaluating the reading is cheap. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L2712) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [Local paths](BranchLocalAgreement.lean), [relaxation](BranchLocalRelax.lean) and [history](BranchLocalHistory.lean) | Start with all binary inputs. Each question is definite on the reached set and splits that set into two. Agreement of available tables on two reached inputs suffices for the same result. For the separate history comparison the initial membership test is always positive on binary inputs. Its successor tests follow from the probe, and unused depth repeats a definite answer. |
+| [Parent restriction](BranchFixParent.lean) and [single steps](BranchDirectStep.lean) | Table comparison is definite on the level by `branch_table_test`. The positive diagonal and its negation supply both values. [Fixing a parent](BranchLocalFix.lean) preserves all earlier readings on inputs that already have that value. |
+| [Combination](BranchLocalCombine.lean), [question](BranchLocalQuestion.lean) and [reduction](BranchLocalReduce.lean) | At the first step the input map is the identity and each table has a controlling parent by the initial clause. A restriction preserves this invariant. The all-negative input mapped through the restriction supplies the sample for a question. [Direct questions](BranchDirectPair.lean) use the existing unit test. [The converse](BranchLocalScan.lean) uses the earlier scan theorem at a live parent supplied by the uniform rule. |
+| [All answers](BranchLocalArchive.lean) and [definite existence](BranchLocalResolve.lean) | The input chain and prefix scan record every answer. History puts the record in a level of size $2^d$. The answer capacity theorem forces reflection and full coverage. The uniform rule applied there decides existence for any definite test stable on the parent answers. No representative function or unrestricted decision rule is assumed. |
+| [Restriction of a record](BranchLocalStore.lean), [initial readings](BranchLocalStart.lean) and [union](BranchLocalJoin.lean) | Conjoining with a definite mask preserves stability and definiteness. Equality to an eligible parent gives the first mask. Union tracks both prior records. Agreement on them suffices for every newly available local table and old tables stay available. |
+| [Extension of a question](BranchLocalProbe.lean), [both sides](BranchLocalSides.lean) and [joining outputs](BranchLocalRoute.lean) | Apply the derived existence test to reached inputs with an agreeing record and a positive answer. Equality of records is definite on the common level. Agreement of the parents implies agreement of the record and, on the reached set, of the question. These facts supply the premises for repeated extension even on an empty side. |
+| [One orientation](BranchLocalLift.lean) and [extension](BranchLocalExtend.lean) | The original orientation theorem gives one lift before the depths, records and tests are chosen. The paired reading theorem recovers each entry and both directions of agreement. Induction preserves the two allowances. At a leaf both counts permit unused steps. At the root every binary input is reached, so the exact requested output is available. |
+| [Forgetting protection](BranchLocalForget.lean), [equivalence](BranchLocalExact.lean) and [attainment](BranchLocalReturn.lean) | Agreement passes through protected records. The initial context is definite and stable on binary inputs. Powers and doubling supply the two record levels at every recovered depth. The earlier interleaved witnesses realize the bounds after transfer. The converse sends every local path back to the earlier lower bounds on that same output. |
+| [Initial supply](BranchFreshStock.lean) and [pulling back a new table](BranchFreshPull.lean) | The two live tables of `branch_unit_bit` give the converse to supplied-table rigidity. After restricting inputs, each new entry has a controlling parent because its source does. The supplied form then forces a common parent on that restriction. No parent function on the original context is assumed. |
+| [Entrywise agreement](BranchFreshAgreement.lean), [reduction](BranchFreshReduce.lean), [inclusion](BranchFreshInclude.lean) and [total allowance](BranchFreshTotal.lean) | Every extra table preserves agreement of old readings. It can be inserted without changing the restriction map, so the direct reduction spends neither allowance there. The original paths embed using the converse for the initial supply. The fixed-total equivalence allows the number of questions to change. |
+| [History](BranchFreshHistory.lean), [depth](BranchFreshDepth.lean), [constant output](BranchFreshStop.lean) and [minima](BranchFreshReturn.lean) | Forget which tables were consulted to obtain a history. The question bounds use this history on every binary input, transporting the actual checks or witness along agreement. The total bounds use the independent reduction. The earlier protected constructions embed with both allowances simultaneously. No assumption equates either count with the work of making a supplied table. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L3142) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -720,3 +731,21 @@ respect agreement on the entire family, and path selection ends at
 a constant table. These are the scope of the comparison. No premise
 says that every sectoral route must have this form, that a reading
 takes one unit of work, or that these two counts determine entropy.
+
+The local comparison removes the requirement that a question or
+combination behave correctly on unreachable inputs. Its two
+equivalences concern the outputs possible under the stated path
+rules. They do not require a bound on the work of the full-level
+selection used to extend a test. They also do not provide one.
+The first open inference is from exact return to a necessary
+decomposition and a bound on the work inside the operations and
+their interfaces. No equivalence with an external complexity
+class occurs among the assumptions or the conclusions.
+
+A further comparison admits any number of extra operations of the
+supplied form with each entry fixed by an available table. Assigning
+them zero steps is a relaxation for the lower bounds. The comparison
+does not assume that the geometry makes these operations free. The
+total allowance alone still has the direct description. For the five
+specified tasks both minima still hold, without claiming a general
+two-allowance equivalence for this further relaxation.

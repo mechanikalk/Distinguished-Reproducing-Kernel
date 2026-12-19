@@ -86,7 +86,16 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchRunGate", "BranchReportFork", "BranchRunWalk", "BranchRunNonconstant",
     "BranchRunOne", "BranchRunCheck", "BranchRunDecision", "BranchRunEqual",
     "BranchRunScan", "BranchRunAll", "BranchInterleavedReturn", "BranchRunRoute",
-    "BranchRunBound", "BranchReturn")]
+    "BranchRunBound",
+    "BranchDirectStep", "BranchLocalAgreement", "BranchLocalRelax", "BranchFixParent",
+    "BranchDirectPair", "BranchLocalHistory", "BranchLocalFix", "BranchLocalCombine",
+    "BranchLocalQuestion", "BranchLocalReduce", "BranchLocalScan", "BranchLocalArchive",
+    "BranchLocalResolve", "BranchLocalStore", "BranchLocalStart", "BranchLocalJoin",
+    "BranchLocalProbe", "BranchLocalLift", "BranchLocalForget", "BranchLocalSides",
+    "BranchLocalRoute", "BranchLocalExtend", "BranchLocalExact", "BranchLocalReturn",
+    "BranchFreshAgreement", "BranchFreshStock", "BranchFreshPull", "BranchFreshHistory",
+    "BranchFreshDepth", "BranchFreshReduce", "BranchFreshInclude", "BranchFreshTotal",
+    "BranchFreshStop", "BranchFreshReturn", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -167,6 +176,15 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_run_one", "branch_run_check", "branch_run_decision", "branch_run_equal",
           "branch_run_scan", "branch_run_all", "branch_interleaved_return", "branch_run_route",
           "branch_run_bound",
+          "branch_direct_step", "branch_local_agreement", "branch_local_relax", "branch_fix_parent",
+          "branch_direct_pair", "branch_local_history", "branch_local_fix", "branch_local_combine",
+          "branch_local_question", "branch_local_reduce", "branch_local_scan", "branch_local_archive",
+          "branch_local_resolve", "branch_local_store", "branch_local_start", "branch_local_join",
+          "branch_local_probe", "branch_local_lift", "branch_local_forget", "branch_local_sides",
+          "branch_local_route", "branch_local_extend", "branch_local_exact", "branch_local_return",
+          "branch_fresh_agreement", "branch_fresh_stock", "branch_fresh_pull", "branch_fresh_history",
+          "branch_fresh_depth", "branch_fresh_reduce", "branch_fresh_include", "branch_fresh_total",
+          "branch_fresh_stop", "branch_fresh_return",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -181,8 +199,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "d9bb7bcd7009fbb4ae2b93f8169dfe27bffabb25e69cec43a836e0d1c78da581",
-    MODEL: "1458ae576c33149f3f5979f82ff1476b4f4879d647c5edeeabb4134a642f5a89",
+    ENTRY: "0ed050c8d2f28a5f033f283ff5508ea53a23b7a05de12cfe3585743b8618d73c",
+    MODEL: "d143948dff6b702f1516ce948706717e78f759683a68970652ad6e77160814f6",
 }
 
 
@@ -277,7 +295,12 @@ def driver(stage):
             n == `{NS}branch_check_path || n == `{NS}branch_check_record ||
             n == `{NS}branch_verification_return ||
             n == `{NS}branch_interleaved_return || n == `{NS}branch_run_walk ||
-            n == `{NS}branch_run_lower || n == `{NS}branch_run_decision then
+            n == `{NS}branch_run_lower || n == `{NS}branch_run_decision ||
+            n == `{NS}branch_local_extend || n == `{NS}branch_local_return ||
+            n == `{NS}branch_local_exact || n == `{NS}branch_local_scan ||
+            n == `{NS}branch_local_route || n == `{NS}branch_local_reduce ||
+            n == `{NS}branch_fresh_reduce || n == `{NS}branch_fresh_history ||
+            n == `{NS}branch_fresh_return || n == `{NS}branch_fresh_total then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -877,7 +900,58 @@ def validate(data, args, names):
                                       "branch_run_all"},
         "branch_run_route": {"branch_unit_bit", "branch_paired_unit"},
         "branch_run_bound": {"rc_null"},
-        "complexity_return": {"branch_run_bundle", "branch_run_row", "branch_run_append",
+        "branch_fix_parent": {"branch_table_test"},
+        "branch_direct_pair": {"branch_paired_unit", "branch_table_read"},
+        "branch_local_history": {"branch_gate", "rc_induct"},
+        "branch_local_fix": {"branch_fix_parent"},
+        "branch_local_combine": {"branch_local_fix"},
+        "branch_local_question": {"branch_local_fix"},
+        "branch_local_reduce": {"branch_local_combine", "branch_direct_step", "branch_local_agreement",
+                                "branch_local_question"},
+        "branch_local_scan": {"branch_local_reduce", "branch_direct_pair", "branch_run_bound",
+                              "branch_run_scan", "branch_local_relax"},
+        "branch_local_archive": {"rpow_congr", "branch_power_cancel", "branch_all_answers", "branch_input_chain",
+                                 "branch_support_prefix", "branch_bounds", "branch_history",
+                                 "branch_level_move", "branch_answer_capacity"},
+        "branch_local_resolve": {"branch_uniform_choice"},
+        "branch_local_start": {"branch_table_test"},
+        "branch_local_probe": {"branch_table_test"},
+        "branch_local_lift": {"branch_last", "branch_paired_reading", "branch_root_level"},
+        "branch_local_route": {"branch_gate"},
+        "branch_local_extend": {"branch_local_join", "branch_local_probe", "branch_local_sides",
+                                "branch_local_route"},
+        "branch_local_exact": {"branch_local_lift", "branch_power_cancel", "branch_local_archive",
+                               "branch_local_resolve", "branch_local_store", "branch_local_start",
+                               "branch_local_extend", "branch_local_forget", "branch_local_relax"},
+        "branch_local_return": {"rpow_total", "branch_orientation", "branch_interleaved_return", "branch_power_cancel",
+                                "branch_local_exact", "branch_uniform_choice", "branch_local_scan",
+                                "branch_run_bound"},
+        "branch_fresh_stock": {"branch_supplied_cells", "branch_unit_bit"},
+        "branch_fresh_pull": {"branch_supplied_cells"},
+        "branch_fresh_history": {"branch_local_history"},
+        "branch_fresh_depth": {"branch_power_cancel", "branch_lift_output", "branch_question_depth",
+                               "branch_check_depth"},
+        "branch_fresh_reduce": {"branch_fresh_pull", "branch_local_combine", "branch_direct_step",
+                                "branch_fresh_agreement", "branch_local_question"},
+        "branch_fresh_total": {"branch_fresh_stock", "branch_local_scan", "branch_fresh_reduce",
+                               "branch_fresh_include"},
+        "branch_fresh_stop": {"branch_lower", "rc_null"},
+        "branch_fresh_return": {"branch_local_return", "branch_fresh_stock", "branch_uniform_choice",
+                                "branch_fresh_total", "branch_local_relax", "branch_fresh_history",
+                                "branch_fresh_depth", "branch_fresh_include", "branch_fresh_stop"},
+        "complexity_return": {"branch_direct_step", "branch_local_agreement", "branch_local_relax",
+                              "branch_fix_parent", "branch_direct_pair", "branch_local_history",
+                              "branch_local_fix", "branch_local_combine", "branch_local_question",
+                              "branch_local_reduce", "branch_local_scan", "branch_local_archive",
+                              "branch_local_resolve", "branch_local_store", "branch_local_start",
+                              "branch_local_join", "branch_local_probe", "branch_local_lift",
+                              "branch_local_forget", "branch_local_sides", "branch_local_route",
+                              "branch_local_extend", "branch_local_exact", "branch_local_return",
+                              "branch_fresh_agreement", "branch_fresh_stock", "branch_fresh_pull",
+                              "branch_fresh_history", "branch_fresh_depth", "branch_fresh_reduce",
+                              "branch_fresh_include", "branch_fresh_total", "branch_fresh_stop",
+                              "branch_fresh_return",
+                              "branch_run_bundle", "branch_run_row", "branch_run_append",
                               "branch_run_leaf", "branch_run_split", "branch_walk_joins",
                               "branch_run_support", "branch_run_lower", "branch_run_gate",
                               "branch_report_fork", "branch_run_walk", "branch_run_nonconstant",
@@ -1175,6 +1249,28 @@ def validate(data, args, names):
                              "branch_certificate_depth", "branch_all_answers"))
         require(not cone.intersection(NS + k for k in excluded),
                 "A path bound depends on the attaining construction in " + name)
+    # The reduction at fixed total depth uses only restrictions on
+    # individual parents. It does not enumerate answer patterns or
+    # invoke the attaining walk or the two-allowance extension.
+    for name in ("branch_local_reduce", "branch_local_agreement",
+                 "branch_local_question", "branch_local_combine",
+                 "branch_fresh_reduce", "branch_fresh_pull"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_local_archive", "branch_local_resolve", "branch_local_extend",
+                    "branch_all_answers", "branch_uniform_choice", "branch_run_scan",
+                    "branch_interleaved_return", "branch_run_lower", "branch_walk",
+                    "branch_protect_record", "branch_local_return"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Parent restriction depends on a global construction in " + name)
+    # The extension must work for arbitrary returned tables before
+    # specializing to any particular witness, decision or check.
+    for name in ("branch_local_exact", "branch_local_extend", "branch_local_probe"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_run_walk", "branch_run_lower", "branch_run_check",
+                    "branch_interleaved_return", "branch_run_decision", "branch_run_all",
+                    "branch_run_scan", "branch_local_reduce", "branch_local_scan"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Local extension depends on a particular path in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)

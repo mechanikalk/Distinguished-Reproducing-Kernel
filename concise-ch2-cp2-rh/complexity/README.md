@@ -55,6 +55,13 @@ root. An entry of the witness itself can distinguish the two roots.
 [An operation survives the round trip](BranchPairedSection.lean)
 exactly when it respects agreement and the exchange of opposites.
 
+For the simultaneous prohibitions, [one fixed choice of child](BranchLocalReturn.lean)
+allows every intermediate record to cross and come back intact.
+[Rebuilding supplied tables entry by entry](BranchFreshReturn.lean)
+still leaves different branch requirements for a supplied check, a
+decision and a witness. This comparison leaves the cost of the
+readings themselves open.
+
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
 each terminal, compare its answers after every common return to the
@@ -1847,6 +1854,144 @@ a reading, the cost of the interfaces and which supports must be
 used by an arbitrary construction. They do not select the low-cost
 scale of the paper.
 
+## What if a question only works on its own branch?
+
+An earlier answer can exclude some inputs. A later question may
+depend on that exclusion to make sense at all. The
+[local rules](BranchLocalAgreement.lean) require agreement only
+among the inputs still possible at that point. A question has to
+give a definite answer on those inputs. After it, each continuation
+has its own set of inputs. A combination can be reused throughout
+that continuation. No continuation needs a value on the other side
+of the split. The initial readings and constant leaves are as above.
+
+[The comparison](BranchLocalReturn.lean) gives two equalities for
+**each returned table**. Write $k$ for the total allowance and $h$
+for the allowance for questions. They bound the lengths of paths.
+A shorter path may leave either allowance unused.
+
+| Allowances held fixed | Ways of getting exactly the same possible outputs |
+| --- | --- |
+| $k$ alone | Local paths, asking parent answers directly, or the earlier scans using paired readings |
+| Both $k$ and $h$ | Local paths, paths with every question defined on all inputs, or paths using a single orientation to protect every intermediate record |
+
+The first line can use more questions than the original path.
+The second allows combinations and reuse throughout. It requires
+only the same upper bounds on the two lengths. Neither equality
+requires an assumption about how a local test behaves elsewhere.
+
+### Replacing a combination with a parent question
+
+Suppose two tables about to be combined depend respectively on
+parent answers $A$ and $B$. [Fix the answer at $A$](BranchFixParent.lean)
+to either possible value. The first table is now constant. Thus the
+second answer alone controls the combination and
+[every later reading of it](BranchLocalCombine.lean). This still
+works when both tables depend on the same parent. When the next
+step is a question, [the same restriction](BranchLocalQuestion.lean)
+makes the question constant. One reached input then fixes the
+continuation for every input with that answer.
+
+[Repeat on both sides](BranchLocalReduce.lean). The induction keeps
+a map into the reached inputs and a controlling parent for each
+available table after applying that map. For an input already giving
+the fixed answer, every available table agrees before and after the
+restriction. [Agreement propagates](BranchLocalAgreement.lean) to
+the final output even if the path reuses the table many times.
+[Conversely](BranchLocalScan.lean), a direct question can be made
+through the paired reading, and a paired scan gives a path using
+questions alone. The reduction itself never searches all inputs.
+
+### A return that preserves both allowances
+
+To keep $h$ as well, [record the answers](BranchLocalArchive.lean)
+on the $d=2^n$ parents in the level of size $b=2^d$ over the unit.
+Two records agree precisely when all the answers do, and every
+member of the level occurs. [Masking the other answers](BranchLocalStore.lean)
+gives a record for any definite collection of parents. Begin with
+[single parents](BranchLocalStart.lean). At a combination keep the
+[union](BranchLocalJoin.lean) of the two collections. Such a record
+may contain more information than the original intermediate table.
+It determines that table on all inputs reaching this point.
+
+There is a subtlety at a question. An input outside the reached set
+can share its record with a reached input. Assigning a fixed answer
+everywhere outside could therefore break agreement. Instead ask
+whether **some reached input with this record answers yes**.
+[This is definite](BranchLocalResolve.lean) by testing the full
+level of records with the earlier selection rule. Stability makes
+the result independent of which input represents a record.
+[On reached inputs](BranchLocalProbe.lean) the original question
+and the new one agree. [Both continuations](BranchLocalSides.lean)
+again have definite membership, including when one side is empty.
+
+One [orientation](BranchLocalLift.lean) sends every such record $V$
+to a child in the level of size $2b$. Pairing that child and reversing
+the crossing gives $V$ entry by entry. Two transmitted tables agree
+exactly when the original records agree. Every question reads a
+transmitted record, and every combination uses two transmitted
+records. [Extending the path](BranchLocalExtend.lean) preserves the
+requested output at the root. [Forgetting the crossing](BranchLocalForget.lean)
+and [restricting to reached inputs](BranchLocalRelax.lean) finish
+[the reverse direction](BranchLocalExact.lean).
+
+For example, with four parents a supplied terminal needs one
+question. Existence can also be decided with one question, after
+three combinations. Even allowing tests that work only on their
+own branch, the total allowance for existence must be at least
+four. A witness on positive inputs needs three steps including two
+questions. Preserving all four answers for later checks needs four
+questions. These are simultaneous minima in this comparison.
+
+The record construction explains why reversibility alone cannot
+establish a speedup. The level used in the proof has $2^d$ places,
+and resolving a question there has no small work bound here. The
+two lengths count combinations and questions. They leave the
+internal work of a reading and the bridge cost in the
+[paper](../../papers/determining-algorithmic-complexity/tex/main.tex#L250)
+open. So does the question of whether all relevant operations
+decompose into these initial readings, combinations and questions.
+
+## Can rebuilding a supplied table bypass those bounds?
+
+[Give a path an additional operation](BranchFreshAgreement.lean)
+at any point. It may make a new table of the supplied form, live
+or blank. For every reached input and every entry, some available
+table must fix that entry on the reached set. The choice of table
+can depend on both the input and the entry. The path may keep this
+new table and every reading it determines. **Charge neither count**
+for doing this. This tests whether these operations could invalidate
+the bounds even if their internal work were ignored.
+
+[Start from the entry test](BranchFreshStock.lean) on parent answers.
+The earlier rigidity of supplied tables makes the initial readings
+exactly the ones determined by a single parent. After a combination
+the situation may have changed. The available tables can carry many
+answers, and the reached set may have correlations between them.
+
+[Apply the entry test after restricting the inputs](BranchFreshPull.lean).
+Whenever each old table on the restricted inputs is controlled by
+one parent, the same holds for each entry of the new table. The
+supplied form is preserved. The earlier rigidity theorem now
+applies again to the whole new table. This argument works at every
+restriction used in [the reduction](BranchFreshReduce.lean). It
+does not require a controlling parent for each new table on the
+original, unrestricted inputs.
+
+[At fixed total allowance](BranchFreshTotal.lean) this gives exactly
+the same outputs as direct questions and paired scans. The number of
+questions is a separate issue. [Discarding the source of every
+question](BranchFreshHistory.lean) leaves a binary history.
+[An agreeing output](BranchFreshDepth.lean) of that history must
+still supply the same witness or checks. Without even one question,
+[the result is constant](BranchFreshStop.lean).
+
+[The five simultaneous minima](BranchFreshReturn.lean) are therefore
+unchanged. The paths protecting each record work here as well. For
+general outputs the equivalence at two fixed allowances above is
+proved for local paths. Its extension to arbitrary additional
+supplied tables at both fixed allowances remains open.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -2068,9 +2213,9 @@ answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 261 files add 394 theorems and no mathematical definitions. The
-general proof has 3,659 declarations, exactly the 3,266 in the locked
-selection plus 393 named theorems. The [closed example](BranchReturn.lean#L2712)
+The 295 files add 428 theorems and no mathematical definitions. The
+general proof has 3,693 declarations, exactly the 3,266 in the locked
+selection plus 427 named theorems. The [closed example](BranchReturn.lean#L3142)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -2089,7 +2234,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 326 files in a temporary directory under the
+The last command builds the 360 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

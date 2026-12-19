@@ -1001,6 +1001,88 @@ class Boundary(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Changed conclusion"):
                     check.validate(self.change(root, 2, changed), self.args, self.names)
 
+    def test_local_reduction_closes_both_parent_answers(self):
+        for theorem, rule in (("branch_fix_parent", "branch_table_test"),
+                              ("branch_local_combine", "branch_local_fix"),
+                              ("branch_local_question", "branch_local_fix"),
+                              ("branch_local_history", "rc_induct"),
+                              ("branch_local_reduce", "branch_local_combine"),
+                              ("branch_local_reduce", "branch_local_agreement"),
+                              ("branch_local_reduce", "branch_local_question"),
+                              ("branch_local_reduce", "branch_direct_step"),
+                              ("branch_local_scan", "branch_direct_pair"),
+                              ("branch_local_scan", "branch_run_scan"),
+                              ("branch_local_scan", "branch_local_reduce")):
+            self.check_missing_link(theorem, rule)
+
+    def test_partial_questions_have_decisions_supplied_by_the_datum(self):
+        for theorem, rule in (("branch_local_archive", "branch_all_answers"),
+                              ("branch_local_archive", "branch_history"),
+                              ("branch_local_archive", "branch_answer_capacity"),
+                              ("branch_local_resolve", "branch_uniform_choice"),
+                              ("branch_local_probe", "branch_table_test"),
+                              ("branch_local_extend", "branch_local_probe"),
+                              ("branch_local_extend", "branch_local_sides"),
+                              ("branch_local_extend", "branch_local_join"),
+                              ("branch_local_extend", "branch_local_route"),
+                              ("branch_local_lift", "branch_paired_reading")):
+            self.check_missing_link(theorem, rule)
+
+    def test_one_orientation_for_all_allowances(self):
+        for rule in ("branch_local_archive", "branch_local_resolve", "branch_local_store",
+                     "branch_local_start", "branch_local_extend", "branch_local_forget",
+                     "branch_local_lift", "branch_local_relax"):
+            self.check_missing_link("branch_local_exact", rule)
+        for rule in ("branch_orientation", "branch_local_exact", "branch_local_scan",
+                     "branch_interleaved_return", "branch_run_bound"):
+            self.check_missing_link("branch_local_return", rule)
+
+    def test_parent_reduction_and_record_extension_are_independent(self):
+        for theorem, forbidden in (
+            ("branch_local_reduce", ("branch_uniform_choice", "branch_local_resolve",
+                                     "branch_all_answers", "branch_local_extend")),
+            ("branch_local_exact", ("branch_local_reduce", "branch_run_scan",
+                                    "branch_interleaved_return", "branch_run_lower")),
+        ):
+            used = check.lock.closure(self.data, check.NS + theorem)
+            for rule in forbidden:
+                self.assertNotIn(check.NS + rule, used)
+
+    def test_transit_is_constructed_without_new_premises(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"transit\s+d\s+R\s+b\s+c\s+lift\s+p\s+n\s+\(initial\s+d\s+R\)\s+Y",
+                            r"transit\s+d\s+R\s+b\s+c\s+lift\s+d\s+j\s+\(initial\s+d\s+R\)",
+                            r"transit\s+d\s+R\s+b\s+c\s+lift\s+d\s+d\s+\(initial\s+d\s+R\)\s+W"):
+                old = self.data[root][2]
+                changed, count = re.subn(pattern, r"False → \g<0>", old)
+                self.assertEqual(count, 2)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
+    def test_fresh_tables_require_the_original_supplied_form(self):
+        for theorem, rule in (("branch_fresh_stock", "branch_supplied_cells"),
+                              ("branch_fresh_stock", "branch_unit_bit"),
+                              ("branch_fresh_pull", "branch_supplied_cells"),
+                              ("branch_fresh_reduce", "branch_fresh_pull"),
+                              ("branch_fresh_reduce", "branch_fresh_agreement"),
+                              ("branch_fresh_history", "branch_local_history"),
+                              ("branch_fresh_depth", "branch_question_depth"),
+                              ("branch_fresh_depth", "branch_check_depth"),
+                              ("branch_fresh_total", "branch_fresh_reduce"),
+                              ("branch_fresh_stop", "branch_lower")):
+            self.check_missing_link(theorem, rule)
+        for rule in ("branch_fresh_total", "branch_fresh_depth", "branch_fresh_history",
+                     "branch_fresh_stop", "branch_local_return", "branch_fresh_include"):
+            self.check_missing_link("branch_fresh_return", rule)
+
+    def test_extra_supplied_tables_do_not_enter_the_datum(self):
+        for root in (check.ENTRY, check.MODEL):
+            pattern = r"flexible\s+k\s+h\s+\(binary\s+d\s+R\)\s+\(offers\s+d\s+R\)\s+W"
+            changed, count = re.subn(pattern, r"False → \g<0>", self.data[root][2], count=1)
+            self.assertEqual(count, 1)
+            with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                check.validate(self.change(root, 2, changed), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]
