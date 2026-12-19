@@ -1,54 +1,75 @@
-# Hilbert–Pólya from the datum
+# Two adjoint laws for a single observation
 
-[Running research list](../RESEARCH-TOPICS.md) · **Active goal, open proof** · Started 2026-12-18
+[Running research list](../RESEARCH-TOPICS.md) · **Active goal · Hilbert–Pólya** · Started 2026-12-18
 
-## What would settle it
+The [internal RH theorem](../incidence-line/RHIncidenceLine.lean#L61) establishes $s+s^*=1$ for a nonzero null observation. The [return theorem](../incidence-line/RHIncidenceReturn.lean#L67) identifies which stationary observations recover the finite prime trace zeros. This package asks a further question about the very same witness. **Which readings still distinguish the two signs of the displacement?**
 
-Recover a Hilbert space and a densely defined self-adjoint operator $H$ with discrete spectrum from the selected geometry, independently of any list of zeros. Prove the multiset identity
+## What the two faces force
 
-$$
-\operatorname{Spec}(H)
-= \left\{-i(\rho-\tfrac12) \;\middle|\;
-     \zeta(\rho)=0,\quad 0<\Re\rho<1\right\}.
-$$
+Both [faces obey Hermitian reversal](../adjoint-kernel/README.md). The [two adjoint laws](../joint-reflection/RHJointParts.lean#L53) concern the operations read on the recovered plane. Use its pairing, its unit and any of its quarter-turns $i$. Equality of points below means agreement of comparison rows.
 
-Each eigenvalue must occur with the order of the corresponding zero. Include both signs and exclude all extra spectrum. The **full complex displacement** matters. For $\rho=\beta+i\gamma$ the proposed eigenvalue is $\gamma-i(\beta-\tfrac12)$. Its reality would force $\beta=\tfrac12$. Comparing only $\gamma$ would discard the quantity that needs to vanish.
+[HPMode](HPMixed.lean#L24) simply keeps the witnesses of [GraphNull](../incidence-line/RHGraphPair.lean#L63) in view. By [definition](HPMixed.lean#L30), taking their existence gives exactly the old test. A witness $(x,r)$ has a live input and pairs to zero against every $(y,t)$ in one relation. The graph test compares $(r,dx)$ with $(t,d^*y)$ through both faces. It can use any finite index sum. There is no assumed linear map.
 
-Recover the arithmetic function independently and prove its identification with classical zeta. The construction may use neither RH, GRH, simplicity, nor a stipulated spectral correspondence. If the arithmetic route produces the Gaussian product $\zeta(s)L(s,\chi_{-4})$, isolate the Riemann factor and account for orders at shared zeros.
-
-## What we can use
-
-- [Simultaneous comparisons](../incidence-line/RHIncidenceLine.lean#L61) force $s+s^*=1$ for specified nonzero null observations. [The return theorem](../incidence-line/RHIncidenceReturn.lean#L67) matches finite trace zeros to stationary trials on a repeated string with a visible midpoint. The [closed example](../incidence-line/RHIncidenceLine.lean#L117) shows that the test is inhabited.
-- [A decisive check](../zeta-axis/IDENTIFICATION.md#L72) separates the two questions. At $s_0=(1+i)/2$ the two-step norm-two trace vanishes. Here $|2s_0-1|^2=1$, while the ordinary analytic argument gives $|2s-1|^2>15$ at every strip zero. Any proposal that keeps this mode at this parameter in the final spectrum fails. The analytic estimate is outside the Lean proof.
-- [The earlier diagonal model](../../papers/riemann-hypothesis/tex/main-arithmetic-root-representation.tex#L626) indexes a basis by the Gaussian zeros. It illustrates how to count multiplicities, but takes the zeros as input. [The earlier radial analysis](../../v2/research/hilbert-polya/notes/arithmetic-closure-from-dirichlet-grh.txt#L197) reports atomless spectral measures for the unchanged scalar radial operator. Taking copies cannot give the required atoms. These comparisons guide the search and add no imports.
-
-## First extension · compare two modes of the same relation
-
-[GraphPair](../incidence-line/RHGraphPair.lean#L28) and [GraphNull](../incidence-line/RHGraphPair.lean#L63) already allow this question. A null observation pairs to zero against every member of the same relation. The [line proof](../incidence-line/RHGraphLine.lean#L68) uses the observation itself. What follows from testing two observations against each other in both orders?
-
-Keep the unit, the two faces, the finite sum and the relation fixed. Write the observations as $(x,r)$ and $(y,t)$, and their squared shifts as $z$ and $w$. Let $m$ denote the total pairing of the inputs and $A$ the total pairing of the responses. The question is whether the existing comparisons force
+1. **Test the witness against itself.** The existing [diagonal comparison](../incidence-line/RHGraphPair.lean#L71) and [skewness theorem](../incidence-line/RHGraphLine.lean#L40) give $d^*=-d$. Here $d=2s-1$ in the centered application. [The same argument](HPAdjoint.lean#L24) also gives $(d^2)^*=d^2$.
+2. **Undo the turn.** [The turn law](../RHNorm.lean#L43) gives $i^*=-i$ and $ii^*=1$. Thus $ih=d$ has [one solution by row](HPAdjoint.lean#L55), namely $h=i^*d$. Conjugation changes both factors' signs, so $h^*=h$. The [two pairing laws](HPAdjoint.lean#L76) hold on the entire recovered plane. Multiplication by $d$ is skew-adjoint and multiplication by $h$ is self-adjoint. Also $h^2=-d^2$.
+3. **Reverse the displacement, retaining the witness.** Since $(d^*)^2=d^2$, [each graph test still passes](HPAdjoint.lean#L39) for the same $(x,r)$. For the same turn $i$, undoing it on $d^*$ now gives $g=-h$.
+4. **Compare a whole column.** At a live input $x_j$, [column reproduction](../incidence-line/RHIncidenceColumns.lean#L32) determines the rows $u=h x_j$ and $v=g x_j$. [Pairing each proposed output with that input](HPSigned.lean#L25) allows cancellation of its nonzero squared length, even off the scalar axis. Consequently
 
 $$
-A+zm=0,\qquad A+wm=0.
+ u\sim v\quad\Longleftrightarrow\quad h\sim g
+ \quad\Longleftrightarrow\quad d\sim 0 .
 $$
 
-The second reading initially has its arguments reversed. Derive the conjugation of the total and the reality of the squared shift from the existing self-comparison. If both equations hold, distinct squared shifts force **both** pairings to vanish. Test this on two actual observations of one relation. Opposite displacements have equal squares, so this comparison alone cannot distinguish their signs.
+The graph test loses the sign. An oriented whole column still distinguishes it, as [the signed comparison](HPSigned.lean#L40) shows. This matters for a single-valued action. One cannot assign **both** signed values to the very same live input at nonzero displacement. The two orientations would need to be distinguished by the recovered structure. The result does not select an absolute orientation.
 
-This route needs no chosen matrix, closing phase or arithmetic encoding of a Hilbert space. The [cyclic determinant calculation](../LOOPS.md#L61) is an exploratory comparison only. Revisit it if the recovered relations give a reason to close the string that way.
+## What two different observations force
 
-## Questions to revisit as the internal results grow
+Keep the two faces, unit, finite sum and relation fixed. Let $(x,r)$ and $(y,t)$ be modes at squared shifts $z$ and $w$. Write $m$ for the sum of the input pairings and $A$ for the sum of the response pairings. [Split the first mixed reading](HPMixed.lean#L35) and [conjugate the reverse one](HPMixed.lean#L68). Reality of the second square gives
 
-- **Selection.** Determine which relation, if any, the existing comparisons single out. If it uses words, derive how they are combined, weighted and refined. Require a common candidate to satisfy both faces, reversal and composition. Explain what removes the mode at $s_0$. If two compatible choices give different spectra, record the first comparison on which they disagree.
-- **Operator.** First determine whether the recovered relation is single-valued and whether it forces a domain and action. Justify any passage to a completion and its inner product. Prove equality with the adjoint including domains, discreteness and exhaustion. If using the [resolvent route](../../papers/riemann-hypothesis/root-packet-proof/SOURCE_TRACE.md#L57), prove the finite coefficient identities and the operator limit for that very realization.
-- **Arithmetic.** Prove both directions of the zero correspondence and equality of multiplicities. A determinant in $s(1-s)$ identifies $s$ with $1-s$. Recover the signed spectrum and check the change in order at $s=1/2$ separately. A line bound alone cannot give these identifications.
+$$
+ A+zm=0,\qquad A+wm=0 .
+$$
 
-## Proof and audit requirements
+[The mixed comparison](HPCompare.lean#L27) supplies one product row for $zm$ and $wm$. At distinct squared shifts every representative of **each** pairing total is blank. The proof covers zero shift and arbitrary relations, including ones with no prescribed action. Opposite shifts have the same square and do not qualify for this orthogonality conclusion.
 
-Follow the working copy’s `DATUM-DRIVEN-LEAN-DEVELOPMENT.md` at every step. Keep the [selection input](../polarization/RHPolarSelection.lean#L46), [directions](../Directions.lean) and [views](../profiles/RHViews.lean) fixed at `4fe8bb34e237fd70fa1e1bedb40c763a40bf5e69`. The inputs are a type, its binary relation, one positive entry and the two return equalities.
+## Witness and proof boundary
 
-- Work at every recovered unit. Compare representatives by `SameRow`. Discharge every auxiliary hypothesis, including any axis separation needed by earlier helpers. Keep observable definitions separate from proofs of necessity. Construct an actual witness before using the recording rule.
-- Expose the original binders, check all conditions in the conclusion, recover the input via [polar_recover](../polarization/RHPolarSelection.lean#L34) and instantiate the result using [polar_closed](../polarization/RHPolarSelection.lean#L111). Separate model-only dependencies from the general proof.
-- Use only audited local proof modules. Add no axioms, placeholders, library mathematics, host logical rules or native arithmetic to the general argument. Inventory inherited dependencies and their proposed removal.
-- Check headers, transitive dependencies, inventories and kernel binder domains with the shared datum lock. Require a package ledger, negative controls and fresh empty-kernel replay through the single-process guard, with allocation and RSS each at most 9,536 MiB.
+The [premise audit](PREMISES.md) traces each helper and the conditions inside the conclusion.
 
-**Verification status.** This entry defines a proof target. It adds no Lean declarations, imports or proof certificates. The linked results retain their original scope. Record each new public theorem here with its premise audit, closed witness, replay and counterexample tests.
+The [public theorem](HPReturn.lean#L19) starts from [polar_select](../polarization/RHPolarSelection.lean#L46) at `4fe8bb34e237fd70fa1e1bedb40c763a40bf5e69`. It uses the unchanged [directions](../Directions.lean) and [views](../profiles/RHViews.lean), one positive entry and both returns. Selection supplies the two faces and their pairing at every recovered unit. All adjoint and comparison claims use those same faces. The theorem constructs a turn and works for every turn. The result is proved before it is recorded.
+
+[The example](HPExample.lean#L18) uses just two tested places. The first input is $(1,0)$ with blank response. The second is $(0,1)$ with response $(0,1)$. They belong to one relation at displacements $0$ and $i$. The latter also passes at $i^*$. At the live second entry the signed readings are $1$ and $-1$. [The closed model](HPReturn.lean#L77) uses [polar_closed](../polarization/RHPolarSelection.lean#L111), [polar_recover](../polarization/RHPolarSelection.lean#L34) and the public theorem. It exhibits two incompatible column outputs on the same graph witness.
+
+## The Hilbert–Pólya goal
+
+**Next question.** Before the graph pairs the two slots, does the recovered transport itself retain the orientation of each input? Compare the same first-step column under return, reversal and composition. A proof must construct the common action and show what every compatible choice agrees on. Two choices satisfying all those readings yet moving a live row differently would refute uniqueness.
+
+The eventual target is one densely defined self-adjoint operator $H$ with discrete spectrum determined independently of the zeros. In conventional notation its spectrum must equal the following multiset, including both signs, orders of vanishing and no extra spectrum.
+
+$$
+\operatorname{Spec}(H)=\left\{-i(\rho-\tfrac12)\;\middle|\;
+  \zeta(\rho)=0,\quad 0<\Re\rho<1\right\}.
+$$
+
+With $d=2s-1$ our signed scalar $h$ has **twice** the target normalization. The present proof supplies a law for each observation. A common domain and action, their full adjoint equality, and the correspondence with multiplicities remain to be derived. An arithmetic comparison must account for the [extra finite trace zero](../zeta-axis/IDENTIFICATION.md#L72) and separate the Riemann factor if a Gaussian product occurs. The cyclic determinant is an exploratory calculation. There is no assumption that a cyclic family, a particular refinement or any external spectral theory is selected.
+
+## Verification
+
+**2026-12-18** · Fresh guarded replay passed for 101 source files and 6,558 declarations. The independent general proof checked 2,741 theorems without native natural numbers or the field model. The full replay recorded 5,185 theorem statements, verified the locked input and rejected the corrupted proof. All 14 local declarations reported no axioms. The inventory check and 25 package tests passed.
+
+The inherited foundation comprises 82 host declarations, 14 project primitives and 13 additional generated recursors. No new host dependency entered the general proof.
+
+Run from the RH copy. The guarded steps require the [prepared compiler and proof archive](../polarization/README.md#verification). The checker waits for the shared guard. Both allocation and RSS are limited to 9,536 MiB.
+
+```sh
+python3 -B audit/datum_lock.py
+python3 -B audit/test_datum_lock.py
+python3 -B hilbert-polya/check_hp.py --build HPReturn.lean
+python3 -B hilbert-polya/check_hp.py --replay
+python3 -B hilbert-polya/check_hp.py --inventory
+python3 -B hilbert-polya/test_hp.py
+```
+
+The [checker](check_hp.py) pins the [incidence source manifest](../verification/incidence-line/summary.json), checks local imports, validates the original 3,266 selection dependencies and checks the three binder domains in the kernel. It replays the general closure separately from the closed model, records the full theorem statements and attempts to submit a corrupted proof. The [controls](test_hp.py) also exercise altered inputs, missing witnesses, hidden dependencies and one-sided comparisons. The small coordinate tests supply no proof data.
+
+The [dependency inventory](../verification/hilbert-polya/summary.json) records the rules inherited from the locked selection, example users and downstream consumers. The [kernel ledger](../verification/hilbert-polya/kernel.json.gz) contains the dependency edges and statements. The [replay log](../verification/hilbert-polya/replay.txt) records the checks. Native arithmetic for the closed instance enters through `polar_closed`. The general result uses no model, extra premise, native arithmetic or new host rule. Lean's inherited logic, binding, reduction and kernel remain in use. Eliminating each inherited rule requires an internal derivation and a replay with its old supplier disabled. No such elimination is claimed here.

@@ -1,6 +1,6 @@
 # Running research list
 
-**Active goal · [Prove Hilbert–Pólya from the datum](hilbert-polya/README.md).** Extend the recovered paired comparisons and determine what spectral structure they force. The full target requires a self-adjoint operator constructed independently of the zeros. Prove that its spectrum gives exactly the nontrivial Riemann zeta zeros, including their multiplicities. The [internal critical line](incidence-line/README.md) supplies a finite comparison. The [two-step example](zeta-axis/IDENTIFICATION.md#L72) already rules out taking every finite trace zero as a zeta zero.
+**Active goal · [Prove Hilbert–Pólya from the datum](hilbert-polya/README.md).** Extend the recovered paired comparisons and determine what spectral structure they force. The full target requires a self-adjoint operator constructed independently of the zeros. Prove that its spectrum gives exactly the nontrivial Riemann zeta zeros, including their multiplicities. The [internal RH theorem](incidence-line/RHIncidenceLine.lean#L61) proves the critical line for every admitted finite observation. The [signed comparison](hilbert-polya/HPSigned.lean#L40) separates the two orientations of the same graph witness by their whole-column outputs. The [two-step example](zeta-axis/IDENTIFICATION.md#L72) already rules out taking every finite trace zero as a zeta zero.
 
 For each entry, keep the first unsettled question visible. Add a dated note when a proof, counterexample or change of direction alters it. Link the exact theorem and its checks before marking a result proved. The working copy's `DATUM-DRIVEN-LEAN-DEVELOPMENT.md` governs each investigation. External conjectures guide the questions. They supply no premises.
 
@@ -46,4 +46,5 @@ Construct a nontrivial quantum Yang–Mills theory on $\mathbb R^4$ for each com
 
 ## Research log
 
-- **2026-12-18** · Opened the list and selected Hilbert–Pólya. The first proposed extension tests two modes of the same relation against one another in opposite orders. The spectral identification with zeta remains open.
+- **2026-12-18** · Opened the list and selected Hilbert–Pólya. Began with the self-adjoint and skew-adjoint laws on one recovered plane, then tested two modes of the same relation in opposite orders. The spectral identification with zeta remains open.
+- **2026-12-18** · [First extension](hilbert-polya/HPReturn.lean#L19) and [proof checks](hilbert-polya/README.md#verification). The same witness survives reversal. At a live input its two signed columns agree only at zero displacement. Distinct squared shifts force both mixed pairings to vanish. Next, determine whether transport supplies the orientation before the two slots are paired.
