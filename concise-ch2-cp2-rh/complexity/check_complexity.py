@@ -39,7 +39,10 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchFaithful", "BranchCutStep", "BranchCutoff", "BranchClassCount",
     "BranchTwoCoordinates", "BranchCrossing", "BranchPairedReading", "BranchFactorTest",
     "BranchDirectReturn", "BranchObstruction", "BranchSingle", "BranchExactReturn",
-    "BranchReturn")]
+    "BranchNested", "BranchSection", "BranchSolve", "BranchFill",
+    "BranchCommonWitness", "BranchCheckSupport", "BranchContextChoice", "BranchChoiceDecision",
+    "BranchChoicePin", "BranchSingleBlock", "BranchReturnChoice", "BranchQuery",
+    "BranchQueryChoice", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -68,6 +71,10 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_context_count", "branch_two_coordinates", "branch_reciprocal", "branch_crossing",
           "branch_paired_reading", "branch_factor_test", "branch_cross_product", "branch_direct_return",
           "branch_binary_entry", "branch_visible_entry", "branch_exact_return",
+          "branch_nested", "branch_section", "branch_solve", "branch_solve_depth",
+          "branch_fill", "branch_fill_test", "branch_common_witness", "branch_check_support",
+          "branch_context_choice", "branch_choice_decision", "branch_first_choice", "branch_single_block",
+          "branch_return_choice", "branch_query", "branch_query_test", "branch_query_choice",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -82,8 +89,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "a90ecbb78a79eabb0deb7a9720353d0d8392765fbeb68618dc52a8686665494d",
-    MODEL: "7118473e4f7556c29e2992a06ff4e013331bcee71dbc379e23b7a5d2f09409a3",
+    ENTRY: "b85581cb87587ffae730045152dbc05e9274758c08972703325d01480957654e",
+    MODEL: "13a317875e89c7b8a303733fb3be285e8f70613be966bb3068278011f45b9a8c",
 }
 
 
@@ -435,7 +442,47 @@ def validate(data, args, names):
         "branch_exact_return": {"branch_direct_return", "branch_factor_test", "branch_descent",
                                 "branch_single_context", "branch_raise_cut", "branch_identify",
                                 "branch_cancel_table", "branch_cross_product", "branch_return_entry"},
-        "complexity_return": {"branch_unit_return", "branch_project", "branch_displacement",
+        "branch_level_move": {"rpow_move"},
+        "branch_nested": {"rpow_induct", "branch_level_move", "branch_leaf_row", "branch_project",
+                          "rpow_step", "branch_add"},
+        "branch_section": {"branch_route", "branch_leaf", "branch_level_move", "branch_leaf_row"},
+        "branch_solve": {"branch_edge", "branch_product_congr"},
+        "branch_solve_depth": {"branch_solve", "branch_transitive", "branch_unit_return",
+                               "branch_terminal_product", "branch_change"},
+        "branch_fill": {"branch_terminal_product", "branch_transitive", "branch_commute",
+                        "views_associate", "branch_change"},
+        "branch_fill_test": {"branch_fill"},
+        "branch_common_witness": {"branch_section", "branch_nested", "branch_fill_test",
+                                  "branch_terminal_product", "branch_solve_depth", "branch_solve"},
+        "branch_reparent": {"views_congr"},
+        "branch_check_support": {"branch_section", "branch_nested", "branch_common_witness",
+                                 "branch_fill", "branch_terminal_product", "branch_reparent"},
+        "branch_context_choice": {"branch_unit_return", "branch_terminal_product",
+                                  "branch_solve_depth", "branch_solve"},
+        "branch_choice_decision": {"branch_nested", "branch_common_witness", "branch_reparent",
+                                   "branch_decision", "branch_negate", "branch_fill_test",
+                                   "branch_section", "branch_terminal_product"},
+        "branch_choice_pin": {"branch_context_choice", "branch_transitive", "branch_identify",
+                              "branch_cancel_table", "branch_binary_entry", "branch_commute"},
+        "branch_first_choice": {"branch_choice_pin", "branch_common_witness", "branch_subtree",
+                                "branch_identify", "branch_negate", "branch_root_level"},
+        "branch_single_block": {"branch_check_support", "branch_common_witness", "branch_leaf",
+                                "branch_cancel_table", "branch_terminal_product", "branch_nested"},
+        "branch_return_choice": {"branch_single_block", "branch_cross_product", "branch_paired_reading",
+                                 "branch_identify", "branch_cancel_table", "branch_return_entry",
+                                 "branch_project", "branch_leaf"},
+        "branch_query": {"views_row", "branch_level", "ap_unique", "ap_compat",
+                         "branch_cross_product", "views_through"},
+        "branch_query_test": {"branch_query", "branch_occurs", "branch_change"},
+        "branch_query_choice": {"branch_query", "branch_query_test", "branch_section",
+                                "branch_root_level", "branch_project", "branch_leaf"},
+        "complexity_return": {"branch_nested", "branch_section", "branch_solve",
+                              "branch_solve_depth", "branch_fill", "branch_fill_test",
+                              "branch_common_witness", "branch_check_support", "branch_context_choice",
+                              "branch_choice_decision", "branch_first_choice", "branch_single_block",
+                              "branch_return_choice", "branch_query", "branch_query_test",
+                              "branch_query_choice",
+                              "branch_unit_return", "branch_project", "branch_displacement",
                               "branch_transitive", "branch_involution", "branch_context",
                               "branch_period", "branch_decision", "branch_exchange",
                               "branch_erasure", "branch_test_pair", "branch_distinguish",
@@ -513,6 +560,22 @@ def validate(data, args, names):
             excluded.update(("branch_path", "branch_subtree", "branch_decision"))
         require(not cone.intersection(NS + k for k in excluded),
                 "Branch projection uses a separate enumeration or construction in " + name)
+    # Separate deriving a rule from testing the entire tree for one.
+    # The first-split example uses the two children, never the decision proof.
+    for name in ("branch_nested", "branch_section", "branch_solve_depth", "branch_fill_test",
+                 "branch_common_witness", "branch_check_support", "branch_context_choice",
+                 "branch_choice_pin", "branch_first_choice", "branch_single_block",
+                 "branch_return_choice", "branch_query_test", "branch_query_choice"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_join", "branch_count", "branch_tables", "branch_context_count",
+                    "branch_decision", "branch_choice_decision", "branch_cutoff", "branch_fold"}
+        if name != "branch_first_choice":
+            excluded.update(("branch_path", "branch_subtree"))
+        if name in ("branch_nested", "branch_solve_depth", "branch_fill_test",
+                    "branch_context_choice", "branch_choice_pin", "branch_query_test"):
+            excluded.update(("branch_route", "branch_build", "branch_iterate"))
+        require(not cone.intersection(NS + k for k in excluded),
+                "Choice proof uses a separate search or construction in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)

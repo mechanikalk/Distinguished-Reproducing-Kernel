@@ -60,6 +60,17 @@ unit. At depth $n$ the resulting distinctions are exactly those of
 the tables at some earlier or equal depth $j$. The number of distinct
 patterns of answers is $2^j$.
 
+[Choosing a witness](BranchReturn.lean#L569) raises a different
+question. If only the first $j$ splits of a context are known, a
+single choice can serve every continuation exactly when **some**
+depth-$j$ subtree passes throughout. To preserve every answer about a
+submitted candidate, **each** depth-$j$ subtree must give a uniform
+answer. For the entry constructed from the original two-sided return,
+two contexts can share a witness precisely when their paired readings
+agree. [Any requested entry](BranchQueryChoice.lean)
+of that return determines a parent to test. A single lift supplies a
+witness whenever one exists.
+
 **The internal P versus NP question stays open.** The tree and both
 tests come from the return law. No general costing rule has been
 derived.
@@ -644,6 +655,136 @@ comparisons. It gives no lower bound on how many branches must be
 visited. Finding the depth can itself use the two subtrees, and a
 direct formula may compute an answer without making all comparisons.
 
+## Which contexts can share a witness?
+
+Fix the parent $R$, the depth $n$ and a question $F$ about a terminal
+table. A context $A$ is a return to the unit at that same depth. For
+a candidate $U$ the question is $F(A\star U)$. The comparison varies
+$A$ and keeps the family of available candidates fixed. The paper's
+distinction between checking a submitted candidate and finding one
+motivates asking how far each of these questions can descend the tree.
+
+First, [existence is invariant](BranchContextChoice.lean). For every
+context $A$ and every $F$ respecting table agreement,
+
+$$
+\big(\exists U\in L_d(R),\,F(A\star U)\big)
+\quad\Longleftrightarrow\quad
+\big(\exists Z\in L_d(R),\,F(Z)\big).
+$$
+
+Here $d=2^n$. A context permutes the terminals. Given a passing $Z$,
+[solve](BranchSolve.lean) $A\star U=Z$ by reading the unique
+transition. The rule respects changes of name for $A$. This tells us
+nothing yet about obtaining the first passing $Z$ as $R,n,F$ vary.
+
+### Leave the last $k$ splits unresolved
+
+Write $n=j+k$, $q=2^j$ and $h=2^k$. Each terminal has a
+[table at depth $j$](BranchNested.lean), [unique up to agreement](BranchLeaf.lean).
+Write $\pi$ for taking that ancestor. Hold $U$ fixed, let $Y=\pi(U)$,
+and let $A$ range over the continuations of one earlier context $a$.
+The [range calculation](BranchFill.lean) gives the following equality
+up to entrywise agreement.
+
+$$
+\{A\star U:\pi(A)=a\}=L_h(a\star Y).
+$$
+
+Composition gives inclusion. For the converse, start at any one
+continuation and move its output to the specified terminal by a
+return to the unit at depth $k$. Applying that same return to the
+context keeps its earlier table $a$ fixed.
+
+| What must the earlier context support? | Necessary and sufficient condition |
+| --- | --- |
+| [One choice per earlier context](BranchCommonWitness.lean), valid for every continuation | Some table $Z\in L_q(R)$ has every terminal below it accepted. |
+| [Every answer on submitted candidates](BranchCheckSupport.lean) | For each $Z\in L_q(R)$, all terminals below $Z$ agree on the answer. Different subtrees can give different answers. |
+
+In the first row even **one** earlier context with a common witness
+forces a passing subtree, by the range equality. Conversely fix such a
+$Z$ once. For each $a$, solve $a\star Y=Z$ and [lift $Y$](BranchSection.lean)
+through $k$ splits. A single orientation obtained from the datum works
+throughout. The resulting candidate depends only on $a$. The lift is
+a construction and need not be unique. In the second row the unit
+context and the same range equality test the entire subtree over each
+$Z$. If all checks descend and any candidate passes, this also gives
+a choice.
+
+For definite tests [the proof](BranchChoiceDecision.lean) either
+constructs the rule or gives the following obstruction. For every
+earlier context and every proposed candidate there is a continuation
+that rejects it. The proof looks
+for rejections below each earlier table and then looks for a table
+with none. Both searches may use both children.
+
+### Compare three questions from the same return
+
+At depth $n+1$ choose a terminal $Z$ and an entry $Z(e,r)$. The
+[entry and its reversal](BranchChoicePin.lean) illustrate the two
+criteria without supplying a predicate from outside the datum.
+
+* Ask for that entry in $A\star U$. Each context admits a witness.
+  Two contexts can share one only if they agree. The entry fixes the
+  entire product and the common factor cancels.
+* Ask for the absence of that same entry. The first split suffices
+  for choice. The child opposite the one containing $Z$ passes
+  throughout. No fixed candidate works in every context, since some
+  context takes it to $Z$. Checking submitted candidates still
+  distinguishes every context. When $n>0$, the first split therefore
+  suffices for choice while some checks need later distinctions.
+* Fix a comparison table $S$ and take an entry of
+  $Z\star(S\star Z)$ at the unit. On an output $V=A\star U$, ask
+  for that entry of $V\star(S\star V)$. The
+  [two-sided return](BranchReturnChoice.lean) accepts precisely the
+  two roots of $Z^2$. Two contexts share a witness exactly when
+  $B(A)=B(A')$, where $B(A)=A\star C(A)$. This is also the condition
+  for agreement on **all** candidates. For fixed $A$, the only possible
+  partners $A'$ are $A$ and $C(A)$ up to agreement. A rule for choosing witnesses
+  therefore needs only the parent, and the paired reading recovers
+  that parent by crossing back.
+
+The last conclusion uses a [general fact](BranchSingleBlock.lean).
+If the passing outputs form exactly one subtree, a shared candidate
+forces the same earlier context by cancellation at that depth. Every
+earlier context has a common candidate by the first criterion, and
+every check descends by the second. Thus the pairing in the last
+example is forced by the answer being preserved. The crossing itself
+is reversible. The merge occurs in the paired reading.
+
+### Start from a requested entry
+
+We can remove the starting hit in the last example. Given a
+comparison table $S$ and any requested position $(i,r)$, move row
+$i$ through $S$ to obtain a row $x$. Let $p=[x,r]$ be the recovered
+pairing. Form the table $H$ of pairs with that value. In row
+agreement, $H(u,v)$ means $[u,v]=p$.
+[The target calculation](BranchQuery.lean) proves, for every
+same-view table $V$,
+
+$$
+(V\star(S\star V))(i,r)\quad\Longleftrightarrow\quad V^2=H.
+$$
+
+The crossing gives $S\star V^2$. Its requested entry reads $V^2(x,r)$.
+A hit fixes the entire table $V^2$ by the pairing law. Conversely
+$H$ has the requested contact. Changing the name of $x$ has no effect.
+
+For a terminal at depth $n+1$, [test whether $H$ belongs at depth
+$n$](BranchQueryChoice.lean) over the original parent. This reduces
+to the direct entry test at $(x,r)$ and includes the vanishing pairing
+case. If the test succeeds, lift $H$ once. If it fails, every candidate
+fails. **One lift works across all requests, parents and depths.**
+The candidate depends on $S,i,r$ and the fixed lift. The original
+parent and depth determine whether it is eligible.
+
+A further question on that same successful witness passes precisely
+when it specifies the same target. The constructed witness therefore
+preserves every other answer of the two-sided form, even when the
+comparison table and both indices change. This does not require the
+two possible witnesses to agree at their own entries. No general
+predicate has been identified with these literal questions.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -856,17 +997,18 @@ the preceding table alone suffices. The witness entry gives an
 example where that projection fails and a separate direct calculation
 is available.
 
-It remains to determine which comparisons a witness-construction
-task must preserve and how to obtain the earlier test and a passing
-prefix. The comparison count alone cannot settle this. The result
-does not identify either face with a complexity class. External
-identifications remain separate.
+For the family obtained by varying a common return, the proof now
+separates existence, common choice and preservation of every check.
+The remaining question is how the answer can be obtained as the
+parent and question vary. Neither a distinction count nor a search
+for a passing subtree proves the least branching required by all
+ways of obtaining that answer. External identifications remain separate.
 
 ## Verification
 
-The 87 files add 193 theorems and no mathematical definitions. The
-general proof has 3,458 declarations, exactly the 3,266 in the locked
-selection plus 192 named theorems. The [closed example](BranchReturn.lean#L676)
+The 100 files add 213 theorems and no mathematical definitions. The
+general proof has 3,478 declarations, exactly the 3,266 in the locked
+selection plus 212 named theorems. The [closed example](BranchReturn.lean#L819)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -885,7 +1027,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 152 files in a temporary directory under the
+The last command builds the 165 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

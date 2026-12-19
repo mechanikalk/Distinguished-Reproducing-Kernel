@@ -112,7 +112,20 @@ where the mathematical inputs enter.
 | [Literal return](BranchDirectReturn.lean) | Commuting and composing the two crossed arguments gives the same table as reading the test through the parent. Every preceding terminal lifts. For this operation the factorizing test is an explicit whole-row product on the crossed tables. |
 | [Obstruction](BranchObstruction.lean) | The direct pairing test gives a definite answer for each entry. The unit-row contact of a terminal cannot belong to its opposite. The factorization criterion and the distinguishing-context proof turn that failure into a separation result on the whole family. |
 | [Unique acceptance](BranchSingle.lean) and [exact loss of one split](BranchExactReturn.lean) | For each comparison table and terminal take a contact of their literal return. A hit identifies the product with the parent, and cancellation fixes the parent. Transitivity sends any candidate to that hit. The full earlier decomposition therefore extends by exactly the final split. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L676) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [Split a depth](BranchNested.lean) | Induct on the remaining power. The leaf case uses the recovered zero. The successor case projects the full and remaining trees by the same square. Both count representatives can change by row agreement. |
+| [Lift at fixed depth](BranchSection.lean) | The two faces and the original return supply a root of the compact face through `branch_turn`. A single such root and the rule in `branch_route` give a lift for every table. The rule respects agreement. Uniqueness of the parent reflects agreement. Zero remaining depth uses the table itself. |
+| [Solve for a transition](BranchSolve.lean) | The unique edge between two tables gives its entries by existential reading. The return from the source to the unit and the product law place the solution at the required depth. No inverse function or choice principle is an input. |
+| [Fill a subtree](BranchFill.lean) | The forward construction takes one continuation and moves its product to a specified output by transitivity. Commutation keeps the candidate fixed. The converse uses the product law. The local requirement of an inhabited subtree is supplied by the same lift in each application. |
+| [Common choice](BranchCommonWitness.lean) | An earlier context with one successful candidate forces a fully passing subtree by coverage. A fully passing subtree supplies the target for the unique transition, then the lift. The same rule works for all earlier contexts. |
+| [All submitted candidates](BranchCheckSupport.lean) | Replacing a parent by an agreeing table preserves each continuation. Apply coverage at the unit context to prove necessity of uniformity in every subtree. Products of continuations prove sufficiency. Any passing candidate then supplies a whole passing subtree. |
+| [Existence in each context](BranchContextChoice.lean) | The product of a context and a candidate is another candidate at the same depth. Solve for a preimage of one passing output to get witnesses for all contexts. Reversing a definite predicate preserves both definiteness and agreement. |
+| [Decision for common choice](BranchChoiceDecision.lean) | Use the finite decision twice, first on rejections in a subtree and then on fully passing subtrees. Nested membership restricts the original definite test. If every subtree fails, coverage turns the failing terminal into a rejecting continuation for each proposed choice. |
+| [Entry and its reversal](BranchChoicePin.lean) | Each terminal supplies a unit-row contact by `branch_identify`. Both answers are definite by the entry proof. A common hit forces agreement of the contexts by cancellation. Transitivity rules out a constant witness for the reversed answer. The opposite first child passes throughout by disjointness. |
+| [One accepted subtree](BranchSingleBlock.lean) | Agreement of parents is necessary by the product law and cancellation, and sufficient by uniformity and common choice. The single-subtree condition is established in the next row. |
+| [Shared witnesses for the literal return](BranchReturnChoice.lean) | The contact is taken on the product of the comparison table and the square of a terminal. The crossed product gives the literal return. Entry identification and cancellation force exactly the two roots of the square to pass. The paired reading detects precisely agreement of the two context parents. |
+| [Requested parent](BranchQuery.lean) | Whole-row return supplies a moved row. The recovered pairing exists for that row and the requested column. Pairing compatibility makes the target independent of all names. The crossed product and the entry level law force precisely this square. The direct occurrence test decides eligibility, including the zero case. |
+| [Uniform lift for requests](BranchQueryChoice.lean) | The recovered sum of two units and the section at depth one give a single lift before any comparison table, depth or question is supplied. Projection and the root law prove necessity and sufficiency. Equality of targets transfers every other literal answer to the reconstructed witness. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L819) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -220,6 +233,45 @@ tables. A shorter description is tested against the original answer
 and against every lift to the original family. No identification of a
 coordinate, a face or an operation with an external space or a
 complexity class is in the proof.
+
+The [common witness clauses](BranchReturn.lean#L569) vary a context
+over the unit returns of a fixed depth. They use the same product,
+tables and agreement as the earlier comparison. `serves` asks for one
+candidate working throughout a particular subtree of contexts. `picks`
+requires a single rule for all earlier contexts that respects agreement.
+`checks` quantifies over every submitted candidate. `whole` and
+`uniform` only mention the output subtrees. Their equivalence to the
+corresponding context conditions is proved. No successful subtree
+or rule is assumed for the dichotomy.
+
+The quantifiers over tests have an explicit scope. Stability is needed
+to transfer answers across table names. Definiteness is additionally
+needed for the constructive failure alternative. Neither property is
+assumed of all predicates. Both are discharged for the contact, its
+reversal and the two-sided return. The depth parameters are related by
+the recovered sum and power, with zero and successor treated separately.
+The public theorem takes no test, depth, orientation, comparison table
+or witness as an additional argument. The example statements apply to
+each terminal of each same-view parent. The lift proves existence at
+every such depth, and the unit itself supplies a parent.
+
+The checker excludes the two decision proofs, the fold and the
+enumeration from the common choice criterion and both contact examples.
+The reversed contact uses the actual two children. The proof for the
+literal return excludes even that subtree construction. Solving for an
+edge and moving between contexts do not use the orientation construction.
+These are statements about dependencies. In particular the existential
+reading of the unique transition has no proved evaluation cost.
+
+In the [request clauses](BranchReturn.lean#L675), `target` is a pairing
+level set. It is defined even when it is ineligible as a parent.
+Membership in the preceding level is proved equivalent to success and
+decided by `branch_occurs`. No accepted witness is supplied to decide it.
+The last implication compares other answers on any successful witness.
+Its success condition is discharged in the positive alternative.
+The decision excludes the lift construction. The witness proof uses
+the lift and excludes the subtree search. Neither imports the earlier
+finite count of all terminal tables.
 
 The [earlier iteration](../RHRepeatBranches.lean) and
 [axis count arithmetic](../RHWhole.lean) guided the comparison.
@@ -340,5 +392,20 @@ of these comparisons. Even when a projection preserves every answer,
 the existence of a descended test does not supply an inexpensive way
 to obtain it. For the literal return there is a direct product on the
 preceding tables. For general tests the proof may use both subtrees.
-The comparison between verification and obtaining an accepted witness
-remains open.
+
+For the particular variation by context, the existence answer is
+constant and the rule for finding a witness can need all, some or
+none of the context distinctions. Reversing a contact test separates
+the information needed for choosing one witness from the information
+needed to check every submitted candidate. The two-sided return
+provides an example where those requirements agree exactly.
+
+The next unresolved comparison concerns obtaining a passing output
+as the parent and test vary beyond literal entries. For every requested
+two-sided entry, the pairing and the one fixed lift now suffice.
+Transitivity transports a given witness. Finding the first one for
+other tests remains open. The finite decision can inspect both
+subtrees. An argument that a task forces branching must also exclude
+direct readings that give the same answer, as the entry calculation
+already illustrates. No equivalence or separation of P and NP follows
+from the present information comparisons.

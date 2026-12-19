@@ -383,6 +383,83 @@ class Boundary(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Branch projection uses|Entry proof depends"):
                 check.validate(self.change(key, 3, edges), self.args, self.names)
 
+    def test_earlier_contexts_cover_exactly_the_predicted_subtree(self):
+        for theorem, rule in (("branch_nested", "branch_project"),
+                              ("branch_section", "branch_route"),
+                              ("branch_solve_depth", "branch_transitive"),
+                              ("branch_fill", "branch_transitive"),
+                              ("branch_fill_test", "branch_fill")):
+            self.check_missing_link(theorem, rule)
+
+    def test_one_rule_requires_both_a_lift_and_a_target(self):
+        for rule in ("branch_section", "branch_fill_test", "branch_solve", "branch_solve_depth"):
+            self.check_missing_link("branch_common_witness", rule)
+
+    def test_preserving_all_checks_and_obtaining_one_witness(self):
+        for rule in ("branch_common_witness", "branch_fill", "branch_reparent"):
+            self.check_missing_link("branch_check_support", rule)
+        self.check_missing_link("branch_context_choice", "branch_solve_depth")
+
+    def test_failure_constructs_a_rejecting_continuation(self):
+        for rule in ("branch_decision", "branch_negate", "branch_fill_test", "branch_common_witness"):
+            self.check_missing_link("branch_choice_decision", rule)
+
+    def test_opposite_answers_on_the_same_entry(self):
+        for theorem, rule in (("branch_choice_pin", "branch_cancel_table"),
+                              ("branch_choice_pin", "branch_identify"),
+                              ("branch_first_choice", "branch_choice_pin"),
+                              ("branch_first_choice", "branch_subtree"),
+                              ("branch_first_choice", "branch_common_witness")):
+            self.check_missing_link(theorem, rule)
+
+    def test_common_witness_for_the_two_sided_return(self):
+        for theorem, rule in (("branch_single_block", "branch_cancel_table"),
+                              ("branch_single_block", "branch_check_support"),
+                              ("branch_return_choice", "branch_single_block"),
+                              ("branch_return_choice", "branch_paired_reading"),
+                              ("branch_return_choice", "branch_cross_product"),
+                              ("complexity_return", "branch_return_choice")):
+            self.check_missing_link(theorem, rule)
+
+    def test_requested_entry_constructs_an_answer_without_a_known_hit(self):
+        for theorem, rule in (("branch_query", "ap_unique"),
+                              ("branch_query", "branch_level"),
+                              ("branch_query", "branch_cross_product"),
+                              ("branch_query_test", "branch_occurs"),
+                              ("branch_query_choice", "branch_query_test"),
+                              ("branch_query_choice", "branch_section")):
+            self.check_missing_link(theorem, rule)
+
+    def test_choice_criteria_do_not_use_the_decision_search(self):
+        for theorem, rule in (("branch_fill_test", "branch_route"),
+                              ("branch_common_witness", "branch_subtree"),
+                              ("branch_choice_pin", "branch_count"),
+                              ("branch_first_choice", "branch_decision"),
+                              ("branch_return_choice", "branch_context_count"),
+                              ("branch_query_test", "branch_route"),
+                              ("branch_query_choice", "branch_decision")):
+            key = check.NS + theorem
+            edges = self.data[key][3] + [check.NS + rule]
+            with self.assertRaisesRegex(ValueError, "Choice proof uses"):
+                check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_choice_is_a_conclusion_on_both_paths(self):
+        for key in (check.ENTRY, check.MODEL):
+            sig = self.data[key][2]
+            changed, count = re.subn(r"∃\s+W,\s+picks\s+d\s+q\s+h\s+R\s+F\s+W\b",
+                                     "False → ∃ W, picks d q h R F W", sig, count=1)
+            self.assertEqual(count, 1)
+            with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                check.validate(self.change(key, 2, changed), self.args, self.names)
+
+    def test_requested_parent_uses_the_original_column(self):
+        for key in (check.ENTRY, check.MODEL):
+            sig = self.data[key][2]
+            changed, count = re.subn(r"\btarget\s+S\s+i\s+j\b", "target S i i", sig, count=1)
+            self.assertEqual(count, 1)
+            with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                check.validate(self.change(key, 2, changed), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]
