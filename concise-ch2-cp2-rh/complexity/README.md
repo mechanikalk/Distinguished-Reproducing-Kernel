@@ -29,6 +29,12 @@ arbitrarily many steps. The construction uses the input diagonal and
 two positive roots per step. After the first step the same operation
 works for every output without an orientation argument.
 
+[One further return](BranchExtraction.lean#L19) suffices to recover
+the positive solution by composition with the transpose. Every
+positive table reading preserving products and agreement gives the
+same value on all the verified witnesses at the same depth over an
+input. Both face inputs have unit value under all those readings.
+
 **The internal P versus NP question stays open.** No cost law or
 complexity class is postulated.
 
@@ -355,6 +361,118 @@ positive-root requests, the test for a blank row, and access to a
 quarter turn have no assigned prices. A relation with a unique output
 up to rows need not yet have a low-cost realization.
 
+## What can a measurement of a transition distinguish?
+
+The paper asks whether constructing and checking a witness can incur
+different costs. The operations in the datum make a prior question
+precise. What does a transition do to the pairing that measures it?
+The [public comparison](BranchReturn.lean#L258) also asks whether
+changing a measurement that respects composition can distinguish
+additional witnesses.
+
+### Measure both arguments with the same table
+
+Write $Ru$ for a row matching $R(u,-)$ against $Q$. Equalities of
+points below are up to row agreement and equalities of tables are
+entrywise. Take $R$ with the original views. Put
+$$
+D(R)=R\star R^\top .
+$$
+There is [exactly one table](BranchTransport.lean#L47) with the
+original views carrying every ordered pairing to its new value.
+It is $D(R)$. If $x=Re$, then
+$$
+[Ru,Rv]=D(R)[u,v],\qquad D(R)e=[x,x].
+$$
+Testing at $(e,e)$ forces the action at the unit. The two view
+conditions then force the whole table. Both orders of the product
+give the same result, and the transport of a product is the product
+of the transports. The range is precisely the tables with the
+original views and a diagonal contact. Call these **positive**.
+On positive tables $D(R)=R\star R$.
+
+Suppose $T\star T=R$. The [magnitude](BranchMagnitude.lean#L35)
+$M(R)=D(T)$ is independent of the choice of $T$. Indeed it is the
+unique positive square root of $D(R)$. The formula in the theorem
+takes every cell seen in at least one $D(T)$. Existence of a return
+and agreement of all these tables are proved separately.
+The magnitude itself respects composition and fixes the positive
+tables. At the unit its action is exactly the first positive-root
+request in the earlier construction.
+
+### One extra return recovers the positive solution
+
+Let $d=2^n$. Given a table at depth $n+1$ above $R$, its action
+raised to $2d$ gives the action of $R$. The
+[extraction theorem](BranchExtraction.lean#L19) states
+$$
+T^{2d}=R\quad\Longrightarrow\quad
+D(T)\text{ is the unique positive }U\text{ with }U^d=M(R).
+$$
+Here powers abbreviate the verified power of the unit action. The
+proof supplies such a $T$ from the local return. It accepts every
+other $T$ passing the same verification. If $R$ is positive, then
+$M(R)=R$, so this produces exactly its positive solution at depth
+$n$. Conversely each such positive solution is realized this way.
+The extraction uses transposition and one whole-row composition on
+the supplied table. The extra return has its own construction problem.
+This equivalence gives no free source of deeper witnesses.
+
+### Test all positive readings that respect composition
+
+Consider every operation $F$ from tables with the original views to
+positive tables, preserving table agreement and products. The proof
+constructs two such operations, $D$ and $M$. It also gives a
+[nonconstant example](BranchDifferent.lean#L18) at the doubled unit.
+No $F$ is supplied as part of the datum. Within this comparison,
+[the factorization theorem](BranchFactor.lean#L19) gives
+$$
+(\forall R,\ F(R)=F(R^\top))
+\quad\Longleftrightarrow\quad
+(\forall R,\ F(R)=F(M(R))).
+$$
+If the reading also fixes positive inputs, the only such invariant
+reading is $M$. This is a characterization of a specific measurement.
+It leaves open which measurements enter the cost of a task.
+
+The [power comparison](BranchEdgeDepth.lean#L19) works even without
+invariance under transposition. For $T^d=R$ and $U^d=S$,
+$$
+F(T)^d=F(R),\qquad F(T)=F(U)\iff F(R)=F(S).
+$$
+The forward implication uses multiplication. The converse cancels
+positive squares, once per doubling. Consequently **all** terminal
+witnesses at a fixed input and depth give the same value under every
+reading in this comparison. None of the proofs of cancellation or
+extraction counts the alternative witnesses.
+
+### Compare both directions of the same transition
+
+For two same-view tables $R,S$, the [transition](BranchEdge.lean#L19)
+$A$ satisfying $R\star A=S$ exists and is unique up to agreement.
+Every intermediate table gives the same composite transition.
+If $T\star T=R$, the operation from $T$ back to $R$ is $T$ itself.
+
+For opposite transitions $A$ and $B$, respectively from $R$ to $S$
+and back, [the readings satisfy](BranchReverseScale.lean#L18)
+$$
+F(R)\star F(A)=F(S),\qquad F(A)\star F(B)=Q,\qquad
+F(A)=F(B)\iff F(R)=F(S)\iff F(A)=Q.
+$$
+The identity for composition is $Q$. In particular opposite readings
+are reciprocal. For the transition from the unit to its double,
+the two magnitude readings differ. [Both actual contact tables](BranchUnitScale.lean#L19)
+give the unit reading, as do all their verified terminal witnesses
+and both directions of the transitions to them. The ordered contact
+distinguishing the compact witnesses still exists.
+
+This locates a limitation of measuring complexity by the composite
+transition alone. Any positive multiplicative reading of that transition
+loses the branching distinction here. A cost attached to acquiring
+intermediate data or crossing supports might still distinguish different
+ways to realize that transition. The datum has not yet identified such a
+cost or required it to be multiplicative.
+
 ## Identifying a row and identifying a table
 
 The views fix more than a list of positive entries. For a candidate
@@ -441,22 +559,23 @@ requires. In particular the two selected faces exhibit a choice that
 is unique under symmetric continuation and a choice for which symmetry
 cannot separate the alternatives.
 
-The first open implication concerns the cost of the positive roots.
-The first one recovers the witness diagonal from the input diagonal.
-To assess the cost we need to know how this root is obtained and its
-sign certified. Using a distinguishing entry requires access to it. A diagonal contact is an existence statement.
-A cost comparison must account for obtaining the relevant observations
-and for transitions between supports, including routes that use ordered
-information. Neither the number of terminal tables nor uniqueness of a
-permitted witness gives this comparison. A conclusion about P and NP
-would also need to show which families of verification and construction
-the comparison covers. External identifications remain separate.
+The first open implication concerns the expense of obtaining a return.
+The positive-root reduction transfers this question to obtaining an
+arbitrary witness one step deeper. The local return supplies existence.
+A construction cost would have to account for obtaining that witness,
+including access to ordered information and changes of support.
+The composite transition has the same positive multiplicative reading
+for every verified answer over a given input at a given depth.
+
+A conclusion about P and NP would also require a derivation of which
+families of verification and construction the cost comparison covers.
+External identifications remain separate.
 
 ## Verification
 
-The 42 files add 107 theorems and no mathematical definitions. The
-general proof has 3,372 declarations, exactly the 3,266 in the locked
-selection plus 106 named theorems. The [closed example](BranchReturn.lean#L320)
+The 56 files add 130 theorems and no mathematical definitions. The
+general proof has 3,395 declarations, exactly the 3,266 in the locked
+selection plus 129 named theorems. The [closed example](BranchReturn.lean#L406)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -475,7 +594,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 107 files in a temporary directory under the
+The last command builds the 121 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

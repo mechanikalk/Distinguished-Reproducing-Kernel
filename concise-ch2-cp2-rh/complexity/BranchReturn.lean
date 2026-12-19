@@ -1,4 +1,4 @@
-import BranchConsensus
+import BranchDifferent
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -255,6 +255,84 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
                 SameViews Q R → SameViews Q S → (∀ u v, R u v ↔ S u v) →
                 ((∀ u v, F (build I R) u v ↔ F (build J S) u v) ↔
                   (∀ u v, I u v ↔ J u v) ∨ good R)))) ∧
+      (let equal := fun A B : X → X → Prop => ∀ i j, A i j ↔ B i j
+       let move := fun (A : X → X → Prop) i j => ∀ k, A i k ↔ Q j k
+       let flip := fun (A : X → X → Prop) i j => A j i
+       let diag := fun A => ReadThrough Q A (flip A)
+       let pos := fun A => SameViews Q A ∧ ∃ z, A z z
+       let root := fun A B => SameViews Q B ∧ equal (ReadThrough Q B B) A
+       let respects := fun (F : (X → X → Prop) → X → X → Prop) =>
+         (∀ R, SameViews Q R → pos (F R)) ∧
+         (∀ R S, SameViews Q R → SameViews Q S → equal R S → equal (F R) (F S)) ∧
+         ∀ R S, SameViews Q R → SameViews Q S →
+           equal (ReadThrough Q (F R) (F S)) (F (ReadThrough Q R S))
+       let magnitude := fun A i j => ∃ B, root A B ∧ diag B i j
+       let stage := fun d x T => SameViews Q T ∧ ∃ a, move T e a ∧ rpow_at Q e o a d x
+       let level := fun d R T => SameViews Q R ∧ ∃ x, move R e x ∧ stage d x T
+       let carries := fun A B => ∀ x y u v p q,
+         move A x u → move A y v → ap_value Q e o x y p → ap_value Q e o u v q → move B p q
+       let edge := fun R S A => SameViews Q A ∧ equal (ReadThrough Q R A) S
+       (∀ R, SameViews Q R →
+          pos (diag R) ∧ SameViews Q (flip R) ∧ equal (diag R) (diag (flip R)) ∧
+          (∀ x, move R e x → ∀ p, move (diag R) e p ↔ ap_value Q e o x x p) ∧
+          ∀ S, SameViews Q S → (carries R S ↔ equal (diag R) S)) ∧
+       (respects diag ∧ equal (diag Q) Q ∧
+        (∀ R, pos R → equal (diag R) (ReadThrough Q R R)) ∧
+        (∀ R, pos R ↔ ∃ T, SameViews Q T ∧ equal (diag T) R) ∧
+        ∀ R T, SameViews Q R → root R T → root (diag R) (diag T)) ∧
+       (∀ R, SameViews Q R → pos (magnitude R) ∧ root (diag R) (magnitude R) ∧
+          (∀ T, root R T → equal (diag T) (magnitude R)) ∧
+          (∀ U, root (diag R) U → ((∃ z, U z z) ↔ equal (magnitude R) U)) ∧
+          ((∃ z, R z z) ↔ equal (magnitude R) R)) ∧
+       (respects magnitude ∧
+        (∀ R S, SameViews Q R → SameViews Q S →
+          (equal (magnitude R) (magnitude S) ↔ equal (diag R) (diag S))) ∧
+        ∀ R, SameViews Q R → equal (magnitude R) (magnitude (flip R))) ∧
+       (∀ F, respects F →
+          ((∀ R, SameViews Q R → equal (F R) (F (flip R))) ↔
+            (∀ R, SameViews Q R → equal (F R) (F (magnitude R)))) ∧
+          ((∀ R, SameViews Q R → equal (F R) (magnitude R)) ↔
+            (∀ R, SameViews Q R → equal (F R) (F (flip R))) ∧
+            (∀ R, pos R → equal (F R) R))) ∧
+       (∀ F, respects F → ∀ d R T, level d R T → level d (F R) (F T)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R T U, level d R T → level d R U → pos T → pos U → equal T U) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R →
+            (∃ T, level m R T) ∧
+            (∀ T, level m R T → ∀ U, (pos U ∧ level d (magnitude R) U) ↔ equal (diag T) U) ∧
+            (pos R → ∀ U, (pos U ∧ level d R U) ↔
+              ∃ T, level m R T ∧ equal (diag T) U)) ∧
+       ((∀ R S, SameViews Q R → SameViews Q S → ∃ A, edge R S A ∧
+          ∀ B, edge R S B ↔ equal A B) ∧
+        (∀ R S T A B, SameViews Q R → edge R S A → edge S T B →
+          edge R T (ReadThrough Q A B)) ∧
+        (∀ R S A B, SameViews Q R → edge R S A → edge S R B →
+          equal (ReadThrough Q A B) Q ∧ equal (ReadThrough Q B A) Q) ∧
+        (∀ R T, SameViews Q R → root R T → ∀ A, edge T R A ↔ equal T A)) ∧
+       (∀ F, respects F →
+          (∀ R S A, SameViews Q R → edge R S A → edge (F R) (F S) (F A)) ∧
+          (∀ R S U V A B, SameViews Q R → SameViews Q U → edge R S A → edge U V B →
+            equal (F R) (F U) → (equal (F S) (F V) ↔ equal (F A) (F B))) ∧
+          (∀ R S A B, SameViews Q R → edge R S A → edge S R B →
+            equal (ReadThrough Q (F A) (F B)) Q ∧ equal (ReadThrough Q (F B) (F A)) Q)) ∧
+       (∀ F, respects F → ∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R S T U, level d R T → level d S U →
+            (equal (F R) (F S) ↔ equal (F T) (F U)) ∧
+            (equal (F R) Q ↔ equal (F T) Q) ∧
+            (∀ A B, edge R T A → edge S U B → equal (F R) (F S) → equal (F A) (F B))) ∧
+       (∀ F, respects F →
+          equal (F (Links K)) Q ∧ equal (F (Links L)) Q ∧
+          ∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+            ∀ R T, (equal R (Links K) ∨ equal R (Links L)) → level d R T →
+              equal (F T) Q ∧
+              (∀ A, edge R T A → equal (F A) Q) ∧ (∀ B, edge T R B → equal (F B) Q)) ∧
+       (∀ F, respects F → ∀ R S A B, SameViews Q R → edge R S A → edge S R B →
+          (equal (F A) Q ↔ equal (F R) (F S)) ∧
+          (equal (F A) (F B) ↔ equal (F R) (F S))) ∧
+       (∃ t R A B, IntrinsicSum Q e e t ∧ move R e t ∧ pos R ∧
+          edge Q R A ∧ edge R Q B ∧ equal (magnitude R) R ∧
+          ¬ equal R Q ∧ ¬ equal (magnitude A) (magnitude B))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -313,6 +391,14 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
       branch_reproduce w ee faces.2.2.1,
       branch_agree w ee faces.2.2.1,branch_consensus w ee faces.2.2.1 first both,
       branch_successor w ee faces.2.2.1 first,branch_route w ee faces.2.2.1 first⟩,
+    ⟨branch_transport w ee,branch_diagonal_product w ee,
+      branch_magnitude w ee (fun x => given.2.2 e x ee),
+      branch_magnitude_product w ee (fun x => given.2.2 e x ee),
+      branch_factor w ee (fun x => given.2.2 e x ee),branch_read_power w ee,
+      branch_positive_unique w ee,branch_extract w ee (fun x => given.2.2 e x ee),
+      branch_edge w ee,branch_edge_measure w ee,branch_edge_depth w ee,
+      branch_unit_scale w ee faces.1 faces.2.2.1 faces.2.2.2,
+      branch_reverse_scale w ee,branch_different w ee (fun x => given.2.2 e x ee)⟩,
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -551,6 +637,84 @@ theorem complexity_model :
                 SameViews Q R → SameViews Q S → (∀ u v, R u v ↔ S u v) →
                 ((∀ u v, F (build I R) u v ↔ F (build J S) u v) ↔
                   (∀ u v, I u v ↔ J u v) ∨ good R)))) ∧
+      (let equal := fun A B : X → X → Prop => ∀ i j, A i j ↔ B i j
+       let move := fun (A : X → X → Prop) i j => ∀ k, A i k ↔ Q j k
+       let flip := fun (A : X → X → Prop) i j => A j i
+       let diag := fun A => ReadThrough Q A (flip A)
+       let pos := fun A => SameViews Q A ∧ ∃ z, A z z
+       let root := fun A B => SameViews Q B ∧ equal (ReadThrough Q B B) A
+       let respects := fun (F : (X → X → Prop) → X → X → Prop) =>
+         (∀ R, SameViews Q R → pos (F R)) ∧
+         (∀ R S, SameViews Q R → SameViews Q S → equal R S → equal (F R) (F S)) ∧
+         ∀ R S, SameViews Q R → SameViews Q S →
+           equal (ReadThrough Q (F R) (F S)) (F (ReadThrough Q R S))
+       let magnitude := fun A i j => ∃ B, root A B ∧ diag B i j
+       let stage := fun d x T => SameViews Q T ∧ ∃ a, move T e a ∧ rpow_at Q e o a d x
+       let level := fun d R T => SameViews Q R ∧ ∃ x, move R e x ∧ stage d x T
+       let carries := fun A B => ∀ x y u v p q,
+         move A x u → move A y v → ap_value Q e o x y p → ap_value Q e o u v q → move B p q
+       let edge := fun R S A => SameViews Q A ∧ equal (ReadThrough Q R A) S
+       (∀ R, SameViews Q R →
+          pos (diag R) ∧ SameViews Q (flip R) ∧ equal (diag R) (diag (flip R)) ∧
+          (∀ x, move R e x → ∀ p, move (diag R) e p ↔ ap_value Q e o x x p) ∧
+          ∀ S, SameViews Q S → (carries R S ↔ equal (diag R) S)) ∧
+       (respects diag ∧ equal (diag Q) Q ∧
+        (∀ R, pos R → equal (diag R) (ReadThrough Q R R)) ∧
+        (∀ R, pos R ↔ ∃ T, SameViews Q T ∧ equal (diag T) R) ∧
+        ∀ R T, SameViews Q R → root R T → root (diag R) (diag T)) ∧
+       (∀ R, SameViews Q R → pos (magnitude R) ∧ root (diag R) (magnitude R) ∧
+          (∀ T, root R T → equal (diag T) (magnitude R)) ∧
+          (∀ U, root (diag R) U → ((∃ z, U z z) ↔ equal (magnitude R) U)) ∧
+          ((∃ z, R z z) ↔ equal (magnitude R) R)) ∧
+       (respects magnitude ∧
+        (∀ R S, SameViews Q R → SameViews Q S →
+          (equal (magnitude R) (magnitude S) ↔ equal (diag R) (diag S))) ∧
+        ∀ R, SameViews Q R → equal (magnitude R) (magnitude (flip R))) ∧
+       (∀ F, respects F →
+          ((∀ R, SameViews Q R → equal (F R) (F (flip R))) ↔
+            (∀ R, SameViews Q R → equal (F R) (F (magnitude R)))) ∧
+          ((∀ R, SameViews Q R → equal (F R) (magnitude R)) ↔
+            (∀ R, SameViews Q R → equal (F R) (F (flip R))) ∧
+            (∀ R, pos R → equal (F R) R))) ∧
+       (∀ F, respects F → ∀ d R T, level d R T → level d (F R) (F T)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R T U, level d R T → level d R U → pos T → pos U → equal T U) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R →
+            (∃ T, level m R T) ∧
+            (∀ T, level m R T → ∀ U, (pos U ∧ level d (magnitude R) U) ↔ equal (diag T) U) ∧
+            (pos R → ∀ U, (pos U ∧ level d R U) ↔
+              ∃ T, level m R T ∧ equal (diag T) U)) ∧
+       ((∀ R S, SameViews Q R → SameViews Q S → ∃ A, edge R S A ∧
+          ∀ B, edge R S B ↔ equal A B) ∧
+        (∀ R S T A B, SameViews Q R → edge R S A → edge S T B →
+          edge R T (ReadThrough Q A B)) ∧
+        (∀ R S A B, SameViews Q R → edge R S A → edge S R B →
+          equal (ReadThrough Q A B) Q ∧ equal (ReadThrough Q B A) Q) ∧
+        (∀ R T, SameViews Q R → root R T → ∀ A, edge T R A ↔ equal T A)) ∧
+       (∀ F, respects F →
+          (∀ R S A, SameViews Q R → edge R S A → edge (F R) (F S) (F A)) ∧
+          (∀ R S U V A B, SameViews Q R → SameViews Q U → edge R S A → edge U V B →
+            equal (F R) (F U) → (equal (F S) (F V) ↔ equal (F A) (F B))) ∧
+          (∀ R S A B, SameViews Q R → edge R S A → edge S R B →
+            equal (ReadThrough Q (F A) (F B)) Q ∧ equal (ReadThrough Q (F B) (F A)) Q)) ∧
+       (∀ F, respects F → ∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R S T U, level d R T → level d S U →
+            (equal (F R) (F S) ↔ equal (F T) (F U)) ∧
+            (equal (F R) Q ↔ equal (F T) Q) ∧
+            (∀ A B, edge R T A → edge S U B → equal (F R) (F S) → equal (F A) (F B))) ∧
+       (∀ F, respects F →
+          equal (F (Links K)) Q ∧ equal (F (Links L)) Q ∧
+          ∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+            ∀ R T, (equal R (Links K) ∨ equal R (Links L)) → level d R T →
+              equal (F T) Q ∧
+              (∀ A, edge R T A → equal (F A) Q) ∧ (∀ B, edge T R B → equal (F B) Q)) ∧
+       (∀ F, respects F → ∀ R S A B, SameViews Q R → edge R S A → edge S R B →
+          (equal (F A) Q ↔ equal (F R) (F S)) ∧
+          (equal (F A) (F B) ↔ equal (F R) (F S))) ∧
+       (∃ t R A B, IntrinsicSum Q e e t ∧ move R e t ∧ pos R ∧
+          edge Q R A ∧ edge R Q B ∧ equal (magnitude R) R ∧
+          ¬ equal R Q ∧ ¬ equal (magnitude A) (magnitude B))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧

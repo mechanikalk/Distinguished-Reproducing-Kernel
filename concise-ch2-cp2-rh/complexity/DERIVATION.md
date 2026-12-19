@@ -76,7 +76,21 @@ where the mathematical inputs enter.
 | [All positive depths](BranchRoute.lean) | `rpow_total` supplies the doubling power. Use one initial table from `branch_build`, then apply the common iterate. `rpow_add` matches the endpoint to the input row. Injectivity and `branch_agree` give both directions of the final comparison. |
 | [Positive requests and common diagonal](BranchInterface.lean) | `branch_hit`, `branch_action`, `ra_axis` and `views_table` realize precisely the positive arguments. `branch_root_scale` transfers the positive-root test both ways. `branch_diag_square` identifies the first normalized value with the diagonal of every verified witness before any orientation test. |
 | [All common contacts](BranchConsensus.lean) | `branch_turn` supplies both a compact root and its transpose with a differing entry. `branch_identify` forces two outputs sharing a positive entry to agree. `branch_agree` then forces regularity, so `branch_direct` applies. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L320) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [Ordered transport](BranchTransport.lean) | Recover the action from `branch_scale` and its adjoint from `am_star_total`. Apply `ap_linear` and `ah_right` to the same ordered pair. The unit forces the scale, and `branch_same_scale` gives uniqueness. `branch_hit` supplies an actual contact for the product with the transpose. |
+| [Composition](BranchDiagonalProduct.lean) | Measure the output row of the first table under the second. `branch_pair_move` and `branch_diag_row` identify the measured product. The positive image is realized by the earlier symmetric continuation. `branch_transport` gives the converse. |
+| [Magnitude](BranchMagnitude.lean) | `branch_lift` converts the literal return at the live unit row to a whole-table witness. Its transport is a positive root by the product law. `branch_positive_cancel` proves agreement for every possible witness. The union of their cells thus gives an actual positive table. |
+| [Magnitude under products](BranchMagnitudeProduct.lean) | `branch_product_square` and the diagonal product law give a common square. `branch_positive_product` supplies the contact needed for uniqueness. Equal transports and equal magnitudes imply one another. |
+| [Factorization](BranchFactor.lean) | For every positive multiplicative reading, compare the squares of its values at a table and at the magnitude. Transpose invariance supplies agreement and positive cancellation fixes the readings. The converse uses actual invariance of the magnitude. Calibration is tested only after constructing a calibrated example. |
+| [Arbitrary powers](BranchReadPower.lean) | Cancellation follows by comparing both products at the unit. Applying a reading to the self-product of the identity forces the identity. `rpow_induct` constructs all the intermediate products and their images simultaneously. |
+| [Positive powers](BranchPositivePower.lean) | `ro_times` propagates positivity. Power induction carries a count of the exponent using `branch_add`. The sum of two identical exponents supplies a square through `rpow_add_iff`, so `branch_positive_eq` applies at each doubling. |
+| [Positive extraction](BranchExtraction.lean) | `branch_path` supplies a deeper return from the original input. For every deeper return, `branch_feedback` moves its square up one level. Apply the magnitude to that square. `branch_read_power` supplies verification and `branch_positive_unique` excludes every other positive output. For positive inputs the magnitude fixes the input. |
+| [Transitions](BranchEdge.lean) | Use `views_inverse` for existence, `branch_cancel_table` for uniqueness and `views_associate` to compare with every intermediate table. Returning through the same endpoints in reverse gives the identity in both orders. |
+| [Transition readings](BranchEdgeMeasure.lean) | Product and agreement preservation are tested on the actual edge and the same endpoints. Cancellation proves both implications. Opposite transitions at the measured endpoints are reciprocal by `branch_edge`. |
+| [Measurements at depth](BranchEdgeDepth.lean) | Apply `branch_read_power` to both verified tables. Equal inputs after measurement force equal outputs by positive uniqueness. The converse follows by raising both to the same power. Count induction supplies the unit case. The edge comparison uses exactly those endpoints. |
+| [Unit value on both faces](BranchUnitScale.lean) | `branch_faces` gives the unit table on one face and a square equal to the unit on the other. Positive cancellation, the depth comparison and the edge law propagate this result to all witnesses and both directions. |
+| [Reversal](BranchReverseScale.lean) | Reciprocity and cancellation show that equality of opposite readings forces a unit reading. The measured edge equation gives precisely equality of the endpoints after measurement. |
+| [Nonconstant example](BranchDifferent.lean) | `an_not_two` excludes the zero row at the doubled unit. Addition gives positivity. `branch_interface` realizes the actual table. Comparing the sum with addition of zero rules out equality with the unit. The magnitude fixes this table and distinguishes the opposite transitions. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L406) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -114,6 +128,25 @@ by that single operation. Its witness is built by induction, using
 the identity and postcomposition. No iteration or choice operator
 is supplied. Both turns and the turn comparison are projections of
 the face proof in this same derivation.
+
+The [transport comparison](BranchReturn.lean#L258) quantifies over
+candidate operations on the original tables. `equal` is pointwise
+equivalence. `move` matches an entire row. `diag` composes a
+table with its transpose. `pos` means the original views together
+with a diagonal contact. `magnitude` collects the diagonal products
+of the roots of a single input. `level` uses the same power test
+as `stage`, with the input table supplying the initial row.
+`carries` tests the transport of all ordered pairings, and `edge`
+asks for an exact product with the specified starting table.
+
+The three clauses in `respects` delimit the comparison of readings.
+Each reading takes positive values, respects pointwise agreement and
+preserves products. These clauses apply to the reading under test.
+The theorem constructs both the diagonal product and the magnitude
+and proves all three clauses for each. Transpose invariance and fixing
+positive tables enter the characterization by equivalence. Neither is
+an input to the general power, edge or face comparison. The proof
+does not assert that every cost must obey any of these restrictions.
 
 The [earlier iteration](../RHRepeatBranches.lean) and
 [axis count arithmetic](../RHWhole.lean) guided the comparison.
@@ -203,6 +236,14 @@ and diagonal theory still reach `rr_root` and, in parts, `an_quarter`.
 Their role in establishing the identities must be distinguished from
 the explicit arguments of the formula. There is no independent proof
 that those operations are cheap or available at zero cost.
+
+The magnitude theorem now obtains the positive solution from *any*
+verified return one level deeper. Verification of this reduction uses
+the literal path for existence. The depth and factorization proofs have
+no such path dependency. All three exclude the orientation construction
+and enumeration. Even at the two distinct contact faces, all positive
+multiplicative readings of the entire transition give the unit.
+No entropy or access charge has been identified by that calculation.
 
 The first missing implication is a cost comparison for checking a
 supplied table versus obtaining **one** table. An exact count of the

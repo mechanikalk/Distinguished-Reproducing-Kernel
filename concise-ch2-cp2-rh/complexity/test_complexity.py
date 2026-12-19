@@ -229,6 +229,61 @@ class Boundary(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Changed conclusion"):
             check.validate(self.change(check.ENTRY, 2, altered), self.args, self.names)
 
+    def test_scale_must_move_both_arguments(self):
+        key = check.NS + "branch_pair_move"
+        for rule in ("ah_right", "ap_linear"):
+            edges = [n for n in self.data[key][3] if not n.endswith("." + rule)]
+            with self.assertRaisesRegex(ValueError, "Check proof of branch_pair_move"):
+                check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_reading_covers_every_power(self):
+        for theorem, rule in (("branch_read_power", "rpow_induct"),
+                              ("branch_power_cancel", "rpow_add_iff"),
+                              ("branch_edge_depth", "branch_positive_unique")):
+            key = check.NS + theorem
+            edges = [n for n in self.data[key][3] if not n.endswith("." + rule)]
+            with self.assertRaisesRegex(ValueError, "Check proof of " + theorem):
+                check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_extraction_needs_existence_and_verification(self):
+        key = check.NS + "branch_extract"
+        for rule in ("branch_path", "branch_feedback", "branch_positive_unique"):
+            edges = [n for n in self.data[key][3] if n != check.NS + rule]
+            with self.assertRaisesRegex(ValueError, "Check proof of branch_extract"):
+                check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_magnitude_has_a_calibrated_example(self):
+        key = check.NS + "branch_different"
+        for rule in ("branch_interface", "branch_reverse_scale"):
+            edges = [n for n in self.data[key][3] if n != check.NS + rule]
+            with self.assertRaisesRegex(ValueError, "Check proof of branch_different"):
+                check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_orientation_independence_of_transport(self):
+        for theorem, rule in (("branch_extract", "branch_build"), ("branch_factor", "branch_count"),
+                              ("branch_edge_depth", "branch_path"), ("branch_different", "branch_route")):
+            key = check.NS + theorem
+            edges = self.data[key][3] + [check.NS + rule]
+            with self.assertRaisesRegex(ValueError, "Transport proof uses"):
+                check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_no_hidden_symmetry_on_measurements(self):
+        sig = self.data[check.ENTRY][2]
+        altered = re.sub(r"\brespects\s+F\s*→", "respects F → (∀ A, equal (F A) (F (flip A))) →",
+                         sig, count=1)
+        self.assertNotEqual(sig, altered)
+        with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+            check.validate(self.change(check.ENTRY, 2, altered), self.args, self.names)
+
+    def test_both_directions_and_both_faces(self):
+        for theorem, rule in (("branch_edge", "views_inverse"),
+                              ("branch_reverse_scale", "branch_edge_measure"),
+                              ("branch_unit_scale", "branch_compact")):
+            key = check.NS + theorem
+            edges = [n for n in self.data[key][3] if not n.endswith("." + rule)]
+            with self.assertRaisesRegex(ValueError, "Check proof of " + theorem):
+                check.validate(self.change(key, 3, edges), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

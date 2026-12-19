@@ -28,7 +28,10 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchFamily", "BranchPositiveProduct", "BranchSeparation", "BranchTurn",
     "BranchBalance", "BranchNormalize", "BranchDirection", "BranchBuild", "BranchDirect",
     "BranchSuccessor", "BranchIterate", "BranchRoute", "BranchInterface", "BranchConsensus",
-    "BranchReturn")]
+    "BranchTransport", "BranchDiagonalProduct", "BranchMagnitude", "BranchMagnitudeProduct",
+    "BranchFactor", "BranchReadPower", "BranchPositivePower", "BranchExtraction", "BranchEdge",
+    "BranchEdgeMeasure", "BranchEdgeDepth", "BranchUnitScale", "BranchReverseScale",
+    "BranchDifferent", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -42,7 +45,10 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_balance", "branch_regular", "branch_normalize", "branch_normalized_square",
           "branch_direction", "branch_build", "branch_agree", "branch_direct", "branch_reproduce",
           "branch_successor", "branch_iterate", "branch_route", "branch_interface", "branch_calibration",
-          "branch_consensus",
+          "branch_consensus", "branch_transport", "branch_diagonal_product", "branch_magnitude",
+          "branch_magnitude_product", "branch_factor", "branch_read_power", "branch_positive_unique",
+          "branch_extract", "branch_edge", "branch_edge_measure", "branch_edge_depth",
+          "branch_unit_scale", "branch_reverse_scale", "branch_different",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -57,8 +63,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "31330b56801f808a35c3c9a27648be870e4f0067ea558287d241c57161f02e6d",
-    MODEL: "673a6fe38765e8711e3e2e497f0c2f09adc02fc8da42f9c49bfb70f6d9db8d38",
+    ENTRY: "7313df4be65343353df7485be53a1c95886419d6169014956401c0ca698a4d37",
+    MODEL: "1ec3a9d826105fe0c3612debbe793036140427867280960fcb9c8e17feb3e5a0",
 }
 
 
@@ -304,7 +310,41 @@ def validate(data, args, names):
         "branch_consensus": {"branch_direct", "branch_identify", "branch_agree", "branch_build"},
         "branch_calibration": {"branch_balance", "branch_diag_square", "branch_regular",
                                "branch_positive_eq", "branch_root_scale"},
-        "complexity_return": {"branch_calibration", "branch_interface", "branch_build",
+        "branch_pair_move": {"ap_linear", "ah_right", "branch_axis_pair", "am_compose"},
+        "branch_diag_row": {"branch_transpose", "branch_product", "branch_hit", "ro_diag"},
+        "branch_transport": {"branch_pair_move", "branch_diag_row", "branch_same_scale", "ap_scalar"},
+        "branch_transport_product": {"branch_pair_move", "branch_diag_row", "branch_product"},
+        "branch_diagonal_product": {"branch_transport", "branch_transport_product", "branch_continue"},
+        "branch_positive_cancel": {"branch_positive_eq", "branch_same_scale", "branch_hit"},
+        "branch_magnitude": {"branch_lift", "branch_diagonal_product", "branch_positive_cancel"},
+        "branch_magnitude_product": {"branch_product_congr", "branch_product_square", "branch_magnitude",
+                                     "branch_positive_product", "branch_positive_cancel"},
+        "branch_factor": {"branch_magnitude_product", "branch_magnitude", "branch_transport",
+                          "branch_positive_cancel", "branch_product_congr"},
+        "branch_cancel_table": {"am_cancel", "branch_product", "branch_same_scale"},
+        "branch_read_unit": {"branch_cancel_table", "views_right_unit"},
+        "branch_read_power": {"branch_read_unit", "branch_product", "rpow_induct", "rpow_succ"},
+        "branch_positive_power": {"rpow_induct", "ro_times"},
+        "branch_power_cancel": {"rpow_induct", "branch_add", "branch_positive_eq",
+                                "branch_positive_power", "rpow_add_iff"},
+        "branch_positive_unique": {"branch_power_cancel", "branch_hit", "branch_same_scale"},
+        "branch_extract": {"branch_lift", "branch_path", "branch_feedback", "branch_magnitude",
+                           "branch_read_power", "branch_positive_unique"},
+        "branch_edge": {"views_inverse", "views_associate", "branch_product_congr", "branch_cancel_table"},
+        "branch_edge_measure": {"branch_edge", "branch_cancel_table", "branch_product_congr"},
+        "branch_edge_depth": {"branch_read_power", "branch_positive_unique", "branch_edge_measure",
+                              "branch_read_unit", "rc_induct"},
+        "branch_unit_scale": {"branch_compact", "branch_positive_cancel", "branch_edge_depth",
+                              "branch_edge_measure", "branch_cancel_table"},
+        "branch_reverse_scale": {"branch_edge_measure", "branch_positive_cancel", "branch_cancel_table"},
+        "branch_different": {"branch_interface", "branch_magnitude_product", "branch_reverse_scale",
+                             "branch_magnitude", "branch_edge", "an_not_two"},
+        "complexity_return": {"branch_transport", "branch_diagonal_product", "branch_magnitude",
+                              "branch_magnitude_product", "branch_factor", "branch_read_power",
+                              "branch_positive_unique", "branch_extract", "branch_edge",
+                              "branch_edge_measure", "branch_edge_depth", "branch_unit_scale",
+                              "branch_reverse_scale", "branch_different",
+                              "branch_calibration", "branch_interface", "branch_build",
                               "branch_reproduce", "branch_agree",
                               "branch_consensus", "branch_successor", "branch_route",
                               "branch_mirror", "branch_reflection", "branch_support", "branch_minimal",
@@ -335,6 +375,15 @@ def validate(data, args, names):
         excluded = forbidden | {"branch_path", "branch_fixed", "branch_turn", "branch_composition"}
         require(not cone.intersection(NS + k for k in excluded),
                 "Orientation proof depends on a separate choice or count in " + name)
+    # Extraction gets existence from the literal return path. Neither
+    # cancellation nor the universal scale tests use a count of alternatives.
+    for name in ("branch_extract", "branch_edge_depth", "branch_factor", "branch_different"):
+        cone = lock.closure(data, NS + name)
+        excluded = forbidden | {"branch_build", "branch_route", "branch_turn"}
+        if name != "branch_extract":
+            excluded.add("branch_path")
+        require(not cone.intersection(NS + k for k in excluded),
+                "Transport proof uses an unrelated choice or enumeration in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)
