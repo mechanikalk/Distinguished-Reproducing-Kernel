@@ -42,7 +42,7 @@ The [public theorem](HPReturn.lean#L19) starts from [polar_select](../polarizati
 
 ## The Hilbert–Pólya goal
 
-**Next question.** Before the graph pairs the two slots, does the recovered transport itself retain the orientation of each input? Compare the same first-step column under return, reversal and composition. A proof must construct the common action and show what every compatible choice agrees on. Two choices satisfying all those readings yet moving a live row differently would refute uniqueness.
+**Follow-up.** The [paired transport](../hp-transport/README.md) keeps both orientations on one finite relation. It tests the forward and reverse readings before choosing a displacement. At nonzero displacement the two signed states are orthogonal. The [output criterion](../hp-transport/HTDomain.lean#L27) and the [repeated-edge example](../hp-transport/HTEdge.lean#L56) show that some outputs differ in directions the entire domain misses. Which domain and response space do the original comparisons select?
 
 The eventual target is one densely defined self-adjoint operator $H$ with discrete spectrum determined independently of the zeros. In conventional notation its spectrum must equal the following multiset, including both signs, orders of vanishing and no extra spectrum.
 
