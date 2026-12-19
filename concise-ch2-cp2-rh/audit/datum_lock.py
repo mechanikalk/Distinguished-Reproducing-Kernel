@@ -119,3 +119,4 @@ if __name__ == "__main__":
     saved("hp-return", ["hn_return"])
     saved("hp-source", ["hq_return"])
     saved("hp-variation", ["hr_return"])
+    saved("hp-coefficient", ["hv_return"])

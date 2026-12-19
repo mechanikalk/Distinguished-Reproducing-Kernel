@@ -30,7 +30,7 @@ $$
 
 Fixing the initial data gives $(0,0)$ for the new initial pair. Subtract $t$ at the join and ask for $\dot y_{\mathrm{end}}=0$. The [definition](HRRun.lean#L55) uses just the driven run and the final position. [One cell](HRCell.lean#L19) admits every aligned source, and [joining](HRJoin.lean#L50) retains that property. [Construction by covers](HRBuild.lean#L22) supplies the graph before choosing any shift or source.
 
-These are first-order equations in the squared shift. The proof establishes the return law for those equations. Identifying the answer with the linear coefficient of the independently defined arithmetic trace is a further comparison.
+These are first-order equations in the squared shift. The proof establishes the return law for those equations. The [next proof](../hp-coefficient/README.md) identifies the answer with the linear coefficient of the independently defined arithmetic trace.
 
 ## Two shifts
 
@@ -82,7 +82,7 @@ $$
 v_k v^*=|\Phi_{\mathrm{left},k}|^2+|\Phi_{\mathrm{right},k}|^2.
 $$
 
-Can this equality be derived by moving the initial cut on the same recovered graph? Adding the contributions would then relate the jump to the sum of the rotated positions. A separate arithmetic proof must identify that sum with the linear coefficient of the trace. These comparisons are open in Lean.
+Can this equality be derived by moving the initial cut on the same recovered graph? Adding the contributions would then relate the jump to the sum of the rotated positions. The [two-shift recursion](../hp-coefficient/HVArithmetic.lean#L76) already identifies the total jump independently. Its decomposition into rotated positions remains open in Lean.
 
 The [extra zero in the union of orders](../zeta-axis/IDENTIFICATION.md#L72) still has to be accounted for. A common Hilbert space, dense domain, self-adjointness there, discreteness and exact identification with the nontrivial zeta zeros including multiplicities remain open.
 

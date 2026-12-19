@@ -82,7 +82,7 @@ $$
 
 At a zero this would tie the slope directly to the size of a state, beyond the [single-scale result](../hp-midpoint/HMSimple.lean#L59). A way to test the slope without assuming differentiation is to change one squared shift at a time. The position after one traversal beginning at each possible cut contributes to the total change.
 
-The [coordinate tests](test_source.py) check the first formula on 975 pairs of shifts and orders, including complex shifts. The second formula, positivity and the sum of the positions over cyclic rotations pass for 2,280 cases, including 12 zeros. The [measured variation](../hp-variation/README.md) proves the two-shift identity and derives a first-order return test at a zero. The linear coefficient comparison with the arithmetic trace and the identification of analytic multiplicities remain open.
+The [coordinate tests](test_source.py) check the first formula on 975 pairs of shifts and orders, including complex shifts. The second formula, positivity and the sum of the positions over cyclic rotations pass for 2,280 cases, including 12 zeros. The [measured variation](../hp-variation/README.md) proves the two-shift identity and derives a first-order return test at a zero. The [arithmetic comparison](../hp-coefficient/README.md) identifies this change with the linear coefficient of the trace on the same order. The identification of analytic multiplicities remains open.
 
 ## Verification
 
