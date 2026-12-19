@@ -1,0 +1,89 @@
+"""Enforce the input of polar_select as checked at 4fe8bb34e, across packages."""
+import gzip
+import json
+
+from check_exact_line import NS, ROOT, SAVED, require, sha
+
+ANCHOR = NS + "polar_select"
+MANIFEST = "f4e1c5b239bf00e98190afa1037fc14f9f94ac6b5c68d27dbf0fd61d11c0dbf9"
+DIRECTIONS = "ac2a483cc3b064e1f94c2ddfc746007058007ea008950d7d1a456ef86055da27"
+LEDGER = "21d87ae463259ef05885f438628e6138c5a20e408e5d0d79900897e3076f19a7"
+
+
+def sources():
+    manifest = (SAVED / "direct-sources.json").read_bytes()
+    require(sha(manifest) == MANIFEST, "The locked source list changed")
+    hashes = json.loads(manifest)
+    hashes["Directions.lean"] = DIRECTIONS
+    for name, fingerprint in hashes.items():
+        require(sha((ROOT / name).read_bytes()) == fingerprint, "Changed input source " + name)
+    return hashes
+
+
+def closure(data, root):
+    seen, todo = set(), [root]
+    while todo:
+        n = todo.pop()
+        if n not in seen:
+            require(n in data, "Missing dependency " + n)
+            seen.add(n)
+            todo.extend(data[n][3])
+    return seen
+
+
+def validate(data, binders, entries):
+    """Check the exact printed input as well as the telescope and selection graph."""
+    sources()
+    raw = gzip.decompress((SAVED / "direct-kernel.json.gz").read_bytes())
+    require(sha(raw) == LEDGER, "The locked selection ledger changed")
+    rows, records, *_ = json.loads(raw)
+    original = {r[0]: r for r in rows}
+    inputs = next(r[1] for r in records if r[0] == ANCHOR)
+    expected = closure(original, ANCHOR)
+    require(len(expected) == 3266 and closure(data, ANCHOR) == expected and
+            all(data[n] == original[n] for n in expected), "Changed selection dependency")
+    given, sep, _ = original[ANCHOR][2].partition(" →\n    (∃ e, Q e e)")
+    require(sep and given.endswith("e a))"), "Unrecognized return statement")
+    prefix = " ".join(given.split()) + " → "
+    require(entries, "No datum entry point specified")
+    for n in entries:
+        require(n in data and data[n][1] == "theorem" and binders.get(n) == inputs and
+                " ".join(data[n][2].split()).startswith(prefix), "Changed input of " + n)
+        require(ANCHOR in closure(data, n), "No path to selection in " + n)
+
+
+def kernel_probe(entries):
+    """Insert in the audit driver after replay, outside the mathematical proof."""
+    names = ", ".join("`" + n for n in entries)
+    return f"""
+  let some anchor := input[`{ANCHOR}]? | throwError "Missing selection"
+  for n in [{names}] do
+    let some candidate := input[n]? | throwError "Missing entry"
+    let mut want := anchor.type
+    let mut got := candidate.type
+    for _ in [:3] do
+      unless want.isForall && got.isForall && want.binderInfo == got.binderInfo &&
+          want.bindingDomain! == got.bindingDomain! do
+        throwError "Changed parameter or datum"
+      want := want.bindingBody!
+      got := got.bindingBody!
+    if got.isForall then throwError "Extra input after datum"
+  IO.println "Checked the three binder domains against polar_select"
+"""
+
+
+def saved(package, entries):
+    raw = gzip.decompress((ROOT / "verification" / package / "kernel.json.gz").read_bytes())
+    rows, records, *_ = json.loads(raw)
+    validate({r[0]: r for r in rows}, {r[0]: r[1] for r in records}, [NS + n for n in entries])
+    print(package, "matches the locked datum at", ", ".join(entries))
+
+
+if __name__ == "__main__":
+    saved("prime-selection", ["probe_selection", "prime_probe_return"])
+    saved("incidence-line", ["incidence_line", "incidence_column_return", "incidence_trace_return"])
+    # Standalone branches can be checked before reconciliation. Require
+    # the thermal audit whenever its sources or saved evidence are present.
+    if (ROOT / "thermodynamics").exists() or (ROOT / "verification/thermodynamics").exists():
+        saved("thermodynamics", ["thermal_return"])
+    saved("complexity", ["complexity_return"])
