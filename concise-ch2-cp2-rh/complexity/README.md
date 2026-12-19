@@ -135,7 +135,8 @@ under the shared one-worker guard, capped at 9,536 MiB. It applies the
 existing direct-cycle patch only in a temporary directory. The check uses
 the pinned Lean executable and the kernel at trust level zero.
 
-The [premise inventory](../verification/complexity/premises.md) lists the
+The [derivation guide](DERIVATION.md) traces each kind of helper premise
+to its supplier and maps the results to the paper. The [premise inventory](../verification/complexity/premises.md) lists the
 complete statements, proposition arguments and dependency paths. The
 [checker](check_complexity.py) checks the three original binder domains,
 pins the reviewed conclusions, and requires all new helpers in the general
