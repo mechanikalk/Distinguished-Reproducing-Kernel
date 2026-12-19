@@ -680,6 +680,75 @@ class Boundary(unittest.TestCase):
                      "branch_across_product", "branch_live_product"):
             self.assertNotIn(check.NS + name, cone)
 
+    def test_history_needs_actual_branches_and_comparison_of_counts(self):
+        for theorem, rule in (("branch_size_mono", "branch_delete"),
+                              ("branch_insert", "branch_cut_successor"),
+                              ("branch_distinct_images", "branch_insert"),
+                              ("branch_report", "branch_exchange"),
+                              ("branch_history", "branch_report"),
+                              ("branch_history", "branch_root_level"),
+                              ("branch_history_size", "branch_distinct_images"),
+                              ("branch_history_size", "branch_table_test"),
+                              ("branch_history_size", "branch_insert"),
+                              ("branch_question_depth", "branch_size_mono"),
+                              ("branch_question_depth", "branch_depth_order"),
+                              ("branch_question_depth", "branch_history_size")):
+            self.check_missing_link(theorem, rule)
+
+    def test_feedback_is_supplied_by_the_actual_unit_reading(self):
+        for theorem, rule in (("branch_two_halves", "branch_cover"),
+                              ("branch_walk", "branch_orientation"),
+                              ("branch_walk", "branch_exchange"),
+                              ("branch_walk", "branch_marks"),
+                              ("branch_walk_product", "branch_live_join"),
+                              ("branch_read_empty", "branch_query"),
+                              ("branch_read_empty", "branch_target_cover"),
+                              ("branch_walk_reads", "branch_walk_product"),
+                              ("branch_walk_reads", "branch_read_empty"),
+                              ("branch_adaptive_return", "branch_walk_reads")):
+            self.check_missing_link(theorem, rule)
+
+    def test_feedback_upper_and_lower_bounds_reach_the_same_statement(self):
+        for theorem, rule in (("branch_follow", "branch_empty_agreement"),
+                              ("branch_follow_depth", "branch_questions_restrict"),
+                              ("branch_follow_depth", "branch_follow"),
+                              ("branch_visited", "branch_two_halves"),
+                              ("branch_required_reads", "branch_table_test"),
+                              ("branch_last_read", "branch_omit"),
+                              ("branch_adaptive_return", "branch_last_read"),
+                              ("branch_adaptive_return", "branch_required_reads"),
+                              ("branch_adaptive_return", "branch_follow_depth"),
+                              ("branch_adaptive_return", "branch_question_depth"),
+                              ("complexity_return", "branch_adaptive_return")):
+            self.check_missing_link(theorem, rule)
+
+    def test_pairing_a_report_recovers_the_parent(self):
+        for theorem, rule in (("branch_report_size", "branch_insert"),
+                              ("branch_report_return", "branch_paired_reading"),
+                              ("branch_report_return", "branch_exclusions"),
+                              ("branch_report_exchange", "branch_disjoint_inputs"),
+                              ("branch_report_exchange", "branch_factorization"),
+                              ("branch_adaptive_return", "branch_report_return"),
+                              ("branch_adaptive_return", "branch_report_exchange")):
+            self.check_missing_link(theorem, rule)
+
+    def test_depth_does_not_assume_product_exchange(self):
+        for name in ("branch_question_depth", "branch_history_size", "branch_required_reads"):
+            cone = check.lock.closure(self.data, check.NS + name)
+            for rule in ("branch_factorization", "branch_disjoint_inputs", "branch_walk",
+                         "branch_read_empty", "branch_uniform_choice", "branch_marks",
+                         "branch_report_size", "branch_detector_size", "branch_selector_size"):
+                self.assertNotIn(check.NS + rule, cone)
+
+    def test_walk_does_not_assume_parent_enumeration_or_a_decoder(self):
+        for name in ("branch_walk", "branch_walk_product", "branch_walk_reads",
+                     "branch_follow", "branch_follow_depth", "branch_visited"):
+            cone = check.lock.closure(self.data, check.NS + name)
+            for rule in ("branch_tables", "branch_input_chain", "branch_uniform_choice",
+                         "branch_output_witness", "branch_history_size", "branch_decision",
+                         "branch_report_size"):
+                self.assertNotIn(check.NS + rule, cone)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

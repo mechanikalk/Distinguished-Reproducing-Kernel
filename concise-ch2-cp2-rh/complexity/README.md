@@ -99,9 +99,17 @@ while preserving the ability to select a witness. These are counts
 of whole tables across inputs. A single entry can still give the
 decision for the first construction.
 
-**The internal P versus NP question stays open.** The tree and both
-tests come from the return law. No general costing rule has been
-derived.
+[Let one reading choose the next subtree](BranchReturn.lean#L1439).
+For the same parents, **$n$ binary answers** suffice to choose a
+witness whenever one exists. **$n+1$** suffice to distinguish failure
+as well. Both bounds are sharp even if the binary questions are
+unrestricted. On the all-rejecting input the products supplying the
+first $n$ answers together use $2^n-1$ different parents. The last
+answer checks the remaining parent.
+
+**The internal P versus NP question stays open.** The depth and
+parent counts answer different questions. A general law relating
+them to intrinsic cost remains to be derived.
 
 ## Why the same table occurs twice
 
@@ -1205,6 +1213,129 @@ one output. In particular, a later choice of which subtree to read
 could depend on an earlier answer. The exchange identity for one
 product supplies no such restriction on successive choices.
 
+## What changes when one return directs the next?
+
+[The complexity paper](../../papers/determining-algorithmic-complexity/tex/main.tex#L291)
+asks what it takes to find a witness given a way to check one. We
+can now compare three readings of the same family. How many answers
+guide a path? How many final results can be distinguished? Which
+parent answers supplied the comparisons on the path?
+
+Let $d=2^n$. Keep the family of $d$ parents, the $2d$ terminal
+children and the same simultaneous prohibitions. When a witness alone
+is required, any eligible terminal is allowed if no witness exists.
+A report must distinguish that case too.
+
+| Requirement | Least binary depth | Distinct results attained | Parent answers required on total rejection |
+| --- | ---: | ---: | ---: |
+| Check a supplied terminal | $1$ | $2$ | Its parent |
+| Supply a witness when possible | $n$ | $d$ | At least $d-1$ |
+| Supply a witness and distinguish failure | $n+1$ | $d+1$ | All $d$ |
+
+The first row uses the [earlier single-column check](BranchSingleAnswer.lean).
+For the final column, keeping the answers on a set must preserve
+the result under every change outside that set, starting with the
+rejecting input. The construction attains the stated support sizes.
+
+### How does a reading select a path?
+
+[Build both products and the choice together](BranchWalk.lean).
+At a leaf the candidate is the parent itself. Its product factor
+is the unit table on failure and a table acting by the doubled
+unit on success. At a split the two children are the distinct
+roots of the same table. Compose their products for the product
+at this node. To select a candidate, ask just the original unit
+question of the first child's product $B$,
+
+$$
+(B\star(Q\star B))(e,e).
+$$
+
+[A positive entry means that entire child has no pass](BranchReadEmpty.lean).
+Continue in the other child in that case. When the entry is absent,
+continue in the first child. Only one child supplies the next
+candidate. The tree clauses contain the actual product and question.
+[Their meaning is derived](BranchWalkReads.lean) before it is used
+to prove that the path [supplies a witness](BranchFollow.lean).
+
+For four parents in two pairs, two answers guide the path. If no
+parent passes, the first answer uses the two parents of the first
+pair. The second uses the first parent of the second pair. The
+last parent becomes the candidate. A third answer at that parent
+distinguishes total rejection from a pass there alone.
+
+### Why can no shorter binary path suffice?
+
+[Binary depth](BranchReturn.lean#L1287) records a sequence of
+two-way choices. The two continuations may ask different questions.
+For the lower bound each question need only give a definite answer
+on the inputs at issue. The depth does not charge for producing
+that answer. A shorter path can repeat its result to fill the
+remaining depth.
+
+[Record the answer to a question](BranchReport.lean) by choosing one
+of the two roots of a table. Squaring restores the table. Agreement
+of the chosen roots recovers both agreement of the old tables and
+agreement of the answers. Thus every history of depth $h$ can be
+[recorded over the unit](BranchHistory.lean) among $2^h$ tables,
+and histories that agree cannot have different results.
+
+Release each parent in turn as the sole passing parent. Any two
+different releases require different histories, since no terminal
+can lie over both. A separate failure indication requires a history
+for the empty input as well. The same singleton comparison applies
+to the returned tables themselves. Equal results must supply the
+same witness for both inputs. [This forces at least $d$ or $d+1$
+histories](BranchHistorySize.lean). The [order of the recovered
+counts](BranchDepthOrder.lean) gives the lower bounds on depth.
+[The walk attains them](BranchFollowDepth.lean) by reading one bit
+per split and, for the report, the answer at the returned parent.
+
+### Which distinctions survive the round trip?
+
+Use the last answer to choose one of the two children of the
+selected parent. The resulting report is itself an eligible terminal.
+It passes the original prohibitions exactly when any terminal passes.
+There are [exactly $d+1$ reports](BranchReportSize.lean), one for
+each possible passing parent and one for failure.
+
+[Pair the report with its opposite and cross back](BranchReportReturn.lean).
+The result is the selected parent. It can still supply a witness.
+The empty input and the input passing only the fallback parent give
+the same parent and opposite reports. This is the precise distinction
+lost in the round trip.
+
+The full report [satisfies the product exchange law exactly at depth
+zero](BranchReportExchange.lean). Above that depth, consider the
+all-passing input and the input passing only the parent selected on
+that input. Their reports agree, although their answers differ.
+A detecting product that supplies a witness would have to distinguish
+those two inputs. This explains why successive binary readings can
+give fewer final results than a single product.
+
+### What did those binary answers depend on?
+
+[Follow the requested products](BranchVisited.lean). At each visited
+split include the parents of the first subtree, together with those
+used on the continuation actually taken. If the inputs agree on this
+set, the chosen parent and the entire set remain unchanged. At total
+rejection it contains exactly the parents other than the fallback.
+[The final check](BranchLastRead.lean) supplies the missing answer.
+
+[The necessity argument](BranchRequiredReads.lean) works for any
+result from which one can select a witness, including a result
+obtained by a different sequence of questions. If an unobserved
+parent alone starts passing, the old output still has to serve.
+Consequently the only possible omission is the parent of the old
+choice. When failure has to be distinguished even that omission
+is impossible.
+
+This identifies two distinct scales on one construction. The
+number of answers on a path grows by one at a split. The number of
+parents underlying those answers on total rejection grows with the
+whole family. No step assigns a unit cost to a whole-row comparison
+or proves that its inputs must be produced by visiting them separately.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -1426,9 +1557,9 @@ answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 155 files add 286 theorems and no mathematical definitions. The
-general proof has 3,551 declarations, exactly the 3,266 in the locked
-selection plus 285 named theorems. The [closed example](BranchReturn.lean#L1431)
+The 178 files add 311 theorems and no mathematical definitions. The
+general proof has 3,576 declarations, exactly the 3,266 in the locked
+selection plus 310 named theorems. The [closed example](BranchReturn.lean#L1677)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -1447,7 +1578,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 220 files in a temporary directory under the
+The last command builds the 243 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at
