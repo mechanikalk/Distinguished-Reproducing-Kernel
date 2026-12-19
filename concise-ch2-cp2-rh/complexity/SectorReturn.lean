@@ -1,4 +1,4 @@
-import SectorFamilies
+import SectorSwitch
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -28,6 +28,13 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
       (∀ x, SectorHit L x ↔ SectorBit Q x) ∧ (∀ x, SectorHit L x ∨ ¬ SectorHit L x) ∧
       (∀ F, SectorPoly Q e o F → ∀ n, rc_count Q e o n →
         ∃ c, F n c ∧ rc_count Q e o c ∧ ∀ d, F n d → SameRow Q c d) ∧
+      (∀ (I J : Type) (R : X → (I → X) → Prop),
+        SectorP Q e o L R ↔ SectorWordNP Q e o L J R) ∧
+      (∃ a b c S, IntrinsicSum Q e e a ∧ IntrinsicSum Q a e b ∧ IntrinsicSum Q b e c ∧
+        SectorWordTest Q e o L a (SectorSwitch Q e) ∧
+        SectorColumns Q e o (SectorSwitch Q e) c S ∧ (∀ y, S y) ∧
+        ∀ u v, ∃ y, ¬ (SectorSwitch Q e (fun _ => e) u ↔ SectorSwitch Q e (fun _ => e) y) ∧
+                    ¬ (SectorSwitch Q e (fun _ => o) v ↔ SectorSwitch Q e (fun _ => o) y)) ∧
       (∀ (I : Type) (R : X → (I → X) → Prop),
         (SectorP Q e o L R ↔ SectorNP₁ Q e o L R) ∧
         (SectorP Q e o L R ↔ SectorGraphLow Q e o L R)) ∧
@@ -65,8 +72,15 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
   have blank := fun h => offBit ((link o).mp h)
   have read := fun x => (readings x).imp (link x).mpr (fun h t => h ((link x).mp t))
   refine ⟨live,blank,link,read,fun _ poly _ hn => sector_scale w poly hn,
-    fun _ => sector_classes w read link onBit offBit,
+    fun _ => sector_words w read,?_,fun _ => sector_classes w read link onBit offBit,
     fun _ _ _ => sector_choice read live blank,?_,sector_example w read link onBit offBit⟩
+  · have total := (an_group w).reversible.toProbeSum.total
+    obtain ⟨a,two⟩ := total e e
+    obtain ⟨b,three⟩ := total a e
+    obtain ⟨c,four⟩ := total b e
+    obtain ⟨S,cols,cover⟩ := sector_switch_cover w readings onBit offBit two three four
+    exact ⟨a,b,c,S,two,three,four,sector_switch_test w link two,cols,cover,
+      sector_switch_escape readings onBit offBit⟩
   intro I A
   exact ⟨sector_no_free_test w onBit offBit am_refl,
     fun _ => sector_emit read onBit offBit,
@@ -77,6 +91,13 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
 theorem complexity_model :
     ∃ (X : Type) (Q : X → X → Prop) (e o : X) (K L : X → X → X → Prop),
       Q e e ∧ Origin Q o ∧ rax_solution Q e K L ∧ SectorHit L e ∧ ¬ SectorHit L o ∧
+      (∀ (I J : Type) (R : X → (I → X) → Prop),
+        SectorP Q e o L R ↔ SectorWordNP Q e o L J R) ∧
+      (∃ a b c S, IntrinsicSum Q e e a ∧ IntrinsicSum Q a e b ∧ IntrinsicSum Q b e c ∧
+        SectorWordTest Q e o L a (SectorSwitch Q e) ∧
+        SectorColumns Q e o (SectorSwitch Q e) c S ∧ (∀ y, S y) ∧
+        ∀ u v, ∃ y, ¬ (SectorSwitch Q e (fun _ => e) u ↔ SectorSwitch Q e (fun _ => e) y) ∧
+                    ¬ (SectorSwitch Q e (fun _ => o) v ↔ SectorSwitch Q e (fun _ => o) y)) ∧
       (∀ (I : Type) (R : X → (I → X) → Prop),
         (SectorP Q e o L R ↔ SectorNP₁ Q e o L R) ∧
         (SectorP Q e o L R ↔ SectorGraphLow Q e o L R)) ∧
@@ -86,9 +107,9 @@ theorem complexity_model :
         ¬ SectorFind Q e o L o (R n) ∧ SectorTest Q e o L t (SectorGraph Q (R n)) ∧
         ¬ SectorTest Q e o L e (SectorGraph Q (R n)) := by
   obtain ⟨X,Q,e,_,_,ee,sol,_⟩ := polar_closed
-  obtain ⟨o,K,L,zero,pair,⟨yes,no,_,_,_,classes,_,_,example'⟩,_⟩ :=
+  obtain ⟨o,K,L,zero,pair,⟨yes,no,_,_,_,words,switch,classes,_,_,example'⟩,_⟩ :=
     (complexity_return (polar_recover sol ee)).2 e ee
-  exact ⟨X,Q,e,o,K,L,ee,zero,pair,yes,no,classes,example'⟩
+  exact ⟨X,Q,e,o,K,L,ee,zero,pair,yes,no,words,switch,classes,example'⟩
 
 #print axioms complexity_return
 #print axioms complexity_model

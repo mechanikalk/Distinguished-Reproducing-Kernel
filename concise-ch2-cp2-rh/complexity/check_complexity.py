@@ -20,19 +20,22 @@ from check_exact_line import JOINT, NS, require, sha
 SAVED = ROOT / "verification/complexity"
 NEW = [HERE / (name + ".lean") for name in (
     "SectorTree", "SectorVerifier", "SectorDepth", "SectorGraphLaw", "SectorChoice",
-    "SectorDecision", "SectorScale", "SectorFamilies", "SectorReturn")]
+    "SectorDecision", "SectorScale", "SectorFamilies", "SectorColumns", "SectorProjection",
+    "SectorSwitch", "SectorReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["sector_prune", "sector_exact", "sector_choice", "sector_exists", "sector_scale",
-          "sector_classes", "sector_example", "complexity_return", "complexity_model"]
+          "sector_classes", "sector_example", "sector_column_cost", "sector_words",
+          "sector_switch_cover", "sector_switch_escape", "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "022fb36a6782ba8464e403710606eb842d0dcd1fa247cd28958f13a137ba77db",
-    MODEL: "b34455c5aec1b48c0f266b2e2c48041d1d63397d2154b0af6640edc12e67cea2",
+    ENTRY: "cd7ee90e19807c7791f670000a8721ee29976f2438423fbe93b468739ced26ca",
+    MODEL: "f235676b3e4a32e67d4cfdf3bcadf8ab86eb33507f308e53d28b6712f7c0a056",
 }
 COUNTS = {"count_one", "count_move", "count_mul", "count_add"}
-MATCHERS = {"sector_classes.match_1", "complexity_return.match_1", "complexity_return.match_2"}
+MATCHERS = {"sector_words.match_1", "sector_words.match_2", "sector_column_cost.match_1",
+            "sector_classes.match_1", "complexity_return.match_1", "complexity_return.match_2"}
 
 
 def files():
@@ -62,7 +65,7 @@ def setup():
 
 
 def general_replay():
-    """Replay the general result without importing the field witness into their kernel."""
+    """Replay the general result without importing the field witness into the general kernel."""
     roots = "`" + ENTRY
     return f"""
   let general ← collect src [{roots}]
@@ -188,6 +191,10 @@ def validate(data, args, names):
         ("SectorP", {"SectorLow", "SectorFind"}, {"SectorNP₁", "SectorTest", "SectorGraphLow"}),
         ("SectorNP₁", {"SectorLow", "SectorTest"}, {"SectorP", "SectorFind", "SectorGraph"}),
         ("SectorSelect", {"SectorFind"}, {"SectorTest"}),
+        ("SectorColumns", {"IntrinsicSum"}, {"SectorFind", "SectorWordTest", "SectorP", "SectorLow"}),
+        ("SectorWordNP", {"SectorPoly", "SectorWordTest", "SectorColumns"}, {"SectorP", "SectorFind"}),
+        ("sector_words", {"sector_column_cost", "sector_word_slice", "sector_word_lift", "sector_union"},
+         {"sector_classes", "sector_choice", "sector_switch_cover"}),
         ("sector_exact", {"sector_prune", "sector_opposite", "sector_compile"}, {"sector_classes"}),
         ("sector_classes", {"sector_exists", "sector_certify", "sector_project"}, {"sector_example"}),
         ("sector_choice", {"sector_fibre", "sector_slice", "sector_decide"}, {"SectorGraph"}),

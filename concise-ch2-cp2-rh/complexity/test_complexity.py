@@ -59,6 +59,17 @@ class Boundary(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "dependencies of SectorNP₁"):
             check.validate(data, self.args, self.names)
 
+    def test_column_cover_not_a_decision_oracle(self):
+        key = check.NS + "SectorColumns"
+        data = self.change(key, 3, self.data[key][3] + [check.NS + "SectorFind"])
+        with self.assertRaisesRegex(ValueError, "dependencies of SectorColumns"):
+            check.validate(data, self.args, self.names)
+
+    def test_new_primitive_in_general_tree(self):
+        data = self.change(check.ENTRY, 3, self.data[check.ENTRY][3] + ["Nat"])
+        with self.assertRaisesRegex(ValueError, "New foundation"):
+            check.validate(data, self.args, self.names)
+
     def test_lost_proof(self):
         key = check.NS + "sector_classes"
         edges = [n for n in self.data[key][3] if n != check.NS + "sector_exists"]

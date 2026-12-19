@@ -1,7 +1,9 @@
 # Complexity from the return datum
 
-The question is whether P and NP agree internally. The first result concerns
-**one binary observation of a witness**. The general question is open.
+The question is whether P and NP agree internally. The results cover
+one binary witness reading and [multi-row witnesses with polynomially
+many distinct answer patterns](#several-witness-readings). The general
+question is open.
 
 [complexity_return](SectorReturn.lean) starts from exactly the carrier, the
 relation and the input of [polar_select](../polarization/RHPolarSelection.lean).
@@ -10,7 +12,7 @@ probe, and proves the following claims before recording them in the same
 solution. [complexity_model](SectorReturn.lean) instantiates that theorem from
 the existing existence proof.
 
-## What has been decided
+## One witness reading
 
 Write \(b(x)\) for the proposition that the original row of \(x\) has a
 contact. The selected partner supplies the equivalent test
@@ -49,6 +51,37 @@ with every coordinate equal to \(o\) or \(e\) force opposite answers.
 Construction takes one probe and verification of its graph takes two.
 Both smaller budgets are excluded by the general proof.
 
+## Several witness readings
+
+A word assigns rows to an arbitrary index type. A verifier can query
+individual coordinates of either the input or the word. For a fixed word
+its **column** is the predicate on inputs accepted with that word.
+Two words are interchangeable for this purpose precisely when their
+columns agree at every input.
+
+[SectorColumns](SectorColumns.lean) starts with empty support and adjoins
+one whole column at each successor. For a verifier of probe depth \(c\),
+the existential decision over a support built in \(k\) steps costs at
+most \(ck\). The proof restricts the verifier at each representative,
+combines the resulting decisions and derives the product bound using
+distributivity on the recovered axis.
+
+[SectorWordNP](SectorProjection.lean) describes families that **admit**
+a polynomial-depth verifier with a polynomial number of representative
+columns covering all words. For every input and witness index type,
+membership in this class is equivalent to membership in SectorP.
+The proof constructs a single-column verifier in the forward direction.
+It uses the product bound in reverse. The two polynomials and full
+coverage are existential requirements in this restricted class. They
+are never assumed for an arbitrary verifier.
+
+The [switch example](SectorSwitch.lean) uses one input probe to select
+which of two witness positions to read. Assigning the two positions
+independently to the origin and unit gives a cover of four columns.
+For any proposed pair of representatives there is a word disagreeing
+with the first on the positive input and the second on the blank input.
+The one-bit argument therefore cannot cover this verifier.
+
 ## Definitions and proof boundary
 
 The guide is [Determining Algorithmic Complexity, sections 2–6](../../papers/determining-algorithmic-complexity/tex/main.tex#L113).
@@ -61,8 +94,8 @@ not assert that the datum selects a unique model of computation.
   using the recovered sum. One probe counts a row-occupancy test, including
   its branching. No time for finding a contact is inferred from the count.
 * For a coordinate type \(I\) an input assigns rows to its coordinates.
-  A constructor can read input coordinates. A verifier can additionally
-  read the supplied row. Any number of probes of that row gives only one
+  A constructor can read input coordinates. A single-row verifier can
+  additionally read the supplied row. Any number of probes of that row gives only one
   independent bit. Every diagram has a finite tree of probes. The ambient
   input need not be finite. These are universal variables in the result.
 * [SectorPoly](SectorScale.lean) generates cost bounds from count constants,
@@ -76,9 +109,10 @@ not assert that the datum selects a unique model of computation.
   other valid witnesses can be recognized. The equality for existential
   decision uses a verifier that the proof constructs.
 
-The missing internal step is a comparison that covers admissible diagrams
-whose witnesses can carry a growing number of independent readings.
-The argument reducing a witness to two representatives has no such scope.
+The missing internal step is a comparison for unrestricted witnesses.
+The polynomial bound on the number of columns has only been used inside
+the definition of the restricted class. A large number of columns for one
+verifier would still leave open other verifiers of the same decision problem.
 Which supports, sizes and costs exhaust the intended class must be derived
 before using a restricted result to decide the general question. Neither
 identification with geodesic entropy nor identification with classical
@@ -96,7 +130,7 @@ python3 -B complexity/test_complexity.py
 ```
 
 With the [prepared predecessor](../polarization/README.md#verification),
-`python3 -B complexity/check_complexity.py --replay` compiles the 74 sources
+`python3 -B complexity/check_complexity.py --replay` compiles the 77 sources
 under the shared one-worker guard, capped at 9,536 MiB. It applies the
 existing direct-cycle patch only in a temporary directory. The check uses
 the pinned Lean executable and the kernel at trust level zero.
@@ -106,7 +140,7 @@ complete statements, proposition arguments and dependency paths. The
 [checker](check_complexity.py) checks the three original binder domains,
 pins the reviewed conclusions, and requires all new helpers in the general
 tree. Outside the 3,266 declarations of selection it permits only the new
-local declarations, three generated matchers and four pre-existing count
+local declarations, six generated matchers and four pre-existing count
 lemmas from [RHWhole](../RHWhole.lean). The general tree has no additional
 logical primitives, Mathlib, declared axioms or built-in natural numbers.
 The separate closed example inherits natural numbers solely through

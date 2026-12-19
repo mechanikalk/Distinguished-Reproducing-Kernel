@@ -11,7 +11,7 @@ open Seed OrbitPlane Generation
 open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
 open Concise.NativeIncidencePlane (Origin)
 
-variable {X I J : Type} {Q M D P : X → X → Prop}
+variable {X I J Y : Type} {Q M D P : X → X → Prop}
 variable {K L : X → X → X → Prop} {e o f a b c m n : X}
 
 /-- A probe asks whether the named row of the selected partner has a contact.
@@ -25,21 +25,21 @@ def SectorBit (Q : X → X → Prop) (x : X) := ∃ t, Q x t
     Children have a common upper budget. Each edge consumes one recovered
     unit. The predicates at a node must agree on the two actual branches. -/
 def SectorTree (Q : X → X → Prop) (e o : X) (L : X → X → X → Prop)
-    (ports : (I → X → X) → Prop) (n : X) (R : I → X → Prop) : Prop :=
-  ∀ C : X → (I → X → Prop) → Prop,
+    (ports : (I → Y → X) → Prop) (n : X) (R : I → Y → Prop) : Prop :=
+  ∀ C : X → (I → Y → Prop) → Prop,
     (∀ k U, rc_count Q e o k → ((∀ x y, U x y) ∨ (∀ x y, ¬ U x y)) → C k U) →
     (∀ k h p A B U, IntrinsicSum Q k e h → ports p → C k A → C k B →
       (∀ x y, SectorHit L (p x y) → (U x y ↔ A x y)) →
       (∀ x y, ¬ SectorHit L (p x y) → (U x y ↔ B x y)) → C h U) →
     C n R
 
-variable {ports : (I → X → X) → Prop} {R A B : I → X → Prop}
+variable {ports : (I → Y → X) → Prop} {R A B : I → Y → Prop}
 
 theorem sector_leaf (hn : rc_count Q e o n) (leaf : (∀ x y, R x y) ∨ (∀ x y, ¬ R x y)) :
     SectorTree Q e o L ports n R :=
   fun _ done' _ => done' n R hn leaf
 
-theorem sector_node {p : I → X → X} (step : IntrinsicSum Q n e m) (port : ports p)
+theorem sector_node {p : I → Y → X} (step : IntrinsicSum Q n e m) (port : ports p)
     (left : SectorTree Q e o L ports n A) (right : SectorTree Q e o L ports n B)
     (yes : ∀ x y, SectorHit L (p x y) → (R x y ↔ A x y))
     (no : ∀ x y, ¬ SectorHit L (p x y) → (R x y ↔ B x y)) :
@@ -75,7 +75,7 @@ theorem sector_decide (read : ∀ x, SectorHit L x ∨ ¬ SectorHit L x)
 /-- A full input diagram reads only coordinates, with no witness port. -/
 def SectorFind (Q : X → X → Prop) (e o : X) (L : X → X → X → Prop)
     (n : X) (R : (I → X) → Prop) :=
-  SectorTree (I := I → X) Q e o L (fun p => ∃ i : I, p = fun x _ => x i) n (fun x _ => R x)
+  SectorTree (I := I → X) (Y := X) Q e o L (fun p => ∃ i : I, p = fun x _ => x i) n (fun x _ => R x)
 
 /-- A verifier may interleave coordinate probes and probes of the
     supplied row in arbitrary order, including repeated probes. -/
