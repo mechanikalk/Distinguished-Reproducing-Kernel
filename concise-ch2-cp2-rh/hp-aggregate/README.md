@@ -58,7 +58,7 @@ The [independent coordinate checks](test_coordinates.py) use two copies of $1+i$
 
 ## First remaining implication
 
-At the seventh power, can the successive observations themselves supply all the missing directions in a scalar extension that preserves the old pairings? The [cubic calculation](../hp-weight/SEVENTH.md) gives a concrete obstruction to using only iterated quadratic extensions in that example. A resolution should construct the extension, compare alternative realizations on the old columns and supply enough distinct signs to meet the count. Finding a realization with fewer signs would exhibit the failure of this form of completeness on that realization.
+The [remaining orbit](../hp-residual/README.md) now supplies the entire perpendicular part of the midpoint family over the original scalars. How does that family split into signed eigenstates in an extension that preserves the old pairings? The [cubic calculation](../hp-weight/SEVENTH.md) gives a concrete obstruction to using only iterated quadratic extensions in that example. A resolution should construct the extension, compare alternative realizations on the old columns and supply enough distinct signs to meet the count. Finding a realization with fewer signs would exhibit the failure of this form of completeness on that realization.
 
 Even exact recovery on every finite order would leave the choice of a common domain, its completion and the arithmetic identification of the spectrum with multiplicities. The signed values here still have twice the normalization of the target ordinates.
 
