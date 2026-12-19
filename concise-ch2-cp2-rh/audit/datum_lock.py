@@ -112,3 +112,4 @@ if __name__ == "__main__":
                                  "thermal_mode_geometry", "thermal_logarithm"])
     saved("hilbert-polya", ["hp_return"])
     saved("hp-transport", ["ht_return"])
+    saved("hp-observable", ["ho_return"])

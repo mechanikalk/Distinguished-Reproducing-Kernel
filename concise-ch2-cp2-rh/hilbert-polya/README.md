@@ -42,7 +42,7 @@ The [public theorem](HPReturn.lean#L19) starts from [polar_select](../polarizati
 
 ## The Hilbert–Pólya goal
 
-**Follow-up.** The [paired transport](../hp-transport/README.md) keeps both orientations on one finite relation. It tests the forward and reverse readings before choosing a displacement. At nonzero displacement the two signed states are orthogonal. The [output criterion](../hp-transport/HTDomain.lean#L27) and the [repeated-edge example](../hp-transport/HTEdge.lean#L56) show that some outputs differ in directions the entire domain misses. Which domain and response space do the original comparisons select?
+The [paired transport](../hp-transport/README.md) retains both signs as orthogonal states at nonzero displacement. On the [repeated edge](../hp-transport/HTEdge.lean#L56), it also admits an extra zero and distinguishable outputs for a single input. The [observable restriction](../hp-observable/README.md) tests each slot against the directions missed by its original family. On this edge those two families [coincide with the domain and range](../hp-observable/HOForth.lean#L54) of the old forward relation. The [resulting action](../hp-observable/HOReturn.lean#L27) agrees with its algebraic adjoint and has exactly the two signed values satisfying $h^2=1+pp^*$. The independent one-step diagonal sum vanishes at exactly the same shifts $d=ih$. Next, determine how the two families change at a shared vertex.
 
 The eventual target is one densely defined self-adjoint operator $H$ with discrete spectrum determined independently of the zeros. In conventional notation its spectrum must equal the following multiset, including both signs, orders of vanishing and no extra spectrum.
 
@@ -51,7 +51,7 @@ $$
   \zeta(\rho)=0,\quad 0<\Re\rho<1\right\}.
 $$
 
-With $d=2s-1$ our signed scalar $h$ has **twice** the target normalization. The present proof supplies a law for each observation. A common domain and action, their full adjoint equality, and the correspondence with multiplicities remain to be derived. An arithmetic comparison must account for the [extra finite trace zero](../zeta-axis/IDENTIFICATION.md#L72) and separate the Riemann factor if a Gaussian product occurs. The cyclic determinant is an exploratory calculation. There is no assumption that a cyclic family, a particular refinement or any external spectral theory is selected.
+With $d=2s-1$ our signed scalar $h$ has **twice** the target normalization. Extending the single-edge action to one common domain, proving full adjoint equality there and establishing the correspondence with multiplicities remain open. An arithmetic comparison must account for the [extra finite trace zero](../zeta-axis/IDENTIFICATION.md#L72) and separate the Riemann factor if a Gaussian product occurs. The cyclic determinant is an exploratory calculation. There is no assumption that a cyclic family, a particular refinement or any external spectral theory is selected.
 
 ## Verification
 
