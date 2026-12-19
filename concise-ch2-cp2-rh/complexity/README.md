@@ -62,6 +62,11 @@ still leaves different branch requirements for a supplied check, a
 decision and a witness. This comparison leaves the cost of the
 readings themselves open.
 
+A [clean round trip](BranchWireReturn.lean) can retain exactly the
+distinctions encoded by a fixed sequence of binary readings. The
+[least signal sizes](BranchWireCost.lean) depend on whether the return
+needs to give one answer, produce a child or support every later check.
+
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
 each terminal, compare its answers after every common return to the
@@ -1992,6 +1997,126 @@ general outputs the equivalence at two fixed allowances above is
 proved for local paths. Its extension to arbitrary additional
 supplied tables at both fixed allowances remains open.
 
+## What must survive a round trip?
+
+Start with the [two roots of the same square](BranchWireBit.lean).
+A paired reading forgets which root was taken. Choose a single
+orientation from the marked solution. To read a root, compare it with
+the oriented child of its square. Squaring and repeating this comparison
+gives [one fixed sequence of binary questions](BranchWireDigits.lean).
+At depth $h$ the answers agree exactly when the tables agree. This
+works for every orientation satisfying the recovered laws. At depth
+zero an empty sequence suffices.
+
+Here is the distinction between a clean crossing and a shortcut.
+Suppose the required output is $W$. If two inputs give agreeing
+signals, their outputs must agree. [This is sufficient](BranchWireRecover.lean)
+for one table decoder to recover $W$ at every representative of
+every signal that occurs. It says nothing about the work of obtaining
+the signal or evaluating the decoder. Before pairing, lift the signal
+to the chosen child. [Crossing back](BranchWireSecure.lean) then
+returns the signal itself. Pairing the two original children without
+that lift would have lost their last distinction.
+
+### Can an adaptive history keep more?
+
+Put $b=2^h$. First allow arbitrary definite binary questions.
+For any requested output the [following conditions coincide](BranchWireCapacity.lean).
+
+* A history of $h$ answers gives the output up to table agreement.
+* Some record with $b$ available values determines the output.
+* A record at the doubled level determines it after pairing.
+* A fixed sequence of $h$ readings of one record suffices.
+
+For one direction, encode the successive answers in the two children
+over each table. For the converse apply the same $h$ comparisons above
+to the record. [The resulting questions can run](BranchWireRead.lean)
+in any collection that already contains a table determining the record.
+This last proviso matters for the cost of preparing it.
+
+The size statement applies to [any indexed collection](BranchWireSize.lean)
+with the recovered count $b$. Several names for agreeing tables give
+one value. Matching indices [moves a record](BranchWireRecode.lean)
+to any larger indexed collection without changing which inputs it
+distinguishes. A smaller collection suffices precisely when the
+required distinctions already fit.
+
+### Can the same record meet both limits?
+
+Fix $d=2^n$ possible parents over a live input $R$. A requested output
+is visible here if it agrees whenever the two input predicates agree
+at every eligible parent. If a record determines a visible output, the
+record might still distinguish different presentations of one input.
+[Select a value for each pattern](BranchWireStable.lean) by deletion
+from the indexed collection of all patterns. The construction uses
+agreement on that collection and requires no general choice rule.
+
+Suppose $i$ binary combinations can form a table determining the output
+and, separately, $h$ answers can express the output. Keep the support
+from the combination proof. [Set all other parent answers to false](BranchWireMask.lean)
+before evaluating the record from the second proof. This preserves
+the requested output. The resulting record has both the original
+size bound and the required support. Thus [one path](BranchWireJoint.lean)
+can first combine $i$ times and then ask $h$ fixed questions. The same
+preparation bound works when the record is lifted before pairing.
+
+[Allow the extra supplied tables](BranchWireExact.lean) above and
+leave total length unrestricted. For every output the exact test at
+$h$ answers is visibility together with the size bound $2^h$. Whenever
+it succeeds, $d-1$ preparations followed by $h$ questions suffice.
+[The signal can run on any indexed carrier](BranchWireRelay.lean)
+with at least $2^h$ values. For each carrier and requested output,
+one decoder handles all representatives. The executed signal and
+the table recovered after crossing distinguish exactly the same
+inputs. An execution need not physically traverse the crossing.
+The construction need not preserve the length of a shorter path
+that interleaves questions and preparations.
+
+### What has to come back?
+
+For the same simultaneous exclusions, count how many distinct signal
+values must be available before decoding. The [exact minima](BranchWireCost.lean)
+hold separately on **every** indexed collection.
+
+| Required return | Least number of values |
+| --- | ---: |
+| Check a particular supplied child | $2$ |
+| Say whether any child succeeds | $2$ |
+| Produce a child that succeeds whenever possible | $d$ |
+| Produce that child and separate every success from the all-false input | $d+1$ |
+| Answer all later child checks from the same record | $2^d$ |
+
+For example, with four parents the counts are $2,2,4,5,16$.
+Naming the child in advance allows the record to depend on that child.
+Naming it afterwards forces the record to preserve every parent answer.
+The supplied-check row has the order $\forall U\,\exists W$. It
+does not assert a common low-cost procedure for all supplied inputs.
+When no child succeeds, a producer alone may return a default child.
+Separating every success from the all-false input forces one more
+value. The [attaining report](BranchReportSize.lean) goes further
+and uses the same signal for every failure. At $d=1$ the default
+already solves production with no branching.
+
+[The gap occurs at every scale](BranchWireGap.lean). For any $h$ take
+$n=h+1$. Each supplied check and the existence answer fit the same
+two available values, using separate records. No history of $h$
+binary answers can produce a witness there. A path with $h+1$
+answers does so. This compares answer counts with unrestricted
+preparation. [The full theorem](BranchWireReturn.lean) supplies
+the counts, a live child and one common orientation from the same
+marked unit.
+
+These results address the [paper's comparison of supports](../../papers/determining-algorithmic-complexity/tex/main.tex#L291).
+A small answer may depend on many branches. When $d>1$, the two
+values for existence do not make the decision a one-parent operation.
+At $d=1$ the sole parent gives the answer.
+What remains is to derive which preparations, readings and crossings
+the geometry itself requires in a general computation and how their
+work relates to the scale of the input. The [paper's sectoral question](../../papers/determining-algorithmic-complexity/tex/main.tex#L369)
+also needs a justified scale for each family and a comparison across
+all admitted diagrams. Neither geometric face has been identified
+with a complexity class.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -2213,9 +2338,9 @@ answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 295 files add 428 theorems and no mathematical definitions. The
-general proof has 3,693 declarations, exactly the 3,266 in the locked
-selection plus 427 named theorems. The [closed example](BranchReturn.lean#L3142)
+The 329 files add 462 theorems and no mathematical definitions. The
+general proof has 3,727 declarations, exactly the 3,266 in the locked
+selection plus 461 named theorems. The [closed example](BranchReturn.lean#L3572)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -2234,7 +2359,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 360 files in a temporary directory under the
+The last command builds the 394 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

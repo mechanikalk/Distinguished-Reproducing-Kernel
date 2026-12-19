@@ -1083,6 +1083,66 @@ class Boundary(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Changed conclusion"):
                 check.validate(self.change(root, 2, changed), self.args, self.names)
 
+    def test_recover_signal_on_every_representative(self):
+        for theorem, rule in (("branch_wire_select", "rc_induct"),
+                              ("branch_wire_select", "branch_delete"),
+                              ("branch_wire_stable", "branch_wire_select"),
+                              ("branch_wire_digits", "rpow_induct"),
+                              ("branch_wire_digits", "branch_wire_bit"),
+                              ("branch_wire_read", "branch_wire_run"),
+                              ("branch_wire_run", "branch_wire_agreement"),
+                              ("branch_wire_relay", "branch_wire_recover"),
+                              ("branch_wire_relay", "branch_wire_recode"),
+                              ("branch_wire_relay", "branch_wire_secure")):
+            self.check_missing_link(theorem, rule)
+
+    def test_joint_record_requires_both_bounds_on_one_table(self):
+        for rule in ("branch_wire_mask", "branch_wire_stable", "branch_join_exact",
+                     "branch_wire_joined", "branch_wire_execute", "branch_wire_digits"):
+            self.check_missing_link("branch_wire_joint", rule)
+        for rule in ("branch_wire_joint", "branch_wire_full", "branch_wire_necessary",
+                     "branch_wire_execute", "branch_wire_allow", "branch_wire_capacity",
+                     "branch_wire_secure", "branch_local_archive"):
+            self.check_missing_link("branch_wire_exact", rule)
+
+    def test_arbitrary_carrier_count_keeps_all_five_requirements(self):
+        for theorem, rule in (("branch_wire_lower", "branch_wire_close"),
+                              ("branch_wire_lower", "branch_distinct_images"),
+                              ("branch_wire_lower", "branch_insert"),
+                              ("branch_wire_lower", "branch_answer_image"),
+                              ("branch_wire_transfer", "branch_wire_recode"),
+                              ("branch_wire_price", "branch_wire_transfer"),
+                              ("branch_wire_binary", "branch_known_check"),
+                              ("branch_wire_binary", "branch_wire_two"),
+                              ("branch_wire_inherit", "branch_wire_recover"),
+                              ("branch_wire_upper", "branch_report_return"),
+                              ("branch_wire_upper", "branch_local_archive")):
+            self.check_missing_link(theorem, rule)
+        for rule in ("branch_wire_price", "branch_wire_lower", "branch_wire_upper",
+                     "branch_wire_binary", "branch_wire_inherit"):
+            self.check_missing_link("branch_wire_cost", rule)
+
+    def test_every_depth_has_a_live_example_and_a_run(self):
+        for rule in ("rpow_total", "branch_depth_order", "branch_wire_cost",
+                     "branch_wire_history", "branch_wire_lower", "branch_wire_exact",
+                     "branch_wire_capacity", "branch_lift_output"):
+            self.check_missing_link("branch_wire_gap", rule)
+        for rule in ("branch_orientation", "branch_wire_gap", "branch_wire_digits",
+                     "branch_wire_size", "branch_wire_cost", "branch_wire_exact",
+                     "branch_wire_relay", "branch_root_level"):
+            self.check_missing_link("branch_wire_return", rule)
+        self.check_missing_link("complexity_return", "branch_wire_return")
+
+    def test_signal_and_return_cannot_be_extra_premises(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"attainable\s+d\s+R\s+h\s+W\s+↔",
+                            r"possibleOn\s+d\s+R\s+S\s+\(checksAll\s+d\s+m\s+R\)",
+                            r"decodes\s+d\s+R\s+V\s+W\s+get"):
+                changed, count = re.subn(pattern, r"False → \g<0>", self.data[root][2], count=1)
+                self.assertEqual(count, 1)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

@@ -218,7 +218,12 @@ where the mathematical inputs enter.
 | [Initial supply](BranchFreshStock.lean) and [pulling back a new table](BranchFreshPull.lean) | The two live tables of `branch_unit_bit` give the converse to supplied-table rigidity. After restricting inputs, each new entry has a controlling parent because its source does. The supplied form then forces a common parent on that restriction. No parent function on the original context is assumed. |
 | [Entrywise agreement](BranchFreshAgreement.lean), [reduction](BranchFreshReduce.lean), [inclusion](BranchFreshInclude.lean) and [total allowance](BranchFreshTotal.lean) | Every extra table preserves agreement of old readings. It can be inserted without changing the restriction map, so the direct reduction spends neither allowance there. The original paths embed using the converse for the initial supply. The fixed-total equivalence allows the number of questions to change. |
 | [History](BranchFreshHistory.lean), [depth](BranchFreshDepth.lean), [constant output](BranchFreshStop.lean) and [minima](BranchFreshReturn.lean) | Forget which tables were consulted to obtain a history. The question bounds use this history on every binary input, transporting the actual checks or witness along agreement. The total bounds use the independent reduction. The earlier protected constructions embed with both allowances simultaneously. No assumption equates either count with the work of making a supplied table. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L3142) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| Recover the last choice | [The bit](BranchWireBit.lean) compares a root with the oriented child of the same square. [Induction on the power](BranchWireDigits.lean) builds a fixed separating sequence. [The history](BranchWireHistory.lean) and [the runnable readings](BranchWireRun.lean) give both directions of [the history criterion](BranchWireCapacity.lean). The orientation comes from `branch_orientation`. |
+| Agreement and simultaneous limits | [Finite selection](BranchWireSelect.lean) uses count induction and deletion, applied to [the archive](BranchLocalArchive.lean) with the level agreement test. [Restriction to the prepared support](BranchWireMask.lean) preserves the required output. [A common record](BranchWireJoint.lean) attains the preparation and answer bounds together. [Necessity](BranchWireNecessary.lean) includes the extra supplied operations. [Sufficiency](BranchWireExact.lean) uses the full parent support with its predecessor and an actual run. |
+| Signal representation | [Index matching](BranchWireRecode.lean) preserves and reflects agreement. [Any representative](BranchWireRecover.lean) of the signal admits the same decoder. [One crossing](BranchWireRelay.lean) carries the signal on any large enough indexed collection with a run of the stated length. The level over the unit supplies such a collection. |
+| Exact signal counts | [The lower bounds](BranchWireLower.lean) use agreement closure, single successes, failure and all parent patterns. [Attainment](BranchWireUpper.lean) uses the uniform choice, its tagged report and the archive. [Both binary tasks](BranchWireBinary.lean) take both values. [Transfer to each collection](BranchWirePrice.lean) uses [decoder composition](BranchWireInherit.lean) for the five concrete tasks in [the comparison](BranchWireCost.lean). |
+| Existence at every depth | [The next level](BranchWireGap.lean) supplies a witness task beyond each prescribed answer bound and a path using one more answer. [The full conclusion](BranchWireReturn.lean) constructs the orientation, double, powers, predecessor, child and indexed levels. All use the same marked unit. No supplied collection, scale, decoder, orientation, answer predicate or count is a new argument to `complexity_return`. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L3572) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -749,3 +754,26 @@ does not assume that the geometry makes these operations free. The
 total allowance alone still has the direct description. For the five
 specified tasks both minima still hold, without claiming a general
 two-allowance equivalence for this further relaxation.
+
+## What the signal counts measure
+
+[The common conclusion](BranchWireReturn.lean) quantifies over tables
+and predicates. Its carrier comparison applies to indexed collections.
+The conclusion also constructs one at every required binary depth,
+including the single value at depth zero. At a live input, the reached
+child comes from the predecessor index and the selected orientation.
+The two definite answers for a supplied check are witnessed separately
+for every child. For existence, the everywhere true and everywhere
+false predicates supply both possibilities.
+
+The abstract transfer lemma requires that a task survives decoding
+and has a least attainable size. Both statements are discharged for
+each reported size. Neither condition is imposed on the original
+datum. The comparison is about the information that must be carried.
+Arbitrary questions in a history and a table decoder have no derived
+unit expense. For paths with extra supplied tables the simultaneous
+comparison bounds the answer count and gives a total length of
+$d-1+h$. The preparation theorem concerns paths that prepare a
+record before questioning it. A lower bound on all intrinsic work,
+a general internal complexity classification and external
+identifications remain open.

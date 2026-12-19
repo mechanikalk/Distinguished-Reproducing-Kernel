@@ -95,7 +95,16 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchLocalRoute", "BranchLocalExtend", "BranchLocalExact", "BranchLocalReturn",
     "BranchFreshAgreement", "BranchFreshStock", "BranchFreshPull", "BranchFreshHistory",
     "BranchFreshDepth", "BranchFreshReduce", "BranchFreshInclude", "BranchFreshTotal",
-    "BranchFreshStop", "BranchFreshReturn", "BranchReturn")]
+    "BranchFreshStop", "BranchFreshReturn",
+    "BranchWireSelect", "BranchWireBit", "BranchWireHistory", "BranchWirePair",
+    "BranchWireStable", "BranchWireAgreement", "BranchWireRun", "BranchWireDigits",
+    "BranchWireRead", "BranchWireCapacity", "BranchWireSecure", "BranchWireExecute",
+    "BranchWireMask", "BranchWireJoined", "BranchWireNecessary", "BranchWireJoint",
+    "BranchWireAllow", "BranchWireFull", "BranchWireExact", "BranchWireClose",
+    "BranchWireRecode", "BranchWireLower", "BranchWireTwo", "BranchWireRecover",
+    "BranchWireTransfer", "BranchWireSize", "BranchWirePrice", "BranchWireInherit",
+    "BranchWireUpper", "BranchWireBinary", "BranchWireCost", "BranchWireRelay",
+    "BranchWireGap", "BranchWireReturn", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -185,6 +194,15 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_fresh_agreement", "branch_fresh_stock", "branch_fresh_pull", "branch_fresh_history",
           "branch_fresh_depth", "branch_fresh_reduce", "branch_fresh_include", "branch_fresh_total",
           "branch_fresh_stop", "branch_fresh_return",
+          "branch_wire_select", "branch_wire_bit", "branch_wire_history", "branch_wire_pair",
+          "branch_wire_stable", "branch_wire_agreement", "branch_wire_run", "branch_wire_digits",
+          "branch_wire_read", "branch_wire_capacity", "branch_wire_secure", "branch_wire_execute",
+          "branch_wire_mask", "branch_wire_joined", "branch_wire_necessary", "branch_wire_joint",
+          "branch_wire_allow", "branch_wire_full", "branch_wire_exact", "branch_wire_close",
+          "branch_wire_recode", "branch_wire_lower", "branch_wire_two", "branch_wire_recover",
+          "branch_wire_transfer", "branch_wire_size", "branch_wire_price", "branch_wire_inherit",
+          "branch_wire_upper", "branch_wire_binary", "branch_wire_cost", "branch_wire_relay",
+          "branch_wire_gap", "branch_wire_return",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -199,8 +217,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "0ed050c8d2f28a5f033f283ff5508ea53a23b7a05de12cfe3585743b8618d73c",
-    MODEL: "d143948dff6b702f1516ce948706717e78f759683a68970652ad6e77160814f6",
+    ENTRY: "510296753a43a3ec869d9b93888bc6d42e7468cf5e108caf1e46590cc762db46",
+    MODEL: "b0ac0bf1714c67adb84f3c263e4427f2a2472d8e9043a7cc8b9b4c358d92e438",
 }
 
 
@@ -300,7 +318,13 @@ def driver(stage):
             n == `{NS}branch_local_exact || n == `{NS}branch_local_scan ||
             n == `{NS}branch_local_route || n == `{NS}branch_local_reduce ||
             n == `{NS}branch_fresh_reduce || n == `{NS}branch_fresh_history ||
-            n == `{NS}branch_fresh_return || n == `{NS}branch_fresh_total then
+            n == `{NS}branch_fresh_return || n == `{NS}branch_fresh_total ||
+            n == `{NS}branch_wire_exact || n == `{NS}branch_wire_return ||
+            n == `{NS}branch_wire_necessary || n == `{NS}branch_wire_joint ||
+            n == `{NS}branch_wire_digits || n == `{NS}branch_wire_read ||
+            n == `{NS}branch_wire_execute || n == `{NS}branch_wire_allow ||
+            n == `{NS}branch_wire_cost || n == `{NS}branch_wire_gap ||
+            n == `{NS}branch_wire_relay then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -939,7 +963,84 @@ def validate(data, args, names):
         "branch_fresh_return": {"branch_local_return", "branch_fresh_stock", "branch_uniform_choice",
                                 "branch_fresh_total", "branch_local_relax", "branch_fresh_history",
                                 "branch_fresh_depth", "branch_fresh_include", "branch_fresh_stop"},
-        "complexity_return": {"branch_direct_step", "branch_local_agreement", "branch_local_relax",
+        "branch_wire_select": {"rc_induct", "branch_lower", "branch_count_row",
+                               "branch_delete", "branch_gate"},
+        "branch_wire_bit": {"branch_project", "branch_root_level", "branch_table_test",
+                            "branch_paired_reading", "branch_last", "branch_product_congr"},
+        "branch_wire_history": {"branch_history", "branch_level_move"},
+        "branch_wire_pair": {"branch_protect_record", "branch_project", "branch_paired_reading"},
+        "branch_wire_stable": {"branch_wire_select", "branch_power_cancel", "branch_index_level",
+                               "branch_table_test", "branch_change"},
+        "branch_wire_run": {"branch_wire_agreement"},
+        "branch_wire_digits": {"rpow_induct", "branch_leaf_row", "branch_power_cancel",
+                               "branch_wire_bit", "branch_project", "branch_last",
+                               "branch_paired_reading", "branch_product_congr"},
+        "branch_wire_read": {"branch_wire_digits", "branch_wire_run"},
+        "branch_wire_capacity": {"branch_wire_history", "branch_wire_pair", "branch_power_cancel",
+                                 "branch_orientation", "branch_wire_digits", "branch_wire_run"},
+        "branch_wire_secure": {"branch_local_lift", "branch_last", "branch_project",
+                               "branch_product_congr", "branch_paired_reading"},
+        "branch_wire_execute": {"branch_wire_run", "branch_join_read", "branch_run_append"},
+        "branch_wire_joined": {"branch_local_lift", "branch_join_read", "branch_last",
+                               "branch_project", "branch_product_congr", "branch_paired_reading"},
+        "branch_wire_necessary": {"branch_fresh_stock", "branch_fresh_agreement", "branch_fresh_history"},
+        "branch_wire_joint": {"rpow_total", "branch_join_exact", "branch_wire_history",
+                              "branch_wire_stable", "branch_wire_mask", "branch_wire_digits",
+                              "branch_wire_execute", "branch_wire_joined", "branch_power_cancel"},
+        "branch_wire_allow": {"branch_fresh_stock", "branch_local_relax", "branch_run_bound",
+                              "branch_fresh_include"},
+        "branch_wire_full": {"branch_walk", "branch_full_capacity"},
+        "branch_wire_exact": {"branch_local_archive", "branch_index_level", "branch_wire_joint",
+                              "branch_wire_full", "branch_wire_necessary", "branch_wire_execute",
+                              "branch_wire_allow", "branch_wire_capacity", "branch_wire_stable",
+                              "branch_wire_secure", "branch_power_cancel"},
+        "branch_wire_lower": {"branch_power_cancel", "branch_wire_close", "branch_lift_output",
+                              "branch_table_test", "branch_index_level", "branch_distinct_images",
+                              "branch_size_mono", "branch_insert", "branch_common_check",
+                              "branch_answer_image"},
+        "branch_wire_two": {"branch_report", "branch_index_level", "branch_root_level",
+                            "branch_unit_return", "branch_binary", "branch_bounds",
+                            "branch_first"},
+        "branch_wire_transfer": {"branch_wire_recode"},
+        "branch_wire_size": {"branch_power_cancel", "branch_index_level", "branch_wire_transfer",
+                             "branch_change", "branch_bounds"},
+        "branch_wire_price": {"branch_wire_transfer"},
+        "branch_wire_inherit": {"branch_wire_recover"},
+        "branch_wire_upper": {"branch_power_cancel", "branch_report", "branch_uniform_choice",
+                              "branch_report_return", "branch_lift_output", "branch_index_level",
+                              "branch_report_size", "branch_local_archive", "branch_wire_size",
+                              "branch_common_check"},
+        "branch_wire_binary": {"branch_power_cancel", "branch_exclusions", "branch_wire_two",
+                               "branch_uniform_choice", "branch_known_check"},
+        "branch_wire_cost": {"branch_power_cancel", "branch_wire_inherit", "branch_wire_binary",
+                             "branch_wire_upper", "branch_wire_lower", "branch_wire_price"},
+        "branch_wire_relay": {"branch_power_cancel", "branch_wire_exact", "branch_wire_secure",
+                              "branch_wire_recode", "branch_index_level", "branch_paired_reading",
+                              "branch_last", "branch_wire_recover"},
+        "branch_wire_gap": {"branch_index_level", "rpow_total", "branch_depth_order",
+                            "branch_power_cancel", "branch_bounds", "branch_wire_cost",
+                            "branch_orientation", "branch_uniform_choice", "branch_root_level",
+                            "branch_last", "branch_wire_history", "branch_wire_size",
+                            "branch_wire_lower", "branch_wire_exact", "branch_wire_capacity",
+                            "branch_lift_output", "branch_change"},
+        "branch_wire_return": {"branch_orientation", "branch_wire_gap", "rpow_total",
+                               "branch_unit_return", "branch_power_cancel", "branch_index_level",
+                               "branch_wire_digits", "branch_wire_capacity", "branch_wire_size",
+                               "branch_positive_power", "branch_last", "branch_root_level",
+                               "branch_wire_cost", "branch_wire_exact", "branch_wire_relay"},
+        "complexity_return": {"branch_wire_select", "branch_wire_bit", "branch_wire_history",
+                              "branch_wire_pair", "branch_wire_stable", "branch_wire_agreement",
+                              "branch_wire_run", "branch_wire_digits", "branch_wire_read",
+                              "branch_wire_capacity", "branch_wire_secure", "branch_wire_execute",
+                              "branch_wire_mask", "branch_wire_joined", "branch_wire_necessary",
+                              "branch_wire_joint", "branch_wire_allow", "branch_wire_full",
+                              "branch_wire_exact", "branch_wire_close", "branch_wire_recode",
+                              "branch_wire_lower", "branch_wire_two", "branch_wire_recover",
+                              "branch_wire_transfer", "branch_wire_size", "branch_wire_price",
+                              "branch_wire_inherit", "branch_wire_upper", "branch_wire_binary",
+                              "branch_wire_cost", "branch_wire_relay", "branch_wire_gap",
+                              "branch_wire_return",
+                              "branch_direct_step", "branch_local_agreement", "branch_local_relax",
                               "branch_fix_parent", "branch_direct_pair", "branch_local_history",
                               "branch_local_fix", "branch_local_combine", "branch_local_question",
                               "branch_local_reduce", "branch_local_scan", "branch_local_archive",
@@ -1271,6 +1372,23 @@ def validate(data, args, names):
                     "branch_run_scan", "branch_local_reduce", "branch_local_scan"}
         require(not cone.intersection(NS + k for k in excluded),
                 "Local extension depends on a particular path in " + name)
+    # Size lower bounds must survive independently of the choice
+    # of reader or a particular attaining path.
+    for name in ("branch_wire_lower", "branch_wire_two"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_wire_upper", "branch_wire_recode", "branch_wire_price",
+                    "branch_wire_relay", "branch_wire_run", "branch_wire_digits",
+                    "branch_wire_exact", "branch_wire_capacity", "branch_wire_joint",
+                    "branch_run_walk", "branch_interleaved_return"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Signal bound depends on a path or recoding in " + name)
+    # The questions distinguishing a level precede the input archive.
+    cone = lock.closure(data, NS + "branch_wire_digits")
+    excluded = {"branch_wire_history", "branch_wire_stable", "branch_wire_mask",
+                "branch_wire_full", "branch_local_archive", "branch_wire_run",
+                "branch_wire_capacity", "branch_wire_joint", "branch_wire_cost"}
+    require(not cone.intersection(NS + k for k in excluded),
+            "Digit separation depends on a particular record or task")
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)
