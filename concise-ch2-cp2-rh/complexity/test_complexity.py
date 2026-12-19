@@ -1203,6 +1203,67 @@ class Boundary(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Changed conclusion"):
                     check.validate(self.change(root, 2, changed), self.args, self.names)
 
+    def test_count_final_candidates_without_a_path(self):
+        for rule in ("branch_image_relation", "branch_table_test", "branch_orientation",
+                     "branch_exclusions", "branch_size_mono", "branch_wire_close"):
+            self.check_missing_link("branch_slot_minimum", rule)
+        for rule in ("branch_wire_close", "branch_size_mono", "branch_index_level"):
+            self.check_missing_link("branch_slot_pinned", rule)
+        for rule in ("branch_slot_image", "branch_slot_list", "branch_index_level"):
+            self.check_missing_link("branch_slot_set", rule)
+        self.check_missing_link("branch_slot_image", "branch_extend_support")
+
+    def test_uses_of_the_record_are_separate(self):
+        for rule in ("branch_fiber_trace", "branch_slot_fill", "branch_fiber_decode"):
+            self.check_missing_link("branch_slot_necessary", rule)
+        for rule in ("branch_slot_necessary", "branch_slot_choose", "branch_wire_exact",
+                     "branch_uniform_choice", "branch_local_resolve"):
+            self.check_missing_link("branch_slot_depth", rule)
+        for rule in ("branch_slot_apply", "branch_slot_single", "branch_slot_set",
+                     "branch_walk", "branch_walk_reads", "branch_run_walk", "branch_follow"):
+            self.check_missing_link("branch_slot_direct", rule)
+        for rule in ("branch_slot_place", "branch_slot_compose", "branch_fiber_post",
+                     "branch_slot_read"):
+            self.check_missing_link("branch_slot_apply", rule)
+        self.check_missing_link("branch_slot_compose", "branch_slot_pull")
+        self.check_missing_link("branch_slot_single", "branch_slot_parent")
+        for rule in ("branch_slot_depth", "branch_slot_direct", "branch_slot_set"):
+            self.check_missing_link("branch_slot_exact", rule)
+
+    def test_no_history_in_the_substitution_proof(self):
+        for theorem in ("branch_slot_minimum", "branch_slot_pinned", "branch_slot_direct"):
+            used = check.lock.closure(self.data, check.NS + theorem)
+            for name in ("branch_fiber_trace", "branch_slot_necessary",
+                         "branch_slot_depth", "branch_wire_history", "branch_local_archive",
+                         "branch_fresh_history", "branch_local_history", "branch_run_history"):
+                self.assertNotIn(check.NS + name, used)
+
+    def test_zero_and_positive_question_bounds(self):
+        self.check_missing_link("branch_slot_zero", "branch_slot_constant")
+        self.check_missing_link("branch_slot_supplied", "branch_slot_check")
+        for rule in ("branch_join_exact", "branch_run_one", "branch_fresh_stock"):
+            self.check_missing_link("branch_slot_check", rule)
+        for rule in ("branch_slot_zero", "branch_slot_pad", "branch_first",
+                     "branch_fiber_universal", "branch_uniform_choice"):
+            self.check_missing_link("branch_slot_threshold", rule)
+        for rule in ("branch_fiber_sharp", "branch_slot_supplied", "branch_slot_threshold",
+                     "branch_slot_pinned", "branch_slot_minimum", "branch_slot_exact",
+                     "branch_fiber_rates", "branch_fiber_book", "branch_fiber_verify"):
+            self.check_missing_link("branch_slot_return", rule)
+        self.check_missing_link("complexity_return", "branch_slot_return")
+
+    def test_alternative_counts_and_qualifications_are_locked(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"hitsWithin\s+d\s+R\s+m\s+R\s+\(exclusions\s+d\s+R\)",
+                            r"hitsWithin\s+d\s+R\s+z\s+Q\s+\(pinned\s+Y\)",
+                            r"matchesQuestions\s+t\s+d\s+R\s+h\s+↔",
+                            r"matchesAt\s+t\s+d\s+R\s+k\s+h\s+↔",
+                            r"oneAnswer\s+d\s+R\s+l\s+S\s+V"):
+                changed, count = re.subn(pattern, r"False → \g<0>", self.data[root][2], count=1)
+                self.assertEqual(count, 1)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

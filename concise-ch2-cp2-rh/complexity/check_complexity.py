@@ -113,7 +113,14 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchFiberIndexed", "BranchFiberTransfer", "BranchFiberPath", "BranchFiberCheck",
     "BranchFiberRates", "BranchFiberUniversal", "BranchFiberSeparation", "BranchFiberBook",
     "BranchFiberExamples", "BranchFiberCollision", "BranchFiberSharp", "BranchFiberAll",
-    "BranchFiberReturn", "BranchReturn")]
+    "BranchFiberReturn",
+    "BranchSlotPull", "BranchSlotFill", "BranchSlotParent", "BranchSlotRead",
+    "BranchSlotNecessary", "BranchSlotChoose", "BranchSlotDepth", "BranchSlotSingle",
+    "BranchSlotCompose", "BranchSlotPlace", "BranchSlotApply", "BranchSlotPad",
+    "BranchSlotConstant", "BranchSlotImage", "BranchSlotList", "BranchSlotSet",
+    "BranchSlotZero", "BranchSlotDirect", "BranchSlotExact", "BranchSlotMinimum",
+    "BranchSlotCheck", "BranchSlotSupplied", "BranchSlotThreshold", "BranchSlotPinned",
+    "BranchSlotReturn", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -221,6 +228,13 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_fiber_rates", "branch_fiber_universal", "branch_fiber_separation", "branch_fiber_book",
           "branch_fiber_examples", "branch_fiber_collision", "branch_fiber_sharp", "branch_fiber_all",
           "branch_fiber_return",
+          "branch_slot_pull", "branch_slot_fill", "branch_slot_parent", "branch_slot_read",
+          "branch_slot_necessary", "branch_slot_choose", "branch_slot_depth", "branch_slot_single",
+          "branch_slot_compose", "branch_slot_place", "branch_slot_apply", "branch_slot_pad",
+          "branch_slot_constant", "branch_slot_image", "branch_slot_list", "branch_slot_set",
+          "branch_slot_zero", "branch_slot_direct", "branch_slot_exact", "branch_slot_minimum",
+          "branch_slot_check", "branch_slot_supplied", "branch_slot_threshold", "branch_slot_pinned",
+          "branch_slot_return",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -235,8 +249,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "d1f6c298d4922463ddd28a468399b7b3b3ebde91b63cd4649bd55a30479e6bba",
-    MODEL: "cd5fa3f59f5202d5858a3539b2cc7630f9580442f9a8fe35ff3d6ebef2cd942a",
+    ENTRY: "621ade805d3d15c799cfb4aa39237203f58d307e01f137f8422ee9c1e3ca113e",
+    MODEL: "a3f4e0d6515459de030e3c7a27a1e6ab311a5ba50e89852a0fe724a034d18d93",
 }
 
 
@@ -348,7 +362,32 @@ def driver(stage):
             n == `{NS}branch_fiber_check || n == `{NS}branch_fiber_path ||
             n == `{NS}branch_fiber_cross || n == `{NS}branch_fiber_transfer ||
             n == `{NS}branch_fiber_separation || n == `{NS}branch_fiber_rates ||
-            n == `{NS}branch_fiber_all || n == `{NS}branch_fiber_return then
+            n == `{NS}branch_fiber_all || n == `{NS}branch_fiber_return ||
+            n == `{NS}branch_slot_pull ||
+            n == `{NS}branch_slot_fill ||
+            n == `{NS}branch_slot_parent ||
+            n == `{NS}branch_slot_read ||
+            n == `{NS}branch_slot_necessary ||
+            n == `{NS}branch_slot_choose ||
+            n == `{NS}branch_slot_depth ||
+            n == `{NS}branch_slot_single ||
+            n == `{NS}branch_slot_compose ||
+            n == `{NS}branch_slot_place ||
+            n == `{NS}branch_slot_apply ||
+            n == `{NS}branch_slot_pad ||
+            n == `{NS}branch_slot_constant ||
+            n == `{NS}branch_slot_image ||
+            n == `{NS}branch_slot_list ||
+            n == `{NS}branch_slot_set ||
+            n == `{NS}branch_slot_zero ||
+            n == `{NS}branch_slot_direct ||
+            n == `{NS}branch_slot_exact ||
+            n == `{NS}branch_slot_minimum ||
+            n == `{NS}branch_slot_check ||
+            n == `{NS}branch_slot_supplied ||
+            n == `{NS}branch_slot_threshold ||
+            n == `{NS}branch_slot_pinned ||
+            n == `{NS}branch_slot_return then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -1106,7 +1145,62 @@ def validate(data, args, names):
                                 "branch_fiber_collision", "branch_power_cancel", "branch_fiber_sharp",
                                 "branch_fiber_separation", "branch_fiber_all", "branch_depth_order",
                                 "branch_overlap_example"},
-        "complexity_return": {"branch_carrier_test", "branch_fiber_pair", "branch_overlap_example",
+        "branch_slot_fill": {"branch_gate", "branch_table_test", "branch_change"},
+        "branch_slot_parent": {"branch_fresh_total"},
+        "branch_slot_read": {"branch_change"},
+        "branch_slot_necessary": {"branch_fiber_trace", "branch_wire_necessary", "branch_fiber_decode",
+                                  "branch_slot_fill", "branch_change"},
+        "branch_slot_choose": {"branch_slot_read"},
+        "branch_slot_depth": {"branch_orientation", "branch_local_archive", "branch_local_resolve",
+                              "branch_slot_necessary", "branch_uniform_choice", "branch_slot_choose",
+                              "branch_wire_exact", "branch_local_relax", "branch_run_bound",
+                              "branch_fresh_stock", "branch_fresh_include", "branch_change"},
+        "branch_slot_single": {"branch_slot_parent", "branch_fresh_stock"},
+        "branch_slot_compose": {"branch_slot_pull", "branch_fresh_stock"},
+        "branch_slot_place": {"branch_slot_read"},
+        "branch_slot_apply": {"branch_slot_place", "branch_slot_compose", "branch_fiber_post",
+                              "branch_slot_read"},
+        "branch_slot_pad": {"branch_bounds", "branch_cut_successor"},
+        "branch_slot_image": {"branch_bounds", "rc_induct", "branch_extend_support",
+                              "branch_change", "branch_cut_successor"},
+        "branch_slot_list": {"branch_change"},
+        "branch_slot_set": {"branch_power_cancel", "branch_index_level", "branch_slot_list",
+                            "branch_slot_image"},
+        "branch_slot_zero": {"branch_slot_constant", "branch_fiber_restrict"},
+        "branch_slot_direct": {"branch_slot_set", "branch_slot_single", "branch_report",
+                               "branch_walk", "branch_follow", "branch_walk_reads",
+                               "branch_run_walk", "branch_local_relax", "branch_run_bound",
+                               "branch_fresh_stock", "branch_fresh_include", "branch_slot_apply"},
+        "branch_slot_exact": {"branch_slot_set", "branch_slot_depth", "branch_index_level",
+                              "branch_slot_direct"},
+        "branch_slot_minimum": {"branch_power_cancel", "branch_index_level", "branch_exclusions",
+                                "branch_table_test", "branch_product_congr", "branch_image_relation",
+                                "branch_size_mono", "branch_wire_close", "branch_orientation",
+                                "branch_last", "branch_root_level", "branch_change"},
+        "branch_slot_check": {"branch_join_exact", "branch_run_one", "branch_local_relax",
+                              "branch_run_bound", "branch_fresh_stock", "branch_fresh_include"},
+        "branch_slot_supplied": {"branch_index_level", "branch_change", "branch_slot_check",
+                                 "branch_bounds"},
+        "branch_slot_threshold": {"branch_uniform_choice", "branch_fiber_universal", "branch_slot_pad",
+                                  "branch_slot_zero", "branch_first", "branch_bounds"},
+        "branch_slot_pinned": {"branch_power_cancel", "branch_index_level", "branch_size_mono",
+                               "branch_wire_close"},
+        "branch_slot_return": {"branch_fiber_rates", "rpow_total", "branch_unit_return",
+                               "branch_local_archive", "branch_fiber_book", "branch_fiber_sharp",
+                               "branch_power_cancel", "branch_fiber_examples", "branch_fiber_verify",
+                               "branch_slot_supplied", "branch_slot_minimum", "branch_slot_pinned",
+                               "branch_slot_threshold", "branch_uniform_choice", "branch_slot_zero",
+                               "branch_slot_exact"},
+        "complexity_return": {"branch_slot_pull", "branch_slot_fill", "branch_slot_parent",
+                              "branch_slot_read", "branch_slot_necessary", "branch_slot_choose",
+                              "branch_slot_depth", "branch_slot_single", "branch_slot_compose",
+                              "branch_slot_place", "branch_slot_apply", "branch_slot_pad",
+                              "branch_slot_constant", "branch_slot_image", "branch_slot_list",
+                              "branch_slot_set", "branch_slot_zero", "branch_slot_direct",
+                              "branch_slot_exact", "branch_slot_minimum", "branch_slot_check",
+                              "branch_slot_supplied", "branch_slot_threshold", "branch_slot_pinned",
+                              "branch_slot_return",
+                              "branch_carrier_test", "branch_fiber_pair", "branch_overlap_example",
                               "branch_fiber_boolean", "branch_fiber_member", "branch_fiber_decode",
                               "branch_fiber_criterion", "branch_fiber_common", "branch_fiber_post",
                               "branch_fiber_verify", "branch_fiber_restrict", "branch_fiber_compare",
@@ -1498,6 +1592,25 @@ def validate(data, args, names):
                     "branch_fiber_rates", "branch_fiber_common"}
         require(not cone.intersection(NS + k for k in excluded),
                 "Path recording uses an unrestricted length in " + name)
+    # The lower bounds on final candidates do not use any path count.
+    for name in ("branch_slot_minimum", "branch_slot_pinned", "branch_slot_set"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_fiber_trace", "branch_fiber_rates", "branch_slot_depth",
+                    "branch_slot_direct", "branch_slot_supplied", "branch_wire_exact",
+                    "branch_local_archive", "branch_fresh_total", "branch_wire_history"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Counting final candidates depends on a path in " + name)
+    # The direct construction substitutes the tests into the derived
+    # walk. Only the converse needs a record of its answers.
+    for name in ("branch_slot_direct", "branch_slot_apply", "branch_slot_compose"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_slot_necessary", "branch_slot_fill", "branch_slot_depth",
+                    "branch_fiber_trace", "branch_wire_history", "branch_wire_exact",
+                    "branch_slot_threshold", "branch_slot_pinned", "branch_fiber_rates",
+                    "branch_fresh_history", "branch_local_history", "branch_run_history",
+                    "branch_local_archive"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Direct substitution depends on a history in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)

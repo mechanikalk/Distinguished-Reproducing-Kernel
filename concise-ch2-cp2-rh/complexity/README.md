@@ -72,6 +72,11 @@ a common verifier record gives a witness within the same two path
 allowances. Individual checks made with the candidate already supplied
 can require far fewer answers.
 
+The [number of final alternatives](BranchSlotReturn.lean) determines
+how many binary answers are needed when the total may vary. For
+one-step checks a direct construction returns a witness without
+keeping a history of the questions.
+
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
 each terminal, compare its answers after every common return to the
@@ -2260,6 +2265,110 @@ witnesses, from a low-cost supplied verifier in the
 [paper's sense](../../papers/determining-algorithmic-complexity/tex/main.tex#L369).
 The answer counts alone leave the internal P versus NP question open.
 
+## Can the return dispense with a record of the route?
+
+Yes, for some tasks. Suppose the return has no access to the original
+input after arriving at a shared state. Every successful input reaching
+that state must admit the same answer. A witness need only be one
+candidate that works for them all. If the return can consult the input
+again, that later question can separate them. The [fiber
+test](BranchFiberIndexed.lean) applies to the information actually
+available at the final choice.
+
+### Count the possible final answers first
+
+Take any set of eligible candidates. Require that every successful
+input accepts at least one member. The set need not specify which one.
+It may be empty if no input succeeds. Even then the path must return
+an eligible default. Write $\mathcal H(b)$ for the
+existence of such a set with at most $b$ members up to table
+agreement. This is `hitsWithin` in the [joint theorem](BranchSlotReturn.lean).
+There is no path, transcript, or input-to-candidate assignment in
+this test. The count uses the recovered row intervals.
+
+| Task on $d=2^n$ parents | Least number of final alternatives | Reason |
+| --- | ---: | --- |
+| [Return a child under the exclusions](BranchSlotMinimum.lean) | $d$ | Each parent can be the sole positive one. The square of the answer must be that parent. One lift per parent suffices. |
+| [Return the value of the full input archive](BranchSlotPinned.lean) | $2^d$ | Every archive value occurs and is required up to agreement. |
+
+Neither argument counts steps. With eight parents, the first task
+needs eight possible final answers. **Three** is the minimum number
+of binary questions in the path model below. It follows by comparing
+eight with the number of possible answer sequences. It does not count
+three required geometric round trips or assign an entropy to one.
+
+### When do the alternatives suffice?
+
+Let $h$ be the number of binary questions allowed, $b=2^h$, and
+$k$ the allowance for questions and joins together. The [exact
+criterion](BranchSlotExact.lean) applies to every relation that
+satisfies the [answer conditions](BranchFiberVerify.lean), at any of
+the recovered candidate depths.
+
+* $\mathcal H(b)$ holds exactly when a witness path exists for some
+  $k$ with at most $h$ questions. In this case $k=d-1+h$ suffices.
+* If each supplied check fits one step and one question, the same
+  test is equivalent to having a path with $k=b-1$ and $h$ questions.
+  This is an upper bound on total steps, without a claim of minimality
+  for an arbitrary relation.
+* With [zero questions or zero total steps](BranchSlotZero.lean), one
+  eligible candidate has to serve every success. Every supplied
+  check at such a bound is constant on the inputs.
+
+For necessity, [label the possible histories](BranchSlotNecessary.lean)
+of a successful construction. [Fill unused positions](BranchSlotFill.lean)
+with a fixed eligible candidate. [Merge repeats](BranchSlotImage.lean)
+when counting the final values. Conversely an [indexed set](BranchSlotList.lean)
+can occupy the $b$ places, with unused positions filled even when
+the set is empty. [Choose a passing place](BranchSlotChoose.lean)
+and [realize that choice](BranchSlotDepth.lean) with the stated
+allowances. The argument uses finite selection, including the case
+of inputs with no witness.
+
+For one-step checks there is also a [direct construction](BranchSlotDirect.lean).
+Each check is [controlled by one parent](BranchSlotSingle.lean).
+In the existing walk of the $b$ places, substitute the corresponding
+candidate test for each parent answer. [Pulling back the path](BranchSlotPull.lean)
+accounts for the local context of every later question. [Return the
+listed candidate at each leaf](BranchSlotApply.lean). The walk keeps track of which parents it inspects. It can use earlier
+answers to determine later questions. This construction bypasses the
+general archive and history encoding. It still uses a fixed assignment
+of candidates to places. No table of the route taken on this input
+has to be returned. No bound on the physical
+storage of an implementation follows.
+
+### Exactly when does each supplied check suffice at the same question bound?
+
+Fix the input depth and vary the candidate depth and relation. When
+total steps can vary, `matchesQuestions` asks whether the existence
+of supplied checks with $h$ questions implies a witness path with
+$h$ questions for every such relation. One total bound must work for
+all supplied candidates. The witness path may have a different total. `matchesAt` fixes the same
+total allowance $k$ for both sides as well.
+
+| Question allowance | Implication for varying totals, and for each fixed $k\ge d$ |
+| --- | --- |
+| $h=0$ | Holds by a single fixed choice. |
+| $0<h<d$ | Fails for the relation requiring the full archive value. |
+| $h\ge d$ | Holds by reading every parent and selecting a witness. |
+
+The [threshold proof](BranchSlotThreshold.lean) allows unused
+steps. [Checking a supplied candidate](BranchSlotSupplied.lean)
+takes at most $d-1$ joins followed by one question, even for the
+archive relation. Returning its value can require all $d$ questions.
+This example explicitly asks for that value. The exclusion example
+shows how much cheaper an answer can be when the task allows the
+return to discard information.
+
+The comparison quantifies over supplied candidates before choosing
+a checking path. It does not require a single path taking the candidate
+as another input. Charging the joins matters. A one-question check
+may depend on every parent. The [paper](../../papers/determining-algorithmic-complexity/tex/main.tex#L247)
+also counts work on the paths and at their interfaces. Which costs
+are forced for every admissible realization, and which scale the
+datum selects for a family, remain open. The threshold is a decision
+about these path allowances only.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -2481,9 +2590,9 @@ answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 362 files add 495 theorems and no mathematical definitions. The
-general proof has 3,760 declarations, exactly the 3,266 in the locked
-selection plus 494 named theorems. The [closed example](BranchReturn.lean#L4030)
+The 387 files add 520 theorems and no mathematical definitions. The
+general proof has 3,785 declarations, exactly the 3,266 in the locked
+selection plus 519 named theorems. The [closed example](BranchReturn.lean#L4324)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -2502,7 +2611,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 427 files in a temporary directory under the
+The last command builds the 452 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

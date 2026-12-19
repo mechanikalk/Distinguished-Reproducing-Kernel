@@ -228,7 +228,12 @@ where the mathematical inputs enter.
 | Pairing and opposition | [Both comparisons](BranchFiberCompare.lean) come from the doubled level, projection and the opposite. [Resolving the opposite](BranchFiberOpposite.lean) supplies the successful input test required in [the two-sided case](BranchFiberPair.lean). [The two duties](BranchFiberCross.lean) are checked for one signal that supports all candidate checks before pairing. |
 | Fixed allowances | [Relabel leaves](BranchFiberPost.lean), [extend to unreached values](BranchFiberExtend.lean), [record the split](BranchFiberSplit.lean) and [induct on the path](BranchFiberTrace.lean). [The lifted signal](BranchFiberProtect.lean) crosses intact. [Record exactness](BranchFiberExact.lean), [witness paths](BranchFiberPath.lean) and [common checks](BranchFiberCheck.lean) preserve both allowances, even with extra supplies. |
 | Attainment and limits | [The flexible paths](BranchFreshReturn.lean) supply [actual candidate returns](BranchFiberRates.lean). [One complete record](BranchFiberBook.lean) realizes [all eligible relations](BranchFiberUniversal.lean) with relation-specific leaf assignments. [Pinning the entire record](BranchFiberSharp.lean) attains both bounds. [Exclusions](BranchFiberSeparation.lean), [the two opposite values](BranchFiberCollision.lean) and [the deleted restrictions](BranchOverlapExample.lean) test three different implications. [The conclusion](BranchFiberReturn.lean) supplies the levels, orientation, archive and selection rules. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L4030) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [Candidate sets](BranchSlotSet.lean) | [Count the image](BranchSlotImage.lean) by adding only new agreement classes. [Index in the other direction](BranchSlotList.lean) using the same row comparison and any eligible default. No decision about equality of arbitrary functions enters. |
+| [Question criterion](BranchSlotDepth.lean) | [Necessity](BranchSlotNecessary.lean) uses a history and [unused places](BranchSlotFill.lean). [Sufficiency](BranchSlotChoose.lean) uses the recovered choice on [tests at these places](BranchSlotRead.lean) and the earlier execution theorem. Both refer to the same relation. |
+| [Direct witness](BranchSlotDirect.lean) | A [one-step path](BranchSlotParent.lean) localizes [each check](BranchSlotSingle.lean). [Substitute](BranchSlotPlace.lean) in the recovered walk by [composition](BranchSlotCompose.lean) and [pullback](BranchSlotPull.lean). [Change the leaves](BranchSlotApply.lean). The [two constructions](BranchSlotExact.lean) share the same bound on alternatives. |
+| [Final alternatives](BranchSlotMinimum.lean) | Singleton inputs force different parent squares. A single recovered orientation realizes the bound. For the [archive task](BranchSlotPinned.lean), the range of the archive supplies the lower and upper bounds. Neither proof uses a length estimate. |
+| [Threshold](BranchSlotThreshold.lean) | [Pad unused steps](BranchSlotPad.lean). At [zero](BranchSlotZero.lean) use [constancy](BranchSlotConstant.lean) and select on the all-off input. For [supplied checks](BranchSlotSupplied.lean) assemble [one test](BranchSlotCheck.lean) from the full indexed support. The [joint conclusion](BranchSlotReturn.lean) supplies the archive, the forced output relation, its checks and its lower bound, and the construction at each candidate depth. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L4324) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -805,3 +810,30 @@ supply a uniform bound on preparing those leaves or on the complete
 transition cost. The first open step for the paper is to justify a
 general admissible scale and show which such preparations and
 readings can be realized within it, including the interfaces.
+
+## Which information must survive a shortcut?
+
+The [new comparison](BranchSlotReturn.lean) starts at the same marked
+unit. All input levels, candidate levels, the doubling row, powers,
+predecessors, orientations and finite selections are supplied on
+the proof side. Parameters of helper lemmas describe the object
+being compared. The final theorem provides the levels and witnesses
+used to establish both directions. Neither a small set of candidates
+nor an ability to recover a witness is asserted by the datum.
+
+The quantified condition on a candidate set only asks whether it
+intersects each nonempty set of answers. It asks for no assignment to
+inputs. The necessity argument may construct a record to prove the
+count. The direct construction for one-step checks uses no such
+argument. The checker audits these dependencies separately. It
+allows a fixed labelling of the leaves and does not claim free
+physical storage, free preparation or an invertible route.
+
+The implication between supplied checks and construction is settled
+for the question allowance alone, and at a common total of at least
+the number of parents. There is no general threshold here for smaller
+positive totals. Choosing these paths and counting only joins and
+binary questions remain restrictions of the comparison. The argument
+has no implication identifying those counts with the intrinsic cost
+of arbitrary sectoral diagrams. No such identification has been
+entered as a hypothesis.
