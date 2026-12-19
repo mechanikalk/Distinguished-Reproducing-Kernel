@@ -1143,6 +1143,66 @@ class Boundary(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Changed conclusion"):
                     check.validate(self.change(root, 2, changed), self.args, self.names)
 
+    def test_common_witness_requires_the_whole_fiber(self):
+        for rule in ("branch_fiber_boolean", "branch_fiber_member", "branch_fiber_criterion"):
+            self.check_missing_link("branch_fiber_common", rule)
+        for rule in ("branch_fiber_common", "branch_carrier_test", "branch_fiber_restrict"):
+            self.check_missing_link("branch_fiber_indexed", rule)
+        for rule in ("branch_fiber_pair", "branch_fiber_opposite", "branch_fiber_compare",
+                     "branch_fiber_common", "branch_fiber_verify", "branch_fiber_boolean"):
+            self.check_missing_link("branch_fiber_cross", rule)
+        self.check_missing_link("branch_fiber_pair", "branch_paired_reading")
+        self.check_missing_link("branch_overlap_example", "branch_omit")
+
+    def test_path_records_keep_both_allowances(self):
+        for rule in ("branch_fiber_post", "branch_gate", "branch_root_level", "branch_fiber_extend"):
+            self.check_missing_link("branch_fiber_split", rule)
+        for rule in ("branch_fiber_split", "branch_report", "rpow_total"):
+            self.check_missing_link("branch_fiber_trace", rule)
+        for rule in ("branch_fiber_decode", "branch_fiber_trace", "branch_fiber_protect",
+                     "branch_fiber_post", "branch_cross_congr"):
+            self.check_missing_link("branch_fiber_exact", rule)
+        for rule in ("branch_fiber_trace", "branch_fiber_protect", "branch_fiber_compare",
+                     "branch_fiber_indexed", "branch_wire_necessary", "branch_fiber_post"):
+            self.check_missing_link("branch_fiber_path", rule)
+
+    def test_common_record_and_candidate_given_are_distinct(self):
+        for theorem, rule in (("branch_fiber_transfer", "branch_fiber_post"),
+                              ("branch_fiber_transfer", "branch_fiber_uniform"),
+                              ("branch_fiber_uniform", "branch_fiber_criterion"),
+                              ("branch_fiber_uniform", "branch_fiber_verify"),
+                              ("branch_fiber_check", "branch_fiber_transfer"),
+                              ("branch_fiber_universal", "branch_fiber_verify"),
+                              ("branch_fiber_rates", "branch_follow"),
+                              ("branch_fiber_rates", "branch_fresh_return"),
+                              ("branch_fiber_separation", "branch_exclusions"),
+                              ("branch_fiber_separation", "branch_common_check")):
+            self.check_missing_link(theorem, rule)
+
+    def test_fiber_comparison_has_live_examples_and_closed_levels(self):
+        for rule in ("branch_fiber_examples", "branch_paired_reading", "branch_crossing"):
+            self.check_missing_link("branch_fiber_collision", rule)
+        for rule in ("branch_uniform_choice", "branch_fiber_universal", "branch_fiber_check",
+                     "branch_fiber_path", "branch_fiber_cross"):
+            self.check_missing_link("branch_fiber_all", rule)
+        for rule in ("branch_orientation", "branch_local_archive", "branch_local_resolve",
+                     "branch_fiber_book", "branch_overlap_example", "branch_fiber_collision",
+                     "branch_fiber_all", "branch_fiber_sharp", "branch_fiber_rates",
+                     "branch_fiber_exact", "branch_fiber_separation"):
+            self.check_missing_link("branch_fiber_return", rule)
+        self.check_missing_link("complexity_return", "branch_fiber_return")
+
+    def test_candidate_order_and_two_allowances_are_locked(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"checksGiven\s+d\s+R\s+m\s+R\s+e\s+e",
+                            r"recoversHit\s+d\s+R\s+m\s+S\s+V\s+\(across\s+Y\)",
+                            r"solvesAt\s+d\s+R\s+m\s+S\s+k\s+h\s+V\s+↔",
+                            r"testRecord\s+d\s+R\s+m\s+S\s+k\s+h\s+c\s+V"):
+                changed, count = re.subn(pattern, r"False → \g<0>", self.data[root][2], count=1)
+                self.assertEqual(count, 1)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

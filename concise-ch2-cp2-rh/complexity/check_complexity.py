@@ -104,7 +104,16 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchWireRecode", "BranchWireLower", "BranchWireTwo", "BranchWireRecover",
     "BranchWireTransfer", "BranchWireSize", "BranchWirePrice", "BranchWireInherit",
     "BranchWireUpper", "BranchWireBinary", "BranchWireCost", "BranchWireRelay",
-    "BranchWireGap", "BranchWireReturn", "BranchReturn")]
+    "BranchWireGap", "BranchWireReturn",
+    "BranchCarrierTest", "BranchFiberPair", "BranchOverlapExample", "BranchFiberBoolean",
+    "BranchFiberMember", "BranchFiberDecode", "BranchFiberCriterion", "BranchFiberCommon",
+    "BranchFiberPost", "BranchFiberVerify", "BranchFiberRestrict", "BranchFiberCompare",
+    "BranchFiberOpposite", "BranchFiberCross", "BranchFiberExtend", "BranchFiberSplit",
+    "BranchFiberTrace", "BranchFiberProtect", "BranchFiberExact", "BranchFiberUniform",
+    "BranchFiberIndexed", "BranchFiberTransfer", "BranchFiberPath", "BranchFiberCheck",
+    "BranchFiberRates", "BranchFiberUniversal", "BranchFiberSeparation", "BranchFiberBook",
+    "BranchFiberExamples", "BranchFiberCollision", "BranchFiberSharp", "BranchFiberAll",
+    "BranchFiberReturn", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -203,6 +212,15 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_wire_transfer", "branch_wire_size", "branch_wire_price", "branch_wire_inherit",
           "branch_wire_upper", "branch_wire_binary", "branch_wire_cost", "branch_wire_relay",
           "branch_wire_gap", "branch_wire_return",
+          "branch_carrier_test", "branch_fiber_pair", "branch_overlap_example", "branch_fiber_boolean",
+          "branch_fiber_member", "branch_fiber_decode", "branch_fiber_criterion", "branch_fiber_common",
+          "branch_fiber_post", "branch_fiber_verify", "branch_fiber_restrict", "branch_fiber_compare",
+          "branch_fiber_opposite", "branch_fiber_cross", "branch_fiber_extend", "branch_fiber_split",
+          "branch_fiber_trace", "branch_fiber_protect", "branch_fiber_exact", "branch_fiber_uniform",
+          "branch_fiber_indexed", "branch_fiber_transfer", "branch_fiber_path", "branch_fiber_check",
+          "branch_fiber_rates", "branch_fiber_universal", "branch_fiber_separation", "branch_fiber_book",
+          "branch_fiber_examples", "branch_fiber_collision", "branch_fiber_sharp", "branch_fiber_all",
+          "branch_fiber_return",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -217,8 +235,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "510296753a43a3ec869d9b93888bc6d42e7468cf5e108caf1e46590cc762db46",
-    MODEL: "b0ac0bf1714c67adb84f3c263e4427f2a2472d8e9043a7cc8b9b4c358d92e438",
+    ENTRY: "d1f6c298d4922463ddd28a468399b7b3b3ebde91b63cd4649bd55a30479e6bba",
+    MODEL: "cd5fa3f59f5202d5858a3539b2cc7630f9580442f9a8fe35ff3d6ebef2cd942a",
 }
 
 
@@ -324,7 +342,13 @@ def driver(stage):
             n == `{NS}branch_wire_digits || n == `{NS}branch_wire_read ||
             n == `{NS}branch_wire_execute || n == `{NS}branch_wire_allow ||
             n == `{NS}branch_wire_cost || n == `{NS}branch_wire_gap ||
-            n == `{NS}branch_wire_relay then
+            n == `{NS}branch_wire_relay ||
+            n == `{NS}branch_fiber_split || n == `{NS}branch_fiber_trace ||
+            n == `{NS}branch_fiber_protect || n == `{NS}branch_fiber_exact ||
+            n == `{NS}branch_fiber_check || n == `{NS}branch_fiber_path ||
+            n == `{NS}branch_fiber_cross || n == `{NS}branch_fiber_transfer ||
+            n == `{NS}branch_fiber_separation || n == `{NS}branch_fiber_rates ||
+            n == `{NS}branch_fiber_all || n == `{NS}branch_fiber_return then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -1028,7 +1052,72 @@ def validate(data, args, names):
                                "branch_wire_digits", "branch_wire_capacity", "branch_wire_size",
                                "branch_positive_power", "branch_last", "branch_root_level",
                                "branch_wire_cost", "branch_wire_exact", "branch_wire_relay"},
-        "complexity_return": {"branch_wire_select", "branch_wire_bit", "branch_wire_history",
+        "branch_fiber_pair": {"branch_paired_reading"},
+        "branch_overlap_example": {"branch_omit", "branch_cut_successor", "branch_table_test",
+                                   "branch_index_level", "branch_negate"},
+        "branch_fiber_decode": {"branch_wire_recover"},
+        "branch_fiber_criterion": {"branch_fiber_decode", "branch_change"},
+        "branch_fiber_common": {"branch_fiber_criterion", "branch_fiber_boolean", "branch_fiber_member"},
+        "branch_fiber_verify": {"branch_change"},
+        "branch_fiber_restrict": {"branch_change"},
+        "branch_fiber_compare": {"branch_last", "branch_paired_reading", "branch_crossing",
+                                 "branch_project", "branch_change", "branch_table_test"},
+        "branch_fiber_cross": {"branch_fiber_compare", "branch_fiber_verify", "branch_paired_reading",
+                               "branch_fiber_restrict", "branch_fiber_boolean", "branch_fiber_opposite",
+                               "branch_fiber_pair", "branch_fiber_common"},
+        "branch_fiber_split": {"branch_fiber_extend", "branch_gate", "branch_change",
+                               "branch_last", "branch_fiber_post", "branch_root_level"},
+        "branch_fiber_trace": {"branch_report", "branch_unit_return", "branch_power_cancel",
+                               "rpow_total", "branch_fiber_split", "branch_level_move"},
+        "branch_fiber_protect": {"branch_fiber_extend", "branch_last", "branch_product_congr",
+                                 "branch_fiber_post", "branch_paired_reading", "branch_root_level",
+                                 "branch_cross_congr"},
+        "branch_fiber_exact": {"branch_fiber_decode", "branch_fiber_post", "branch_fiber_trace",
+                               "branch_fiber_protect", "branch_power_cancel", "branch_product_congr",
+                               "branch_cross_congr"},
+        "branch_fiber_uniform": {"branch_fiber_verify", "branch_fiber_restrict", "branch_fiber_criterion"},
+        "branch_fiber_indexed": {"branch_fiber_restrict", "branch_fiber_common", "branch_carrier_test"},
+        "branch_fiber_transfer": {"branch_wire_necessary", "branch_fiber_uniform", "branch_fiber_post"},
+        "branch_fiber_path": {"branch_fiber_trace", "branch_fiber_protect", "branch_power_cancel",
+                              "branch_wire_necessary", "branch_fiber_compare", "branch_fiber_indexed",
+                              "branch_fiber_post", "branch_product_congr", "branch_cross_congr"},
+        "branch_fiber_check": {"branch_fiber_trace", "branch_fiber_protect", "branch_power_cancel",
+                               "branch_wire_necessary", "branch_fiber_verify", "branch_fiber_post",
+                               "branch_product_congr", "branch_cross_congr", "branch_fiber_transfer"},
+        "branch_fiber_rates": {"branch_fresh_return", "branch_common_check", "branch_follow",
+                               "branch_walk_reads", "branch_fiber_extend", "branch_fiber_post",
+                               "branch_last", "branch_change", "branch_root_level",
+                               "branch_product_congr", "branch_exclusions"},
+        "branch_fiber_universal": {"branch_wire_necessary", "branch_fiber_verify", "branch_fiber_transfer"},
+        "branch_fiber_separation": {"branch_exclusions", "branch_project", "branch_wire_necessary",
+                                    "branch_fiber_verify", "branch_common_check"},
+        "branch_fiber_book": {"branch_fiber_decode", "branch_fiber_post", "branch_change"},
+        "branch_fiber_examples": {"branch_table_test", "branch_change"},
+        "branch_fiber_collision": {"branch_unit_return", "branch_crossing", "branch_root_level",
+                                   "branch_project", "branch_last", "branch_paired_reading",
+                                   "branch_cross_congr", "branch_fiber_examples"},
+        "branch_fiber_all": {"rpow_total", "branch_uniform_choice", "branch_unit_return",
+                             "branch_power_cancel", "branch_fiber_universal", "branch_fiber_transfer",
+                             "branch_fiber_indexed", "branch_fiber_check", "branch_fiber_path",
+                             "branch_fiber_cross"},
+        "branch_fiber_return": {"branch_orientation", "branch_fiber_rates", "branch_fiber_protect",
+                                "rpow_total", "branch_fiber_exact", "branch_unit_return",
+                                "branch_local_archive", "branch_local_resolve", "branch_fiber_book",
+                                "branch_fiber_collision", "branch_power_cancel", "branch_fiber_sharp",
+                                "branch_fiber_separation", "branch_fiber_all", "branch_depth_order",
+                                "branch_overlap_example"},
+        "complexity_return": {"branch_carrier_test", "branch_fiber_pair", "branch_overlap_example",
+                              "branch_fiber_boolean", "branch_fiber_member", "branch_fiber_decode",
+                              "branch_fiber_criterion", "branch_fiber_common", "branch_fiber_post",
+                              "branch_fiber_verify", "branch_fiber_restrict", "branch_fiber_compare",
+                              "branch_fiber_opposite", "branch_fiber_cross", "branch_fiber_extend",
+                              "branch_fiber_split", "branch_fiber_trace", "branch_fiber_protect",
+                              "branch_fiber_exact", "branch_fiber_uniform", "branch_fiber_indexed",
+                              "branch_fiber_transfer", "branch_fiber_path", "branch_fiber_check",
+                              "branch_fiber_rates", "branch_fiber_universal", "branch_fiber_separation",
+                              "branch_fiber_book", "branch_fiber_examples", "branch_fiber_collision",
+                              "branch_fiber_sharp", "branch_fiber_all", "branch_fiber_return",
+                              "branch_wire_select", "branch_wire_bit", "branch_wire_history",
                               "branch_wire_pair", "branch_wire_stable", "branch_wire_agreement",
                               "branch_wire_run", "branch_wire_digits", "branch_wire_read",
                               "branch_wire_capacity", "branch_wire_secure", "branch_wire_execute",
@@ -1389,6 +1478,26 @@ def validate(data, args, names):
                 "branch_wire_capacity", "branch_wire_joint", "branch_wire_cost"}
     require(not cone.intersection(NS + k for k in excluded),
             "Digit separation depends on a particular record or task")
+    # A common witness must come from compatibility of the answers.
+    # The concrete examples and search paths cannot supply it.
+    for name in ("branch_fiber_common", "branch_fiber_pair", "branch_fiber_verify",
+                 "branch_fiber_cross", "branch_fiber_uniform"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_fiber_rates", "branch_fiber_collision", "branch_fiber_all",
+                    "branch_fiber_sharp", "branch_fiber_separation", "branch_overlap_example",
+                    "branch_fiber_trace", "branch_fiber_post", "branch_fresh_return",
+                    "branch_wire_exact", "branch_interleaved_return"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Recovery uses a particular path or example in " + name)
+    # The fixed-allowance record must be formed without assuming a
+    # larger length bound or first computing an archive of all inputs.
+    for name in ("branch_fiber_trace", "branch_fiber_protect", "branch_fiber_exact"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_wire_execute", "branch_wire_full", "branch_wire_exact",
+                    "branch_local_archive", "branch_fiber_book", "branch_run_all",
+                    "branch_fiber_rates", "branch_fiber_common"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Path recording uses an unrestricted length in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)

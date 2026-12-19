@@ -67,6 +67,11 @@ distinctions encoded by a fixed sequence of binary readings. The
 [least signal sizes](BranchWireCost.lean) depend on whether the return
 needs to give one answer, produce a child or support every later check.
 
+For [independently varying candidate and input depths](BranchFiberReturn.lean),
+a common verifier record gives a witness within the same two path
+allowances. Individual checks made with the candidate already supplied
+can require far fewer answers.
+
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
 each terminal, compare its answers after every common return to the
@@ -1992,10 +1997,11 @@ still supply the same witness or checks. Without even one question,
 [the result is constant](BranchFreshStop.lean).
 
 [The five simultaneous minima](BranchFreshReturn.lean) are therefore
-unchanged. The paths protecting each record work here as well. For
-general outputs the equivalence at two fixed allowances above is
-proved for local paths. Its extension to arbitrary additional
-supplied tables at both fixed allowances remains open.
+unchanged. [The final signal can be protected at both fixed
+allowances](BranchFiberExact.lean) even with these extra tables.
+The earlier [local equivalence](BranchLocalExact.lean) also routes
+each intermediate record through the pair. Whether the extra tables
+can always be removed while preserving both allowances remains open.
 
 ## What must survive a round trip?
 
@@ -2116,6 +2122,143 @@ work relates to the scale of the input. The [paper's sectoral question](../../pa
 also needs a justified scale for each family and a comparison across
 all admitted diagrams. Neither geometric face has been identified
 with a complexity class.
+
+## When can a verifier give back a witness?
+
+The [paper's verifier](../../papers/determining-algorithmic-complexity/tex/main.tex#L291)
+receives a candidate. How much of the input has to survive the
+crossing if we have to prepare the record **before** seeing that
+candidate?
+
+[The theorem](BranchFiberReturn.lean) takes $d=2^n$ parents over a
+live base $R$. An input $F$ gives definite answers there. Vary the
+candidate level independently, with $m=2^a$ candidates over any live
+base $S$. Consider a relation $V(F,A)$ between input and candidate.
+The original exclusions are one example. No condition on $V$ enters
+the datum.
+
+[Here is what a verifier on a computed record forces](BranchFiberVerify.lean).
+On the eligible level, each answer is definite and independent of
+candidate names. Inputs agreeing on every parent give the same
+answers. Moreover two inputs yielding the same record have to agree
+on every candidate. These conditions also suffice for a verifier on
+that record. The proof uses a compatible input to describe the answer
+and proves every compatible input agrees. [Restricting to eligible
+candidates](BranchFiberRestrict.lean) leaves other values of the
+relation unconstrained.
+
+### One record or one check at a time?
+
+Fix a total allowance $k$ for combinations and questions and an
+allowance $h$ for questions. Use the flexible paths above, including
+reuse, early stopping and extra supplied tables.
+
+| Requirement | Quantifiers at these allowances |
+| --- | --- |
+| Supplied checks | For each supplied $A$ some path gives its answer. |
+| Common verifier record | One path gives a record supporting a single verifier for every later $A$. |
+| Witness | One path returns an eligible candidate, accepted whenever any candidate is accepted. |
+
+**A common verifier record gives a witness at the same two
+allowances.** Select from the accepted candidates using
+[one rule on the candidate level](BranchUniformChoice.lean).
+Agreement of records forces the same set, hence agreement of the
+choices. The [decoder](BranchFiberDecode.lean) handles every
+representative. The [path transformation](BranchFiberTransfer.lean)
+changes what constant leaves return. It reuses their preceding
+questions and combinations. When no candidate succeeds, the returned
+candidate only has to be eligible.
+
+**Supplied checks alone do not imply this.** For the simultaneous
+exclusions the [actual candidate paths](BranchFiberRates.lean)
+have sharp counts.
+
+| Return | Total | Questions |
+| --- | ---: | ---: |
+| Check a supplied child | $1$ | $1$ |
+| Return a child | $d-1$ | $n$ |
+| Preserve the ability to check any later child | $d$ | $d$ |
+
+At every prescribed answer count $h$, take $n=h+1$. Each supplied
+check still takes one question. No path with $h$ questions returns a
+witness, regardless of the total allowance. A path with $h+1$
+questions does so. The [uniform supplied check](BranchUniformCheck.lean)
+uses the same pair of tables across candidates and levels here. In
+general, the supplied-check condition permits a different path for
+each candidate.
+
+### The common witness test
+
+Consider the inputs giving a particular signal, up to table agreement.
+Call this set its fiber. Ignore failing inputs in the fiber when
+intersecting the sets of successful candidates. If there are no
+successful inputs, every eligible candidate is allowed.
+
+[One decoder exists](BranchFiberIndexed.lean) exactly when each
+realized fiber has a common allowed candidate. This applies to a
+relation with definite, representative-independent answers on the
+levels above and a signal invariant under agreement on all parents,
+with a definite signal comparison. That comparison follows on any
+indexed carrier. To prove sufficiency, [test for a conflicting
+input](BranchFiberMember.lean) in the finite archive. This makes
+membership in the intersection definite. The [selection rule](BranchFiberCommon.lean)
+then works on all these intersections without a premise of choice.
+
+At fixed $k,h$ the [path criterion](BranchFiberPath.lean) is stronger.
+A witness path exists exactly when some path at these allowances
+returns a signal with a common candidate in each fiber. There is no
+additional comparison premise on that signal. [Record its answers](BranchFiberTrace.lean)
+on the level with $2^h$ places. Every new fiber lies inside an old one.
+The record is computed at the original allowances and its agreement
+is testable. The new leaf values can depend on the answers leading to
+the leaf. [Protecting the record](BranchFiberProtect.lean) before
+pairing preserves the criterion. The [same two-allowance result](BranchFiberExact.lean)
+holds for an arbitrary requested output as well. This concerns the
+final return. The work of forming intermediate tables remains a
+separate question.
+
+### Where does the opposite matter?
+
+Suppose the signal before pairing lies on a doubled level and already
+supports every candidate check. [Pairing merges exactly agreement
+and opposition](BranchFiberCompare.lean). The [two return tests](BranchFiberCross.lean)
+now simplify.
+
+* Every check survives exactly when opposite signals give identical
+  sets of acceptable candidates.
+* A witness survives exactly when successful inputs with opposite
+  signals have a candidate in common.
+
+The second test uses the original verification property. In general,
+pairwise intersection is too weak. [Exclude each of the $d$ parents
+in turn](BranchOverlapExample.lean), with $d>2$. Every pair admits
+a common parent, yet no parent works for all of them. Omitting one
+restriction leaves just the parent it excluded, up to agreement.
+
+[One actual collision](BranchFiberCollision.lean) illustrates the
+difference. A full record takes both the unit and its opposite as
+values. They have the same paired reading. Requiring the record
+itself as the unique candidate prevents witness recovery after
+pairing. Also allowing the unit makes a common witness possible.
+Checking the opposite still distinguishes the two inputs.
+
+### What scale has been recovered?
+
+For these finite inputs, [one complete path](BranchFiberUniversal.lean)
+with $d$ questions and $d$ total steps supplies a record for every
+relation satisfying the answer conditions, regardless of candidate
+depth. It can give a witness for each such relation.
+[Requiring the full record as the candidate](BranchFiberSharp.lean)
+forces both counts to be at least $d$. These upper bounds are sharp
+across the relations. Leaf values may differ between relations.
+
+The theorem counts path occurrences. It does not bound the work of
+specifying a relation, filling the leaves, evaluating an arbitrary
+reading, or realizing a bridge. It leaves open whether the datum
+forces a low-cost common record, or a cheaper path with common
+witnesses, from a low-cost supplied verifier in the
+[paper's sense](../../papers/determining-algorithmic-complexity/tex/main.tex#L369).
+The answer counts alone leave the internal P versus NP question open.
 
 ## What can a measurement of a transition distinguish?
 
@@ -2338,9 +2481,9 @@ answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 329 files add 462 theorems and no mathematical definitions. The
-general proof has 3,727 declarations, exactly the 3,266 in the locked
-selection plus 461 named theorems. The [closed example](BranchReturn.lean#L3572)
+The 362 files add 495 theorems and no mathematical definitions. The
+general proof has 3,760 declarations, exactly the 3,266 in the locked
+selection plus 494 named theorems. The [closed example](BranchReturn.lean#L4030)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -2359,7 +2502,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 394 files in a temporary directory under the
+The last command builds the 427 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

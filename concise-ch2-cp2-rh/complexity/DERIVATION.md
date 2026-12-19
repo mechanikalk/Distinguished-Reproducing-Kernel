@@ -223,7 +223,12 @@ where the mathematical inputs enter.
 | Signal representation | [Index matching](BranchWireRecode.lean) preserves and reflects agreement. [Any representative](BranchWireRecover.lean) of the signal admits the same decoder. [One crossing](BranchWireRelay.lean) carries the signal on any large enough indexed collection with a run of the stated length. The level over the unit supplies such a collection. |
 | Exact signal counts | [The lower bounds](BranchWireLower.lean) use agreement closure, single successes, failure and all parent patterns. [Attainment](BranchWireUpper.lean) uses the uniform choice, its tagged report and the archive. [Both binary tasks](BranchWireBinary.lean) take both values. [Transfer to each collection](BranchWirePrice.lean) uses [decoder composition](BranchWireInherit.lean) for the five concrete tasks in [the comparison](BranchWireCost.lean). |
 | Existence at every depth | [The next level](BranchWireGap.lean) supplies a witness task beyond each prescribed answer bound and a path using one more answer. [The full conclusion](BranchWireReturn.lean) constructs the orientation, double, powers, predecessor, child and indexed levels. All use the same marked unit. No supplied collection, scale, decoder, orientation, answer predicate or count is a new argument to `complexity_return`. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L3572) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| Candidate eligibility and presentation | [Verification](BranchFiberVerify.lean) gives definiteness on eligible candidates, invariance under agreement and preservation of all checks by the signal. [Restriction](BranchFiberRestrict.lean) allows unconstrained values elsewhere. [The common selector](BranchUniformChoice.lean) and [the archive](BranchLocalArchive.lean) supply the two independent levels used by [the general comparison](BranchFiberAll.lean). |
+| Common allowed candidates | [Test a conflict](BranchFiberMember.lean) using `branch_local_resolve` and [definite existence](BranchFiberBoolean.lean). [Choice from the intersection](BranchFiberCommon.lean) uses the same derived selector on each signal. [Index comparison](BranchCarrierTest.lean) suffices on any indexed carrier. [A common verifier](BranchFiberUniform.lean) needs no comparison on record values. |
+| Pairing and opposition | [Both comparisons](BranchFiberCompare.lean) come from the doubled level, projection and the opposite. [Resolving the opposite](BranchFiberOpposite.lean) supplies the successful input test required in [the two-sided case](BranchFiberPair.lean). [The two duties](BranchFiberCross.lean) are checked for one signal that supports all candidate checks before pairing. |
+| Fixed allowances | [Relabel leaves](BranchFiberPost.lean), [extend to unreached values](BranchFiberExtend.lean), [record the split](BranchFiberSplit.lean) and [induct on the path](BranchFiberTrace.lean). [The lifted signal](BranchFiberProtect.lean) crosses intact. [Record exactness](BranchFiberExact.lean), [witness paths](BranchFiberPath.lean) and [common checks](BranchFiberCheck.lean) preserve both allowances, even with extra supplies. |
+| Attainment and limits | [The flexible paths](BranchFreshReturn.lean) supply [actual candidate returns](BranchFiberRates.lean). [One complete record](BranchFiberBook.lean) realizes [all eligible relations](BranchFiberUniversal.lean) with relation-specific leaf assignments. [Pinning the entire record](BranchFiberSharp.lean) attains both bounds. [Exclusions](BranchFiberSeparation.lean), [the two opposite values](BranchFiberCollision.lean) and [the deleted restrictions](BranchOverlapExample.lean) test three different implications. [The conclusion](BranchFiberReturn.lean) supplies the levels, orientation, archive and selection rules. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L4030) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -752,8 +757,9 @@ supplied form with each entry fixed by an available table. Assigning
 them zero steps is a relaxation for the lower bounds. The comparison
 does not assume that the geometry makes these operations free. The
 total allowance alone still has the direct description. For the five
-specified tasks both minima still hold, without claiming a general
-two-allowance equivalence for this further relaxation.
+specified tasks both minima still hold. [Recording at both fixed
+allowances](BranchFiberTrace.lean) keeps the extra supplies in the
+path. It does not remove them or assign them an intrinsic expense.
 
 ## What the signal counts measure
 
@@ -777,3 +783,25 @@ $d-1+h$. The preparation theorem concerns paths that prepare a
 record before questioning it. A lower bound on all intrinsic work,
 a general internal complexity classification and external
 identifications remain open.
+
+## Which verifier is being compared?
+
+The [general statement](BranchFiberReturn.lean) permits independent
+candidate and parent depths. Its relation laws are conclusions about
+what a computed verifier can check, with a converse construction.
+The hypothesis of having a common verifier record is used only when
+that record is under examination. One such record is constructed for
+every eligible relation. A record with the bounds of the supplied
+checks is **not** assumed. The exclusion family shows why the two
+requirements differ.
+
+The intersection test concerns simultaneous recovery at every actual
+record value. Equality means agreement at each entry. A selection
+on a finite level comes from the same marked solution. No comparison
+of arbitrary functions by Lean equality and no choice principle is
+used. The path proof preserves the two numerical allowances, with
+different constant values permitted at different leaves. It does not
+supply a uniform bound on preparing those leaves or on the complete
+transition cost. The first open step for the paper is to justify a
+general admissible scale and show which such preparations and
+readings can be realized within it, including the interfaces.
