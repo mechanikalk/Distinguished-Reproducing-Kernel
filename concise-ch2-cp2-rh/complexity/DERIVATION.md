@@ -199,7 +199,15 @@ where the mathematical inputs enter.
 | [Prefix](BranchSupportPrefix.lean) and [construction](BranchCheckPath.lean) | The two possible restrictions at the newest parent are stable and definite. Induction gives both paths for the same result. Apply this to the paired output of the all-answer product, which also supplies a terminal. |
 | [Opposite records](BranchFullOpposite.lean), [disagreement](BranchCheckDifference.lean) and [loss](BranchCheckRecord.lean) | Positivity of the parent count provides a predecessor even at the first depth. Directed differences supply an actual disputed terminal for every opposite pair. All-off has no passing terminal and its opposite does. |
 | [Oriented child](BranchProtectRecord.lean) and [joint result](BranchVerificationReturn.lean) | Construct the doubled count and successor depth, a live unit and a path attaining the bound. Every shortest path preserving the checks has a record to which the loss and recovery statements apply. The child uses the old record alone. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L2416) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [Two allowances](BranchRunBound.lean) and [the chosen path](BranchRunBundle.lean) | Both upper bounds may have slack at a constant leaf. Repeat a definite constant answer for the question history and an available table for unused places in the support comparison. Substitution handles any number of uses of a combined result. |
+| [From tables to parents](BranchRunSupport.lean) and [joint lower bounds](BranchRunLower.lean) | A parent obtained from the level indexing makes the initial family inhabited. The earlier certificate at total rejection and the history comparison bound the two counts separately. To keep all later checks use the larger history bound. No attaining walk is needed. |
+| [Changing count representatives](BranchRunRow.lean), [prepending products](BranchRunAppend.lean) and [choosing a continuation](BranchRunSplit.lean) | Join sequences may extend the available family while preserving earlier results. Sum the length of the sequence and the length of one continuation with its question by the recovered successor law. |
+| [Products of subtrees](BranchWalkJoins.lean) and [their returned entries](BranchRunGate.lean) | Restrict the ambient input to the two halves. The first product is built from its own parents and its paired unit entry agrees with the actual question. |
+| [The final answer](BranchRunLeaf.lean), [its transport](BranchReportFork.lean) and [the walk](BranchRunWalk.lean) | The same guiding answer leads to both the chosen parent and the report. The second uses a single additional question at the leaf. The report rule is supplied by the selected orientation. |
+| [Nonconstant answers](BranchRunNonconstant.lean), [one question](BranchRunOne.lean), [a supplied terminal](BranchRunCheck.lean) and [existence](BranchRunDecision.lean) | The unit and a live mark carry a definite answer. Constant and singleton inputs realize the two outcomes. For existence the whole product precedes its one question. |
+| [Equality of the exact counts](BranchRunEqual.lean), [scans](BranchRunScan.lean) and [later checks](BranchRunAll.lean) | With equal exact counts a combination is impossible. Conversely the live table of a scan is determined by one parent. Apply this to the earlier construction retaining every check. |
+| [Mixed paths](BranchInterleavedReturn.lean) and [paired questions](BranchRunRoute.lean) | Construct the counts and a live case from the original unit. The walk produces the terminal itself. For arbitrary questions, availability is closed under readings of a single available table. The resulting recoding preserves both counts without proving that evaluating the reading is cheap. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L2712) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -700,3 +708,15 @@ witness construction. The one extra level before pairing is a
 geometric condition on records over the unit. No comparison here
 charges for the work inside an arbitrary binary question or for
 computing a recovery predicate.
+
+The mixed path comparison counts combinations together with guiding
+questions, and counts the questions separately. The lower bounds
+allow early termination. The upper bounds use one path construction
+per task for both counts, including the joint report whose actual
+terminal passes on every positive input. Three features of the
+comparison remain relevant to any broader claim. Initial tables
+depend on one parent each, individual combinations and readings
+respect agreement on the entire family, and path selection ends at
+a constant table. These are the scope of the comparison. No premise
+says that every sectoral route must have this form, that a reading
+takes one unit of work, or that these two counts determine entropy.

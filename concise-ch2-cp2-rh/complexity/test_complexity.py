@@ -936,6 +936,71 @@ class Boundary(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Changed conclusion"):
                     check.validate(self.change(root, 2, changed), self.args, self.names)
 
+    def test_mixed_paths_trace_the_chosen_continuation_and_account_for_reuse(self):
+        for theorem, rule in (("branch_run_bundle", "branch_reuse_bundle"),
+                              ("branch_run_bundle", "rc_induct"),
+                              ("branch_run_bound", "rc_null"),
+                              ("branch_run_support", "branch_run_bundle"),
+                              ("branch_run_support", "branch_bundle_support"),
+                              ("branch_run_lower", "branch_run_support"),
+                              ("branch_run_lower", "branch_certificate_depth"),
+                              ("branch_run_lower", "branch_question_depth"),
+                              ("branch_run_lower", "branch_check_depth"),
+                              ("branch_run_lower", "branch_index_level"),
+                              ("branch_run_nonconstant", "branch_lower")):
+            self.check_missing_link(theorem, rule)
+
+    def test_mixed_path_lower_bounds_precede_the_constructions(self):
+        for theorem in ("branch_run_bundle", "branch_run_support", "branch_run_lower",
+                        "branch_run_nonconstant"):
+            used = check.lock.closure(self.data, check.NS + theorem)
+            for rule in ("branch_run_split", "branch_run_gate", "branch_run_walk",
+                         "branch_run_one", "branch_run_route", "branch_walk_joins",
+                         "branch_run_leaf", "branch_interleaved_return"):
+                self.assertNotIn(check.NS + rule, used)
+
+    def test_the_subtree_product_is_built_before_its_question(self):
+        for theorem, rule in (("branch_walk_joins", "branch_join_two"),
+                              ("branch_walk_joins", "branch_two_halves"),
+                              ("branch_run_append", "rc_add_step"),
+                              ("branch_run_split", "branch_run_append"),
+                              ("branch_run_split", "branch_run_row"),
+                              ("branch_run_gate", "branch_read_empty"),
+                              ("branch_run_gate", "branch_paired_unit"),
+                              ("branch_run_walk", "branch_walk_joins"),
+                              ("branch_run_walk", "branch_run_gate"),
+                              ("branch_run_walk", "branch_run_leaf"),
+                              ("branch_run_walk", "branch_report_fork"),
+                              ("branch_run_walk", "branch_run_split")):
+            self.check_missing_link(theorem, rule)
+
+    def test_the_same_counts_survive_paired_questions(self):
+        for theorem, rule in (("branch_run_route", "branch_unit_bit"),
+                              ("branch_run_route", "branch_paired_unit"),
+                              ("branch_run_check", "branch_run_one"),
+                              ("branch_run_decision", "branch_run_one"),
+                              ("branch_run_decision", "branch_run_lower"),
+                              ("branch_run_equal", "branch_table_read"),
+                              ("branch_run_scan", "branch_run_equal"),
+                              ("branch_run_all", "branch_run_scan"),
+                              ("branch_run_all", "branch_check_path")):
+            self.check_missing_link(theorem, rule)
+        for rule in ("branch_unit_return", "branch_run_lower", "branch_run_walk",
+                     "branch_run_check", "branch_run_decision", "branch_run_all",
+                     "branch_report_return"):
+            self.check_missing_link("branch_interleaved_return", rule)
+
+    def test_mixed_paths_cannot_be_added_as_premises(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"routed\s+d\s+R\s+k\s+h\s+\(initial\s+d\s+R\)\s+W",
+                            r"runs\s+d\s+R\s+p\s+n\s+\(initial\s+d\s+R\)\s+Y",
+                            r"runs\s+d\s+R\s+d\s+j\s+\(initial\s+d\s+R\)\s+\(report\s+name\s+Y\)"):
+                old = self.data[root][2]
+                changed, count = re.subn(pattern, r"False → \g<0>", old)
+                self.assertEqual(count, 1)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

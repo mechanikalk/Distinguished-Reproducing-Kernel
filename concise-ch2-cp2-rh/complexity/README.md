@@ -79,8 +79,9 @@ reading**. Fix a candidate one split below a family of $2^n$ parents. Vary which
 unit-row entries are forbidden. The least information needed to check
 the candidate concerns its one parent. A uniform witness rule must
 retain at least $2^n-1$ parents. Existence requires all $2^n$.
-These counts measure dependence on the supplied prohibitions. They
-do not count operations.
+These counts measure dependence on the supplied prohibitions.
+[Interleaving products and guiding questions](BranchInterleavedReturn.lean)
+gives a separate comparison of the paths that use those answers.
 
 [Can a whole row combine all the answers?](BranchReturn.lean#L850)
 A comparison of complete rows detects the absence of a passing
@@ -1725,6 +1726,127 @@ require every crossing to use the levels over the unit. It also
 distinguishes preserving all later checks from deciding whether a
 pass exists or constructing a single witness.
 
+## Can different questions lead to different products?
+
+Consider the same $d=2^n$ parent answers and the same simultaneous
+prohibitions. A path can form a table from two available tables,
+ask a question about one available table, then use that answer to
+decide **which table to form next**. Prior tables remain available
+in both continuations. This permits both reuse and different work
+in the two branches.
+
+There are two counts on a path. The first counts all combinations
+and guiding questions. The second counts just the guiding questions.
+They count occurrences in the diagram. No ratio of the costs of the
+two operations is assumed.
+
+[The joint result](BranchInterleavedReturn.lean#L130) gives both
+minima together. Each row has one construction attaining both
+entries. The lower bounds also hold if different paths stop early.
+
+| Required result | Combinations and questions together | Questions |
+| --- | ---: | ---: |
+| Check a supplied terminal | $1$ | $1$ |
+| Decide whether any terminal passes | $d$ | $1$ |
+| Supply a witness when possible | $d-1$ | $n$ |
+| Supply a witness and distinguish failure | $d$ | $n+1$ |
+| Preserve every later check | $d$ | $d$ |
+
+For example, with eight parents the witness path combines three
+times to form the first product of four parents, then asks one
+question. In the chosen half it combines once to form the next
+product of two and asks again. The last question uses a single
+parent. The path has four combinations and three questions. One
+further question gives a terminal report that also distinguishes
+failure. The one-question decision combines seven times before
+asking whether the whole product has an empty set of passes.
+
+### Which paths are compared?
+
+The [two path clauses](BranchReturn.lean#L2156) start from any table
+determined by one parent. This includes each supplied table passing
+the earlier entry test. A combination may be **any** table determined
+by the two arguments. A question may be any definite binary result
+determined by one available table. Dependence is required over all
+definite inputs on the given family, including at nodes reached only
+on some of those inputs.
+
+Each leaf returns a fixed table. To select between two different
+returns, the path must ask a question. The earlier comparison of
+[products alone](BranchJoinExact.lean) permits returning a stored
+table directly. This explains why a one-question decision here
+counts a final question after the product has already been formed.
+
+The exact construction uses both counts in full. For the lower
+bounds, a constant leaf can leave any amounts of the two allowances
+unused. In particular the two continuations after a question can
+have different lengths. [Exact paths satisfy these bounds](BranchRunBound.lean).
+When comparing upper bounds, subtracting one from the other need
+not give the number of combinations on any one path.
+
+### A necessary comparison at each input
+
+[Fix one input and follow its answers backward](BranchRunBundle.lean).
+At each question, retain the table that fixed its answer and the
+tables required by the chosen continuation. Agreement on those
+tables forces the same answer, hence the same continuation and the
+same output. Undo a combination using the earlier substitution
+for shared results. This adds at most one place, no matter how
+often the new table was used. Unused places at a constant leaf can
+repeat an available table. Dropping the combinations instead gives
+a sequence of binary questions, with a constant answer available
+for any unused depth.
+
+[Collect the parents](BranchRunSupport.lean) of the remaining tables.
+At total rejection the input differing just at an omitted parent
+would return the same result. To supply a witness, at most the one
+parent of the fallback witness may be omitted. To distinguish
+failure, none can be omitted. Independently, the history of guiding
+answers must distinguish the singleton inputs for a witness and one
+additional case for failure. [These two arguments](BranchRunLower.lean)
+apply to the same output and allow the continuations to use different
+tables. A [nonconstant answer](BranchRunNonconstant.lean) requires a
+question, even with an arbitrary supply of tables.
+
+### Attaining the two bounds on a single path
+
+[Form the product of one half](BranchWalkJoins.lean) using only its
+parents. [Append the question](BranchRunSplit.lean) about the
+[paired unit entry of that product](BranchRunGate.lean). At each
+split with $2k$ parents, this takes $k-1$ combinations and one
+question before entering the chosen half. The other continuation
+contributes nothing to this path. [The walk](BranchRunWalk.lean)
+therefore gives a witness with $d-1$ steps including $n$ questions.
+At a single parent both counts are zero. [The final question](BranchRunLeaf.lean)
+chooses which child to return. The resulting terminal itself passes
+exactly when any terminal passes. Its paired return recovers the
+chosen parent.
+
+[A supplied terminal](BranchRunCheck.lean) uses its parent directly.
+[The decision](BranchRunDecision.lean) uses the full product and a
+single question. When all later checks are required, the previously
+proved history bound requires $d$ questions. [That bound is attained](BranchRunAll.lean)
+without combinations. On an inhabited level, [exact paths using only
+questions](BranchRunScan.lean) give precisely the earlier scans
+through the paired reading.
+
+### Can all the questions go through the two coordinates?
+
+[Yes, at the same two exact counts](BranchRunRoute.lean). Whenever
+a table is available, every reading determined by that table is
+also available under these clauses. Encode a question's two answers
+on the fixed live pair, then take its paired unit entry. Conversely
+each such entry is a question about one available table. This
+preserves the branch structure and result.
+
+The last conversion uses the answer to form its two-valued table.
+It gives no independent bound on obtaining that answer. The witness
+walk has the stronger property that the guiding entry comes from
+the actual subtree product. The bounds leave open the work inside
+a reading, the cost of the interfaces and which supports must be
+used by an arbitrary construction. They do not select the low-cost
+scale of the paper.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -1946,9 +2068,9 @@ answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 240 files add 373 theorems and no mathematical definitions. The
-general proof has 3,638 declarations, exactly the 3,266 in the locked
-selection plus 372 named theorems. The [closed example](BranchReturn.lean#L2416)
+The 261 files add 394 theorems and no mathematical definitions. The
+general proof has 3,659 declarations, exactly the 3,266 in the locked
+selection plus 393 named theorems. The [closed example](BranchReturn.lean#L2712)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -1967,7 +2089,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 305 files in a temporary directory under the
+The last command builds the 326 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at
