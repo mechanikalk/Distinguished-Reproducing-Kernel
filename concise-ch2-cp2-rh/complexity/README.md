@@ -107,6 +107,16 @@ unrestricted. On the all-rejecting input the products supplying the
 first $n$ answers together use $2^n-1$ different parents. The last
 answer checks the remaining parent.
 
+[What can one crossing actually read?](BranchReturn.lean#L1600)
+Let each entry of the input table depend on one parent answer.
+The parent may vary with the entry and with the input. If the table
+always has the original views or is blank, **one fixed parent
+determines the whole table**. Every definite reading of such a
+table can be realized on a live input by pairing and crossing back.
+With both conditions at each step, [exact depth](BranchReturn.lean#L1643)
+is **$2^n-1$** for a witness and **$2^n$** even for failure alone.
+The product used above shows why the entry condition needs checking.
+
 **The internal P versus NP question stays open.** The depth and
 parent counts answer different questions. A general law relating
 them to intrinsic cost remains to be derived.
@@ -1336,6 +1346,136 @@ parents underlying those answers on total rejection grows with the
 whole family. No step assigns a unit cost to a whole-row comparison
 or proves that its inputs must be produced by visiting them separately.
 
+## Can a single crossing combine separate parent answers?
+
+Fix the same $d=2^n$ parents above $R$. An input $F$ assigns a
+definite answer to each parent, unchanged under agreement of tables.
+Let $W(F)$ be the table offered for a return. Test two requirements
+on this **same** map.
+
+* The [entry test](BranchReturn.lean#L1478) asks, for each $F,i,j$,
+  whether there is a parent $A$ such that every $G$ agreeing with
+  $F$ at $A$ gives the same entry at $(i,j)$. No rule for finding
+  $A$ is assumed. Different entries and different inputs may use
+  different parents.
+* The [supplied form](../polarization/RHPolarSelection.lean#L46)
+  asks whether $W(F)$ has the original views or is blank, for
+  every $F$. This is a condition on the shape of a table. It does
+  not imply that the table solves any particular return equation.
+
+### How can one parent work for every entry?
+
+[First fix one entry](BranchFixedCoordinate.lean). Choose the
+parent $A$ that fixes its answer when all parents reject. At any
+other input, either $A$ still fixes that entry or a different
+parent $B$ does. In the latter case turn $A$ off, preserving $B$.
+Both descriptions now apply to the modified input. Thus the
+entry already has its original all-rejecting value. Comparing
+two inputs agreeing at $A$ proves that $A$ works everywhere for
+this entry.
+
+[Now compare different entries](BranchSuppliedCells.lean). Suppose
+one endpoint, all on or all off, gives a live table. Choose a
+positive contact there. Its parent $A$ preserves the contact and
+hence the whole table by [identification](BranchScale.lean).
+For an entry controlled by a different $B$, force $A$ to its
+endpoint value while leaving $B$ unchanged. The entry keeps its
+value but must now equal the endpoint entry. Such an entry is
+constant. If both endpoints give blank tables then every entry
+is blank, since it agrees with one of the endpoints. This also
+explains why permitting blank tables does not evade the result.
+
+The [converse and explicit construction](BranchTableSwitch.lean)
+give the actual table at every input. Fix the tables obtained
+at the two endpoints in advance. Select the first when $F(A)$
+holds and the second otherwise. This reproduces $W(F)$ entry by
+entry. For a definite reading determined by $A$, the [unit table
+and the first doubling mark](BranchUnitBit.lean) provide live
+representatives for the two answer values.
+
+### What comes back through the two coordinates?
+
+Write $C$ for crossing both coordinates to their opposites, and
+$P(U)=U\star C(U)$ for pairing. For every live $U$ the [joint
+reading](BranchPairedUnit.lean) gives
+
+$$
+ C(P(U)) = U\star U, \qquad
+ C(P(U))(e,e) \iff (U\star(Q\star U))(e,e).
+$$
+
+The table $P(U)$ is live. Thus the comparison after crossing back
+and the original two-sided unit query read the same bit. [Any
+definite reading](BranchTableRead.lean) that respects agreement of
+the whole supplied table can be realized this way under the entry
+test. All these descriptions are equivalent to dependence on one
+fixed parent. Realizing the bit may require a different live table.
+Pairing the original table can identify two orientations of a witness.
+
+[Compare two ways of answering whether every parent rejects](BranchCompareInputs.lean).
+Both use the same query at the same unit, for the same inputs.
+
+| Input to the query | Passes the entry test | Has the supplied form |
+| --- | --- | --- |
+| Pool of passing contacts over $Q$ | Always | Exactly on total rejection |
+| Product of live factors | Exactly at depth zero | Always |
+
+The [pool](BranchOverlayLocal.lean) either keeps a reference entry
+or tests the square of one eligible target. The product composes
+several such local decisions. After a split there is no third
+representation satisfying both requirements and answering this
+question on every input. [A singleton away from any proposed
+parent](BranchEmptyFixed.lean) distinguishes it from total rejection.
+
+### How many of these crossings are needed?
+
+For the [paper's verification question](../../papers/determining-algorithmic-complexity/tex/main.tex#L291),
+fix an eligible terminal $U$ at the next depth. Its [square](BranchProjection.lean#L50)
+is a parent $A$. The [exclusion identity](BranchExclusions.lean#L91)
+says that $U$ passes exactly when $F(A)$ holds. The [parent query](BranchScanPrefix.lean#L89)
+and [paired realization](BranchPairedUnit.lean#L55) therefore give
+one crossing for this check. Eligibility is fixed here. This says
+nothing about validating arbitrary proposed tables or the work of
+forming the presentation of the input.
+
+[At each step](BranchScanCross.lean), take a definite binary reading
+of a table meeting both requirements. Its answer may determine the
+next comparison. Early stops are allowed. The depth bounds the number
+of successive comparisons.
+Converting a whole-table reading to the paired comparison preserves
+the output and this bound in both directions.
+
+| Task on the same $d$ parents | Least depth with both requirements |
+| --- | --- |
+| Produce a terminal whenever possible | $d-1$ |
+| Detect failure, even without producing a witness | $d$ |
+| Produce a terminal and distinguish failure | $d$ |
+
+[Follow total rejection](BranchScanSupport.lean). At each step
+[include the one controlling parent](BranchExtendSupport.lean)
+only if it is new. Changing answers outside this set leaves the
+result unchanged. [A witness](BranchCertificateDepth.lean) allows
+one omission, its fallback parent. [Failure alone](BranchScanFailure.lean)
+allows none, since turning on a missing parent must change the result.
+
+For attainment, [add parents one at a time](BranchScanPrefix.lean)
+in the recovered indexing. With [one omitted](BranchScanWitness.lean),
+use that parent as the fallback. With [all included](BranchScanReport.lean),
+return the positive tag of a passing parent on success and the
+opposite tag of the fallback parent on failure. Squaring
+recovers the parent on any agreeing representative. The same report
+therefore handles both requirements, including when $d=1$.
+
+The [joint theorem](BranchScanReturn.lean) transfers the bounds
+and both constructions back to the simultaneous prohibitions
+`forbid d R F`. The entry test is the choice under examination. It
+holds for the elementary factors and fails for the composed product
+above at positive depth. A law that forced the test on every
+intermediate would exclude a construction already present in the
+datum. What remains is to determine which compositions can share
+the work of obtaining the parent answers and what the datum forces
+for those compositions.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -1557,9 +1697,9 @@ answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 178 files add 311 theorems and no mathematical definitions. The
-general proof has 3,576 declarations, exactly the 3,266 in the locked
-selection plus 310 named theorems. The [closed example](BranchReturn.lean#L1677)
+The 196 files add 329 theorems and no mathematical definitions. The
+general proof has 3,594 declarations, exactly the 3,266 in the locked
+selection plus 328 named theorems. The [closed example](BranchReturn.lean#L1890)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -1578,7 +1718,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 243 files in a temporary directory under the
+The last command builds the 261 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

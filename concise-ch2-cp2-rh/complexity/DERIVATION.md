@@ -170,7 +170,15 @@ where the mathematical inputs enter.
 | [Size](BranchReportSize.lean) and [return](BranchReportReturn.lean) | Singleton inputs realize all parents. All failing inputs have the same report. Pairing and crossing back recovers the chosen parent. The terminal condition is checked against the original simultaneous prohibitions. |
 | [Exchange boundary](BranchReportExchange.lean) | The all-passing input shares its report with the singleton it chooses. If the exchange law held, separation would force all parents to agree. The converse at depth zero uses one factor, and the level count rules out every positive depth. |
 | [Joint result](BranchAdaptiveReturn.lean) | Witness production from any output is transferred to parent choice. The lower bounds apply to all such outputs with the stated observations. One constructed walk supplies both upper bounds, the parent sets, and the reports before and after pairing. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L1677) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [Local answers](BranchFixedCoordinate.lean) and [one supplied table](BranchSuppliedCells.lean) | The two modifications of one answer preserve all other parents. Compare the all-off certificate with a candidate at another input, then pin the supplied table at a positive endpoint contact. Handle two blank endpoints directly. No simultaneous selection of parents is required. |
+| [Definite readings](BranchTableRead.lean) and [the unit](BranchUnitBit.lean) | The unit and the first doubling mark are recovered live tables with opposite answers under the literal unit query. Prove both realization and the necessary dependence on a single parent. |
+| [The paired comparison](BranchPairedUnit.lean) and [the two endpoints](BranchTableSwitch.lean) | Crossing back recovers the square. The two endpoint tables are fixed before the variable input. Gating them by one parent reproduces the original table. The unit and crossed readings are checked on that same gate. |
+| [Pool entries](BranchOverlayLocal.lean) and [the two constructions](BranchCompareInputs.lean) | The square of each eligible target supplies its parent. The original pool and the live product give the same emptiness answer. The [singleton test](BranchEmptyFixed.lean) and index comparison establish the exact depth-zero boundary. |
+| [Successive crossings](BranchScanCross.lean) and [support](BranchScanSupport.lean) | Convert each test in both directions without changing its two continuations. Follow the all-off input. [Add a parent](BranchExtendSupport.lean) only when its agreement class is new. This gives an indexed support within the depth. |
+| [Witness bound](BranchCertificateDepth.lean) and [failure bound](BranchScanFailure.lean) | Use a singleton at each unvisited parent. A witness permits at most one omission. Separation from the all-off output requires every parent even in the absence of a decoder. The lower bounds use no premise supplying a scan or a product construction. |
+| [Prefixes](BranchScanPrefix.lean), [fallback](BranchScanWitness.lean) and [tagged output](BranchScanReport.lean) | Recover a prefix chain. Use the newly included parent at each step. Stop before the final parent for witness production, or include it and recover the tag by comparing roots. The tagged output is live for both answers. |
+| [Exact depths](BranchScanReturn.lean) | Recover the doubled unit, every power, its predecessor and the next doubled family. Apply both depth bounds and both constructions to the same exclusions. The witness theorem uses the previously proved equivalence with parent choice. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L1890) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -447,6 +455,36 @@ as a reversible table would need a further proof.
   [The joint theorem](BranchReturn.lean#L1439) supplies the labels,
   both depth scales, the walk and all its outputs from the one datum.
 
+The [entry condition](BranchReturn.lean#L1478) is a test of a map, with
+the parent quantified **after** the input and the entry. `fixedAt`
+and `localAt` compare whole outputs for all inputs and for one
+input respectively. `supplied` asks for the disjunction from the
+original return. `viaTable` asks if a definite answer factors through
+agreement of a supplied table satisfying the entry condition.
+`usesOne`, `viaUnit`, `viaPair` and `viaGate` test, respectively,
+a common parent, a live table read at the unit, a live table read
+after crossing back and the explicit choice between two fixed live
+tables. The proof relates the tests in both directions for definite
+answers. The [comparison](BranchCompareInputs.lean) constructs the
+relevant definite answer and the two competing representations.
+For verification of an eligible terminal, [projection](BranchProjection.lean#L50)
+supplies its parent. The [exclusions](BranchExclusions.lean#L91)
+identify passing with the parent's answer. Its definiteness follows
+from the input test. The [single-parent case](BranchScanPrefix.lean#L89)
+then applies to this parent. The eligibility of a proposed witness
+is a domain restriction in this application.
+
+`scans` and `returnsViaPair` close constant results under successive
+binary comparisons of the indicated kind. The depth is a bound, so
+a constant result needs no further comparison at any remaining depth.
+The closure uses the same inherited quantification over predicates
+as the earlier branch arguments. A depth bound does not enter the
+datum. The [joint theorem](BranchReturn.lean#L1643) constructs routes
+attaining both bounds and compares every route of these forms with
+them. It includes the zero depth, the live unit input and every live
+base table. The entry condition has not been imposed on arbitrary
+operations in the solution.
+
 The [earlier iteration](../RHRepeatBranches.lean) and
 [axis count arithmetic](../RHWhole.lean) guided the comparison.
 Their extra imports and definitions are absent from this package.
@@ -595,8 +633,12 @@ and witness recovery. For a single product of local factors the
 distinctions required of its output are now determined. Allowing a
 binary reading to choose a continuation now gives exact bounds on
 the number of guiding answers and on which parent answers must
-remain fixed on the rejecting path. The missing implication is
-whether obtaining those guiding answers intrinsically requires
-separate returns to the underlying parents, or a shared comparison
-can supply them with less branching. No rule equating either count
-to a low sectoral cost has been assumed.
+remain fixed on the rejecting path. A single supplied table whose
+individual entries only need one parent cannot combine several
+answers even through the two-coordinate crossing. With both requirements
+on each comparison, the exact depths are $d-1$ for a witness and $d$
+for failure or a joint report. The live product violates the entry
+condition once the family splits. What remains open is how to derive
+a common accounting for obtaining and combining its factors, including
+possible sharing between comparisons. No premise equates one crossing,
+one parent or one composition with an intrinsic unit of cost.

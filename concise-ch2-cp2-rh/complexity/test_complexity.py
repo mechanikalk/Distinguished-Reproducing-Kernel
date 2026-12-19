@@ -749,6 +749,68 @@ class Boundary(unittest.TestCase):
                          "branch_report_size"):
                 self.assertNotIn(check.NS + rule, cone)
 
+    def test_local_entries_must_be_reconciled_on_one_table(self):
+        for theorem, rule in (("branch_fixed_coordinate", "branch_set_answer"),
+                              ("branch_supplied_cells", "branch_fixed_coordinate"),
+                              ("branch_supplied_cells", "branch_identify"),
+                              ("branch_supplied_cells", "branch_set_answer"),
+                              ("branch_table_read", "branch_supplied_cells"),
+                              ("branch_table_read", "branch_unit_bit"),
+                              ("branch_unit_bit", "branch_query"),
+                              ("branch_paired_unit", "branch_paired_reading"),
+                              ("branch_paired_unit", "branch_table_read"),
+                              ("branch_table_switch", "branch_gate"),
+                              ("branch_table_switch", "branch_supplied_cells"),
+                              ("branch_table_switch", "branch_paired_unit")):
+            self.check_missing_link(theorem, rule)
+
+    def test_comparison_uses_both_representations(self):
+        for rule in ("branch_live_product", "branch_read_empty", "branch_table_read",
+                     "branch_empty_fixed", "branch_overlay_local_cells", "branch_overlay_return",
+                     "branch_exclusions"):
+            self.check_missing_link("branch_compare_inputs", rule)
+        self.check_missing_link("branch_overlay_local_cells", "branch_project")
+        self.check_missing_link("branch_empty_fixed", "branch_size_mono")
+
+    def test_scan_requires_bounds_and_attainment(self):
+        for theorem, rule in (("branch_scan_support", "branch_table_read"),
+                              ("branch_scan_support", "branch_extend_support"),
+                              ("branch_extend_support", "branch_insert"),
+                              ("branch_certificate_depth", "branch_required_reads"),
+                              ("branch_certificate_depth", "branch_omit"),
+                              ("branch_scan_failure", "branch_scan_support"),
+                              ("branch_scan_failure", "branch_index_level"),
+                              ("branch_scan_prefix", "branch_table_read"),
+                              ("branch_scan_prefix", "branch_gate"),
+                              ("branch_scan_witness", "branch_scan_prefix"),
+                              ("branch_scan_report", "branch_scan_prefix"),
+                              ("branch_scan_report", "branch_report"),
+                              ("branch_scan_cross", "branch_paired_unit")):
+            self.check_missing_link(theorem, rule)
+        for rule in ("branch_scan_witness", "branch_scan_report", "branch_scan_cross",
+                     "branch_compare_inputs", "branch_scan_failure", "branch_certificate_depth",
+                     "branch_lift_output"):
+            self.check_missing_link("branch_scan_return", rule)
+
+    def test_no_precomputed_choice_in_single_comparison_or_lower_bounds(self):
+        for theorem in ("branch_supplied_cells", "branch_table_read", "branch_scan_support",
+                        "branch_certificate_depth", "branch_scan_failure", "branch_paired_unit"):
+            cone = check.lock.closure(self.data, check.NS + theorem)
+            for rule in ("branch_input_chain", "branch_scan_prefix", "branch_scan_report",
+                         "branch_live_product", "branch_uniform_choice", "branch_walk",
+                         "branch_adaptive_return", "branch_decision"):
+                self.assertNotIn(check.NS + rule, cone)
+
+    def test_scan_cannot_assume_a_gate_or_an_existing_route(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"viaPair\s+d\s+R\s+B\s+↔\s+viaGate\s+d\s+R\s+B",
+                            r"returnsViaPair\s+d\s+R\s+d\s+W"):
+                before = self.data[root][2]
+                changed, count = re.subn(pattern, r"False → \g<0>", before)
+                self.assertEqual(count, 1)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

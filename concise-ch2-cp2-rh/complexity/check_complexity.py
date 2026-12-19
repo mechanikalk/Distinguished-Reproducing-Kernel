@@ -63,7 +63,12 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchHistorySize", "BranchQuestionDepth", "BranchWalk", "BranchWalkProduct",
     "BranchRequiredReads", "BranchReportSize", "BranchReadEmpty", "BranchWalkReads",
     "BranchFollow", "BranchFollowDepth", "BranchVisited", "BranchReportReturn",
-    "BranchReportExchange", "BranchLastRead", "BranchAdaptiveReturn", "BranchReturn")]
+    "BranchReportExchange", "BranchLastRead", "BranchAdaptiveReturn",
+    "BranchFixedCoordinate", "BranchExtendSupport", "BranchCertificateDepth", "BranchOverlayLocal",
+    "BranchEmptyFixed", "BranchUnitBit", "BranchSuppliedCells", "BranchTableRead",
+    "BranchScanSupport", "BranchScanPrefix", "BranchScanWitness", "BranchScanReport",
+    "BranchCompareInputs", "BranchPairedUnit", "BranchTableSwitch", "BranchScanFailure",
+    "BranchScanCross", "BranchScanReturn", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -121,6 +126,11 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_empty_agreement", "branch_follow", "branch_questions_restrict", "branch_follow_depth",
           "branch_visited", "branch_report_return", "branch_report_exchange", "branch_last_read",
           "branch_adaptive_return",
+          "branch_fixed_coordinate", "branch_extend_support", "branch_certificate_depth", "branch_overlay_local_cells",
+          "branch_empty_fixed", "branch_unit_bit", "branch_supplied_cells", "branch_table_read",
+          "branch_scan_support", "branch_scan_prefix", "branch_scan_witness", "branch_scan_report",
+          "branch_compare_inputs", "branch_paired_unit", "branch_table_switch", "branch_scan_failure",
+          "branch_scan_cross", "branch_scan_return",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -135,8 +145,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "29323f542653597699558e9f81acd109ca33139e84c8fa092a6291d8f97f6ab0",
-    MODEL: "00b7d125866bd4802220257a5cfd7c8425da4c82ef6e62d4d5df68fb3ae25585",
+    ENTRY: "0f387a5a4563a67977d65cb29fa51c78eaa4b95f23cc5bc0f2af1b4df382b9d7",
+    MODEL: "5df922ea19c8c6f903db67821471f7b0a1b7496407b8395b796955e9e2b87173",
 }
 
 
@@ -224,7 +234,8 @@ def driver(stage):
             n == `{NS}branch_detector_size || n == `{NS}branch_selector_size ||
             n == `{NS}branch_witness_return || n == `{NS}branch_sign_output ||
             n == `{NS}branch_adaptive_return || n == `{NS}branch_report_return ||
-            n == `{NS}branch_walk_reads || n == `{NS}branch_follow_depth then
+            n == `{NS}branch_walk_reads || n == `{NS}branch_follow_depth ||
+            n == `{NS}branch_scan_return || n == `{NS}branch_compare_inputs then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -667,7 +678,50 @@ def validate(data, args, names):
                                    "branch_walk", "branch_walk_reads", "branch_follow", "branch_follow_depth",
                                    "branch_question_depth", "branch_visited", "branch_report_return",
                                    "branch_report_size", "branch_last_read", "branch_report_exchange"},
-        "complexity_return": {"branch_size_mono", "branch_two_halves", "branch_depth_order",
+        "branch_fixed_coordinate": {"branch_table_test", "branch_set_answer"},
+        "branch_extend_support": {"branch_table_test", "branch_insert", "branch_cut_successor"},
+        "branch_certificate_depth": {"branch_required_reads", "branch_omit", "branch_size_mono",
+                                     "branch_index_level"},
+        "branch_overlay_local_cells": {"branch_add", "branch_query_test", "branch_project",
+                                       "branch_exclusions"},
+        "branch_empty_fixed": {"branch_last", "branch_table_test", "branch_leaf",
+                               "branch_size_mono", "branch_power_cancel", "branch_index_level",
+                               "branch_lower", "branch_depth_order", "branch_leaf_row"},
+        "branch_unit_bit": {"branch_marks", "branch_gate", "branch_product_congr",
+                            "branch_target_cover", "branch_query"},
+        "branch_supplied_cells": {"branch_fixed_coordinate", "branch_identify", "branch_table_test",
+                                  "branch_set_answer"},
+        "branch_table_read": {"branch_supplied_cells", "branch_unit_bit", "branch_product_congr"},
+        "branch_scan_support": {"branch_bounds", "branch_table_read", "branch_extend_support",
+                                "branch_change"},
+        "branch_scan_prefix": {"branch_bounds", "branch_table_read", "branch_gate"},
+        "branch_scan_witness": {"branch_power_cancel", "branch_input_chain", "branch_bounds",
+                                "branch_scan_prefix", "branch_change", "branch_table_test"},
+        "branch_scan_report": {"branch_power_cancel", "branch_input_chain", "branch_report",
+                               "branch_scan_prefix", "branch_bounds", "branch_last",
+                               "branch_product_congr", "branch_change"},
+        "branch_compare_inputs": {"branch_power_cancel", "branch_live_product", "branch_read_empty",
+                                  "branch_table_read", "branch_empty_fixed", "branch_overlay_local_cells",
+                                  "branch_overlay_return", "branch_exclusions", "branch_leaf_row",
+                                  "branch_gate", "branch_product_congr"},
+        "branch_paired_unit": {"branch_paired_reading", "branch_target_cover", "branch_query",
+                               "branch_table_read"},
+        "branch_table_switch": {"branch_supplied_cells", "branch_gate", "branch_paired_unit",
+                                "branch_product_congr"},
+        "branch_scan_failure": {"branch_scan_support", "branch_table_test", "branch_size_mono",
+                                "branch_power_cancel", "branch_index_level"},
+        "branch_scan_cross": {"branch_paired_unit"},
+        "branch_scan_return": {"branch_power_cancel", "branch_positive_power", "branch_unit_return",
+                               "branch_lift_output", "branch_scan_cross", "branch_scan_witness",
+                               "branch_scan_report", "branch_compare_inputs", "branch_paired_unit",
+                               "branch_scan_failure", "branch_scan_support", "branch_certificate_depth"},
+        "complexity_return": {"branch_fixed_coordinate", "branch_extend_support", "branch_certificate_depth",
+                              "branch_overlay_local_cells", "branch_empty_fixed", "branch_unit_bit",
+                              "branch_supplied_cells", "branch_table_read", "branch_scan_support",
+                              "branch_scan_prefix", "branch_scan_witness", "branch_scan_report",
+                              "branch_compare_inputs", "branch_paired_unit", "branch_table_switch",
+                              "branch_scan_failure", "branch_scan_cross", "branch_scan_return",
+                              "branch_size_mono", "branch_two_halves", "branch_depth_order",
                               "branch_insert", "branch_distinct_images", "branch_report",
                               "branch_index_level", "branch_history", "branch_history_size",
                               "branch_question_depth", "branch_walk", "branch_walk_product",
@@ -879,6 +933,20 @@ def validate(data, args, names):
                              "branch_all_answers", "branch_omit", "branch_history_size"))
         require(not cone.intersection(NS + k for k in excluded),
                 "Adaptive proof used a separate decision or counting argument in " + name)
+    # A single table and the route lower bounds cannot rely on the
+    # constructed scan, a product classifier or a pre-existing selector.
+    for name in ("branch_fixed_coordinate", "branch_supplied_cells", "branch_table_read",
+                 "branch_paired_unit", "branch_table_switch", "branch_scan_cross", "branch_scan_support",
+                 "branch_certificate_depth", "branch_scan_failure", "branch_empty_fixed"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_scan_prefix", "branch_scan_witness", "branch_scan_report",
+                    "branch_adaptive_return", "branch_follow_depth", "branch_walk", "branch_decision",
+                    "branch_uniform_choice", "branch_live_product", "branch_factorization",
+                    "branch_report_size", "branch_history_size", "branch_input_chain"}
+        if name not in ("branch_certificate_depth", "branch_scan_failure", "branch_empty_fixed"):
+            excluded.update(("branch_index_level", "branch_omit", "branch_size_mono"))
+        require(not cone.intersection(NS + k for k in excluded),
+                "Independent comparison used a separate construction in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)
