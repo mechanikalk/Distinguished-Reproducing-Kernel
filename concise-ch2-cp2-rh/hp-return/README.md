@@ -87,7 +87,7 @@ $$
 
 The [coordinate controls](test_return.py) test this proposal on 2,280 combinations of norms and squared values, with four choices of initial reading and source. Even equal traces can leave different responses. At zero shift the orders with norms $(2,5)$ and $(5,2)$ both give $\tau=11$, while $v$ is $6$ and $3$ respectively. A unit source on a closed run would then give different positions $6/11$ and $3/11$.
 
-When $v=0$ the position alone can lose the trace. Test the outgoing boundary reading as well. Start with position zero and boundary reading $q$. Ask which $c$ returns the position to zero and gives final boundary reading $-q^*$. The area comparison suggests that $c=\tau$ is necessary and sufficient. This is a proposed next step. The calculations supply no proof data.
+When $v=0$ the position alone can lose the trace. The [two boundary tests](../hp-source/README.md) resolve this case. Start at position zero with incoming reading $q$. The unique change that returns the position to zero and the final boundary reading to $-q^*$ equals $\tau$. The [square example](../hp-source/HQExample.lean#L38) proves that the final position alone can admit every scalar. The formula for arbitrary initial boundary readings above remains a separate question.
 
 ## Verification
 

@@ -50,7 +50,9 @@ The [joined action](../hp-join/README.md) gives a graph for each doubled finite 
 
 The [midpoint result](../hp-midpoint/README.md) follows one unit test through successive outputs. Restrict the action to the family of tests determined by these readings. Totality and algebraic adjoint equality survive. Every eigenstate now has scalar weighted inputs and a live midpoint. At fixed $h$ the first reading determines both slots by rows. At a prime the trace is $\langle TN,TN\rangle-h^2$ for the supplied unit test $N$.
 
-The [finite converse](../hp-return/README.md) now recovers every visible eigenpair itself. For each nonempty order the trace vanishes exactly at the eigenvalues of its determined action under $d=ih$. Each eigenvalue is nonzero. The [next comparison](../hp-return/README.md#next-comparison) asks whether both boundary readings together recover the entire trace as the unique change at the midpoint required to return the final pair.
+The [finite converse](../hp-return/README.md) recovers every visible eigenpair itself. For each nonempty order the trace vanishes exactly at the eigenvalues of its determined action under $d=ih$. Each eigenvalue is nonzero.
+
+[Two boundary measurements](../hp-source/README.md) recover the whole trace at every displacement. On one open graph the unique change at the join that returns both readings equals the scaled sum from the two unit trials. Zero change gives the eigenvalue test on that graph's own double. The [next comparison](../hp-source/README.md#next-comparison) pairs trials at different displacements to ask how the trace changes with the measured state.
 
 The eventual target is one densely defined self-adjoint operator $H$ with discrete spectrum determined independently of the zeros. In conventional notation its spectrum must equal the following multiset, including both signs, orders of vanishing and no extra spectrum.
 
