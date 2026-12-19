@@ -47,6 +47,8 @@ For the intermediate equivalent formulations see the [full directional test](dir
 
 ## Applications of the selected equation
 
+**[The internal critical line from simultaneous comparisons](incidence-line/README.md).** The [prime readings](prime-selection/README.md) determine the finite update. The line restriction follows for a wider class of finite comparisons. For two copies of the same string, a stationary trial visible at the join is equivalent to a zero of the finite prime trace. The correspondence to external zeta zeros is outside this proof.
+
 **[The direct line test](RHExactLine.lean#L16).** Set $y=1-s^*$ and $N(s)=ss^*$. The same product appears twice,
 
 $$
