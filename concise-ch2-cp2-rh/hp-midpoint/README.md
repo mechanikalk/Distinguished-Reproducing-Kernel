@@ -65,7 +65,7 @@ The trace vanishes exactly at the two opposite eigenvalues. Both states occur on
 
 ## Next implication
 
-At a general order, does a zero diagonal sum force a corresponding eigenstate in the determined family? The earlier proof supplies a visible eigenstate. The missing step is agreement at that state for **arbitrary observers** agreeing on the orbit. Uniqueness among eigenstates alone would leave this step open.
+[The finite converse](../hp-return/README.md) proves the implication for every nonempty order. The test involves arbitrary observers agreeing on the orbit. Uniqueness among eigenstates alone would leave this step open.
 
 The [coordinate controls](test_midpoint.py) suggest an exact test. Let $\tau(z)$ be the diagonal sum and let $S$ act on the first slot by taking a discrepancy and then its reverse. For 340 orders of lengths one through four, $\tau(-S)$ kills the midpoint input $x$. Each of $x,Sx,\ldots,S^{m-1}x$ reaches a new position toward the left boundary for an order of length $m$. In the tested examples write $\tau(-X)=(X-a)B(X)+\tau(-a)$. The supplied candidate $y=B(S)x$ then satisfies
 
@@ -73,18 +73,11 @@ $$
 (S-a)y=-\tau(-a)x .
 $$
 
-In the tested zero cases it remains live at the midpoint. The tests include two permutations with the same endpoint and different residuals at $a=7$, and a stationary state missed by the midpoint at $a=3$. These calculations are exploratory. An order with a zero trace and **no** retained eigenstate would refute the proposed converse.
+In the tested zero cases it remains live at the midpoint. The tests include two permutations with the same endpoint and different residuals at $a=7$, and a stationary state missed by the midpoint at $a=3$. These exploratory calculations supplied no proof data.
 
-There is a more direct question using only the two copies and the old [column comparison](../incidence-line/RHWeakColumns.lean#L119). The following is a proposed proof route.
+The [proof](../hp-return/HNRecovery.lean#L43) takes a more direct route. Follow two observers agreeing on the orbit. Their first-slot differences vanish at both outer ends and the midpoint. On each copy the forward and reverse comparisons propagate these differences along the same order. The difference $B$ against the first slot of the proposed eigenstate advances by $h^2$ after two steps. The [old second column](../incidence-line/RHWeakColumns.lean#L119) then forces $vB=0$. A zero trace forces $v$ live. An exchange recovers the response as well.
 
-1. Follow two observers agreeing on the orbit. Write $E$ for moving both observers forward twice. Their scalar input readings agree at the midpoint and both outer ends. On each copy take the difference of the two scalar readings at each position, multiplied by the product of the preceding cover factors.
-2. Starting from position $u=0$ and an initial reading $b$, try to recover the [two updates](../RHPrimeOrder.lean#L20) along that copy with $b'=b-Eu$ and $u'=nu+b'$. Here $n$ is the norm at the current step. Prove that the initial readings returning to position zero are closed under shifting, weighting and adding. This would put every intermediate position reading in that same family. A [finite check](test_midpoint.py) tests the two copies separately on 117 orders.
-3. For the state supplied by [the old lift](../hp-transport/HTLift.lean#L75), use the reverse comparison to read its response through a single step on the observers. Thus both slots could be tested using scalar input readings. This avoids division by $h$. Show that the difference $c$ in the full eigenstate reading is an allowed initial reading. By exchange $Ec=h^2c$.
-4. For this $c$, the two updates would be exactly the second column at $z=-h^2$ times $c$. The final position would give $vc=0$ with $v$ the upper-right entry. [A zero trace forces that entry live](../incidence-line/RHWeakColumns.lean#L119), giving the required agreement.
-
-The missing proof must track the actual two copies through the joins. The old matching certificate alone retains ranges of trial readings and the midpoint. It gives no such recurrence on pairs of observers.
-
-Even a two-way finite comparison would leave the passage to a common Hilbert space, the dense domain and self-adjointness there, discreteness, and an independent identification with all nontrivial zeta zeros including multiplicities. The centered ordinate is $h/2$. [Collecting the finite zeros](../zeta-axis/IDENTIFICATION.md#L72) already gives an extra value.
+The [construction](../hp-return/HNFamily.lean#L57) keeps both boundary readings through each join. The older matching certificate alone retains ranges of trial readings and the midpoint. The [new equivalence](../hp-return/HNExact.lean#L41) applies to every realization with the extra comparisons. It preserves the original input and output.
 
 ## Verification
 

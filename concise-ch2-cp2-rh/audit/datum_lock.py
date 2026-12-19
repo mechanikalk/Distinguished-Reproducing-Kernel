@@ -116,3 +116,4 @@ if __name__ == "__main__":
     saved("hp-prime", ["hj_return"])
     saved("hp-join", ["hk_return"])
     saved("hp-midpoint", ["hm_return"])
+    saved("hp-return", ["hn_return"])

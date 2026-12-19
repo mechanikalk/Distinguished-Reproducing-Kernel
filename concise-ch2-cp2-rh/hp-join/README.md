@@ -62,7 +62,7 @@ The test computes the two columns and the interior trial by separate recurrences
 
 ## Next implication
 
-The [midpoint comparison](../hp-midpoint/README.md) follows one unit test through successive outputs. Keep the tests determined by those readings. The scalar condition follows on this family, and every eigenstate has a live midpoint. The converse holds at primes. At a general order, does the visible mode supplied by a trace zero belong to that family?
+The [midpoint comparison](../hp-midpoint/README.md) follows one unit test through successive outputs. Keep the tests determined by those readings. The scalar condition follows on this family, and every eigenstate has a live midpoint. The [finite converse](../hp-return/README.md) constructs simultaneous trials on both copies of each order and proves that the restriction keeps every visible eigenpair.
 
 There is one construction per order. A common space, its completion, a densely defined self-adjoint operator, discreteness and an independent identification of the Riemann zeros with multiplicities all remain open. The [extra finite zero](../zeta-axis/IDENTIFICATION.md#L72) already rules out simply collecting the finite answers.
 
