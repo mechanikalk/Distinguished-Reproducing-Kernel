@@ -75,7 +75,12 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchRecordNext", "BranchRecordBundle", "BranchMarkReturn", "BranchSupportCount",
     "BranchFactorCount", "BranchJoinSupport", "BranchJoinExact", "BranchCoverLower",
     "BranchShortLayer", "BranchJoinLower", "BranchFullCapacity", "BranchOmittedSupport",
-    "BranchAfterPair", "BranchSharedReturn", "BranchReturn")]
+    "BranchAfterPair", "BranchSharedReturn",
+    "BranchImageRelation", "BranchCommonCheck", "BranchSupportPrefix", "BranchFullSubset",
+    "BranchAnswerImage", "BranchUniformCheck", "BranchKnownCheck", "BranchAnswerCapacity",
+    "BranchFullOpposite", "BranchProtectRecord", "BranchPairedCapacity", "BranchCheckOpposite",
+    "BranchCheckPath", "BranchCheckDifference", "BranchPairedSection", "BranchCheckDepth",
+    "BranchCheckRecord", "BranchVerificationReturn", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -145,6 +150,11 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_factor_count", "branch_join_support", "branch_join_exact", "branch_cover_lower",
           "branch_short_layer", "branch_join_lower", "branch_full_capacity", "branch_omitted_support",
           "branch_after_pair", "branch_shared_return",
+          "branch_image_relation", "branch_common_check", "branch_support_prefix", "branch_full_subset",
+          "branch_answer_image", "branch_uniform_check", "branch_known_check", "branch_answer_capacity",
+          "branch_full_opposite", "branch_protect_record", "branch_paired_capacity", "branch_check_opposite",
+          "branch_check_path", "branch_check_difference", "branch_paired_section", "branch_check_depth",
+          "branch_check_record", "branch_verification_return",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -159,8 +169,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "b59d75951bf44b930dc8ae3cbe56783a95497162d7c5fb7648f556d282a121df",
-    MODEL: "f3f73d480106036b296c12873888650ea78768255e135d2ed4f712afadae9c0d",
+    ENTRY: "01646d13907c59c506893d74fc4f40c6887145f48a26f74543eeabf0b4ae174a",
+    MODEL: "4fb94e03ea11bd5b2fb174410cab1614e2f2b116b8974eb2dcebc41490846bd4",
 }
 
 
@@ -251,7 +261,9 @@ def driver(stage):
             n == `{NS}branch_walk_reads || n == `{NS}branch_follow_depth ||
             n == `{NS}branch_scan_return || n == `{NS}branch_compare_inputs ||
             n == `{NS}branch_shared_return || n == `{NS}branch_join_exact ||
-            n == `{NS}branch_after_pair then
+            n == `{NS}branch_after_pair ||
+            n == `{NS}branch_check_path || n == `{NS}branch_check_record ||
+            n == `{NS}branch_verification_return then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -772,7 +784,52 @@ def validate(data, args, names):
                                  "branch_walk_layers", "branch_walk_product", "branch_read_empty",
                                  "branch_product_congr", "branch_join_lower", "branch_index_level",
                                  "branch_join_exact", "branch_after_pair", "branch_table_test"},
-        "complexity_return": {"branch_bundle_support", "branch_walk_layers", "branch_reuse_bundle",
+        "branch_image_relation": {"branch_lower", "branch_count_row", "branch_delete",
+                                  "branch_insert"},
+        "branch_common_check": {"branch_exclusions", "branch_orientation", "branch_last",
+                                "branch_root_level", "branch_project"},
+        "branch_support_prefix": {"branch_bounds", "branch_table_test", "branch_table_read"},
+        "branch_full_subset": {"branch_lower", "branch_delete", "branch_count_row"},
+        "branch_answer_image": {"branch_all_answers", "branch_index_output", "branch_image_relation",
+                                "branch_power_cancel"},
+        "branch_uniform_check": {"branch_unit_bit", "branch_exclusions", "branch_project",
+                                 "branch_paired_unit", "branch_cross_congr", "branch_paired_reading"},
+        "branch_known_check": {"branch_uniform_check", "branch_exclusions"},
+        "branch_answer_capacity": {"branch_power_cancel", "branch_answer_image", "branch_index_level",
+                                   "branch_size_mono", "branch_depth_order", "branch_change",
+                                   "branch_full_subset", "branch_table_test"},
+        "branch_full_opposite": {"branch_answer_capacity", "branch_power_cancel", "branch_positive_power",
+                                 "branch_project", "branch_level_move", "branch_crossing",
+                                 "branch_root_level", "branch_last", "branch_paired_reading"},
+        "branch_protect_record": {"branch_orientation", "branch_last", "branch_paired_reading",
+                                  "branch_root_level"},
+        "branch_paired_capacity": {"branch_last", "branch_paired_reading", "branch_answer_capacity",
+                                   "branch_level_move", "branch_full_opposite"},
+        "branch_check_opposite": {"branch_common_check", "branch_paired_reading"},
+        "branch_check_path": {"branch_power_cancel", "branch_all_answers", "branch_shuffle",
+                              "branch_across_size", "branch_across_product", "branch_output_witness",
+                              "branch_lift_output", "branch_common_check", "branch_input_chain",
+                              "branch_support_prefix", "branch_bounds", "branch_scan_cross"},
+        "branch_check_difference": {"branch_power_cancel", "branch_exclusions", "branch_uniform_choice",
+                                    "branch_orientation", "branch_test_difference", "branch_last",
+                                    "branch_root_level", "branch_project"},
+        "branch_paired_section": {"branch_orientation", "branch_crossing", "branch_paired_reading",
+                                  "branch_cross_congr"},
+        "branch_check_depth": {"branch_common_check", "branch_power_cancel", "branch_history",
+                               "branch_answer_capacity", "branch_level_move"},
+        "branch_check_record": {"branch_common_check", "branch_power_cancel", "branch_full_opposite",
+                                "branch_protect_record", "branch_paired_capacity", "branch_exclusions",
+                                "branch_check_difference"},
+        "branch_verification_return": {"branch_power_cancel", "branch_double_depth", "branch_unit_return",
+                                       "branch_known_check", "branch_check_depth", "branch_check_record",
+                                       "branch_check_path", "branch_paired_capacity", "branch_common_check"},
+        "complexity_return": {"branch_image_relation", "branch_common_check", "branch_support_prefix",
+                              "branch_full_subset", "branch_answer_image", "branch_uniform_check",
+                              "branch_known_check", "branch_answer_capacity", "branch_full_opposite",
+                              "branch_protect_record", "branch_paired_capacity", "branch_check_opposite",
+                              "branch_check_path", "branch_check_difference", "branch_paired_section",
+                              "branch_check_depth", "branch_check_record", "branch_verification_return",
+                              "branch_bundle_support", "branch_walk_layers", "branch_reuse_bundle",
                               "branch_join_bundle", "branch_join_append", "branch_join_row",
                               "branch_join_two", "branch_expand_layers", "branch_join_read",
                               "branch_append_mark", "branch_index_bundle", "branch_full_layers",
@@ -1028,6 +1085,20 @@ def validate(data, args, names):
             excluded.update(("branch_tables", "branch_index_level", "branch_omit", "branch_size_mono"))
         require(not cone.intersection(NS + k for k in excluded),
                 "A bound on binary combinations used a separate construction in " + name)
+    # The path lower bound allows arbitrary definite questions. Its proof
+    # counts the patterns independently of the path realizing the bound.
+    for name in ("branch_answer_image", "branch_answer_capacity", "branch_full_opposite",
+                 "branch_paired_capacity", "branch_check_depth", "branch_paired_section"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_check_path", "branch_support_prefix", "branch_protect_record",
+                    "branch_check_record", "branch_verification_return", "branch_check_difference",
+                    "branch_scan_support", "branch_scan_prefix", "branch_witness_return",
+                    "branch_shared_return", "branch_known_check", "branch_paired_unit"}
+        if name == "branch_paired_section":
+            excluded.update(("branch_all_answers", "branch_index_level", "branch_history",
+                             "branch_common_check", "branch_answer_capacity"))
+        require(not cone.intersection(NS + k for k in excluded),
+                "The verification bound or section depends on a separate construction in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)

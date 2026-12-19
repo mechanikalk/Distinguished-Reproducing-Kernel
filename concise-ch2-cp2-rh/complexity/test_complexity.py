@@ -803,13 +803,15 @@ class Boundary(unittest.TestCase):
 
     def test_scan_cannot_assume_a_gate_or_an_existing_route(self):
         for root in (check.ENTRY, check.MODEL):
-            for pattern in (r"viaPair\s+d\s+R\s+B\s+↔\s+viaGate\s+d\s+R\s+B",
-                            r"returnsViaPair\s+d\s+R\s+d\s+W"):
+            for pattern, expected in ((r"viaPair\s+d\s+R\s+B\s+↔\s+viaGate\s+d\s+R\s+B", 1),
+                                      (r"returnsViaPair\s+d\s+R\s+d\s+W", 3)):
                 before = self.data[root][2]
-                changed, count = re.subn(pattern, r"False → \g<0>", before)
-                self.assertEqual(count, 1)
-                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
-                    check.validate(self.change(root, 2, changed), self.args, self.names)
+                starts = [m.start() for m in re.finditer(pattern, before)]
+                self.assertEqual(len(starts), expected)
+                for start in starts:
+                    changed = before[:start] + "False → " + before[start:]
+                    with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                        check.validate(self.change(root, 2, changed), self.args, self.names)
 
     def test_reuse_is_accounted_for_before_counting_parents(self):
         for theorem, rule in (("branch_join_bundle", "branch_reuse_bundle"),
@@ -866,6 +868,68 @@ class Boundary(unittest.TestCase):
         for root in (check.ENTRY, check.MODEL):
             for pattern in (r"covered\s+d\s+R\s+h\s+W\s+↔\s+carries\s+t\s+d\s+R\s+h\s+b\s+W",
                             r"afterPair\s+t\s+n\s+d\s+p\s+b\s+R\s+\(across\s+W\)"):
+                old = self.data[root][2]
+                changed, count = re.subn(pattern, r"False → \g<0>", old)
+                self.assertEqual(count, 1)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
+    def test_one_candidate_and_all_candidates_use_different_derivations(self):
+        for theorem, rule in (("branch_known_check", "branch_uniform_check"),
+                              ("branch_uniform_check", "branch_paired_unit"),
+                              ("branch_uniform_check", "branch_unit_bit"),
+                              ("branch_uniform_check", "branch_cross_congr"),
+                              ("branch_common_check", "branch_exclusions"),
+                              ("branch_common_check", "branch_root_level"),
+                              ("branch_check_difference", "branch_uniform_choice"),
+                              ("branch_check_opposite", "branch_paired_reading"),
+                              ("branch_support_prefix", "branch_table_test"),
+                              ("branch_check_path", "branch_support_prefix"),
+                              ("branch_check_path", "branch_all_answers"),
+                              ("branch_check_path", "branch_scan_cross"),
+                              ("branch_check_path", "branch_lift_output")):
+            self.check_missing_link(theorem, rule)
+
+    def test_a_full_record_has_no_spare_distinction(self):
+        for theorem, rule in (("branch_image_relation", "branch_insert"),
+                              ("branch_full_subset", "branch_delete"),
+                              ("branch_answer_image", "branch_image_relation"),
+                              ("branch_answer_image", "branch_all_answers"),
+                              ("branch_answer_capacity", "branch_full_subset"),
+                              ("branch_answer_capacity", "branch_size_mono"),
+                              ("branch_answer_capacity", "branch_depth_order"),
+                              ("branch_check_depth", "branch_history"),
+                              ("branch_full_opposite", "branch_crossing"),
+                              ("branch_paired_capacity", "branch_full_opposite")):
+            self.check_missing_link(theorem, rule)
+
+    def test_pairing_and_recovery_use_the_selected_faces(self):
+        for theorem, rule in (("branch_paired_section", "branch_orientation"),
+                              ("branch_paired_section", "branch_crossing"),
+                              ("branch_paired_section", "branch_cross_congr"),
+                              ("branch_paired_section", "branch_paired_reading"),
+                              ("branch_protect_record", "branch_root_level"),
+                              ("branch_protect_record", "branch_orientation"),
+                              ("branch_check_record", "branch_check_difference"),
+                              ("branch_check_record", "branch_protect_record")):
+            self.check_missing_link(theorem, rule)
+        for rule in ("branch_double_depth", "branch_unit_return", "branch_check_depth",
+                     "branch_known_check", "branch_check_record", "branch_check_path",
+                     "branch_paired_capacity"):
+            self.check_missing_link("branch_verification_return", rule)
+
+    def test_the_depth_bound_allows_unrestricted_definite_questions(self):
+        for theorem in ("branch_answer_capacity", "branch_check_depth", "branch_paired_capacity"):
+            used = check.lock.closure(self.data, check.NS + theorem)
+            for rule in ("branch_known_check", "branch_scan_support", "branch_support_prefix",
+                         "branch_protect_record", "branch_check_path", "branch_check_record"):
+                self.assertNotIn(check.NS + rule, used)
+
+    def test_section_and_record_do_not_assume_their_own_conclusions(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"recovers\s+H\s+fun\s+T\s+=>\s+H\s+\(lift\s+T\)",
+                            r"retains\s+d\s+R\s+\(across\s+W\)\s+→\s+[\w.]*ro_less",
+                            r"∃\s+d\s+m\s+b\s+j\s+c,"):
                 old = self.data[root][2]
                 changed, count = re.subn(pattern, r"False → \g<0>", old)
                 self.assertEqual(count, 1)

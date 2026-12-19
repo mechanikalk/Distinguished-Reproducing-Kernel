@@ -52,6 +52,8 @@ reversible on tables. Reading a table through its opposite identifies
 exactly the two roots of its square. An entry of the original return
 can therefore be evaluated at the preceding table before choosing a
 root. An entry of the witness itself can distinguish the two roots.
+[An operation survives the round trip](BranchPairedSection.lean)
+exactly when it respects agreement and the exchange of opposites.
 
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
@@ -1605,6 +1607,124 @@ comparisons leave open which operations and readings can be
 evaluated at low intrinsic cost. In particular the bound on binary
 combinations alone does not measure the interior of a reading.
 
+## What has to come back through the pair?
+
+Write $C$ for the opposite constructed from the two coordinates, and
+$P(U)=U\star C(U)$ for the paired reading. Reversing the coordinates
+recovers $C(P(U))=U\star U$. This gives a precise test for the proposed
+round trip.
+
+[One section](BranchPairedSection.lean) works on every live table.
+Given $T$, take the oriented root of $C(T)$ and call it $s(T)$. Then
+$P(s(T))=T$. If $T$ agrees with $P(U)$, the recovered table $s(T)$
+agrees with $U$ or with $C(U)$. The proof obtains the orientation from
+the same selected faces as before.
+
+An operation $H$ on live tables can be recovered from **any
+representative** of the paired reading exactly when it respects
+agreement and
+
+$$
+H(U)=H(C(U)).
+$$
+
+Necessity follows by offering the same reading to the proposed
+recovery rule twice. For sufficiency use $H(s(T))$. Squaring has a
+direct recovery rule, namely $C$. Recovering the entire original table
+is impossible even on the unit and its opposite. The section proves
+that the operation is well defined on the paired data. Evaluating
+$H$ on a recovered representative could still require substantial work.
+
+### When is the candidate known?
+
+The [paper's verifier](../../papers/determining-algorithmic-complexity/tex/main.tex#L291)
+receives the candidate with the input. Here $F$ gives definite answers
+on the $d=2^n$ parents over a live base $R$. The simultaneous
+prohibitions from $F$ accept a proposed terminal $U$ just when
+$F(U\star U)$ holds. [One fixed pair of tables](BranchUniformCheck.lean)
+works across all depths, bases, inputs and eligible candidates.
+The answer at $U\star U$ selects one of the two. Its paired reading
+gives the answer at the unit. Paired outputs for different candidates
+and inputs agree exactly when their answers agree.
+[Both outcomes occur](BranchKnownCheck.lean) for each candidate.
+
+Now let $F$ cross first and supply $U$ later. The returned table
+$W(F)$ has to support a single test on the returned table and $U$,
+without consulting $F$ again. [This is possible](BranchCommonCheck.lean)
+exactly when agreement of outputs forces agreement at every parent.
+For necessity, test one oriented child of each parent. Conversely,
+use the predicate that some compatible input passes at $U\star U$.
+On an actual output all compatible inputs give the same answer.
+This construction establishes logical recoverability. It gives no
+bound on evaluating that predicate.
+
+[Pairing an output](BranchCheckOpposite.lean) preserves this ability
+exactly when the ability was present before pairing and inputs with
+opposite outputs agree at every parent. This tests invariance on
+the actual range. It allows a product that never returns two
+opposite tables.
+
+### How deep must the common record be?
+
+[The comparison](BranchVerificationReturn.lean) keeps the same
+prohibitions and the same terminal tests throughout.
+
+| Task | Exact requirement | What is counted |
+| --- | --- | --- |
+| Check a supplied terminal | 1 | Answer at its parent |
+| Preserve all checks for a later terminal | $d$ | Definite binary answers along a path |
+| Preserve all checks after pairing a record over the unit | $d+1$ | Depth in the tree over the unit before pairing |
+
+For the second row even an arbitrary definite binary question is
+allowed at each step. A path of depth $h$ can be recorded among
+$2^h$ tables over the unit. Each of the $d$ parent answers can vary
+independently. Thus the $2^d$ answer patterns must have distinct
+records. A pattern may initially have several representatives.
+[Counting with a relation](BranchImageRelation.lean) avoids choosing
+a global representative. [The count remains valid](BranchAnswerImage.lean)
+after restricting the inputs in any way that leaves at least one
+representative of each pattern.
+
+[At depth $d$](BranchAnswerCapacity.lean) every table in the level
+must occur. To see why, [delete a common member](BranchFullSubset.lean)
+from two equally indexed families, one contained in the other, until
+the desired member is found. If any pattern had two different records,
+one could be excluded while retaining a representative for every
+pattern. Coverage would then force the excluded record to occur.
+
+[The lower bound](BranchCheckDepth.lean) is attained by a path of
+actual paired questions. [Fix the answer at the last parent](BranchSupportPrefix.lean)
+in each of the two possible ways and obtain the two shorter paths.
+The answer at that parent selects between them.
+[The resulting path](BranchCheckPath.lean) returns the same output as
+a paired product of marks. That product can answer every check and
+supply a passing terminal whenever there is one.
+
+### Where does the extra split go?
+
+At minimum depth [every record has an opposite](BranchFullOpposite.lean)
+in the same level. The two correspond to different patterns and give
+the same paired table. The proof [finds a terminal](BranchCheckDifference.lean)
+on which the two inputs disagree by testing each directed difference
+at the parent supplied by the witness rule. In particular, the
+opposite of the all-failing record comes from an input with a passing
+terminal. [Pairing these records loses even the decision](BranchCheckRecord.lean).
+
+[One more split is necessary](BranchPairedCapacity.lean) for a record
+over the unit that must survive pairing. It also suffices. Take the
+[oriented child](BranchProtectRecord.lean) of each original record.
+Reversing the paired child recovers the original record entry by
+entry. No new parent answer is asked. With two parents there are
+four patterns. All four records at depth two are used, and pairing
+identifies them in twos. At depth three the four chosen children
+remain distinguishable after pairing.
+
+This last bound concerns the levels over the unit. The marked product
+above uses a different family of tables. The proof gives no reason to
+require every crossing to use the levels over the unit. It also
+distinguishes preserving all later checks from deciding whether a
+pass exists or constructing a single witness.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -1826,9 +1946,9 @@ answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 222 files add 355 theorems and no mathematical definitions. The
-general proof has 3,620 declarations, exactly the 3,266 in the locked
-selection plus 354 named theorems. The [closed example](BranchReturn.lean#L2155)
+The 240 files add 373 theorems and no mathematical definitions. The
+general proof has 3,638 declarations, exactly the 3,266 in the locked
+selection plus 372 named theorems. The [closed example](BranchReturn.lean#L2416)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -1847,7 +1967,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 287 files in a temporary directory under the
+The last command builds the 305 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

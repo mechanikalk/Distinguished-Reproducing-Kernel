@@ -190,7 +190,16 @@ where the mathematical inputs enter.
 | [All outputs at full depth](BranchFullLayers.lean) and [the three descriptions](BranchFullCapacity.lean) | Apply the previous encoding of all answers to each child. Their agreement jointly determines every output depending on the parent family. The reverse implications use layer expansion and support extraction. |
 | [The omitted parent](BranchOmittedSupport.lean) and [the paired report](BranchAfterPair.lean) | Delete any chosen parent from the indexing. When the remainder has zero or one member its reading already depends on at most one parent. Otherwise the shorter product carries every required answer. |
 | [Lower bounds](BranchJoinLower.lean) and [attainment](BranchSharedReturn.lean) | Recover the counts, a live unit case, a parent for each live base, a walk and a witness report. The walk product distinguishes failure. The report before and after pairing supplies both witness bounds for the same family of prohibitions. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L2155) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [Recovery of an operation](BranchPairedSection.lean) | The section applies the previously derived orientation to the opposite of the received table. It returns one of the two preimages. Recovery for every representative forces agreement preservation and invariance. The square and identity give the positive and negative cases. |
+| [Supplied terminal](BranchUniformCheck.lean) and [both outcomes](BranchKnownCheck.lean) | The same two live tables work for all counts and bases. The gate uses the parent obtained by squaring the terminal. Constant yes and no inputs realize both outcomes. No test, gate or choice of child is supplied as data. |
+| [Later terminal](BranchCommonCheck.lean) and [pairing](BranchCheckOpposite.lean) | Testing an oriented child recovers each parent answer. The converse tests for a compatible input, with agreement forced on eligible parents. The paired criterion follows from the classification of the two preimages. |
+| [Distinct images](BranchImageRelation.lean) and [full subset](BranchFullSubset.lean) | Induction uses one witnessed image and deletion at each step. Coverage of an equally indexed subfamily uses the decidable comparison of the eligible tables. Neither step needs a choice function or equality of predicates. |
+| [Patterns](BranchAnswerImage.lean) and [capacity](BranchAnswerCapacity.lean) | The all-answer product provides the index. The unrestricted comparison uses every input. For rigidity, if two records carry the same answers, omit one and use the other wherever needed. Full coverage contradicts that omission. |
+| [Path length](BranchCheckDepth.lean) and [paired depth](BranchPairedCapacity.lean) | Binary questions may depend on any definite distinction. The first bound uses the history over the unit. At equality the full level is closed under the opposite, which rules out retention by pairing. Neither bound invokes the path or the oriented encoding that attains it. |
+| [Prefix](BranchSupportPrefix.lean) and [construction](BranchCheckPath.lean) | The two possible restrictions at the newest parent are stable and definite. Induction gives both paths for the same result. Apply this to the paired output of the all-answer product, which also supplies a terminal. |
+| [Opposite records](BranchFullOpposite.lean), [disagreement](BranchCheckDifference.lean) and [loss](BranchCheckRecord.lean) | Positivity of the parent count provides a predecessor even at the first depth. Directed differences supply an actual disputed terminal for every opposite pair. All-off has no passing terminal and its opposite does. |
+| [Oriented child](BranchProtectRecord.lean) and [joint result](BranchVerificationReturn.lean) | Construct the doubled count and successor depth, a live unit and a path attaining the bound. Every shortest path preserving the checks has a record to which the loss and recovery statements apply. The child uses the old record alone. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L2416) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -681,3 +690,13 @@ A bound on such combinations does not bound the work inside a
 reading. It remains to determine which ways of joining and reading
 tables are forced and what they require together. No premise equates
 these counts with the paper's sectoral cost.
+
+For candidate verification the new distinction is when the candidate
+is given. With the candidate present, the same pair of tables conveys
+a single parent answer. Requiring one record before the candidate is
+given forces preservation of all answers. The latter requirement is
+a separate question. It cannot be imposed on every decision or
+witness construction. The one extra level before pairing is a
+geometric condition on records over the unit. No comparison here
+charges for the work inside an arbitrary binary question or for
+computing a recovery predicate.
