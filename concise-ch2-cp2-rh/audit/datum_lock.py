@@ -118,3 +118,4 @@ if __name__ == "__main__":
     saved("hp-midpoint", ["hm_return"])
     saved("hp-return", ["hn_return"])
     saved("hp-source", ["hq_return"])
+    saved("hp-variation", ["hr_return"])
