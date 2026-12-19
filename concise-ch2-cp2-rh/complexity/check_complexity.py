@@ -23,20 +23,34 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchCoordinates", "BranchThrough", "BranchMatch", "BranchScale",
     "BranchSquare", "BranchAlternatives", "BranchUnit", "BranchInterval",
     "BranchJoin", "BranchCount", "BranchDiagonal", "BranchFeedback", "BranchTables",
-    "BranchMixed", "BranchComposition", "BranchGrowth", "BranchReturn")]
+    "BranchMixed", "BranchComposition", "BranchGrowth", "BranchMirror",
+    "BranchTranspose", "BranchReal", "BranchFixed", "BranchReflection", "BranchSupport",
+    "BranchFamily", "BranchPositiveProduct", "BranchSeparation", "BranchTurn", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
           "branch_examples", "branch_through", "branch_match", "branch_level", "branch_identify",
           "branch_square", "branch_alternatives", "branch_unit",
           "branch_join", "branch_count", "branch_diagonal", "branch_feedback", "branch_tables",
-          "branch_mixed", "branch_path", "branch_composition", "branch_growth", "complexity_return", "complexity_model"]
+          "branch_mixed", "branch_path", "branch_composition", "branch_growth",
+          "branch_mirror", "branch_symmetric", "branch_hit", "branch_fixed", "branch_reflection",
+          "branch_continue", "branch_support", "branch_minimal", "branch_compatible",
+          "branch_separation", "branch_turn", "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
+# Local direct references in the preceding return proof (0d0c87f54).
+# Reductions are allowed. A new direct reference to an inherited primitive
+# must be detected even when the transitive selection closure is unchanged.
+DIRECT_HOST = frozenset("""
+    And And.casesOn And.intro And.left And.right
+    Exists Exists.casesOn Exists.elim Exists.intro False False.elim
+    Iff Iff.intro Iff.mp Iff.mpr Iff.rfl Iff.symm Iff.trans Not
+    Or Or.casesOn Or.elim Or.inl Or.inr Or.resolve_left Or.resolve_right
+""".split())
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "060477a8b75e8559795d3e5d2e31dd0e98d782917184841df72f9ce62c50dbd8",
-    MODEL: "201b7800442e3c65aac1b5c427c484bcea04397263e0456c51f058117aaff405",
+    ENTRY: "67982d4eaddd1d8ca60c7a351433af0a9ca90980ba038f4b168213ce963349f5",
+    MODEL: "961f3b065d3ed0c38789688caa0f47554069445d828e6912c9970d518c1c260a",
 }
 
 
@@ -236,7 +250,31 @@ def validate(data, args, names):
         "branch_mixed": {"branch_product", "branch_compact", "rr_square_split", "am_cancel", "ad_right"},
         "branch_obstruction": {"views_self", "views_through"},
         "branch_composition": {"branch_obstruction", "branch_lift", "branch_alternatives", "branch_mixed"},
-        "complexity_return": {"branch_growth", "branch_composition", "branch_identify", "branch_alternatives", "branch_unit",
+        "branch_reverse_value": {"ap_formula", "aq_comm", "ap_unique"},
+        "branch_mirror": {"av_coordinates", "am_star_total", "branch_reverse_value", "branch_level"},
+        "branch_transpose": {"views_transpose", "am_adjoint"},
+        "branch_symmetric": {"branch_transpose", "branch_same_scale"},
+        "branch_hit": {"branch_level", "ro_diag", "ro_quot", "am_inverse", "am_adjoint"},
+        "branch_real_root": {"rr_sign", "rr_square_product"},
+        "branch_real_pair": {"branch_diagonal", "rr_square_split", "aq_norm"},
+        "branch_fixed": {"branch_real_power", "branch_real_depth", "branch_even",
+                         "branch_real_pair", "branch_symmetric", "branch_hit", "ro_proper"},
+        "branch_stage_transpose": {"branch_star_power", "branch_transpose"},
+        "branch_reflection": {"branch_fixed", "branch_stage_transpose", "branch_hit", "branch_path"},
+        "branch_next_symmetry": {"branch_real_square", "branch_root_scale", "branch_symmetric", "branch_hit"},
+        "branch_continue": {"branch_hit", "branch_real_root", "views_table", "ro_proper", "rr_square_split"},
+        "branch_support": {"branch_next_symmetry", "branch_continue", "views_self"},
+        "branch_family": {"branch_support", "branch_real_pair", "branch_advance", "rpow_induct"},
+        "branch_minimal": {"branch_family", "branch_advance", "branch_support", "branch_feedback"},
+        "branch_product_square": {"branch_root_scale", "branch_product", "rr_square_product"},
+        "branch_compatible": {"branch_positive_product", "branch_product_square", "branch_continue"},
+        "branch_separation": {"branch_reverse_root", "branch_next_symmetry", "branch_continue"},
+        "branch_turn_graph": {"hs_selected_iff", "hs_selected_both", "branch_root_scale"},
+        "branch_turn": {"branch_turn_graph", "branch_separation", "branch_identify",
+                        "branch_lift", "an_skew", "branch_transpose"},
+        "complexity_return": {"branch_mirror", "branch_reflection", "branch_support", "branch_minimal",
+                              "branch_compatible", "branch_separation", "branch_turn",
+                              "branch_growth", "branch_composition", "branch_identify", "branch_alternatives", "branch_unit",
                               "polar_select", "branch_through", "branch_match",
                               "branch_level", "branch_faces",
                               "branch_common", "branch_examples", "branch_axis", "hs_member_rule"},
@@ -249,6 +287,13 @@ def validate(data, args, names):
                  "branch_alternatives", "branch_other", "branch_tables", "branch_realize"}
     require(not path.intersection(NS + k for k in forbidden),
             "Witness construction depends on the enumeration or the second sign")
+    # Continuing from the input uses the recovered order and constructs
+    # the table directly. It never indexes the family of alternatives.
+    single = lock.closure(data, NS + "branch_continue")
+    require(not single.intersection(NS + k for k in forbidden | {"branch_fixed", "branch_path"}),
+            "Diagonal selection depends on enumeration or the unrestricted path")
+    direct = {n for n, uses in inherited_host(data, names).items() if uses}
+    require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)
 
 

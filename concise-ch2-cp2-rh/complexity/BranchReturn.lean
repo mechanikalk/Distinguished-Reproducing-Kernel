@@ -1,4 +1,4 @@
-import BranchGrowth
+import BranchTurn
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -124,6 +124,78 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
                (∀ T, stage d x T ↔ ∃ i, I i T) ∧
                ∀ i T, I i T → rc_count Q e o i ∧ ro_less Q e o i d ∧
                  ∀ j U, I j U → (SameRow Q i j ↔ ∀ s t, T s t ↔ U s t)) ∧
+      (let J := fun x u => ∃ a b c d r s,
+           am_star Q e o a c ∧ am_star Q e o b d ∧
+           am_mul Q e o b f r ∧ IntrinsicSum Q a r x ∧
+           am_mul Q e o d f s ∧ IntrinsicSum Q c s u
+       J e e ∧ J o o ∧ J f f ∧
+       (∀ x, ∃ u, J x u) ∧ (∀ x u, J x u → J u x) ∧
+       (∀ a, Aligned Q e a → ∀ b, J a b ↔ am_star Q e o a b) ∧
+       ∀ x y u v, J x u → J y v →
+         (SameRow Q x y ↔ SameRow Q u v) ∧ (Q x y ↔ Q u v) ∧
+         (∀ z, K x y z ↔ K v u z) ∧ (∀ z, L x y z ↔ L v u z) ∧
+         ∀ R, SameViews Q R → (R x y ↔ R v u)) ∧
+      (let stage := fun d x (T : X → X → Prop) =>
+         SameViews Q T ∧ ∃ a, (∀ i, T e i ↔ Q a i) ∧ rpow_at Q e o a d x
+       let root := fun (R T : X → X → Prop) =>
+         SameViews Q T ∧ ∀ i j, ReadThrough Q T T i j ↔ R i j
+       let fixed := fun T : X → X → Prop => ∀ i j, T i j ↔ T j i
+       let hit := fun T : X → X → Prop => ∃ z, T z z
+       let closed := fun C : (X → X → Prop) → Prop =>
+         ∀ R, C R → SameViews Q R ∧ fixed R ∧ ∃ T, C T ∧ root R T
+       let Dg := fun R => SameViews Q R ∧ hit R
+       let separates := fun R =>
+         ∃ A : (X → X → Prop) → Prop,
+           (∀ T U, (∀ i j, T i j ↔ U j i) → (A T ↔ A U)) ∧
+           ∃ T, root R T ∧ A T ∧ ∀ U, root R U → A U → ∀ i j, T i j ↔ U i j
+       ((∀ d x T, stage d x T → ∀ y, stage d y (fun i j => T j i) ↔ am_star Q e o x y) ∧
+        ∀ R, SameViews Q R → ∃ x, (∀ i, R e i ↔ Q x i) ∧
+          (fixed R ↔ am_star Q e o x x) ∧ (hit R ↔ ro_real_square Q e o x) ∧
+          ∀ t, IntrinsicSum Q e e t → ∀ n, rc_count Q e o n →
+            ∃ j m, IntrinsicSum Q n e j ∧ rpow_at Q e o t j m ∧
+              (∃ T, stage m x T) ∧
+              (∀ T, stage m x T → (stage m x (fun i k => T k i) ↔ fixed R)) ∧
+              ((∃ T, stage m x T ∧ fixed T) ↔ hit R) ∧
+              (fixed R →
+                ((∃ A : (X → X → Prop) → Prop,
+                  (∀ T U, (∀ i k, T i k ↔ U k i) → (A T ↔ A U)) ∧
+                  ∃ T, stage m x T ∧ A T ∧
+                    ∀ U, stage m x U → A U → ∀ i k, T i k ↔ U i k) ↔ hit R)) ∧
+              (hit R →
+                ∃ S T, stage m x S ∧ stage m x T ∧ fixed S ∧ fixed T ∧ hit S ∧ ¬ hit T ∧
+                  ¬ (∀ i j, S i j ↔ T i j) ∧
+                  ∀ V, stage m x V →
+                    (fixed V ↔ (∀ i j, S i j ↔ V i j) ∨ (∀ i j, T i j ↔ V i j)) ∧
+                    (hit V ↔ ∀ i j, S i j ↔ V i j))) ∧
+       (Dg Q ∧ closed Dg ∧
+        (∀ R, Dg R ↔ ∃ C, closed C ∧ C R) ∧
+        (∀ R, SameViews Q R → ∀ T, root R T → (fixed T ↔ hit R)) ∧
+        ∀ R, Dg R → ∃ T, Dg T ∧ root R T ∧
+          (∀ U, root R U → (hit U ↔ ∀ i j, T i j ↔ U i j)) ∧
+          ∀ C, closed C → C R → ∃ U, C U ∧ root R U ∧ ∀ i j, T i j ↔ U i j) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, Dg R → ∃ x, (∀ i, R e i ↔ Q x i) ∧
+          let reached := fun T => hit T ∧ ∃ n d, rpow_at Q e o t n d ∧ stage d x T
+          reached R ∧ closed reached ∧
+          (∀ n, rc_count Q e o n → ∃ d T, rpow_at Q e o t n d ∧ reached T ∧ stage d x T ∧
+            ∀ U, stage d x U → (hit U ↔ ∀ i j, T i j ↔ U i j)) ∧
+          ∀ C, closed C → C R → ∀ T, reached T → ∃ U, C U ∧ ∀ i j, T i j ↔ U i j) ∧
+       (∀ R S, Dg R → Dg S → Dg (ReadThrough Q R S) ∧
+          ∀ A B, root R A → root S B → hit A → hit B →
+            Dg (ReadThrough Q A B) ∧ root (ReadThrough Q R S) (ReadThrough Q A B) ∧
+            ∀ U, root (ReadThrough Q R S) U →
+              (hit U ↔ ∀ i j, ReadThrough Q A B i j ↔ U i j)) ∧
+       (∀ R, SameViews Q R → fixed R →
+          (separates R ↔ hit R) ∧
+          ∀ T, root R T → root R (fun i j => T j i) ∧ (fixed T ↔ hit R)) ∧
+       (fixed (Links L) ∧ hit (Links L) ∧ separates (Links L) ∧
+        fixed (Links K) ∧ ¬ hit (Links K) ∧ ¬ separates (Links K) ∧
+        (∃ T, root (Links K) T) ∧
+        (∀ T, SameViews Q T →
+          let H := fun x y => ∀ i, T x i ↔ Q y i
+          (root (Links K) T ↔ TableSelected K H) ∧ (root (Links K) T ↔ TableSelected L H)) ∧
+        ∀ T, root (Links K) T →
+          root (Links K) (fun i j => T j i) ∧ (∃ i, T e i ∧ ¬ T i e) ∧
+          ∀ U, root (Links K) U → (∀ i j, T i j ↔ U i j) ∨ (∀ i j, T j i ↔ U i j))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -171,6 +243,10 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
     fun x axis => ⟨given.2.2 e x ee axis,branch_alternatives w ee x axis (given.2.2 e x ee axis)⟩,
     branch_composition w ee (hs_face_order sol).1 faces.2.2.1 faces.2.2.2
       (fun x => given.2.2 e x ee),branch_growth w ee (fun x => given.2.2 e x ee),
+    branch_mirror w ee k l,
+    ⟨branch_reflection w ee (fun x => given.2.2 e x ee),branch_support w ee,
+      branch_minimal w ee,branch_compatible w ee,branch_separation w ee,
+      branch_turn w ee sol k l faces.1 faces.2.2.1 (fun x => given.2.2 e x ee)⟩,
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -278,6 +354,78 @@ theorem complexity_model :
                (∀ T, stage d x T ↔ ∃ i, I i T) ∧
                ∀ i T, I i T → rc_count Q e o i ∧ ro_less Q e o i d ∧
                  ∀ j U, I j U → (SameRow Q i j ↔ ∀ s t, T s t ↔ U s t)) ∧
+      (let J := fun x u => ∃ a b c d r s,
+           am_star Q e o a c ∧ am_star Q e o b d ∧
+           am_mul Q e o b f r ∧ IntrinsicSum Q a r x ∧
+           am_mul Q e o d f s ∧ IntrinsicSum Q c s u
+       J e e ∧ J o o ∧ J f f ∧
+       (∀ x, ∃ u, J x u) ∧ (∀ x u, J x u → J u x) ∧
+       (∀ a, Aligned Q e a → ∀ b, J a b ↔ am_star Q e o a b) ∧
+       ∀ x y u v, J x u → J y v →
+         (SameRow Q x y ↔ SameRow Q u v) ∧ (Q x y ↔ Q u v) ∧
+         (∀ z, K x y z ↔ K v u z) ∧ (∀ z, L x y z ↔ L v u z) ∧
+         ∀ R, SameViews Q R → (R x y ↔ R v u)) ∧
+      (let stage := fun d x (T : X → X → Prop) =>
+         SameViews Q T ∧ ∃ a, (∀ i, T e i ↔ Q a i) ∧ rpow_at Q e o a d x
+       let root := fun (R T : X → X → Prop) =>
+         SameViews Q T ∧ ∀ i j, ReadThrough Q T T i j ↔ R i j
+       let fixed := fun T : X → X → Prop => ∀ i j, T i j ↔ T j i
+       let hit := fun T : X → X → Prop => ∃ z, T z z
+       let closed := fun C : (X → X → Prop) → Prop =>
+         ∀ R, C R → SameViews Q R ∧ fixed R ∧ ∃ T, C T ∧ root R T
+       let Dg := fun R => SameViews Q R ∧ hit R
+       let separates := fun R =>
+         ∃ A : (X → X → Prop) → Prop,
+           (∀ T U, (∀ i j, T i j ↔ U j i) → (A T ↔ A U)) ∧
+           ∃ T, root R T ∧ A T ∧ ∀ U, root R U → A U → ∀ i j, T i j ↔ U i j
+       ((∀ d x T, stage d x T → ∀ y, stage d y (fun i j => T j i) ↔ am_star Q e o x y) ∧
+        ∀ R, SameViews Q R → ∃ x, (∀ i, R e i ↔ Q x i) ∧
+          (fixed R ↔ am_star Q e o x x) ∧ (hit R ↔ ro_real_square Q e o x) ∧
+          ∀ t, IntrinsicSum Q e e t → ∀ n, rc_count Q e o n →
+            ∃ j m, IntrinsicSum Q n e j ∧ rpow_at Q e o t j m ∧
+              (∃ T, stage m x T) ∧
+              (∀ T, stage m x T → (stage m x (fun i k => T k i) ↔ fixed R)) ∧
+              ((∃ T, stage m x T ∧ fixed T) ↔ hit R) ∧
+              (fixed R →
+                ((∃ A : (X → X → Prop) → Prop,
+                  (∀ T U, (∀ i k, T i k ↔ U k i) → (A T ↔ A U)) ∧
+                  ∃ T, stage m x T ∧ A T ∧
+                    ∀ U, stage m x U → A U → ∀ i k, T i k ↔ U i k) ↔ hit R)) ∧
+              (hit R →
+                ∃ S T, stage m x S ∧ stage m x T ∧ fixed S ∧ fixed T ∧ hit S ∧ ¬ hit T ∧
+                  ¬ (∀ i j, S i j ↔ T i j) ∧
+                  ∀ V, stage m x V →
+                    (fixed V ↔ (∀ i j, S i j ↔ V i j) ∨ (∀ i j, T i j ↔ V i j)) ∧
+                    (hit V ↔ ∀ i j, S i j ↔ V i j))) ∧
+       (Dg Q ∧ closed Dg ∧
+        (∀ R, Dg R ↔ ∃ C, closed C ∧ C R) ∧
+        (∀ R, SameViews Q R → ∀ T, root R T → (fixed T ↔ hit R)) ∧
+        ∀ R, Dg R → ∃ T, Dg T ∧ root R T ∧
+          (∀ U, root R U → (hit U ↔ ∀ i j, T i j ↔ U i j)) ∧
+          ∀ C, closed C → C R → ∃ U, C U ∧ root R U ∧ ∀ i j, T i j ↔ U i j) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, Dg R → ∃ x, (∀ i, R e i ↔ Q x i) ∧
+          let reached := fun T => hit T ∧ ∃ n d, rpow_at Q e o t n d ∧ stage d x T
+          reached R ∧ closed reached ∧
+          (∀ n, rc_count Q e o n → ∃ d T, rpow_at Q e o t n d ∧ reached T ∧ stage d x T ∧
+            ∀ U, stage d x U → (hit U ↔ ∀ i j, T i j ↔ U i j)) ∧
+          ∀ C, closed C → C R → ∀ T, reached T → ∃ U, C U ∧ ∀ i j, T i j ↔ U i j) ∧
+       (∀ R S, Dg R → Dg S → Dg (ReadThrough Q R S) ∧
+          ∀ A B, root R A → root S B → hit A → hit B →
+            Dg (ReadThrough Q A B) ∧ root (ReadThrough Q R S) (ReadThrough Q A B) ∧
+            ∀ U, root (ReadThrough Q R S) U →
+              (hit U ↔ ∀ i j, ReadThrough Q A B i j ↔ U i j)) ∧
+       (∀ R, SameViews Q R → fixed R →
+          (separates R ↔ hit R) ∧
+          ∀ T, root R T → root R (fun i j => T j i) ∧ (fixed T ↔ hit R)) ∧
+       (fixed (Links L) ∧ hit (Links L) ∧ separates (Links L) ∧
+        fixed (Links K) ∧ ¬ hit (Links K) ∧ ¬ separates (Links K) ∧
+        (∃ T, root (Links K) T) ∧
+        (∀ T, SameViews Q T →
+          let H := fun x y => ∀ i, T x i ↔ Q y i
+          (root (Links K) T ↔ TableSelected K H) ∧ (root (Links K) T ↔ TableSelected L H)) ∧
+        ∀ T, root (Links K) T →
+          root (Links K) (fun i j => T j i) ∧ (∃ i, T e i ∧ ¬ T i e) ∧
+          ∀ U, root (Links K) U → (∀ i j, T i j ↔ U i j) ∨ (∀ i j, T j i ↔ U i j))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧

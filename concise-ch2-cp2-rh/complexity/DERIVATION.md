@@ -56,7 +56,17 @@ where the mathematical inputs enter.
 | [Growth](BranchGrowth.lean) | The sum of the unit with itself exists by the group law. The proof supplies zero depth, the next depth, the power and its strict increase. The witness comes from `branch_path` while `branch_tables` supplies the indexing independently. The unit is an example of a live input because of `ee`. |
 | [Mixed product](BranchMixed.lean) | A positive entry from `branch_identify` makes the unit-row input live for every same-view table. `branch_lift` gives the complete equivalence between a local return and a square. Cancellation detects equal choices. Opposite choices act by the other face, using `ad_right` on the same sum. |
 | [Composition](BranchComposition.lean) | The original return clause of `given` supplies each witness to `branch_alternatives`. The comparison now uses any two such witnesses. `branch_obstruction` tests a proposed product-preserving choice on two actual products. `branch_faces` supplies the compact square, `branch_compact` its views and `hs_face_order` the separating entry. The assignment is under a negation and never an input. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L178) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [Reflection](BranchMirror.lean) | The frame comes from the same marked solution. The two conjugate coordinates and `ap_formula` give the reversed scalar pairing. `av_coordinates`, `am_star_total` and the sum law supply a reflection for every point. The reverse relation, the unit and the frame are exhibited. Transporting the pairing through `ac_compact` and `ac_partner` reverses both face cells and `branch_level` gives the law for every table with the original views. |
+| [Row and column tests](BranchTranspose.lean) | `views_transpose` and symmetry of the original relation transport the views. The recovered adjoint action on the unit row is computed by `am_adjoint`. A diagonal contact gives a nonzero inverse level and `ro_quot` proves that the action is a square of a fixed row. Conversely, nonvanishing of the action permits inversion of a fixed root and constructs a contact. |
+| [Fixed rows](BranchReal.lean) | The group inverse and `ac_star_product` show that both signs are fixed together. `rr_sign` and the square of the negative unit give a root that can be used again. Power induction constructs such a root at every depth. For any two fixed terminal actions the common diagonal equals each ordinary square, so `rr_square_split` excludes a third sign. |
+| [Fixed witnesses](BranchFixed.lean) | At a doubled exponent, `branch_even` realizes the opposite table with the same power. An actual symmetric terminal gives a fixed square root of the input by restricting to the preceding depth. `branch_real_depth` and `branch_realize` supply the two alternatives with their actual views. `ro_proper` precludes a diagonal contact in both. |
+| [Repetition](BranchReflection.lean) | `branch_star_power` transports a power to its adjoint. All powers and the live unit row of the input table are supplied. The unrestricted witness is obtained by `branch_path` before any symmetry is tested. At a positive depth `branch_fixed` supplies necessity and existence of symmetric witnesses. Transposition of a passing table is used to test every candidate invariant predicate at that depth. |
+| [Continuing one step](BranchSupport.lean) | An observed product forces the square relation and conversely. `branch_next_symmetry` proves that a root is symmetric exactly when its input has a diagonal contact. `branch_continue` constructs a root with a contact directly from the input and excludes the other sign by positivity. The checker rules out enumeration and `branch_path` in this construction. |
+| [Largest and least families](BranchFamily.lean) | For any proposed continuing symmetric family, the next member forces a diagonal contact in the current member. `branch_support` proves the converse using all tables with a diagonal contact. `branch_family` iterates the extension property in each proposed family. `branch_minimal` takes exactly the verified tables with diagonal contact at all depths and proves initial membership, continuation and inclusion up to agreement in every competitor. |
+| [Products](BranchPositiveProduct.lean) | Two actual diagonal contacts give the product contact by `ro_product` and `branch_hit`. `rr_square_product` gives the product of the verified squares. The uniqueness part of `branch_continue` therefore forces the compatible choice on this domain. |
+| [Separation](BranchSeparation.lean) | A symmetric input accepts the transpose of any verified root. A predicate invariant under transpose must accept the transposed witness if it accepts the first one. Uniqueness forces that witness to be symmetric. The converse supplies the predicate, witness and uniqueness proof using the contact test. |
+| [Both faces](BranchTurn.lean) | `branch_compact` realizes the other contact table. Its opposite unit action is fixed and cannot be a square of a fixed row by `ro_proper`. The original supply gives a root anyway. `hs_selected_iff` and `hs_selected_both` test the very same row-match graph on both faces. The quarter-turn relation `an_skew` exhausts the alternatives by transposition. A positive entry distinguishes them using `branch_identify`. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L254) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -71,6 +81,17 @@ and a power of the observed unit row. Their relationship with the
 original return is proved in both directions. The expression `indexed`
 in the counting proof demands coverage in both directions and reflection
 of row equality. The proof constructs each such relation.
+
+The later terms in the public statement are also local abbreviations.
+`fixed` compares a table with its transpose. `hit` asks for an entry
+on the table's diagonal and `Dg` combines that test with the two views.
+`closed` asks for symmetry, the same views and at least one further
+root within the family. It does not demand a diagonal contact or a
+preferred choice. The proof shows `closed Dg` and constructs the least
+such family through each of its inputs. `separates` quantifies over
+predicates unchanged by transposed agreement, requiring an accepted
+witness and uniqueness up to agreement among the verified witnesses.
+The two faces supply a positive and a negative instance.
 
 The [earlier iteration](../RHRepeatBranches.lean) and
 [axis count arithmetic](../RHWhole.lean) guided the comparison.
@@ -102,7 +123,13 @@ goes through the existing field model in `polar_closed`. The general
 theorem replays separately without that model or built-in naturals.
 
 The new proof terms directly reference 26 of the 82 inherited host
-declarations. The following are the roles that would need replacing.
+declarations. The checker compares the direct list against the one at
+`0d0c87f54`. An earlier draft used the selected `hs_mirror` and
+`hs_whole_mirror` directly. That introduced direct references to
+`Prod` and `Bool`. The current proof expands the coordinate relations
+and uses the same output on each face. The tests inject those direct
+dependencies and require their rejection. Their original uses in
+the locked selection remain. The following are the roles that would need replacing.
 The inventory lists the individual names and every direct consumer.
 
 | Inherited rules | Role | What needs independent recovery |
@@ -124,8 +151,9 @@ terms and does not count as the independent replacement.
 
 There are two distinct table witnesses for each nonblank return and
 one induced action. If the witness is itself the next input, the count
-of tables doubles at each step. Testing the diagonal alone identifies
-all alternatives over a given row. Mixed composition detects a sign
+of tables doubles at each step. The pairing of each terminal action with itself agrees across all
+alternatives over a given row at a fixed depth. The table's own
+diagonal contact tests a different condition. Mixed composition detects a sign
 change, even though completing the original return erases it.
 
 There is a separate issue about which observations are supplied. The
@@ -137,6 +165,13 @@ for obtaining that entry from a pair of cell labels. The comparison
 after doubling an input in `hs_match_twice` also differs from squaring
 a table by whole-row composition. No cost is transferred between these
 operations.
+
+The symmetric family comparison answers a restricted support question.
+It makes no assertion that all constructions preserve transposition.
+The original return clause admits witnesses even on the compact contact
+table. The failure of invariant separation on that input does not rule
+out oriented information, multiple representatives or other ways of
+constructing a witness.
 
 The first missing implication is a cost comparison for checking a
 supplied table versus obtaining **one** table. An exact count of the

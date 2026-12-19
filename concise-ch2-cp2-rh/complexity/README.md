@@ -17,10 +17,15 @@ depth all their unit-row actions have the same diagonal reading. The
 [public statement](BranchReturn.lean#L81) also tests the products of
 independently chosen witnesses.
 
-The proof distinguishes the choices of an intermediate witness from the
-different outputs they can produce. The distinction matters for any
-attempt to infer a growth rate from branching. **The internal P versus NP
-question stays open.** No cost law or complexity class is postulated.
+[Symmetry and continuation](BranchReturn.lean#L127) give a further
+test. If the input table has a diagonal contact, exactly **one** of the
+witnesses at each depth can continue in a symmetric family. If the
+input is symmetric with no diagonal contact, its two first witnesses
+are exchanged by reflection. No test invariant under that exchange
+selects just one of them.
+
+**The internal P versus NP question stays open.** No cost law or
+complexity class is postulated.
 
 ## Why the same table occurs twice
 
@@ -165,6 +170,104 @@ $K_0$ for $Q$. They disagree at $(e,e)$. The
 compatibility requirement. No such requirement is imposed on a
 witness constructor.
 
+## When does symmetry select a witness?
+
+Write $R^\top(i,j)=R(j,i)$. In this section each table has the
+original views. A table is **symmetric** when $R\simeq R^\top$.
+A **diagonal contact** means that $R(z,z)$ holds at some point $z$.
+
+These tests come from two parts of the datum. Its view condition asks
+about both rows and columns. Its unit test asks for a contact on the
+diagonal. We can apply both tests to the very table used in return.
+The [mirror](BranchMirror.lean#L38) acts on the original points, fixes
+the origin, unit and transverse frame point, and preserves $Q$.
+Reflecting both inputs reverses the ordered cell on each face at the
+same output. In every same-view table, for $x$ reflected to $u$ and
+$y$ reflected to $v$, it gives $R(x,y)\iff R(v,u)$. This holds up to
+rows, without any assumption of unique names.
+
+Suppose $R$ acts by $x$ at the unit. The
+[transpose and contact tests](BranchTranspose.lean) give
+
+$$
+R\simeq R^\top\iff x^*\sim x,\qquad
+(\exists z,\ R(z,z))\iff (\exists b,\ b^*\sim b\ \land\ b^2\sim x).
+$$
+
+In particular these two diagonal observations have different answers.
+
+* The scalar pairing $[a,a]$ of the action of a terminal witness has
+  the same value for all alternatives at a given input and depth.
+* The table test $\exists z,\ T(z,z)$ can distinguish two symmetric
+  witnesses. Its proof constructs an actual contact using an inverse,
+  with nonvanishing established first.
+
+For **every positive depth** the [reflection theorem](BranchReflection.lean#L49)
+gives the following counts, using agreement of tables.
+
+| Input table $R$ | All witnesses | Symmetric witnesses | Witnesses with a diagonal contact |
+| --- | ---: | ---: | ---: |
+| Has a diagonal contact | $2^n$ | 2 | 1 |
+| Has no diagonal contact | $2^n$ | 0 | 0 |
+
+The last zero follows because a diagonal contact forces symmetry.
+At depth zero the test matches the original row. Transposing a
+witness takes it to the stage over the adjoint input. It stays over
+the same input exactly when $R$ is symmetric.
+
+### Continuing in a symmetric family
+
+The [paper's support question](../../papers/determining-algorithmic-complexity/tex/main.tex#L135)
+suggests asking which objects must remain available to repeat a
+transition. Here the specific question is what happens if each table
+must pass the exchange test at every step. We compare **all** families
+$C$ satisfying two requirements. Each member is a symmetric table with
+the original views. Each member $R$ has some member $T$ with
+$T\star T\simeq R$. These requirements do not prescribe a sign,
+a diagonal contact or uniqueness. Symmetry is the condition being
+tested. The datum also realizes the case in which it fails.
+
+1. [Largest family](BranchSupport.lean#L74). A table lies in at
+   least one such family exactly when it has the original views and a
+   diagonal contact. All those tables together form such a family,
+   containing $Q$. For any root $T$ of $R$, symmetry of $T$ is
+   equivalent to a diagonal contact in $R$.
+2. [Least family containing a given input](BranchFamily.lean#L79).
+   Starting at a table in the largest family, take all terminal
+   witnesses with a diagonal contact over all depths. This collection
+   can continue. Every other such family containing the input must
+   contain a representative of each of these tables. There is exactly
+   one per depth up to agreement. Different depths can revisit a table.
+3. [Composition](BranchPositiveProduct.lean#L52). The product of
+   two tables with diagonal contacts has one too. The selected roots
+   multiply to the uniquely selected root of their product. The earlier
+   obstruction to preserving products on **all** tables remains valid.
+
+### When both faces agree that a choice exists
+
+The [selection test](BranchSeparation.lean#L35) quantifies over every
+predicate of a table invariant under transposition up to entrywise
+agreement. For a **symmetric** input, such a predicate can single out
+exactly one verified witness if and only if the input has a diagonal
+contact. The [repeated test](BranchReflection.lean#L49) proves this at
+every positive depth, even allowing a different predicate at each depth. In one direction the successful predicate is the witness's
+own diagonal contact. In the other direction the transpose of a
+passing witness passes again. Uniqueness would force it to be symmetric.
+
+The [two actual faces](BranchTurn.lean#L45) give opposite outcomes.
+The contact table of $L$ agrees with $Q$ and admits such a test. The
+contact table of $K$ is symmetric and has no diagonal contact. Its
+two witnesses are transposes of one another. For each witness $T$
+there is a position $i$ with $T(e,i)$ and $\neg T(i,e)$.
+
+The graph matching rows of $T$ against $Q$ passes the recovered
+`TableSelected` conditions on $K$ exactly when it passes them on
+$L$, and both are equivalent to $T\star T\simeq K_0$. Here $K_0$
+denotes the contact table of $K$. Thus testing the graph on both
+faces leaves the two alternatives in place. An oriented entry can
+distinguish them. Nothing in this theorem requires every possible
+construction to use only transpose-invariant observations.
+
 ## Identifying a row and identifying a table
 
 The views fix more than a list of positive entries. For a candidate
@@ -245,25 +348,26 @@ It assumes no branching factor, machine, input-length convention,
 entropy functional, polynomial bound or identification of either face
 with a complexity class.
 
-The next unresolved inference is from **counting distinguishable
-witnesses** to **the cost of constructing one**. In this very family
-the number of terminal tables doubles while one application of the
-original return supplies a witness at the next step. Neither a count
-of all possible witnesses nor the obstruction to a choice preserving
-products gives a bound on every route to one witness. The first open choice is how the
-existing comparisons distinguish the cost of these transitions. A
-derivation would have to constrain that cost by return and show which
-witness tasks it covers. A difference in growth would need an obstruction
-surviving the column correspondence and alternative ways of constructing
-the witness. Counting different names of a single row cannot provide it.
-The relation between the internal coordinates and external geometric
-or computational models remains separate.
+The proof derives a least support for repeated return within symmetric
+families. It leaves open which distinctions a general witness task
+requires. In particular the two selected faces exhibit a choice that
+is unique under symmetric continuation and a choice for which symmetry
+cannot separate the alternatives.
+
+The first open implication concerns cost. Using a distinguishing entry
+requires access to it. A diagonal contact is an existence statement.
+A cost comparison must account for obtaining the relevant observations
+and for transitions between supports, including routes that use ordered
+information. Neither the number of terminal tables nor uniqueness of a
+permitted witness gives this comparison. A conclusion about P and NP
+would also need to show which families of verification and construction
+the comparison covers. External identifications remain separate.
 
 ## Verification
 
-The 22 files add 56 theorems and no mathematical definitions. The
-general proof has 3,321 declarations, exactly the 3,266 in the locked
-selection plus 55 named theorems. The [closed example](BranchReturn.lean#L178)
+The 32 files add 87 theorems and no mathematical definitions. The
+general proof has 3,352 declarations, exactly the 3,266 in the locked
+selection plus 86 named theorems. The [closed example](BranchReturn.lean#L254)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -282,7 +386,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 87 files in a temporary directory under the
+The last command builds the 97 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

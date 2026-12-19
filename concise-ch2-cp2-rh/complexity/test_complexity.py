@@ -135,6 +135,52 @@ class Boundary(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Changed conclusion"):
             check.validate(self.change(check.ENTRY, 2, altered), self.args, self.names)
 
+    def test_same_table_constrained_on_both_faces(self):
+        key = check.NS + "branch_turn_graph"
+        edges = [n for n in self.data[key][3] if not n.endswith(".hs_selected_both")]
+        with self.assertRaisesRegex(ValueError, "Check proof of branch_turn_graph"):
+            check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_mirror_avoids_direct_host_pairs_and_flags(self):
+        key = check.NS + "branch_mirror"
+        for name in ("Prod.mk", "Bool"):
+            self.assertIn(name, check.lock.closure(self.data, check.lock.ANCHOR))
+            edges = self.data[key][3] + [name]
+            with self.assertRaisesRegex(ValueError, "Additional direct host dependency"):
+                check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_mirror_must_act_on_all_views(self):
+        key = check.NS + "branch_mirror"
+        edges = [n for n in self.data[key][3] if n != check.NS + "branch_level"]
+        with self.assertRaisesRegex(ValueError, "Check proof of branch_mirror"):
+            check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_symmetric_family_needs_minimality(self):
+        key = check.NS + "branch_minimal"
+        edges = [n for n in self.data[key][3] if n != check.NS + "branch_family"]
+        with self.assertRaisesRegex(ValueError, "Unreachable|Check proof"):
+            check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_selector_needs_reverse_witness(self):
+        key = check.NS + "branch_separation"
+        edges = [n for n in self.data[key][3] if n != check.NS + "branch_reverse_root"]
+        with self.assertRaisesRegex(ValueError, "Unreachable|Check proof"):
+            check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_diagonal_choice_independent_of_enumeration(self):
+        key = check.NS + "branch_continue"
+        for theorem in ("branch_count", "branch_path", "branch_tables"):
+            edges = self.data[key][3] + [check.NS + theorem]
+            with self.assertRaisesRegex(ValueError, "Diagonal selection depends"):
+                check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_weakened_symmetric_closure(self):
+        sig = self.data[check.ENTRY][2]
+        altered = re.sub(r"\bfixed\s+R\s*∧\s*∃", "∃", sig, count=1)
+        self.assertNotEqual(sig, altered)
+        with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+            check.validate(self.change(check.ENTRY, 2, altered), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]
