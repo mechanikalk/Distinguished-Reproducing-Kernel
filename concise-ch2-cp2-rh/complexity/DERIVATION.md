@@ -90,7 +90,17 @@ where the mathematical inputs enter.
 | [Unit value on both faces](BranchUnitScale.lean) | `branch_faces` gives the unit table on one face and a square equal to the unit on the other. Positive cancellation, the depth comparison and the edge law propagate this result to all witnesses and both directions. |
 | [Reversal](BranchReverseScale.lean) | Reciprocity and cancellation show that equality of opposite readings forces a unit reading. The measured edge equation gives precisely equality of the endpoints after measurement. |
 | [Nonconstant example](BranchDifferent.lean) | `an_not_two` excludes the zero row at the doubled unit. Addition gives positivity. `branch_interface` realizes the actual table. Comparing the sum with addition of zero rules out equality with the unit. The magnitude fixes this table and distinguishes the opposite transitions. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L406) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [First split and final table](BranchLeaf.lean) | The row interval below the sum of two units is exhausted by the origin and unit. Power one gives the terminal case. Power uniqueness fixes the ancestor. Power addition and the construction of a table from a live scale give the first root in both directions. |
+| [Actual subtrees](BranchSubtree.lean) | `branch_lift` obtains the live input. The original local return at that input supplies the two alternatives. The literal return path inhabits each subtree at every remaining depth. Ancestor uniqueness makes them disjoint. `finds` ranges over tests without assuming that all tests have a decision rule. Agreement of a test is required only to descend through a change of leaf representative. An entry respects agreement by evaluation. |
+| [Terminal comparison](BranchCompare.lean) | Multiplication of powers gives the product of the first branches. Associativity and cancellation recover the unique table carrying one first branch to the other. |
+| [Unit observation](BranchSwitch.lean) and [composition](BranchRelative.lean) | The two possible square roots and their mixed product give agreement or exchange. The recovered faces and the missing compact unit contact come from the same selected solution. The bit tests that actual contact. Edge composition through a third terminal proves the law for comparisons. No labeling of siblings is a parameter. |
+| [Candidate from an entry](BranchCell.lean) | Total pairing, the origin test, the inverse at a live row and realization as a table cover both cases. Linearity supplies the entry and `branch_identify` gives uniqueness. Transport of powers handles a change of representatives. Row agreement is tested by adding the inverse and testing the origin. |
+| [Existence of the two-valued reading](BranchWeights.lean) | Power totality and uniqueness compare the candidate with the parent at every count. The origin test resolves the alternatives. `branch_binary` supplies the bounds on the rows. Power transport extends the leaf test to all representatives of the unit. |
+| [Additivity](BranchAdditive.lean) | Square splitting and cancellation prove coverage for any distinct pair of roots. A shared entry would identify two terminals and hence their first branches. The zero law for the recovered sum gives the parent value in each of the three remaining cases. |
+| [Recursive evaluation](BranchFold.lean) | Induction through the generating clauses proves that every generated value answers the entry test. For the converse, power induction, two actual roots, totality at both children and the sum law build the value from the leaves. The proof uses the literal local return supplied by `given.2.2 e x ee`. |
+| [Both patterns at each depth](BranchExamplesTree.lean) | Take a terminal on each side. Each has a contact in the unit row. Disjointness gives the opposite misses. Pairing compatibility separates the two columns up to rows. These witnesses may depend on the depth. |
+| [Witness reconstruction](BranchWitness.lean) | The pairing of a proposed entry is total. For every representative of this pairing the fold is positive exactly when its pairing level set is a terminal. Every terminal has a contact in its unit row. This gives unconditional coverage up to agreement. Transporting a further test to the displayed representative requires that it respect agreement, as every entry does. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L512) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -147,6 +157,30 @@ and proves all three clauses for each. Transpose invariance and fixing
 positive tables enter the characterization by equivalence. Neither is
 an input to the general power, edge or face comparison. The proof
 does not assert that every cost must obey any of these restrictions.
+
+The [binary comparison and recursive reading](BranchReturn.lean#L336)
+also use only local expressions. `compare` tests a product at the
+remaining depth. `bit` reports its comparison table's unit contact.
+`occurs` asks for a terminal containing one specified entry. `weight`
+reports presence or absence using the unit or origin row. These names
+specify the questions. They do not establish that an answer exists,
+that it is unique, or that it is additive.
+
+`fold` uses the same predicate-closure method as the recovered counts.
+It quantifies over relations containing the literal leaf values and
+closed under adding child values at distinct roots. Membership means
+membership in every such relation. The clauses do not constrain the
+result to be binary. The proof applies them to the entry test for
+soundness and constructs membership by power induction for completeness.
+The predicate quantification is inherited. No predicate or proof of
+its closure is supplied as a new input to the public theorem.
+
+The checker excludes the unrestricted path, enumeration and orientation
+construction from `branch_cell`, `branch_occurs`, `branch_additive`
+and `branch_fold_sound`. It also excludes the first split and sum
+law from the direct entry test. The converse direction of the fold
+does use actual subtrees. The bound on the answer uses the count
+interval at the doubled unit.
 
 The [earlier iteration](../RHRepeatBranches.lean) and
 [axis count arithmetic](../RHWhole.lean) guided the comparison.
@@ -245,12 +279,18 @@ and enumeration. Even at the two distinct contact faces, all positive
 multiplicative readings of the entire transition give the unit.
 No entropy or access charge has been identified by that calculation.
 
-The first missing implication is a cost comparison for checking a
-supplied table versus obtaining **one** table. An exact count of the
-tables does not establish that a constructor visits them all. The
-product obstruction only applies to an assignment that preserves all
-products. The paper does not require that of every constructor. A
-cost argument must derive which joint readings, transitions and
-changes of support are necessary for all allowed routes and show what
-the resulting comparison covers. No classification of problems or
-cost premise is in the theorem.
+For each fixed entry the direct test of the inverse pairing and the
+relation generated by adding leaf values agree. The pairing level set
+recovers a whole witness from a positive answer. Every witness occurs
+in this way using the unit row alone. A predicate respecting entrywise
+agreement may be tested on that representative. This last equivalence
+is a statement about that family of tests. It does not assert that
+every predicate respects agreement. A literal entry test has this
+property by evaluation.
+
+For a general question that respects agreement, it remains to find a
+column that gives a positive answer and whose recovered table satisfies
+the question. Counting branches and adding entry values already give
+different readings on the same tree. Neither reading by itself
+establishes which branches must be examined. No cost law or
+classification of questions as P or NP is supplied as a premise.

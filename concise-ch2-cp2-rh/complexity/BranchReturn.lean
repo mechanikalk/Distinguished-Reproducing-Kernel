@@ -1,4 +1,4 @@
-import BranchDifferent
+import BranchWitness
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -333,6 +333,102 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
        (∃ t R A B, IntrinsicSum Q e e t ∧ move R e t ∧ pos R ∧
           edge Q R A ∧ edge R Q B ∧ equal (magnitude R) R ∧
           ¬ equal R Q ∧ ¬ equal (magnitude A) (magnitude B))) ∧
+      (let equal := fun A B : X → X → Prop => ∀ i j, A i j ↔ B i j
+       let move := fun (A : X → X → Prop) i j => ∀ k, A i k ↔ Q j k
+       let stage := fun d x T => SameViews Q T ∧ ∃ a, move T e a ∧ rpow_at Q e o a d x
+       let level := fun d R T => SameViews Q R ∧ ∃ x, move R e x ∧ stage d x T
+       let root := fun A B => SameViews Q B ∧ equal (ReadThrough Q B B) A
+       let edge := fun R S A => SameViews Q A ∧ equal (ReadThrough Q R A) S
+       let compare := fun d R U V B =>
+         SameViews Q B ∧ level d (ReadThrough Q R B) (ReadThrough Q U V)
+       let bit := fun (B : X → X → Prop) b =>
+         (B e e ∧ SameRow Q b e) ∨ (¬ B e e ∧ SameRow Q b o)
+       let finds := fun d R (P : (X → X → Prop) → Prop) => ∃ U, level d R U ∧ P U
+       let occurs := fun d R i j => ∃ U, level d R U ∧ U i j
+       let weight := fun d R i j b =>
+         (occurs d R i j ∧ SameRow Q b e) ∨ (¬ occurs d R i j ∧ SameRow Q b o)
+       let fold := fun d R i j c =>
+         ∀ H : X → (X → X → Prop) → X → Prop,
+           (∀ k A b, SameRow Q k e → SameViews Q A →
+             ((A i j ∧ SameRow Q b e) ∨ (¬ A i j ∧ SameRow Q b o)) → H k A b) →
+           (∀ k l A S T a b z, IntrinsicSum Q k k l → SameViews Q A →
+             root A S → root A T → ¬ equal S T →
+             H k S a → H k T b → IntrinsicSum Q a b z → H l A z) →
+           H d R c
+       let table := fun p i j => ap_value Q e o i j p
+       (∀ t, IntrinsicSum Q e e t → ¬ SameRow Q e o ∧ ∀ b,
+          (rc_count Q e o b ∧ ro_less Q e o b t) ↔ SameRow Q b o ∨ SameRow Q b e) ∧
+       ((∀ R, SameViews Q R → ∀ T, level e R T ↔ equal R T) ∧
+        ∀ d R S T U, level d R T → level d S U → equal T U → equal R S) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m → ∀ R, SameViews Q R → ∀ T,
+          level m R T ↔ ∃ S, root R S ∧ level d S T) ∧
+       (∀ d R S T U V, SameViews Q R → root R S → root R T →
+          level d S U → level d T V → ∀ B, compare d R U V B ↔ edge S T B) ∧
+       (∀ R S T, SameViews Q R → root R S → root R T →
+          (equal S T ∨ ¬ equal S T) ∧
+          ∀ B, edge S T B →
+            (B e e ↔ equal S T) ∧ (equal B (Links L) ↔ equal S T) ∧
+            (equal B (Links K) ↔ ¬ equal S T)) ∧
+       (∀ R, SameViews Q R → ∀ P : (X → X → Prop) → Prop,
+          (∀ A B, equal A B → (P A ↔ P B)) → (finds e R P ↔ P R)) ∧
+       (∀ R, SameViews Q R →
+          ∃ S T, root R S ∧ root R T ∧ ¬ equal S T ∧
+            (∀ A, root R A → equal S A ∨ equal T A) ∧
+            ∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+              (∃ U, level d S U) ∧ (∃ V, level d T V) ∧
+              (∀ U, level m R U ↔ level d S U ∨ level d T U) ∧
+              (∀ U V, level d S U → level d T V → ¬ equal U V) ∧
+              ∀ P, finds m R P ↔ finds d S P ∨ finds d T P) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ d R S T U V, SameViews Q R → root R S → root R T →
+          level d S U → level d T V →
+          ∃ B b, compare d R U V B ∧ bit B b ∧ rc_count Q e o b ∧ ro_less Q e o b t ∧
+            (∀ C, compare d R U V C ↔ equal B C) ∧
+            (∀ c, bit B c ↔ SameRow Q b c) ∧
+            (B e e ↔ equal S T) ∧
+            (SameRow Q b e ↔ equal S T) ∧ (SameRow Q b o ↔ ¬ equal S T) ∧
+            (equal B (Links L) ↔ equal S T) ∧ (equal B (Links K) ↔ ¬ equal S T)) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R U V W A B, level m R U → level m R V → level m R W →
+            compare d R U V A → compare d R V W B →
+            compare d R U W (ReadThrough Q A B)) ∧
+       (∀ i j, ∃ p, ap_value Q e o i j p ∧
+          ((SameRow Q p o ∧ ∀ T, SameViews Q T → ¬ T i j) ∨
+           (¬ SameRow Q p o ∧ ∃ a T, am_mul Q e o a p e ∧ SameViews Q T ∧ T i j ∧ move T e a ∧
+             (∀ U, SameViews Q U → (U i j ↔ equal T U)) ∧
+             ∀ d R, SameViews Q R → ∀ x, move R e x →
+               ((∃ U, level d R U ∧ U i j) ↔ rpow_at Q e o a d x)))) ∧
+       (∀ d, rc_count Q e o d → ∀ R, SameViews Q R → ∀ i j,
+          occurs d R i j ∨ ¬ occurs d R i j) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ d, rc_count Q e o d →
+          ∀ R, SameViews Q R → ∀ i j,
+            ∃ b, weight d R i j b ∧ rc_count Q e o b ∧ ro_less Q e o b t ∧
+              ∀ c, weight d R i j c ↔ SameRow Q b c) ∧
+       (∀ d, SameRow Q d e → ∀ R, SameViews Q R → ∀ i j, occurs d R i j ↔ R i j) ∧
+       (∀ R S T, SameViews Q R → root R S → root R T → ¬ equal S T →
+          ∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+            ∀ i j, (occurs m R i j ↔ occurs d S i j ∨ occurs d T i j) ∧
+              ¬ (occurs d S i j ∧ occurs d T i j) ∧
+              ∀ a b, weight d S i j a → weight d T i j b →
+                ∀ c, weight m R i j c ↔ IntrinsicSum Q a b c) ∧
+       (∀ d R i j c, fold d R i j c → rc_count Q e o d ∧ weight d R i j c) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ i j,
+            (∀ c, fold d R i j c ↔ weight d R i j c) ∧
+            ∃ b, fold d R i j b ∧ rc_count Q e o b ∧ ro_less Q e o b t ∧
+              ∀ c, fold d R i j c ↔ SameRow Q b c) ∧
+       (∀ R, SameViews Q R →
+          ∃ S T, root R S ∧ root R T ∧ ¬ equal S T ∧
+            ∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+              ∃ j k, fold m R e j e ∧ fold d S e j e ∧ fold d T e j o ∧
+                fold m R e k e ∧ fold d S e k o ∧ fold d T e k e ∧ ¬ SameRow Q j k) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            (∀ i j p, ap_value Q e o i j p → (fold d R i j e ↔ level d R (table p))) ∧
+            (∀ U, level d R U ↔
+              ∃ j p, ap_value Q e o e j p ∧ fold d R e j e ∧ equal U (table p)) ∧
+            ∀ P : (X → X → Prop) → Prop,
+              (∀ U V, equal U V → (P U ↔ P V)) →
+              (finds d R P ↔ ∃ j p, ap_value Q e o e j p ∧ fold d R e j e ∧ P (table p)))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -399,6 +495,16 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
       branch_edge w ee,branch_edge_measure w ee,branch_edge_depth w ee,
       branch_unit_scale w ee faces.1 faces.2.2.1 faces.2.2.2,
       branch_reverse_scale w ee,branch_different w ee (fun x => given.2.2 e x ee)⟩,
+    ⟨(fun _ two => branch_binary w two),branch_leaf w ee,
+      (fun _ _ hd dd => branch_front w ee hd dd),branch_compare w ee,
+      branch_switch w ee faces.1 faces.2.2.1 (hs_face_order sol).1,
+      branch_leaf_test w ee,branch_subtree w ee (fun x => given.2.2 e x ee),
+      branch_relative w ee faces.1 faces.2.2.1 (hs_face_order sol).1,
+      branch_relative_join w ee,branch_cell w ee,branch_occurs w ee,branch_weight w ee,
+      branch_bottom w ee,branch_additive w ee,branch_fold_sound w ee,
+      branch_fold w ee (fun x => given.2.2 e x ee),
+      branch_two_questions w ee (fun x => given.2.2 e x ee),
+      branch_witness w ee (fun x => given.2.2 e x ee)⟩,
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -715,6 +821,102 @@ theorem complexity_model :
        (∃ t R A B, IntrinsicSum Q e e t ∧ move R e t ∧ pos R ∧
           edge Q R A ∧ edge R Q B ∧ equal (magnitude R) R ∧
           ¬ equal R Q ∧ ¬ equal (magnitude A) (magnitude B))) ∧
+      (let equal := fun A B : X → X → Prop => ∀ i j, A i j ↔ B i j
+       let move := fun (A : X → X → Prop) i j => ∀ k, A i k ↔ Q j k
+       let stage := fun d x T => SameViews Q T ∧ ∃ a, move T e a ∧ rpow_at Q e o a d x
+       let level := fun d R T => SameViews Q R ∧ ∃ x, move R e x ∧ stage d x T
+       let root := fun A B => SameViews Q B ∧ equal (ReadThrough Q B B) A
+       let edge := fun R S A => SameViews Q A ∧ equal (ReadThrough Q R A) S
+       let compare := fun d R U V B =>
+         SameViews Q B ∧ level d (ReadThrough Q R B) (ReadThrough Q U V)
+       let bit := fun (B : X → X → Prop) b =>
+         (B e e ∧ SameRow Q b e) ∨ (¬ B e e ∧ SameRow Q b o)
+       let finds := fun d R (P : (X → X → Prop) → Prop) => ∃ U, level d R U ∧ P U
+       let occurs := fun d R i j => ∃ U, level d R U ∧ U i j
+       let weight := fun d R i j b =>
+         (occurs d R i j ∧ SameRow Q b e) ∨ (¬ occurs d R i j ∧ SameRow Q b o)
+       let fold := fun d R i j c =>
+         ∀ H : X → (X → X → Prop) → X → Prop,
+           (∀ k A b, SameRow Q k e → SameViews Q A →
+             ((A i j ∧ SameRow Q b e) ∨ (¬ A i j ∧ SameRow Q b o)) → H k A b) →
+           (∀ k l A S T a b z, IntrinsicSum Q k k l → SameViews Q A →
+             root A S → root A T → ¬ equal S T →
+             H k S a → H k T b → IntrinsicSum Q a b z → H l A z) →
+           H d R c
+       let table := fun p i j => ap_value Q e o i j p
+       (∀ t, IntrinsicSum Q e e t → ¬ SameRow Q e o ∧ ∀ b,
+          (rc_count Q e o b ∧ ro_less Q e o b t) ↔ SameRow Q b o ∨ SameRow Q b e) ∧
+       ((∀ R, SameViews Q R → ∀ T, level e R T ↔ equal R T) ∧
+        ∀ d R S T U, level d R T → level d S U → equal T U → equal R S) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m → ∀ R, SameViews Q R → ∀ T,
+          level m R T ↔ ∃ S, root R S ∧ level d S T) ∧
+       (∀ d R S T U V, SameViews Q R → root R S → root R T →
+          level d S U → level d T V → ∀ B, compare d R U V B ↔ edge S T B) ∧
+       (∀ R S T, SameViews Q R → root R S → root R T →
+          (equal S T ∨ ¬ equal S T) ∧
+          ∀ B, edge S T B →
+            (B e e ↔ equal S T) ∧ (equal B (Links L) ↔ equal S T) ∧
+            (equal B (Links K) ↔ ¬ equal S T)) ∧
+       (∀ R, SameViews Q R → ∀ P : (X → X → Prop) → Prop,
+          (∀ A B, equal A B → (P A ↔ P B)) → (finds e R P ↔ P R)) ∧
+       (∀ R, SameViews Q R →
+          ∃ S T, root R S ∧ root R T ∧ ¬ equal S T ∧
+            (∀ A, root R A → equal S A ∨ equal T A) ∧
+            ∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+              (∃ U, level d S U) ∧ (∃ V, level d T V) ∧
+              (∀ U, level m R U ↔ level d S U ∨ level d T U) ∧
+              (∀ U V, level d S U → level d T V → ¬ equal U V) ∧
+              ∀ P, finds m R P ↔ finds d S P ∨ finds d T P) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ d R S T U V, SameViews Q R → root R S → root R T →
+          level d S U → level d T V →
+          ∃ B b, compare d R U V B ∧ bit B b ∧ rc_count Q e o b ∧ ro_less Q e o b t ∧
+            (∀ C, compare d R U V C ↔ equal B C) ∧
+            (∀ c, bit B c ↔ SameRow Q b c) ∧
+            (B e e ↔ equal S T) ∧
+            (SameRow Q b e ↔ equal S T) ∧ (SameRow Q b o ↔ ¬ equal S T) ∧
+            (equal B (Links L) ↔ equal S T) ∧ (equal B (Links K) ↔ ¬ equal S T)) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R U V W A B, level m R U → level m R V → level m R W →
+            compare d R U V A → compare d R V W B →
+            compare d R U W (ReadThrough Q A B)) ∧
+       (∀ i j, ∃ p, ap_value Q e o i j p ∧
+          ((SameRow Q p o ∧ ∀ T, SameViews Q T → ¬ T i j) ∨
+           (¬ SameRow Q p o ∧ ∃ a T, am_mul Q e o a p e ∧ SameViews Q T ∧ T i j ∧ move T e a ∧
+             (∀ U, SameViews Q U → (U i j ↔ equal T U)) ∧
+             ∀ d R, SameViews Q R → ∀ x, move R e x →
+               ((∃ U, level d R U ∧ U i j) ↔ rpow_at Q e o a d x)))) ∧
+       (∀ d, rc_count Q e o d → ∀ R, SameViews Q R → ∀ i j,
+          occurs d R i j ∨ ¬ occurs d R i j) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ d, rc_count Q e o d →
+          ∀ R, SameViews Q R → ∀ i j,
+            ∃ b, weight d R i j b ∧ rc_count Q e o b ∧ ro_less Q e o b t ∧
+              ∀ c, weight d R i j c ↔ SameRow Q b c) ∧
+       (∀ d, SameRow Q d e → ∀ R, SameViews Q R → ∀ i j, occurs d R i j ↔ R i j) ∧
+       (∀ R S T, SameViews Q R → root R S → root R T → ¬ equal S T →
+          ∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+            ∀ i j, (occurs m R i j ↔ occurs d S i j ∨ occurs d T i j) ∧
+              ¬ (occurs d S i j ∧ occurs d T i j) ∧
+              ∀ a b, weight d S i j a → weight d T i j b →
+                ∀ c, weight m R i j c ↔ IntrinsicSum Q a b c) ∧
+       (∀ d R i j c, fold d R i j c → rc_count Q e o d ∧ weight d R i j c) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ i j,
+            (∀ c, fold d R i j c ↔ weight d R i j c) ∧
+            ∃ b, fold d R i j b ∧ rc_count Q e o b ∧ ro_less Q e o b t ∧
+              ∀ c, fold d R i j c ↔ SameRow Q b c) ∧
+       (∀ R, SameViews Q R →
+          ∃ S T, root R S ∧ root R T ∧ ¬ equal S T ∧
+            ∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+              ∃ j k, fold m R e j e ∧ fold d S e j e ∧ fold d T e j o ∧
+                fold m R e k e ∧ fold d S e k o ∧ fold d T e k e ∧ ¬ SameRow Q j k) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            (∀ i j p, ap_value Q e o i j p → (fold d R i j e ↔ level d R (table p))) ∧
+            (∀ U, level d R U ↔
+              ∃ j p, ap_value Q e o e j p ∧ fold d R e j e ∧ equal U (table p)) ∧
+            ∀ P : (X → X → Prop) → Prop,
+              (∀ U V, equal U V → (P U ↔ P V)) →
+              (finds d R P ↔ ∃ j p, ap_value Q e o e j p ∧ fold d R e j e ∧ P (table p)))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧

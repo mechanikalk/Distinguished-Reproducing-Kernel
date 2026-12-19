@@ -284,6 +284,55 @@ class Boundary(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Check proof of " + theorem):
                 check.validate(self.change(key, 3, edges), self.args, self.names)
 
+    def check_missing_link(self, theorem, rule):
+        key = check.NS + theorem
+        edges = [n for n in self.data[key][3] if not n.endswith("." + rule)]
+        self.assertLess(len(edges), len(self.data[key][3]))
+        with self.assertRaisesRegex(ValueError, "Check proof of " + theorem + "|Unreachable"):
+            check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_terminal_product_detects_the_first_split(self):
+        for theorem, rule in (("branch_compare", "branch_terminal_product"),
+                              ("branch_switch", "branch_mixed"),
+                              ("branch_relative", "branch_binary"),
+                              ("branch_relative_join", "branch_edge")):
+            self.check_missing_link(theorem, rule)
+
+    def test_both_subtrees_come_from_return(self):
+        for rule in ("branch_path", "branch_alternatives", "branch_front", "branch_leaf"):
+            self.check_missing_link("branch_subtree", rule)
+
+    def test_direct_entry_test_recovers_its_own_candidate(self):
+        for theorem, rule in (("branch_cell", "am_inverse"), ("branch_cell", "ap_linear"),
+                              ("branch_occurs", "branch_row_cases"), ("branch_occurs", "rpow_total")):
+            self.check_missing_link(theorem, rule)
+
+    def test_split_requires_actual_disjointness(self):
+        for rule in ("branch_cover", "branch_identify", "branch_exclusive_sum"):
+            self.check_missing_link("branch_additive", rule)
+
+    def test_leaf_sum_in_both_directions(self):
+        for theorem, rule in (("branch_fold_sound", "branch_bottom"), ("branch_fold", "rpow_induct"),
+                              ("branch_fold", "branch_weight"), ("branch_fold", "branch_subtree"),
+                              ("branch_fold", "branch_fold_sound")):
+            self.check_missing_link(theorem, rule)
+
+    def test_opposite_answers_are_realized(self):
+        for rule in ("branch_subtree", "branch_identify", "branch_fold", "ap_compat"):
+            self.check_missing_link("branch_two_questions", rule)
+
+    def test_entry_does_not_enumerate_terminals(self):
+        for theorem, rule in (("branch_cell", "branch_count"), ("branch_occurs", "branch_front"),
+                              ("branch_additive", "branch_route"), ("branch_fold_sound", "branch_path")):
+            key = check.NS + theorem
+            edges = self.data[key][3] + [check.NS + rule]
+            with self.assertRaisesRegex(ValueError, "Entry proof depends"):
+                check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_witness_reconstruction_and_coverage(self):
+        for rule in ("branch_fold", "branch_level", "branch_identify", "ap_compat"):
+            self.check_missing_link("branch_witness", rule)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

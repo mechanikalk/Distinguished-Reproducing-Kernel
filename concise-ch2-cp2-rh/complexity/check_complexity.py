@@ -31,7 +31,9 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchTransport", "BranchDiagonalProduct", "BranchMagnitude", "BranchMagnitudeProduct",
     "BranchFactor", "BranchReadPower", "BranchPositivePower", "BranchExtraction", "BranchEdge",
     "BranchEdgeMeasure", "BranchEdgeDepth", "BranchUnitScale", "BranchReverseScale",
-    "BranchDifferent", "BranchReturn")]
+    "BranchDifferent", "BranchLeaf", "BranchCompare", "BranchSwitch", "BranchSubtree",
+    "BranchRelative", "BranchCell", "BranchWeights", "BranchAdditive", "BranchFold",
+    "BranchExamplesTree", "BranchWitness", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -49,6 +51,10 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_magnitude_product", "branch_factor", "branch_read_power", "branch_positive_unique",
           "branch_extract", "branch_edge", "branch_edge_measure", "branch_edge_depth",
           "branch_unit_scale", "branch_reverse_scale", "branch_different",
+          "branch_binary", "branch_leaf", "branch_front", "branch_compare", "branch_switch",
+          "branch_leaf_test", "branch_subtree", "branch_relative", "branch_relative_join",
+          "branch_cell", "branch_occurs", "branch_weight", "branch_bottom", "branch_additive",
+          "branch_fold_sound", "branch_fold", "branch_two_questions", "branch_witness",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -63,8 +69,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "7313df4be65343353df7485be53a1c95886419d6169014956401c0ca698a4d37",
-    MODEL: "1ec3a9d826105fe0c3612debbe793036140427867280960fcb9c8e17feb3e5a0",
+    ENTRY: "f847752dbf16146177794e54234eba039c439264ee1ece66878d1c93230d21ab",
+    MODEL: "c6aaad207987a1c7ba94c17027aa0318e8eeaebe91074d3c9677ce68e44149a3",
 }
 
 
@@ -339,7 +345,39 @@ def validate(data, args, names):
         "branch_reverse_scale": {"branch_edge_measure", "branch_positive_cancel", "branch_cancel_table"},
         "branch_different": {"branch_interface", "branch_magnitude_product", "branch_reverse_scale",
                              "branch_magnitude", "branch_edge", "an_not_two"},
-        "complexity_return": {"branch_transport", "branch_diagonal_product", "branch_magnitude",
+        "branch_binary": {"branch_cut", "branch_first", "roc_next"},
+        "branch_leaf": {"branch_same_scale", "rpow_one", "rpow_congr"},
+        "branch_front": {"rpow_total", "rpow_add_iff", "branch_root_scale", "views_table"},
+        "branch_terminal_product": {"branch_product", "rpow_product", "branch_leaf"},
+        "branch_compare": {"branch_terminal_product", "branch_product_congr", "branch_cancel_table"},
+        "branch_root_test": {"branch_root_scale", "rr_square_split", "an_fixed"},
+        "branch_switch": {"branch_root_test", "branch_mixed", "branch_compact", "branch_cancel_table"},
+        "branch_leaf_test": {"branch_leaf"},
+        "branch_subtree": {"branch_alternatives", "branch_path", "branch_front", "branch_leaf"},
+        "branch_relative": {"branch_edge", "branch_compare", "branch_switch", "branch_binary"},
+        "branch_relative_join": {"branch_front", "branch_compare", "branch_edge"},
+        "branch_cell": {"ap_total", "branch_level", "am_inverse", "views_table", "ap_linear",
+                        "branch_identify", "branch_same_scale", "rpow_move"},
+        "branch_row_cases": {"an_group", "ro_cases", "ag_rows"},
+        "branch_occurs": {"branch_cell", "branch_row_cases", "rpow_total", "rpow_unique"},
+        "branch_weight": {"branch_binary", "branch_occurs"},
+        "branch_bottom": {"branch_leaf_test", "rpow_move"},
+        "branch_exclusive_sum": {"rc_add_zero", "an_swap"},
+        "branch_cover": {"branch_root_scale", "rr_square_split", "branch_same_scale"},
+        "branch_additive": {"branch_front", "branch_cover", "branch_leaf", "branch_identify",
+                            "branch_exclusive_sum"},
+        "branch_fold_sound": {"branch_bottom", "branch_additive", "branch_add"},
+        "branch_fold": {"branch_fold_sound", "branch_bottom", "branch_subtree", "branch_additive",
+                        "branch_weight", "rpow_induct"},
+        "branch_two_questions": {"branch_identify", "branch_subtree", "branch_additive",
+                                 "branch_fold", "rpow_succ", "ap_compat"},
+        "branch_witness": {"branch_fold", "branch_level", "branch_identify", "views_congr",
+                           "ap_unique", "ap_compat"},
+        "complexity_return": {"branch_binary", "branch_leaf", "branch_front", "branch_compare",
+                              "branch_switch", "branch_leaf_test", "branch_subtree", "branch_relative",
+                              "branch_relative_join", "branch_cell", "branch_occurs", "branch_weight",
+                              "branch_bottom", "branch_additive", "branch_fold_sound", "branch_fold",
+                              "branch_two_questions", "branch_witness", "branch_transport", "branch_diagonal_product", "branch_magnitude",
                               "branch_magnitude_product", "branch_factor", "branch_read_power",
                               "branch_positive_unique", "branch_extract", "branch_edge",
                               "branch_edge_measure", "branch_edge_depth", "branch_unit_scale",
@@ -384,6 +422,15 @@ def validate(data, args, names):
             excluded.add("branch_path")
         require(not cone.intersection(NS + k for k in excluded),
                 "Transport proof uses an unrelated choice or enumeration in " + name)
+    # A fixed entry can be tested directly, before constructing the
+    # subtrees or enumerating any terminal. Keep the two proofs separate.
+    for name in ("branch_cell", "branch_occurs", "branch_additive", "branch_fold_sound"):
+        cone = lock.closure(data, NS + name)
+        excluded = forbidden | {"branch_path", "branch_build", "branch_route", "branch_subtree"}
+        if name in ("branch_cell", "branch_occurs"):
+            excluded.update(("branch_front", "branch_additive", "branch_fold"))
+        require(not cone.intersection(NS + k for k in excluded),
+                "Entry proof depends on a separate tree or enumeration in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)

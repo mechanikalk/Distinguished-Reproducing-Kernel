@@ -35,8 +35,21 @@ positive table reading preserving products and agreement gives the
 same value on all the verified witnesses at the same depth over an
 input. Both face inputs have unit value under all those readings.
 
-**The internal P versus NP question stays open.** No cost law or
-complexity class is postulated.
+[Each branch splits again](BranchReturn.lean#L336). At any finite
+depth, two terminal tables reveal whether their first branches agree.
+The two possible comparisons are the selected faces themselves. A
+single entry of the comparison gives a relative **1 for agreement**
+and **0 for exchange**.
+
+[Ask for a particular entry](BranchCell.lean#L21) among the terminal
+tables. Reading that entry at the leaves and adding up the tree always
+gives 0 or 1. The same answer follows directly from the entry's pairing
+and a power test. The first method uses the two subtrees. The second
+proof does not enumerate either one.
+
+**The internal P versus NP question stays open.** The tree and both
+tests come from the return law. No general costing rule has been
+derived.
 
 ## Why the same table occurs twice
 
@@ -361,6 +374,128 @@ positive-root requests, the test for a blank row, and access to a
 quarter turn have no assigned prices. A relation with a unique output
 up to rows need not yet have a low-cost realization.
 
+## How much of the tree does one question see?
+
+A branch is itself a table eligible for the same return. Call $U$ a
+terminal of $R$ at depth $n$ when its recovered action raised to
+$d=2^n$ gives the action of $R$. Depth zero has $d=1$. The
+[leaf calculation](BranchLeaf.lean#L40) makes this exactly agreement
+of $U$ and $R$. There is no last indivisible table. A leaf is the end
+of the decomposition being examined.
+
+### Read the first split from the terminals
+
+The [first return](BranchLeaf.lean#L65) gives the recursion
+
+$$
+U\in L_{2d}(R)
+\quad\Longleftrightarrow\quad
+\exists S,\quad S\star S=R,\quad U\in L_d(S),
+$$
+
+where $L_d$ denotes the relation called `level` in the proof. All
+equalities of tables mean entrywise agreement. [Two actual roots](BranchSubtree.lean#L38)
+$S,T$ work at every remaining depth. Their descendant sets are
+inhabited and disjoint. A terminal at a specified depth fixes its
+ancestor, so even replacing a terminal by an equivalent table cannot
+move it between subtrees.
+
+Take two terminals $U,V$ of $R$ with first branches $S,T$, now allowing
+$S=T$. Seek a table $B$ with the same views such that
+
+$$
+U\star V\in L_d(R\star B).
+$$
+
+[Composition and cancellation](BranchCompare.lean#L44) reduce this
+condition to $S\star B=T$. This determines $B$ up to agreement.
+[The unit entry](BranchSwitch.lean#L37) reads the result.
+
+| First branches | Comparison table | Entry at $(e,e)$ | Intrinsic row |
+| --- | --- | --- | --- |
+| Agree | Contact table of $L$, equal to $Q$ | Present | $e$ |
+| Differ | Contact table of $K$ | Absent | $o$ |
+
+The two rows are [precisely the counts below the doubled unit](BranchLeaf.lean#L20).
+[Comparing through a third terminal](BranchRelative.lean#L68) composes
+the comparison tables by $\star$. The bit reports a relationship.
+Interchanging the names of the children changes nothing.
+
+### Read a fixed entry from the tree or directly
+
+Fix $i,j$. Does any terminal contain that entry? For a general test of
+terminals, existence distributes over the two subtrees as a disjunction.
+For an entry we can say more. A hit identifies the entire same-view
+table. Hits on both sides would identify terminals from disjoint
+subtrees. Thus the answers to the two child questions cannot both be 1.
+
+At a leaf read the entry itself. Use the unit row for a hit and the
+origin row for a miss. [At each split](BranchAdditive.lean#L64) the
+parent answer is exactly the intrinsic sum of the two child answers.
+The [recursive relation](BranchFold.lean#L20) starts with those leaf
+entries and closes only under this addition at distinct roots. It
+mentions neither terminal membership nor a proposed answer at the
+parent. [Both directions](BranchFold.lean#L54) give existence and
+uniqueness up to rows, including the all-zero case.
+
+There is an independent [direct calculation](BranchCell.lean#L21).
+Let $p$ be the recovered pairing of $i,j$. If it is zero, no table
+with the same views can contain the entry. Otherwise put $a=p^{-1}$.
+The action with scale $a$ realizes the entry and every table containing
+it agrees with that one. Writing $x$ for the parent's action at the
+unit, the whole tree gives 1 exactly when
+
+$$
+a^d=x.
+$$
+
+The inverse is used only on the live branch. [Equality of rows](BranchCell.lean#L57)
+is tested by the origin of their difference. No decision procedure
+for arbitrary predicates on tables is used.
+
+[Both patterns occur](BranchExamplesTree.lean#L21) at every split
+and every finite depth. Take a contact in the unit row of a terminal
+on each side. The two questions may depend on the depth.
+
+| Entry asked for | Parent | First child | Second child |
+| --- | --- | --- | --- |
+| $(e,j)$ | 1 | 1 | 0 |
+| $(e,k)$ | 1 | 0 | 1 |
+
+The parent answers alone cannot say which child supplied the hit.
+The table count doubles at every split while the answer to a single
+entry question remains binary. The proof supplies both readings of the
+same tree. Neither the count of leaves nor the value at the parent
+measures the work needed to obtain the answer.
+
+### Which witness does a hit give?
+
+[Witness reconstruction](BranchWitness.lean#L21) uses the same $p$
+as the direct test. For any specified coordinates $i,j$ with pairing
+$p$, the leaf sum is 1 **if and only if** the table
+
+$$
+T_p(u,v)\quad\Longleftrightarrow\quad
+\text{the pairing of }u,v\text{ has row }p
+$$
+
+is a terminal at the requested depth. The expression defines the table
+even for the blank pairing. In that case neither side holds.
+
+Every terminal has an entry in its unit row. Consequently every
+terminal can be written as some $T_p$ up to agreement, taking $p$ from
+a question $(e,j)$ with answer 1. For a test $P$ unchanged by replacing
+a table with an agreeing one, the exact search question is now
+
+$$
+\exists j,p,\qquad p=\langle e,j\rangle,\qquad
+\text{the answer at }(e,j)\text{ is }1,\qquad P(T_p).
+$$
+
+The table is recovered from a successful question. Which question
+to ask can still depend on $P$. The theorem gives neither a preferred
+column nor a rule for deciding every $P$.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -559,23 +694,25 @@ requires. In particular the two selected faces exhibit a choice that
 is unique under symmetric continuation and a choice for which symmetry
 cannot separate the alternatives.
 
-The first open implication concerns the expense of obtaining a return.
-The positive-root reduction transfers this question to obtaining an
-arbitrary witness one step deeper. The local return supplies existence.
-A construction cost would have to account for obtaining that witness,
-including access to ordered information and changes of support.
-The composite transition has the same positive multiplicative reading
-for every verified answer over a given input at a given depth.
+The two evaluations sharpen the question. An arbitrary test splits
+over the two children, but that fact alone supplies no way to combine
+all its witnesses into a single candidate. For one fixed entry, the
+pairing supplies exactly such a candidate whenever it is live. The
+same binary answer can then come from a recursive sum or from a
+direct power comparison.
 
-A conclusion about P and NP would also require a derivation of which
-families of verification and construction the cost comparison covers.
-External identifications remain separate.
+Which other questions about terminals have a direct test, and what
+distinctions have to survive the return for those that do not?
+Deriving the range of questions and the comparisons forced by their
+branches comes before assigning a cost to a path. The result does
+not identify the two selected faces with P and NP. External
+identifications remain separate.
 
 ## Verification
 
-The 56 files add 130 theorems and no mathematical definitions. The
-general proof has 3,395 declarations, exactly the 3,266 in the locked
-selection plus 129 named theorems. The [closed example](BranchReturn.lean#L406)
+The 67 files add 153 theorems and no mathematical definitions. The
+general proof has 3,418 declarations, exactly the 3,266 in the locked
+selection plus 152 named theorems. The [closed example](BranchReturn.lean#L512)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -594,7 +731,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 121 files in a temporary directory under the
+The last command builds the 132 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at
