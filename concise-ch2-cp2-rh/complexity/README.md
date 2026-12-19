@@ -24,6 +24,11 @@ input is symmetric with no diagonal contact, its two first witnesses
 are exchanged by reflection. No test invariant under that exchange
 selects just one of them.
 
+[One initial orientation](BranchReturn.lean#L199) suffices for
+arbitrarily many steps. The construction uses the input diagonal and
+two positive roots per step. After the first step the same operation
+works for every output without an orientation argument.
+
 **The internal P versus NP question stays open.** No cost law or
 complexity class is postulated.
 
@@ -250,7 +255,8 @@ predicate of a table invariant under transposition up to entrywise
 agreement. For a **symmetric** input, such a predicate can single out
 exactly one verified witness if and only if the input has a diagonal
 contact. The [repeated test](BranchReflection.lean#L49) proves this at
-every positive depth, even allowing a different predicate at each depth. In one direction the successful predicate is the witness's
+every positive depth, even allowing a different predicate at each depth.
+In one direction the successful predicate is the witness's
 own diagonal contact. In the other direction the transpose of a
 passing witness passes again. Uniqueness would force it to be symmetric.
 
@@ -267,6 +273,87 @@ denotes the contact table of $K$. Thus testing the graph on both
 faces leaves the two alternatives in place. An oriented entry can
 distinguish them. Nothing in this theorem requires every possible
 construction to use only transpose-invariant observations.
+
+## How much orientation does repeated return need?
+
+The [construction](BranchReturn.lean#L199) uses **at most one quarter
+turn for the entire path**, even though the number of verified tables
+doubles at each step. Both possible quarter turns are already available
+from the compact contact table. The result holds for either choice at
+every allowed unit. No preferred orientation is declared.
+
+### Recover the missing row
+
+Take the action $x$ of an input table $R$ at the unit. Thus $R(e,-)$
+agrees with $Q(x,-)$. Let $I$ be any table squaring to the contact
+table of $K$. Its unit action $i$ satisfies $i^2=-e$. Work up to
+agreement of rows throughout. The [diagonal of every verified action](BranchInterface.lean#L51)
+$a$ is the same. Its value $r$ can be obtained before $a$ is
+known, since $r^2=[x,x]$ and $r$ is positive. Here positive means a
+nonzero square of a row fixed by the adjoint.
+
+[Form the sum](BranchBalance.lean#L46) $y=x+r$ and take $p=y+y^*$.
+The identities
+$$
+x y^* = r y,\qquad y^2=xp,\qquad [y,y]=rp
+$$
+follow by distributing the products and using $xx^*=r^2$. They
+pin the scale on both sides of the comparison. The [formula](BranchNormalize.lean#L44)
+uses the same $r$ and $y$ in the following two cases.
+
+| Input test | Recover the action $a$ | Why the square is $x$ |
+| --- | --- | --- |
+| $y$ is nonblank | Take the positive root $d$ of $p$ and solve $ad=y$ | $[y,y]=rp$ forces $p$ positive. Now $a^2p=y^2=xp$ permits cancellation. |
+| $y$ is blank | Take the positive root $s$ of $r$ and set $a=is$ | $i^2=-e$ gives $a^2=-r=x$. |
+
+Both cases ask for two positive roots, counting $r$. The
+[interface proof](BranchInterface.lean#L19) identifies this request in
+both directions with the symmetric continuation already studied. A
+positive row is exactly a unit action of a same-view table having a
+diagonal contact. A positive root is exactly the action of the unique
+continuing witness for that table.
+
+The [operation on complete tables](BranchBuild.lean#L19) writes the
+entry at $(u,v)$ by reading $Q(au,v)$. It uses the above equations
+for $a$ and verifies the result with all intermediate representatives
+allowed to vary. It uses one initial table $I$ for all inputs. At
+the contact table of $K$ that table is itself a witness and the
+construction returns it unchanged. Existence of $I$ follows from
+local return. The formula leaves open the expense of obtaining it.
+
+### What remains after the first step?
+
+Call an input regular if symmetry implies a diagonal contact. This
+includes every nonsymmetric input. The [exact test](BranchNormalize.lean#L20)
+for regularity is that $x+r$ is nonblank. On those inputs the two
+orientations give the very same output. On the remaining inputs they
+give different outputs. Either output is always regular. Indeed if its
+action $a$ is fixed, $x=a^2$ is positive, hence $x+r$ is positive and
+so is $a=(x+r)/d$.
+
+There is a direct way to [retain precisely the common entries](BranchConsensus.lean#L19).
+Put the origin in the orientation slot. On regular inputs every
+entry agrees with both computations. On exceptional inputs the result
+is blank, since a single shared positive entry would force equality
+of the two tables. This operation is called `next` in the proof.
+It can continue on every regular input. Squaring reproduces the
+parent, so distinct regular inputs stay distinct.
+
+For every recovered count $n$, the [iteration proof](BranchRoute.lean#L19)
+constructs a single operation $F$ from $n$ applications of `next`.
+The same $F$ works on the outputs of **all** first steps. The proof
+keeps an induction certificate for that iteration and separately checks
+the terminal power $2^{n+1}$. At every positive depth the outputs
+agree exactly when the first orientations agree or the original input
+is regular. The contact table of $L$ has a single outcome under
+this construction and the contact table of $K$ has two. Both still
+have $2^{n+1}$ witnesses at that depth.
+
+The theorem establishes one route. It does not establish a least-cost
+route or force all constructions to use this normalization. The
+positive-root requests, the test for a blank row, and access to a
+quarter turn have no assigned prices. A relation with a unique output
+up to rows need not yet have a low-cost realization.
 
 ## Identifying a row and identifying a table
 
@@ -354,8 +441,10 @@ requires. In particular the two selected faces exhibit a choice that
 is unique under symmetric continuation and a choice for which symmetry
 cannot separate the alternatives.
 
-The first open implication concerns cost. Using a distinguishing entry
-requires access to it. A diagonal contact is an existence statement.
+The first open implication concerns the cost of the positive roots.
+The first one recovers the witness diagonal from the input diagonal.
+To assess the cost we need to know how this root is obtained and its
+sign certified. Using a distinguishing entry requires access to it. A diagonal contact is an existence statement.
 A cost comparison must account for obtaining the relevant observations
 and for transitions between supports, including routes that use ordered
 information. Neither the number of terminal tables nor uniqueness of a
@@ -365,9 +454,9 @@ the comparison covers. External identifications remain separate.
 
 ## Verification
 
-The 32 files add 87 theorems and no mathematical definitions. The
-general proof has 3,352 declarations, exactly the 3,266 in the locked
-selection plus 86 named theorems. The [closed example](BranchReturn.lean#L254)
+The 42 files add 107 theorems and no mathematical definitions. The
+general proof has 3,372 declarations, exactly the 3,266 in the locked
+selection plus 106 named theorems. The [closed example](BranchReturn.lean#L320)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -376,7 +465,7 @@ use the inherited logical rules listed in the ledger.
 
 See the [premise ledger](DERIVATION.md), [complete statements](../verification/complexity/premises.md)
 and [replay](../verification/complexity/replay.txt). From the package root
-run the following with the [prepared predecessor](../polarization/README.md#verification).
+run the following with the [prepared predecessor](../polarization/README.md#L86).
 
 ```sh
 python3 -B audit/datum_lock.py
@@ -386,7 +475,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 97 files in a temporary directory under the
+The last command builds the 107 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

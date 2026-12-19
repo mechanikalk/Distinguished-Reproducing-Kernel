@@ -181,6 +181,54 @@ class Boundary(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Changed conclusion"):
             check.validate(self.change(check.ENTRY, 2, altered), self.args, self.names)
 
+    def test_balance_requires_both_product_identities(self):
+        key = check.NS + "branch_balance"
+        for term in ("ag_distrib", "ad_right", "ro_quot"):
+            edges = [n for n in self.data[key][3] if not n.endswith("." + term)]
+            with self.assertRaisesRegex(ValueError, "Check proof of branch_balance"):
+                check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_build_needs_independence_of_names(self):
+        key = check.NS + "branch_build"
+        edges = [n for n in self.data[key][3] if n != check.NS + "branch_direction"]
+        with self.assertRaisesRegex(ValueError, "Check proof of branch_build"):
+            check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_nonzero_denominator_and_exception(self):
+        for theorem, term in (("branch_normalize", "ro_cases"),
+                              ("branch_normalized_square", "am_cancel"),
+                              ("branch_normalized_square", "branch_regular")):
+            key = check.NS + theorem
+            edges = [n for n in self.data[key][3] if not n.endswith("." + term)]
+            with self.assertRaisesRegex(ValueError, "Check proof of " + theorem):
+                check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_route_does_not_call_enumeration_or_another_path(self):
+        key = check.NS + "branch_route"
+        for name in ("branch_count", "branch_path", "branch_tables", "branch_turn"):
+            edges = self.data[key][3] + [check.NS + name]
+            with self.assertRaisesRegex(ValueError, "Orientation proof depends"):
+                check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_trace_needs_a_common_successor(self):
+        key = check.NS + "branch_iterate"
+        edges = [n for n in self.data[key][3] if n != check.NS + "branch_successor"]
+        with self.assertRaisesRegex(ValueError, "Check proof of branch_iterate"):
+            check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_consensus_needs_the_same_cell(self):
+        key = check.NS + "branch_consensus"
+        edges = [n for n in self.data[key][3] if n != check.NS + "branch_identify"]
+        with self.assertRaisesRegex(ValueError, "Check proof of branch_consensus"):
+            check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_orientation_free_tail_in_conclusion(self):
+        sig = self.data[check.ENTRY][2]
+        altered = re.sub(r"\bnext\s+U\b", "build I U", sig, count=1)
+        self.assertNotEqual(sig, altered)
+        with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+            check.validate(self.change(check.ENTRY, 2, altered), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

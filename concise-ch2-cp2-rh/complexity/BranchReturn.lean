@@ -1,4 +1,4 @@
-import BranchTurn
+import BranchConsensus
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -196,6 +196,65 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
         ∀ T, root (Links K) T →
           root (Links K) (fun i j => T j i) ∧ (∃ i, T e i ∧ ¬ T i e) ∧
           ∀ U, root (Links K) U → (∀ i j, T i j ↔ U i j) ∨ (∀ i j, T j i ↔ U i j))) ∧
+      (let root := fun (R T : X → X → Prop) =>
+         SameViews Q T ∧ ∀ i j, ReadThrough Q T T i j ↔ R i j
+       let fixed := fun T : X → X → Prop => ∀ i j, T i j ↔ T j i
+       let hit := fun T : X → X → Prop => ∃ z, T z z
+       let good := fun U => fixed U → hit U
+       let row := fun (U : X → X → Prop) a => ∀ j, U e j ↔ Q a j
+       let compute := fun i x a =>
+         (∃ b r y, ap_value Q e o x x b ∧ ro_positive Q e o r ∧ am_mul Q e o r r b ∧
+           IntrinsicSum Q x r y ∧
+           ((SameRow Q y o ∧ ∃ s, ro_positive Q e o s ∧ am_mul Q e o s s r ∧ am_mul Q e o i s a) ∨
+            (¬ SameRow Q y o ∧ ∃ z p d, am_star Q e o y z ∧ IntrinsicSum Q y z p ∧
+              ro_positive Q e o d ∧ am_mul Q e o d d p ∧ am_mul Q e o a d y)))
+       let run := fun i R u v =>
+         ∃ x a z, row R x ∧ compute i x a ∧ am_mul Q e o a u z ∧ Q z v
+       let build := fun I R u v => ∃ i, row I i ∧ run i R u v
+       let next := run o
+       let safe := fun R => SameViews Q R ∧ good R
+       let stage := fun d x (T : X → X → Prop) =>
+         SameViews Q T ∧ ∃ a, row T a ∧ rpow_at Q e o a d x
+       let trace := fun (F : (X → X → Prop) → X → X → Prop) n =>
+         ∀ R, ∀ C : X → (X → X → Prop) → Prop,
+           (∀ j, SameRow Q j o → C j R) →
+           (∀ j k U, rc_count Q e o j → IntrinsicSum Q j e k → C j U → C k (next U)) →
+           C n (F R)
+       (∀ R T, SameViews Q R → root R T → ∀ x a, row R x → row T a →
+          ∀ b r y, ap_value Q e o x x b → ro_positive Q e o r → am_mul Q e o r r b →
+            IntrinsicSum Q x r y →
+            ap_value Q e o a a r ∧ ((¬ SameRow Q y o) ↔ good R) ∧
+            ∀ z p, am_star Q e o y z → IntrinsicSum Q y z p →
+              (∃ q, am_mul Q e o y y q ∧ am_mul Q e o x p q) ∧
+              (∃ c, ap_value Q e o y y c ∧ am_mul Q e o p r c) ∧
+              (¬ SameRow Q y o → ro_positive Q e o p)) ∧
+       ((∀ x, ro_positive Q e o x ↔ ∃ R, SameViews Q R ∧ hit R ∧ row R x) ∧
+        ∀ x a, (ro_positive Q e o a ∧ am_mul Q e o a a x) ↔
+          ∃ R T, SameViews Q R ∧ hit R ∧ row R x ∧ root R T ∧ hit T ∧ row T a) ∧
+       (∀ I, root (Links K) I → ∀ R, SameViews Q R →
+          root R (build I R) ∧ good (build I R) ∧
+          (∃ i x a, row I i ∧ row R x ∧ compute i x a) ∧
+          ∀ i x a, row I i → row R x → compute i x a → row (build I R) a) ∧
+       (∀ I, root (Links K) I → ∀ u v, build I (Links K) u v ↔ I u v) ∧
+       (∀ I J, root (Links K) I → root (Links K) J →
+          ∀ R S, SameViews Q R → SameViews Q S → (∀ u v, R u v ↔ S u v) →
+            ((∀ u v, build I R u v ↔ build J S u v) ↔ (∀ u v, I u v ↔ J u v) ∨ good R)) ∧
+       (∀ R, SameViews Q R →
+          (∀ u v, next R u v ↔ ∀ I, root (Links K) I → build I R u v) ∧
+          (good R ↔ ∃ i, next R e i) ∧
+          (¬ good R → ∀ u v, ¬ next R u v)) ∧
+       ((∀ R, safe R → root R (next R) ∧ good (next R)) ∧
+        (∀ R S, safe R → safe S →
+          ((∀ u v, next R u v ↔ next S u v) ↔ (∀ u v, R u v ↔ S u v)))) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ n, rc_count Q e o n →
+          ∃ j m, IntrinsicSum Q n e j ∧ rpow_at Q e o t j m ∧
+            ∃ F : (X → X → Prop) → X → X → Prop, trace F n ∧
+              (∀ I, root (Links K) I → ∀ R, SameViews Q R →
+                safe (F (build I R)) ∧ ∀ x, row R x → stage m x (F (build I R))) ∧
+              (∀ I J, root (Links K) I → root (Links K) J → ∀ R S,
+                SameViews Q R → SameViews Q S → (∀ u v, R u v ↔ S u v) →
+                ((∀ u v, F (build I R) u v ↔ F (build J S) u v) ↔
+                  (∀ u v, I u v ↔ J u v) ∨ good R)))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -236,6 +295,9 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
   intro result
   suffices out : result from ⟨out,(hs_member_rule sol _).mp out⟩
   have faces := branch_faces w ee sol k l
+  have turns := branch_turn w ee sol k l faces.1 faces.2.2.1 (fun x => given.2.2 e x ee)
+  have first := turns.2.2.2.2.2.2.1
+  have both := turns.2.2.2.2.2.2.2.2
   exact ⟨fun _ => hs_common_unit sol,hs_face_order sol,faces,
     branch_unit w ee faces.1 faces.2.2.1,ah_coordinates w,branch_axis w ee,branch_common w ee faces.1 faces.2.1,
     fun _ r => ⟨(branch_identify w ee r).1,fun x t hit =>
@@ -246,7 +308,11 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
     branch_mirror w ee k l,
     ⟨branch_reflection w ee (fun x => given.2.2 e x ee),branch_support w ee,
       branch_minimal w ee,branch_compatible w ee,branch_separation w ee,
-      branch_turn w ee sol k l faces.1 faces.2.2.1 (fun x => given.2.2 e x ee)⟩,
+      turns⟩,
+    ⟨branch_calibration w ee,branch_interface w ee,branch_build w ee faces.2.2.1,
+      branch_reproduce w ee faces.2.2.1,
+      branch_agree w ee faces.2.2.1,branch_consensus w ee faces.2.2.1 first both,
+      branch_successor w ee faces.2.2.1 first,branch_route w ee faces.2.2.1 first⟩,
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -426,6 +492,65 @@ theorem complexity_model :
         ∀ T, root (Links K) T →
           root (Links K) (fun i j => T j i) ∧ (∃ i, T e i ∧ ¬ T i e) ∧
           ∀ U, root (Links K) U → (∀ i j, T i j ↔ U i j) ∨ (∀ i j, T j i ↔ U i j))) ∧
+      (let root := fun (R T : X → X → Prop) =>
+         SameViews Q T ∧ ∀ i j, ReadThrough Q T T i j ↔ R i j
+       let fixed := fun T : X → X → Prop => ∀ i j, T i j ↔ T j i
+       let hit := fun T : X → X → Prop => ∃ z, T z z
+       let good := fun U => fixed U → hit U
+       let row := fun (U : X → X → Prop) a => ∀ j, U e j ↔ Q a j
+       let compute := fun i x a =>
+         (∃ b r y, ap_value Q e o x x b ∧ ro_positive Q e o r ∧ am_mul Q e o r r b ∧
+           IntrinsicSum Q x r y ∧
+           ((SameRow Q y o ∧ ∃ s, ro_positive Q e o s ∧ am_mul Q e o s s r ∧ am_mul Q e o i s a) ∨
+            (¬ SameRow Q y o ∧ ∃ z p d, am_star Q e o y z ∧ IntrinsicSum Q y z p ∧
+              ro_positive Q e o d ∧ am_mul Q e o d d p ∧ am_mul Q e o a d y)))
+       let run := fun i R u v =>
+         ∃ x a z, row R x ∧ compute i x a ∧ am_mul Q e o a u z ∧ Q z v
+       let build := fun I R u v => ∃ i, row I i ∧ run i R u v
+       let next := run o
+       let safe := fun R => SameViews Q R ∧ good R
+       let stage := fun d x (T : X → X → Prop) =>
+         SameViews Q T ∧ ∃ a, row T a ∧ rpow_at Q e o a d x
+       let trace := fun (F : (X → X → Prop) → X → X → Prop) n =>
+         ∀ R, ∀ C : X → (X → X → Prop) → Prop,
+           (∀ j, SameRow Q j o → C j R) →
+           (∀ j k U, rc_count Q e o j → IntrinsicSum Q j e k → C j U → C k (next U)) →
+           C n (F R)
+       (∀ R T, SameViews Q R → root R T → ∀ x a, row R x → row T a →
+          ∀ b r y, ap_value Q e o x x b → ro_positive Q e o r → am_mul Q e o r r b →
+            IntrinsicSum Q x r y →
+            ap_value Q e o a a r ∧ ((¬ SameRow Q y o) ↔ good R) ∧
+            ∀ z p, am_star Q e o y z → IntrinsicSum Q y z p →
+              (∃ q, am_mul Q e o y y q ∧ am_mul Q e o x p q) ∧
+              (∃ c, ap_value Q e o y y c ∧ am_mul Q e o p r c) ∧
+              (¬ SameRow Q y o → ro_positive Q e o p)) ∧
+       ((∀ x, ro_positive Q e o x ↔ ∃ R, SameViews Q R ∧ hit R ∧ row R x) ∧
+        ∀ x a, (ro_positive Q e o a ∧ am_mul Q e o a a x) ↔
+          ∃ R T, SameViews Q R ∧ hit R ∧ row R x ∧ root R T ∧ hit T ∧ row T a) ∧
+       (∀ I, root (Links K) I → ∀ R, SameViews Q R →
+          root R (build I R) ∧ good (build I R) ∧
+          (∃ i x a, row I i ∧ row R x ∧ compute i x a) ∧
+          ∀ i x a, row I i → row R x → compute i x a → row (build I R) a) ∧
+       (∀ I, root (Links K) I → ∀ u v, build I (Links K) u v ↔ I u v) ∧
+       (∀ I J, root (Links K) I → root (Links K) J →
+          ∀ R S, SameViews Q R → SameViews Q S → (∀ u v, R u v ↔ S u v) →
+            ((∀ u v, build I R u v ↔ build J S u v) ↔ (∀ u v, I u v ↔ J u v) ∨ good R)) ∧
+       (∀ R, SameViews Q R →
+          (∀ u v, next R u v ↔ ∀ I, root (Links K) I → build I R u v) ∧
+          (good R ↔ ∃ i, next R e i) ∧
+          (¬ good R → ∀ u v, ¬ next R u v)) ∧
+       ((∀ R, safe R → root R (next R) ∧ good (next R)) ∧
+        (∀ R S, safe R → safe S →
+          ((∀ u v, next R u v ↔ next S u v) ↔ (∀ u v, R u v ↔ S u v)))) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ n, rc_count Q e o n →
+          ∃ j m, IntrinsicSum Q n e j ∧ rpow_at Q e o t j m ∧
+            ∃ F : (X → X → Prop) → X → X → Prop, trace F n ∧
+              (∀ I, root (Links K) I → ∀ R, SameViews Q R →
+                safe (F (build I R)) ∧ ∀ x, row R x → stage m x (F (build I R))) ∧
+              (∀ I J, root (Links K) I → root (Links K) J → ∀ R S,
+                SameViews Q R → SameViews Q S → (∀ u v, R u v ↔ S u v) →
+                ((∀ u v, F (build I R) u v ↔ F (build J S) u v) ↔
+                  (∀ u v, I u v ↔ J u v) ∨ good R)))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧

@@ -66,7 +66,17 @@ where the mathematical inputs enter.
 | [Products](BranchPositiveProduct.lean) | Two actual diagonal contacts give the product contact by `ro_product` and `branch_hit`. `rr_square_product` gives the product of the verified squares. The uniqueness part of `branch_continue` therefore forces the compatible choice on this domain. |
 | [Separation](BranchSeparation.lean) | A symmetric input accepts the transpose of any verified root. A predicate invariant under transpose must accept the transposed witness if it accepts the first one. Uniqueness forces that witness to be symmetric. The converse supplies the predicate, witness and uniqueness proof using the contact test. |
 | [Both faces](BranchTurn.lean) | `branch_compact` realizes the other contact table. Its opposite unit action is fixed and cannot be a square of a fixed row by `ro_proper`. The original supply gives a root anyway. `hs_selected_iff` and `hs_selected_both` test the very same row-match graph on both faces. The quarter-turn relation `an_skew` exhausts the alternatives by transposition. A positive entry distinguishes them using `branch_identify`. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L254) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [Normalization identities](BranchBalance.lean) | The adjoint is supplied by `am_star_total`. The scalar diagonal is identified by `aq_norm`. Both distributive laws on that very row give the square and diagonal identities. Positive division uses the live first root. `aq_null` then rules out a zero denominator on a nonblank sum. |
+| [Two branches](BranchNormalize.lean) | The input row is live by `branch_action`. Its diagonal is live by `aq_null`. `branch_positive_root` is proved via `branch_real_root`. Apply `ro_cases` to the sum. A zero sum gives the negative input, with no division. Otherwise use `branch_balance` before `ap_divide` and `am_cancel`. The turn equation comes from squaring the compact witness. Both branches reproduce the input and give a regular output. |
+| [Changing names and turns](BranchDirection.lean) | The first positive roots agree by `branch_positive_eq`. The sums then agree by the derived sum laws. The nonblank case fixes the second positive root and the output. In the blank case cancel the nonzero second root to recover exactly agreement of the turns. At the negative unit the two positive roots can both be the unit. |
+| [Writing the table](BranchBuild.lean) | `branch_build` reads the two unit rows. The supplied turn squares to the compact contact table by the preceding face proof. The other table is an arbitrary input with the original views. `branch_normalize` supplies a row. Its nonvanishing follows from its square. `ra_axis` and `views_table` give a comparison table, identified entrywise with the explicit formula. `branch_agree` transfers the two-sided test to equivalent inputs. |
+| [Removing the turn](BranchDirect.lean) | Put the actual origin in the turn slot. In the exceptional case its product forces the zero row, contradicting any positive cell. In the regular case the formula ignores that slot. `branch_turn_normal` tests the full construction back at the compact input. |
+| [Next input](BranchSuccessor.lean) | The turn exists by `branch_turn`. `branch_direct` and `branch_build` give a new root with regular output. Matching roots have matching parents by `branch_parent`, and `branch_agree` supplies the converse. |
+| [Repeated construction](BranchIterate.lean) | Induction on the recovered power starts with the identity on all tables. Postcomposition by the same operation on every input propagates every certified property at the successor count. `branch_add` supplies the count at each doubling. `branch_advance` discharges the stage test independently of the count of witnesses. |
+| [All positive depths](BranchRoute.lean) | `rpow_total` supplies the doubling power. Use one initial table from `branch_build`, then apply the common iterate. `rpow_add` matches the endpoint to the input row. Injectivity and `branch_agree` give both directions of the final comparison. |
+| [Positive requests and common diagonal](BranchInterface.lean) | `branch_hit`, `branch_action`, `ra_axis` and `views_table` realize precisely the positive arguments. `branch_root_scale` transfers the positive-root test both ways. `branch_diag_square` identifies the first normalized value with the diagonal of every verified witness before any orientation test. |
+| [All common contacts](BranchConsensus.lean) | `branch_turn` supplies both a compact root and its transpose with a differing entry. `branch_identify` forces two outputs sharing a positive entry to agree. `branch_agree` then forces regularity, so `branch_direct` applies. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L320) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -92,6 +102,18 @@ such family through each of its inputs. `separates` quantifies over
 predicates unchanged by transposed agreement, requiring an accepted
 witness and uniqueness up to agreement among the verified witnesses.
 The two faces supply a positive and a negative instance.
+
+The normalization in the [public theorem](BranchReturn.lean#L199)
+is a proposed way to obtain a witness. The local expressions
+`compute`, `run` and `build` give its equations, table readings and
+dependence on the compact turn. `good` means that symmetry implies
+a diagonal contact. `safe` includes the original view tests.
+`next` is the same reading with the origin replacing the turn.
+`trace` tests every family of properties propagated from the input
+by that single operation. Its witness is built by induction, using
+the identity and postcomposition. No iteration or choice operator
+is supplied. Both turns and the turn comparison are projections of
+the face proof in this same derivation.
 
 The [earlier iteration](../RHRepeatBranches.lean) and
 [axis count arithmetic](../RHWhole.lean) guided the comparison.
@@ -172,6 +194,15 @@ The original return clause admits witnesses even on the compact contact
 table. The failure of invariant separation on that input does not rule
 out oriented information, multiple representatives or other ways of
 constructing a witness.
+
+A common formula now reduces the selection at any depth to positive
+continuations, the original row operations and at most one orientation.
+The checker excludes the local enumeration and unrestricted witness
+path from the construction and iteration proofs. The inherited order
+and diagonal theory still reach `rr_root` and, in parts, `an_quarter`.
+Their role in establishing the identities must be distinguished from
+the explicit arguments of the formula. There is no independent proof
+that those operations are cheap or available at zero cost.
 
 The first missing implication is a cost comparison for checking a
 supplied table versus obtaining **one** table. An exact count of the
