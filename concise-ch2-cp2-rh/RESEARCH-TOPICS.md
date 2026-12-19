@@ -1,0 +1,49 @@
+# Running research list
+
+**Active goal · [Prove Hilbert–Pólya from the datum](hilbert-polya/README.md).** Extend the recovered paired comparisons and determine what spectral structure they force. The full target requires a self-adjoint operator constructed independently of the zeros. Prove that its spectrum gives exactly the nontrivial Riemann zeta zeros, including their multiplicities. The [internal critical line](incidence-line/README.md) supplies a finite comparison. The [two-step example](zeta-axis/IDENTIFICATION.md#L72) already rules out taking every finite trace zero as a zeta zero.
+
+For each entry, keep the first unsettled question visible. Add a dated note when a proof, counterexample or change of direction alters it. Link the exact theorem and its checks before marking a result proved. The working copy's `DATUM-DRIVEN-LEAN-DEVELOPMENT.md` governs each investigation. External conjectures guide the questions. They supply no premises.
+
+## Four new topics
+
+### 1. Simplicity of the nontrivial zeta zeros
+
+Does $\zeta'(\rho)\ne0$ at every zero with $0<\Re\rho<1$? The [open continuant argument](LOOPS.md#L59) separates roots of each finite trace polynomial in ordinary real coordinates. Two distinct modes can still meet in a limit.
+
+**First test.** Can a single recovered boundary reading distinguish every vector in an eigenspace of the proposed operator? A scalar linear reading that is injective there would force dimension at most one. To conclude simplicity one would also need the correspondence between dimension and order of vanishing.
+
+### 2. Montgomery’s pair correlation conjecture
+
+After scaling positive zero ordinates to mean spacing one, do pairs of distinct indices have limiting density
+$1-(\sin(\pi u)/(\pi u))^2$ in their difference $u$? Keep multiplicities, even when different indices yield the same ordinate.
+
+**First test.** Derive the counting scale and an exact formula for a smoothed sum over pairs from the same finite spectral family. Separate the contribution of equal indices before estimating correlations.
+
+### 3. The Gaussian unitary ensemble (GUE) conjecture
+
+Do the local statistics of the unfolded ordinates agree with the GUE bulk limit at every order? For $k$ distinct indices the predicted density is
+$\det[K(u_a-u_b)]_{a,b=1}^k$, with $K(u)=\sin(\pi u)/(\pi u)$ and $K(0)=1$.
+
+**First test.** Use the same scaling as for pairs and examine triples. The determinant contains the term $2K(u_1-u_2)K(u_2-u_3)K(u_3-u_1)$. Reproducing the pair statistic alone leaves that three-point comparison open.
+
+### 4. Yang–Mills existence and mass gap
+
+Construct a nontrivial quantum Yang–Mills theory on $\mathbb R^4$ for each compact simple gauge group and prove a positive gap above its vacuum. The [separate finite radial calculation](../v2/research/yang-mills/README.md) gives a sharp excitation gap of $1/2$ in its own normalization.
+
+**First test.** Derive the physical time generator and its scale. Test the bound on gauge-invariant excitations outside the radial sector and under refinement in fixed physical units. The continuum construction and a uniform positive gap both remain open.
+
+## Other open questions
+
+| Topic | Question | First comparison |
+| --- | --- | --- |
+| Legendre’s conjecture | Is there a prime strictly between $n^2$ and $(n+1)^2$ for every positive integer $n$? | Compare prime counts at both endpoints. Determine what would rule out an empty interval. |
+| Landau’s fourth problem | Are infinitely many $n^2+1$ prime? | Use the norm of $n+i$. Quantify how often a Gaussian prime occurs with this one coordinate fixed. |
+| Odd perfect numbers | Can an odd positive $n$ satisfy $\sigma(n)=2n$? | Follow the prime powers forced by each divisor sum and test whether the same finite factorization can absorb them all. |
+| Gauss circle problem | For $a^2+b^2\le X$, is the integer lattice count $\pi X+O_\varepsilon(X^{1/4+\varepsilon})$ for every $\varepsilon>0$? | Keep representation multiplicities when passing from Gaussian norms to a count. Isolate the boundary error. |
+| abc conjecture | For every positive integer $k$, does $c^k\le C_k\operatorname{rad}(abc)^{k+1}$ hold uniformly for coprime positive $a+b=c$? | Determine what bounds the excess at arbitrary multiplicity. The multiplier may depend only on $k$. |
+| Hall’s conjecture | For distinct positive integer powers $y^2$ and $x^3$, how small can their difference be relative to $x^{1/2-\varepsilon}$? | Identify which constraints on the cubic readings survive for unrestricted integer pairs. |
+| Direction of information loss | Which operations become irreversible when only certain readings are retained? | Revisit the [exceptional cubic pair](joint-reflection/EXCEPTION.md) with the [doubled input](RHProbe.lean#L22). Distinguish losing a distinction in one observation from losing it under every allowed comparison. |
+
+## Research log
+
+- **2026-12-18** · Opened the list and selected Hilbert–Pólya. The first proposed extension tests two modes of the same relation against one another in opposite orders. The spectral identification with zeta remains open.
