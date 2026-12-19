@@ -57,7 +57,7 @@ The [independent coordinate check](test_coordinates.py) works modulo the entire 
 
 ## Next comparison
 
-The first missing implication is recovery of the residual from **other** components on the same observed space. For a family of distinct visible signed components, does adding their columns against every test produce a column in that space? If it does, orthogonality and the individual weights suggest a sharp test. A sum of $k$ components should give the unit exactly when $k=2a$. Proving the existence of enough components may require extending the scalar domain while preserving every old comparison. An order with fewer distinct signed values and a nonzero gap would refute unconditional recovery on that domain.
+The [next comparison](../hp-aggregate/README.md) constructs the sum of distinct signed components on the same observed space. A sum of $k$ components gives the unit exactly when $k=2a$. This is also precisely when those modes determine every reading on the midpoint family. Proving the existence of enough components may require extending the scalar domain while preserving every old comparison. An order with fewer distinct signed values and a nonzero gap would refute unconditional recovery on that domain.
 
 A shared value on two different orders already carries different weights when the exponents differ. A common operator must account for that change of observation. The finite results do not construct a Hilbert completion, establish a densely defined self-adjoint operator there, or identify its full spectrum and multiplicities with the nontrivial zeta zeros.
 

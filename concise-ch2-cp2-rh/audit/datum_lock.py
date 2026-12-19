@@ -122,3 +122,4 @@ if __name__ == "__main__":
     saved("hp-coefficient", ["hv_return"])
     saved("hp-weight", ["hw_return"])
     saved("hp-repetition", ["hx_return"])
+    saved("hp-aggregate", ["hy_return"])
