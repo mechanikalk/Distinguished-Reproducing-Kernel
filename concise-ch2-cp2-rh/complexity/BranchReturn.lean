@@ -1,4 +1,4 @@
-import BranchWitness
+import BranchExactReturn
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -429,6 +429,143 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
             ∀ P : (X → X → Prop) → Prop,
               (∀ U V, equal U V → (P U ↔ P V)) →
               (finds d R P ↔ ∃ j p, ap_value Q e o e j p ∧ fold d R e j e ∧ P (table p)))) ∧
+      (let equal := fun A B : X → X → Prop => ∀ i j, A i j ↔ B i j
+       let move := fun (A : X → X → Prop) i j => ∀ k, A i k ↔ Q j k
+       let stage := fun d x T => SameViews Q T ∧ ∃ a, move T e a ∧ rpow_at Q e o a d x
+       let level := fun d R T => SameViews Q R ∧ ∃ x, move R e x ∧ stage d x T
+       let root := fun A B => SameViews Q B ∧ equal (ReadThrough Q B B) A
+       let edge := fun R S A => SameViews Q A ∧ equal (ReadThrough Q R A) S
+       let stable := fun F : (X → X → Prop) → Prop => ∀ U V, equal U V → (F U ↔ F V)
+       let binary := fun d R (F : (X → X → Prop) → Prop) =>
+         stable F ∧ ∀ U, level d R U → F U ∨ ¬ F U
+       let same := fun d (F : (X → X → Prop) → Prop) U V =>
+         ∀ A, level d Q A → (F (ReadThrough Q A U) ↔ F (ReadThrough Q A V))
+       let holds := fun d R (F : (X → X → Prop) → Prop) A =>
+         ∀ U, level d R U → (F U ↔ F (ReadThrough Q U A))
+       let lower := fun (F : (X → X → Prop) → Prop) R => ∃ U, root R U ∧ F U
+       let finds := fun d R (P : (X → X → Prop) → Prop) => ∃ U, level d R U ∧ P U
+       let cut := fun t n d R (F : (X → X → Prop) → Prop) j k q h (G : (X → X → Prop) → Prop) =>
+         IntrinsicSum Q j k n ∧ rpow_at Q e o t j q ∧ rpow_at Q e o t k h ∧ binary q R G ∧
+         (∀ U, level d R U ↔ ∃ A, level q R A ∧ level h A U) ∧
+         (∀ A, level q R A → ∀ U, level h A U → (F U ↔ G A)) ∧
+         (∀ A B, level q R A → level q R B → (same q G A B ↔ equal A B)) ∧
+         ∀ A B U V, level q R A → level q R B → level h A U → level h B V →
+           (same d F U V ↔ equal A B)
+       let opposite := fun x y => ∃ a b c g,
+         ap_value Q e o x e a ∧ ap_value Q e o x f b ∧
+         ap_value Q e o y e c ∧ ap_value Q e o y f g ∧
+         IntrinsicSum Q a c o ∧ IntrinsicSum Q b g o
+       let cross := fun (U : X → X → Prop) i j => ∃ x, opposite i x ∧ U x j
+       let paired := fun U => ReadThrough Q U (cross U)
+       let factors := fun d R (F : (X → X → Prop) → Prop) =>
+         ∃ G, stable G ∧ ∀ U, level d R U → (F U ↔ G (paired U))
+       let ask := fun S j U => ReadThrough Q U (ReadThrough Q S U) e j
+       (∀ d, rc_count Q e o d → level d Q Q) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R U, level m R U ↔ SameViews Q U ∧ level d R (ReadThrough Q U U)) ∧
+       (∀ d R U V A, level d R U → edge U V A → (level d R V ↔ level d Q A)) ∧
+       (∀ d R U V, level d R U → level d R V →
+          ∃ A, level d Q A ∧ edge U V A ∧ ∀ B, edge U V B ↔ equal A B) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ A, level d Q A → ¬ equal A Q →
+            ∀ H, stable H → H A →
+              (∀ B, SameViews Q B → H B → H (ReadThrough Q B B)) → H (Links K)) ∧
+       (∀ d R U V A, level d R U → level d R V → edge U V A →
+          ∀ F, stable F → (same d F U V ↔ holds d R F A)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R F, stable F → ∀ U V, level d R U → level d R V →
+            same d F U V → ¬ equal U V → holds d R F (Links K)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ F, binary d R F →
+            finds d R F ∨ ∀ U, level d R U → ¬ F U) ∧
+       (∀ U, SameViews Q U →
+          root (ReadThrough Q U U) (ReadThrough Q U (Links K)) ∧ ¬ equal U (ReadThrough Q U (Links K))) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R F, stable F → (holds m R F (Links K) ↔
+            ∀ U, level m R U → (F U ↔ lower F (ReadThrough Q U U)))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ F G, binary d R F → binary d R G →
+            (∀ U, level d R U → (F U ↔ G U)) ∨ ∃ U, level d R U ∧ ¬ (F U ↔ G U)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R F, binary d R F → ∀ U V, level d R U → level d R V →
+            same d F U V ∨ ∃ A, level d Q A ∧ ¬ (F (ReadThrough Q A U) ↔ F (ReadThrough Q A V))) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R → ∀ F, binary m R F →
+            holds m R F (Links K) ∨
+              ∃ U, level m R U ∧ ¬ (F U ↔ F (ReadThrough Q U (Links K)))) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m → ∀ R F, binary m R F →
+          holds m R F (Links K) →
+            binary d R (lower F) ∧
+            (∀ V, level d R V → ∀ U, root V U → (F U ↔ lower F V)) ∧
+            ∀ U V, level m R U → level m R V →
+              (same m F U V ↔ same d (lower F) (ReadThrough Q U U) (ReadThrough Q V V))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R F, stable F → ¬ holds d R F (Links K) →
+            ∀ U V, level d R U → level d R V → (same d F U V ↔ equal U V)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ F, binary d R F → ∃ j k q h G, cut t n d R F j k q h G) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ F j k q h G, cut t n d R F j k q h G →
+            (finds d R F ↔ finds q R G) ∧
+            (∀ A, level q R A → (∃ U, level h A U) ∧
+              (G A ↔ ∀ U, level h A U → level d R U ∧ F U)) ∧
+            ∃ I : X → (X → X → Prop) → Prop,
+              (∀ i, rc_count Q e o i → ro_less Q e o i q → ∃ U, I i U) ∧
+              (∀ U, level d R U ↔ ∃ i, I i U) ∧
+              ∀ i U, I i U → rc_count Q e o i ∧ ro_less Q e o i q ∧
+                ∀ l V, I l V → (SameRow Q i l ↔ same d F U V)) ∧
+       ((∀ x, ∃ y, opposite x y ∧ ∀ z, opposite x z ↔ SameRow Q y z) ∧
+        ∀ x y, (opposite x y ↔ IntrinsicSum Q x y o) ∧
+          (opposite x y ↔ ∀ i, Links K x i ↔ Links L y i)) ∧
+       (∀ x n, opposite x n → ∀ y, ∃ c b, K x y c ∧ L n y b ∧
+          (∀ a, K x y a → SameRow Q a c) ∧ (∀ a, L n y a → SameRow Q a b) ∧
+          ac_recip Q e o c b ∧ ac_recip Q e o b c ∧
+          (SameRow Q c o ↔ Links K x y) ∧ (SameRow Q b o ↔ Links L n y) ∧
+          ((∀ p z, am_mul Q e o c p z ↔ am_mul Q e o b z p) ↔ ¬ Links K x y)) ∧
+       (∀ U, SameViews Q U →
+          SameViews Q (cross U) ∧
+          equal (cross U) (ReadThrough Q U (Links K)) ∧
+          equal (cross (cross U)) U ∧
+          ¬ equal U (cross U) ∧ root (ReadThrough Q U U) (cross U)) ∧
+       (∀ U, SameViews Q U →
+          SameViews Q (paired U) ∧ equal (paired U) (cross (ReadThrough Q U U)) ∧
+          equal (cross (paired U)) (ReadThrough Q U U) ∧
+          ∀ V, SameViews Q V →
+            (equal (cross U) (cross V) ↔ equal U V) ∧
+            (equal (paired U) (paired V) ↔ equal (ReadThrough Q U U) (ReadThrough Q V V)) ∧
+            (equal (paired U) (paired V) ↔ equal U V ∨ equal (cross U) V)) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R F, stable F →
+            (factors m R F ↔ ∀ U, level m R U → (F U ↔ F (cross U))) ∧
+            (factors m R F ↔ holds m R F (Links K)) ∧
+            (factors m R F ↔ ∀ A, level d R A → ∀ U, root A U →
+              (F U ↔ lower F A))) ∧
+       (∀ A S, SameViews Q A → SameViews Q S →
+          equal (ReadThrough Q (cross S) (cross A)) (ReadThrough Q S A) ∧
+          ∀ U, root A U → equal (paired U) (cross A) ∧
+            equal (ReadThrough Q U (ReadThrough Q S U)) (ReadThrough Q (cross S) (cross A))) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R S, SameViews Q S → ∀ i j,
+            factors m R (fun U => ReadThrough Q U (ReadThrough Q S U) i j) ∧
+            (finds m R (fun U => ReadThrough Q U (ReadThrough Q S U) i j) ↔
+             finds d R (fun A => ReadThrough Q (cross S) (cross A) i j)) ∧
+            ∀ A, level d R A → (∃ U, root A U) ∧ ∀ U, root A U →
+              level m R U ∧ (ReadThrough Q U (ReadThrough Q S U) i j ↔
+                ReadThrough Q (cross S) (cross A) i j)) ∧
+       (∀ d R i j, binary d R (fun U => U i j)) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+          ∀ R U, level m R U → ∃ j,
+            U e j ∧ level m R (cross U) ∧ ¬ cross U e j ∧
+            ¬ factors m R (fun V => V e j) ∧
+            (∀ V W, level m R V → level m R W →
+              (same m (fun A => A e j) V W ↔ equal V W)) ∧
+            ∀ V W, level m R V → level m R W → ¬ equal V W →
+              ∃ A, level m Q A ∧ ¬ (ReadThrough Q A V e j ↔ ReadThrough Q A W e j)) ∧
+       (∀ t n l d m, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          IntrinsicSum Q n e l → IntrinsicSum Q d d m →
+          ∀ R S, SameViews Q S → ∀ U, level m R U → ∃ j,
+            ask S j U ∧ binary m R (ask S j) ∧
+            ∃ k h, cut t l m R (ask S j) n k d h (lower (ask S j)))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -505,6 +642,33 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
       branch_fold w ee (fun x => given.2.2 e x ee),
       branch_two_questions w ee (fun x => given.2.2 e x ee),
       branch_witness w ee (fun x => given.2.2 e x ee)⟩,
+    ⟨branch_unit_return w,
+      branch_project w,
+      branch_displacement w ee,
+      branch_transitive w ee,
+      branch_involution w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_context w ee,
+      branch_period w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_decision w ee (fun x => given.2.2 e x ee),
+      branch_exchange w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_erasure w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_test_pair w ee (fun x => given.2.2 e x ee),
+      branch_distinguish w ee (fun x => given.2.2 e x ee),
+      branch_exchange_test w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 (fun x => given.2.2 e x ee),
+      branch_descent w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 (fun x => given.2.2 e x ee),
+      branch_faithful w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_cutoff w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 (fun x => given.2.2 e x ee),
+      branch_context_count w ee (fun x => given.2.2 e x ee),
+      branch_two_coordinates w faces.1 faces.2.2.1,
+      branch_reciprocal w ee k l faces.1 faces.2.2.1,
+      branch_crossing w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_paired_reading w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_factor_test w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_cross_product w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_direct_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 (fun x => given.2.2 e x ee),
+      branch_binary_entry w ee,
+      branch_visible_entry w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 (fun x => given.2.2 e x ee),
+      branch_exact_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 (fun x => given.2.2 e x ee)⟩,
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -917,6 +1081,143 @@ theorem complexity_model :
             ∀ P : (X → X → Prop) → Prop,
               (∀ U V, equal U V → (P U ↔ P V)) →
               (finds d R P ↔ ∃ j p, ap_value Q e o e j p ∧ fold d R e j e ∧ P (table p)))) ∧
+      (let equal := fun A B : X → X → Prop => ∀ i j, A i j ↔ B i j
+       let move := fun (A : X → X → Prop) i j => ∀ k, A i k ↔ Q j k
+       let stage := fun d x T => SameViews Q T ∧ ∃ a, move T e a ∧ rpow_at Q e o a d x
+       let level := fun d R T => SameViews Q R ∧ ∃ x, move R e x ∧ stage d x T
+       let root := fun A B => SameViews Q B ∧ equal (ReadThrough Q B B) A
+       let edge := fun R S A => SameViews Q A ∧ equal (ReadThrough Q R A) S
+       let stable := fun F : (X → X → Prop) → Prop => ∀ U V, equal U V → (F U ↔ F V)
+       let binary := fun d R (F : (X → X → Prop) → Prop) =>
+         stable F ∧ ∀ U, level d R U → F U ∨ ¬ F U
+       let same := fun d (F : (X → X → Prop) → Prop) U V =>
+         ∀ A, level d Q A → (F (ReadThrough Q A U) ↔ F (ReadThrough Q A V))
+       let holds := fun d R (F : (X → X → Prop) → Prop) A =>
+         ∀ U, level d R U → (F U ↔ F (ReadThrough Q U A))
+       let lower := fun (F : (X → X → Prop) → Prop) R => ∃ U, root R U ∧ F U
+       let finds := fun d R (P : (X → X → Prop) → Prop) => ∃ U, level d R U ∧ P U
+       let cut := fun t n d R (F : (X → X → Prop) → Prop) j k q h (G : (X → X → Prop) → Prop) =>
+         IntrinsicSum Q j k n ∧ rpow_at Q e o t j q ∧ rpow_at Q e o t k h ∧ binary q R G ∧
+         (∀ U, level d R U ↔ ∃ A, level q R A ∧ level h A U) ∧
+         (∀ A, level q R A → ∀ U, level h A U → (F U ↔ G A)) ∧
+         (∀ A B, level q R A → level q R B → (same q G A B ↔ equal A B)) ∧
+         ∀ A B U V, level q R A → level q R B → level h A U → level h B V →
+           (same d F U V ↔ equal A B)
+       let opposite := fun x y => ∃ a b c g,
+         ap_value Q e o x e a ∧ ap_value Q e o x f b ∧
+         ap_value Q e o y e c ∧ ap_value Q e o y f g ∧
+         IntrinsicSum Q a c o ∧ IntrinsicSum Q b g o
+       let cross := fun (U : X → X → Prop) i j => ∃ x, opposite i x ∧ U x j
+       let paired := fun U => ReadThrough Q U (cross U)
+       let factors := fun d R (F : (X → X → Prop) → Prop) =>
+         ∃ G, stable G ∧ ∀ U, level d R U → (F U ↔ G (paired U))
+       let ask := fun S j U => ReadThrough Q U (ReadThrough Q S U) e j
+       (∀ d, rc_count Q e o d → level d Q Q) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R U, level m R U ↔ SameViews Q U ∧ level d R (ReadThrough Q U U)) ∧
+       (∀ d R U V A, level d R U → edge U V A → (level d R V ↔ level d Q A)) ∧
+       (∀ d R U V, level d R U → level d R V →
+          ∃ A, level d Q A ∧ edge U V A ∧ ∀ B, edge U V B ↔ equal A B) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ A, level d Q A → ¬ equal A Q →
+            ∀ H, stable H → H A →
+              (∀ B, SameViews Q B → H B → H (ReadThrough Q B B)) → H (Links K)) ∧
+       (∀ d R U V A, level d R U → level d R V → edge U V A →
+          ∀ F, stable F → (same d F U V ↔ holds d R F A)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R F, stable F → ∀ U V, level d R U → level d R V →
+            same d F U V → ¬ equal U V → holds d R F (Links K)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ F, binary d R F →
+            finds d R F ∨ ∀ U, level d R U → ¬ F U) ∧
+       (∀ U, SameViews Q U →
+          root (ReadThrough Q U U) (ReadThrough Q U (Links K)) ∧ ¬ equal U (ReadThrough Q U (Links K))) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R F, stable F → (holds m R F (Links K) ↔
+            ∀ U, level m R U → (F U ↔ lower F (ReadThrough Q U U)))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ F G, binary d R F → binary d R G →
+            (∀ U, level d R U → (F U ↔ G U)) ∨ ∃ U, level d R U ∧ ¬ (F U ↔ G U)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R F, binary d R F → ∀ U V, level d R U → level d R V →
+            same d F U V ∨ ∃ A, level d Q A ∧ ¬ (F (ReadThrough Q A U) ↔ F (ReadThrough Q A V))) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R → ∀ F, binary m R F →
+            holds m R F (Links K) ∨
+              ∃ U, level m R U ∧ ¬ (F U ↔ F (ReadThrough Q U (Links K)))) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m → ∀ R F, binary m R F →
+          holds m R F (Links K) →
+            binary d R (lower F) ∧
+            (∀ V, level d R V → ∀ U, root V U → (F U ↔ lower F V)) ∧
+            ∀ U V, level m R U → level m R V →
+              (same m F U V ↔ same d (lower F) (ReadThrough Q U U) (ReadThrough Q V V))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R F, stable F → ¬ holds d R F (Links K) →
+            ∀ U V, level d R U → level d R V → (same d F U V ↔ equal U V)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ F, binary d R F → ∃ j k q h G, cut t n d R F j k q h G) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ F j k q h G, cut t n d R F j k q h G →
+            (finds d R F ↔ finds q R G) ∧
+            (∀ A, level q R A → (∃ U, level h A U) ∧
+              (G A ↔ ∀ U, level h A U → level d R U ∧ F U)) ∧
+            ∃ I : X → (X → X → Prop) → Prop,
+              (∀ i, rc_count Q e o i → ro_less Q e o i q → ∃ U, I i U) ∧
+              (∀ U, level d R U ↔ ∃ i, I i U) ∧
+              ∀ i U, I i U → rc_count Q e o i ∧ ro_less Q e o i q ∧
+                ∀ l V, I l V → (SameRow Q i l ↔ same d F U V)) ∧
+       ((∀ x, ∃ y, opposite x y ∧ ∀ z, opposite x z ↔ SameRow Q y z) ∧
+        ∀ x y, (opposite x y ↔ IntrinsicSum Q x y o) ∧
+          (opposite x y ↔ ∀ i, Links K x i ↔ Links L y i)) ∧
+       (∀ x n, opposite x n → ∀ y, ∃ c b, K x y c ∧ L n y b ∧
+          (∀ a, K x y a → SameRow Q a c) ∧ (∀ a, L n y a → SameRow Q a b) ∧
+          ac_recip Q e o c b ∧ ac_recip Q e o b c ∧
+          (SameRow Q c o ↔ Links K x y) ∧ (SameRow Q b o ↔ Links L n y) ∧
+          ((∀ p z, am_mul Q e o c p z ↔ am_mul Q e o b z p) ↔ ¬ Links K x y)) ∧
+       (∀ U, SameViews Q U →
+          SameViews Q (cross U) ∧
+          equal (cross U) (ReadThrough Q U (Links K)) ∧
+          equal (cross (cross U)) U ∧
+          ¬ equal U (cross U) ∧ root (ReadThrough Q U U) (cross U)) ∧
+       (∀ U, SameViews Q U →
+          SameViews Q (paired U) ∧ equal (paired U) (cross (ReadThrough Q U U)) ∧
+          equal (cross (paired U)) (ReadThrough Q U U) ∧
+          ∀ V, SameViews Q V →
+            (equal (cross U) (cross V) ↔ equal U V) ∧
+            (equal (paired U) (paired V) ↔ equal (ReadThrough Q U U) (ReadThrough Q V V)) ∧
+            (equal (paired U) (paired V) ↔ equal U V ∨ equal (cross U) V)) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R F, stable F →
+            (factors m R F ↔ ∀ U, level m R U → (F U ↔ F (cross U))) ∧
+            (factors m R F ↔ holds m R F (Links K)) ∧
+            (factors m R F ↔ ∀ A, level d R A → ∀ U, root A U →
+              (F U ↔ lower F A))) ∧
+       (∀ A S, SameViews Q A → SameViews Q S →
+          equal (ReadThrough Q (cross S) (cross A)) (ReadThrough Q S A) ∧
+          ∀ U, root A U → equal (paired U) (cross A) ∧
+            equal (ReadThrough Q U (ReadThrough Q S U)) (ReadThrough Q (cross S) (cross A))) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R S, SameViews Q S → ∀ i j,
+            factors m R (fun U => ReadThrough Q U (ReadThrough Q S U) i j) ∧
+            (finds m R (fun U => ReadThrough Q U (ReadThrough Q S U) i j) ↔
+             finds d R (fun A => ReadThrough Q (cross S) (cross A) i j)) ∧
+            ∀ A, level d R A → (∃ U, root A U) ∧ ∀ U, root A U →
+              level m R U ∧ (ReadThrough Q U (ReadThrough Q S U) i j ↔
+                ReadThrough Q (cross S) (cross A) i j)) ∧
+       (∀ d R i j, binary d R (fun U => U i j)) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+          ∀ R U, level m R U → ∃ j,
+            U e j ∧ level m R (cross U) ∧ ¬ cross U e j ∧
+            ¬ factors m R (fun V => V e j) ∧
+            (∀ V W, level m R V → level m R W →
+              (same m (fun A => A e j) V W ↔ equal V W)) ∧
+            ∀ V W, level m R V → level m R W → ¬ equal V W →
+              ∃ A, level m Q A ∧ ¬ (ReadThrough Q A V e j ↔ ReadThrough Q A W e j)) ∧
+       (∀ t n l d m, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          IntrinsicSum Q n e l → IntrinsicSum Q d d m →
+          ∀ R S, SameViews Q S → ∀ U, level m R U → ∃ j,
+            ask S j U ∧ binary m R (ask S j) ∧
+            ∃ k h, cut t l m R (ask S j) n k d h (lower (ask S j)))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧

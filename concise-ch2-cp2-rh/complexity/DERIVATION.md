@@ -100,7 +100,19 @@ where the mathematical inputs enter.
 | [Recursive evaluation](BranchFold.lean) | Induction through the generating clauses proves that every generated value answers the entry test. For the converse, power induction, two actual roots, totality at both children and the sum law build the value from the leaves. The proof uses the literal local return supplied by `given.2.2 e x ee`. |
 | [Both patterns at each depth](BranchExamplesTree.lean) | Take a terminal on each side. Each has a contact in the unit row. Disjointness gives the opposite misses. Pairing compatibility separates the two columns up to rows. These witnesses may depend on the depth. |
 | [Witness reconstruction](BranchWitness.lean) | The pairing of a proposed entry is total. For every representative of this pairing the fold is positive exactly when its pairing level set is a terminal. Every terminal has a contact in its unit row. This gives unconditional coverage up to agreement. Transporting a further test to the displayed representative requires that it respect agreement, as every entry does. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L512) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [Terminal changes](BranchProjection.lean) and [displacement](BranchDisplacement.lean) | The unit returns at every count by count induction. The last split is the existing feedback law. Commutation follows from the action on the unit. Power multiplication and cancellation characterize the transitions between terminals as all and only the returns to the unit. The earlier edge proof supplies each transition. |
+| [Involution](BranchInvolution.lean) and [comparisons](BranchContext.lean) | The unit and compact table exhaust the roots of the unit. Induction on doubling puts the compact table in every agreement-stable, square-closed family containing a nonidentity return to the unit. The application uses the family of test-preserving transitions returning to the unit. Transitivity, associativity and cancellation prove the required closure. |
+| [Test of existence](BranchDecision.lean) and [distinguishing witnesses](BranchDistinguish.lean) | A test with an answer at each terminal can be checked on the two actual subtrees. Power induction gives an accepted terminal or rejection everywhere. Applying this to disagreement gives explicit witnesses to failed comparisons, including exchange. No decision on arbitrary propositions is used. |
+| [Exchange](BranchExchange.lean) and [descent](BranchDescent.lean) | The compact square and cancellation provide the other root. The two faces govern every pair of sibling roots. A test ignoring the exchange has its original answer on each root of an earlier table. Descent of comparisons in both directions uses square multiplication and a lift for every earlier context. The literal return supplies the lift. |
+| [Separation](BranchFaithful.lean), [extension](BranchCutStep.lean) and [depth](BranchCutoff.lean) | A failed exchange forces full separation by the involution result and the recovered row test. If the exchange is invisible, descend and apply the power induction hypothesis. The retained and discarded counts sum to the initial count by the recovered successor law. |
+| [Distinction count and witnesses](BranchClassCount.lean) | Every accepted prefix has a continuation by the unrestricted return path. All continuations pass by the cut theorem. The existing index of earlier tables, pulled back to terminal tables, identifies row agreement of indices with equality of all contextual answers. The enumeration enters here, after the split has been derived. |
+| [Two-coordinate match](BranchTwoCoordinates.lean) | Negating the two coordinates identifies the opposite row by coordinate uniqueness. The selected face equations give the whole-row match. Totality and reciprocal duality supply both kernel values. The zero law and the inverse action at a live value give both directions of the contact exception. |
+| [Crossing](BranchCrossing.lean) and [mixed reading](BranchPairedReading.lean) | Whole-row reading through the compact face is equivalent to substituting the opposite coordinates. Associativity and the compact square recover the input. The other-root calculation and coverage by two distinct roots give the exact ambiguity of the mixed reading. |
+| [Factorization criterion](BranchFactorTest.lean) | Every test of the mixed reading is constant on exchanged terminals. Conversely cross the mixed reading back and apply the existential test on roots. The erasure theorem shows that this returns the answer at every root. No supplied decoder is used. |
+| [Literal return](BranchDirectReturn.lean) | Commuting and composing the two crossed arguments gives the same table as reading the test through the parent. Every preceding terminal lifts. For this operation the factorizing test is an explicit whole-row product on the crossed tables. |
+| [Obstruction](BranchObstruction.lean) | The direct pairing test gives a definite answer for each entry. The unit-row contact of a terminal cannot belong to its opposite. The factorization criterion and the distinguishing-context proof turn that failure into a separation result on the whole family. |
+| [Unique acceptance](BranchSingle.lean) and [exact loss of one split](BranchExactReturn.lean) | For each comparison table and terminal take a contact of their literal return. A hit identifies the product with the parent, and cancellation fixes the parent. Transitivity sends any candidate to that hit. The full earlier decomposition therefore extends by exactly the final split. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L676) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -181,6 +193,33 @@ and `branch_fold_sound`. It also excludes the first split and sum
 law from the direct entry test. The converse direction of the fold
 does use actual subtrees. The bound on the answer uses the count
 interval at the doubled unit.
+
+The [comparison theorem](BranchReturn.lean#L432) uses a local
+predicate `binary` for tests respecting agreement and returning either
+acceptance or rejection on each terminal under consideration. This
+restricts the domain of the finite search and depth statements. It
+does not imply a decision rule for every predicate. The entry and
+literal return tests meet both requirements by proofs in this tree.
+The factorization criterion only needs agreement stability.
+
+`same` compares all answers after the same unit return. The unit
+itself is one of those returns. The local expression `cut` states
+what a successful decomposition must exhibit. Its existence follows
+from the recovered power induction, the two actual alternatives and
+the exchange test. The separate indexing theorem uses such a cut,
+supplied by `branch_cutoff` and, for the actual return example, by
+`branch_exact_return`. The checker excludes enumeration from both
+proofs. The earlier decision on the two subtrees may inspect both of
+them. No efficiency follows from the depth theorem alone.
+
+`opposite` compares the two recovered coordinates. `cross` substitutes
+that relation in the first argument of a table. `paired` reads through
+the opposite table. `factors` asks for an agreement-stable test of that
+mixed reading. These are operations and comparisons on the selected
+tables. A shorter description is tested against the original answer
+and against every lift to the original family. No identification of a
+coordinate, a face or an operation with an external space or a
+complexity class is in the proof.
 
 The [earlier iteration](../RHRepeatBranches.lean) and
 [axis count arithmetic](../RHWhole.lean) guided the comparison.
@@ -294,3 +333,12 @@ the question. Counting branches and adding entry values already give
 different readings on the same tree. Neither reading by itself
 establishes which branches must be examined. No cost law or
 classification of questions as P or NP is supplied as a premise.
+
+The distinction count quantifies over every common return to the
+unit. A task that only asks for a single answer need not preserve all
+of these comparisons. Even when a projection preserves every answer,
+the existence of a descended test does not supply an inexpensive way
+to obtain it. For the literal return there is a direct product on the
+preceding tables. For general tests the proof may use both subtrees.
+The comparison between verification and obtaining an accepted witness
+remains open.

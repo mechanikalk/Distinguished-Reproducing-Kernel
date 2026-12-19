@@ -47,6 +47,19 @@ gives 0 or 1. The same answer follows directly from the entry's pairing
 and a power test. The first method uses the two subtrees. The second
 proof does not enumerate either one.
 
+[The two-coordinate crossing](BranchReturn.lean#L454) is
+reversible on tables. Reading a table through its opposite identifies
+exactly the two roots of its square. An entry of the original return
+can therefore be evaluated at the preceding table before choosing a
+root. An entry of the witness itself can distinguish the two roots.
+
+[Counting distinguishable answers](BranchReturn.lean#L441)
+makes the difference precise. For a test with a definite answer on
+each terminal, compare its answers after every common return to the
+unit. At depth $n$ the resulting distinctions are exactly those of
+the tables at some earlier or equal depth $j$. The number of distinct
+patterns of answers is $2^j$.
+
 **The internal P versus NP question stays open.** The tree and both
 tests come from the return law. No general costing rule has been
 derived.
@@ -496,6 +509,141 @@ The table is recovered from a successful question. Which question
 to ask can still depend on $P$. The theorem gives neither a preferred
 column nor a rule for deciding every $P$.
 
+## When can a return skip a split?
+
+Consider the datum's original question $U\star(S\star U)$, with $S$
+a comparison table and $U$ one of the roots of $A$. Can this be read
+before deciding which root to use? What survives a change of face?
+
+### Match the two coordinates
+
+Write the recovered coordinates of $x$ as $([x,e],[x,f])$.
+[Changing the signs of both](BranchTwoCoordinates.lean#L22) picks
+a unique opposite row $n$. The three conditions below are equivalent.
+
+1. Both coordinate sums vanish.
+2. The recovered sum of $x$ and $n$ is the origin.
+3. The whole contact row of $K$ at $x$ agrees with that of $L$ at $n$.
+
+There is also a [test using kernel values](BranchTwoCoordinates.lean#L58).
+At any column $y$ take $c$ from $K(x,y)$ and $b$ from $L(n,y)$.
+They are reciprocal in the recovered relation, which includes the
+case where both values vanish. The two actions satisfy
+
+$$
+\big(\forall p,z,\quad cp=z\ \Longleftrightarrow\ bz=p\big)
+\quad\Longleftrightarrow\quad \neg\mathrm{Links}(K,x,y).
+$$
+
+At a contact both values are zero and the action cannot recover the
+unit. The coordinate match itself still works there. These are
+statements about the two coordinates and the two faces selected in
+the proof. Interpreting the coordinates as external $\mathbb C^2$ or
+the faces as external geometric spaces would require identifications.
+
+### A reversible crossing and a reading with two preimages
+
+Let $C(U)$ test the first argument of $U$ at the opposite coordinates.
+The [crossing proof](BranchCrossing.lean#L38) identifies it with
+$U\star\mathrm{Links}(K)$. On the same-view tables $C(C(U))=U$.
+It exchanges the two roots of $U^2=U\star U$. The crossing alone
+preserves every table distinction.
+
+Use the same whole-row operation to [read the two together](BranchPairedReading.lean#L22),
+
+$$
+B(U)=U\star C(U)=C(U^2),\qquad C(B(U))=U^2.
+$$
+
+Two such readings agree exactly when their inputs agree or one input
+is the opposite of the other. The reading therefore drops precisely
+the final split. For any test $F$ respecting table agreement,
+[three equivalent conditions](BranchFactorTest.lean#L22) say when
+that drop preserves the answer over a specified parent and depth.
+
+* Some test of $B(U)$ recovers $F(U)$ on every terminal.
+* $F(U)$ and $F(C(U))$ agree for every terminal.
+* At every preceding table, testing whether some root passes gives
+  the right answer for **every** root.
+
+The proof constructs the first test. Cross the mixed reading back,
+then ask whether any root passes. This last existential may still
+require looking at roots. The next identity bypasses that step for
+the original return.
+
+### Two questions at the same split
+
+For every comparison table $S$ and either root $U$ of $A$,
+[the actual return law](BranchDirectReturn.lean#L22) gives
+
+$$
+U\star(S\star U)=C(S)\star C(A)=S\star A.
+$$
+
+All entries agree. The expression on the compact side uses only $S$
+and the preceding table $A$. The [search equivalence](BranchDirectReturn.lean#L66)
+takes a successful earlier table to any of its roots and sends each
+successful root to its square. It also shows that the direct product
+on the original side gives the same result. The compact route is
+sufficient here. The identity does not force every computation to use it.
+
+Every terminal $U$ supplies [a unit-row entry](BranchObstruction.lean#L43)
+present in $U$ and missing from $C(U)$. No test of $B(U)$ alone can
+reproduce that entry throughout the family. Its direct pairing test
+from the previous section is still available.
+
+## Which earlier branches remain distinguishable?
+
+A single yes or no does not say what happens when the same transition
+acts on two different terminals. The datum provides a way to make
+that comparison. Fix a parent $R$, depth $n$, and $d=2^n$. Every
+[transition between its terminals](BranchDisplacement.lean) is a
+terminal over the unit table at depth $n$, and conversely such a
+transition preserves the parent. Compare $U,V$ by asking whether
+
+$$
+F(A\star U)\ \Longleftrightarrow\ F(A\star V)
+\quad\text{for every }A\in L_d(Q).
+$$
+
+This compares the full pattern of answers under common returns.
+Here $L_d$ denotes the terminal relation, distinct from the face $L$.
+The identity is one of the contexts.
+
+* [A hidden difference](BranchContext.lean) gives a nonidentity
+  transition preserving $F$ throughout the family. Preservation is
+  closed under squaring. [Repeated squaring](BranchInvolution.lean)
+  forces the compact exchange into every such closed family.
+* Consequently, if even one pair of exchanged terminals gives
+  different answers, every distinct pair is distinguishable under
+  some common return. [A distinguishing context](BranchDistinguish.lean)
+  exists constructively for a test with definite answers.
+* Otherwise [the test descends](BranchDescent.lean) to the preceding
+  depth. Every earlier context lifts, and composition commutes with
+  squaring. This proves the comparison in both directions.
+
+[Induction](BranchCutoff.lean) gives counts $j,k$ with $j+k=n$ and
+an earlier test $G$ on the tables at depth $j$. The original test
+has the answer $G(A)$ on **every** continuation of $A$ through the
+remaining $k$ splits. Two terminals agree under all comparisons
+exactly when their ancestors at depth $j$ agree. The
+[counting proof](BranchClassCount.lean) indexes those distinctions by
+the rows below $2^j$. It also proves that finding an accepted terminal
+is equivalent to finding an accepted earlier table. Every such table
+has a continuation.
+
+For every terminal and every $S$ there is [a positive entry of the
+original return](BranchExactReturn.lean) that retains precisely the
+preceding depth. A hit fixes $S\star A$, cancellation fixes $A$,
+and common returns distinguish all preceding tables. Thus at depth
+$n+1$ the witness-entry example distinguishes $2^{n+1}$ patterns,
+while this return-entry example distinguishes $2^n$.
+
+The distinction count measures the information preserved under these
+comparisons. It gives no lower bound on how many branches must be
+visited. Finding the depth can itself use the two subtrees, and a
+direct formula may compute an answer without making all comparisons.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -701,18 +849,24 @@ pairing supplies exactly such a candidate whenever it is live. The
 same binary answer can then come from a recursive sum or from a
 direct power comparison.
 
-Which other questions about terminals have a direct test, and what
-distinctions have to survive the return for those that do not?
-Deriving the range of questions and the comparisons forced by their
-branches comes before assigning a cost to a path. The result does
-not identify the two selected faces with P and NP. External
+For tests with definite answers, the compact exchange tells us
+exactly when the final distinction can be omitted from a description
+of those answers. The whole-row return provides an example where
+the preceding table alone suffices. The witness entry gives an
+example where that projection fails and a separate direct calculation
+is available.
+
+It remains to determine which comparisons a witness-construction
+task must preserve and how to obtain the earlier test and a passing
+prefix. The comparison count alone cannot settle this. The result
+does not identify either face with a complexity class. External
 identifications remain separate.
 
 ## Verification
 
-The 67 files add 153 theorems and no mathematical definitions. The
-general proof has 3,418 declarations, exactly the 3,266 in the locked
-selection plus 152 named theorems. The [closed example](BranchReturn.lean#L512)
+The 87 files add 193 theorems and no mathematical definitions. The
+general proof has 3,458 declarations, exactly the 3,266 in the locked
+selection plus 192 named theorems. The [closed example](BranchReturn.lean#L676)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -731,7 +885,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 132 files in a temporary directory under the
+The last command builds the 152 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

@@ -1,6 +1,6 @@
 # Complexity proof inventory
 
-The replay covers 153 local theorems and 0 other local declarations. Local names omit `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH.`. Ancestor namespaces use their last component.
+The replay covers 193 local theorems and 0 other local declarations. Local names omit `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH.`. Ancestor namespaces use their last component.
 
 Each path follows direct references in types and proof terms from the nearest root. A path establishes reachability. To see which premises remain, read the complete root statements, including implications inside the conclusions. Lean checks the arguments supplied at each application during replay.
 
@@ -9,8 +9,8 @@ Binder numbers follow the outer quantifiers and arrows in order. Bold names mark
 ## Datum entry `complexity_return`
 
 - **Outer binders**  1. `X`, 2. `Q`, 3. **`given`** (`And`)
-- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `Concise.ContactInput.observe`, `Profile.Bridge`, `branch_additive`, `branch_agree`, `branch_alternatives`, `branch_axis`, `branch_binary`, `branch_bottom`, `branch_build`, `branch_calibration`, `branch_cell`, `branch_common`, `branch_compare`, `branch_compatible`, `branch_composition`, `branch_consensus`, `branch_diagonal_product`, `branch_different`, `branch_edge`, `branch_edge_depth`, `branch_edge_measure`, `branch_examples`, `branch_extract`, `branch_faces`, `branch_factor`, `branch_fold`, `branch_fold_sound`, `branch_front`, `branch_growth`, `branch_identify`, `branch_interface`, `branch_leaf`, `branch_leaf_test`, `branch_level`, `branch_magnitude`, `branch_magnitude_product`, `branch_match`, `branch_minimal`, `branch_mirror`, `branch_occurs`, `branch_positive_unique`, `branch_read_power`, `branch_reflection`, `branch_relative`, `branch_relative_join`, `branch_reproduce`, `branch_reverse_scale`, `branch_route`, `branch_separation`, `branch_subtree`, `branch_successor`, `branch_support`, `branch_switch`, `branch_through`, `branch_transport`, `branch_turn`, `branch_two_questions`, `branch_unit`, `branch_unit_scale`, `branch_weight`, `branch_witness`, `polar_select`, `Joint.ac_compact`, `Joint.ac_partner`, `Joint.ah_coordinates`, `Joint.au_criterion`, `Joint.au_fixed`, `Joint.au_solution`, `Joint.hs_common_unit`, `Joint.hs_dual`, `Joint.hs_face_order`, `Joint.hs_member_rule`, `Joint.pmx_map`, `Joint.ra_origin`, `Joint.rax_solution_iff`, `Joint.rgc_eval`, `Joint.rgc_partner`, `Joint.rw_grid`, `Joint.rw_marked`, `Joint.rw_step`, `Joint.sx_quiet`, `Contact.Agree`, `Contact.Row`, `Exists.casesOn`, `Exists.intro`, `Iff.mp`
-- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `OrbitPlane.Aligned`, `ActiveLink`, `ReadThrough`, `SameViews`, `Joint.am_mul`, `Joint.am_star`, `Joint.ap_value`, `Joint.hs_member`, `Joint.hs_unit`, `Joint.rax_solution`, `Joint.rc_count`, `Joint.ro_less`, `Joint.ro_positive`, `Joint.ro_real_square`, `Joint.rpow_at`, `State.Links`, `Profile.TableSelected`, `LocalBook.SameRow`, `Concise.NativeIncidencePlane.Origin`, `Contact.A`, `Exists`, `Iff`, `Not`, `Or`
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `Concise.ContactInput.observe`, `Profile.Bridge`, `branch_additive`, `branch_agree`, `branch_alternatives`, `branch_axis`, `branch_binary`, `branch_binary_entry`, `branch_bottom`, `branch_build`, `branch_calibration`, `branch_cell`, `branch_common`, `branch_compare`, `branch_compatible`, `branch_composition`, `branch_consensus`, `branch_context`, `branch_context_count`, `branch_cross_product`, `branch_crossing`, `branch_cutoff`, `branch_decision`, `branch_descent`, `branch_diagonal_product`, `branch_different`, `branch_direct_return`, `branch_displacement`, `branch_distinguish`, `branch_edge`, `branch_edge_depth`, `branch_edge_measure`, `branch_erasure`, `branch_exact_return`, `branch_examples`, `branch_exchange`, `branch_exchange_test`, `branch_extract`, `branch_faces`, `branch_factor`, `branch_factor_test`, `branch_faithful`, `branch_fold`, `branch_fold_sound`, `branch_front`, `branch_growth`, `branch_identify`, `branch_interface`, `branch_involution`, `branch_leaf`, `branch_leaf_test`, `branch_level`, `branch_magnitude`, `branch_magnitude_product`, `branch_match`, `branch_minimal`, `branch_mirror`, `branch_occurs`, `branch_paired_reading`, `branch_period`, `branch_positive_unique`, `branch_project`, `branch_read_power`, `branch_reciprocal`, `branch_reflection`, `branch_relative`, `branch_relative_join`, `branch_reproduce`, `branch_reverse_scale`, `branch_route`, `branch_separation`, `branch_subtree`, `branch_successor`, `branch_support`, `branch_switch`, `branch_test_pair`, `branch_through`, `branch_transitive`, `branch_transport`, `branch_turn`, `branch_two_coordinates`, `branch_two_questions`, `branch_unit`, `branch_unit_return`, `branch_unit_scale`, `branch_visible_entry`, `branch_weight`, `branch_witness`, `polar_select`, `Joint.ac_compact`, `Joint.ac_partner`, `Joint.ah_coordinates`, `Joint.au_criterion`, `Joint.au_fixed`, `Joint.au_solution`, `Joint.hs_common_unit`, `Joint.hs_dual`, `Joint.hs_face_order`, `Joint.hs_member_rule`, `Joint.pmx_map`, `Joint.ra_origin`, `Joint.rax_solution_iff`, `Joint.rgc_eval`, `Joint.rgc_partner`, `Joint.rw_grid`, `Joint.rw_marked`, `Joint.rw_step`, `Joint.sx_quiet`, `Contact.Agree`, `Contact.Row`, `Exists.casesOn`, `Exists.intro`, `Iff.mp`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `OrbitPlane.Aligned`, `ActiveLink`, `ReadThrough`, `SameViews`, `Joint.ac_recip`, `Joint.am_mul`, `Joint.am_star`, `Joint.ap_value`, `Joint.hs_member`, `Joint.hs_unit`, `Joint.rax_solution`, `Joint.rc_count`, `Joint.ro_less`, `Joint.ro_positive`, `Joint.ro_real_square`, `Joint.rpow_at`, `State.Links`, `Profile.TableSelected`, `LocalBook.SameRow`, `Concise.NativeIncidencePlane.Origin`, `Contact.A`, `Exists`, `Iff`, `Not`, `Or`
 
 ```lean
 ∀ {X : Type} {Q : X → X → Prop},
@@ -2062,139 +2062,1302 @@ Binder numbers follow the outer quantifiers and arrows in order. Bold names mark
                                                                                                               P
                                                                                                                 (table
                                                                                                                   p))) ∧
-                                                  (∀ (R : X → X → Prop),
+                                                  (have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+                                                    have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+                                                    have stage := fun d x T =>
                                                       SameViews
-                                                          Q R →
-                                                        ∀ (x : X),
-                                                          ((∀ (i : X), ¬R x i) ∧
-                                                              ∀ (y : X),
-                                                                (∀ (i : X), R x i ↔ Q y i) ↔
-                                                                  Concise.NativeIncidencePlane.Origin Q y) ∨
-                                                            (∃ s, R x s) ∧
-                                                              (∀ (s : X),
-                                                                  R x s →
-                                                                    (∃ t,
-                                                                        R x t ∧
-                                                                          ¬LocalBook.SameRow
-                                                                              Q s t) ∧
-                                                                      ∃ z,
-                                                                        Q z s ∧ ¬∀ (i : X), R x i ↔ Q z i) ∧
-                                                                ∀ (s t : X),
-                                                                  R x s →
-                                                                    R x t →
-                                                                      ¬LocalBook.SameRow
-                                                                            Q s t →
-                                                                        (∀ (z : X),
-                                                                            (∀ (i : X), R x i ↔ Q z i) ↔
-                                                                              Q s z ∧ Q t z) ∧
-                                                                          (∀ (S : X → X → Prop),
-                                                                              SameViews
-                                                                                  Q S →
-                                                                                ∀ (i : X),
-                                                                                  ReadThrough
-                                                                                      Q R S x i ↔
-                                                                                    ∃ z,
-                                                                                      Q s z ∧ Q t z ∧ S z i) ∧
-                                                                            ∃ p a v,
-                                                                              (∃ b,
-                                                                                  Joint.ap_value
-                                                                                      Q e o s p b ∧
-                                                                                    Joint.ap_value
-                                                                                      Q e o t p b) ∧
-                                                                                (∀ (i b : X),
-                                                                                    Joint.ap_value
-                                                                                        Q e o s i b →
-                                                                                      Joint.ap_value
-                                                                                          Q e o t i b →
-                                                                                        Joint.ap_value
-                                                                                          Q e o p i b) ∧
-                                                                                  Joint.ap_value
-                                                                                      Q e o p p a ∧
-                                                                                    ¬LocalBook.SameRow
-                                                                                          Q a o ∧
-                                                                                      Joint.am_mul
-                                                                                          Q e o a v p ∧
-                                                                                        (∀ (i : X),
-                                                                                            R x i ↔ Q v i) ∧
+                                                          Q T ∧
+                                                        ∃ a,
+                                                          move T e a ∧
+                                                            Joint.rpow_at
+                                                              Q e o a d x;
+                                                    have level := fun d R T =>
+                                                      SameViews
+                                                          Q R ∧
+                                                        ∃ x, move R e x ∧ stage d x T;
+                                                    have root := fun A B =>
+                                                      SameViews
+                                                          Q B ∧
+                                                        equal
+                                                          (ReadThrough
+                                                            Q B B)
+                                                          A;
+                                                    have edge := fun R S A =>
+                                                      SameViews
+                                                          Q A ∧
+                                                        equal
+                                                          (ReadThrough
+                                                            Q R A)
+                                                          S;
+                                                    have stable := fun F =>
+                                                      ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+                                                    have binary := fun d R F =>
+                                                      stable F ∧
+                                                        ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+                                                    have same := fun d F U V =>
+                                                      ∀ (A : X → X → Prop),
+                                                        level d Q A →
+                                                          (F
+                                                              (ReadThrough
+                                                                Q A U) ↔
+                                                            F
+                                                              (ReadThrough
+                                                                Q A V));
+                                                    have holds := fun d R F A =>
+                                                      ∀ (U : X → X → Prop),
+                                                        level d R U →
+                                                          (F U ↔
+                                                            F
+                                                              (ReadThrough
+                                                                Q U A));
+                                                    have lower := fun F R => ∃ U, root R U ∧ F U;
+                                                    have finds := fun d R P => ∃ U, level d R U ∧ P U;
+                                                    have cut := fun t n d R F j k q h G =>
+                                                      Profile.IntrinsicSum
+                                                          Q j k n ∧
+                                                        Joint.rpow_at
+                                                            Q e o t j q ∧
+                                                          Joint.rpow_at
+                                                              Q e o t k h ∧
+                                                            binary q R G ∧
+                                                              (∀ (U : X → X → Prop),
+                                                                  level d R U ↔
+                                                                    ∃ A, level q R A ∧ level h A U) ∧
+                                                                (∀ (A : X → X → Prop),
+                                                                    level q R A →
+                                                                      ∀ (U : X → X → Prop),
+                                                                        level h A U → (F U ↔ G A)) ∧
+                                                                  (∀ (A B : X → X → Prop),
+                                                                      level q R A →
+                                                                        level q R B →
+                                                                          (same q G A B ↔ equal A B)) ∧
+                                                                    ∀ (A B U V : X → X → Prop),
+                                                                      level q R A →
+                                                                        level q R B →
+                                                                          level h A U →
+                                                                            level h B V →
+                                                                              (same d F U V ↔ equal A B);
+                                                    have opposite := fun x y =>
+                                                      ∃ a b c g,
+                                                        Joint.ap_value
+                                                            Q e o x e a ∧
+                                                          Joint.ap_value
+                                                              Q e o x f b ∧
+                                                            Joint.ap_value
+                                                                Q e o y e c ∧
+                                                              Joint.ap_value
+                                                                  Q e o y f g ∧
+                                                                Profile.IntrinsicSum
+                                                                    Q a c o ∧
+                                                                  Profile.IntrinsicSum
+                                                                    Q b g o;
+                                                    have cross := fun U i j => ∃ x, opposite i x ∧ U x j;
+                                                    have paired := fun U =>
+                                                      ReadThrough
+                                                        Q U (cross U);
+                                                    have factors := fun d R F =>
+                                                      ∃ G,
+                                                        stable G ∧
+                                                          ∀ (U : X → X → Prop),
+                                                            level d R U → (F U ↔ G (paired U));
+                                                    have ask := fun S j U =>
+                                                      ReadThrough
+                                                        Q U
+                                                        (ReadThrough
+                                                          Q S U)
+                                                        e j;
+                                                    (∀ (d : X),
+                                                        Joint.rc_count
+                                                            Q e o d →
+                                                          level d Q Q) ∧
+                                                      (∀ (d m : X),
+                                                          Joint.rc_count
+                                                              Q e o d →
+                                                            Profile.IntrinsicSum
+                                                                Q d d m →
+                                                              ∀ (R U : X → X → Prop),
+                                                                level m R U ↔
+                                                                  SameViews
+                                                                      Q U ∧
+                                                                    level d R
+                                                                      (ReadThrough
+                                                                        Q U U)) ∧
+                                                        (∀ (d : X) (R U V A : X → X → Prop),
+                                                            level d R U →
+                                                              edge U V A → (level d R V ↔ level d Q A)) ∧
+                                                          (∀ (d : X) (R U V : X → X → Prop),
+                                                              level d R U →
+                                                                level d R V →
+                                                                  ∃ A,
+                                                                    level d Q A ∧
+                                                                      edge U V A ∧
+                                                                        ∀ (B : X → X → Prop),
+                                                                          edge U V B ↔ equal A B) ∧
+                                                            (∀ (t n d : X),
+                                                                Profile.IntrinsicSum
+                                                                    Q e e t →
+                                                                  Joint.rpow_at
+                                                                      Q e o t n d →
+                                                                    ∀ (A : X → X → Prop),
+                                                                      level d Q A →
+                                                                        ¬equal A Q →
+                                                                          ∀ (H : (X → X → Prop) → Prop),
+                                                                            stable H →
+                                                                              H A →
+                                                                                (∀ (B : X → X → Prop),
+                                                                                    SameViews
+                                                                                        Q B →
+                                                                                      H B →
+                                                                                        H
+                                                                                          (ReadThrough
+                                                                                            Q B B)) →
+                                                                                  H
+                                                                                    (State.Links
+                                                                                      K)) ∧
+                                                              (∀ (d : X) (R U V A : X → X → Prop),
+                                                                  level d R U →
+                                                                    level d R V →
+                                                                      edge U V A →
+                                                                        ∀ (F : (X → X → Prop) → Prop),
+                                                                          stable F →
+                                                                            (same d F U V ↔ holds d R F A)) ∧
+                                                                (∀ (t n d : X),
+                                                                    Profile.IntrinsicSum
+                                                                        Q e e t →
+                                                                      Joint.rpow_at
+                                                                          Q e o t n d →
+                                                                        ∀ (R : X → X → Prop)
+                                                                          (F : (X → X → Prop) → Prop),
+                                                                          stable F →
+                                                                            ∀ (U V : X → X → Prop),
+                                                                              level d R U →
+                                                                                level d R V →
+                                                                                  same d F U V →
+                                                                                    ¬equal U V →
+                                                                                      holds d R F
+                                                                                        (State.Links
+                                                                                          K)) ∧
+                                                                  (∀ (t n d : X),
+                                                                      Profile.IntrinsicSum
+                                                                          Q e e t →
+                                                                        Joint.rpow_at
+                                                                            Q e o t n d →
+                                                                          ∀ (R : X → X → Prop),
+                                                                            SameViews
+                                                                                Q R →
+                                                                              ∀ (F : (X → X → Prop) → Prop),
+                                                                                binary d R F →
+                                                                                  finds d R F ∨
+                                                                                    ∀ (U : X → X → Prop),
+                                                                                      level d R U → ¬F U) ∧
+                                                                    (∀ (U : X → X → Prop),
+                                                                        SameViews
+                                                                            Q U →
+                                                                          root
+                                                                              (ReadThrough
+                                                                                Q U U)
+                                                                              (ReadThrough
+                                                                                Q U
+                                                                                (State.Links
+                                                                                  K)) ∧
+                                                                            ¬equal U
+                                                                                (ReadThrough
+                                                                                  Q U
+                                                                                  (State.Links
+                                                                                    K))) ∧
+                                                                      (∀ (d m : X),
+                                                                          Joint.rc_count
+                                                                              Q e o d →
+                                                                            Profile.IntrinsicSum
+                                                                                Q d d m →
+                                                                              ∀ (R : X → X → Prop)
+                                                                                (F : (X → X → Prop) → Prop),
+                                                                                stable F →
+                                                                                  (holds m R F
+                                                                                      (State.Links
+                                                                                        K) ↔
+                                                                                    ∀ (U : X → X → Prop),
+                                                                                      level m R U →
+                                                                                        (F U ↔
+                                                                                          lower F
+                                                                                            (ReadThrough
+                                                                                              Q U U)))) ∧
+                                                                        (∀ (t n d : X),
+                                                                            Profile.IntrinsicSum
+                                                                                Q e e t →
+                                                                              Joint.rpow_at
+                                                                                  Q e o t n d →
+                                                                                ∀ (R : X → X → Prop),
+                                                                                  SameViews
+                                                                                      Q R →
+                                                                                    ∀
+                                                                                      (F G :
+                                                                                        (X → X → Prop) →
+                                                                                          Prop),
+                                                                                      binary d R F →
+                                                                                        binary d R G →
+                                                                                          (∀
+                                                                                              (U :
+                                                                                                X → X → Prop),
+                                                                                              level d R U →
+                                                                                                (F U ↔ G U)) ∨
+                                                                                            ∃ U,
+                                                                                              level d R U ∧
+                                                                                                ¬(F U ↔
+                                                                                                    G U)) ∧
+                                                                          (∀ (t n d : X),
+                                                                              Profile.IntrinsicSum
+                                                                                  Q e e t →
+                                                                                Joint.rpow_at
+                                                                                    Q e o t n d →
+                                                                                  ∀ (R : X → X → Prop)
+                                                                                    (F :
+                                                                                      (X → X → Prop) → Prop),
+                                                                                    binary d R F →
+                                                                                      ∀ (U V : X → X → Prop),
+                                                                                        level d R U →
+                                                                                          level d R V →
+                                                                                            same d F U V ∨
+                                                                                              ∃ A,
+                                                                                                level d Q A ∧
+                                                                                                  ¬(F
+                                                                                                        (ReadThrough
+                                                                                                          Q A
+                                                                                                          U) ↔
+                                                                                                      F
+                                                                                                        (ReadThrough
+                                                                                                          Q A
+                                                                                                          V))) ∧
+                                                                            (∀ (t n d m : X),
+                                                                                Profile.IntrinsicSum
+                                                                                    Q e e t →
+                                                                                  Joint.rpow_at
+                                                                                      Q e o t n d →
+                                                                                    Profile.IntrinsicSum
+                                                                                        Q d d m →
+                                                                                      ∀ (R : X → X → Prop),
+                                                                                        SameViews
+                                                                                            Q R →
                                                                                           ∀
-                                                                                            (S :
+                                                                                            (F :
+                                                                                              (X → X → Prop) →
+                                                                                                Prop),
+                                                                                            binary m R F →
+                                                                                              holds m R F
+                                                                                                  (State.Links
+                                                                                                    K) ∨
+                                                                                                ∃ U,
+                                                                                                  level m R
+                                                                                                      U ∧
+                                                                                                    ¬(F U ↔
+                                                                                                        F
+                                                                                                          (ReadThrough
+                                                                                                            Q
+                                                                                                            U
+                                                                                                            (State.Links
+                                                                                                              K)))) ∧
+                                                                              (∀ (d m : X),
+                                                                                  Joint.rc_count
+                                                                                      Q e o d →
+                                                                                    Profile.IntrinsicSum
+                                                                                        Q d d m →
+                                                                                      ∀ (R : X → X → Prop)
+                                                                                        (F :
+                                                                                          (X → X → Prop) →
+                                                                                            Prop),
+                                                                                        binary m R F →
+                                                                                          holds m R F
+                                                                                              (State.Links
+                                                                                                K) →
+                                                                                            binary d R
+                                                                                                (lower F) ∧
+                                                                                              (∀
+                                                                                                  (V :
+                                                                                                    X →
+                                                                                                      X →
+                                                                                                        Prop),
+                                                                                                  level d R
+                                                                                                      V →
+                                                                                                    ∀
+                                                                                                      (U :
+                                                                                                        X →
+                                                                                                          X →
+                                                                                                            Prop),
+                                                                                                      root V
+                                                                                                          U →
+                                                                                                        (F U ↔
+                                                                                                          lower
+                                                                                                            F
+                                                                                                            V)) ∧
+                                                                                                ∀
+                                                                                                  (U V :
+                                                                                                    X →
+                                                                                                      X →
+                                                                                                        Prop),
+                                                                                                  level m R
+                                                                                                      U →
+                                                                                                    level m R
+                                                                                                        V →
+                                                                                                      (same m
+                                                                                                          F U
+                                                                                                          V ↔
+                                                                                                        same d
+                                                                                                          (lower
+                                                                                                            F)
+                                                                                                          (ReadThrough
+                                                                                                            Q
+                                                                                                            U
+                                                                                                            U)
+                                                                                                          (ReadThrough
+                                                                                                            Q
+                                                                                                            V
+                                                                                                            V))) ∧
+                                                                                (∀ (t n d : X),
+                                                                                    Profile.IntrinsicSum
+                                                                                        Q e e t →
+                                                                                      Joint.rpow_at
+                                                                                          Q e o t n d →
+                                                                                        ∀ (R : X → X → Prop)
+                                                                                          (F :
+                                                                                            (X → X → Prop) →
+                                                                                              Prop),
+                                                                                          stable F →
+                                                                                            ¬holds d R F
+                                                                                                  (State.Links
+                                                                                                    K) →
+                                                                                              ∀
+                                                                                                (U V :
+                                                                                                  X →
+                                                                                                    X → Prop),
+                                                                                                level d R U →
+                                                                                                  level d R
+                                                                                                      V →
+                                                                                                    (same d F
+                                                                                                        U V ↔
+                                                                                                      equal U
+                                                                                                        V)) ∧
+                                                                                  (∀ (t n d : X),
+                                                                                      Profile.IntrinsicSum
+                                                                                          Q e e t →
+                                                                                        Joint.rpow_at
+                                                                                            Q e o t n d →
+                                                                                          ∀
+                                                                                            (R :
                                                                                               X → X → Prop),
                                                                                             SameViews
-                                                                                                Q S →
-                                                                                              ∀ (i : X),
-                                                                                                ReadThrough
-                                                                                                    Q R S x
-                                                                                                    i ↔
-                                                                                                  S v i) ∧
+                                                                                                Q R →
+                                                                                              ∀
+                                                                                                (F :
+                                                                                                  (X →
+                                                                                                      X →
+                                                                                                        Prop) →
+                                                                                                    Prop),
+                                                                                                binary d R F →
+                                                                                                  ∃ j k q h G,
+                                                                                                    cut t n d
+                                                                                                      R F j k
+                                                                                                      q h G) ∧
+                                                                                    (∀ (t n d : X),
+                                                                                        Profile.IntrinsicSum
+                                                                                            Q e e t →
+                                                                                          Joint.rpow_at
+                                                                                              Q e o t n d →
+                                                                                            ∀
+                                                                                              (R :
+                                                                                                X → X → Prop),
+                                                                                              SameViews
+                                                                                                  Q R →
+                                                                                                ∀
+                                                                                                  (F :
+                                                                                                    (X →
+                                                                                                        X →
+                                                                                                          Prop) →
+                                                                                                      Prop)
+                                                                                                  (j k q h :
+                                                                                                    X)
+                                                                                                  (G :
+                                                                                                    (X →
+                                                                                                        X →
+                                                                                                          Prop) →
+                                                                                                      Prop),
+                                                                                                  cut t n d R
+                                                                                                      F j k q
+                                                                                                      h G →
+                                                                                                    (finds d R
+                                                                                                          F ↔
+                                                                                                        finds
+                                                                                                          q R
+                                                                                                          G) ∧
+                                                                                                      (∀
+                                                                                                          (A :
+                                                                                                            X →
+                                                                                                              X →
+                                                                                                                Prop),
+                                                                                                          level
+                                                                                                              q
+                                                                                                              R
+                                                                                                              A →
+                                                                                                            (∃
+                                                                                                                U,
+                                                                                                                level
+                                                                                                                  h
+                                                                                                                  A
+                                                                                                                  U) ∧
+                                                                                                              (G
+                                                                                                                  A ↔
+                                                                                                                ∀
+                                                                                                                  (U :
+                                                                                                                    X →
+                                                                                                                      X →
+                                                                                                                        Prop),
+                                                                                                                  level
+                                                                                                                      h
+                                                                                                                      A
+                                                                                                                      U →
+                                                                                                                    level
+                                                                                                                        d
+                                                                                                                        R
+                                                                                                                        U ∧
+                                                                                                                      F
+                                                                                                                        U)) ∧
+                                                                                                        ∃ I,
+                                                                                                          (∀
+                                                                                                              (i :
+                                                                                                                X),
+                                                                                                              Joint.rc_count
+                                                                                                                  Q
+                                                                                                                  e
+                                                                                                                  o
+                                                                                                                  i →
+                                                                                                                Joint.ro_less
+                                                                                                                    Q
+                                                                                                                    e
+                                                                                                                    o
+                                                                                                                    i
+                                                                                                                    q →
+                                                                                                                  ∃
+                                                                                                                    U,
+                                                                                                                    I
+                                                                                                                      i
+                                                                                                                      U) ∧
+                                                                                                            (∀
+                                                                                                                (U :
+                                                                                                                  X →
+                                                                                                                    X →
+                                                                                                                      Prop),
+                                                                                                                level
+                                                                                                                    d
+                                                                                                                    R
+                                                                                                                    U ↔
+                                                                                                                  ∃
+                                                                                                                    i,
+                                                                                                                    I
+                                                                                                                      i
+                                                                                                                      U) ∧
+                                                                                                              ∀
+                                                                                                                (i :
+                                                                                                                  X)
+                                                                                                                (U :
+                                                                                                                  X →
+                                                                                                                    X →
+                                                                                                                      Prop),
+                                                                                                                I
+                                                                                                                    i
+                                                                                                                    U →
+                                                                                                                  Joint.rc_count
+                                                                                                                      Q
+                                                                                                                      e
+                                                                                                                      o
+                                                                                                                      i ∧
+                                                                                                                    Joint.ro_less
+                                                                                                                        Q
+                                                                                                                        e
+                                                                                                                        o
+                                                                                                                        i
+                                                                                                                        q ∧
+                                                                                                                      ∀
+                                                                                                                        (l :
+                                                                                                                          X)
+                                                                                                                        (V :
+                                                                                                                          X →
+                                                                                                                            X →
+                                                                                                                              Prop),
+                                                                                                                        I
+                                                                                                                            l
+                                                                                                                            V →
+                                                                                                                          (LocalBook.SameRow
+                                                                                                                              Q
+                                                                                                                              i
+                                                                                                                              l ↔
+                                                                                                                            same
+                                                                                                                              d
+                                                                                                                              F
+                                                                                                                              U
+                                                                                                                              V)) ∧
+                                                                                      ((∀ (x : X),
+                                                                                            ∃ y,
+                                                                                              opposite x y ∧
+                                                                                                ∀ (z : X),
+                                                                                                  opposite x
+                                                                                                      z ↔
+                                                                                                    LocalBook.SameRow
+                                                                                                      Q y z) ∧
+                                                                                          ∀ (x y : X),
+                                                                                            (opposite x y ↔
+                                                                                                Profile.IntrinsicSum
+                                                                                                  Q x y o) ∧
+                                                                                              (opposite x y ↔
+                                                                                                ∀ (i : X),
+                                                                                                  State.Links
+                                                                                                      K x i ↔
+                                                                                                    State.Links
+                                                                                                      L y
+                                                                                                      i)) ∧
+                                                                                        (∀ (x n : X),
+                                                                                            opposite x n →
+                                                                                              ∀ (y : X),
+                                                                                                ∃ c b,
+                                                                                                  K x y c ∧
+                                                                                                    L n y b ∧
+                                                                                                      (∀
+                                                                                                          (a :
+                                                                                                            X),
+                                                                                                          K x
+                                                                                                              y
+                                                                                                              a →
+                                                                                                            LocalBook.SameRow
+                                                                                                              Q
+                                                                                                              a
+                                                                                                              c) ∧
+                                                                                                        (∀
+                                                                                                            (a :
+                                                                                                              X),
+                                                                                                            L
+                                                                                                                n
+                                                                                                                y
+                                                                                                                a →
+                                                                                                              LocalBook.SameRow
+                                                                                                                Q
+                                                                                                                a
+                                                                                                                b) ∧
+                                                                                                          Joint.ac_recip
+                                                                                                              Q
+                                                                                                              e
+                                                                                                              o
+                                                                                                              c
+                                                                                                              b ∧
+                                                                                                            Joint.ac_recip
+                                                                                                                Q
+                                                                                                                e
+                                                                                                                o
+                                                                                                                b
+                                                                                                                c ∧
+                                                                                                              (LocalBook.SameRow
+                                                                                                                    Q
+                                                                                                                    c
+                                                                                                                    o ↔
+                                                                                                                  State.Links
+                                                                                                                    K
+                                                                                                                    x
+                                                                                                                    y) ∧
+                                                                                                                (LocalBook.SameRow
+                                                                                                                      Q
+                                                                                                                      b
+                                                                                                                      o ↔
+                                                                                                                    State.Links
+                                                                                                                      L
+                                                                                                                      n
+                                                                                                                      y) ∧
+                                                                                                                  ((∀
+                                                                                                                      (p
+                                                                                                                        z :
+                                                                                                                        X),
+                                                                                                                      Joint.am_mul
+                                                                                                                          Q
+                                                                                                                          e
+                                                                                                                          o
+                                                                                                                          c
+                                                                                                                          p
+                                                                                                                          z ↔
+                                                                                                                        Joint.am_mul
+                                                                                                                          Q
+                                                                                                                          e
+                                                                                                                          o
+                                                                                                                          b
+                                                                                                                          z
+                                                                                                                          p) ↔
+                                                                                                                    ¬State.Links
+                                                                                                                        K
+                                                                                                                        x
+                                                                                                                        y)) ∧
+                                                                                          (∀
+                                                                                              (U :
+                                                                                                X → X → Prop),
+                                                                                              SameViews
+                                                                                                  Q U →
+                                                                                                SameViews
+                                                                                                    Q
+                                                                                                    (cross
+                                                                                                      U) ∧
+                                                                                                  equal
+                                                                                                      (cross
+                                                                                                        U)
+                                                                                                      (ReadThrough
+                                                                                                        Q U
+                                                                                                        (State.Links
+                                                                                                          K)) ∧
+                                                                                                    equal
+                                                                                                        (cross
+                                                                                                          (cross
+                                                                                                            U))
+                                                                                                        U ∧
+                                                                                                      ¬equal U
+                                                                                                            (cross
+                                                                                                              U) ∧
+                                                                                                        root
+                                                                                                          (ReadThrough
+                                                                                                            Q
+                                                                                                            U
+                                                                                                            U)
+                                                                                                          (cross
+                                                                                                            U)) ∧
+                                                                                            (∀
+                                                                                                (U :
+                                                                                                  X →
+                                                                                                    X → Prop),
+                                                                                                SameViews
+                                                                                                    Q U →
+                                                                                                  SameViews
+                                                                                                      Q
+                                                                                                      (paired
+                                                                                                        U) ∧
+                                                                                                    equal
+                                                                                                        (paired
+                                                                                                          U)
+                                                                                                        (cross
+                                                                                                          (ReadThrough
+                                                                                                            Q
+                                                                                                            U
+                                                                                                            U)) ∧
+                                                                                                      equal
+                                                                                                          (cross
+                                                                                                            (paired
+                                                                                                              U))
+                                                                                                          (ReadThrough
+                                                                                                            Q
+                                                                                                            U
+                                                                                                            U) ∧
+                                                                                                        ∀
+                                                                                                          (V :
+                                                                                                            X →
+                                                                                                              X →
+                                                                                                                Prop),
+                                                                                                          SameViews
+                                                                                                              Q
+                                                                                                              V →
+                                                                                                            (equal
+                                                                                                                  (cross
+                                                                                                                    U)
+                                                                                                                  (cross
+                                                                                                                    V) ↔
+                                                                                                                equal
+                                                                                                                  U
+                                                                                                                  V) ∧
+                                                                                                              (equal
+                                                                                                                    (paired
+                                                                                                                      U)
+                                                                                                                    (paired
+                                                                                                                      V) ↔
+                                                                                                                  equal
+                                                                                                                    (ReadThrough
+                                                                                                                      Q
+                                                                                                                      U
+                                                                                                                      U)
+                                                                                                                    (ReadThrough
+                                                                                                                      Q
+                                                                                                                      V
+                                                                                                                      V)) ∧
+                                                                                                                (equal
+                                                                                                                    (paired
+                                                                                                                      U)
+                                                                                                                    (paired
+                                                                                                                      V) ↔
+                                                                                                                  equal
+                                                                                                                      U
+                                                                                                                      V ∨
+                                                                                                                    equal
+                                                                                                                      (cross
+                                                                                                                        U)
+                                                                                                                      V)) ∧
+                                                                                              (∀ (d m : X),
+                                                                                                  Joint.rc_count
+                                                                                                      Q e o
+                                                                                                      d →
+                                                                                                    Profile.IntrinsicSum
+                                                                                                        Q d d
+                                                                                                        m →
+                                                                                                      ∀
+                                                                                                        (R :
+                                                                                                          X →
+                                                                                                            X →
+                                                                                                              Prop)
+                                                                                                        (F :
+                                                                                                          (X →
+                                                                                                              X →
+                                                                                                                Prop) →
+                                                                                                            Prop),
+                                                                                                        stable
+                                                                                                            F →
+                                                                                                          (factors
+                                                                                                                m
+                                                                                                                R
+                                                                                                                F ↔
+                                                                                                              ∀
+                                                                                                                (U :
+                                                                                                                  X →
+                                                                                                                    X →
+                                                                                                                      Prop),
+                                                                                                                level
+                                                                                                                    m
+                                                                                                                    R
+                                                                                                                    U →
+                                                                                                                  (F
+                                                                                                                      U ↔
+                                                                                                                    F
+                                                                                                                      (cross
+                                                                                                                        U))) ∧
+                                                                                                            (factors
+                                                                                                                  m
+                                                                                                                  R
+                                                                                                                  F ↔
+                                                                                                                holds
+                                                                                                                  m
+                                                                                                                  R
+                                                                                                                  F
+                                                                                                                  (State.Links
+                                                                                                                    K)) ∧
+                                                                                                              (factors
+                                                                                                                  m
+                                                                                                                  R
+                                                                                                                  F ↔
+                                                                                                                ∀
+                                                                                                                  (A :
+                                                                                                                    X →
+                                                                                                                      X →
+                                                                                                                        Prop),
+                                                                                                                  level
+                                                                                                                      d
+                                                                                                                      R
+                                                                                                                      A →
+                                                                                                                    ∀
+                                                                                                                      (U :
+                                                                                                                        X →
+                                                                                                                          X →
+                                                                                                                            Prop),
+                                                                                                                      root
+                                                                                                                          A
+                                                                                                                          U →
+                                                                                                                        (F
+                                                                                                                            U ↔
+                                                                                                                          lower
+                                                                                                                            F
+                                                                                                                            A))) ∧
+                                                                                                (∀
+                                                                                                    (A S :
+                                                                                                      X →
+                                                                                                        X →
+                                                                                                          Prop),
+                                                                                                    SameViews
+                                                                                                        Q A →
+                                                                                                      SameViews
+                                                                                                          Q
+                                                                                                          S →
+                                                                                                        equal
+                                                                                                            (ReadThrough
+                                                                                                              Q
+                                                                                                              (cross
+                                                                                                                S)
+                                                                                                              (cross
+                                                                                                                A))
+                                                                                                            (ReadThrough
+                                                                                                              Q
+                                                                                                              S
+                                                                                                              A) ∧
+                                                                                                          ∀
+                                                                                                            (U :
+                                                                                                              X →
+                                                                                                                X →
+                                                                                                                  Prop),
+                                                                                                            root
+                                                                                                                A
+                                                                                                                U →
+                                                                                                              equal
+                                                                                                                  (paired
+                                                                                                                    U)
+                                                                                                                  (cross
+                                                                                                                    A) ∧
+                                                                                                                equal
+                                                                                                                  (ReadThrough
+                                                                                                                    Q
+                                                                                                                    U
+                                                                                                                    (ReadThrough
+                                                                                                                      Q
+                                                                                                                      S
+                                                                                                                      U))
+                                                                                                                  (ReadThrough
+                                                                                                                    Q
+                                                                                                                    (cross
+                                                                                                                      S)
+                                                                                                                    (cross
+                                                                                                                      A))) ∧
+                                                                                                  (∀
+                                                                                                      (d m :
+                                                                                                        X),
+                                                                                                      Joint.rc_count
+                                                                                                          Q e
+                                                                                                          o
+                                                                                                          d →
+                                                                                                        Profile.IntrinsicSum
+                                                                                                            Q
+                                                                                                            d
+                                                                                                            d
+                                                                                                            m →
+                                                                                                          ∀
+                                                                                                            (R
+                                                                                                              S :
+                                                                                                              X →
+                                                                                                                X →
+                                                                                                                  Prop),
+                                                                                                            SameViews
+                                                                                                                Q
+                                                                                                                S →
+                                                                                                              ∀
+                                                                                                                (i
+                                                                                                                  j :
+                                                                                                                  X),
+                                                                                                                (factors
+                                                                                                                    m
+                                                                                                                    R
+                                                                                                                    fun
+                                                                                                                      U =>
+                                                                                                                    ReadThrough
+                                                                                                                      Q
+                                                                                                                      U
+                                                                                                                      (ReadThrough
+                                                                                                                        Q
+                                                                                                                        S
+                                                                                                                        U)
+                                                                                                                      i
+                                                                                                                      j) ∧
+                                                                                                                  ((finds
+                                                                                                                        m
+                                                                                                                        R
+                                                                                                                        fun
+                                                                                                                          U =>
+                                                                                                                        ReadThrough
+                                                                                                                          Q
+                                                                                                                          U
+                                                                                                                          (ReadThrough
+                                                                                                                            Q
+                                                                                                                            S
+                                                                                                                            U)
+                                                                                                                          i
+                                                                                                                          j) ↔
+                                                                                                                      finds
+                                                                                                                        d
+                                                                                                                        R
+                                                                                                                        fun
+                                                                                                                          A =>
+                                                                                                                        ReadThrough
+                                                                                                                          Q
+                                                                                                                          (cross
+                                                                                                                            S)
+                                                                                                                          (cross
+                                                                                                                            A)
+                                                                                                                          i
+                                                                                                                          j) ∧
+                                                                                                                    ∀
+                                                                                                                      (A :
+                                                                                                                        X →
+                                                                                                                          X →
+                                                                                                                            Prop),
+                                                                                                                      level
+                                                                                                                          d
+                                                                                                                          R
+                                                                                                                          A →
+                                                                                                                        (∃
+                                                                                                                            U,
+                                                                                                                            root
+                                                                                                                              A
+                                                                                                                              U) ∧
+                                                                                                                          ∀
+                                                                                                                            (U :
+                                                                                                                              X →
+                                                                                                                                X →
+                                                                                                                                  Prop),
+                                                                                                                            root
+                                                                                                                                A
+                                                                                                                                U →
+                                                                                                                              level
+                                                                                                                                  m
+                                                                                                                                  R
+                                                                                                                                  U ∧
+                                                                                                                                (ReadThrough
+                                                                                                                                    Q
+                                                                                                                                    U
+                                                                                                                                    (ReadThrough
+                                                                                                                                      Q
+                                                                                                                                      S
+                                                                                                                                      U)
+                                                                                                                                    i
+                                                                                                                                    j ↔
+                                                                                                                                  ReadThrough
+                                                                                                                                    Q
+                                                                                                                                    (cross
+                                                                                                                                      S)
+                                                                                                                                    (cross
+                                                                                                                                      A)
+                                                                                                                                    i
+                                                                                                                                    j)) ∧
+                                                                                                    (∀ (d : X)
+                                                                                                        (R :
+                                                                                                          X →
+                                                                                                            X →
+                                                                                                              Prop)
+                                                                                                        (i j :
+                                                                                                          X),
+                                                                                                        binary
+                                                                                                          d R
+                                                                                                          fun
+                                                                                                            U =>
+                                                                                                          U i
+                                                                                                            j) ∧
+                                                                                                      (∀
+                                                                                                          (t n
+                                                                                                            d
+                                                                                                            m :
+                                                                                                            X),
+                                                                                                          Profile.IntrinsicSum
+                                                                                                              Q
+                                                                                                              e
+                                                                                                              e
+                                                                                                              t →
+                                                                                                            Joint.rpow_at
+                                                                                                                Q
+                                                                                                                e
+                                                                                                                o
+                                                                                                                t
+                                                                                                                n
+                                                                                                                d →
+                                                                                                              Profile.IntrinsicSum
+                                                                                                                  Q
+                                                                                                                  d
+                                                                                                                  d
+                                                                                                                  m →
+                                                                                                                ∀
+                                                                                                                  (R
+                                                                                                                    U :
+                                                                                                                    X →
+                                                                                                                      X →
+                                                                                                                        Prop),
+                                                                                                                  level
+                                                                                                                      m
+                                                                                                                      R
+                                                                                                                      U →
+                                                                                                                    ∃
+                                                                                                                      j,
+                                                                                                                      U
+                                                                                                                          e
+                                                                                                                          j ∧
+                                                                                                                        level
+                                                                                                                            m
+                                                                                                                            R
+                                                                                                                            (cross
+                                                                                                                              U) ∧
+                                                                                                                          ¬cross
+                                                                                                                                U
+                                                                                                                                e
+                                                                                                                                j ∧
+                                                                                                                            (¬factors
+                                                                                                                                  m
+                                                                                                                                  R
+                                                                                                                                  fun
+                                                                                                                                    V =>
+                                                                                                                                  V
+                                                                                                                                    e
+                                                                                                                                    j) ∧
+                                                                                                                              (∀
+                                                                                                                                  (V
+                                                                                                                                    W :
+                                                                                                                                    X →
+                                                                                                                                      X →
+                                                                                                                                        Prop),
+                                                                                                                                  level
+                                                                                                                                      m
+                                                                                                                                      R
+                                                                                                                                      V →
+                                                                                                                                    level
+                                                                                                                                        m
+                                                                                                                                        R
+                                                                                                                                        W →
+                                                                                                                                      (same
+                                                                                                                                          m
+                                                                                                                                          (fun
+                                                                                                                                              A =>
+                                                                                                                                            A
+                                                                                                                                              e
+                                                                                                                                              j)
+                                                                                                                                          V
+                                                                                                                                          W ↔
+                                                                                                                                        equal
+                                                                                                                                          V
+                                                                                                                                          W)) ∧
+                                                                                                                                ∀
+                                                                                                                                  (V
+                                                                                                                                    W :
+                                                                                                                                    X →
+                                                                                                                                      X →
+                                                                                                                                        Prop),
+                                                                                                                                  level
+                                                                                                                                      m
+                                                                                                                                      R
+                                                                                                                                      V →
+                                                                                                                                    level
+                                                                                                                                        m
+                                                                                                                                        R
+                                                                                                                                        W →
+                                                                                                                                      ¬equal
+                                                                                                                                            V
+                                                                                                                                            W →
+                                                                                                                                        ∃
+                                                                                                                                          A,
+                                                                                                                                          level
+                                                                                                                                              m
+                                                                                                                                              Q
+                                                                                                                                              A ∧
+                                                                                                                                            ¬(ReadThrough
+                                                                                                                                                  Q
+                                                                                                                                                  A
+                                                                                                                                                  V
+                                                                                                                                                  e
+                                                                                                                                                  j ↔
+                                                                                                                                                ReadThrough
+                                                                                                                                                  Q
+                                                                                                                                                  A
+                                                                                                                                                  W
+                                                                                                                                                  e
+                                                                                                                                                  j)) ∧
+                                                                                                        ∀
+                                                                                                          (t n
+                                                                                                            l
+                                                                                                            d
+                                                                                                            m :
+                                                                                                            X),
+                                                                                                          Profile.IntrinsicSum
+                                                                                                              Q
+                                                                                                              e
+                                                                                                              e
+                                                                                                              t →
+                                                                                                            Joint.rpow_at
+                                                                                                                Q
+                                                                                                                e
+                                                                                                                o
+                                                                                                                t
+                                                                                                                n
+                                                                                                                d →
+                                                                                                              Profile.IntrinsicSum
+                                                                                                                  Q
+                                                                                                                  n
+                                                                                                                  e
+                                                                                                                  l →
+                                                                                                                Profile.IntrinsicSum
+                                                                                                                    Q
+                                                                                                                    d
+                                                                                                                    d
+                                                                                                                    m →
+                                                                                                                  ∀
+                                                                                                                    (R
+                                                                                                                      S :
+                                                                                                                      X →
+                                                                                                                        X →
+                                                                                                                          Prop),
+                                                                                                                    SameViews
+                                                                                                                        Q
+                                                                                                                        S →
+                                                                                                                      ∀
+                                                                                                                        (U :
+                                                                                                                          X →
+                                                                                                                            X →
+                                                                                                                              Prop),
+                                                                                                                        level
+                                                                                                                            m
+                                                                                                                            R
+                                                                                                                            U →
+                                                                                                                          ∃
+                                                                                                                            j,
+                                                                                                                            ask
+                                                                                                                                S
+                                                                                                                                j
+                                                                                                                                U ∧
+                                                                                                                              binary
+                                                                                                                                  m
+                                                                                                                                  R
+                                                                                                                                  (ask
+                                                                                                                                    S
+                                                                                                                                    j) ∧
+                                                                                                                                ∃
+                                                                                                                                  k
+                                                                                                                                  h,
+                                                                                                                                  cut
+                                                                                                                                    t
+                                                                                                                                    l
+                                                                                                                                    m
+                                                                                                                                    R
+                                                                                                                                    (ask
+                                                                                                                                      S
+                                                                                                                                      j)
+                                                                                                                                    n
+                                                                                                                                    k
+                                                                                                                                    d
+                                                                                                                                    h
+                                                                                                                                    (lower
+                                                                                                                                      (ask
+                                                                                                                                        S
+                                                                                                                                        j))) ∧
                                                     (∀ (R : X → X → Prop),
                                                         SameViews
                                                             Q R →
-                                                          (∀ (S : X → X → Prop),
-                                                              SameViews
-                                                                  Q S →
+                                                          ∀ (x : X),
+                                                            ((∀ (i : X), ¬R x i) ∧
+                                                                ∀ (y : X),
+                                                                  (∀ (i : X), R x i ↔ Q y i) ↔
+                                                                    Concise.NativeIncidencePlane.Origin Q y) ∨
+                                                              (∃ s, R x s) ∧
+                                                                (∀ (s : X),
+                                                                    R x s →
+                                                                      (∃ t,
+                                                                          R x t ∧
+                                                                            ¬LocalBook.SameRow
+                                                                                Q s t) ∧
+                                                                        ∃ z,
+                                                                          Q z s ∧ ¬∀ (i : X), R x i ↔ Q z i) ∧
+                                                                  ∀ (s t : X),
+                                                                    R x s →
+                                                                      R x t →
+                                                                        ¬LocalBook.SameRow
+                                                                              Q s t →
+                                                                          (∀ (z : X),
+                                                                              (∀ (i : X), R x i ↔ Q z i) ↔
+                                                                                Q s z ∧ Q t z) ∧
+                                                                            (∀ (S : X → X → Prop),
+                                                                                SameViews
+                                                                                    Q S →
+                                                                                  ∀ (i : X),
+                                                                                    ReadThrough
+                                                                                        Q R S x i ↔
+                                                                                      ∃ z,
+                                                                                        Q s z ∧
+                                                                                          Q t z ∧ S z i) ∧
+                                                                              ∃ p a v,
+                                                                                (∃ b,
+                                                                                    Joint.ap_value
+                                                                                        Q e o s p b ∧
+                                                                                      Joint.ap_value
+                                                                                        Q e o t p b) ∧
+                                                                                  (∀ (i b : X),
+                                                                                      Joint.ap_value
+                                                                                          Q e o s i b →
+                                                                                        Joint.ap_value
+                                                                                            Q e o t i b →
+                                                                                          Joint.ap_value
+                                                                                            Q e o p i b) ∧
+                                                                                    Joint.ap_value
+                                                                                        Q e o p p a ∧
+                                                                                      ¬LocalBook.SameRow
+                                                                                            Q a o ∧
+                                                                                        Joint.am_mul
+                                                                                            Q e o a v p ∧
+                                                                                          (∀ (i : X),
+                                                                                              R x i ↔ Q v i) ∧
+                                                                                            ∀
+                                                                                              (S :
+                                                                                                X → X → Prop),
+                                                                                              SameViews
+                                                                                                  Q S →
+                                                                                                ∀ (i : X),
+                                                                                                  ReadThrough
+                                                                                                      Q R S x
+                                                                                                      i ↔
+                                                                                                    S v i) ∧
+                                                      (∀ (R : X → X → Prop),
+                                                          SameViews
+                                                              Q R →
+                                                            (∀ (S : X → X → Prop),
                                                                 SameViews
-                                                                  Q
-                                                                  (ReadThrough
-                                                                    Q R S)) ∧
-                                                            ∃ T,
-                                                              SameViews
-                                                                  Q T ∧
-                                                                (∀ (x y : X),
-                                                                    (∀ (a : X), R x a ↔ Q y a) ↔
-                                                                      ∀ (a : X), T y a ↔ Q x a) ∧
-                                                                  (∀ (x : X),
-                                                                      ∃ y,
-                                                                        (∀ (a : X), R x a ↔ Q y a) ∧
-                                                                          (∀ (z : X),
-                                                                              (∀ (a : X), R x a ↔ Q z a) ↔
-                                                                                LocalBook.SameRow
-                                                                                  Q y z) ∧
-                                                                            ∀ (z : X),
-                                                                              (∀ (a : X), R x a ↔ Q z a) →
-                                                                                ∀ (S : X → X → Prop),
-                                                                                  SameViews
-                                                                                      Q S →
-                                                                                    ∀ (t : X),
-                                                                                      ReadThrough
-                                                                                          Q R S x t ↔
-                                                                                        S z t) ∧
-                                                                    ∀ (y : X),
-                                                                      ∃ x,
-                                                                        (∀ (a : X), T y a ↔ Q x a) ∧
-                                                                          (∀ (z : X),
-                                                                              (∀ (a : X), T y a ↔ Q z a) ↔
-                                                                                LocalBook.SameRow
-                                                                                  Q x z) ∧
-                                                                            ∀ (z : X),
-                                                                              (∀ (a : X), T y a ↔ Q z a) →
-                                                                                ∀ (S : X → X → Prop),
-                                                                                  SameViews
-                                                                                      Q S →
-                                                                                    ∀ (t : X),
-                                                                                      ReadThrough
-                                                                                          Q T S y t ↔
-                                                                                        S z t) ∧
-                                                      (∃ n,
-                                                          Profile.IntrinsicSum
-                                                              Q e n o ∧
-                                                            (∃ i, Q n i) ∧ ¬∃ t, Q e t ∧ Q n t) ∧
-                                                        (∃ x,
-                                                            Q e x ∧
-                                                              ¬LocalBook.SameRow
-                                                                    Q e x ∧
-                                                                ∃ t,
-                                                                  Q e t ∧
-                                                                    Q x t ∧
-                                                                      ∀ (u : X),
-                                                                        Q e u →
-                                                                          Q x u →
-                                                                            LocalBook.SameRow
-                                                                              Q t u) ∧
-                                                          ∃ t u,
-                                                            Q e t ∧
-                                                              Q e u ∧
+                                                                    Q S →
+                                                                  SameViews
+                                                                    Q
+                                                                    (ReadThrough
+                                                                      Q R S)) ∧
+                                                              ∃ T,
+                                                                SameViews
+                                                                    Q T ∧
+                                                                  (∀ (x y : X),
+                                                                      (∀ (a : X), R x a ↔ Q y a) ↔
+                                                                        ∀ (a : X), T y a ↔ Q x a) ∧
+                                                                    (∀ (x : X),
+                                                                        ∃ y,
+                                                                          (∀ (a : X), R x a ↔ Q y a) ∧
+                                                                            (∀ (z : X),
+                                                                                (∀ (a : X), R x a ↔ Q z a) ↔
+                                                                                  LocalBook.SameRow
+                                                                                    Q y z) ∧
+                                                                              ∀ (z : X),
+                                                                                (∀ (a : X), R x a ↔ Q z a) →
+                                                                                  ∀ (S : X → X → Prop),
+                                                                                    SameViews
+                                                                                        Q S →
+                                                                                      ∀ (t : X),
+                                                                                        ReadThrough
+                                                                                            Q R S x t ↔
+                                                                                          S z t) ∧
+                                                                      ∀ (y : X),
+                                                                        ∃ x,
+                                                                          (∀ (a : X), T y a ↔ Q x a) ∧
+                                                                            (∀ (z : X),
+                                                                                (∀ (a : X), T y a ↔ Q z a) ↔
+                                                                                  LocalBook.SameRow
+                                                                                    Q x z) ∧
+                                                                              ∀ (z : X),
+                                                                                (∀ (a : X), T y a ↔ Q z a) →
+                                                                                  ∀ (S : X → X → Prop),
+                                                                                    SameViews
+                                                                                        Q S →
+                                                                                      ∀ (t : X),
+                                                                                        ReadThrough
+                                                                                            Q T S y t ↔
+                                                                                          S z t) ∧
+                                                        (∃ n,
+                                                            Profile.IntrinsicSum
+                                                                Q e n o ∧
+                                                              (∃ i, Q n i) ∧ ¬∃ t, Q e t ∧ Q n t) ∧
+                                                          (∃ x,
+                                                              Q e x ∧
                                                                 ¬LocalBook.SameRow
-                                                                    Q t u;
+                                                                      Q e x ∧
+                                                                  ∃ t,
+                                                                    Q e t ∧
+                                                                      Q x t ∧
+                                                                        ∀ (u : X),
+                                                                          Q e u →
+                                                                            Q x u →
+                                                                              LocalBook.SameRow
+                                                                                Q t u) ∧
+                                                            ∃ t u,
+                                                              Q e t ∧
+                                                                Q e u ∧
+                                                                  ¬LocalBook.SameRow
+                                                                      Q t u;
                 result ∧
                   Joint.hs_member
                     K L result
@@ -2204,7 +3367,7 @@ Binder numbers follow the outer quantifiers and arrows in order. Bold names mark
 
 - **Outer binders**  none
 - **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.right`, `ActiveLink`, `complexity_return`, `polar_closed`, `polar_recover`, `Joint.hs_member`, `Contact.Agree`, `Contact.Row`, `Exists.casesOn`, `Exists.intro`
-- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `OrbitPlane.Aligned`, `ReadThrough`, `SameViews`, `Joint.am_mul`, `Joint.am_star`, `Joint.ap_value`, `Joint.hs_unit`, `Joint.rax_solution`, `Joint.rc_count`, `Joint.ro_less`, `Joint.ro_positive`, `Joint.ro_real_square`, `Joint.rpow_at`, `State.Links`, `Profile.TableSelected`, `LocalBook.SameRow`, `Concise.NativeIncidencePlane.Origin`, `Contact.A`, `Exists`, `Iff`, `Not`, `Or`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `OrbitPlane.Aligned`, `ReadThrough`, `SameViews`, `Joint.ac_recip`, `Joint.am_mul`, `Joint.am_star`, `Joint.ap_value`, `Joint.hs_unit`, `Joint.rax_solution`, `Joint.rc_count`, `Joint.ro_less`, `Joint.ro_positive`, `Joint.ro_real_square`, `Joint.rpow_at`, `State.Links`, `Profile.TableSelected`, `LocalBook.SameRow`, `Concise.NativeIncidencePlane.Origin`, `Contact.A`, `Exists`, `Iff`, `Not`, `Or`
 
 ```lean
 ∃ X Q e o f K L,
@@ -3955,131 +5118,1077 @@ Binder numbers follow the outer quantifiers and arrows in order. Bold names mark
                                                                                                     P
                                                                                                       (table
                                                                                                         p))) ∧
-                                        (∀ (R : X → X → Prop),
+                                        (have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+                                          have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+                                          have stage := fun d x T =>
                                             SameViews
-                                                Q R →
-                                              ∀ (x : X),
-                                                ((∀ (i : X), ¬R x i) ∧
-                                                    ∀ (y : X),
-                                                      (∀ (i : X), R x i ↔ Q y i) ↔
-                                                        Concise.NativeIncidencePlane.Origin Q y) ∨
-                                                  (∃ s, R x s) ∧
-                                                    (∀ (s : X),
-                                                        R x s →
-                                                          (∃ t,
-                                                              R x t ∧
-                                                                ¬LocalBook.SameRow
-                                                                    Q s t) ∧
-                                                            ∃ z, Q z s ∧ ¬∀ (i : X), R x i ↔ Q z i) ∧
-                                                      ∀ (s t : X),
-                                                        R x s →
-                                                          R x t →
-                                                            ¬LocalBook.SameRow
-                                                                  Q s t →
-                                                              (∀ (z : X),
-                                                                  (∀ (i : X), R x i ↔ Q z i) ↔
-                                                                    Q s z ∧ Q t z) ∧
-                                                                (∀ (S : X → X → Prop),
-                                                                    SameViews
-                                                                        Q S →
-                                                                      ∀ (i : X),
-                                                                        ReadThrough
-                                                                            Q R S x i ↔
-                                                                          ∃ z, Q s z ∧ Q t z ∧ S z i) ∧
-                                                                  ∃ p a v,
-                                                                    (∃ b,
-                                                                        Joint.ap_value
-                                                                            Q e o s p b ∧
-                                                                          Joint.ap_value
-                                                                            Q e o t p b) ∧
-                                                                      (∀ (i b : X),
-                                                                          Joint.ap_value
-                                                                              Q e o s i b →
-                                                                            Joint.ap_value
-                                                                                Q e o t i b →
-                                                                              Joint.ap_value
-                                                                                Q e o p i b) ∧
-                                                                        Joint.ap_value
-                                                                            Q e o p p a ∧
-                                                                          ¬LocalBook.SameRow
-                                                                                Q a o ∧
-                                                                            Joint.am_mul
-                                                                                Q e o a v p ∧
-                                                                              (∀ (i : X), R x i ↔ Q v i) ∧
-                                                                                ∀ (S : X → X → Prop),
+                                                Q T ∧
+                                              ∃ a,
+                                                move T e a ∧
+                                                  Joint.rpow_at
+                                                    Q e o a d x;
+                                          have level := fun d R T =>
+                                            SameViews
+                                                Q R ∧
+                                              ∃ x, move R e x ∧ stage d x T;
+                                          have root := fun A B =>
+                                            SameViews
+                                                Q B ∧
+                                              equal
+                                                (ReadThrough
+                                                  Q B B)
+                                                A;
+                                          have edge := fun R S A =>
+                                            SameViews
+                                                Q A ∧
+                                              equal
+                                                (ReadThrough
+                                                  Q R A)
+                                                S;
+                                          have stable := fun F =>
+                                            ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+                                          have binary := fun d R F =>
+                                            stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+                                          have same := fun d F U V =>
+                                            ∀ (A : X → X → Prop),
+                                              level d Q A →
+                                                (F
+                                                    (ReadThrough
+                                                      Q A U) ↔
+                                                  F
+                                                    (ReadThrough
+                                                      Q A V));
+                                          have holds := fun d R F A =>
+                                            ∀ (U : X → X → Prop),
+                                              level d R U →
+                                                (F U ↔
+                                                  F
+                                                    (ReadThrough
+                                                      Q U A));
+                                          have lower := fun F R => ∃ U, root R U ∧ F U;
+                                          have finds := fun d R P => ∃ U, level d R U ∧ P U;
+                                          have cut := fun t n d R F j k q h G =>
+                                            Profile.IntrinsicSum Q j
+                                                k n ∧
+                                              Joint.rpow_at
+                                                  Q e o t j q ∧
+                                                Joint.rpow_at
+                                                    Q e o t k h ∧
+                                                  binary q R G ∧
+                                                    (∀ (U : X → X → Prop),
+                                                        level d R U ↔ ∃ A, level q R A ∧ level h A U) ∧
+                                                      (∀ (A : X → X → Prop),
+                                                          level q R A →
+                                                            ∀ (U : X → X → Prop), level h A U → (F U ↔ G A)) ∧
+                                                        (∀ (A B : X → X → Prop),
+                                                            level q R A →
+                                                              level q R B → (same q G A B ↔ equal A B)) ∧
+                                                          ∀ (A B U V : X → X → Prop),
+                                                            level q R A →
+                                                              level q R B →
+                                                                level h A U →
+                                                                  level h B V → (same d F U V ↔ equal A B);
+                                          have opposite := fun x y =>
+                                            ∃ a b c g,
+                                              Joint.ap_value
+                                                  Q e o x e a ∧
+                                                Joint.ap_value
+                                                    Q e o x f b ∧
+                                                  Joint.ap_value
+                                                      Q e o y e c ∧
+                                                    Joint.ap_value
+                                                        Q e o y f g ∧
+                                                      Profile.IntrinsicSum
+                                                          Q a c o ∧
+                                                        Profile.IntrinsicSum
+                                                          Q b g o;
+                                          have cross := fun U i j => ∃ x, opposite i x ∧ U x j;
+                                          have paired := fun U =>
+                                            ReadThrough
+                                              Q U (cross U);
+                                          have factors := fun d R F =>
+                                            ∃ G,
+                                              stable G ∧
+                                                ∀ (U : X → X → Prop), level d R U → (F U ↔ G (paired U));
+                                          have ask := fun S j U =>
+                                            ReadThrough
+                                              Q U
+                                              (ReadThrough
+                                                Q S U)
+                                              e j;
+                                          (∀ (d : X),
+                                              Joint.rc_count
+                                                  Q e o d →
+                                                level d Q Q) ∧
+                                            (∀ (d m : X),
+                                                Joint.rc_count
+                                                    Q e o d →
+                                                  Profile.IntrinsicSum
+                                                      Q d d m →
+                                                    ∀ (R U : X → X → Prop),
+                                                      level m R U ↔
+                                                        SameViews
+                                                            Q U ∧
+                                                          level d R
+                                                            (ReadThrough
+                                                              Q U U)) ∧
+                                              (∀ (d : X) (R U V A : X → X → Prop),
+                                                  level d R U → edge U V A → (level d R V ↔ level d Q A)) ∧
+                                                (∀ (d : X) (R U V : X → X → Prop),
+                                                    level d R U →
+                                                      level d R V →
+                                                        ∃ A,
+                                                          level d Q A ∧
+                                                            edge U V A ∧
+                                                              ∀ (B : X → X → Prop), edge U V B ↔ equal A B) ∧
+                                                  (∀ (t n d : X),
+                                                      Profile.IntrinsicSum
+                                                          Q e e t →
+                                                        Joint.rpow_at
+                                                            Q e o t n d →
+                                                          ∀ (A : X → X → Prop),
+                                                            level d Q A →
+                                                              ¬equal A Q →
+                                                                ∀ (H : (X → X → Prop) → Prop),
+                                                                  stable H →
+                                                                    H A →
+                                                                      (∀ (B : X → X → Prop),
+                                                                          SameViews
+                                                                              Q B →
+                                                                            H B →
+                                                                              H
+                                                                                (ReadThrough
+                                                                                  Q B B)) →
+                                                                        H
+                                                                          (State.Links
+                                                                            K)) ∧
+                                                    (∀ (d : X) (R U V A : X → X → Prop),
+                                                        level d R U →
+                                                          level d R V →
+                                                            edge U V A →
+                                                              ∀ (F : (X → X → Prop) → Prop),
+                                                                stable F → (same d F U V ↔ holds d R F A)) ∧
+                                                      (∀ (t n d : X),
+                                                          Profile.IntrinsicSum
+                                                              Q e e t →
+                                                            Joint.rpow_at
+                                                                Q e o t n d →
+                                                              ∀ (R : X → X → Prop)
+                                                                (F : (X → X → Prop) → Prop),
+                                                                stable F →
+                                                                  ∀ (U V : X → X → Prop),
+                                                                    level d R U →
+                                                                      level d R V →
+                                                                        same d F U V →
+                                                                          ¬equal U V →
+                                                                            holds d R F
+                                                                              (State.Links
+                                                                                K)) ∧
+                                                        (∀ (t n d : X),
+                                                            Profile.IntrinsicSum
+                                                                Q e e t →
+                                                              Joint.rpow_at
+                                                                  Q e o t n d →
+                                                                ∀ (R : X → X → Prop),
+                                                                  SameViews
+                                                                      Q R →
+                                                                    ∀ (F : (X → X → Prop) → Prop),
+                                                                      binary d R F →
+                                                                        finds d R F ∨
+                                                                          ∀ (U : X → X → Prop),
+                                                                            level d R U → ¬F U) ∧
+                                                          (∀ (U : X → X → Prop),
+                                                              SameViews
+                                                                  Q U →
+                                                                root
+                                                                    (ReadThrough
+                                                                      Q U U)
+                                                                    (ReadThrough
+                                                                      Q U
+                                                                      (State.Links
+                                                                        K)) ∧
+                                                                  ¬equal U
+                                                                      (ReadThrough
+                                                                        Q U
+                                                                        (State.Links
+                                                                          K))) ∧
+                                                            (∀ (d m : X),
+                                                                Joint.rc_count
+                                                                    Q e o d →
+                                                                  Profile.IntrinsicSum
+                                                                      Q d d m →
+                                                                    ∀ (R : X → X → Prop)
+                                                                      (F : (X → X → Prop) → Prop),
+                                                                      stable F →
+                                                                        (holds m R F
+                                                                            (State.Links
+                                                                              K) ↔
+                                                                          ∀ (U : X → X → Prop),
+                                                                            level m R U →
+                                                                              (F U ↔
+                                                                                lower F
+                                                                                  (ReadThrough
+                                                                                    Q U U)))) ∧
+                                                              (∀ (t n d : X),
+                                                                  Profile.IntrinsicSum
+                                                                      Q e e t →
+                                                                    Joint.rpow_at
+                                                                        Q e o t n d →
+                                                                      ∀ (R : X → X → Prop),
+                                                                        SameViews
+                                                                            Q R →
+                                                                          ∀ (F G : (X → X → Prop) → Prop),
+                                                                            binary d R F →
+                                                                              binary d R G →
+                                                                                (∀ (U : X → X → Prop),
+                                                                                    level d R U →
+                                                                                      (F U ↔ G U)) ∨
+                                                                                  ∃ U,
+                                                                                    level d R U ∧
+                                                                                      ¬(F U ↔ G U)) ∧
+                                                                (∀ (t n d : X),
+                                                                    Profile.IntrinsicSum
+                                                                        Q e e t →
+                                                                      Joint.rpow_at
+                                                                          Q e o t n d →
+                                                                        ∀ (R : X → X → Prop)
+                                                                          (F : (X → X → Prop) → Prop),
+                                                                          binary d R F →
+                                                                            ∀ (U V : X → X → Prop),
+                                                                              level d R U →
+                                                                                level d R V →
+                                                                                  same d F U V ∨
+                                                                                    ∃ A,
+                                                                                      level d Q A ∧
+                                                                                        ¬(F
+                                                                                              (ReadThrough
+                                                                                                Q A U) ↔
+                                                                                            F
+                                                                                              (ReadThrough
+                                                                                                Q A V))) ∧
+                                                                  (∀ (t n d m : X),
+                                                                      Profile.IntrinsicSum
+                                                                          Q e e t →
+                                                                        Joint.rpow_at
+                                                                            Q e o t n d →
+                                                                          Profile.IntrinsicSum
+                                                                              Q d d m →
+                                                                            ∀ (R : X → X → Prop),
+                                                                              SameViews
+                                                                                  Q R →
+                                                                                ∀ (F : (X → X → Prop) → Prop),
+                                                                                  binary m R F →
+                                                                                    holds m R F
+                                                                                        (State.Links
+                                                                                          K) ∨
+                                                                                      ∃ U,
+                                                                                        level m R U ∧
+                                                                                          ¬(F U ↔
+                                                                                              F
+                                                                                                (ReadThrough
+                                                                                                  Q U
+                                                                                                  (State.Links
+                                                                                                    K)))) ∧
+                                                                    (∀ (d m : X),
+                                                                        Joint.rc_count
+                                                                            Q e o d →
+                                                                          Profile.IntrinsicSum
+                                                                              Q d d m →
+                                                                            ∀ (R : X → X → Prop)
+                                                                              (F : (X → X → Prop) → Prop),
+                                                                              binary m R F →
+                                                                                holds m R F
+                                                                                    (State.Links
+                                                                                      K) →
+                                                                                  binary d R (lower F) ∧
+                                                                                    (∀ (V : X → X → Prop),
+                                                                                        level d R V →
+                                                                                          ∀
+                                                                                            (U :
+                                                                                              X → X → Prop),
+                                                                                            root V U →
+                                                                                              (F U ↔
+                                                                                                lower F V)) ∧
+                                                                                      ∀ (U V : X → X → Prop),
+                                                                                        level m R U →
+                                                                                          level m R V →
+                                                                                            (same m F U V ↔
+                                                                                              same d (lower F)
+                                                                                                (ReadThrough
+                                                                                                  Q U U)
+                                                                                                (ReadThrough
+                                                                                                  Q V V))) ∧
+                                                                      (∀ (t n d : X),
+                                                                          Profile.IntrinsicSum
+                                                                              Q e e t →
+                                                                            Joint.rpow_at
+                                                                                Q e o t n d →
+                                                                              ∀ (R : X → X → Prop)
+                                                                                (F : (X → X → Prop) → Prop),
+                                                                                stable F →
+                                                                                  ¬holds d R F
+                                                                                        (State.Links
+                                                                                          K) →
+                                                                                    ∀ (U V : X → X → Prop),
+                                                                                      level d R U →
+                                                                                        level d R V →
+                                                                                          (same d F U V ↔
+                                                                                            equal U V)) ∧
+                                                                        (∀ (t n d : X),
+                                                                            Profile.IntrinsicSum
+                                                                                Q e e t →
+                                                                              Joint.rpow_at
+                                                                                  Q e o t n d →
+                                                                                ∀ (R : X → X → Prop),
                                                                                   SameViews
-                                                                                      Q S →
-                                                                                    ∀ (i : X),
-                                                                                      ReadThrough
-                                                                                          Q R S x i ↔
-                                                                                        S v i) ∧
+                                                                                      Q R →
+                                                                                    ∀
+                                                                                      (F :
+                                                                                        (X → X → Prop) →
+                                                                                          Prop),
+                                                                                      binary d R F →
+                                                                                        ∃ j k q h G,
+                                                                                          cut t n d R F j k q
+                                                                                            h G) ∧
+                                                                          (∀ (t n d : X),
+                                                                              Profile.IntrinsicSum
+                                                                                  Q e e t →
+                                                                                Joint.rpow_at
+                                                                                    Q e o t n d →
+                                                                                  ∀ (R : X → X → Prop),
+                                                                                    SameViews
+                                                                                        Q R →
+                                                                                      ∀
+                                                                                        (F :
+                                                                                          (X → X → Prop) →
+                                                                                            Prop)
+                                                                                        (j k q h : X)
+                                                                                        (G :
+                                                                                          (X → X → Prop) →
+                                                                                            Prop),
+                                                                                        cut t n d R F j k q h
+                                                                                            G →
+                                                                                          (finds d R F ↔
+                                                                                              finds q R G) ∧
+                                                                                            (∀
+                                                                                                (A :
+                                                                                                  X →
+                                                                                                    X → Prop),
+                                                                                                level q R A →
+                                                                                                  (∃ U,
+                                                                                                      level h
+                                                                                                        A U) ∧
+                                                                                                    (G A ↔
+                                                                                                      ∀
+                                                                                                        (U :
+                                                                                                          X →
+                                                                                                            X →
+                                                                                                              Prop),
+                                                                                                        level
+                                                                                                            h
+                                                                                                            A
+                                                                                                            U →
+                                                                                                          level
+                                                                                                              d
+                                                                                                              R
+                                                                                                              U ∧
+                                                                                                            F
+                                                                                                              U)) ∧
+                                                                                              ∃ I,
+                                                                                                (∀ (i : X),
+                                                                                                    Joint.rc_count
+                                                                                                        Q e o
+                                                                                                        i →
+                                                                                                      Joint.ro_less
+                                                                                                          Q e
+                                                                                                          o i
+                                                                                                          q →
+                                                                                                        ∃ U,
+                                                                                                          I i
+                                                                                                            U) ∧
+                                                                                                  (∀
+                                                                                                      (U :
+                                                                                                        X →
+                                                                                                          X →
+                                                                                                            Prop),
+                                                                                                      level d
+                                                                                                          R
+                                                                                                          U ↔
+                                                                                                        ∃ i,
+                                                                                                          I i
+                                                                                                            U) ∧
+                                                                                                    ∀ (i : X)
+                                                                                                      (U :
+                                                                                                        X →
+                                                                                                          X →
+                                                                                                            Prop),
+                                                                                                      I i U →
+                                                                                                        Joint.rc_count
+                                                                                                            Q
+                                                                                                            e
+                                                                                                            o
+                                                                                                            i ∧
+                                                                                                          Joint.ro_less
+                                                                                                              Q
+                                                                                                              e
+                                                                                                              o
+                                                                                                              i
+                                                                                                              q ∧
+                                                                                                            ∀
+                                                                                                              (l :
+                                                                                                                X)
+                                                                                                              (V :
+                                                                                                                X →
+                                                                                                                  X →
+                                                                                                                    Prop),
+                                                                                                              I
+                                                                                                                  l
+                                                                                                                  V →
+                                                                                                                (LocalBook.SameRow
+                                                                                                                    Q
+                                                                                                                    i
+                                                                                                                    l ↔
+                                                                                                                  same
+                                                                                                                    d
+                                                                                                                    F
+                                                                                                                    U
+                                                                                                                    V)) ∧
+                                                                            ((∀ (x : X),
+                                                                                  ∃ y,
+                                                                                    opposite x y ∧
+                                                                                      ∀ (z : X),
+                                                                                        opposite x z ↔
+                                                                                          LocalBook.SameRow
+                                                                                            Q y z) ∧
+                                                                                ∀ (x y : X),
+                                                                                  (opposite x y ↔
+                                                                                      Profile.IntrinsicSum
+                                                                                        Q x y o) ∧
+                                                                                    (opposite x y ↔
+                                                                                      ∀ (i : X),
+                                                                                        State.Links
+                                                                                            K x i ↔
+                                                                                          State.Links
+                                                                                            L y i)) ∧
+                                                                              (∀ (x n : X),
+                                                                                  opposite x n →
+                                                                                    ∀ (y : X),
+                                                                                      ∃ c b,
+                                                                                        K x y c ∧
+                                                                                          L n y b ∧
+                                                                                            (∀ (a : X),
+                                                                                                K x y a →
+                                                                                                  LocalBook.SameRow
+                                                                                                    Q a c) ∧
+                                                                                              (∀ (a : X),
+                                                                                                  L n y a →
+                                                                                                    LocalBook.SameRow
+                                                                                                      Q a b) ∧
+                                                                                                Joint.ac_recip
+                                                                                                    Q e o c
+                                                                                                    b ∧
+                                                                                                  Joint.ac_recip
+                                                                                                      Q e o b
+                                                                                                      c ∧
+                                                                                                    (LocalBook.SameRow
+                                                                                                          Q c
+                                                                                                          o ↔
+                                                                                                        State.Links
+                                                                                                          K x
+                                                                                                          y) ∧
+                                                                                                      (LocalBook.SameRow
+                                                                                                            Q
+                                                                                                            b
+                                                                                                            o ↔
+                                                                                                          State.Links
+                                                                                                            L
+                                                                                                            n
+                                                                                                            y) ∧
+                                                                                                        ((∀
+                                                                                                            (p
+                                                                                                              z :
+                                                                                                              X),
+                                                                                                            Joint.am_mul
+                                                                                                                Q
+                                                                                                                e
+                                                                                                                o
+                                                                                                                c
+                                                                                                                p
+                                                                                                                z ↔
+                                                                                                              Joint.am_mul
+                                                                                                                Q
+                                                                                                                e
+                                                                                                                o
+                                                                                                                b
+                                                                                                                z
+                                                                                                                p) ↔
+                                                                                                          ¬State.Links
+                                                                                                              K
+                                                                                                              x
+                                                                                                              y)) ∧
+                                                                                (∀ (U : X → X → Prop),
+                                                                                    SameViews
+                                                                                        Q U →
+                                                                                      SameViews
+                                                                                          Q (cross U) ∧
+                                                                                        equal (cross U)
+                                                                                            (ReadThrough
+                                                                                              Q U
+                                                                                              (State.Links
+                                                                                                K)) ∧
+                                                                                          equal
+                                                                                              (cross
+                                                                                                (cross U))
+                                                                                              U ∧
+                                                                                            ¬equal U
+                                                                                                  (cross U) ∧
+                                                                                              root
+                                                                                                (ReadThrough
+                                                                                                  Q U U)
+                                                                                                (cross U)) ∧
+                                                                                  (∀ (U : X → X → Prop),
+                                                                                      SameViews
+                                                                                          Q U →
+                                                                                        SameViews
+                                                                                            Q (paired U) ∧
+                                                                                          equal (paired U)
+                                                                                              (cross
+                                                                                                (ReadThrough
+                                                                                                  Q U U)) ∧
+                                                                                            equal
+                                                                                                (cross
+                                                                                                  (paired U))
+                                                                                                (ReadThrough
+                                                                                                  Q U U) ∧
+                                                                                              ∀
+                                                                                                (V :
+                                                                                                  X →
+                                                                                                    X → Prop),
+                                                                                                SameViews
+                                                                                                    Q V →
+                                                                                                  (equal
+                                                                                                        (cross
+                                                                                                          U)
+                                                                                                        (cross
+                                                                                                          V) ↔
+                                                                                                      equal U
+                                                                                                        V) ∧
+                                                                                                    (equal
+                                                                                                          (paired
+                                                                                                            U)
+                                                                                                          (paired
+                                                                                                            V) ↔
+                                                                                                        equal
+                                                                                                          (ReadThrough
+                                                                                                            Q
+                                                                                                            U
+                                                                                                            U)
+                                                                                                          (ReadThrough
+                                                                                                            Q
+                                                                                                            V
+                                                                                                            V)) ∧
+                                                                                                      (equal
+                                                                                                          (paired
+                                                                                                            U)
+                                                                                                          (paired
+                                                                                                            V) ↔
+                                                                                                        equal
+                                                                                                            U
+                                                                                                            V ∨
+                                                                                                          equal
+                                                                                                            (cross
+                                                                                                              U)
+                                                                                                            V)) ∧
+                                                                                    (∀ (d m : X),
+                                                                                        Joint.rc_count
+                                                                                            Q e o d →
+                                                                                          Profile.IntrinsicSum
+                                                                                              Q d d m →
+                                                                                            ∀
+                                                                                              (R :
+                                                                                                X → X → Prop)
+                                                                                              (F :
+                                                                                                (X →
+                                                                                                    X →
+                                                                                                      Prop) →
+                                                                                                  Prop),
+                                                                                              stable F →
+                                                                                                (factors m R
+                                                                                                      F ↔
+                                                                                                    ∀
+                                                                                                      (U :
+                                                                                                        X →
+                                                                                                          X →
+                                                                                                            Prop),
+                                                                                                      level m
+                                                                                                          R
+                                                                                                          U →
+                                                                                                        (F U ↔
+                                                                                                          F
+                                                                                                            (cross
+                                                                                                              U))) ∧
+                                                                                                  (factors m R
+                                                                                                        F ↔
+                                                                                                      holds m
+                                                                                                        R F
+                                                                                                        (State.Links
+                                                                                                          K)) ∧
+                                                                                                    (factors m
+                                                                                                        R F ↔
+                                                                                                      ∀
+                                                                                                        (A :
+                                                                                                          X →
+                                                                                                            X →
+                                                                                                              Prop),
+                                                                                                        level
+                                                                                                            d
+                                                                                                            R
+                                                                                                            A →
+                                                                                                          ∀
+                                                                                                            (U :
+                                                                                                              X →
+                                                                                                                X →
+                                                                                                                  Prop),
+                                                                                                            root
+                                                                                                                A
+                                                                                                                U →
+                                                                                                              (F
+                                                                                                                  U ↔
+                                                                                                                lower
+                                                                                                                  F
+                                                                                                                  A))) ∧
+                                                                                      (∀ (A S : X → X → Prop),
+                                                                                          SameViews
+                                                                                              Q A →
+                                                                                            SameViews
+                                                                                                Q S →
+                                                                                              equal
+                                                                                                  (ReadThrough
+                                                                                                    Q
+                                                                                                    (cross S)
+                                                                                                    (cross A))
+                                                                                                  (ReadThrough
+                                                                                                    Q S A) ∧
+                                                                                                ∀
+                                                                                                  (U :
+                                                                                                    X →
+                                                                                                      X →
+                                                                                                        Prop),
+                                                                                                  root A U →
+                                                                                                    equal
+                                                                                                        (paired
+                                                                                                          U)
+                                                                                                        (cross
+                                                                                                          A) ∧
+                                                                                                      equal
+                                                                                                        (ReadThrough
+                                                                                                          Q U
+                                                                                                          (ReadThrough
+                                                                                                            Q
+                                                                                                            S
+                                                                                                            U))
+                                                                                                        (ReadThrough
+                                                                                                          Q
+                                                                                                          (cross
+                                                                                                            S)
+                                                                                                          (cross
+                                                                                                            A))) ∧
+                                                                                        (∀ (d m : X),
+                                                                                            Joint.rc_count
+                                                                                                Q e o d →
+                                                                                              Profile.IntrinsicSum
+                                                                                                  Q d d m →
+                                                                                                ∀
+                                                                                                  (R S :
+                                                                                                    X →
+                                                                                                      X →
+                                                                                                        Prop),
+                                                                                                  SameViews
+                                                                                                      Q S →
+                                                                                                    ∀
+                                                                                                      (i j :
+                                                                                                        X),
+                                                                                                      (factors
+                                                                                                          m R
+                                                                                                          fun
+                                                                                                            U =>
+                                                                                                          ReadThrough
+                                                                                                            Q
+                                                                                                            U
+                                                                                                            (ReadThrough
+                                                                                                              Q
+                                                                                                              S
+                                                                                                              U)
+                                                                                                            i
+                                                                                                            j) ∧
+                                                                                                        ((finds
+                                                                                                              m
+                                                                                                              R
+                                                                                                              fun
+                                                                                                                U =>
+                                                                                                              ReadThrough
+                                                                                                                Q
+                                                                                                                U
+                                                                                                                (ReadThrough
+                                                                                                                  Q
+                                                                                                                  S
+                                                                                                                  U)
+                                                                                                                i
+                                                                                                                j) ↔
+                                                                                                            finds
+                                                                                                              d
+                                                                                                              R
+                                                                                                              fun
+                                                                                                                A =>
+                                                                                                              ReadThrough
+                                                                                                                Q
+                                                                                                                (cross
+                                                                                                                  S)
+                                                                                                                (cross
+                                                                                                                  A)
+                                                                                                                i
+                                                                                                                j) ∧
+                                                                                                          ∀
+                                                                                                            (A :
+                                                                                                              X →
+                                                                                                                X →
+                                                                                                                  Prop),
+                                                                                                            level
+                                                                                                                d
+                                                                                                                R
+                                                                                                                A →
+                                                                                                              (∃
+                                                                                                                  U,
+                                                                                                                  root
+                                                                                                                    A
+                                                                                                                    U) ∧
+                                                                                                                ∀
+                                                                                                                  (U :
+                                                                                                                    X →
+                                                                                                                      X →
+                                                                                                                        Prop),
+                                                                                                                  root
+                                                                                                                      A
+                                                                                                                      U →
+                                                                                                                    level
+                                                                                                                        m
+                                                                                                                        R
+                                                                                                                        U ∧
+                                                                                                                      (ReadThrough
+                                                                                                                          Q
+                                                                                                                          U
+                                                                                                                          (ReadThrough
+                                                                                                                            Q
+                                                                                                                            S
+                                                                                                                            U)
+                                                                                                                          i
+                                                                                                                          j ↔
+                                                                                                                        ReadThrough
+                                                                                                                          Q
+                                                                                                                          (cross
+                                                                                                                            S)
+                                                                                                                          (cross
+                                                                                                                            A)
+                                                                                                                          i
+                                                                                                                          j)) ∧
+                                                                                          (∀ (d : X)
+                                                                                              (R :
+                                                                                                X → X → Prop)
+                                                                                              (i j : X),
+                                                                                              binary d R
+                                                                                                fun U =>
+                                                                                                U i j) ∧
+                                                                                            (∀ (t n d m : X),
+                                                                                                Profile.IntrinsicSum
+                                                                                                    Q e e t →
+                                                                                                  Joint.rpow_at
+                                                                                                      Q e o t
+                                                                                                      n d →
+                                                                                                    Profile.IntrinsicSum
+                                                                                                        Q d d
+                                                                                                        m →
+                                                                                                      ∀
+                                                                                                        (R U :
+                                                                                                          X →
+                                                                                                            X →
+                                                                                                              Prop),
+                                                                                                        level
+                                                                                                            m
+                                                                                                            R
+                                                                                                            U →
+                                                                                                          ∃ j,
+                                                                                                            U
+                                                                                                                e
+                                                                                                                j ∧
+                                                                                                              level
+                                                                                                                  m
+                                                                                                                  R
+                                                                                                                  (cross
+                                                                                                                    U) ∧
+                                                                                                                ¬cross
+                                                                                                                      U
+                                                                                                                      e
+                                                                                                                      j ∧
+                                                                                                                  (¬factors
+                                                                                                                        m
+                                                                                                                        R
+                                                                                                                        fun
+                                                                                                                          V =>
+                                                                                                                        V
+                                                                                                                          e
+                                                                                                                          j) ∧
+                                                                                                                    (∀
+                                                                                                                        (V
+                                                                                                                          W :
+                                                                                                                          X →
+                                                                                                                            X →
+                                                                                                                              Prop),
+                                                                                                                        level
+                                                                                                                            m
+                                                                                                                            R
+                                                                                                                            V →
+                                                                                                                          level
+                                                                                                                              m
+                                                                                                                              R
+                                                                                                                              W →
+                                                                                                                            (same
+                                                                                                                                m
+                                                                                                                                (fun
+                                                                                                                                    A =>
+                                                                                                                                  A
+                                                                                                                                    e
+                                                                                                                                    j)
+                                                                                                                                V
+                                                                                                                                W ↔
+                                                                                                                              equal
+                                                                                                                                V
+                                                                                                                                W)) ∧
+                                                                                                                      ∀
+                                                                                                                        (V
+                                                                                                                          W :
+                                                                                                                          X →
+                                                                                                                            X →
+                                                                                                                              Prop),
+                                                                                                                        level
+                                                                                                                            m
+                                                                                                                            R
+                                                                                                                            V →
+                                                                                                                          level
+                                                                                                                              m
+                                                                                                                              R
+                                                                                                                              W →
+                                                                                                                            ¬equal
+                                                                                                                                  V
+                                                                                                                                  W →
+                                                                                                                              ∃
+                                                                                                                                A,
+                                                                                                                                level
+                                                                                                                                    m
+                                                                                                                                    Q
+                                                                                                                                    A ∧
+                                                                                                                                  ¬(ReadThrough
+                                                                                                                                        Q
+                                                                                                                                        A
+                                                                                                                                        V
+                                                                                                                                        e
+                                                                                                                                        j ↔
+                                                                                                                                      ReadThrough
+                                                                                                                                        Q
+                                                                                                                                        A
+                                                                                                                                        W
+                                                                                                                                        e
+                                                                                                                                        j)) ∧
+                                                                                              ∀
+                                                                                                (t n l d m :
+                                                                                                  X),
+                                                                                                Profile.IntrinsicSum
+                                                                                                    Q e e t →
+                                                                                                  Joint.rpow_at
+                                                                                                      Q e o t
+                                                                                                      n d →
+                                                                                                    Profile.IntrinsicSum
+                                                                                                        Q n e
+                                                                                                        l →
+                                                                                                      Profile.IntrinsicSum
+                                                                                                          Q d
+                                                                                                          d
+                                                                                                          m →
+                                                                                                        ∀
+                                                                                                          (R
+                                                                                                            S :
+                                                                                                            X →
+                                                                                                              X →
+                                                                                                                Prop),
+                                                                                                          SameViews
+                                                                                                              Q
+                                                                                                              S →
+                                                                                                            ∀
+                                                                                                              (U :
+                                                                                                                X →
+                                                                                                                  X →
+                                                                                                                    Prop),
+                                                                                                              level
+                                                                                                                  m
+                                                                                                                  R
+                                                                                                                  U →
+                                                                                                                ∃
+                                                                                                                  j,
+                                                                                                                  ask
+                                                                                                                      S
+                                                                                                                      j
+                                                                                                                      U ∧
+                                                                                                                    binary
+                                                                                                                        m
+                                                                                                                        R
+                                                                                                                        (ask
+                                                                                                                          S
+                                                                                                                          j) ∧
+                                                                                                                      ∃
+                                                                                                                        k
+                                                                                                                        h,
+                                                                                                                        cut
+                                                                                                                          t
+                                                                                                                          l
+                                                                                                                          m
+                                                                                                                          R
+                                                                                                                          (ask
+                                                                                                                            S
+                                                                                                                            j)
+                                                                                                                          n
+                                                                                                                          k
+                                                                                                                          d
+                                                                                                                          h
+                                                                                                                          (lower
+                                                                                                                            (ask
+                                                                                                                              S
+                                                                                                                              j))) ∧
                                           (∀ (R : X → X → Prop),
                                               SameViews
                                                   Q R →
-                                                (∀ (S : X → X → Prop),
-                                                    SameViews
-                                                        Q S →
+                                                ∀ (x : X),
+                                                  ((∀ (i : X), ¬R x i) ∧
+                                                      ∀ (y : X),
+                                                        (∀ (i : X), R x i ↔ Q y i) ↔
+                                                          Concise.NativeIncidencePlane.Origin Q y) ∨
+                                                    (∃ s, R x s) ∧
+                                                      (∀ (s : X),
+                                                          R x s →
+                                                            (∃ t,
+                                                                R x t ∧
+                                                                  ¬LocalBook.SameRow
+                                                                      Q s t) ∧
+                                                              ∃ z, Q z s ∧ ¬∀ (i : X), R x i ↔ Q z i) ∧
+                                                        ∀ (s t : X),
+                                                          R x s →
+                                                            R x t →
+                                                              ¬LocalBook.SameRow
+                                                                    Q s t →
+                                                                (∀ (z : X),
+                                                                    (∀ (i : X), R x i ↔ Q z i) ↔
+                                                                      Q s z ∧ Q t z) ∧
+                                                                  (∀ (S : X → X → Prop),
+                                                                      SameViews
+                                                                          Q S →
+                                                                        ∀ (i : X),
+                                                                          ReadThrough
+                                                                              Q R S x i ↔
+                                                                            ∃ z, Q s z ∧ Q t z ∧ S z i) ∧
+                                                                    ∃ p a v,
+                                                                      (∃ b,
+                                                                          Joint.ap_value
+                                                                              Q e o s p b ∧
+                                                                            Joint.ap_value
+                                                                              Q e o t p b) ∧
+                                                                        (∀ (i b : X),
+                                                                            Joint.ap_value
+                                                                                Q e o s i b →
+                                                                              Joint.ap_value
+                                                                                  Q e o t i b →
+                                                                                Joint.ap_value
+                                                                                  Q e o p i b) ∧
+                                                                          Joint.ap_value
+                                                                              Q e o p p a ∧
+                                                                            ¬LocalBook.SameRow
+                                                                                  Q a o ∧
+                                                                              Joint.am_mul
+                                                                                  Q e o a v p ∧
+                                                                                (∀ (i : X), R x i ↔ Q v i) ∧
+                                                                                  ∀ (S : X → X → Prop),
+                                                                                    SameViews
+                                                                                        Q S →
+                                                                                      ∀ (i : X),
+                                                                                        ReadThrough
+                                                                                            Q R S x i ↔
+                                                                                          S v i) ∧
+                                            (∀ (R : X → X → Prop),
+                                                SameViews
+                                                    Q R →
+                                                  (∀ (S : X → X → Prop),
                                                       SameViews
-                                                        Q
-                                                        (ReadThrough
-                                                          Q R S)) ∧
-                                                  ∃ T,
-                                                    SameViews
-                                                        Q T ∧
-                                                      (∀ (x y : X),
-                                                          (∀ (a : X), R x a ↔ Q y a) ↔
-                                                            ∀ (a : X), T y a ↔ Q x a) ∧
-                                                        (∀ (x : X),
-                                                            ∃ y,
-                                                              (∀ (a : X), R x a ↔ Q y a) ∧
-                                                                (∀ (z : X),
-                                                                    (∀ (a : X), R x a ↔ Q z a) ↔
-                                                                      LocalBook.SameRow
-                                                                        Q y z) ∧
-                                                                  ∀ (z : X),
-                                                                    (∀ (a : X), R x a ↔ Q z a) →
-                                                                      ∀ (S : X → X → Prop),
-                                                                        SameViews
-                                                                            Q S →
-                                                                          ∀ (t : X),
-                                                                            ReadThrough
-                                                                                Q R S x t ↔
-                                                                              S z t) ∧
-                                                          ∀ (y : X),
-                                                            ∃ x,
-                                                              (∀ (a : X), T y a ↔ Q x a) ∧
-                                                                (∀ (z : X),
-                                                                    (∀ (a : X), T y a ↔ Q z a) ↔
-                                                                      LocalBook.SameRow
-                                                                        Q x z) ∧
-                                                                  ∀ (z : X),
-                                                                    (∀ (a : X), T y a ↔ Q z a) →
-                                                                      ∀ (S : X → X → Prop),
-                                                                        SameViews
-                                                                            Q S →
-                                                                          ∀ (t : X),
-                                                                            ReadThrough
-                                                                                Q T S y t ↔
-                                                                              S z t) ∧
-                                            (∃ n,
-                                                Profile.IntrinsicSum
-                                                    Q e n o ∧
-                                                  (∃ i, Q n i) ∧ ¬∃ t, Q e t ∧ Q n t) ∧
-                                              (∃ x,
-                                                  Q e x ∧
-                                                    ¬LocalBook.SameRow Q e x ∧
-                                                      ∃ t,
-                                                        Q e t ∧
-                                                          Q x t ∧
-                                                            ∀ (u : X),
-                                                              Q e u →
-                                                                Q x u →
-                                                                  LocalBook.SameRow
-                                                                    Q t u) ∧
-                                                ∃ t u,
-                                                  Q e t ∧
-                                                    Q e u ∧
-                                                      ¬LocalBook.SameRow Q t u
+                                                          Q S →
+                                                        SameViews
+                                                          Q
+                                                          (ReadThrough
+                                                            Q R S)) ∧
+                                                    ∃ T,
+                                                      SameViews
+                                                          Q T ∧
+                                                        (∀ (x y : X),
+                                                            (∀ (a : X), R x a ↔ Q y a) ↔
+                                                              ∀ (a : X), T y a ↔ Q x a) ∧
+                                                          (∀ (x : X),
+                                                              ∃ y,
+                                                                (∀ (a : X), R x a ↔ Q y a) ∧
+                                                                  (∀ (z : X),
+                                                                      (∀ (a : X), R x a ↔ Q z a) ↔
+                                                                        LocalBook.SameRow
+                                                                          Q y z) ∧
+                                                                    ∀ (z : X),
+                                                                      (∀ (a : X), R x a ↔ Q z a) →
+                                                                        ∀ (S : X → X → Prop),
+                                                                          SameViews
+                                                                              Q S →
+                                                                            ∀ (t : X),
+                                                                              ReadThrough
+                                                                                  Q R S x t ↔
+                                                                                S z t) ∧
+                                                            ∀ (y : X),
+                                                              ∃ x,
+                                                                (∀ (a : X), T y a ↔ Q x a) ∧
+                                                                  (∀ (z : X),
+                                                                      (∀ (a : X), T y a ↔ Q z a) ↔
+                                                                        LocalBook.SameRow
+                                                                          Q x z) ∧
+                                                                    ∀ (z : X),
+                                                                      (∀ (a : X), T y a ↔ Q z a) →
+                                                                        ∀ (S : X → X → Prop),
+                                                                          SameViews
+                                                                              Q S →
+                                                                            ∀ (t : X),
+                                                                              ReadThrough
+                                                                                  Q T S y t ↔
+                                                                                S z t) ∧
+                                              (∃ n,
+                                                  Profile.IntrinsicSum
+                                                      Q e n o ∧
+                                                    (∃ i, Q n i) ∧ ¬∃ t, Q e t ∧ Q n t) ∧
+                                                (∃ x,
+                                                    Q e x ∧
+                                                      ¬LocalBook.SameRow Q e
+                                                            x ∧
+                                                        ∃ t,
+                                                          Q e t ∧
+                                                            Q x t ∧
+                                                              ∀ (u : X),
+                                                                Q e u →
+                                                                  Q x u →
+                                                                    LocalBook.SameRow
+                                                                      Q t u) ∧
+                                                  ∃ t u,
+                                                    Q e t ∧
+                                                      Q e u ∧
+                                                        ¬LocalBook.SameRow Q t
+                                                            u
 ```
 
 ## Local helpers
@@ -5533,7 +7642,7 @@ Binder numbers follow the outer quantifiers and arrows in order. Bold names mark
 - **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. `a`, 10. `d`, 11. `x`, 12. **`w`** (`Joint.rw_marked`), 13. **`nz`** (`Not`), 14. **`live`** (`Not`), 15. **`ha`** (`OrbitPlane.Aligned`), 16. **`ax`** (`Joint.rpow_at`)
 - **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `Profile.Bridge`, `Profile.IntrinsicSum`, `repeat_paired`, `views_table`, `Joint.am_mul`, `Joint.am_zero`, `Joint.pmx_map`, `Joint.ra_axis`, `Joint.rpow_cases`, `Joint.rw_grid`, `Joint.rw_step`, `Joint.sc_pair`, `Joint.sx_quiet`, `Contact.Paired`, `Exists.casesOn`, `Exists.intro`, `False`, `Iff.mpr`, `Or`, `Or.casesOn`, `Or.inl`, `Or.resolve_left`
 - **Statement dependencies**  `And`, `OrbitPlane.Aligned`, `SameViews`, `Joint.rpow_at`, `Joint.rw_marked`, `LocalBook.SameRow`, `Exists`, `Iff`, `Not`
-- **Shortest path**  `complexity_return` → `branch_growth` → `branch_tables` → `branch_realize`
+- **Shortest path**  `complexity_return` → `branch_context_count` → `branch_tables` → `branch_realize`
 
 ```lean
 ∀ {X : Type} {Q M D P : X → X → Prop} {e o f a d x : X},
@@ -5555,7 +7664,7 @@ Binder numbers follow the outer quantifiers and arrows in order. Bold names mark
 - **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. `d`, 10. `n`, 11. `t`, 12. `x`, 13. **`w`** (`Joint.rw_marked`), 14. **`two`** (`Profile.IntrinsicSum`), 15. **`power`** (`Joint.rpow_at`), 16. **`axis`** (`Contact.A`), 17. **`live`** (`Not`)
 - **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `Profile.Bridge`, `OrbitPlane.Aligned`, `branch_count`, `branch_realize`, `branch_same_scale`, `frame_direction`, `repeat_paired`, `views_paired`, `Joint.ad_axis`, `Joint.am_is_zero`, `Joint.am_of`, `Joint.pmx_map`, `Joint.rw_grid`, `Joint.rw_step`, `Joint.sc_pair`, `Joint.sx_quiet`, `Contact.Paired`, `Exists.casesOn`, `Exists.intro`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.symm`, `Iff.trans`
 - **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `SameViews`, `Joint.rc_count`, `Joint.ro_less`, `Joint.rpow_at`, `Joint.rw_marked`, `LocalBook.SameRow`, `Concise.NativeIncidencePlane.Origin`, `Contact.A`, `Exists`, `Iff`, `Not`
-- **Shortest path**  `complexity_return` → `branch_growth` → `branch_tables`
+- **Shortest path**  `complexity_return` → `branch_context_count` → `branch_tables`
 
 ```lean
 ∀ {X : Type} {Q M D P : X → X → Prop} {e o f d n t x : X},
@@ -5710,7 +7819,7 @@ Binder numbers follow the outer quantifiers and arrows in order. Bold names mark
 - **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. `t`, 10. **`w`** (`Joint.rw_marked`), 11. **`ee`** (`other`), 12. **`two`** (`Profile.IntrinsicSum`), 13. **`supply`** (`forall`)
 - **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `Profile.Bridge`, `OrbitPlane.Aligned`, `branch_add`, `branch_count_row`, `branch_feedback`, `branch_lift`, `frame_direction`, `repeat_paired`, `views_congr`, `views_table`, `Joint.ad_right`, `Joint.ag_laws.reversible`, `Joint.am_is_zero`, `Joint.am_mul`, `Joint.am_one_left`, `Joint.am_refl`, `Joint.am_rev`, `Joint.an_group`, `Joint.pmx_map`, `Joint.ra_axis`, `Joint.ra_origin`, `Joint.rc_null`, `Joint.rc_succ`, `Joint.rpow_induct`, `Joint.rpow_move`, `Joint.rpow_one`, `Joint.rw_grid`, `Joint.rw_step`, `Joint.sc_pair`, `Joint.sx_quiet`, `Profile.ProbeSum.zero`, `Profile.Seed.Reversible.toProbeSum`, `LocalBook.SameRow`, `Contact.Paired`, `Exists.casesOn`, `Exists.intro`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.symm`, `Iff.trans`, `Or.resolve_left`
 - **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rc_count`, `Joint.rpow_at`, `Joint.rw_marked`, `Concise.NativeIncidencePlane.Origin`, `Contact.A`, `Exists`, `Iff`, `Not`, `Or`
-- **Shortest path**  `complexity_return` → `branch_extract` → `branch_path`
+- **Shortest path**  `complexity_return` → `branch_context_count` → `branch_path`
 
 ```lean
 ∀ {X : Type} {Q M D P : X → X → Prop} {e o f t : X},
@@ -9007,7 +11116,7 @@ Binder numbers follow the outer quantifiers and arrows in order. Bold names mark
 - **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. `a`, 10. `d`, 11. `x`, 12. **`w`** (`Joint.rw_marked`), 13. **`ha`** (`Joint.ro_positive`), 14. **`ax`** (`Joint.rpow_at`)
 - **Proof dependencies beyond the statement**  `Profile.IntrinsicSum`, `Joint.am_mul`, `Joint.am_rev`, `Joint.ro_pos_transfer`, `Joint.ro_times`, `Joint.ro_unit`, `Joint.rpow_induct`, `LocalBook.SameRow`
 - **Statement dependencies**  `Joint.ro_positive`, `Joint.rpow_at`, `Joint.rw_marked`
-- **Shortest path**  `complexity_return` → `branch_edge_depth` → `branch_power_cancel` → `branch_positive_power`
+- **Shortest path**  `complexity_return` → `branch_cutoff` → `branch_power_cancel` → `branch_positive_power`
 
 ```lean
 ∀ {X : Type} {Q M D P : X → X → Prop} {e o f a d x : X},
@@ -9026,7 +11135,7 @@ Binder numbers follow the outer quantifiers and arrows in order. Bold names mark
 - **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. `d`, 10. `n`, 11. `t`, 12. **`w`** (`Joint.rw_marked`), 13. **`two`** (`Profile.IntrinsicSum`), 14. **`power`** (`Joint.rpow_at`)
 - **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `OrbitPlane.Aligned`, `branch_add`, `branch_count_row`, `branch_positive_eq`, `branch_positive_power`, `Joint.ad_right`, `Joint.ag_laws.reversible`, `Joint.am_mul`, `Joint.am_one_left`, `Joint.am_refl`, `Joint.am_rev`, `Joint.am_star_axis`, `Joint.am_trans`, `Joint.an_group`, `Joint.ra_origin`, `Joint.rc_null`, `Joint.rc_succ`, `Joint.ro_real_square`, `Joint.ro_self`, `Joint.rpow_add_iff`, `Joint.rpow_congr`, `Joint.rpow_induct`, `Joint.rpow_one`, `Joint.rpow_total`, `Profile.ProbeSum.zero`, `Profile.Seed.Reversible.toProbeSum`, `Exists`, `Exists.casesOn`, `Iff.mp`, `Not`
 - **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `Joint.rc_count`, `Joint.ro_positive`, `Joint.rpow_at`, `Joint.rw_marked`, `LocalBook.SameRow`
-- **Shortest path**  `complexity_return` → `branch_edge_depth` → `branch_power_cancel`
+- **Shortest path**  `complexity_return` → `branch_cutoff` → `branch_power_cancel`
 
 ```lean
 ∀ {X : Type} {Q M D P : X → X → Prop} {e o f d n t : X},
@@ -10162,7 +12271,7 @@ Binder numbers follow the outer quantifiers and arrows in order. Bold names mark
 - **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`), 10. `x`, 11. `y`
 - **Proof dependencies beyond the statement**  `And`, `And.casesOn`, `Profile.IntrinsicSum`, `Joint.ag_laws.cancel`, `Joint.ag_laws.inverse`, `Joint.ag_laws.reversible`, `Joint.ag_laws.single`, `Joint.ag_rows`, `Joint.am_refl`, `Joint.an_group`, `Joint.an_swap`, `Joint.ro_cases`, `Profile.ProbeSum.total`, `Profile.Seed.Reversible.toProbeSum`, `Exists`, `Exists.casesOn`, `Iff.mp`, `Or.casesOn`, `Or.inl`, `Or.inr`
 - **Statement dependencies**  `Joint.rw_marked`, `LocalBook.SameRow`, `Not`, `Or`
-- **Shortest path**  `complexity_return` → `branch_occurs` → `branch_row_cases`
+- **Shortest path**  `complexity_return` → `branch_faithful` → `branch_row_cases`
 
 ```lean
 ∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
@@ -10729,4 +12838,2460 @@ Binder numbers follow the outer quantifiers and arrows in order. Bold names mark
                               Joint.ap_value
                                   Q e o e j p ∧
                                 fold d R e j e ∧ P (table p))
+```
+
+### `branch_change`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `e`, 4. `o`
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `views_congr`, `Exists.casesOn`, `Exists.intro`, `Iff.symm`, `Iff.trans`
+- **Statement dependencies**  `And`, `SameViews`, `Joint.rpow_at`, `Exists`, `Iff`
+- **Shortest path**  `complexity_return` → `branch_displacement` → `branch_change`
+
+```lean
+∀ {X : Type} (Q : X → X → Prop) (e o : X),
+  have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+  have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+  have stage := fun d x T =>
+    SameViews
+        Q T ∧
+      ∃ a,
+        move T e a ∧
+          Joint.rpow_at
+            Q e o a d x;
+  have level := fun d R T =>
+    SameViews
+        Q R ∧
+      ∃ x, move R e x ∧ stage d x T;
+  ∀ (d : X) (R U V : X → X → Prop), level d R U → equal U V → level d R V
+```
+
+### `branch_unit_return`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`)
+- **Proof dependencies beyond the statement**  `And.intro`, `Profile.IntrinsicSum`, `views_self`, `Joint.am_one_left`, `Joint.am_refl`, `Joint.am_rev`, `Joint.am_unit`, `Joint.rc_induct`, `Joint.rpow_move`, `Joint.rpow_succ`, `Joint.rpow_zero`, `LocalBook.SameRow`, `Exists.intro`, `Iff.rfl`
+- **Statement dependencies**  `And`, `SameViews`, `Joint.rc_count`, `Joint.rpow_at`, `Joint.rw_marked`, `Exists`, `Iff`
+- **Shortest path**  `complexity_return` → `branch_unit_return`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+    have stage := fun d x T =>
+      SameViews
+          Q T ∧
+        ∃ a,
+          move T e a ∧
+            Joint.rpow_at
+              Q e o a d x;
+    have level := fun d R T =>
+      SameViews
+          Q R ∧
+        ∃ x, move R e x ∧ stage d x T;
+    ∀ (d : X),
+      Joint.rc_count
+          Q e o d →
+        level d Q Q
+```
+
+### `branch_project`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.right`, `branch_feedback`, `Joint.ag_laws.reversible`, `Joint.an_group`, `Profile.ProbeSum.total`, `Profile.Seed.Reversible.toProbeSum`, `Concise.NativeIncidencePlane.Origin`, `Contact.A`, `Exists.casesOn`, `Exists.intro`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Not`, `Or`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rc_count`, `Joint.rpow_at`, `Joint.rw_marked`, `Exists`, `Iff`
+- **Shortest path**  `complexity_return` → `branch_project`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+    have stage := fun d x T =>
+      SameViews
+          Q T ∧
+        ∃ a,
+          move T e a ∧
+            Joint.rpow_at
+              Q e o a d x;
+    have level := fun d R T =>
+      SameViews
+          Q R ∧
+        ∃ x, move R e x ∧ stage d x T;
+    ∀ (d m : X),
+      Joint.rc_count
+          Q e o d →
+        Profile.IntrinsicSum Q d d m →
+          ∀ (R U : X → X → Prop),
+            level m R U ↔
+              SameViews
+                  Q U ∧
+                level d R
+                  (ReadThrough
+                    Q U U)
+```
+
+### `branch_commute`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. `U`, 10. `V`, 11. **`w`** (`Joint.rw_marked`), 12. **`ee`** (`other`), 13. **`u`** (`SameViews`), 14. **`v`** (`SameViews`), 15. `i`, 16. `j`
+- **Proof dependencies beyond the statement**  `And`, `And.casesOn`, `And.left`, `Profile.Bridge`, `OrbitPlane.Aligned`, `branch_action`, `branch_product`, `branch_same_scale`, `branch_scale`, `views_product`, `Joint.am_mul`, `Joint.am_refl`, `Joint.am_total`, `Joint.aq_comm`, `Joint.pmx_map`, `Joint.rw_grid`, `Joint.rw_step`, `Joint.sx_quiet`, `LocalBook.SameRow`, `Exists`, `Exists.casesOn`, `Iff.mpr`, `Not`
+- **Statement dependencies**  `ReadThrough`, `SameViews`, `Joint.rw_marked`, `Iff`
+- **Shortest path**  `complexity_return` → `branch_context` → `branch_commute`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X} {U V : X → X → Prop},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      SameViews
+          Q U →
+        SameViews
+            Q V →
+          ∀ (i j : X),
+            ReadThrough
+                Q U V i j ↔
+              ReadThrough
+                Q V U i j
+```
+
+### `branch_displacement`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`), 10. **`ee`** (`other`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `Profile.Bridge`, `OrbitPlane.Aligned`, `branch_action`, `branch_change`, `branch_product`, `branch_same_scale`, `branch_scale`, `branch_terminal_product`, `views_product`, `views_right_unit`, `views_self`, `Joint.am_cancel`, `Joint.am_mul`, `Joint.am_one_right`, `Joint.am_refl`, `Joint.am_rev`, `Joint.am_total`, `Joint.aq_comm`, `Joint.pmx_map`, `Joint.rpow_count`, `Joint.rpow_move`, `Joint.rpow_product`, `Joint.rpow_total`, `Joint.rw_grid`, `Joint.rw_step`, `Joint.sx_quiet`, `LocalBook.SameRow`, `Exists.casesOn`, `Exists.intro`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.rfl`, `Iff.symm`, `Iff.trans`, `Not`
+- **Statement dependencies**  `And`, `ReadThrough`, `SameViews`, `Joint.rpow_at`, `Joint.rw_marked`, `Exists`, `Iff`
+- **Shortest path**  `complexity_return` → `branch_displacement`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+      have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+      have stage := fun d x T =>
+        SameViews
+            Q T ∧
+          ∃ a,
+            move T e a ∧
+              Joint.rpow_at
+                Q e o a d x;
+      have level := fun d R T =>
+        SameViews
+            Q R ∧
+          ∃ x, move R e x ∧ stage d x T;
+      have edge := fun R S A =>
+        SameViews
+            Q A ∧
+          equal
+            (ReadThrough
+              Q R A)
+            S;
+      ∀ (d : X) (R U V A : X → X → Prop), level d R U → edge U V A → (level d R V ↔ level d Q A)
+```
+
+### `branch_transitive`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`), 10. **`ee`** (`other`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `branch_displacement`, `branch_edge`, `Exists.casesOn`, `Exists.intro`, `Iff.mp`
+- **Statement dependencies**  `And`, `ReadThrough`, `SameViews`, `Joint.rpow_at`, `Joint.rw_marked`, `Exists`, `Iff`
+- **Shortest path**  `complexity_return` → `branch_transitive`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+      have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+      have stage := fun d x T =>
+        SameViews
+            Q T ∧
+          ∃ a,
+            move T e a ∧
+              Joint.rpow_at
+                Q e o a d x;
+      have level := fun d R T =>
+        SameViews
+            Q R ∧
+          ∃ x, move R e x ∧ stage d x T;
+      have edge := fun R S A =>
+        SameViews
+            Q A ∧
+          equal
+            (ReadThrough
+              Q R A)
+            S;
+      ∀ (d : X) (R U V : X → X → Prop),
+        level d R U →
+          level d R V → ∃ A, level d Q A ∧ edge U V A ∧ ∀ (B : X → X → Prop), edge U V B ↔ equal A B
+```
+
+### `branch_last`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `e`, 4. `o`
+- **Proof dependencies beyond the statement**  `And.casesOn`, `Exists.casesOn`
+- **Statement dependencies**  `And`, `SameViews`, `Joint.rpow_at`, `Exists`, `Iff`
+- **Shortest path**  `complexity_return` → `branch_binary_entry` → `branch_last`
+
+```lean
+∀ {X : Type} (Q : X → X → Prop) (e o : X),
+  have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+  have stage := fun d x T =>
+    SameViews
+        Q T ∧
+      ∃ a,
+        move T e a ∧
+          Joint.rpow_at
+            Q e o a d x;
+  have level := fun d R T =>
+    SameViews
+        Q R ∧
+      ∃ x, move R e x ∧ stage d x T;
+  ∀ (d : X) (R U : X → X → Prop),
+    level d R U →
+      SameViews
+        Q U
+```
+
+### `branch_involution`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `e`, 8. `o`, 9. `f`, 10. **`w`** (`Joint.rw_marked`), 11. **`ee`** (`other`), 12. **`face`** (`forall`), 13. **`sq`** (`forall`), 14. **`miss`** (`Not`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `Profile.Bridge`, `branch_compact`, `branch_cover`, `branch_leaf`, `branch_power_cancel`, `branch_project`, `branch_row_cases`, `branch_same_scale`, `branch_scale`, `views_product`, `views_right_unit`, `views_self`, `Joint.ad_right`, `Joint.am_mul`, `Joint.am_one_left`, `Joint.am_refl`, `Joint.an_group`, `Joint.pmx_map`, `Joint.rc_count`, `Joint.ro_positive`, `Joint.rpow_induct`, `Joint.rpow_move`, `Joint.rw_grid`, `Joint.rw_step`, `Joint.sx_quiet`, `LocalBook.SameRow`, `Exists.casesOn`, `Exists.intro`, `False.elim`, `Iff.mp`, `Iff.mpr`, `Iff.rfl`, `Iff.symm`, `Or`, `Or.casesOn`, `Or.inl`, `Or.inr`, `Or.resolve_left`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rpow_at`, `Joint.rw_marked`, `State.Links`, `Exists`, `Iff`, `Not`
+- **Shortest path**  `complexity_return` → `branch_involution`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (t u : X),
+          Profile.IntrinsicSum Q t u o ↔
+            ∀ (x : X),
+              State.Links
+                  K t x ↔
+                Q u x) →
+        (∀ (i j : X),
+            ReadThrough
+                Q
+                (State.Links
+                  K)
+                (State.Links
+                  K)
+                i j ↔
+              Q i j) →
+          ¬State.Links
+                K e e →
+            have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+            have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+            have stage := fun d x T =>
+              SameViews
+                  Q T ∧
+                ∃ a,
+                  move T e a ∧
+                    Joint.rpow_at
+                      Q e o a d x;
+            have level := fun d R T =>
+              SameViews
+                  Q R ∧
+                ∃ x, move R e x ∧ stage d x T;
+            have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+            ∀ (t n d : X),
+              Profile.IntrinsicSum Q e e t →
+                Joint.rpow_at
+                    Q e o t n d →
+                  ∀ (A : X → X → Prop),
+                    level d Q A →
+                      ¬equal A Q →
+                        ∀ (H : (X → X → Prop) → Prop),
+                          stable H →
+                            H A →
+                              (∀ (B : X → X → Prop),
+                                  SameViews
+                                      Q B →
+                                    H B →
+                                      H
+                                        (ReadThrough
+                                          Q B B)) →
+                                H
+                                  (State.Links
+                                    K)
+```
+
+### `branch_context`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`), 10. **`ee`** (`other`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.left`, `And.right`, `Profile.Bridge`, `branch_commute`, `branch_last`, `branch_product_congr`, `branch_terminal_product`, `branch_transitive`, `views_associate`, `views_through`, `Joint.pmx_map`, `Joint.rw_grid`, `Joint.rw_step`, `Joint.sx_quiet`, `Exists.casesOn`, `Iff.intro`, `Iff.mpr`, `Iff.rfl`, `Iff.symm`, `Iff.trans`
+- **Statement dependencies**  `And`, `ReadThrough`, `SameViews`, `Joint.rpow_at`, `Joint.rw_marked`, `Exists`, `Iff`
+- **Shortest path**  `complexity_return` → `branch_context`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+      have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+      have stage := fun d x T =>
+        SameViews
+            Q T ∧
+          ∃ a,
+            move T e a ∧
+              Joint.rpow_at
+                Q e o a d x;
+      have level := fun d R T =>
+        SameViews
+            Q R ∧
+          ∃ x, move R e x ∧ stage d x T;
+      have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+      have same := fun d F U V =>
+        ∀ (A : X → X → Prop),
+          level d Q A →
+            (F
+                (ReadThrough
+                  Q A U) ↔
+              F
+                (ReadThrough
+                  Q A V));
+      have holds := fun d R F A =>
+        ∀ (U : X → X → Prop),
+          level d R U →
+            (F U ↔
+              F
+                (ReadThrough
+                  Q U A));
+      have edge := fun R S A =>
+        SameViews
+            Q A ∧
+          equal
+            (ReadThrough
+              Q R A)
+            S;
+      ∀ (d : X) (R U V A : X → X → Prop),
+        level d R U →
+          level d R V → edge U V A → ∀ (F : (X → X → Prop) → Prop), stable F → (same d F U V ↔ holds d R F A)
+```
+
+### `branch_period`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `e`, 8. `o`, 9. `f`, 10. **`w`** (`Joint.rw_marked`), 11. **`ee`** (`other`), 12. **`face`** (`forall`), 13. **`sq`** (`forall`), 14. **`miss`** (`Not`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `Profile.Bridge`, `branch_change`, `branch_context`, `branch_involution`, `branch_last`, `branch_product_congr`, `branch_terminal_product`, `branch_transitive`, `views_associate`, `views_right_unit`, `views_self`, `Joint.pmx_map`, `Joint.rw_grid`, `Joint.rw_step`, `Joint.sx_quiet`, `Exists.casesOn`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.rfl`, `Iff.symm`, `Iff.trans`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rpow_at`, `Joint.rw_marked`, `State.Links`, `Exists`, `Iff`, `Not`
+- **Shortest path**  `complexity_return` → `branch_period`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (t u : X),
+          Profile.IntrinsicSum Q t u o ↔
+            ∀ (x : X),
+              State.Links
+                  K t x ↔
+                Q u x) →
+        (∀ (i j : X),
+            ReadThrough
+                Q
+                (State.Links
+                  K)
+                (State.Links
+                  K)
+                i j ↔
+              Q i j) →
+          ¬State.Links
+                K e e →
+            have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+            have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+            have stage := fun d x T =>
+              SameViews
+                  Q T ∧
+                ∃ a,
+                  move T e a ∧
+                    Joint.rpow_at
+                      Q e o a d x;
+            have level := fun d R T =>
+              SameViews
+                  Q R ∧
+                ∃ x, move R e x ∧ stage d x T;
+            have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+            have same := fun d F U V =>
+              ∀ (A : X → X → Prop),
+                level d Q A →
+                  (F
+                      (ReadThrough
+                        Q A U) ↔
+                    F
+                      (ReadThrough
+                        Q A V));
+            have holds := fun d R F A =>
+              ∀ (U : X → X → Prop),
+                level d R U →
+                  (F U ↔
+                    F
+                      (ReadThrough
+                        Q U A));
+            ∀ (t n d : X),
+              Profile.IntrinsicSum Q e e t →
+                Joint.rpow_at
+                    Q e o t n d →
+                  ∀ (R : X → X → Prop) (F : (X → X → Prop) → Prop),
+                    stable F →
+                      ∀ (U V : X → X → Prop),
+                        level d R U →
+                          level d R V →
+                            same d F U V →
+                              ¬equal U V →
+                                holds d R F
+                                  (State.Links
+                                    K)
+```
+
+### `branch_leaf_row`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`), 10. **`ee`** (`other`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `branch_leaf`, `Joint.am_refl`, `Joint.am_rev`, `Joint.rpow_move`, `Exists.casesOn`, `Exists.intro`, `Iff.intro`, `Iff.trans`
+- **Statement dependencies**  `And`, `SameViews`, `Joint.rpow_at`, `Joint.rw_marked`, `LocalBook.SameRow`, `Exists`, `Iff`
+- **Shortest path**  `complexity_return` → `branch_cutoff` → `branch_leaf_row`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+      have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+      have stage := fun d x T =>
+        SameViews
+            Q T ∧
+          ∃ a,
+            move T e a ∧
+              Joint.rpow_at
+                Q e o a d x;
+      have level := fun d R T =>
+        SameViews
+            Q R ∧
+          ∃ x, move R e x ∧ stage d x T;
+      ∀ (d : X),
+        LocalBook.SameRow Q d e →
+          ∀ (R : X → X → Prop),
+            SameViews
+                Q R →
+              ∀ (U : X → X → Prop), level d R U ↔ equal R U
+```
+
+### `branch_root_level`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`)
+- **Proof dependencies beyond the statement**  `And.intro`, `And.left`, `And.right`, `branch_change`, `branch_project`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.symm`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rc_count`, `Joint.rpow_at`, `Joint.rw_marked`, `Exists`, `Iff`
+- **Shortest path**  `complexity_return` → `branch_descent` → `branch_root_level`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+    have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+    have stage := fun d x T =>
+      SameViews
+          Q T ∧
+        ∃ a,
+          move T e a ∧
+            Joint.rpow_at
+              Q e o a d x;
+    have level := fun d R T =>
+      SameViews
+          Q R ∧
+        ∃ x, move R e x ∧ stage d x T;
+    have root := fun A B =>
+      SameViews
+          Q B ∧
+        equal
+          (ReadThrough
+            Q B B)
+          A;
+    ∀ (d m : X),
+      Joint.rc_count
+          Q e o d →
+        Profile.IntrinsicSum Q d d m →
+          ∀ (R U V : X → X → Prop), root V U → (level m R U ↔ level d R V)
+```
+
+### `branch_decision`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`), 10. **`ee`** (`other`), 11. **`supply`** (`forall`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `branch_leaf_row`, `branch_subtree`, `Joint.ad_right`, `Joint.am_mul`, `Joint.am_one_left`, `Joint.an_group`, `Joint.rpow_induct`, `LocalBook.SameRow`, `Exists.casesOn`, `Exists.intro`, `Iff.mp`, `Iff.mpr`, `Iff.rfl`, `Or.casesOn`, `Or.inl`, `Or.inr`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rpow_at`, `Joint.rw_marked`, `Contact.A`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_decision`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (x : X),
+          Contact.A Q e x →
+            ∃ T,
+              (SameViews
+                    Q T ∨
+                  ∀ (i j : X), ¬T i j) ∧
+                ∀ (S : X → X → Prop),
+                  SameViews
+                      Q S →
+                    ∀ (i : X),
+                      Contact.A Q e i →
+                        (S x i ↔
+                          ReadThrough
+                            Q T
+                            (ReadThrough
+                              Q S T)
+                            e i)) →
+        have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+        have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+        have stage := fun d x T =>
+          SameViews
+              Q T ∧
+            ∃ a,
+              move T e a ∧
+                Joint.rpow_at
+                  Q e o a d x;
+        have level := fun d R T =>
+          SameViews
+              Q R ∧
+            ∃ x, move R e x ∧ stage d x T;
+        have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+        have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+        have finds := fun d R P => ∃ U, level d R U ∧ P U;
+        ∀ (t n d : X),
+          Profile.IntrinsicSum Q e e t →
+            Joint.rpow_at
+                Q e o t n d →
+              ∀ (R : X → X → Prop),
+                SameViews
+                    Q R →
+                  ∀ (F : (X → X → Prop) → Prop),
+                    binary d R F → finds d R F ∨ ∀ (U : X → X → Prop), level d R U → ¬F U
+```
+
+### `branch_exchange`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `e`, 8. `o`, 9. `f`, 10. **`w`** (`Joint.rw_marked`), 11. **`ee`** (`other`), 12. **`face`** (`forall`), 13. **`sq`** (`forall`), 14. **`miss`** (`Not`)
+- **Proof dependencies beyond the statement**  `And.intro`, `And.left`, `Profile.Bridge`, `branch_cancel_table`, `branch_compact`, `branch_product_square`, `views_product`, `views_right_unit`, `views_self`, `Joint.pmx_map`, `Joint.rw_grid`, `Joint.rw_step`, `Joint.sx_quiet`, `Iff.mp`, `Iff.rfl`, `Iff.trans`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rw_marked`, `State.Links`, `Iff`, `Not`
+- **Shortest path**  `complexity_return` → `branch_exchange`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (t u : X),
+          Profile.IntrinsicSum Q t u o ↔
+            ∀ (x : X),
+              State.Links
+                  K t x ↔
+                Q u x) →
+        (∀ (i j : X),
+            ReadThrough
+                Q
+                (State.Links
+                  K)
+                (State.Links
+                  K)
+                i j ↔
+              Q i j) →
+          ¬State.Links
+                K e e →
+            have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+            have root := fun A B =>
+              SameViews
+                  Q B ∧
+                equal
+                  (ReadThrough
+                    Q B B)
+                  A;
+            ∀ (U : X → X → Prop),
+              SameViews
+                  Q U →
+                root
+                    (ReadThrough
+                      Q U U)
+                    (ReadThrough
+                      Q U
+                      (State.Links
+                        K)) ∧
+                  ¬equal U
+                      (ReadThrough
+                        Q U
+                        (State.Links
+                          K))
+```
+
+### `branch_lower_stable`
+
+- **Outer binders**  1. `X`, 2. `Q`
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `Exists.casesOn`, `Exists.intro`, `Iff.intro`, `Iff.symm`, `Iff.trans`
+- **Statement dependencies**  `And`, `ReadThrough`, `SameViews`, `Exists`, `Iff`
+- **Shortest path**  `complexity_return` → `branch_descent` → `branch_lower_stable`
+
+```lean
+∀ {X : Type} (Q : X → X → Prop),
+  have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+  have root := fun A B =>
+    SameViews
+        Q B ∧
+      equal
+        (ReadThrough
+          Q B B)
+        A;
+  have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+  have lower := fun F R => ∃ U, root R U ∧ F U;
+  ∀ (F : (X → X → Prop) → Prop), stable (lower F)
+```
+
+### `branch_erasure`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `L`, 8. `e`, 9. `o`, 10. `f`, 11. **`w`** (`Joint.rw_marked`), 12. **`ee`** (`other`), 13. **`back`** (`forall`), 14. **`face`** (`forall`), 15. **`sq`** (`forall`), 16. **`miss`** (`Not`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `Profile.Bridge`, `branch_edge`, `branch_exchange`, `branch_last`, `branch_lower_stable`, `branch_product_congr`, `branch_project`, `branch_root_level`, `branch_switch`, `views_product`, `Joint.pmx_map`, `Joint.rw_grid`, `Joint.rw_step`, `Joint.sx_quiet`, `Exists.casesOn`, `Exists.intro`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.rfl`, `Iff.symm`, `Iff.trans`, `Or`, `Or.casesOn`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rc_count`, `Joint.rpow_at`, `Joint.rw_marked`, `State.Links`, `Exists`, `Iff`, `Not`
+- **Shortest path**  `complexity_return` → `branch_erasure`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K L : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (i j : X),
+          Q i j ↔
+            State.Links
+              L i j) →
+        (∀ (t u : X),
+            Profile.IntrinsicSum Q t u o ↔
+              ∀ (x : X),
+                State.Links
+                    K t x ↔
+                  Q u x) →
+          (∀ (i j : X),
+              ReadThrough
+                  Q
+                  (State.Links
+                    K)
+                  (State.Links
+                    K)
+                  i j ↔
+                Q i j) →
+            ¬State.Links
+                  K e e →
+              have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+              have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+              have stage := fun d x T =>
+                SameViews
+                    Q T ∧
+                  ∃ a,
+                    move T e a ∧
+                      Joint.rpow_at
+                        Q e o a d x;
+              have level := fun d R T =>
+                SameViews
+                    Q R ∧
+                  ∃ x, move R e x ∧ stage d x T;
+              have root := fun A B =>
+                SameViews
+                    Q B ∧
+                  equal
+                    (ReadThrough
+                      Q B B)
+                    A;
+              have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+              have holds := fun d R F A =>
+                ∀ (U : X → X → Prop),
+                  level d R U →
+                    (F U ↔
+                      F
+                        (ReadThrough
+                          Q U A));
+              have lower := fun F R => ∃ U, root R U ∧ F U;
+              ∀ (d m : X),
+                Joint.rc_count
+                    Q e o d →
+                  Profile.IntrinsicSum Q d d m →
+                    ∀ (R : X → X → Prop) (F : (X → X → Prop) → Prop),
+                      stable F →
+                        (holds m R F
+                            (State.Links
+                              K) ↔
+                          ∀ (U : X → X → Prop),
+                            level m R U →
+                              (F U ↔
+                                lower F
+                                  (ReadThrough
+                                    Q U U)))
+```
+
+### `branch_test_pair`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`), 10. **`ee`** (`other`), 11. **`supply`** (`forall`)
+- **Proof dependencies beyond the statement**  `And.intro`, `And.left`, `And.right`, `branch_decision`, `False.elim`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.symm`, `Iff.trans`, `Or.casesOn`, `Or.elim`, `Or.inl`, `Or.inr`, `Or.resolve_right`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rpow_at`, `Joint.rw_marked`, `Contact.A`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_test_pair`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (x : X),
+          Contact.A Q e x →
+            ∃ T,
+              (SameViews
+                    Q T ∨
+                  ∀ (i j : X), ¬T i j) ∧
+                ∀ (S : X → X → Prop),
+                  SameViews
+                      Q S →
+                    ∀ (i : X),
+                      Contact.A Q e i →
+                        (S x i ↔
+                          ReadThrough
+                            Q T
+                            (ReadThrough
+                              Q S T)
+                            e i)) →
+        have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+        have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+        have stage := fun d x T =>
+          SameViews
+              Q T ∧
+            ∃ a,
+              move T e a ∧
+                Joint.rpow_at
+                  Q e o a d x;
+        have level := fun d R T =>
+          SameViews
+              Q R ∧
+            ∃ x, move R e x ∧ stage d x T;
+        have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+        have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+        ∀ (t n d : X),
+          Profile.IntrinsicSum Q e e t →
+            Joint.rpow_at
+                Q e o t n d →
+              ∀ (R : X → X → Prop),
+                SameViews
+                    Q R →
+                  ∀ (F G : (X → X → Prop) → Prop),
+                    binary d R F →
+                      binary d R G →
+                        (∀ (U : X → X → Prop), level d R U → (F U ↔ G U)) ∨ ∃ U, level d R U ∧ ¬(F U ↔ G U)
+```
+
+### `branch_distinguish`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`), 10. **`ee`** (`other`), 11. **`supply`** (`forall`)
+- **Proof dependencies beyond the statement**  `And.intro`, `And.left`, `And.right`, `branch_product_congr`, `branch_terminal_product`, `branch_test_pair`, `views_self`, `views_through`, `Iff.mpr`, `Iff.rfl`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rpow_at`, `Joint.rw_marked`, `Contact.A`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_distinguish`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (x : X),
+          Contact.A Q e x →
+            ∃ T,
+              (SameViews
+                    Q T ∨
+                  ∀ (i j : X), ¬T i j) ∧
+                ∀ (S : X → X → Prop),
+                  SameViews
+                      Q S →
+                    ∀ (i : X),
+                      Contact.A Q e i →
+                        (S x i ↔
+                          ReadThrough
+                            Q T
+                            (ReadThrough
+                              Q S T)
+                            e i)) →
+        have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+        have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+        have stage := fun d x T =>
+          SameViews
+              Q T ∧
+            ∃ a,
+              move T e a ∧
+                Joint.rpow_at
+                  Q e o a d x;
+        have level := fun d R T =>
+          SameViews
+              Q R ∧
+            ∃ x, move R e x ∧ stage d x T;
+        have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+        have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+        have same := fun d F U V =>
+          ∀ (A : X → X → Prop),
+            level d Q A →
+              (F
+                  (ReadThrough
+                    Q A U) ↔
+                F
+                  (ReadThrough
+                    Q A V));
+        ∀ (t n d : X),
+          Profile.IntrinsicSum Q e e t →
+            Joint.rpow_at
+                Q e o t n d →
+              ∀ (R : X → X → Prop) (F : (X → X → Prop) → Prop),
+                binary d R F →
+                  ∀ (U V : X → X → Prop),
+                    level d R U →
+                      level d R V →
+                        same d F U V ∨
+                          ∃ A,
+                            level d Q A ∧
+                              ¬(F
+                                    (ReadThrough
+                                      Q A U) ↔
+                                  F
+                                    (ReadThrough
+                                      Q A V))
+```
+
+### `branch_exchange_test`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `e`, 8. `o`, 9. `f`, 10. **`w`** (`Joint.rw_marked`), 11. **`ee`** (`other`), 12. **`face`** (`forall`), 13. **`sq`** (`forall`), 14. **`miss`** (`Not`), 15. **`supply`** (`forall`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `branch_exchange`, `branch_power_cancel`, `branch_product_congr`, `branch_project`, `branch_root_level`, `branch_test_pair`, `Joint.ad_right`, `Joint.ag_laws.reversible`, `Joint.ag_laws.single`, `Joint.am_move`, `Joint.am_mul`, `Joint.am_one_left`, `Joint.am_refl`, `Joint.am_total`, `Joint.am_unit`, `Joint.an_group`, `Joint.an_sum_axis`, `Joint.rc_count`, `Joint.ro_positive`, `Joint.rpow_succ`, `Profile.ProbeSum.total`, `Profile.Seed.Reversible.toProbeSum`, `LocalBook.SameRow`, `Exists.casesOn`, `Iff.mp`, `Iff.mpr`, `Iff.rfl`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rpow_at`, `Joint.rw_marked`, `State.Links`, `Contact.A`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_exchange_test`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (t u : X),
+          Profile.IntrinsicSum Q t u o ↔
+            ∀ (x : X),
+              State.Links
+                  K t x ↔
+                Q u x) →
+        (∀ (i j : X),
+            ReadThrough
+                Q
+                (State.Links
+                  K)
+                (State.Links
+                  K)
+                i j ↔
+              Q i j) →
+          ¬State.Links
+                K e e →
+            (∀ (x : X),
+                Contact.A Q e x →
+                  ∃ T,
+                    (SameViews
+                          Q T ∨
+                        ∀ (i j : X), ¬T i j) ∧
+                      ∀ (S : X → X → Prop),
+                        SameViews
+                            Q S →
+                          ∀ (i : X),
+                            Contact.A Q e i →
+                              (S x i ↔
+                                ReadThrough
+                                  Q T
+                                  (ReadThrough
+                                    Q S T)
+                                  e i)) →
+              have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+              have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+              have stage := fun d x T =>
+                SameViews
+                    Q T ∧
+                  ∃ a,
+                    move T e a ∧
+                      Joint.rpow_at
+                        Q e o a d x;
+              have level := fun d R T =>
+                SameViews
+                    Q R ∧
+                  ∃ x, move R e x ∧ stage d x T;
+              have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+              have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+              have holds := fun d R F A =>
+                ∀ (U : X → X → Prop),
+                  level d R U →
+                    (F U ↔
+                      F
+                        (ReadThrough
+                          Q U A));
+              ∀ (t n d m : X),
+                Profile.IntrinsicSum Q e e t →
+                  Joint.rpow_at
+                      Q e o t n d →
+                    Profile.IntrinsicSum Q d d m →
+                      ∀ (R : X → X → Prop),
+                        SameViews
+                            Q R →
+                          ∀ (F : (X → X → Prop) → Prop),
+                            binary m R F →
+                              holds m R F
+                                  (State.Links
+                                    K) ∨
+                                ∃ U,
+                                  level m R U ∧
+                                    ¬(F U ↔
+                                        F
+                                          (ReadThrough
+                                            Q U
+                                            (State.Links
+                                              K)))
+```
+
+### `branch_level_lift`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`), 10. **`ee`** (`other`), 11. **`supply`** (`forall`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `branch_last`, `branch_root_level`, `branch_subtree`, `Exists.casesOn`, `Exists.intro`, `Iff.mpr`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rc_count`, `Joint.rpow_at`, `Joint.rw_marked`, `Contact.A`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_descent` → `branch_level_lift`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (x : X),
+          Contact.A Q e x →
+            ∃ T,
+              (SameViews
+                    Q T ∨
+                  ∀ (i j : X), ¬T i j) ∧
+                ∀ (S : X → X → Prop),
+                  SameViews
+                      Q S →
+                    ∀ (i : X),
+                      Contact.A Q e i →
+                        (S x i ↔
+                          ReadThrough
+                            Q T
+                            (ReadThrough
+                              Q S T)
+                            e i)) →
+        have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+        have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+        have stage := fun d x T =>
+          SameViews
+              Q T ∧
+            ∃ a,
+              move T e a ∧
+                Joint.rpow_at
+                  Q e o a d x;
+        have level := fun d R T =>
+          SameViews
+              Q R ∧
+            ∃ x, move R e x ∧ stage d x T;
+        have root := fun A B =>
+          SameViews
+              Q B ∧
+            equal
+              (ReadThrough
+                Q B B)
+              A;
+        ∀ (d m : X),
+          Joint.rc_count
+              Q e o d →
+            Profile.IntrinsicSum Q d d m →
+              ∀ (R V : X → X → Prop), level d R V → ∃ U, level m R U ∧ root V U
+```
+
+### `branch_descent`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `L`, 8. `e`, 9. `o`, 10. `f`, 11. **`w`** (`Joint.rw_marked`), 12. **`ee`** (`other`), 13. **`back`** (`forall`), 14. **`face`** (`forall`), 15. **`sq`** (`forall`), 16. **`miss`** (`Not`), 17. **`supply`** (`forall`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `Profile.Bridge`, `branch_erasure`, `branch_last`, `branch_level_lift`, `branch_lower_stable`, `branch_product_square`, `branch_project`, `branch_root_level`, `branch_terminal_product`, `views_product`, `views_through`, `Joint.pmx_map`, `Joint.rw_grid`, `Joint.rw_step`, `Joint.sx_quiet`, `Exists.casesOn`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.rfl`, `Iff.symm`, `Iff.trans`, `Or.casesOn`, `Or.inl`, `Or.inr`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rc_count`, `Joint.rpow_at`, `Joint.rw_marked`, `State.Links`, `Contact.A`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_descent`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K L : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (i j : X),
+          Q i j ↔
+            State.Links
+              L i j) →
+        (∀ (t u : X),
+            Profile.IntrinsicSum Q t u o ↔
+              ∀ (x : X),
+                State.Links
+                    K t x ↔
+                  Q u x) →
+          (∀ (i j : X),
+              ReadThrough
+                  Q
+                  (State.Links
+                    K)
+                  (State.Links
+                    K)
+                  i j ↔
+                Q i j) →
+            ¬State.Links
+                  K e e →
+              (∀ (x : X),
+                  Contact.A Q e x →
+                    ∃ T,
+                      (SameViews
+                            Q T ∨
+                          ∀ (i j : X), ¬T i j) ∧
+                        ∀ (S : X → X → Prop),
+                          SameViews
+                              Q S →
+                            ∀ (i : X),
+                              Contact.A Q e i →
+                                (S x i ↔
+                                  ReadThrough
+                                    Q T
+                                    (ReadThrough
+                                      Q S T)
+                                    e i)) →
+                have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+                have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+                have stage := fun d x T =>
+                  SameViews
+                      Q T ∧
+                    ∃ a,
+                      move T e a ∧
+                        Joint.rpow_at
+                          Q e o a d x;
+                have level := fun d R T =>
+                  SameViews
+                      Q R ∧
+                    ∃ x, move R e x ∧ stage d x T;
+                have root := fun A B =>
+                  SameViews
+                      Q B ∧
+                    equal
+                      (ReadThrough
+                        Q B B)
+                      A;
+                have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+                have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+                have same := fun d F U V =>
+                  ∀ (A : X → X → Prop),
+                    level d Q A →
+                      (F
+                          (ReadThrough
+                            Q A U) ↔
+                        F
+                          (ReadThrough
+                            Q A V));
+                have holds := fun d R F A =>
+                  ∀ (U : X → X → Prop),
+                    level d R U →
+                      (F U ↔
+                        F
+                          (ReadThrough
+                            Q U A));
+                have lower := fun F R => ∃ U, root R U ∧ F U;
+                ∀ (d m : X),
+                  Joint.rc_count
+                      Q e o d →
+                    Profile.IntrinsicSum Q d d m →
+                      ∀ (R : X → X → Prop) (F : (X → X → Prop) → Prop),
+                        binary m R F →
+                          holds m R F
+                              (State.Links
+                                K) →
+                            binary d R (lower F) ∧
+                              (∀ (V : X → X → Prop),
+                                  level d R V → ∀ (U : X → X → Prop), root V U → (F U ↔ lower F V)) ∧
+                                ∀ (U V : X → X → Prop),
+                                  level m R U →
+                                    level m R V →
+                                      (same m F U V ↔
+                                        same d (lower F)
+                                          (ReadThrough
+                                            Q U U)
+                                          (ReadThrough
+                                            Q V V))
+```
+
+### `branch_equal_test`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `e`, 4. `o`
+- **Proof dependencies beyond the statement**  `branch_product_congr`, `Iff.rfl`
+- **Statement dependencies**  `And`, `ReadThrough`, `SameViews`, `Joint.rpow_at`, `Exists`, `Iff`
+- **Shortest path**  `complexity_return` → `branch_cutoff` → `branch_equal_test`
+
+```lean
+∀ {X : Type} (Q : X → X → Prop) (e o : X),
+  have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+  have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+  have stage := fun d x T =>
+    SameViews
+        Q T ∧
+      ∃ a,
+        move T e a ∧
+          Joint.rpow_at
+            Q e o a d x;
+  have level := fun d R T =>
+    SameViews
+        Q R ∧
+      ∃ x, move R e x ∧ stage d x T;
+  have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+  have same := fun d F U V =>
+    ∀ (A : X → X → Prop),
+      level d Q A →
+        (F
+            (ReadThrough
+              Q A U) ↔
+          F
+            (ReadThrough
+              Q A V));
+  ∀ (d : X) (F : (X → X → Prop) → Prop), stable F → ∀ (U V : X → X → Prop), equal U V → same d F U V
+```
+
+### `branch_faithful`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `e`, 8. `o`, 9. `f`, 10. **`w`** (`Joint.rw_marked`), 11. **`ee`** (`other`), 12. **`face`** (`forall`), 13. **`sq`** (`forall`), 14. **`miss`** (`Not`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `branch_equal_test`, `branch_last`, `branch_period`, `branch_row_cases`, `branch_same_scale`, `branch_scale`, `Joint.am_mul`, `LocalBook.SameRow`, `Exists.casesOn`, `False.elim`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Or`, `Or.casesOn`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rpow_at`, `Joint.rw_marked`, `State.Links`, `Exists`, `Iff`, `Not`
+- **Shortest path**  `complexity_return` → `branch_faithful`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (t u : X),
+          Profile.IntrinsicSum Q t u o ↔
+            ∀ (x : X),
+              State.Links
+                  K t x ↔
+                Q u x) →
+        (∀ (i j : X),
+            ReadThrough
+                Q
+                (State.Links
+                  K)
+                (State.Links
+                  K)
+                i j ↔
+              Q i j) →
+          ¬State.Links
+                K e e →
+            have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+            have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+            have stage := fun d x T =>
+              SameViews
+                  Q T ∧
+                ∃ a,
+                  move T e a ∧
+                    Joint.rpow_at
+                      Q e o a d x;
+            have level := fun d R T =>
+              SameViews
+                  Q R ∧
+                ∃ x, move R e x ∧ stage d x T;
+            have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+            have same := fun d F U V =>
+              ∀ (A : X → X → Prop),
+                level d Q A →
+                  (F
+                      (ReadThrough
+                        Q A U) ↔
+                    F
+                      (ReadThrough
+                        Q A V));
+            have holds := fun d R F A =>
+              ∀ (U : X → X → Prop),
+                level d R U →
+                  (F U ↔
+                    F
+                      (ReadThrough
+                        Q U A));
+            ∀ (t n d : X),
+              Profile.IntrinsicSum Q e e t →
+                Joint.rpow_at
+                    Q e o t n d →
+                  ∀ (R : X → X → Prop) (F : (X → X → Prop) → Prop),
+                    stable F →
+                      ¬holds d R F
+                            (State.Links
+                              K) →
+                        ∀ (U V : X → X → Prop), level d R U → level d R V → (same d F U V ↔ equal U V)
+```
+
+### `branch_full_cut`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`), 10. **`ee`** (`other`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `branch_change`, `branch_last`, `branch_leaf`, `Joint.am_refl`, `Joint.am_unit`, `Joint.an_sum_axis`, `Joint.rc_add_zero`, `Joint.rpow_zero`, `LocalBook.SameRow`, `Exists.casesOn`, `Exists.intro`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.rfl`, `Iff.symm`, `Iff.trans`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rpow_at`, `Joint.rw_marked`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_cutoff` → `branch_full_cut`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+      have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+      have stage := fun d x T =>
+        SameViews
+            Q T ∧
+          ∃ a,
+            move T e a ∧
+              Joint.rpow_at
+                Q e o a d x;
+      have level := fun d R T =>
+        SameViews
+            Q R ∧
+          ∃ x, move R e x ∧ stage d x T;
+      have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+      have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+      have same := fun d F U V =>
+        ∀ (A : X → X → Prop),
+          level d Q A →
+            (F
+                (ReadThrough
+                  Q A U) ↔
+              F
+                (ReadThrough
+                  Q A V));
+      have cut := fun t n d R F j k q h G =>
+        Profile.IntrinsicSum Q j k n ∧
+          Joint.rpow_at
+              Q e o t j q ∧
+            Joint.rpow_at
+                Q e o t k h ∧
+              binary q R G ∧
+                (∀ (U : X → X → Prop), level d R U ↔ ∃ A, level q R A ∧ level h A U) ∧
+                  (∀ (A : X → X → Prop), level q R A → ∀ (U : X → X → Prop), level h A U → (F U ↔ G A)) ∧
+                    (∀ (A B : X → X → Prop), level q R A → level q R B → (same q G A B ↔ equal A B)) ∧
+                      ∀ (A B U V : X → X → Prop),
+                        level q R A → level q R B → level h A U → level h B V → (same d F U V ↔ equal A B);
+      ∀ (t n d : X),
+        Profile.IntrinsicSum Q e e t →
+          Joint.rpow_at
+              Q e o t n d →
+            ∀ (R : X → X → Prop) (F : (X → X → Prop) → Prop),
+              binary d R F →
+                (∀ (U V : X → X → Prop), level d R U → level d R V → (same d F U V ↔ equal U V)) →
+                  cut t n d R F n o d e F
+```
+
+### `branch_raise_cut`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `branch_power_cancel`, `branch_project`, `Joint.ad_right`, `Joint.ag_laws.reversible`, `Joint.am_mul`, `Joint.am_one_left`, `Joint.am_total`, `Joint.am_unit`, `Joint.an_group`, `Joint.an_sum_axis`, `Joint.rc_add_step`, `Joint.ro_positive`, `Joint.rpow_succ`, `Profile.ProbeSum.total`, `Profile.Seed.Reversible.toProbeSum`, `LocalBook.SameRow`, `Exists.casesOn`, `Exists.intro`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.trans`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rc_count`, `Joint.rpow_at`, `Joint.rw_marked`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_cutoff` → `branch_raise_cut`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+    have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+    have stage := fun d x T =>
+      SameViews
+          Q T ∧
+        ∃ a,
+          move T e a ∧
+            Joint.rpow_at
+              Q e o a d x;
+    have level := fun d R T =>
+      SameViews
+          Q R ∧
+        ∃ x, move R e x ∧ stage d x T;
+    have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+    have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+    have same := fun d F U V =>
+      ∀ (A : X → X → Prop),
+        level d Q A →
+          (F
+              (ReadThrough
+                Q A U) ↔
+            F
+              (ReadThrough
+                Q A V));
+    have cut := fun t n d R F j k q h G =>
+      Profile.IntrinsicSum Q j k n ∧
+        Joint.rpow_at
+            Q e o t j q ∧
+          Joint.rpow_at
+              Q e o t k h ∧
+            binary q R G ∧
+              (∀ (U : X → X → Prop), level d R U ↔ ∃ A, level q R A ∧ level h A U) ∧
+                (∀ (A : X → X → Prop), level q R A → ∀ (U : X → X → Prop), level h A U → (F U ↔ G A)) ∧
+                  (∀ (A B : X → X → Prop), level q R A → level q R B → (same q G A B ↔ equal A B)) ∧
+                    ∀ (A B U V : X → X → Prop),
+                      level q R A → level q R B → level h A U → level h B V → (same d F U V ↔ equal A B);
+    ∀ (t n l d m : X),
+      Profile.IntrinsicSum Q e e t →
+        Profile.IntrinsicSum Q n e l →
+          Joint.rc_count
+              Q e o d →
+            Profile.IntrinsicSum Q d d m →
+              ∀ (R : X → X → Prop) (F H : (X → X → Prop) → Prop),
+                (∀ (U : X → X → Prop),
+                    level m R U →
+                      (F U ↔
+                        H
+                          (ReadThrough
+                            Q U U))) →
+                  (∀ (U V : X → X → Prop),
+                      level m R U →
+                        level m R V →
+                          (same m F U V ↔
+                            same d H
+                              (ReadThrough
+                                Q U U)
+                              (ReadThrough
+                                Q V V))) →
+                    ∀ (j k q h : X) (G : (X → X → Prop) → Prop),
+                      cut t n d R H j k q h G → ∃ s p, cut t l m R F j s q p G
+```
+
+### `branch_cutoff`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `L`, 8. `e`, 9. `o`, 10. `f`, 11. **`w`** (`Joint.rw_marked`), 12. **`ee`** (`other`), 13. **`back`** (`forall`), 14. **`face`** (`forall`), 15. **`sq`** (`forall`), 16. **`miss`** (`Not`), 17. **`supply`** (`forall`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.left`, `branch_descent`, `branch_equal_test`, `branch_erasure`, `branch_exchange_test`, `branch_faithful`, `branch_full_cut`, `branch_leaf_row`, `branch_power_cancel`, `branch_raise_cut`, `Joint.ad_right`, `Joint.am_mul`, `Joint.am_one_left`, `Joint.am_unit`, `Joint.an_group`, `Joint.an_sum_axis`, `Joint.rc_count`, `Joint.ro_positive`, `Joint.rpow_induct`, `Joint.rpow_succ`, `Joint.rpow_zero_iff`, `LocalBook.SameRow`, `Exists.casesOn`, `Exists.intro`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.symm`, `Iff.trans`, `Or.casesOn`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rpow_at`, `Joint.rw_marked`, `State.Links`, `Contact.A`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_cutoff`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K L : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (i j : X),
+          Q i j ↔
+            State.Links
+              L i j) →
+        (∀ (t u : X),
+            Profile.IntrinsicSum Q t u o ↔
+              ∀ (x : X),
+                State.Links
+                    K t x ↔
+                  Q u x) →
+          (∀ (i j : X),
+              ReadThrough
+                  Q
+                  (State.Links
+                    K)
+                  (State.Links
+                    K)
+                  i j ↔
+                Q i j) →
+            ¬State.Links
+                  K e e →
+              (∀ (x : X),
+                  Contact.A Q e x →
+                    ∃ T,
+                      (SameViews
+                            Q T ∨
+                          ∀ (i j : X), ¬T i j) ∧
+                        ∀ (S : X → X → Prop),
+                          SameViews
+                              Q S →
+                            ∀ (i : X),
+                              Contact.A Q e i →
+                                (S x i ↔
+                                  ReadThrough
+                                    Q T
+                                    (ReadThrough
+                                      Q S T)
+                                    e i)) →
+                have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+                have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+                have stage := fun d x T =>
+                  SameViews
+                      Q T ∧
+                    ∃ a,
+                      move T e a ∧
+                        Joint.rpow_at
+                          Q e o a d x;
+                have level := fun d R T =>
+                  SameViews
+                      Q R ∧
+                    ∃ x, move R e x ∧ stage d x T;
+                have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+                have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+                have same := fun d F U V =>
+                  ∀ (A : X → X → Prop),
+                    level d Q A →
+                      (F
+                          (ReadThrough
+                            Q A U) ↔
+                        F
+                          (ReadThrough
+                            Q A V));
+                have cut := fun t n d R F j k q h G =>
+                  Profile.IntrinsicSum Q j k n ∧
+                    Joint.rpow_at
+                        Q e o t j q ∧
+                      Joint.rpow_at
+                          Q e o t k h ∧
+                        binary q R G ∧
+                          (∀ (U : X → X → Prop), level d R U ↔ ∃ A, level q R A ∧ level h A U) ∧
+                            (∀ (A : X → X → Prop),
+                                level q R A → ∀ (U : X → X → Prop), level h A U → (F U ↔ G A)) ∧
+                              (∀ (A B : X → X → Prop),
+                                  level q R A → level q R B → (same q G A B ↔ equal A B)) ∧
+                                ∀ (A B U V : X → X → Prop),
+                                  level q R A →
+                                    level q R B → level h A U → level h B V → (same d F U V ↔ equal A B);
+                ∀ (t n d : X),
+                  Profile.IntrinsicSum Q e e t →
+                    Joint.rpow_at
+                        Q e o t n d →
+                      ∀ (R : X → X → Prop),
+                        SameViews
+                            Q R →
+                          ∀ (F : (X → X → Prop) → Prop), binary d R F → ∃ j k q h G, cut t n d R F j k q h G
+```
+
+### `branch_context_count`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`), 10. **`ee`** (`other`), 11. **`supply`** (`forall`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.right`, `branch_last`, `branch_lift`, `branch_path`, `branch_tables`, `Joint.am_refl`, `Joint.rpow_move`, `Concise.NativeIncidencePlane.Origin`, `Exists.casesOn`, `Exists.intro`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.symm`, `Iff.trans`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rc_count`, `Joint.ro_less`, `Joint.rpow_at`, `Joint.rw_marked`, `LocalBook.SameRow`, `Contact.A`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_context_count`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (x : X),
+          Contact.A Q e x →
+            ∃ T,
+              (SameViews
+                    Q T ∨
+                  ∀ (i j : X), ¬T i j) ∧
+                ∀ (S : X → X → Prop),
+                  SameViews
+                      Q S →
+                    ∀ (i : X),
+                      Contact.A Q e i →
+                        (S x i ↔
+                          ReadThrough
+                            Q T
+                            (ReadThrough
+                              Q S T)
+                            e i)) →
+        have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+        have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+        have stage := fun d x T =>
+          SameViews
+              Q T ∧
+            ∃ a,
+              move T e a ∧
+                Joint.rpow_at
+                  Q e o a d x;
+        have level := fun d R T =>
+          SameViews
+              Q R ∧
+            ∃ x, move R e x ∧ stage d x T;
+        have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+        have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+        have same := fun d F U V =>
+          ∀ (A : X → X → Prop),
+            level d Q A →
+              (F
+                  (ReadThrough
+                    Q A U) ↔
+                F
+                  (ReadThrough
+                    Q A V));
+        have cut := fun t n d R F j k q h G =>
+          Profile.IntrinsicSum Q j k n ∧
+            Joint.rpow_at
+                Q e o t j q ∧
+              Joint.rpow_at
+                  Q e o t k h ∧
+                binary q R G ∧
+                  (∀ (U : X → X → Prop), level d R U ↔ ∃ A, level q R A ∧ level h A U) ∧
+                    (∀ (A : X → X → Prop), level q R A → ∀ (U : X → X → Prop), level h A U → (F U ↔ G A)) ∧
+                      (∀ (A B : X → X → Prop), level q R A → level q R B → (same q G A B ↔ equal A B)) ∧
+                        ∀ (A B U V : X → X → Prop),
+                          level q R A → level q R B → level h A U → level h B V → (same d F U V ↔ equal A B);
+        have finds := fun d R P => ∃ U, level d R U ∧ P U;
+        ∀ (t n d : X),
+          Profile.IntrinsicSum Q e e t →
+            Joint.rpow_at
+                Q e o t n d →
+              ∀ (R : X → X → Prop),
+                SameViews
+                    Q R →
+                  ∀ (F : (X → X → Prop) → Prop) (j k q h : X) (G : (X → X → Prop) → Prop),
+                    cut t n d R F j k q h G →
+                      (finds d R F ↔ finds q R G) ∧
+                        (∀ (A : X → X → Prop),
+                            level q R A →
+                              (∃ U, level h A U) ∧
+                                (G A ↔ ∀ (U : X → X → Prop), level h A U → level d R U ∧ F U)) ∧
+                          ∃ I,
+                            (∀ (i : X),
+                                Joint.rc_count
+                                    Q e o i →
+                                  Joint.ro_less
+                                      Q e o i q →
+                                    ∃ U, I i U) ∧
+                              (∀ (U : X → X → Prop), level d R U ↔ ∃ i, I i U) ∧
+                                ∀ (i : X) (U : X → X → Prop),
+                                  I i U →
+                                    Joint.rc_count
+                                        Q e o i ∧
+                                      Joint.ro_less
+                                          Q e o i q ∧
+                                        ∀ (l : X) (V : X → X → Prop),
+                                          I l V →
+                                            (LocalBook.SameRow Q i l ↔
+                                              same d F U V)
+```
+
+### `branch_two_coordinates`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `L`, 8. `e`, 9. `o`, 10. `f`, 11. **`w`** (`Joint.rw_marked`), 12. **`back`** (`forall`), 13. **`face`** (`forall`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `branch_coordinates`, `Joint.ag_laws`, `Joint.ag_laws.cancel`, `Joint.ag_laws.inverse`, `Joint.ag_rows`, `Joint.ah_coordinates`, `Joint.am_refl`, `Joint.an_group`, `Joint.hs_negate_pair`, `Exists.casesOn`, `Exists.intro`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.symm`, `Iff.trans`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `Joint.ap_value`, `Joint.rw_marked`, `State.Links`, `LocalBook.SameRow`, `Exists`, `Iff`
+- **Shortest path**  `complexity_return` → `branch_two_coordinates`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K L : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    (∀ (i j : X),
+        Q i j ↔
+          State.Links
+            L i j) →
+      (∀ (t u : X),
+          Profile.IntrinsicSum Q t u o ↔
+            ∀ (x : X),
+              State.Links
+                  K t x ↔
+                Q u x) →
+        have opposite := fun x y =>
+          ∃ a b c g,
+            Joint.ap_value
+                Q e o x e a ∧
+              Joint.ap_value
+                  Q e o x f b ∧
+                Joint.ap_value
+                    Q e o y e c ∧
+                  Joint.ap_value
+                      Q e o y f g ∧
+                    Profile.IntrinsicSum Q a c o ∧
+                      Profile.IntrinsicSum Q b g o;
+        (∀ (x : X),
+            ∃ y,
+              opposite x y ∧
+                ∀ (z : X), opposite x z ↔ LocalBook.SameRow Q y z) ∧
+          ∀ (x y : X),
+            (opposite x y ↔ Profile.IntrinsicSum Q x y o) ∧
+              (opposite x y ↔
+                ∀ (i : X),
+                  State.Links
+                      K x i ↔
+                    State.Links
+                      L y i)
+```
+
+### `branch_reciprocal`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `L`, 8. `e`, 9. `o`, 10. `f`, 11. **`w`** (`Joint.rw_marked`), 12. **`ee`** (`other`), 13. **`k`** (`forall`), 14. **`l`** (`forall`), 15. **`back`** (`forall`), 16. **`face`** (`forall`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `act_reciprocal`, `branch_two_coordinates`, `Joint.ac_dual_iff`, `Joint.ac_recip_zero`, `Joint.ac_total`, `Joint.ac_vanish`, `Joint.am_move`, `Joint.am_one_live`, `Joint.am_refl`, `Joint.am_rev`, `Joint.am_zero`, `Joint.am_zero_left`, `Joint.an_swap`, `Joint.hs_inverse_flip`, `Joint.po_flip`, `Exists.casesOn`, `Exists.intro`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.symm`, `Iff.trans`, `Or`, `Or.inl`, `Or.inr`, `Or.resolve_left`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `Joint.ac_compact`, `Joint.ac_partner`, `Joint.ac_recip`, `Joint.am_mul`, `Joint.ap_value`, `Joint.rw_marked`, `State.Links`, `LocalBook.SameRow`, `Exists`, `Iff`, `Not`
+- **Shortest path**  `complexity_return` → `branch_reciprocal`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K L : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (x y z : X),
+          K x y z ↔
+            Joint.ac_compact
+              Q e o x y z) →
+        (∀ (x y z : X),
+            L x y z ↔
+              Joint.ac_partner
+                Q e o x y z) →
+          (∀ (i j : X),
+              Q i j ↔
+                State.Links
+                  L i j) →
+            (∀ (t u : X),
+                Profile.IntrinsicSum Q t u o ↔
+                  ∀ (x : X),
+                    State.Links
+                        K t x ↔
+                      Q u x) →
+              have opposite := fun x y =>
+                ∃ a b c g,
+                  Joint.ap_value
+                      Q e o x e a ∧
+                    Joint.ap_value
+                        Q e o x f b ∧
+                      Joint.ap_value
+                          Q e o y e c ∧
+                        Joint.ap_value
+                            Q e o y f g ∧
+                          Profile.IntrinsicSum Q a c o ∧
+                            Profile.IntrinsicSum Q b g o;
+              ∀ (x n : X),
+                opposite x n →
+                  ∀ (y : X),
+                    ∃ c b,
+                      K x y c ∧
+                        L n y b ∧
+                          (∀ (a : X), K x y a → LocalBook.SameRow Q a c) ∧
+                            (∀ (a : X), L n y a → LocalBook.SameRow Q a b) ∧
+                              Joint.ac_recip
+                                  Q e o c b ∧
+                                Joint.ac_recip
+                                    Q e o b c ∧
+                                  (LocalBook.SameRow Q c o ↔
+                                      State.Links
+                                        K x y) ∧
+                                    (LocalBook.SameRow Q b o ↔
+                                        State.Links
+                                          L n y) ∧
+                                      ((∀ (p z : X),
+                                          Joint.am_mul
+                                              Q e o c p z ↔
+                                            Joint.am_mul
+                                              Q e o b z p) ↔
+                                        ¬State.Links
+                                            K x y)
+```
+
+### `branch_cross_congr`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `e`, 4. `o`, 5. `f`
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `Exists.casesOn`, `Exists.intro`, `Iff.intro`, `Iff.mp`, `Iff.mpr`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `Joint.ap_value`, `Exists`, `Iff`
+- **Shortest path**  `complexity_return` → `branch_cross_product` → `branch_cross_congr`
+
+```lean
+∀ {X : Type} (Q : X → X → Prop) (e o f : X),
+  have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+  have opposite := fun x y =>
+    ∃ a b c g,
+      Joint.ap_value
+          Q e o x e a ∧
+        Joint.ap_value
+            Q e o x f b ∧
+          Joint.ap_value
+              Q e o y e c ∧
+            Joint.ap_value
+                Q e o y f g ∧
+              Profile.IntrinsicSum Q a c o ∧
+                Profile.IntrinsicSum Q b g o;
+  have cross := fun U i j => ∃ x, opposite i x ∧ U x j;
+  ∀ (U V : X → X → Prop), equal U V → equal (cross U) (cross V)
+```
+
+### `branch_crossing`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `L`, 8. `e`, 9. `o`, 10. `f`, 11. **`w`** (`Joint.rw_marked`), 12. **`ee`** (`other`), 13. **`back`** (`forall`), 14. **`face`** (`forall`), 15. **`sq`** (`forall`), 16. **`miss`** (`Not`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `Profile.Bridge`, `branch_commute`, `branch_compact`, `branch_exchange`, `branch_product_congr`, `branch_two_coordinates`, `views_associate`, `views_congr`, `views_product`, `views_right_unit`, `views_through`, `Joint.pmx_map`, `Joint.rw_grid`, `Joint.rw_step`, `Joint.sx_quiet`, `LocalBook.SameRow`, `Exists.casesOn`, `Exists.intro`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.rfl`, `Iff.symm`, `Iff.trans`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.ap_value`, `Joint.rw_marked`, `State.Links`, `Exists`, `Iff`, `Not`
+- **Shortest path**  `complexity_return` → `branch_crossing`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K L : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (i j : X),
+          Q i j ↔
+            State.Links
+              L i j) →
+        (∀ (t u : X),
+            Profile.IntrinsicSum Q t u o ↔
+              ∀ (x : X),
+                State.Links
+                    K t x ↔
+                  Q u x) →
+          (∀ (i j : X),
+              ReadThrough
+                  Q
+                  (State.Links
+                    K)
+                  (State.Links
+                    K)
+                  i j ↔
+                Q i j) →
+            ¬State.Links
+                  K e e →
+              have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+              have opposite := fun x y =>
+                ∃ a b c g,
+                  Joint.ap_value
+                      Q e o x e a ∧
+                    Joint.ap_value
+                        Q e o x f b ∧
+                      Joint.ap_value
+                          Q e o y e c ∧
+                        Joint.ap_value
+                            Q e o y f g ∧
+                          Profile.IntrinsicSum Q a c o ∧
+                            Profile.IntrinsicSum Q b g o;
+              have cross := fun U i j => ∃ x, opposite i x ∧ U x j;
+              have root := fun A B =>
+                SameViews
+                    Q B ∧
+                  equal
+                    (ReadThrough
+                      Q B B)
+                    A;
+              ∀ (U : X → X → Prop),
+                SameViews
+                    Q U →
+                  SameViews
+                      Q (cross U) ∧
+                    equal (cross U)
+                        (ReadThrough
+                          Q U
+                          (State.Links
+                            K)) ∧
+                      equal (cross (cross U)) U ∧
+                        ¬equal U (cross U) ∧
+                          root
+                            (ReadThrough
+                              Q U U)
+                            (cross U)
+```
+
+### `branch_paired_reading`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `L`, 8. `e`, 9. `o`, 10. `f`, 11. **`w`** (`Joint.rw_marked`), 12. **`ee`** (`other`), 13. **`back`** (`forall`), 14. **`face`** (`forall`), 15. **`sq`** (`forall`), 16. **`miss`** (`Not`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `Profile.Bridge`, `branch_compact`, `branch_cover`, `branch_cross_congr`, `branch_crossing`, `branch_product_congr`, `views_associate`, `views_product`, `Joint.pmx_map`, `Joint.rw_grid`, `Joint.rw_step`, `Joint.sx_quiet`, `Iff.intro`, `Iff.rfl`, `Iff.symm`, `Iff.trans`, `Or.casesOn`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.ap_value`, `Joint.rw_marked`, `State.Links`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_paired_reading`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K L : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (i j : X),
+          Q i j ↔
+            State.Links
+              L i j) →
+        (∀ (t u : X),
+            Profile.IntrinsicSum Q t u o ↔
+              ∀ (x : X),
+                State.Links
+                    K t x ↔
+                  Q u x) →
+          (∀ (i j : X),
+              ReadThrough
+                  Q
+                  (State.Links
+                    K)
+                  (State.Links
+                    K)
+                  i j ↔
+                Q i j) →
+            ¬State.Links
+                  K e e →
+              have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+              have opposite := fun x y =>
+                ∃ a b c g,
+                  Joint.ap_value
+                      Q e o x e a ∧
+                    Joint.ap_value
+                        Q e o x f b ∧
+                      Joint.ap_value
+                          Q e o y e c ∧
+                        Joint.ap_value
+                            Q e o y f g ∧
+                          Profile.IntrinsicSum Q a c o ∧
+                            Profile.IntrinsicSum Q b g o;
+              have cross := fun U i j => ∃ x, opposite i x ∧ U x j;
+              have paired := fun U =>
+                ReadThrough
+                  Q U (cross U);
+              ∀ (U : X → X → Prop),
+                SameViews
+                    Q U →
+                  SameViews
+                      Q (paired U) ∧
+                    equal (paired U)
+                        (cross
+                          (ReadThrough
+                            Q U U)) ∧
+                      equal (cross (paired U))
+                          (ReadThrough
+                            Q U U) ∧
+                        ∀ (V : X → X → Prop),
+                          SameViews
+                              Q V →
+                            (equal (cross U) (cross V) ↔ equal U V) ∧
+                              (equal (paired U) (paired V) ↔
+                                  equal
+                                    (ReadThrough
+                                      Q U U)
+                                    (ReadThrough
+                                      Q V V)) ∧
+                                (equal (paired U) (paired V) ↔ equal U V ∨ equal (cross U) V)
+```
+
+### `branch_factor_test`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `L`, 8. `e`, 9. `o`, 10. `f`, 11. **`w`** (`Joint.rw_marked`), 12. **`ee`** (`other`), 13. **`back`** (`forall`), 14. **`face`** (`forall`), 15. **`sq`** (`forall`), 16. **`miss`** (`Not`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `branch_cross_congr`, `branch_crossing`, `branch_erasure`, `branch_last`, `branch_lower_stable`, `branch_paired_reading`, `branch_project`, `branch_root_level`, `Exists.casesOn`, `Exists.intro`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.rfl`, `Iff.symm`, `Iff.trans`, `Or`, `Or.inr`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.ap_value`, `Joint.rc_count`, `Joint.rpow_at`, `Joint.rw_marked`, `State.Links`, `Exists`, `Iff`, `Not`
+- **Shortest path**  `complexity_return` → `branch_factor_test`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K L : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (i j : X),
+          Q i j ↔
+            State.Links
+              L i j) →
+        (∀ (t u : X),
+            Profile.IntrinsicSum Q t u o ↔
+              ∀ (x : X),
+                State.Links
+                    K t x ↔
+                  Q u x) →
+          (∀ (i j : X),
+              ReadThrough
+                  Q
+                  (State.Links
+                    K)
+                  (State.Links
+                    K)
+                  i j ↔
+                Q i j) →
+            ¬State.Links
+                  K e e →
+              have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+              have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+              have stage := fun d x T =>
+                SameViews
+                    Q T ∧
+                  ∃ a,
+                    move T e a ∧
+                      Joint.rpow_at
+                        Q e o a d x;
+              have level := fun d R T =>
+                SameViews
+                    Q R ∧
+                  ∃ x, move R e x ∧ stage d x T;
+              have root := fun A B =>
+                SameViews
+                    Q B ∧
+                  equal
+                    (ReadThrough
+                      Q B B)
+                    A;
+              have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+              have holds := fun d R F A =>
+                ∀ (U : X → X → Prop),
+                  level d R U →
+                    (F U ↔
+                      F
+                        (ReadThrough
+                          Q U A));
+              have lower := fun F R => ∃ U, root R U ∧ F U;
+              have opposite := fun x y =>
+                ∃ a b c g,
+                  Joint.ap_value
+                      Q e o x e a ∧
+                    Joint.ap_value
+                        Q e o x f b ∧
+                      Joint.ap_value
+                          Q e o y e c ∧
+                        Joint.ap_value
+                            Q e o y f g ∧
+                          Profile.IntrinsicSum Q a c o ∧
+                            Profile.IntrinsicSum Q b g o;
+              have cross := fun U i j => ∃ x, opposite i x ∧ U x j;
+              have paired := fun U =>
+                ReadThrough
+                  Q U (cross U);
+              have factors := fun d R F =>
+                ∃ G, stable G ∧ ∀ (U : X → X → Prop), level d R U → (F U ↔ G (paired U));
+              ∀ (d m : X),
+                Joint.rc_count
+                    Q e o d →
+                  Profile.IntrinsicSum Q d d m →
+                    ∀ (R : X → X → Prop) (F : (X → X → Prop) → Prop),
+                      stable F →
+                        (factors m R F ↔ ∀ (U : X → X → Prop), level m R U → (F U ↔ F (cross U))) ∧
+                          (factors m R F ↔
+                              holds m R F
+                                (State.Links
+                                  K)) ∧
+                            (factors m R F ↔
+                              ∀ (A : X → X → Prop),
+                                level d R A → ∀ (U : X → X → Prop), root A U → (F U ↔ lower F A))
+```
+
+### `branch_cross_product`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `L`, 8. `e`, 9. `o`, 10. `f`, 11. **`w`** (`Joint.rw_marked`), 12. **`ee`** (`other`), 13. **`back`** (`forall`), 14. **`face`** (`forall`), 15. **`sq`** (`forall`), 16. **`miss`** (`Not`)
+- **Proof dependencies beyond the statement**  `And.intro`, `And.left`, `And.right`, `Profile.Bridge`, `branch_commute`, `branch_compact`, `branch_cross_congr`, `branch_crossing`, `branch_paired_reading`, `branch_product_congr`, `views_associate`, `views_product`, `Joint.pmx_map`, `Joint.rw_grid`, `Joint.rw_step`, `Joint.sx_quiet`, `Iff.rfl`, `Iff.symm`, `Iff.trans`, `Or`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.ap_value`, `Joint.rw_marked`, `State.Links`, `Exists`, `Iff`, `Not`
+- **Shortest path**  `complexity_return` → `branch_cross_product`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K L : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (i j : X),
+          Q i j ↔
+            State.Links
+              L i j) →
+        (∀ (t u : X),
+            Profile.IntrinsicSum Q t u o ↔
+              ∀ (x : X),
+                State.Links
+                    K t x ↔
+                  Q u x) →
+          (∀ (i j : X),
+              ReadThrough
+                  Q
+                  (State.Links
+                    K)
+                  (State.Links
+                    K)
+                  i j ↔
+                Q i j) →
+            ¬State.Links
+                  K e e →
+              have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+              have root := fun A B =>
+                SameViews
+                    Q B ∧
+                  equal
+                    (ReadThrough
+                      Q B B)
+                    A;
+              have opposite := fun x y =>
+                ∃ a b c g,
+                  Joint.ap_value
+                      Q e o x e a ∧
+                    Joint.ap_value
+                        Q e o x f b ∧
+                      Joint.ap_value
+                          Q e o y e c ∧
+                        Joint.ap_value
+                            Q e o y f g ∧
+                          Profile.IntrinsicSum Q a c o ∧
+                            Profile.IntrinsicSum Q b g o;
+              have cross := fun U i j => ∃ x, opposite i x ∧ U x j;
+              have paired := fun U =>
+                ReadThrough
+                  Q U (cross U);
+              ∀ (A S : X → X → Prop),
+                SameViews
+                    Q A →
+                  SameViews
+                      Q S →
+                    equal
+                        (ReadThrough
+                          Q (cross S) (cross A))
+                        (ReadThrough
+                          Q S A) ∧
+                      ∀ (U : X → X → Prop),
+                        root A U →
+                          equal (paired U) (cross A) ∧
+                            equal
+                              (ReadThrough
+                                Q U
+                                (ReadThrough
+                                  Q S U))
+                              (ReadThrough
+                                Q (cross S) (cross A))
+```
+
+### `branch_direct_return`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `L`, 8. `e`, 9. `o`, 10. `f`, 11. **`w`** (`Joint.rw_marked`), 12. **`ee`** (`other`), 13. **`back`** (`forall`), 14. **`face`** (`forall`), 15. **`sq`** (`forall`), 16. **`miss`** (`Not`), 17. **`supply`** (`forall`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.right`, `branch_cross_product`, `branch_last`, `branch_level_lift`, `branch_product_congr`, `branch_project`, `branch_root_level`, `Exists.casesOn`, `Exists.intro`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.rfl`, `Iff.symm`, `Iff.trans`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.ap_value`, `Joint.rc_count`, `Joint.rpow_at`, `Joint.rw_marked`, `State.Links`, `Contact.A`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_direct_return`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K L : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (i j : X),
+          Q i j ↔
+            State.Links
+              L i j) →
+        (∀ (t u : X),
+            Profile.IntrinsicSum Q t u o ↔
+              ∀ (x : X),
+                State.Links
+                    K t x ↔
+                  Q u x) →
+          (∀ (i j : X),
+              ReadThrough
+                  Q
+                  (State.Links
+                    K)
+                  (State.Links
+                    K)
+                  i j ↔
+                Q i j) →
+            ¬State.Links
+                  K e e →
+              (∀ (x : X),
+                  Contact.A Q e x →
+                    ∃ T,
+                      (SameViews
+                            Q T ∨
+                          ∀ (i j : X), ¬T i j) ∧
+                        ∀ (S : X → X → Prop),
+                          SameViews
+                              Q S →
+                            ∀ (i : X),
+                              Contact.A Q e i →
+                                (S x i ↔
+                                  ReadThrough
+                                    Q T
+                                    (ReadThrough
+                                      Q S T)
+                                    e i)) →
+                have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+                have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+                have stage := fun d x T =>
+                  SameViews
+                      Q T ∧
+                    ∃ a,
+                      move T e a ∧
+                        Joint.rpow_at
+                          Q e o a d x;
+                have level := fun d R T =>
+                  SameViews
+                      Q R ∧
+                    ∃ x, move R e x ∧ stage d x T;
+                have root := fun A B =>
+                  SameViews
+                      Q B ∧
+                    equal
+                      (ReadThrough
+                        Q B B)
+                      A;
+                have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+                have opposite := fun x y =>
+                  ∃ a b c g,
+                    Joint.ap_value
+                        Q e o x e a ∧
+                      Joint.ap_value
+                          Q e o x f b ∧
+                        Joint.ap_value
+                            Q e o y e c ∧
+                          Joint.ap_value
+                              Q e o y f g ∧
+                            Profile.IntrinsicSum Q a c o ∧
+                              Profile.IntrinsicSum Q b g o;
+                have cross := fun U i j => ∃ x, opposite i x ∧ U x j;
+                have paired := fun U =>
+                  ReadThrough
+                    Q U (cross U);
+                have factors := fun d R F =>
+                  ∃ G, stable G ∧ ∀ (U : X → X → Prop), level d R U → (F U ↔ G (paired U));
+                have finds := fun d R P => ∃ U, level d R U ∧ P U;
+                ∀ (d m : X),
+                  Joint.rc_count
+                      Q e o d →
+                    Profile.IntrinsicSum Q d d m →
+                      ∀ (R S : X → X → Prop),
+                        SameViews
+                            Q S →
+                          ∀ (i j : X),
+                            (factors m R fun U =>
+                                ReadThrough
+                                  Q U
+                                  (ReadThrough
+                                    Q S U)
+                                  i j) ∧
+                              ((finds m R fun U =>
+                                    ReadThrough
+                                      Q U
+                                      (ReadThrough
+                                        Q S U)
+                                      i j) ↔
+                                  finds d R fun A =>
+                                    ReadThrough
+                                      Q (cross S) (cross A) i j) ∧
+                                ∀ (A : X → X → Prop),
+                                  level d R A →
+                                    (∃ U, root A U) ∧
+                                      ∀ (U : X → X → Prop),
+                                        root A U →
+                                          level m R U ∧
+                                            (ReadThrough
+                                                Q U
+                                                (ReadThrough
+                                                  Q S U)
+                                                i j ↔
+                                              ReadThrough
+                                                Q (cross S) (cross A) i j)
+```
+
+### `branch_binary_entry`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`), 10. **`ee`** (`other`)
+- **Proof dependencies beyond the statement**  `And.intro`, `And.left`, `Profile.IntrinsicSum`, `branch_bottom`, `branch_last`, `branch_occurs`, `Joint.ag_laws.reversible`, `Joint.am_refl`, `Joint.an_group`, `Joint.ra_origin`, `Joint.rc_count`, `Joint.rc_null`, `Joint.rc_succ`, `Profile.ProbeSum.zero`, `Profile.Seed.Reversible.toProbeSum`, `Iff.mp`, `Iff.mpr`, `Or.casesOn`, `Or.inl`, `Or.inr`
+- **Statement dependencies**  `And`, `SameViews`, `Joint.rpow_at`, `Joint.rw_marked`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_binary_entry`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+      have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+      have stage := fun d x T =>
+        SameViews
+            Q T ∧
+          ∃ a,
+            move T e a ∧
+              Joint.rpow_at
+                Q e o a d x;
+      have level := fun d R T =>
+        SameViews
+            Q R ∧
+          ∃ x, move R e x ∧ stage d x T;
+      have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+      have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+      ∀ (d : X) (R : X → X → Prop) (i j : X), binary d R fun U => U i j
+```
+
+### `branch_visible_entry`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `L`, 8. `e`, 9. `o`, 10. `f`, 11. **`w`** (`Joint.rw_marked`), 12. **`ee`** (`other`), 13. **`back`** (`forall`), 14. **`face`** (`forall`), 15. **`sq`** (`forall`), 16. **`miss`** (`Not`), 17. **`supply`** (`forall`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `branch_binary_entry`, `branch_crossing`, `branch_distinguish`, `branch_factor_test`, `branch_faithful`, `branch_identify`, `branch_power_cancel`, `branch_project`, `branch_root_level`, `Joint.ad_right`, `Joint.ag_laws.reversible`, `Joint.ag_laws.single`, `Joint.am_move`, `Joint.am_mul`, `Joint.am_one_left`, `Joint.am_refl`, `Joint.am_total`, `Joint.am_unit`, `Joint.an_group`, `Joint.an_sum_axis`, `Joint.rc_count`, `Joint.ro_positive`, `Joint.rpow_succ`, `Profile.ProbeSum.total`, `Profile.Seed.Reversible.toProbeSum`, `LocalBook.SameRow`, `Exists.casesOn`, `Exists.intro`, `Iff.mp`, `Iff.mpr`, `Or.resolve_left`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.ap_value`, `Joint.rpow_at`, `Joint.rw_marked`, `State.Links`, `Contact.A`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_visible_entry`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K L : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (i j : X),
+          Q i j ↔
+            State.Links
+              L i j) →
+        (∀ (t u : X),
+            Profile.IntrinsicSum Q t u o ↔
+              ∀ (x : X),
+                State.Links
+                    K t x ↔
+                  Q u x) →
+          (∀ (i j : X),
+              ReadThrough
+                  Q
+                  (State.Links
+                    K)
+                  (State.Links
+                    K)
+                  i j ↔
+                Q i j) →
+            ¬State.Links
+                  K e e →
+              (∀ (x : X),
+                  Contact.A Q e x →
+                    ∃ T,
+                      (SameViews
+                            Q T ∨
+                          ∀ (i j : X), ¬T i j) ∧
+                        ∀ (S : X → X → Prop),
+                          SameViews
+                              Q S →
+                            ∀ (i : X),
+                              Contact.A Q e i →
+                                (S x i ↔
+                                  ReadThrough
+                                    Q T
+                                    (ReadThrough
+                                      Q S T)
+                                    e i)) →
+                have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+                have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+                have stage := fun d x T =>
+                  SameViews
+                      Q T ∧
+                    ∃ a,
+                      move T e a ∧
+                        Joint.rpow_at
+                          Q e o a d x;
+                have level := fun d R T =>
+                  SameViews
+                      Q R ∧
+                    ∃ x, move R e x ∧ stage d x T;
+                have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+                have same := fun d F U V =>
+                  ∀ (A : X → X → Prop),
+                    level d Q A →
+                      (F
+                          (ReadThrough
+                            Q A U) ↔
+                        F
+                          (ReadThrough
+                            Q A V));
+                have opposite := fun x y =>
+                  ∃ a b c g,
+                    Joint.ap_value
+                        Q e o x e a ∧
+                      Joint.ap_value
+                          Q e o x f b ∧
+                        Joint.ap_value
+                            Q e o y e c ∧
+                          Joint.ap_value
+                              Q e o y f g ∧
+                            Profile.IntrinsicSum Q a c o ∧
+                              Profile.IntrinsicSum Q b g o;
+                have cross := fun U i j => ∃ x, opposite i x ∧ U x j;
+                have paired := fun U =>
+                  ReadThrough
+                    Q U (cross U);
+                have factors := fun d R F =>
+                  ∃ G, stable G ∧ ∀ (U : X → X → Prop), level d R U → (F U ↔ G (paired U));
+                ∀ (t n d m : X),
+                  Profile.IntrinsicSum Q e e t →
+                    Joint.rpow_at
+                        Q e o t n d →
+                      Profile.IntrinsicSum Q d d m →
+                        ∀ (R U : X → X → Prop),
+                          level m R U →
+                            ∃ j,
+                              U e j ∧
+                                level m R (cross U) ∧
+                                  ¬cross U e j ∧
+                                    (¬factors m R fun V => V e j) ∧
+                                      (∀ (V W : X → X → Prop),
+                                          level m R V →
+                                            level m R W → (same m (fun A => A e j) V W ↔ equal V W)) ∧
+                                        ∀ (V W : X → X → Prop),
+                                          level m R V →
+                                            level m R W →
+                                              ¬equal V W →
+                                                ∃ A,
+                                                  level m Q A ∧
+                                                    ¬(ReadThrough
+                                                          Q A V e j ↔
+                                                        ReadThrough
+                                                          Q A W e j)
+```
+
+### `branch_single_context`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`), 10. **`ee`** (`other`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.left`, `And.right`, `branch_cancel_table`, `branch_commute`, `branch_equal_test`, `branch_last`, `branch_terminal_product`, `branch_transitive`, `views_through`, `Exists.casesOn`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.rfl`, `Iff.trans`
+- **Statement dependencies**  `And`, `ReadThrough`, `SameViews`, `Joint.rpow_at`, `Joint.rw_marked`, `Exists`, `Iff`
+- **Shortest path**  `complexity_return` → `branch_exact_return` → `branch_single_context`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+      have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+      have stage := fun d x T =>
+        SameViews
+            Q T ∧
+          ∃ a,
+            move T e a ∧
+              Joint.rpow_at
+                Q e o a d x;
+      have level := fun d R T =>
+        SameViews
+            Q R ∧
+          ∃ x, move R e x ∧ stage d x T;
+      have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+      have same := fun d F U V =>
+        ∀ (A : X → X → Prop),
+          level d Q A →
+            (F
+                (ReadThrough
+                  Q A U) ↔
+              F
+                (ReadThrough
+                  Q A V));
+      ∀ (d : X) (R : X → X → Prop) (F : (X → X → Prop) → Prop),
+        stable F →
+          ∀ (A : X → X → Prop),
+            level d R A →
+              F A →
+                (∀ (B : X → X → Prop), level d R B → F B → equal A B) →
+                  ∀ (U V : X → X → Prop), level d R U → level d R V → (same d F U V ↔ equal U V)
+```
+
+### `branch_return_entry`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`), 10. **`ee`** (`other`)
+- **Proof dependencies beyond the statement**  `And.intro`, `And.left`, `And.right`, `Profile.Bridge`, `branch_binary_entry`, `branch_last`, `branch_leaf`, `branch_product_congr`, `views_product`, `Joint.pmx_map`, `Joint.rw_grid`, `Joint.rw_step`, `Joint.sx_quiet`, `Iff.mpr`, `Iff.rfl`
+- **Statement dependencies**  `And`, `ReadThrough`, `SameViews`, `Joint.rpow_at`, `Joint.rw_marked`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_exact_return` → `branch_return_entry`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+      have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+      have stage := fun d x T =>
+        SameViews
+            Q T ∧
+          ∃ a,
+            move T e a ∧
+              Joint.rpow_at
+                Q e o a d x;
+      have level := fun d R T =>
+        SameViews
+            Q R ∧
+          ∃ x, move R e x ∧ stage d x T;
+      have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+      have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+      have ask := fun S j U =>
+        ReadThrough
+          Q U
+          (ReadThrough
+            Q S U)
+          e j;
+      ∀ (d : X) (R S : X → X → Prop),
+        SameViews
+            Q S →
+          ∀ (j : X), binary d R (ask S j)
+```
+
+### `branch_exact_return`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `L`, 8. `e`, 9. `o`, 10. `f`, 11. **`w`** (`Joint.rw_marked`), 12. **`ee`** (`other`), 13. **`back`** (`forall`), 14. **`face`** (`forall`), 15. **`sq`** (`forall`), 16. **`miss`** (`Not`), 17. **`supply`** (`forall`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `Profile.Bridge`, `branch_cancel_table`, `branch_cross_product`, `branch_descent`, `branch_direct_return`, `branch_erasure`, `branch_factor_test`, `branch_full_cut`, `branch_identify`, `branch_last`, `branch_power_cancel`, `branch_project`, `branch_raise_cut`, `branch_return_entry`, `branch_single_context`, `views_product`, `Joint.ap_value`, `Joint.pmx_map`, `Joint.rc_count`, `Joint.ro_positive`, `Joint.rw_grid`, `Joint.rw_step`, `Joint.sx_quiet`, `LocalBook.SameRow`, `Exists.casesOn`, `Exists.intro`, `Iff.mp`, `Iff.rfl`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rpow_at`, `Joint.rw_marked`, `State.Links`, `Contact.A`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_exact_return`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K L : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (i j : X),
+          Q i j ↔
+            State.Links
+              L i j) →
+        (∀ (t u : X),
+            Profile.IntrinsicSum Q t u o ↔
+              ∀ (x : X),
+                State.Links
+                    K t x ↔
+                  Q u x) →
+          (∀ (i j : X),
+              ReadThrough
+                  Q
+                  (State.Links
+                    K)
+                  (State.Links
+                    K)
+                  i j ↔
+                Q i j) →
+            ¬State.Links
+                  K e e →
+              (∀ (x : X),
+                  Contact.A Q e x →
+                    ∃ T,
+                      (SameViews
+                            Q T ∨
+                          ∀ (i j : X), ¬T i j) ∧
+                        ∀ (S : X → X → Prop),
+                          SameViews
+                              Q S →
+                            ∀ (i : X),
+                              Contact.A Q e i →
+                                (S x i ↔
+                                  ReadThrough
+                                    Q T
+                                    (ReadThrough
+                                      Q S T)
+                                    e i)) →
+                have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+                have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+                have stage := fun d x T =>
+                  SameViews
+                      Q T ∧
+                    ∃ a,
+                      move T e a ∧
+                        Joint.rpow_at
+                          Q e o a d x;
+                have level := fun d R T =>
+                  SameViews
+                      Q R ∧
+                    ∃ x, move R e x ∧ stage d x T;
+                have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+                have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+                have same := fun d F U V =>
+                  ∀ (A : X → X → Prop),
+                    level d Q A →
+                      (F
+                          (ReadThrough
+                            Q A U) ↔
+                        F
+                          (ReadThrough
+                            Q A V));
+                have cut := fun t n d R F j k q h G =>
+                  Profile.IntrinsicSum Q j k n ∧
+                    Joint.rpow_at
+                        Q e o t j q ∧
+                      Joint.rpow_at
+                          Q e o t k h ∧
+                        binary q R G ∧
+                          (∀ (U : X → X → Prop), level d R U ↔ ∃ A, level q R A ∧ level h A U) ∧
+                            (∀ (A : X → X → Prop),
+                                level q R A → ∀ (U : X → X → Prop), level h A U → (F U ↔ G A)) ∧
+                              (∀ (A B : X → X → Prop),
+                                  level q R A → level q R B → (same q G A B ↔ equal A B)) ∧
+                                ∀ (A B U V : X → X → Prop),
+                                  level q R A →
+                                    level q R B → level h A U → level h B V → (same d F U V ↔ equal A B);
+                have root := fun A B =>
+                  SameViews
+                      Q B ∧
+                    equal
+                      (ReadThrough
+                        Q B B)
+                      A;
+                have lower := fun F R => ∃ U, root R U ∧ F U;
+                have ask := fun S j U =>
+                  ReadThrough
+                    Q U
+                    (ReadThrough
+                      Q S U)
+                    e j;
+                ∀ (t n l d m : X),
+                  Profile.IntrinsicSum Q e e t →
+                    Joint.rpow_at
+                        Q e o t n d →
+                      Profile.IntrinsicSum Q n e l →
+                        Profile.IntrinsicSum Q d d m →
+                          ∀ (R S : X → X → Prop),
+                            SameViews
+                                Q S →
+                              ∀ (U : X → X → Prop),
+                                level m R U →
+                                  ∃ j,
+                                    ask S j U ∧
+                                      binary m R (ask S j) ∧
+                                        ∃ k h, cut t l m R (ask S j) n k d h (lower (ask S j))
 ```

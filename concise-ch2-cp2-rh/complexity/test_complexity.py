@@ -333,6 +333,56 @@ class Boundary(unittest.TestCase):
         for rule in ("branch_fold", "branch_level", "branch_identify", "ap_compat"):
             self.check_missing_link("branch_witness", rule)
 
+    def test_comparing_terminals_uses_return_to_the_unit(self):
+        for theorem, rule in (("branch_transitive", "branch_displacement"),
+                              ("branch_period", "branch_involution"),
+                              ("branch_context", "branch_transitive")):
+            self.check_missing_link(theorem, rule)
+
+    def test_comparisons_descend_in_both_directions(self):
+        for rule in ("branch_level_lift", "branch_product_square", "branch_terminal_product"):
+            self.check_missing_link("branch_descent", rule)
+
+    def test_depth_is_selected_by_an_actual_exchange_test(self):
+        for rule in ("branch_exchange_test", "branch_faithful", "branch_raise_cut", "rpow_induct"):
+            self.check_missing_link("branch_cutoff", rule)
+
+    def test_count_and_lifts_have_suppliers(self):
+        for rule in ("branch_tables", "branch_path", "branch_lift"):
+            self.check_missing_link("branch_context_count", rule)
+
+    def test_coordinate_match_and_contact_exception(self):
+        for theorem, rule in (("branch_two_coordinates", "hs_negate_pair"),
+                              ("branch_reciprocal", "ac_recip_zero"),
+                              ("branch_reciprocal", "act_reciprocal"),
+                              ("branch_reciprocal", "am_one_live")):
+            self.check_missing_link(theorem, rule)
+
+    def test_crossing_returns_and_separates_siblings(self):
+        for theorem, rule in (("branch_crossing", "branch_two_coordinates"),
+                              ("branch_crossing", "branch_exchange"),
+                              ("branch_paired_reading", "branch_cover"),
+                              ("branch_factor_test", "branch_erasure")):
+            self.check_missing_link(theorem, rule)
+
+    def test_same_return_gives_both_depths(self):
+        for theorem, rule in (("branch_visible_entry", "branch_factor_test"),
+                              ("branch_visible_entry", "branch_distinguish"),
+                              ("branch_exact_return", "branch_single_context"),
+                              ("branch_exact_return", "branch_direct_return"),
+                              ("branch_exact_return", "branch_cancel_table")):
+            self.check_missing_link(theorem, rule)
+
+    def test_projection_is_independent_of_enumeration(self):
+        for theorem, rule in (("branch_factor_test", "branch_path"),
+                              ("branch_cross_product", "branch_subtree"),
+                              ("branch_cutoff", "branch_tables"),
+                              ("branch_exact_return", "branch_count")):
+            key = check.NS + theorem
+            edges = self.data[key][3] + [check.NS + rule]
+            with self.assertRaisesRegex(ValueError, "Branch projection uses|Entry proof depends"):
+                check.validate(self.change(key, 3, edges), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

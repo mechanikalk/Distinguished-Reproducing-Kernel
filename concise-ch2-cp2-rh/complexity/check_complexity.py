@@ -33,7 +33,13 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchEdgeMeasure", "BranchEdgeDepth", "BranchUnitScale", "BranchReverseScale",
     "BranchDifferent", "BranchLeaf", "BranchCompare", "BranchSwitch", "BranchSubtree",
     "BranchRelative", "BranchCell", "BranchWeights", "BranchAdditive", "BranchFold",
-    "BranchExamplesTree", "BranchWitness", "BranchReturn")]
+    "BranchExamplesTree", "BranchWitness",
+    "BranchProjection", "BranchDisplacement", "BranchInvolution", "BranchContext",
+    "BranchDecision", "BranchExchange", "BranchDistinguish", "BranchDescent",
+    "BranchFaithful", "BranchCutStep", "BranchCutoff", "BranchClassCount",
+    "BranchTwoCoordinates", "BranchCrossing", "BranchPairedReading", "BranchFactorTest",
+    "BranchDirectReturn", "BranchObstruction", "BranchSingle", "BranchExactReturn",
+    "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -55,6 +61,13 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_leaf_test", "branch_subtree", "branch_relative", "branch_relative_join",
           "branch_cell", "branch_occurs", "branch_weight", "branch_bottom", "branch_additive",
           "branch_fold_sound", "branch_fold", "branch_two_questions", "branch_witness",
+          "branch_unit_return", "branch_project", "branch_displacement", "branch_transitive",
+          "branch_involution", "branch_context", "branch_period", "branch_decision",
+          "branch_exchange", "branch_erasure", "branch_test_pair", "branch_distinguish",
+          "branch_exchange_test", "branch_descent", "branch_faithful", "branch_cutoff",
+          "branch_context_count", "branch_two_coordinates", "branch_reciprocal", "branch_crossing",
+          "branch_paired_reading", "branch_factor_test", "branch_cross_product", "branch_direct_return",
+          "branch_binary_entry", "branch_visible_entry", "branch_exact_return",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -69,8 +82,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "f847752dbf16146177794e54234eba039c439264ee1ece66878d1c93230d21ab",
-    MODEL: "c6aaad207987a1c7ba94c17027aa0318e8eeaebe91074d3c9677ce68e44149a3",
+    ENTRY: "a90ecbb78a79eabb0deb7a9720353d0d8392765fbeb68618dc52a8686665494d",
+    MODEL: "7118473e4f7556c29e2992a06ff4e013331bcee71dbc379e23b7a5d2f09409a3",
 }
 
 
@@ -373,7 +386,65 @@ def validate(data, args, names):
                                  "branch_fold", "rpow_succ", "ap_compat"},
         "branch_witness": {"branch_fold", "branch_level", "branch_identify", "views_congr",
                            "ap_unique", "ap_compat"},
-        "complexity_return": {"branch_binary", "branch_leaf", "branch_front", "branch_compare",
+        "branch_change": {"views_congr"},
+        "branch_unit_return": {"rc_induct", "rpow_succ", "rpow_zero"},
+        "branch_project": {"branch_feedback", "an_group"},
+        "branch_commute": {"branch_product", "branch_same_scale", "aq_comm"},
+        "branch_displacement": {"rpow_product", "am_cancel", "branch_terminal_product", "branch_change"},
+        "branch_transitive": {"branch_edge", "branch_displacement"},
+        "branch_involution": {"rpow_induct", "branch_leaf", "branch_cover", "branch_project",
+                              "branch_row_cases", "branch_compact"},
+        "branch_context": {"branch_commute", "branch_transitive", "branch_terminal_product",
+                           "views_associate", "branch_product_congr"},
+        "branch_period": {"branch_context", "branch_transitive", "branch_involution",
+                          "branch_terminal_product", "branch_change"},
+        "branch_leaf_row": {"branch_leaf", "rpow_move"},
+        "branch_root_level": {"branch_project", "branch_change"},
+        "branch_decision": {"rpow_induct", "branch_leaf_row", "branch_subtree"},
+        "branch_exchange": {"branch_compact", "branch_cancel_table", "branch_product_square"},
+        "branch_erasure": {"branch_switch", "branch_exchange", "branch_edge", "branch_lower_stable"},
+        "branch_test_pair": {"branch_decision"},
+        "branch_distinguish": {"branch_test_pair", "branch_terminal_product"},
+        "branch_exchange_test": {"branch_test_pair", "branch_project", "branch_exchange", "rpow_succ"},
+        "branch_level_lift": {"branch_subtree", "branch_root_level"},
+        "branch_descent": {"branch_erasure", "branch_level_lift", "branch_product_square",
+                           "branch_terminal_product", "branch_root_level"},
+        "branch_equal_test": {"branch_product_congr"},
+        "branch_faithful": {"branch_period", "branch_row_cases", "branch_equal_test"},
+        "branch_full_cut": {"branch_leaf", "branch_change", "rpow_zero"},
+        "branch_raise_cut": {"rc_add_step", "branch_project", "rpow_succ"},
+        "branch_cutoff": {"branch_full_cut", "branch_raise_cut", "rpow_induct", "branch_descent",
+                          "branch_faithful", "branch_exchange_test"},
+        "branch_context_count": {"branch_path", "branch_tables", "branch_lift", "rpow_move"},
+        "branch_two_coordinates": {"branch_coordinates", "hs_negate_pair", "ah_coordinates", "ag_rows"},
+        "branch_reciprocal": {"branch_two_coordinates", "ac_dual_iff", "ac_total", "ac_vanish",
+                              "ac_recip_zero", "hs_inverse_flip", "act_reciprocal", "am_one_live"},
+        "branch_crossing": {"branch_two_coordinates", "views_through", "branch_commute",
+                            "branch_exchange", "views_associate"},
+        "branch_paired_reading": {"branch_crossing", "branch_cross_congr", "branch_cover"},
+        "branch_factor_test": {"branch_crossing", "branch_paired_reading", "branch_erasure",
+                               "branch_lower_stable", "branch_root_level"},
+        "branch_cross_product": {"branch_crossing", "branch_paired_reading", "branch_commute",
+                                 "views_associate"},
+        "branch_direct_return": {"branch_cross_product", "branch_level_lift", "branch_project"},
+        "branch_binary_entry": {"branch_occurs", "branch_bottom"},
+        "branch_visible_entry": {"branch_crossing", "branch_identify", "branch_binary_entry",
+                                 "branch_factor_test", "branch_faithful", "branch_distinguish"},
+        "branch_single_context": {"branch_transitive", "branch_commute", "branch_cancel_table"},
+        "branch_return_entry": {"branch_binary_entry", "branch_leaf", "branch_product_congr"},
+        "branch_exact_return": {"branch_direct_return", "branch_factor_test", "branch_descent",
+                                "branch_single_context", "branch_raise_cut", "branch_identify",
+                                "branch_cancel_table", "branch_cross_product", "branch_return_entry"},
+        "complexity_return": {"branch_unit_return", "branch_project", "branch_displacement",
+                              "branch_transitive", "branch_involution", "branch_context",
+                              "branch_period", "branch_decision", "branch_exchange",
+                              "branch_erasure", "branch_test_pair", "branch_distinguish",
+                              "branch_exchange_test", "branch_descent", "branch_faithful",
+                              "branch_cutoff", "branch_context_count", "branch_two_coordinates",
+                              "branch_reciprocal", "branch_crossing", "branch_paired_reading",
+                              "branch_factor_test", "branch_cross_product", "branch_direct_return",
+                              "branch_binary_entry", "branch_visible_entry", "branch_exact_return",
+                              "branch_binary", "branch_leaf", "branch_front", "branch_compare",
                               "branch_switch", "branch_leaf_test", "branch_subtree", "branch_relative",
                               "branch_relative_join", "branch_cell", "branch_occurs", "branch_weight",
                               "branch_bottom", "branch_additive", "branch_fold_sound", "branch_fold",
@@ -431,6 +502,17 @@ def validate(data, args, names):
             excluded.update(("branch_front", "branch_additive", "branch_fold"))
         require(not cone.intersection(NS + k for k in excluded),
                 "Entry proof depends on a separate tree or enumeration in " + name)
+    # Check the projection and crossing independently of the earlier
+    # enumeration and the particular formulas for constructing a root.
+    for name in ("branch_involution", "branch_period", "branch_factor_test",
+                 "branch_cross_product", "branch_cutoff", "branch_exact_return"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_join", "branch_count", "branch_tables", "branch_context_count",
+                    "branch_route", "branch_build", "branch_iterate"}
+        if name not in ("branch_cutoff", "branch_exact_return"):
+            excluded.update(("branch_path", "branch_subtree", "branch_decision"))
+        require(not cone.intersection(NS + k for k in excluded),
+                "Branch projection uses a separate enumeration or construction in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)
