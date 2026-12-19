@@ -61,7 +61,7 @@ The [coordinate tests](test_coordinates.py) compare both signs of $\sqrt3$ for e
 
 ## Where the obstruction ends
 
-The mixed test uses locally represented observers and an identified unit. A proposed larger action has to justify these comparisons or explain how the local observations change on passage to that action. The next test is whether the two original unit readings force a particular change of scale between modes and whether those changes compose over successive orders. Even consistent changes of scale would leave the construction of a common dense domain, analytic self-adjointness, discreteness and the arithmetic identification of all spectral multiplicities.
+The mixed test uses locally represented observers and an identified unit. A proposed larger action has to justify these comparisons or explain how the local observations change on passage to that action. The [pairing comparison](../hp-scale/README.md) determines the magnitude of the required change between modes. A positive choice composes over successive orders. Constructing a common dense domain, proving analytic self-adjointness and discreteness, and identifying all spectral multiplicities remain open.
 
 ## Verification
 

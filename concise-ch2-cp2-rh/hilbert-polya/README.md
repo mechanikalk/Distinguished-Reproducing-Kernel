@@ -64,6 +64,8 @@ The [finite converse](../hp-return/README.md) recovers every visible eigenpair i
 
 [The mixed observation test](../hp-common/README.md) asks for local observers reading one another's projected components at a common signed value. Each starts at the other component's original midpoint reading and has the signed step law on the local orbit. The two outputs reverse exactly when the repetition counts agree. The prime and its seventh power fail this comparison together. Any common action preserving these tests must account for the change of midpoint or the way the orders are compared.
 
+[Preserving all pairings at a shared signed value](../hp-scale/README.md) forces any total match of aligned midpoint readings to act by one multiplier $c$. From count $a$ to count $b$ the necessary and sufficient condition is $b\,cc^*=a$. The earlier mixed test then forces the reverse multiplier to be the inverse. Requiring a positive image of the unit gives a unique transfer by rows, consistent through every intermediate order at that value. Rotating the two maps in opposite directions also passes the pairing and inverse tests. Whether the comparison extends to whole midpoint families remains open.
+
 The eventual target is one densely defined self-adjoint operator $H$ with discrete spectrum determined independently of the zeros. In conventional notation its spectrum must equal the following multiset, including both signs, orders of vanishing and no extra spectrum.
 
 $$
