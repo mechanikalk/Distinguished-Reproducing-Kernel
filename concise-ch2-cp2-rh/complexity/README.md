@@ -11,6 +11,12 @@ faces.** A blank input allows only the empty table.
 agree at each entry. Points agree when they have the same row. These are
 the equalities used below.
 
+Feeding each witness back as the next input gives **exactly $2^n$
+distinguishable tables at depth $n$** over every live axis input. At that
+depth all their unit-row actions have the same diagonal reading. The
+[public statement](BranchReturn.lean#L81) also tests the products of
+independently chosen witnesses.
+
 The proof distinguishes the choices of an intermediate witness from the
 different outputs they can produce. The distinction matters for any
 attempt to infer a growth rate from branching. **The internal P versus NP
@@ -52,6 +58,112 @@ choices of $T$ give different answers there?
    recognizes exactly the two faces through their contact relations.
    They differ on $(e,e)$ and both return $S$ unchanged for every
    same-view $S$. No face is assigned a complexity class.
+
+## Which branches survive repetition?
+
+Take any table $R$ with the original views. Its unit row gives a live
+axis input $x$. The [comparison at that row](BranchMixed.lean#L19)
+proves that the original local test for $T$ is equivalent to the two
+conditions that $T$ has the original views and $T\star T$ agrees with
+$R$ at every entry. This allows the same question to be asked again of
+each witness $T$.
+
+| Reading | What it distinguishes |
+| --- | --- |
+| A terminal table after $n$ successive choices | Exactly $2^n$ tables up to agreement of all entries |
+| A positive entry on its unit row | This table alone among tables with the original views |
+| The diagonal pairing of the unit-row action | One value across all alternatives at a fixed depth and input |
+| A completed return at the preceding step | One action for the two choices immediately above that step |
+| A product of two independently chosen witnesses at that step | Whether they agree, as measured by the two faces |
+
+### Counting tables
+
+The [growth theorem](BranchGrowth.lean#L19) uses the recovered counts
+`rc_count`, order `ro_less` and powers `rpow_at`. Its local expression
+`stage d x T` says that $T$ has the same views as $Q$ and that the
+action $a$ of its unit row satisfies $a^d=x$. Why use this power?
+
+* At $d=1$ it just matches the starting row.
+* At $d=1+1$ it is equivalent to the entire local test for live $x$.
+* For every recovered count $d$, the [two directions of the transition](BranchFeedback.lean#L48)
+  identify the test at $d+d$ with having the original views and passing
+  the test at $d$ after replacing $T$ by $T\star T$.
+
+This gives the exponent for repeated return. A separate
+[counting proof](BranchCount.lean) shows that the exponent also counts
+the tables. At each step the two opposite solutions have disjoint
+sets of descendants because a power has only one value up to its row.
+The [interval proof](BranchInterval.lean) splits the indices below $d+d$
+at $d$. The [join](BranchJoin.lean) places the two previous indexings
+into the two halves. The order of the halves makes no claim about a
+preferred sign.
+
+For $d=2^n$ the [table proof](BranchTables.lean) supplies a relation
+$I(i,T)$ covering every recovered index $0\le i<d$ and exactly the
+tables passing the repeated test. For every two related pairs it proves
+
+$$
+i\sim j \quad\Longleftrightarrow\quad
+  \forall s,t,\quad T(s,t)\leftrightarrow U(s,t).
+$$
+
+Thus using another name for the same index cannot give a new table,
+and different index rows give different tables. Zero is a count.
+Every depth has a successor, every live axis input has a witness at that depth, and the
+next count is strictly larger and exactly double. The earlier
+[repeat calculation](../RHRepeatBranches.lean) suggested the comparison.
+It uses host natural numbers for stages and supplies no proof term here.
+
+### Obtaining one witness
+
+The [single-witness proof](BranchMixed.lean#L83) starts at a table
+matching the input row. It establishes an exact extension rule. A table
+$R$ passes at $d$ if and only if some table $T$ passes at $d+d$ and
+$T\star T$ agrees with $R$. In the forward direction the proof applies
+the original return to the unit row of $R$. In the reverse direction
+it verifies the supplied $T$ by self-composition. This works for
+**every** passing $R$.
+
+Iterating the forward direction proves existence at each depth without
+using the counting theorem. The checker tests this separation on the
+transitive proof dependencies. The original return is existential.
+This proof gives no time bound or implementation for obtaining its
+witness and makes no simultaneous choice across all inputs.
+
+### The invariant and the two faces
+
+Write $D(a)=[a,a]$. The [diagonal proof](BranchDiagonal.lean) first
+derives $D(a^2)=D(a)^2$. Two diagonal values with equal squares agree
+because the opposite case forces both to be zero. Repeating the test
+gives, whenever $a^{2^n}=x$ and $b^{2^n}=y$,
+
+$$
+D(a)\sim D(b) \quad\Longleftrightarrow\quad D(x)\sim D(y).
+$$
+
+In particular, $Q(a,a)$ holds exactly when $Q(x,x)$ does. All branches
+above the unit remain on its diagonal. For a general input the proof
+compares equalities of diagonal values across pairs of inputs. A
+positive entry on the unit row can still distinguish the tables.
+
+Now let $S$ and $T$ be any two witnesses whose squares give $R$.
+Write $K_0$ for the contact table of $K$. The
+[mixed comparison](BranchMixed.lean#L44) gives both equivalences
+
+$$
+S\star T\simeq R \iff S\simeq T,
+\qquad
+S\star T\simeq R\star K_0 \iff S\not\simeq T .
+$$
+
+At $R=K_0$ the two outputs are exactly $K_0$ and $Q$, the contact
+table of $L$. Both possibilities occur. Also $Q\star Q$ and
+$K_0\star K_0$ both give $Q$. A choice of a root for each table that
+respected every product would therefore have to choose both $Q$ and
+$K_0$ for $Q$. They disagree at $(e,e)$. The
+[obstruction](BranchComposition.lean#L19) rules out that precise
+compatibility requirement. No such requirement is imposed on a
+witness constructor.
 
 ## Identifying a row and identifying a table
 
@@ -108,8 +220,8 @@ even when the contact alone allows several. For the row match above,
 apply this construction to $s,t$. It gives the intermediate row used
 for every later reading, independent of the original pair chosen.
 
-The [two faces](BranchFaces.lean#L19) share their unit row and disagree
-at the entry $(e,e)$. Agreement of a column of $L$ at $v$ with a column
+The [two faces](BranchFaces.lean#L19) share the same unit up to row
+agreement. Their contact tables disagree at $(e,e)$. Agreement of a column of $L$ at $v$ with a column
 of $K$ at $u$ for **every** input is equivalent to $v+u=0$. Thus the
 witness on the other face is forced up to its row. Two successive
 whole-row readings through $K$ recover $Q$. On both faces, the
@@ -129,13 +241,16 @@ motivates asking which support a verification needs, how the witness is
 obtained, and what changes on moving between supports. The direction
 test, the return through a row and the paired readings make these
 questions precise here. The proof compares the same witnesses throughout.
-It uses no machine, input-length convention, branching factor, entropy
-functional, polynomial bound or identification of either face with a
-complexity class.
+It assumes no branching factor, machine, input-length convention,
+entropy functional, polynomial bound or identification of either face
+with a complexity class.
 
-The next unresolved inference is from **identification** of a matching
-row to **cost of obtaining** the needed readings and carrying out the
-construction under composition. The first open choice is how the
+The next unresolved inference is from **counting distinguishable
+witnesses** to **the cost of constructing one**. In this very family
+the number of terminal tables doubles while one application of the
+original return supplies a witness at the next step. Neither a count
+of all possible witnesses nor the obstruction to a choice preserving
+products gives a bound on every route to one witness. The first open choice is how the
 existing comparisons distinguish the cost of these transitions. A
 derivation would have to constrain that cost by return and show which
 witness tasks it covers. A difference in growth would need an obstruction
@@ -146,9 +261,9 @@ or computational models remains separate.
 
 ## Verification
 
-The 13 files add 32 theorems and no mathematical definitions. The
-general proof has 3,297 declarations, exactly the 3,266 in the locked
-selection plus 31 named theorems. The [closed example](BranchReturn.lean#L130)
+The 22 files add 56 theorems and no mathematical definitions. The
+general proof has 3,321 declarations, exactly the 3,266 in the locked
+selection plus 55 named theorems. The [closed example](BranchReturn.lean#L178)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -167,7 +282,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 78 files in a temporary directory under the
+The last command builds the 87 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

@@ -21,19 +21,22 @@ SAVED = ROOT / "verification/complexity"
 NEW = [HERE / (name + ".lean") for name in (
     "BranchContact", "BranchPin", "BranchNormal", "BranchFaces", "BranchCommon",
     "BranchCoordinates", "BranchThrough", "BranchMatch", "BranchScale",
-    "BranchSquare", "BranchAlternatives", "BranchUnit", "BranchReturn")]
+    "BranchSquare", "BranchAlternatives", "BranchUnit", "BranchInterval",
+    "BranchJoin", "BranchCount", "BranchDiagonal", "BranchFeedback", "BranchTables",
+    "BranchMixed", "BranchComposition", "BranchGrowth", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
           "branch_examples", "branch_through", "branch_match", "branch_level", "branch_identify",
           "branch_square", "branch_alternatives", "branch_unit",
-          "complexity_return", "complexity_model"]
+          "branch_join", "branch_count", "branch_diagonal", "branch_feedback", "branch_tables",
+          "branch_mixed", "branch_path", "branch_composition", "branch_growth", "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "aa33d2b7de7d54a8f89e9a82d8d4a98c6e71253062cf67eb8a36fc082915f25a",
-    MODEL: "597ac90558a4bd26b1c217a0f90024eb779e08b58a38f787fbbe89209aba3d90",
+    ENTRY: "060477a8b75e8559795d3e5d2e31dd0e98d782917184841df72f9ce62c50dbd8",
+    MODEL: "201b7800442e3c65aac1b5c427c484bcea04397263e0456c51f058117aaff405",
 }
 
 
@@ -109,6 +112,15 @@ def driver(stage):
         "Missing constructed solution", "Missing complexity_return")
     marker = "  let (checked, generated) ← replay input\n"
     require(ENTRY + "]?" in script and script.count(marker) == 1, "Check audit hooks")
+    # Print the complete conclusions of both entry points. Keep the
+    # locked selection's original rendering for bytewise comparisons.
+    printer = "opt.setBool `pp.proofs true"
+    require(script.count(printer) == 1, "Check statement printer")
+    script = script.replace(printer, f"""
+        let opt := opt.setBool `pp.proofs true
+        if n == `{ENTRY} || n == `{MODEL} then
+          (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
+        else opt""")
     target = stage / "SectorCheck.lean"
     target.write_text(script.replace(marker, general_replay() + marker + lock.kernel_probe([ENTRY])))
     (stage / "roots").write_text("\n".join(ROOTS))
@@ -182,6 +194,7 @@ def validate(data, args, names):
         key = NS + n
         require(key in (model if key == MODEL else general) and data[key][1] == kind,
                 "Unreachable or mistyped " + n)
+        require("⋯" not in data[key][2], "Abbreviated local statement " + n)
     extra = general - lock.closure(data, lock.ANCHOR)
     # No new primitives, inductive types, external libraries or solver facts.
     allowed = set(names) - {"complexity_model"}
@@ -206,7 +219,24 @@ def validate(data, args, names):
         "branch_other": {"rr_square_product", "views_table"},
         "branch_alternatives": {"branch_empty", "branch_square", "branch_other", "rr_square_split"},
         "branch_unit": {"branch_twice", "branch_square", "branch_compact", "rr_square_split"},
-        "complexity_return": {"branch_identify", "branch_alternatives", "branch_unit",
+        "branch_join": {"branch_cut", "branch_lower", "branch_shift", "branch_add"},
+        "branch_partition": {"rr_root", "branch_other", "rr_square_split", "rpow_congr", "rpow_add_iff"},
+        "branch_count": {"branch_join", "branch_partition", "branch_first", "rpow_induct", "ad_right"},
+        "branch_diag_square": {"aq_norm", "ap_unique"},
+        "branch_diag_step": {"branch_diag_square", "ro_proper", "ro_diag", "rr_square_split"},
+        "branch_diagonal": {"branch_diag_step", "rpow_induct", "rpow_add_iff"},
+        "branch_self": {"branch_diagonal", "branch_entry", "rc_induct"},
+        "branch_realize": {"ra_axis", "views_table", "rpow_cases"},
+        "branch_local": {"branch_product", "branch_square", "views_through", "branch_empty"},
+        "branch_feedback": {"branch_product", "branch_local", "rpow_product", "rpow_add_iff"},
+        "branch_tables": {"branch_realize", "branch_count", "branch_same_scale"},
+        "branch_path": {"branch_lift", "branch_feedback", "views_table", "rpow_induct", "branch_add"},
+        "branch_growth": {"branch_path", "branch_tables", "branch_self", "branch_feedback", "branch_diagonal", "rpow_total"},
+        "branch_lift": {"branch_local", "branch_same_scale", "branch_identify"},
+        "branch_mixed": {"branch_product", "branch_compact", "rr_square_split", "am_cancel", "ad_right"},
+        "branch_obstruction": {"views_self", "views_through"},
+        "branch_composition": {"branch_obstruction", "branch_lift", "branch_alternatives", "branch_mixed"},
+        "complexity_return": {"branch_growth", "branch_composition", "branch_identify", "branch_alternatives", "branch_unit",
                               "polar_select", "branch_through", "branch_match",
                               "branch_level", "branch_faces",
                               "branch_common", "branch_examples", "branch_axis", "hs_member_rule"},
@@ -214,6 +244,11 @@ def validate(data, args, names):
         row = data[NS + target]
         proof = {n.rsplit(".", 1)[-1] for n in set(row[3]) - set(row[4])}
         require(required <= proof, "Check proof of " + target + ": " + str(sorted(required - proof)))
+    path = lock.closure(data, NS + "branch_path")
+    forbidden = {"branch_join", "branch_cut", "branch_partition", "branch_count",
+                 "branch_alternatives", "branch_other", "branch_tables", "branch_realize"}
+    require(not path.intersection(NS + k for k in forbidden),
+            "Witness construction depends on the enumeration or the second sign")
     return arithmetic_boundary(data)
 
 

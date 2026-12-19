@@ -1,6 +1,7 @@
 """Regression tests for the boundary between a datum theorem and its model."""
 import gzip
 import json
+import re
 import unittest
 
 import check_complexity as check
@@ -89,6 +90,50 @@ class Boundary(unittest.TestCase):
         self.assertTrue(sig != self.data[key][2])
         with self.assertRaisesRegex(ValueError, "Changed conclusion"):
             check.validate(self.change(key, 2, sig), self.args, self.names)
+
+    def test_interval_needs_both_halves(self):
+        key = check.NS + "branch_join"
+        edges = [n for n in self.data[key][3] if n != check.NS + "branch_cut"]
+        with self.assertRaisesRegex(ValueError, "Unreachable|Check proof"):
+            check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_table_count_needs_realization(self):
+        key = check.NS + "branch_tables"
+        edges = [n for n in self.data[key][3] if n != check.NS + "branch_realize"]
+        with self.assertRaisesRegex(ValueError, "Unreachable|Check proof"):
+            check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_diagonal_needs_opposite_case(self):
+        key = check.NS + "branch_diag_step"
+        edges = [n for n in self.data[key][3] if not n.endswith(".ro_proper")]
+        with self.assertRaisesRegex(ValueError, "Check proof of branch_diag_step"):
+            check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_lost_mixed_comparison(self):
+        key = check.NS + "branch_composition"
+        edges = [n for n in self.data[key][3] if n != check.NS + "branch_mixed"]
+        with self.assertRaisesRegex(ValueError, "Unreachable|Check proof"):
+            check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_path_independent_of_count(self):
+        key = check.NS + "branch_path"
+        for theorem in ("branch_join", "branch_tables", "branch_other"):
+            edges = self.data[key][3] + [check.NS + theorem]
+            with self.assertRaisesRegex(ValueError, "Witness construction depends"):
+                check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_abbreviated_statement(self):
+        key = check.NS + "branch_growth"
+        sig = self.data[key][2] + " ⋯"
+        with self.assertRaisesRegex(ValueError, "Abbreviated local statement"):
+            check.validate(self.change(key, 2, sig), self.args, self.names)
+
+    def test_reversed_cut(self):
+        sig = self.data[check.ENTRY][2]
+        altered = re.sub(r"(\bro_less\s+Q\s+e\s+o\s+)i(\s+)d\b", r"\1d\2i", sig, count=1)
+        self.assertNotEqual(sig, altered)
+        with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+            check.validate(self.change(check.ENTRY, 2, altered), self.args, self.names)
 
     def test_lost_proof(self):
         key = check.ENTRY

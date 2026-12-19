@@ -1,4 +1,4 @@
-import BranchUnit
+import BranchGrowth
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -78,6 +78,52 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
            (∀ t, T e t ↔ Q a t) ∧ (∀ t, U e t ↔ Q b t) ∧
            IntrinsicSum Q a b o ∧ ¬ (∀ i j, T i j ↔ U i j) ∧
            ∀ V, returns V → (∀ i j, T i j ↔ V i j) ∨ (∀ i j, U i j ↔ V i j)))) ∧
+      (let root := fun (R T : X → X → Prop) =>
+         SameViews Q T ∧ ∀ i j, ReadThrough Q T T i j ↔ R i j
+       (∀ R, SameViews Q R →
+         (∃ S T, root R S ∧ root R T ∧ ¬ (∀ i j, S i j ↔ T i j) ∧
+           ∀ U, root R U → (∀ i j, S i j ↔ U i j) ∨ (∀ i j, T i j ↔ U i j)) ∧
+         ∀ S T, root R S → root R T →
+           ((∀ i j, ReadThrough Q S T i j ↔ R i j) ↔ (∀ i j, S i j ↔ T i j)) ∧
+           ((∀ i j, ReadThrough Q S T i j ↔ ReadThrough Q R (Links K) i j) ↔
+             ¬ (∀ i j, S i j ↔ T i j))) ∧
+       ¬ ∃ F : (X → X → Prop) → X → X → Prop,
+         (∀ R, SameViews Q R → root R (F R)) ∧
+         ∀ R S T, SameViews Q R → SameViews Q S → SameViews Q T →
+           (∀ i j, ReadThrough Q R S i j ↔ T i j) →
+           ∀ i j, ReadThrough Q (F R) (F S) i j ↔ F T i j) ∧
+      (∃ t, IntrinsicSum Q e e t ∧
+         let stage := fun d x (T : X → X → Prop) =>
+           SameViews Q T ∧ ∃ a, (∀ i, T e i ↔ Q a i) ∧ rpow_at Q e o a d x
+         let returns := fun x T =>
+           (SameViews Q T ∨ ∀ i j, ¬ T i j) ∧
+           ∀ S, SameViews Q S → ∀ i, Contact.A Q e i →
+             (S x i ↔ ReadThrough Q T (ReadThrough Q S T) e i)
+         (∀ x T, stage e x T ↔ SameViews Q T ∧ ∀ i, T e i ↔ Q x i) ∧
+         (∀ x, Contact.A Q e x → ¬ Origin Q x → ∀ T, stage t x T ↔ returns x T) ∧
+         (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m → ∀ x T,
+           stage m x T ↔ SameViews Q T ∧ stage d x (ReadThrough Q T T)) ∧
+         (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m → ∀ x R,
+           stage d x R ↔ ∃ T, stage m x T ∧ ∀ i j, ReadThrough Q T T i j ↔ R i j) ∧
+         rc_count Q e o o ∧
+         ∀ n, rc_count Q e o n → ∃ d, rpow_at Q e o t n d ∧
+           rc_count Q e o d ∧ ¬ SameRow Q d o ∧
+           (∀ m, rpow_at Q e o t n m → SameRow Q m d) ∧
+           (∃ j m, IntrinsicSum Q n e j ∧ rc_count Q e o j ∧ ro_less Q e o n j ∧
+             rpow_at Q e o t j m ∧ IntrinsicSum Q d d m ∧ ro_less Q e o d m) ∧
+           (∀ a b x y p q u v, Aligned Q e a → Aligned Q e b →
+              rpow_at Q e o a d x → rpow_at Q e o b d y →
+              ap_value Q e o a a p → ap_value Q e o b b q →
+              ap_value Q e o x x u → ap_value Q e o y y v →
+              (SameRow Q p q ↔ SameRow Q u v)) ∧
+           (∀ a x, Aligned Q e a → rpow_at Q e o a d x → (Q a a ↔ Q x x)) ∧
+           ∀ x, Contact.A Q e x → ¬ Origin Q x →
+             (∃ T, stage d x T) ∧
+             ∃ I : X → (X → X → Prop) → Prop,
+               (∀ i, rc_count Q e o i → ro_less Q e o i d → ∃ T, I i T) ∧
+               (∀ T, stage d x T ↔ ∃ i, I i T) ∧
+               ∀ i T, I i T → rc_count Q e o i ∧ ro_less Q e o i d ∧
+                 ∀ j U, I j U → (SameRow Q i j ↔ ∀ s t, T s t ↔ U s t)) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -123,6 +169,8 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
     fun _ r => ⟨(branch_identify w ee r).1,fun x t hit =>
       ⟨(branch_identify w ee r).2 x t hit,branch_level w ee r hit⟩⟩,
     fun x axis => ⟨given.2.2 e x ee axis,branch_alternatives w ee x axis (given.2.2 e x ee axis)⟩,
+    branch_composition w ee (hs_face_order sol).1 faces.2.2.1 faces.2.2.2
+      (fun x => given.2.2 e x ee),branch_growth w ee (fun x => given.2.2 e x ee),
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -184,6 +232,52 @@ theorem complexity_model :
            (∀ t, T e t ↔ Q a t) ∧ (∀ t, U e t ↔ Q b t) ∧
            IntrinsicSum Q a b o ∧ ¬ (∀ i j, T i j ↔ U i j) ∧
            ∀ V, returns V → (∀ i j, T i j ↔ V i j) ∨ (∀ i j, U i j ↔ V i j)))) ∧
+      (let root := fun (R T : X → X → Prop) =>
+         SameViews Q T ∧ ∀ i j, ReadThrough Q T T i j ↔ R i j
+       (∀ R, SameViews Q R →
+         (∃ S T, root R S ∧ root R T ∧ ¬ (∀ i j, S i j ↔ T i j) ∧
+           ∀ U, root R U → (∀ i j, S i j ↔ U i j) ∨ (∀ i j, T i j ↔ U i j)) ∧
+         ∀ S T, root R S → root R T →
+           ((∀ i j, ReadThrough Q S T i j ↔ R i j) ↔ (∀ i j, S i j ↔ T i j)) ∧
+           ((∀ i j, ReadThrough Q S T i j ↔ ReadThrough Q R (Links K) i j) ↔
+             ¬ (∀ i j, S i j ↔ T i j))) ∧
+       ¬ ∃ F : (X → X → Prop) → X → X → Prop,
+         (∀ R, SameViews Q R → root R (F R)) ∧
+         ∀ R S T, SameViews Q R → SameViews Q S → SameViews Q T →
+           (∀ i j, ReadThrough Q R S i j ↔ T i j) →
+           ∀ i j, ReadThrough Q (F R) (F S) i j ↔ F T i j) ∧
+      (∃ t, IntrinsicSum Q e e t ∧
+         let stage := fun d x (T : X → X → Prop) =>
+           SameViews Q T ∧ ∃ a, (∀ i, T e i ↔ Q a i) ∧ rpow_at Q e o a d x
+         let returns := fun x T =>
+           (SameViews Q T ∨ ∀ i j, ¬ T i j) ∧
+           ∀ S, SameViews Q S → ∀ i, Contact.A Q e i →
+             (S x i ↔ ReadThrough Q T (ReadThrough Q S T) e i)
+         (∀ x T, stage e x T ↔ SameViews Q T ∧ ∀ i, T e i ↔ Q x i) ∧
+         (∀ x, Contact.A Q e x → ¬ Origin Q x → ∀ T, stage t x T ↔ returns x T) ∧
+         (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m → ∀ x T,
+           stage m x T ↔ SameViews Q T ∧ stage d x (ReadThrough Q T T)) ∧
+         (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m → ∀ x R,
+           stage d x R ↔ ∃ T, stage m x T ∧ ∀ i j, ReadThrough Q T T i j ↔ R i j) ∧
+         rc_count Q e o o ∧
+         ∀ n, rc_count Q e o n → ∃ d, rpow_at Q e o t n d ∧
+           rc_count Q e o d ∧ ¬ SameRow Q d o ∧
+           (∀ m, rpow_at Q e o t n m → SameRow Q m d) ∧
+           (∃ j m, IntrinsicSum Q n e j ∧ rc_count Q e o j ∧ ro_less Q e o n j ∧
+             rpow_at Q e o t j m ∧ IntrinsicSum Q d d m ∧ ro_less Q e o d m) ∧
+           (∀ a b x y p q u v, Aligned Q e a → Aligned Q e b →
+              rpow_at Q e o a d x → rpow_at Q e o b d y →
+              ap_value Q e o a a p → ap_value Q e o b b q →
+              ap_value Q e o x x u → ap_value Q e o y y v →
+              (SameRow Q p q ↔ SameRow Q u v)) ∧
+           (∀ a x, Aligned Q e a → rpow_at Q e o a d x → (Q a a ↔ Q x x)) ∧
+           ∀ x, Contact.A Q e x → ¬ Origin Q x →
+             (∃ T, stage d x T) ∧
+             ∃ I : X → (X → X → Prop) → Prop,
+               (∀ i, rc_count Q e o i → ro_less Q e o i d → ∃ T, I i T) ∧
+               (∀ T, stage d x T ↔ ∃ i, I i T) ∧
+               ∀ i T, I i T → rc_count Q e o i ∧ ro_less Q e o i d ∧
+                 ∀ j U, I j U → (SameRow Q i j ↔ ∀ s t, T s t ↔ U s t)) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧

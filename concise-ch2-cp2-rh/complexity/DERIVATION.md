@@ -46,7 +46,17 @@ where the mathematical inputs enter.
 | [Double use](BranchSquare.lean) | The actions on the three intermediate rows come from the same table on the outside and the given intervening table. `raq_cross` and `am_compose` yield the square. `views_self Q` permits testing the required local comparison at the original table. Axis separation forces the square to equal the input. `ra_axis` and `views_table` realize the opposite sign. |
 | [Alternatives](BranchAlternatives.lean) | For every axis input the literal final clause of `given` supplies exactly the existence argument to `branch_alternatives`. The empty case is equivalent to a blank input. For a live input `rr_square_split` exhausts the possibilities. Distinct signs cannot agree at the unit row. The output row for an arbitrary input precedes the quantifiers over all eligible tables. |
 | [Unit identification](BranchUnit.lean) | A negative unit action constructed by `branch_other` realizes the compact contact relation by `branch_faces`. The two actual faces pass the original return test. The square restriction excludes every other table up to entrywise equivalence. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L130) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [Intervals](BranchInterval.lean) | `rc_induct` gives closure under addition. `rc_distance` compares counts. `roc_gap` supplies a positive count difference precisely when the lower index is strictly smaller. Translation preserves that cut by cancellation. `branch_first` identifies every index below the unit with the origin. No separation of names is used. |
+| [Joining the two halves](BranchJoin.lean) | The two input indexings are supplied at the preceding depth. The first interval stays fixed and the translated second lies outside it. `branch_cut` covers every index. Disjointness of the two sets of rows supplies both mixed cases in the proof of equivalence of equalities. |
+| [Counting](BranchCount.lean) | At the given live input, `rr_root` and `branch_other` construct two opposite rows. `rr_square_split` proves coverage and `rpow_congr` excludes intersections. `rpow_induct` starts with one row. Its step is multiplication by the sum of the two units, which `ad_right` identifies with doubling. Positivity gives a nonzero interval. The order of the two index blocks is a witness to the count and carries no uniqueness claim. |
+| [Diagonal](BranchDiagonal.lean) | `am_star_total` supplies the conjugate and `aq_norm` twice gives the diagonal of the square. `ro_diag` and `ro_proper` eliminate unequal opposite diagonal values. The same induction on powers then compares **two** terminal rows, even when their starting rows differ. |
+| [Feedback](BranchFeedback.lean) | `views_through` gives the product action. A live input excludes the empty table. `branch_square` makes equality of the product row equivalent to the original simultaneous test. `rpow_product` and `rpow_add_iff` give the transition at every double in both directions. |
+| [Table witnesses](BranchTables.lean) | A nonblank output and a nonzero exponent exclude a blank base by `rpow_cases`. `ra_axis` and `views_table` realize each counted row. `branch_same_scale` transfers the indexing to whole tables. Comparing with powers of the unit and using `branch_entry` gives the self-contact test. |
+| [One witness](BranchMixed.lean#L83) | At zero depth, `ra_axis` and `views_table` realize the input row. For each passing table, `branch_lift` recovers the next live axis input. The supplier is exactly `given.2.2 e x ee`. `branch_feedback` verifies the extension and its converse. `rpow_induct` propagates existence. The checker excludes the partition, other-sign and enumeration proofs from this path and tests the exclusion with altered inventories. |
+| [Growth](BranchGrowth.lean) | The sum of the unit with itself exists by the group law. The proof supplies zero depth, the next depth, the power and its strict increase. The witness comes from `branch_path` while `branch_tables` supplies the indexing independently. The unit is an example of a live input because of `ee`. |
+| [Mixed product](BranchMixed.lean) | A positive entry from `branch_identify` makes the unit-row input live for every same-view table. `branch_lift` gives the complete equivalence between a local return and a square. Cancellation detects equal choices. Opposite choices act by the other face, using `ad_right` on the same sum. |
+| [Composition](BranchComposition.lean) | The original return clause of `given` supplies each witness to `branch_alternatives`. The comparison now uses any two such witnesses. `branch_obstruction` tests a proposed product-preserving choice on two actual products. `branch_faces` supplies the compact square, `branch_compact` its views and `hs_face_order` the separating entry. The assignment is under a negation and never an input. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L178) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -55,13 +65,30 @@ package. No new mathematical definitions or axioms are introduced. The
 local abbreviation `returns` expands to the last test in the original
 input. The local expression `shared` contains agreement at the proposed
 point and reproduction at every equal reading. Its existence, uniqueness
-and normalization are separate proofs.
+and normalization are separate proofs. The local expressions `root`
+and `stage` are respectively a square under the existing composition
+and a power of the observed unit row. Their relationship with the
+original return is proved in both directions. The expression `indexed`
+in the counting proof demands coverage in both directions and reflection
+of row equality. The proof constructs each such relation.
+
+The [earlier iteration](../RHRepeatBranches.lean) and
+[axis count arithmetic](../RHWhole.lean) guided the comparison.
+Their extra imports and definitions are absent from this package.
+The interval proof recovers only the sum and order facts needed here
+from the selection closure. There is no `DistinctAxis` requirement.
+The general proof uses the selection's `rc_induct` and `rpow_induct`
+with quantification over predicates. It does not claim to recover
+that quantification.
 
 The [checker](check_complexity.py) uses the shared [lock](../audit/datum_lock.py).
 It requires exact agreement with all 3,266 declarations of the selection
 closure, including the definitions of directions and views. Outside this
 closure it allows only the new named general theorems. It checks both
 complete root statements and rejects hidden changes to the conclusion.
+The reporting driver enables full printing for the two long conclusions
+and rejects any local statement containing an omission marker. The
+selection's own printed expressions retain the original settings.
 The model cannot introduce a path into the general proof.
 
 [The inventory](../verification/complexity/summary.json) names inherited
@@ -95,12 +122,28 @@ terms and does not count as the independent replacement.
 
 ## Boundary of the complexity result
 
-There are two distinct table witnesses for every nonblank local return
-and a single induced action. Thus counting the two signs independently
-at successive uses would count distinctions that disappear in the
-returned readings. The theorem says nothing about the work required to
-obtain a scale, execute the action or find a positive entry. To decide
-the paper's full question one must derive a growth comparison for the
-supports that actually occur, including their interfaces, and show
-whether the witness constructions preserve it. These are open questions,
-absent from both the hypothesis list and the asserted conclusion.
+There are two distinct table witnesses for each nonblank return and
+one induced action. If the witness is itself the next input, the count
+of tables doubles at each step. Testing the diagonal alone identifies
+all alternatives over a given row. Mixed composition detects a sign
+change, even though completing the original return erases it.
+
+There is a separate issue about which observations are supplied. The
+[exceptional pair](../joint-reflection/EXCEPTION.md) concerns both labels
+of one cell. A positive entry of a same-view table, the diagonal of
+its action and the two labels at one cell are different tests. The
+identification proof starts with a positive entry. It gives no procedure
+for obtaining that entry from a pair of cell labels. The comparison
+after doubling an input in `hs_match_twice` also differs from squaring
+a table by whole-row composition. No cost is transferred between these
+operations.
+
+The first missing implication is a cost comparison for checking a
+supplied table versus obtaining **one** table. An exact count of the
+tables does not establish that a constructor visits them all. The
+product obstruction only applies to an assignment that preserves all
+products. The paper does not require that of every constructor. A
+cost argument must derive which joint readings, transitions and
+changes of support are necessary for all allowed routes and show what
+the resulting comparison covers. No classification of problems or
+cost premise is in the theorem.
