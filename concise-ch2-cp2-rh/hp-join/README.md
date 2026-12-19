@@ -62,7 +62,7 @@ The test computes the two columns and the interior trial by separate recurrences
 
 ## Next implication
 
-Can the original midpoint comparison itself select the space on which it sees every mode? Test an input at the midpoint, then test its successive outputs at that same place. Determine which directions all these readings miss, and whether the remaining directions force the scalar condition used above. A live eigenstate missed at every step would refute unrestricted visibility. A proposed restriction must be justified by the original comparisons and tested across different orders and refinements.
+The [midpoint comparison](../hp-midpoint/README.md) follows one unit test through successive outputs. Keep the tests determined by those readings. The scalar condition follows on this family, and every eigenstate has a live midpoint. The converse holds at primes. At a general order, does the visible mode supplied by a trace zero belong to that family?
 
 There is one construction per order. A common space, its completion, a densely defined self-adjoint operator, discreteness and an independent identification of the Riemann zeros with multiplicities all remain open. The [extra finite zero](../zeta-axis/IDENTIFICATION.md#L72) already rules out simply collecting the finite answers.
 

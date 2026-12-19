@@ -105,7 +105,7 @@ For example, take $p=1+i$ in the [earlier coordinate example](../incidence-line/
 
 ## Next implication
 
-The [joined action](../hp-join/README.md) keeps the common vertex free until the outer endpoints close. Its seen inputs are exactly those with blank weighted first entry. Matching the two boundary coefficients supplies the reverse partner. The midpoint can still miss a stationary trial, as the [incidence argument](../incidence-line/README.md#why-the-midpoint-matters) anticipates. Which directions do all successive midpoint comparisons miss?
+The [joined action](../hp-join/README.md) keeps the common vertex free until the outer endpoints close. Its seen inputs are exactly those with blank weighted first entry. Matching the two boundary coefficients supplies the reverse partner. The midpoint can still miss a stationary trial, as the [incidence argument](../incidence-line/README.md#why-the-midpoint-matters) anticipates. The [repeated midpoint comparison](../hp-midpoint/README.md) retains both eigenvalues on the repeated edge. Which of the visible modes survive this restriction on longer orders?
 
 The [prime-walk comparison](../hp-prime/README.md) extends the [one-step diagonal](HOCompare.lean#L25) to the original [trace](../prime-selection/RHProbeWalk.lean#L35). At a prime endpoint either signed value yields a walk with zero trace at $d=ih$. At that same displacement the trace vanishes exactly at the odd powers. The [arithmetic recurrence](../hp-prime/HJRecurrence.lean#L37) is derived independently of the action.
 
