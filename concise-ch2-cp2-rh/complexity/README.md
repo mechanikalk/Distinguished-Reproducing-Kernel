@@ -71,6 +71,15 @@ agree. [Any requested entry](BranchQueryChoice.lean)
 of that return determines a parent to test. A single lift supplies a
 witness whenever one exists.
 
+[Simultaneous prohibitions](BranchReturn.lean#L696) can express
+**every definite, agreement-stable question that survives the paired
+reading**. Fix a candidate one split below a family of $2^n$ parents. Vary which
+unit-row entries are forbidden. The least information needed to check
+the candidate concerns its one parent. A uniform witness rule must
+retain at least $2^n-1$ parents. Existence requires all $2^n$.
+These counts measure dependence on the supplied prohibitions. They
+do not count operations.
+
 **The internal P versus NP question stays open.** The tree and both
 tests come from the return law. No general costing rule has been
 derived.
@@ -785,6 +794,135 @@ comparison table and both indices change. This does not require the
 two possible witnesses to agree at their own entries. No general
 predicate has been identified with these literal questions.
 
+## What if all the requests are negative?
+
+The paper asks how the support of checking a candidate compares
+with that of obtaining one. In [the previous comparison](BranchCommonWitness.lean)
+the question stayed fixed and the context varied. Here the input that
+varies is the collection of prohibited entries. Both the entries and
+the trees on which they act already occur in the original return.
+
+Take a family of parents $L_d(R)$ with $d=2^n$, and consider their
+children $L_{2d}(R)$. The unit question at column $j$ is
+
+$$
+q_j(U)=(U\star(Q\star U))(e,j).
+$$
+
+A set of columns $B$ asks that every $q_j$ with $B(j)$ be absent.
+Write $\mathrm{avoids}(B,U)$ for this condition. A column has target
+$T_j$ given by the pairing calculation above. A hit says exactly
+$U^2=T_j$. [Every parent has a hit](BranchExclusions.lean), possibly
+at several columns. The relevant unit of comparison is the parent,
+up to table agreement. We count all its column names together.
+
+### What survives the crossing?
+
+[Take any definite, agreement-stable test $F$ of the parents](BranchExclusions.lean).
+Forbid the columns whose target is an eligible parent rejected by
+$F$. Each prohibition has a definite answer, including for targets
+outside this family. For every terminal $U$ we have
+
+$$
+\mathrm{avoids}(B_F,U)\quad\Longleftrightarrow\quad F(U^2).
+$$
+
+The forward direction uses a positive entry of the square. The reverse
+direction uses the uniqueness of its target. All roots of an accepted
+parent pass. Every parent lifts. Thus existence and recovery of a
+witness transfer in both directions.
+
+Given $U$, [take any column where $q_j(U)$ holds](BranchSingleAnswer.lean).
+For this family, checking the whole conjunction reduces to asking
+whether that column is forbidden. The conclusion applies to a single
+supplied candidate. Finding a hit and evaluating the prohibition can
+themselves require work.
+
+The [converse](BranchNegativeForm.lean) holds too. A definite,
+agreement-stable test of the children factors through the paired
+reading exactly when it can be presented by such simultaneous
+negative requirements with a single column sufficient at each
+candidate. A paired test descends to a definite question on parents,
+which supplies the forbidden columns. For the reverse implication,
+exchanging the two children leaves all the unit questions unchanged.
+
+This explains a limit of the shortcut. A clean return through the
+paired reading removes the final split, yet an arbitrary definite,
+agreement-stable question can remain one level earlier.
+
+### Which parents must be retained?
+
+Take a definite, agreement-stable collection $H$ of parents. Two
+inputs agree on $H$ when their prohibitions agree on every column
+whose target is a retained parent. Two names of the same parent can
+have different prohibitions on a general input. The single-column
+property is proved for the particular inputs above.
+
+A result depends only on $H$ if
+every such change outside $H$ preserves that result. For witness
+construction the **same rule** must return agreeing tables on those
+inputs. The rule is required to succeed whenever any candidate passes.
+Even on a negative input the output must be an eligible terminal.
+For decision the required result is invariance of the existence
+answer, with no bound on how it is obtained.
+
+| Required result | Exact condition on $H$ | Smallest number of parents |
+| --- | --- | --- |
+| [Check a supplied $U$](BranchAnswerSupport.lean) | $H$ includes $U^2$ | $1$ |
+| [Produce a witness on every positive input](BranchChoiceSupport.lean) | At most one parent is absent from $H$ | $2^n-1$ |
+| [Decide whether a witness exists](BranchAnswerSupport.lean) | Every parent is in $H$ | $2^n$ |
+
+For necessity, [start with every parent forbidden](BranchOneSurvivor.lean).
+Release any one omitted parent, changing all its column names
+together. The retained answers do not change. Existence changes, as
+does the answer on either child of that parent. If **two** parents
+are omitted, release just the first in one input and just the second
+in another. Both inputs have witnesses. No candidate works on both.
+This argument needs only inputs whose checks reduce to one column.
+
+For sufficiency, [construct one rule by power induction](BranchUniformChoice.lean).
+At a split a parent passes when at least one of its two roots passes.
+[Use the recovered orientation](BranchRootChoice.lean) to take the
+first root if it passes and the opposite root otherwise. The rule
+respects agreement of parents and of all answers at the given level.
+It also returns a terminal when all fail. Induction constructs the
+operation for *all* tests at that depth together.
+
+[Apply this rule first to the retained part](BranchRestrictedChoice.lean).
+If no retained parent works and one parent is missing, take the
+missing parent. On a positive input it must pass. With full support
+and no passing parent the same construction returns an arbitrary
+eligible parent. [Lift once](BranchChoiceSupport.lean) to obtain
+the candidate. In the case of one missing parent, the rule cannot
+certify its fallback from the retained answers alone.
+
+[Deleting one parent](BranchDeletion.lean) moves the last index into
+the vacated row when necessary. This gives an exact indexing by the
+predecessor of $2^n$. [Each complement of one parent](BranchSharpSupport.lean)
+is sufficient for construction and insufficient for decision. Every
+sufficient support for construction contains such a complement.
+At depth zero there is one parent, so no input information is needed
+for the choice. Starting two splits beyond **any** recovered depth,
+[one parent never suffices for construction](BranchSupportGap.lean).
+The proof exhibits two other parents by the two exchanges and supplies
+the unit itself as an example at each depth.
+
+### The scope of the comparison
+
+The lower bounds concern which changes in the input can affect an
+answer. They hold even for inputs with the single-column verification
+property. The positive constructions allow arbitrary prohibitions when
+their combined answer is definite on these terminals.
+
+The proof makes no assumption about how an input is supplied or how many
+answers one internal operation may combine. In particular a global
+dependence can coexist with a direct calculation. The passage from
+$F$ to $B_F$ can carry the entire cost of evaluating $F$. The theorem
+therefore leaves open whether the datum permits a direct construction
+for the variable family whenever verification has small intrinsic
+branching. A proof about retaining a fixed set of answers alone would
+not settle that question.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -999,16 +1137,16 @@ is available.
 
 For the family obtained by varying a common return, the proof now
 separates existence, common choice and preservation of every check.
-The remaining question is how the answer can be obtained as the
-parent and question vary. Neither a distinction count nor a search
-for a passing subtree proves the least branching required by all
-ways of obtaining that answer. External identifications remain separate.
+For variable prohibitions, the proof also identifies the full family
+of minimal supports under agreement of the retained entries.
+The least branching required across all ways of obtaining the
+answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 100 files add 213 theorems and no mathematical definitions. The
-general proof has 3,478 declarations, exactly the 3,266 in the locked
-selection plus 212 named theorems. The [closed example](BranchReturn.lean#L819)
+The 114 files add 235 theorems and no mathematical definitions. The
+general proof has 3,500 declarations, exactly the 3,266 in the locked
+selection plus 234 named theorems. The [closed example](BranchReturn.lean#L989)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -1027,7 +1165,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 165 files in a temporary directory under the
+The last command builds the 179 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

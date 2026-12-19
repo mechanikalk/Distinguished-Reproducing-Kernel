@@ -460,6 +460,83 @@ class Boundary(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Changed conclusion"):
                 check.validate(self.change(key, 2, changed), self.args, self.names)
 
+    def test_negative_columns_recover_every_earlier_question(self):
+        for theorem, rule in (("branch_target_cover", "branch_identify"),
+                              ("branch_exclusions", "branch_target_cover"),
+                              ("branch_exclusions", "branch_query_test"),
+                              ("branch_single_answer", "branch_query"),
+                              ("branch_negative_form", "branch_single_answer"),
+                              ("branch_negative_form", "branch_factor_test"),
+                              ("branch_negative_form", "branch_crossing")):
+            self.check_missing_link(theorem, rule)
+
+    def test_choice_rule_is_constructed_uniformly(self):
+        for theorem, rule in (("branch_orientation", "branch_section"),
+                              ("branch_root_choice", "branch_gate"),
+                              ("branch_root_choice", "branch_paired_reading"),
+                              ("branch_uniform_choice", "rpow_induct"),
+                              ("branch_uniform_choice", "branch_root_choice"),
+                              ("branch_uniform_choice", "branch_leaf_row")):
+            self.check_missing_link(theorem, rule)
+
+    def test_observing_one_parent_and_deciding_existence(self):
+        for theorem, rule in (("branch_table_test", "branch_binary_entry"),
+                              ("branch_one_survivor", "branch_table_test"),
+                              ("branch_one_survivor", "branch_single_answer"),
+                              ("branch_answer_support", "branch_earlier_answers"),
+                              ("branch_answer_support", "branch_one_survivor")):
+            self.check_missing_link(theorem, rule)
+
+    def test_two_positive_inputs_force_the_choice_bound(self):
+        for theorem, rule in (("branch_restricted_choice", "branch_restrict"),
+                              ("branch_restricted_choice", "branch_uniform_choice"),
+                              ("branch_choice_support", "branch_one_survivor"),
+                              ("branch_choice_support", "branch_restricted_choice"),
+                              ("branch_choice_support", "branch_orientation"),
+                              ("branch_choice_support", "branch_earlier_answers")):
+            self.check_missing_link(theorem, rule)
+
+    def test_complement_count_and_minimality_are_proved(self):
+        for theorem, rule in (("branch_cut_successor", "rc_injective"),
+                              ("branch_delete", "branch_cut_successor"),
+                              ("branch_omit", "branch_delete"),
+                              ("branch_omit", "branch_tables"),
+                              ("branch_sharp_support", "branch_omit"),
+                              ("branch_sharp_support", "branch_choice_support"),
+                              ("branch_sharp_support", "branch_answer_support"),
+                              ("complexity_return", "branch_sharp_support")):
+            self.check_missing_link(theorem, rule)
+
+    def test_support_is_independent_of_indexing(self):
+        for theorem, rule in (("branch_uniform_choice", "branch_tables"),
+                              ("branch_answer_support", "branch_uniform_choice"),
+                              ("branch_choice_support", "branch_delete"),
+                              ("branch_negative_form", "branch_decision")):
+            key = check.NS + theorem
+            edges = self.data[key][3] + [check.NS + rule]
+            with self.assertRaisesRegex(ValueError, "Support proof depends"):
+                check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_forbidden_columns_and_support_threshold_are_locked(self):
+        for key in (check.ENTRY, check.MODEL):
+            for pattern, value in ((r"single\s+m\s+R\s+\(forbid\s+d\s+R\s+F\)", "False"),
+                                   (r"compatible\s+d\s+m\s+R\s+H\s+↔\s+thin", "False → thin"),
+                                   (r"decidesOne\s+d\s+m\s+R\s+H\s+↔", "False ↔")):
+                sig, n = re.subn(pattern, value, self.data[key][2], count=1)
+                self.assertEqual(n, 1)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(key, 2, sig), self.args, self.names)
+
+    def test_strict_support_gap_has_inputs_at_every_depth(self):
+        for theorem, rule in (("branch_spare_parents", "branch_parent"),
+                              ("branch_spare_parents", "branch_crossing"),
+                              ("branch_support_gap", "branch_spare_parents"),
+                              ("branch_support_gap", "branch_unit_return"),
+                              ("branch_support_gap", "branch_double_depth"),
+                              ("branch_support_gap", "branch_sharp_support"),
+                              ("complexity_return", "branch_support_gap")):
+            self.check_missing_link(theorem, rule)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

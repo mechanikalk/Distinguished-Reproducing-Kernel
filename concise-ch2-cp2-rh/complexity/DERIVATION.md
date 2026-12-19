@@ -125,7 +125,19 @@ where the mathematical inputs enter.
 | [Shared witnesses for the literal return](BranchReturnChoice.lean) | The contact is taken on the product of the comparison table and the square of a terminal. The crossed product gives the literal return. Entry identification and cancellation force exactly the two roots of the square to pass. The paired reading detects precisely agreement of the two context parents. |
 | [Requested parent](BranchQuery.lean) | Whole-row return supplies a moved row. The recovered pairing exists for that row and the requested column. Pairing compatibility makes the target independent of all names. The crossed product and the entry level law force precisely this square. The direct occurrence test decides eligibility, including the zero case. |
 | [Uniform lift for requests](BranchQueryChoice.lean) | The recovered sum of two units and the section at depth one give a single lift before any comparison table, depth or question is supplied. Projection and the root law prove necessity and sufficiency. Equality of targets transfers every other literal answer to the reconstructed witness. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L819) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [Coverage and exclusions](BranchExclusions.lean) | Each parent supplies a positive unit-row contact. The target calculation places every such column at that same parent. The direct entry test and definiteness of the parent predicate decide each prohibition. The section at the doubled unit supplies the common orientation. |
+| [Choice at a split](BranchRootChoice.lean) | The literal disjunction defining the output reads the oriented root on acceptance and its opposite otherwise. The two-coordinate comparison exhausts the roots. This proves that existence under a parent is definite and that the chosen root passes whenever some root does. |
+| [Single-column check](BranchSingleAnswer.lean) and [negative representation](BranchNegativeForm.lean) | An actual contact always exists. For a prohibition derived from a parent test, each contact gives the same answer. The factorization theorem supplies the earlier test for any definite test descending through the pair. Choice at a split proves its definiteness. Conversely every literal unit question is invariant under exchange. |
+| [Choice for all tests](BranchUniformChoice.lean) | Power induction constructs one operation at the given depth, simultaneously for all parents and definite predicates. At the leaf use the parent. At a split apply the earlier operation to the existence test and then the two-root rule. Both stages transport agreement. No function choosing a witness separately for each input is supplied. |
+| [Earlier answers](BranchEarlierAnswers.lean) | For any collection of columns the prohibition on children reduces to absence of the corresponding contacts in the parent. The section proves the reverse implication for existence and definiteness. Agreement of the visible prohibitions preserves this test on the corresponding parents. |
+| [One survivor](BranchOneSurvivor.lean) | Use the negative representation of the always-failing question and of agreement with any given parent. The known unit contact rejects the first. Literal entry definiteness decides the second. Each input has a definite single-column verification. Outside the released parent even the supplied prohibitions coincide. |
+| [Checking and deciding](BranchAnswerSupport.lean) | Apply the two inputs above to each omitted parent. Its child changes answer and existence changes. The converse uses preservation at each retained parent. This proves the decision threshold even for single-column verification. |
+| [Restricted choice](BranchRestrictedChoice.lean) | Apply the uniform operation to the conjunction with the retained set and separately to its complement. The complement supplies the fallback. Agreement after restriction and the gate prove that output tables only depend on retained answers. If a passing parent was omitted it must agree with the fallback. |
+| [Choice threshold](BranchChoiceSupport.lean) | Two distinct omitted parents give two positive inputs with disjoint sets of witnesses and agreeing visible prohibitions. Even pairwise compatibility excludes this. Conversely the restricted operation followed by a lift supplies one rule for all inputs with a definite combined answer. |
+| [Deletion](BranchDeletion.lean) | Count successors split the initial interval into the preceding interval and its last row. Reassign that last row to the deleted row when needed. Saturation of the original index relation is unnecessary. The resulting index relation is total, onto and faithful for the complement. |
+| [Minimal supports](BranchSharpSupport.lean) | Test the complement of a proposed support by the uniform operation. If it is inhabited the operation returns a missing parent. If it is empty every parent is retained. The numerical count of the resulting complement enters only after the two support criteria are proved. |
+| [Other parents](BranchSpareParents.lean) and [strict gap](BranchSupportGap.lean) | At the next two splits, exchange a parent and separately exchange its predecessor and lift. Distinctness follows from the exchange and uniqueness of the predecessor. The sum of two units, the zero count, higher powers, successors, unit returns and the support tests are all produced in the derivation. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L989) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -273,6 +285,40 @@ The decision excludes the lift construction. The witness proof uses
 the lift and excludes the subtree search. Neither imports the earlier
 finite count of all terminal tables.
 
+The [simultaneous comparison](BranchReturn.lean#L696) introduces
+no proposition argument on the input side of the theorem. Its local
+predicates distinguish three levels of information.
+
+* `avoids B` and `free B` are the negative requirements on a child
+  and its parent. Binary means a definite combined answer at the
+  level being considered, together with invariance under agreement.
+  There is no inference from pointwise decidability of arbitrary
+  columns to decidability of a universal quantifier.
+* `single` includes a definite answer at each column, a contact for
+  each submitted candidate, and reduction of its entire check to
+  any contact. This is proved for every `forbid` used to show
+  necessity. The arbitrary parent test in the representation
+  theorem can be difficult to evaluate. Representability gives no
+  bound on evaluation of the prohibitions.
+* `seen` compares the column answers over a retained collection of
+  parents. `verifies`, `decides` and `constructs` ask what that
+  comparison entails. The domain of `decidesOne` and `compatible`
+  uses only the single-column inputs. The latter compares two
+  positive inputs and asks for one common witness. `thin` means that
+  all omitted parents agree. Its necessity is proved by actual
+  exclusions. Its sufficiency is proved by a rule which also returns
+  a terminal on negative inputs without promising success there.
+
+[The final clauses](BranchReturn.lean#L836) require no arbitrary
+predicate or retained collection to produce the gap. For every
+submitted candidate the singleton containing its square and the
+complement of that singleton are both definite. The proof constructs
+the depths and a unit example, including at the origin. The checker
+excludes terminal indexing and the earlier two-subtree decision
+theorem from both support criteria. The uniform selection operation
+uses its own power induction and may still inspect both children.
+Indexing occurs in the separate quantitative step.
+
 The [earlier iteration](../RHRepeatBranches.lean) and
 [axis count arithmetic](../RHWhole.lean) guided the comparison.
 Their extra imports and definitions are absent from this package.
@@ -287,9 +333,9 @@ It requires exact agreement with all 3,266 declarations of the selection
 closure, including the definitions of directions and views. Outside this
 closure it allows only the new named general theorems. It checks both
 complete root statements and rejects hidden changes to the conclusion.
-The reporting driver enables full printing for the two long conclusions
-and rejects any local statement containing an omission marker. The
-selection's own printed expressions retain the original settings.
+The reporting driver enables full printing for both roots and the
+support gap, and rejects any local statement containing an omission
+marker. The selection keeps its original printing settings.
 The model cannot introduce a path into the general proof.
 
 [The inventory](../verification/complexity/summary.json) names inherited
@@ -400,12 +446,11 @@ the information needed for choosing one witness from the information
 needed to check every submitted candidate. The two-sided return
 provides an example where those requirements agree exactly.
 
-The next unresolved comparison concerns obtaining a passing output
-as the parent and test vary beyond literal entries. For every requested
-two-sided entry, the pairing and the one fixed lift now suffice.
-Transitivity transports a given witness. Finding the first one for
-other tests remains open. The finite decision can inspect both
-subtrees. An argument that a task forces branching must also exclude
-direct readings that give the same answer, as the entry calculation
-already illustrates. No equivalence or separation of P and NP follows
-from the present information comparisons.
+For the variable family of simultaneous exclusions, the number
+of retained parents necessary for a single supplied candidate differs
+from the number necessary for a common construction rule. This is a
+statement about changing the input outside a fixed support. An
+operation on the whole input could depend on all those answers while
+combining them in a single return. What the datum forces about such
+operations is still open. No step identifies support cardinality with
+intrinsic computational cost or with an external complexity bound.

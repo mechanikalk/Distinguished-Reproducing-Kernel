@@ -42,7 +42,11 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchNested", "BranchSection", "BranchSolve", "BranchFill",
     "BranchCommonWitness", "BranchCheckSupport", "BranchContextChoice", "BranchChoiceDecision",
     "BranchChoicePin", "BranchSingleBlock", "BranchReturnChoice", "BranchQuery",
-    "BranchQueryChoice", "BranchReturn")]
+    "BranchQueryChoice",
+    "BranchExclusions", "BranchRootChoice", "BranchSingleAnswer", "BranchNegativeForm",
+    "BranchUniformChoice", "BranchEarlierAnswers", "BranchDeletion", "BranchOneSurvivor",
+    "BranchAnswerSupport", "BranchRestrictedChoice", "BranchChoiceSupport", "BranchSharpSupport",
+    "BranchSpareParents", "BranchSupportGap", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -75,6 +79,10 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_fill", "branch_fill_test", "branch_common_witness", "branch_check_support",
           "branch_context_choice", "branch_choice_decision", "branch_first_choice", "branch_single_block",
           "branch_return_choice", "branch_query", "branch_query_test", "branch_query_choice",
+          "branch_target_cover", "branch_orientation", "branch_exclusions", "branch_root_choice",
+          "branch_single_answer", "branch_negative_form", "branch_uniform_choice", "branch_earlier_answers",
+          "branch_table_test", "branch_one_survivor", "branch_answer_support", "branch_restricted_choice",
+          "branch_choice_support", "branch_sharp_support", "branch_spare_parents", "branch_support_gap",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -89,8 +97,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "b85581cb87587ffae730045152dbc05e9274758c08972703325d01480957654e",
-    MODEL: "13a317875e89c7b8a303733fb3be285e8f70613be966bb3068278011f45b9a8c",
+    ENTRY: "ba575db36e641cd1bef42ca34e4de528a627f1a67f1c26db08aea067e4306ebc",
+    MODEL: "9184fa058baafc90dec53cf0cf86bdc35dc9535541331f9141e1e160a4d90b4d",
 }
 
 
@@ -166,13 +174,13 @@ def driver(stage):
         "Missing constructed solution", "Missing complexity_return")
     marker = "  let (checked, generated) ← replay input\n"
     require(ENTRY + "]?" in script and script.count(marker) == 1, "Check audit hooks")
-    # Print the complete conclusions of both entry points. Keep the
+    # Print the complete conclusions of the two roots and the support gap. Keep the
     # locked selection's original rendering for bytewise comparisons.
     printer = "opt.setBool `pp.proofs true"
     require(script.count(printer) == 1, "Check statement printer")
     script = script.replace(printer, f"""
         let opt := opt.setBool `pp.proofs true
-        if n == `{ENTRY} || n == `{MODEL} then
+        if n == `{ENTRY} || n == `{MODEL} || n == `{NS}branch_support_gap then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -476,7 +484,44 @@ def validate(data, args, names):
         "branch_query_test": {"branch_query", "branch_occurs", "branch_change"},
         "branch_query_choice": {"branch_query", "branch_query_test", "branch_section",
                                 "branch_root_level", "branch_project", "branch_leaf"},
-        "complexity_return": {"branch_nested", "branch_section", "branch_solve",
+        "branch_target_cover": {"branch_query", "branch_identify"},
+        "branch_orientation": {"branch_section", "branch_leaf", "branch_project"},
+        "branch_exclusions": {"branch_target_cover", "branch_query", "branch_orientation",
+                              "branch_query_test", "branch_project", "branch_root_level"},
+        "branch_root_choice": {"branch_gate", "branch_orientation", "branch_crossing",
+                               "branch_paired_reading", "branch_lower_stable", "branch_root_level"},
+        "branch_single_answer": {"branch_exclusions", "branch_target_cover", "branch_query"},
+        "branch_negative_form": {"branch_factor_test", "branch_root_choice", "branch_exclusions",
+                                 "branch_single_answer", "branch_crossing", "branch_query"},
+        "branch_uniform_choice": {"rpow_induct", "branch_leaf_row", "branch_root_choice",
+                                  "branch_root_level", "branch_power_cancel"},
+        "branch_earlier_answers": {"branch_orientation", "branch_target_cover", "branch_query",
+                                   "branch_root_level", "branch_project", "branch_change"},
+        "branch_cut_successor": {"roc_gap", "rc_cases", "rc_injective", "rc_add_step"},
+        "branch_delete": {"branch_cut_successor", "branch_lower", "ro_total", "ro_strict"},
+        "branch_omit": {"branch_tables", "branch_lift", "branch_count", "branch_delete"},
+        "branch_table_test": {"branch_identify", "branch_binary_entry"},
+        "branch_one_survivor": {"branch_exclusions", "branch_table_test", "branch_single_answer"},
+        "branch_answer_support": {"branch_earlier_answers", "branch_one_survivor", "branch_project"},
+        "branch_restricted_choice": {"branch_restrict", "branch_gate", "branch_uniform_choice",
+                                     "branch_negate", "branch_change"},
+        "branch_choice_support": {"branch_one_survivor", "branch_restricted_choice",
+                                  "branch_orientation", "branch_earlier_answers"},
+        "branch_sharp_support": {"branch_answer_support", "branch_choice_support", "branch_table_test",
+                                 "branch_uniform_choice", "branch_negate", "branch_omit"},
+        "branch_double_depth": {"ad_right", "rpow_succ", "am_total"},
+        "branch_spare_parents": {"branch_orientation", "branch_parent", "branch_crossing",
+                                 "branch_project", "branch_root_level"},
+        "branch_support_gap": {"branch_double_depth", "branch_spare_parents", "branch_unit_return",
+                               "branch_answer_support", "branch_choice_support", "branch_table_test",
+                               "branch_sharp_support", "rpow_total"},
+        "complexity_return": {"branch_target_cover", "branch_orientation", "branch_exclusions",
+                              "branch_root_choice", "branch_single_answer", "branch_negative_form",
+                              "branch_uniform_choice", "branch_earlier_answers", "branch_table_test",
+                              "branch_one_survivor", "branch_answer_support", "branch_restricted_choice",
+                              "branch_choice_support", "branch_sharp_support", "branch_spare_parents",
+                              "branch_support_gap",
+                              "branch_nested", "branch_section", "branch_solve",
                               "branch_solve_depth", "branch_fill", "branch_fill_test",
                               "branch_common_witness", "branch_check_support", "branch_context_choice",
                               "branch_choice_decision", "branch_first_choice", "branch_single_block",
@@ -576,6 +621,19 @@ def validate(data, args, names):
             excluded.update(("branch_route", "branch_build", "branch_iterate"))
         require(not cone.intersection(NS + k for k in excluded),
                 "Choice proof uses a separate search or construction in " + name)
+    # The support bounds precede enumeration. Only the final numerical
+    # indexing of a complement calls the independent counting branch.
+    for name in ("branch_single_answer", "branch_negative_form", "branch_uniform_choice",
+                 "branch_earlier_answers", "branch_one_survivor", "branch_answer_support",
+                 "branch_restricted_choice", "branch_choice_support"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_join", "branch_count", "branch_tables", "branch_context_count",
+                    "branch_delete", "branch_omit", "branch_fold", "branch_cutoff",
+                    "branch_subtree", "branch_decision", "branch_choice_decision"}
+        if name not in ("branch_uniform_choice", "branch_restricted_choice", "branch_choice_support"):
+            excluded.add("branch_uniform_choice")
+        require(not cone.intersection(NS + k for k in excluded),
+                "Support proof depends on a separate search or enumeration in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)
