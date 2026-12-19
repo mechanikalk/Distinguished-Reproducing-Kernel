@@ -67,7 +67,7 @@ Swapping which sign is removed at the second power preserves the position entrie
 
 The remaining family exists before its spectral decomposition. The immediate scalar question is which new modes can arise while preserving the original readings. In the [seventh-power example](../hp-weight/SEVENTH.md), splitting the residual polynomial already requires resolving the cubic obstruction. A rank computation cannot supply the missing signed values.
 
-There is a second question about the global domain. The original two signs occur at the prime and again at its seventh power with different measured weights. Which pairings can survive identifying those modes across orders? An identification that keeps the unit and the action has to explain the discrepancy. The construction here takes place on one order at a time. A common completed space, a densely defined self-adjoint action on it, discreteness and the arithmetic correspondence with all zeta zeros including multiplicity remain to be proved.
+There is a second question about the global domain. The original two signs occur at the prime and again at its seventh power with different measured weights. The [mixed observation test](../hp-common/README.md) shows that locally represented readings at a common sign cannot preserve the original unit values and reverse across unequal repetition counts. It remains to derive which changes of scale are compatible with the action. The construction here takes place on one order at a time. A common completed space, a densely defined self-adjoint action on it, discreteness and the arithmetic correspondence with all zeta zeros including multiplicity remain to be proved.
 
 ## Verification
 

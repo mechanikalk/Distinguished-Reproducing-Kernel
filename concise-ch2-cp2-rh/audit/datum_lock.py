@@ -124,3 +124,4 @@ if __name__ == "__main__":
     saved("hp-repetition", ["hx_return"])
     saved("hp-aggregate", ["hy_return"])
     saved("hp-residual", ["hz_return"])
+    saved("hp-common", ["ha_return"])
