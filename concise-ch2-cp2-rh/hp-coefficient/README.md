@@ -71,15 +71,15 @@ Even when the two trace values agree, their coefficients can distinguish the ord
 
 ## Next comparison
 
-The [joint witness](HVFound.lean#L41) places the returning trial and the eigenstate on one graph. It does not yet identify the trial with the first slot of that state. The next test is to [lift that very trial](../hp-transport/HTLift.lean#L75) and recover it in the [observed family](../hp-return/HNExact.lean#L41).
+The [joint witness](HVFound.lean#L41) places the returning trial and the eigenstate on one graph. The [signed lift](../hp-weight/HWTrial.lean#L26) identifies that very trial inside the observed family.
 
-The [unit observation](../hp-midpoint/HMProbe.lean#L26) reads one slot. The [eigenstate](../hp-transport/HTEigen.lean#L26) has two. Write $m=\langle\Phi,\Phi\rangle$. If testing the slots separately forces equal masses, each signed state's weight should satisfy
+The [unit observation](../hp-midpoint/HMProbe.lean#L26) reads one slot. The [eigenstate](../hp-transport/HTEigen.lean#L26) has two. Write $m=\langle\Phi,\Phi\rangle$. [Testing the slots separately](../hp-weight/HWBalance.lean#L21) forces equal masses. Each signed state's weight satisfies
 
 $$
 w_\pm=\frac{vv^*}{2m}=\frac{v}{2t},\qquad t(w_\pm+w_\pm)=v .
 $$
 
-The example $p=1+i$ predicts weight $1/2$ for each sign. A case with unequal slot masses at a nonzero eigenvalue would defeat this argument. Even with the formula, counting returns along odd powers as independent states would require a comparison across orders.
+The [example](../hp-weight/HWExample.lean#L40) gives weight $1/2$ for each sign at $p=1+i$. Counting returns along odd powers as independent states still requires a comparison across orders.
 
 The [coordinate test](test_coordinates.py) measures both slots separately at 12 zeros and repeats each order one through nine times. The 60 odd repetitions reproduce the zero, with weight per sign divided by the number of repetitions. All 48 even repetitions miss it. This is evidence for a further comparison in Lean.
 
