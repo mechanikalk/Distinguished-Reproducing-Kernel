@@ -1355,6 +1355,56 @@ class Boundary(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Changed conclusion"):
                     check.validate(self.change(root, 2, changed), self.args, self.names)
 
+    def test_each_first_reading_has_a_least_remaining_depth(self):
+        for rule in ("branch_span_mask", "branch_span_decision", "branch_negate"):
+            self.check_missing_link("branch_residual_test", rule)
+        for rule in ("branch_span_least", "branch_span_depth"):
+            self.check_missing_link("branch_residual_minimum", rule)
+        for rule in ("branch_residual_test", "branch_residual_minimum",
+                     "branch_span_value", "branch_local_resolve", "branch_uniform_choice"):
+            self.check_missing_link("branch_residual_value", rule)
+
+    def test_task_and_all_task_composition(self):
+        for rule in ("branch_residual_pin", "branch_span_product", "branch_residual_compose"):
+            self.check_missing_link("branch_residual_replace", rule)
+        self.check_missing_link("branch_residual_compose", "branch_span_compare")
+        self.check_missing_link("branch_residual_chain", "branch_residual_trans")
+        for rule in ("branch_span_product", "branch_span_compare", "branch_residual_replace"):
+            self.check_missing_link("branch_residual_pack", rule)
+        for rule in ("branch_residual_chain", "branch_residual_pack", "branch_span_zero"):
+            self.check_missing_link("branch_residual_routes", rule)
+        self.check_missing_link("branch_residual_outcome", "branch_residual_routes")
+        for name in ("branch_residual_routes", "branch_residual_chain", "branch_residual_step"):
+            used = check.lock.closure(self.data, check.NS + name)
+            for rule in ("branch_span_archive", "branch_prefix_cuts", "branch_residual_minimum",
+                         "branch_fiber_trace", "branch_history", "branch_residual_all"):
+                self.assertNotIn(check.NS + rule, used)
+
+    def test_the_pair_and_supplied_comparison_have_suppliers(self):
+        for rule in ("branch_project", "branch_span_repair", "branch_paired_reading"):
+            self.check_missing_link("branch_residual_pair", rule)
+        for rule in ("branch_residual_pair", "branch_residual_compose", "branch_cut_successor"):
+            self.check_missing_link("branch_residual_step", rule)
+        for rule in ("branch_residual_replace", "branch_span_supplied", "branch_uniform_choice"):
+            self.check_missing_link("branch_residual_all", rule)
+        for rule in ("branch_residual_start", "branch_residual_value", "branch_residual_outcome",
+                     "branch_residual_all", "branch_span_return", "branch_residual_step"):
+            self.check_missing_link("branch_residual_return", rule)
+        self.check_missing_link("complexity_return", "branch_residual_return")
+
+    def test_remaining_depth_conclusions_and_quantifiers_are_locked(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"replaces\s+t\s+d\s+R\s+Y\s+Z\s+i\s+↔",
+                            r"chain\s+\(offsets\s+t\s+d\s+R\s+m\s+S\s+V\)\s+Y\s+Z\s+i\s+↔",
+                            r"reaches\s+t\s+d\s+R\s+m\s+S\s+V\s+Y\s+\(replaces",
+                            r"universalAt\s+t\s+d\s+R\s+Y\s+b\s+↔",
+                            r"remaining\s+t\s+d\s+R\s+m\s+S\s+V\s+\(across\s+Y\)\s+j",
+                            r"outcome\s+t\s+d\s+R\s+m\s+S\s+V\s+\(squareOf\s+Y\)\s+j"):
+                changed, count = re.subn(pattern, r"False → \g<0>", self.data[root][2], count=1)
+                self.assertEqual(count, 1)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

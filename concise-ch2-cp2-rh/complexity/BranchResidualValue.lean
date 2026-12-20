@@ -1,0 +1,137 @@
+import BranchResidualMinimum
+
+set_option autoImplicit false
+set_option genInjectivity false
+
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane Generation
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Concise.NativeIncidencePlane (Origin)
+
+variable {X : Type} {Q M D P R S T : X → X → Prop}
+variable {K L : X → X → X → Prop} {e o f a b c d n t u v x y z : X}
+
+variable {A B U V W : X → X → Prop} {i j k m : X}
+variable {F G H : (X → X → Prop) → Prop} {l p q h : X}
+variable {Y Z C E : X → X → Prop}
+
+/-- All finite resolutions, input and candidate levels and the
+    initial upper bound come from the same marked solution. -/
+theorem branch_residual_value (w : rw_marked Q e o f M D P) (ee : Q e e)
+    (back : ∀ i j, Q i j ↔ Links L i j)
+    (face : ∀ t u, IntrinsicSum Q t u o ↔ ∀ x, Links K t x ↔ Q u x)
+    (sq : ∀ i j, ReadThrough Q (Links K) (Links K) i j ↔ Q i j)
+    (miss : ¬ Links K e e)
+    (turn : ∃ I, SameViews Q I ∧ ∀ i j, ReadThrough Q I I i j ↔ Links K i j) :
+    let equal := fun A B : X → X → Prop => ∀ i j, A i j ↔ B i j
+    let move := fun (A : X → X → Prop) i j => ∀ k, A i k ↔ Q j k
+    let stage := fun d x T => SameViews Q T ∧ ∃ a, move T e a ∧ rpow_at Q e o a d x
+    let level := fun d R T => SameViews Q R ∧ ∃ x, move R e x ∧ stage d x T
+    let stable := fun F : (X → X → Prop) → Prop => ∀ U V, equal U V → (F U ↔ F V)
+    let binary := fun d R (F : (X → X → Prop) → Prop) =>
+      stable F ∧ ∀ U, level d R U → F U ∨ ¬ F U
+    let sameOn := fun d R (F G : (X → X → Prop) → Prop) =>
+      ∀ U, level d R U → (F U ↔ G U)
+    let admissibleAnswers := fun m S (H : (X → X → Prop) → Prop) =>
+      (∀ A B, level m S A → equal A B → (H A ↔ H B)) ∧
+      ∀ A, level m S A → H A ∨ ¬ H A
+    let legal := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) =>
+      (∀ F, binary d R F → admissibleAnswers m S (V F)) ∧
+      ∀ F G, binary d R F → binary d R G → sameOn d R F G → sameOn m S (V F) (V G)
+    let finds := fun d R (P : (X → X → Prop) → Prop) => ∃ U, level d R U ∧ P U
+    let indexed := fun d (F : (X → X → Prop) → Prop) =>
+      ∃ I : X → (X → X → Prop) → Prop,
+        (∀ i, rc_count Q e o i → ro_less Q e o i d → ∃ U, I i U) ∧
+        (∀ U, F U ↔ ∃ i, I i U) ∧
+        ∀ i U, I i U → rc_count Q e o i ∧ ro_less Q e o i d ∧
+          ∀ j V, I j V → (SameRow Q i j ↔ equal U V)
+    let hitsWithin := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) b =>
+      ∃ T : (X → X → Prop) → Prop, (∀ A, T A → level m S A) ∧
+        (∀ F, binary d R F → finds m S (V F) → ∃ A, T A ∧ V F A) ∧
+        ∃ k, rc_count Q e o k ∧ ¬ ro_less Q e o b k ∧ indexed k T
+    let fits := fun d R b (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+      ∀ F, binary d R F → level b Q (W F)
+    let visible := fun d R (W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+      ∀ F G, binary d R F → binary d R G → sameOn d R F G → equal (W F) (W G)
+    let common := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) (Y : (((X → X → Prop) → Prop) → X → X → Prop)) F A =>
+      ∀ G, binary d R G → equal (Y F) (Y G) → finds m S (V G) → V G A
+    let shared := fun d R m S V Y =>
+      ∀ F, binary d R F → ∃ A, level m S A ∧ common d R m S V Y F A
+    let via := fun d R m S V b =>
+      ∃ Y, fits d R b Y ∧ visible d R Y ∧ shared d R m S V Y
+    let together := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop)))
+        (Y Z : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+      ∀ F, binary d R F → ∃ U, level m S U ∧ ∀ G, binary d R G →
+        equal (Y F) (Y G) → equal (Z F) (Z G) → finds m S (V G) → V G U
+    let after := fun d R m S V Y c =>
+      ∃ Z, fits d R c Z ∧ visible d R Z ∧ together d R m S V Y Z
+    let joint := fun d R m S V b c =>
+      ∃ Y, fits d R b Y ∧ visible d R Y ∧ after d R m S V Y c
+    let restricted := fun (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop)))
+        (Y : (((X → X → Prop) → Prop) → X → X → Prop)) A F U =>
+      equal A (Y F) ∧ V F U
+    let perValue := fun d R m S V b Y c =>
+      ∀ A, level b Q A → hitsWithin d R m S (restricted V Y A) c
+    let derives := fun d R (Y Z : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+      ∀ F G, binary d R F → binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G)
+    let serial := fun d R m S V b c =>
+      ∃ Y Z, fits d R b Y ∧ visible d R Y ∧ fits d R c Z ∧
+        derives d R Y Z ∧ shared d R m S V Z
+    let minimum := fun d R m S V l => rc_count Q e o l ∧
+      ∀ b, rc_count Q e o b → (hitsWithin d R m S V b ↔ ¬ ro_less Q e o b l)
+    let depth := fun t l r => rc_count Q e o r ∧
+      ∀ i b, rpow_at Q e o t i b → (¬ ro_less Q e o b l ↔ ¬ ro_less Q e o i r)
+    let interfaces := fun t d R m S V r =>
+      (∀ i b, rpow_at Q e o t i b →
+        (via d R m S V b ↔ ¬ ro_less Q e o i r)) ∧
+      ∀ i b j c, rpow_at Q e o t i b → rpow_at Q e o t j c →
+        (serial d R m S V b c ↔ ¬ ro_less Q e o i r ∧ ¬ ro_less Q e o j r) ∧
+        (∀ Y, fits d R b Y → visible d R Y →
+          (after d R m S V Y c ↔ perValue d R m S V b Y c)) ∧
+        ∀ h, IntrinsicSum Q i j h →
+          (joint d R m S V b c ↔ ¬ ro_less Q e o h r) ∧
+          (¬ ro_less Q e o h r ↔
+            ∃ Y, fits d R b Y ∧ visible d R Y ∧ perValue d R m S V b Y c)
+    let measured := fun t d R m S V l r =>
+      minimum d R m S V l ∧ depth t l r ∧ interfaces t d R m S V r ∧
+      (∀ k, minimum d R m S V k → SameRow Q l k) ∧
+      ∀ h, depth t l h → SameRow Q r h
+    let loss := fun t d R m S V Y j =>
+      ∀ k u, rpow_at Q e o t k u →
+        (after d R m S V Y u ↔ ¬ ro_less Q e o k j)
+    let remaining := fun t d R m S V Y j =>
+      rc_count Q e o j ∧ loss t d R m S V Y j
+    let available := fun t d R Y => ∃ i b,
+      rpow_at Q e o t i b ∧ fits d R b Y ∧ visible d R Y
+    ∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ R, SameViews Q R →
+      ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S → ∀ V, legal d R m S V →
+        ∃ l r, measured t d R m S V l r ∧ ∀ Y, available t d R Y →
+          ∃ j, remaining t d R m S V Y j ∧ ¬ ro_less Q e o r j := by
+  intro equal move stage level stable binary sameOn admissibleAnswers legal finds
+  intro indexed hitsWithin fits visible common shared via together after joint
+  intro restricted perValue derives serial minimum depth interfaces measured loss remaining
+  intro available
+  intro t n d two power R r a m size S s V ok
+  have ht := an_sum_axis w am_unit am_unit two
+  have hm := (branch_power_cancel w two size).1
+  obtain ⟨z,_,count,_⟩ := rpow_total w ht (branch_power_cancel w two power).1
+  obtain ⟨l,h,found,_⟩ := (branch_span_value w ee back face sq miss turn t n d z
+    two power count R r a m size S s).2 V ok
+  obtain ⟨M,book⟩ := branch_span_archive w ee t n d z two power count R r
+  have input := branch_local_resolve w ee back face sq miss turn t d z two count R M book
+  obtain ⟨p,_,more,_⟩ := rpow_total w ht hm
+  obtain ⟨N,out⟩ := branch_span_archive w ee t a m p two size more S s
+  have candidates := branch_local_resolve w ee back face sq miss turn t m p two more S N out
+  have idx := branch_index_level w ee t a m two size S s
+  obtain ⟨pick,select⟩ := branch_uniform_choice w ee back face sq miss turn t a m two size
+  refine ⟨l,h,found,?_⟩
+  rintro Y ⟨i,b,first,fit,see⟩
+  obtain ⟨choose,scan⟩ := branch_uniform_choice w ee back face sq miss turn t i b two first
+  exact branch_residual_minimum w t d R m S V h two found.2.1.1 found.2.2.1 i b first
+    Y fit see (branch_residual_test w ee d R input m S s hm idx candidates pick select
+      V ok b choose scan Y fit see)
+
+#print axioms branch_residual_value
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH

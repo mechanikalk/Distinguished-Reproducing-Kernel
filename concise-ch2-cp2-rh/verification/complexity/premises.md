@@ -1,6 +1,6 @@
 # Complexity proof inventory
 
-The replay covers 561 local theorems and 0 other local declarations. Local names omit `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH.`. Ancestor namespaces use their last component.
+The replay covers 577 local theorems and 0 other local declarations. Local names omit `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH.`. Ancestor namespaces use their last component.
 
 Each path follows direct references in types and proof terms from the nearest root. A path establishes reachability. To see which premises remain, read the complete root statements, including implications inside the conclusions. Lean checks the arguments supplied at each application during replay.
 
@@ -9,7 +9,7 @@ Binder numbers follow the outer quantifiers and arrows in order. Bold names mark
 ## Datum entry `complexity_return`
 
 - **Outer binders**  1. `X`, 2. `Q`, 3. **`given`** (`And`)
-- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `Concise.ContactInput.observe`, `Profile.Bridge`, `branch_across_product`, `branch_across_size`, `branch_adaptive_return`, `branch_additive`, `branch_after_pair`, `branch_agree`, `branch_all_answers`, `branch_alternatives`, `branch_answer_capacity`, `branch_answer_image`, `branch_answer_support`, `branch_append_bit`, `branch_append_mark`, `branch_axis`, `branch_binary`, `branch_binary_entry`, `branch_bottom`, `branch_bound_add`, `branch_bounds`, `branch_build`, `branch_bundle_support`, `branch_calibration`, `branch_carrier_test`, `branch_cell`, `branch_certificate_depth`, `branch_chain_marks`, `branch_chain_outputs`, `branch_check_depth`, `branch_check_difference`, `branch_check_opposite`, `branch_check_path`, `branch_check_record`, `branch_check_support`, `branch_choice_decision`, `branch_choice_support`, `branch_combine`, `branch_combine_return`, `branch_combine_sound`, `branch_common`, `branch_common_check`, `branch_common_witness`, `branch_compare`, `branch_compare_inputs`, `branch_compatible`, `branch_composition`, `branch_consensus`, `branch_context`, `branch_context_choice`, `branch_context_count`, `branch_cover_lower`, `branch_cross_product`, `branch_crossing`, `branch_cutoff`, `branch_decision`, `branch_depth_order`, `branch_descent`, `branch_detector_size`, `branch_diagonal_product`, `branch_different`, `branch_direct_pair`, `branch_direct_return`, `branch_direct_step`, `branch_disjoint_inputs`, `branch_displacement`, `branch_distinct_images`, `branch_distinguish`, `branch_double_range`, `branch_earlier_answers`, `branch_edge`, `branch_edge_depth`, `branch_edge_measure`, `branch_empty_agreement`, `branch_empty_fixed`, `branch_erasure`, `branch_exact_return`, `branch_examples`, `branch_exchange`, `branch_exchange_test`, `branch_exclusions`, `branch_expand_layers`, `branch_extend_support`, `branch_extract`, `branch_faces`, `branch_factor`, `branch_factor_count`, `branch_factor_test`, `branch_factorization`, `branch_faithful`, `branch_fiber_all`, `branch_fiber_book`, `branch_fiber_boolean`, `branch_fiber_check`, `branch_fiber_collision`, `branch_fiber_common`, `branch_fiber_compare`, `branch_fiber_criterion`, `branch_fiber_cross`, `branch_fiber_decode`, `branch_fiber_exact`, `branch_fiber_examples`, `branch_fiber_extend`, `branch_fiber_indexed`, `branch_fiber_member`, `branch_fiber_opposite`, `branch_fiber_pair`, `branch_fiber_path`, `branch_fiber_post`, `branch_fiber_protect`, `branch_fiber_rates`, `branch_fiber_restrict`, `branch_fiber_return`, `branch_fiber_separation`, `branch_fiber_sharp`, `branch_fiber_split`, `branch_fiber_trace`, `branch_fiber_transfer`, `branch_fiber_uniform`, `branch_fiber_universal`, `branch_fiber_verify`, `branch_fill`, `branch_fill_test`, `branch_first_choice`, `branch_fix_parent`, `branch_fixed_bit`, `branch_fixed_coordinate`, `branch_fold`, `branch_fold_sound`, `branch_follow`, `branch_follow_depth`, `branch_four`, `branch_fresh_agreement`, `branch_fresh_depth`, `branch_fresh_history`, `branch_fresh_include`, `branch_fresh_pull`, `branch_fresh_reduce`, `branch_fresh_return`, `branch_fresh_stock`, `branch_fresh_stop`, `branch_fresh_total`, `branch_front`, `branch_full_capacity`, `branch_full_layers`, `branch_full_opposite`, `branch_full_subset`, `branch_growth`, `branch_history`, `branch_history_size`, `branch_identify`, `branch_image_relation`, `branch_included_rows`, `branch_index_bundle`, `branch_index_level`, `branch_index_output`, `branch_input_chain`, `branch_insert`, `branch_interface`, `branch_interleaved_return`, `branch_involution`, `branch_join_append`, `branch_join_bundle`, `branch_join_exact`, `branch_join_lower`, `branch_join_read`, `branch_join_row`, `branch_join_support`, `branch_join_two`, `branch_joined_read`, `branch_joined_views`, `branch_kept_contact`, `branch_known_check`, `branch_last_read`, `branch_leaf`, `branch_leaf_test`, `branch_level`, `branch_lift_output`, `branch_live_join`, `branch_live_product`, `branch_local_agreement`, `branch_local_archive`, `branch_local_combine`, `branch_local_exact`, `branch_local_extend`, `branch_local_fix`, `branch_local_forget`, `branch_local_history`, `branch_local_interval`, `branch_local_join`, `branch_local_lift`, `branch_local_probe`, `branch_local_question`, `branch_local_reduce`, `branch_local_relax`, `branch_local_resolve`, `branch_local_return`, `branch_local_route`, `branch_local_scan`, `branch_local_sides`, `branch_local_start`, `branch_local_store`, `branch_magnitude`, `branch_magnitude_product`, `branch_mark_return`, `branch_marks`, `branch_marks_move`, `branch_match`, `branch_minimal`, `branch_mirror`, `branch_named_return`, `branch_negative_form`, `branch_nested`, `branch_nested_inputs`, `branch_new_factor`, `branch_occurs`, `branch_omitted_support`, `branch_one_bit`, `branch_one_survivor`, `branch_orientation`, `branch_output_witness`, `branch_overlap_example`, `branch_overlay_agreement`, `branch_overlay_cells`, `branch_overlay_local_cells`, `branch_overlay_return`, `branch_overlay_support`, `branch_paired_capacity`, `branch_paired_reading`, `branch_paired_section`, `branch_paired_unit`, `branch_partial_witness`, `branch_period`, `branch_positive_unique`, `branch_prefix_complete`, `branch_prefix_cuts`, `branch_prefix_loss`, `branch_prefix_order`, `branch_prefix_pair`, `branch_prefix_return`, `branch_product_contact`, `branch_project`, `branch_protect_record`, `branch_query`, `branch_query_choice`, `branch_query_test`, `branch_question_depth`, `branch_questions_restrict`, `branch_read_empty`, `branch_read_power`, `branch_reciprocal`, `branch_record_bundle`, `branch_record_next`, `branch_reflection`, `branch_relative`, `branch_relative_join`, `branch_repeatable`, `branch_report`, `branch_report_exchange`, `branch_report_fork`, `branch_report_return`, `branch_report_size`, `branch_reproduce`, `branch_required_reads`, `branch_restored`, `branch_restricted_choice`, `branch_return_choice`, `branch_return_support`, `branch_reuse_bundle`, `branch_reverse_scale`, `branch_reversible`, `branch_root_choice`, `branch_route`, `branch_run_all`, `branch_run_append`, `branch_run_bound`, `branch_run_bundle`, `branch_run_check`, `branch_run_decision`, `branch_run_equal`, `branch_run_gate`, `branch_run_leaf`, `branch_run_lower`, `branch_run_nonconstant`, `branch_run_one`, `branch_run_route`, `branch_run_row`, `branch_run_scan`, `branch_run_split`, `branch_run_support`, `branch_run_walk`, `branch_scan_cross`, `branch_scan_failure`, `branch_scan_prefix`, `branch_scan_report`, `branch_scan_return`, `branch_scan_support`, `branch_scan_witness`, `branch_section`, `branch_selector_size`, `branch_separation`, `branch_set_answer`, `branch_shared_probe`, `branch_shared_return`, `branch_sharp_support`, `branch_short_layer`, `branch_shuffle`, `branch_sign_output`, `branch_single_answer`, `branch_single_block`, `branch_size_mono`, `branch_slot_apply`, `branch_slot_check`, `branch_slot_choose`, `branch_slot_compose`, `branch_slot_constant`, `branch_slot_depth`, `branch_slot_direct`, `branch_slot_exact`, `branch_slot_fill`, `branch_slot_image`, `branch_slot_list`, `branch_slot_minimum`, `branch_slot_necessary`, `branch_slot_pad`, `branch_slot_parent`, `branch_slot_pinned`, `branch_slot_place`, `branch_slot_pull`, `branch_slot_read`, `branch_slot_return`, `branch_slot_set`, `branch_slot_single`, `branch_slot_supplied`, `branch_slot_threshold`, `branch_slot_zero`, `branch_solve`, `branch_solve_depth`, `branch_span_archive`, `branch_span_bit`, `branch_span_capacity`, `branch_span_choice`, `branch_span_compare`, `branch_span_conditional`, `branch_span_count`, `branch_span_decision`, `branch_span_depth`, `branch_span_exact`, `branch_span_hit`, `branch_span_interfaces`, `branch_span_joint`, `branch_span_least`, `branch_span_loss`, `branch_span_mask`, `branch_span_members`, `branch_span_minimum`, `branch_span_parallel`, `branch_span_patch`, `branch_span_product`, `branch_span_recode`, `branch_span_repair`, `branch_span_return`, `branch_span_rows`, `branch_span_select`, `branch_span_serial`, `branch_span_slice`, `branch_span_step`, `branch_span_subset`, `branch_span_supplied`, `branch_span_tag`, `branch_span_transfer`, `branch_span_value`, `branch_span_zero`, `branch_spare_parents`, `branch_subtree`, `branch_successor`, `branch_supplied_cells`, `branch_support`, `branch_support_count`, `branch_support_gap`, `branch_support_prefix`, `branch_switch`, `branch_table_read`, `branch_table_switch`, `branch_table_test`, `branch_target_cover`, `branch_test_difference`, `branch_test_pair`, `branch_through`, `branch_transitive`, `branch_transport`, `branch_turn`, `branch_two_coordinates`, `branch_two_halves`, `branch_two_questions`, `branch_uniform_check`, `branch_uniform_choice`, `branch_unit`, `branch_unit_bit`, `branch_unit_return`, `branch_unit_scale`, `branch_verification_return`, `branch_visible_entry`, `branch_visited`, `branch_walk`, `branch_walk_joins`, `branch_walk_layers`, `branch_walk_product`, `branch_walk_reads`, `branch_weight`, `branch_wire_agreement`, `branch_wire_allow`, `branch_wire_binary`, `branch_wire_bit`, `branch_wire_capacity`, `branch_wire_close`, `branch_wire_cost`, `branch_wire_digits`, `branch_wire_exact`, `branch_wire_execute`, `branch_wire_full`, `branch_wire_gap`, `branch_wire_history`, `branch_wire_inherit`, `branch_wire_joined`, `branch_wire_joint`, `branch_wire_lower`, `branch_wire_mask`, `branch_wire_necessary`, `branch_wire_pair`, `branch_wire_price`, `branch_wire_read`, `branch_wire_recode`, `branch_wire_recover`, `branch_wire_relay`, `branch_wire_return`, `branch_wire_run`, `branch_wire_secure`, `branch_wire_select`, `branch_wire_size`, `branch_wire_stable`, `branch_wire_transfer`, `branch_wire_two`, `branch_wire_upper`, `branch_witness`, `branch_witness_return`, `polar_select`, `Joint.ac_compact`, `Joint.ac_partner`, `Joint.ah_coordinates`, `Joint.au_criterion`, `Joint.au_fixed`, `Joint.au_solution`, `Joint.hs_common_unit`, `Joint.hs_dual`, `Joint.hs_face_order`, `Joint.hs_member_rule`, `Joint.pmx_map`, `Joint.ra_origin`, `Joint.rax_solution_iff`, `Joint.rgc_eval`, `Joint.rgc_partner`, `Joint.rw_grid`, `Joint.rw_marked`, `Joint.rw_step`, `Joint.sx_quiet`, `Contact.Agree`, `Contact.Row`, `Exists.casesOn`, `Exists.intro`, `Iff.mp`
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `Concise.ContactInput.observe`, `Profile.Bridge`, `branch_across_product`, `branch_across_size`, `branch_adaptive_return`, `branch_additive`, `branch_after_pair`, `branch_agree`, `branch_all_answers`, `branch_alternatives`, `branch_answer_capacity`, `branch_answer_image`, `branch_answer_support`, `branch_append_bit`, `branch_append_mark`, `branch_axis`, `branch_binary`, `branch_binary_entry`, `branch_bottom`, `branch_bound_add`, `branch_bounds`, `branch_build`, `branch_bundle_support`, `branch_calibration`, `branch_carrier_test`, `branch_cell`, `branch_certificate_depth`, `branch_chain_marks`, `branch_chain_outputs`, `branch_check_depth`, `branch_check_difference`, `branch_check_opposite`, `branch_check_path`, `branch_check_record`, `branch_check_support`, `branch_choice_decision`, `branch_choice_support`, `branch_combine`, `branch_combine_return`, `branch_combine_sound`, `branch_common`, `branch_common_check`, `branch_common_witness`, `branch_compare`, `branch_compare_inputs`, `branch_compatible`, `branch_composition`, `branch_consensus`, `branch_context`, `branch_context_choice`, `branch_context_count`, `branch_cover_lower`, `branch_cross_product`, `branch_crossing`, `branch_cutoff`, `branch_decision`, `branch_depth_order`, `branch_descent`, `branch_detector_size`, `branch_diagonal_product`, `branch_different`, `branch_direct_pair`, `branch_direct_return`, `branch_direct_step`, `branch_disjoint_inputs`, `branch_displacement`, `branch_distinct_images`, `branch_distinguish`, `branch_double_range`, `branch_earlier_answers`, `branch_edge`, `branch_edge_depth`, `branch_edge_measure`, `branch_empty_agreement`, `branch_empty_fixed`, `branch_erasure`, `branch_exact_return`, `branch_examples`, `branch_exchange`, `branch_exchange_test`, `branch_exclusions`, `branch_expand_layers`, `branch_extend_support`, `branch_extract`, `branch_faces`, `branch_factor`, `branch_factor_count`, `branch_factor_test`, `branch_factorization`, `branch_faithful`, `branch_fiber_all`, `branch_fiber_book`, `branch_fiber_boolean`, `branch_fiber_check`, `branch_fiber_collision`, `branch_fiber_common`, `branch_fiber_compare`, `branch_fiber_criterion`, `branch_fiber_cross`, `branch_fiber_decode`, `branch_fiber_exact`, `branch_fiber_examples`, `branch_fiber_extend`, `branch_fiber_indexed`, `branch_fiber_member`, `branch_fiber_opposite`, `branch_fiber_pair`, `branch_fiber_path`, `branch_fiber_post`, `branch_fiber_protect`, `branch_fiber_rates`, `branch_fiber_restrict`, `branch_fiber_return`, `branch_fiber_separation`, `branch_fiber_sharp`, `branch_fiber_split`, `branch_fiber_trace`, `branch_fiber_transfer`, `branch_fiber_uniform`, `branch_fiber_universal`, `branch_fiber_verify`, `branch_fill`, `branch_fill_test`, `branch_first_choice`, `branch_fix_parent`, `branch_fixed_bit`, `branch_fixed_coordinate`, `branch_fold`, `branch_fold_sound`, `branch_follow`, `branch_follow_depth`, `branch_four`, `branch_fresh_agreement`, `branch_fresh_depth`, `branch_fresh_history`, `branch_fresh_include`, `branch_fresh_pull`, `branch_fresh_reduce`, `branch_fresh_return`, `branch_fresh_stock`, `branch_fresh_stop`, `branch_fresh_total`, `branch_front`, `branch_full_capacity`, `branch_full_layers`, `branch_full_opposite`, `branch_full_subset`, `branch_growth`, `branch_history`, `branch_history_size`, `branch_identify`, `branch_image_relation`, `branch_included_rows`, `branch_index_bundle`, `branch_index_level`, `branch_index_output`, `branch_input_chain`, `branch_insert`, `branch_interface`, `branch_interleaved_return`, `branch_involution`, `branch_join_append`, `branch_join_bundle`, `branch_join_exact`, `branch_join_lower`, `branch_join_read`, `branch_join_row`, `branch_join_support`, `branch_join_two`, `branch_joined_read`, `branch_joined_views`, `branch_kept_contact`, `branch_known_check`, `branch_last_read`, `branch_leaf`, `branch_leaf_test`, `branch_level`, `branch_lift_output`, `branch_live_join`, `branch_live_product`, `branch_local_agreement`, `branch_local_archive`, `branch_local_combine`, `branch_local_exact`, `branch_local_extend`, `branch_local_fix`, `branch_local_forget`, `branch_local_history`, `branch_local_interval`, `branch_local_join`, `branch_local_lift`, `branch_local_probe`, `branch_local_question`, `branch_local_reduce`, `branch_local_relax`, `branch_local_resolve`, `branch_local_return`, `branch_local_route`, `branch_local_scan`, `branch_local_sides`, `branch_local_start`, `branch_local_store`, `branch_magnitude`, `branch_magnitude_product`, `branch_mark_return`, `branch_marks`, `branch_marks_move`, `branch_match`, `branch_minimal`, `branch_mirror`, `branch_named_return`, `branch_negative_form`, `branch_nested`, `branch_nested_inputs`, `branch_new_factor`, `branch_occurs`, `branch_omitted_support`, `branch_one_bit`, `branch_one_survivor`, `branch_orientation`, `branch_output_witness`, `branch_overlap_example`, `branch_overlay_agreement`, `branch_overlay_cells`, `branch_overlay_local_cells`, `branch_overlay_return`, `branch_overlay_support`, `branch_paired_capacity`, `branch_paired_reading`, `branch_paired_section`, `branch_paired_unit`, `branch_partial_witness`, `branch_period`, `branch_positive_unique`, `branch_prefix_complete`, `branch_prefix_cuts`, `branch_prefix_loss`, `branch_prefix_order`, `branch_prefix_pair`, `branch_prefix_return`, `branch_product_contact`, `branch_project`, `branch_protect_record`, `branch_query`, `branch_query_choice`, `branch_query_test`, `branch_question_depth`, `branch_questions_restrict`, `branch_read_empty`, `branch_read_power`, `branch_reciprocal`, `branch_record_bundle`, `branch_record_next`, `branch_reflection`, `branch_relative`, `branch_relative_join`, `branch_repeatable`, `branch_report`, `branch_report_exchange`, `branch_report_fork`, `branch_report_return`, `branch_report_size`, `branch_reproduce`, `branch_required_reads`, `branch_residual_all`, `branch_residual_chain`, `branch_residual_compose`, `branch_residual_minimum`, `branch_residual_outcome`, `branch_residual_pack`, `branch_residual_pair`, `branch_residual_pin`, `branch_residual_replace`, `branch_residual_return`, `branch_residual_routes`, `branch_residual_start`, `branch_residual_step`, `branch_residual_test`, `branch_residual_trans`, `branch_residual_value`, `branch_restored`, `branch_restricted_choice`, `branch_return_choice`, `branch_return_support`, `branch_reuse_bundle`, `branch_reverse_scale`, `branch_reversible`, `branch_root_choice`, `branch_route`, `branch_run_all`, `branch_run_append`, `branch_run_bound`, `branch_run_bundle`, `branch_run_check`, `branch_run_decision`, `branch_run_equal`, `branch_run_gate`, `branch_run_leaf`, `branch_run_lower`, `branch_run_nonconstant`, `branch_run_one`, `branch_run_route`, `branch_run_row`, `branch_run_scan`, `branch_run_split`, `branch_run_support`, `branch_run_walk`, `branch_scan_cross`, `branch_scan_failure`, `branch_scan_prefix`, `branch_scan_report`, `branch_scan_return`, `branch_scan_support`, `branch_scan_witness`, `branch_section`, `branch_selector_size`, `branch_separation`, `branch_set_answer`, `branch_shared_probe`, `branch_shared_return`, `branch_sharp_support`, `branch_short_layer`, `branch_shuffle`, `branch_sign_output`, `branch_single_answer`, `branch_single_block`, `branch_size_mono`, `branch_slot_apply`, `branch_slot_check`, `branch_slot_choose`, `branch_slot_compose`, `branch_slot_constant`, `branch_slot_depth`, `branch_slot_direct`, `branch_slot_exact`, `branch_slot_fill`, `branch_slot_image`, `branch_slot_list`, `branch_slot_minimum`, `branch_slot_necessary`, `branch_slot_pad`, `branch_slot_parent`, `branch_slot_pinned`, `branch_slot_place`, `branch_slot_pull`, `branch_slot_read`, `branch_slot_return`, `branch_slot_set`, `branch_slot_single`, `branch_slot_supplied`, `branch_slot_threshold`, `branch_slot_zero`, `branch_solve`, `branch_solve_depth`, `branch_span_archive`, `branch_span_bit`, `branch_span_capacity`, `branch_span_choice`, `branch_span_compare`, `branch_span_conditional`, `branch_span_count`, `branch_span_decision`, `branch_span_depth`, `branch_span_exact`, `branch_span_hit`, `branch_span_interfaces`, `branch_span_joint`, `branch_span_least`, `branch_span_loss`, `branch_span_mask`, `branch_span_members`, `branch_span_minimum`, `branch_span_parallel`, `branch_span_patch`, `branch_span_product`, `branch_span_recode`, `branch_span_repair`, `branch_span_return`, `branch_span_rows`, `branch_span_select`, `branch_span_serial`, `branch_span_slice`, `branch_span_step`, `branch_span_subset`, `branch_span_supplied`, `branch_span_tag`, `branch_span_transfer`, `branch_span_value`, `branch_span_zero`, `branch_spare_parents`, `branch_subtree`, `branch_successor`, `branch_supplied_cells`, `branch_support`, `branch_support_count`, `branch_support_gap`, `branch_support_prefix`, `branch_switch`, `branch_table_read`, `branch_table_switch`, `branch_table_test`, `branch_target_cover`, `branch_test_difference`, `branch_test_pair`, `branch_through`, `branch_transitive`, `branch_transport`, `branch_turn`, `branch_two_coordinates`, `branch_two_halves`, `branch_two_questions`, `branch_uniform_check`, `branch_uniform_choice`, `branch_unit`, `branch_unit_bit`, `branch_unit_return`, `branch_unit_scale`, `branch_verification_return`, `branch_visible_entry`, `branch_visited`, `branch_walk`, `branch_walk_joins`, `branch_walk_layers`, `branch_walk_product`, `branch_walk_reads`, `branch_weight`, `branch_wire_agreement`, `branch_wire_allow`, `branch_wire_binary`, `branch_wire_bit`, `branch_wire_capacity`, `branch_wire_close`, `branch_wire_cost`, `branch_wire_digits`, `branch_wire_exact`, `branch_wire_execute`, `branch_wire_full`, `branch_wire_gap`, `branch_wire_history`, `branch_wire_inherit`, `branch_wire_joined`, `branch_wire_joint`, `branch_wire_lower`, `branch_wire_mask`, `branch_wire_necessary`, `branch_wire_pair`, `branch_wire_price`, `branch_wire_read`, `branch_wire_recode`, `branch_wire_recover`, `branch_wire_relay`, `branch_wire_return`, `branch_wire_run`, `branch_wire_secure`, `branch_wire_select`, `branch_wire_size`, `branch_wire_stable`, `branch_wire_transfer`, `branch_wire_two`, `branch_wire_upper`, `branch_witness`, `branch_witness_return`, `polar_select`, `Joint.ac_compact`, `Joint.ac_partner`, `Joint.ah_coordinates`, `Joint.au_criterion`, `Joint.au_fixed`, `Joint.au_solution`, `Joint.hs_common_unit`, `Joint.hs_dual`, `Joint.hs_face_order`, `Joint.hs_member_rule`, `Joint.pmx_map`, `Joint.ra_origin`, `Joint.rax_solution_iff`, `Joint.rgc_eval`, `Joint.rgc_partner`, `Joint.rw_grid`, `Joint.rw_marked`, `Joint.rw_step`, `Joint.sx_quiet`, `Contact.Agree`, `Contact.Row`, `Exists.casesOn`, `Exists.intro`, `Iff.mp`
 - **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `OrbitPlane.Aligned`, `ActiveLink`, `ReadThrough`, `SameViews`, `Joint.ac_recip`, `Joint.am_mul`, `Joint.am_star`, `Joint.ap_value`, `Joint.hs_member`, `Joint.hs_unit`, `Joint.rax_solution`, `Joint.rc_count`, `Joint.ro_less`, `Joint.ro_positive`, `Joint.ro_real_square`, `Joint.rpow_at`, `State.Links`, `Profile.TableSelected`, `LocalBook.SameRow`, `Concise.NativeIncidencePlane.Origin`, `Contact.A`, `Exists`, `Iff`, `Not`, `Or`
 
 ```lean
@@ -33537,6 +33537,146 @@ Binder numbers follow the outer quantifiers and arrows in order. Bold names mark
                                                                                             Q e o b k ∧
                                                                                         indexed k fun A =>
                                                                                           level m S A ∧ H A;
+                                                                                have squareOf := fun Y F =>
+                                                                                  ReadThrough
+                                                                                    Q (Y F) (Y F);
+                                                                                have remaining :=
+                                                                                  fun t d R m S V Y j =>
+                                                                                  Joint.rc_count
+                                                                                      Q e o j ∧
+                                                                                    loss t d R m S V Y j;
+                                                                                have available :=
+                                                                                  fun t d R Y =>
+                                                                                  ∃ i b,
+                                                                                    Joint.rpow_at
+                                                                                        Q e o t i b ∧
+                                                                                      fits d R b Y ∧
+                                                                                        visible d R Y;
+                                                                                have offsets :=
+                                                                                  fun t d R m S V Y Z i =>
+                                                                                  ∀ (k c h a : X),
+                                                                                    Joint.rpow_at
+                                                                                        Q e o t k c →
+                                                                                      Profile.IntrinsicSum
+                                                                                          Q i k h →
+                                                                                        Joint.rpow_at
+                                                                                            Q e o t h a →
+                                                                                          after d R m S V Z
+                                                                                              c →
+                                                                                            after d R m S V Y
+                                                                                              a;
+                                                                                have replaces :=
+                                                                                  fun t d R Y Z i =>
+                                                                                  ∀ (j m : X),
+                                                                                    Joint.rpow_at
+                                                                                        Q e o t j m →
+                                                                                      ∀ (S : X → X → Prop),
+                                                                                        SameViews
+                                                                                            Q S →
+                                                                                          ∀
+                                                                                            (V :
+                                                                                              ((X →
+                                                                                                    X →
+                                                                                                      Prop) →
+                                                                                                  Prop) →
+                                                                                                (X →
+                                                                                                    X →
+                                                                                                      Prop) →
+                                                                                                  Prop),
+                                                                                            legal d R m S V →
+                                                                                              offsets t d R m
+                                                                                                S V Y Z i;
+                                                                                have chain := fun E Y Z i =>
+                                                                                  ∀
+                                                                                    (P :
+                                                                                      (((X → X → Prop) →
+                                                                                            Prop) →
+                                                                                          X → X → Prop) →
+                                                                                        (((X → X → Prop) →
+                                                                                              Prop) →
+                                                                                            X → X → Prop) →
+                                                                                          X → Prop),
+                                                                                    (∀
+                                                                                        (A B :
+                                                                                          ((X → X → Prop) →
+                                                                                              Prop) →
+                                                                                            X → X → Prop)
+                                                                                        (j : X),
+                                                                                        Joint.rc_count
+                                                                                            Q e o j →
+                                                                                          E A B j → P A B j) →
+                                                                                      (∀
+                                                                                          (A B C :
+                                                                                            ((X → X → Prop) →
+                                                                                                Prop) →
+                                                                                              X → X → Prop)
+                                                                                          (j k h : X),
+                                                                                          P A B j →
+                                                                                            P B C k →
+                                                                                              Profile.IntrinsicSum
+                                                                                                  Q j k h →
+                                                                                                P A C h) →
+                                                                                        P Y Z i;
+                                                                                have reaches :=
+                                                                                  fun t d R m S V Y E i =>
+                                                                                  ∃ Z,
+                                                                                    available t d R Z ∧
+                                                                                      shared d R m S V Z ∧
+                                                                                        chain E Y Z i;
+                                                                                have universalAt :=
+                                                                                  fun t d R Y b =>
+                                                                                  ∀ (a m : X),
+                                                                                    Joint.rpow_at
+                                                                                        Q e o t a m →
+                                                                                      ∀ (S : X → X → Prop),
+                                                                                        SameViews
+                                                                                            Q S →
+                                                                                          ∀
+                                                                                            (V :
+                                                                                              ((X →
+                                                                                                    X →
+                                                                                                      Prop) →
+                                                                                                  Prop) →
+                                                                                                (X →
+                                                                                                    X →
+                                                                                                      Prop) →
+                                                                                                  Prop),
+                                                                                            legal d R m S V →
+                                                                                              suppliedVia d R
+                                                                                                  m S V b →
+                                                                                                after d R m S
+                                                                                                  V Y b;
+                                                                                have outcome :=
+                                                                                  fun t d R m S V Y j =>
+                                                                                  remaining t d R m S V Y j ∧
+                                                                                    (∀ (k : X),
+                                                                                        remaining t d R m S V
+                                                                                            Y k →
+                                                                                          LocalBook.SameRow
+                                                                                            Q j k) ∧
+                                                                                      (LocalBook.SameRow
+                                                                                            Q j o ↔
+                                                                                          shared d R m S V
+                                                                                            Y) ∧
+                                                                                        ∀ (i : X),
+                                                                                          Joint.rc_count
+                                                                                              Q e o i →
+                                                                                            (reaches t d R m S
+                                                                                                  V Y
+                                                                                                  (offsets t d
+                                                                                                    R m S V)
+                                                                                                  i ↔
+                                                                                                ¬Joint.ro_less
+                                                                                                    Q e o i
+                                                                                                    j) ∧
+                                                                                              (reaches t d R m
+                                                                                                  S V Y
+                                                                                                  (replaces t
+                                                                                                    d R)
+                                                                                                  i ↔
+                                                                                                ¬Joint.ro_less
+                                                                                                    Q e o i
+                                                                                                    j);
                                                                                 (∀
                                                                                     (lift :
                                                                                       (X → X → Prop) →
@@ -37160,48 +37300,632 @@ Binder numbers follow the outer quantifiers and arrows in order. Bold names mark
                                                                                                                                                                           S
                                                                                                                                                                           V
                                                                                                                                                                           r) ∧
-                                                                                                                                                                ∃
-                                                                                                                                                                  t,
-                                                                                                                                                                  Profile.IntrinsicSum
-                                                                                                                                                                      Q
-                                                                                                                                                                      e
-                                                                                                                                                                      e
-                                                                                                                                                                      t ∧
-                                                                                                                                                                    ∀
-                                                                                                                                                                      (n :
-                                                                                                                                                                        X),
-                                                                                                                                                                      Joint.rc_count
-                                                                                                                                                                          Q
-                                                                                                                                                                          e
-                                                                                                                                                                          o
-                                                                                                                                                                          n →
-                                                                                                                                                                        ∃
+                                                                                                                                                                (∃
+                                                                                                                                                                    t,
+                                                                                                                                                                    Profile.IntrinsicSum
+                                                                                                                                                                        Q
+                                                                                                                                                                        e
+                                                                                                                                                                        e
+                                                                                                                                                                        t ∧
+                                                                                                                                                                      ∀
+                                                                                                                                                                        (n :
+                                                                                                                                                                          X),
+                                                                                                                                                                        Joint.rc_count
+                                                                                                                                                                            Q
+                                                                                                                                                                            e
+                                                                                                                                                                            o
+                                                                                                                                                                            n →
+                                                                                                                                                                          ∃
+                                                                                                                                                                            d
+                                                                                                                                                                            m
+                                                                                                                                                                            z,
+                                                                                                                                                                            Joint.rpow_at
+                                                                                                                                                                                Q
+                                                                                                                                                                                e
+                                                                                                                                                                                o
+                                                                                                                                                                                t
+                                                                                                                                                                                n
+                                                                                                                                                                                d ∧
+                                                                                                                                                                              Profile.IntrinsicSum
+                                                                                                                                                                                  Q
+                                                                                                                                                                                  d
+                                                                                                                                                                                  d
+                                                                                                                                                                                  m ∧
+                                                                                                                                                                                Joint.rpow_at
+                                                                                                                                                                                    Q
+                                                                                                                                                                                    e
+                                                                                                                                                                                    o
+                                                                                                                                                                                    t
+                                                                                                                                                                                    d
+                                                                                                                                                                                    z ∧
+                                                                                                                                                                                  level
+                                                                                                                                                                                      d
+                                                                                                                                                                                      Q
+                                                                                                                                                                                      Q ∧
+                                                                                                                                                                                    ∀
+                                                                                                                                                                                      (R :
+                                                                                                                                                                                        X →
+                                                                                                                                                                                          X →
+                                                                                                                                                                                            Prop),
+                                                                                                                                                                                      SameViews
+                                                                                                                                                                                          Q
+                                                                                                                                                                                          R →
+                                                                                                                                                                                        (legal
+                                                                                                                                                                                              d
+                                                                                                                                                                                              R
+                                                                                                                                                                                              m
+                                                                                                                                                                                              R
+                                                                                                                                                                                              (exclusions
+                                                                                                                                                                                                d
+                                                                                                                                                                                                R) ∧
+                                                                                                                                                                                            optimalCuts
+                                                                                                                                                                                              t
+                                                                                                                                                                                              d
+                                                                                                                                                                                              R
+                                                                                                                                                                                              m
+                                                                                                                                                                                              R
+                                                                                                                                                                                              (exclusions
+                                                                                                                                                                                                d
+                                                                                                                                                                                                R)
+                                                                                                                                                                                              n) ∧
+                                                                                                                                                                                          (∃
+                                                                                                                                                                                              Y,
+                                                                                                                                                                                              archive
+                                                                                                                                                                                                  d
+                                                                                                                                                                                                  R
+                                                                                                                                                                                                  z
+                                                                                                                                                                                                  Y ∧
+                                                                                                                                                                                                legal
+                                                                                                                                                                                                    d
+                                                                                                                                                                                                    R
+                                                                                                                                                                                                    z
+                                                                                                                                                                                                    Q
+                                                                                                                                                                                                    (pinned
+                                                                                                                                                                                                      Y) ∧
+                                                                                                                                                                                                  optimalCuts
+                                                                                                                                                                                                    t
+                                                                                                                                                                                                    d
+                                                                                                                                                                                                    R
+                                                                                                                                                                                                    z
+                                                                                                                                                                                                    Q
+                                                                                                                                                                                                    (pinned
+                                                                                                                                                                                                      Y)
+                                                                                                                                                                                                    d) ∧
+                                                                                                                                                                                            ∀
+                                                                                                                                                                                              (a :
+                                                                                                                                                                                                X),
+                                                                                                                                                                                              Joint.rc_count
+                                                                                                                                                                                                  Q
+                                                                                                                                                                                                  e
+                                                                                                                                                                                                  o
+                                                                                                                                                                                                  a →
+                                                                                                                                                                                                ∃
+                                                                                                                                                                                                  u,
+                                                                                                                                                                                                  Joint.rpow_at
+                                                                                                                                                                                                      Q
+                                                                                                                                                                                                      e
+                                                                                                                                                                                                      o
+                                                                                                                                                                                                      t
+                                                                                                                                                                                                      a
+                                                                                                                                                                                                      u ∧
+                                                                                                                                                                                                    ∀
+                                                                                                                                                                                                      (S :
+                                                                                                                                                                                                        X →
+                                                                                                                                                                                                          X →
+                                                                                                                                                                                                            Prop),
+                                                                                                                                                                                                      SameViews
+                                                                                                                                                                                                          Q
+                                                                                                                                                                                                          S →
+                                                                                                                                                                                                        (∃
+                                                                                                                                                                                                            A,
+                                                                                                                                                                                                            level
+                                                                                                                                                                                                              u
+                                                                                                                                                                                                              S
+                                                                                                                                                                                                              A) ∧
+                                                                                                                                                                                                          ∀
+                                                                                                                                                                                                            (V :
+                                                                                                                                                                                                              ((X →
+                                                                                                                                                                                                                    X →
+                                                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                                                (X →
+                                                                                                                                                                                                                    X →
+                                                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                                                  Prop),
+                                                                                                                                                                                                            legal
+                                                                                                                                                                                                                d
+                                                                                                                                                                                                                R
+                                                                                                                                                                                                                u
+                                                                                                                                                                                                                S
+                                                                                                                                                                                                                V →
+                                                                                                                                                                                                              ∃
+                                                                                                                                                                                                                l
+                                                                                                                                                                                                                r,
+                                                                                                                                                                                                                measured
+                                                                                                                                                                                                                    t
+                                                                                                                                                                                                                    d
+                                                                                                                                                                                                                    R
+                                                                                                                                                                                                                    u
+                                                                                                                                                                                                                    S
+                                                                                                                                                                                                                    V
+                                                                                                                                                                                                                    l
+                                                                                                                                                                                                                    r ∧
+                                                                                                                                                                                                                  optimalCuts
+                                                                                                                                                                                                                    t
+                                                                                                                                                                                                                    d
+                                                                                                                                                                                                                    R
+                                                                                                                                                                                                                    u
+                                                                                                                                                                                                                    S
+                                                                                                                                                                                                                    V
+                                                                                                                                                                                                                    r) ∧
+                                                                                                                                                                  (∀
+                                                                                                                                                                      (d :
+                                                                                                                                                                        X)
+                                                                                                                                                                      (R :
+                                                                                                                                                                        X →
+                                                                                                                                                                          X →
+                                                                                                                                                                            Prop),
+                                                                                                                                                                      resolves
                                                                                                                                                                           d
-                                                                                                                                                                          m
-                                                                                                                                                                          z,
-                                                                                                                                                                          Joint.rpow_at
+                                                                                                                                                                          R →
+                                                                                                                                                                        ∀
+                                                                                                                                                                          (m :
+                                                                                                                                                                            X)
+                                                                                                                                                                          (S :
+                                                                                                                                                                            X →
+                                                                                                                                                                              X →
+                                                                                                                                                                                Prop),
+                                                                                                                                                                          SameViews
+                                                                                                                                                                              Q
+                                                                                                                                                                              S →
+                                                                                                                                                                            Joint.rc_count
+                                                                                                                                                                                Q
+                                                                                                                                                                                e
+                                                                                                                                                                                o
+                                                                                                                                                                                m →
+                                                                                                                                                                              indexed
+                                                                                                                                                                                  m
+                                                                                                                                                                                  (level
+                                                                                                                                                                                    m
+                                                                                                                                                                                    S) →
+                                                                                                                                                                                resolves
+                                                                                                                                                                                    m
+                                                                                                                                                                                    S →
+                                                                                                                                                                                  ∀
+                                                                                                                                                                                    (pick :
+                                                                                                                                                                                      (X →
+                                                                                                                                                                                          X →
+                                                                                                                                                                                            Prop) →
+                                                                                                                                                                                        ((X →
+                                                                                                                                                                                              X →
+                                                                                                                                                                                                Prop) →
+                                                                                                                                                                                            Prop) →
+                                                                                                                                                                                          X →
+                                                                                                                                                                                            X →
+                                                                                                                                                                                              Prop),
+                                                                                                                                                                                    rule
+                                                                                                                                                                                        m
+                                                                                                                                                                                        pick →
+                                                                                                                                                                                      ∀
+                                                                                                                                                                                        (V :
+                                                                                                                                                                                          ((X →
+                                                                                                                                                                                                X →
+                                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                              Prop) →
+                                                                                                                                                                                            (X →
+                                                                                                                                                                                                X →
+                                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                              Prop),
+                                                                                                                                                                                        legal
+                                                                                                                                                                                            d
+                                                                                                                                                                                            R
+                                                                                                                                                                                            m
+                                                                                                                                                                                            S
+                                                                                                                                                                                            V →
+                                                                                                                                                                                          ∀
+                                                                                                                                                                                            (b :
+                                                                                                                                                                                              X)
+                                                                                                                                                                                            (choose :
+                                                                                                                                                                                              (X →
+                                                                                                                                                                                                  X →
+                                                                                                                                                                                                    Prop) →
+                                                                                                                                                                                                ((X →
+                                                                                                                                                                                                      X →
+                                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                                    Prop) →
+                                                                                                                                                                                                  X →
+                                                                                                                                                                                                    X →
+                                                                                                                                                                                                      Prop),
+                                                                                                                                                                                            rule
+                                                                                                                                                                                                b
+                                                                                                                                                                                                choose →
+                                                                                                                                                                                              ∀
+                                                                                                                                                                                                (Y :
+                                                                                                                                                                                                  ((X →
+                                                                                                                                                                                                        X →
+                                                                                                                                                                                                          Prop) →
+                                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                                    X →
+                                                                                                                                                                                                      X →
+                                                                                                                                                                                                        Prop),
+                                                                                                                                                                                                fits
+                                                                                                                                                                                                    d
+                                                                                                                                                                                                    R
+                                                                                                                                                                                                    b
+                                                                                                                                                                                                    Y →
+                                                                                                                                                                                                  visible
+                                                                                                                                                                                                      d
+                                                                                                                                                                                                      R
+                                                                                                                                                                                                      Y →
+                                                                                                                                                                                                    ∀
+                                                                                                                                                                                                      (c :
+                                                                                                                                                                                                        X),
+                                                                                                                                                                                                      Joint.rc_count
+                                                                                                                                                                                                          Q
+                                                                                                                                                                                                          e
+                                                                                                                                                                                                          o
+                                                                                                                                                                                                          c →
+                                                                                                                                                                                                        perValue
+                                                                                                                                                                                                            d
+                                                                                                                                                                                                            R
+                                                                                                                                                                                                            m
+                                                                                                                                                                                                            S
+                                                                                                                                                                                                            V
+                                                                                                                                                                                                            b
+                                                                                                                                                                                                            Y
+                                                                                                                                                                                                            c ∨
+                                                                                                                                                                                                          ¬perValue
+                                                                                                                                                                                                              d
+                                                                                                                                                                                                              R
+                                                                                                                                                                                                              m
+                                                                                                                                                                                                              S
+                                                                                                                                                                                                              V
+                                                                                                                                                                                                              b
+                                                                                                                                                                                                              Y
+                                                                                                                                                                                                              c) ∧
+                                                                                                                                                                    (∀
+                                                                                                                                                                        (b
+                                                                                                                                                                          c
+                                                                                                                                                                          a :
+                                                                                                                                                                          X)
+                                                                                                                                                                        (pack :
+                                                                                                                                                                          (X →
+                                                                                                                                                                              X →
+                                                                                                                                                                                Prop) →
+                                                                                                                                                                            (X →
+                                                                                                                                                                                X →
+                                                                                                                                                                                  Prop) →
+                                                                                                                                                                              X →
+                                                                                                                                                                                X →
+                                                                                                                                                                                  Prop)
+                                                                                                                                                                        (left
+                                                                                                                                                                          right :
+                                                                                                                                                                          (X →
+                                                                                                                                                                              X →
+                                                                                                                                                                                Prop) →
+                                                                                                                                                                            X →
+                                                                                                                                                                              X →
+                                                                                                                                                                                Prop),
+                                                                                                                                                                        rectangle
+                                                                                                                                                                            b
+                                                                                                                                                                            c
+                                                                                                                                                                            a
+                                                                                                                                                                            pack
+                                                                                                                                                                            left
+                                                                                                                                                                            right →
+                                                                                                                                                                          ∀
+                                                                                                                                                                            (d :
+                                                                                                                                                                              X)
+                                                                                                                                                                            (R :
+                                                                                                                                                                              X →
+                                                                                                                                                                                X →
+                                                                                                                                                                                  Prop)
+                                                                                                                                                                            (m :
+                                                                                                                                                                              X)
+                                                                                                                                                                            (S :
+                                                                                                                                                                              X →
+                                                                                                                                                                                X →
+                                                                                                                                                                                  Prop)
+                                                                                                                                                                            (V :
+                                                                                                                                                                              ((X →
+                                                                                                                                                                                    X →
+                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                (X →
+                                                                                                                                                                                    X →
+                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                  Prop)
+                                                                                                                                                                            (l :
+                                                                                                                                                                              X)
+                                                                                                                                                                            (Y
+                                                                                                                                                                              Z :
+                                                                                                                                                                              ((X →
+                                                                                                                                                                                    X →
+                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                X →
+                                                                                                                                                                                  X →
+                                                                                                                                                                                    Prop),
+                                                                                                                                                                            fits
+                                                                                                                                                                                d
+                                                                                                                                                                                R
+                                                                                                                                                                                l
+                                                                                                                                                                                Z →
+                                                                                                                                                                              after
+                                                                                                                                                                                  d
+                                                                                                                                                                                  R
+                                                                                                                                                                                  l
+                                                                                                                                                                                  Q
+                                                                                                                                                                                  (pinned
+                                                                                                                                                                                    Z)
+                                                                                                                                                                                  Y
+                                                                                                                                                                                  b →
+                                                                                                                                                                                after
+                                                                                                                                                                                    d
+                                                                                                                                                                                    R
+                                                                                                                                                                                    m
+                                                                                                                                                                                    S
+                                                                                                                                                                                    V
+                                                                                                                                                                                    Z
+                                                                                                                                                                                    c →
+                                                                                                                                                                                  after
+                                                                                                                                                                                    d
+                                                                                                                                                                                    R
+                                                                                                                                                                                    m
+                                                                                                                                                                                    S
+                                                                                                                                                                                    V
+                                                                                                                                                                                    Y
+                                                                                                                                                                                    a) ∧
+                                                                                                                                                                      (∀
+                                                                                                                                                                          (t
+                                                                                                                                                                            b
+                                                                                                                                                                            c :
+                                                                                                                                                                            X),
+                                                                                                                                                                          Profile.IntrinsicSum
                                                                                                                                                                               Q
                                                                                                                                                                               e
-                                                                                                                                                                              o
-                                                                                                                                                                              t
-                                                                                                                                                                              n
-                                                                                                                                                                              d ∧
+                                                                                                                                                                              e
+                                                                                                                                                                              t →
+                                                                                                                                                                            Joint.rc_count
+                                                                                                                                                                                Q
+                                                                                                                                                                                e
+                                                                                                                                                                                o
+                                                                                                                                                                                b →
+                                                                                                                                                                              Profile.IntrinsicSum
+                                                                                                                                                                                  Q
+                                                                                                                                                                                  b
+                                                                                                                                                                                  b
+                                                                                                                                                                                  c →
+                                                                                                                                                                                ∀
+                                                                                                                                                                                  (d :
+                                                                                                                                                                                    X)
+                                                                                                                                                                                  (R :
+                                                                                                                                                                                    X →
+                                                                                                                                                                                      X →
+                                                                                                                                                                                        Prop)
+                                                                                                                                                                                  (Y :
+                                                                                                                                                                                    ((X →
+                                                                                                                                                                                          X →
+                                                                                                                                                                                            Prop) →
+                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                      X →
+                                                                                                                                                                                        X →
+                                                                                                                                                                                          Prop),
+                                                                                                                                                                                  fits
+                                                                                                                                                                                      d
+                                                                                                                                                                                      R
+                                                                                                                                                                                      c
+                                                                                                                                                                                      Y →
+                                                                                                                                                                                    visible
+                                                                                                                                                                                        d
+                                                                                                                                                                                        R
+                                                                                                                                                                                        Y →
+                                                                                                                                                                                      fits
+                                                                                                                                                                                          d
+                                                                                                                                                                                          R
+                                                                                                                                                                                          b
+                                                                                                                                                                                          (squareOf
+                                                                                                                                                                                            Y) ∧
+                                                                                                                                                                                        visible
+                                                                                                                                                                                            d
+                                                                                                                                                                                            R
+                                                                                                                                                                                            (squareOf
+                                                                                                                                                                                              Y) ∧
+                                                                                                                                                                                          after
+                                                                                                                                                                                              d
+                                                                                                                                                                                              R
+                                                                                                                                                                                              c
+                                                                                                                                                                                              Q
+                                                                                                                                                                                              (pinned
+                                                                                                                                                                                                Y)
+                                                                                                                                                                                              (squareOf
+                                                                                                                                                                                                Y)
+                                                                                                                                                                                              t ∧
+                                                                                                                                                                                            ∀
+                                                                                                                                                                                              (m :
+                                                                                                                                                                                                X)
+                                                                                                                                                                                              (S :
+                                                                                                                                                                                                X →
+                                                                                                                                                                                                  X →
+                                                                                                                                                                                                    Prop)
+                                                                                                                                                                                              (V :
+                                                                                                                                                                                                ((X →
+                                                                                                                                                                                                      X →
+                                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                                    Prop) →
+                                                                                                                                                                                                  (X →
+                                                                                                                                                                                                      X →
+                                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                                    Prop)
+                                                                                                                                                                                              (a :
+                                                                                                                                                                                                X),
+                                                                                                                                                                                              (after
+                                                                                                                                                                                                    d
+                                                                                                                                                                                                    R
+                                                                                                                                                                                                    m
+                                                                                                                                                                                                    S
+                                                                                                                                                                                                    V
+                                                                                                                                                                                                    (across
+                                                                                                                                                                                                      Y)
+                                                                                                                                                                                                    a ↔
+                                                                                                                                                                                                  after
+                                                                                                                                                                                                    d
+                                                                                                                                                                                                    R
+                                                                                                                                                                                                    m
+                                                                                                                                                                                                    S
+                                                                                                                                                                                                    V
+                                                                                                                                                                                                    (squareOf
+                                                                                                                                                                                                      Y)
+                                                                                                                                                                                                    a) ∧
+                                                                                                                                                                                                (after
+                                                                                                                                                                                                    d
+                                                                                                                                                                                                    R
+                                                                                                                                                                                                    m
+                                                                                                                                                                                                    S
+                                                                                                                                                                                                    V
+                                                                                                                                                                                                    (squareOf
+                                                                                                                                                                                                      Y)
+                                                                                                                                                                                                    a →
+                                                                                                                                                                                                  after
+                                                                                                                                                                                                    d
+                                                                                                                                                                                                    R
+                                                                                                                                                                                                    m
+                                                                                                                                                                                                    S
+                                                                                                                                                                                                    V
+                                                                                                                                                                                                    Y
+                                                                                                                                                                                                    a)) ∧
+                                                                                                                                                                        (∀
+                                                                                                                                                                            (t
+                                                                                                                                                                              d :
+                                                                                                                                                                              X)
+                                                                                                                                                                            (R :
+                                                                                                                                                                              X →
+                                                                                                                                                                                X →
+                                                                                                                                                                                  Prop)
+                                                                                                                                                                            (m :
+                                                                                                                                                                              X)
+                                                                                                                                                                            (S :
+                                                                                                                                                                              X →
+                                                                                                                                                                                X →
+                                                                                                                                                                                  Prop)
+                                                                                                                                                                            (V :
+                                                                                                                                                                              ((X →
+                                                                                                                                                                                    X →
+                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                (X →
+                                                                                                                                                                                    X →
+                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                  Prop)
+                                                                                                                                                                            (r :
+                                                                                                                                                                              X),
                                                                                                                                                                             Profile.IntrinsicSum
                                                                                                                                                                                 Q
-                                                                                                                                                                                d
-                                                                                                                                                                                d
-                                                                                                                                                                                m ∧
-                                                                                                                                                                              Joint.rpow_at
+                                                                                                                                                                                e
+                                                                                                                                                                                e
+                                                                                                                                                                                t →
+                                                                                                                                                                              Joint.rc_count
                                                                                                                                                                                   Q
                                                                                                                                                                                   e
                                                                                                                                                                                   o
-                                                                                                                                                                                  t
-                                                                                                                                                                                  d
-                                                                                                                                                                                  z ∧
-                                                                                                                                                                                level
+                                                                                                                                                                                  r →
+                                                                                                                                                                                interfaces
+                                                                                                                                                                                    t
                                                                                                                                                                                     d
+                                                                                                                                                                                    R
+                                                                                                                                                                                    m
+                                                                                                                                                                                    S
+                                                                                                                                                                                    V
+                                                                                                                                                                                    r →
+                                                                                                                                                                                  ∀
+                                                                                                                                                                                    (i
+                                                                                                                                                                                      b :
+                                                                                                                                                                                      X),
+                                                                                                                                                                                    Joint.rpow_at
+                                                                                                                                                                                        Q
+                                                                                                                                                                                        e
+                                                                                                                                                                                        o
+                                                                                                                                                                                        t
+                                                                                                                                                                                        i
+                                                                                                                                                                                        b →
+                                                                                                                                                                                      ∀
+                                                                                                                                                                                        (Y :
+                                                                                                                                                                                          ((X →
+                                                                                                                                                                                                X →
+                                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                              Prop) →
+                                                                                                                                                                                            X →
+                                                                                                                                                                                              X →
+                                                                                                                                                                                                Prop),
+                                                                                                                                                                                        fits
+                                                                                                                                                                                            d
+                                                                                                                                                                                            R
+                                                                                                                                                                                            b
+                                                                                                                                                                                            Y →
+                                                                                                                                                                                          visible
+                                                                                                                                                                                              d
+                                                                                                                                                                                              R
+                                                                                                                                                                                              Y →
+                                                                                                                                                                                            (∀
+                                                                                                                                                                                                (c :
+                                                                                                                                                                                                  X),
+                                                                                                                                                                                                Joint.rc_count
+                                                                                                                                                                                                    Q
+                                                                                                                                                                                                    e
+                                                                                                                                                                                                    o
+                                                                                                                                                                                                    c →
+                                                                                                                                                                                                  perValue
+                                                                                                                                                                                                      d
+                                                                                                                                                                                                      R
+                                                                                                                                                                                                      m
+                                                                                                                                                                                                      S
+                                                                                                                                                                                                      V
+                                                                                                                                                                                                      b
+                                                                                                                                                                                                      Y
+                                                                                                                                                                                                      c ∨
+                                                                                                                                                                                                    ¬perValue
+                                                                                                                                                                                                        d
+                                                                                                                                                                                                        R
+                                                                                                                                                                                                        m
+                                                                                                                                                                                                        S
+                                                                                                                                                                                                        V
+                                                                                                                                                                                                        b
+                                                                                                                                                                                                        Y
+                                                                                                                                                                                                        c) →
+                                                                                                                                                                                              ∃
+                                                                                                                                                                                                j,
+                                                                                                                                                                                                remaining
+                                                                                                                                                                                                    t
+                                                                                                                                                                                                    d
+                                                                                                                                                                                                    R
+                                                                                                                                                                                                    m
+                                                                                                                                                                                                    S
+                                                                                                                                                                                                    V
+                                                                                                                                                                                                    Y
+                                                                                                                                                                                                    j ∧
+                                                                                                                                                                                                  ¬Joint.ro_less
+                                                                                                                                                                                                      Q
+                                                                                                                                                                                                      e
+                                                                                                                                                                                                      o
+                                                                                                                                                                                                      r
+                                                                                                                                                                                                      j) ∧
+                                                                                                                                                                          (∀
+                                                                                                                                                                              (t
+                                                                                                                                                                                n
+                                                                                                                                                                                d :
+                                                                                                                                                                                X),
+                                                                                                                                                                              Profile.IntrinsicSum
+                                                                                                                                                                                  Q
+                                                                                                                                                                                  e
+                                                                                                                                                                                  e
+                                                                                                                                                                                  t →
+                                                                                                                                                                                Joint.rpow_at
                                                                                                                                                                                     Q
-                                                                                                                                                                                    Q ∧
+                                                                                                                                                                                    e
+                                                                                                                                                                                    o
+                                                                                                                                                                                    t
+                                                                                                                                                                                    n
+                                                                                                                                                                                    d →
                                                                                                                                                                                   ∀
                                                                                                                                                                                     (R :
                                                                                                                                                                                       X →
@@ -37210,114 +37934,1218 @@ Binder numbers follow the outer quantifiers and arrows in order. Bold names mark
                                                                                                                                                                                     SameViews
                                                                                                                                                                                         Q
                                                                                                                                                                                         R →
-                                                                                                                                                                                      (legal
-                                                                                                                                                                                            d
-                                                                                                                                                                                            R
-                                                                                                                                                                                            m
-                                                                                                                                                                                            R
-                                                                                                                                                                                            (exclusions
-                                                                                                                                                                                              d
-                                                                                                                                                                                              R) ∧
-                                                                                                                                                                                          optimalCuts
+                                                                                                                                                                                      ∀
+                                                                                                                                                                                        (a
+                                                                                                                                                                                          m :
+                                                                                                                                                                                          X),
+                                                                                                                                                                                        Joint.rpow_at
+                                                                                                                                                                                            Q
+                                                                                                                                                                                            e
+                                                                                                                                                                                            o
                                                                                                                                                                                             t
+                                                                                                                                                                                            a
+                                                                                                                                                                                            m →
+                                                                                                                                                                                          ∀
+                                                                                                                                                                                            (S :
+                                                                                                                                                                                              X →
+                                                                                                                                                                                                X →
+                                                                                                                                                                                                  Prop),
+                                                                                                                                                                                            SameViews
+                                                                                                                                                                                                Q
+                                                                                                                                                                                                S →
+                                                                                                                                                                                              ∀
+                                                                                                                                                                                                (V :
+                                                                                                                                                                                                  ((X →
+                                                                                                                                                                                                        X →
+                                                                                                                                                                                                          Prop) →
+                                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                                    (X →
+                                                                                                                                                                                                        X →
+                                                                                                                                                                                                          Prop) →
+                                                                                                                                                                                                      Prop),
+                                                                                                                                                                                                legal
+                                                                                                                                                                                                    d
+                                                                                                                                                                                                    R
+                                                                                                                                                                                                    m
+                                                                                                                                                                                                    S
+                                                                                                                                                                                                    V →
+                                                                                                                                                                                                  ∃
+                                                                                                                                                                                                    l
+                                                                                                                                                                                                    r,
+                                                                                                                                                                                                    measured
+                                                                                                                                                                                                        t
+                                                                                                                                                                                                        d
+                                                                                                                                                                                                        R
+                                                                                                                                                                                                        m
+                                                                                                                                                                                                        S
+                                                                                                                                                                                                        V
+                                                                                                                                                                                                        l
+                                                                                                                                                                                                        r ∧
+                                                                                                                                                                                                      ∀
+                                                                                                                                                                                                        (Y :
+                                                                                                                                                                                                          ((X →
+                                                                                                                                                                                                                X →
+                                                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                                              Prop) →
+                                                                                                                                                                                                            X →
+                                                                                                                                                                                                              X →
+                                                                                                                                                                                                                Prop),
+                                                                                                                                                                                                        available
+                                                                                                                                                                                                            t
+                                                                                                                                                                                                            d
+                                                                                                                                                                                                            R
+                                                                                                                                                                                                            Y →
+                                                                                                                                                                                                          ∃
+                                                                                                                                                                                                            j,
+                                                                                                                                                                                                            remaining
+                                                                                                                                                                                                                t
+                                                                                                                                                                                                                d
+                                                                                                                                                                                                                R
+                                                                                                                                                                                                                m
+                                                                                                                                                                                                                S
+                                                                                                                                                                                                                V
+                                                                                                                                                                                                                Y
+                                                                                                                                                                                                                j ∧
+                                                                                                                                                                                                              ¬Joint.ro_less
+                                                                                                                                                                                                                  Q
+                                                                                                                                                                                                                  e
+                                                                                                                                                                                                                  o
+                                                                                                                                                                                                                  r
+                                                                                                                                                                                                                  j) ∧
+                                                                                                                                                                            (∀
+                                                                                                                                                                                (t
+                                                                                                                                                                                  j
+                                                                                                                                                                                  m :
+                                                                                                                                                                                  X),
+                                                                                                                                                                                Profile.IntrinsicSum
+                                                                                                                                                                                    Q
+                                                                                                                                                                                    e
+                                                                                                                                                                                    e
+                                                                                                                                                                                    t →
+                                                                                                                                                                                  Joint.rpow_at
+                                                                                                                                                                                      Q
+                                                                                                                                                                                      e
+                                                                                                                                                                                      o
+                                                                                                                                                                                      t
+                                                                                                                                                                                      j
+                                                                                                                                                                                      m →
+                                                                                                                                                                                    ∀
+                                                                                                                                                                                      (d :
+                                                                                                                                                                                        X)
+                                                                                                                                                                                      (R :
+                                                                                                                                                                                        X →
+                                                                                                                                                                                          X →
+                                                                                                                                                                                            Prop)
+                                                                                                                                                                                      (Z :
+                                                                                                                                                                                        ((X →
+                                                                                                                                                                                              X →
+                                                                                                                                                                                                Prop) →
+                                                                                                                                                                                            Prop) →
+                                                                                                                                                                                          X →
+                                                                                                                                                                                            X →
+                                                                                                                                                                                              Prop),
+                                                                                                                                                                                      fits
+                                                                                                                                                                                          d
+                                                                                                                                                                                          R
+                                                                                                                                                                                          m
+                                                                                                                                                                                          Z →
+                                                                                                                                                                                        visible
                                                                                                                                                                                             d
                                                                                                                                                                                             R
-                                                                                                                                                                                            m
-                                                                                                                                                                                            R
-                                                                                                                                                                                            (exclusions
+                                                                                                                                                                                            Z →
+                                                                                                                                                                                          legal
                                                                                                                                                                                               d
-                                                                                                                                                                                              R)
-                                                                                                                                                                                            n) ∧
-                                                                                                                                                                                        (∃
-                                                                                                                                                                                            Y,
-                                                                                                                                                                                            archive
+                                                                                                                                                                                              R
+                                                                                                                                                                                              m
+                                                                                                                                                                                              Q
+                                                                                                                                                                                              (pinned
+                                                                                                                                                                                                Z) ∧
+                                                                                                                                                                                            after
+                                                                                                                                                                                              d
+                                                                                                                                                                                              R
+                                                                                                                                                                                              m
+                                                                                                                                                                                              Q
+                                                                                                                                                                                              (pinned
+                                                                                                                                                                                                Z)
+                                                                                                                                                                                              Z
+                                                                                                                                                                                              e) ∧
+                                                                                                                                                                              (∀
+                                                                                                                                                                                  (t
+                                                                                                                                                                                    i
+                                                                                                                                                                                    b :
+                                                                                                                                                                                    X),
+                                                                                                                                                                                  Profile.IntrinsicSum
+                                                                                                                                                                                      Q
+                                                                                                                                                                                      e
+                                                                                                                                                                                      e
+                                                                                                                                                                                      t →
+                                                                                                                                                                                    Joint.rpow_at
+                                                                                                                                                                                        Q
+                                                                                                                                                                                        e
+                                                                                                                                                                                        o
+                                                                                                                                                                                        t
+                                                                                                                                                                                        i
+                                                                                                                                                                                        b →
+                                                                                                                                                                                      ∀
+                                                                                                                                                                                        (d :
+                                                                                                                                                                                          X)
+                                                                                                                                                                                        (R :
+                                                                                                                                                                                          X →
+                                                                                                                                                                                            X →
+                                                                                                                                                                                              Prop)
+                                                                                                                                                                                        (Y :
+                                                                                                                                                                                          ((X →
+                                                                                                                                                                                                X →
+                                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                              Prop) →
+                                                                                                                                                                                            X →
+                                                                                                                                                                                              X →
+                                                                                                                                                                                                Prop)
+                                                                                                                                                                                        (j
+                                                                                                                                                                                          m :
+                                                                                                                                                                                          X),
+                                                                                                                                                                                        Joint.rpow_at
+                                                                                                                                                                                            Q
+                                                                                                                                                                                            e
+                                                                                                                                                                                            o
+                                                                                                                                                                                            t
+                                                                                                                                                                                            j
+                                                                                                                                                                                            m →
+                                                                                                                                                                                          ∀
+                                                                                                                                                                                            (Z :
+                                                                                                                                                                                              ((X →
+                                                                                                                                                                                                    X →
+                                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                                X →
+                                                                                                                                                                                                  X →
+                                                                                                                                                                                                    Prop),
+                                                                                                                                                                                            fits
                                                                                                                                                                                                 d
                                                                                                                                                                                                 R
-                                                                                                                                                                                                z
-                                                                                                                                                                                                Y ∧
-                                                                                                                                                                                              legal
+                                                                                                                                                                                                m
+                                                                                                                                                                                                Z →
+                                                                                                                                                                                              visible
                                                                                                                                                                                                   d
                                                                                                                                                                                                   R
-                                                                                                                                                                                                  z
-                                                                                                                                                                                                  Q
-                                                                                                                                                                                                  (pinned
-                                                                                                                                                                                                    Y) ∧
-                                                                                                                                                                                                optimalCuts
+                                                                                                                                                                                                  Z →
+                                                                                                                                                                                                (replaces
+                                                                                                                                                                                                    t
+                                                                                                                                                                                                    d
+                                                                                                                                                                                                    R
+                                                                                                                                                                                                    Y
+                                                                                                                                                                                                    Z
+                                                                                                                                                                                                    i ↔
+                                                                                                                                                                                                  after
+                                                                                                                                                                                                    d
+                                                                                                                                                                                                    R
+                                                                                                                                                                                                    m
+                                                                                                                                                                                                    Q
+                                                                                                                                                                                                    (pinned
+                                                                                                                                                                                                      Z)
+                                                                                                                                                                                                    Y
+                                                                                                                                                                                                    b)) ∧
+                                                                                                                                                                                (∀
+                                                                                                                                                                                    (t :
+                                                                                                                                                                                      X),
+                                                                                                                                                                                    Profile.IntrinsicSum
+                                                                                                                                                                                        Q
+                                                                                                                                                                                        e
+                                                                                                                                                                                        e
+                                                                                                                                                                                        t →
+                                                                                                                                                                                      ∀
+                                                                                                                                                                                        (d :
+                                                                                                                                                                                          X)
+                                                                                                                                                                                        (R :
+                                                                                                                                                                                          X →
+                                                                                                                                                                                            X →
+                                                                                                                                                                                              Prop)
+                                                                                                                                                                                        (m :
+                                                                                                                                                                                          X)
+                                                                                                                                                                                        (S :
+                                                                                                                                                                                          X →
+                                                                                                                                                                                            X →
+                                                                                                                                                                                              Prop)
+                                                                                                                                                                                        (V :
+                                                                                                                                                                                          ((X →
+                                                                                                                                                                                                X →
+                                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                              Prop) →
+                                                                                                                                                                                            (X →
+                                                                                                                                                                                                X →
+                                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                              Prop)
+                                                                                                                                                                                        (Y
+                                                                                                                                                                                          Z
+                                                                                                                                                                                          W :
+                                                                                                                                                                                          ((X →
+                                                                                                                                                                                                X →
+                                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                              Prop) →
+                                                                                                                                                                                            X →
+                                                                                                                                                                                              X →
+                                                                                                                                                                                                Prop)
+                                                                                                                                                                                        (i
+                                                                                                                                                                                          j
+                                                                                                                                                                                          h :
+                                                                                                                                                                                          X),
+                                                                                                                                                                                        Joint.rc_count
+                                                                                                                                                                                            Q
+                                                                                                                                                                                            e
+                                                                                                                                                                                            o
+                                                                                                                                                                                            j →
+                                                                                                                                                                                          Profile.IntrinsicSum
+                                                                                                                                                                                              Q
+                                                                                                                                                                                              i
+                                                                                                                                                                                              j
+                                                                                                                                                                                              h →
+                                                                                                                                                                                            offsets
+                                                                                                                                                                                                t
+                                                                                                                                                                                                d
+                                                                                                                                                                                                R
+                                                                                                                                                                                                m
+                                                                                                                                                                                                S
+                                                                                                                                                                                                V
+                                                                                                                                                                                                Y
+                                                                                                                                                                                                Z
+                                                                                                                                                                                                i →
+                                                                                                                                                                                              offsets
                                                                                                                                                                                                   t
                                                                                                                                                                                                   d
                                                                                                                                                                                                   R
-                                                                                                                                                                                                  z
+                                                                                                                                                                                                  m
+                                                                                                                                                                                                  S
+                                                                                                                                                                                                  V
+                                                                                                                                                                                                  Z
+                                                                                                                                                                                                  W
+                                                                                                                                                                                                  j →
+                                                                                                                                                                                                offsets
+                                                                                                                                                                                                  t
+                                                                                                                                                                                                  d
+                                                                                                                                                                                                  R
+                                                                                                                                                                                                  m
+                                                                                                                                                                                                  S
+                                                                                                                                                                                                  V
+                                                                                                                                                                                                  Y
+                                                                                                                                                                                                  W
+                                                                                                                                                                                                  h) ∧
+                                                                                                                                                                                  (∀
+                                                                                                                                                                                      (t :
+                                                                                                                                                                                        X),
+                                                                                                                                                                                      Profile.IntrinsicSum
+                                                                                                                                                                                          Q
+                                                                                                                                                                                          e
+                                                                                                                                                                                          e
+                                                                                                                                                                                          t →
+                                                                                                                                                                                        ∀
+                                                                                                                                                                                          (d :
+                                                                                                                                                                                            X)
+                                                                                                                                                                                          (R :
+                                                                                                                                                                                            X →
+                                                                                                                                                                                              X →
+                                                                                                                                                                                                Prop)
+                                                                                                                                                                                          (Y
+                                                                                                                                                                                            Z :
+                                                                                                                                                                                            ((X →
+                                                                                                                                                                                                  X →
+                                                                                                                                                                                                    Prop) →
+                                                                                                                                                                                                Prop) →
+                                                                                                                                                                                              X →
+                                                                                                                                                                                                X →
+                                                                                                                                                                                                  Prop)
+                                                                                                                                                                                          (i :
+                                                                                                                                                                                            X),
+                                                                                                                                                                                          (chain
+                                                                                                                                                                                                (replaces
+                                                                                                                                                                                                  t
+                                                                                                                                                                                                  d
+                                                                                                                                                                                                  R)
+                                                                                                                                                                                                Y
+                                                                                                                                                                                                Z
+                                                                                                                                                                                                i ↔
+                                                                                                                                                                                              Joint.rc_count
                                                                                                                                                                                                   Q
-                                                                                                                                                                                                  (pinned
-                                                                                                                                                                                                    Y)
-                                                                                                                                                                                                  d) ∧
+                                                                                                                                                                                                  e
+                                                                                                                                                                                                  o
+                                                                                                                                                                                                  i ∧
+                                                                                                                                                                                                replaces
+                                                                                                                                                                                                  t
+                                                                                                                                                                                                  d
+                                                                                                                                                                                                  R
+                                                                                                                                                                                                  Y
+                                                                                                                                                                                                  Z
+                                                                                                                                                                                                  i) ∧
+                                                                                                                                                                                            ∀
+                                                                                                                                                                                              (m :
+                                                                                                                                                                                                X)
+                                                                                                                                                                                              (S :
+                                                                                                                                                                                                X →
+                                                                                                                                                                                                  X →
+                                                                                                                                                                                                    Prop)
+                                                                                                                                                                                              (V :
+                                                                                                                                                                                                ((X →
+                                                                                                                                                                                                      X →
+                                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                                    Prop) →
+                                                                                                                                                                                                  (X →
+                                                                                                                                                                                                      X →
+                                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                                    Prop),
+                                                                                                                                                                                              chain
+                                                                                                                                                                                                  (offsets
+                                                                                                                                                                                                    t
+                                                                                                                                                                                                    d
+                                                                                                                                                                                                    R
+                                                                                                                                                                                                    m
+                                                                                                                                                                                                    S
+                                                                                                                                                                                                    V)
+                                                                                                                                                                                                  Y
+                                                                                                                                                                                                  Z
+                                                                                                                                                                                                  i ↔
+                                                                                                                                                                                                Joint.rc_count
+                                                                                                                                                                                                    Q
+                                                                                                                                                                                                    e
+                                                                                                                                                                                                    o
+                                                                                                                                                                                                    i ∧
+                                                                                                                                                                                                  offsets
+                                                                                                                                                                                                    t
+                                                                                                                                                                                                    d
+                                                                                                                                                                                                    R
+                                                                                                                                                                                                    m
+                                                                                                                                                                                                    S
+                                                                                                                                                                                                    V
+                                                                                                                                                                                                    Y
+                                                                                                                                                                                                    Z
+                                                                                                                                                                                                    i) ∧
+                                                                                                                                                                                    (∀
+                                                                                                                                                                                        (t :
+                                                                                                                                                                                          X),
+                                                                                                                                                                                        Profile.IntrinsicSum
+                                                                                                                                                                                            Q
+                                                                                                                                                                                            e
+                                                                                                                                                                                            e
+                                                                                                                                                                                            t →
                                                                                                                                                                                           ∀
-                                                                                                                                                                                            (a :
-                                                                                                                                                                                              X),
-                                                                                                                                                                                            Joint.rc_count
-                                                                                                                                                                                                Q
-                                                                                                                                                                                                e
-                                                                                                                                                                                                o
-                                                                                                                                                                                                a →
-                                                                                                                                                                                              ∃
-                                                                                                                                                                                                u,
+                                                                                                                                                                                            (d :
+                                                                                                                                                                                              X)
+                                                                                                                                                                                            (R :
+                                                                                                                                                                                              X →
+                                                                                                                                                                                                X →
+                                                                                                                                                                                                  Prop)
+                                                                                                                                                                                            (m :
+                                                                                                                                                                                              X)
+                                                                                                                                                                                            (S :
+                                                                                                                                                                                              X →
+                                                                                                                                                                                                X →
+                                                                                                                                                                                                  Prop)
+                                                                                                                                                                                            (V :
+                                                                                                                                                                                              ((X →
+                                                                                                                                                                                                    X →
+                                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                                (X →
+                                                                                                                                                                                                    X →
+                                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                                  Prop)
+                                                                                                                                                                                            (Y :
+                                                                                                                                                                                              ((X →
+                                                                                                                                                                                                    X →
+                                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                                X →
+                                                                                                                                                                                                  X →
+                                                                                                                                                                                                    Prop),
+                                                                                                                                                                                            available
+                                                                                                                                                                                                t
+                                                                                                                                                                                                d
+                                                                                                                                                                                                R
+                                                                                                                                                                                                Y →
+                                                                                                                                                                                              ∀
+                                                                                                                                                                                                (i
+                                                                                                                                                                                                  b :
+                                                                                                                                                                                                  X),
                                                                                                                                                                                                 Joint.rpow_at
                                                                                                                                                                                                     Q
                                                                                                                                                                                                     e
                                                                                                                                                                                                     o
                                                                                                                                                                                                     t
-                                                                                                                                                                                                    a
-                                                                                                                                                                                                    u ∧
-                                                                                                                                                                                                  ∀
-                                                                                                                                                                                                    (S :
+                                                                                                                                                                                                    i
+                                                                                                                                                                                                    b →
+                                                                                                                                                                                                  after
+                                                                                                                                                                                                      d
+                                                                                                                                                                                                      R
+                                                                                                                                                                                                      m
+                                                                                                                                                                                                      S
+                                                                                                                                                                                                      V
+                                                                                                                                                                                                      Y
+                                                                                                                                                                                                      b →
+                                                                                                                                                                                                    reaches
+                                                                                                                                                                                                      t
+                                                                                                                                                                                                      d
+                                                                                                                                                                                                      R
+                                                                                                                                                                                                      m
+                                                                                                                                                                                                      S
+                                                                                                                                                                                                      V
+                                                                                                                                                                                                      Y
+                                                                                                                                                                                                      (replaces
+                                                                                                                                                                                                        t
+                                                                                                                                                                                                        d
+                                                                                                                                                                                                        R)
+                                                                                                                                                                                                      i) ∧
+                                                                                                                                                                                      (∀
+                                                                                                                                                                                          (t :
+                                                                                                                                                                                            X),
+                                                                                                                                                                                          Profile.IntrinsicSum
+                                                                                                                                                                                              Q
+                                                                                                                                                                                              e
+                                                                                                                                                                                              e
+                                                                                                                                                                                              t →
+                                                                                                                                                                                            ∀
+                                                                                                                                                                                              (d :
+                                                                                                                                                                                                X)
+                                                                                                                                                                                              (R :
+                                                                                                                                                                                                X →
+                                                                                                                                                                                                  X →
+                                                                                                                                                                                                    Prop)
+                                                                                                                                                                                              (m :
+                                                                                                                                                                                                X)
+                                                                                                                                                                                              (S :
+                                                                                                                                                                                                X →
+                                                                                                                                                                                                  X →
+                                                                                                                                                                                                    Prop)
+                                                                                                                                                                                              (V :
+                                                                                                                                                                                                ((X →
                                                                                                                                                                                                       X →
-                                                                                                                                                                                                        X →
-                                                                                                                                                                                                          Prop),
+                                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                                    Prop) →
+                                                                                                                                                                                                  (X →
+                                                                                                                                                                                                      X →
+                                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                                    Prop)
+                                                                                                                                                                                              (Y :
+                                                                                                                                                                                                ((X →
+                                                                                                                                                                                                      X →
+                                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                                    Prop) →
+                                                                                                                                                                                                  X →
+                                                                                                                                                                                                    X →
+                                                                                                                                                                                                      Prop),
+                                                                                                                                                                                              available
+                                                                                                                                                                                                  t
+                                                                                                                                                                                                  d
+                                                                                                                                                                                                  R
+                                                                                                                                                                                                  Y →
+                                                                                                                                                                                                ∀
+                                                                                                                                                                                                  (a :
+                                                                                                                                                                                                    X),
+                                                                                                                                                                                                  Joint.rpow_at
+                                                                                                                                                                                                      Q
+                                                                                                                                                                                                      e
+                                                                                                                                                                                                      o
+                                                                                                                                                                                                      t
+                                                                                                                                                                                                      a
+                                                                                                                                                                                                      m →
                                                                                                                                                                                                     SameViews
                                                                                                                                                                                                         Q
                                                                                                                                                                                                         S →
-                                                                                                                                                                                                      (∃
-                                                                                                                                                                                                          A,
-                                                                                                                                                                                                          level
-                                                                                                                                                                                                            u
-                                                                                                                                                                                                            S
-                                                                                                                                                                                                            A) ∧
+                                                                                                                                                                                                      legal
+                                                                                                                                                                                                          d
+                                                                                                                                                                                                          R
+                                                                                                                                                                                                          m
+                                                                                                                                                                                                          S
+                                                                                                                                                                                                          V →
                                                                                                                                                                                                         ∀
-                                                                                                                                                                                                          (V :
-                                                                                                                                                                                                            ((X →
-                                                                                                                                                                                                                  X →
-                                                                                                                                                                                                                    Prop) →
+                                                                                                                                                                                                          (i
+                                                                                                                                                                                                            b :
+                                                                                                                                                                                                            X),
+                                                                                                                                                                                                          Joint.rpow_at
+                                                                                                                                                                                                              Q
+                                                                                                                                                                                                              e
+                                                                                                                                                                                                              o
+                                                                                                                                                                                                              t
+                                                                                                                                                                                                              i
+                                                                                                                                                                                                              b →
+                                                                                                                                                                                                            (reaches
+                                                                                                                                                                                                                  t
+                                                                                                                                                                                                                  d
+                                                                                                                                                                                                                  R
+                                                                                                                                                                                                                  m
+                                                                                                                                                                                                                  S
+                                                                                                                                                                                                                  V
+                                                                                                                                                                                                                  Y
+                                                                                                                                                                                                                  (offsets
+                                                                                                                                                                                                                    t
+                                                                                                                                                                                                                    d
+                                                                                                                                                                                                                    R
+                                                                                                                                                                                                                    m
+                                                                                                                                                                                                                    S
+                                                                                                                                                                                                                    V)
+                                                                                                                                                                                                                  i ↔
+                                                                                                                                                                                                                after
+                                                                                                                                                                                                                  d
+                                                                                                                                                                                                                  R
+                                                                                                                                                                                                                  m
+                                                                                                                                                                                                                  S
+                                                                                                                                                                                                                  V
+                                                                                                                                                                                                                  Y
+                                                                                                                                                                                                                  b) ∧
+                                                                                                                                                                                                              (reaches
+                                                                                                                                                                                                                  t
+                                                                                                                                                                                                                  d
+                                                                                                                                                                                                                  R
+                                                                                                                                                                                                                  m
+                                                                                                                                                                                                                  S
+                                                                                                                                                                                                                  V
+                                                                                                                                                                                                                  Y
+                                                                                                                                                                                                                  (replaces
+                                                                                                                                                                                                                    t
+                                                                                                                                                                                                                    d
+                                                                                                                                                                                                                    R)
+                                                                                                                                                                                                                  i ↔
+                                                                                                                                                                                                                after
+                                                                                                                                                                                                                  d
+                                                                                                                                                                                                                  R
+                                                                                                                                                                                                                  m
+                                                                                                                                                                                                                  S
+                                                                                                                                                                                                                  V
+                                                                                                                                                                                                                  Y
+                                                                                                                                                                                                                  b)) ∧
+                                                                                                                                                                                        (∀
+                                                                                                                                                                                            (t :
+                                                                                                                                                                                              X),
+                                                                                                                                                                                            Profile.IntrinsicSum
+                                                                                                                                                                                                Q
+                                                                                                                                                                                                e
+                                                                                                                                                                                                e
+                                                                                                                                                                                                t →
+                                                                                                                                                                                              ∀
+                                                                                                                                                                                                (d :
+                                                                                                                                                                                                  X)
+                                                                                                                                                                                                (R :
+                                                                                                                                                                                                  X →
+                                                                                                                                                                                                    X →
+                                                                                                                                                                                                      Prop)
+                                                                                                                                                                                                (m :
+                                                                                                                                                                                                  X)
+                                                                                                                                                                                                (S :
+                                                                                                                                                                                                  X →
+                                                                                                                                                                                                    X →
+                                                                                                                                                                                                      Prop)
+                                                                                                                                                                                                (V :
+                                                                                                                                                                                                  ((X →
+                                                                                                                                                                                                        X →
+                                                                                                                                                                                                          Prop) →
+                                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                                    (X →
+                                                                                                                                                                                                        X →
+                                                                                                                                                                                                          Prop) →
+                                                                                                                                                                                                      Prop)
+                                                                                                                                                                                                (Y :
+                                                                                                                                                                                                  ((X →
+                                                                                                                                                                                                        X →
+                                                                                                                                                                                                          Prop) →
+                                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                                    X →
+                                                                                                                                                                                                      X →
+                                                                                                                                                                                                        Prop),
+                                                                                                                                                                                                available
+                                                                                                                                                                                                    t
+                                                                                                                                                                                                    d
+                                                                                                                                                                                                    R
+                                                                                                                                                                                                    Y →
+                                                                                                                                                                                                  ∀
+                                                                                                                                                                                                    (a :
+                                                                                                                                                                                                      X),
+                                                                                                                                                                                                    Joint.rpow_at
+                                                                                                                                                                                                        Q
+                                                                                                                                                                                                        e
+                                                                                                                                                                                                        o
+                                                                                                                                                                                                        t
+                                                                                                                                                                                                        a
+                                                                                                                                                                                                        m →
+                                                                                                                                                                                                      SameViews
+                                                                                                                                                                                                          Q
+                                                                                                                                                                                                          S →
+                                                                                                                                                                                                        legal
+                                                                                                                                                                                                            d
+                                                                                                                                                                                                            R
+                                                                                                                                                                                                            m
+                                                                                                                                                                                                            S
+                                                                                                                                                                                                            V →
+                                                                                                                                                                                                          ∀
+                                                                                                                                                                                                            (j :
+                                                                                                                                                                                                              X),
+                                                                                                                                                                                                            remaining
+                                                                                                                                                                                                                t
+                                                                                                                                                                                                                d
+                                                                                                                                                                                                                R
+                                                                                                                                                                                                                m
+                                                                                                                                                                                                                S
+                                                                                                                                                                                                                V
+                                                                                                                                                                                                                Y
+                                                                                                                                                                                                                j →
+                                                                                                                                                                                                              outcome
+                                                                                                                                                                                                                t
+                                                                                                                                                                                                                d
+                                                                                                                                                                                                                R
+                                                                                                                                                                                                                m
+                                                                                                                                                                                                                S
+                                                                                                                                                                                                                V
+                                                                                                                                                                                                                Y
+                                                                                                                                                                                                                j) ∧
+                                                                                                                                                                                          (∀
+                                                                                                                                                                                              (t
+                                                                                                                                                                                                b
+                                                                                                                                                                                                c :
+                                                                                                                                                                                                X),
+                                                                                                                                                                                              Profile.IntrinsicSum
+                                                                                                                                                                                                  Q
+                                                                                                                                                                                                  e
+                                                                                                                                                                                                  e
+                                                                                                                                                                                                  t →
+                                                                                                                                                                                                Joint.rc_count
+                                                                                                                                                                                                    Q
+                                                                                                                                                                                                    e
+                                                                                                                                                                                                    o
+                                                                                                                                                                                                    b →
+                                                                                                                                                                                                  Profile.IntrinsicSum
+                                                                                                                                                                                                      Q
+                                                                                                                                                                                                      b
+                                                                                                                                                                                                      b
+                                                                                                                                                                                                      c →
+                                                                                                                                                                                                    ∀
+                                                                                                                                                                                                      (d :
+                                                                                                                                                                                                        X)
+                                                                                                                                                                                                      (R :
+                                                                                                                                                                                                        X →
+                                                                                                                                                                                                          X →
+                                                                                                                                                                                                            Prop)
+                                                                                                                                                                                                      (Y :
+                                                                                                                                                                                                        ((X →
+                                                                                                                                                                                                              X →
                                                                                                                                                                                                                 Prop) →
-                                                                                                                                                                                                              (X →
-                                                                                                                                                                                                                  X →
-                                                                                                                                                                                                                    Prop) →
+                                                                                                                                                                                                            Prop) →
+                                                                                                                                                                                                          X →
+                                                                                                                                                                                                            X →
+                                                                                                                                                                                                              Prop),
+                                                                                                                                                                                                      fits
+                                                                                                                                                                                                          d
+                                                                                                                                                                                                          R
+                                                                                                                                                                                                          c
+                                                                                                                                                                                                          Y →
+                                                                                                                                                                                                        visible
+                                                                                                                                                                                                            d
+                                                                                                                                                                                                            R
+                                                                                                                                                                                                            Y →
+                                                                                                                                                                                                          ∀
+                                                                                                                                                                                                            (m :
+                                                                                                                                                                                                              X)
+                                                                                                                                                                                                            (S :
+                                                                                                                                                                                                              X →
+                                                                                                                                                                                                                X →
+                                                                                                                                                                                                                  Prop)
+                                                                                                                                                                                                            (V :
+                                                                                                                                                                                                              ((X →
+                                                                                                                                                                                                                    X →
+                                                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                                                (X →
+                                                                                                                                                                                                                    X →
+                                                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                                                  Prop)
+                                                                                                                                                                                                            (i
+                                                                                                                                                                                                              j :
+                                                                                                                                                                                                              X),
+                                                                                                                                                                                                            remaining
+                                                                                                                                                                                                                t
+                                                                                                                                                                                                                d
+                                                                                                                                                                                                                R
+                                                                                                                                                                                                                m
+                                                                                                                                                                                                                S
+                                                                                                                                                                                                                V
+                                                                                                                                                                                                                Y
+                                                                                                                                                                                                                i →
+                                                                                                                                                                                                              remaining
+                                                                                                                                                                                                                  t
+                                                                                                                                                                                                                  d
+                                                                                                                                                                                                                  R
+                                                                                                                                                                                                                  m
+                                                                                                                                                                                                                  S
+                                                                                                                                                                                                                  V
+                                                                                                                                                                                                                  (squareOf
+                                                                                                                                                                                                                    Y)
+                                                                                                                                                                                                                  j →
+                                                                                                                                                                                                                remaining
+                                                                                                                                                                                                                    t
+                                                                                                                                                                                                                    d
+                                                                                                                                                                                                                    R
+                                                                                                                                                                                                                    m
+                                                                                                                                                                                                                    S
+                                                                                                                                                                                                                    V
+                                                                                                                                                                                                                    (across
+                                                                                                                                                                                                                      Y)
+                                                                                                                                                                                                                    j ∧
+                                                                                                                                                                                                                  (LocalBook.SameRow
+                                                                                                                                                                                                                      Q
+                                                                                                                                                                                                                      i
+                                                                                                                                                                                                                      j ∨
+                                                                                                                                                                                                                    Profile.IntrinsicSum
+                                                                                                                                                                                                                      Q
+                                                                                                                                                                                                                      i
+                                                                                                                                                                                                                      e
+                                                                                                                                                                                                                      j)) ∧
+                                                                                                                                                                                            (∀
+                                                                                                                                                                                                (t :
+                                                                                                                                                                                                  X),
+                                                                                                                                                                                                Profile.IntrinsicSum
+                                                                                                                                                                                                    Q
+                                                                                                                                                                                                    e
+                                                                                                                                                                                                    e
+                                                                                                                                                                                                    t →
+                                                                                                                                                                                                  ∀
+                                                                                                                                                                                                    (d :
+                                                                                                                                                                                                      X)
+                                                                                                                                                                                                    (R :
+                                                                                                                                                                                                      X →
+                                                                                                                                                                                                        X →
+                                                                                                                                                                                                          Prop)
+                                                                                                                                                                                                    (m :
+                                                                                                                                                                                                      X)
+                                                                                                                                                                                                    (S :
+                                                                                                                                                                                                      X →
+                                                                                                                                                                                                        X →
+                                                                                                                                                                                                          Prop)
+                                                                                                                                                                                                    (V :
+                                                                                                                                                                                                      ((X →
+                                                                                                                                                                                                            X →
+                                                                                                                                                                                                              Prop) →
+                                                                                                                                                                                                          Prop) →
+                                                                                                                                                                                                        (X →
+                                                                                                                                                                                                            X →
+                                                                                                                                                                                                              Prop) →
+                                                                                                                                                                                                          Prop)
+                                                                                                                                                                                                    (r :
+                                                                                                                                                                                                      X),
+                                                                                                                                                                                                    Joint.rc_count
+                                                                                                                                                                                                        Q
+                                                                                                                                                                                                        e
+                                                                                                                                                                                                        o
+                                                                                                                                                                                                        r →
+                                                                                                                                                                                                      interfaces
+                                                                                                                                                                                                          t
+                                                                                                                                                                                                          d
+                                                                                                                                                                                                          R
+                                                                                                                                                                                                          m
+                                                                                                                                                                                                          S
+                                                                                                                                                                                                          V
+                                                                                                                                                                                                          r →
+                                                                                                                                                                                                        (available
+                                                                                                                                                                                                            t
+                                                                                                                                                                                                            d
+                                                                                                                                                                                                            R
+                                                                                                                                                                                                            fun
+                                                                                                                                                                                                              x =>
+                                                                                                                                                                                                            Q) ∧
+                                                                                                                                                                                                          remaining
+                                                                                                                                                                                                            t
+                                                                                                                                                                                                            d
+                                                                                                                                                                                                            R
+                                                                                                                                                                                                            m
+                                                                                                                                                                                                            S
+                                                                                                                                                                                                            V
+                                                                                                                                                                                                            (fun
+                                                                                                                                                                                                                x =>
+                                                                                                                                                                                                              Q)
+                                                                                                                                                                                                            r) ∧
+                                                                                                                                                                                              (∀
+                                                                                                                                                                                                  (t
+                                                                                                                                                                                                    d
+                                                                                                                                                                                                    z :
+                                                                                                                                                                                                    X),
+                                                                                                                                                                                                  Profile.IntrinsicSum
+                                                                                                                                                                                                      Q
+                                                                                                                                                                                                      e
+                                                                                                                                                                                                      e
+                                                                                                                                                                                                      t →
+                                                                                                                                                                                                    Joint.rpow_at
+                                                                                                                                                                                                        Q
+                                                                                                                                                                                                        e
+                                                                                                                                                                                                        o
+                                                                                                                                                                                                        t
+                                                                                                                                                                                                        d
+                                                                                                                                                                                                        z →
+                                                                                                                                                                                                      ∀
+                                                                                                                                                                                                        (R :
+                                                                                                                                                                                                          X →
+                                                                                                                                                                                                            X →
+                                                                                                                                                                                                              Prop)
+                                                                                                                                                                                                        (M :
+                                                                                                                                                                                                          ((X →
+                                                                                                                                                                                                                X →
+                                                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                                              Prop) →
+                                                                                                                                                                                                            X →
+                                                                                                                                                                                                              X →
                                                                                                                                                                                                                 Prop),
-                                                                                                                                                                                                          legal
-                                                                                                                                                                                                              d
-                                                                                                                                                                                                              R
-                                                                                                                                                                                                              u
-                                                                                                                                                                                                              S
-                                                                                                                                                                                                              V →
-                                                                                                                                                                                                            ∃
-                                                                                                                                                                                                              l
-                                                                                                                                                                                                              r,
-                                                                                                                                                                                                              measured
-                                                                                                                                                                                                                  t
+                                                                                                                                                                                                        archive
+                                                                                                                                                                                                            d
+                                                                                                                                                                                                            R
+                                                                                                                                                                                                            z
+                                                                                                                                                                                                            M →
+                                                                                                                                                                                                          ∀
+                                                                                                                                                                                                            (Y :
+                                                                                                                                                                                                              ((X →
+                                                                                                                                                                                                                    X →
+                                                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                                                X →
+                                                                                                                                                                                                                  X →
+                                                                                                                                                                                                                    Prop)
+                                                                                                                                                                                                            (j :
+                                                                                                                                                                                                              X),
+                                                                                                                                                                                                            remaining
+                                                                                                                                                                                                                t
+                                                                                                                                                                                                                d
+                                                                                                                                                                                                                R
+                                                                                                                                                                                                                z
+                                                                                                                                                                                                                Q
+                                                                                                                                                                                                                (pinned
+                                                                                                                                                                                                                  M)
+                                                                                                                                                                                                                Y
+                                                                                                                                                                                                                j →
+                                                                                                                                                                                                              ∀
+                                                                                                                                                                                                                (i
+                                                                                                                                                                                                                  b :
+                                                                                                                                                                                                                  X),
+                                                                                                                                                                                                                Joint.rpow_at
+                                                                                                                                                                                                                    Q
+                                                                                                                                                                                                                    e
+                                                                                                                                                                                                                    o
+                                                                                                                                                                                                                    t
+                                                                                                                                                                                                                    i
+                                                                                                                                                                                                                    b →
+                                                                                                                                                                                                                  (universalAt
+                                                                                                                                                                                                                      t
+                                                                                                                                                                                                                      d
+                                                                                                                                                                                                                      R
+                                                                                                                                                                                                                      Y
+                                                                                                                                                                                                                      b ↔
+                                                                                                                                                                                                                    LocalBook.SameRow
+                                                                                                                                                                                                                        Q
+                                                                                                                                                                                                                        i
+                                                                                                                                                                                                                        o ∨
+                                                                                                                                                                                                                      ¬Joint.ro_less
+                                                                                                                                                                                                                          Q
+                                                                                                                                                                                                                          e
+                                                                                                                                                                                                                          o
+                                                                                                                                                                                                                          i
+                                                                                                                                                                                                                          j)) ∧
+                                                                                                                                                                                                ∃
+                                                                                                                                                                                                  t,
+                                                                                                                                                                                                  Profile.IntrinsicSum
+                                                                                                                                                                                                      Q
+                                                                                                                                                                                                      e
+                                                                                                                                                                                                      e
+                                                                                                                                                                                                      t ∧
+                                                                                                                                                                                                    ∀
+                                                                                                                                                                                                      (n :
+                                                                                                                                                                                                        X),
+                                                                                                                                                                                                      Joint.rc_count
+                                                                                                                                                                                                          Q
+                                                                                                                                                                                                          e
+                                                                                                                                                                                                          o
+                                                                                                                                                                                                          n →
+                                                                                                                                                                                                        ∃
+                                                                                                                                                                                                          d
+                                                                                                                                                                                                          z,
+                                                                                                                                                                                                          Joint.rpow_at
+                                                                                                                                                                                                              Q
+                                                                                                                                                                                                              e
+                                                                                                                                                                                                              o
+                                                                                                                                                                                                              t
+                                                                                                                                                                                                              n
+                                                                                                                                                                                                              d ∧
+                                                                                                                                                                                                            Joint.rpow_at
+                                                                                                                                                                                                                Q
+                                                                                                                                                                                                                e
+                                                                                                                                                                                                                o
+                                                                                                                                                                                                                t
+                                                                                                                                                                                                                d
+                                                                                                                                                                                                                z ∧
+                                                                                                                                                                                                              level
                                                                                                                                                                                                                   d
-                                                                                                                                                                                                                  R
-                                                                                                                                                                                                                  u
-                                                                                                                                                                                                                  S
-                                                                                                                                                                                                                  V
-                                                                                                                                                                                                                  l
-                                                                                                                                                                                                                  r ∧
-                                                                                                                                                                                                                optimalCuts
-                                                                                                                                                                                                                  t
-                                                                                                                                                                                                                  d
-                                                                                                                                                                                                                  R
-                                                                                                                                                                                                                  u
-                                                                                                                                                                                                                  S
-                                                                                                                                                                                                                  V
-                                                                                                                                                                                                                  r) ∧
+                                                                                                                                                                                                                  Q
+                                                                                                                                                                                                                  Q ∧
+                                                                                                                                                                                                                ∀
+                                                                                                                                                                                                                  (R :
+                                                                                                                                                                                                                    X →
+                                                                                                                                                                                                                      X →
+                                                                                                                                                                                                                        Prop),
+                                                                                                                                                                                                                  SameViews
+                                                                                                                                                                                                                      Q
+                                                                                                                                                                                                                      R →
+                                                                                                                                                                                                                    (∃
+                                                                                                                                                                                                                        M,
+                                                                                                                                                                                                                        archive
+                                                                                                                                                                                                                            d
+                                                                                                                                                                                                                            R
+                                                                                                                                                                                                                            z
+                                                                                                                                                                                                                            M ∧
+                                                                                                                                                                                                                          legal
+                                                                                                                                                                                                                              d
+                                                                                                                                                                                                                              R
+                                                                                                                                                                                                                              z
+                                                                                                                                                                                                                              Q
+                                                                                                                                                                                                                              (pinned
+                                                                                                                                                                                                                                M) ∧
+                                                                                                                                                                                                                            outcome
+                                                                                                                                                                                                                                t
+                                                                                                                                                                                                                                d
+                                                                                                                                                                                                                                R
+                                                                                                                                                                                                                                z
+                                                                                                                                                                                                                                Q
+                                                                                                                                                                                                                                (pinned
+                                                                                                                                                                                                                                  M)
+                                                                                                                                                                                                                                (fun
+                                                                                                                                                                                                                                    x =>
+                                                                                                                                                                                                                                  Q)
+                                                                                                                                                                                                                                d ∧
+                                                                                                                                                                                                                              ∀
+                                                                                                                                                                                                                                (Y :
+                                                                                                                                                                                                                                  ((X →
+                                                                                                                                                                                                                                        X →
+                                                                                                                                                                                                                                          Prop) →
+                                                                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                                                                    X →
+                                                                                                                                                                                                                                      X →
+                                                                                                                                                                                                                                        Prop),
+                                                                                                                                                                                                                                available
+                                                                                                                                                                                                                                    t
+                                                                                                                                                                                                                                    d
+                                                                                                                                                                                                                                    R
+                                                                                                                                                                                                                                    Y →
+                                                                                                                                                                                                                                  ∃
+                                                                                                                                                                                                                                    j,
+                                                                                                                                                                                                                                    outcome
+                                                                                                                                                                                                                                        t
+                                                                                                                                                                                                                                        d
+                                                                                                                                                                                                                                        R
+                                                                                                                                                                                                                                        z
+                                                                                                                                                                                                                                        Q
+                                                                                                                                                                                                                                        (pinned
+                                                                                                                                                                                                                                          M)
+                                                                                                                                                                                                                                        Y
+                                                                                                                                                                                                                                        j ∧
+                                                                                                                                                                                                                                      ∀
+                                                                                                                                                                                                                                        (i
+                                                                                                                                                                                                                                          b :
+                                                                                                                                                                                                                                          X),
+                                                                                                                                                                                                                                        Joint.rpow_at
+                                                                                                                                                                                                                                            Q
+                                                                                                                                                                                                                                            e
+                                                                                                                                                                                                                                            o
+                                                                                                                                                                                                                                            t
+                                                                                                                                                                                                                                            i
+                                                                                                                                                                                                                                            b →
+                                                                                                                                                                                                                                          (universalAt
+                                                                                                                                                                                                                                              t
+                                                                                                                                                                                                                                              d
+                                                                                                                                                                                                                                              R
+                                                                                                                                                                                                                                              Y
+                                                                                                                                                                                                                                              b ↔
+                                                                                                                                                                                                                                            LocalBook.SameRow
+                                                                                                                                                                                                                                                Q
+                                                                                                                                                                                                                                                i
+                                                                                                                                                                                                                                                o ∨
+                                                                                                                                                                                                                                              ¬Joint.ro_less
+                                                                                                                                                                                                                                                  Q
+                                                                                                                                                                                                                                                  e
+                                                                                                                                                                                                                                                  o
+                                                                                                                                                                                                                                                  i
+                                                                                                                                                                                                                                                  j)) ∧
+                                                                                                                                                                                                                      ∀
+                                                                                                                                                                                                                        (a :
+                                                                                                                                                                                                                          X),
+                                                                                                                                                                                                                        Joint.rc_count
+                                                                                                                                                                                                                            Q
+                                                                                                                                                                                                                            e
+                                                                                                                                                                                                                            o
+                                                                                                                                                                                                                            a →
+                                                                                                                                                                                                                          ∃
+                                                                                                                                                                                                                            m,
+                                                                                                                                                                                                                            Joint.rpow_at
+                                                                                                                                                                                                                                Q
+                                                                                                                                                                                                                                e
+                                                                                                                                                                                                                                o
+                                                                                                                                                                                                                                t
+                                                                                                                                                                                                                                a
+                                                                                                                                                                                                                                m ∧
+                                                                                                                                                                                                                              ∀
+                                                                                                                                                                                                                                (S :
+                                                                                                                                                                                                                                  X →
+                                                                                                                                                                                                                                    X →
+                                                                                                                                                                                                                                      Prop),
+                                                                                                                                                                                                                                SameViews
+                                                                                                                                                                                                                                    Q
+                                                                                                                                                                                                                                    S →
+                                                                                                                                                                                                                                  (∃
+                                                                                                                                                                                                                                      U,
+                                                                                                                                                                                                                                      level
+                                                                                                                                                                                                                                        m
+                                                                                                                                                                                                                                        S
+                                                                                                                                                                                                                                        U) ∧
+                                                                                                                                                                                                                                    ∀
+                                                                                                                                                                                                                                      (V :
+                                                                                                                                                                                                                                        ((X →
+                                                                                                                                                                                                                                              X →
+                                                                                                                                                                                                                                                Prop) →
+                                                                                                                                                                                                                                            Prop) →
+                                                                                                                                                                                                                                          (X →
+                                                                                                                                                                                                                                              X →
+                                                                                                                                                                                                                                                Prop) →
+                                                                                                                                                                                                                                            Prop),
+                                                                                                                                                                                                                                      legal
+                                                                                                                                                                                                                                          d
+                                                                                                                                                                                                                                          R
+                                                                                                                                                                                                                                          m
+                                                                                                                                                                                                                                          S
+                                                                                                                                                                                                                                          V →
+                                                                                                                                                                                                                                        ∃
+                                                                                                                                                                                                                                          l
+                                                                                                                                                                                                                                          r,
+                                                                                                                                                                                                                                          measured
+                                                                                                                                                                                                                                              t
+                                                                                                                                                                                                                                              d
+                                                                                                                                                                                                                                              R
+                                                                                                                                                                                                                                              m
+                                                                                                                                                                                                                                              S
+                                                                                                                                                                                                                                              V
+                                                                                                                                                                                                                                              l
+                                                                                                                                                                                                                                              r ∧
+                                                                                                                                                                                                                                            outcome
+                                                                                                                                                                                                                                                t
+                                                                                                                                                                                                                                                d
+                                                                                                                                                                                                                                                R
+                                                                                                                                                                                                                                                m
+                                                                                                                                                                                                                                                S
+                                                                                                                                                                                                                                                V
+                                                                                                                                                                                                                                                (fun
+                                                                                                                                                                                                                                                    x =>
+                                                                                                                                                                                                                                                  Q)
+                                                                                                                                                                                                                                                r ∧
+                                                                                                                                                                                                                                              (∀
+                                                                                                                                                                                                                                                  (Y :
+                                                                                                                                                                                                                                                    ((X →
+                                                                                                                                                                                                                                                          X →
+                                                                                                                                                                                                                                                            Prop) →
+                                                                                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                                                                                      X →
+                                                                                                                                                                                                                                                        X →
+                                                                                                                                                                                                                                                          Prop),
+                                                                                                                                                                                                                                                  available
+                                                                                                                                                                                                                                                      t
+                                                                                                                                                                                                                                                      d
+                                                                                                                                                                                                                                                      R
+                                                                                                                                                                                                                                                      Y →
+                                                                                                                                                                                                                                                    ∃
+                                                                                                                                                                                                                                                      j,
+                                                                                                                                                                                                                                                      outcome
+                                                                                                                                                                                                                                                          t
+                                                                                                                                                                                                                                                          d
+                                                                                                                                                                                                                                                          R
+                                                                                                                                                                                                                                                          m
+                                                                                                                                                                                                                                                          S
+                                                                                                                                                                                                                                                          V
+                                                                                                                                                                                                                                                          Y
+                                                                                                                                                                                                                                                          j ∧
+                                                                                                                                                                                                                                                        ¬Joint.ro_less
+                                                                                                                                                                                                                                                            Q
+                                                                                                                                                                                                                                                            e
+                                                                                                                                                                                                                                                            o
+                                                                                                                                                                                                                                                            r
+                                                                                                                                                                                                                                                            j) ∧
+                                                                                                                                                                                                                                                ∀
+                                                                                                                                                                                                                                                  (k :
+                                                                                                                                                                                                                                                    X),
+                                                                                                                                                                                                                                                  Joint.rc_count
+                                                                                                                                                                                                                                                      Q
+                                                                                                                                                                                                                                                      e
+                                                                                                                                                                                                                                                      o
+                                                                                                                                                                                                                                                      k →
+                                                                                                                                                                                                                                                    ∃
+                                                                                                                                                                                                                                                      b
+                                                                                                                                                                                                                                                      c,
+                                                                                                                                                                                                                                                      Joint.rpow_at
+                                                                                                                                                                                                                                                          Q
+                                                                                                                                                                                                                                                          e
+                                                                                                                                                                                                                                                          o
+                                                                                                                                                                                                                                                          t
+                                                                                                                                                                                                                                                          k
+                                                                                                                                                                                                                                                          b ∧
+                                                                                                                                                                                                                                                        Profile.IntrinsicSum
+                                                                                                                                                                                                                                                            Q
+                                                                                                                                                                                                                                                            b
+                                                                                                                                                                                                                                                            b
+                                                                                                                                                                                                                                                            c ∧
+                                                                                                                                                                                                                                                          ∀
+                                                                                                                                                                                                                                                            (Y :
+                                                                                                                                                                                                                                                              ((X →
+                                                                                                                                                                                                                                                                    X →
+                                                                                                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                                                                                                X →
+                                                                                                                                                                                                                                                                  X →
+                                                                                                                                                                                                                                                                    Prop),
+                                                                                                                                                                                                                                                            fits
+                                                                                                                                                                                                                                                                d
+                                                                                                                                                                                                                                                                R
+                                                                                                                                                                                                                                                                c
+                                                                                                                                                                                                                                                                Y →
+                                                                                                                                                                                                                                                              visible
+                                                                                                                                                                                                                                                                  d
+                                                                                                                                                                                                                                                                  R
+                                                                                                                                                                                                                                                                  Y →
+                                                                                                                                                                                                                                                                ∃
+                                                                                                                                                                                                                                                                  i
+                                                                                                                                                                                                                                                                  j,
+                                                                                                                                                                                                                                                                  outcome
+                                                                                                                                                                                                                                                                      t
+                                                                                                                                                                                                                                                                      d
+                                                                                                                                                                                                                                                                      R
+                                                                                                                                                                                                                                                                      m
+                                                                                                                                                                                                                                                                      S
+                                                                                                                                                                                                                                                                      V
+                                                                                                                                                                                                                                                                      Y
+                                                                                                                                                                                                                                                                      i ∧
+                                                                                                                                                                                                                                                                    outcome
+                                                                                                                                                                                                                                                                        t
+                                                                                                                                                                                                                                                                        d
+                                                                                                                                                                                                                                                                        R
+                                                                                                                                                                                                                                                                        m
+                                                                                                                                                                                                                                                                        S
+                                                                                                                                                                                                                                                                        V
+                                                                                                                                                                                                                                                                        (squareOf
+                                                                                                                                                                                                                                                                          Y)
+                                                                                                                                                                                                                                                                        j ∧
+                                                                                                                                                                                                                                                                      remaining
+                                                                                                                                                                                                                                                                          t
+                                                                                                                                                                                                                                                                          d
+                                                                                                                                                                                                                                                                          R
+                                                                                                                                                                                                                                                                          m
+                                                                                                                                                                                                                                                                          S
+                                                                                                                                                                                                                                                                          V
+                                                                                                                                                                                                                                                                          (across
+                                                                                                                                                                                                                                                                            Y)
+                                                                                                                                                                                                                                                                          j ∧
+                                                                                                                                                                                                                                                                        (LocalBook.SameRow
+                                                                                                                                                                                                                                                                            Q
+                                                                                                                                                                                                                                                                            i
+                                                                                                                                                                                                                                                                            j ∨
+                                                                                                                                                                                                                                                                          Profile.IntrinsicSum
+                                                                                                                                                                                                                                                                            Q
+                                                                                                                                                                                                                                                                            i
+                                                                                                                                                                                                                                                                            e
+                                                                                                                                                                                                                                                                            j)) ∧
                                                                                 (∀ (R : X → X → Prop),
                                                                                     SameViews
                                                                                         Q R →
@@ -66289,6 +68117,108 @@ Binder numbers follow the outer quantifiers and arrows in order. Bold names mark
                                                                                   Q e o b k ∧
                                                                               indexed k fun A =>
                                                                                 level m S A ∧ H A;
+                                                                      have squareOf := fun Y F =>
+                                                                        ReadThrough
+                                                                          Q (Y F) (Y F);
+                                                                      have remaining := fun t d R m S V Y j =>
+                                                                        Joint.rc_count
+                                                                            Q e o j ∧
+                                                                          loss t d R m S V Y j;
+                                                                      have available := fun t d R Y =>
+                                                                        ∃ i b,
+                                                                          Joint.rpow_at
+                                                                              Q e o t i b ∧
+                                                                            fits d R b Y ∧ visible d R Y;
+                                                                      have offsets := fun t d R m S V Y Z i =>
+                                                                        ∀ (k c h a : X),
+                                                                          Joint.rpow_at
+                                                                              Q e o t k c →
+                                                                            Profile.IntrinsicSum
+                                                                                Q i k h →
+                                                                              Joint.rpow_at
+                                                                                  Q e o t h a →
+                                                                                after d R m S V Z c →
+                                                                                  after d R m S V Y a;
+                                                                      have replaces := fun t d R Y Z i =>
+                                                                        ∀ (j m : X),
+                                                                          Joint.rpow_at
+                                                                              Q e o t j m →
+                                                                            ∀ (S : X → X → Prop),
+                                                                              SameViews
+                                                                                  Q S →
+                                                                                ∀
+                                                                                  (V :
+                                                                                    ((X → X → Prop) → Prop) →
+                                                                                      (X → X → Prop) → Prop),
+                                                                                  legal d R m S V →
+                                                                                    offsets t d R m S V Y Z i;
+                                                                      have chain := fun E Y Z i =>
+                                                                        ∀
+                                                                          (P :
+                                                                            (((X → X → Prop) → Prop) →
+                                                                                X → X → Prop) →
+                                                                              (((X → X → Prop) → Prop) →
+                                                                                  X → X → Prop) →
+                                                                                X → Prop),
+                                                                          (∀
+                                                                              (A B :
+                                                                                ((X → X → Prop) → Prop) →
+                                                                                  X → X → Prop)
+                                                                              (j : X),
+                                                                              Joint.rc_count
+                                                                                  Q e o j →
+                                                                                E A B j → P A B j) →
+                                                                            (∀
+                                                                                (A B C :
+                                                                                  ((X → X → Prop) → Prop) →
+                                                                                    X → X → Prop)
+                                                                                (j k h : X),
+                                                                                P A B j →
+                                                                                  P B C k →
+                                                                                    Profile.IntrinsicSum
+                                                                                        Q j k h →
+                                                                                      P A C h) →
+                                                                              P Y Z i;
+                                                                      have reaches := fun t d R m S V Y E i =>
+                                                                        ∃ Z,
+                                                                          available t d R Z ∧
+                                                                            shared d R m S V Z ∧
+                                                                              chain E Y Z i;
+                                                                      have universalAt := fun t d R Y b =>
+                                                                        ∀ (a m : X),
+                                                                          Joint.rpow_at
+                                                                              Q e o t a m →
+                                                                            ∀ (S : X → X → Prop),
+                                                                              SameViews
+                                                                                  Q S →
+                                                                                ∀
+                                                                                  (V :
+                                                                                    ((X → X → Prop) → Prop) →
+                                                                                      (X → X → Prop) → Prop),
+                                                                                  legal d R m S V →
+                                                                                    suppliedVia d R m S V b →
+                                                                                      after d R m S V Y b;
+                                                                      have outcome := fun t d R m S V Y j =>
+                                                                        remaining t d R m S V Y j ∧
+                                                                          (∀ (k : X),
+                                                                              remaining t d R m S V Y k →
+                                                                                LocalBook.SameRow
+                                                                                  Q j k) ∧
+                                                                            (LocalBook.SameRow
+                                                                                  Q j o ↔
+                                                                                shared d R m S V Y) ∧
+                                                                              ∀ (i : X),
+                                                                                Joint.rc_count
+                                                                                    Q e o i →
+                                                                                  (reaches t d R m S V Y
+                                                                                        (offsets t d R m S V)
+                                                                                        i ↔
+                                                                                      ¬Joint.ro_less
+                                                                                          Q e o i j) ∧
+                                                                                    (reaches t d R m S V Y
+                                                                                        (replaces t d R) i ↔
+                                                                                      ¬Joint.ro_less
+                                                                                          Q e o i j);
                                                                       (∀
                                                                           (lift :
                                                                             (X → X → Prop) → X → X → Prop),
@@ -69629,48 +71559,632 @@ Binder numbers follow the outer quantifiers and arrows in order. Bold names mark
                                                                                                                                                                 S
                                                                                                                                                                 V
                                                                                                                                                                 r) ∧
-                                                                                                                                                      ∃
-                                                                                                                                                        t,
-                                                                                                                                                        Profile.IntrinsicSum
-                                                                                                                                                            Q
-                                                                                                                                                            e
-                                                                                                                                                            e
-                                                                                                                                                            t ∧
-                                                                                                                                                          ∀
-                                                                                                                                                            (n :
-                                                                                                                                                              X),
-                                                                                                                                                            Joint.rc_count
-                                                                                                                                                                Q
-                                                                                                                                                                e
-                                                                                                                                                                o
-                                                                                                                                                                n →
-                                                                                                                                                              ∃
+                                                                                                                                                      (∃
+                                                                                                                                                          t,
+                                                                                                                                                          Profile.IntrinsicSum
+                                                                                                                                                              Q
+                                                                                                                                                              e
+                                                                                                                                                              e
+                                                                                                                                                              t ∧
+                                                                                                                                                            ∀
+                                                                                                                                                              (n :
+                                                                                                                                                                X),
+                                                                                                                                                              Joint.rc_count
+                                                                                                                                                                  Q
+                                                                                                                                                                  e
+                                                                                                                                                                  o
+                                                                                                                                                                  n →
+                                                                                                                                                                ∃
+                                                                                                                                                                  d
+                                                                                                                                                                  m
+                                                                                                                                                                  z,
+                                                                                                                                                                  Joint.rpow_at
+                                                                                                                                                                      Q
+                                                                                                                                                                      e
+                                                                                                                                                                      o
+                                                                                                                                                                      t
+                                                                                                                                                                      n
+                                                                                                                                                                      d ∧
+                                                                                                                                                                    Profile.IntrinsicSum
+                                                                                                                                                                        Q
+                                                                                                                                                                        d
+                                                                                                                                                                        d
+                                                                                                                                                                        m ∧
+                                                                                                                                                                      Joint.rpow_at
+                                                                                                                                                                          Q
+                                                                                                                                                                          e
+                                                                                                                                                                          o
+                                                                                                                                                                          t
+                                                                                                                                                                          d
+                                                                                                                                                                          z ∧
+                                                                                                                                                                        level
+                                                                                                                                                                            d
+                                                                                                                                                                            Q
+                                                                                                                                                                            Q ∧
+                                                                                                                                                                          ∀
+                                                                                                                                                                            (R :
+                                                                                                                                                                              X →
+                                                                                                                                                                                X →
+                                                                                                                                                                                  Prop),
+                                                                                                                                                                            SameViews
+                                                                                                                                                                                Q
+                                                                                                                                                                                R →
+                                                                                                                                                                              (legal
+                                                                                                                                                                                    d
+                                                                                                                                                                                    R
+                                                                                                                                                                                    m
+                                                                                                                                                                                    R
+                                                                                                                                                                                    (exclusions
+                                                                                                                                                                                      d
+                                                                                                                                                                                      R) ∧
+                                                                                                                                                                                  optimalCuts
+                                                                                                                                                                                    t
+                                                                                                                                                                                    d
+                                                                                                                                                                                    R
+                                                                                                                                                                                    m
+                                                                                                                                                                                    R
+                                                                                                                                                                                    (exclusions
+                                                                                                                                                                                      d
+                                                                                                                                                                                      R)
+                                                                                                                                                                                    n) ∧
+                                                                                                                                                                                (∃
+                                                                                                                                                                                    Y,
+                                                                                                                                                                                    archive
+                                                                                                                                                                                        d
+                                                                                                                                                                                        R
+                                                                                                                                                                                        z
+                                                                                                                                                                                        Y ∧
+                                                                                                                                                                                      legal
+                                                                                                                                                                                          d
+                                                                                                                                                                                          R
+                                                                                                                                                                                          z
+                                                                                                                                                                                          Q
+                                                                                                                                                                                          (pinned
+                                                                                                                                                                                            Y) ∧
+                                                                                                                                                                                        optimalCuts
+                                                                                                                                                                                          t
+                                                                                                                                                                                          d
+                                                                                                                                                                                          R
+                                                                                                                                                                                          z
+                                                                                                                                                                                          Q
+                                                                                                                                                                                          (pinned
+                                                                                                                                                                                            Y)
+                                                                                                                                                                                          d) ∧
+                                                                                                                                                                                  ∀
+                                                                                                                                                                                    (a :
+                                                                                                                                                                                      X),
+                                                                                                                                                                                    Joint.rc_count
+                                                                                                                                                                                        Q
+                                                                                                                                                                                        e
+                                                                                                                                                                                        o
+                                                                                                                                                                                        a →
+                                                                                                                                                                                      ∃
+                                                                                                                                                                                        u,
+                                                                                                                                                                                        Joint.rpow_at
+                                                                                                                                                                                            Q
+                                                                                                                                                                                            e
+                                                                                                                                                                                            o
+                                                                                                                                                                                            t
+                                                                                                                                                                                            a
+                                                                                                                                                                                            u ∧
+                                                                                                                                                                                          ∀
+                                                                                                                                                                                            (S :
+                                                                                                                                                                                              X →
+                                                                                                                                                                                                X →
+                                                                                                                                                                                                  Prop),
+                                                                                                                                                                                            SameViews
+                                                                                                                                                                                                Q
+                                                                                                                                                                                                S →
+                                                                                                                                                                                              (∃
+                                                                                                                                                                                                  A,
+                                                                                                                                                                                                  level
+                                                                                                                                                                                                    u
+                                                                                                                                                                                                    S
+                                                                                                                                                                                                    A) ∧
+                                                                                                                                                                                                ∀
+                                                                                                                                                                                                  (V :
+                                                                                                                                                                                                    ((X →
+                                                                                                                                                                                                          X →
+                                                                                                                                                                                                            Prop) →
+                                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                                      (X →
+                                                                                                                                                                                                          X →
+                                                                                                                                                                                                            Prop) →
+                                                                                                                                                                                                        Prop),
+                                                                                                                                                                                                  legal
+                                                                                                                                                                                                      d
+                                                                                                                                                                                                      R
+                                                                                                                                                                                                      u
+                                                                                                                                                                                                      S
+                                                                                                                                                                                                      V →
+                                                                                                                                                                                                    ∃
+                                                                                                                                                                                                      l
+                                                                                                                                                                                                      r,
+                                                                                                                                                                                                      measured
+                                                                                                                                                                                                          t
+                                                                                                                                                                                                          d
+                                                                                                                                                                                                          R
+                                                                                                                                                                                                          u
+                                                                                                                                                                                                          S
+                                                                                                                                                                                                          V
+                                                                                                                                                                                                          l
+                                                                                                                                                                                                          r ∧
+                                                                                                                                                                                                        optimalCuts
+                                                                                                                                                                                                          t
+                                                                                                                                                                                                          d
+                                                                                                                                                                                                          R
+                                                                                                                                                                                                          u
+                                                                                                                                                                                                          S
+                                                                                                                                                                                                          V
+                                                                                                                                                                                                          r) ∧
+                                                                                                                                                        (∀
+                                                                                                                                                            (d :
+                                                                                                                                                              X)
+                                                                                                                                                            (R :
+                                                                                                                                                              X →
+                                                                                                                                                                X →
+                                                                                                                                                                  Prop),
+                                                                                                                                                            resolves
                                                                                                                                                                 d
-                                                                                                                                                                m
-                                                                                                                                                                z,
-                                                                                                                                                                Joint.rpow_at
+                                                                                                                                                                R →
+                                                                                                                                                              ∀
+                                                                                                                                                                (m :
+                                                                                                                                                                  X)
+                                                                                                                                                                (S :
+                                                                                                                                                                  X →
+                                                                                                                                                                    X →
+                                                                                                                                                                      Prop),
+                                                                                                                                                                SameViews
+                                                                                                                                                                    Q
+                                                                                                                                                                    S →
+                                                                                                                                                                  Joint.rc_count
+                                                                                                                                                                      Q
+                                                                                                                                                                      e
+                                                                                                                                                                      o
+                                                                                                                                                                      m →
+                                                                                                                                                                    indexed
+                                                                                                                                                                        m
+                                                                                                                                                                        (level
+                                                                                                                                                                          m
+                                                                                                                                                                          S) →
+                                                                                                                                                                      resolves
+                                                                                                                                                                          m
+                                                                                                                                                                          S →
+                                                                                                                                                                        ∀
+                                                                                                                                                                          (pick :
+                                                                                                                                                                            (X →
+                                                                                                                                                                                X →
+                                                                                                                                                                                  Prop) →
+                                                                                                                                                                              ((X →
+                                                                                                                                                                                    X →
+                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                X →
+                                                                                                                                                                                  X →
+                                                                                                                                                                                    Prop),
+                                                                                                                                                                          rule
+                                                                                                                                                                              m
+                                                                                                                                                                              pick →
+                                                                                                                                                                            ∀
+                                                                                                                                                                              (V :
+                                                                                                                                                                                ((X →
+                                                                                                                                                                                      X →
+                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                    Prop) →
+                                                                                                                                                                                  (X →
+                                                                                                                                                                                      X →
+                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                    Prop),
+                                                                                                                                                                              legal
+                                                                                                                                                                                  d
+                                                                                                                                                                                  R
+                                                                                                                                                                                  m
+                                                                                                                                                                                  S
+                                                                                                                                                                                  V →
+                                                                                                                                                                                ∀
+                                                                                                                                                                                  (b :
+                                                                                                                                                                                    X)
+                                                                                                                                                                                  (choose :
+                                                                                                                                                                                    (X →
+                                                                                                                                                                                        X →
+                                                                                                                                                                                          Prop) →
+                                                                                                                                                                                      ((X →
+                                                                                                                                                                                            X →
+                                                                                                                                                                                              Prop) →
+                                                                                                                                                                                          Prop) →
+                                                                                                                                                                                        X →
+                                                                                                                                                                                          X →
+                                                                                                                                                                                            Prop),
+                                                                                                                                                                                  rule
+                                                                                                                                                                                      b
+                                                                                                                                                                                      choose →
+                                                                                                                                                                                    ∀
+                                                                                                                                                                                      (Y :
+                                                                                                                                                                                        ((X →
+                                                                                                                                                                                              X →
+                                                                                                                                                                                                Prop) →
+                                                                                                                                                                                            Prop) →
+                                                                                                                                                                                          X →
+                                                                                                                                                                                            X →
+                                                                                                                                                                                              Prop),
+                                                                                                                                                                                      fits
+                                                                                                                                                                                          d
+                                                                                                                                                                                          R
+                                                                                                                                                                                          b
+                                                                                                                                                                                          Y →
+                                                                                                                                                                                        visible
+                                                                                                                                                                                            d
+                                                                                                                                                                                            R
+                                                                                                                                                                                            Y →
+                                                                                                                                                                                          ∀
+                                                                                                                                                                                            (c :
+                                                                                                                                                                                              X),
+                                                                                                                                                                                            Joint.rc_count
+                                                                                                                                                                                                Q
+                                                                                                                                                                                                e
+                                                                                                                                                                                                o
+                                                                                                                                                                                                c →
+                                                                                                                                                                                              perValue
+                                                                                                                                                                                                  d
+                                                                                                                                                                                                  R
+                                                                                                                                                                                                  m
+                                                                                                                                                                                                  S
+                                                                                                                                                                                                  V
+                                                                                                                                                                                                  b
+                                                                                                                                                                                                  Y
+                                                                                                                                                                                                  c ∨
+                                                                                                                                                                                                ¬perValue
+                                                                                                                                                                                                    d
+                                                                                                                                                                                                    R
+                                                                                                                                                                                                    m
+                                                                                                                                                                                                    S
+                                                                                                                                                                                                    V
+                                                                                                                                                                                                    b
+                                                                                                                                                                                                    Y
+                                                                                                                                                                                                    c) ∧
+                                                                                                                                                          (∀
+                                                                                                                                                              (b
+                                                                                                                                                                c
+                                                                                                                                                                a :
+                                                                                                                                                                X)
+                                                                                                                                                              (pack :
+                                                                                                                                                                (X →
+                                                                                                                                                                    X →
+                                                                                                                                                                      Prop) →
+                                                                                                                                                                  (X →
+                                                                                                                                                                      X →
+                                                                                                                                                                        Prop) →
+                                                                                                                                                                    X →
+                                                                                                                                                                      X →
+                                                                                                                                                                        Prop)
+                                                                                                                                                              (left
+                                                                                                                                                                right :
+                                                                                                                                                                (X →
+                                                                                                                                                                    X →
+                                                                                                                                                                      Prop) →
+                                                                                                                                                                  X →
+                                                                                                                                                                    X →
+                                                                                                                                                                      Prop),
+                                                                                                                                                              rectangle
+                                                                                                                                                                  b
+                                                                                                                                                                  c
+                                                                                                                                                                  a
+                                                                                                                                                                  pack
+                                                                                                                                                                  left
+                                                                                                                                                                  right →
+                                                                                                                                                                ∀
+                                                                                                                                                                  (d :
+                                                                                                                                                                    X)
+                                                                                                                                                                  (R :
+                                                                                                                                                                    X →
+                                                                                                                                                                      X →
+                                                                                                                                                                        Prop)
+                                                                                                                                                                  (m :
+                                                                                                                                                                    X)
+                                                                                                                                                                  (S :
+                                                                                                                                                                    X →
+                                                                                                                                                                      X →
+                                                                                                                                                                        Prop)
+                                                                                                                                                                  (V :
+                                                                                                                                                                    ((X →
+                                                                                                                                                                          X →
+                                                                                                                                                                            Prop) →
+                                                                                                                                                                        Prop) →
+                                                                                                                                                                      (X →
+                                                                                                                                                                          X →
+                                                                                                                                                                            Prop) →
+                                                                                                                                                                        Prop)
+                                                                                                                                                                  (l :
+                                                                                                                                                                    X)
+                                                                                                                                                                  (Y
+                                                                                                                                                                    Z :
+                                                                                                                                                                    ((X →
+                                                                                                                                                                          X →
+                                                                                                                                                                            Prop) →
+                                                                                                                                                                        Prop) →
+                                                                                                                                                                      X →
+                                                                                                                                                                        X →
+                                                                                                                                                                          Prop),
+                                                                                                                                                                  fits
+                                                                                                                                                                      d
+                                                                                                                                                                      R
+                                                                                                                                                                      l
+                                                                                                                                                                      Z →
+                                                                                                                                                                    after
+                                                                                                                                                                        d
+                                                                                                                                                                        R
+                                                                                                                                                                        l
+                                                                                                                                                                        Q
+                                                                                                                                                                        (pinned
+                                                                                                                                                                          Z)
+                                                                                                                                                                        Y
+                                                                                                                                                                        b →
+                                                                                                                                                                      after
+                                                                                                                                                                          d
+                                                                                                                                                                          R
+                                                                                                                                                                          m
+                                                                                                                                                                          S
+                                                                                                                                                                          V
+                                                                                                                                                                          Z
+                                                                                                                                                                          c →
+                                                                                                                                                                        after
+                                                                                                                                                                          d
+                                                                                                                                                                          R
+                                                                                                                                                                          m
+                                                                                                                                                                          S
+                                                                                                                                                                          V
+                                                                                                                                                                          Y
+                                                                                                                                                                          a) ∧
+                                                                                                                                                            (∀
+                                                                                                                                                                (t
+                                                                                                                                                                  b
+                                                                                                                                                                  c :
+                                                                                                                                                                  X),
+                                                                                                                                                                Profile.IntrinsicSum
                                                                                                                                                                     Q
                                                                                                                                                                     e
-                                                                                                                                                                    o
-                                                                                                                                                                    t
-                                                                                                                                                                    n
-                                                                                                                                                                    d ∧
+                                                                                                                                                                    e
+                                                                                                                                                                    t →
+                                                                                                                                                                  Joint.rc_count
+                                                                                                                                                                      Q
+                                                                                                                                                                      e
+                                                                                                                                                                      o
+                                                                                                                                                                      b →
+                                                                                                                                                                    Profile.IntrinsicSum
+                                                                                                                                                                        Q
+                                                                                                                                                                        b
+                                                                                                                                                                        b
+                                                                                                                                                                        c →
+                                                                                                                                                                      ∀
+                                                                                                                                                                        (d :
+                                                                                                                                                                          X)
+                                                                                                                                                                        (R :
+                                                                                                                                                                          X →
+                                                                                                                                                                            X →
+                                                                                                                                                                              Prop)
+                                                                                                                                                                        (Y :
+                                                                                                                                                                          ((X →
+                                                                                                                                                                                X →
+                                                                                                                                                                                  Prop) →
+                                                                                                                                                                              Prop) →
+                                                                                                                                                                            X →
+                                                                                                                                                                              X →
+                                                                                                                                                                                Prop),
+                                                                                                                                                                        fits
+                                                                                                                                                                            d
+                                                                                                                                                                            R
+                                                                                                                                                                            c
+                                                                                                                                                                            Y →
+                                                                                                                                                                          visible
+                                                                                                                                                                              d
+                                                                                                                                                                              R
+                                                                                                                                                                              Y →
+                                                                                                                                                                            fits
+                                                                                                                                                                                d
+                                                                                                                                                                                R
+                                                                                                                                                                                b
+                                                                                                                                                                                (squareOf
+                                                                                                                                                                                  Y) ∧
+                                                                                                                                                                              visible
+                                                                                                                                                                                  d
+                                                                                                                                                                                  R
+                                                                                                                                                                                  (squareOf
+                                                                                                                                                                                    Y) ∧
+                                                                                                                                                                                after
+                                                                                                                                                                                    d
+                                                                                                                                                                                    R
+                                                                                                                                                                                    c
+                                                                                                                                                                                    Q
+                                                                                                                                                                                    (pinned
+                                                                                                                                                                                      Y)
+                                                                                                                                                                                    (squareOf
+                                                                                                                                                                                      Y)
+                                                                                                                                                                                    t ∧
+                                                                                                                                                                                  ∀
+                                                                                                                                                                                    (m :
+                                                                                                                                                                                      X)
+                                                                                                                                                                                    (S :
+                                                                                                                                                                                      X →
+                                                                                                                                                                                        X →
+                                                                                                                                                                                          Prop)
+                                                                                                                                                                                    (V :
+                                                                                                                                                                                      ((X →
+                                                                                                                                                                                            X →
+                                                                                                                                                                                              Prop) →
+                                                                                                                                                                                          Prop) →
+                                                                                                                                                                                        (X →
+                                                                                                                                                                                            X →
+                                                                                                                                                                                              Prop) →
+                                                                                                                                                                                          Prop)
+                                                                                                                                                                                    (a :
+                                                                                                                                                                                      X),
+                                                                                                                                                                                    (after
+                                                                                                                                                                                          d
+                                                                                                                                                                                          R
+                                                                                                                                                                                          m
+                                                                                                                                                                                          S
+                                                                                                                                                                                          V
+                                                                                                                                                                                          (across
+                                                                                                                                                                                            Y)
+                                                                                                                                                                                          a ↔
+                                                                                                                                                                                        after
+                                                                                                                                                                                          d
+                                                                                                                                                                                          R
+                                                                                                                                                                                          m
+                                                                                                                                                                                          S
+                                                                                                                                                                                          V
+                                                                                                                                                                                          (squareOf
+                                                                                                                                                                                            Y)
+                                                                                                                                                                                          a) ∧
+                                                                                                                                                                                      (after
+                                                                                                                                                                                          d
+                                                                                                                                                                                          R
+                                                                                                                                                                                          m
+                                                                                                                                                                                          S
+                                                                                                                                                                                          V
+                                                                                                                                                                                          (squareOf
+                                                                                                                                                                                            Y)
+                                                                                                                                                                                          a →
+                                                                                                                                                                                        after
+                                                                                                                                                                                          d
+                                                                                                                                                                                          R
+                                                                                                                                                                                          m
+                                                                                                                                                                                          S
+                                                                                                                                                                                          V
+                                                                                                                                                                                          Y
+                                                                                                                                                                                          a)) ∧
+                                                                                                                                                              (∀
+                                                                                                                                                                  (t
+                                                                                                                                                                    d :
+                                                                                                                                                                    X)
+                                                                                                                                                                  (R :
+                                                                                                                                                                    X →
+                                                                                                                                                                      X →
+                                                                                                                                                                        Prop)
+                                                                                                                                                                  (m :
+                                                                                                                                                                    X)
+                                                                                                                                                                  (S :
+                                                                                                                                                                    X →
+                                                                                                                                                                      X →
+                                                                                                                                                                        Prop)
+                                                                                                                                                                  (V :
+                                                                                                                                                                    ((X →
+                                                                                                                                                                          X →
+                                                                                                                                                                            Prop) →
+                                                                                                                                                                        Prop) →
+                                                                                                                                                                      (X →
+                                                                                                                                                                          X →
+                                                                                                                                                                            Prop) →
+                                                                                                                                                                        Prop)
+                                                                                                                                                                  (r :
+                                                                                                                                                                    X),
                                                                                                                                                                   Profile.IntrinsicSum
                                                                                                                                                                       Q
-                                                                                                                                                                      d
-                                                                                                                                                                      d
-                                                                                                                                                                      m ∧
-                                                                                                                                                                    Joint.rpow_at
+                                                                                                                                                                      e
+                                                                                                                                                                      e
+                                                                                                                                                                      t →
+                                                                                                                                                                    Joint.rc_count
                                                                                                                                                                         Q
                                                                                                                                                                         e
                                                                                                                                                                         o
-                                                                                                                                                                        t
-                                                                                                                                                                        d
-                                                                                                                                                                        z ∧
-                                                                                                                                                                      level
+                                                                                                                                                                        r →
+                                                                                                                                                                      interfaces
+                                                                                                                                                                          t
                                                                                                                                                                           d
+                                                                                                                                                                          R
+                                                                                                                                                                          m
+                                                                                                                                                                          S
+                                                                                                                                                                          V
+                                                                                                                                                                          r →
+                                                                                                                                                                        ∀
+                                                                                                                                                                          (i
+                                                                                                                                                                            b :
+                                                                                                                                                                            X),
+                                                                                                                                                                          Joint.rpow_at
+                                                                                                                                                                              Q
+                                                                                                                                                                              e
+                                                                                                                                                                              o
+                                                                                                                                                                              t
+                                                                                                                                                                              i
+                                                                                                                                                                              b →
+                                                                                                                                                                            ∀
+                                                                                                                                                                              (Y :
+                                                                                                                                                                                ((X →
+                                                                                                                                                                                      X →
+                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                    Prop) →
+                                                                                                                                                                                  X →
+                                                                                                                                                                                    X →
+                                                                                                                                                                                      Prop),
+                                                                                                                                                                              fits
+                                                                                                                                                                                  d
+                                                                                                                                                                                  R
+                                                                                                                                                                                  b
+                                                                                                                                                                                  Y →
+                                                                                                                                                                                visible
+                                                                                                                                                                                    d
+                                                                                                                                                                                    R
+                                                                                                                                                                                    Y →
+                                                                                                                                                                                  (∀
+                                                                                                                                                                                      (c :
+                                                                                                                                                                                        X),
+                                                                                                                                                                                      Joint.rc_count
+                                                                                                                                                                                          Q
+                                                                                                                                                                                          e
+                                                                                                                                                                                          o
+                                                                                                                                                                                          c →
+                                                                                                                                                                                        perValue
+                                                                                                                                                                                            d
+                                                                                                                                                                                            R
+                                                                                                                                                                                            m
+                                                                                                                                                                                            S
+                                                                                                                                                                                            V
+                                                                                                                                                                                            b
+                                                                                                                                                                                            Y
+                                                                                                                                                                                            c ∨
+                                                                                                                                                                                          ¬perValue
+                                                                                                                                                                                              d
+                                                                                                                                                                                              R
+                                                                                                                                                                                              m
+                                                                                                                                                                                              S
+                                                                                                                                                                                              V
+                                                                                                                                                                                              b
+                                                                                                                                                                                              Y
+                                                                                                                                                                                              c) →
+                                                                                                                                                                                    ∃
+                                                                                                                                                                                      j,
+                                                                                                                                                                                      remaining
+                                                                                                                                                                                          t
+                                                                                                                                                                                          d
+                                                                                                                                                                                          R
+                                                                                                                                                                                          m
+                                                                                                                                                                                          S
+                                                                                                                                                                                          V
+                                                                                                                                                                                          Y
+                                                                                                                                                                                          j ∧
+                                                                                                                                                                                        ¬Joint.ro_less
+                                                                                                                                                                                            Q
+                                                                                                                                                                                            e
+                                                                                                                                                                                            o
+                                                                                                                                                                                            r
+                                                                                                                                                                                            j) ∧
+                                                                                                                                                                (∀
+                                                                                                                                                                    (t
+                                                                                                                                                                      n
+                                                                                                                                                                      d :
+                                                                                                                                                                      X),
+                                                                                                                                                                    Profile.IntrinsicSum
+                                                                                                                                                                        Q
+                                                                                                                                                                        e
+                                                                                                                                                                        e
+                                                                                                                                                                        t →
+                                                                                                                                                                      Joint.rpow_at
                                                                                                                                                                           Q
-                                                                                                                                                                          Q ∧
+                                                                                                                                                                          e
+                                                                                                                                                                          o
+                                                                                                                                                                          t
+                                                                                                                                                                          n
+                                                                                                                                                                          d →
                                                                                                                                                                         ∀
                                                                                                                                                                           (R :
                                                                                                                                                                             X →
@@ -69679,114 +72193,1218 @@ Binder numbers follow the outer quantifiers and arrows in order. Bold names mark
                                                                                                                                                                           SameViews
                                                                                                                                                                               Q
                                                                                                                                                                               R →
-                                                                                                                                                                            (legal
-                                                                                                                                                                                  d
-                                                                                                                                                                                  R
-                                                                                                                                                                                  m
-                                                                                                                                                                                  R
-                                                                                                                                                                                  (exclusions
-                                                                                                                                                                                    d
-                                                                                                                                                                                    R) ∧
-                                                                                                                                                                                optimalCuts
+                                                                                                                                                                            ∀
+                                                                                                                                                                              (a
+                                                                                                                                                                                m :
+                                                                                                                                                                                X),
+                                                                                                                                                                              Joint.rpow_at
+                                                                                                                                                                                  Q
+                                                                                                                                                                                  e
+                                                                                                                                                                                  o
                                                                                                                                                                                   t
+                                                                                                                                                                                  a
+                                                                                                                                                                                  m →
+                                                                                                                                                                                ∀
+                                                                                                                                                                                  (S :
+                                                                                                                                                                                    X →
+                                                                                                                                                                                      X →
+                                                                                                                                                                                        Prop),
+                                                                                                                                                                                  SameViews
+                                                                                                                                                                                      Q
+                                                                                                                                                                                      S →
+                                                                                                                                                                                    ∀
+                                                                                                                                                                                      (V :
+                                                                                                                                                                                        ((X →
+                                                                                                                                                                                              X →
+                                                                                                                                                                                                Prop) →
+                                                                                                                                                                                            Prop) →
+                                                                                                                                                                                          (X →
+                                                                                                                                                                                              X →
+                                                                                                                                                                                                Prop) →
+                                                                                                                                                                                            Prop),
+                                                                                                                                                                                      legal
+                                                                                                                                                                                          d
+                                                                                                                                                                                          R
+                                                                                                                                                                                          m
+                                                                                                                                                                                          S
+                                                                                                                                                                                          V →
+                                                                                                                                                                                        ∃
+                                                                                                                                                                                          l
+                                                                                                                                                                                          r,
+                                                                                                                                                                                          measured
+                                                                                                                                                                                              t
+                                                                                                                                                                                              d
+                                                                                                                                                                                              R
+                                                                                                                                                                                              m
+                                                                                                                                                                                              S
+                                                                                                                                                                                              V
+                                                                                                                                                                                              l
+                                                                                                                                                                                              r ∧
+                                                                                                                                                                                            ∀
+                                                                                                                                                                                              (Y :
+                                                                                                                                                                                                ((X →
+                                                                                                                                                                                                      X →
+                                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                                    Prop) →
+                                                                                                                                                                                                  X →
+                                                                                                                                                                                                    X →
+                                                                                                                                                                                                      Prop),
+                                                                                                                                                                                              available
+                                                                                                                                                                                                  t
+                                                                                                                                                                                                  d
+                                                                                                                                                                                                  R
+                                                                                                                                                                                                  Y →
+                                                                                                                                                                                                ∃
+                                                                                                                                                                                                  j,
+                                                                                                                                                                                                  remaining
+                                                                                                                                                                                                      t
+                                                                                                                                                                                                      d
+                                                                                                                                                                                                      R
+                                                                                                                                                                                                      m
+                                                                                                                                                                                                      S
+                                                                                                                                                                                                      V
+                                                                                                                                                                                                      Y
+                                                                                                                                                                                                      j ∧
+                                                                                                                                                                                                    ¬Joint.ro_less
+                                                                                                                                                                                                        Q
+                                                                                                                                                                                                        e
+                                                                                                                                                                                                        o
+                                                                                                                                                                                                        r
+                                                                                                                                                                                                        j) ∧
+                                                                                                                                                                  (∀
+                                                                                                                                                                      (t
+                                                                                                                                                                        j
+                                                                                                                                                                        m :
+                                                                                                                                                                        X),
+                                                                                                                                                                      Profile.IntrinsicSum
+                                                                                                                                                                          Q
+                                                                                                                                                                          e
+                                                                                                                                                                          e
+                                                                                                                                                                          t →
+                                                                                                                                                                        Joint.rpow_at
+                                                                                                                                                                            Q
+                                                                                                                                                                            e
+                                                                                                                                                                            o
+                                                                                                                                                                            t
+                                                                                                                                                                            j
+                                                                                                                                                                            m →
+                                                                                                                                                                          ∀
+                                                                                                                                                                            (d :
+                                                                                                                                                                              X)
+                                                                                                                                                                            (R :
+                                                                                                                                                                              X →
+                                                                                                                                                                                X →
+                                                                                                                                                                                  Prop)
+                                                                                                                                                                            (Z :
+                                                                                                                                                                              ((X →
+                                                                                                                                                                                    X →
+                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                X →
+                                                                                                                                                                                  X →
+                                                                                                                                                                                    Prop),
+                                                                                                                                                                            fits
+                                                                                                                                                                                d
+                                                                                                                                                                                R
+                                                                                                                                                                                m
+                                                                                                                                                                                Z →
+                                                                                                                                                                              visible
                                                                                                                                                                                   d
                                                                                                                                                                                   R
-                                                                                                                                                                                  m
-                                                                                                                                                                                  R
-                                                                                                                                                                                  (exclusions
+                                                                                                                                                                                  Z →
+                                                                                                                                                                                legal
                                                                                                                                                                                     d
-                                                                                                                                                                                    R)
-                                                                                                                                                                                  n) ∧
-                                                                                                                                                                              (∃
-                                                                                                                                                                                  Y,
-                                                                                                                                                                                  archive
+                                                                                                                                                                                    R
+                                                                                                                                                                                    m
+                                                                                                                                                                                    Q
+                                                                                                                                                                                    (pinned
+                                                                                                                                                                                      Z) ∧
+                                                                                                                                                                                  after
+                                                                                                                                                                                    d
+                                                                                                                                                                                    R
+                                                                                                                                                                                    m
+                                                                                                                                                                                    Q
+                                                                                                                                                                                    (pinned
+                                                                                                                                                                                      Z)
+                                                                                                                                                                                    Z
+                                                                                                                                                                                    e) ∧
+                                                                                                                                                                    (∀
+                                                                                                                                                                        (t
+                                                                                                                                                                          i
+                                                                                                                                                                          b :
+                                                                                                                                                                          X),
+                                                                                                                                                                        Profile.IntrinsicSum
+                                                                                                                                                                            Q
+                                                                                                                                                                            e
+                                                                                                                                                                            e
+                                                                                                                                                                            t →
+                                                                                                                                                                          Joint.rpow_at
+                                                                                                                                                                              Q
+                                                                                                                                                                              e
+                                                                                                                                                                              o
+                                                                                                                                                                              t
+                                                                                                                                                                              i
+                                                                                                                                                                              b →
+                                                                                                                                                                            ∀
+                                                                                                                                                                              (d :
+                                                                                                                                                                                X)
+                                                                                                                                                                              (R :
+                                                                                                                                                                                X →
+                                                                                                                                                                                  X →
+                                                                                                                                                                                    Prop)
+                                                                                                                                                                              (Y :
+                                                                                                                                                                                ((X →
+                                                                                                                                                                                      X →
+                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                    Prop) →
+                                                                                                                                                                                  X →
+                                                                                                                                                                                    X →
+                                                                                                                                                                                      Prop)
+                                                                                                                                                                              (j
+                                                                                                                                                                                m :
+                                                                                                                                                                                X),
+                                                                                                                                                                              Joint.rpow_at
+                                                                                                                                                                                  Q
+                                                                                                                                                                                  e
+                                                                                                                                                                                  o
+                                                                                                                                                                                  t
+                                                                                                                                                                                  j
+                                                                                                                                                                                  m →
+                                                                                                                                                                                ∀
+                                                                                                                                                                                  (Z :
+                                                                                                                                                                                    ((X →
+                                                                                                                                                                                          X →
+                                                                                                                                                                                            Prop) →
+                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                      X →
+                                                                                                                                                                                        X →
+                                                                                                                                                                                          Prop),
+                                                                                                                                                                                  fits
                                                                                                                                                                                       d
                                                                                                                                                                                       R
-                                                                                                                                                                                      z
-                                                                                                                                                                                      Y ∧
-                                                                                                                                                                                    legal
+                                                                                                                                                                                      m
+                                                                                                                                                                                      Z →
+                                                                                                                                                                                    visible
                                                                                                                                                                                         d
                                                                                                                                                                                         R
-                                                                                                                                                                                        z
-                                                                                                                                                                                        Q
-                                                                                                                                                                                        (pinned
-                                                                                                                                                                                          Y) ∧
-                                                                                                                                                                                      optimalCuts
+                                                                                                                                                                                        Z →
+                                                                                                                                                                                      (replaces
+                                                                                                                                                                                          t
+                                                                                                                                                                                          d
+                                                                                                                                                                                          R
+                                                                                                                                                                                          Y
+                                                                                                                                                                                          Z
+                                                                                                                                                                                          i ↔
+                                                                                                                                                                                        after
+                                                                                                                                                                                          d
+                                                                                                                                                                                          R
+                                                                                                                                                                                          m
+                                                                                                                                                                                          Q
+                                                                                                                                                                                          (pinned
+                                                                                                                                                                                            Z)
+                                                                                                                                                                                          Y
+                                                                                                                                                                                          b)) ∧
+                                                                                                                                                                      (∀
+                                                                                                                                                                          (t :
+                                                                                                                                                                            X),
+                                                                                                                                                                          Profile.IntrinsicSum
+                                                                                                                                                                              Q
+                                                                                                                                                                              e
+                                                                                                                                                                              e
+                                                                                                                                                                              t →
+                                                                                                                                                                            ∀
+                                                                                                                                                                              (d :
+                                                                                                                                                                                X)
+                                                                                                                                                                              (R :
+                                                                                                                                                                                X →
+                                                                                                                                                                                  X →
+                                                                                                                                                                                    Prop)
+                                                                                                                                                                              (m :
+                                                                                                                                                                                X)
+                                                                                                                                                                              (S :
+                                                                                                                                                                                X →
+                                                                                                                                                                                  X →
+                                                                                                                                                                                    Prop)
+                                                                                                                                                                              (V :
+                                                                                                                                                                                ((X →
+                                                                                                                                                                                      X →
+                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                    Prop) →
+                                                                                                                                                                                  (X →
+                                                                                                                                                                                      X →
+                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                    Prop)
+                                                                                                                                                                              (Y
+                                                                                                                                                                                Z
+                                                                                                                                                                                W :
+                                                                                                                                                                                ((X →
+                                                                                                                                                                                      X →
+                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                    Prop) →
+                                                                                                                                                                                  X →
+                                                                                                                                                                                    X →
+                                                                                                                                                                                      Prop)
+                                                                                                                                                                              (i
+                                                                                                                                                                                j
+                                                                                                                                                                                h :
+                                                                                                                                                                                X),
+                                                                                                                                                                              Joint.rc_count
+                                                                                                                                                                                  Q
+                                                                                                                                                                                  e
+                                                                                                                                                                                  o
+                                                                                                                                                                                  j →
+                                                                                                                                                                                Profile.IntrinsicSum
+                                                                                                                                                                                    Q
+                                                                                                                                                                                    i
+                                                                                                                                                                                    j
+                                                                                                                                                                                    h →
+                                                                                                                                                                                  offsets
+                                                                                                                                                                                      t
+                                                                                                                                                                                      d
+                                                                                                                                                                                      R
+                                                                                                                                                                                      m
+                                                                                                                                                                                      S
+                                                                                                                                                                                      V
+                                                                                                                                                                                      Y
+                                                                                                                                                                                      Z
+                                                                                                                                                                                      i →
+                                                                                                                                                                                    offsets
                                                                                                                                                                                         t
                                                                                                                                                                                         d
                                                                                                                                                                                         R
-                                                                                                                                                                                        z
+                                                                                                                                                                                        m
+                                                                                                                                                                                        S
+                                                                                                                                                                                        V
+                                                                                                                                                                                        Z
+                                                                                                                                                                                        W
+                                                                                                                                                                                        j →
+                                                                                                                                                                                      offsets
+                                                                                                                                                                                        t
+                                                                                                                                                                                        d
+                                                                                                                                                                                        R
+                                                                                                                                                                                        m
+                                                                                                                                                                                        S
+                                                                                                                                                                                        V
+                                                                                                                                                                                        Y
+                                                                                                                                                                                        W
+                                                                                                                                                                                        h) ∧
+                                                                                                                                                                        (∀
+                                                                                                                                                                            (t :
+                                                                                                                                                                              X),
+                                                                                                                                                                            Profile.IntrinsicSum
+                                                                                                                                                                                Q
+                                                                                                                                                                                e
+                                                                                                                                                                                e
+                                                                                                                                                                                t →
+                                                                                                                                                                              ∀
+                                                                                                                                                                                (d :
+                                                                                                                                                                                  X)
+                                                                                                                                                                                (R :
+                                                                                                                                                                                  X →
+                                                                                                                                                                                    X →
+                                                                                                                                                                                      Prop)
+                                                                                                                                                                                (Y
+                                                                                                                                                                                  Z :
+                                                                                                                                                                                  ((X →
+                                                                                                                                                                                        X →
+                                                                                                                                                                                          Prop) →
+                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                    X →
+                                                                                                                                                                                      X →
+                                                                                                                                                                                        Prop)
+                                                                                                                                                                                (i :
+                                                                                                                                                                                  X),
+                                                                                                                                                                                (chain
+                                                                                                                                                                                      (replaces
+                                                                                                                                                                                        t
+                                                                                                                                                                                        d
+                                                                                                                                                                                        R)
+                                                                                                                                                                                      Y
+                                                                                                                                                                                      Z
+                                                                                                                                                                                      i ↔
+                                                                                                                                                                                    Joint.rc_count
                                                                                                                                                                                         Q
-                                                                                                                                                                                        (pinned
-                                                                                                                                                                                          Y)
-                                                                                                                                                                                        d) ∧
+                                                                                                                                                                                        e
+                                                                                                                                                                                        o
+                                                                                                                                                                                        i ∧
+                                                                                                                                                                                      replaces
+                                                                                                                                                                                        t
+                                                                                                                                                                                        d
+                                                                                                                                                                                        R
+                                                                                                                                                                                        Y
+                                                                                                                                                                                        Z
+                                                                                                                                                                                        i) ∧
+                                                                                                                                                                                  ∀
+                                                                                                                                                                                    (m :
+                                                                                                                                                                                      X)
+                                                                                                                                                                                    (S :
+                                                                                                                                                                                      X →
+                                                                                                                                                                                        X →
+                                                                                                                                                                                          Prop)
+                                                                                                                                                                                    (V :
+                                                                                                                                                                                      ((X →
+                                                                                                                                                                                            X →
+                                                                                                                                                                                              Prop) →
+                                                                                                                                                                                          Prop) →
+                                                                                                                                                                                        (X →
+                                                                                                                                                                                            X →
+                                                                                                                                                                                              Prop) →
+                                                                                                                                                                                          Prop),
+                                                                                                                                                                                    chain
+                                                                                                                                                                                        (offsets
+                                                                                                                                                                                          t
+                                                                                                                                                                                          d
+                                                                                                                                                                                          R
+                                                                                                                                                                                          m
+                                                                                                                                                                                          S
+                                                                                                                                                                                          V)
+                                                                                                                                                                                        Y
+                                                                                                                                                                                        Z
+                                                                                                                                                                                        i ↔
+                                                                                                                                                                                      Joint.rc_count
+                                                                                                                                                                                          Q
+                                                                                                                                                                                          e
+                                                                                                                                                                                          o
+                                                                                                                                                                                          i ∧
+                                                                                                                                                                                        offsets
+                                                                                                                                                                                          t
+                                                                                                                                                                                          d
+                                                                                                                                                                                          R
+                                                                                                                                                                                          m
+                                                                                                                                                                                          S
+                                                                                                                                                                                          V
+                                                                                                                                                                                          Y
+                                                                                                                                                                                          Z
+                                                                                                                                                                                          i) ∧
+                                                                                                                                                                          (∀
+                                                                                                                                                                              (t :
+                                                                                                                                                                                X),
+                                                                                                                                                                              Profile.IntrinsicSum
+                                                                                                                                                                                  Q
+                                                                                                                                                                                  e
+                                                                                                                                                                                  e
+                                                                                                                                                                                  t →
                                                                                                                                                                                 ∀
-                                                                                                                                                                                  (a :
-                                                                                                                                                                                    X),
-                                                                                                                                                                                  Joint.rc_count
-                                                                                                                                                                                      Q
-                                                                                                                                                                                      e
-                                                                                                                                                                                      o
-                                                                                                                                                                                      a →
-                                                                                                                                                                                    ∃
-                                                                                                                                                                                      u,
+                                                                                                                                                                                  (d :
+                                                                                                                                                                                    X)
+                                                                                                                                                                                  (R :
+                                                                                                                                                                                    X →
+                                                                                                                                                                                      X →
+                                                                                                                                                                                        Prop)
+                                                                                                                                                                                  (m :
+                                                                                                                                                                                    X)
+                                                                                                                                                                                  (S :
+                                                                                                                                                                                    X →
+                                                                                                                                                                                      X →
+                                                                                                                                                                                        Prop)
+                                                                                                                                                                                  (V :
+                                                                                                                                                                                    ((X →
+                                                                                                                                                                                          X →
+                                                                                                                                                                                            Prop) →
+                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                      (X →
+                                                                                                                                                                                          X →
+                                                                                                                                                                                            Prop) →
+                                                                                                                                                                                        Prop)
+                                                                                                                                                                                  (Y :
+                                                                                                                                                                                    ((X →
+                                                                                                                                                                                          X →
+                                                                                                                                                                                            Prop) →
+                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                      X →
+                                                                                                                                                                                        X →
+                                                                                                                                                                                          Prop),
+                                                                                                                                                                                  available
+                                                                                                                                                                                      t
+                                                                                                                                                                                      d
+                                                                                                                                                                                      R
+                                                                                                                                                                                      Y →
+                                                                                                                                                                                    ∀
+                                                                                                                                                                                      (i
+                                                                                                                                                                                        b :
+                                                                                                                                                                                        X),
                                                                                                                                                                                       Joint.rpow_at
                                                                                                                                                                                           Q
                                                                                                                                                                                           e
                                                                                                                                                                                           o
                                                                                                                                                                                           t
-                                                                                                                                                                                          a
-                                                                                                                                                                                          u ∧
-                                                                                                                                                                                        ∀
-                                                                                                                                                                                          (S :
+                                                                                                                                                                                          i
+                                                                                                                                                                                          b →
+                                                                                                                                                                                        after
+                                                                                                                                                                                            d
+                                                                                                                                                                                            R
+                                                                                                                                                                                            m
+                                                                                                                                                                                            S
+                                                                                                                                                                                            V
+                                                                                                                                                                                            Y
+                                                                                                                                                                                            b →
+                                                                                                                                                                                          reaches
+                                                                                                                                                                                            t
+                                                                                                                                                                                            d
+                                                                                                                                                                                            R
+                                                                                                                                                                                            m
+                                                                                                                                                                                            S
+                                                                                                                                                                                            V
+                                                                                                                                                                                            Y
+                                                                                                                                                                                            (replaces
+                                                                                                                                                                                              t
+                                                                                                                                                                                              d
+                                                                                                                                                                                              R)
+                                                                                                                                                                                            i) ∧
+                                                                                                                                                                            (∀
+                                                                                                                                                                                (t :
+                                                                                                                                                                                  X),
+                                                                                                                                                                                Profile.IntrinsicSum
+                                                                                                                                                                                    Q
+                                                                                                                                                                                    e
+                                                                                                                                                                                    e
+                                                                                                                                                                                    t →
+                                                                                                                                                                                  ∀
+                                                                                                                                                                                    (d :
+                                                                                                                                                                                      X)
+                                                                                                                                                                                    (R :
+                                                                                                                                                                                      X →
+                                                                                                                                                                                        X →
+                                                                                                                                                                                          Prop)
+                                                                                                                                                                                    (m :
+                                                                                                                                                                                      X)
+                                                                                                                                                                                    (S :
+                                                                                                                                                                                      X →
+                                                                                                                                                                                        X →
+                                                                                                                                                                                          Prop)
+                                                                                                                                                                                    (V :
+                                                                                                                                                                                      ((X →
                                                                                                                                                                                             X →
-                                                                                                                                                                                              X →
-                                                                                                                                                                                                Prop),
+                                                                                                                                                                                              Prop) →
+                                                                                                                                                                                          Prop) →
+                                                                                                                                                                                        (X →
+                                                                                                                                                                                            X →
+                                                                                                                                                                                              Prop) →
+                                                                                                                                                                                          Prop)
+                                                                                                                                                                                    (Y :
+                                                                                                                                                                                      ((X →
+                                                                                                                                                                                            X →
+                                                                                                                                                                                              Prop) →
+                                                                                                                                                                                          Prop) →
+                                                                                                                                                                                        X →
+                                                                                                                                                                                          X →
+                                                                                                                                                                                            Prop),
+                                                                                                                                                                                    available
+                                                                                                                                                                                        t
+                                                                                                                                                                                        d
+                                                                                                                                                                                        R
+                                                                                                                                                                                        Y →
+                                                                                                                                                                                      ∀
+                                                                                                                                                                                        (a :
+                                                                                                                                                                                          X),
+                                                                                                                                                                                        Joint.rpow_at
+                                                                                                                                                                                            Q
+                                                                                                                                                                                            e
+                                                                                                                                                                                            o
+                                                                                                                                                                                            t
+                                                                                                                                                                                            a
+                                                                                                                                                                                            m →
                                                                                                                                                                                           SameViews
                                                                                                                                                                                               Q
                                                                                                                                                                                               S →
-                                                                                                                                                                                            (∃
-                                                                                                                                                                                                A,
-                                                                                                                                                                                                level
-                                                                                                                                                                                                  u
-                                                                                                                                                                                                  S
-                                                                                                                                                                                                  A) ∧
+                                                                                                                                                                                            legal
+                                                                                                                                                                                                d
+                                                                                                                                                                                                R
+                                                                                                                                                                                                m
+                                                                                                                                                                                                S
+                                                                                                                                                                                                V →
                                                                                                                                                                                               ∀
-                                                                                                                                                                                                (V :
-                                                                                                                                                                                                  ((X →
-                                                                                                                                                                                                        X →
-                                                                                                                                                                                                          Prop) →
+                                                                                                                                                                                                (i
+                                                                                                                                                                                                  b :
+                                                                                                                                                                                                  X),
+                                                                                                                                                                                                Joint.rpow_at
+                                                                                                                                                                                                    Q
+                                                                                                                                                                                                    e
+                                                                                                                                                                                                    o
+                                                                                                                                                                                                    t
+                                                                                                                                                                                                    i
+                                                                                                                                                                                                    b →
+                                                                                                                                                                                                  (reaches
+                                                                                                                                                                                                        t
+                                                                                                                                                                                                        d
+                                                                                                                                                                                                        R
+                                                                                                                                                                                                        m
+                                                                                                                                                                                                        S
+                                                                                                                                                                                                        V
+                                                                                                                                                                                                        Y
+                                                                                                                                                                                                        (offsets
+                                                                                                                                                                                                          t
+                                                                                                                                                                                                          d
+                                                                                                                                                                                                          R
+                                                                                                                                                                                                          m
+                                                                                                                                                                                                          S
+                                                                                                                                                                                                          V)
+                                                                                                                                                                                                        i ↔
+                                                                                                                                                                                                      after
+                                                                                                                                                                                                        d
+                                                                                                                                                                                                        R
+                                                                                                                                                                                                        m
+                                                                                                                                                                                                        S
+                                                                                                                                                                                                        V
+                                                                                                                                                                                                        Y
+                                                                                                                                                                                                        b) ∧
+                                                                                                                                                                                                    (reaches
+                                                                                                                                                                                                        t
+                                                                                                                                                                                                        d
+                                                                                                                                                                                                        R
+                                                                                                                                                                                                        m
+                                                                                                                                                                                                        S
+                                                                                                                                                                                                        V
+                                                                                                                                                                                                        Y
+                                                                                                                                                                                                        (replaces
+                                                                                                                                                                                                          t
+                                                                                                                                                                                                          d
+                                                                                                                                                                                                          R)
+                                                                                                                                                                                                        i ↔
+                                                                                                                                                                                                      after
+                                                                                                                                                                                                        d
+                                                                                                                                                                                                        R
+                                                                                                                                                                                                        m
+                                                                                                                                                                                                        S
+                                                                                                                                                                                                        V
+                                                                                                                                                                                                        Y
+                                                                                                                                                                                                        b)) ∧
+                                                                                                                                                                              (∀
+                                                                                                                                                                                  (t :
+                                                                                                                                                                                    X),
+                                                                                                                                                                                  Profile.IntrinsicSum
+                                                                                                                                                                                      Q
+                                                                                                                                                                                      e
+                                                                                                                                                                                      e
+                                                                                                                                                                                      t →
+                                                                                                                                                                                    ∀
+                                                                                                                                                                                      (d :
+                                                                                                                                                                                        X)
+                                                                                                                                                                                      (R :
+                                                                                                                                                                                        X →
+                                                                                                                                                                                          X →
+                                                                                                                                                                                            Prop)
+                                                                                                                                                                                      (m :
+                                                                                                                                                                                        X)
+                                                                                                                                                                                      (S :
+                                                                                                                                                                                        X →
+                                                                                                                                                                                          X →
+                                                                                                                                                                                            Prop)
+                                                                                                                                                                                      (V :
+                                                                                                                                                                                        ((X →
+                                                                                                                                                                                              X →
+                                                                                                                                                                                                Prop) →
+                                                                                                                                                                                            Prop) →
+                                                                                                                                                                                          (X →
+                                                                                                                                                                                              X →
+                                                                                                                                                                                                Prop) →
+                                                                                                                                                                                            Prop)
+                                                                                                                                                                                      (Y :
+                                                                                                                                                                                        ((X →
+                                                                                                                                                                                              X →
+                                                                                                                                                                                                Prop) →
+                                                                                                                                                                                            Prop) →
+                                                                                                                                                                                          X →
+                                                                                                                                                                                            X →
+                                                                                                                                                                                              Prop),
+                                                                                                                                                                                      available
+                                                                                                                                                                                          t
+                                                                                                                                                                                          d
+                                                                                                                                                                                          R
+                                                                                                                                                                                          Y →
+                                                                                                                                                                                        ∀
+                                                                                                                                                                                          (a :
+                                                                                                                                                                                            X),
+                                                                                                                                                                                          Joint.rpow_at
+                                                                                                                                                                                              Q
+                                                                                                                                                                                              e
+                                                                                                                                                                                              o
+                                                                                                                                                                                              t
+                                                                                                                                                                                              a
+                                                                                                                                                                                              m →
+                                                                                                                                                                                            SameViews
+                                                                                                                                                                                                Q
+                                                                                                                                                                                                S →
+                                                                                                                                                                                              legal
+                                                                                                                                                                                                  d
+                                                                                                                                                                                                  R
+                                                                                                                                                                                                  m
+                                                                                                                                                                                                  S
+                                                                                                                                                                                                  V →
+                                                                                                                                                                                                ∀
+                                                                                                                                                                                                  (j :
+                                                                                                                                                                                                    X),
+                                                                                                                                                                                                  remaining
+                                                                                                                                                                                                      t
+                                                                                                                                                                                                      d
+                                                                                                                                                                                                      R
+                                                                                                                                                                                                      m
+                                                                                                                                                                                                      S
+                                                                                                                                                                                                      V
+                                                                                                                                                                                                      Y
+                                                                                                                                                                                                      j →
+                                                                                                                                                                                                    outcome
+                                                                                                                                                                                                      t
+                                                                                                                                                                                                      d
+                                                                                                                                                                                                      R
+                                                                                                                                                                                                      m
+                                                                                                                                                                                                      S
+                                                                                                                                                                                                      V
+                                                                                                                                                                                                      Y
+                                                                                                                                                                                                      j) ∧
+                                                                                                                                                                                (∀
+                                                                                                                                                                                    (t
+                                                                                                                                                                                      b
+                                                                                                                                                                                      c :
+                                                                                                                                                                                      X),
+                                                                                                                                                                                    Profile.IntrinsicSum
+                                                                                                                                                                                        Q
+                                                                                                                                                                                        e
+                                                                                                                                                                                        e
+                                                                                                                                                                                        t →
+                                                                                                                                                                                      Joint.rc_count
+                                                                                                                                                                                          Q
+                                                                                                                                                                                          e
+                                                                                                                                                                                          o
+                                                                                                                                                                                          b →
+                                                                                                                                                                                        Profile.IntrinsicSum
+                                                                                                                                                                                            Q
+                                                                                                                                                                                            b
+                                                                                                                                                                                            b
+                                                                                                                                                                                            c →
+                                                                                                                                                                                          ∀
+                                                                                                                                                                                            (d :
+                                                                                                                                                                                              X)
+                                                                                                                                                                                            (R :
+                                                                                                                                                                                              X →
+                                                                                                                                                                                                X →
+                                                                                                                                                                                                  Prop)
+                                                                                                                                                                                            (Y :
+                                                                                                                                                                                              ((X →
+                                                                                                                                                                                                    X →
                                                                                                                                                                                                       Prop) →
-                                                                                                                                                                                                    (X →
-                                                                                                                                                                                                        X →
-                                                                                                                                                                                                          Prop) →
+                                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                                X →
+                                                                                                                                                                                                  X →
+                                                                                                                                                                                                    Prop),
+                                                                                                                                                                                            fits
+                                                                                                                                                                                                d
+                                                                                                                                                                                                R
+                                                                                                                                                                                                c
+                                                                                                                                                                                                Y →
+                                                                                                                                                                                              visible
+                                                                                                                                                                                                  d
+                                                                                                                                                                                                  R
+                                                                                                                                                                                                  Y →
+                                                                                                                                                                                                ∀
+                                                                                                                                                                                                  (m :
+                                                                                                                                                                                                    X)
+                                                                                                                                                                                                  (S :
+                                                                                                                                                                                                    X →
+                                                                                                                                                                                                      X →
+                                                                                                                                                                                                        Prop)
+                                                                                                                                                                                                  (V :
+                                                                                                                                                                                                    ((X →
+                                                                                                                                                                                                          X →
+                                                                                                                                                                                                            Prop) →
+                                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                                      (X →
+                                                                                                                                                                                                          X →
+                                                                                                                                                                                                            Prop) →
+                                                                                                                                                                                                        Prop)
+                                                                                                                                                                                                  (i
+                                                                                                                                                                                                    j :
+                                                                                                                                                                                                    X),
+                                                                                                                                                                                                  remaining
+                                                                                                                                                                                                      t
+                                                                                                                                                                                                      d
+                                                                                                                                                                                                      R
+                                                                                                                                                                                                      m
+                                                                                                                                                                                                      S
+                                                                                                                                                                                                      V
+                                                                                                                                                                                                      Y
+                                                                                                                                                                                                      i →
+                                                                                                                                                                                                    remaining
+                                                                                                                                                                                                        t
+                                                                                                                                                                                                        d
+                                                                                                                                                                                                        R
+                                                                                                                                                                                                        m
+                                                                                                                                                                                                        S
+                                                                                                                                                                                                        V
+                                                                                                                                                                                                        (squareOf
+                                                                                                                                                                                                          Y)
+                                                                                                                                                                                                        j →
+                                                                                                                                                                                                      remaining
+                                                                                                                                                                                                          t
+                                                                                                                                                                                                          d
+                                                                                                                                                                                                          R
+                                                                                                                                                                                                          m
+                                                                                                                                                                                                          S
+                                                                                                                                                                                                          V
+                                                                                                                                                                                                          (across
+                                                                                                                                                                                                            Y)
+                                                                                                                                                                                                          j ∧
+                                                                                                                                                                                                        (LocalBook.SameRow
+                                                                                                                                                                                                            Q
+                                                                                                                                                                                                            i
+                                                                                                                                                                                                            j ∨
+                                                                                                                                                                                                          Profile.IntrinsicSum
+                                                                                                                                                                                                            Q
+                                                                                                                                                                                                            i
+                                                                                                                                                                                                            e
+                                                                                                                                                                                                            j)) ∧
+                                                                                                                                                                                  (∀
+                                                                                                                                                                                      (t :
+                                                                                                                                                                                        X),
+                                                                                                                                                                                      Profile.IntrinsicSum
+                                                                                                                                                                                          Q
+                                                                                                                                                                                          e
+                                                                                                                                                                                          e
+                                                                                                                                                                                          t →
+                                                                                                                                                                                        ∀
+                                                                                                                                                                                          (d :
+                                                                                                                                                                                            X)
+                                                                                                                                                                                          (R :
+                                                                                                                                                                                            X →
+                                                                                                                                                                                              X →
+                                                                                                                                                                                                Prop)
+                                                                                                                                                                                          (m :
+                                                                                                                                                                                            X)
+                                                                                                                                                                                          (S :
+                                                                                                                                                                                            X →
+                                                                                                                                                                                              X →
+                                                                                                                                                                                                Prop)
+                                                                                                                                                                                          (V :
+                                                                                                                                                                                            ((X →
+                                                                                                                                                                                                  X →
+                                                                                                                                                                                                    Prop) →
+                                                                                                                                                                                                Prop) →
+                                                                                                                                                                                              (X →
+                                                                                                                                                                                                  X →
+                                                                                                                                                                                                    Prop) →
+                                                                                                                                                                                                Prop)
+                                                                                                                                                                                          (r :
+                                                                                                                                                                                            X),
+                                                                                                                                                                                          Joint.rc_count
+                                                                                                                                                                                              Q
+                                                                                                                                                                                              e
+                                                                                                                                                                                              o
+                                                                                                                                                                                              r →
+                                                                                                                                                                                            interfaces
+                                                                                                                                                                                                t
+                                                                                                                                                                                                d
+                                                                                                                                                                                                R
+                                                                                                                                                                                                m
+                                                                                                                                                                                                S
+                                                                                                                                                                                                V
+                                                                                                                                                                                                r →
+                                                                                                                                                                                              (available
+                                                                                                                                                                                                  t
+                                                                                                                                                                                                  d
+                                                                                                                                                                                                  R
+                                                                                                                                                                                                  fun
+                                                                                                                                                                                                    x =>
+                                                                                                                                                                                                  Q) ∧
+                                                                                                                                                                                                remaining
+                                                                                                                                                                                                  t
+                                                                                                                                                                                                  d
+                                                                                                                                                                                                  R
+                                                                                                                                                                                                  m
+                                                                                                                                                                                                  S
+                                                                                                                                                                                                  V
+                                                                                                                                                                                                  (fun
+                                                                                                                                                                                                      x =>
+                                                                                                                                                                                                    Q)
+                                                                                                                                                                                                  r) ∧
+                                                                                                                                                                                    (∀
+                                                                                                                                                                                        (t
+                                                                                                                                                                                          d
+                                                                                                                                                                                          z :
+                                                                                                                                                                                          X),
+                                                                                                                                                                                        Profile.IntrinsicSum
+                                                                                                                                                                                            Q
+                                                                                                                                                                                            e
+                                                                                                                                                                                            e
+                                                                                                                                                                                            t →
+                                                                                                                                                                                          Joint.rpow_at
+                                                                                                                                                                                              Q
+                                                                                                                                                                                              e
+                                                                                                                                                                                              o
+                                                                                                                                                                                              t
+                                                                                                                                                                                              d
+                                                                                                                                                                                              z →
+                                                                                                                                                                                            ∀
+                                                                                                                                                                                              (R :
+                                                                                                                                                                                                X →
+                                                                                                                                                                                                  X →
+                                                                                                                                                                                                    Prop)
+                                                                                                                                                                                              (M :
+                                                                                                                                                                                                ((X →
+                                                                                                                                                                                                      X →
+                                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                                    Prop) →
+                                                                                                                                                                                                  X →
+                                                                                                                                                                                                    X →
                                                                                                                                                                                                       Prop),
-                                                                                                                                                                                                legal
-                                                                                                                                                                                                    d
-                                                                                                                                                                                                    R
-                                                                                                                                                                                                    u
-                                                                                                                                                                                                    S
-                                                                                                                                                                                                    V →
-                                                                                                                                                                                                  ∃
-                                                                                                                                                                                                    l
-                                                                                                                                                                                                    r,
-                                                                                                                                                                                                    measured
-                                                                                                                                                                                                        t
+                                                                                                                                                                                              archive
+                                                                                                                                                                                                  d
+                                                                                                                                                                                                  R
+                                                                                                                                                                                                  z
+                                                                                                                                                                                                  M →
+                                                                                                                                                                                                ∀
+                                                                                                                                                                                                  (Y :
+                                                                                                                                                                                                    ((X →
+                                                                                                                                                                                                          X →
+                                                                                                                                                                                                            Prop) →
+                                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                                      X →
+                                                                                                                                                                                                        X →
+                                                                                                                                                                                                          Prop)
+                                                                                                                                                                                                  (j :
+                                                                                                                                                                                                    X),
+                                                                                                                                                                                                  remaining
+                                                                                                                                                                                                      t
+                                                                                                                                                                                                      d
+                                                                                                                                                                                                      R
+                                                                                                                                                                                                      z
+                                                                                                                                                                                                      Q
+                                                                                                                                                                                                      (pinned
+                                                                                                                                                                                                        M)
+                                                                                                                                                                                                      Y
+                                                                                                                                                                                                      j →
+                                                                                                                                                                                                    ∀
+                                                                                                                                                                                                      (i
+                                                                                                                                                                                                        b :
+                                                                                                                                                                                                        X),
+                                                                                                                                                                                                      Joint.rpow_at
+                                                                                                                                                                                                          Q
+                                                                                                                                                                                                          e
+                                                                                                                                                                                                          o
+                                                                                                                                                                                                          t
+                                                                                                                                                                                                          i
+                                                                                                                                                                                                          b →
+                                                                                                                                                                                                        (universalAt
+                                                                                                                                                                                                            t
+                                                                                                                                                                                                            d
+                                                                                                                                                                                                            R
+                                                                                                                                                                                                            Y
+                                                                                                                                                                                                            b ↔
+                                                                                                                                                                                                          LocalBook.SameRow
+                                                                                                                                                                                                              Q
+                                                                                                                                                                                                              i
+                                                                                                                                                                                                              o ∨
+                                                                                                                                                                                                            ¬Joint.ro_less
+                                                                                                                                                                                                                Q
+                                                                                                                                                                                                                e
+                                                                                                                                                                                                                o
+                                                                                                                                                                                                                i
+                                                                                                                                                                                                                j)) ∧
+                                                                                                                                                                                      ∃
+                                                                                                                                                                                        t,
+                                                                                                                                                                                        Profile.IntrinsicSum
+                                                                                                                                                                                            Q
+                                                                                                                                                                                            e
+                                                                                                                                                                                            e
+                                                                                                                                                                                            t ∧
+                                                                                                                                                                                          ∀
+                                                                                                                                                                                            (n :
+                                                                                                                                                                                              X),
+                                                                                                                                                                                            Joint.rc_count
+                                                                                                                                                                                                Q
+                                                                                                                                                                                                e
+                                                                                                                                                                                                o
+                                                                                                                                                                                                n →
+                                                                                                                                                                                              ∃
+                                                                                                                                                                                                d
+                                                                                                                                                                                                z,
+                                                                                                                                                                                                Joint.rpow_at
+                                                                                                                                                                                                    Q
+                                                                                                                                                                                                    e
+                                                                                                                                                                                                    o
+                                                                                                                                                                                                    t
+                                                                                                                                                                                                    n
+                                                                                                                                                                                                    d ∧
+                                                                                                                                                                                                  Joint.rpow_at
+                                                                                                                                                                                                      Q
+                                                                                                                                                                                                      e
+                                                                                                                                                                                                      o
+                                                                                                                                                                                                      t
+                                                                                                                                                                                                      d
+                                                                                                                                                                                                      z ∧
+                                                                                                                                                                                                    level
                                                                                                                                                                                                         d
-                                                                                                                                                                                                        R
-                                                                                                                                                                                                        u
-                                                                                                                                                                                                        S
-                                                                                                                                                                                                        V
-                                                                                                                                                                                                        l
-                                                                                                                                                                                                        r ∧
-                                                                                                                                                                                                      optimalCuts
-                                                                                                                                                                                                        t
-                                                                                                                                                                                                        d
-                                                                                                                                                                                                        R
-                                                                                                                                                                                                        u
-                                                                                                                                                                                                        S
-                                                                                                                                                                                                        V
-                                                                                                                                                                                                        r) ∧
+                                                                                                                                                                                                        Q
+                                                                                                                                                                                                        Q ∧
+                                                                                                                                                                                                      ∀
+                                                                                                                                                                                                        (R :
+                                                                                                                                                                                                          X →
+                                                                                                                                                                                                            X →
+                                                                                                                                                                                                              Prop),
+                                                                                                                                                                                                        SameViews
+                                                                                                                                                                                                            Q
+                                                                                                                                                                                                            R →
+                                                                                                                                                                                                          (∃
+                                                                                                                                                                                                              M,
+                                                                                                                                                                                                              archive
+                                                                                                                                                                                                                  d
+                                                                                                                                                                                                                  R
+                                                                                                                                                                                                                  z
+                                                                                                                                                                                                                  M ∧
+                                                                                                                                                                                                                legal
+                                                                                                                                                                                                                    d
+                                                                                                                                                                                                                    R
+                                                                                                                                                                                                                    z
+                                                                                                                                                                                                                    Q
+                                                                                                                                                                                                                    (pinned
+                                                                                                                                                                                                                      M) ∧
+                                                                                                                                                                                                                  outcome
+                                                                                                                                                                                                                      t
+                                                                                                                                                                                                                      d
+                                                                                                                                                                                                                      R
+                                                                                                                                                                                                                      z
+                                                                                                                                                                                                                      Q
+                                                                                                                                                                                                                      (pinned
+                                                                                                                                                                                                                        M)
+                                                                                                                                                                                                                      (fun
+                                                                                                                                                                                                                          x =>
+                                                                                                                                                                                                                        Q)
+                                                                                                                                                                                                                      d ∧
+                                                                                                                                                                                                                    ∀
+                                                                                                                                                                                                                      (Y :
+                                                                                                                                                                                                                        ((X →
+                                                                                                                                                                                                                              X →
+                                                                                                                                                                                                                                Prop) →
+                                                                                                                                                                                                                            Prop) →
+                                                                                                                                                                                                                          X →
+                                                                                                                                                                                                                            X →
+                                                                                                                                                                                                                              Prop),
+                                                                                                                                                                                                                      available
+                                                                                                                                                                                                                          t
+                                                                                                                                                                                                                          d
+                                                                                                                                                                                                                          R
+                                                                                                                                                                                                                          Y →
+                                                                                                                                                                                                                        ∃
+                                                                                                                                                                                                                          j,
+                                                                                                                                                                                                                          outcome
+                                                                                                                                                                                                                              t
+                                                                                                                                                                                                                              d
+                                                                                                                                                                                                                              R
+                                                                                                                                                                                                                              z
+                                                                                                                                                                                                                              Q
+                                                                                                                                                                                                                              (pinned
+                                                                                                                                                                                                                                M)
+                                                                                                                                                                                                                              Y
+                                                                                                                                                                                                                              j ∧
+                                                                                                                                                                                                                            ∀
+                                                                                                                                                                                                                              (i
+                                                                                                                                                                                                                                b :
+                                                                                                                                                                                                                                X),
+                                                                                                                                                                                                                              Joint.rpow_at
+                                                                                                                                                                                                                                  Q
+                                                                                                                                                                                                                                  e
+                                                                                                                                                                                                                                  o
+                                                                                                                                                                                                                                  t
+                                                                                                                                                                                                                                  i
+                                                                                                                                                                                                                                  b →
+                                                                                                                                                                                                                                (universalAt
+                                                                                                                                                                                                                                    t
+                                                                                                                                                                                                                                    d
+                                                                                                                                                                                                                                    R
+                                                                                                                                                                                                                                    Y
+                                                                                                                                                                                                                                    b ↔
+                                                                                                                                                                                                                                  LocalBook.SameRow
+                                                                                                                                                                                                                                      Q
+                                                                                                                                                                                                                                      i
+                                                                                                                                                                                                                                      o ∨
+                                                                                                                                                                                                                                    ¬Joint.ro_less
+                                                                                                                                                                                                                                        Q
+                                                                                                                                                                                                                                        e
+                                                                                                                                                                                                                                        o
+                                                                                                                                                                                                                                        i
+                                                                                                                                                                                                                                        j)) ∧
+                                                                                                                                                                                                            ∀
+                                                                                                                                                                                                              (a :
+                                                                                                                                                                                                                X),
+                                                                                                                                                                                                              Joint.rc_count
+                                                                                                                                                                                                                  Q
+                                                                                                                                                                                                                  e
+                                                                                                                                                                                                                  o
+                                                                                                                                                                                                                  a →
+                                                                                                                                                                                                                ∃
+                                                                                                                                                                                                                  m,
+                                                                                                                                                                                                                  Joint.rpow_at
+                                                                                                                                                                                                                      Q
+                                                                                                                                                                                                                      e
+                                                                                                                                                                                                                      o
+                                                                                                                                                                                                                      t
+                                                                                                                                                                                                                      a
+                                                                                                                                                                                                                      m ∧
+                                                                                                                                                                                                                    ∀
+                                                                                                                                                                                                                      (S :
+                                                                                                                                                                                                                        X →
+                                                                                                                                                                                                                          X →
+                                                                                                                                                                                                                            Prop),
+                                                                                                                                                                                                                      SameViews
+                                                                                                                                                                                                                          Q
+                                                                                                                                                                                                                          S →
+                                                                                                                                                                                                                        (∃
+                                                                                                                                                                                                                            U,
+                                                                                                                                                                                                                            level
+                                                                                                                                                                                                                              m
+                                                                                                                                                                                                                              S
+                                                                                                                                                                                                                              U) ∧
+                                                                                                                                                                                                                          ∀
+                                                                                                                                                                                                                            (V :
+                                                                                                                                                                                                                              ((X →
+                                                                                                                                                                                                                                    X →
+                                                                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                                                                (X →
+                                                                                                                                                                                                                                    X →
+                                                                                                                                                                                                                                      Prop) →
+                                                                                                                                                                                                                                  Prop),
+                                                                                                                                                                                                                            legal
+                                                                                                                                                                                                                                d
+                                                                                                                                                                                                                                R
+                                                                                                                                                                                                                                m
+                                                                                                                                                                                                                                S
+                                                                                                                                                                                                                                V →
+                                                                                                                                                                                                                              ∃
+                                                                                                                                                                                                                                l
+                                                                                                                                                                                                                                r,
+                                                                                                                                                                                                                                measured
+                                                                                                                                                                                                                                    t
+                                                                                                                                                                                                                                    d
+                                                                                                                                                                                                                                    R
+                                                                                                                                                                                                                                    m
+                                                                                                                                                                                                                                    S
+                                                                                                                                                                                                                                    V
+                                                                                                                                                                                                                                    l
+                                                                                                                                                                                                                                    r ∧
+                                                                                                                                                                                                                                  outcome
+                                                                                                                                                                                                                                      t
+                                                                                                                                                                                                                                      d
+                                                                                                                                                                                                                                      R
+                                                                                                                                                                                                                                      m
+                                                                                                                                                                                                                                      S
+                                                                                                                                                                                                                                      V
+                                                                                                                                                                                                                                      (fun
+                                                                                                                                                                                                                                          x =>
+                                                                                                                                                                                                                                        Q)
+                                                                                                                                                                                                                                      r ∧
+                                                                                                                                                                                                                                    (∀
+                                                                                                                                                                                                                                        (Y :
+                                                                                                                                                                                                                                          ((X →
+                                                                                                                                                                                                                                                X →
+                                                                                                                                                                                                                                                  Prop) →
+                                                                                                                                                                                                                                              Prop) →
+                                                                                                                                                                                                                                            X →
+                                                                                                                                                                                                                                              X →
+                                                                                                                                                                                                                                                Prop),
+                                                                                                                                                                                                                                        available
+                                                                                                                                                                                                                                            t
+                                                                                                                                                                                                                                            d
+                                                                                                                                                                                                                                            R
+                                                                                                                                                                                                                                            Y →
+                                                                                                                                                                                                                                          ∃
+                                                                                                                                                                                                                                            j,
+                                                                                                                                                                                                                                            outcome
+                                                                                                                                                                                                                                                t
+                                                                                                                                                                                                                                                d
+                                                                                                                                                                                                                                                R
+                                                                                                                                                                                                                                                m
+                                                                                                                                                                                                                                                S
+                                                                                                                                                                                                                                                V
+                                                                                                                                                                                                                                                Y
+                                                                                                                                                                                                                                                j ∧
+                                                                                                                                                                                                                                              ¬Joint.ro_less
+                                                                                                                                                                                                                                                  Q
+                                                                                                                                                                                                                                                  e
+                                                                                                                                                                                                                                                  o
+                                                                                                                                                                                                                                                  r
+                                                                                                                                                                                                                                                  j) ∧
+                                                                                                                                                                                                                                      ∀
+                                                                                                                                                                                                                                        (k :
+                                                                                                                                                                                                                                          X),
+                                                                                                                                                                                                                                        Joint.rc_count
+                                                                                                                                                                                                                                            Q
+                                                                                                                                                                                                                                            e
+                                                                                                                                                                                                                                            o
+                                                                                                                                                                                                                                            k →
+                                                                                                                                                                                                                                          ∃
+                                                                                                                                                                                                                                            b
+                                                                                                                                                                                                                                            c,
+                                                                                                                                                                                                                                            Joint.rpow_at
+                                                                                                                                                                                                                                                Q
+                                                                                                                                                                                                                                                e
+                                                                                                                                                                                                                                                o
+                                                                                                                                                                                                                                                t
+                                                                                                                                                                                                                                                k
+                                                                                                                                                                                                                                                b ∧
+                                                                                                                                                                                                                                              Profile.IntrinsicSum
+                                                                                                                                                                                                                                                  Q
+                                                                                                                                                                                                                                                  b
+                                                                                                                                                                                                                                                  b
+                                                                                                                                                                                                                                                  c ∧
+                                                                                                                                                                                                                                                ∀
+                                                                                                                                                                                                                                                  (Y :
+                                                                                                                                                                                                                                                    ((X →
+                                                                                                                                                                                                                                                          X →
+                                                                                                                                                                                                                                                            Prop) →
+                                                                                                                                                                                                                                                        Prop) →
+                                                                                                                                                                                                                                                      X →
+                                                                                                                                                                                                                                                        X →
+                                                                                                                                                                                                                                                          Prop),
+                                                                                                                                                                                                                                                  fits
+                                                                                                                                                                                                                                                      d
+                                                                                                                                                                                                                                                      R
+                                                                                                                                                                                                                                                      c
+                                                                                                                                                                                                                                                      Y →
+                                                                                                                                                                                                                                                    visible
+                                                                                                                                                                                                                                                        d
+                                                                                                                                                                                                                                                        R
+                                                                                                                                                                                                                                                        Y →
+                                                                                                                                                                                                                                                      ∃
+                                                                                                                                                                                                                                                        i
+                                                                                                                                                                                                                                                        j,
+                                                                                                                                                                                                                                                        outcome
+                                                                                                                                                                                                                                                            t
+                                                                                                                                                                                                                                                            d
+                                                                                                                                                                                                                                                            R
+                                                                                                                                                                                                                                                            m
+                                                                                                                                                                                                                                                            S
+                                                                                                                                                                                                                                                            V
+                                                                                                                                                                                                                                                            Y
+                                                                                                                                                                                                                                                            i ∧
+                                                                                                                                                                                                                                                          outcome
+                                                                                                                                                                                                                                                              t
+                                                                                                                                                                                                                                                              d
+                                                                                                                                                                                                                                                              R
+                                                                                                                                                                                                                                                              m
+                                                                                                                                                                                                                                                              S
+                                                                                                                                                                                                                                                              V
+                                                                                                                                                                                                                                                              (squareOf
+                                                                                                                                                                                                                                                                Y)
+                                                                                                                                                                                                                                                              j ∧
+                                                                                                                                                                                                                                                            remaining
+                                                                                                                                                                                                                                                                t
+                                                                                                                                                                                                                                                                d
+                                                                                                                                                                                                                                                                R
+                                                                                                                                                                                                                                                                m
+                                                                                                                                                                                                                                                                S
+                                                                                                                                                                                                                                                                V
+                                                                                                                                                                                                                                                                (across
+                                                                                                                                                                                                                                                                  Y)
+                                                                                                                                                                                                                                                                j ∧
+                                                                                                                                                                                                                                                              (LocalBook.SameRow
+                                                                                                                                                                                                                                                                  Q
+                                                                                                                                                                                                                                                                  i
+                                                                                                                                                                                                                                                                  j ∨
+                                                                                                                                                                                                                                                                Profile.IntrinsicSum
+                                                                                                                                                                                                                                                                  Q
+                                                                                                                                                                                                                                                                  i
+                                                                                                                                                                                                                                                                  e
+                                                                                                                                                                                                                                                                  j)) ∧
                                                                       (∀ (R : X → X → Prop),
                                                                           SameViews
                                                                               Q R →
@@ -119132,4 +122750,2100 @@ Binder numbers follow the outer quantifiers and arrows in order. Bold names mark
                                                             ∃ l r,
                                                               measured t d R u S V l r ∧
                                                                 optimalCuts t d R u S V r
+```
+
+### `branch_residual_test`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`), 10. **`ee`** (`other`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `branch_negate`, `branch_span_decision`, `branch_span_mask`, `views_self`, `Exists.casesOn`, `Exists.intro`, `Iff.intro`, `Iff.mpr`, `Iff.symm`, `Iff.trans`, `Or.casesOn`, `Or.inl`, `Or.inr`, `Or.resolve_right`
+- **Statement dependencies**  `And`, `SameViews`, `Joint.rc_count`, `Joint.ro_less`, `Joint.rpow_at`, `Joint.rw_marked`, `LocalBook.SameRow`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_residual_test`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+      have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+      have stage := fun d x T =>
+        SameViews
+            Q T ∧
+          ∃ a,
+            move T e a ∧
+              Joint.rpow_at
+                Q e o a d x;
+      have level := fun d R T =>
+        SameViews
+            Q R ∧
+          ∃ x, move R e x ∧ stage d x T;
+      have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+      have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+      have sameOn := fun d R F G => ∀ (U : X → X → Prop), level d R U → (F U ↔ G U);
+      have admissibleAnswers := fun m S H =>
+        (∀ (A B : X → X → Prop), level m S A → equal A B → (H A ↔ H B)) ∧
+          ∀ (A : X → X → Prop), level m S A → H A ∨ ¬H A;
+      have legal := fun d R m S V =>
+        (∀ (F : (X → X → Prop) → Prop), binary d R F → admissibleAnswers m S (V F)) ∧
+          ∀ (F G : (X → X → Prop) → Prop),
+            binary d R F → binary d R G → sameOn d R F G → sameOn m S (V F) (V G);
+      have finds := fun d R P => ∃ U, level d R U ∧ P U;
+      have indexed := fun d F =>
+        ∃ I,
+          (∀ (i : X),
+              Joint.rc_count
+                  Q e o i →
+                Joint.ro_less
+                    Q e o i d →
+                  ∃ U, I i U) ∧
+            (∀ (U : X → X → Prop), F U ↔ ∃ i, I i U) ∧
+              ∀ (i : X) (U : X → X → Prop),
+                I i U →
+                  Joint.rc_count
+                      Q e o i ∧
+                    Joint.ro_less
+                        Q e o i d ∧
+                      ∀ (j : X) (V : X → X → Prop),
+                        I j V → (LocalBook.SameRow Q i j ↔ equal U V);
+      have hitsWithin := fun d R m S V b =>
+        ∃ T,
+          (∀ (A : X → X → Prop), T A → level m S A) ∧
+            (∀ (F : (X → X → Prop) → Prop), binary d R F → finds m S (V F) → ∃ A, T A ∧ V F A) ∧
+              ∃ k,
+                Joint.rc_count
+                    Q e o k ∧
+                  ¬Joint.ro_less
+                        Q e o b k ∧
+                    indexed k T;
+      have fits := fun d R b W => ∀ (F : (X → X → Prop) → Prop), binary d R F → level b Q (W F);
+      have visible := fun d R W =>
+        ∀ (F G : (X → X → Prop) → Prop), binary d R F → binary d R G → sameOn d R F G → equal (W F) (W G);
+      have clear := fun d R C =>
+        (∀ (F : (X → X → Prop) → Prop), binary d R F → C F ∨ ¬C F) ∧
+          ∀ (F G : (X → X → Prop) → Prop), binary d R F → binary d R G → sameOn d R F G → (C F ↔ C G);
+      have resolves := fun d R =>
+        ∀ (C : ((X → X → Prop) → Prop) → Prop),
+          clear d R C → (∃ F, binary d R F ∧ C F) ∨ ¬∃ F, binary d R F ∧ C F;
+      have rule := fun d pick =>
+        ∀ (R : X → X → Prop) (F : (X → X → Prop) → Prop),
+          SameViews
+              Q R →
+            binary d R F →
+              level d R (pick R F) ∧
+                (F (pick R F) ↔ finds d R F) ∧
+                  ∀ (S : X → X → Prop) (G : (X → X → Prop) → Prop),
+                    equal R S → binary d S G → sameOn d R F G → equal (pick R F) (pick S G);
+      have restricted := fun V Y A F U => equal A (Y F) ∧ V F U;
+      have perValue := fun d R m S V b Y c =>
+        ∀ (A : X → X → Prop), level b Q A → hitsWithin d R m S (restricted V Y A) c;
+      ∀ (d : X) (R : X → X → Prop),
+        resolves d R →
+          ∀ (m : X) (S : X → X → Prop),
+            SameViews
+                Q S →
+              Joint.rc_count
+                  Q e o m →
+                indexed m (level m S) →
+                  resolves m S →
+                    ∀ (pick : (X → X → Prop) → ((X → X → Prop) → Prop) → X → X → Prop),
+                      rule m pick →
+                        ∀ (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop),
+                          legal d R m S V →
+                            ∀ (b : X) (choose : (X → X → Prop) → ((X → X → Prop) → Prop) → X → X → Prop),
+                              rule b choose →
+                                ∀ (Y : ((X → X → Prop) → Prop) → X → X → Prop),
+                                  fits d R b Y →
+                                    visible d R Y →
+                                      ∀ (c : X),
+                                        Joint.rc_count
+                                            Q e o c →
+                                          perValue d R m S V b Y c ∨ ¬perValue d R m S V b Y c
+```
+
+### `branch_residual_compose`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `e`, 4. `o`
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `branch_span_compare`, `Exists.casesOn`, `Exists.intro`, `Iff.mp`, `Iff.mpr`, `Iff.rfl`, `Iff.symm`, `Iff.trans`
+- **Statement dependencies**  `And`, `SameViews`, `Joint.rpow_at`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_residual_compose`
+
+```lean
+∀ {X : Type} (Q : X → X → Prop) (e o : X),
+  have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+  have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+  have stage := fun d x T =>
+    SameViews
+        Q T ∧
+      ∃ a,
+        move T e a ∧
+          Joint.rpow_at
+            Q e o a d x;
+  have level := fun d R T =>
+    SameViews
+        Q R ∧
+      ∃ x, move R e x ∧ stage d x T;
+  have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+  have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+  have sameOn := fun d R F G => ∀ (U : X → X → Prop), level d R U → (F U ↔ G U);
+  have finds := fun d R P => ∃ U, level d R U ∧ P U;
+  have fits := fun d R b W => ∀ (F : (X → X → Prop) → Prop), binary d R F → level b Q (W F);
+  have visible := fun d R W =>
+    ∀ (F G : (X → X → Prop) → Prop), binary d R F → binary d R G → sameOn d R F G → equal (W F) (W G);
+  have together := fun d R m S V Y Z =>
+    ∀ (F : (X → X → Prop) → Prop),
+      binary d R F →
+        ∃ U,
+          level m S U ∧
+            ∀ (G : (X → X → Prop) → Prop),
+              binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G) → finds m S (V G) → V G U;
+  have after := fun d R m S V Y c => ∃ Z, fits d R c Z ∧ visible d R Z ∧ together d R m S V Y Z;
+  have pinned := fun Y F A => equal (Y F) A;
+  have rectangle := fun b c a pack left right =>
+    (∀ (U V : X → X → Prop), level b Q U → level c Q V → level a Q (pack U V)) ∧
+      (∀ (W : X → X → Prop), level a Q W → level b Q (left W) ∧ level c Q (right W)) ∧
+        ∀ (U V W : X → X → Prop),
+          level b Q U →
+            level c Q V → level a Q W → (equal (pack U V) W ↔ equal U (left W) ∧ equal V (right W));
+  ∀ (b c a : X) (pack : (X → X → Prop) → (X → X → Prop) → X → X → Prop)
+    (left right : (X → X → Prop) → X → X → Prop),
+    rectangle b c a pack left right →
+      ∀ (d : X) (R : X → X → Prop) (m : X) (S : X → X → Prop)
+        (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop) (l : X)
+        (Y Z : ((X → X → Prop) → Prop) → X → X → Prop),
+        fits d R l Z → after d R l Q (pinned Z) Y b → after d R m S V Z c → after d R m S V Y a
+```
+
+### `branch_residual_pair`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `L`, 8. `e`, 9. `o`, 10. `f`, 11. **`w`** (`Joint.rw_marked`), 12. **`ee`** (`other`), 13. **`back`** (`forall`), 14. **`face`** (`forall`), 15. **`sq`** (`forall`), 16. **`miss`** (`Not`), 17. **`turn`** (`Exists`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `branch_paired_reading`, `branch_product_congr`, `branch_project`, `branch_span_repair`, `Exists.casesOn`, `Exists.intro`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.symm`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.ap_value`, `Joint.rc_count`, `Joint.rpow_at`, `Joint.rw_marked`, `State.Links`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_residual_pair`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K L : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (i j : X),
+          Q i j ↔
+            State.Links
+              L i j) →
+        (∀ (t u : X),
+            Profile.IntrinsicSum Q t u o ↔
+              ∀ (x : X),
+                State.Links
+                    K t x ↔
+                  Q u x) →
+          (∀ (i j : X),
+              ReadThrough
+                  Q
+                  (State.Links
+                    K)
+                  (State.Links
+                    K)
+                  i j ↔
+                Q i j) →
+            ¬State.Links
+                  K e e →
+              (∃ I,
+                  SameViews
+                      Q I ∧
+                    ∀ (i j : X),
+                      ReadThrough
+                          Q I I i j ↔
+                        State.Links
+                          K i j) →
+                have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+                have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+                have stage := fun d x T =>
+                  SameViews
+                      Q T ∧
+                    ∃ a,
+                      move T e a ∧
+                        Joint.rpow_at
+                          Q e o a d x;
+                have level := fun d R T =>
+                  SameViews
+                      Q R ∧
+                    ∃ x, move R e x ∧ stage d x T;
+                have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+                have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+                have sameOn := fun d R F G => ∀ (U : X → X → Prop), level d R U → (F U ↔ G U);
+                have finds := fun d R P => ∃ U, level d R U ∧ P U;
+                have fits := fun d R b W => ∀ (F : (X → X → Prop) → Prop), binary d R F → level b Q (W F);
+                have visible := fun d R W =>
+                  ∀ (F G : (X → X → Prop) → Prop),
+                    binary d R F → binary d R G → sameOn d R F G → equal (W F) (W G);
+                have together := fun d R m S V Y Z =>
+                  ∀ (F : (X → X → Prop) → Prop),
+                    binary d R F →
+                      ∃ U,
+                        level m S U ∧
+                          ∀ (G : (X → X → Prop) → Prop),
+                            binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G) → finds m S (V G) → V G U;
+                have after := fun d R m S V Y c => ∃ Z, fits d R c Z ∧ visible d R Z ∧ together d R m S V Y Z;
+                have opposite := fun x y =>
+                  ∃ a b c g,
+                    Joint.ap_value
+                        Q e o x e a ∧
+                      Joint.ap_value
+                          Q e o x f b ∧
+                        Joint.ap_value
+                            Q e o y e c ∧
+                          Joint.ap_value
+                              Q e o y f g ∧
+                            Profile.IntrinsicSum Q a c o ∧
+                              Profile.IntrinsicSum Q b g o;
+                have cross := fun U i j => ∃ x, opposite i x ∧ U x j;
+                have paired := fun U =>
+                  ReadThrough
+                    Q U (cross U);
+                have across := fun W F => paired (W F);
+                have pinned := fun Y F A => equal (Y F) A;
+                have squareOf := fun Y F =>
+                  ReadThrough
+                    Q (Y F) (Y F);
+                ∀ (t b c : X),
+                  Profile.IntrinsicSum Q e e t →
+                    Joint.rc_count
+                        Q e o b →
+                      Profile.IntrinsicSum Q b b c →
+                        ∀ (d : X) (R : X → X → Prop) (Y : ((X → X → Prop) → Prop) → X → X → Prop),
+                          fits d R c Y →
+                            visible d R Y →
+                              fits d R b (squareOf Y) ∧
+                                visible d R (squareOf Y) ∧
+                                  after d R c Q (pinned Y) (squareOf Y) t ∧
+                                    ∀ (m : X) (S : X → X → Prop)
+                                      (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop) (a : X),
+                                      (after d R m S V (across Y) a ↔ after d R m S V (squareOf Y) a) ∧
+                                        (after d R m S V (squareOf Y) a → after d R m S V Y a)
+```
+
+### `branch_residual_minimum`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `OrbitPlane.Aligned`, `branch_power_cancel`, `branch_span_depth`, `branch_span_least`, `Joint.am_refl`, `Joint.am_rev`, `Joint.am_unit`, `Joint.an_sum_axis`, `Joint.rc_self`, `Joint.ro_lt_rows`, `Joint.ro_positive`, `Joint.ro_strict`, `Joint.ro_total`, `Joint.ro_trans`, `Joint.rpow_total`, `Exists.casesOn`, `Exists.intro`, `False`, `Iff.mp`, `Iff.mpr`, `Iff.trans`, `Or.casesOn`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `SameViews`, `Joint.rc_count`, `Joint.ro_less`, `Joint.rpow_at`, `Joint.rw_marked`, `LocalBook.SameRow`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_residual_minimum`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+    have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+    have stage := fun d x T =>
+      SameViews
+          Q T ∧
+        ∃ a,
+          move T e a ∧
+            Joint.rpow_at
+              Q e o a d x;
+    have level := fun d R T =>
+      SameViews
+          Q R ∧
+        ∃ x, move R e x ∧ stage d x T;
+    have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+    have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+    have sameOn := fun d R F G => ∀ (U : X → X → Prop), level d R U → (F U ↔ G U);
+    have finds := fun d R P => ∃ U, level d R U ∧ P U;
+    have indexed := fun d F =>
+      ∃ I,
+        (∀ (i : X),
+            Joint.rc_count
+                Q e o i →
+              Joint.ro_less
+                  Q e o i d →
+                ∃ U, I i U) ∧
+          (∀ (U : X → X → Prop), F U ↔ ∃ i, I i U) ∧
+            ∀ (i : X) (U : X → X → Prop),
+              I i U →
+                Joint.rc_count
+                    Q e o i ∧
+                  Joint.ro_less
+                      Q e o i d ∧
+                    ∀ (j : X) (V : X → X → Prop),
+                      I j V → (LocalBook.SameRow Q i j ↔ equal U V);
+    have hitsWithin := fun d R m S V b =>
+      ∃ T,
+        (∀ (A : X → X → Prop), T A → level m S A) ∧
+          (∀ (F : (X → X → Prop) → Prop), binary d R F → finds m S (V F) → ∃ A, T A ∧ V F A) ∧
+            ∃ k,
+              Joint.rc_count
+                  Q e o k ∧
+                ¬Joint.ro_less
+                      Q e o b k ∧
+                  indexed k T;
+    have fits := fun d R b W => ∀ (F : (X → X → Prop) → Prop), binary d R F → level b Q (W F);
+    have visible := fun d R W =>
+      ∀ (F G : (X → X → Prop) → Prop), binary d R F → binary d R G → sameOn d R F G → equal (W F) (W G);
+    have common := fun d R m S V Y F A =>
+      ∀ (G : (X → X → Prop) → Prop), binary d R G → equal (Y F) (Y G) → finds m S (V G) → V G A;
+    have shared := fun d R m S V Y =>
+      ∀ (F : (X → X → Prop) → Prop), binary d R F → ∃ A, level m S A ∧ common d R m S V Y F A;
+    have via := fun d R m S V b => ∃ Y, fits d R b Y ∧ visible d R Y ∧ shared d R m S V Y;
+    have together := fun d R m S V Y Z =>
+      ∀ (F : (X → X → Prop) → Prop),
+        binary d R F →
+          ∃ U,
+            level m S U ∧
+              ∀ (G : (X → X → Prop) → Prop),
+                binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G) → finds m S (V G) → V G U;
+    have after := fun d R m S V Y c => ∃ Z, fits d R c Z ∧ visible d R Z ∧ together d R m S V Y Z;
+    have joint := fun d R m S V b c => ∃ Y, fits d R b Y ∧ visible d R Y ∧ after d R m S V Y c;
+    have restricted := fun V Y A F U => equal A (Y F) ∧ V F U;
+    have perValue := fun d R m S V b Y c =>
+      ∀ (A : X → X → Prop), level b Q A → hitsWithin d R m S (restricted V Y A) c;
+    have derives := fun d R Y Z =>
+      ∀ (F G : (X → X → Prop) → Prop), binary d R F → binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G);
+    have serial := fun d R m S V b c =>
+      ∃ Y Z, fits d R b Y ∧ visible d R Y ∧ fits d R c Z ∧ derives d R Y Z ∧ shared d R m S V Z;
+    have interfaces := fun t d R m S V r =>
+      (∀ (i b : X),
+          Joint.rpow_at
+              Q e o t i b →
+            (via d R m S V b ↔
+              ¬Joint.ro_less
+                  Q e o i r)) ∧
+        ∀ (i b j c : X),
+          Joint.rpow_at
+              Q e o t i b →
+            Joint.rpow_at
+                Q e o t j c →
+              (serial d R m S V b c ↔
+                  ¬Joint.ro_less
+                        Q e o i r ∧
+                    ¬Joint.ro_less
+                        Q e o j r) ∧
+                (∀ (Y : ((X → X → Prop) → Prop) → X → X → Prop),
+                    fits d R b Y → visible d R Y → (after d R m S V Y c ↔ perValue d R m S V b Y c)) ∧
+                  ∀ (h : X),
+                    Profile.IntrinsicSum Q i j h →
+                      (joint d R m S V b c ↔
+                          ¬Joint.ro_less
+                              Q e o h r) ∧
+                        (¬Joint.ro_less
+                              Q e o h r ↔
+                          ∃ Y, fits d R b Y ∧ visible d R Y ∧ perValue d R m S V b Y c);
+    have loss := fun t d R m S V Y j =>
+      ∀ (k u : X),
+        Joint.rpow_at
+            Q e o t k u →
+          (after d R m S V Y u ↔
+            ¬Joint.ro_less
+                Q e o k j);
+    have remaining := fun t d R m S V Y j =>
+      Joint.rc_count
+          Q e o j ∧
+        loss t d R m S V Y j;
+    ∀ (t d : X) (R : X → X → Prop) (m : X) (S : X → X → Prop)
+      (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop) (r : X),
+      Profile.IntrinsicSum Q e e t →
+        Joint.rc_count
+            Q e o r →
+          interfaces t d R m S V r →
+            ∀ (i b : X),
+              Joint.rpow_at
+                  Q e o t i b →
+                ∀ (Y : ((X → X → Prop) → Prop) → X → X → Prop),
+                  fits d R b Y →
+                    visible d R Y →
+                      (∀ (c : X),
+                          Joint.rc_count
+                              Q e o c →
+                            perValue d R m S V b Y c ∨ ¬perValue d R m S V b Y c) →
+                        ∃ j,
+                          remaining t d R m S V Y j ∧
+                            ¬Joint.ro_less
+                                Q e o r j
+```
+
+### `branch_residual_value`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `L`, 8. `e`, 9. `o`, 10. `f`, 11. **`w`** (`Joint.rw_marked`), 12. **`ee`** (`other`), 13. **`back`** (`forall`), 14. **`face`** (`forall`), 15. **`sq`** (`forall`), 16. **`miss`** (`Not`), 17. **`turn`** (`Exists`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `OrbitPlane.Aligned`, `branch_index_level`, `branch_local_resolve`, `branch_power_cancel`, `branch_residual_minimum`, `branch_residual_test`, `branch_span_archive`, `branch_span_value`, `branch_uniform_choice`, `Joint.am_unit`, `Joint.an_sum_axis`, `Joint.ro_positive`, `Joint.rpow_total`, `Exists.casesOn`, `Exists.intro`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rc_count`, `Joint.ro_less`, `Joint.rpow_at`, `Joint.rw_marked`, `State.Links`, `LocalBook.SameRow`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_residual_value`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K L : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (i j : X),
+          Q i j ↔
+            State.Links
+              L i j) →
+        (∀ (t u : X),
+            Profile.IntrinsicSum Q t u o ↔
+              ∀ (x : X),
+                State.Links
+                    K t x ↔
+                  Q u x) →
+          (∀ (i j : X),
+              ReadThrough
+                  Q
+                  (State.Links
+                    K)
+                  (State.Links
+                    K)
+                  i j ↔
+                Q i j) →
+            ¬State.Links
+                  K e e →
+              (∃ I,
+                  SameViews
+                      Q I ∧
+                    ∀ (i j : X),
+                      ReadThrough
+                          Q I I i j ↔
+                        State.Links
+                          K i j) →
+                have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+                have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+                have stage := fun d x T =>
+                  SameViews
+                      Q T ∧
+                    ∃ a,
+                      move T e a ∧
+                        Joint.rpow_at
+                          Q e o a d x;
+                have level := fun d R T =>
+                  SameViews
+                      Q R ∧
+                    ∃ x, move R e x ∧ stage d x T;
+                have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+                have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+                have sameOn := fun d R F G => ∀ (U : X → X → Prop), level d R U → (F U ↔ G U);
+                have admissibleAnswers := fun m S H =>
+                  (∀ (A B : X → X → Prop), level m S A → equal A B → (H A ↔ H B)) ∧
+                    ∀ (A : X → X → Prop), level m S A → H A ∨ ¬H A;
+                have legal := fun d R m S V =>
+                  (∀ (F : (X → X → Prop) → Prop), binary d R F → admissibleAnswers m S (V F)) ∧
+                    ∀ (F G : (X → X → Prop) → Prop),
+                      binary d R F → binary d R G → sameOn d R F G → sameOn m S (V F) (V G);
+                have finds := fun d R P => ∃ U, level d R U ∧ P U;
+                have indexed := fun d F =>
+                  ∃ I,
+                    (∀ (i : X),
+                        Joint.rc_count
+                            Q e o i →
+                          Joint.ro_less
+                              Q e o i d →
+                            ∃ U, I i U) ∧
+                      (∀ (U : X → X → Prop), F U ↔ ∃ i, I i U) ∧
+                        ∀ (i : X) (U : X → X → Prop),
+                          I i U →
+                            Joint.rc_count
+                                Q e o i ∧
+                              Joint.ro_less
+                                  Q e o i d ∧
+                                ∀ (j : X) (V : X → X → Prop),
+                                  I j V →
+                                    (LocalBook.SameRow Q i j ↔ equal U V);
+                have hitsWithin := fun d R m S V b =>
+                  ∃ T,
+                    (∀ (A : X → X → Prop), T A → level m S A) ∧
+                      (∀ (F : (X → X → Prop) → Prop), binary d R F → finds m S (V F) → ∃ A, T A ∧ V F A) ∧
+                        ∃ k,
+                          Joint.rc_count
+                              Q e o k ∧
+                            ¬Joint.ro_less
+                                  Q e o b k ∧
+                              indexed k T;
+                have fits := fun d R b W => ∀ (F : (X → X → Prop) → Prop), binary d R F → level b Q (W F);
+                have visible := fun d R W =>
+                  ∀ (F G : (X → X → Prop) → Prop),
+                    binary d R F → binary d R G → sameOn d R F G → equal (W F) (W G);
+                have common := fun d R m S V Y F A =>
+                  ∀ (G : (X → X → Prop) → Prop), binary d R G → equal (Y F) (Y G) → finds m S (V G) → V G A;
+                have shared := fun d R m S V Y =>
+                  ∀ (F : (X → X → Prop) → Prop), binary d R F → ∃ A, level m S A ∧ common d R m S V Y F A;
+                have via := fun d R m S V b => ∃ Y, fits d R b Y ∧ visible d R Y ∧ shared d R m S V Y;
+                have together := fun d R m S V Y Z =>
+                  ∀ (F : (X → X → Prop) → Prop),
+                    binary d R F →
+                      ∃ U,
+                        level m S U ∧
+                          ∀ (G : (X → X → Prop) → Prop),
+                            binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G) → finds m S (V G) → V G U;
+                have after := fun d R m S V Y c => ∃ Z, fits d R c Z ∧ visible d R Z ∧ together d R m S V Y Z;
+                have joint := fun d R m S V b c => ∃ Y, fits d R b Y ∧ visible d R Y ∧ after d R m S V Y c;
+                have restricted := fun V Y A F U => equal A (Y F) ∧ V F U;
+                have perValue := fun d R m S V b Y c =>
+                  ∀ (A : X → X → Prop), level b Q A → hitsWithin d R m S (restricted V Y A) c;
+                have derives := fun d R Y Z =>
+                  ∀ (F G : (X → X → Prop) → Prop),
+                    binary d R F → binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G);
+                have serial := fun d R m S V b c =>
+                  ∃ Y Z, fits d R b Y ∧ visible d R Y ∧ fits d R c Z ∧ derives d R Y Z ∧ shared d R m S V Z;
+                have minimum := fun d R m S V l =>
+                  Joint.rc_count
+                      Q e o l ∧
+                    ∀ (b : X),
+                      Joint.rc_count
+                          Q e o b →
+                        (hitsWithin d R m S V b ↔
+                          ¬Joint.ro_less
+                              Q e o b l);
+                have depth := fun t l r =>
+                  Joint.rc_count
+                      Q e o r ∧
+                    ∀ (i b : X),
+                      Joint.rpow_at
+                          Q e o t i b →
+                        (¬Joint.ro_less
+                              Q e o b l ↔
+                          ¬Joint.ro_less
+                              Q e o i r);
+                have interfaces := fun t d R m S V r =>
+                  (∀ (i b : X),
+                      Joint.rpow_at
+                          Q e o t i b →
+                        (via d R m S V b ↔
+                          ¬Joint.ro_less
+                              Q e o i r)) ∧
+                    ∀ (i b j c : X),
+                      Joint.rpow_at
+                          Q e o t i b →
+                        Joint.rpow_at
+                            Q e o t j c →
+                          (serial d R m S V b c ↔
+                              ¬Joint.ro_less
+                                    Q e o i r ∧
+                                ¬Joint.ro_less
+                                    Q e o j r) ∧
+                            (∀ (Y : ((X → X → Prop) → Prop) → X → X → Prop),
+                                fits d R b Y →
+                                  visible d R Y → (after d R m S V Y c ↔ perValue d R m S V b Y c)) ∧
+                              ∀ (h : X),
+                                Profile.IntrinsicSum Q i j h →
+                                  (joint d R m S V b c ↔
+                                      ¬Joint.ro_less
+                                          Q e o h r) ∧
+                                    (¬Joint.ro_less
+                                          Q e o h r ↔
+                                      ∃ Y, fits d R b Y ∧ visible d R Y ∧ perValue d R m S V b Y c);
+                have measured := fun t d R m S V l r =>
+                  minimum d R m S V l ∧
+                    depth t l r ∧
+                      interfaces t d R m S V r ∧
+                        (∀ (k : X),
+                            minimum d R m S V k → LocalBook.SameRow Q l k) ∧
+                          ∀ (h : X), depth t l h → LocalBook.SameRow Q r h;
+                have loss := fun t d R m S V Y j =>
+                  ∀ (k u : X),
+                    Joint.rpow_at
+                        Q e o t k u →
+                      (after d R m S V Y u ↔
+                        ¬Joint.ro_less
+                            Q e o k j);
+                have remaining := fun t d R m S V Y j =>
+                  Joint.rc_count
+                      Q e o j ∧
+                    loss t d R m S V Y j;
+                have available := fun t d R Y =>
+                  ∃ i b,
+                    Joint.rpow_at
+                        Q e o t i b ∧
+                      fits d R b Y ∧ visible d R Y;
+                ∀ (t n d : X),
+                  Profile.IntrinsicSum Q e e t →
+                    Joint.rpow_at
+                        Q e o t n d →
+                      ∀ (R : X → X → Prop),
+                        SameViews
+                            Q R →
+                          ∀ (a m : X),
+                            Joint.rpow_at
+                                Q e o t a m →
+                              ∀ (S : X → X → Prop),
+                                SameViews
+                                    Q S →
+                                  ∀ (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop),
+                                    legal d R m S V →
+                                      ∃ l r,
+                                        measured t d R m S V l r ∧
+                                          ∀ (Y : ((X → X → Prop) → Prop) → X → X → Prop),
+                                            available t d R Y →
+                                              ∃ j,
+                                                remaining t d R m S V Y j ∧
+                                                  ¬Joint.ro_less
+                                                      Q e o r j
+```
+
+### `branch_residual_pin`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`), 10. **`ee`** (`other`)
+- **Proof dependencies beyond the statement**  `And.intro`, `And.left`, `branch_fiber_examples`, `branch_fiber_verify`, `branch_power_cancel`, `branch_span_zero`, `branch_unit_return`, `Joint.rc_count`, `Joint.ro_positive`, `LocalBook.SameRow`, `Exists.intro`, `Iff.mp`, `Iff.mpr`, `Iff.symm`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `SameViews`, `Joint.rpow_at`, `Joint.rw_marked`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_residual_pin`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+      have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+      have stage := fun d x T =>
+        SameViews
+            Q T ∧
+          ∃ a,
+            move T e a ∧
+              Joint.rpow_at
+                Q e o a d x;
+      have level := fun d R T =>
+        SameViews
+            Q R ∧
+          ∃ x, move R e x ∧ stage d x T;
+      have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+      have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+      have sameOn := fun d R F G => ∀ (U : X → X → Prop), level d R U → (F U ↔ G U);
+      have admissibleAnswers := fun m S H =>
+        (∀ (A B : X → X → Prop), level m S A → equal A B → (H A ↔ H B)) ∧
+          ∀ (A : X → X → Prop), level m S A → H A ∨ ¬H A;
+      have legal := fun d R m S V =>
+        (∀ (F : (X → X → Prop) → Prop), binary d R F → admissibleAnswers m S (V F)) ∧
+          ∀ (F G : (X → X → Prop) → Prop),
+            binary d R F → binary d R G → sameOn d R F G → sameOn m S (V F) (V G);
+      have finds := fun d R P => ∃ U, level d R U ∧ P U;
+      have fits := fun d R b W => ∀ (F : (X → X → Prop) → Prop), binary d R F → level b Q (W F);
+      have visible := fun d R W =>
+        ∀ (F G : (X → X → Prop) → Prop), binary d R F → binary d R G → sameOn d R F G → equal (W F) (W G);
+      have together := fun d R m S V Y Z =>
+        ∀ (F : (X → X → Prop) → Prop),
+          binary d R F →
+            ∃ U,
+              level m S U ∧
+                ∀ (G : (X → X → Prop) → Prop),
+                  binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G) → finds m S (V G) → V G U;
+      have after := fun d R m S V Y c => ∃ Z, fits d R c Z ∧ visible d R Z ∧ together d R m S V Y Z;
+      have pinned := fun Y F A => equal (Y F) A;
+      ∀ (t j m : X),
+        Profile.IntrinsicSum Q e e t →
+          Joint.rpow_at
+              Q e o t j m →
+            ∀ (d : X) (R : X → X → Prop) (Z : ((X → X → Prop) → Prop) → X → X → Prop),
+              fits d R m Z → visible d R Z → legal d R m Q (pinned Z) ∧ after d R m Q (pinned Z) Z e
+```
+
+### `branch_residual_replace`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `L`, 8. `e`, 9. `o`, 10. `f`, 11. **`w`** (`Joint.rw_marked`), 12. **`ee`** (`other`), 13. **`back`** (`forall`), 14. **`face`** (`forall`), 15. **`sq`** (`forall`), 16. **`miss`** (`Not`), 17. **`turn`** (`Exists`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.left`, `And.right`, `branch_residual_compose`, `branch_residual_pin`, `branch_span_product`, `views_self`, `Joint.ag_laws.reversible`, `Joint.am_mul`, `Joint.am_unit`, `Joint.an_group`, `Joint.an_sum_axis`, `Joint.an_swap`, `Joint.ra_origin`, `Joint.rpow_zero`, `Profile.ProbeSum.zero`, `Profile.Seed.Reversible.toProbeSum`, `Exists.casesOn`, `Iff.intro`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rpow_at`, `Joint.rw_marked`, `State.Links`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_residual_replace`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K L : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (i j : X),
+          Q i j ↔
+            State.Links
+              L i j) →
+        (∀ (t u : X),
+            Profile.IntrinsicSum Q t u o ↔
+              ∀ (x : X),
+                State.Links
+                    K t x ↔
+                  Q u x) →
+          (∀ (i j : X),
+              ReadThrough
+                  Q
+                  (State.Links
+                    K)
+                  (State.Links
+                    K)
+                  i j ↔
+                Q i j) →
+            ¬State.Links
+                  K e e →
+              (∃ I,
+                  SameViews
+                      Q I ∧
+                    ∀ (i j : X),
+                      ReadThrough
+                          Q I I i j ↔
+                        State.Links
+                          K i j) →
+                have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+                have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+                have stage := fun d x T =>
+                  SameViews
+                      Q T ∧
+                    ∃ a,
+                      move T e a ∧
+                        Joint.rpow_at
+                          Q e o a d x;
+                have level := fun d R T =>
+                  SameViews
+                      Q R ∧
+                    ∃ x, move R e x ∧ stage d x T;
+                have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+                have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+                have sameOn := fun d R F G => ∀ (U : X → X → Prop), level d R U → (F U ↔ G U);
+                have admissibleAnswers := fun m S H =>
+                  (∀ (A B : X → X → Prop), level m S A → equal A B → (H A ↔ H B)) ∧
+                    ∀ (A : X → X → Prop), level m S A → H A ∨ ¬H A;
+                have legal := fun d R m S V =>
+                  (∀ (F : (X → X → Prop) → Prop), binary d R F → admissibleAnswers m S (V F)) ∧
+                    ∀ (F G : (X → X → Prop) → Prop),
+                      binary d R F → binary d R G → sameOn d R F G → sameOn m S (V F) (V G);
+                have finds := fun d R P => ∃ U, level d R U ∧ P U;
+                have fits := fun d R b W => ∀ (F : (X → X → Prop) → Prop), binary d R F → level b Q (W F);
+                have visible := fun d R W =>
+                  ∀ (F G : (X → X → Prop) → Prop),
+                    binary d R F → binary d R G → sameOn d R F G → equal (W F) (W G);
+                have together := fun d R m S V Y Z =>
+                  ∀ (F : (X → X → Prop) → Prop),
+                    binary d R F →
+                      ∃ U,
+                        level m S U ∧
+                          ∀ (G : (X → X → Prop) → Prop),
+                            binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G) → finds m S (V G) → V G U;
+                have after := fun d R m S V Y c => ∃ Z, fits d R c Z ∧ visible d R Z ∧ together d R m S V Y Z;
+                have pinned := fun Y F A => equal (Y F) A;
+                have offsets := fun t d R m S V Y Z i =>
+                  ∀ (k c h a : X),
+                    Joint.rpow_at
+                        Q e o t k c →
+                      Profile.IntrinsicSum Q i k h →
+                        Joint.rpow_at
+                            Q e o t h a →
+                          after d R m S V Z c → after d R m S V Y a;
+                have replaces := fun t d R Y Z i =>
+                  ∀ (j m : X),
+                    Joint.rpow_at
+                        Q e o t j m →
+                      ∀ (S : X → X → Prop),
+                        SameViews
+                            Q S →
+                          ∀ (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop),
+                            legal d R m S V → offsets t d R m S V Y Z i;
+                ∀ (t i b : X),
+                  Profile.IntrinsicSum Q e e t →
+                    Joint.rpow_at
+                        Q e o t i b →
+                      ∀ (d : X) (R : X → X → Prop) (Y : ((X → X → Prop) → Prop) → X → X → Prop) (j m : X),
+                        Joint.rpow_at
+                            Q e o t j m →
+                          ∀ (Z : ((X → X → Prop) → Prop) → X → X → Prop),
+                            fits d R m Z →
+                              visible d R Z → (replaces t d R Y Z i ↔ after d R m Q (pinned Z) Y b)
+```
+
+### `branch_residual_trans`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `OrbitPlane.Aligned`, `branch_add`, `Joint.ag_laws.reversible`, `Joint.am_unit`, `Joint.an_group`, `Joint.an_sum_axis`, `Joint.az_rotate`, `Joint.rpow_count`, `Joint.rpow_total`, `Profile.ProbeSum.total`, `Profile.Seed.Reversible.toProbeSum`, `LocalBook.SameRow`, `Exists.casesOn`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `SameViews`, `Joint.rc_count`, `Joint.rpow_at`, `Joint.rw_marked`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_residual_trans`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+    have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+    have stage := fun d x T =>
+      SameViews
+          Q T ∧
+        ∃ a,
+          move T e a ∧
+            Joint.rpow_at
+              Q e o a d x;
+    have level := fun d R T =>
+      SameViews
+          Q R ∧
+        ∃ x, move R e x ∧ stage d x T;
+    have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+    have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+    have sameOn := fun d R F G => ∀ (U : X → X → Prop), level d R U → (F U ↔ G U);
+    have finds := fun d R P => ∃ U, level d R U ∧ P U;
+    have fits := fun d R b W => ∀ (F : (X → X → Prop) → Prop), binary d R F → level b Q (W F);
+    have visible := fun d R W =>
+      ∀ (F G : (X → X → Prop) → Prop), binary d R F → binary d R G → sameOn d R F G → equal (W F) (W G);
+    have together := fun d R m S V Y Z =>
+      ∀ (F : (X → X → Prop) → Prop),
+        binary d R F →
+          ∃ U,
+            level m S U ∧
+              ∀ (G : (X → X → Prop) → Prop),
+                binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G) → finds m S (V G) → V G U;
+    have after := fun d R m S V Y c => ∃ Z, fits d R c Z ∧ visible d R Z ∧ together d R m S V Y Z;
+    have offsets := fun t d R m S V Y Z i =>
+      ∀ (k c h a : X),
+        Joint.rpow_at
+            Q e o t k c →
+          Profile.IntrinsicSum Q i k h →
+            Joint.rpow_at
+                Q e o t h a →
+              after d R m S V Z c → after d R m S V Y a;
+    ∀ (t : X),
+      Profile.IntrinsicSum Q e e t →
+        ∀ (d : X) (R : X → X → Prop) (m : X) (S : X → X → Prop)
+          (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop)
+          (Y Z W : ((X → X → Prop) → Prop) → X → X → Prop) (i j h : X),
+          Joint.rc_count
+              Q e o j →
+            Profile.IntrinsicSum Q i j h →
+              offsets t d R m S V Y Z i → offsets t d R m S V Z W j → offsets t d R m S V Y W h
+```
+
+### `branch_residual_chain`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`)
+- **Proof dependencies beyond the statement**  `And.intro`, `And.left`, `And.right`, `branch_add`, `branch_residual_trans`, `Iff.intro`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `SameViews`, `Joint.rc_count`, `Joint.rpow_at`, `Joint.rw_marked`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_residual_chain`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+    have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+    have stage := fun d x T =>
+      SameViews
+          Q T ∧
+        ∃ a,
+          move T e a ∧
+            Joint.rpow_at
+              Q e o a d x;
+    have level := fun d R T =>
+      SameViews
+          Q R ∧
+        ∃ x, move R e x ∧ stage d x T;
+    have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+    have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+    have sameOn := fun d R F G => ∀ (U : X → X → Prop), level d R U → (F U ↔ G U);
+    have admissibleAnswers := fun m S H =>
+      (∀ (A B : X → X → Prop), level m S A → equal A B → (H A ↔ H B)) ∧
+        ∀ (A : X → X → Prop), level m S A → H A ∨ ¬H A;
+    have legal := fun d R m S V =>
+      (∀ (F : (X → X → Prop) → Prop), binary d R F → admissibleAnswers m S (V F)) ∧
+        ∀ (F G : (X → X → Prop) → Prop),
+          binary d R F → binary d R G → sameOn d R F G → sameOn m S (V F) (V G);
+    have finds := fun d R P => ∃ U, level d R U ∧ P U;
+    have fits := fun d R b W => ∀ (F : (X → X → Prop) → Prop), binary d R F → level b Q (W F);
+    have visible := fun d R W =>
+      ∀ (F G : (X → X → Prop) → Prop), binary d R F → binary d R G → sameOn d R F G → equal (W F) (W G);
+    have together := fun d R m S V Y Z =>
+      ∀ (F : (X → X → Prop) → Prop),
+        binary d R F →
+          ∃ U,
+            level m S U ∧
+              ∀ (G : (X → X → Prop) → Prop),
+                binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G) → finds m S (V G) → V G U;
+    have after := fun d R m S V Y c => ∃ Z, fits d R c Z ∧ visible d R Z ∧ together d R m S V Y Z;
+    have offsets := fun t d R m S V Y Z i =>
+      ∀ (k c h a : X),
+        Joint.rpow_at
+            Q e o t k c →
+          Profile.IntrinsicSum Q i k h →
+            Joint.rpow_at
+                Q e o t h a →
+              after d R m S V Z c → after d R m S V Y a;
+    have replaces := fun t d R Y Z i =>
+      ∀ (j m : X),
+        Joint.rpow_at
+            Q e o t j m →
+          ∀ (S : X → X → Prop),
+            SameViews
+                Q S →
+              ∀ (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop),
+                legal d R m S V → offsets t d R m S V Y Z i;
+    have chain := fun E Y Z i =>
+      ∀ (P : (((X → X → Prop) → Prop) → X → X → Prop) → (((X → X → Prop) → Prop) → X → X → Prop) → X → Prop),
+        (∀ (A B : ((X → X → Prop) → Prop) → X → X → Prop) (j : X),
+            Joint.rc_count
+                Q e o j →
+              E A B j → P A B j) →
+          (∀ (A B C : ((X → X → Prop) → Prop) → X → X → Prop) (j k h : X),
+              P A B j →
+                P B C k → Profile.IntrinsicSum Q j k h → P A C h) →
+            P Y Z i;
+    ∀ (t : X),
+      Profile.IntrinsicSum Q e e t →
+        ∀ (d : X) (R : X → X → Prop) (Y Z : ((X → X → Prop) → Prop) → X → X → Prop) (i : X),
+          (chain (replaces t d R) Y Z i ↔
+              Joint.rc_count
+                  Q e o i ∧
+                replaces t d R Y Z i) ∧
+            ∀ (m : X) (S : X → X → Prop) (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop),
+              chain (offsets t d R m S V) Y Z i ↔
+                Joint.rc_count
+                    Q e o i ∧
+                  offsets t d R m S V Y Z i
+```
+
+### `branch_residual_pack`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `L`, 8. `e`, 9. `o`, 10. `f`, 11. **`w`** (`Joint.rw_marked`), 12. **`ee`** (`other`), 13. **`back`** (`forall`), 14. **`face`** (`forall`), 15. **`sq`** (`forall`), 16. **`miss`** (`Not`), 17. **`turn`** (`Exists`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `OrbitPlane.Aligned`, `branch_add`, `branch_residual_chain`, `branch_residual_replace`, `branch_span_compare`, `branch_span_product`, `Joint.ag_laws.reversible`, `Joint.am_mul`, `Joint.am_unit`, `Joint.an_group`, `Joint.an_sum_axis`, `Joint.rpow_count`, `Joint.rpow_total`, `Profile.ProbeSum.total`, `Profile.Seed.Reversible.toProbeSum`, `LocalBook.SameRow`, `Exists.casesOn`, `Exists.intro`, `Iff.mp`, `Iff.mpr`, `Iff.symm`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rc_count`, `Joint.rpow_at`, `Joint.rw_marked`, `State.Links`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_residual_pack`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K L : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (i j : X),
+          Q i j ↔
+            State.Links
+              L i j) →
+        (∀ (t u : X),
+            Profile.IntrinsicSum Q t u o ↔
+              ∀ (x : X),
+                State.Links
+                    K t x ↔
+                  Q u x) →
+          (∀ (i j : X),
+              ReadThrough
+                  Q
+                  (State.Links
+                    K)
+                  (State.Links
+                    K)
+                  i j ↔
+                Q i j) →
+            ¬State.Links
+                  K e e →
+              (∃ I,
+                  SameViews
+                      Q I ∧
+                    ∀ (i j : X),
+                      ReadThrough
+                          Q I I i j ↔
+                        State.Links
+                          K i j) →
+                have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+                have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+                have stage := fun d x T =>
+                  SameViews
+                      Q T ∧
+                    ∃ a,
+                      move T e a ∧
+                        Joint.rpow_at
+                          Q e o a d x;
+                have level := fun d R T =>
+                  SameViews
+                      Q R ∧
+                    ∃ x, move R e x ∧ stage d x T;
+                have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+                have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+                have sameOn := fun d R F G => ∀ (U : X → X → Prop), level d R U → (F U ↔ G U);
+                have admissibleAnswers := fun m S H =>
+                  (∀ (A B : X → X → Prop), level m S A → equal A B → (H A ↔ H B)) ∧
+                    ∀ (A : X → X → Prop), level m S A → H A ∨ ¬H A;
+                have legal := fun d R m S V =>
+                  (∀ (F : (X → X → Prop) → Prop), binary d R F → admissibleAnswers m S (V F)) ∧
+                    ∀ (F G : (X → X → Prop) → Prop),
+                      binary d R F → binary d R G → sameOn d R F G → sameOn m S (V F) (V G);
+                have finds := fun d R P => ∃ U, level d R U ∧ P U;
+                have fits := fun d R b W => ∀ (F : (X → X → Prop) → Prop), binary d R F → level b Q (W F);
+                have visible := fun d R W =>
+                  ∀ (F G : (X → X → Prop) → Prop),
+                    binary d R F → binary d R G → sameOn d R F G → equal (W F) (W G);
+                have common := fun d R m S V Y F A =>
+                  ∀ (G : (X → X → Prop) → Prop), binary d R G → equal (Y F) (Y G) → finds m S (V G) → V G A;
+                have shared := fun d R m S V Y =>
+                  ∀ (F : (X → X → Prop) → Prop), binary d R F → ∃ A, level m S A ∧ common d R m S V Y F A;
+                have together := fun d R m S V Y Z =>
+                  ∀ (F : (X → X → Prop) → Prop),
+                    binary d R F →
+                      ∃ U,
+                        level m S U ∧
+                          ∀ (G : (X → X → Prop) → Prop),
+                            binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G) → finds m S (V G) → V G U;
+                have after := fun d R m S V Y c => ∃ Z, fits d R c Z ∧ visible d R Z ∧ together d R m S V Y Z;
+                have available := fun t d R Y =>
+                  ∃ i b,
+                    Joint.rpow_at
+                        Q e o t i b ∧
+                      fits d R b Y ∧ visible d R Y;
+                have offsets := fun t d R m S V Y Z i =>
+                  ∀ (k c h a : X),
+                    Joint.rpow_at
+                        Q e o t k c →
+                      Profile.IntrinsicSum Q i k h →
+                        Joint.rpow_at
+                            Q e o t h a →
+                          after d R m S V Z c → after d R m S V Y a;
+                have replaces := fun t d R Y Z i =>
+                  ∀ (j m : X),
+                    Joint.rpow_at
+                        Q e o t j m →
+                      ∀ (S : X → X → Prop),
+                        SameViews
+                            Q S →
+                          ∀ (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop),
+                            legal d R m S V → offsets t d R m S V Y Z i;
+                have chain := fun E Y Z i =>
+                  ∀
+                    (P :
+                      (((X → X → Prop) → Prop) → X → X → Prop) →
+                        (((X → X → Prop) → Prop) → X → X → Prop) → X → Prop),
+                    (∀ (A B : ((X → X → Prop) → Prop) → X → X → Prop) (j : X),
+                        Joint.rc_count
+                            Q e o j →
+                          E A B j → P A B j) →
+                      (∀ (A B C : ((X → X → Prop) → Prop) → X → X → Prop) (j k h : X),
+                          P A B j →
+                            P B C k →
+                              Profile.IntrinsicSum Q j k h →
+                                P A C h) →
+                        P Y Z i;
+                have reaches := fun t d R m S V Y E i =>
+                  ∃ Z, available t d R Z ∧ shared d R m S V Z ∧ chain E Y Z i;
+                ∀ (t : X),
+                  Profile.IntrinsicSum Q e e t →
+                    ∀ (d : X) (R : X → X → Prop) (m : X) (S : X → X → Prop)
+                      (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop)
+                      (Y : ((X → X → Prop) → Prop) → X → X → Prop),
+                      available t d R Y →
+                        ∀ (i b : X),
+                          Joint.rpow_at
+                              Q e o t i b →
+                            after d R m S V Y b → reaches t d R m S V Y (replaces t d R) i
+```
+
+### `branch_residual_routes`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `L`, 8. `e`, 9. `o`, 10. `f`, 11. **`w`** (`Joint.rw_marked`), 12. **`ee`** (`other`), 13. **`back`** (`forall`), 14. **`face`** (`forall`), 15. **`sq`** (`forall`), 16. **`miss`** (`Not`), 17. **`turn`** (`Exists`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `branch_residual_chain`, `branch_residual_pack`, `branch_span_zero`, `Joint.ag_laws.reversible`, `Joint.am_unit`, `Joint.an_group`, `Joint.an_sum_axis`, `Joint.an_swap`, `Joint.ra_origin`, `Joint.rpow_zero`, `Profile.ProbeSum.zero`, `Profile.Seed.Reversible.toProbeSum`, `Exists.casesOn`, `Exists.intro`, `Iff.intro`, `Iff.mp`, `Iff.mpr`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rc_count`, `Joint.rpow_at`, `Joint.rw_marked`, `State.Links`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_residual_routes`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K L : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (i j : X),
+          Q i j ↔
+            State.Links
+              L i j) →
+        (∀ (t u : X),
+            Profile.IntrinsicSum Q t u o ↔
+              ∀ (x : X),
+                State.Links
+                    K t x ↔
+                  Q u x) →
+          (∀ (i j : X),
+              ReadThrough
+                  Q
+                  (State.Links
+                    K)
+                  (State.Links
+                    K)
+                  i j ↔
+                Q i j) →
+            ¬State.Links
+                  K e e →
+              (∃ I,
+                  SameViews
+                      Q I ∧
+                    ∀ (i j : X),
+                      ReadThrough
+                          Q I I i j ↔
+                        State.Links
+                          K i j) →
+                have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+                have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+                have stage := fun d x T =>
+                  SameViews
+                      Q T ∧
+                    ∃ a,
+                      move T e a ∧
+                        Joint.rpow_at
+                          Q e o a d x;
+                have level := fun d R T =>
+                  SameViews
+                      Q R ∧
+                    ∃ x, move R e x ∧ stage d x T;
+                have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+                have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+                have sameOn := fun d R F G => ∀ (U : X → X → Prop), level d R U → (F U ↔ G U);
+                have admissibleAnswers := fun m S H =>
+                  (∀ (A B : X → X → Prop), level m S A → equal A B → (H A ↔ H B)) ∧
+                    ∀ (A : X → X → Prop), level m S A → H A ∨ ¬H A;
+                have legal := fun d R m S V =>
+                  (∀ (F : (X → X → Prop) → Prop), binary d R F → admissibleAnswers m S (V F)) ∧
+                    ∀ (F G : (X → X → Prop) → Prop),
+                      binary d R F → binary d R G → sameOn d R F G → sameOn m S (V F) (V G);
+                have finds := fun d R P => ∃ U, level d R U ∧ P U;
+                have fits := fun d R b W => ∀ (F : (X → X → Prop) → Prop), binary d R F → level b Q (W F);
+                have visible := fun d R W =>
+                  ∀ (F G : (X → X → Prop) → Prop),
+                    binary d R F → binary d R G → sameOn d R F G → equal (W F) (W G);
+                have common := fun d R m S V Y F A =>
+                  ∀ (G : (X → X → Prop) → Prop), binary d R G → equal (Y F) (Y G) → finds m S (V G) → V G A;
+                have shared := fun d R m S V Y =>
+                  ∀ (F : (X → X → Prop) → Prop), binary d R F → ∃ A, level m S A ∧ common d R m S V Y F A;
+                have together := fun d R m S V Y Z =>
+                  ∀ (F : (X → X → Prop) → Prop),
+                    binary d R F →
+                      ∃ U,
+                        level m S U ∧
+                          ∀ (G : (X → X → Prop) → Prop),
+                            binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G) → finds m S (V G) → V G U;
+                have after := fun d R m S V Y c => ∃ Z, fits d R c Z ∧ visible d R Z ∧ together d R m S V Y Z;
+                have available := fun t d R Y =>
+                  ∃ i b,
+                    Joint.rpow_at
+                        Q e o t i b ∧
+                      fits d R b Y ∧ visible d R Y;
+                have offsets := fun t d R m S V Y Z i =>
+                  ∀ (k c h a : X),
+                    Joint.rpow_at
+                        Q e o t k c →
+                      Profile.IntrinsicSum Q i k h →
+                        Joint.rpow_at
+                            Q e o t h a →
+                          after d R m S V Z c → after d R m S V Y a;
+                have replaces := fun t d R Y Z i =>
+                  ∀ (j m : X),
+                    Joint.rpow_at
+                        Q e o t j m →
+                      ∀ (S : X → X → Prop),
+                        SameViews
+                            Q S →
+                          ∀ (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop),
+                            legal d R m S V → offsets t d R m S V Y Z i;
+                have chain := fun E Y Z i =>
+                  ∀
+                    (P :
+                      (((X → X → Prop) → Prop) → X → X → Prop) →
+                        (((X → X → Prop) → Prop) → X → X → Prop) → X → Prop),
+                    (∀ (A B : ((X → X → Prop) → Prop) → X → X → Prop) (j : X),
+                        Joint.rc_count
+                            Q e o j →
+                          E A B j → P A B j) →
+                      (∀ (A B C : ((X → X → Prop) → Prop) → X → X → Prop) (j k h : X),
+                          P A B j →
+                            P B C k →
+                              Profile.IntrinsicSum Q j k h →
+                                P A C h) →
+                        P Y Z i;
+                have reaches := fun t d R m S V Y E i =>
+                  ∃ Z, available t d R Z ∧ shared d R m S V Z ∧ chain E Y Z i;
+                ∀ (t : X),
+                  Profile.IntrinsicSum Q e e t →
+                    ∀ (d : X) (R : X → X → Prop) (m : X) (S : X → X → Prop)
+                      (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop)
+                      (Y : ((X → X → Prop) → Prop) → X → X → Prop),
+                      available t d R Y →
+                        ∀ (a : X),
+                          Joint.rpow_at
+                              Q e o t a m →
+                            SameViews
+                                Q S →
+                              legal d R m S V →
+                                ∀ (i b : X),
+                                  Joint.rpow_at
+                                      Q e o t i b →
+                                    (reaches t d R m S V Y (offsets t d R m S V) i ↔ after d R m S V Y b) ∧
+                                      (reaches t d R m S V Y (replaces t d R) i ↔ after d R m S V Y b)
+```
+
+### `branch_residual_outcome`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `L`, 8. `e`, 9. `o`, 10. `f`, 11. **`w`** (`Joint.rw_marked`), 12. **`ee`** (`other`), 13. **`back`** (`forall`), 14. **`face`** (`forall`), 15. **`sq`** (`forall`), 16. **`miss`** (`Not`), 17. **`turn`** (`Exists`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `OrbitPlane.Aligned`, `branch_bounds`, `branch_residual_routes`, `branch_span_zero`, `Joint.am_refl`, `Joint.am_rev`, `Joint.am_unit`, `Joint.an_sum_axis`, `Joint.rc_null`, `Joint.rc_self`, `Joint.ro_strict`, `Joint.ro_total`, `Joint.rpow_total`, `Joint.rpow_zero`, `Exists.casesOn`, `False.elim`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.symm`, `Iff.trans`, `Or.casesOn`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rc_count`, `Joint.ro_less`, `Joint.rpow_at`, `Joint.rw_marked`, `State.Links`, `LocalBook.SameRow`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_residual_outcome`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K L : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (i j : X),
+          Q i j ↔
+            State.Links
+              L i j) →
+        (∀ (t u : X),
+            Profile.IntrinsicSum Q t u o ↔
+              ∀ (x : X),
+                State.Links
+                    K t x ↔
+                  Q u x) →
+          (∀ (i j : X),
+              ReadThrough
+                  Q
+                  (State.Links
+                    K)
+                  (State.Links
+                    K)
+                  i j ↔
+                Q i j) →
+            ¬State.Links
+                  K e e →
+              (∃ I,
+                  SameViews
+                      Q I ∧
+                    ∀ (i j : X),
+                      ReadThrough
+                          Q I I i j ↔
+                        State.Links
+                          K i j) →
+                have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+                have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+                have stage := fun d x T =>
+                  SameViews
+                      Q T ∧
+                    ∃ a,
+                      move T e a ∧
+                        Joint.rpow_at
+                          Q e o a d x;
+                have level := fun d R T =>
+                  SameViews
+                      Q R ∧
+                    ∃ x, move R e x ∧ stage d x T;
+                have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+                have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+                have sameOn := fun d R F G => ∀ (U : X → X → Prop), level d R U → (F U ↔ G U);
+                have admissibleAnswers := fun m S H =>
+                  (∀ (A B : X → X → Prop), level m S A → equal A B → (H A ↔ H B)) ∧
+                    ∀ (A : X → X → Prop), level m S A → H A ∨ ¬H A;
+                have legal := fun d R m S V =>
+                  (∀ (F : (X → X → Prop) → Prop), binary d R F → admissibleAnswers m S (V F)) ∧
+                    ∀ (F G : (X → X → Prop) → Prop),
+                      binary d R F → binary d R G → sameOn d R F G → sameOn m S (V F) (V G);
+                have finds := fun d R P => ∃ U, level d R U ∧ P U;
+                have fits := fun d R b W => ∀ (F : (X → X → Prop) → Prop), binary d R F → level b Q (W F);
+                have visible := fun d R W =>
+                  ∀ (F G : (X → X → Prop) → Prop),
+                    binary d R F → binary d R G → sameOn d R F G → equal (W F) (W G);
+                have common := fun d R m S V Y F A =>
+                  ∀ (G : (X → X → Prop) → Prop), binary d R G → equal (Y F) (Y G) → finds m S (V G) → V G A;
+                have shared := fun d R m S V Y =>
+                  ∀ (F : (X → X → Prop) → Prop), binary d R F → ∃ A, level m S A ∧ common d R m S V Y F A;
+                have together := fun d R m S V Y Z =>
+                  ∀ (F : (X → X → Prop) → Prop),
+                    binary d R F →
+                      ∃ U,
+                        level m S U ∧
+                          ∀ (G : (X → X → Prop) → Prop),
+                            binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G) → finds m S (V G) → V G U;
+                have after := fun d R m S V Y c => ∃ Z, fits d R c Z ∧ visible d R Z ∧ together d R m S V Y Z;
+                have loss := fun t d R m S V Y j =>
+                  ∀ (k u : X),
+                    Joint.rpow_at
+                        Q e o t k u →
+                      (after d R m S V Y u ↔
+                        ¬Joint.ro_less
+                            Q e o k j);
+                have remaining := fun t d R m S V Y j =>
+                  Joint.rc_count
+                      Q e o j ∧
+                    loss t d R m S V Y j;
+                have available := fun t d R Y =>
+                  ∃ i b,
+                    Joint.rpow_at
+                        Q e o t i b ∧
+                      fits d R b Y ∧ visible d R Y;
+                have offsets := fun t d R m S V Y Z i =>
+                  ∀ (k c h a : X),
+                    Joint.rpow_at
+                        Q e o t k c →
+                      Profile.IntrinsicSum Q i k h →
+                        Joint.rpow_at
+                            Q e o t h a →
+                          after d R m S V Z c → after d R m S V Y a;
+                have replaces := fun t d R Y Z i =>
+                  ∀ (j m : X),
+                    Joint.rpow_at
+                        Q e o t j m →
+                      ∀ (S : X → X → Prop),
+                        SameViews
+                            Q S →
+                          ∀ (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop),
+                            legal d R m S V → offsets t d R m S V Y Z i;
+                have chain := fun E Y Z i =>
+                  ∀
+                    (P :
+                      (((X → X → Prop) → Prop) → X → X → Prop) →
+                        (((X → X → Prop) → Prop) → X → X → Prop) → X → Prop),
+                    (∀ (A B : ((X → X → Prop) → Prop) → X → X → Prop) (j : X),
+                        Joint.rc_count
+                            Q e o j →
+                          E A B j → P A B j) →
+                      (∀ (A B C : ((X → X → Prop) → Prop) → X → X → Prop) (j k h : X),
+                          P A B j →
+                            P B C k →
+                              Profile.IntrinsicSum Q j k h →
+                                P A C h) →
+                        P Y Z i;
+                have reaches := fun t d R m S V Y E i =>
+                  ∃ Z, available t d R Z ∧ shared d R m S V Z ∧ chain E Y Z i;
+                have outcome := fun t d R m S V Y j =>
+                  remaining t d R m S V Y j ∧
+                    (∀ (k : X),
+                        remaining t d R m S V Y k → LocalBook.SameRow Q j k) ∧
+                      (LocalBook.SameRow Q j o ↔ shared d R m S V Y) ∧
+                        ∀ (i : X),
+                          Joint.rc_count
+                              Q e o i →
+                            (reaches t d R m S V Y (offsets t d R m S V) i ↔
+                                ¬Joint.ro_less
+                                    Q e o i j) ∧
+                              (reaches t d R m S V Y (replaces t d R) i ↔
+                                ¬Joint.ro_less
+                                    Q e o i j);
+                ∀ (t : X),
+                  Profile.IntrinsicSum Q e e t →
+                    ∀ (d : X) (R : X → X → Prop) (m : X) (S : X → X → Prop)
+                      (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop)
+                      (Y : ((X → X → Prop) → Prop) → X → X → Prop),
+                      available t d R Y →
+                        ∀ (a : X),
+                          Joint.rpow_at
+                              Q e o t a m →
+                            SameViews
+                                Q S →
+                              legal d R m S V → ∀ (j : X), remaining t d R m S V Y j → outcome t d R m S V Y j
+```
+
+### `branch_residual_step`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `L`, 8. `e`, 9. `o`, 10. `f`, 11. **`w`** (`Joint.rw_marked`), 12. **`ee`** (`other`), 13. **`back`** (`forall`), 14. **`face`** (`forall`), 15. **`sq`** (`forall`), 16. **`miss`** (`Not`), 17. **`turn`** (`Exists`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `OrbitPlane.Aligned`, `branch_cut_successor`, `branch_residual_compose`, `branch_residual_pair`, `branch_span_product`, `Joint.ag_laws.reversible`, `Joint.ag_rows`, `Joint.am_mul`, `Joint.am_refl`, `Joint.am_rev`, `Joint.am_unit`, `Joint.an_group`, `Joint.an_sum_axis`, `Joint.an_swap`, `Joint.rc_self`, `Joint.rc_succ`, `Joint.ro_strict`, `Joint.ro_total`, `Joint.rpow_one`, `Joint.rpow_total`, `Profile.ProbeSum.total`, `Profile.Seed.Reversible.toProbeSum`, `Exists.casesOn`, `False.elim`, `Iff.mp`, `Iff.mpr`, `Iff.trans`, `Or.casesOn`, `Or.inl`, `Or.inr`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.ap_value`, `Joint.rc_count`, `Joint.ro_less`, `Joint.rpow_at`, `Joint.rw_marked`, `State.Links`, `LocalBook.SameRow`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_residual_step`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K L : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (i j : X),
+          Q i j ↔
+            State.Links
+              L i j) →
+        (∀ (t u : X),
+            Profile.IntrinsicSum Q t u o ↔
+              ∀ (x : X),
+                State.Links
+                    K t x ↔
+                  Q u x) →
+          (∀ (i j : X),
+              ReadThrough
+                  Q
+                  (State.Links
+                    K)
+                  (State.Links
+                    K)
+                  i j ↔
+                Q i j) →
+            ¬State.Links
+                  K e e →
+              (∃ I,
+                  SameViews
+                      Q I ∧
+                    ∀ (i j : X),
+                      ReadThrough
+                          Q I I i j ↔
+                        State.Links
+                          K i j) →
+                have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+                have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+                have stage := fun d x T =>
+                  SameViews
+                      Q T ∧
+                    ∃ a,
+                      move T e a ∧
+                        Joint.rpow_at
+                          Q e o a d x;
+                have level := fun d R T =>
+                  SameViews
+                      Q R ∧
+                    ∃ x, move R e x ∧ stage d x T;
+                have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+                have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+                have sameOn := fun d R F G => ∀ (U : X → X → Prop), level d R U → (F U ↔ G U);
+                have finds := fun d R P => ∃ U, level d R U ∧ P U;
+                have fits := fun d R b W => ∀ (F : (X → X → Prop) → Prop), binary d R F → level b Q (W F);
+                have visible := fun d R W =>
+                  ∀ (F G : (X → X → Prop) → Prop),
+                    binary d R F → binary d R G → sameOn d R F G → equal (W F) (W G);
+                have together := fun d R m S V Y Z =>
+                  ∀ (F : (X → X → Prop) → Prop),
+                    binary d R F →
+                      ∃ U,
+                        level m S U ∧
+                          ∀ (G : (X → X → Prop) → Prop),
+                            binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G) → finds m S (V G) → V G U;
+                have after := fun d R m S V Y c => ∃ Z, fits d R c Z ∧ visible d R Z ∧ together d R m S V Y Z;
+                have opposite := fun x y =>
+                  ∃ a b c g,
+                    Joint.ap_value
+                        Q e o x e a ∧
+                      Joint.ap_value
+                          Q e o x f b ∧
+                        Joint.ap_value
+                            Q e o y e c ∧
+                          Joint.ap_value
+                              Q e o y f g ∧
+                            Profile.IntrinsicSum Q a c o ∧
+                              Profile.IntrinsicSum Q b g o;
+                have cross := fun U i j => ∃ x, opposite i x ∧ U x j;
+                have paired := fun U =>
+                  ReadThrough
+                    Q U (cross U);
+                have across := fun W F => paired (W F);
+                have loss := fun t d R m S V Y j =>
+                  ∀ (k u : X),
+                    Joint.rpow_at
+                        Q e o t k u →
+                      (after d R m S V Y u ↔
+                        ¬Joint.ro_less
+                            Q e o k j);
+                have squareOf := fun Y F =>
+                  ReadThrough
+                    Q (Y F) (Y F);
+                have remaining := fun t d R m S V Y j =>
+                  Joint.rc_count
+                      Q e o j ∧
+                    loss t d R m S V Y j;
+                ∀ (t b c : X),
+                  Profile.IntrinsicSum Q e e t →
+                    Joint.rc_count
+                        Q e o b →
+                      Profile.IntrinsicSum Q b b c →
+                        ∀ (d : X) (R : X → X → Prop) (Y : ((X → X → Prop) → Prop) → X → X → Prop),
+                          fits d R c Y →
+                            visible d R Y →
+                              ∀ (m : X) (S : X → X → Prop)
+                                (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop) (i j : X),
+                                remaining t d R m S V Y i →
+                                  remaining t d R m S V (squareOf Y) j →
+                                    remaining t d R m S V (across Y) j ∧
+                                      (LocalBook.SameRow Q i j ∨
+                                        Profile.IntrinsicSum Q i e j)
+```
+
+### `branch_residual_start`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `e`, 7. `o`, 8. `f`, 9. **`w`** (`Joint.rw_marked`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `branch_power_cancel`, `branch_unit_return`, `Joint.am_unit`, `Joint.an_sum_axis`, `Joint.ro_positive`, `Joint.rpow_zero`, `Exists.casesOn`, `Exists.intro`, `Iff.intro`, `Iff.rfl`, `Iff.trans`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `SameViews`, `Joint.rc_count`, `Joint.ro_less`, `Joint.rpow_at`, `Joint.rw_marked`, `LocalBook.SameRow`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_residual_start`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+    have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+    have stage := fun d x T =>
+      SameViews
+          Q T ∧
+        ∃ a,
+          move T e a ∧
+            Joint.rpow_at
+              Q e o a d x;
+    have level := fun d R T =>
+      SameViews
+          Q R ∧
+        ∃ x, move R e x ∧ stage d x T;
+    have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+    have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+    have sameOn := fun d R F G => ∀ (U : X → X → Prop), level d R U → (F U ↔ G U);
+    have finds := fun d R P => ∃ U, level d R U ∧ P U;
+    have indexed := fun d F =>
+      ∃ I,
+        (∀ (i : X),
+            Joint.rc_count
+                Q e o i →
+              Joint.ro_less
+                  Q e o i d →
+                ∃ U, I i U) ∧
+          (∀ (U : X → X → Prop), F U ↔ ∃ i, I i U) ∧
+            ∀ (i : X) (U : X → X → Prop),
+              I i U →
+                Joint.rc_count
+                    Q e o i ∧
+                  Joint.ro_less
+                      Q e o i d ∧
+                    ∀ (j : X) (V : X → X → Prop),
+                      I j V → (LocalBook.SameRow Q i j ↔ equal U V);
+    have hitsWithin := fun d R m S V b =>
+      ∃ T,
+        (∀ (A : X → X → Prop), T A → level m S A) ∧
+          (∀ (F : (X → X → Prop) → Prop), binary d R F → finds m S (V F) → ∃ A, T A ∧ V F A) ∧
+            ∃ k,
+              Joint.rc_count
+                  Q e o k ∧
+                ¬Joint.ro_less
+                      Q e o b k ∧
+                  indexed k T;
+    have fits := fun d R b W => ∀ (F : (X → X → Prop) → Prop), binary d R F → level b Q (W F);
+    have visible := fun d R W =>
+      ∀ (F G : (X → X → Prop) → Prop), binary d R F → binary d R G → sameOn d R F G → equal (W F) (W G);
+    have common := fun d R m S V Y F A =>
+      ∀ (G : (X → X → Prop) → Prop), binary d R G → equal (Y F) (Y G) → finds m S (V G) → V G A;
+    have shared := fun d R m S V Y =>
+      ∀ (F : (X → X → Prop) → Prop), binary d R F → ∃ A, level m S A ∧ common d R m S V Y F A;
+    have via := fun d R m S V b => ∃ Y, fits d R b Y ∧ visible d R Y ∧ shared d R m S V Y;
+    have together := fun d R m S V Y Z =>
+      ∀ (F : (X → X → Prop) → Prop),
+        binary d R F →
+          ∃ U,
+            level m S U ∧
+              ∀ (G : (X → X → Prop) → Prop),
+                binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G) → finds m S (V G) → V G U;
+    have after := fun d R m S V Y c => ∃ Z, fits d R c Z ∧ visible d R Z ∧ together d R m S V Y Z;
+    have joint := fun d R m S V b c => ∃ Y, fits d R b Y ∧ visible d R Y ∧ after d R m S V Y c;
+    have restricted := fun V Y A F U => equal A (Y F) ∧ V F U;
+    have perValue := fun d R m S V b Y c =>
+      ∀ (A : X → X → Prop), level b Q A → hitsWithin d R m S (restricted V Y A) c;
+    have derives := fun d R Y Z =>
+      ∀ (F G : (X → X → Prop) → Prop), binary d R F → binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G);
+    have serial := fun d R m S V b c =>
+      ∃ Y Z, fits d R b Y ∧ visible d R Y ∧ fits d R c Z ∧ derives d R Y Z ∧ shared d R m S V Z;
+    have interfaces := fun t d R m S V r =>
+      (∀ (i b : X),
+          Joint.rpow_at
+              Q e o t i b →
+            (via d R m S V b ↔
+              ¬Joint.ro_less
+                  Q e o i r)) ∧
+        ∀ (i b j c : X),
+          Joint.rpow_at
+              Q e o t i b →
+            Joint.rpow_at
+                Q e o t j c →
+              (serial d R m S V b c ↔
+                  ¬Joint.ro_less
+                        Q e o i r ∧
+                    ¬Joint.ro_less
+                        Q e o j r) ∧
+                (∀ (Y : ((X → X → Prop) → Prop) → X → X → Prop),
+                    fits d R b Y → visible d R Y → (after d R m S V Y c ↔ perValue d R m S V b Y c)) ∧
+                  ∀ (h : X),
+                    Profile.IntrinsicSum Q i j h →
+                      (joint d R m S V b c ↔
+                          ¬Joint.ro_less
+                              Q e o h r) ∧
+                        (¬Joint.ro_less
+                              Q e o h r ↔
+                          ∃ Y, fits d R b Y ∧ visible d R Y ∧ perValue d R m S V b Y c);
+    have loss := fun t d R m S V Y j =>
+      ∀ (k u : X),
+        Joint.rpow_at
+            Q e o t k u →
+          (after d R m S V Y u ↔
+            ¬Joint.ro_less
+                Q e o k j);
+    have remaining := fun t d R m S V Y j =>
+      Joint.rc_count
+          Q e o j ∧
+        loss t d R m S V Y j;
+    have available := fun t d R Y =>
+      ∃ i b,
+        Joint.rpow_at
+            Q e o t i b ∧
+          fits d R b Y ∧ visible d R Y;
+    ∀ (t : X),
+      Profile.IntrinsicSum Q e e t →
+        ∀ (d : X) (R : X → X → Prop) (m : X) (S : X → X → Prop)
+          (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop) (r : X),
+          Joint.rc_count
+              Q e o r →
+            interfaces t d R m S V r → (available t d R fun x => Q) ∧ remaining t d R m S V (fun x => Q) r
+```
+
+### `branch_residual_all`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `L`, 8. `e`, 9. `o`, 10. `f`, 11. **`w`** (`Joint.rw_marked`), 12. **`ee`** (`other`), 13. **`back`** (`forall`), 14. **`face`** (`forall`), 15. **`sq`** (`forall`), 16. **`miss`** (`Not`), 17. **`turn`** (`Exists`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `OrbitPlane.Aligned`, `branch_fiber_restrict`, `branch_power_cancel`, `branch_residual_pin`, `branch_residual_replace`, `branch_span_supplied`, `branch_span_zero`, `branch_uniform_choice`, `branch_unit_return`, `views_self`, `Joint.ag_laws.reversible`, `Joint.am_unit`, `Joint.an_group`, `Joint.an_sum_axis`, `Joint.an_swap`, `Joint.ra_origin`, `Joint.rc_cases`, `Joint.ro_positive`, `Joint.roc_live`, `Joint.rpow_count`, `Joint.rpow_zero`, `Profile.ProbeSum.zero`, `Profile.Seed.Reversible.toProbeSum`, `Exists.casesOn`, `Exists.intro`, `False.elim`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.rfl`, `Or.casesOn`, `Or.inl`, `Or.inr`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.rc_count`, `Joint.ro_less`, `Joint.rpow_at`, `Joint.rw_marked`, `State.Links`, `LocalBook.SameRow`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_residual_all`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K L : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (i j : X),
+          Q i j ↔
+            State.Links
+              L i j) →
+        (∀ (t u : X),
+            Profile.IntrinsicSum Q t u o ↔
+              ∀ (x : X),
+                State.Links
+                    K t x ↔
+                  Q u x) →
+          (∀ (i j : X),
+              ReadThrough
+                  Q
+                  (State.Links
+                    K)
+                  (State.Links
+                    K)
+                  i j ↔
+                Q i j) →
+            ¬State.Links
+                  K e e →
+              (∃ I,
+                  SameViews
+                      Q I ∧
+                    ∀ (i j : X),
+                      ReadThrough
+                          Q I I i j ↔
+                        State.Links
+                          K i j) →
+                have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+                have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+                have stage := fun d x T =>
+                  SameViews
+                      Q T ∧
+                    ∃ a,
+                      move T e a ∧
+                        Joint.rpow_at
+                          Q e o a d x;
+                have level := fun d R T =>
+                  SameViews
+                      Q R ∧
+                    ∃ x, move R e x ∧ stage d x T;
+                have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+                have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+                have sameOn := fun d R F G => ∀ (U : X → X → Prop), level d R U → (F U ↔ G U);
+                have admissibleAnswers := fun m S H =>
+                  (∀ (A B : X → X → Prop), level m S A → equal A B → (H A ↔ H B)) ∧
+                    ∀ (A : X → X → Prop), level m S A → H A ∨ ¬H A;
+                have legal := fun d R m S V =>
+                  (∀ (F : (X → X → Prop) → Prop), binary d R F → admissibleAnswers m S (V F)) ∧
+                    ∀ (F G : (X → X → Prop) → Prop),
+                      binary d R F → binary d R G → sameOn d R F G → sameOn m S (V F) (V G);
+                have finds := fun d R P => ∃ U, level d R U ∧ P U;
+                have fits := fun d R b W => ∀ (F : (X → X → Prop) → Prop), binary d R F → level b Q (W F);
+                have visible := fun d R W =>
+                  ∀ (F G : (X → X → Prop) → Prop),
+                    binary d R F → binary d R G → sameOn d R F G → equal (W F) (W G);
+                have together := fun d R m S V Y Z =>
+                  ∀ (F : (X → X → Prop) → Prop),
+                    binary d R F →
+                      ∃ U,
+                        level m S U ∧
+                          ∀ (G : (X → X → Prop) → Prop),
+                            binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G) → finds m S (V G) → V G U;
+                have after := fun d R m S V Y c => ∃ Z, fits d R c Z ∧ visible d R Z ∧ together d R m S V Y Z;
+                have suppliedVia := fun d R m S V b =>
+                  ∃ W,
+                    ∀ (F : (X → X → Prop) → Prop) (U : X → X → Prop),
+                      binary d R F →
+                        level m S U →
+                          level b Q (W F U) ∧
+                            ∀ (G : (X → X → Prop) → Prop) (T : X → X → Prop),
+                              binary d R G → level m S T → (equal (W F U) (W G T) ↔ (V F U ↔ V G T));
+                have reflects := fun d R W =>
+                  ∀ (F G : (X → X → Prop) → Prop),
+                    binary d R F → binary d R G → (equal (W F) (W G) ↔ sameOn d R F G);
+                have outputs := fun d R W T => ∃ F, binary d R F ∧ equal (W F) T;
+                have archive := fun d R b Y =>
+                  fits d R b Y ∧ reflects d R Y ∧ ∀ (T : X → X → Prop), outputs d R Y T ↔ level b Q T;
+                have pinned := fun Y F A => equal (Y F) A;
+                have loss := fun t d R m S V Y j =>
+                  ∀ (k u : X),
+                    Joint.rpow_at
+                        Q e o t k u →
+                      (after d R m S V Y u ↔
+                        ¬Joint.ro_less
+                            Q e o k j);
+                have remaining := fun t d R m S V Y j =>
+                  Joint.rc_count
+                      Q e o j ∧
+                    loss t d R m S V Y j;
+                have universalAt := fun t d R Y b =>
+                  ∀ (a m : X),
+                    Joint.rpow_at
+                        Q e o t a m →
+                      ∀ (S : X → X → Prop),
+                        SameViews
+                            Q S →
+                          ∀ (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop),
+                            legal d R m S V → suppliedVia d R m S V b → after d R m S V Y b;
+                ∀ (t d z : X),
+                  Profile.IntrinsicSum Q e e t →
+                    Joint.rpow_at
+                        Q e o t d z →
+                      ∀ (R : X → X → Prop) (M : ((X → X → Prop) → Prop) → X → X → Prop),
+                        archive d R z M →
+                          ∀ (Y : ((X → X → Prop) → Prop) → X → X → Prop) (j : X),
+                            remaining t d R z Q (pinned M) Y j →
+                              ∀ (i b : X),
+                                Joint.rpow_at
+                                    Q e o t i b →
+                                  (universalAt t d R Y b ↔
+                                    LocalBook.SameRow Q i o ∨
+                                      ¬Joint.ro_less
+                                          Q e o i j)
+```
+
+### `branch_residual_return`
+
+- **Outer binders**  1. `X`, 2. `Q`, 3. `M`, 4. `D`, 5. `P`, 6. `K`, 7. `L`, 8. `e`, 9. `o`, 10. `f`, 11. **`w`** (`Joint.rw_marked`), 12. **`ee`** (`other`), 13. **`back`** (`forall`), 14. **`face`** (`forall`), 15. **`sq`** (`forall`), 16. **`miss`** (`Not`), 17. **`turn`** (`Exists`)
+- **Proof dependencies beyond the statement**  `And.casesOn`, `And.intro`, `And.left`, `And.right`, `OrbitPlane.Aligned`, `branch_power_cancel`, `branch_residual_all`, `branch_residual_outcome`, `branch_residual_pair`, `branch_residual_start`, `branch_residual_step`, `branch_residual_value`, `branch_span_return`, `views_self`, `Joint.ad_right`, `Joint.ag_laws.reversible`, `Joint.am_mul`, `Joint.am_one_left`, `Joint.am_total`, `Joint.am_unit`, `Joint.an_group`, `Joint.an_sum_axis`, `Joint.ro_positive`, `Joint.rpow_count`, `Joint.rpow_succ`, `Joint.rpow_total`, `Profile.ProbeSum.total`, `Profile.Seed.Reversible.toProbeSum`, `Exists.casesOn`, `Exists.intro`
+- **Statement dependencies**  `And`, `Profile.IntrinsicSum`, `ReadThrough`, `SameViews`, `Joint.ap_value`, `Joint.rc_count`, `Joint.ro_less`, `Joint.rpow_at`, `Joint.rw_marked`, `State.Links`, `LocalBook.SameRow`, `Exists`, `Iff`, `Not`, `Or`
+- **Shortest path**  `complexity_return` → `branch_residual_return`
+
+```lean
+∀ {X : Type} {Q M D P : X → X → Prop} {K L : X → X → X → Prop} {e o f : X},
+  Joint.rw_marked
+      Q e o f M D P →
+    Q e e →
+      (∀ (i j : X),
+          Q i j ↔
+            State.Links
+              L i j) →
+        (∀ (t u : X),
+            Profile.IntrinsicSum Q t u o ↔
+              ∀ (x : X),
+                State.Links
+                    K t x ↔
+                  Q u x) →
+          (∀ (i j : X),
+              ReadThrough
+                  Q
+                  (State.Links
+                    K)
+                  (State.Links
+                    K)
+                  i j ↔
+                Q i j) →
+            ¬State.Links
+                  K e e →
+              (∃ I,
+                  SameViews
+                      Q I ∧
+                    ∀ (i j : X),
+                      ReadThrough
+                          Q I I i j ↔
+                        State.Links
+                          K i j) →
+                have equal := fun A B => ∀ (i j : X), A i j ↔ B i j;
+                have move := fun A i j => ∀ (k : X), A i k ↔ Q j k;
+                have stage := fun d x T =>
+                  SameViews
+                      Q T ∧
+                    ∃ a,
+                      move T e a ∧
+                        Joint.rpow_at
+                          Q e o a d x;
+                have level := fun d R T =>
+                  SameViews
+                      Q R ∧
+                    ∃ x, move R e x ∧ stage d x T;
+                have stable := fun F => ∀ (U V : X → X → Prop), equal U V → (F U ↔ F V);
+                have binary := fun d R F => stable F ∧ ∀ (U : X → X → Prop), level d R U → F U ∨ ¬F U;
+                have sameOn := fun d R F G => ∀ (U : X → X → Prop), level d R U → (F U ↔ G U);
+                have admissibleAnswers := fun m S H =>
+                  (∀ (A B : X → X → Prop), level m S A → equal A B → (H A ↔ H B)) ∧
+                    ∀ (A : X → X → Prop), level m S A → H A ∨ ¬H A;
+                have legal := fun d R m S V =>
+                  (∀ (F : (X → X → Prop) → Prop), binary d R F → admissibleAnswers m S (V F)) ∧
+                    ∀ (F G : (X → X → Prop) → Prop),
+                      binary d R F → binary d R G → sameOn d R F G → sameOn m S (V F) (V G);
+                have finds := fun d R P => ∃ U, level d R U ∧ P U;
+                have indexed := fun d F =>
+                  ∃ I,
+                    (∀ (i : X),
+                        Joint.rc_count
+                            Q e o i →
+                          Joint.ro_less
+                              Q e o i d →
+                            ∃ U, I i U) ∧
+                      (∀ (U : X → X → Prop), F U ↔ ∃ i, I i U) ∧
+                        ∀ (i : X) (U : X → X → Prop),
+                          I i U →
+                            Joint.rc_count
+                                Q e o i ∧
+                              Joint.ro_less
+                                  Q e o i d ∧
+                                ∀ (j : X) (V : X → X → Prop),
+                                  I j V →
+                                    (LocalBook.SameRow Q i j ↔ equal U V);
+                have hitsWithin := fun d R m S V b =>
+                  ∃ T,
+                    (∀ (A : X → X → Prop), T A → level m S A) ∧
+                      (∀ (F : (X → X → Prop) → Prop), binary d R F → finds m S (V F) → ∃ A, T A ∧ V F A) ∧
+                        ∃ k,
+                          Joint.rc_count
+                              Q e o k ∧
+                            ¬Joint.ro_less
+                                  Q e o b k ∧
+                              indexed k T;
+                have fits := fun d R b W => ∀ (F : (X → X → Prop) → Prop), binary d R F → level b Q (W F);
+                have visible := fun d R W =>
+                  ∀ (F G : (X → X → Prop) → Prop),
+                    binary d R F → binary d R G → sameOn d R F G → equal (W F) (W G);
+                have common := fun d R m S V Y F A =>
+                  ∀ (G : (X → X → Prop) → Prop), binary d R G → equal (Y F) (Y G) → finds m S (V G) → V G A;
+                have shared := fun d R m S V Y =>
+                  ∀ (F : (X → X → Prop) → Prop), binary d R F → ∃ A, level m S A ∧ common d R m S V Y F A;
+                have via := fun d R m S V b => ∃ Y, fits d R b Y ∧ visible d R Y ∧ shared d R m S V Y;
+                have together := fun d R m S V Y Z =>
+                  ∀ (F : (X → X → Prop) → Prop),
+                    binary d R F →
+                      ∃ U,
+                        level m S U ∧
+                          ∀ (G : (X → X → Prop) → Prop),
+                            binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G) → finds m S (V G) → V G U;
+                have after := fun d R m S V Y c => ∃ Z, fits d R c Z ∧ visible d R Z ∧ together d R m S V Y Z;
+                have joint := fun d R m S V b c => ∃ Y, fits d R b Y ∧ visible d R Y ∧ after d R m S V Y c;
+                have restricted := fun V Y A F U => equal A (Y F) ∧ V F U;
+                have perValue := fun d R m S V b Y c =>
+                  ∀ (A : X → X → Prop), level b Q A → hitsWithin d R m S (restricted V Y A) c;
+                have derives := fun d R Y Z =>
+                  ∀ (F G : (X → X → Prop) → Prop),
+                    binary d R F → binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G);
+                have serial := fun d R m S V b c =>
+                  ∃ Y Z, fits d R b Y ∧ visible d R Y ∧ fits d R c Z ∧ derives d R Y Z ∧ shared d R m S V Z;
+                have minimum := fun d R m S V l =>
+                  Joint.rc_count
+                      Q e o l ∧
+                    ∀ (b : X),
+                      Joint.rc_count
+                          Q e o b →
+                        (hitsWithin d R m S V b ↔
+                          ¬Joint.ro_less
+                              Q e o b l);
+                have depth := fun t l r =>
+                  Joint.rc_count
+                      Q e o r ∧
+                    ∀ (i b : X),
+                      Joint.rpow_at
+                          Q e o t i b →
+                        (¬Joint.ro_less
+                              Q e o b l ↔
+                          ¬Joint.ro_less
+                              Q e o i r);
+                have interfaces := fun t d R m S V r =>
+                  (∀ (i b : X),
+                      Joint.rpow_at
+                          Q e o t i b →
+                        (via d R m S V b ↔
+                          ¬Joint.ro_less
+                              Q e o i r)) ∧
+                    ∀ (i b j c : X),
+                      Joint.rpow_at
+                          Q e o t i b →
+                        Joint.rpow_at
+                            Q e o t j c →
+                          (serial d R m S V b c ↔
+                              ¬Joint.ro_less
+                                    Q e o i r ∧
+                                ¬Joint.ro_less
+                                    Q e o j r) ∧
+                            (∀ (Y : ((X → X → Prop) → Prop) → X → X → Prop),
+                                fits d R b Y →
+                                  visible d R Y → (after d R m S V Y c ↔ perValue d R m S V b Y c)) ∧
+                              ∀ (h : X),
+                                Profile.IntrinsicSum Q i j h →
+                                  (joint d R m S V b c ↔
+                                      ¬Joint.ro_less
+                                          Q e o h r) ∧
+                                    (¬Joint.ro_less
+                                          Q e o h r ↔
+                                      ∃ Y, fits d R b Y ∧ visible d R Y ∧ perValue d R m S V b Y c);
+                have measured := fun t d R m S V l r =>
+                  minimum d R m S V l ∧
+                    depth t l r ∧
+                      interfaces t d R m S V r ∧
+                        (∀ (k : X),
+                            minimum d R m S V k → LocalBook.SameRow Q l k) ∧
+                          ∀ (h : X), depth t l h → LocalBook.SameRow Q r h;
+                have suppliedVia := fun d R m S V b =>
+                  ∃ W,
+                    ∀ (F : (X → X → Prop) → Prop) (U : X → X → Prop),
+                      binary d R F →
+                        level m S U →
+                          level b Q (W F U) ∧
+                            ∀ (G : (X → X → Prop) → Prop) (T : X → X → Prop),
+                              binary d R G → level m S T → (equal (W F U) (W G T) ↔ (V F U ↔ V G T));
+                have opposite := fun x y =>
+                  ∃ a b c g,
+                    Joint.ap_value
+                        Q e o x e a ∧
+                      Joint.ap_value
+                          Q e o x f b ∧
+                        Joint.ap_value
+                            Q e o y e c ∧
+                          Joint.ap_value
+                              Q e o y f g ∧
+                            Profile.IntrinsicSum Q a c o ∧
+                              Profile.IntrinsicSum Q b g o;
+                have cross := fun U i j => ∃ x, opposite i x ∧ U x j;
+                have paired := fun U =>
+                  ReadThrough
+                    Q U (cross U);
+                have across := fun W F => paired (W F);
+                have reflects := fun d R W =>
+                  ∀ (F G : (X → X → Prop) → Prop),
+                    binary d R F → binary d R G → (equal (W F) (W G) ↔ sameOn d R F G);
+                have outputs := fun d R W T => ∃ F, binary d R F ∧ equal (W F) T;
+                have archive := fun d R b Y =>
+                  fits d R b Y ∧ reflects d R Y ∧ ∀ (T : X → X → Prop), outputs d R Y T ↔ level b Q T;
+                have pinned := fun Y F A => equal (Y F) A;
+                have loss := fun t d R m S V Y j =>
+                  ∀ (k u : X),
+                    Joint.rpow_at
+                        Q e o t k u →
+                      (after d R m S V Y u ↔
+                        ¬Joint.ro_less
+                            Q e o k j);
+                have squareOf := fun Y F =>
+                  ReadThrough
+                    Q (Y F) (Y F);
+                have remaining := fun t d R m S V Y j =>
+                  Joint.rc_count
+                      Q e o j ∧
+                    loss t d R m S V Y j;
+                have available := fun t d R Y =>
+                  ∃ i b,
+                    Joint.rpow_at
+                        Q e o t i b ∧
+                      fits d R b Y ∧ visible d R Y;
+                have offsets := fun t d R m S V Y Z i =>
+                  ∀ (k c h a : X),
+                    Joint.rpow_at
+                        Q e o t k c →
+                      Profile.IntrinsicSum Q i k h →
+                        Joint.rpow_at
+                            Q e o t h a →
+                          after d R m S V Z c → after d R m S V Y a;
+                have replaces := fun t d R Y Z i =>
+                  ∀ (j m : X),
+                    Joint.rpow_at
+                        Q e o t j m →
+                      ∀ (S : X → X → Prop),
+                        SameViews
+                            Q S →
+                          ∀ (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop),
+                            legal d R m S V → offsets t d R m S V Y Z i;
+                have chain := fun E Y Z i =>
+                  ∀
+                    (P :
+                      (((X → X → Prop) → Prop) → X → X → Prop) →
+                        (((X → X → Prop) → Prop) → X → X → Prop) → X → Prop),
+                    (∀ (A B : ((X → X → Prop) → Prop) → X → X → Prop) (j : X),
+                        Joint.rc_count
+                            Q e o j →
+                          E A B j → P A B j) →
+                      (∀ (A B C : ((X → X → Prop) → Prop) → X → X → Prop) (j k h : X),
+                          P A B j →
+                            P B C k →
+                              Profile.IntrinsicSum Q j k h →
+                                P A C h) →
+                        P Y Z i;
+                have reaches := fun t d R m S V Y E i =>
+                  ∃ Z, available t d R Z ∧ shared d R m S V Z ∧ chain E Y Z i;
+                have universalAt := fun t d R Y b =>
+                  ∀ (a m : X),
+                    Joint.rpow_at
+                        Q e o t a m →
+                      ∀ (S : X → X → Prop),
+                        SameViews
+                            Q S →
+                          ∀ (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop),
+                            legal d R m S V → suppliedVia d R m S V b → after d R m S V Y b;
+                have outcome := fun t d R m S V Y j =>
+                  remaining t d R m S V Y j ∧
+                    (∀ (k : X),
+                        remaining t d R m S V Y k → LocalBook.SameRow Q j k) ∧
+                      (LocalBook.SameRow Q j o ↔ shared d R m S V Y) ∧
+                        ∀ (i : X),
+                          Joint.rc_count
+                              Q e o i →
+                            (reaches t d R m S V Y (offsets t d R m S V) i ↔
+                                ¬Joint.ro_less
+                                    Q e o i j) ∧
+                              (reaches t d R m S V Y (replaces t d R) i ↔
+                                ¬Joint.ro_less
+                                    Q e o i j);
+                ∃ t,
+                  Profile.IntrinsicSum Q e e t ∧
+                    ∀ (n : X),
+                      Joint.rc_count
+                          Q e o n →
+                        ∃ d z,
+                          Joint.rpow_at
+                              Q e o t n d ∧
+                            Joint.rpow_at
+                                Q e o t d z ∧
+                              level d Q Q ∧
+                                ∀ (R : X → X → Prop),
+                                  SameViews
+                                      Q R →
+                                    (∃ M,
+                                        archive d R z M ∧
+                                          legal d R z Q (pinned M) ∧
+                                            outcome t d R z Q (pinned M) (fun x => Q) d ∧
+                                              ∀ (Y : ((X → X → Prop) → Prop) → X → X → Prop),
+                                                available t d R Y →
+                                                  ∃ j,
+                                                    outcome t d R z Q (pinned M) Y j ∧
+                                                      ∀ (i b : X),
+                                                        Joint.rpow_at
+                                                            Q e o t i b →
+                                                          (universalAt t d R Y b ↔
+                                                            LocalBook.SameRow Q
+                                                                i o ∨
+                                                              ¬Joint.ro_less
+                                                                  Q e o i j)) ∧
+                                      ∀ (a : X),
+                                        Joint.rc_count
+                                            Q e o a →
+                                          ∃ m,
+                                            Joint.rpow_at
+                                                Q e o t a m ∧
+                                              ∀ (S : X → X → Prop),
+                                                SameViews
+                                                    Q S →
+                                                  (∃ U, level m S U) ∧
+                                                    ∀ (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop),
+                                                      legal d R m S V →
+                                                        ∃ l r,
+                                                          measured t d R m S V l r ∧
+                                                            outcome t d R m S V (fun x => Q) r ∧
+                                                              (∀ (Y : ((X → X → Prop) → Prop) → X → X → Prop),
+                                                                  available t d R Y →
+                                                                    ∃ j,
+                                                                      outcome t d R m S V Y j ∧
+                                                                        ¬Joint.ro_less
+                                                                            Q e o r j) ∧
+                                                                ∀ (k : X),
+                                                                  Joint.rc_count
+                                                                      Q e o k →
+                                                                    ∃ b c,
+                                                                      Joint.rpow_at
+                                                                          Q e o t k b ∧
+                                                                        Profile.IntrinsicSum
+                                                                            Q b b c ∧
+                                                                          ∀
+                                                                            (Y :
+                                                                              ((X → X → Prop) → Prop) →
+                                                                                X → X → Prop),
+                                                                            fits d R c Y →
+                                                                              visible d R Y →
+                                                                                ∃ i j,
+                                                                                  outcome t d R m S V Y i ∧
+                                                                                    outcome t d R m S V
+                                                                                        (squareOf Y) j ∧
+                                                                                      remaining t d R m S V
+                                                                                          (across Y) j ∧
+                                                                                        (LocalBook.SameRow
+                                                                                            Q i j ∨
+                                                                                          Profile.IntrinsicSum
+                                                                                            Q i e j)
 ```

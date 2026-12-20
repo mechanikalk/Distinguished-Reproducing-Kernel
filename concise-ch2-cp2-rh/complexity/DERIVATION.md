@@ -244,7 +244,12 @@ where the mathematical inputs enter.
 | [Loss at a fixed minimum](BranchPrefixLoss.lean) | [Cancel the same initial depth](BranchPrefixOrder.lean) by transporting the positive gap. The joint lower bound applies to any second reading. Recoding the given one proves sufficiency at larger levels. |
 | [Paired reading](BranchPrefixPair.lean) | At depth zero all values agree. Otherwise take the predecessor, use the comparison of pair and square and apply the least depth. The existing repair supplies the missing orientation without assuming success of the paired reading. |
 | [Every ancestral cut](BranchPrefixCuts.lean) | The product induction supplies the ancestor itself. Terminal agreement forces its uniqueness. [Both projections](BranchPrefixComplete.lean) preserve the common answer together. [The final statement](BranchPrefixReturn.lean) supplies the minimum and the examples without a hypothesis of optimality on the datum. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L4737) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [Remaining depth](BranchResidualValue.lean) | The [test over first values](BranchResidualTest.lean) uses the candidate and input resolutions, invariance under agreement and two recovered selectors. The original task depth is an upper bound. Monotonicity and finite resolution give the [least supplementary depth](BranchResidualMinimum.lean). |
+| [Replacement](BranchResidualReplace.lean) | [Pin the next reading](BranchResidualPin.lean) to obtain a legal task with no need for a supplement there. [Compose two supplements](BranchResidualCompose.lean) using the recovered product to get the converse for every task. |
+| [Routes](BranchResidualRoutes.lean) | [Compose the comparisons](BranchResidualTrans.lean) using associativity of the recovered sum. The [closure](BranchResidualChain.lean) is tested on the comparison itself. [Packing](BranchResidualPack.lean) constructs an actual visible endpoint and one change even under the stronger requirement. |
+| [Effect of pairing](BranchResidualStep.lean) | [The pair and square](BranchResidualPair.lean) give the same equivalence on inputs. Transfer the same supplement between them. The original reading determines its square. Appending the orientation gives the other inequality. The recovered successor cut leaves just two cases. |
+| [Thresholds](BranchResidualReturn.lean) | The [unit start](BranchResidualStart.lean) needs the original task depth. [Uniqueness and attainment](BranchResidualOutcome.lean) hold at every available reading. [The full pattern task](BranchResidualAll.lean) supplies the comparison over all candidate levels and relations after that reading. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L4861) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -907,3 +912,36 @@ sufficiency constructs a reading that can do more. The lower bound
 uses only common acceptance. It applies to the stated geometric
 projection of an already minimal reading. Redundant readings and
 other ways of obtaining the answer need separate analysis.
+
+## Does the route comparison assume a cost?
+
+The [general theorem](BranchReturn.lean#L19) obtains the marked unit
+from the datum. The [route proof](BranchResidualReturn.lean) uses
+that solution to supply input levels, candidate levels, witnesses,
+selectors and finite resolutions. For each eligible relation it
+supplies a depth at the constant start and a least supplementary
+depth after any visible reading on a recovered level. A relation
+must have definite answers and respect agreement on the levels being
+tested. The theorem constructs the archive relation and proves those
+properties for it. No assumption of a minimum, replacement, route,
+entropy or transition law is added to the datum.
+
+The local term `offsets` compares what can be finished at every
+additional depth. `replaces` quantifies that test over every eligible
+relation. `chain` closes changes under addition of their allowances
+by quantification over predicates, using the same inherited logic as
+the count construction. A single change of allowance zero is allowed.
+For the lower bound, even the intermediate readings need no finite
+level or visibility condition. For attainment, the proof constructs
+a visible endpoint on a finite level. An available starting reading
+is supplied by the constant unit. The two route tests agree on the
+minimum when the endpoint is allowed to vary.
+
+The choice to measure a change by its effect on possible completions
+is explicit. The two comparisons follow from the same input marks,
+the common answer test and the product of levels. They quantify
+distinctions, with no charge for preparing a reading or consulting
+the input again. The route proof does not establish a physical
+conservation law, equality for every route or a bound on transition
+entropy in the full paper. It leaves the internal class question
+open.

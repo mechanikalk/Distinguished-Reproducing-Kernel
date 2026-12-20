@@ -1,4 +1,4 @@
-import BranchPrefixReturn
+import BranchResidualReturn
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -4060,6 +4060,35 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
          ∀ F, binary d R F → finds m S (V F) → ∃ A, level m S A ∧ H A ∧ V F A
        let boundedSet := fun m S (H : (X → X → Prop) → Prop) b =>
          ∃ k, rc_count Q e o k ∧ ¬ ro_less Q e o b k ∧ indexed k (fun A => level m S A ∧ H A)
+       let squareOf := fun (Y : ((X → X → Prop) → Prop) → X → X → Prop) F =>
+         ReadThrough Q (Y F) (Y F)
+       let remaining := fun t d R m S V Y j =>
+         rc_count Q e o j ∧ loss t d R m S V Y j
+       let available := fun t d R Y => ∃ i b,
+         rpow_at Q e o t i b ∧ fits d R b Y ∧ visible d R Y
+       let offsets := fun t d R m S V Y Z i =>
+         ∀ k c h a, rpow_at Q e o t k c → IntrinsicSum Q i k h → rpow_at Q e o t h a →
+           after d R m S V Z c → after d R m S V Y a
+       let replaces := fun t d R Y Z i =>
+         ∀ j m, rpow_at Q e o t j m → ∀ S, SameViews Q S →
+           ∀ V, legal d R m S V → offsets t d R m S V Y Z i
+       let chain := fun (E : (((X → X → Prop) → Prop) → X → X → Prop) → (((X → X → Prop) → Prop) → X → X → Prop) → X → Prop) Y Z i =>
+         ∀ P : (((X → X → Prop) → Prop) → X → X → Prop) → (((X → X → Prop) → Prop) → X → X → Prop) → X → Prop,
+           (∀ A B j, rc_count Q e o j → E A B j → P A B j) →
+           (∀ A B C j k h, P A B j → P B C k → IntrinsicSum Q j k h → P A C h) →
+             P Y Z i
+       let reaches := fun t d R m S V Y E i =>
+         ∃ Z, available t d R Z ∧ shared d R m S V Z ∧ chain E Y Z i
+       let universalAt := fun t d R Y b =>
+         ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S →
+           ∀ V, legal d R m S V → suppliedVia d R m S V b → after d R m S V Y b
+       let outcome := fun t d R m S V Y j =>
+         remaining t d R m S V Y j ∧
+         (∀ k, remaining t d R m S V Y k → SameRow Q j k) ∧
+         (SameRow Q j o ↔ shared d R m S V Y) ∧
+         ∀ i, rc_count Q e o i →
+           (reaches t d R m S V Y (offsets t d R m S V) i ↔ ¬ ro_less Q e o i j) ∧
+           (reaches t d R m S V Y (replaces t d R) i ↔ ¬ ro_less Q e o i j)
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -4268,7 +4297,86 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
                 optimalCuts t d R z Q (pinned Y) d) ∧
               ∀ a, rc_count Q e o a → ∃ u, rpow_at Q e o t a u ∧ ∀ S, SameViews Q S →
                 (∃ A, level u S A) ∧ ∀ V, legal d R u S V →
-                  ∃ l r, measured t d R u S V l r ∧ optimalCuts t d R u S V r)) ∧
+                  ∃ l r, measured t d R u S V l r ∧ optimalCuts t d R u S V r) ∧
+       (∀ d R, resolves d R → ∀ m S, SameViews Q S → rc_count Q e o m →
+          indexed m (level m S) → resolves m S → ∀ pick, rule m pick →
+          ∀ V, legal d R m S V → ∀ b,
+          ∀ choose, rule b choose → ∀ Y, fits d R b Y → visible d R Y →
+          ∀ c, rc_count Q e o c →
+            (perValue d R m S V b Y c ∨ ¬ perValue d R m S V b Y c)) ∧
+       (∀ b c a pack left right, rectangle b c a pack left right →
+          ∀ d R m S V l Y Z, fits d R l Z → after d R l Q (pinned Z) Y b →
+            after d R m S V Z c → after d R m S V Y a) ∧
+       (∀ t b c, IntrinsicSum Q e e t → rc_count Q e o b → IntrinsicSum Q b b c →
+          ∀ d R Y, fits d R c Y → visible d R Y →
+            fits d R b (squareOf Y) ∧ visible d R (squareOf Y) ∧
+            after d R c Q (pinned Y) (squareOf Y) t ∧
+            ∀ m S V a, (after d R m S V (across Y) a ↔ after d R m S V (squareOf Y) a) ∧
+              (after d R m S V (squareOf Y) a → after d R m S V Y a)) ∧
+       (∀ t d R m S V r, IntrinsicSum Q e e t → rc_count Q e o r →
+          interfaces t d R m S V r → ∀ i b, rpow_at Q e o t i b →
+          ∀ Y, fits d R b Y → visible d R Y →
+          (∀ c, rc_count Q e o c → perValue d R m S V b Y c ∨ ¬ perValue d R m S V b Y c) →
+            ∃ j, remaining t d R m S V Y j ∧ ¬ ro_less Q e o r j) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ R, SameViews Q R →
+          ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S → ∀ V, legal d R m S V →
+            ∃ l r, measured t d R m S V l r ∧ ∀ Y, available t d R Y →
+              ∃ j, remaining t d R m S V Y j ∧ ¬ ro_less Q e o r j) ∧
+       (∀ t j m, IntrinsicSum Q e e t → rpow_at Q e o t j m →
+          ∀ d R Z, fits d R m Z → visible d R Z →
+            legal d R m Q (pinned Z) ∧ after d R m Q (pinned Z) Z e) ∧
+       (∀ t i b, IntrinsicSum Q e e t → rpow_at Q e o t i b →
+          ∀ d R Y j m, rpow_at Q e o t j m → ∀ Z, fits d R m Z → visible d R Z →
+            (replaces t d R Y Z i ↔ after d R m Q (pinned Z) Y b)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ d R m S V Y Z W i j h,
+          rc_count Q e o j → IntrinsicSum Q i j h →
+          offsets t d R m S V Y Z i → offsets t d R m S V Z W j →
+            offsets t d R m S V Y W h) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ d R Y Z i,
+          (chain (replaces t d R) Y Z i ↔ rc_count Q e o i ∧ replaces t d R Y Z i) ∧
+          ∀ m S V, (chain (offsets t d R m S V) Y Z i ↔
+            rc_count Q e o i ∧ offsets t d R m S V Y Z i)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ d R m S V Y, available t d R Y →
+          ∀ i b, rpow_at Q e o t i b → after d R m S V Y b →
+            reaches t d R m S V Y (replaces t d R) i) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ d R m S V Y, available t d R Y →
+          ∀ a, rpow_at Q e o t a m → SameViews Q S → legal d R m S V →
+          ∀ i b, rpow_at Q e o t i b →
+            (reaches t d R m S V Y (offsets t d R m S V) i ↔ after d R m S V Y b) ∧
+            (reaches t d R m S V Y (replaces t d R) i ↔ after d R m S V Y b)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ d R m S V Y, available t d R Y →
+          ∀ a, rpow_at Q e o t a m → SameViews Q S → legal d R m S V →
+          ∀ j, remaining t d R m S V Y j → outcome t d R m S V Y j) ∧
+       (∀ t b c, IntrinsicSum Q e e t → rc_count Q e o b → IntrinsicSum Q b b c →
+          ∀ d R Y, fits d R c Y → visible d R Y → ∀ m S V i j,
+            remaining t d R m S V Y i → remaining t d R m S V (squareOf Y) j →
+              remaining t d R m S V (across Y) j ∧
+                (SameRow Q i j ∨ IntrinsicSum Q i e j)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ d R m S V r, rc_count Q e o r →
+          interfaces t d R m S V r →
+            available t d R (fun _ => Q) ∧ remaining t d R m S V (fun _ => Q) r) ∧
+       (∀ t d z, IntrinsicSum Q e e t → rpow_at Q e o t d z →
+          ∀ R M, archive d R z M → ∀ Y j, remaining t d R z Q (pinned M) Y j →
+          ∀ i b, rpow_at Q e o t i b →
+            (universalAt t d R Y b ↔ SameRow Q i o ∨ ¬ ro_less Q e o i j)) ∧
+       (∃ t, IntrinsicSum Q e e t ∧ ∀ n, rc_count Q e o n →
+          ∃ d z, rpow_at Q e o t n d ∧ rpow_at Q e o t d z ∧ level d Q Q ∧
+            ∀ R, SameViews Q R →
+              (∃ M, archive d R z M ∧ legal d R z Q (pinned M) ∧
+                outcome t d R z Q (pinned M) (fun _ => Q) d ∧
+                ∀ Y, available t d R Y → ∃ j, outcome t d R z Q (pinned M) Y j ∧
+                  ∀ i b, rpow_at Q e o t i b →
+                    (universalAt t d R Y b ↔ SameRow Q i o ∨ ¬ ro_less Q e o i j)) ∧
+              ∀ a, rc_count Q e o a → ∃ m, rpow_at Q e o t a m ∧ ∀ S, SameViews Q S →
+                (∃ U, level m S U) ∧ ∀ V, legal d R m S V → ∃ l r,
+                  measured t d R m S V l r ∧ outcome t d R m S V (fun _ => Q) r ∧
+                  (∀ Y, available t d R Y → ∃ j,
+                    outcome t d R m S V Y j ∧ ¬ ro_less Q e o r j) ∧
+                  ∀ k, rc_count Q e o k → ∃ b c, rpow_at Q e o t k b ∧ IntrinsicSum Q b b c ∧
+                    ∀ Y, fits d R c Y → visible d R Y → ∃ i j,
+                      outcome t d R m S V Y i ∧ outcome t d R m S V (squareOf Y) j ∧
+                      remaining t d R m S V (across Y) j ∧
+                        (SameRow Q i j ∨ IntrinsicSum Q i e j))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -4729,7 +4837,23 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
       branch_prefix_loss w ee,
       branch_prefix_pair w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_prefix_cuts w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
-      branch_prefix_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
+      branch_prefix_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_residual_test w ee,
+      branch_residual_compose Q e o,
+      branch_residual_pair w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_residual_minimum w,
+      branch_residual_value w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_residual_pin w ee,
+      branch_residual_replace w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_residual_trans w,
+      branch_residual_chain w,
+      branch_residual_pack w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_residual_routes w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_residual_outcome w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_residual_step w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_residual_start w,
+      branch_residual_all w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_residual_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -8773,6 +8897,35 @@ theorem complexity_model :
          ∀ F, binary d R F → finds m S (V F) → ∃ A, level m S A ∧ H A ∧ V F A
        let boundedSet := fun m S (H : (X → X → Prop) → Prop) b =>
          ∃ k, rc_count Q e o k ∧ ¬ ro_less Q e o b k ∧ indexed k (fun A => level m S A ∧ H A)
+       let squareOf := fun (Y : ((X → X → Prop) → Prop) → X → X → Prop) F =>
+         ReadThrough Q (Y F) (Y F)
+       let remaining := fun t d R m S V Y j =>
+         rc_count Q e o j ∧ loss t d R m S V Y j
+       let available := fun t d R Y => ∃ i b,
+         rpow_at Q e o t i b ∧ fits d R b Y ∧ visible d R Y
+       let offsets := fun t d R m S V Y Z i =>
+         ∀ k c h a, rpow_at Q e o t k c → IntrinsicSum Q i k h → rpow_at Q e o t h a →
+           after d R m S V Z c → after d R m S V Y a
+       let replaces := fun t d R Y Z i =>
+         ∀ j m, rpow_at Q e o t j m → ∀ S, SameViews Q S →
+           ∀ V, legal d R m S V → offsets t d R m S V Y Z i
+       let chain := fun (E : (((X → X → Prop) → Prop) → X → X → Prop) → (((X → X → Prop) → Prop) → X → X → Prop) → X → Prop) Y Z i =>
+         ∀ P : (((X → X → Prop) → Prop) → X → X → Prop) → (((X → X → Prop) → Prop) → X → X → Prop) → X → Prop,
+           (∀ A B j, rc_count Q e o j → E A B j → P A B j) →
+           (∀ A B C j k h, P A B j → P B C k → IntrinsicSum Q j k h → P A C h) →
+             P Y Z i
+       let reaches := fun t d R m S V Y E i =>
+         ∃ Z, available t d R Z ∧ shared d R m S V Z ∧ chain E Y Z i
+       let universalAt := fun t d R Y b =>
+         ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S →
+           ∀ V, legal d R m S V → suppliedVia d R m S V b → after d R m S V Y b
+       let outcome := fun t d R m S V Y j =>
+         remaining t d R m S V Y j ∧
+         (∀ k, remaining t d R m S V Y k → SameRow Q j k) ∧
+         (SameRow Q j o ↔ shared d R m S V Y) ∧
+         ∀ i, rc_count Q e o i →
+           (reaches t d R m S V Y (offsets t d R m S V) i ↔ ¬ ro_less Q e o i j) ∧
+           (reaches t d R m S V Y (replaces t d R) i ↔ ¬ ro_less Q e o i j)
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -8981,7 +9134,86 @@ theorem complexity_model :
                 optimalCuts t d R z Q (pinned Y) d) ∧
               ∀ a, rc_count Q e o a → ∃ u, rpow_at Q e o t a u ∧ ∀ S, SameViews Q S →
                 (∃ A, level u S A) ∧ ∀ V, legal d R u S V →
-                  ∃ l r, measured t d R u S V l r ∧ optimalCuts t d R u S V r)) ∧
+                  ∃ l r, measured t d R u S V l r ∧ optimalCuts t d R u S V r) ∧
+       (∀ d R, resolves d R → ∀ m S, SameViews Q S → rc_count Q e o m →
+          indexed m (level m S) → resolves m S → ∀ pick, rule m pick →
+          ∀ V, legal d R m S V → ∀ b,
+          ∀ choose, rule b choose → ∀ Y, fits d R b Y → visible d R Y →
+          ∀ c, rc_count Q e o c →
+            (perValue d R m S V b Y c ∨ ¬ perValue d R m S V b Y c)) ∧
+       (∀ b c a pack left right, rectangle b c a pack left right →
+          ∀ d R m S V l Y Z, fits d R l Z → after d R l Q (pinned Z) Y b →
+            after d R m S V Z c → after d R m S V Y a) ∧
+       (∀ t b c, IntrinsicSum Q e e t → rc_count Q e o b → IntrinsicSum Q b b c →
+          ∀ d R Y, fits d R c Y → visible d R Y →
+            fits d R b (squareOf Y) ∧ visible d R (squareOf Y) ∧
+            after d R c Q (pinned Y) (squareOf Y) t ∧
+            ∀ m S V a, (after d R m S V (across Y) a ↔ after d R m S V (squareOf Y) a) ∧
+              (after d R m S V (squareOf Y) a → after d R m S V Y a)) ∧
+       (∀ t d R m S V r, IntrinsicSum Q e e t → rc_count Q e o r →
+          interfaces t d R m S V r → ∀ i b, rpow_at Q e o t i b →
+          ∀ Y, fits d R b Y → visible d R Y →
+          (∀ c, rc_count Q e o c → perValue d R m S V b Y c ∨ ¬ perValue d R m S V b Y c) →
+            ∃ j, remaining t d R m S V Y j ∧ ¬ ro_less Q e o r j) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ R, SameViews Q R →
+          ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S → ∀ V, legal d R m S V →
+            ∃ l r, measured t d R m S V l r ∧ ∀ Y, available t d R Y →
+              ∃ j, remaining t d R m S V Y j ∧ ¬ ro_less Q e o r j) ∧
+       (∀ t j m, IntrinsicSum Q e e t → rpow_at Q e o t j m →
+          ∀ d R Z, fits d R m Z → visible d R Z →
+            legal d R m Q (pinned Z) ∧ after d R m Q (pinned Z) Z e) ∧
+       (∀ t i b, IntrinsicSum Q e e t → rpow_at Q e o t i b →
+          ∀ d R Y j m, rpow_at Q e o t j m → ∀ Z, fits d R m Z → visible d R Z →
+            (replaces t d R Y Z i ↔ after d R m Q (pinned Z) Y b)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ d R m S V Y Z W i j h,
+          rc_count Q e o j → IntrinsicSum Q i j h →
+          offsets t d R m S V Y Z i → offsets t d R m S V Z W j →
+            offsets t d R m S V Y W h) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ d R Y Z i,
+          (chain (replaces t d R) Y Z i ↔ rc_count Q e o i ∧ replaces t d R Y Z i) ∧
+          ∀ m S V, (chain (offsets t d R m S V) Y Z i ↔
+            rc_count Q e o i ∧ offsets t d R m S V Y Z i)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ d R m S V Y, available t d R Y →
+          ∀ i b, rpow_at Q e o t i b → after d R m S V Y b →
+            reaches t d R m S V Y (replaces t d R) i) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ d R m S V Y, available t d R Y →
+          ∀ a, rpow_at Q e o t a m → SameViews Q S → legal d R m S V →
+          ∀ i b, rpow_at Q e o t i b →
+            (reaches t d R m S V Y (offsets t d R m S V) i ↔ after d R m S V Y b) ∧
+            (reaches t d R m S V Y (replaces t d R) i ↔ after d R m S V Y b)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ d R m S V Y, available t d R Y →
+          ∀ a, rpow_at Q e o t a m → SameViews Q S → legal d R m S V →
+          ∀ j, remaining t d R m S V Y j → outcome t d R m S V Y j) ∧
+       (∀ t b c, IntrinsicSum Q e e t → rc_count Q e o b → IntrinsicSum Q b b c →
+          ∀ d R Y, fits d R c Y → visible d R Y → ∀ m S V i j,
+            remaining t d R m S V Y i → remaining t d R m S V (squareOf Y) j →
+              remaining t d R m S V (across Y) j ∧
+                (SameRow Q i j ∨ IntrinsicSum Q i e j)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ d R m S V r, rc_count Q e o r →
+          interfaces t d R m S V r →
+            available t d R (fun _ => Q) ∧ remaining t d R m S V (fun _ => Q) r) ∧
+       (∀ t d z, IntrinsicSum Q e e t → rpow_at Q e o t d z →
+          ∀ R M, archive d R z M → ∀ Y j, remaining t d R z Q (pinned M) Y j →
+          ∀ i b, rpow_at Q e o t i b →
+            (universalAt t d R Y b ↔ SameRow Q i o ∨ ¬ ro_less Q e o i j)) ∧
+       (∃ t, IntrinsicSum Q e e t ∧ ∀ n, rc_count Q e o n →
+          ∃ d z, rpow_at Q e o t n d ∧ rpow_at Q e o t d z ∧ level d Q Q ∧
+            ∀ R, SameViews Q R →
+              (∃ M, archive d R z M ∧ legal d R z Q (pinned M) ∧
+                outcome t d R z Q (pinned M) (fun _ => Q) d ∧
+                ∀ Y, available t d R Y → ∃ j, outcome t d R z Q (pinned M) Y j ∧
+                  ∀ i b, rpow_at Q e o t i b →
+                    (universalAt t d R Y b ↔ SameRow Q i o ∨ ¬ ro_less Q e o i j)) ∧
+              ∀ a, rc_count Q e o a → ∃ m, rpow_at Q e o t a m ∧ ∀ S, SameViews Q S →
+                (∃ U, level m S U) ∧ ∀ V, legal d R m S V → ∃ l r,
+                  measured t d R m S V l r ∧ outcome t d R m S V (fun _ => Q) r ∧
+                  (∀ Y, available t d R Y → ∃ j,
+                    outcome t d R m S V Y j ∧ ¬ ro_less Q e o r j) ∧
+                  ∀ k, rc_count Q e o k → ∃ b c, rpow_at Q e o t k b ∧ IntrinsicSum Q b b c ∧
+                    ∀ Y, fits d R c Y → visible d R Y → ∃ i j,
+                      outcome t d R m S V Y i ∧ outcome t d R m S V (squareOf Y) j ∧
+                      remaining t d R m S V (across Y) j ∧
+                        (SameRow Q i j ∨ IntrinsicSum Q i e j))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧

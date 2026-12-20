@@ -84,6 +84,11 @@ is attained for every eligible task, without counting histories.
 For [every reading of least positive depth](BranchPrefixReturn.lean),
 pairing alone loses a distinction required for a common answer.
 
+[After any finite visible reading](BranchResidualReturn.lean), the
+least additional depth is the same for two ways to reach a common
+answer. Each change may protect just this task or all subsequent
+uses of the next reading. The endpoint can vary.
+
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
 each terminal, compare its answers after every common return to the
@@ -2524,6 +2529,113 @@ also asks about the work to form and transfer readings and the
 scale across an entire family. An information bound alone does
 not settle those questions.
 
+## How much remains to be distinguished along a route?
+
+Fix a task $V$ and an initial reading $Y$. Suppose $Y$ lies on a
+recovered finite level and agrees whenever the input marks agree.
+Define $j(Y,V)$ to be the least depth of a further reading that can
+complete the task with $Y$. The new reading may consult the original
+input. [Existence and attainment](BranchResidualValue.lean) hold for
+every eligible task and every such $Y$. [Uniqueness](BranchResidualOutcome.lean)
+is up to row agreement. A depth of zero means precisely that $Y$
+already admits a common answer for each group of inputs.
+
+To see where the minimum comes from, [test each possible first
+value](BranchResidualTest.lean). Its successful inputs must be
+covered by at most as many candidates as there are places in
+the supplementary reading. Each test is definite on the recovered
+level. The selector detects any failing value. The first count
+where all tests pass gives [the minimum depth](BranchResidualMinimum.lean).
+No enumeration of all ways to move between readings enters the proof.
+
+With the [constant unit reading](BranchResidualStart.lean),
+$j(Y,V)$ is exactly the original task depth $r$. Giving a first
+reading can only lower this requirement or leave it unchanged.
+
+### Comparing readings by what can be done afterwards
+
+Suppose the next reading is $Z$. An allowance $i$ works for this
+change on task $V$ if every way of finishing from $Z$ with $k$
+further binary distinctions implies that finishing from $Y$ is
+possible with $i+k$. The proof compares existence at every depth.
+It does not translate an implementation or require the same choices.
+
+Now suppose $Z$ is visible and fits a recovered finite level.
+What if the allowance must work for **every** subsequent task?
+[One task tests the entire comparison](BranchResidualReplace.lean).
+Ask for $Z$ itself, up to agreement. It can be obtained from $Z$
+with zero extra depth. Conversely, if $Y$ and a depth-$i$ supplement
+recover $Z$, [combine the supplement](BranchResidualCompose.lean)
+with any depth-$k$ completion from $Z$. Agreement on this pair and
+$Y$ forces agreement on $Z$ and hence a common answer for the task.
+Only the proof needs the intermediate comparison. The returned
+candidate need not encode the route.
+
+### Can a chain of changes lower the total?
+
+The two tests for one change can differ. The first concerns a fixed
+task. The second protects all later uses of the next reading. For
+each test, take the closure of single changes under concatenation,
+adding their depth allowances. The sum is the depth of the recovered
+product of full levels. The [composition proof](BranchResidualTrans.lean)
+transfers every possible final allowance across two changes. This
+gives the [same comparison at the total depth](BranchResidualChain.lean)
+for a chain of any finite length. This argument requires no
+visibility or finite level for intermediate readings.
+
+Require the last reading to be visible on a recovered level and to
+supply a common answer. The [exact result](BranchResidualRoutes.lean)
+is that **both kinds of route exist at total allowance $i$ precisely
+when $i\ge j(Y,V)$**. One direction finishes at zero further depth.
+For the other, [pack the original reading and a sufficient supplement](BranchResidualPack.lean).
+The packed reading is an eligible endpoint and the supplement
+suffices even for the stronger comparison. The endpoint is free to
+vary. The two comparisons need not coincide at a prescribed endpoint.
+
+For example, the archive task on eight parents needs eight binary
+distinctions from a constant start. Returning an allowed child
+under the exclusions needs three. A route for that second task
+can omit what would be needed to identify the full archive.
+Preserving every later use of an archive as a required endpoint
+would force recovery of the archive itself. Comparing only the
+ability to finish the exclusion task imposes no such requirement.
+
+### What can the pair cost in additional depth?
+
+Start with any visible reading $Y$ on a doubled level. Its paired
+return and its square merge the same inputs, so [they admit the same
+supplements](BranchResidualPair.lean). Write $j'$ for the least depth
+needed after pairing. Then [exactly two possibilities](BranchResidualStep.lean)
+remain, $j'=j(Y,V)$ or $j'=j(Y,V)+1$. The lower bound follows because
+$Y$ determines the square. The upper bound uses the one orientation
+bit that suffices to recover every distinction of $Y$. The proof
+requires no assumption that $Y$ already gives a witness. The earlier
+minimum-depth example forces an increase from zero to one. Allowing
+the unit as an answer leaves zero unchanged.
+
+### What is the worst task after the first reading?
+
+Let $M$ range over its entire level and agree exactly when the
+input patterns agree. Write $j_M$ for the least
+depth needed after $Y$ to recover $M$. At extra depth $i$, compare
+the ability to communicate an already evaluated check on an input
+and supplied candidate with the ability to give a witness using
+$Y$ and a supplement of depth $i$. [The implication for every
+eligible task](BranchResidualAll.lean) holds exactly when $i=0$
+or $i\ge j_M$. At zero the premise that a supplied answer fits forces constancy
+over all eligible input and candidate pairs.
+At positive depth the archive itself tests necessity. Its recovery
+suffices for every eligible relation. The [combined theorem](BranchResidualReturn.lean)
+supplies the archive and these thresholds for each parent level.
+
+This analysis measures the remaining information at an interface.
+It allows the original input to be consulted and charges no extra
+work for evaluating a predicate or choosing a reading. It does not
+establish how to realize each comparison by an admissible diagram
+at the same expense. In particular, the sum used for this closure
+has not been identified with the paper's total path and interface
+entropy, and no scale for a family has been assumed.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -2745,9 +2857,9 @@ answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 428 files add 561 theorems and no mathematical definitions. The
-general proof has 3,826 declarations, exactly the 3,266 in the locked
-selection plus 560 named theorems. The [closed example](BranchReturn.lean#L4737)
+The 444 files add 577 theorems and no mathematical definitions. The
+general proof has 3,842 declarations, exactly the 3,266 in the locked
+selection plus 576 named theorems. The [closed example](BranchReturn.lean#L4861)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -2766,7 +2878,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 493 files in a temporary directory under the
+The last command builds the 509 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at
