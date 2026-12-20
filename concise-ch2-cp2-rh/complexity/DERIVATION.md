@@ -304,7 +304,23 @@ where the mathematical inputs enter.
 | Middle row | [Entry dependence](BranchTraceLocal.lean), [the two factors](BranchTraceFactors.lean) and [control by a singleton](BranchTraceControl.lean) distinguish the [singleton preparations](BranchTracePoints.lean) and force [at most one mark](BranchTraceSparse.lean). [Matching](BranchTraceMatch.lean) identifies row agreement exactly with parent agreement. [Indexing](BranchTraceCount.lean) and [decoding](BranchTraceRecover.lean) give the [whole product comparison](BranchTraceLoss.lean). A [direct cell](BranchTraceZero.lean) works only for a single parent. |
 | A positive entry on pairs | [The fourth corner](BranchTraceCorner.lean) and the [local product identity](BranchTracePair.lean) compare the empty marking, both singletons and their pair. [Liveness](BranchTraceNamed.lean) and [composition](BranchTraceJoin.lean) propagate the identity up the [whole tree](BranchTraceTree.lean). This [excludes a positive entry](BranchTraceObstruction.lean) whenever the domain contains such a pair. |
 | Either sign of the answer | [The walk](BranchTraceWalk.lean) supplies [an emptiness test](BranchTraceDual.lean). [Product heights](BranchTraceHeight.lean) exist by recovered counting. [Control of live leaves](BranchTraceShadow.lean) gives the [height requirement on an initially live output](BranchTraceEmpty.lean). [Definite entries](BranchTraceDefinite.lean) force [one sign](BranchTraceSign.lean). [Presence](BranchTracePresence.lean) and [height zero](BranchTraceStart.lean) restrict [every shorter reading](BranchTraceShort.lean). [The exact bound](BranchTraceDecision.lean), [the full domain](BranchTraceFull.lean) and [the combined result](BranchTraceReturn.lean) use the same recovered count. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L6435) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| Proposed row and incoming cells | [Control](BranchInquiryControl.lean) finds a required contact absent on the empty input. [A singleton](BranchInquiryLiteral.lean) decides if that parent can supply the proposed match. [Parent marks](BranchInquiryParents.lean), [middle names](BranchInquiryRows.lean) and [cells of either factor](BranchInquiryCells.lean) each give all the individual splits. |
+| Adaptive readings | [Supply](BranchInquirySupply.lean) removes one parent at a time from an indexed set and carries the same fallback. [Agreement](BranchInquiryAgreement.lean) respects a change of input representative. [Support](BranchInquirySupport.lean) follows the empty input. [Equivalence](BranchInquiryExact.lean) holds for every requested relation on inputs and final tables, with answers tested up to agreement. |
+| Sharp requirements | [Definiteness of the parent sets](BranchInquiryLevel.lean), [all parents](BranchInquiryFull.lean), [one omission](BranchInquiryOmit.lean) and [incompatible answers](BranchInquiryLower.lean) compare the sizes of the possible supports. [The matching row](BranchInquiryMiddle.lean) and [the verdict](BranchInquiryBit.lean) give the [three exact requirements](BranchInquiryPrices.lean). |
+| From a supplied check to construction | [Labels](BranchInquiryLabels.lean) transfer from the empty marking and the singletons. [Eligible answers](BranchInquiryAnswers.lean) use the earlier selection on the candidate level. [Width](BranchInquiryUniversal.lean) suffices for all three requests. [Verification at the empty input](BranchInquiryDefault.lean) supplies the set for a fallback. [Transfer](BranchInquiryTransfer.lean) handles the remaining case with one omitted parent. |
+| Comparing both directions | [Zero](BranchInquiryZero.lean) forces constant verdicts. [The mark task](BranchInquiryIdentity.lean) and [a second candidate](BranchInquiryExtra.lean) distinguish the [forward](BranchInquiryForward.lean) and [reverse](BranchInquiryReverse.lean) requirements. [Joint comparison](BranchInquiryJoint.lean) specializes each to one and the same product. |
+| All depths together | [Variable products](BranchInquiryRange.lean) still give precisely the parent splits. [The predecessor](BranchInquiryPredecessor.lean) exists at every level. [One covering schedule](BranchInquiryWidth.lean) suffices for every family. [The unit schedule](BranchInquiryUnit.lean) places all eligible small tests in a single family. [Necessity](BranchInquiryNecessary.lean), [the family criterion](BranchInquiryFamilies.lean) and [the return theorem](BranchInquiryReturn.lean) compare that criterion with independent markings. |
+| Contact records | [The union of marked parents](BranchInquiryRecords.lean) agrees for two contact inputs exactly when all their marks agree. Its range consists of the $d$ parent tables and the blank table, up to agreement. |
+| Successor comparison | [The recovered order](BranchInquiryNext.lean) gives $c \ge a+1$ exactly when $a<c$ for recovered counts. |
+| Contact input width | [The least binary depth](BranchInquirySize.lean) that distinguishes the $2^n+1$ contact records while preserving agreement is $n+1$. |
+| Allowances from the measured width | [Adding the unit](BranchInquiryPolynomial.lean) to the parent width supplies the contact width. Every schedule generated from the contact width by sums, products and smaller allowances can thus be generated from the parent width. |
+| A level for each schedule | [The mark task](BranchInquiryGap.lean) admits a single inquiry for each supplied parent. For every such schedule there is a level where every offered inquiry depth falls below $d-1$ and suffices for neither construction nor decision. |
+| One family across levels | [The family of tasks with unit checks](BranchInquirySeparation.lean) admits a common verification schedule. For the permitted row and cell inquiries, no schedule generated from the contact width covers construction for this family, and none covers decision. |
+| Measured comparison | [The combined theorem](BranchInquiryMeasured.lean) uses the same recovered doubling for every base with the original views. It derives widths $n$ and $n+1$ for parents and contact inputs and separates verification from construction at the contact width for these inquiries. |
+| A product on part of the level | [Restriction](BranchInquiryFilter.lean) preserves the one-parent property at each entry and gives one definite question in both orders. [The halves](BranchInquiryHalves.lean) inherit definite membership. [The split](BranchInquiryJoin.lean) requires correct answers only on the corresponding side. |
+| One path on all representatives | [Descent](BranchInquiryDescend.lean) uses the actual pair of roots at each stage. [An initial test](BranchInquiryComplete.lean) adds the empty case. [The three requests](BranchInquiryProducts.lean) use the established candidate and bit labels. [The common comparison](BranchInquiryChoice.lean) keeps the contact measurement fixed across both kinds of questions. |
+| Contacts of distinct rows | [A triangle](BranchInquiryEncounter.lean) uses the doubled unit and its inverse, a transverse reading and the complement of a pairing. [Uniqueness of a common contact](BranchInquiryTriangle.lean) excludes a fourth row. Alternating a binary answer on the three pairs gives a contradiction. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L6806) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -1317,3 +1333,80 @@ gives their consumers under `inherited_host`.
 | Negation and contradiction | `Not`, `False`, `False.elim` |
 | Equivalence of readings | `Iff`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.rfl`, `Iff.symm`, `Iff.trans` |
 | Alternatives | `Or`, `Or.casesOn`, `Or.inl`, `Or.inr`, `Or.resolve_left`, `Or.resolve_right` |
+
+## Reading the middle of a product
+
+The product law fixes which inputs can occur in this comparison.
+At each depth the proof produces actual factors on the contact
+domain and a single column that works in both orders. In the other
+direction any two allowed factors giving the specified positive
+test already force each admitted marking to contain at most one
+parent up to agreement. The comparison uses the empty and singleton
+inputs, supplied for the contact domain by `branch_sparse_domain`.
+
+The predicate `readsParents` expresses two facts about a collection
+of questions. Each is definite on the domain and determined by one
+parent. Every mark can actually be asked. Both facts are proved for
+each of four collections. They are the marks themselves, the two
+incoming tables' cells, tests of proposed middle names, and the
+union of such cell and name tests across all successful products.
+A different product may be used at each node. The proof of these
+facts and of the exact support criterion precedes the selection of
+a successful witness or a family schedule.
+
+The output relation `L` ranges over arbitrary requests. The proof
+tests it on every representative agreeing with the delivered table.
+A support consists of definite parent membership, a recovered
+indexing within the allowance, one answer on the remaining inputs
+and an answer for each tested parent on inputs marking that parent.
+No external order, enumeration, fallback, cost schedule or map of
+middle names is required. The converse proof constructs the path
+by deletion from the indexing. In the application to a legal task
+the witness labels use the existing selection with the candidate
+predicate restricted to its own level. A failure still requires an
+eligible candidate in the construction comparison.
+
+The family comparison uses `works`, `byDepth` and `generated` from
+the earlier development. It quantifies over every starting collection
+of schedules. The threshold has opposite outcomes on two existing
+collections, so neither outcome is assumed for the paper's scale.
+The new comparisons count yes or no answers to the specified tests.
+They do not assert that every permissible operation decomposes into
+such tests or that one test carries a fixed entropy charge.
+
+As throughout the module, the host provides propositions, predicates,
+binding and logical rules for the proofs. In particular the universal
+predicate in `inquiries` is how this Lean statement describes the
+closure under splits. The [inventory](../verification/complexity/summary.json)
+records the direct dependencies for each theorem under `inherited_host`.
+The original three binder domains remain fixed.
+
+### Holding the record fixed
+
+`contactSize` is the least width for an agreement-preserving and
+agreement-reflecting representation of the whole contact record
+family. The existence and lower bound use the earlier indexing
+and recoding theorems. The expression `computed` specifies the
+comparison with polynomial allowances. The theorem quantifies over
+all schedules generated by that expression. It proves neither
+that the datum chooses this comparison nor that the width of a
+name is the effort needed to obtain it.
+
+`productTests` requires definite agreement in both orders at the
+specified entry and the earlier restrictions on the factors.
+`branch_inquiry_filter` supplies the factors and definiteness for
+each part used by the path. The proof of descent uses the already
+derived disjoint halves of the level. The shared bound in
+`branch_inquiry_choice` holds for every task family under the same
+eligibility conditions as the individual test bound. A path can
+depend on the level and the task. The proof supplies no cost for
+preparing different questions, selecting their descriptions or
+performing the internal match. It assumes no oracle as a premise
+of the datum. It compares two specified collections of observations.
+
+The contact triple uses only the original relation, row agreement
+and the selected arithmetic. Its construction is independent of the
+schedule comparison. No planar embedding, adjacency map, coloring
+rule or correspondence with an external decision class enters the
+proof. A global assignment of three labels does not follow from
+the local obstruction to a fourth contact.

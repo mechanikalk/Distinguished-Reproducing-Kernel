@@ -131,6 +131,17 @@ can still identify the parent after the final table has lost that
 information. [The least product height](BranchTraceDecision.lean)
 changes when several parents may be marked together.
 
+[A proposed middle name](BranchInquiryLiteral.lean) gives one
+parent test or always fails. [Returning the matching row](BranchInquiryPrices.lean)
+requires seven such questions for eight parents. [The family
+comparison](BranchInquiryReturn.lean) even allows a fresh product at
+each question. It gives the same threshold as the earlier comparison
+on independent marks. [Reading a product entry](BranchInquiryChoice.lean)
+changes what is possible. With eight parents and one possible mark,
+four such answers cover every request in the comparison, including
+the empty case. [Three pairwise contacts](BranchInquiryTriangle.lean)
+give a separate local constraint on a binary split.
+
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
 each terminal, compare its answers after every common return to the
@@ -3422,6 +3433,256 @@ between successful inputs. To compare the two tasks across all allowed
 routes, we still need to know which other readings can replace whole-row
 agreement and what branching those readings require.
 
+## How many questions does a matching row require?
+
+Take a product whose fixed positive entry says that some parent
+is marked. There are three ways to ask for one bit of information.
+
+1. Is this parent marked?
+2. Is this entry of one incoming table positive?
+3. Does this proposed name give the middle row of the product?
+
+Here the second question may use either incoming table. The third
+uses the whole row agreement in the product. The proposed name
+must be fixed before learning the answer. Asking whether **some**
+name works would let the question itself answer the existence test.
+
+These three ways of asking give [exactly the same attainable
+outputs at every question bound](BranchInquiryJoint.lean). A new
+question can depend on all the earlier answers. On the contact
+domain even [changing the two factors and the output cell](BranchInquiryRange.lean)
+at every question gives the same possibilities, provided the
+product is still a positive existence test on that domain.
+
+### A proposed name can be checked locally
+
+Fix a proposed middle name $x$ for $(W_F\star Y_F)(i,j)$. If
+$Y_{\varnothing}(x,j)$ is absent on the empty marking, a match
+needs this entry to turn on. Otherwise take a column representative
+$k$ for $Y_{\varnothing}(-,j)$. Then $Q(x,k)$ holds, so matching
+requires $W_F(i,k)$. This entry must be absent at the empty marking,
+since the product would otherwise accept it.
+
+In either case the required entry has a [controlling parent
+$A$](BranchInquiryControl.lean) at the empty marking. A match
+forces $A$ to be marked. The product on the singleton $A$ gives
+an actual middle row. Compare that row with $x$. The result is
+[one of two exact answers](BranchInquiryLiteral.lean).
+
+* The proposed name cannot match on any admitted input.
+* It matches precisely on the inputs marking $A$.
+
+[Every parent occurs](BranchInquiryRows.lean) by using the match
+on its singleton. It can also be tested with [one entry in one of
+the factors](BranchInquiryCells.lean). Neither argument constructs
+a list of all matches before the first question.
+
+### What can adaptation save?
+
+Specify any condition on the input and the final table. Require it
+to hold for every representative agreeing with the returned table.
+There is an [exact test](BranchInquiryExact.lean) for whether $h$
+questions suffice.
+
+* Choose a set $H$ of at most $h$ parents, counted up to agreement.
+* One fallback table must work on **all** admitted inputs marking
+  none of $H$.
+* For each member $A$ of $H$ one table must work on all admitted
+  inputs marking $A$.
+
+To see necessity, [follow the path taken by the empty marking](BranchInquirySupport.lean).
+Collect the parents controlling its questions. Every input missing
+them all gives the same answers and therefore the same result.
+Every input marking $A$ agrees on the eligible parents with the
+singleton $A$. Thus its label is supplied by the path on that
+singleton. Conversely, [remove one parent at a time](BranchInquirySupply.lean)
+from the indexing of the set. A positive answer supplies its label
+and the negative branch continues with the remaining parents.
+
+This explains the sense in which a fixed set suffices. Its members
+can be tested in one order, stopping on the first positive. Neither
+a history nor a map of the route has to accompany the result.
+
+### Which information must be returned?
+
+Let $d=2^n$. A row can be returned by giving its entries, without
+choosing a preferred name for it. For every matching name $x$ the
+entries of the returned row must agree with $Q(x,-)$. The following
+[minima](BranchInquiryPrices.lean) hold for each of the three ways
+of asking questions.
+
+| Required output | Minimum | Eight parents |
+| --- | ---: | ---: |
+| Matching row whenever one exists | $d-1$ | 7 |
+| Matching row, with a blank table on failure | $d$ | 8 |
+| Existence alone | $d$ | 8 |
+
+Different singletons have incompatible row answers. One singleton
+can share the empty marking's fallback if no answer is required on
+failure. Requiring a blank on failure removes that option. Even a
+verdict separates every singleton from the empty marking. These
+counts allow any final label. They leave open the work of preparing
+an individual question or producing its label.
+
+### When does verification supply construction?
+
+Use [the paper's supplied-witness comparison](../../papers/determining-algorithmic-complexity/tex/main.tex#L362)
+on the same contact domain. Allow every candidate level, every
+base with the original views and every legal acceptance relation.
+Each proposed candidate can have its own checking path. Construction
+must give an eligible candidate on every input and a passing one
+whenever any passes. At the same allowance $h$ the following
+statements hold over **all** those tasks.
+
+| Implication | Exactly when | With eight parents and positive $h$ |
+| --- | --- | --- |
+| Verification implies construction | $h=0$ or $h\ge d-1$ | $h\ge 7$ |
+| Verification implies decision | $h=0$ or $h\ge d$ | $h\ge 8$ |
+| Construction implies verification of every supplied candidate | $h\ge d$ | $h\ge 8$ |
+| Both construction and verification imply one another | $h\ge d$ | $h\ge 8$ |
+
+For the [forward implication](BranchInquiryForward.lean), start
+with the empty marking. If a candidate passes there, follow its
+own checking path there. Everywhere that misses its controlling
+set the same candidate passes. The remaining inputs can use
+[one label per tested parent](BranchInquiryDefault.lean). If no
+candidate passes on the empty marking, the label for one omitted
+parent serves as the fallback. At zero splits every supplied verdict
+is already constant. Asking for a [marked parent](BranchInquiryIdentity.lean)
+attains the two positive thresholds.
+
+The [reverse implication](BranchInquiryReverse.lean) concerns a
+candidate chosen by the questioner. The datum supplies two distinct
+candidates at the first split. Let one always pass and let the other
+pass only on the empty marking. A constructor can always give the
+first, while checking the second distinguishes every singleton from
+the empty marking. The difference matters when comparing the
+paper's inclusion argument with a test of a supplied witness.
+
+### Does a different comparison survive across all depths?
+
+Use the same collections of schedules and fixed finite sums as in
+the earlier height comparison. A single schedule must serve the
+whole family. The [three implications](BranchInquiryFamilies.lean)
+now have the same threshold. One generated schedule must offer
+room for $d$ questions at every depth. For construction, the
+one-question mark task forces $d-1$ everywhere, and one addition
+of the unit schedule supplies the last place everywhere. For the
+other two directions, the two tasks above already force $d$.
+Conversely the entire width suffices simultaneously for all three
+requests.
+
+The [combined theorem](BranchInquiryReturn.lean) shows this is
+also exactly the threshold obtained for individual parent questions
+on **independently varying** markings. The two earlier scales still
+give opposite outcomes. We have identified a common condition for
+these families of readings. It remains to derive which readings
+all admissible transitions can use and which growth rule follows
+from the datum. In particular this result prices testing a proposed
+middle name one at a time. It leaves the intrinsic status of taking
+the whole product in a single step open.
+
+### Which input is being measured?
+
+The [records](BranchInquiryRecords.lean) of the contact inputs are
+exactly the parent tables and one blank table. Two such inputs have
+the same record precisely when they agree on every parent. This
+counts the possible inputs before any request has been made.
+
+At depth $n$ there are $d=2^n$ parents. The [least binary
+width](BranchInquirySize.lean) that distinguishes the $d+1$ records
+is $n+1$, even at depth zero. This width measures naming capacity.
+It gives no procedure for learning the name.
+
+Starting with that width and one unit, allow fixed finite sums,
+products and smaller bounds. This is the polynomial comparison
+used here. [Adding a single place](BranchInquiryPolynomial.lean)
+allows every such schedule to be built from the parent width as
+well. For [each schedule](BranchInquiryGap.lean) there is a level
+where every offered bound falls below $d-1$. Checking a proposed
+parent still takes one question. Neither returning a successful
+parent when present nor deciding presence fits the offered bounds
+using the individual questions. [One family](BranchInquirySeparation.lean)
+witnesses both failures across schedules. Its members admit a
+one-question check for each proposed candidate.
+
+### What changes if the path can read a product entry?
+
+Hold the contact records, tasks and measurement fixed. Ask one
+question about a product by reading a specified entry. Require
+both orders of a table and its transpose to give the same answer.
+Every entry of either incoming table must still be controlled by
+a single parent. The [construction](BranchInquiryFilter.lean)
+keeps exactly those marks lying in a specified part of the level.
+A common product entry then reports whether that part contains a
+mark. Each part used below comes from the recovered two-way split.
+
+With **eight parents**, a single product entry detects the blank
+case. Otherwise ask whether the mark lies in the first half. The
+answer leaves four possibilities. Repeating the split leaves two
+and then one. At a single parent, the same answer works on every
+representative of that input. No part of the output needs to
+record the intervening names or choices.
+
+| Request for eight parents | Individual parent, factor entry or proposed middle name | Whole product entries sufficient |
+|---|---:|---:|
+| Check a supplied mark | 1 | 1 |
+| Return a mark when one exists | 7 | 3 |
+| Decide whether any mark exists | 8 | 1 |
+| Identify the input including absence | 8 | 4 |
+
+The last column counts the indicated observations. It does not
+charge for preparing a factor, matching a whole row or making a
+particular product entry available. [Descent](BranchInquiryDescend.lean)
+only needs to succeed on the marked part. [The empty case](BranchInquiryComplete.lean)
+extends this to every input. The resulting [common theorem](BranchInquiryChoice.lean)
+uses the single schedule $n+1$ for all eligible tasks and all
+three requests when product entries can be read. The earlier
+separation holds at precisely that same input measurement for
+individual questions.
+
+The existence of a path lets a person choose it. For each level
+and task the path has to work for all admitted inputs, and its
+next question can depend on the previous answers. Choosing a path after learning the unknown mark would already
+require the answer. The schedule is uniform across levels. A bound on
+the description or preparation of the individual paths has yet
+to be derived. These statements leave open which readings a
+fundamental branch supplies and how composing readings is charged.
+
+### Do two coordinates force a three-way distinction?
+
+Use contact between distinct rows for this local question. The
+[coordinate law](BranchCoordinates.lean) determines a row by its
+two readings. At the doubled unit the [construction](BranchInquiryEncounter.lean)
+gives three pairwise distinct rows, each in contact with the
+other two. In ordinary coordinate notation they have readings
+
+$$
+(2,0),\qquad (1/2,1),\qquad (1/2,3/4).
+$$
+
+The proof takes the inverse of the doubled unit for the common
+first reading of the last two rows. The last transverse reading
+is the complement of the contribution from their first readings.
+All three pairings have unit value. The [triangle theorem](BranchInquiryTriangle.lean)
+holds for every such triple. No binary reading can exchange its
+answer on all three contacts. No row can be in contact with all
+three, since two distinct rows fix their common contact up to row
+agreement. This gives a sharp local limit of three pairwise
+touching distinct rows.
+
+The paper’s [atlas](../../papers/determining-algorithmic-complexity/tex/main.tex#L113)
+distinguishes the complex two-ball, its boundary and totally real
+planes. A map drawn in a real plane raises a different question.
+Draw a triangle and join its center to its three corners. The three
+inner regions each share an edge with both others and with the
+exterior. This gives four pairwise adjacent regions. The triangle theorem rules out
+representing those four by distinct rows with every adjacency a
+contact. It also leaves open whether three labels suffice globally
+for the distinct-row contact relation. The identification of region
+adjacency with a relation on the two faces would require a separate
+argument.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -3643,9 +3904,9 @@ answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 630 files add 763 theorems and no mathematical definitions. The
-general proof has 4,028 declarations, exactly the 3,266 in the locked
-selection plus 762 named theorems. The [closed example](BranchReturn.lean#L6435)
+The 680 files add 813 theorems and no new global definitions. The
+general proof has 4,078 declarations, exactly the 3,266 in the locked
+selection plus 812 named theorems. The [closed example](BranchReturn.lean#L6806)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -3664,7 +3925,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 695 files in a temporary directory under the
+The last command builds the 745 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

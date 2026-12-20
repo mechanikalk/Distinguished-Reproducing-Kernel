@@ -202,7 +202,24 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchTraceEmpty", "BranchTraceDual", "BranchTraceDefinite",
     "BranchTraceSign", "BranchTracePresence", "BranchTraceStart",
     "BranchTraceShort", "BranchTraceDecision", "BranchTraceFull",
-    "BranchTraceUnit", "BranchTraceReturn", "BranchReturn")]
+    "BranchTraceUnit", "BranchTraceReturn",
+    "BranchInquiryControl", "BranchInquiryLiteral", "BranchInquiryParents",
+    "BranchInquiryRows", "BranchInquiryCells", "BranchInquirySupply",
+    "BranchInquiryAgreement", "BranchInquirySupport", "BranchInquiryExact",
+    "BranchInquiryLevel", "BranchInquiryFull", "BranchInquiryOmit",
+    "BranchInquiryLower", "BranchInquiryMiddle", "BranchInquiryBit",
+    "BranchInquiryPrices", "BranchInquiryLabels", "BranchInquiryAnswers",
+    "BranchInquiryUniversal", "BranchInquiryDefault", "BranchInquiryTransfer",
+    "BranchInquiryZero", "BranchInquiryIdentity", "BranchInquiryExtra",
+    "BranchInquiryForward", "BranchInquiryReverse", "BranchInquiryJoint",
+    "BranchInquiryRange", "BranchInquiryPredecessor", "BranchInquiryWidth",
+    "BranchInquiryUnit", "BranchInquiryNecessary", "BranchInquiryFamilies",
+    "BranchInquiryReturn", "BranchInquiryRecords", "BranchInquiryNext",
+    "BranchInquirySize", "BranchInquiryPolynomial", "BranchInquiryGap",
+    "BranchInquirySeparation", "BranchInquiryMeasured", "BranchInquiryFilter",
+    "BranchInquiryHalves", "BranchInquiryJoin", "BranchInquiryDescend",
+    "BranchInquiryComplete", "BranchInquiryProducts", "BranchInquiryChoice",
+    "BranchInquiryEncounter", "BranchInquiryTriangle", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -399,6 +416,23 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_trace_sign", "branch_trace_presence", "branch_trace_start",
           "branch_trace_short", "branch_trace_decision", "branch_trace_full",
           "branch_trace_unit", "branch_trace_return",
+          "branch_inquiry_control", "branch_inquiry_literal", "branch_inquiry_parents",
+          "branch_inquiry_rows", "branch_inquiry_cells", "branch_inquiry_supply",
+          "branch_inquiry_agreement", "branch_inquiry_support", "branch_inquiry_exact",
+          "branch_inquiry_level", "branch_inquiry_full", "branch_inquiry_omit",
+          "branch_inquiry_lower", "branch_inquiry_middle", "branch_inquiry_bit",
+          "branch_inquiry_prices", "branch_inquiry_labels", "branch_inquiry_answers",
+          "branch_inquiry_universal", "branch_inquiry_default", "branch_inquiry_transfer",
+          "branch_inquiry_zero", "branch_inquiry_identity", "branch_inquiry_extra",
+          "branch_inquiry_forward", "branch_inquiry_reverse", "branch_inquiry_joint",
+          "branch_inquiry_range", "branch_inquiry_predecessor", "branch_inquiry_width",
+          "branch_inquiry_unit", "branch_inquiry_necessary", "branch_inquiry_families",
+          "branch_inquiry_return", "branch_inquiry_records", "branch_inquiry_next",
+          "branch_inquiry_size", "branch_inquiry_polynomial", "branch_inquiry_gap",
+          "branch_inquiry_separation", "branch_inquiry_measured", "branch_inquiry_filter",
+          "branch_inquiry_halves", "branch_inquiry_join", "branch_inquiry_descend",
+          "branch_inquiry_complete", "branch_inquiry_products", "branch_inquiry_choice",
+          "branch_inquiry_encounter", "branch_inquiry_triangle",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -413,8 +447,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "d0f934a58f06831411fe6facfc8e11360a907fe0de37d5a69a79bb9cdc560bc6",
-    MODEL: "f1909da76f2afcac384095ba378c8b7500e6659e2017bb0936108c86028fe4d1",
+    ENTRY: "8d59096865c8899b0a4a69b09130271b401df88ee27a3e64da0557ad0fb5ee0d",
+    MODEL: "19765665e5823cec19ed38ffdf0e4d0f39853b72067e938820db279526a1f4c0",
 }
 
 
@@ -794,7 +828,57 @@ def driver(stage):
             n == `{NS}branch_trace_decision ||
             n == `{NS}branch_trace_full ||
             n == `{NS}branch_trace_unit ||
-            n == `{NS}branch_trace_return then
+            n == `{NS}branch_trace_return ||
+            n == `{NS}branch_inquiry_control ||
+            n == `{NS}branch_inquiry_literal ||
+            n == `{NS}branch_inquiry_parents ||
+            n == `{NS}branch_inquiry_rows ||
+            n == `{NS}branch_inquiry_cells ||
+            n == `{NS}branch_inquiry_supply ||
+            n == `{NS}branch_inquiry_agreement ||
+            n == `{NS}branch_inquiry_support ||
+            n == `{NS}branch_inquiry_exact ||
+            n == `{NS}branch_inquiry_level ||
+            n == `{NS}branch_inquiry_full ||
+            n == `{NS}branch_inquiry_omit ||
+            n == `{NS}branch_inquiry_lower ||
+            n == `{NS}branch_inquiry_middle ||
+            n == `{NS}branch_inquiry_bit ||
+            n == `{NS}branch_inquiry_prices ||
+            n == `{NS}branch_inquiry_labels ||
+            n == `{NS}branch_inquiry_answers ||
+            n == `{NS}branch_inquiry_universal ||
+            n == `{NS}branch_inquiry_default ||
+            n == `{NS}branch_inquiry_transfer ||
+            n == `{NS}branch_inquiry_zero ||
+            n == `{NS}branch_inquiry_identity ||
+            n == `{NS}branch_inquiry_extra ||
+            n == `{NS}branch_inquiry_forward ||
+            n == `{NS}branch_inquiry_reverse ||
+            n == `{NS}branch_inquiry_joint ||
+            n == `{NS}branch_inquiry_range ||
+            n == `{NS}branch_inquiry_predecessor ||
+            n == `{NS}branch_inquiry_width ||
+            n == `{NS}branch_inquiry_unit ||
+            n == `{NS}branch_inquiry_necessary ||
+            n == `{NS}branch_inquiry_families ||
+            n == `{NS}branch_inquiry_return ||
+            n == `{NS}branch_inquiry_records ||
+            n == `{NS}branch_inquiry_next ||
+            n == `{NS}branch_inquiry_size ||
+            n == `{NS}branch_inquiry_polynomial ||
+            n == `{NS}branch_inquiry_gap ||
+            n == `{NS}branch_inquiry_separation ||
+            n == `{NS}branch_inquiry_measured ||
+            n == `{NS}branch_inquiry_filter ||
+            n == `{NS}branch_inquiry_halves ||
+            n == `{NS}branch_inquiry_join ||
+            n == `{NS}branch_inquiry_descend ||
+            n == `{NS}branch_inquiry_complete ||
+            n == `{NS}branch_inquiry_products ||
+            n == `{NS}branch_inquiry_choice ||
+            n == `{NS}branch_inquiry_encounter ||
+            n == `{NS}branch_inquiry_triangle then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -2058,7 +2142,112 @@ def validate(data, args, names):
         "branch_trace_return": {"branch_trace_unit", "branch_diagonal_product", "branch_trace_full",
                                 "branch_trace_sharp", "branch_sparse_domain", "branch_trace_loss",
                                 "branch_trace_dual", "branch_trace_zero", "branch_trace_decision"},
-        "complexity_return": {"branch_trace_common", "branch_trace_local", "branch_trace_factors",
+        "branch_inquiry_control": {"branch_trace_definite", "views_row", "views_reverse",
+                                   "views_transpose", "views_through_column"},
+        "branch_inquiry_literal": {"branch_inquiry_control", "branch_trace_control", "branch_row_cases",
+                                   "views_through"},
+        "branch_inquiry_rows": {"branch_inquiry_literal"},
+        "branch_inquiry_cells": {"branch_trace_control", "branch_trace_definite", "branch_product_contact"},
+        "branch_inquiry_supply": {"branch_bounds", "branch_delete", "branch_cut_successor",
+                                  "branch_table_test", "branch_gate", "rc_induct",
+                                  "rc_cases", "ro_total"},
+        "branch_inquiry_support": {"branch_inquiry_agreement", "branch_bounds", "branch_extend_support",
+                                   "branch_change"},
+        "branch_inquiry_exact": {"branch_inquiry_supply", "branch_inquiry_support"},
+        "branch_inquiry_level": {"branch_change", "branch_negate", "branch_table_test"},
+        "branch_inquiry_full": {"branch_inquiry_level", "branch_power_cancel", "branch_index_level"},
+        "branch_inquiry_omit": {"branch_omit", "branch_inquiry_level", "rc_injective"},
+        "branch_inquiry_lower": {"branch_size_mono", "branch_index_level", "branch_uniform_choice",
+                                 "branch_negate", "branch_omit", "ro_total",
+                                 "rc_injective"},
+        "branch_inquiry_middle": {"branch_trace_control", "branch_product_contact", "branch_trace_match"},
+        "branch_inquiry_prices": {"branch_trace_sparse", "branch_inquiry_exact", "branch_inquiry_lower",
+                                  "branch_inquiry_full", "branch_inquiry_middle", "branch_inquiry_bit",
+                                  "branch_sparse_domain", "branch_inquiry_omit"},
+        "branch_inquiry_answers": {"branch_uniform_choice", "branch_height_definite", "branch_fiber_restrict",
+                                   "branch_change"},
+        "branch_inquiry_universal": {"branch_inquiry_labels", "branch_inquiry_supply", "branch_inquiry_full",
+                                     "branch_inquiry_answers"},
+        "branch_inquiry_default": {"branch_inquiry_support", "branch_inquiry_supply", "branch_change"},
+        "branch_inquiry_transfer": {"branch_inquiry_answers", "branch_inquiry_labels", "branch_uniform_choice",
+                                    "branch_height_definite", "branch_inquiry_default", "branch_sparse_domain",
+                                    "branch_inquiry_supply", "branch_inquiry_omit"},
+        "branch_inquiry_zero": {"branch_inquiry_answers", "roc_live"},
+        "branch_inquiry_identity": {"branch_inquiry_bit", "rc_cases"},
+        "branch_inquiry_extra": {"branch_height_tags", "branch_uniform_choice", "branch_height_definite",
+                                 "branch_table_test", "branch_change"},
+        "branch_inquiry_forward": {"branch_inquiry_identity", "branch_inquiry_exact", "branch_inquiry_lower",
+                                   "branch_inquiry_zero", "branch_inquiry_transfer", "branch_inquiry_universal",
+                                   "rc_cases"},
+        "branch_inquiry_reverse": {"branch_inquiry_universal", "branch_inquiry_extra", "branch_inquiry_exact",
+                                   "branch_inquiry_lower", "rpow_one"},
+        "branch_inquiry_joint": {"branch_trace_sparse", "branch_inquiry_exact", "branch_inquiry_prices",
+                                 "branch_inquiry_forward", "branch_inquiry_reverse", "branch_inquiry_cells",
+                                 "branch_inquiry_rows", "branch_inquiry_parents"},
+        "branch_inquiry_range": {"branch_sparse_domain", "branch_inquiry_rows", "branch_inquiry_cells",
+                                 "branch_trace_sharp"},
+        "branch_inquiry_predecessor": {"branch_count", "rc_cases"},
+        "branch_inquiry_width": {"branch_inquiry_range", "branch_inquiry_universal"},
+        "branch_inquiry_unit": {"rc_succ", "rc_null", "ra_origin"},
+        "branch_inquiry_necessary": {"branch_inquiry_unit", "branch_inquiry_range", "branch_inquiry_predecessor",
+                                     "branch_inquiry_identity", "branch_inquiry_exact", "branch_inquiry_lower",
+                                     "branch_prefix_order", "branch_inquiry_extra", "rpow_one"},
+        "branch_inquiry_families": {"branch_inquiry_necessary", "branch_inquiry_width"},
+        "branch_inquiry_return": {"branch_height_return", "branch_inquiry_families", "branch_height_cover",
+                                  "branch_inquiry_predecessor", "branch_inquiry_range", "branch_trace_sharp",
+                                  "branch_inquiry_prices", "branch_inquiry_joint", "branch_inquiry_exact",
+                                  "branch_inquiry_forward", "branch_inquiry_reverse"},
+        "branch_inquiry_records": {"branch_sparse_native", "branch_inquiry_range", "branch_identify",
+                                   "branch_change", "branch_insert", "branch_count",
+                                   "branch_index_level", "branch_last"},
+        "branch_inquiry_next": {"branch_cut_successor", "ro_total", "roc_next"},
+        "branch_inquiry_size": {"branch_count", "branch_inquiry_records", "branch_index_level",
+                                "branch_inquiry_next", "branch_depth_order", "branch_distinct_images",
+                                "branch_size_mono", "branch_change", "branch_wire_recode",
+                                "branch_scale_unique"},
+        "branch_inquiry_polynomial": {"rpow_total", "branch_scale_measure", "branch_inquiry_size",
+                                      "ro_strict"},
+        "branch_inquiry_gap": {"branch_inquiry_polynomial", "branch_scale_bound", "branch_scale_gap",
+                               "rpow_total", "branch_inquiry_predecessor", "branch_inquiry_range",
+                               "branch_inquiry_identity", "branch_inquiry_size", "branch_inquiry_exact",
+                               "branch_inquiry_lower"},
+        "branch_inquiry_separation": {"branch_inquiry_gap", "rc_succ", "rc_null",
+                                      "ra_origin"},
+        "branch_inquiry_measured": {"branch_inquiry_separation", "branch_inquiry_gap", "branch_inquiry_records",
+                                    "branch_scale_measure", "branch_inquiry_size"},
+        "branch_inquiry_filter": {"branch_inquiry_range", "branch_trace_sharp", "branch_restrict",
+                                  "branch_sparse_native", "branch_trace_flip", "branch_trace_definite"},
+        "branch_inquiry_halves": {"branch_inquiry_level"},
+        "branch_inquiry_join": {"branch_gate"},
+        "branch_inquiry_descend": {"branch_leaf_row", "branch_orientation", "branch_exchange",
+                                   "branch_two_halves", "branch_power_cancel", "branch_inquiry_halves",
+                                   "branch_inquiry_filter", "branch_inquiry_join"},
+        "branch_inquiry_complete": {"branch_inquiry_range", "branch_inquiry_labels", "branch_inquiry_level",
+                                    "branch_inquiry_filter", "branch_inquiry_join", "branch_inquiry_descend"},
+        "branch_inquiry_products": {"branch_inquiry_complete", "branch_inquiry_answers"},
+        "branch_inquiry_choice": {"branch_inquiry_size", "branch_inquiry_products", "branch_inquiry_separation"},
+        "branch_inquiry_encounter": {"branch_add", "branch_entry", "branch_unique",
+                                     "ap_coordinates", "ap_linear", "am_inverse",
+                                     "ap_add", "ap_swap", "ap_total"},
+        "branch_inquiry_triangle": {"branch_inquiry_encounter", "branch_unique"},
+        "complexity_return": {"branch_inquiry_control", "branch_inquiry_literal", "branch_inquiry_parents",
+                              "branch_inquiry_rows", "branch_inquiry_cells", "branch_inquiry_supply",
+                              "branch_inquiry_agreement", "branch_inquiry_support", "branch_inquiry_exact",
+                              "branch_inquiry_level", "branch_inquiry_full", "branch_inquiry_omit",
+                              "branch_inquiry_lower", "branch_inquiry_middle", "branch_inquiry_bit",
+                              "branch_inquiry_prices", "branch_inquiry_labels", "branch_inquiry_answers",
+                              "branch_inquiry_universal", "branch_inquiry_default", "branch_inquiry_transfer",
+                              "branch_inquiry_zero", "branch_inquiry_identity", "branch_inquiry_extra",
+                              "branch_inquiry_forward", "branch_inquiry_reverse", "branch_inquiry_joint",
+                              "branch_inquiry_range", "branch_inquiry_predecessor", "branch_inquiry_width",
+                              "branch_inquiry_unit", "branch_inquiry_necessary", "branch_inquiry_families",
+                              "branch_inquiry_return", "branch_inquiry_records", "branch_inquiry_next",
+                              "branch_inquiry_size", "branch_inquiry_polynomial", "branch_inquiry_gap",
+                              "branch_inquiry_separation", "branch_inquiry_measured", "branch_inquiry_filter",
+                              "branch_inquiry_halves", "branch_inquiry_join", "branch_inquiry_descend",
+                              "branch_inquiry_complete", "branch_inquiry_products", "branch_inquiry_choice",
+                              "branch_inquiry_encounter", "branch_inquiry_triangle",
+                              "branch_trace_common", "branch_trace_local", "branch_trace_factors",
                               "branch_trace_control", "branch_trace_points", "branch_trace_sparse",
                               "branch_trace_match", "branch_trace_count", "branch_trace_recover",
                               "branch_trace_flip", "branch_trace_reverse", "branch_trace_diagonal",
@@ -2687,6 +2876,17 @@ def validate(data, args, names):
                     "branch_trace_sharp", "branch_trace_decision"}
         require(not cone.intersection(NS + k for k in excluded),
                 "Row or product comparison assumes a selector or upper construction in " + name)
+    # Derive the available splits and compare answers before looking at
+    # the witness selection or the family schedule.
+    for name in ("branch_inquiry_control", "branch_inquiry_literal", "branch_inquiry_rows",
+                 "branch_inquiry_cells", "branch_inquiry_support", "branch_inquiry_supply",
+                 "branch_inquiry_exact", "branch_inquiry_middle"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_uniform_choice", "branch_scan_support", "branch_height_law",
+                    "branch_sparse_native", "branch_trace_sharp", "branch_trace_decision",
+                    "branch_inquiry_prices", "branch_inquiry_families", "branch_height_return"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Individual inquiry assumes a selection or family bound in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)

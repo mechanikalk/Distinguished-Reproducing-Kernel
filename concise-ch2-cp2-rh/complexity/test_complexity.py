@@ -2006,6 +2006,194 @@ class Boundary(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Changed conclusion"):
                     check.validate(self.change(root, 2, changed), self.args, self.names)
 
+    def test_proposed_names_reduce_to_marks_before_witness_choice(self):
+        for name in ("branch_inquiry_control", "branch_inquiry_literal", "branch_inquiry_rows",
+                     "branch_inquiry_cells", "branch_inquiry_support", "branch_inquiry_supply",
+                     "branch_inquiry_exact", "branch_inquiry_middle"):
+            cone = check.lock.closure(self.data, check.NS + name)
+            for rule in ("branch_uniform_choice", "branch_scan_support", "branch_height_law",
+                         "branch_sparse_native", "branch_trace_sharp", "branch_trace_decision",
+                         "branch_inquiry_prices", "branch_inquiry_families", "branch_height_return"):
+                self.assertNotIn(check.NS + rule, cone)
+        for rule in ("branch_trace_definite", "views_reverse", "views_row", "views_through_column",
+                     "views_transpose"):
+            self.check_missing_link("branch_inquiry_control", rule)
+        for rule in ("branch_inquiry_control", "branch_row_cases", "branch_trace_control",
+                     "views_through"):
+            self.check_missing_link("branch_inquiry_literal", rule)
+        self.check_missing_link("branch_inquiry_rows", "branch_inquiry_literal")
+        for rule in ("branch_product_contact", "branch_trace_control", "branch_trace_definite"):
+            self.check_missing_link("branch_inquiry_cells", rule)
+
+    def test_fixed_support_and_adaptive_paths_agree_on_every_request(self):
+        for rule in ("branch_bounds", "branch_cut_successor", "branch_delete", "branch_gate",
+                     "branch_table_test", "rc_cases", "rc_induct", "ro_total"):
+            self.check_missing_link("branch_inquiry_supply", rule)
+        for rule in ("branch_bounds", "branch_change", "branch_extend_support",
+                     "branch_inquiry_agreement"):
+            self.check_missing_link("branch_inquiry_support", rule)
+        for rule in ("branch_inquiry_supply", "branch_inquiry_support"):
+            self.check_missing_link("branch_inquiry_exact", rule)
+
+    def test_width_comparison_removes_exactly_one_parent(self):
+        for rule in ("branch_change", "branch_negate", "branch_table_test"):
+            self.check_missing_link("branch_inquiry_level", rule)
+        for rule in ("branch_index_level", "branch_inquiry_level", "branch_power_cancel"):
+            self.check_missing_link("branch_inquiry_full", rule)
+        for rule in ("branch_inquiry_level", "branch_omit", "rc_injective"):
+            self.check_missing_link("branch_inquiry_omit", rule)
+        for rule in ("branch_index_level", "branch_negate", "branch_omit", "branch_size_mono",
+                     "branch_uniform_choice", "rc_injective", "ro_total"):
+            self.check_missing_link("branch_inquiry_lower", rule)
+
+    def test_answer_only_and_failure_reporting_have_distinct_requirements(self):
+        for rule in ("branch_product_contact", "branch_trace_control", "branch_trace_match"):
+            self.check_missing_link("branch_inquiry_middle", rule)
+        for rule in ("branch_inquiry_bit", "branch_inquiry_exact", "branch_inquiry_full",
+                     "branch_inquiry_lower", "branch_inquiry_middle", "branch_inquiry_omit",
+                     "branch_sparse_domain", "branch_trace_sparse"):
+            self.check_missing_link("branch_inquiry_prices", rule)
+
+    def test_an_empty_input_witness_supplies_its_own_cover(self):
+        for rule in ("branch_change", "branch_fiber_restrict", "branch_height_definite",
+                     "branch_uniform_choice"):
+            self.check_missing_link("branch_inquiry_answers", rule)
+        for rule in ("branch_inquiry_answers", "branch_inquiry_full", "branch_inquiry_labels",
+                     "branch_inquiry_supply"):
+            self.check_missing_link("branch_inquiry_universal", rule)
+        for rule in ("branch_change", "branch_inquiry_supply", "branch_inquiry_support"):
+            self.check_missing_link("branch_inquiry_default", rule)
+        for rule in ("branch_height_definite", "branch_inquiry_answers", "branch_inquiry_default",
+                     "branch_inquiry_labels", "branch_inquiry_omit", "branch_inquiry_supply",
+                     "branch_sparse_domain", "branch_uniform_choice"):
+            self.check_missing_link("branch_inquiry_transfer", rule)
+
+    def test_constant_checks_and_the_two_internal_tasks(self):
+        for rule in ("branch_inquiry_answers", "roc_live"):
+            self.check_missing_link("branch_inquiry_zero", rule)
+        for rule in ("branch_inquiry_bit", "rc_cases"):
+            self.check_missing_link("branch_inquiry_identity", rule)
+        for rule in ("branch_change", "branch_height_definite", "branch_height_tags",
+                     "branch_table_test", "branch_uniform_choice"):
+            self.check_missing_link("branch_inquiry_extra", rule)
+
+    def test_the_two_implications_have_separate_proofs(self):
+        for rule in ("branch_inquiry_exact", "branch_inquiry_identity", "branch_inquiry_lower",
+                     "branch_inquiry_transfer", "branch_inquiry_universal", "branch_inquiry_zero",
+                     "rc_cases"):
+            self.check_missing_link("branch_inquiry_forward", rule)
+        for rule in ("branch_inquiry_exact", "branch_inquiry_extra", "branch_inquiry_lower",
+                     "branch_inquiry_universal", "rpow_one"):
+            self.check_missing_link("branch_inquiry_reverse", rule)
+        for rule in ("branch_inquiry_cells", "branch_inquiry_exact", "branch_inquiry_forward",
+                     "branch_inquiry_parents", "branch_inquiry_prices", "branch_inquiry_reverse",
+                     "branch_inquiry_rows", "branch_trace_sparse"):
+            self.check_missing_link("branch_inquiry_joint", rule)
+
+    def test_a_fresh_product_at_each_question_preserves_every_split(self):
+        for rule in ("branch_inquiry_cells", "branch_inquiry_rows", "branch_sparse_domain",
+                     "branch_trace_sharp"):
+            self.check_missing_link("branch_inquiry_range", rule)
+        for rule in ("branch_count", "rc_cases"):
+            self.check_missing_link("branch_inquiry_predecessor", rule)
+        for rule in ("branch_inquiry_range", "branch_inquiry_universal"):
+            self.check_missing_link("branch_inquiry_width", rule)
+        for rule in ("ra_origin", "rc_null", "rc_succ"):
+            self.check_missing_link("branch_inquiry_unit", rule)
+
+    def test_the_unit_family_forces_one_schedule_at_all_levels(self):
+        for rule in ("branch_inquiry_exact", "branch_inquiry_extra", "branch_inquiry_identity",
+                     "branch_inquiry_lower", "branch_inquiry_predecessor", "branch_inquiry_range",
+                     "branch_inquiry_unit", "branch_prefix_order", "rpow_one"):
+            self.check_missing_link("branch_inquiry_necessary", rule)
+        for rule in ("branch_inquiry_necessary", "branch_inquiry_width"):
+            self.check_missing_link("branch_inquiry_families", rule)
+        for rule in ("branch_height_cover", "branch_height_return", "branch_inquiry_exact",
+                     "branch_inquiry_families", "branch_inquiry_forward", "branch_inquiry_joint",
+                     "branch_inquiry_predecessor", "branch_inquiry_prices", "branch_inquiry_range",
+                     "branch_inquiry_reverse", "branch_trace_sharp"):
+            self.check_missing_link("branch_inquiry_return", rule)
+
+    def test_contact_size_counts_one_blank_and_all_distinct_parents(self):
+        for rule in ("branch_change", "branch_count", "branch_identify", "branch_index_level",
+                     "branch_inquiry_range", "branch_insert", "branch_last", "branch_sparse_native"):
+            self.check_missing_link("branch_inquiry_records", rule)
+        for rule in ("branch_cut_successor", "ro_total", "roc_next"):
+            self.check_missing_link("branch_inquiry_next", rule)
+        for rule in ("branch_change", "branch_count", "branch_depth_order", "branch_distinct_images",
+                     "branch_index_level", "branch_inquiry_next", "branch_inquiry_records",
+                     "branch_scale_unique", "branch_size_mono", "branch_wire_recode"):
+            self.check_missing_link("branch_inquiry_size", rule)
+
+    def test_the_failing_level_uses_the_measured_record_width(self):
+        for rule in ("branch_inquiry_size", "branch_scale_measure", "ro_strict", "rpow_total"):
+            self.check_missing_link("branch_inquiry_polynomial", rule)
+        for rule in ("branch_inquiry_exact", "branch_inquiry_identity", "branch_inquiry_lower",
+                     "branch_inquiry_polynomial", "branch_inquiry_predecessor", "branch_inquiry_range",
+                     "branch_inquiry_size", "branch_scale_bound", "branch_scale_gap", "rpow_total"):
+            self.check_missing_link("branch_inquiry_gap", rule)
+        for rule in ("branch_inquiry_gap", "ra_origin", "rc_null", "rc_succ"):
+            self.check_missing_link("branch_inquiry_separation", rule)
+        for rule in ("branch_inquiry_gap", "branch_inquiry_records", "branch_inquiry_separation",
+                     "branch_inquiry_size", "branch_scale_measure"):
+            self.check_missing_link("branch_inquiry_measured", rule)
+
+    def test_the_two_orders_are_available_on_each_recovered_part(self):
+        for rule in ("branch_inquiry_range", "branch_restrict", "branch_sparse_native",
+                     "branch_trace_definite", "branch_trace_flip", "branch_trace_sharp"):
+            self.check_missing_link("branch_inquiry_filter", rule)
+        self.check_missing_link("branch_inquiry_halves", "branch_inquiry_level")
+        self.check_missing_link("branch_inquiry_join", "branch_gate")
+
+    def test_the_path_uses_one_definite_product_entry_per_split(self):
+        for rule in ("branch_exchange", "branch_inquiry_filter", "branch_inquiry_halves",
+                     "branch_inquiry_join", "branch_leaf_row", "branch_orientation",
+                     "branch_power_cancel", "branch_two_halves"):
+            self.check_missing_link("branch_inquiry_descend", rule)
+        for rule in ("branch_inquiry_descend", "branch_inquiry_filter", "branch_inquiry_join",
+                     "branch_inquiry_labels", "branch_inquiry_level", "branch_inquiry_range"):
+            self.check_missing_link("branch_inquiry_complete", rule)
+        for rule in ("branch_inquiry_answers", "branch_inquiry_complete"):
+            self.check_missing_link("branch_inquiry_products", rule)
+
+    def test_both_limits_hold_for_the_same_measurement(self):
+        for rule in ("branch_inquiry_products", "branch_inquiry_separation", "branch_inquiry_size"):
+            self.check_missing_link("branch_inquiry_choice", rule)
+
+    def test_the_unit_supplies_a_triangle_and_excludes_a_fourth_row(self):
+        for rule in ("am_inverse", "ap_add", "ap_coordinates", "ap_linear", "ap_swap", "ap_total",
+                     "branch_add", "branch_entry", "branch_unique"):
+            self.check_missing_link("branch_inquiry_encounter", rule)
+        for rule in ("branch_inquiry_encounter", "branch_unique"):
+            self.check_missing_link("branch_inquiry_triangle", rule)
+        for name in ("branch_inquiry_parents", "branch_inquiry_bit",
+                     "branch_inquiry_labels", "branch_inquiry_return", "branch_inquiry_measured",
+                     "branch_inquiry_choice", "branch_inquiry_triangle"):
+            self.check_missing_link("complexity_return", name)
+
+    def test_inquiry_conclusions_cannot_be_promoted_to_premises(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"readsParents\s+d\s+R\s+C\s+\(rowTests",
+                            r"readsParents\s+d\s+R\s+C\s+\(cellTests",
+                            r"delivers\s+C\s+J\s+h\s+L\s+↔\s+plan",
+                            r"apartPoints\s+d\s+R\s+\(returnRow",
+                            r"rowLaw\s+d\s+R\s+C\s+W\s+Y",
+                            r"verificationLaw\s+t\s+d\s+R\s+C",
+                            r"comparisonLaw\s+t\s+d\s+R\s+C",
+                            r"contactSame\s+t\s+L\s+↔\s+primitiveScale",
+                            r"contactSame\s+t\s+L\s+↔\s+primitiveSame",
+                            r"contactSize\s+t\s+R\s+n\s+\w+\s+↔\s+Concise\.NativeIncidenceDiagram\.LocalBook\.SameRow",
+                            r"exceeds\s+t\s+R\s+B",
+                            r"productTests\s+d\s+R\s+fun\s+F\s+=>\s+∃",
+                            r"byDepth\s+productMake",
+                            r"byDepth\s+productDecide",
+                            r"triangle\s+x\s+y\s+z",
+                            r"passesTo\s+t\s+L\s+contactMake\s+contactCheck\s+↔"):
+                changed, count = re.subn(pattern, r"False → \g<0>", self.data[root][2], count=1)
+                self.assertEqual(count, 1)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

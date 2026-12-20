@@ -1,4 +1,4 @@
-import BranchTraceReturn
+import BranchInquiryTriangle
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -4581,6 +4581,122 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
          ∀ F G, C F → C G → (Z F i j ↔ Z G i j) → (finds d R F ↔ finds d R G)
        let decidesBy := fun d R C h =>
          ∃ k W i j, ¬ ro_less Q e o h k ∧ productLayers d R C k W ∧ readsExistence d R C W i j
+       let readsParents := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (J : (((X → X → Prop) → Prop) → Prop) → Prop) =>
+         (∀ B, J B → (∀ F, C F → B F ∨ ¬ B F) ∧ ∃ A, level d R A ∧
+           ∀ F G, C F → C G → (F A ↔ G A) → (B F ↔ B G)) ∧
+         ∀ A, level d R A → ∃ B, J B ∧ ∀ F, C F → (B F ↔ F A)
+       let inquiries := fun (C : ((X → X → Prop) → Prop) → Prop)
+           (J : (((X → X → Prop) → Prop) → Prop) → Prop) h V =>
+         ∀ P : X → (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+           (∀ i T, rc_count Q e o i → P i (fun _ => T)) →
+           (∀ i j B Y Z W, rc_count Q e o i → IntrinsicSum Q i e j → J B → P i Y → P i Z →
+             (∀ F, C F → (B F → equal (W F) (Y F)) ∧ (¬ B F → equal (W F) (Z F))) →
+             P j W) → P h V
+       let agreeable := fun (L : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop) F T =>
+         ∀ U, equal T U → L F U
+       let delivers := fun C J h L => ∃ V, inquiries C J h V ∧ ∀ F, C F → agreeable L F (V F)
+       let plan := fun d R (C : ((X → X → Prop) → Prop) → Prop) h L =>
+         ∃ H k T, binary d R H ∧ (∀ A, H A → level d R A) ∧ rc_count Q e o k ∧
+           ¬ ro_less Q e o h k ∧ indexed k H ∧
+           (∀ F, C F → (∀ A, H A → ¬ F A) → agreeable L F T) ∧
+           ∀ A, H A → ∃ U, ∀ F, C F → F A → agreeable L F U
+       let cellTests := fun (W Y : ((X → X → Prop) → Prop) → X → X → Prop)
+           (B : ((X → X → Prop) → Prop) → Prop) =>
+         ∃ u v, (∀ F, B F ↔ W F u v) ∨ (∀ F, B F ↔ Y F u v)
+       let rowTests := fun (W Y : ((X → X → Prop) → Prop) → X → X → Prop) i j
+           (B : ((X → X → Prop) → Prop) → Prop) =>
+         ∃ x, ∀ F, B F ↔ matchAt W Y i j F x
+       let markTests := fun d R (B : ((X → X → Prop) → Prop) → Prop) =>
+         ∃ A, level d R A ∧ ∀ F, B F ↔ F A
+       let unitRow := fun x (T : X → X → Prop) => ∀ u v, T u v ↔ Q x v
+       let returnRow := fun W Y i j F T => ∀ x, matchAt W Y i j F x → unitRow x T
+       let returnBit := fun d R F (T : X → X → Prop) => T e e ↔ finds d R F
+       let exactRow := fun d R W Y i j F T => returnRow W Y i j F T ∧ (¬ finds d R F → blank T)
+       let silentSupport := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           h (V : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∃ H k, binary d R H ∧ (∀ A, H A → level d R A) ∧ rc_count Q e o k ∧
+           ¬ ro_less Q e o h k ∧ indexed k H ∧
+           (∀ F, C F → (∀ A, H A → ¬ F A) → equal (V off) (V F)) ∧
+           ∀ A, level d R A → ∀ F, C F → F A → equal (V (point A)) (V F)
+       let answersAt := fun d R (C : ((X → X → Prop) → Prop) → Prop) L =>
+         ∀ A, level d R A → ∃ T, ∀ F, C F → F A → agreeable L F T
+       let misses := fun d R (C : ((X → X → Prop) → Prop) → Prop) L =>
+         ∃ T, ∀ F, C F → ¬ finds d R F → agreeable L F T
+       let apartOff := fun d R L =>
+         ∀ A, level d R A → ∀ T, agreeable L off T → ¬ agreeable L (point A) T
+       let apartPoints := fun d R L =>
+         ∀ A B, level d R A → level d R B → ∀ T,
+           agreeable L (point A) T → agreeable L (point B) T → equal A B
+       let rowLaw := fun d R C W Y i j J p =>
+         ∀ h, rc_count Q e o h →
+           (delivers C J h (returnRow W Y i j) ↔ ¬ ro_less Q e o h p) ∧
+           (delivers C J h (exactRow d R W Y i j) ↔ ¬ ro_less Q e o h d) ∧
+           (delivers C J h (returnBit d R) ↔ ¬ ro_less Q e o h d)
+       let soluble := fun d R (L : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop) =>
+         ∀ F, binary d R F → ∃ T, ∀ G, binary d R G → sameOn d R F G → agreeable L G T
+       let markedBit := fun (B : ((X → X → Prop) → Prop) → Prop) F (U : X → X → Prop) =>
+         U e e ↔ B F
+       let candidate := fun m S (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop) F T =>
+         level m S T ∧ (finds m S (V F) → V F T)
+       let verification := fun C J h m S
+           (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop) =>
+         ∀ T, level m S T → delivers C J h (markedBit (fun F => V F T))
+       let construction := fun C J h m S V => delivers C J h (candidate m S V)
+       let decision := fun C J h m S V => delivers C J h (markedBit (fun F => finds m S (V F)))
+       let tasks := fun t d R
+           (P : X → (X → X → Prop) → (((X → X → Prop) → Prop) → (X → X → Prop) → Prop) → Prop) =>
+         ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S → ∀ V, legal d R m S V → P m S V
+       let identityTask := fun (F : (X → X → Prop) → Prop) => F
+       let extraTask := fun d R A F B => equal A B ∨ ¬ finds d R F
+       let verificationLaw := fun t d R C J p =>
+         ∀ h, rc_count Q e o h →
+           (tasks t d R (fun m S V => verification C J h m S V → construction C J h m S V) ↔
+              SameRow Q h o ∨ ¬ ro_less Q e o h p) ∧
+           (tasks t d R (fun m S V => verification C J h m S V → decision C J h m S V) ↔
+              SameRow Q h o ∨ ¬ ro_less Q e o h d)
+       let comparisonLaw := fun t d R C J =>
+         ∀ h, rc_count Q e o h →
+           (tasks t d R (fun m S V => construction C J h m S V → verification C J h m S V) ↔
+             ¬ ro_less Q e o h d) ∧
+           (tasks t d R (fun m S V => construction C J h m S V ↔ verification C J h m S V) ↔
+             ¬ ro_less Q e o h d)
+       let inquiryLaw := fun t d R C W Y i j J p =>
+         readsParents d R C J ∧ (∀ h, rc_count Q e o h → ∀ L, delivers C J h L ↔ plan d R C h L) ∧
+         rowLaw d R C W Y i j J p ∧ verificationLaw t d R C J p ∧ comparisonLaw t d R C J
+       let allTests := fun d R B =>
+         ∃ W Y i j, takes d R (oneSource d R) W ∧ takes d R (oneSource d R) Y ∧
+           productAt d R (oneSource d R) W Y i j ∧ (rowTests W Y i j B ∨ cellTests W Y B)
+       let contactCheck := fun d R m S V h => verification (oneSource d R) (allTests d R) h m S V
+       let contactMake := fun d R m S V h => construction (oneSource d R) (allTests d R) h m S V
+       let contactDecide := fun d R m S V h => decision (oneSource d R) (allTests d R) h m S V
+       let contactBase := fun d R =>
+         basic d R (oneSource d R) ∧ (∀ F, oneSource d R F → binary d R F) ∧
+         (∀ F, oneSource d R F → sparse d R F) ∧ readsParents d R (oneSource d R) (allTests d R)
+       let atScale := fun t L P H => ∃ B, generated L B ∧ works t P (byDepth H) B
+       let passesTo := fun t L H K => ∀ P, atScale t L P H → atScale t L P K
+       let contactSame := fun t L =>
+         ∀ P, atScale t L P contactMake ↔ atScale t L P contactCheck
+       let contactRecords := fun d R T => level d R T ∨ equal (fun _ _ => ¬ Q e e) T
+       let contactSize := fun t R n r =>
+         ∃ d, rpow_at Q e o t n d ∧ width t (injects (contactRecords d R)) r
+       let exceeds := fun t R (B : X → X → X → Prop) =>
+         ∃ n d p j, rpow_at Q e o t n d ∧ rc_count Q e o p ∧ IntrinsicSum Q p e d ∧
+           IntrinsicSum Q n e j ∧ contactSize t R n j ∧
+           legal d R d R identityTask ∧ contactCheck d R d R identityTask e ∧
+           ∀ k h, rc_count Q e o k → rc_count Q e o h → B n k h →
+             ro_less Q e o k p ∧ ¬ contactMake d R d R identityTask k ∧
+               ¬ contactDecide d R d R identityTask k
+       let productTests := fun d R (B : ((X → X → Prop) → Prop) → Prop) =>
+         (∀ F, oneSource d R F → B F ∨ ¬ B F) ∧
+         ∃ W j, Contact.A Q e j ∧ takes d R (oneSource d R) W ∧
+           takes d R (oneSource d R) (fun F => flip (W F)) ∧
+           ∀ F, oneSource d R F → (diag (W F) e j ↔ B F) ∧ (diag (flip (W F)) e j ↔ B F)
+       let productCheck := fun d R m S V h => verification (oneSource d R) (productTests d R) h m S V
+       let productMake := fun d R m S V h => construction (oneSource d R) (productTests d R) h m S V
+       let productDecide := fun d R m S V h => decision (oneSource d R) (productTests d R) h m S V
+       let triangle := fun x y z => Q x y ∧ Q x z ∧ Q y z ∧
+         ¬ SameRow Q x y ∧ ¬ SameRow Q x z ∧ ¬ SameRow Q y z
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -5764,7 +5880,212 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
                 (∀ h, rc_count Q e o h → (decidesBy d R C h ↔ ¬ ro_less Q e o h n ∨
                   (¬ ro_less Q e o h e ∧ ∀ F, C F → oneSource d R F))) ∧
                 ∀ W Y i k, takes d R C W → takes d R C Y → productAt d R C W Y i k →
-                  indexedRows d (matched C W Y i k) ∧ recoverAt d R C W Y i k)) ∧
+                  indexedRows d (matched C W Y i k) ∧ recoverAt d R C W Y i k) ∧
+       (∀ d R C W Y, basic d R C → (∀ F, C F → binary d R F) →
+          takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+            ∀ x, ∃ A, level d R A ∧ ∀ F, C F → matchAt W Y i j F x → F A) ∧
+       (∀ d R C W Y, basic d R C → (∀ F, C F → binary d R F) →
+          takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+            ∀ x, ∃ A, level d R A ∧ ((∀ F, C F → ¬ matchAt W Y i j F x) ∨
+              ∀ F, C F → (matchAt W Y i j F x ↔ F A))) ∧
+       (∀ d R C, (∀ F, C F → binary d R F) → readsParents d R C (markTests d R)) ∧
+       (∀ d R C W Y, basic d R C → (∀ F, C F → binary d R F) →
+          takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+            readsParents d R C (rowTests W Y i j)) ∧
+       (∀ d R C W Y, basic d R C → (∀ F, C F → binary d R F) →
+          takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+            readsParents d R C (cellTests W Y)) ∧
+       (∀ d R C J, (∀ F, C F → binary d R F) → readsParents d R C J →
+          ∀ h, rc_count Q e o h → ∀ L, plan d R C h L → delivers C J h L) ∧
+       (∀ d R C J, readsParents d R C J → ∀ h V, inquiries C J h V →
+          ∀ F G, C F → C G → sameOn d R F G → equal (V F) (V G)) ∧
+       (∀ d R C J, basic d R C → (∀ F, C F → binary d R F) →
+          (∀ F, C F → sparse d R F) → readsParents d R C J →
+          ∀ h V, inquiries C J h V → silentSupport d R C h V) ∧
+       (∀ d R C J, basic d R C → (∀ F, C F → binary d R F) →
+          (∀ F, C F → sparse d R F) → readsParents d R C J →
+          ∀ h, rc_count Q e o h → ∀ L, delivers C J h L ↔ plan d R C h L) ∧
+       (∀ d R, binary d R (level d R) ∧ ∀ A, level d R A →
+          binary d R (fun B => level d R B ∧ ¬ equal A B)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C h L, answersAt d R C L → misses d R C L →
+            ¬ ro_less Q e o h d → plan d R C h L) ∧
+       (∀ t n d p, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          IntrinsicSum Q p e d → ∀ R C, (∀ F, C F → binary d R F) →
+          ∀ h L, answersAt d R C L → ¬ ro_less Q e o h p →
+            ∀ A T, level d R A → (∀ F, C F → F A → agreeable L F T) →
+            (∀ F, C F → ¬ finds d R F → agreeable L F T) → plan d R C h L) ∧
+       (∀ t n d p, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d → ∀ R, SameViews Q R →
+          ∀ C, basic d R C → ∀ h L, rc_count Q e o h → plan d R C h L →
+            (apartOff d R L → ¬ ro_less Q e o h d) ∧
+            (apartPoints d R L → ¬ ro_less Q e o h p)) ∧
+       (∀ d R C W Y, basic d R C → (∀ F, C F → binary d R F) →
+          takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+            answersAt d R C (exactRow d R W Y i j) ∧ misses d R C (exactRow d R W Y i j) ∧
+            apartOff d R (exactRow d R W Y i j) ∧ apartPoints d R (returnRow W Y i j)) ∧
+       (∀ d R C, answersAt d R C (returnBit d R) ∧ misses d R C (returnBit d R) ∧
+          apartOff d R (returnBit d R)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C W Y, basic d R C → (∀ F, C F → binary d R F) →
+            takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+              ∀ p, rc_count Q e o p → IntrinsicSum Q p e d →
+              ∀ J, readsParents d R C J → rowLaw d R C W Y i j J p) ∧
+       (∀ d R C, basic d R C → (∀ F, C F → binary d R F) →
+          (∀ F, C F → sparse d R F) → ∀ L, soluble d R L →
+            answersAt d R C L ∧ misses d R C L) ∧
+       (∀ t a m, IntrinsicSum Q e e t → rpow_at Q e o t a m →
+          ∀ S, SameViews Q S → ∀ d R V, legal d R m S V →
+            soluble d R (candidate m S V) ∧
+            soluble d R (markedBit (fun F => finds m S (V F))) ∧
+            ∀ T, level m S T → soluble d R (markedBit (fun F => V F T))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C J, basic d R C → (∀ F, C F → binary d R F) →
+          (∀ F, C F → sparse d R F) → readsParents d R C J →
+            ∀ h, rc_count Q e o h → ¬ ro_less Q e o h d →
+              tasks t d R (fun m S V => verification C J h m S V ∧
+                construction C J h m S V ∧ decision C J h m S V)) ∧
+       (∀ d R C J, basic d R C → (∀ F, C F → binary d R F) →
+          (∀ F, C F → sparse d R F) → readsParents d R C J → ∀ h, rc_count Q e o h →
+          ∀ m S V, legal d R m S V → verification C J h m S V →
+            answersAt d R C (candidate m S V) → finds m S (V off) → construction C J h m S V) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C J, basic d R C → (∀ F, C F → binary d R F) →
+          (∀ F, C F → sparse d R F) → readsParents d R C J →
+            ∀ p, IntrinsicSum Q p e d → ∀ h, rc_count Q e o h → ¬ ro_less Q e o h p →
+              tasks t d R (fun m S V => verification C J h m S V → construction C J h m S V)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ d R C J, basic d R C → (∀ F, C F → binary d R F) →
+          ∀ h, SameRow Q h o → tasks t d R (fun m S V => verification C J h m S V →
+            construction C J h m S V ∧ decision C J h m S V)) ∧
+       (∀ d R C J, (∀ F, C F → binary d R F) → readsParents d R C J →
+          legal d R d R identityTask ∧
+          (∀ h, rc_count Q e o h → ¬ SameRow Q h o → verification C J h d R identityTask) ∧
+          apartPoints d R (candidate d R identityTask) ∧
+          apartOff d R (markedBit (fun F => finds d R (identityTask F)))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∃ A B, level t Q A ∧ level t Q B ∧ ¬ equal A B ∧
+            legal d R t Q (extraTask d R A) ∧
+            (∀ C J h, rc_count Q e o h → construction C J h t Q (extraTask d R A)) ∧
+            apartOff d R (markedBit (fun F => extraTask d R A F B))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C J, basic d R C → (∀ F, C F → binary d R F) →
+          (∀ F, C F → sparse d R F) → readsParents d R C J →
+            ∀ p, rc_count Q e o p → IntrinsicSum Q p e d → verificationLaw t d R C J p) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C J, basic d R C → (∀ F, C F → binary d R F) →
+          (∀ F, C F → sparse d R F) → readsParents d R C J →
+            ∀ p, rc_count Q e o p → IntrinsicSum Q p e d → comparisonLaw t d R C J) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C W Y, basic d R C → (∀ F, C F → binary d R F) →
+            takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+              ∀ p, rc_count Q e o p → IntrinsicSum Q p e d →
+                inquiryLaw t d R C W Y i j (cellTests W Y) p ∧
+                inquiryLaw t d R C W Y i j (rowTests W Y i j) p ∧
+                inquiryLaw t d R C W Y i j (markTests d R) p) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → contactBase d R) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∃ p, rc_count Q e o p ∧ IntrinsicSum Q p e d) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ B, coversDepth t B → ∀ P,
+          works t P (byDepth contactCheck) B ∧ works t P (byDepth contactMake) B ∧
+            works t P (byDepth contactDecide) B) ∧
+       (∀ t L H K, passesTo t L H K →
+          ∃ B, generated L B ∧ works t (fun _ d R _ m S V => H d R m S V e) (byDepth K) B) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ L,
+          (passesTo t L contactCheck contactMake → primitiveScale t L) ∧
+          (passesTo t L contactCheck contactDecide → primitiveScale t L) ∧
+          (passesTo t L contactMake contactCheck → primitiveScale t L)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ L,
+          (passesTo t L contactCheck contactMake ↔ primitiveScale t L) ∧
+          (passesTo t L contactCheck contactDecide ↔ primitiveScale t L) ∧
+          (passesTo t L contactMake contactCheck ↔ primitiveScale t L) ∧
+          (contactSame t L ↔ primitiveScale t L)) ∧
+       (∃ t, IntrinsicSum Q e e t ∧
+          (∀ n d, rpow_at Q e o t n d → ∃ p, rc_count Q e o p ∧ IntrinsicSum Q p e d ∧
+            ∀ R, SameViews Q R → ∃ j, Contact.A Q e j ∧ bothOrders d R (oneSource d R) j ∧
+              inquiryLaw t d R (oneSource d R) (raw d R) (fun F => flip (raw d R F)) e j (allTests d R) p ∧
+              inquiryLaw t d R (oneSource d R) (raw d R) (fun F => flip (raw d R F)) e j
+                (rowTests (raw d R) (fun F => flip (raw d R F)) e j) p) ∧
+          (∀ R, SameViews Q R → ∀ L,
+            (contactSame t L ↔ coversWidth t R L) ∧
+            (passesTo t L contactCheck contactMake ↔ coversWidth t R L) ∧
+            (passesTo t L contactMake contactCheck ↔ coversWidth t R L) ∧
+            (passesTo t L contactCheck contactDecide ↔ coversWidth t R L) ∧
+            (contactSame t L ↔ primitiveSame t L)) ∧
+          ∀ R, SameViews Q R → ¬ contactSame t (computed (parentSize t R)) ∧
+            contactSame t (computed (inputSize t R))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            (∀ F G, oneSource d R F → oneSource d R G →
+              (equal (raw d R F) (raw d R G) ↔ sameOn d R F G)) ∧
+            (∀ T, contactRecords d R T ↔ ∃ F, oneSource d R F ∧ equal (raw d R F) T) ∧
+            ∀ m, IntrinsicSum Q d e m → indexed m (contactRecords d R)) ∧
+       (∀ a b c, rc_count Q e o a → IntrinsicSum Q a e b → rc_count Q e o c →
+          (¬ ro_less Q e o c b ↔ ro_less Q e o a c)) ∧
+       (∀ t n d j, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q n e j →
+          ∀ R, SameViews Q R → ∀ r, contactSize t R n r ↔ SameRow Q r j) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R → ∀ B,
+          generated (computed (contactSize t R)) B → generated (computed (parentSize t R)) B) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R → ∀ B,
+          generated (computed (contactSize t R)) B → exceeds t R B) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R →
+          ∃ P, atScale t (computed (contactSize t R)) P contactCheck ∧
+            ¬ atScale t (computed (contactSize t R)) P contactMake ∧
+            ¬ atScale t (computed (contactSize t R)) P contactDecide) ∧
+       (∃ t, IntrinsicSum Q e e t ∧
+          ∀ R, SameViews Q R →
+            (∀ n d, rpow_at Q e o t n d → ∃ j m, IntrinsicSum Q n e j ∧ IntrinsicSum Q d e m ∧
+              indexed m (contactRecords d R) ∧
+              (∀ F G, oneSource d R F → oneSource d R G →
+                (equal (raw d R F) (raw d R G) ↔ sameOn d R F G)) ∧
+              (∀ T, contactRecords d R T ↔ ∃ F, oneSource d R F ∧ equal (raw d R F) T) ∧
+              ∀ k, (parentSize t R n k ↔ SameRow Q k n) ∧ (contactSize t R n k ↔ SameRow Q k j)) ∧
+            (∀ B, generated (computed (contactSize t R)) B → exceeds t R B) ∧
+            (∃ P, atScale t (computed (contactSize t R)) P contactCheck ∧
+              ¬ atScale t (computed (contactSize t R)) P contactMake ∧
+              ¬ atScale t (computed (contactSize t R)) P contactDecide) ∧
+            ¬ contactSame t (computed (contactSize t R))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ H, binary d R H → productTests d R (fun F => ∃ A, level d R A ∧ H A ∧ F A)) ∧
+       (∀ d R l A k S T, binary d R (level l A) →
+          (∀ U, (level l A U ↔ level k S U ∨ level k T U) ∧
+            (level k S U → ¬ level k T U)) →
+          binary d R (level k S) ∧ binary d R (level k T)) ∧
+       (∀ d R i j B (L : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop), rc_count Q e o i → IntrinsicSum Q i e j → productTests d R B →
+          delivers (oneSource d R) (productTests d R) i (fun F T => B F → L F T) →
+          delivers (oneSource d R) (productTests d R) i (fun F T => ¬ B F → L F T) →
+          delivers (oneSource d R) (productTests d R) j L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ L, answersAt d R (oneSource d R) L →
+            ∀ i b, rpow_at Q e o t i b → ∀ S, SameViews Q S →
+              (∀ U, level b S U → level d R U) → binary d R (level b S) →
+              delivers (oneSource d R) (productTests d R) i (fun F T => finds b S F → L F T)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ j, IntrinsicSum Q n e j → ∀ L, soluble d R L →
+              delivers (oneSource d R) (productTests d R) j L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ j, IntrinsicSum Q n e j →
+              tasks t d R (fun m S V => productCheck d R m S V j ∧
+                productMake d R m S V j ∧ productDecide d R m S V j)) ∧
+       (∃ t, IntrinsicSum Q e e t ∧ ∀ R, SameViews Q R →
+          (∃ P, atScale t (computed (contactSize t R)) P contactCheck ∧
+            ¬ atScale t (computed (contactSize t R)) P contactMake ∧
+            ¬ atScale t (computed (contactSize t R)) P contactDecide) ∧
+          (∀ P, works t P (byDepth productCheck) (baseBudget (contactSize t R)) ∧
+            works t P (byDepth productMake) (baseBudget (contactSize t R)) ∧
+            works t P (byDepth productDecide) (baseBudget (contactSize t R))) ∧
+          ∀ P, atScale t (computed (contactSize t R)) P productCheck ∧
+            atScale t (computed (contactSize t R)) P productMake ∧
+            atScale t (computed (contactSize t R)) P productDecide) ∧
+       (∀ x, IntrinsicSum Q e e x → ∃ y z, triangle x y z) ∧
+       (∃ x, IntrinsicSum Q e e x ∧ (∃ y z, triangle x y z) ∧
+          ∀ a b c, triangle a b c →
+            (¬ ∃ u, Q a u ∧ Q b u ∧ Q c u) ∧
+            ∀ B : X → Prop, ¬ ((B a ↔ ¬ B b) ∧ (B b ↔ ¬ B c) ∧ (B c ↔ ¬ B a)))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -6427,7 +6748,57 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
       branch_trace_decision w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_trace_full w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_trace_unit w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
-      branch_trace_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
+      branch_trace_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_control w ee,
+      branch_inquiry_literal w ee,
+      branch_inquiry_parents Q e o,
+      branch_inquiry_rows w ee,
+      branch_inquiry_cells w ee,
+      branch_inquiry_supply w ee,
+      branch_inquiry_agreement Q e o,
+      branch_inquiry_support w ee,
+      branch_inquiry_exact w ee,
+      branch_inquiry_level w ee,
+      branch_inquiry_full w ee,
+      branch_inquiry_omit w ee,
+      branch_inquiry_lower w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_middle w ee,
+      branch_inquiry_bit Q e o ee,
+      branch_inquiry_prices w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_labels Q e o ee,
+      branch_inquiry_answers w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_universal w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_default w ee,
+      branch_inquiry_transfer w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_zero w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_identity Q e o ee,
+      branch_inquiry_extra w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_forward w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_reverse w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_joint w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_range w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_predecessor w,
+      branch_inquiry_width w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_unit w,
+      branch_inquiry_necessary w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_families w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_records w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_next w,
+      branch_inquiry_size w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_polynomial w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_gap w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_separation w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_measured w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_filter w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_halves w ee,
+      branch_inquiry_join Q e o,
+      branch_inquiry_descend w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_complete w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_products w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_choice w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_inquiry_encounter w ee,
+      branch_inquiry_triangle w ee⟩,
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -10992,6 +11363,122 @@ theorem complexity_model :
          ∀ F G, C F → C G → (Z F i j ↔ Z G i j) → (finds d R F ↔ finds d R G)
        let decidesBy := fun d R C h =>
          ∃ k W i j, ¬ ro_less Q e o h k ∧ productLayers d R C k W ∧ readsExistence d R C W i j
+       let readsParents := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (J : (((X → X → Prop) → Prop) → Prop) → Prop) =>
+         (∀ B, J B → (∀ F, C F → B F ∨ ¬ B F) ∧ ∃ A, level d R A ∧
+           ∀ F G, C F → C G → (F A ↔ G A) → (B F ↔ B G)) ∧
+         ∀ A, level d R A → ∃ B, J B ∧ ∀ F, C F → (B F ↔ F A)
+       let inquiries := fun (C : ((X → X → Prop) → Prop) → Prop)
+           (J : (((X → X → Prop) → Prop) → Prop) → Prop) h V =>
+         ∀ P : X → (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+           (∀ i T, rc_count Q e o i → P i (fun _ => T)) →
+           (∀ i j B Y Z W, rc_count Q e o i → IntrinsicSum Q i e j → J B → P i Y → P i Z →
+             (∀ F, C F → (B F → equal (W F) (Y F)) ∧ (¬ B F → equal (W F) (Z F))) →
+             P j W) → P h V
+       let agreeable := fun (L : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop) F T =>
+         ∀ U, equal T U → L F U
+       let delivers := fun C J h L => ∃ V, inquiries C J h V ∧ ∀ F, C F → agreeable L F (V F)
+       let plan := fun d R (C : ((X → X → Prop) → Prop) → Prop) h L =>
+         ∃ H k T, binary d R H ∧ (∀ A, H A → level d R A) ∧ rc_count Q e o k ∧
+           ¬ ro_less Q e o h k ∧ indexed k H ∧
+           (∀ F, C F → (∀ A, H A → ¬ F A) → agreeable L F T) ∧
+           ∀ A, H A → ∃ U, ∀ F, C F → F A → agreeable L F U
+       let cellTests := fun (W Y : ((X → X → Prop) → Prop) → X → X → Prop)
+           (B : ((X → X → Prop) → Prop) → Prop) =>
+         ∃ u v, (∀ F, B F ↔ W F u v) ∨ (∀ F, B F ↔ Y F u v)
+       let rowTests := fun (W Y : ((X → X → Prop) → Prop) → X → X → Prop) i j
+           (B : ((X → X → Prop) → Prop) → Prop) =>
+         ∃ x, ∀ F, B F ↔ matchAt W Y i j F x
+       let markTests := fun d R (B : ((X → X → Prop) → Prop) → Prop) =>
+         ∃ A, level d R A ∧ ∀ F, B F ↔ F A
+       let unitRow := fun x (T : X → X → Prop) => ∀ u v, T u v ↔ Q x v
+       let returnRow := fun W Y i j F T => ∀ x, matchAt W Y i j F x → unitRow x T
+       let returnBit := fun d R F (T : X → X → Prop) => T e e ↔ finds d R F
+       let exactRow := fun d R W Y i j F T => returnRow W Y i j F T ∧ (¬ finds d R F → blank T)
+       let silentSupport := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           h (V : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∃ H k, binary d R H ∧ (∀ A, H A → level d R A) ∧ rc_count Q e o k ∧
+           ¬ ro_less Q e o h k ∧ indexed k H ∧
+           (∀ F, C F → (∀ A, H A → ¬ F A) → equal (V off) (V F)) ∧
+           ∀ A, level d R A → ∀ F, C F → F A → equal (V (point A)) (V F)
+       let answersAt := fun d R (C : ((X → X → Prop) → Prop) → Prop) L =>
+         ∀ A, level d R A → ∃ T, ∀ F, C F → F A → agreeable L F T
+       let misses := fun d R (C : ((X → X → Prop) → Prop) → Prop) L =>
+         ∃ T, ∀ F, C F → ¬ finds d R F → agreeable L F T
+       let apartOff := fun d R L =>
+         ∀ A, level d R A → ∀ T, agreeable L off T → ¬ agreeable L (point A) T
+       let apartPoints := fun d R L =>
+         ∀ A B, level d R A → level d R B → ∀ T,
+           agreeable L (point A) T → agreeable L (point B) T → equal A B
+       let rowLaw := fun d R C W Y i j J p =>
+         ∀ h, rc_count Q e o h →
+           (delivers C J h (returnRow W Y i j) ↔ ¬ ro_less Q e o h p) ∧
+           (delivers C J h (exactRow d R W Y i j) ↔ ¬ ro_less Q e o h d) ∧
+           (delivers C J h (returnBit d R) ↔ ¬ ro_less Q e o h d)
+       let soluble := fun d R (L : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop) =>
+         ∀ F, binary d R F → ∃ T, ∀ G, binary d R G → sameOn d R F G → agreeable L G T
+       let markedBit := fun (B : ((X → X → Prop) → Prop) → Prop) F (U : X → X → Prop) =>
+         U e e ↔ B F
+       let candidate := fun m S (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop) F T =>
+         level m S T ∧ (finds m S (V F) → V F T)
+       let verification := fun C J h m S
+           (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop) =>
+         ∀ T, level m S T → delivers C J h (markedBit (fun F => V F T))
+       let construction := fun C J h m S V => delivers C J h (candidate m S V)
+       let decision := fun C J h m S V => delivers C J h (markedBit (fun F => finds m S (V F)))
+       let tasks := fun t d R
+           (P : X → (X → X → Prop) → (((X → X → Prop) → Prop) → (X → X → Prop) → Prop) → Prop) =>
+         ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S → ∀ V, legal d R m S V → P m S V
+       let identityTask := fun (F : (X → X → Prop) → Prop) => F
+       let extraTask := fun d R A F B => equal A B ∨ ¬ finds d R F
+       let verificationLaw := fun t d R C J p =>
+         ∀ h, rc_count Q e o h →
+           (tasks t d R (fun m S V => verification C J h m S V → construction C J h m S V) ↔
+              SameRow Q h o ∨ ¬ ro_less Q e o h p) ∧
+           (tasks t d R (fun m S V => verification C J h m S V → decision C J h m S V) ↔
+              SameRow Q h o ∨ ¬ ro_less Q e o h d)
+       let comparisonLaw := fun t d R C J =>
+         ∀ h, rc_count Q e o h →
+           (tasks t d R (fun m S V => construction C J h m S V → verification C J h m S V) ↔
+             ¬ ro_less Q e o h d) ∧
+           (tasks t d R (fun m S V => construction C J h m S V ↔ verification C J h m S V) ↔
+             ¬ ro_less Q e o h d)
+       let inquiryLaw := fun t d R C W Y i j J p =>
+         readsParents d R C J ∧ (∀ h, rc_count Q e o h → ∀ L, delivers C J h L ↔ plan d R C h L) ∧
+         rowLaw d R C W Y i j J p ∧ verificationLaw t d R C J p ∧ comparisonLaw t d R C J
+       let allTests := fun d R B =>
+         ∃ W Y i j, takes d R (oneSource d R) W ∧ takes d R (oneSource d R) Y ∧
+           productAt d R (oneSource d R) W Y i j ∧ (rowTests W Y i j B ∨ cellTests W Y B)
+       let contactCheck := fun d R m S V h => verification (oneSource d R) (allTests d R) h m S V
+       let contactMake := fun d R m S V h => construction (oneSource d R) (allTests d R) h m S V
+       let contactDecide := fun d R m S V h => decision (oneSource d R) (allTests d R) h m S V
+       let contactBase := fun d R =>
+         basic d R (oneSource d R) ∧ (∀ F, oneSource d R F → binary d R F) ∧
+         (∀ F, oneSource d R F → sparse d R F) ∧ readsParents d R (oneSource d R) (allTests d R)
+       let atScale := fun t L P H => ∃ B, generated L B ∧ works t P (byDepth H) B
+       let passesTo := fun t L H K => ∀ P, atScale t L P H → atScale t L P K
+       let contactSame := fun t L =>
+         ∀ P, atScale t L P contactMake ↔ atScale t L P contactCheck
+       let contactRecords := fun d R T => level d R T ∨ equal (fun _ _ => ¬ Q e e) T
+       let contactSize := fun t R n r =>
+         ∃ d, rpow_at Q e o t n d ∧ width t (injects (contactRecords d R)) r
+       let exceeds := fun t R (B : X → X → X → Prop) =>
+         ∃ n d p j, rpow_at Q e o t n d ∧ rc_count Q e o p ∧ IntrinsicSum Q p e d ∧
+           IntrinsicSum Q n e j ∧ contactSize t R n j ∧
+           legal d R d R identityTask ∧ contactCheck d R d R identityTask e ∧
+           ∀ k h, rc_count Q e o k → rc_count Q e o h → B n k h →
+             ro_less Q e o k p ∧ ¬ contactMake d R d R identityTask k ∧
+               ¬ contactDecide d R d R identityTask k
+       let productTests := fun d R (B : ((X → X → Prop) → Prop) → Prop) =>
+         (∀ F, oneSource d R F → B F ∨ ¬ B F) ∧
+         ∃ W j, Contact.A Q e j ∧ takes d R (oneSource d R) W ∧
+           takes d R (oneSource d R) (fun F => flip (W F)) ∧
+           ∀ F, oneSource d R F → (diag (W F) e j ↔ B F) ∧ (diag (flip (W F)) e j ↔ B F)
+       let productCheck := fun d R m S V h => verification (oneSource d R) (productTests d R) h m S V
+       let productMake := fun d R m S V h => construction (oneSource d R) (productTests d R) h m S V
+       let productDecide := fun d R m S V h => decision (oneSource d R) (productTests d R) h m S V
+       let triangle := fun x y z => Q x y ∧ Q x z ∧ Q y z ∧
+         ¬ SameRow Q x y ∧ ¬ SameRow Q x z ∧ ¬ SameRow Q y z
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -12175,7 +12662,212 @@ theorem complexity_model :
                 (∀ h, rc_count Q e o h → (decidesBy d R C h ↔ ¬ ro_less Q e o h n ∨
                   (¬ ro_less Q e o h e ∧ ∀ F, C F → oneSource d R F))) ∧
                 ∀ W Y i k, takes d R C W → takes d R C Y → productAt d R C W Y i k →
-                  indexedRows d (matched C W Y i k) ∧ recoverAt d R C W Y i k)) ∧
+                  indexedRows d (matched C W Y i k) ∧ recoverAt d R C W Y i k) ∧
+       (∀ d R C W Y, basic d R C → (∀ F, C F → binary d R F) →
+          takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+            ∀ x, ∃ A, level d R A ∧ ∀ F, C F → matchAt W Y i j F x → F A) ∧
+       (∀ d R C W Y, basic d R C → (∀ F, C F → binary d R F) →
+          takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+            ∀ x, ∃ A, level d R A ∧ ((∀ F, C F → ¬ matchAt W Y i j F x) ∨
+              ∀ F, C F → (matchAt W Y i j F x ↔ F A))) ∧
+       (∀ d R C, (∀ F, C F → binary d R F) → readsParents d R C (markTests d R)) ∧
+       (∀ d R C W Y, basic d R C → (∀ F, C F → binary d R F) →
+          takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+            readsParents d R C (rowTests W Y i j)) ∧
+       (∀ d R C W Y, basic d R C → (∀ F, C F → binary d R F) →
+          takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+            readsParents d R C (cellTests W Y)) ∧
+       (∀ d R C J, (∀ F, C F → binary d R F) → readsParents d R C J →
+          ∀ h, rc_count Q e o h → ∀ L, plan d R C h L → delivers C J h L) ∧
+       (∀ d R C J, readsParents d R C J → ∀ h V, inquiries C J h V →
+          ∀ F G, C F → C G → sameOn d R F G → equal (V F) (V G)) ∧
+       (∀ d R C J, basic d R C → (∀ F, C F → binary d R F) →
+          (∀ F, C F → sparse d R F) → readsParents d R C J →
+          ∀ h V, inquiries C J h V → silentSupport d R C h V) ∧
+       (∀ d R C J, basic d R C → (∀ F, C F → binary d R F) →
+          (∀ F, C F → sparse d R F) → readsParents d R C J →
+          ∀ h, rc_count Q e o h → ∀ L, delivers C J h L ↔ plan d R C h L) ∧
+       (∀ d R, binary d R (level d R) ∧ ∀ A, level d R A →
+          binary d R (fun B => level d R B ∧ ¬ equal A B)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C h L, answersAt d R C L → misses d R C L →
+            ¬ ro_less Q e o h d → plan d R C h L) ∧
+       (∀ t n d p, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          IntrinsicSum Q p e d → ∀ R C, (∀ F, C F → binary d R F) →
+          ∀ h L, answersAt d R C L → ¬ ro_less Q e o h p →
+            ∀ A T, level d R A → (∀ F, C F → F A → agreeable L F T) →
+            (∀ F, C F → ¬ finds d R F → agreeable L F T) → plan d R C h L) ∧
+       (∀ t n d p, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d → ∀ R, SameViews Q R →
+          ∀ C, basic d R C → ∀ h L, rc_count Q e o h → plan d R C h L →
+            (apartOff d R L → ¬ ro_less Q e o h d) ∧
+            (apartPoints d R L → ¬ ro_less Q e o h p)) ∧
+       (∀ d R C W Y, basic d R C → (∀ F, C F → binary d R F) →
+          takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+            answersAt d R C (exactRow d R W Y i j) ∧ misses d R C (exactRow d R W Y i j) ∧
+            apartOff d R (exactRow d R W Y i j) ∧ apartPoints d R (returnRow W Y i j)) ∧
+       (∀ d R C, answersAt d R C (returnBit d R) ∧ misses d R C (returnBit d R) ∧
+          apartOff d R (returnBit d R)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C W Y, basic d R C → (∀ F, C F → binary d R F) →
+            takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+              ∀ p, rc_count Q e o p → IntrinsicSum Q p e d →
+              ∀ J, readsParents d R C J → rowLaw d R C W Y i j J p) ∧
+       (∀ d R C, basic d R C → (∀ F, C F → binary d R F) →
+          (∀ F, C F → sparse d R F) → ∀ L, soluble d R L →
+            answersAt d R C L ∧ misses d R C L) ∧
+       (∀ t a m, IntrinsicSum Q e e t → rpow_at Q e o t a m →
+          ∀ S, SameViews Q S → ∀ d R V, legal d R m S V →
+            soluble d R (candidate m S V) ∧
+            soluble d R (markedBit (fun F => finds m S (V F))) ∧
+            ∀ T, level m S T → soluble d R (markedBit (fun F => V F T))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C J, basic d R C → (∀ F, C F → binary d R F) →
+          (∀ F, C F → sparse d R F) → readsParents d R C J →
+            ∀ h, rc_count Q e o h → ¬ ro_less Q e o h d →
+              tasks t d R (fun m S V => verification C J h m S V ∧
+                construction C J h m S V ∧ decision C J h m S V)) ∧
+       (∀ d R C J, basic d R C → (∀ F, C F → binary d R F) →
+          (∀ F, C F → sparse d R F) → readsParents d R C J → ∀ h, rc_count Q e o h →
+          ∀ m S V, legal d R m S V → verification C J h m S V →
+            answersAt d R C (candidate m S V) → finds m S (V off) → construction C J h m S V) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C J, basic d R C → (∀ F, C F → binary d R F) →
+          (∀ F, C F → sparse d R F) → readsParents d R C J →
+            ∀ p, IntrinsicSum Q p e d → ∀ h, rc_count Q e o h → ¬ ro_less Q e o h p →
+              tasks t d R (fun m S V => verification C J h m S V → construction C J h m S V)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ d R C J, basic d R C → (∀ F, C F → binary d R F) →
+          ∀ h, SameRow Q h o → tasks t d R (fun m S V => verification C J h m S V →
+            construction C J h m S V ∧ decision C J h m S V)) ∧
+       (∀ d R C J, (∀ F, C F → binary d R F) → readsParents d R C J →
+          legal d R d R identityTask ∧
+          (∀ h, rc_count Q e o h → ¬ SameRow Q h o → verification C J h d R identityTask) ∧
+          apartPoints d R (candidate d R identityTask) ∧
+          apartOff d R (markedBit (fun F => finds d R (identityTask F)))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∃ A B, level t Q A ∧ level t Q B ∧ ¬ equal A B ∧
+            legal d R t Q (extraTask d R A) ∧
+            (∀ C J h, rc_count Q e o h → construction C J h t Q (extraTask d R A)) ∧
+            apartOff d R (markedBit (fun F => extraTask d R A F B))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C J, basic d R C → (∀ F, C F → binary d R F) →
+          (∀ F, C F → sparse d R F) → readsParents d R C J →
+            ∀ p, rc_count Q e o p → IntrinsicSum Q p e d → verificationLaw t d R C J p) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C J, basic d R C → (∀ F, C F → binary d R F) →
+          (∀ F, C F → sparse d R F) → readsParents d R C J →
+            ∀ p, rc_count Q e o p → IntrinsicSum Q p e d → comparisonLaw t d R C J) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C W Y, basic d R C → (∀ F, C F → binary d R F) →
+            takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+              ∀ p, rc_count Q e o p → IntrinsicSum Q p e d →
+                inquiryLaw t d R C W Y i j (cellTests W Y) p ∧
+                inquiryLaw t d R C W Y i j (rowTests W Y i j) p ∧
+                inquiryLaw t d R C W Y i j (markTests d R) p) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → contactBase d R) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∃ p, rc_count Q e o p ∧ IntrinsicSum Q p e d) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ B, coversDepth t B → ∀ P,
+          works t P (byDepth contactCheck) B ∧ works t P (byDepth contactMake) B ∧
+            works t P (byDepth contactDecide) B) ∧
+       (∀ t L H K, passesTo t L H K →
+          ∃ B, generated L B ∧ works t (fun _ d R _ m S V => H d R m S V e) (byDepth K) B) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ L,
+          (passesTo t L contactCheck contactMake → primitiveScale t L) ∧
+          (passesTo t L contactCheck contactDecide → primitiveScale t L) ∧
+          (passesTo t L contactMake contactCheck → primitiveScale t L)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ L,
+          (passesTo t L contactCheck contactMake ↔ primitiveScale t L) ∧
+          (passesTo t L contactCheck contactDecide ↔ primitiveScale t L) ∧
+          (passesTo t L contactMake contactCheck ↔ primitiveScale t L) ∧
+          (contactSame t L ↔ primitiveScale t L)) ∧
+       (∃ t, IntrinsicSum Q e e t ∧
+          (∀ n d, rpow_at Q e o t n d → ∃ p, rc_count Q e o p ∧ IntrinsicSum Q p e d ∧
+            ∀ R, SameViews Q R → ∃ j, Contact.A Q e j ∧ bothOrders d R (oneSource d R) j ∧
+              inquiryLaw t d R (oneSource d R) (raw d R) (fun F => flip (raw d R F)) e j (allTests d R) p ∧
+              inquiryLaw t d R (oneSource d R) (raw d R) (fun F => flip (raw d R F)) e j
+                (rowTests (raw d R) (fun F => flip (raw d R F)) e j) p) ∧
+          (∀ R, SameViews Q R → ∀ L,
+            (contactSame t L ↔ coversWidth t R L) ∧
+            (passesTo t L contactCheck contactMake ↔ coversWidth t R L) ∧
+            (passesTo t L contactMake contactCheck ↔ coversWidth t R L) ∧
+            (passesTo t L contactCheck contactDecide ↔ coversWidth t R L) ∧
+            (contactSame t L ↔ primitiveSame t L)) ∧
+          ∀ R, SameViews Q R → ¬ contactSame t (computed (parentSize t R)) ∧
+            contactSame t (computed (inputSize t R))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            (∀ F G, oneSource d R F → oneSource d R G →
+              (equal (raw d R F) (raw d R G) ↔ sameOn d R F G)) ∧
+            (∀ T, contactRecords d R T ↔ ∃ F, oneSource d R F ∧ equal (raw d R F) T) ∧
+            ∀ m, IntrinsicSum Q d e m → indexed m (contactRecords d R)) ∧
+       (∀ a b c, rc_count Q e o a → IntrinsicSum Q a e b → rc_count Q e o c →
+          (¬ ro_less Q e o c b ↔ ro_less Q e o a c)) ∧
+       (∀ t n d j, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q n e j →
+          ∀ R, SameViews Q R → ∀ r, contactSize t R n r ↔ SameRow Q r j) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R → ∀ B,
+          generated (computed (contactSize t R)) B → generated (computed (parentSize t R)) B) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R → ∀ B,
+          generated (computed (contactSize t R)) B → exceeds t R B) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R →
+          ∃ P, atScale t (computed (contactSize t R)) P contactCheck ∧
+            ¬ atScale t (computed (contactSize t R)) P contactMake ∧
+            ¬ atScale t (computed (contactSize t R)) P contactDecide) ∧
+       (∃ t, IntrinsicSum Q e e t ∧
+          ∀ R, SameViews Q R →
+            (∀ n d, rpow_at Q e o t n d → ∃ j m, IntrinsicSum Q n e j ∧ IntrinsicSum Q d e m ∧
+              indexed m (contactRecords d R) ∧
+              (∀ F G, oneSource d R F → oneSource d R G →
+                (equal (raw d R F) (raw d R G) ↔ sameOn d R F G)) ∧
+              (∀ T, contactRecords d R T ↔ ∃ F, oneSource d R F ∧ equal (raw d R F) T) ∧
+              ∀ k, (parentSize t R n k ↔ SameRow Q k n) ∧ (contactSize t R n k ↔ SameRow Q k j)) ∧
+            (∀ B, generated (computed (contactSize t R)) B → exceeds t R B) ∧
+            (∃ P, atScale t (computed (contactSize t R)) P contactCheck ∧
+              ¬ atScale t (computed (contactSize t R)) P contactMake ∧
+              ¬ atScale t (computed (contactSize t R)) P contactDecide) ∧
+            ¬ contactSame t (computed (contactSize t R))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ H, binary d R H → productTests d R (fun F => ∃ A, level d R A ∧ H A ∧ F A)) ∧
+       (∀ d R l A k S T, binary d R (level l A) →
+          (∀ U, (level l A U ↔ level k S U ∨ level k T U) ∧
+            (level k S U → ¬ level k T U)) →
+          binary d R (level k S) ∧ binary d R (level k T)) ∧
+       (∀ d R i j B (L : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop), rc_count Q e o i → IntrinsicSum Q i e j → productTests d R B →
+          delivers (oneSource d R) (productTests d R) i (fun F T => B F → L F T) →
+          delivers (oneSource d R) (productTests d R) i (fun F T => ¬ B F → L F T) →
+          delivers (oneSource d R) (productTests d R) j L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ L, answersAt d R (oneSource d R) L →
+            ∀ i b, rpow_at Q e o t i b → ∀ S, SameViews Q S →
+              (∀ U, level b S U → level d R U) → binary d R (level b S) →
+              delivers (oneSource d R) (productTests d R) i (fun F T => finds b S F → L F T)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ j, IntrinsicSum Q n e j → ∀ L, soluble d R L →
+              delivers (oneSource d R) (productTests d R) j L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ j, IntrinsicSum Q n e j →
+              tasks t d R (fun m S V => productCheck d R m S V j ∧
+                productMake d R m S V j ∧ productDecide d R m S V j)) ∧
+       (∃ t, IntrinsicSum Q e e t ∧ ∀ R, SameViews Q R →
+          (∃ P, atScale t (computed (contactSize t R)) P contactCheck ∧
+            ¬ atScale t (computed (contactSize t R)) P contactMake ∧
+            ¬ atScale t (computed (contactSize t R)) P contactDecide) ∧
+          (∀ P, works t P (byDepth productCheck) (baseBudget (contactSize t R)) ∧
+            works t P (byDepth productMake) (baseBudget (contactSize t R)) ∧
+            works t P (byDepth productDecide) (baseBudget (contactSize t R))) ∧
+          ∀ P, atScale t (computed (contactSize t R)) P productCheck ∧
+            atScale t (computed (contactSize t R)) P productMake ∧
+            atScale t (computed (contactSize t R)) P productDecide) ∧
+       (∀ x, IntrinsicSum Q e e x → ∃ y z, triangle x y z) ∧
+       (∃ x, IntrinsicSum Q e e x ∧ (∃ y z, triangle x y z) ∧
+          ∀ a b c, triangle a b c →
+            (¬ ∃ u, Q a u ∧ Q b u ∧ Q c u) ∧
+            ∀ B : X → Prop, ¬ ((B a ↔ ¬ B b) ∧ (B b ↔ ¬ B c) ∧ (B c ↔ ¬ B a)))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
