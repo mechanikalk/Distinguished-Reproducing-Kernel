@@ -144,7 +144,8 @@ theorem branch_span_return (w : rw_marked Q e o f M D P) (ee : Q e e)
       (∀ i j, rc_count Q e o i → rc_count Q e o j → ∃ b c h a,
         rpow_at Q e o t i b ∧ rpow_at Q e o t j c ∧
         IntrinsicSum Q i j h ∧ rpow_at Q e o t h a ∧ am_mul Q e o b c a ∧
-        ∃ pack left right, rectangle b c a pack left right) ∧
+        ∃ pack left right, rectangle b c a pack left right ∧
+          ∀ W, level a Q W → level c (left W) W) ∧
       ∀ n, rc_count Q e o n → ∃ d m z, rpow_at Q e o t n d ∧
         IntrinsicSum Q d d m ∧ rpow_at Q e o t d z ∧ level d Q Q ∧
         ∀ R, SameViews Q R →

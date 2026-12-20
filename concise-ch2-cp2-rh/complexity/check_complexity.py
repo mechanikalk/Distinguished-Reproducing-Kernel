@@ -129,7 +129,10 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchSpanCount", "BranchSpanDecision", "BranchSpanMinimum", "BranchSpanDepth",
     "BranchSpanZero", "BranchSpanRepair", "BranchSpanLoss", "BranchSpanInterfaces",
     "BranchSpanArchive", "BranchSpanValue", "BranchSpanExact", "BranchSpanChoice",
-    "BranchSpanSupplied", "BranchSpanTransfer", "BranchSpanReturn", "BranchReturn")]
+    "BranchSpanSupplied", "BranchSpanTransfer", "BranchSpanReturn",
+    "BranchPrefixOrder", "BranchPrefixComplete", "BranchPrefixLoss",
+    "BranchPrefixPair", "BranchPrefixCuts", "BranchPrefixReturn",
+    "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -253,6 +256,8 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_span_zero", "branch_span_repair", "branch_span_loss", "branch_span_interfaces",
           "branch_span_archive", "branch_span_value", "branch_span_exact", "branch_span_choice",
           "branch_span_supplied", "branch_span_transfer", "branch_span_return",
+          "branch_prefix_order", "branch_prefix_complete", "branch_prefix_loss",
+          "branch_prefix_pair", "branch_prefix_cuts", "branch_prefix_return",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -267,8 +272,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "3b711d73b23130bc8784005055197fc5b7cd740068ae55d8bd6c7d8ad7b013d7",
-    MODEL: "dfeeff67f18df15c42784ea6b7845f32b978f35e88b8f27eb9b3ca9abc569d18",
+    ENTRY: "b7dafcfc0d590a3d6039d7221c3d324ad232dd1391680041afa5f9663ed05773",
+    MODEL: "927856264d55a5934e040e67b1982cb0116087d5271c16d6cbcc4cff3255e013",
 }
 
 
@@ -440,7 +445,13 @@ def driver(stage):
             n == `{NS}branch_span_choice ||
             n == `{NS}branch_span_supplied ||
             n == `{NS}branch_span_transfer ||
-            n == `{NS}branch_span_return then
+            n == `{NS}branch_span_return ||
+            n == `{NS}branch_prefix_order ||
+            n == `{NS}branch_prefix_complete ||
+            n == `{NS}branch_prefix_loss ||
+            n == `{NS}branch_prefix_pair ||
+            n == `{NS}branch_prefix_cuts ||
+            n == `{NS}branch_prefix_return then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -1252,7 +1263,8 @@ def validate(data, args, names):
         "branch_span_step": {"branch_span_tag"},
         "branch_span_product": {"branch_report", "rpow_induct", "branch_level_move",
                                 "branch_leaf_row", "branch_add", "rpow_total",
-                                "branch_span_step", "branch_power_cancel"},
+                                "branch_span_step", "branch_power_cancel", "branch_last",
+                                "branch_project"},
         "branch_span_mask": {"branch_table_test"},
         "branch_span_capacity": {"branch_slot_set", "branch_uniform_choice", "branch_slot_choose",
                                  "branch_fiber_indexed", "branch_table_test", "branch_slot_fill"},
@@ -1309,7 +1321,20 @@ def validate(data, args, names):
                                "branch_fiber_verify", "branch_slot_pinned", "branch_span_exact",
                                "branch_span_supplied", "branch_span_loss", "branch_span_transfer",
                                "branch_span_value"},
-        "complexity_return": {"branch_span_bit", "branch_span_select", "branch_span_tag",
+        "branch_prefix_order": {"branch_add"},
+        "branch_prefix_complete": {"branch_span_compare"},
+        "branch_prefix_loss": {"branch_prefix_order", "branch_power_cancel", "branch_depth_order",
+                               "branch_span_recode", "branch_index_level"},
+        "branch_prefix_pair": {"branch_span_zero", "branch_leaf_row", "branch_unit_return",
+                               "branch_add", "rpow_total", "branch_power_cancel",
+                               "branch_span_repair", "branch_project", "branch_product_congr",
+                               "branch_last", "branch_paired_reading"},
+        "branch_prefix_cuts": {"rpow_total", "branch_prefix_pair", "branch_span_product",
+                               "branch_leaf", "branch_prefix_complete", "branch_prefix_loss"},
+        "branch_prefix_return": {"branch_span_return", "branch_prefix_cuts"},
+        "complexity_return": {"branch_prefix_order", "branch_prefix_complete", "branch_prefix_loss",
+                              "branch_prefix_pair", "branch_prefix_cuts", "branch_prefix_return",
+                              "branch_span_bit", "branch_span_select", "branch_span_tag",
                               "branch_span_step", "branch_span_product", "branch_span_compare",
                               "branch_span_mask", "branch_span_capacity", "branch_span_slice",
                               "branch_span_rows", "branch_span_patch", "branch_span_conditional",
@@ -1745,7 +1770,7 @@ def validate(data, args, names):
     # assuming a cost for a path, or recording the path's answers.
     for name in ("branch_span_capacity", "branch_span_conditional", "branch_span_joint",
                  "branch_span_serial", "branch_span_value", "branch_span_transfer",
-                 "branch_span_archive", "branch_span_return"):
+                 "branch_span_archive", "branch_span_return", "branch_prefix_return"):
         cone = lock.closure(data, NS + name)
         excluded = {"branch_history", "branch_local_archive", "branch_slot_threshold", "branch_slot_exact", "branch_slot_supplied",
                     "branch_slot_direct", "branch_slot_necessary", "branch_fiber_rates",
@@ -1761,6 +1786,13 @@ def validate(data, args, names):
                     "branch_local_archive", "branch_fiber_collision", "branch_fiber_verify"}
         require(not cone.intersection(NS + k for k in excluded),
                 "Full-level geometry uses a witness task in " + name)
+    # No task-specific example can supply the general loss comparison.
+    for name in ("branch_prefix_pair", "branch_prefix_loss", "branch_prefix_cuts"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_span_archive", "branch_span_choice", "branch_span_transfer",
+                    "branch_span_loss", "branch_fiber_collision", "branch_span_minimum"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Ancestor comparison assumes a task or its minimum in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)

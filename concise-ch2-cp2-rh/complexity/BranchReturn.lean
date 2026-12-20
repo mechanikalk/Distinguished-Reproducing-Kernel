@@ -1,4 +1,4 @@
-import BranchSpanReturn
+import BranchPrefixReturn
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -4023,6 +4023,22 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
        let mark := fun (name : (X → X → Prop) → Prop → X → X → Prop) =>
          lastBit (fun A => name A (Q e e))
        let square := fun A => ReadThrough Q A A
+       let loss := fun t d R m S V Y j =>
+         ∀ k u, rpow_at Q e o t k u →
+           (after d R m S V Y u ↔ ¬ ro_less Q e o k j)
+       let optimalCuts := fun t d R m S V r =>
+         ∃ a, rpow_at Q e o t r a ∧ via d R m S V a ∧
+           (∀ Y, fits d R a Y → visible d R Y → shared d R m S V Y →
+             (after d R m S V (across Y) e ↔ SameRow Q r o) ∧
+             after d R m S V (across Y) t) ∧
+           ∀ i j, rc_count Q e o i → rc_count Q e o j → IntrinsicSum Q i j r →
+             ∃ b c, rpow_at Q e o t i b ∧ rpow_at Q e o t j c ∧
+             ∃ pack left right, rectangle b c a pack left right ∧
+               (∀ W, level a Q W → level c (left W) W ∧
+                 ∀ U, level c U W → equal U (left W)) ∧
+               ∀ Y, fits d R a Y → visible d R Y → shared d R m S V Y →
+                 together d R m S V (fun F => left (Y F)) (fun F => right (Y F)) ∧
+                 loss t d R m S V (fun F => left (Y F)) j
        let coherent := fun get : (X → X → Prop) → X → X → Prop =>
          ∀ A B, equal A B → equal (get A) (get B)
        let listing := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) b H =>
@@ -4073,7 +4089,8 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
               (fun W => left (square W)) (fun W => name (right (square W)) (mark name W))) ∧
        (∀ t i b j c h a, IntrinsicSum Q e e t → rpow_at Q e o t i b → rpow_at Q e o t j c →
           IntrinsicSum Q i j h → rpow_at Q e o t h a →
-            am_mul Q e o b c a ∧ ∃ pack left right, rectangle b c a pack left right) ∧
+            am_mul Q e o b c a ∧ ∃ pack left right, rectangle b c a pack left right ∧
+              ∀ W, level a Q W → level c (left W) W) ∧
        (∀ b c a pack left right, rectangle b c a pack left right →
           (∀ U V A B, level b Q U → level c Q V → level b Q A → level c Q B →
             (equal (pack U V) (pack A B) ↔ equal U A ∧ equal V B)) ∧
@@ -4200,7 +4217,8 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
           (∀ i j, rc_count Q e o i → rc_count Q e o j → ∃ b c h a,
             rpow_at Q e o t i b ∧ rpow_at Q e o t j c ∧
             IntrinsicSum Q i j h ∧ rpow_at Q e o t h a ∧ am_mul Q e o b c a ∧
-            ∃ pack left right, rectangle b c a pack left right) ∧
+            ∃ pack left right, rectangle b c a pack left right ∧
+              ∀ W, level a Q W → level c (left W) W) ∧
           ∀ n, rc_count Q e o n → ∃ d m z, rpow_at Q e o t n d ∧
             IntrinsicSum Q d d m ∧ rpow_at Q e o t d z ∧ level d Q Q ∧
             ∀ R, SameViews Q R →
@@ -4222,7 +4240,35 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
                   ¬ ro_less Q e o m l ∧ ¬ ro_less Q e o z l ∧
                   ¬ ro_less Q e o a r ∧ ¬ ro_less Q e o d r ∧
                   ∃ T : (X → X → Prop) → Prop, (∀ A, T A → level m S A) ∧ indexed l T ∧
-                    ∀ F, binary d R F → finds m S (V F) → ∃ A, T A ∧ V F A)) ∧
+                    ∀ F, binary d R F → finds m S (V F) → ∃ A, T A ∧ V F A) ∧
+       (∀ i j k r s, rc_count Q e o i → rc_count Q e o j → rc_count Q e o k →
+          IntrinsicSum Q i j r → IntrinsicSum Q i k s →
+          (ro_less Q e o k j ↔ ro_less Q e o s r)) ∧
+       (∀ b c a pack left right, rectangle b c a pack left right →
+          ∀ d R m S V Y, fits d R a Y → visible d R Y → shared d R m S V Y →
+            (fits d R b (fun F => left (Y F)) ∧ visible d R (fun F => left (Y F))) ∧
+            (fits d R c (fun F => right (Y F)) ∧ visible d R (fun F => right (Y F))) ∧
+            together d R m S V (fun F => left (Y F)) (fun F => right (Y F))) ∧
+       (∀ t i b j c r, IntrinsicSum Q e e t → rpow_at Q e o t i b →
+          rpow_at Q e o t j c → IntrinsicSum Q i j r →
+          ∀ d R m S V, interfaces t d R m S V r → ∀ Y, fits d R b Y → visible d R Y →
+            after d R m S V Y c → loss t d R m S V Y j) ∧
+       (∀ t r a, IntrinsicSum Q e e t → rpow_at Q e o t r a →
+          ∀ d R m S V, interfaces t d R m S V r → ∀ Y,
+            fits d R a Y → visible d R Y → shared d R m S V Y →
+              (after d R m S V (across Y) e ↔ SameRow Q r o) ∧
+              after d R m S V (across Y) t) ∧
+       (∀ t d R m S V r, IntrinsicSum Q e e t → rc_count Q e o r →
+          interfaces t d R m S V r → optimalCuts t d R m S V r) ∧
+       (∃ t, IntrinsicSum Q e e t ∧ ∀ n, rc_count Q e o n →
+          ∃ d m z, rpow_at Q e o t n d ∧ IntrinsicSum Q d d m ∧ rpow_at Q e o t d z ∧
+            level d Q Q ∧ ∀ R, SameViews Q R →
+              (legal d R m R (exclusions d R) ∧ optimalCuts t d R m R (exclusions d R) n) ∧
+              (∃ Y, archive d R z Y ∧ legal d R z Q (pinned Y) ∧
+                optimalCuts t d R z Q (pinned Y) d) ∧
+              ∀ a, rc_count Q e o a → ∃ u, rpow_at Q e o t a u ∧ ∀ S, SameViews Q S →
+                (∃ A, level u S A) ∧ ∀ V, legal d R u S V →
+                  ∃ l r, measured t d R u S V l r ∧ optimalCuts t d R u S V r)) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -4677,7 +4723,13 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
       branch_span_choice w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_span_supplied w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_span_transfer w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
-      branch_span_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
+      branch_span_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_prefix_order w,
+      branch_prefix_complete Q e o,
+      branch_prefix_loss w ee,
+      branch_prefix_pair w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_prefix_cuts w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_prefix_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -8684,6 +8736,22 @@ theorem complexity_model :
        let mark := fun (name : (X → X → Prop) → Prop → X → X → Prop) =>
          lastBit (fun A => name A (Q e e))
        let square := fun A => ReadThrough Q A A
+       let loss := fun t d R m S V Y j =>
+         ∀ k u, rpow_at Q e o t k u →
+           (after d R m S V Y u ↔ ¬ ro_less Q e o k j)
+       let optimalCuts := fun t d R m S V r =>
+         ∃ a, rpow_at Q e o t r a ∧ via d R m S V a ∧
+           (∀ Y, fits d R a Y → visible d R Y → shared d R m S V Y →
+             (after d R m S V (across Y) e ↔ SameRow Q r o) ∧
+             after d R m S V (across Y) t) ∧
+           ∀ i j, rc_count Q e o i → rc_count Q e o j → IntrinsicSum Q i j r →
+             ∃ b c, rpow_at Q e o t i b ∧ rpow_at Q e o t j c ∧
+             ∃ pack left right, rectangle b c a pack left right ∧
+               (∀ W, level a Q W → level c (left W) W ∧
+                 ∀ U, level c U W → equal U (left W)) ∧
+               ∀ Y, fits d R a Y → visible d R Y → shared d R m S V Y →
+                 together d R m S V (fun F => left (Y F)) (fun F => right (Y F)) ∧
+                 loss t d R m S V (fun F => left (Y F)) j
        let coherent := fun get : (X → X → Prop) → X → X → Prop =>
          ∀ A B, equal A B → equal (get A) (get B)
        let listing := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) b H =>
@@ -8734,7 +8802,8 @@ theorem complexity_model :
               (fun W => left (square W)) (fun W => name (right (square W)) (mark name W))) ∧
        (∀ t i b j c h a, IntrinsicSum Q e e t → rpow_at Q e o t i b → rpow_at Q e o t j c →
           IntrinsicSum Q i j h → rpow_at Q e o t h a →
-            am_mul Q e o b c a ∧ ∃ pack left right, rectangle b c a pack left right) ∧
+            am_mul Q e o b c a ∧ ∃ pack left right, rectangle b c a pack left right ∧
+              ∀ W, level a Q W → level c (left W) W) ∧
        (∀ b c a pack left right, rectangle b c a pack left right →
           (∀ U V A B, level b Q U → level c Q V → level b Q A → level c Q B →
             (equal (pack U V) (pack A B) ↔ equal U A ∧ equal V B)) ∧
@@ -8861,7 +8930,8 @@ theorem complexity_model :
           (∀ i j, rc_count Q e o i → rc_count Q e o j → ∃ b c h a,
             rpow_at Q e o t i b ∧ rpow_at Q e o t j c ∧
             IntrinsicSum Q i j h ∧ rpow_at Q e o t h a ∧ am_mul Q e o b c a ∧
-            ∃ pack left right, rectangle b c a pack left right) ∧
+            ∃ pack left right, rectangle b c a pack left right ∧
+              ∀ W, level a Q W → level c (left W) W) ∧
           ∀ n, rc_count Q e o n → ∃ d m z, rpow_at Q e o t n d ∧
             IntrinsicSum Q d d m ∧ rpow_at Q e o t d z ∧ level d Q Q ∧
             ∀ R, SameViews Q R →
@@ -8883,7 +8953,35 @@ theorem complexity_model :
                   ¬ ro_less Q e o m l ∧ ¬ ro_less Q e o z l ∧
                   ¬ ro_less Q e o a r ∧ ¬ ro_less Q e o d r ∧
                   ∃ T : (X → X → Prop) → Prop, (∀ A, T A → level m S A) ∧ indexed l T ∧
-                    ∀ F, binary d R F → finds m S (V F) → ∃ A, T A ∧ V F A)) ∧
+                    ∀ F, binary d R F → finds m S (V F) → ∃ A, T A ∧ V F A) ∧
+       (∀ i j k r s, rc_count Q e o i → rc_count Q e o j → rc_count Q e o k →
+          IntrinsicSum Q i j r → IntrinsicSum Q i k s →
+          (ro_less Q e o k j ↔ ro_less Q e o s r)) ∧
+       (∀ b c a pack left right, rectangle b c a pack left right →
+          ∀ d R m S V Y, fits d R a Y → visible d R Y → shared d R m S V Y →
+            (fits d R b (fun F => left (Y F)) ∧ visible d R (fun F => left (Y F))) ∧
+            (fits d R c (fun F => right (Y F)) ∧ visible d R (fun F => right (Y F))) ∧
+            together d R m S V (fun F => left (Y F)) (fun F => right (Y F))) ∧
+       (∀ t i b j c r, IntrinsicSum Q e e t → rpow_at Q e o t i b →
+          rpow_at Q e o t j c → IntrinsicSum Q i j r →
+          ∀ d R m S V, interfaces t d R m S V r → ∀ Y, fits d R b Y → visible d R Y →
+            after d R m S V Y c → loss t d R m S V Y j) ∧
+       (∀ t r a, IntrinsicSum Q e e t → rpow_at Q e o t r a →
+          ∀ d R m S V, interfaces t d R m S V r → ∀ Y,
+            fits d R a Y → visible d R Y → shared d R m S V Y →
+              (after d R m S V (across Y) e ↔ SameRow Q r o) ∧
+              after d R m S V (across Y) t) ∧
+       (∀ t d R m S V r, IntrinsicSum Q e e t → rc_count Q e o r →
+          interfaces t d R m S V r → optimalCuts t d R m S V r) ∧
+       (∃ t, IntrinsicSum Q e e t ∧ ∀ n, rc_count Q e o n →
+          ∃ d m z, rpow_at Q e o t n d ∧ IntrinsicSum Q d d m ∧ rpow_at Q e o t d z ∧
+            level d Q Q ∧ ∀ R, SameViews Q R →
+              (legal d R m R (exclusions d R) ∧ optimalCuts t d R m R (exclusions d R) n) ∧
+              (∃ Y, archive d R z Y ∧ legal d R z Q (pinned Y) ∧
+                optimalCuts t d R z Q (pinned Y) d) ∧
+              ∀ a, rc_count Q e o a → ∃ u, rpow_at Q e o t a u ∧ ∀ S, SameViews Q S →
+                (∃ A, level u S A) ∧ ∀ V, legal d R u S V →
+                  ∃ l r, measured t d R u S V l r ∧ optimalCuts t d R u S V r)) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧

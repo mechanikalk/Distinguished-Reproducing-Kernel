@@ -19,7 +19,8 @@ variable {Y Z C E : X → X → Prop}
 
 /-- The two full levels together are exactly the level at the sum
     of the depths. The product of the two sizes and both directions
-    of the correspondence follow from the same doubling. -/
+    of the correspondence follow from the same doubling. The first
+    projection is the ancestor at the indicated depth. -/
 theorem branch_span_product (w : rw_marked Q e o f M D P) (ee : Q e e)
     (back : ∀ i j, Q i j ↔ Links L i j)
     (face : ∀ t u, IntrinsicSum Q t u o ↔ ∀ x, Links K t x ↔ Q u x)
@@ -39,21 +40,25 @@ theorem branch_span_product (w : rw_marked Q e o f M D P) (ee : Q e e)
         (equal (pack U V) W ↔ equal U (left W) ∧ equal V (right W))
     ∀ t i b j c h a, IntrinsicSum Q e e t → rpow_at Q e o t i b → rpow_at Q e o t j c →
       IntrinsicSum Q i j h → rpow_at Q e o t h a →
-        am_mul Q e o b c a ∧ ∃ pack left right, rectangle b c a pack left right := by
+        am_mul Q e o b c a ∧ ∃ pack left right, rectangle b c a pack left right ∧
+          ∀ W, level a Q W → level c (left W) W := by
   intro equal move stage level rectangle
   intro t i b j c h a two first second
   have ht := an_sum_axis w am_unit am_unit two
   obtain ⟨name,up,read⟩ := branch_report w ee face sq miss turn
   have full : ∀ x y, IntrinsicSum Q i j x → rpow_at Q e o t x y →
-      ∃ pack left right, rectangle b c y pack left right := by
+      ∃ pack left right, rectangle b c y pack left right ∧
+        ∀ W, level y Q W → level c (left W) W := by
     refine rpow_induct second (fun k m => ∀ x y, IntrinsicSum Q i k x →
-      rpow_at Q e o t x y → ∃ pack left right, rectangle b m y pack left right) ?_ ?_
+      rpow_at Q e o t x y → ∃ pack left right, rectangle b m y pack left right ∧
+        ∀ W, level y Q W → level m (left W) W) ?_ ?_
     · intro k m zero one x y add power
       have agree := rpow_congr w first power am_refl ((rc_add_zero w zero).mp add)
       have move := branch_level_move w b y agree Q
       have leaf := branch_leaf_row w ee m one Q (views_self Q)
-      refine ⟨fun U _ => U,fun W => W,fun _ => Q,fun U _ u _ => (move U).mp u,
-        fun W z => ⟨(move W).mpr z,(leaf Q).mpr (fun _ _ => Iff.rfl)⟩,?_⟩
+      refine ⟨fun U _ => U,fun W => W,fun _ => Q,⟨fun U _ u _ => (move U).mp u,
+        fun W z => ⟨(move W).mpr z,(leaf Q).mpr (fun _ _ => Iff.rfl)⟩,?_⟩,fun W f =>
+        (branch_leaf_row w ee m one W (branch_last Q e o y Q W f) W).mpr (fun _ _ => Iff.rfl)⟩
       intro U V W _ v _
       exact ⟨fun eq => ⟨eq,fun r s => ((leaf V).mp v r s).symm⟩,fun eq => eq.1⟩
     intro k l m v prior ih step prod x y add power
@@ -66,10 +71,14 @@ theorem branch_span_product (w : rw_marked Q e o f M D P) (ee : Q e e)
     have zy := am_move w zu am_refl am_refl same
     have mm := ad_right w (an_group w) two am_one_left am_one_left prod
     have zz := ad_right w (an_group w) two am_one_left am_one_left zy
-    obtain ⟨pack,left,right,law⟩ := ih s z sum total
-    exact ⟨_,_,_,branch_span_step w ee back face sq miss name ⟨up,read⟩ b m z v y
+    obtain ⟨pack,left,right,law,parent⟩ := ih s z sum total
+    refine ⟨_,_,_,branch_span_step w ee back face sq miss name ⟨up,read⟩ b m z v y
       (branch_power_cancel w two prior).1 mm (branch_power_cancel w two total).1 zz
-      pack left right law⟩
+      pack left right law,?_⟩
+    intro W f
+    have projected := (branch_project w z y (branch_power_cancel w two total).1 zz Q W).mp f
+    exact (branch_project w m v (branch_power_cancel w two prior).1 mm _ W).mpr
+      ⟨projected.1,parent _ projected.2⟩
   intro add power
   exact ⟨(rpow_add_iff w first second add).mp power,full h a add power⟩
 

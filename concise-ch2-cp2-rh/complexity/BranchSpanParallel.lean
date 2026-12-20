@@ -88,7 +88,7 @@ theorem branch_span_parallel (w : rw_marked Q e o f M D P) (ee : Q e e)
   intro equal move stage level stable binary sameOn admissibleAnswers legal finds indexed
   intro hitsWithin fits visible clear resolves rule together after joint restricted perValue
   intro d R resolve m S s live pick select V ok t i b j c h a two first second sum power
-  obtain ⟨_,pack,left,right,pair⟩ := branch_span_product w ee back face sq miss turn
+  obtain ⟨_,pack,left,right,pair,_⟩ := branch_span_product w ee back face sq miss turn
     t i b j c h a two first second sum power
   have test := (branch_span_joint Q e o b c a pack left right pair d R m S V).trans
     (branch_span_capacity w ee back face sq miss turn d R resolve m S s live pick select

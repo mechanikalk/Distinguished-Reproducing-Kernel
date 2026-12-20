@@ -1321,6 +1321,40 @@ class Boundary(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Changed conclusion"):
                     check.validate(self.change(root, 2, changed), self.args, self.names)
 
+    def test_projection_is_a_real_ancestor(self):
+        self.check_missing_link("branch_span_product", "branch_project")
+        self.check_missing_link("branch_prefix_complete", "branch_span_compare")
+        for rule in ("branch_span_product", "branch_leaf", "branch_prefix_complete",
+                     "branch_prefix_loss", "branch_prefix_pair"):
+            self.check_missing_link("branch_prefix_cuts", rule)
+        for rule in ("branch_span_return", "branch_prefix_cuts"):
+            self.check_missing_link("branch_prefix_return", rule)
+        self.check_missing_link("complexity_return", "branch_prefix_return")
+
+    def test_optimality_and_repair_are_both_used(self):
+        for rule in ("branch_span_zero", "branch_project", "branch_leaf_row",
+                     "branch_paired_reading", "branch_span_repair"):
+            self.check_missing_link("branch_prefix_pair", rule)
+        for rule in ("branch_prefix_order", "branch_span_recode", "branch_depth_order"):
+            self.check_missing_link("branch_prefix_loss", rule)
+        for name in ("branch_prefix_pair", "branch_prefix_loss", "branch_prefix_cuts"):
+            used = check.lock.closure(self.data, check.NS + name)
+            for rule in ("branch_span_loss", "branch_span_choice", "branch_span_archive",
+                         "branch_span_minimum", "branch_fiber_collision"):
+                self.assertNotIn(check.NS + rule, used)
+
+    def test_ancestor_minimum_and_examples_are_conclusions(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"level\s+c\s+\(left\s+W\)\s+W",
+                            r"after\s+d\s+R\s+m\s+S\s+V\s+\(across\s+Y\)\s+e\s+↔",
+                            r"loss\s+t\s+d\s+R\s+m\s+S\s+V\s+\(fun\s+F\s+=>",
+                            r"optimalCuts\s+t\s+d\s+R\s+m\s+R\s+\(exclusions\s+d\s+R\)\s+n",
+                            r"optimalCuts\s+t\s+d\s+R\s+u\s+S\s+V\s+r"):
+                changed, count = re.subn(pattern, r"False → \g<0>", self.data[root][2], count=1)
+                self.assertEqual(count, 1)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

@@ -81,6 +81,8 @@ The [same pair](BranchSpanLoss.lean) needs an extra binary answer
 to recover a prescribed original value. It needs none if the unit
 also works. The [least number of alternatives](BranchSpanReturn.lean)
 is attained for every eligible task, without counting histories.
+For [every reading of least positive depth](BranchPrefixReturn.lean),
+pairing alone loses a distinction required for a common answer.
 
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
@@ -2385,9 +2387,10 @@ distinction**. The proof gives both tasks at every recovered input
 depth.
 
 The [repair](BranchSpanRepair.lean) has a stronger property. For any
-reading at a doubled level, the extra reading can be fixed before the
-task is specified. The paired value together with the last orientation
-distinguishes exactly the original values. The same repair therefore
+visible reading at a doubled level, the extra reading can be fixed
+before the task is specified. Here visibility means that agreeing
+input marks give agreeing tables. The pair together with the last
+orientation distinguishes exactly the original values. The same repair therefore
 works for every task the original reading could serve. A reading whose
 range already avoids collisions needs no repair.
 
@@ -2453,6 +2456,47 @@ because two places paired with four supply eight possibilities.
 Those depths fail in succession when only the second survives.
 Three measures binary depth here. No conclusion requires three
 geometric crossings or a unit charge for a crossing.
+
+### Can a shortest sufficient reading survive a shortcut?
+
+Start with any visible reading that suffices for a witness and
+has the least binary depth $r$. [The paired return](BranchPrefixPair.lean)
+has an exact test.
+
+* At depth zero it still suffices by itself.
+* At every positive depth, **pairing that reading alone cannot
+  suffice**. One extra binary distinction is necessary. The last
+  orientation bit supplies it.
+
+At positive depth, if a common answer survived, the square of the
+original value would already suffice. This square merges exactly
+the same inputs as the pair and belongs to the preceding level.
+That contradicts minimality. The repair supplies the converse.
+This argument concerns a reading already at its minimum. The
+earlier example allowing the unit begins with a redundant reading.
+
+Now write $r=i+j$. Project each reading back to its ancestor at
+depth $i$. The [geometric product](BranchSpanProduct.lean) gives
+that ancestor by successive squaring. It also recovers a second
+value on the level of depth $j$. The ancestor is unique up to
+agreement regardless of how the second value is named. The
+[two projections together](BranchPrefixComplete.lean) still serve
+every task the original reading served.
+
+For **each** such minimum reading, [the least additional depth after
+this projection](BranchPrefixCuts.lean) is exactly $j$. A new reading
+can consult the whole input again and need only allow an acceptable
+candidate. If one of depth $k<j$ worked, the two readings together
+would suffice at $i+k<i+j$. Conversely the recovered second value
+suffices, and [recoding it](BranchPrefixLoss.lean) allows every
+larger depth.
+
+For the eight-parent exclusion example a depth-three reading can
+be reduced to its depth-one ancestor. Another reading with four
+places suffices. Two places cannot suffice even if the original
+input is available to that reading. This is a statement about
+distinctions available together. It imposes no physical record
+of the route, cost per step or minimum number of traversals.
 
 ### What if a candidate has already been supplied?
 
@@ -2674,9 +2718,9 @@ with a complexity class.
 
 The proof derives a least support for repeated return within symmetric
 families. For finite eligible witness tasks it also determines the least
-number of alternatives a final reading must allow. In particular the two selected faces exhibit a choice that
-is unique under symmetric continuation and a choice for which symmetry
-cannot separate the alternatives.
+number of alternatives a final reading must allow. The two selected
+faces exhibit a choice that is unique under symmetric continuation and
+a choice for which symmetry cannot separate the alternatives.
 
 The two evaluations sharpen the question. An arbitrary test splits
 over the two children, but that fact alone supplies no way to combine
@@ -2701,9 +2745,9 @@ answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 422 files add 555 theorems and no mathematical definitions. The
-general proof has 3,820 declarations, exactly the 3,266 in the locked
-selection plus 554 named theorems. The [closed example](BranchReturn.lean#L4685)
+The 428 files add 561 theorems and no mathematical definitions. The
+general proof has 3,826 declarations, exactly the 3,266 in the locked
+selection plus 560 named theorems. The [closed example](BranchReturn.lean#L4737)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -2722,7 +2766,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 487 files in a temporary directory under the
+The last command builds the 493 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

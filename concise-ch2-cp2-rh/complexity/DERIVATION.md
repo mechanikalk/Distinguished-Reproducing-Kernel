@@ -241,7 +241,10 @@ where the mathematical inputs enter.
 | [Loss under the pair](BranchSpanLoss.lean) | [Zero extra depth](BranchSpanZero.lean) means a common answer at the first value. A collision of opposite lifts rules this out for the pinned archive. [One common repair](BranchSpanRepair.lean) separates all the original distinctions. Allowing the unit instead supplies a common answer. |
 | [Interface laws](BranchSpanInterfaces.lean) | [Index input patterns directly](BranchSpanArchive.lean) to bound the minimum by the number of patterns. [The two minima](BranchSpanValue.lean) are attained and unique up to row agreement. [A minimum that is a power](BranchSpanExact.lean) and [the exclusions](BranchSpanChoice.lean) supply exact thresholds. |
 | [Supplied answer](BranchSpanSupplied.lean) | The reading uses the definite answer on the input and supplied candidate. [Transfer](BranchSpanTransfer.lean) uses the full archive task in the intermediate range. [The combined theorem](BranchSpanReturn.lean) supplies that task, the orientation, levels, powers, selection and all bounds from the same solution. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L4685) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [Loss at a fixed minimum](BranchPrefixLoss.lean) | [Cancel the same initial depth](BranchPrefixOrder.lean) by transporting the positive gap. The joint lower bound applies to any second reading. Recoding the given one proves sufficiency at larger levels. |
+| [Paired reading](BranchPrefixPair.lean) | At depth zero all values agree. Otherwise take the predecessor, use the comparison of pair and square and apply the least depth. The existing repair supplies the missing orientation without assuming success of the paired reading. |
+| [Every ancestral cut](BranchPrefixCuts.lean) | The product induction supplies the ancestor itself. Terminal agreement forces its uniqueness. [Both projections](BranchPrefixComplete.lean) preserve the common answer together. [The final statement](BranchPrefixReturn.lean) supplies the minimum and the examples without a hypothesis of optimality on the datum. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L4737) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -885,3 +888,22 @@ entropy, assuming that evaluation is free, or choosing a family
 scale would each require further justification. None is used in
 the proof. The comparison leaves the general internal P versus NP
 question open.
+
+## Where does minimality enter the pairing argument?
+
+In the [general result](BranchPrefixReturn.lean), the same datum
+supplies a minimum depth, a sufficient reading at that depth and a
+product for each way of splitting the depth. The universal clause
+about a reading at the minimum therefore has instances. The two
+explicit tasks have their answer conditions and depths proved
+inside the result. The choice of an orientation can change the
+second projection. The first projection is determined up to table
+agreement by the relation between a terminal and its ancestor.
+
+The [loss comparison](BranchPrefixLoss.lean) allows a fresh second
+reading to depend on the entire input. It does not require recording
+the lost choices or reconstructing the original value. The proof of
+sufficiency constructs a reading that can do more. The lower bound
+uses only common acceptance. It applies to the stated geometric
+projection of an already minimal reading. Redundant readings and
+other ways of obtaining the answer need separate analysis.
