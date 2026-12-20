@@ -283,7 +283,20 @@ where the mathematical inputs enter.
 | [Bit representation](BranchHeightReport.lean) | Obtain [two different first children](BranchHeightTags.lean) from the level index. [The corresponding task](BranchHeightBit.lean) is legal and always has an answer. An agreeing change of the returned reading gives the same tag at no extra height. |
 | [Three heights](BranchHeightThree.lean) | [Every definite bit](BranchHeightQuestion.lean) has an upward cut. [Existence and supplied checks](BranchHeightDefinite.lean) are definite. [Test all supplied candidates](BranchHeightAll.lean) using the selector on counterexamples and [take the least count](BranchHeightLeast.lean). |
 | [Expanded family comparison](BranchHeightFamilies.lean) | [Translate all three tasks](BranchHeightEqual.lean) by the same path equivalence. [The exclusions](BranchHeightRequire.lean) supply necessity and [one schedule](BranchHeightSupply.lean) supplies sufficiency. [Test the measured width](BranchHeightCover.lean) and [compare both readings](BranchHeightReturn.lean) of the allowances. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L5732) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [Parent of a requested entry](BranchSparseTarget.lean) | Identify the target by the recovered pairing and square it. The [cell proof](BranchSparseCells.lean) decides eligibility with the query test and uses the recovered index for an irrelevant position when the target is absent. No selector on marks is used. |
+| [Obstruction for a verdict](BranchSparseBlock.lean) | A positive entry at the empty input propagates to every singleton except possibly its controlling parent. If the output is blank there, distinct live singleton entries propagate from their own parents. Two distinct marks cannot coexist. |
+| [Obstruction for a child](BranchSparseOmit.lean) | Distinct singleton outputs suffice. A live output at the empty input fixes an exceptional parent. Otherwise at most one singleton is blank. Its test respects agreement and is definite, so the recovered selector supplies a fallback even when no singleton is blank. |
+| [Contacts and marks](BranchSparseNative.lean) | The empty and singleton cases are decided on the level. The positive-contact identification proves necessity for every table, and the union of the marked parents realizes every such input. |
+| [Collision](BranchSparseCollision.lean) | A positive entry after pairing makes the matched row live. The included-row theorem pins every lifted parent, so the [returned entries](BranchSparseRead.lean) agree with the marked union precisely as stated. [The supplied form](BranchSparseForm.lean) is checked before using the passage. |
+| [Verdict](BranchSparseDecision.lean) | The obstruction applies already to separation of empty and singleton inputs. The direct cell construction gives the reverse implication and answers every later mark query. |
+| [Omitting a parent](BranchSparseSkip.lean) | Agreement and definiteness survive omission. The [fallback rule](BranchSparseDefault.lean) treats a blank table and a live table separately, allowing every agreeing representative. |
+| [Actual child](BranchSparseChild.lean) | The fixed orientation, root level and exclusion equivalence produce a passing child. Conversely the [witness test](BranchSparseWitness.lean) forces separation of every two singleton inputs, using the square of the same returned child. |
+| [Cardinality test](BranchSparseIndex.lean) | The first two recovered positions decide whether all members agree. The [constructed domains](BranchSparseDomain.lean) contain all the required tests. The index and the index after omission give the two [full-domain thresholds](BranchSparseLimits.lean). |
+| [Cost of the answer](BranchSparseBound.lean) | Follow the empty scan and select a missing parent if one exists. Separation alone forces all other parents into the retained set. Use [both attained scan bounds](BranchSparseSharp.lean) and the direct comparison for the [cost of the returned value](BranchSparsePrice.lean). |
+| [Simultaneous return](BranchSparseTogether.lean) | The same table provides the answer and the accepted child on contact inputs. [The joint result](BranchSparseReturn.lean) supplies a single orientation and both counts over every recovered power, with no domain given as a premise. |
+| [Literal readings](BranchSparseAxis.lean) | Transport the inverse scale to the original unit axis by adjunction. A [free probe](BranchSparseProbe.lean) fixes its target. The [axis equivalence](BranchSparseLiteral.lean) includes both orientations and the [target calculation](BranchSparsePin.lean) distinguishes an ineligible target from one returning its original table. |
+| [All probes](BranchSparseInput.lean) | Target equality is definite even outside the level. [The exact criteria](BranchSparseCriteria.lean) use the literal return query. [The combined result](BranchSparseCrossing.lean) supplies the input and orientation for every probe and every unit-axis column. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L6013) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -1150,3 +1163,54 @@ The proof does not assume that one of these measures of work is
 selected, or that every admissible sector has the local path
 description. Those are the remaining identifications. The inherited
 logical rules and the external proof-data boundary are unchanged.
+
+## One literal reading and independent marks
+
+The source of the next question is the simultaneous quantification
+over the probe and the column in the datum. The probe is live. Its
+two occurrences of the return table are tied together. At a fixed
+entry, that constraint identifies a single square. There is no
+premise that every input is given this way. The proof constructs
+the marking for every such query, determines the full domain they
+describe and compares that domain with the free markings at exactly
+the same level.
+
+For a table of the supplied form, a shared positive entry marks
+an eligible parent. The comparison uses agreement of tables,
+including every name for an eligible parent. The empty marking is
+realized at the origin. The target, its square, the crossing and
+the test of an entry all precede the comparison with any cost.
+The proof of the direct entry law is checked independently of the
+selector on markings. Where the proof needs a definite decision
+about all marks or the choice of a fallback, it uses the earlier
+finite selector. The direct formula does not turn this selector
+into a unit-cost operation.
+
+The one-table criteria quantify over domains containing the empty
+input and every singleton. This scope is needed for the necessity
+arguments. It is proved for the contact inputs, the inputs allowing
+one additional fixed parent and the full independent family. On
+such a domain the entry rule is local to that domain. In contrast,
+the earlier path tests start from the independent inputs and use
+the restrictions reached by their questions. An input supplied
+from the outset with a correlation can therefore permit a table
+that cannot be extended to the full domain. The lower bound on
+direct questions only asks for agreement on the contact inputs.
+It does not charge the preparation of a record or require a record
+of the path.
+
+The verdict predicate tests whether agreement of returned tables
+preserves existence. A definite existence test on the eligible
+level was already proved. The construction returns more, including
+every individual mark. The child predicate uses the original
+simultaneous prohibitions and is required on every agreeing version
+of the returned table. No explanation of failure is included in
+that task. These are two different uses of a shortcut.
+
+The first open implication is whether every admissible transition
+makes the same collective information available as its entry
+formula, at a branch height controlled independently of the
+number of requested entries. The present proof supplies exact
+single-query and one-table statements. It leaves open the rules
+for obtaining whole tables and for measuring arbitrary compositions
+across families. The logical and proof-data boundary is unchanged.

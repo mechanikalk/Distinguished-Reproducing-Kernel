@@ -113,6 +113,12 @@ equations](BranchHeightLaw.lean) determine it independently of the
 route. In this comparison the family thresholds for existence and
 witness production coincide.
 
+[One original unit-axis query](BranchSparseCrossing.lean) describes
+exactly the markings obtainable by contact with one supplied
+table. [The same crossing](BranchSparseReturn.lean) can recover
+every mark and a witness on those inputs. Allowing one fixed
+fallback changes the exact criterion for a witness alone.
+
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
 each terminal, compare its answers after every common return to the
@@ -3050,6 +3056,128 @@ forming a probe or choosing a parent, and which scale the geometry
 selects across families. Those identifications are needed to turn
 this criterion into an unconditional answer about sectoral cost.
 
+## Which inputs admit a shortcut through one supplied table?
+
+Consider two ways to ask about the same parents at depth $n$.
+One way lets their marks vary independently. The other presents
+a table $T$ of the form in the original return law, either live
+or blank. Mark $A$ when $A$ and $T$ have a common positive entry.
+Call this a **contact input**. The comparison is up to agreement of
+tables on every entry.
+
+### Which markings does a single query give?
+
+The following four descriptions of a definite, agreement-respecting
+marking are [equivalent](BranchSparseLiteral.lean).
+
+1. It is a contact input.
+2. It is empty or marks just one parent up to agreement.
+3. There is a column $j$ on the original unit axis such that
+   $F(A)$ holds exactly when $A(e,j)$ holds.
+4. On the children $U$ of these parents it is one query
+   $U\star(S\star U)(i,j)$, in the sense that the query answers
+   $F(U\star U)$. The probe $S$ must have the same views as $Q$.
+   For a given marking we ask for some $S,i,j$ that work
+   simultaneously on all children. Already $S=Q$,
+   $i=e$ and a column on the unit axis suffice.
+
+The [axis calculation](BranchSparseAxis.lean) uses the adjoint of
+the pairing to move a positive contact to the unit axis. The
+origin works for the blank table. In the other direction the
+[original probe](BranchSparseProbe.lean) fixes its target before
+considering the answers. The target either belongs to this level or
+does not. In the second case the marking is empty. Both orientations
+of a child give the same answer.
+
+### What comes back?
+
+Choose one orientation $L$ of the two children of each parent,
+once for all levels. Form the union $W(F)$ of $L(A)$ over marked
+parents. Although a union mentions the whole level, the
+[formula for any one entry](BranchSparseTarget.lean) uses only
+a single mark. Let $T$ be the target of that entry $(i,j)$ at
+the unit probe. The entry is present exactly when $T$ is an
+eligible child, $L(T^2)$ has that entry and $F(T^2)$ holds.
+The controlling parent is fixed before receiving any marks.
+None of these entry calculations needs a selector on the markings.
+
+Write $D(W)=C(W\star C(W))$ for crossing through the opposite
+and back. The [calculation of the return](BranchSparseRead.lean)
+has three cases.
+
+| Marking | Outgoing table $W(F)$ | Returned table $D(W(F))$ |
+| --- | --- | --- |
+| Empty | Blank | Blank |
+| Only $A$ | $L(A)$ | $A$ |
+| At least two distinct parents | Outside the supplied form | Blank |
+
+For the third row, a single positive entry of the paired result
+would force the marked parents to agree. The blank output of that
+calculation cannot be used as a valid passage through the proposed
+intermediate table. For the first two rows, no sequence of earlier
+positions has to be kept. The returned table supports any later
+mark test. To obtain an actual child, take its oriented child when
+the table is live and use a fixed default when it is blank.
+[One and the same crossing](BranchSparseTogether.lean) gives all
+these results on the contact inputs.
+
+### Could a different table do better?
+
+Take any collection of definite markings containing the empty
+marking and every singleton. Test a proposed table only on this
+collection. At each input and each entry, some parent must determine
+the entry on the collection. The parent is allowed to depend on
+both the input and the entry. The table must have the supplied
+form on the collection. Only the final reading through the opposite
+and back is given to the recipient.
+
+The [exact criteria](BranchSparseCriteria.lean) ask for one rule
+for the table on the entire collection. For the witness, one
+decoder must work throughout. Failure excludes every such proposal.
+
+* A verdict on existence is possible exactly when each marking can
+  be expressed by one original unit-axis query. Its column may
+  depend on the marking. Agreement of the returns has to determine
+  existence, with no bound on the work of decoding it. In this case one
+  table can actually answer all the individual checks.
+* A child passing the simultaneous prohibitions on every successful
+  input can be returned exactly when **one fixed parent** can be
+  omitted from the markings so that the remaining inputs each have
+  such a query. The rule can return that parent’s child whenever
+  nothing else comes back. No failure signal is required.
+
+For example, fix a parent $A$. Permit the empty input, all the
+singletons and all pairs containing $A$. Suppress $A$ when making
+the outgoing table. If $B$ comes back, its child works. If the
+table is blank, the child of $A$ works whenever the input was
+successful. This loses the distinction between the empty input and
+the singleton $A$. With at least two parents, **no choice** of
+entry-controlled supplied table gives a verdict on this domain.
+With freely varying marks the [one-table limits](BranchSparseLimits.lean)
+are one parent for a verdict and two for a child.
+
+### Where is the branching?
+
+Even on the contact inputs, [reproducing the returned table](BranchSparsePrice.lean)
+using questions at individual parents takes at least $d=2^n$
+questions in the worst case. Reproducing the parent chosen with
+a fixed fallback, before taking its child, takes at least $d-1$. The cheaper requirement of telling
+the singletons apart already gives the latter bound. A scan
+[attains both discrimination bounds](BranchSparseSharp.lean) for
+the corresponding output requirements. Thus for eight parents the
+one-table representation coexists with lower bounds of eight and
+seven single-parent questions.
+
+These statements compare information requirements. The formula for
+a requested cell does not give the whole table at the price of
+one question. It gives a potentially different controlling parent
+for each requested cell. A marking admitting one query also need
+not come with the column of that query. Which of these presentations
+is provided by an arbitrary transition, and whether a whole-table
+reading is available at the same branching cost as one entry, remain
+open. The comparison does not establish a family-wide sectoral
+complexity equality or separation.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -3271,9 +3399,9 @@ answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 544 files add 677 theorems and no mathematical definitions. The
-general proof has 3,942 declarations, exactly the 3,266 in the locked
-selection plus 676 named theorems. The [closed example](BranchReturn.lean#L5732)
+The 572 files add 705 theorems and no mathematical definitions. The
+general proof has 3,970 declarations, exactly the 3,266 in the locked
+selection plus 704 named theorems. The [closed example](BranchReturn.lean#L6013)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -3292,7 +3420,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 609 files in a temporary directory under the
+The last command builds the 637 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

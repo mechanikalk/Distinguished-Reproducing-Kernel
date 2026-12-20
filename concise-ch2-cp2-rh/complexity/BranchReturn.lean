@@ -1,4 +1,4 @@
-import BranchHeightReturn
+import BranchSparseCrossing
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -4389,6 +4389,75 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
        let primitiveSame := fun t L =>
          ∀ P, (∃ B, generated L B ∧ works t P (byDepth answerable) B) ↔
            ∃ A, generated L A ∧ works t P (byDepth checkedAt) A
+       let off := fun _ : X → X → Prop => ¬ Q e e
+       let viaTable := fun d R (B : ((X → X → Prop) → Prop) → Prop) =>
+         (∀ F, binary d R F → B F ∨ ¬ B F) ∧
+         ∃ W, supplied d R W ∧ cells d R W ∧
+           ∀ F G, binary d R F → binary d R G → equal (W F) (W G) → (B F ↔ B G)
+       let scans := fun d R h W =>
+         ∀ P : X → (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+           (∀ j T, rc_count Q e o j → P j (fun _ => T)) →
+           (∀ i j (B : ((X → X → Prop) → Prop) → Prop) Y Z V,
+             rc_count Q e o i → IntrinsicSum Q i e j →
+             viaTable d R B → P i Y → P i Z →
+             (∀ F, binary d R F → (B F → equal (V F) (Y F)) ∧ (¬ B F → equal (V F) (Z F))) →
+             P j V) → P h W
+       let point := fun A => fun V => equal A V
+       let separatesPoints := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ A B, level d R A → level d R B → equal (W (point A)) (W (point B)) → equal A B
+       let seesPoints := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ A, level d R A → ¬ equal (W off) (W (point A))
+       let stream := fun d R (lift : (X → X → Prop) → X → X → Prop)
+           (F : (X → X → Prop) → Prop) i j => ∃ A, level d R A ∧ F A ∧ lift A i j
+       let sparse := fun d R (F : (X → X → Prop) → Prop) =>
+         ∀ A B, level d R A → level d R B → F A → F B → equal A B
+       let basic := fun d R (C : ((X → X → Prop) → Prop) → Prop) =>
+         C off ∧ ∀ A, level d R A → C (point A)
+       let localCells := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ F, C F → ∀ i j, ∃ A, level d R A ∧
+           ∀ G, C G → (F A ↔ G A) → (W F i j ↔ W G i j)
+       let skip := fun A (F : (X → X → Prop) → Prop) U => F U ∧ ¬ equal A U
+       let choosesParent := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∃ get : (X → X → Prop) → X → X → Prop,
+           ∀ F, binary d R F → ∀ T, equal (W F) T →
+             level d R (get T) ∧ (finds d R F → F (get T))
+       let detects := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ F, binary d R F → (equal (W off) (W F) ↔ ¬ finds d R F)
+       let unpack := fun (T : X → X → Prop) => cross (paired T)
+       let raw := fun d R (F : (X → X → Prop) → Prop) i j => ∃ A, level d R A ∧ F A ∧ A i j
+       let contact := fun (U V : X → X → Prop) => ∃ i j, U i j ∧ V i j
+       let appears := fun d R (F : (X → X → Prop) → Prop) T =>
+         named T ∧ ∀ A, level d R A → (F A ↔ contact A T)
+       let takes := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         localCells d R C W ∧ ∀ F, C F → named (W F)
+       let answersAny := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ F, C F → appears d R F (unpack (W F))
+       let saysYes := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ F G, C F → C G → equal (unpack (W F)) (unpack (W G)) → (finds d R F ↔ finds d R G)
+       let reserve := fun (A T : X → X → Prop) i j => T i j ∨ blank T ∧ A i j
+       let sendsChild := fun d m R (C : ((X → X → Prop) → Prop) → Prop)
+           (W : ((X → X → Prop) → Prop) → X → X → Prop)
+           (get : (X → X → Prop) → X → X → Prop) =>
+         ∀ F, C F → ∀ T, equal (unpack (W F)) T → level m R (get T) ∧
+           (finds m R (avoids (forbid d R F)) → avoids (forbid d R F) (get T))
+       let trimmed := fun d R lift A (F : (X → X → Prop) → Prop) => stream d R lift (skip A F)
+       let oneSource := fun d R F => binary d R F ∧ ∃ T, appears d R F T
+       let withReserve := fun d R A F => binary d R F ∧ sparse d R (skip A F)
+       let canDecide := fun d R C => ∃ W, takes d R C W ∧ saysYes d R C W
+       let canPick := fun d m R C => ∃ W get, takes d R C W ∧ sendsChild d m R C W get
+       let agreesThere := fun (C : ((X → X → Prop) → Prop) → Prop)
+           (Y Z : ((X → X → Prop) → Prop) → X → X → Prop) => ∀ F, C F → equal (Y F) (Z F)
+       let columnInput := fun d R (F : (X → X → Prop) → Prop) =>
+         ∃ j, Contact.A Q e j ∧ ∀ A, level d R A → (F A ↔ A e j)
+       let unitInput := fun m R (F : (X → X → Prop) → Prop) =>
+         ∃ j, Contact.A Q e j ∧ ∀ U, level m R U → (F (square U) ↔ query Q e j U)
+       let literalAt := fun m R (F : (X → X → Prop) → Prop) S i j =>
+         ∀ U, level m R U → (F (square U) ↔ query S i j U)
+       let oneProbe := fun m R F => ∃ S i j, SameViews Q S ∧ literalAt m R F S i j
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -5147,7 +5216,191 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
             (primitiveSame t L ↔ passesDecisions t L)) ∧
           primitiveSame t (singleQuestion t) ∧ ¬ sameFamilies t (singleQuestion t) ∧
           ∀ R, SameViews Q R →
-            ¬ primitiveSame t (computed (parentSize t R)) ∧ primitiveSame t (computed (inputSize t R)))) ∧
+            ¬ primitiveSame t (computed (parentSize t R)) ∧ primitiveSame t (computed (inputSize t R))) ∧
+       (∀ t n d p, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d →
+          ∀ R, SameViews Q R → ∀ h W, scans d R h W →
+            (separatesPoints d R W → ¬ ro_less Q e o h p) ∧
+            (seesPoints d R W → ¬ ro_less Q e o h d)) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R lift, orients lift → ∀ i j F, stable F →
+            (stream d R lift F i j ↔ level m R (target Q i j) ∧
+              lift (square (target Q i j)) i j ∧ F (square (target Q i j)))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ lift, orients lift →
+            (∀ i j, ∃ A, level d R A ∧ ∀ F G, binary d R F → binary d R G →
+              (F A ↔ G A) → (stream d R lift F i j ↔ stream d R lift G i j)) ∧
+            cells d R (stream d R lift)) ∧
+       (∀ d R C W, basic d R C → (∀ F, C F → binary d R F) →
+          (∀ F, C F → named (W F)) → localCells d R C W → seesPoints d R W →
+          ∀ F, C F → sparse d R F) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C W, basic d R C → (∀ F, C F → binary d R F) →
+            (∀ F, C F → named (W F)) → localCells d R C W → separatesPoints d R W →
+            ∃ A, level d R A ∧ ∀ F, C F → sparse d R (skip A F)) ∧
+       (∀ d R lift, orients lift → ∀ F i j, paired (stream d R lift F) i j →
+          sparse d R F ∧ finds d R F) ∧
+       (∀ t n d p, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d →
+          ∀ R, SameViews Q R →
+            (∃ W, scans d R p W ∧ choosesParent d R W ∧ separatesPoints d R W) ∧
+            (∃ W, scans d R d W ∧ choosesParent d R W ∧ detects d R W ∧
+              seesPoints d R W ∧ separatesPoints d R W) ∧
+            ∀ h W, direct d R h W →
+              (separatesPoints d R W → ¬ ro_less Q e o h p) ∧
+              (seesPoints d R W → ¬ ro_less Q e o h d)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ F, binary d R F →
+            (sparse d R F ↔ ∃ T, appears d R F T) ∧
+            (sparse d R F ↔ appears d R F (raw d R F)) ∧
+            (blank (raw d R F) ↔ ¬ finds d R F) ∧
+            ∀ A, level d R A → F A → sparse d R F → equal (raw d R F) A) ∧
+       (∀ d R lift, orients lift → ∀ F,
+          (∀ A, level d R A → F A → sparse d R F →
+            equal (stream d R lift F) (lift A) ∧ equal (unpack (stream d R lift F)) A) ∧
+          ∀ i j, unpack (stream d R lift F) i j ↔ sparse d R F ∧ raw d R F i j) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ lift, orients lift → ∀ F, binary d R F →
+            (named (stream d R lift F) ↔ sparse d R F) ∧
+            (sparse d R F → equal (unpack (stream d R lift F)) (raw d R F) ∧
+              appears d R F (unpack (stream d R lift F))) ∧
+            (¬ sparse d R F → blank (paired (stream d R lift F))) ∧
+            (∀ i j, unpack (stream d R lift F) i j ↔ sparse d R F ∧
+              level d R (target Q i j) ∧ F (target Q i j))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C, basic d R C → (∀ F, C F → binary d R F) →
+            ((∃ W, takes d R C W ∧ saysYes d R C W) ↔ ∀ F, C F → sparse d R F) ∧
+            ((∃ W, takes d R C W ∧ answersAny d R C W) ↔ ∀ F, C F → sparse d R F) ∧
+            ((∀ F, C F → sparse d R F) →
+              ∀ lift, orients lift → takes d R C (stream d R lift) ∧
+                answersAny d R C (stream d R lift) ∧ saysYes d R C (stream d R lift))) ∧
+       (∀ d R A, level d R A →
+          (∀ F, binary d R F → binary d R (skip A F)) ∧
+          ∀ W, cells d R W → cells d R (fun F => W (skip A F))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ A, level d R A → ∀ F, binary d R F →
+            sparse d R (skip A F) → ∀ T, equal (raw d R (skip A F)) T →
+              level d R (reserve A T) ∧ (finds d R F → F (reserve A T))) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R → ∀ C, (∀ F, C F → binary d R F) →
+            ∀ A, level d R A → (∀ F, C F → sparse d R (skip A F)) →
+            ∀ lift, orients lift → takes d R C (trimmed d R lift A) ∧
+              sendsChild d m R C (trimmed d R lift A) (fun T => lift (reserve A T))) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R → ∀ C, basic d R C → (∀ F, C F → binary d R F) →
+            ((∃ W get, takes d R C W ∧ sendsChild d m R C W get) ↔
+              ∃ A, level d R A ∧ ∀ F, C F → sparse d R (skip A F)) ∧
+            ∀ W get, takes d R C W → sendsChild d m R C W get → separatesPoints d R W) ∧
+       (∀ k H, rc_count Q e o k → indexed k H →
+          ((∀ A B, H A → H B → equal A B) ↔ ¬ ro_less Q e o e k)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            basic d R (binary d R) ∧ basic d R (oneSource d R) ∧
+            (∀ F, oneSource d R F → sparse d R F) ∧
+            (∀ A, level d R A → basic d R (withReserve d R A) ∧
+              (∀ F, oneSource d R F → withReserve d R A F) ∧
+              ∀ B, level d R B → withReserve d R A (fun U => point A U ∨ point B U)) ∧
+            ∃ A, level d R A) ∧
+       (∀ t n d m p, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          IntrinsicSum Q d d m → rc_count Q e o p → IntrinsicSum Q p e d →
+          ∀ R, SameViews Q R →
+            (canDecide d R (binary d R) ↔ ¬ ro_less Q e o e d) ∧
+            (canPick d m R (binary d R) ↔ ¬ ro_less Q e o e p) ∧
+            ∀ A, level d R A → canPick d m R (withReserve d R A) ∧
+              (canDecide d R (withReserve d R A) ↔ ¬ ro_less Q e o e d)) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          IntrinsicSum Q d d m → ∀ R, SameViews Q R → ∀ lift, orients lift →
+            takes d R (oneSource d R) (stream d R lift) ∧
+            answersAny d R (oneSource d R) (stream d R lift) ∧
+            saysYes d R (oneSource d R) (stream d R lift) ∧
+            ∀ A, level d R A →
+              sendsChild d m R (oneSource d R) (stream d R lift) (fun T => lift (reserve A T))) ∧
+       (∀ t n d p, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d → ∀ R, SameViews Q R →
+          ∀ lift, orients lift → ∀ h W, direct d R h W →
+            (agreesThere (oneSource d R) W (fun F => unpack (stream d R lift F)) →
+               ¬ ro_less Q e o h d) ∧
+            (∀ A, level d R A →
+              agreesThere (oneSource d R) W (fun F => reserve A (unpack (stream d R lift F))) →
+                ¬ ro_less Q e o h p)) ∧
+       (∃ t lift, IntrinsicSum Q e e t ∧ orients lift ∧
+          ∀ n d, rpow_at Q e o t n d → ∃ p m, rc_count Q e o p ∧ IntrinsicSum Q p e d ∧
+            IntrinsicSum Q d d m ∧ ∀ R, SameViews Q R →
+              (∃ A, level d R A ∧ takes d R (oneSource d R) (stream d R lift) ∧
+                answersAny d R (oneSource d R) (stream d R lift) ∧
+                saysYes d R (oneSource d R) (stream d R lift) ∧
+                sendsChild d m R (oneSource d R) (stream d R lift) (fun T => lift (reserve A T))) ∧
+              (∀ C, basic d R C → (∀ F, C F → binary d R F) →
+                (canDecide d R C ↔ ∀ F, C F → oneSource d R F) ∧
+                (canPick d m R C ↔ ∃ A, level d R A ∧ ∀ F, C F → withReserve d R A F)) ∧
+              (∀ A, level d R A → canPick d m R (withReserve d R A) ∧
+                (canDecide d R (withReserve d R A) ↔ ¬ ro_less Q e o e d)) ∧
+              (canDecide d R (binary d R) ↔ ¬ ro_less Q e o e d) ∧
+              (canPick d m R (binary d R) ↔ ¬ ro_less Q e o e p) ∧
+              ∀ h W, direct d R h W →
+                (agreesThere (oneSource d R) W (fun F => unpack (stream d R lift F)) →
+                  ¬ ro_less Q e o h d) ∧
+                (∀ A, level d R A →
+                  agreesThere (oneSource d R) W (fun F => reserve A (unpack (stream d R lift F))) →
+                    ¬ ro_less Q e o h p)) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R → ∀ lift, orients lift → ∀ F, binary d R F →
+            ∀ S, SameViews Q S → ∀ i j, literalAt m R F S i j →
+              oneSource d R F ∧
+              (∀ A, level d R A → (F A ↔ equal (target S i j) A)) ∧
+              (finds d R F ↔ level d R (target S i j)) ∧
+              (level d R (target S i j) →
+                equal (stream d R lift F) (lift (target S i j)) ∧
+                equal (unpack (stream d R lift F)) (target S i j)) ∧
+              (¬ level d R (target S i j) → blank (unpack (stream d R lift F)))) ∧
+       (∀ d R F, oneSource d R F → columnInput d R F) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R → ∀ F, binary d R F →
+            (oneSource d R F ↔ columnInput d R F) ∧
+            (oneSource d R F ↔ unitInput m R F) ∧
+            (oneSource d R F ↔ oneProbe m R F) ∧
+            ∀ j, (∀ A, level d R A → (F A ↔ A e j)) ↔
+              ∀ U, level m R U → (F (square U) ↔ query Q e j U)) ∧
+       (∀ d, rc_count Q e o d → ∀ R, SameViews Q R → ∀ lift, orients lift →
+          ∀ j F, (∀ A, level d R A → (F A ↔ A e j)) →
+            (level d R (target Q e j) ∨ ¬ level d R (target Q e j)) ∧
+            (finds d R F ↔ level d R (target Q e j)) ∧
+            (level d R (target Q e j) →
+              equal (stream d R lift F) (lift (target Q e j)) ∧
+              equal (unpack (stream d R lift F)) (target Q e j)) ∧
+            (¬ level d R (target Q e j) →
+              blank (stream d R lift F) ∧ blank (unpack (stream d R lift F)))) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R → ∀ S, SameViews Q S → ∀ i j,
+            binary d R (point (target S i j)) ∧ literalAt m R (point (target S i j)) S i j) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R → ∀ C, basic d R C → (∀ F, C F → binary d R F) →
+            (canDecide d R C ↔ ∀ F, C F → unitInput m R F) ∧
+            (canDecide d R C ↔ ∀ F, C F → oneProbe m R F) ∧
+            (canPick d m R C ↔ ∃ A, level d R A ∧ ∀ F, C F → unitInput m R (skip A F))) ∧
+       (∃ t lift, IntrinsicSum Q e e t ∧ orients lift ∧
+          ∀ n d, rpow_at Q e o t n d → ∃ m, IntrinsicSum Q d d m ∧
+            ∀ R, SameViews Q R →
+              (∀ S, SameViews Q S → ∀ i j,
+                oneSource d R (point (target S i j)) ∧ unitInput m R (point (target S i j)) ∧
+                literalAt m R (point (target S i j)) S i j ∧
+                (finds d R (point (target S i j)) ↔ level d R (target S i j)) ∧
+                (level d R (target S i j) →
+                  equal (unpack (stream d R lift (point (target S i j)))) (target S i j)) ∧
+                (¬ level d R (target S i j) →
+                  blank (unpack (stream d R lift (point (target S i j)))))) ∧
+              (∀ j, Contact.A Q e j → oneSource d R (fun A => A e j) ∧
+                unitInput m R (fun A => A e j) ∧
+                (finds d R (fun A => A e j) ↔ level d R (target Q e j))) ∧
+              (∀ C, basic d R C → (∀ F, C F → binary d R F) →
+                (canDecide d R C ↔ ∀ F, C F → unitInput m R F) ∧
+                (canDecide d R C ↔ ∀ F, C F → oneProbe m R F) ∧
+                (canPick d m R C ↔ ∃ A, level d R A ∧ ∀ F, C F → unitInput m R (skip A F))) ∧
+              takes d R (oneSource d R) (stream d R lift) ∧
+              answersAny d R (oneSource d R) (stream d R lift) ∧
+              saysYes d R (oneSource d R) (stream d R lift) ∧
+              ∀ A, level d R A →
+                sendsChild d m R (oneSource d R) (stream d R lift) (fun T => lift (reserve A T)))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -5724,7 +5977,35 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
       branch_height_require w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_height_families w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_height_task w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
-      branch_height_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
+      branch_height_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_sparse_bound w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_sparse_target w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_sparse_cells w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_sparse_block w ee,
+      branch_sparse_omit w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_sparse_collision w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_sparse_sharp w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_sparse_native w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_sparse_read w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_sparse_form w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_sparse_decision w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_sparse_skip w ee,
+      branch_sparse_default w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_sparse_child w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_sparse_witness w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_sparse_index w,
+      branch_sparse_domain w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_sparse_limits w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_sparse_together w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_sparse_price w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_sparse_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_sparse_probe w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_sparse_axis w ee,
+      branch_sparse_literal w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_sparse_pin w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_sparse_input w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_sparse_criteria w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_sparse_crossing w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -10097,6 +10378,75 @@ theorem complexity_model :
        let primitiveSame := fun t L =>
          ∀ P, (∃ B, generated L B ∧ works t P (byDepth answerable) B) ↔
            ∃ A, generated L A ∧ works t P (byDepth checkedAt) A
+       let off := fun _ : X → X → Prop => ¬ Q e e
+       let viaTable := fun d R (B : ((X → X → Prop) → Prop) → Prop) =>
+         (∀ F, binary d R F → B F ∨ ¬ B F) ∧
+         ∃ W, supplied d R W ∧ cells d R W ∧
+           ∀ F G, binary d R F → binary d R G → equal (W F) (W G) → (B F ↔ B G)
+       let scans := fun d R h W =>
+         ∀ P : X → (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+           (∀ j T, rc_count Q e o j → P j (fun _ => T)) →
+           (∀ i j (B : ((X → X → Prop) → Prop) → Prop) Y Z V,
+             rc_count Q e o i → IntrinsicSum Q i e j →
+             viaTable d R B → P i Y → P i Z →
+             (∀ F, binary d R F → (B F → equal (V F) (Y F)) ∧ (¬ B F → equal (V F) (Z F))) →
+             P j V) → P h W
+       let point := fun A => fun V => equal A V
+       let separatesPoints := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ A B, level d R A → level d R B → equal (W (point A)) (W (point B)) → equal A B
+       let seesPoints := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ A, level d R A → ¬ equal (W off) (W (point A))
+       let stream := fun d R (lift : (X → X → Prop) → X → X → Prop)
+           (F : (X → X → Prop) → Prop) i j => ∃ A, level d R A ∧ F A ∧ lift A i j
+       let sparse := fun d R (F : (X → X → Prop) → Prop) =>
+         ∀ A B, level d R A → level d R B → F A → F B → equal A B
+       let basic := fun d R (C : ((X → X → Prop) → Prop) → Prop) =>
+         C off ∧ ∀ A, level d R A → C (point A)
+       let localCells := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ F, C F → ∀ i j, ∃ A, level d R A ∧
+           ∀ G, C G → (F A ↔ G A) → (W F i j ↔ W G i j)
+       let skip := fun A (F : (X → X → Prop) → Prop) U => F U ∧ ¬ equal A U
+       let choosesParent := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∃ get : (X → X → Prop) → X → X → Prop,
+           ∀ F, binary d R F → ∀ T, equal (W F) T →
+             level d R (get T) ∧ (finds d R F → F (get T))
+       let detects := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ F, binary d R F → (equal (W off) (W F) ↔ ¬ finds d R F)
+       let unpack := fun (T : X → X → Prop) => cross (paired T)
+       let raw := fun d R (F : (X → X → Prop) → Prop) i j => ∃ A, level d R A ∧ F A ∧ A i j
+       let contact := fun (U V : X → X → Prop) => ∃ i j, U i j ∧ V i j
+       let appears := fun d R (F : (X → X → Prop) → Prop) T =>
+         named T ∧ ∀ A, level d R A → (F A ↔ contact A T)
+       let takes := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         localCells d R C W ∧ ∀ F, C F → named (W F)
+       let answersAny := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ F, C F → appears d R F (unpack (W F))
+       let saysYes := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ F G, C F → C G → equal (unpack (W F)) (unpack (W G)) → (finds d R F ↔ finds d R G)
+       let reserve := fun (A T : X → X → Prop) i j => T i j ∨ blank T ∧ A i j
+       let sendsChild := fun d m R (C : ((X → X → Prop) → Prop) → Prop)
+           (W : ((X → X → Prop) → Prop) → X → X → Prop)
+           (get : (X → X → Prop) → X → X → Prop) =>
+         ∀ F, C F → ∀ T, equal (unpack (W F)) T → level m R (get T) ∧
+           (finds m R (avoids (forbid d R F)) → avoids (forbid d R F) (get T))
+       let trimmed := fun d R lift A (F : (X → X → Prop) → Prop) => stream d R lift (skip A F)
+       let oneSource := fun d R F => binary d R F ∧ ∃ T, appears d R F T
+       let withReserve := fun d R A F => binary d R F ∧ sparse d R (skip A F)
+       let canDecide := fun d R C => ∃ W, takes d R C W ∧ saysYes d R C W
+       let canPick := fun d m R C => ∃ W get, takes d R C W ∧ sendsChild d m R C W get
+       let agreesThere := fun (C : ((X → X → Prop) → Prop) → Prop)
+           (Y Z : ((X → X → Prop) → Prop) → X → X → Prop) => ∀ F, C F → equal (Y F) (Z F)
+       let columnInput := fun d R (F : (X → X → Prop) → Prop) =>
+         ∃ j, Contact.A Q e j ∧ ∀ A, level d R A → (F A ↔ A e j)
+       let unitInput := fun m R (F : (X → X → Prop) → Prop) =>
+         ∃ j, Contact.A Q e j ∧ ∀ U, level m R U → (F (square U) ↔ query Q e j U)
+       let literalAt := fun m R (F : (X → X → Prop) → Prop) S i j =>
+         ∀ U, level m R U → (F (square U) ↔ query S i j U)
+       let oneProbe := fun m R F => ∃ S i j, SameViews Q S ∧ literalAt m R F S i j
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -10855,7 +11205,191 @@ theorem complexity_model :
             (primitiveSame t L ↔ passesDecisions t L)) ∧
           primitiveSame t (singleQuestion t) ∧ ¬ sameFamilies t (singleQuestion t) ∧
           ∀ R, SameViews Q R →
-            ¬ primitiveSame t (computed (parentSize t R)) ∧ primitiveSame t (computed (inputSize t R)))) ∧
+            ¬ primitiveSame t (computed (parentSize t R)) ∧ primitiveSame t (computed (inputSize t R))) ∧
+       (∀ t n d p, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d →
+          ∀ R, SameViews Q R → ∀ h W, scans d R h W →
+            (separatesPoints d R W → ¬ ro_less Q e o h p) ∧
+            (seesPoints d R W → ¬ ro_less Q e o h d)) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R lift, orients lift → ∀ i j F, stable F →
+            (stream d R lift F i j ↔ level m R (target Q i j) ∧
+              lift (square (target Q i j)) i j ∧ F (square (target Q i j)))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ lift, orients lift →
+            (∀ i j, ∃ A, level d R A ∧ ∀ F G, binary d R F → binary d R G →
+              (F A ↔ G A) → (stream d R lift F i j ↔ stream d R lift G i j)) ∧
+            cells d R (stream d R lift)) ∧
+       (∀ d R C W, basic d R C → (∀ F, C F → binary d R F) →
+          (∀ F, C F → named (W F)) → localCells d R C W → seesPoints d R W →
+          ∀ F, C F → sparse d R F) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C W, basic d R C → (∀ F, C F → binary d R F) →
+            (∀ F, C F → named (W F)) → localCells d R C W → separatesPoints d R W →
+            ∃ A, level d R A ∧ ∀ F, C F → sparse d R (skip A F)) ∧
+       (∀ d R lift, orients lift → ∀ F i j, paired (stream d R lift F) i j →
+          sparse d R F ∧ finds d R F) ∧
+       (∀ t n d p, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d →
+          ∀ R, SameViews Q R →
+            (∃ W, scans d R p W ∧ choosesParent d R W ∧ separatesPoints d R W) ∧
+            (∃ W, scans d R d W ∧ choosesParent d R W ∧ detects d R W ∧
+              seesPoints d R W ∧ separatesPoints d R W) ∧
+            ∀ h W, direct d R h W →
+              (separatesPoints d R W → ¬ ro_less Q e o h p) ∧
+              (seesPoints d R W → ¬ ro_less Q e o h d)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ F, binary d R F →
+            (sparse d R F ↔ ∃ T, appears d R F T) ∧
+            (sparse d R F ↔ appears d R F (raw d R F)) ∧
+            (blank (raw d R F) ↔ ¬ finds d R F) ∧
+            ∀ A, level d R A → F A → sparse d R F → equal (raw d R F) A) ∧
+       (∀ d R lift, orients lift → ∀ F,
+          (∀ A, level d R A → F A → sparse d R F →
+            equal (stream d R lift F) (lift A) ∧ equal (unpack (stream d R lift F)) A) ∧
+          ∀ i j, unpack (stream d R lift F) i j ↔ sparse d R F ∧ raw d R F i j) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ lift, orients lift → ∀ F, binary d R F →
+            (named (stream d R lift F) ↔ sparse d R F) ∧
+            (sparse d R F → equal (unpack (stream d R lift F)) (raw d R F) ∧
+              appears d R F (unpack (stream d R lift F))) ∧
+            (¬ sparse d R F → blank (paired (stream d R lift F))) ∧
+            (∀ i j, unpack (stream d R lift F) i j ↔ sparse d R F ∧
+              level d R (target Q i j) ∧ F (target Q i j))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C, basic d R C → (∀ F, C F → binary d R F) →
+            ((∃ W, takes d R C W ∧ saysYes d R C W) ↔ ∀ F, C F → sparse d R F) ∧
+            ((∃ W, takes d R C W ∧ answersAny d R C W) ↔ ∀ F, C F → sparse d R F) ∧
+            ((∀ F, C F → sparse d R F) →
+              ∀ lift, orients lift → takes d R C (stream d R lift) ∧
+                answersAny d R C (stream d R lift) ∧ saysYes d R C (stream d R lift))) ∧
+       (∀ d R A, level d R A →
+          (∀ F, binary d R F → binary d R (skip A F)) ∧
+          ∀ W, cells d R W → cells d R (fun F => W (skip A F))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ A, level d R A → ∀ F, binary d R F →
+            sparse d R (skip A F) → ∀ T, equal (raw d R (skip A F)) T →
+              level d R (reserve A T) ∧ (finds d R F → F (reserve A T))) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R → ∀ C, (∀ F, C F → binary d R F) →
+            ∀ A, level d R A → (∀ F, C F → sparse d R (skip A F)) →
+            ∀ lift, orients lift → takes d R C (trimmed d R lift A) ∧
+              sendsChild d m R C (trimmed d R lift A) (fun T => lift (reserve A T))) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R → ∀ C, basic d R C → (∀ F, C F → binary d R F) →
+            ((∃ W get, takes d R C W ∧ sendsChild d m R C W get) ↔
+              ∃ A, level d R A ∧ ∀ F, C F → sparse d R (skip A F)) ∧
+            ∀ W get, takes d R C W → sendsChild d m R C W get → separatesPoints d R W) ∧
+       (∀ k H, rc_count Q e o k → indexed k H →
+          ((∀ A B, H A → H B → equal A B) ↔ ¬ ro_less Q e o e k)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            basic d R (binary d R) ∧ basic d R (oneSource d R) ∧
+            (∀ F, oneSource d R F → sparse d R F) ∧
+            (∀ A, level d R A → basic d R (withReserve d R A) ∧
+              (∀ F, oneSource d R F → withReserve d R A F) ∧
+              ∀ B, level d R B → withReserve d R A (fun U => point A U ∨ point B U)) ∧
+            ∃ A, level d R A) ∧
+       (∀ t n d m p, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          IntrinsicSum Q d d m → rc_count Q e o p → IntrinsicSum Q p e d →
+          ∀ R, SameViews Q R →
+            (canDecide d R (binary d R) ↔ ¬ ro_less Q e o e d) ∧
+            (canPick d m R (binary d R) ↔ ¬ ro_less Q e o e p) ∧
+            ∀ A, level d R A → canPick d m R (withReserve d R A) ∧
+              (canDecide d R (withReserve d R A) ↔ ¬ ro_less Q e o e d)) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          IntrinsicSum Q d d m → ∀ R, SameViews Q R → ∀ lift, orients lift →
+            takes d R (oneSource d R) (stream d R lift) ∧
+            answersAny d R (oneSource d R) (stream d R lift) ∧
+            saysYes d R (oneSource d R) (stream d R lift) ∧
+            ∀ A, level d R A →
+              sendsChild d m R (oneSource d R) (stream d R lift) (fun T => lift (reserve A T))) ∧
+       (∀ t n d p, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d → ∀ R, SameViews Q R →
+          ∀ lift, orients lift → ∀ h W, direct d R h W →
+            (agreesThere (oneSource d R) W (fun F => unpack (stream d R lift F)) →
+               ¬ ro_less Q e o h d) ∧
+            (∀ A, level d R A →
+              agreesThere (oneSource d R) W (fun F => reserve A (unpack (stream d R lift F))) →
+                ¬ ro_less Q e o h p)) ∧
+       (∃ t lift, IntrinsicSum Q e e t ∧ orients lift ∧
+          ∀ n d, rpow_at Q e o t n d → ∃ p m, rc_count Q e o p ∧ IntrinsicSum Q p e d ∧
+            IntrinsicSum Q d d m ∧ ∀ R, SameViews Q R →
+              (∃ A, level d R A ∧ takes d R (oneSource d R) (stream d R lift) ∧
+                answersAny d R (oneSource d R) (stream d R lift) ∧
+                saysYes d R (oneSource d R) (stream d R lift) ∧
+                sendsChild d m R (oneSource d R) (stream d R lift) (fun T => lift (reserve A T))) ∧
+              (∀ C, basic d R C → (∀ F, C F → binary d R F) →
+                (canDecide d R C ↔ ∀ F, C F → oneSource d R F) ∧
+                (canPick d m R C ↔ ∃ A, level d R A ∧ ∀ F, C F → withReserve d R A F)) ∧
+              (∀ A, level d R A → canPick d m R (withReserve d R A) ∧
+                (canDecide d R (withReserve d R A) ↔ ¬ ro_less Q e o e d)) ∧
+              (canDecide d R (binary d R) ↔ ¬ ro_less Q e o e d) ∧
+              (canPick d m R (binary d R) ↔ ¬ ro_less Q e o e p) ∧
+              ∀ h W, direct d R h W →
+                (agreesThere (oneSource d R) W (fun F => unpack (stream d R lift F)) →
+                  ¬ ro_less Q e o h d) ∧
+                (∀ A, level d R A →
+                  agreesThere (oneSource d R) W (fun F => reserve A (unpack (stream d R lift F))) →
+                    ¬ ro_less Q e o h p)) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R → ∀ lift, orients lift → ∀ F, binary d R F →
+            ∀ S, SameViews Q S → ∀ i j, literalAt m R F S i j →
+              oneSource d R F ∧
+              (∀ A, level d R A → (F A ↔ equal (target S i j) A)) ∧
+              (finds d R F ↔ level d R (target S i j)) ∧
+              (level d R (target S i j) →
+                equal (stream d R lift F) (lift (target S i j)) ∧
+                equal (unpack (stream d R lift F)) (target S i j)) ∧
+              (¬ level d R (target S i j) → blank (unpack (stream d R lift F)))) ∧
+       (∀ d R F, oneSource d R F → columnInput d R F) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R → ∀ F, binary d R F →
+            (oneSource d R F ↔ columnInput d R F) ∧
+            (oneSource d R F ↔ unitInput m R F) ∧
+            (oneSource d R F ↔ oneProbe m R F) ∧
+            ∀ j, (∀ A, level d R A → (F A ↔ A e j)) ↔
+              ∀ U, level m R U → (F (square U) ↔ query Q e j U)) ∧
+       (∀ d, rc_count Q e o d → ∀ R, SameViews Q R → ∀ lift, orients lift →
+          ∀ j F, (∀ A, level d R A → (F A ↔ A e j)) →
+            (level d R (target Q e j) ∨ ¬ level d R (target Q e j)) ∧
+            (finds d R F ↔ level d R (target Q e j)) ∧
+            (level d R (target Q e j) →
+              equal (stream d R lift F) (lift (target Q e j)) ∧
+              equal (unpack (stream d R lift F)) (target Q e j)) ∧
+            (¬ level d R (target Q e j) →
+              blank (stream d R lift F) ∧ blank (unpack (stream d R lift F)))) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R → ∀ S, SameViews Q S → ∀ i j,
+            binary d R (point (target S i j)) ∧ literalAt m R (point (target S i j)) S i j) ∧
+       (∀ t n d m, IntrinsicSum Q e e t → rpow_at Q e o t n d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R → ∀ C, basic d R C → (∀ F, C F → binary d R F) →
+            (canDecide d R C ↔ ∀ F, C F → unitInput m R F) ∧
+            (canDecide d R C ↔ ∀ F, C F → oneProbe m R F) ∧
+            (canPick d m R C ↔ ∃ A, level d R A ∧ ∀ F, C F → unitInput m R (skip A F))) ∧
+       (∃ t lift, IntrinsicSum Q e e t ∧ orients lift ∧
+          ∀ n d, rpow_at Q e o t n d → ∃ m, IntrinsicSum Q d d m ∧
+            ∀ R, SameViews Q R →
+              (∀ S, SameViews Q S → ∀ i j,
+                oneSource d R (point (target S i j)) ∧ unitInput m R (point (target S i j)) ∧
+                literalAt m R (point (target S i j)) S i j ∧
+                (finds d R (point (target S i j)) ↔ level d R (target S i j)) ∧
+                (level d R (target S i j) →
+                  equal (unpack (stream d R lift (point (target S i j)))) (target S i j)) ∧
+                (¬ level d R (target S i j) →
+                  blank (unpack (stream d R lift (point (target S i j)))))) ∧
+              (∀ j, Contact.A Q e j → oneSource d R (fun A => A e j) ∧
+                unitInput m R (fun A => A e j) ∧
+                (finds d R (fun A => A e j) ↔ level d R (target Q e j))) ∧
+              (∀ C, basic d R C → (∀ F, C F → binary d R F) →
+                (canDecide d R C ↔ ∀ F, C F → unitInput m R F) ∧
+                (canDecide d R C ↔ ∀ F, C F → oneProbe m R F) ∧
+                (canPick d m R C ↔ ∃ A, level d R A ∧ ∀ F, C F → unitInput m R (skip A F))) ∧
+              takes d R (oneSource d R) (stream d R lift) ∧
+              answersAny d R (oneSource d R) (stream d R lift) ∧
+              saysYes d R (oneSource d R) (stream d R lift) ∧
+              ∀ A, level d R A →
+                sendsChild d m R (oneSource d R) (stream d R lift) (fun T => lift (reserve A T)))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧

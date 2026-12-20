@@ -1711,6 +1711,103 @@ class Boundary(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Changed conclusion"):
                     check.validate(self.change(root, 2, changed), self.args, self.names)
 
+    def test_single_entry_and_collision_do_not_presuppose_a_search(self):
+        for name in ("branch_sparse_target", "branch_sparse_cells",
+                     "branch_sparse_collision", "branch_sparse_read"):
+            closure = check.lock.closure(self.data, check.NS + name)
+            for rule in ("branch_uniform_choice", "branch_sparse_bound", "branch_scan_support",
+                         "branch_sparse_omit", "branch_sparse_native", "branch_sparse_decision"):
+                self.assertNotIn(check.NS + rule, closure)
+        for rule in ("branch_query", "branch_root_level", "branch_project"):
+            self.check_missing_link("branch_sparse_target", rule)
+        for rule in ("branch_sparse_target", "branch_query_test", "branch_index_level"):
+            self.check_missing_link("branch_sparse_cells", rule)
+        for rule in ("branch_crossing", "branch_included_rows"):
+            self.check_missing_link("branch_sparse_collision", rule)
+        for rule in ("branch_paired_reading", "branch_sparse_collision"):
+            self.check_missing_link("branch_sparse_read", rule)
+
+    def test_supplied_markings_and_necessity_for_decision(self):
+        self.check_missing_link("branch_sparse_native", "branch_identify")
+        self.check_missing_link("branch_sparse_block", "branch_table_test")
+        for rule in ("branch_sparse_native", "branch_sparse_read", "branch_query"):
+            self.check_missing_link("branch_sparse_form", rule)
+        for rule in ("branch_sparse_block", "branch_sparse_form", "branch_sparse_cells",
+                     "branch_orientation"):
+            self.check_missing_link("branch_sparse_decision", rule)
+
+    def test_fallback_is_forced_and_suffices_for_an_actual_child(self):
+        self.check_missing_link("branch_sparse_omit", "branch_uniform_choice")
+        self.check_missing_link("branch_sparse_skip", "branch_table_test")
+        self.check_missing_link("branch_sparse_default", "branch_sparse_native")
+        for rule in ("branch_sparse_skip", "branch_sparse_default", "branch_sparse_cells",
+                     "branch_sparse_form", "branch_exclusions"):
+            self.check_missing_link("branch_sparse_child", rule)
+        for rule in ("branch_sparse_omit", "branch_sparse_child", "branch_exclusions"):
+            self.check_missing_link("branch_sparse_witness", rule)
+        self.check_missing_link("branch_sparse_index", "branch_first")
+        self.check_missing_link("branch_sparse_domain", "branch_sparse_native")
+        for rule in ("branch_sparse_domain", "branch_sparse_witness", "branch_sparse_decision",
+                     "branch_sparse_index", "branch_omit"):
+            self.check_missing_link("branch_sparse_limits", rule)
+
+    def test_reproducing_only_the_answer_on_the_contact_inputs(self):
+        for rule in ("branch_scan_support", "branch_uniform_choice", "branch_size_mono",
+                     "branch_omit", "branch_table_test"):
+            self.check_missing_link("branch_sparse_bound", rule)
+        for rule in ("branch_sparse_bound", "branch_direct_pair", "branch_scan_cross",
+                     "branch_scan_report", "branch_scan_witness"):
+            self.check_missing_link("branch_sparse_sharp", rule)
+        for rule in ("branch_sparse_domain", "branch_sparse_read", "branch_sparse_sharp"):
+            self.check_missing_link("branch_sparse_price", rule)
+        for rule in ("branch_sparse_read", "branch_sparse_decision", "branch_exclusions"):
+            self.check_missing_link("branch_sparse_together", rule)
+        for rule in ("branch_orientation", "branch_count", "branch_sparse_price",
+                     "branch_sparse_together", "branch_sparse_limits", "branch_sparse_decision",
+                     "branch_sparse_witness", "branch_sparse_native"):
+            self.check_missing_link("branch_sparse_return", rule)
+        self.check_missing_link("complexity_return", "branch_sparse_return")
+
+    def test_single_table_domain_and_conclusions_reject_added_conditions(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"oneSource\s+d\s+R\s+F\s+↔\s+unitInput\s+m\s+R\s+F",
+                            r"oneSource\s+d\s+R\s+F\s+↔\s+oneProbe\s+m\s+R\s+F",
+                            r"literalAt\s+m\s+R\s+\(point\s+\(target",
+                            r"localCells\s+d\s+R\s+C\s+W",
+                            r"oneSource\s+d\s+R\s+F",
+                            r"appears\s+d\s+R\s+F\s+T",
+                            r"canDecide\s+d\s+R\s+C\s+↔",
+                            r"canPick\s+d\s+m\s+R\s+C\s+↔",
+                            r"withReserve\s+d\s+R\s+A\s+F",
+                            r"sendsChild\s+d\s+m\s+R\s+\(oneSource",
+                            r"agreesThere\s+\(oneSource\s+d\s+R\)\s+W"):
+                changed, count = re.subn(pattern, r"False → \g<0>", self.data[root][2], count=1)
+                self.assertEqual(count, 1)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
+    def test_arbitrary_probe_reduces_to_the_original_unit_axis(self):
+        for name in ("branch_sparse_probe", "branch_sparse_axis", "branch_sparse_literal",
+                     "branch_sparse_pin", "branch_sparse_input"):
+            cone = check.lock.closure(self.data, check.NS + name)
+            for rule in ("branch_uniform_choice", "branch_scan_support", "branch_sparse_native",
+                         "branch_sparse_decision", "branch_sparse_witness"):
+                self.assertNotIn(check.NS + rule, cone)
+        for rule in ("branch_query", "branch_query_test", "branch_sparse_read"):
+            self.check_missing_link("branch_sparse_probe", rule)
+        for rule in ("branch_level", "ap_swap", "am_star_rev"):
+            self.check_missing_link("branch_sparse_axis", rule)
+        for rule in ("branch_orientation", "branch_sparse_axis", "branch_sparse_probe"):
+            self.check_missing_link("branch_sparse_literal", rule)
+        self.check_missing_link("branch_sparse_pin", "branch_sparse_read")
+        self.check_missing_link("branch_sparse_input", "branch_project")
+        for rule in ("branch_sparse_decision", "branch_sparse_witness", "branch_sparse_literal"):
+            self.check_missing_link("branch_sparse_criteria", rule)
+        for rule in ("branch_sparse_input", "branch_sparse_probe", "branch_sparse_literal",
+                     "branch_sparse_pin", "branch_sparse_criteria", "branch_sparse_together"):
+            self.check_missing_link("branch_sparse_crossing", rule)
+        self.check_missing_link("complexity_return", "branch_sparse_crossing")
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]
