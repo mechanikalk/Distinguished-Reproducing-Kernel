@@ -320,7 +320,14 @@ where the mathematical inputs enter.
 | A product on part of the level | [Restriction](BranchInquiryFilter.lean) preserves the one-parent property at each entry and gives one definite question in both orders. [The halves](BranchInquiryHalves.lean) inherit definite membership. [The split](BranchInquiryJoin.lean) requires correct answers only on the corresponding side. |
 | One path on all representatives | [Descent](BranchInquiryDescend.lean) uses the actual pair of roots at each stage. [An initial test](BranchInquiryComplete.lean) adds the empty case. [The three requests](BranchInquiryProducts.lean) use the established candidate and bit labels. [The common comparison](BranchInquiryChoice.lean) keeps the contact measurement fixed across both kinds of questions. |
 | Contacts of distinct rows | [A triangle](BranchInquiryEncounter.lean) uses the doubled unit and its inverse, a transverse reading and the complement of a pairing. [Uniqueness of a common contact](BranchInquiryTriangle.lean) excludes a fourth row. Alternating a binary answer on the three pairs gives a contradiction. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L6806) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| Original source | [Record](BranchSourceRecord.lean) derives definiteness and the contact criterion for every live or blank input. [Read](BranchSourceRead.lean) and [normalization](BranchSourceNormal.lean) identify the ancestor relation with an actual sequence of returns. [Chain](BranchSourceChain.lean) gives the initial and successor equations. |
+| Which entry | [Axis](BranchSourceAxis.lean) chooses a target column before the input or stage. [Probe](BranchSourceProbe.lean) treats arbitrary fixed live probes and left factors. [Part](BranchSourcePart.lean) translates level membership into contact marks. [Entry](BranchSourceEntry.lean) and [definiteness](BranchSourceCertain.lean) recover the two conditions required of a binary reading. |
+| Which part | [Outside](BranchSourceOutside.lean) compares live nonmembers with blank. [Classification](BranchSourceClassify.lean) proves containment and the depth bound. [Realization](BranchSourceLift.lean) supplies every contained level. [Equivalence](BranchSourceEquivalence.lean) eliminates extra fixed probes at the same count. |
+| Descending observations | [Path](BranchSourcePath.lean) embeds the fixed order into the earlier paths. [Join](BranchSourceJoin.lean) and [descent](BranchSourceDescend.lean) use only the preceding stage for each split. [Labels](BranchSourceLabels.lean) and [supply](BranchSourceSupply.lean) handle the empty and singleton inputs together. |
+| Exact binary bound | [Capacity](BranchSourceCapacity.lean) codes observations by the recovered halves. [Necessity](BranchSourceNeed.lean) and the [equivalence](BranchSourceExact.lean) compare all definite paths respecting input agreement. [Reflection](BranchSourceReflect.lean), the [lower bound](BranchSourceLower.lean) and [attainment](BranchSourceWidth.lean) identify the minimum for retaining every mark. |
+| A single presence test | [Sign](BranchSourceSign.lean) uses the blank input and a recovered member. [Height](BranchSourceHeight.lean) compares the entire positive level in both directions to force the exact return count. |
+| Families of contact tasks | [The three requests](BranchSourceTasks.lean) use candidate labels from the same solution. [Families](BranchSourceFamilies.lean) gives the one measured schedule. [Return](BranchSourceReturn.lean) compares both kinds of observation, the exact counts and the original chain at one recovered doubling. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L6997) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -1410,3 +1417,31 @@ schedule comparison. No planar embedding, adjacency map, coloring
 rule or correspondence with an external decision class enters the
 proof. A global assignment of three labels does not follow from
 the local obstruction to a fourth contact.
+
+## Reading an unmodified source
+
+`atStage` describes the ancestor by the level relation. It does not
+assume access to a stage as an input. `branch_source_chain` proves
+the starting and successor equations. `observes` requires one entry
+to agree with the question for every representative of a marking,
+including all live tables representing absence. `downward` uses the
+recovered predecessor count for each reading. It is a specification of
+the paths exhibited by the proof. The lower bound uses the larger
+collection `inquiries` with arbitrary `respectsMarks` tests. This
+includes every definite question preserving agreement on the eligible
+parents. `labelsHere` is proved equivalent to attainability. It is
+discharged for each of the three requests by `branch_source_tasks`.
+
+The lower bound for retaining all marks does not require witnesses
+for an arbitrary class of searches. It applies to the original
+`appears` relation. The upper bound permits any final answer label
+that works on the remaining input class. The proof of the fixed stage
+order supplies the observations and a finite path at each level. It
+gives no general bound on the number of labels in the entire path
+description or on the cost of each whole-table composition.
+
+The source tests are independent of the earlier preparation that
+restricted the union to a selected set. The dependency audit checks
+this for the initial table, stages, entries, fixed-probe classification,
+descent and the two lower-bound ingredients. No new carrier or
+primitive logical rule enters the general proof.

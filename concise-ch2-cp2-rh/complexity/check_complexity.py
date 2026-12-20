@@ -219,7 +219,17 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchInquirySeparation", "BranchInquiryMeasured", "BranchInquiryFilter",
     "BranchInquiryHalves", "BranchInquiryJoin", "BranchInquiryDescend",
     "BranchInquiryComplete", "BranchInquiryProducts", "BranchInquiryChoice",
-    "BranchInquiryEncounter", "BranchInquiryTriangle", "BranchReturn")]
+    "BranchInquiryEncounter", "BranchInquiryTriangle",
+    "BranchSourceRecord", "BranchSourceRead", "BranchSourceNormal",
+    "BranchSourceChain", "BranchSourceAxis", "BranchSourceProbe",
+    "BranchSourcePart", "BranchSourceCapacity", "BranchSourceEntry",
+    "BranchSourceCertain", "BranchSourceOutside", "BranchSourceClassify",
+    "BranchSourceLift", "BranchSourcePath", "BranchSourceJoin",
+    "BranchSourceDescend", "BranchSourceLabels", "BranchSourceSupply",
+    "BranchSourceNeed", "BranchSourceExact", "BranchSourceReflect",
+    "BranchSourceLower", "BranchSourceWidth", "BranchSourceSign",
+    "BranchSourceHeight", "BranchSourceEquivalence", "BranchSourceTasks",
+    "BranchSourceFamilies", "BranchSourceReturn", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -433,6 +443,16 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_inquiry_halves", "branch_inquiry_join", "branch_inquiry_descend",
           "branch_inquiry_complete", "branch_inquiry_products", "branch_inquiry_choice",
           "branch_inquiry_encounter", "branch_inquiry_triangle",
+          "branch_source_record", "branch_source_read", "branch_source_normal",
+          "branch_source_chain", "branch_source_axis", "branch_source_probe",
+          "branch_source_part", "branch_source_capacity", "branch_source_entry",
+          "branch_source_certain", "branch_source_outside", "branch_source_classify",
+          "branch_source_lift", "branch_source_path", "branch_source_join",
+          "branch_source_descend", "branch_source_labels", "branch_source_supply",
+          "branch_source_need", "branch_source_exact", "branch_source_reflect",
+          "branch_source_lower", "branch_source_width", "branch_source_sign",
+          "branch_source_height", "branch_source_equivalence", "branch_source_tasks",
+          "branch_source_families", "branch_source_return",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -447,8 +467,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "8d59096865c8899b0a4a69b09130271b401df88ee27a3e64da0557ad0fb5ee0d",
-    MODEL: "19765665e5823cec19ed38ffdf0e4d0f39853b72067e938820db279526a1f4c0",
+    ENTRY: "74ac2c3b54ec43f9907c624efbb411530f1b9e6b47560d9667075ddaf55127da",
+    MODEL: "b3a70643ac8e78d65f13a8dd08f594447e85663409a337a88292c15049b07ac8",
 }
 
 
@@ -878,7 +898,36 @@ def driver(stage):
             n == `{NS}branch_inquiry_products ||
             n == `{NS}branch_inquiry_choice ||
             n == `{NS}branch_inquiry_encounter ||
-            n == `{NS}branch_inquiry_triangle then
+            n == `{NS}branch_trace_return ||
+            n == `{NS}branch_source_record ||
+            n == `{NS}branch_source_read ||
+            n == `{NS}branch_source_normal ||
+            n == `{NS}branch_source_chain ||
+            n == `{NS}branch_source_axis ||
+            n == `{NS}branch_source_probe ||
+            n == `{NS}branch_source_part ||
+            n == `{NS}branch_source_capacity ||
+            n == `{NS}branch_source_entry ||
+            n == `{NS}branch_source_certain ||
+            n == `{NS}branch_source_outside ||
+            n == `{NS}branch_source_classify ||
+            n == `{NS}branch_source_lift ||
+            n == `{NS}branch_source_path ||
+            n == `{NS}branch_source_join ||
+            n == `{NS}branch_source_descend ||
+            n == `{NS}branch_source_labels ||
+            n == `{NS}branch_source_supply ||
+            n == `{NS}branch_source_need ||
+            n == `{NS}branch_source_exact ||
+            n == `{NS}branch_source_reflect ||
+            n == `{NS}branch_source_lower ||
+            n == `{NS}branch_source_width ||
+            n == `{NS}branch_source_sign ||
+            n == `{NS}branch_source_height ||
+            n == `{NS}branch_source_equivalence ||
+            n == `{NS}branch_source_tasks ||
+            n == `{NS}branch_source_families ||
+            n == `{NS}branch_source_return then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -2230,7 +2279,72 @@ def validate(data, args, names):
                                      "ap_coordinates", "ap_linear", "am_inverse",
                                      "ap_add", "ap_swap", "ap_total"},
         "branch_inquiry_triangle": {"branch_inquiry_encounter", "branch_unique"},
-        "complexity_return": {"branch_inquiry_control", "branch_inquiry_literal", "branch_inquiry_parents",
+        "branch_source_record": {"branch_identify", "branch_last", "branch_binary_entry"},
+        "branch_source_read": {"branch_repeat_read", "branch_level_move", "rpow_congr",
+                               "views_through"},
+        "branch_source_normal": {"branch_repeat_canonical", "branch_source_read"},
+        "branch_source_chain": {"branch_leaf_row", "branch_source_read", "rpow_total",
+                                "branch_source_normal", "branch_repeat_read", "branch_repeat_step",
+                                "branch_power_cancel", "branch_product_congr", "rpow_succ",
+                                "rpow_zero", "views_right_unit"},
+        "branch_source_axis": {"branch_repeat_axis", "branch_identify", "branch_level_move"},
+        "branch_source_probe": {"branch_repeat_normal", "branch_row", "branch_cell",
+                                "branch_repeat_read"},
+        "branch_source_part": {"branch_source_record", "branch_change"},
+        "branch_source_capacity": {"branch_index_level", "branch_count", "rpow_total",
+                                   "branch_orientation", "branch_exchange", "branch_two_halves",
+                                   "branch_power_cancel", "branch_gate", "branch_change",
+                                   "rpow_succ", "rpow_congr", "roc_gap"},
+        "branch_source_entry": {"branch_row", "branch_cases"},
+        "branch_source_certain": {"branch_source_chain", "branch_source_axis", "branch_row",
+                                  "branch_cases", "branch_source_entry"},
+        "branch_source_outside": {"branch_source_certain", "branch_change", "branch_source_record"},
+        "branch_source_classify": {"branch_source_probe", "branch_repeat_normal", "branch_last",
+                                   "branch_source_outside", "branch_size_mono", "branch_count",
+                                   "branch_index_level", "branch_source_axis", "branch_depth_order",
+                                   "branch_source_part"},
+        "branch_source_lift": {"branch_source_axis", "branch_source_part"},
+        "branch_source_join": {"branch_gate", "branch_source_certain"},
+        "branch_source_descend": {"branch_leaf_row", "branch_orientation", "branch_exchange",
+                                  "branch_two_halves", "branch_power_cancel", "branch_source_lift",
+                                  "branch_source_join"},
+        "branch_source_labels": {"branch_sparse_domain"},
+        "branch_source_supply": {"branch_source_labels", "branch_source_lift", "branch_source_join",
+                                 "branch_source_descend"},
+        "branch_source_need": {"rpow_total", "branch_source_capacity"},
+        "branch_source_exact": {"branch_source_certain", "branch_source_path", "branch_source_supply",
+                                "branch_source_need"},
+        "branch_source_reflect": {"branch_last", "branch_source_record"},
+        "branch_source_lower": {"rpow_total", "branch_source_capacity", "branch_inquiry_size",
+                                "branch_level_move", "branch_source_reflect", "branch_source_record",
+                                "rpow_congr"},
+        "branch_source_width": {"branch_source_supply", "branch_source_lower"},
+        "branch_source_sign": {"branch_repeat_normal", "rpow_total", "branch_repeat_read",
+                               "branch_identify", "branch_last", "branch_row",
+                               "branch_cases", "branch_index_level", "branch_count"},
+        "branch_source_height": {"branch_source_axis", "branch_source_part", "branch_source_sign",
+                                 "branch_repeat_normal", "rpow_total", "branch_index_level",
+                                 "branch_count", "branch_source_probe", "branch_last",
+                                 "branch_size_mono", "branch_depth_order", "branch_source_normal",
+                                 "ro_total", "rpow_move"},
+        "branch_source_equivalence": {"branch_source_probe", "branch_row", "branch_source_axis",
+                                      "branch_source_normal", "am_null", "ra_origin"},
+        "branch_source_tasks": {"branch_source_supply", "branch_inquiry_answers"},
+        "branch_source_families": {"branch_inquiry_size", "branch_source_tasks"},
+        "branch_source_return": {"branch_source_chain", "branch_inquiry_separation", "branch_source_families",
+                                 "branch_source_height", "branch_source_width", "branch_inquiry_size",
+                                 "branch_source_exact"},
+        "complexity_return": {"branch_source_record", "branch_source_read", "branch_source_normal",
+                              "branch_source_chain", "branch_source_axis", "branch_source_probe",
+                              "branch_source_part", "branch_source_capacity", "branch_source_entry",
+                              "branch_source_certain", "branch_source_outside", "branch_source_classify",
+                              "branch_source_lift", "branch_source_path", "branch_source_join",
+                              "branch_source_descend", "branch_source_labels", "branch_source_supply",
+                              "branch_source_need", "branch_source_exact", "branch_source_reflect",
+                              "branch_source_lower", "branch_source_width", "branch_source_sign",
+                              "branch_source_height", "branch_source_equivalence", "branch_source_tasks",
+                              "branch_source_families", "branch_source_return",
+                              "branch_inquiry_control", "branch_inquiry_literal", "branch_inquiry_parents",
                               "branch_inquiry_rows", "branch_inquiry_cells", "branch_inquiry_supply",
                               "branch_inquiry_agreement", "branch_inquiry_support", "branch_inquiry_exact",
                               "branch_inquiry_level", "branch_inquiry_full", "branch_inquiry_omit",
@@ -2887,6 +3001,20 @@ def validate(data, args, names):
                     "branch_inquiry_prices", "branch_inquiry_families", "branch_height_return"}
         require(not cone.intersection(NS + k for k in excluded),
                 "Individual inquiry assumes a selection or family bound in " + name)
+    # The fixed chain and its cells cannot use a filtered preparation
+    # or an existence-to-witness transfer. The general binary bound
+    # also precedes the choice of a particular collection of tests.
+    for name in ("branch_source_record", "branch_source_chain", "branch_source_axis",
+                 "branch_source_probe", "branch_source_classify", "branch_source_lift",
+                 "branch_source_descend", "branch_source_sign", "branch_source_height",
+                 "branch_source_capacity", "branch_source_equivalence"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_inquiry_filter", "branch_inquiry_products", "branch_inquiry_choice",
+                    "branch_trace_sharp", "branch_repeat_raw", "branch_repeat_output",
+                    "branch_sparse_native", "branch_uniform_choice", "branch_inquiry_answers",
+                    "branch_height_law"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Source observation uses a prepared table or a prior answer in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)

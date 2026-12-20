@@ -1,4 +1,4 @@
-import BranchInquiryTriangle
+import BranchSourceReturn
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -4697,6 +4697,34 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
        let productDecide := fun d R m S V h => decision (oneSource d R) (productTests d R) h m S V
        let triangle := fun x y z => Q x y ∧ Q x z ∧ Q y z ∧
          ¬ SameRow Q x y ∧ ¬ SameRow Q x z ∧ ¬ SameRow Q y z
+       let atStage := fun t h U i j => ∃ b S, rpow_at Q e o t h b ∧ level b S U ∧ S i j
+       let respectsMarks := fun d R (B : ((X → X → Prop) → Prop) → Prop) =>
+         (∀ F, oneSource d R F → B F ∨ ¬ B F) ∧
+         ∀ F G, oneSource d R F → oneSource d R G → sameOn d R F G → (B F ↔ B G)
+       let observes := fun d R (J : (X → X → Prop) → X → X → Prop) i j
+           (B : ((X → X → Prop) → Prop) → Prop) =>
+         ∀ F T, appears d R F T → (J T i j ↔ B F)
+       let sourceTests := fun t d R B =>
+         ∃ h j, rc_count Q e o h ∧ Contact.A Q e j ∧ observes d R (atStage t h) e j B
+       let reading := fun t d R i B =>
+         ∃ j, Contact.A Q e j ∧ observes d R (atStage t i) e j B
+       let downward := fun t d R h V =>
+         ∀ P : X → (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+           (∀ i T, rc_count Q e o i → P i (fun _ => T)) →
+           (∀ i j B Y Z W, rc_count Q e o i → IntrinsicSum Q i e j → reading t d R i B →
+             P i Y → P i Z →
+             (∀ F, oneSource d R F → (B F → equal (W F) (Y F)) ∧ (¬ B F → equal (W F) (Z F))) →
+             P j W) → P h V
+       let returnsFrom := fun t d R h L =>
+         ∃ V, downward t d R h V ∧ ∀ F, oneSource d R F → agreeable L F (V F)
+       let labelsHere := fun d R L =>
+         ∀ F, oneSource d R F → ∃ T, ∀ G, oneSource d R G → sameOn d R F G → agreeable L G T
+       let settles := fun d R (J : (X → X → Prop) → X → X → Prop) i j =>
+         ∀ U V, named U → named V → (J U i j ↔ J V i j) → (level d R U ↔ level d R V)
+       let sourceCheck := fun t d R m S (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop) h =>
+         ∀ T, level m S T → returnsFrom t d R h (markedBit (fun F => V F T))
+       let sourceMake := fun t d R m S V h => returnsFrom t d R h (candidate m S V)
+       let sourceDecide := fun t d R m S V h => returnsFrom t d R h (markedBit (fun F => finds m S (V F)))
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -6085,7 +6113,141 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
        (∃ x, IntrinsicSum Q e e x ∧ (∃ y z, triangle x y z) ∧
           ∀ a b c, triangle a b c →
             (¬ ∃ u, Q a u ∧ Q b u ∧ Q c u) ∧
-            ∀ B : X → Prop, ¬ ((B a ↔ ¬ B b) ∧ (B b ↔ ¬ B c) ∧ (B c ↔ ¬ B a)))) ∧
+            ∀ B : X → Prop, ¬ ((B a ↔ ¬ B b) ∧ (B b ↔ ¬ B c) ∧ (B c ↔ ¬ B a))) ∧
+       (∀ d R T, named T → oneSource d R (fun A => contact A T) ∧
+          ∀ A, level d R A → (contact A T ↔ equal A T)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ J, normalized d Q J → ∀ U, named U → equal (J U) (atStage t n U)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          normalized d Q (atStage t n) ∧
+          ∃ J, cycles n J ∧ ∀ U, named U → equal (J U) (atStage t n U)) ∧
+       (∀ t, IntrinsicSum Q e e t →
+          (∀ U, named U → equal (atStage t o U) U) ∧
+          ∀ h, rc_count Q e o h → (∀ U, named U → named (atStage t h U)) ∧
+            ∀ j, IntrinsicSum Q h e j → ∀ U, named U →
+              equal (atStage t j U) (tie Q (atStage t h U))) ∧
+       (∀ S, SameViews Q S → ∃ j, Contact.A Q e j ∧ S e j ∧
+          ∀ t h b, rpow_at Q e o t h b →
+            ∀ U, atStage t h U e j ↔ level b S U) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ J, cycles n J → ∀ i j, (∀ U, named U → ¬ J U i j) ∨
+            ∃ S, SameViews Q S ∧ ∀ U, named U → (J U i j ↔ level d S U)) ∧
+       (∀ d R b S, (∀ A, level b S A → level d R A) →
+          ∀ F T, appears d R F T → (level b S T ↔ ∃ A, level d R A ∧ level b S A ∧ F A)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ d R J, (∀ B, J B → respectsMarks d R B) →
+          ∀ h V, inquiries (oneSource d R) J h V →
+          ∀ b, rpow_at Q e o t h b → ∀ S, SameViews Q S →
+            ∃ code : ((X → X → Prop) → Prop) → X → X → Prop,
+              (∀ F, oneSource d R F → level b S (code F)) ∧
+              ∀ F G, oneSource d R F → oneSource d R G →
+                (sameOn d R F G → equal (code F) (code G)) ∧
+                (equal (code F) (code G) → equal (V F) (V G))) ∧
+       (∀ d R J i j B, (∀ U, named U → named (J U)) → observes d R J i j B → respectsMarks d R B) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            (∀ T, named T → level d R T ∨ ¬ level d R T) ∧
+            ∀ B, sourceTests t d R B → respectsMarks d R B) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ J i j B, (∀ U, blank U → blank (J U)) → observes d R J i j B →
+             ∀ T, named T → J T i j → level d R T) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ h b, rpow_at Q e o t h b → ∀ J, cycles h J → ∀ i j B,
+            observes d R J i j B →
+              (∀ F, oneSource d R F → ¬ B F) ∨
+              ∃ S, SameViews Q S ∧ (∀ A, level b S A → level d R A) ∧
+                ¬ ro_less Q e o n h ∧
+                (∀ F, oneSource d R F → (B F ↔ ∃ A, level d R A ∧ level b S A ∧ F A)) ∧
+                ∃ z, Contact.A Q e z ∧ observes d R (atStage t h) e z B) ∧
+       (∀ d R S, SameViews Q S → ∃ j, Contact.A Q e j ∧
+          ∀ t h b, rpow_at Q e o t h b → (∀ A, level b S A → level d R A) →
+            observes d R (atStage t h) e j (fun F => ∃ A, level d R A ∧ level b S A ∧ F A)) ∧
+       (∀ t d R h L, returnsFrom t d R h L → delivers (oneSource d R) (sourceTests t d R) h L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ i j B (L : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop), rc_count Q e o i → IntrinsicSum Q i e j → reading t d R i B →
+              returnsFrom t d R i (fun F T => B F → L F T) →
+              returnsFrom t d R i (fun F T => ¬ B F → L F T) → returnsFrom t d R j L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ L, answersAt d R (oneSource d R) L →
+            ∀ i b, rpow_at Q e o t i b → ∀ S, SameViews Q S →
+              (∀ U, level b S U → level d R U) →
+              returnsFrom t d R i (fun F T => finds b S F → L F T)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ L, labelsHere d R L → answersAt d R (oneSource d R) L ∧ misses d R (oneSource d R) L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ j, IntrinsicSum Q n e j → ∀ L, labelsHere d R L → returnsFrom t d R j L) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ d R J, (∀ B, J B → respectsMarks d R B) →
+          ∀ h L, rc_count Q e o h → delivers (oneSource d R) J h L → labelsHere d R L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ j, IntrinsicSum Q n e j → ∀ L,
+              (labelsHere d R L ↔ returnsFrom t d R j L) ∧
+              (returnsFrom t d R j L ↔
+                ∃ J h, (∀ B, J B → respectsMarks d R B) ∧ rc_count Q e o h ∧ delivers (oneSource d R) J h L)) ∧
+       (∀ d R, (∀ U, contactRecords d R U → named U) ∧
+          ∀ U V, contactRecords d R U → contactRecords d R V →
+            (sameOn d R (fun A => contact A U) (fun A => contact A V) ↔ equal U V)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ j, IntrinsicSum Q n e j → ∀ J, (∀ B, J B → respectsMarks d R B) →
+              ∀ h, rc_count Q e o h → delivers (oneSource d R) J h (appears d R) →
+                ¬ ro_less Q e o h j) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ j, IntrinsicSum Q n e j →
+              returnsFrom t d R j (appears d R) ∧
+              ∀ J, (∀ B, J B → respectsMarks d R B) →
+                ∀ h, rc_count Q e o h → delivers (oneSource d R) J h (appears d R) →
+                  ¬ ro_less Q e o h j) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ h J, cycles h J → ∀ i j, settles d R J i j ↔
+              ∀ U, named U → (J U i j ↔ level d R U)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            (∃ j, Contact.A Q e j ∧ observes d R (atStage t n) e j (finds d R)) ∧
+            ∀ h, (∃ J i j, cycles h J ∧ settles d R J i j) ↔ SameRow Q h n) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ u R B, (∃ J i j, cycles n J ∧ observes u R J i j B) ↔ reading t u R n B) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ j, IntrinsicSum Q n e j → tasks t d R (fun m S V =>
+              sourceCheck t d R m S V j ∧ sourceMake t d R m S V j ∧ sourceDecide t d R m S V j)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R →
+          (∀ P, works t P (byDepth (sourceCheck t)) (baseBudget (contactSize t R)) ∧
+            works t P (byDepth (sourceMake t)) (baseBudget (contactSize t R)) ∧
+            works t P (byDepth (sourceDecide t)) (baseBudget (contactSize t R))) ∧
+          ∀ P, atScale t (computed (contactSize t R)) P (sourceCheck t) ∧
+            atScale t (computed (contactSize t R)) P (sourceMake t) ∧
+            atScale t (computed (contactSize t R)) P (sourceDecide t)) ∧
+       (∃ t, IntrinsicSum Q e e t ∧
+          (∀ U, named U → equal (atStage t o U) U) ∧
+          (∀ h, rc_count Q e o h → (∀ U, named U → named (atStage t h U)) ∧
+            ∀ j, IntrinsicSum Q h e j → ∀ U, named U →
+              equal (atStage t j U) (tie Q (atStage t h U))) ∧
+          ∀ R, SameViews Q R →
+            (∀ n d, rpow_at Q e o t n d →
+              (∃ x, Contact.A Q e x ∧ observes d R (atStage t n) e x (finds d R)) ∧
+              (∀ h, (∃ J i j, cycles h J ∧ settles d R J i j) ↔ SameRow Q h n) ∧
+              ∃ j, IntrinsicSum Q n e j ∧ contactSize t R n j ∧
+                returnsFrom t d R j (appears d R) ∧
+                (∀ J, (∀ B, J B → respectsMarks d R B) →
+                  ∀ h, rc_count Q e o h → delivers (oneSource d R) J h (appears d R) →
+                    ¬ ro_less Q e o h j) ∧
+                ∀ L, returnsFrom t d R j L ↔
+                  ∃ J h, (∀ B, J B → respectsMarks d R B) ∧ rc_count Q e o h ∧
+                    delivers (oneSource d R) J h L) ∧
+            (∃ P, atScale t (computed (contactSize t R)) P contactCheck ∧
+              ¬ atScale t (computed (contactSize t R)) P contactMake ∧
+              ¬ atScale t (computed (contactSize t R)) P contactDecide) ∧
+            ∀ P, atScale t (computed (contactSize t R)) P (sourceCheck t) ∧
+              atScale t (computed (contactSize t R)) P (sourceMake t) ∧
+              atScale t (computed (contactSize t R)) P (sourceDecide t))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -6798,7 +6960,36 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
       branch_inquiry_products w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_inquiry_choice w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_inquiry_encounter w ee,
-      branch_inquiry_triangle w ee⟩,
+      branch_inquiry_triangle w ee,
+      branch_source_record w ee,
+      branch_source_read w ee,
+      branch_source_normal w ee,
+      branch_source_chain w ee,
+      branch_source_axis w ee,
+      branch_source_probe w ee,
+      branch_source_part w ee,
+      branch_source_capacity w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_source_entry w ee,
+      branch_source_certain w ee,
+      branch_source_outside w ee,
+      branch_source_classify w ee,
+      branch_source_lift w ee,
+      branch_source_path Q e o,
+      branch_source_join w ee,
+      branch_source_descend w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_source_labels w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_source_supply w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_source_need w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_source_exact w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_source_reflect w ee,
+      branch_source_lower w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_source_width w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_source_sign w ee,
+      branch_source_height w ee,
+      branch_source_equivalence w ee,
+      branch_source_tasks w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_source_families w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_source_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -11479,6 +11670,34 @@ theorem complexity_model :
        let productDecide := fun d R m S V h => decision (oneSource d R) (productTests d R) h m S V
        let triangle := fun x y z => Q x y ∧ Q x z ∧ Q y z ∧
          ¬ SameRow Q x y ∧ ¬ SameRow Q x z ∧ ¬ SameRow Q y z
+       let atStage := fun t h U i j => ∃ b S, rpow_at Q e o t h b ∧ level b S U ∧ S i j
+       let respectsMarks := fun d R (B : ((X → X → Prop) → Prop) → Prop) =>
+         (∀ F, oneSource d R F → B F ∨ ¬ B F) ∧
+         ∀ F G, oneSource d R F → oneSource d R G → sameOn d R F G → (B F ↔ B G)
+       let observes := fun d R (J : (X → X → Prop) → X → X → Prop) i j
+           (B : ((X → X → Prop) → Prop) → Prop) =>
+         ∀ F T, appears d R F T → (J T i j ↔ B F)
+       let sourceTests := fun t d R B =>
+         ∃ h j, rc_count Q e o h ∧ Contact.A Q e j ∧ observes d R (atStage t h) e j B
+       let reading := fun t d R i B =>
+         ∃ j, Contact.A Q e j ∧ observes d R (atStage t i) e j B
+       let downward := fun t d R h V =>
+         ∀ P : X → (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+           (∀ i T, rc_count Q e o i → P i (fun _ => T)) →
+           (∀ i j B Y Z W, rc_count Q e o i → IntrinsicSum Q i e j → reading t d R i B →
+             P i Y → P i Z →
+             (∀ F, oneSource d R F → (B F → equal (W F) (Y F)) ∧ (¬ B F → equal (W F) (Z F))) →
+             P j W) → P h V
+       let returnsFrom := fun t d R h L =>
+         ∃ V, downward t d R h V ∧ ∀ F, oneSource d R F → agreeable L F (V F)
+       let labelsHere := fun d R L =>
+         ∀ F, oneSource d R F → ∃ T, ∀ G, oneSource d R G → sameOn d R F G → agreeable L G T
+       let settles := fun d R (J : (X → X → Prop) → X → X → Prop) i j =>
+         ∀ U V, named U → named V → (J U i j ↔ J V i j) → (level d R U ↔ level d R V)
+       let sourceCheck := fun t d R m S (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop) h =>
+         ∀ T, level m S T → returnsFrom t d R h (markedBit (fun F => V F T))
+       let sourceMake := fun t d R m S V h => returnsFrom t d R h (candidate m S V)
+       let sourceDecide := fun t d R m S V h => returnsFrom t d R h (markedBit (fun F => finds m S (V F)))
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -12867,7 +13086,141 @@ theorem complexity_model :
        (∃ x, IntrinsicSum Q e e x ∧ (∃ y z, triangle x y z) ∧
           ∀ a b c, triangle a b c →
             (¬ ∃ u, Q a u ∧ Q b u ∧ Q c u) ∧
-            ∀ B : X → Prop, ¬ ((B a ↔ ¬ B b) ∧ (B b ↔ ¬ B c) ∧ (B c ↔ ¬ B a)))) ∧
+            ∀ B : X → Prop, ¬ ((B a ↔ ¬ B b) ∧ (B b ↔ ¬ B c) ∧ (B c ↔ ¬ B a))) ∧
+       (∀ d R T, named T → oneSource d R (fun A => contact A T) ∧
+          ∀ A, level d R A → (contact A T ↔ equal A T)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ J, normalized d Q J → ∀ U, named U → equal (J U) (atStage t n U)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          normalized d Q (atStage t n) ∧
+          ∃ J, cycles n J ∧ ∀ U, named U → equal (J U) (atStage t n U)) ∧
+       (∀ t, IntrinsicSum Q e e t →
+          (∀ U, named U → equal (atStage t o U) U) ∧
+          ∀ h, rc_count Q e o h → (∀ U, named U → named (atStage t h U)) ∧
+            ∀ j, IntrinsicSum Q h e j → ∀ U, named U →
+              equal (atStage t j U) (tie Q (atStage t h U))) ∧
+       (∀ S, SameViews Q S → ∃ j, Contact.A Q e j ∧ S e j ∧
+          ∀ t h b, rpow_at Q e o t h b →
+            ∀ U, atStage t h U e j ↔ level b S U) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ J, cycles n J → ∀ i j, (∀ U, named U → ¬ J U i j) ∨
+            ∃ S, SameViews Q S ∧ ∀ U, named U → (J U i j ↔ level d S U)) ∧
+       (∀ d R b S, (∀ A, level b S A → level d R A) →
+          ∀ F T, appears d R F T → (level b S T ↔ ∃ A, level d R A ∧ level b S A ∧ F A)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ d R J, (∀ B, J B → respectsMarks d R B) →
+          ∀ h V, inquiries (oneSource d R) J h V →
+          ∀ b, rpow_at Q e o t h b → ∀ S, SameViews Q S →
+            ∃ code : ((X → X → Prop) → Prop) → X → X → Prop,
+              (∀ F, oneSource d R F → level b S (code F)) ∧
+              ∀ F G, oneSource d R F → oneSource d R G →
+                (sameOn d R F G → equal (code F) (code G)) ∧
+                (equal (code F) (code G) → equal (V F) (V G))) ∧
+       (∀ d R J i j B, (∀ U, named U → named (J U)) → observes d R J i j B → respectsMarks d R B) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            (∀ T, named T → level d R T ∨ ¬ level d R T) ∧
+            ∀ B, sourceTests t d R B → respectsMarks d R B) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ J i j B, (∀ U, blank U → blank (J U)) → observes d R J i j B →
+             ∀ T, named T → J T i j → level d R T) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ h b, rpow_at Q e o t h b → ∀ J, cycles h J → ∀ i j B,
+            observes d R J i j B →
+              (∀ F, oneSource d R F → ¬ B F) ∨
+              ∃ S, SameViews Q S ∧ (∀ A, level b S A → level d R A) ∧
+                ¬ ro_less Q e o n h ∧
+                (∀ F, oneSource d R F → (B F ↔ ∃ A, level d R A ∧ level b S A ∧ F A)) ∧
+                ∃ z, Contact.A Q e z ∧ observes d R (atStage t h) e z B) ∧
+       (∀ d R S, SameViews Q S → ∃ j, Contact.A Q e j ∧
+          ∀ t h b, rpow_at Q e o t h b → (∀ A, level b S A → level d R A) →
+            observes d R (atStage t h) e j (fun F => ∃ A, level d R A ∧ level b S A ∧ F A)) ∧
+       (∀ t d R h L, returnsFrom t d R h L → delivers (oneSource d R) (sourceTests t d R) h L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ i j B (L : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop), rc_count Q e o i → IntrinsicSum Q i e j → reading t d R i B →
+              returnsFrom t d R i (fun F T => B F → L F T) →
+              returnsFrom t d R i (fun F T => ¬ B F → L F T) → returnsFrom t d R j L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ L, answersAt d R (oneSource d R) L →
+            ∀ i b, rpow_at Q e o t i b → ∀ S, SameViews Q S →
+              (∀ U, level b S U → level d R U) →
+              returnsFrom t d R i (fun F T => finds b S F → L F T)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ L, labelsHere d R L → answersAt d R (oneSource d R) L ∧ misses d R (oneSource d R) L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ j, IntrinsicSum Q n e j → ∀ L, labelsHere d R L → returnsFrom t d R j L) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ d R J, (∀ B, J B → respectsMarks d R B) →
+          ∀ h L, rc_count Q e o h → delivers (oneSource d R) J h L → labelsHere d R L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ j, IntrinsicSum Q n e j → ∀ L,
+              (labelsHere d R L ↔ returnsFrom t d R j L) ∧
+              (returnsFrom t d R j L ↔
+                ∃ J h, (∀ B, J B → respectsMarks d R B) ∧ rc_count Q e o h ∧ delivers (oneSource d R) J h L)) ∧
+       (∀ d R, (∀ U, contactRecords d R U → named U) ∧
+          ∀ U V, contactRecords d R U → contactRecords d R V →
+            (sameOn d R (fun A => contact A U) (fun A => contact A V) ↔ equal U V)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ j, IntrinsicSum Q n e j → ∀ J, (∀ B, J B → respectsMarks d R B) →
+              ∀ h, rc_count Q e o h → delivers (oneSource d R) J h (appears d R) →
+                ¬ ro_less Q e o h j) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ j, IntrinsicSum Q n e j →
+              returnsFrom t d R j (appears d R) ∧
+              ∀ J, (∀ B, J B → respectsMarks d R B) →
+                ∀ h, rc_count Q e o h → delivers (oneSource d R) J h (appears d R) →
+                  ¬ ro_less Q e o h j) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ h J, cycles h J → ∀ i j, settles d R J i j ↔
+              ∀ U, named U → (J U i j ↔ level d R U)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            (∃ j, Contact.A Q e j ∧ observes d R (atStage t n) e j (finds d R)) ∧
+            ∀ h, (∃ J i j, cycles h J ∧ settles d R J i j) ↔ SameRow Q h n) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ u R B, (∃ J i j, cycles n J ∧ observes u R J i j B) ↔ reading t u R n B) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            ∀ j, IntrinsicSum Q n e j → tasks t d R (fun m S V =>
+              sourceCheck t d R m S V j ∧ sourceMake t d R m S V j ∧ sourceDecide t d R m S V j)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R →
+          (∀ P, works t P (byDepth (sourceCheck t)) (baseBudget (contactSize t R)) ∧
+            works t P (byDepth (sourceMake t)) (baseBudget (contactSize t R)) ∧
+            works t P (byDepth (sourceDecide t)) (baseBudget (contactSize t R))) ∧
+          ∀ P, atScale t (computed (contactSize t R)) P (sourceCheck t) ∧
+            atScale t (computed (contactSize t R)) P (sourceMake t) ∧
+            atScale t (computed (contactSize t R)) P (sourceDecide t)) ∧
+       (∃ t, IntrinsicSum Q e e t ∧
+          (∀ U, named U → equal (atStage t o U) U) ∧
+          (∀ h, rc_count Q e o h → (∀ U, named U → named (atStage t h U)) ∧
+            ∀ j, IntrinsicSum Q h e j → ∀ U, named U →
+              equal (atStage t j U) (tie Q (atStage t h U))) ∧
+          ∀ R, SameViews Q R →
+            (∀ n d, rpow_at Q e o t n d →
+              (∃ x, Contact.A Q e x ∧ observes d R (atStage t n) e x (finds d R)) ∧
+              (∀ h, (∃ J i j, cycles h J ∧ settles d R J i j) ↔ SameRow Q h n) ∧
+              ∃ j, IntrinsicSum Q n e j ∧ contactSize t R n j ∧
+                returnsFrom t d R j (appears d R) ∧
+                (∀ J, (∀ B, J B → respectsMarks d R B) →
+                  ∀ h, rc_count Q e o h → delivers (oneSource d R) J h (appears d R) →
+                    ¬ ro_less Q e o h j) ∧
+                ∀ L, returnsFrom t d R j L ↔
+                  ∃ J h, (∀ B, J B → respectsMarks d R B) ∧ rc_count Q e o h ∧
+                    delivers (oneSource d R) J h L) ∧
+            (∃ P, atScale t (computed (contactSize t R)) P contactCheck ∧
+              ¬ atScale t (computed (contactSize t R)) P contactMake ∧
+              ¬ atScale t (computed (contactSize t R)) P contactDecide) ∧
+            ∀ P, atScale t (computed (contactSize t R)) P (sourceCheck t) ∧
+              atScale t (computed (contactSize t R)) P (sourceMake t) ∧
+              atScale t (computed (contactSize t R)) P (sourceDecide t))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧

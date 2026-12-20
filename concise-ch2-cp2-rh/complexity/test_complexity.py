@@ -2194,6 +2194,130 @@ class Boundary(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Changed conclusion"):
                     check.validate(self.change(root, 2, changed), self.args, self.names)
 
+    def test_the_source_chain_starts_at_the_supplied_table(self):
+        for name in ("branch_source_record", "branch_source_chain", "branch_source_axis",
+                     "branch_source_probe", "branch_source_classify", "branch_source_lift",
+                     "branch_source_descend", "branch_source_sign", "branch_source_height",
+                     "branch_source_capacity", "branch_source_equivalence"):
+            cone = check.lock.closure(self.data, check.NS + name)
+            for rule in ("branch_inquiry_filter", "branch_inquiry_products", "branch_inquiry_choice",
+                         "branch_trace_sharp", "branch_repeat_raw", "branch_repeat_output",
+                         "branch_sparse_native", "branch_uniform_choice", "branch_inquiry_answers",
+                         "branch_height_law"):
+                self.assertNotIn(check.NS + rule, cone)
+        for rule in ("branch_binary_entry", "branch_identify", "branch_last"):
+            self.check_missing_link("branch_source_record", rule)
+        for rule in ("branch_level_move", "branch_repeat_read", "rpow_congr", "views_through"):
+            self.check_missing_link("branch_source_read", rule)
+        for rule in ("branch_repeat_canonical", "branch_source_read"):
+            self.check_missing_link("branch_source_normal", rule)
+        for rule in ("branch_leaf_row", "branch_power_cancel", "branch_product_congr",
+                     "branch_repeat_read", "branch_repeat_step", "branch_source_normal",
+                     "branch_source_read", "rpow_succ", "rpow_total", "rpow_zero", "views_right_unit"):
+            self.check_missing_link("branch_source_chain", rule)
+
+    def test_the_same_column_works_at_every_stage(self):
+        for rule in ("branch_identify", "branch_level_move", "branch_repeat_axis"):
+            self.check_missing_link("branch_source_axis", rule)
+        for rule in ("branch_cell", "branch_repeat_normal", "branch_repeat_read", "branch_row"):
+            self.check_missing_link("branch_source_probe", rule)
+        for rule in ("branch_change", "branch_source_record"):
+            self.check_missing_link("branch_source_part", rule)
+
+    def test_binary_observations_respect_input_agreement(self):
+        for rule in ("branch_change", "branch_count", "branch_exchange", "branch_gate",
+                     "branch_index_level", "branch_orientation", "branch_power_cancel",
+                     "branch_two_halves", "roc_gap", "rpow_congr", "rpow_succ", "rpow_total"):
+            self.check_missing_link("branch_source_capacity", rule)
+        for rule in ("branch_cases", "branch_row"):
+            self.check_missing_link("branch_source_entry", rule)
+        for rule in ("branch_cases", "branch_row", "branch_source_axis", "branch_source_chain",
+                     "branch_source_entry"):
+            self.check_missing_link("branch_source_certain", rule)
+
+    def test_a_live_nonmember_agrees_with_the_blank_source(self):
+        for rule in ("branch_change", "branch_source_certain", "branch_source_record"):
+            self.check_missing_link("branch_source_outside", rule)
+        for rule in ("branch_count", "branch_depth_order", "branch_index_level", "branch_last",
+                     "branch_repeat_normal", "branch_size_mono", "branch_source_axis",
+                     "branch_source_outside", "branch_source_part", "branch_source_probe"):
+            self.check_missing_link("branch_source_classify", rule)
+        for rule in ("branch_source_axis", "branch_source_part"):
+            self.check_missing_link("branch_source_lift", rule)
+
+    def test_no_prepared_filter_is_needed_to_read_the_two_halves(self):
+        for rule in ("branch_gate", "branch_source_certain"):
+            self.check_missing_link("branch_source_join", rule)
+        for rule in ("branch_exchange", "branch_leaf_row", "branch_orientation", "branch_power_cancel",
+                     "branch_source_join", "branch_source_lift", "branch_two_halves"):
+            self.check_missing_link("branch_source_descend", rule)
+        self.check_missing_link("branch_source_labels", "branch_sparse_domain")
+        for rule in ("branch_source_descend", "branch_source_join", "branch_source_labels",
+                     "branch_source_lift"):
+            self.check_missing_link("branch_source_supply", rule)
+
+    def test_a_common_label_is_necessary_and_sufficient_for_each_class(self):
+        for rule in ("branch_source_capacity", "rpow_total"):
+            self.check_missing_link("branch_source_need", rule)
+        for rule in ("branch_source_certain", "branch_source_need", "branch_source_path",
+                     "branch_source_supply"):
+            self.check_missing_link("branch_source_exact", rule)
+
+    def test_all_binary_paths_obey_the_contact_width_bound(self):
+        for rule in ("branch_last", "branch_source_record"):
+            self.check_missing_link("branch_source_reflect", rule)
+        for rule in ("branch_inquiry_size", "branch_level_move", "branch_source_capacity",
+                     "branch_source_record", "branch_source_reflect", "rpow_congr", "rpow_total"):
+            self.check_missing_link("branch_source_lower", rule)
+        for rule in ("branch_source_lower", "branch_source_supply"):
+            self.check_missing_link("branch_source_width", rule)
+
+    def test_one_cell_forces_the_sign_and_exact_return_count(self):
+        for rule in ("branch_cases", "branch_count", "branch_identify", "branch_index_level",
+                     "branch_last", "branch_repeat_normal", "branch_repeat_read", "branch_row",
+                     "rpow_total"):
+            self.check_missing_link("branch_source_sign", rule)
+        for rule in ("branch_count", "branch_depth_order", "branch_index_level", "branch_last",
+                     "branch_repeat_normal", "branch_size_mono", "branch_source_axis",
+                     "branch_source_normal", "branch_source_part", "branch_source_probe",
+                     "branch_source_sign", "ro_total", "rpow_move", "rpow_total"):
+            self.check_missing_link("branch_source_height", rule)
+
+    def test_arbitrary_fixed_probes_collapse_to_the_unit_chain(self):
+        for rule in ("am_null", "branch_row", "branch_source_axis", "branch_source_normal",
+                     "branch_source_probe", "ra_origin"):
+            self.check_missing_link("branch_source_equivalence", rule)
+
+    def test_one_stage_order_suffices_for_all_three_contact_requests(self):
+        for rule in ("branch_inquiry_answers", "branch_source_supply"):
+            self.check_missing_link("branch_source_tasks", rule)
+        for rule in ("branch_inquiry_size", "branch_source_tasks"):
+            self.check_missing_link("branch_source_families", rule)
+        for rule in ("branch_inquiry_separation", "branch_inquiry_size", "branch_source_chain",
+                     "branch_source_exact", "branch_source_families", "branch_source_height",
+                     "branch_source_width"):
+            self.check_missing_link("branch_source_return", rule)
+        for name in ("branch_source_record", "branch_source_path", "branch_source_normal",
+                     "branch_source_classify", "branch_source_exact", "branch_source_capacity",
+                     "branch_source_lower", "branch_source_equivalence", "branch_source_return"):
+            self.check_missing_link("complexity_return", name)
+
+    def test_source_conclusions_remain_on_the_proof_side(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"equal\s+\(atStage\s+t\s+o\s+U\)\s+U",
+                            r"equal\s+\(atStage\s+t\s+j\s+U\)\s+\(tie\s+Q",
+                            r"observes\s+d\s+R\s+\(atStage\s+t\s+n\)",
+                            r"settles\s+d\s+R\s+J\s+i\s+j\)\s+↔",
+                            r"labelsHere\s+d\s+R\s+L\s+↔\s+returnsFrom",
+                            r"returnsFrom\s+t\s+d\s+R\s+j\s+\(appears",
+                            r"byDepth\s+\(sourceCheck\s+t\)",
+                            r"byDepth\s+\(sourceMake\s+t\)",
+                            r"byDepth\s+\(sourceDecide\s+t\)"):
+                changed, count = re.subn(pattern, r"False → \g<0>", self.data[root][2], count=1)
+                self.assertEqual(count, 1)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

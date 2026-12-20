@@ -142,6 +142,13 @@ four such answers cover every request in the comparison, including
 the empty case. [Three pairwise contacts](BranchInquiryTriangle.lean)
 give a separate local constraint on a binary split.
 
+[Start with the original table](BranchSourceReturn.lean). A single
+chain using only the unit probe supplies every stage. With eight
+parents, three returns put the presence test in one fixed entry.
+Four binary answers taken from the stages in reverse order recover
+all marks. [No path of binary observations](BranchSourceWidth.lean)
+respecting mark agreement can do this in fewer questions.
+
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
 each terminal, compare its answers after every common return to the
@@ -3683,6 +3690,132 @@ for the distinct-row contact relation. The identification of region
 adjacency with a relation on the two faces would require a separate
 argument.
 
+## Can the original source supply the shortcut?
+
+Yes, for contact inputs. [One chain of returns](BranchSourceReturn.lean)
+works for every input, every level and every base. Its only probe
+is the original relation $Q$. The recipient asks for one entry
+per stage, going backward through the chain. No test prepares a
+new table by first determining which parents are marked.
+
+### Start with the table actually supplied
+
+Let $T$ have the same views as $Q$ or be blank. At the recovered
+level of $d=2^n$ parents above $R$, mark a parent when it has a
+positive entry in common with $T$. [A common entry](BranchSourceRecord.lean)
+forces agreement of their entire tables. A live table outside the
+level therefore gives the same empty marking as a blank source.
+
+This distinction matters. The earlier union of marked parents
+would have replaced every such outside table by a blank table.
+Here the construction has to work on **every** original source
+with those marks. It begins with the actual table, including a live
+outside table.
+
+Write $T_0=T$. The [successor equation](BranchSourceChain.lean)
+on every live or blank input is
+
+$$
+T_{h+1}=T_h\star(Q\star T_h).
+$$
+
+Each equality is entrywise. The proof [identifies the stage](BranchSourceRead.lean)
+by its ancestor in the original return law and [checks that
+description](BranchSourceNormal.lean) against actual compositions.
+The equation holds before any question, witness request or
+orientation of the two roots has been chosen.
+
+For any live target $S$ choose one column $z_S$ on the unit axis
+with $S(e,z_S)$. The [same column at every depth](BranchSourceAxis.lean)
+satisfies
+
+$$
+T_h(e,z_S)\quad\Longleftrightarrow\quad
+T\text{ belongs to the level of }2^h\text{ parents above }S.
+$$
+
+When that level lies inside the original one, this asks whether
+its part contains a mark. The [proof](BranchSourcePart.lean)
+works for every source representing the marks.
+
+### Eight parents, one chain
+
+Generate $T_1,T_2,T_3$ from $T_0$. All three returns use the same
+probe. The columns below may depend on the base and on previous
+answers. They never depend on an undisclosed mark.
+
+| Stage read | Target for the unit-row entry | Information obtained |
+| --- | --- | --- |
+| $T_3$ | The original base | A miss settles absence. A hit leaves eight possible parents. |
+| $T_2$ | One of the base's two roots | Which group of four contains the mark |
+| $T_1$ | One of the two roots of the chosen group | Which pair contains the mark |
+| $T_0$ | One of the two remaining parents | Which parent is marked |
+
+The two sides at each step come from the disjoint halves of the
+recovered level. The [descent](BranchSourceDescend.lean) needs only
+the guarantee that the current group contains the mark. An
+[initial membership test](BranchSourceSupply.lean) handles every
+source outside the level.
+
+This gives two different exact counts.
+
+* **One fixed cell for presence.** Allow arbitrary fixed live probes
+  and intervening left products. A cell can decide membership on all
+  original sources at [exactly $n$ returns](BranchSourceHeight.lean).
+  A blank source fixes the [sign](BranchSourceSign.lean). Any
+  successful cell has one full level as its positive set. Its size
+  must be exactly $2^n$. In the example the count is three.
+* **Enough information for all later parent questions.** The minimum
+  number of binary answers is [exactly $n+1$](BranchSourceWidth.lean).
+  The lower bound allows any definite questions respecting agreement
+  on the marks. [Coding the possible paths](BranchSourceCapacity.lean)
+  into the recovered levels shows that a shorter path could name too
+  few of the $2^n+1$ records. In the example the count is four.
+
+The first statement allows a fixed sequence of live probes. The
+earlier one-product test uses the varying transpose and acts on
+the prepared union of marks. Applying that test directly to a live
+outside source could report liveness even though no parent is
+marked. The quantification over representatives is essential.
+
+### Which other observations could help?
+
+Every fixed-probe entry [either never occurs or picks out one
+complete level](BranchSourceProbe.lean). If its value is determined
+by the marks, that entire level must be contained in the eligible
+one. Otherwise an outside source and the blank source would give
+different answers. [Every contained part is realized](BranchSourceLift.lean).
+Even allowing the probe sequence and the output cell to change
+between questions adds no observations at a given count. [The
+unit chain realizes them all](BranchSourceEquivalence.lean).
+
+For an arbitrary request on the marks, ask if each set of
+indistinguishable inputs has a common acceptable answer up to
+table agreement. [This condition is exact](BranchSourceExact.lean).
+Any binary path using definite observations of the marks needs
+such answers. Whenever they exist, reading the original stages
+from $n$ down to zero suffices. The proof requires no label for a
+pattern that cannot occur on a single source.
+
+The [family comparison](BranchSourceFamilies.lean) uses one size
+schedule for checking a supplied candidate, giving a candidate
+that works whenever one exists, and deciding existence. The common
+bound $n+1$ is the measured contact width. Along one path, the
+columns and the final label may depend on earlier answers. The
+recipient needs no record of the route. The construction needs access
+to earlier stages. Keeping them or re-creating them raises a further
+resource question.
+
+The [paper](../../papers/determining-algorithmic-complexity/tex/main.tex#L233)
+also asks about the cost of the edges and their interfaces. These
+counts specify the returns in a shared chain and the binary answers
+read along a path. They leave open the cost of evaluating a whole
+return, retaining a stage, and providing the columns and labels at
+all possible nodes. No extra price or free transition is assumed
+in the datum. This result concerns markings represented by a
+single live or blank table. Independently varying marks and a
+comparison over all admissible diagrams remain separate.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -3904,9 +4037,9 @@ answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 680 files add 813 theorems and no new global definitions. The
-general proof has 4,078 declarations, exactly the 3,266 in the locked
-selection plus 812 named theorems. The [closed example](BranchReturn.lean#L6806)
+The 709 files add 842 theorems and no new global definitions. The
+general proof has 4,107 declarations, exactly the 3,266 in the locked
+selection plus 841 named theorems. The [closed example](BranchReturn.lean#L6997)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -3925,7 +4058,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 745 files in a temporary directory under the
+The last command builds the 774 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at
