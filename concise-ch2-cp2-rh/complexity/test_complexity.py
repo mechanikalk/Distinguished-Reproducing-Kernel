@@ -1405,6 +1405,72 @@ class Boundary(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Changed conclusion"):
                     check.validate(self.change(root, 2, changed), self.args, self.names)
 
+    def test_grafting_and_decoding_do_not_assume_a_complete_path(self):
+        self.check_missing_link("branch_execute_mono", "branch_slot_pull")
+        for rule in ("branch_execute_mono", "branch_fiber_post", "branch_slot_pad", "branch_lower"):
+            self.check_missing_link("branch_execute_graft", rule)
+        for rule in ("branch_span_compare", "branch_fiber_indexed", "branch_table_test"):
+            self.check_missing_link("branch_execute_decode", rule)
+        self.check_missing_link("branch_execute_extend", "branch_span_compare")
+        for name in ("branch_execute_graft", "branch_execute_decode", "branch_execute_extend"):
+            used = check.lock.closure(self.data, check.NS + name)
+            for rule in ("branch_span_archive", "branch_fiber_trace", "branch_wire_exact",
+                         "branch_slot_exact", "branch_residual_return"):
+                self.assertNotIn(check.NS + rule, used)
+
+    def test_one_supplement_and_all_restrictions_have_suppliers(self):
+        for rule in ("branch_wire_exact", "branch_local_relax", "branch_fresh_include"):
+            self.check_missing_link("branch_execute_level", rule)
+        for rule in ("branch_fiber_trace", "branch_wire_necessary"):
+            self.check_missing_link("branch_execute_trace", rule)
+        for rule in ("branch_span_mask", "branch_slot_exact", "branch_slot_pad"):
+            self.check_missing_link("branch_execute_restricted", rule)
+        for rule in ("branch_execute_level", "branch_execute_trace", "branch_slot_pad"):
+            self.check_missing_link("branch_execute_suffices", rule)
+        for rule in ("branch_execute_suffices", "branch_execute_normal", "branch_execute_restricted"):
+            self.check_missing_link("branch_execute_exact", rule)
+        for rule in ("branch_residual_return", "branch_orientation", "branch_execute_level",
+                     "branch_execute_exact"):
+            self.check_missing_link("branch_execute_return", rule)
+        self.check_missing_link("complexity_return", "branch_execute_return")
+
+    def test_same_supplement_is_used_for_both_realizations(self):
+        self.check_missing_link("branch_execute_change", "branch_change")
+        for rule in ("branch_execute_graft", "branch_execute_change"):
+            self.check_missing_link("branch_execute_combine", rule)
+        for rule in ("branch_span_compare", "branch_execute_level", "branch_fiber_post",
+                     "branch_execute_change"):
+            self.check_missing_link("branch_execute_joint", rule)
+        for rule in ("branch_execute_trace", "branch_span_product", "branch_span_archive",
+                     "branch_local_resolve", "branch_uniform_choice", "branch_execute_decode",
+                     "branch_execute_extend", "branch_fiber_protect", "branch_cross_congr",
+                     "branch_execute_combine", "branch_execute_joint"):
+            self.check_missing_link("branch_execute_normal", rule)
+
+    def test_fixed_readings_can_be_used_without_a_history(self):
+        for rule in ("branch_execute_decode", "branch_execute_extend", "branch_execute_change",
+                     "branch_execute_graft", "branch_local_resolve", "branch_uniform_choice"):
+            self.check_missing_link("branch_execute_direct", rule)
+        self.check_missing_link("branch_execute_return", "branch_execute_direct")
+        used = check.lock.closure(self.data, check.NS + "branch_execute_direct")
+        for rule in ("branch_execute_trace", "branch_fiber_trace", "branch_wire_exact",
+                     "branch_slot_exact", "branch_fresh_history", "branch_run_history"):
+            self.assertNotIn(check.NS + rule, used)
+
+    def test_execution_conclusions_and_quantifiers_are_locked(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"directAnswer\s+d\s+R\s+m\s+S\s+V\s+Y\s+W",
+                            r"follows\s+d\s+R\s+m\s+S\s+V\s+Y\s+l\s+h\)\s+↔",
+                            r"built\s+d\s+R\s+m\s+S\s+V\s+Y\s+k\s+j\s+c\s+v\s+p\s+s",
+                            r"combined\s+d\s+R\s+m\s+S\s+V\s+Y\s+W\s+p\s+s",
+                            r"solvesAt\s+d\s+R\s+m\s+S\s+k\s+h\s+\(restricted\s+V\s+Y\s+A\)",
+                            r"comparison\s+d\s+R\s+m\s+S\s+V\s+Y\s+j\s+b\s+k\s+h\s+c\s+v\s+p\s+s",
+                            r"solvesAt\s+d\s+R\s+m\s+S\s+x\s+s\s+V"):
+                changed, count = re.subn(pattern, r"False → \g<0>", self.data[root][2], count=1)
+                self.assertEqual(count, 1)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

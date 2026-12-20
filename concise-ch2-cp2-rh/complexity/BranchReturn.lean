@@ -1,4 +1,4 @@
-import BranchResidualReturn
+import BranchExecuteReturn
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -4089,6 +4089,75 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
          ∀ i, rc_count Q e o i →
            (reaches t d R m S V Y (offsets t d R m S V) i ↔ ¬ ro_less Q e o i j) ∧
            (reaches t d R m S V Y (replaces t d R) i ↔ ¬ ro_less Q e o i j)
+       let blank := fun T : X → X → Prop => ∀ i j, ¬ T i j
+       let named := fun T => SameViews Q T ∨ blank T
+       let enlarge := fun (C : (((X → X → Prop) → Prop) → Prop)) (S : ((((X → X → Prop) → Prop) → X → X → Prop) → Prop)) (V W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         S W ∨ ∀ F G, C F → C G → equal (V F) (V G) → equal (W F) (W G)
+       let mix := fun (C : (((X → X → Prop) → Prop) → Prop)) (Y Z V : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∀ F G, C F → C G → equal (Y F) (Y G) → equal (Z F) (Z G) → equal (V F) (V G)
+       let probe := fun (C : (((X → X → Prop) → Prop) → Prop)) (M : (((X → X → Prop) → Prop) → X → X → Prop)) (B : (((X → X → Prop) → Prop) → Prop)) =>
+         (∀ F, C F → B F ∨ ¬ B F) ∧
+         ∀ F G, C F → C G → equal (M F) (M G) → (B F ↔ B G)
+       let routes := fun (C B : (((X → X → Prop) → Prop) → Prop)) (Y Z V : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∀ F, C F → (B F → equal (V F) (Y F)) ∧ (¬ B F → equal (V F) (Z F))
+       let fresh := fun (C : (((X → X → Prop) → Prop) → Prop)) (S : ((((X → X → Prop) → Prop) → X → X → Prop) → Prop)) (W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         (∀ F, C F → named (W F)) ∧
+         ∀ F, C F → ∀ i j, ∃ M, S M ∧
+           ∀ G, C G → equal (M F) (M G) → (W F i j ↔ W G i j)
+       let flexible := fun k h C L W =>
+         ∀ P : X → X → (((X → X → Prop) → Prop) → Prop) → ((((X → X → Prop) → Prop) → X → X → Prop) → Prop) → (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+           (∀ i a D S T, rc_count Q e o i → rc_count Q e o a → P i a D S (fun _ => T)) →
+           (∀ i a D S V U, fresh D S V → P i a D (enlarge D S V) U → P i a D S U) →
+           (∀ i j a D (S : ((((X → X → Prop) → Prop) → X → X → Prop) → Prop)) Y Z V U,
+             rc_count Q e o i → IntrinsicSum Q i e j →
+             S Y → S Z → mix D Y Z V → P i a D (enlarge D S V) U → P j a D S U) →
+           (∀ i j a b (D : (((X → X → Prop) → Prop) → Prop)) (S : ((((X → X → Prop) → Prop) → X → X → Prop) → Prop)) M B Y Z V,
+             rc_count Q e o i → IntrinsicSum Q i e j →
+             rc_count Q e o a → IntrinsicSum Q a e b →
+             S M → probe D M B →
+             P i a (fun F => D F ∧ B F) S Y → P i a (fun F => D F ∧ ¬ B F) S Z →
+             routes D B Y Z V → P j b D S V) → P k h C L W
+       let cells := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ F, binary d R F → ∀ i j, ∃ A, level d R A ∧
+           ∀ G, binary d R G → (F A ↔ G A) → (W F i j ↔ W G i j)
+       let supplied := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ F, binary d R F → named (W F)
+       let offers := fun d R W => ∃ V, supplied d R V ∧ cells d R V ∧ derives d R V W
+       let pathAt := fun d R k h Y => flexible k h (binary d R) (offers d R) Y
+       let serves := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) (W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∀ F, binary d R F → level m S (W F) ∧ (finds m S (V F) → V F (W F))
+       let solvesAt := fun d R m S k h V =>
+         ∃ W, pathAt d R k h W ∧ serves d R m S V W
+       let agrees := fun d R (Y W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∀ F, binary d R F → equal (Y F) (W F)
+       let respects := fun (H : (X → X → Prop) → (X → X → Prop) → X → X → Prop) =>
+         ∀ A B U V, equal A B → equal U V → equal (H A U) (H B V)
+       let follows := fun d R m S V Y k h =>
+         ∃ W, pathAt d R k h W ∧ together d R m S V Y W
+       let combined := fun d R m S V Y W p s =>
+         ∃ l U get, IntrinsicSum Q s p l ∧ pathAt d R l s U ∧
+           derives d R U Y ∧ derives d R U W ∧ coherent get ∧
+           serves d R m S V (fun F => get (U F)) ∧ pathAt d R l s (fun F => get (U F))
+       let built := fun d R m S V Y k h c v p s =>
+         ∃ W Z H, pathAt d R k h W ∧ fits d R c W ∧ visible d R W ∧
+           together d R m S V Y W ∧ pathAt d R k h Z ∧ fits d R v Z ∧
+           pathAt d R k h (across Z) ∧ agrees d R (fun F => cross (across Z F)) W ∧
+           respects H ∧ serves d R m S V (fun F => H (Y F) (W F)) ∧
+           serves d R m S V (fun F => H (Y F) (cross (across Z F))) ∧
+           (∀ l q T, pathAt d R l q T → agrees d R T Y → ∀ x y,
+             IntrinsicSum Q l k x → IntrinsicSum Q q h y → solvesAt d R m S x y V) ∧
+           combined d R m S V Y W p s
+       let directAnswer := fun d R m S V (Y W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∃ H, respects H ∧ serves d R m S V (fun F => H (Y F) (W F)) ∧
+           ∀ k h, pathAt d R k h W → ∀ l q T, pathAt d R l q T → agrees d R T Y →
+             ∀ x y, IntrinsicSum Q l k x → IntrinsicSum Q q h y →
+               pathAt d R x y (fun F => H (T F) (W F)) ∧
+               serves d R m S V (fun F => H (T F) (W F))
+       let comparison := fun d R m S V Y j b k h c v p s =>
+         ((∃ l, follows d R m S V Y l h) ↔ ¬ ro_less Q e o h j) ∧
+         (follows d R m S V Y k h ↔ ¬ ro_less Q e o h j) ∧
+         (built d R m S V Y k h c v p s ↔ ¬ ro_less Q e o h j) ∧
+         ((∀ A, level b Q A → solvesAt d R m S k h (restricted V Y A)) ↔ ¬ ro_less Q e o h j)
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -4376,7 +4445,97 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
                     ∀ Y, fits d R c Y → visible d R Y → ∃ i j,
                       outcome t d R m S V Y i ∧ outcome t d R m S V (squareOf Y) j ∧
                       remaining t d R m S V (across Y) j ∧
-                        (SameRow Q i j ∨ IntrinsicSum Q i e j))) ∧
+                        (SameRow Q i j ∨ IntrinsicSum Q i e j)) ∧
+       (∀ k h C L Y, flexible k h C L Y →
+          ∀ (D : ((X → X → Prop) → Prop) → Prop)
+              (S : ((((X → X → Prop) → Prop) → X → X → Prop) → Prop)),
+            (∀ F, D F → C F) → (∀ A, L A → S A) → flexible k h D S Y) ∧
+       (∀ k h C L Y, flexible k h C L Y →
+          ∀ l j W, flexible l j C L W →
+          ∀ get : (X → X → Prop) → (X → X → Prop) → X → X → Prop,
+            (∀ A B U V, equal A B → equal U V → equal (get A U) (get B V)) →
+            ∀ x y, IntrinsicSum Q k l x → IntrinsicSum Q h j y →
+              flexible x y C L (fun F => get (Y F) (W F))) ∧
+       (∀ lift, orients lift → ∀ t n d p z, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → ∀ h b, rpow_at Q e o t h b →
+          ∀ W, fits d R b W → visible d R W →
+            ∃ k Y, IntrinsicSum Q h p k ∧ pathAt d R k h Y ∧ agrees d R Y W) ∧
+       (∀ t h b, IntrinsicSum Q e e t → rpow_at Q e o t h b →
+          ∀ d R m S V Y k W, pathAt d R k h W → together d R m S V Y W →
+            ∃ Z, pathAt d R k h Z ∧ fits d R b Z ∧ visible d R Z ∧ together d R m S V Y Z) ∧
+       (∀ t n d p z, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → ∀ m S, (∃ A, level m S A) → ∀ V, legal d R m S V →
+            ∀ b Y, fits d R b Y → visible d R Y →
+              ∀ h c k, rpow_at Q e o t h c → IntrinsicSum Q h p k →
+                (perValue d R m S V b Y c ↔
+                  ∀ A, level b Q A → solvesAt d R m S k h (restricted V Y A))) ∧
+       (∀ b c a pack left right, rectangle b c a pack left right →
+          ∀ d R, resolves d R → ∀ m S, SameViews Q S → ∀ pick, rule m pick →
+          ∀ V, legal d R m S V → ∀ Y Z, fits d R b Y → visible d R Y →
+            fits d R c Z → visible d R Z → together d R m S V Y Z →
+            ∃ get, coherent get ∧ serves d R m S V (fun F => get (pack (Y F) (Z F)))) ∧
+       (∀ b c a pack left right, rectangle b c a pack left right →
+          ∀ get, coherent get → ∃ H, respects H ∧
+            ∀ A B, level b Q A → level c Q B → equal (H A B) (get (pack A B))) ∧
+       (∀ d R m S V, legal d R m S V → ∀ W U, serves d R m S V W →
+          agrees d R W U → serves d R m S V U) ∧
+       (∀ d R m S V, legal d R m S V → ∀ Y k h W, pathAt d R k h W →
+          ∀ H, respects H → serves d R m S V (fun F => H (Y F) (W F)) →
+          ∀ l q T, pathAt d R l q T → agrees d R T Y → ∀ x y,
+            IntrinsicSum Q l k x → IntrinsicSum Q q h y → solvesAt d R m S x y V) ∧
+       (∀ t n d z, IntrinsicSum Q e e t → rpow_at Q e o t n d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S →
+          ∀ V, legal d R m S V → ∀ i b Y, rpow_at Q e o t i b → fits d R b Y → visible d R Y →
+          ∀ h c W, rpow_at Q e o t h c → fits d R c W → visible d R W →
+            (together d R m S V Y W ↔ directAnswer d R m S V Y W)) ∧
+       (∀ lift, orients lift → ∀ t n d p z, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → ∀ m S V, legal d R m S V →
+          ∀ b c s u, rpow_at Q e o t s u → ∀ pack left right,
+            rectangle b c u pack left right → ∀ Y W, fits d R b Y → visible d R Y →
+              fits d R c W → visible d R W → ∀ get, coherent get →
+                serves d R m S V (fun F => get (pack (Y F) (W F))) →
+                combined d R m S V Y W p s) ∧
+       (∀ lift, orients lift → ∀ t n d p z, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S →
+          ∀ V, legal d R m S V → ∀ i b Y, rpow_at Q e o t i b → fits d R b Y → visible d R Y →
+          ∀ k h c v s, rpow_at Q e o t h c → IntrinsicSum Q c c v → IntrinsicSum Q i h s →
+            (follows d R m S V Y k h ↔ built d R m S V Y k h c v p s)) ∧
+       (∀ lift, orients lift → ∀ t n d p z, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → ∀ m S V Y h c k, rpow_at Q e o t h c → IntrinsicSum Q h p k →
+            (after d R m S V Y c ↔ follows d R m S V Y k h) ∧
+            ((∃ l, follows d R m S V Y l h) ↔ after d R m S V Y c)) ∧
+       (∀ lift, orients lift → ∀ t n d p z, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S →
+          (∃ A, level m S A) → ∀ V, legal d R m S V → ∀ r, interfaces t d R m S V r →
+          ∀ i b Y j, rpow_at Q e o t i b → fits d R b Y → visible d R Y →
+            remaining t d R m S V Y j → ∀ k h c v s, rpow_at Q e o t h c →
+              IntrinsicSum Q h p k → IntrinsicSum Q c c v → IntrinsicSum Q i h s →
+              comparison d R m S V Y j b k h c v p s) ∧
+       (∃ t, IntrinsicSum Q e e t ∧ ∀ n, rc_count Q e o n →
+          ∃ d p z, rpow_at Q e o t n d ∧ rc_count Q e o p ∧ IntrinsicSum Q p e d ∧
+            rpow_at Q e o t d z ∧ ∀ R, SameViews Q R →
+              ∀ a, rc_count Q e o a → ∃ m, rpow_at Q e o t a m ∧ ∀ S, SameViews Q S →
+                (∃ U, level m S U) ∧ ∀ V, legal d R m S V → ∃ l r,
+                  measured t d R m S V l r ∧ remaining t d R m S V (fun _ => Q) r ∧
+                  ∀ i, rc_count Q e o i → ∃ b, rpow_at Q e o t i b ∧
+                    ∀ Y, fits d R b Y → visible d R Y →
+                      (∃ q T, IntrinsicSum Q i p q ∧ pathAt d R q i T ∧ agrees d R T Y) ∧
+                      (∀ h c W, rpow_at Q e o t h c → fits d R c W → visible d R W →
+                        (together d R m S V Y W ↔ directAnswer d R m S V Y W)) ∧
+                      ∃ j, remaining t d R m S V Y j ∧ ¬ ro_less Q e o r j ∧
+                        (∀ h, rc_count Q e o h → ∃ k c v s, rpow_at Q e o t h c ∧
+                          IntrinsicSum Q h p k ∧ IntrinsicSum Q c c v ∧ IntrinsicSum Q i h s ∧
+                          comparison d R m S V Y j b k h c v p s) ∧
+                        ∃ k c v s x, rpow_at Q e o t j c ∧ IntrinsicSum Q j p k ∧
+                          IntrinsicSum Q c c v ∧ IntrinsicSum Q i j s ∧ IntrinsicSum Q s p x ∧
+                          built d R m S V Y k j c v p s ∧ ¬ ro_less Q e o s r ∧
+                          solvesAt d R m S x s V)) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -4853,7 +5012,22 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
       branch_residual_step w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_residual_start w,
       branch_residual_all w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
-      branch_residual_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
+      branch_residual_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_execute_mono Q e o,
+      branch_execute_graft w,
+      branch_execute_level w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_execute_trace w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_execute_restricted w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_execute_decode w ee,
+      branch_execute_extend Q e o,
+      branch_execute_change Q e o,
+      branch_execute_combine w,
+      branch_execute_direct w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_execute_joint w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_execute_normal w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_execute_suffices w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_execute_exact w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_execute_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -8926,6 +9100,75 @@ theorem complexity_model :
          ∀ i, rc_count Q e o i →
            (reaches t d R m S V Y (offsets t d R m S V) i ↔ ¬ ro_less Q e o i j) ∧
            (reaches t d R m S V Y (replaces t d R) i ↔ ¬ ro_less Q e o i j)
+       let blank := fun T : X → X → Prop => ∀ i j, ¬ T i j
+       let named := fun T => SameViews Q T ∨ blank T
+       let enlarge := fun (C : (((X → X → Prop) → Prop) → Prop)) (S : ((((X → X → Prop) → Prop) → X → X → Prop) → Prop)) (V W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         S W ∨ ∀ F G, C F → C G → equal (V F) (V G) → equal (W F) (W G)
+       let mix := fun (C : (((X → X → Prop) → Prop) → Prop)) (Y Z V : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∀ F G, C F → C G → equal (Y F) (Y G) → equal (Z F) (Z G) → equal (V F) (V G)
+       let probe := fun (C : (((X → X → Prop) → Prop) → Prop)) (M : (((X → X → Prop) → Prop) → X → X → Prop)) (B : (((X → X → Prop) → Prop) → Prop)) =>
+         (∀ F, C F → B F ∨ ¬ B F) ∧
+         ∀ F G, C F → C G → equal (M F) (M G) → (B F ↔ B G)
+       let routes := fun (C B : (((X → X → Prop) → Prop) → Prop)) (Y Z V : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∀ F, C F → (B F → equal (V F) (Y F)) ∧ (¬ B F → equal (V F) (Z F))
+       let fresh := fun (C : (((X → X → Prop) → Prop) → Prop)) (S : ((((X → X → Prop) → Prop) → X → X → Prop) → Prop)) (W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         (∀ F, C F → named (W F)) ∧
+         ∀ F, C F → ∀ i j, ∃ M, S M ∧
+           ∀ G, C G → equal (M F) (M G) → (W F i j ↔ W G i j)
+       let flexible := fun k h C L W =>
+         ∀ P : X → X → (((X → X → Prop) → Prop) → Prop) → ((((X → X → Prop) → Prop) → X → X → Prop) → Prop) → (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+           (∀ i a D S T, rc_count Q e o i → rc_count Q e o a → P i a D S (fun _ => T)) →
+           (∀ i a D S V U, fresh D S V → P i a D (enlarge D S V) U → P i a D S U) →
+           (∀ i j a D (S : ((((X → X → Prop) → Prop) → X → X → Prop) → Prop)) Y Z V U,
+             rc_count Q e o i → IntrinsicSum Q i e j →
+             S Y → S Z → mix D Y Z V → P i a D (enlarge D S V) U → P j a D S U) →
+           (∀ i j a b (D : (((X → X → Prop) → Prop) → Prop)) (S : ((((X → X → Prop) → Prop) → X → X → Prop) → Prop)) M B Y Z V,
+             rc_count Q e o i → IntrinsicSum Q i e j →
+             rc_count Q e o a → IntrinsicSum Q a e b →
+             S M → probe D M B →
+             P i a (fun F => D F ∧ B F) S Y → P i a (fun F => D F ∧ ¬ B F) S Z →
+             routes D B Y Z V → P j b D S V) → P k h C L W
+       let cells := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ F, binary d R F → ∀ i j, ∃ A, level d R A ∧
+           ∀ G, binary d R G → (F A ↔ G A) → (W F i j ↔ W G i j)
+       let supplied := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ F, binary d R F → named (W F)
+       let offers := fun d R W => ∃ V, supplied d R V ∧ cells d R V ∧ derives d R V W
+       let pathAt := fun d R k h Y => flexible k h (binary d R) (offers d R) Y
+       let serves := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) (W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∀ F, binary d R F → level m S (W F) ∧ (finds m S (V F) → V F (W F))
+       let solvesAt := fun d R m S k h V =>
+         ∃ W, pathAt d R k h W ∧ serves d R m S V W
+       let agrees := fun d R (Y W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∀ F, binary d R F → equal (Y F) (W F)
+       let respects := fun (H : (X → X → Prop) → (X → X → Prop) → X → X → Prop) =>
+         ∀ A B U V, equal A B → equal U V → equal (H A U) (H B V)
+       let follows := fun d R m S V Y k h =>
+         ∃ W, pathAt d R k h W ∧ together d R m S V Y W
+       let combined := fun d R m S V Y W p s =>
+         ∃ l U get, IntrinsicSum Q s p l ∧ pathAt d R l s U ∧
+           derives d R U Y ∧ derives d R U W ∧ coherent get ∧
+           serves d R m S V (fun F => get (U F)) ∧ pathAt d R l s (fun F => get (U F))
+       let built := fun d R m S V Y k h c v p s =>
+         ∃ W Z H, pathAt d R k h W ∧ fits d R c W ∧ visible d R W ∧
+           together d R m S V Y W ∧ pathAt d R k h Z ∧ fits d R v Z ∧
+           pathAt d R k h (across Z) ∧ agrees d R (fun F => cross (across Z F)) W ∧
+           respects H ∧ serves d R m S V (fun F => H (Y F) (W F)) ∧
+           serves d R m S V (fun F => H (Y F) (cross (across Z F))) ∧
+           (∀ l q T, pathAt d R l q T → agrees d R T Y → ∀ x y,
+             IntrinsicSum Q l k x → IntrinsicSum Q q h y → solvesAt d R m S x y V) ∧
+           combined d R m S V Y W p s
+       let directAnswer := fun d R m S V (Y W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∃ H, respects H ∧ serves d R m S V (fun F => H (Y F) (W F)) ∧
+           ∀ k h, pathAt d R k h W → ∀ l q T, pathAt d R l q T → agrees d R T Y →
+             ∀ x y, IntrinsicSum Q l k x → IntrinsicSum Q q h y →
+               pathAt d R x y (fun F => H (T F) (W F)) ∧
+               serves d R m S V (fun F => H (T F) (W F))
+       let comparison := fun d R m S V Y j b k h c v p s =>
+         ((∃ l, follows d R m S V Y l h) ↔ ¬ ro_less Q e o h j) ∧
+         (follows d R m S V Y k h ↔ ¬ ro_less Q e o h j) ∧
+         (built d R m S V Y k h c v p s ↔ ¬ ro_less Q e o h j) ∧
+         ((∀ A, level b Q A → solvesAt d R m S k h (restricted V Y A)) ↔ ¬ ro_less Q e o h j)
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -9213,7 +9456,97 @@ theorem complexity_model :
                     ∀ Y, fits d R c Y → visible d R Y → ∃ i j,
                       outcome t d R m S V Y i ∧ outcome t d R m S V (squareOf Y) j ∧
                       remaining t d R m S V (across Y) j ∧
-                        (SameRow Q i j ∨ IntrinsicSum Q i e j))) ∧
+                        (SameRow Q i j ∨ IntrinsicSum Q i e j)) ∧
+       (∀ k h C L Y, flexible k h C L Y →
+          ∀ (D : ((X → X → Prop) → Prop) → Prop)
+              (S : ((((X → X → Prop) → Prop) → X → X → Prop) → Prop)),
+            (∀ F, D F → C F) → (∀ A, L A → S A) → flexible k h D S Y) ∧
+       (∀ k h C L Y, flexible k h C L Y →
+          ∀ l j W, flexible l j C L W →
+          ∀ get : (X → X → Prop) → (X → X → Prop) → X → X → Prop,
+            (∀ A B U V, equal A B → equal U V → equal (get A U) (get B V)) →
+            ∀ x y, IntrinsicSum Q k l x → IntrinsicSum Q h j y →
+              flexible x y C L (fun F => get (Y F) (W F))) ∧
+       (∀ lift, orients lift → ∀ t n d p z, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → ∀ h b, rpow_at Q e o t h b →
+          ∀ W, fits d R b W → visible d R W →
+            ∃ k Y, IntrinsicSum Q h p k ∧ pathAt d R k h Y ∧ agrees d R Y W) ∧
+       (∀ t h b, IntrinsicSum Q e e t → rpow_at Q e o t h b →
+          ∀ d R m S V Y k W, pathAt d R k h W → together d R m S V Y W →
+            ∃ Z, pathAt d R k h Z ∧ fits d R b Z ∧ visible d R Z ∧ together d R m S V Y Z) ∧
+       (∀ t n d p z, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → ∀ m S, (∃ A, level m S A) → ∀ V, legal d R m S V →
+            ∀ b Y, fits d R b Y → visible d R Y →
+              ∀ h c k, rpow_at Q e o t h c → IntrinsicSum Q h p k →
+                (perValue d R m S V b Y c ↔
+                  ∀ A, level b Q A → solvesAt d R m S k h (restricted V Y A))) ∧
+       (∀ b c a pack left right, rectangle b c a pack left right →
+          ∀ d R, resolves d R → ∀ m S, SameViews Q S → ∀ pick, rule m pick →
+          ∀ V, legal d R m S V → ∀ Y Z, fits d R b Y → visible d R Y →
+            fits d R c Z → visible d R Z → together d R m S V Y Z →
+            ∃ get, coherent get ∧ serves d R m S V (fun F => get (pack (Y F) (Z F)))) ∧
+       (∀ b c a pack left right, rectangle b c a pack left right →
+          ∀ get, coherent get → ∃ H, respects H ∧
+            ∀ A B, level b Q A → level c Q B → equal (H A B) (get (pack A B))) ∧
+       (∀ d R m S V, legal d R m S V → ∀ W U, serves d R m S V W →
+          agrees d R W U → serves d R m S V U) ∧
+       (∀ d R m S V, legal d R m S V → ∀ Y k h W, pathAt d R k h W →
+          ∀ H, respects H → serves d R m S V (fun F => H (Y F) (W F)) →
+          ∀ l q T, pathAt d R l q T → agrees d R T Y → ∀ x y,
+            IntrinsicSum Q l k x → IntrinsicSum Q q h y → solvesAt d R m S x y V) ∧
+       (∀ t n d z, IntrinsicSum Q e e t → rpow_at Q e o t n d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S →
+          ∀ V, legal d R m S V → ∀ i b Y, rpow_at Q e o t i b → fits d R b Y → visible d R Y →
+          ∀ h c W, rpow_at Q e o t h c → fits d R c W → visible d R W →
+            (together d R m S V Y W ↔ directAnswer d R m S V Y W)) ∧
+       (∀ lift, orients lift → ∀ t n d p z, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → ∀ m S V, legal d R m S V →
+          ∀ b c s u, rpow_at Q e o t s u → ∀ pack left right,
+            rectangle b c u pack left right → ∀ Y W, fits d R b Y → visible d R Y →
+              fits d R c W → visible d R W → ∀ get, coherent get →
+                serves d R m S V (fun F => get (pack (Y F) (W F))) →
+                combined d R m S V Y W p s) ∧
+       (∀ lift, orients lift → ∀ t n d p z, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S →
+          ∀ V, legal d R m S V → ∀ i b Y, rpow_at Q e o t i b → fits d R b Y → visible d R Y →
+          ∀ k h c v s, rpow_at Q e o t h c → IntrinsicSum Q c c v → IntrinsicSum Q i h s →
+            (follows d R m S V Y k h ↔ built d R m S V Y k h c v p s)) ∧
+       (∀ lift, orients lift → ∀ t n d p z, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → ∀ m S V Y h c k, rpow_at Q e o t h c → IntrinsicSum Q h p k →
+            (after d R m S V Y c ↔ follows d R m S V Y k h) ∧
+            ((∃ l, follows d R m S V Y l h) ↔ after d R m S V Y c)) ∧
+       (∀ lift, orients lift → ∀ t n d p z, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S →
+          (∃ A, level m S A) → ∀ V, legal d R m S V → ∀ r, interfaces t d R m S V r →
+          ∀ i b Y j, rpow_at Q e o t i b → fits d R b Y → visible d R Y →
+            remaining t d R m S V Y j → ∀ k h c v s, rpow_at Q e o t h c →
+              IntrinsicSum Q h p k → IntrinsicSum Q c c v → IntrinsicSum Q i h s →
+              comparison d R m S V Y j b k h c v p s) ∧
+       (∃ t, IntrinsicSum Q e e t ∧ ∀ n, rc_count Q e o n →
+          ∃ d p z, rpow_at Q e o t n d ∧ rc_count Q e o p ∧ IntrinsicSum Q p e d ∧
+            rpow_at Q e o t d z ∧ ∀ R, SameViews Q R →
+              ∀ a, rc_count Q e o a → ∃ m, rpow_at Q e o t a m ∧ ∀ S, SameViews Q S →
+                (∃ U, level m S U) ∧ ∀ V, legal d R m S V → ∃ l r,
+                  measured t d R m S V l r ∧ remaining t d R m S V (fun _ => Q) r ∧
+                  ∀ i, rc_count Q e o i → ∃ b, rpow_at Q e o t i b ∧
+                    ∀ Y, fits d R b Y → visible d R Y →
+                      (∃ q T, IntrinsicSum Q i p q ∧ pathAt d R q i T ∧ agrees d R T Y) ∧
+                      (∀ h c W, rpow_at Q e o t h c → fits d R c W → visible d R W →
+                        (together d R m S V Y W ↔ directAnswer d R m S V Y W)) ∧
+                      ∃ j, remaining t d R m S V Y j ∧ ¬ ro_less Q e o r j ∧
+                        (∀ h, rc_count Q e o h → ∃ k c v s, rpow_at Q e o t h c ∧
+                          IntrinsicSum Q h p k ∧ IntrinsicSum Q c c v ∧ IntrinsicSum Q i h s ∧
+                          comparison d R m S V Y j b k h c v p s) ∧
+                        ∃ k c v s x, rpow_at Q e o t j c ∧ IntrinsicSum Q j p k ∧
+                          IntrinsicSum Q c c v ∧ IntrinsicSum Q i j s ∧ IntrinsicSum Q s p x ∧
+                          built d R m S V Y k j c v p s ∧ ¬ ro_less Q e o s r ∧
+                          solvesAt d R m S x s V)) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧

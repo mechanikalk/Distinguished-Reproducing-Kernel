@@ -89,6 +89,11 @@ least additional depth is the same for two ways to reach a common
 answer. Each change may protect just this task or all subsequent
 uses of the next reading. The endpoint can vary.
 
+[A fixed shortcut](BranchExecuteDirect.lean) can return the answer
+from the final readings alone exactly when each group of inputs with
+those readings admits a common answer. The [least remaining depth](BranchExecuteReturn.lean)
+is attained by one supplementary path for all the first values.
+
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
 each terminal, compare its answers after every common return to the
@@ -2636,6 +2641,82 @@ at the same expense. In particular, the sum used for this closure
 has not been identified with the paper's total path and interface
 entropy, and no scale for a family has been assumed.
 
+## Can we use a shortcut without keeping the map?
+
+Yes, if the two values that come back suffice for the task. Fix a
+visible first reading $Y$ and a visible second reading $W$ at finite
+levels. Group the inputs that give the same pair of values. Within
+each group, ask for **one eligible answer accepted by every input
+that has any accepted answer**. Inputs without a solution impose
+only eligibility.
+
+[The direct test](BranchExecuteDirect.lean) proves both directions.
+A common answer in each group gives a single rule on pairs of
+values. Use it to label the final branches. Conversely, a rule on
+those values must give equivalent answers throughout each group.
+For example, if two inputs return the same values and require
+different unique answers, no such rule works. If they allow a
+common answer, there is no need to distinguish them for this task,
+even if a later task would.
+
+This result concerns the **given** two readings. Neither the proof
+of this test nor its use to [compose paths](BranchExecuteGraft.lean)
+requires a history of the questions. The construction supplies the
+rule. It need not output that rule, reconstruct the input or record
+a map of the route. This differs from preserving a particular
+reading for every future use.
+
+### Is the minimum attained by a path?
+
+Take $d=2^n$ and write $p+1=d$. Fix a first reading of depth $i$.
+Let $j$ denote the least remaining depth from the preceding section.
+For each proposed additional depth $h$, [four tests](BranchExecuteExact.lean)
+all give the same answer, namely $j\le h$.
+
+* One supplementary path works together with $Y$, with any finite
+  total allowance sufficient for that path.
+* One such path works with total allowance $h+p$.
+* At those allowances the supplement can also make a protected
+  paired return, use the same answer rule and combine with any
+  path giving $Y$.
+* For every first value separately there is a path with allowances
+  $h+p$ and $h$ solving the task restricted to that value.
+
+The first test quantifies over **one** path for all first values.
+It can read the input again. The last test permits a different
+path for each value. Their agreement comes from the common
+answer test, the product of levels and the recovered selector.
+The proof does not choose from an arbitrary family of paths.
+
+For necessity, the [branch trace](BranchExecuteTrace.lean) of an
+arbitrary path fits the level at depth $h$. It need only determine
+the supplementary output. For sufficiency, [realize the reading](BranchExecuteLevel.lean)
+with one preparation of the input parents. The trace is used in
+the proof of the lower bound. It is absent from the fixed reading
+test above.
+
+### Accounting for the first reading
+
+[The final construction](BranchExecuteReturn.lean) gives a path
+for the first reading as well. There are two ways to account for it.
+
+* [Keep a given first path](BranchExecuteCombine.lean). Add the two
+  total allowances and the two question allowances. This also works
+  through the [protected return](BranchExecuteNormal.lean).
+* [Read the pair together](BranchExecuteJoint.lean). At the least
+  additional depth, the question allowance is $i+j$ and the total
+  allowance is $i+j+p$. One preparation suffices. The joint reading
+  determines both components and its final labels can give the answer.
+
+The original minimum $r$ satisfies $j\le r\le i+j$. The total
+allowances are upper bounds. A constant first value or a redundant
+distinction need not consume its full allowance. The path rules
+charge joins and questions. They allow changing the final labels
+without a further question or join. They impose no separate bound
+on the description of those labels. A count of crossings in a
+particular route has yet to be shown intrinsic. The comparison here
+does not determine the rate for all families in the paper.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -2857,9 +2938,9 @@ answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 444 files add 577 theorems and no mathematical definitions. The
-general proof has 3,842 declarations, exactly the 3,266 in the locked
-selection plus 576 named theorems. The [closed example](BranchReturn.lean#L4861)
+The 459 files add 592 theorems and no mathematical definitions. The
+general proof has 3,857 declarations, exactly the 3,266 in the locked
+selection plus 591 named theorems. The [closed example](BranchReturn.lean#L5035)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -2878,7 +2959,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 509 files in a temporary directory under the
+The last command builds the 524 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

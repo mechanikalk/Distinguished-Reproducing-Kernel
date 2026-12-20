@@ -1,0 +1,171 @@
+import BranchExecuteJoint
+
+set_option autoImplicit false
+set_option genInjectivity false
+
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane Generation
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Concise.NativeIncidencePlane (Origin)
+
+variable {X : Type} {Q M D P R S T : X → X → Prop}
+variable {K L : X → X → X → Prop} {e o f a b c d n t u v x y z : X}
+
+variable {A B U V W : X → X → Prop} {i j k m : X}
+variable {F G H : (X → X → Prop) → Prop} {l p q h : X}
+variable {Y Z C E : X → X → Prop}
+
+/-- At the original two allowances the supplement can be
+    replaced by its branch trace. The same trace admits a paired return,
+    composition with any first path and a joint reading with one preparation. -/
+theorem branch_execute_normal (w : rw_marked Q e o f M D P) (ee : Q e e)
+    (back : ∀ i j, Q i j ↔ Links L i j)
+    (face : ∀ t u, IntrinsicSum Q t u o ↔ ∀ x, Links K t x ↔ Q u x)
+    (sq : ∀ i j, ReadThrough Q (Links K) (Links K) i j ↔ Q i j)
+    (miss : ¬ Links K e e)
+    (turn : ∃ I, SameViews Q I ∧ ∀ i j, ReadThrough Q I I i j ↔ Links K i j) :
+    let equal := fun A B : X → X → Prop => ∀ i j, A i j ↔ B i j
+    let move := fun (A : X → X → Prop) i j => ∀ k, A i k ↔ Q j k
+    let stage := fun d x T => SameViews Q T ∧ ∃ a, move T e a ∧ rpow_at Q e o a d x
+    let level := fun d R T => SameViews Q R ∧ ∃ x, move R e x ∧ stage d x T
+    let stable := fun F : (X → X → Prop) → Prop => ∀ U V, equal U V → (F U ↔ F V)
+    let binary := fun d R (F : (X → X → Prop) → Prop) =>
+      stable F ∧ ∀ U, level d R U → F U ∨ ¬ F U
+    let sameOn := fun d R (F G : (X → X → Prop) → Prop) =>
+      ∀ U, level d R U → (F U ↔ G U)
+    let admissibleAnswers := fun m S (H : (X → X → Prop) → Prop) =>
+      (∀ A B, level m S A → equal A B → (H A ↔ H B)) ∧
+      ∀ A, level m S A → H A ∨ ¬ H A
+    let legal := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) =>
+      (∀ F, binary d R F → admissibleAnswers m S (V F)) ∧
+      ∀ F G, binary d R F → binary d R G → sameOn d R F G → sameOn m S (V F) (V G)
+    let finds := fun d R (P : (X → X → Prop) → Prop) => ∃ U, level d R U ∧ P U
+    let fits := fun d R b (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+      ∀ F, binary d R F → level b Q (W F)
+    let visible := fun d R (W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+      ∀ F G, binary d R F → binary d R G → sameOn d R F G → equal (W F) (W G)
+    let together := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop)))
+        (Y Z : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+      ∀ F, binary d R F → ∃ U, level m S U ∧ ∀ G, binary d R G →
+        equal (Y F) (Y G) → equal (Z F) (Z G) → finds m S (V G) → V G U
+    let derives := fun d R (Y Z : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+      ∀ F G, binary d R F → binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G)
+    let opposite := fun x y => ∃ a b c g,
+      ap_value Q e o x e a ∧ ap_value Q e o x f b ∧
+      ap_value Q e o y e c ∧ ap_value Q e o y f g ∧
+      IntrinsicSum Q a c o ∧ IntrinsicSum Q b g o
+    let cross := fun (U : X → X → Prop) i j => ∃ x, opposite i x ∧ U x j
+    let paired := fun U => ReadThrough Q U (cross U)
+    let across := fun (W : ((X → X → Prop) → Prop) → X → X → Prop) F => paired (W F)
+    let blank := fun T : X → X → Prop => ∀ i j, ¬ T i j
+    let named := fun T => SameViews Q T ∨ blank T
+    let enlarge := fun (C : (((X → X → Prop) → Prop) → Prop)) (S : ((((X → X → Prop) → Prop) → X → X → Prop) → Prop)) (V W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+      S W ∨ ∀ F G, C F → C G → equal (V F) (V G) → equal (W F) (W G)
+    let mix := fun (C : (((X → X → Prop) → Prop) → Prop)) (Y Z V : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+      ∀ F G, C F → C G → equal (Y F) (Y G) → equal (Z F) (Z G) → equal (V F) (V G)
+    let probe := fun (C : (((X → X → Prop) → Prop) → Prop)) (M : (((X → X → Prop) → Prop) → X → X → Prop)) (B : (((X → X → Prop) → Prop) → Prop)) =>
+      (∀ F, C F → B F ∨ ¬ B F) ∧
+      ∀ F G, C F → C G → equal (M F) (M G) → (B F ↔ B G)
+    let routes := fun (C B : (((X → X → Prop) → Prop) → Prop)) (Y Z V : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+      ∀ F, C F → (B F → equal (V F) (Y F)) ∧ (¬ B F → equal (V F) (Z F))
+    let fresh := fun (C : (((X → X → Prop) → Prop) → Prop)) (S : ((((X → X → Prop) → Prop) → X → X → Prop) → Prop)) (W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+      (∀ F, C F → named (W F)) ∧
+      ∀ F, C F → ∀ i j, ∃ M, S M ∧
+        ∀ G, C G → equal (M F) (M G) → (W F i j ↔ W G i j)
+    let flexible := fun k h C L W =>
+      ∀ P : X → X → (((X → X → Prop) → Prop) → Prop) → ((((X → X → Prop) → Prop) → X → X → Prop) → Prop) → (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+        (∀ i a D S T, rc_count Q e o i → rc_count Q e o a → P i a D S (fun _ => T)) →
+        (∀ i a D S V U, fresh D S V → P i a D (enlarge D S V) U → P i a D S U) →
+        (∀ i j a D (S : ((((X → X → Prop) → Prop) → X → X → Prop) → Prop)) Y Z V U,
+          rc_count Q e o i → IntrinsicSum Q i e j →
+          S Y → S Z → mix D Y Z V → P i a D (enlarge D S V) U → P j a D S U) →
+        (∀ i j a b (D : (((X → X → Prop) → Prop) → Prop)) (S : ((((X → X → Prop) → Prop) → X → X → Prop) → Prop)) M B Y Z V,
+          rc_count Q e o i → IntrinsicSum Q i e j →
+          rc_count Q e o a → IntrinsicSum Q a e b →
+          S M → probe D M B →
+          P i a (fun F => D F ∧ B F) S Y → P i a (fun F => D F ∧ ¬ B F) S Z →
+          routes D B Y Z V → P j b D S V) → P k h C L W
+    let cells := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+      ∀ F, binary d R F → ∀ i j, ∃ A, level d R A ∧
+        ∀ G, binary d R G → (F A ↔ G A) → (W F i j ↔ W G i j)
+    let supplied := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+      ∀ F, binary d R F → named (W F)
+    let offers := fun d R W => ∃ V, supplied d R V ∧ cells d R V ∧ derives d R V W
+    let pathAt := fun d R k h Y => flexible k h (binary d R) (offers d R) Y
+    let root := fun A B => SameViews Q B ∧ equal (ReadThrough Q B B) A
+    let orients := fun (lift : ((X → X → Prop) → X → X → Prop)) =>
+      (∀ A, SameViews Q A → root A (lift A)) ∧
+      ∀ A B, SameViews Q A → SameViews Q B → (equal (lift A) (lift B) ↔ equal A B)
+    let serves := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) (W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+      ∀ F, binary d R F → level m S (W F) ∧ (finds m S (V F) → V F (W F))
+    let solvesAt := fun d R m S k h V =>
+      ∃ W, pathAt d R k h W ∧ serves d R m S V W
+    let coherent := fun get : (X → X → Prop) → X → X → Prop =>
+      ∀ A B, equal A B → equal (get A) (get B)
+    let agrees := fun d R (Y W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+      ∀ F, binary d R F → equal (Y F) (W F)
+    let respects := fun (H : (X → X → Prop) → (X → X → Prop) → X → X → Prop) =>
+      ∀ A B U V, equal A B → equal U V → equal (H A U) (H B V)
+    let follows := fun d R m S V Y k h =>
+      ∃ W, pathAt d R k h W ∧ together d R m S V Y W
+    let combined := fun d R m S V Y W p s =>
+      ∃ l U get, IntrinsicSum Q s p l ∧ pathAt d R l s U ∧
+        derives d R U Y ∧ derives d R U W ∧ coherent get ∧
+        serves d R m S V (fun F => get (U F)) ∧ pathAt d R l s (fun F => get (U F))
+    let built := fun d R m S V Y k h c v p s =>
+      ∃ W Z H, pathAt d R k h W ∧ fits d R c W ∧ visible d R W ∧
+        together d R m S V Y W ∧ pathAt d R k h Z ∧ fits d R v Z ∧
+        pathAt d R k h (across Z) ∧ agrees d R (fun F => cross (across Z F)) W ∧
+        respects H ∧ serves d R m S V (fun F => H (Y F) (W F)) ∧
+        serves d R m S V (fun F => H (Y F) (cross (across Z F))) ∧
+        (∀ l q T, pathAt d R l q T → agrees d R T Y → ∀ x y,
+          IntrinsicSum Q l k x → IntrinsicSum Q q h y → solvesAt d R m S x y V) ∧
+        combined d R m S V Y W p s
+    ∀ lift, orients lift → ∀ t n d p z, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+      rc_count Q e o p → IntrinsicSum Q p e d → rpow_at Q e o t d z →
+      ∀ R, SameViews Q R → ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S →
+      ∀ V, legal d R m S V → ∀ i b Y, rpow_at Q e o t i b → fits d R b Y → visible d R Y →
+      ∀ k h c v s, rpow_at Q e o t h c → IntrinsicSum Q c c v → IntrinsicSum Q i h s →
+        (follows d R m S V Y k h ↔ built d R m S V Y k h c v p s) := by
+  intro equal move stage level stable binary sameOn admissibleAnswers legal finds
+  intro fits visible together derives opposite cross paired across blank named
+  intro enlarge mix probe routes fresh flexible cells supplied offers pathAt
+  intro root orients serves solvesAt coherent agrees respects follows combined built
+  intro lift up t n d p z two power hp pd count R r a m pa S base V ok
+  intro i b Y pi y seeY k h c v s size twice sum
+  constructor
+  · rintro ⟨T,path,joint⟩
+    obtain ⟨W,run,fit,seen,both⟩ := branch_execute_trace w ee back face sq miss turn
+      t h c two size d R m S V Y k T path joint
+    have hs := branch_add w (rpow_count pi) (rpow_count size) sum
+    obtain ⟨u,_,ph,_⟩ := rpow_total w (an_sum_axis w am_unit am_unit two) hs
+    obtain ⟨_,pack,left,right,rect,_⟩ := branch_span_product w ee back face sq miss turn
+      t i b h c s u two pi size sum ph
+    obtain ⟨A,book⟩ := branch_span_archive w ee t n d z two power count R r
+    have resolve := branch_local_resolve w ee back face sq miss turn t d z two count R A book
+    obtain ⟨pick,select⟩ := branch_uniform_choice w ee back face sq miss turn t a m two pa
+    obtain ⟨get,keep,good⟩ := branch_execute_decode w ee b c u pack left right rect d R
+      resolve m S base pick select V ok Y W y seeY fit seen both
+    obtain ⟨H,stableH,same⟩ := branch_execute_extend Q e o b c u pack left right rect get keep
+    have answer : serves d R m S V (fun F => H (Y F) (W F)) :=
+      branch_execute_change Q e o d R m S V ok _ _ good
+        (fun F x i j => (same _ _ (y F x) (fit F x) i j).symm)
+    obtain ⟨Z,route,room,backRun,mark,_⟩ := branch_fiber_protect w ee back face sq miss
+      lift up c v (branch_power_cancel w two size).1 twice d R k h W run fit
+    have valid : serves d R m S V (fun F => H (Y F) (cross (across Z F))) :=
+      branch_execute_change Q e o d R m S V ok _ _ answer
+        (fun F x => stableH _ _ _ _ (fun _ _ => Iff.rfl) (fun i j => ((mark F x).2 i j).symm))
+    refine ⟨W,Z,H,run,fit,seen,both,route,room,backRun,fun F x => (mark F x).2,
+      stableH,answer,valid,?_,?_⟩
+    · exact branch_execute_combine w d R m S V ok Y k h (across Z) backRun
+        (fun A B => H A (cross B))
+        (fun _ _ _ _ eq diff => stableH _ _ _ _ eq (branch_cross_congr Q e o f _ _ diff)) valid
+    exact branch_execute_joint w ee back face sq miss turn lift up t n d p z two power hp pd
+      count R r m S V ok b c s u ph pack left right rect Y W y seeY fit seen get keep good
+  rintro ⟨W,_,_,run,_,_,both,_⟩
+  exact ⟨W,run,both⟩
+
+#print axioms branch_execute_normal
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH

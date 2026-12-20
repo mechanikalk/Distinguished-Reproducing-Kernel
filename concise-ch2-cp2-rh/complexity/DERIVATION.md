@@ -249,7 +249,12 @@ where the mathematical inputs enter.
 | [Routes](BranchResidualRoutes.lean) | [Compose the comparisons](BranchResidualTrans.lean) using associativity of the recovered sum. The [closure](BranchResidualChain.lean) is tested on the comparison itself. [Packing](BranchResidualPack.lean) constructs an actual visible endpoint and one change even under the stronger requirement. |
 | [Effect of pairing](BranchResidualStep.lean) | [The pair and square](BranchResidualPair.lean) give the same equivalence on inputs. Transfer the same supplement between them. The original reading determines its square. Appending the orientation gives the other inequality. The recovered successor cut leaves just two cases. |
 | [Thresholds](BranchResidualReturn.lean) | The [unit start](BranchResidualStart.lean) needs the original task depth. [Uniqueness and attainment](BranchResidualOutcome.lean) hold at every available reading. [The full pattern task](BranchResidualAll.lean) supplies the comparison over all candidate levels and relations after that reading. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L4861) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [Path composition](BranchExecuteGraft.lean) | [Restrict inputs and extend the collection](BranchExecuteMono.lean) in the induction over the first path. Addition, padding and final labels give both allowances. [Agreement](BranchExecuteChange.lean) transports eligibility and success. [Composition](BranchExecuteCombine.lean) uses any path realizing the first reading. |
+| [Fixed reading test](BranchExecuteDirect.lean) | [Decode a pair](BranchExecuteDecode.lean) using finite input resolution, selection, comparison and the common answer test. [Extend the rule](BranchExecuteExtend.lean) by entrywise agreement. The converse uses eligibility and agreement on candidates. No branch trace enters this test. |
+| [Supplementary path](BranchExecuteSuffices.lean) | [Read at a given level](BranchExecuteLevel.lean) and use padding for sufficiency. The [trace](BranchExecuteTrace.lean) gives necessity at every total allowance. For [separate first values](BranchExecuteRestricted.lean) the mask and the single task theorem give the same total allowance. |
+| [Same supplement](BranchExecuteNormal.lean) | The protected paired return realizes the traced supplement. Composition charges the given first path. [A joint path](BranchExecuteJoint.lean) uses one preparation, the product and the same two readings. |
+| [Attainment](BranchExecuteReturn.lean) | The earlier remaining depth theorem supplies the threshold. [Compare four tests](BranchExecuteExact.lean) at every depth. Specialize at the recovered minimum and use the joint test to bound the original depth. The first reading also gets an actual path. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L5035) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -945,3 +950,29 @@ the input again. The route proof does not establish a physical
 conservation law, equality for every route or a bound on transition
 entropy in the full paper. It leaves the internal class question
 open.
+
+## From a remaining depth to paths
+
+The new proof uses the existing path rules, admissible input marks,
+eligibility and levels. A fixed pair of visible readings can be used
+directly exactly when it has the common answer property. The output
+rule must respect agreement. The proof constructs that rule using
+the finite product and selector, including for tasks with no successful
+inputs. The decoder and the way the two paths are combined depend on
+the task. No map, decoder, supply of candidates, resolution principle,
+path, first reading or threshold enters the datum.
+
+The lower bound on questions tests every supplemental path. Its proof
+uses the trace. Normalization may replace the path by a different one
+with the same allowances. In contrast, the direct test works on the
+original two readings and its dependency check excludes history
+construction. In both cases the supplementary path may consult the
+input again. The paths count joins and binary questions and permit
+entrywise local supply, reuse and relabeling of final branches under
+the previously stated rules.
+
+The recovered minimum is a minimum of additional questions with the
+total free to vary. The total including parent preparation is sufficient.
+No minimum total, storage cost, cost of specifying the decoder or
+intrinsic count of crossings follows. The inherited proof rules and
+the unresolved passage to families remain as before.

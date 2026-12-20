@@ -137,7 +137,13 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchResidualReplace", "BranchResidualTrans", "BranchResidualChain",
     "BranchResidualPack", "BranchResidualRoutes", "BranchResidualOutcome",
     "BranchResidualStep", "BranchResidualStart", "BranchResidualAll",
-    "BranchResidualReturn", "BranchReturn")]
+    "BranchResidualReturn",
+    "BranchExecuteMono", "BranchExecuteGraft", "BranchExecuteLevel",
+    "BranchExecuteTrace", "BranchExecuteRestricted", "BranchExecuteDecode",
+    "BranchExecuteExtend", "BranchExecuteChange", "BranchExecuteCombine",
+    "BranchExecuteDirect", "BranchExecuteJoint", "BranchExecuteNormal",
+    "BranchExecuteSuffices", "BranchExecuteExact", "BranchExecuteReturn",
+    "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -269,6 +275,11 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_residual_pack", "branch_residual_routes", "branch_residual_outcome",
           "branch_residual_step", "branch_residual_start", "branch_residual_all",
           "branch_residual_return",
+          "branch_execute_mono", "branch_execute_graft", "branch_execute_level",
+          "branch_execute_trace", "branch_execute_restricted", "branch_execute_decode",
+          "branch_execute_extend", "branch_execute_change", "branch_execute_combine",
+          "branch_execute_direct", "branch_execute_joint", "branch_execute_normal",
+          "branch_execute_suffices", "branch_execute_exact", "branch_execute_return",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -283,8 +294,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "8bdb0b251910ae351a90e7f48f20652b44561ba2bf64d6852f68e78474cf4d59",
-    MODEL: "7ae3190826e087c362eec72b7bdf927c141839f60f40d70d44c9a90f7401666e",
+    ENTRY: "833581f922d2208114a97d455d1dd5ae6b588183d1f1cf2f33d21e8fba52712d",
+    MODEL: "ecd00f007b8dc2048941f0c65b2180792d3d68e7d08ca615157803ae60fc8304",
 }
 
 
@@ -478,7 +489,22 @@ def driver(stage):
             n == `{NS}branch_residual_step ||
             n == `{NS}branch_residual_start ||
             n == `{NS}branch_residual_all ||
-            n == `{NS}branch_residual_return then
+            n == `{NS}branch_residual_return ||
+            n == `{NS}branch_execute_mono ||
+            n == `{NS}branch_execute_graft ||
+            n == `{NS}branch_execute_level ||
+            n == `{NS}branch_execute_trace ||
+            n == `{NS}branch_execute_restricted ||
+            n == `{NS}branch_execute_decode ||
+            n == `{NS}branch_execute_extend ||
+            n == `{NS}branch_execute_change ||
+            n == `{NS}branch_execute_combine ||
+            n == `{NS}branch_execute_direct ||
+            n == `{NS}branch_execute_joint ||
+            n == `{NS}branch_execute_normal ||
+            n == `{NS}branch_execute_suffices ||
+            n == `{NS}branch_execute_exact ||
+            n == `{NS}branch_execute_return then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -1387,7 +1413,41 @@ def validate(data, args, names):
         "branch_residual_return": {"branch_span_return", "branch_residual_value", "branch_residual_outcome",
                                    "branch_residual_start", "branch_residual_all", "rpow_total",
                                    "branch_power_cancel", "branch_residual_pair", "branch_residual_step"},
-        "complexity_return": {"branch_residual_test", "branch_residual_compose", "branch_residual_pair",
+        "branch_execute_mono": {"branch_slot_pull"},
+        "branch_execute_graft": {"branch_fiber_post", "branch_slot_pad", "branch_add",
+                                 "branch_lower", "branch_execute_mono"},
+        "branch_execute_level": {"branch_wire_exact", "branch_local_relax", "branch_run_bound",
+                                 "branch_fresh_stock", "branch_fresh_include"},
+        "branch_execute_trace": {"branch_fiber_trace", "branch_wire_necessary"},
+        "branch_execute_restricted": {"branch_add", "branch_power_cancel", "branch_positive_power",
+                                      "branch_span_mask", "branch_slot_exact", "branch_slot_pad"},
+        "branch_execute_decode": {"branch_span_compare", "branch_fiber_indexed", "branch_table_test"},
+        "branch_execute_extend": {"branch_span_compare"},
+        "branch_execute_change": {"branch_change"},
+        "branch_execute_combine": {"branch_execute_graft", "branch_execute_change"},
+        "branch_execute_direct": {"branch_add", "rpow_total", "branch_span_product",
+                                  "branch_span_archive", "branch_local_resolve", "branch_uniform_choice",
+                                  "branch_execute_decode", "branch_execute_extend", "branch_execute_change",
+                                  "branch_execute_graft"},
+        "branch_execute_joint": {"branch_span_compare", "branch_execute_level", "branch_fiber_post",
+                                 "branch_execute_change"},
+        "branch_execute_normal": {"branch_execute_trace", "branch_add", "rpow_total",
+                                  "branch_span_product", "branch_span_archive", "branch_local_resolve",
+                                  "branch_uniform_choice", "branch_execute_decode", "branch_execute_extend",
+                                  "branch_execute_change", "branch_fiber_protect", "branch_power_cancel",
+                                  "branch_execute_combine", "branch_cross_congr", "branch_execute_joint"},
+        "branch_execute_suffices": {"branch_execute_trace", "branch_execute_level", "branch_slot_pad",
+                                    "branch_add"},
+        "branch_execute_exact": {"branch_execute_suffices", "branch_execute_normal", "branch_execute_restricted"},
+        "branch_execute_return": {"branch_residual_return", "branch_orientation", "branch_power_cancel",
+                                  "branch_positive_power", "rpow_total", "branch_execute_exact",
+                                  "branch_execute_level", "branch_execute_direct"},
+        "complexity_return": {"branch_execute_mono", "branch_execute_graft", "branch_execute_level",
+                              "branch_execute_trace", "branch_execute_restricted", "branch_execute_decode",
+                              "branch_execute_extend", "branch_execute_change", "branch_execute_combine",
+                              "branch_execute_direct", "branch_execute_joint", "branch_execute_normal",
+                              "branch_execute_suffices", "branch_execute_exact", "branch_execute_return",
+                              "branch_residual_test", "branch_residual_compose", "branch_residual_pair",
                               "branch_residual_minimum", "branch_residual_value", "branch_residual_pin",
                               "branch_residual_replace", "branch_residual_trans", "branch_residual_chain",
                               "branch_residual_pack", "branch_residual_routes", "branch_residual_outcome",
@@ -1832,7 +1892,7 @@ def validate(data, args, names):
     for name in ("branch_span_capacity", "branch_span_conditional", "branch_span_joint",
                  "branch_span_serial", "branch_span_value", "branch_span_transfer",
                  "branch_span_archive", "branch_span_return", "branch_prefix_return",
-                 "branch_residual_return"):
+                 "branch_residual_return", "branch_execute_direct"):
         cone = lock.closure(data, NS + name)
         excluded = {"branch_history", "branch_local_archive", "branch_slot_threshold", "branch_slot_exact", "branch_slot_supplied",
                     "branch_slot_direct", "branch_slot_necessary", "branch_fiber_rates",
@@ -1865,6 +1925,16 @@ def validate(data, args, names):
                     "branch_residual_minimum", "branch_residual_all"}
         require(not cone.intersection(NS + k for k in excluded),
                 "Route comparison assumes an optimizing input in " + name)
+    # Grafting is independent of the construction of an optimal path.
+    # Decoding needs a common answer but no execution history.
+    for name in ("branch_execute_mono", "branch_execute_graft",
+                 "branch_execute_decode", "branch_execute_extend"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_execute_level", "branch_execute_trace", "branch_fiber_trace",
+                    "branch_wire_exact", "branch_slot_exact", "branch_span_archive",
+                    "branch_residual_minimum", "branch_residual_return"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Composition or decoding assumes a path construction in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)
