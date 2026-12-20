@@ -143,7 +143,15 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchExecuteExtend", "BranchExecuteChange", "BranchExecuteCombine",
     "BranchExecuteDirect", "BranchExecuteJoint", "BranchExecuteNormal",
     "BranchExecuteSuffices", "BranchExecuteExact", "BranchExecuteReturn",
-    "BranchReturn")]
+    "BranchRateSelector", "BranchRateImage", "BranchRateTwo",
+    "BranchRateCorners", "BranchRateSides", "BranchRateCompare",
+    "BranchRateSplit", "BranchRateCover", "BranchRateReduce",
+    "BranchRatePad", "BranchRateUpper", "BranchRateHalf",
+    "BranchRatePull", "BranchRatePattern", "BranchRateSection",
+    "BranchRateMove", "BranchRateFull", "BranchRateSharp",
+    "BranchRateSum", "BranchRateFirst", "BranchRateNext",
+    "BranchRateFamilies", "BranchRateCriterion", "BranchRateFixed",
+    "BranchRateEquality", "BranchRateReturn", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -280,6 +288,15 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_execute_extend", "branch_execute_change", "branch_execute_combine",
           "branch_execute_direct", "branch_execute_joint", "branch_execute_normal",
           "branch_execute_suffices", "branch_execute_exact", "branch_execute_return",
+          "branch_rate_selector", "branch_rate_image", "branch_rate_two",
+          "branch_rate_corners", "branch_rate_sides", "branch_rate_compare",
+          "branch_rate_split", "branch_rate_cover", "branch_rate_reduce",
+          "branch_rate_pad", "branch_rate_upper", "branch_rate_half",
+          "branch_rate_pull", "branch_rate_pattern", "branch_rate_section",
+          "branch_rate_move", "branch_rate_full", "branch_rate_sharp",
+          "branch_rate_sum", "branch_rate_first", "branch_rate_next",
+          "branch_rate_families", "branch_rate_criterion", "branch_rate_fixed",
+          "branch_rate_equality", "branch_rate_return",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -294,8 +311,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "833581f922d2208114a97d455d1dd5ae6b588183d1f1cf2f33d21e8fba52712d",
-    MODEL: "ecd00f007b8dc2048941f0c65b2180792d3d68e7d08ca615157803ae60fc8304",
+    ENTRY: "008f73d7e10406861b4eee16afb408bda468f94a770643c8f781fb0a75522ae0",
+    MODEL: "5db828068002983d668b20cd76165a1c84915e8a1a34252058a635709e18998d",
 }
 
 
@@ -504,7 +521,33 @@ def driver(stage):
             n == `{NS}branch_execute_normal ||
             n == `{NS}branch_execute_suffices ||
             n == `{NS}branch_execute_exact ||
-            n == `{NS}branch_execute_return then
+            n == `{NS}branch_execute_return ||
+            n == `{NS}branch_rate_selector ||
+            n == `{NS}branch_rate_image ||
+            n == `{NS}branch_rate_two ||
+            n == `{NS}branch_rate_corners ||
+            n == `{NS}branch_rate_sides ||
+            n == `{NS}branch_rate_compare ||
+            n == `{NS}branch_rate_split ||
+            n == `{NS}branch_rate_cover ||
+            n == `{NS}branch_rate_reduce ||
+            n == `{NS}branch_rate_pad ||
+            n == `{NS}branch_rate_upper ||
+            n == `{NS}branch_rate_half ||
+            n == `{NS}branch_rate_pull ||
+            n == `{NS}branch_rate_pattern ||
+            n == `{NS}branch_rate_section ||
+            n == `{NS}branch_rate_move ||
+            n == `{NS}branch_rate_full ||
+            n == `{NS}branch_rate_sharp ||
+            n == `{NS}branch_rate_sum ||
+            n == `{NS}branch_rate_first ||
+            n == `{NS}branch_rate_next ||
+            n == `{NS}branch_rate_families ||
+            n == `{NS}branch_rate_criterion ||
+            n == `{NS}branch_rate_fixed ||
+            n == `{NS}branch_rate_equality ||
+            n == `{NS}branch_rate_return then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -1442,7 +1485,64 @@ def validate(data, args, names):
         "branch_execute_return": {"branch_residual_return", "branch_orientation", "branch_power_cancel",
                                   "branch_positive_power", "rpow_total", "branch_execute_exact",
                                   "branch_execute_level", "branch_execute_direct"},
-        "complexity_return": {"branch_execute_mono", "branch_execute_graft", "branch_execute_level",
+        "branch_rate_selector": {"branch_root_choice", "branch_leaf_row", "branch_power_cancel",
+                                 "branch_root_level", "branch_change"},
+        "branch_rate_image": {"branch_bounds", "branch_extend_support", "branch_change",
+                              "branch_cut_successor"},
+        "branch_rate_two": {"branch_gate", "branch_change"},
+        "branch_rate_corners": {"branch_negate", "branch_table_test"},
+        "branch_rate_sides": {"branch_table_test", "branch_rate_corners", "branch_change",
+                              "branch_negate"},
+        "branch_rate_compare": {"branch_change"},
+        "branch_rate_split": {"branch_rate_compare", "branch_rate_sides"},
+        "branch_rate_cover": {"branch_rate_sides", "branch_rate_compare"},
+        "branch_rate_reduce": {"branch_slot_single", "branch_rate_split", "branch_rate_two",
+                               "branch_rate_cover", "branch_index_level", "branch_rate_image",
+                               "branch_power_cancel"},
+        "branch_rate_pad": {"branch_slot_pad"},
+        "branch_rate_upper": {"branch_rate_reduce", "branch_first", "branch_slot_pad",
+                              "branch_slot_direct"},
+        "branch_rate_half": {"branch_last", "branch_root_level", "branch_project",
+                             "branch_change", "branch_product_congr"},
+        "branch_rate_pull": {"branch_slot_compose"},
+        "branch_rate_pattern": {"branch_span_archive", "branch_fiber_book", "branch_fiber_sharp",
+                                "branch_unit_return", "branch_power_cancel", "branch_fiber_examples",
+                                "branch_fiber_verify", "branch_slot_supplied"},
+        "branch_rate_section": {"branch_rate_half", "branch_rate_pull"},
+        "branch_rate_move": {"branch_level_move", "branch_fresh_stock", "branch_execute_mono"},
+        "branch_rate_full": {"branch_power_cancel", "branch_rate_move", "branch_slot_pad",
+                             "rpow_total", "branch_span_archive", "branch_fiber_book",
+                             "branch_unit_return", "branch_fiber_examples", "branch_fiber_verify",
+                             "branch_fiber_sharp", "branch_rate_pad", "branch_fiber_universal"},
+        "branch_rate_sharp": {"rpow_total", "branch_span_choice", "branch_rate_pad",
+                              "branch_rate_upper"},
+        "branch_rate_sum": {"branch_shift", "branch_add"},
+        "branch_rate_first": {"branch_rate_sharp", "rpow_total", "branch_rate_pattern",
+                              "branch_slot_pad", "branch_first"},
+        "branch_rate_next": {"branch_rate_first", "branch_orientation", "rpow_total",
+                             "branch_rate_pattern", "branch_rate_pad", "branch_first",
+                             "branch_add", "branch_lower", "branch_positive_power",
+                             "branch_power_cancel", "branch_cut_successor", "branch_rate_section",
+                             "branch_rate_sum"},
+        "branch_rate_criterion": {"branch_rate_families", "branch_rate_next", "branch_rate_full"},
+        "branch_rate_fixed": {"branch_add", "rpow_total", "branch_span_choice",
+                              "branch_rate_criterion", "branch_rate_first"},
+        "branch_rate_equality": {"branch_rate_criterion", "branch_rate_full", "branch_power_cancel",
+                                 "branch_positive_power", "rpow_total", "branch_slot_supplied",
+                                 "branch_rate_pad", "branch_first"},
+        "branch_rate_return": {"branch_fiber_rates", "branch_rate_selector", "branch_rate_criterion",
+                               "branch_rate_equality", "branch_rate_fixed", "branch_rate_full",
+                               "branch_rate_sharp", "branch_rate_reduce", "branch_power_cancel"},
+        "complexity_return": {"branch_rate_selector", "branch_rate_image", "branch_rate_two",
+                              "branch_rate_corners", "branch_rate_sides", "branch_rate_compare",
+                              "branch_rate_split", "branch_rate_cover", "branch_rate_reduce",
+                              "branch_rate_pad", "branch_rate_upper", "branch_rate_half",
+                              "branch_rate_pull", "branch_rate_pattern", "branch_rate_section",
+                              "branch_rate_move", "branch_rate_full", "branch_rate_sharp",
+                              "branch_rate_sum", "branch_rate_first", "branch_rate_next",
+                              "branch_rate_families", "branch_rate_criterion", "branch_rate_fixed",
+                              "branch_rate_equality", "branch_rate_return",
+                              "branch_execute_mono", "branch_execute_graft", "branch_execute_level",
                               "branch_execute_trace", "branch_execute_restricted", "branch_execute_decode",
                               "branch_execute_extend", "branch_execute_change", "branch_execute_combine",
                               "branch_execute_direct", "branch_execute_joint", "branch_execute_normal",
@@ -1935,6 +2035,16 @@ def validate(data, args, names):
                     "branch_residual_minimum", "branch_residual_return"}
         require(not cone.intersection(NS + k for k in excluded),
                 "Composition or decoding assumes a path construction in " + name)
+    # One-step tests are resolved from the parent values without
+    # consulting the full input pattern or an optimal path.
+    for name in ("branch_rate_selector", "branch_rate_sides", "branch_rate_cover",
+                 "branch_rate_reduce", "branch_rate_upper"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_execute_trace", "branch_fiber_trace", "branch_local_archive",
+                    "branch_slot_exact", "branch_span_archive", "branch_span_minimum",
+                    "branch_rate_pattern", "branch_rate_full", "branch_rate_first"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Parent selection assumes the complete pattern in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)

@@ -254,7 +254,16 @@ where the mathematical inputs enter.
 | [Supplementary path](BranchExecuteSuffices.lean) | [Read at a given level](BranchExecuteLevel.lean) and use padding for sufficiency. The [trace](BranchExecuteTrace.lean) gives necessity at every total allowance. For [separate first values](BranchExecuteRestricted.lean) the mask and the single task theorem give the same total allowance. |
 | [Same supplement](BranchExecuteNormal.lean) | The protected paired return realizes the traced supplement. Composition charges the given first path. [A joint path](BranchExecuteJoint.lean) uses one preparation, the product and the same two readings. |
 | [Attainment](BranchExecuteReturn.lean) | The earlier remaining depth theorem supplies the threshold. [Compare four tests](BranchExecuteExact.lean) at every depth. Specialize at the recovered minimum and use the joint test to bound the original depth. The first reading also gets an actual path. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L5035) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [One selector](BranchRateSelector.lean) | Start from the root choice and close under advancing by the recovered unit. Operations generated at agreeing depths give agreeing tables on valid inputs, so the entrywise union gives a single selector. The root choice is fixed before quantifying over depths. |
+| [Two sides](BranchRateSides.lean) | [Two tests per side](BranchRateCorners.lean) suffice by dependence on one parent. [Agreement](BranchRateCompare.lean) transfers the side predicates between parent representatives. [Decide simultaneous availability](BranchRateSplit.lean) by applying selectors on the candidate and input levels. |
+| [One-step reduction](BranchRateReduce.lean) | A parent with both sides gives a [single question](BranchRateTwo.lean). Otherwise [one representative per parent](BranchRateCover.lean) covers every success. The [image](BranchRateImage.lean) is indexed within the same bound. |
+| [Sharp simultaneous counts](BranchRateSharp.lean) | [Padding](BranchRatePad.lean) interprets an arbitrary collection of pairs. The [direct upper bound](BranchRateUpper.lean) uses the parent walk. The exclusion task supplies the lower bounds. |
+| [Earlier patterns](BranchRateSection.lean) | [Select a child and square it](BranchRateHalf.lean) to recover the earlier parent. [Substitute both ways](BranchRatePull.lean) in paths for the [complete pattern task](BranchRatePattern.lean). The result preserves the checking upper bound and the construction lower bounds on both axes. |
+| [Complete scale](BranchRateFull.lean) | [Move a complete record](BranchRateMove.lean) between agreeing counts. The archive task forces the two lower bounds and the universal construction supplies the converse. |
+| [Two transfers](BranchRateNext.lean) | [The first](BranchRateFirst.lean) admits the exclusions and also handles depth zero. The second takes a task on one chosen child per earlier parent. [Adding the counts](BranchRateSum.lean) then gives room for the full level. |
+| [Family criterion](BranchRateCriterion.lean) | [Group all tasks checked at one schedule](BranchRateFamilies.lean) to compare allowances for whole families. The two transfers force the complete scale. A schedule covering the full pattern works for all tasks. |
+| [Class comparison](BranchRateReturn.lean) | [Agreement in both directions](BranchRateEquality.lean) follows by also constructing the supplied checks. [Fixed bounds](BranchRateFixed.lean) fail at the next depth. Including the complete schedule supplies the positive example. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L5283) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -976,3 +985,33 @@ total free to vary. The total including parent preparation is sufficient.
 No minimum total, storage cost, cost of specifying the decoder or
 intrinsic count of crossings follows. The inherited proof rules and
 the unresolved passage to families remain as before.
+
+## Comparing the same collection of schedules on both sides
+
+The local variables `P` in `works` and `L` in `generated` range over
+all predicates of the indicated types. The former specifies which
+legal tasks belong to a family. The latter ranges over collections
+of allowable pairs as functions of the input depth. No task predicate,
+scale, supplied proof of closure, or preferred growth rate is inserted
+in the datum. The comparison forms the least closure of the unit
+schedule and the given collection under coordinatewise addition.
+Every summand must be a recovered count. Finite addition is motivated
+by the earlier path composition theorem. Whether these schedules
+define the relevant physical cost is a separate question.
+
+The quantifiers matter. To admit a family on one side, one generated
+schedule has to work throughout that family. At each task the total
+and question allowances have to be realized together. A checking
+path may depend on its supplied candidate. A witness path must
+work without that candidate. The two operations may use different
+schedules from the same collection. The selector is supplied once
+before all levels. It has no additional bound on the work of
+evaluating it.
+
+The public `rates` and `selects` clauses are provided by proofs.
+The family equivalence tests every initial collection and produces
+examples giving each answer. It establishes the exact threshold for
+this comparison and leaves the choice of low cost open. It neither
+assumes nor derives an identification with an external class. The
+proof uses the same inherited quantification over predicates and
+logical rules as the locked development.

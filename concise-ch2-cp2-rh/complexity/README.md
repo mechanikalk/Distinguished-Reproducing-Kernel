@@ -94,6 +94,12 @@ from the final readings alone exactly when each group of inputs with
 those readings admits a common answer. The [least remaining depth](BranchExecuteReturn.lean)
 is attained by one supplementary path for all the first values.
 
+[Across whole families](BranchRateReturn.lean), supplied checking and
+construction agree under the stated schedule comparison exactly when
+one generated schedule covers the full parent pattern at all depths.
+The [two examples](BranchRateReturn.lean) give opposite outcomes
+with the datum unchanged.
+
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
 each terminal, compare its answers after every common return to the
@@ -2717,6 +2723,112 @@ on the description of those labels. A count of crossings in a
 particular route has yet to be shown intrinsic. The comparison here
 does not determine the rate for all families in the paper.
 
+## Which rates let checking and finding agree across families?
+
+There is an [exact answer for the two path counts](BranchRateReturn.lean).
+Write $d=2^n$ for the number of parents. An allowance gives a total
+number of joins and questions, and a bound on questions alone. A
+schedule may offer several pairs at a depth. The family must use
+one schedule across **all** depths, including every admitted candidate
+depth, input table, candidate table and task in the family.
+
+Start with any collection of schedules. Include the unit pair at
+every level and allow finite sums of schedules, adding both counts
+at the same level. The sum is formed once for the whole family.
+Choosing a different number of summands separately at each depth
+would change this comparison.
+
+**Construction and supplied checking cover the same families exactly
+when one such schedule has room for $d$ total steps and $d$ questions
+at every depth.** The two bounds must hold for the same offered pair
+at a given depth. When this happens, that schedule actually suffices
+for both operations on every legal task. The proof of [equality](BranchRateEquality.lean)
+includes the reverse implication from construction to checking.
+Constructing a single acceptable answer does not by itself explain
+how to check a different candidate.
+
+### Why are one-step checks enough to start the comparison?
+
+Take any positive input depth and allow any candidate depth.
+Suppose every supplied candidate can be checked in one step with
+one question. A check can then depend on only one parent. This
+parent can depend on the candidate. [One rule across all depths](BranchRateSelector.lean)
+now chooses among the eligible candidates. It uses a fixed rule for
+the two children. The proof shows that every iteration of that rule
+at the same depth agrees on the selected table. No list of selectors
+is supplied.
+
+For each parent $A$, ask whether one candidate works whenever $A$
+is marked, and whether one works whenever it is unmarked. For the
+first side, [test two inputs](BranchRateCorners.lean) with all parents
+marked and with only $A$ marked. Any other parent takes both values
+in those tests. A check controlled by that other parent must
+therefore pass for either value. The complementary tests handle
+the second side.
+
+* If some parent has a candidate on each side, [one question](BranchRateTwo.lean)
+  selects the answer.
+* Otherwise, [select one candidate per parent](BranchRateCover.lean).
+  A passing candidate is controlled by some parent. Its side at this
+  input has an answer, so any available choice at that parent must
+  be on that same side. This proves coverage of every success.
+
+The [parent walk](BranchRateUpper.lean) now suffices with $d-1$
+total steps and $n$ questions. The [exclusion task](BranchRateSharp.lean)
+forces both bounds simultaneously. At depth zero the single parent
+can still carry a mark. Checking a proposed complete pattern there
+takes just the unit pair and returning it forces the same pair.
+
+### Why is the full pattern necessary?
+
+[Testing every family](BranchRateFamilies.lean) includes the family
+of **all** tasks whose checks fit a given schedule. If checking
+always transfers to construction, two applications suffice.
+
+1. Start with unit checks. The exclusions force the first resulting
+   schedule to admit $(d-1,n)$ at every positive depth.
+2. Choose one of the two children of each earlier parent. There are
+   $d/2$ of these children. Ask for their entire pattern of marks.
+   Each proposed pattern can be checked with $d/2$ total steps and
+   one question, so it fits the first resulting schedule. The
+   [same two counts transfer back](BranchRateSection.lean) from any
+   solution on the larger input to a solution on the earlier level.
+   The latter needs at least $d/2$ of **each** count. This constrains
+   the second resulting schedule at every positive depth.
+
+Adding that second schedule to itself gives room for $(d,d)$
+at every depth. The [initial level](BranchRateNext.lean) is handled
+separately. For instance with eight parents the two checks need at
+most $(1,1)$ and $(4,1)$. Construction for the first family forces
+$(7,3)$, enough to admit the second check. Construction for the
+second family forces $(4,4)$. Two copies of the latter allowance
+cover $(8,8)$. This is a comparison of available bounds, with no
+requirement to traverse either route twice.
+
+Conversely a complete record at $(d,d)$ supports every candidate
+test and [allows an answer](BranchRateFull.lean). An input without
+a solution requires only an eligible output.
+
+### What is still free?
+
+The equality test has opposite answers for two internally exhibited
+collections. Starting with the unit alone gives [only fixed bounds](BranchRateFixed.lean).
+For any such bound the exclusions at the next depth refute transfer.
+Including the complete pattern schedule gives equality. These are
+two measurements on the same datum. Neither example establishes
+which measurement the datum selects as low cost.
+
+The paper's [family comparison](../../papers/determining-algorithmic-complexity/tex/main.tex#L368)
+motivates this test. The proof uses the counts of the existing path
+rules. Each supplied candidate may have its own checking path. One
+schedule must serve the whole family, while the actual paths may
+vary by task. The depth-indexed selector is uniform, but no bound
+on producing arbitrary path descriptions follows. The proof leaves
+open the cost of evaluating the supplied information, the selection
+of admissible diagrams and the relation of these counts to the
+paper's edge and interface entropy. It does not identify a face
+with either class.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -2938,9 +3050,9 @@ answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 459 files add 592 theorems and no mathematical definitions. The
-general proof has 3,857 declarations, exactly the 3,266 in the locked
-selection plus 591 named theorems. The [closed example](BranchReturn.lean#L5035)
+The 485 files add 618 theorems and no mathematical definitions. The
+general proof has 3,883 declarations, exactly the 3,266 in the locked
+selection plus 617 named theorems. The [closed example](BranchReturn.lean#L5283)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -2959,7 +3071,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 524 files in a temporary directory under the
+The last command builds the 550 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

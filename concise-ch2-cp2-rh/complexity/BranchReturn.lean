@@ -1,4 +1,4 @@
-import BranchExecuteReturn
+import BranchRateReturn
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -4158,6 +4158,104 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
          (follows d R m S V Y k h ↔ ¬ ro_less Q e o h j) ∧
          (built d R m S V Y k h c v p s ↔ ¬ ro_less Q e o h j) ∧
          ((∀ A, level b Q A → solvesAt d R m S k h (restricted V Y A)) ↔ ¬ ro_less Q e o h j)
+       let reads := fun d R (M : (((X → X → Prop) → Prop) → X → X → Prop)) (B : ((X → X → Prop) → Prop) → Prop) =>
+         (∀ F, binary d R F → B F ∨ ¬ B F) ∧
+         ∀ F G, binary d R F → binary d R G → equal (M F) (M G) → (B F ↔ B G)
+       let checksGiven := fun d R m S k h (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) =>
+         ∀ A, level m S A → ∃ Y, pathAt d R k h Y ∧ reads d R Y (fun F => V F A)
+       let localAt := fun d R (B : (((X → X → Prop) → Prop) → Prop)) A =>
+         ∀ F G, binary d R F → binary d R G → (F A ↔ G A) → (B F ↔ B G)
+       let singleAt := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) =>
+         ∀ U, level m S U → ∃ A, level d R A ∧ localAt d R (fun F => V F U) A
+       let retains := fun d R (W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∀ F G, binary d R F → binary d R G → equal (W F) (W G) → sameOn d R F G
+       let completeAt := fun d R k h =>
+         ∃ Y, pathAt d R k h Y ∧ retains d R Y
+       let prices := fun n d p m R =>
+         checksGiven d R m R e e (exclusions d R) ∧
+         solvesAt d R m R p n (exclusions d R) ∧
+         (∀ k h, solvesAt d R m R k h (exclusions d R) →
+           ¬ ro_less Q e o k p ∧ ¬ ro_less Q e o h n) ∧
+         completeAt d R d d ∧
+         ∀ k h, completeAt d R k h → ¬ ro_less Q e o k d ∧ ¬ ro_less Q e o h d
+       let upAt := fun d R m S
+           (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) A U =>
+         level m S U ∧ ∀ F, binary d R F → F A → V F U
+       let downAt := fun d R m S
+           (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) A U =>
+         level m S U ∧ ∀ F, binary d R F → ¬ F A → V F U
+       let side := fun d R m S V A U => upAt d R m S V A U ∨ downAt d R m S V A U
+       let doubleAt := fun d R m S V A =>
+         level d R A ∧ finds m S (upAt d R m S V A) ∧ finds m S (downAt d R m S V A)
+       let chosen := fun d R m S V
+           (pick : (X → X → Prop) → ((X → X → Prop) → Prop) → X → X → Prop) A =>
+         pick S (side d R m S V A)
+       let covered := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) (H : (X → X → Prop) → X → X → Prop) =>
+         (∀ A B, level d R A → level d R B → equal A B → equal (H A) (H B)) ∧
+         (∀ A, level d R A → level m S (H A)) ∧
+         ∀ F, binary d R F → finds m S (V F) → ∃ A, level d R A ∧ V F (H A)
+       let room := fun (B : X → X → Prop) i j =>
+         ∃ k h, rc_count Q e o k ∧ rc_count Q e o h ∧ B k h ∧
+           ¬ ro_less Q e o k i ∧ ¬ ro_less Q e o h j
+       let checkIn := fun d R m S V (B : X → X → Prop) =>
+         ∃ k h, rc_count Q e o k ∧ rc_count Q e o h ∧ B k h ∧ checksGiven d R m S k h V
+       let solveIn := fun d R m S V (B : X → X → Prop) =>
+         ∃ k h, rc_count Q e o k ∧ rc_count Q e o h ∧ B k h ∧ solvesAt d R m S k h V
+       let fromOne := fun t d R B =>
+         ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S → ∀ V, legal d R m S V →
+           checksGiven d R m S e e V → solveIn d R m S V B
+       let allAt := fun t d R B =>
+         ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S → ∀ V, legal d R m S V →
+           solveIn d R m S V B
+       let parentTests := fun d R b (g : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) =>
+         (∀ F, binary d R F → binary b Q (g F)) ∧
+         ∀ T, level b Q T → ∃ A, level d R A ∧ localAt d R (fun F => g F T) A
+       let selects := fun t
+           (choose : X → (X → X → Prop) → ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ n d, rpow_at Q e o t n d → rule d (choose n)
+       let rates := fun t =>
+         ∀ n, rc_count Q e o n → ∃ d p m, rpow_at Q e o t n d ∧
+           rc_count Q e o p ∧ IntrinsicSum Q p e d ∧ IntrinsicSum Q d d m ∧
+           ∀ R, SameViews Q R → prices n d p m R
+       let pattern := fun d R z V =>
+         legal d R z Q V ∧ checksGiven d R z Q d e V ∧
+         ∀ k h, solvesAt d R z Q k h V → ¬ ro_less Q e o k d ∧ ¬ ro_less Q e o h d
+       let accommodates := fun t (B C : X → X → X → Prop) =>
+         ∀ n d, rpow_at Q e o t n d → ∀ R, SameViews Q R →
+         ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S → ∀ V, legal d R m S V →
+           checkIn d R m S V (B n) → solveIn d R m S V (C n)
+       let oneBudget := fun (_ : X) k h => SameRow Q k e ∧ SameRow Q h e
+       let enough := fun t (B : X → X → X → Prop) =>
+         ∀ n d, rpow_at Q e o t n d → room (B n) d d
+       let combinedBudget := fun (B C : X → X → X → Prop) (n k h : X) =>
+         ∃ i j a b, rc_count Q e o i ∧ rc_count Q e o j ∧ rc_count Q e o a ∧ rc_count Q e o b ∧
+           B n i j ∧ C n a b ∧ IntrinsicSum Q i a k ∧ IntrinsicSum Q j b h
+       let generated := fun (L : (X → X → X → Prop) → Prop) B =>
+         ∀ P : (X → X → X → Prop) → Prop, P oneBudget → (∀ A, L A → P A) →
+           (∀ A C, P A → P C → P (combinedBudget A C)) → P B
+       let acrossLevels := fun t L =>
+         ∀ B, generated L B → ∃ C, generated L C ∧ accommodates t B C
+       let completeScale := fun t L => ∃ B, generated L B ∧ enough t B
+       let works := fun t (P : X → X → (X → X → Prop) → X → X → (X → X → Prop) →
+           (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop)) → Prop)
+           (test : X → (X → X → Prop) → X → (X → X → Prop) →
+           (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop)) → (X → X → Prop) → Prop)
+           (B : X → X → X → Prop) =>
+         ∀ n d, rpow_at Q e o t n d → ∀ R, SameViews Q R →
+         ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S → ∀ V, legal d R m S V →
+           P n d R a m S V → test d R m S V (B n)
+       let passesFamilies := fun t L =>
+         ∀ P, (∃ B, generated L B ∧ works t P checkIn B) →
+           ∃ C, generated L C ∧ works t P solveIn C
+       let allFamilies := fun t L =>
+         ∃ B, generated L B ∧ ∀ n d, rpow_at Q e o t n d →
+           ∀ R, SameViews Q R → allAt t d R (B n)
+       let small := fun (_ : X → X → X → Prop) => ¬ Q e e
+       let whole := fun t => fun (B : X → X → X → Prop) =>
+         ∀ n k h, B n k h ↔ rpow_at Q e o t n k ∧ SameRow Q k h
+       let sameFamilies := fun t L =>
+         ∀ P, (∃ B, generated L B ∧ works t P solveIn B) ↔
+           ∃ C, generated L C ∧ works t P checkIn C
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -4535,7 +4633,131 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
                         ∃ k c v s x, rpow_at Q e o t j c ∧ IntrinsicSum Q j p k ∧
                           IntrinsicSum Q c c v ∧ IntrinsicSum Q i j s ∧ IntrinsicSum Q s p x ∧
                           built d R m S V Y k j c v p s ∧ ¬ ro_less Q e o s r ∧
-                          solvesAt d R m S x s V)) ∧
+                          solvesAt d R m S x s V) ∧
+       (∀ t, IntrinsicSum Q e e t →
+          ∃ choose : X → (X → X → Prop) → ((X → X → Prop) → Prop) → X → X → Prop,
+            ∀ n d, rpow_at Q e o t n d → rule d (choose n)) ∧
+       (∀ b m S, rc_count Q e o b → ∀ D, indexed b D →
+          ∀ H : (X → X → Prop) → X → X → Prop,
+            (∀ A B, D A → D B → equal A B → equal (H A) (H B)) →
+            (∀ A, D A → level m S (H A)) →
+            ∃ T, binary m S T ∧ (∀ B, T B → level m S B) ∧ (∀ A, D A → T (H A)) ∧
+              ∃ k, rc_count Q e o k ∧ ¬ ro_less Q e o b k ∧ indexed k T) ∧
+       (∀ d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) A U B,
+          legal d R m S V → level d R A → level m S U → level m S B →
+          (∀ F, binary d R F → F A → V F U) →
+          (∀ F, binary d R F → ¬ F A → V F B) →
+          solvesAt d R m S e e V) ∧
+       (∀ d R m S V, singleAt d R m S V → ∀ A, level d R A → ∀ U, level m S U →
+          (upAt d R m S V A U ↔ V (fun _ => Q e e) U ∧ V (equal A) U) ∧
+          (downAt d R m S V A U ↔ V (fun _ => ¬ Q e e) U ∧ V (fun B => ¬ equal A B) U)) ∧
+       (∀ d R m S V, legal d R m S V → singleAt d R m S V → ∀ A, level d R A →
+          binary m S (upAt d R m S V A) ∧ binary m S (downAt d R m S V A) ∧
+            binary m S (side d R m S V A)) ∧
+       (∀ d R m S V A B, equal A B →
+            (∀ U, upAt d R m S V A U ↔ upAt d R m S V B U) ∧
+            (∀ U, downAt d R m S V A U ↔ downAt d R m S V B U) ∧
+            (∀ U, side d R m S V A U ↔ side d R m S V B U) ∧
+            (doubleAt d R m S V A ↔ doubleAt d R m S V B)) ∧
+       (∀ d R, SameViews Q R → ∀ take, rule d take → ∀ m S, SameViews Q S →
+          ∀ pick, rule m pick → ∀ V, legal d R m S V → singleAt d R m S V →
+            binary d R (doubleAt d R m S V) ∧
+            (doubleAt d R m S V (take R (doubleAt d R m S V)) ∨ ¬ finds d R (doubleAt d R m S V))) ∧
+       (∀ d R m S, SameViews Q S → ∀ pick, rule m pick →
+          ∀ V, legal d R m S V → singleAt d R m S V → ¬ finds d R (doubleAt d R m S V) →
+          let H := chosen d R m S V pick
+          (∀ A B, level d R A → level d R B → equal A B → equal (H A) (H B)) ∧
+          (∀ A, level d R A → level m S (H A)) ∧
+          ∀ F, binary d R F → finds m S (V F) → ∃ A, level d R A ∧ V F (H A)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ take, rule d take → ∀ m S, SameViews Q S →
+            ∀ pick, rule m pick → ∀ V, legal d R m S V → checksGiven d R m S e e V →
+              (doubleAt d R m S V (take R (doubleAt d R m S V)) ∧ solvesAt d R m S e e V) ∨
+              (¬ finds d R (doubleAt d R m S V) ∧ covered d R m S V (chosen d R m S V pick) ∧
+                hitsWithin d R m S V d)) ∧
+       (∀ d R m S V i j B,
+            (room B i j → checksGiven d R m S i j V → checkIn d R m S V B) ∧
+            (room B i j → solvesAt d R m S i j V → solveIn d R m S V B) ∧
+            ((∀ k h, solvesAt d R m S k h V → ¬ ro_less Q e o k i ∧ ¬ ro_less Q e o h j) →
+              solveIn d R m S V B → room B i j)) ∧
+       (∀ t n d p, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d → ¬ SameRow Q n o →
+          ∀ R, SameViews Q R → ∀ take, rule d take → ∀ m S, SameViews Q S →
+            ∀ pick, rule m pick → ∀ V, legal d R m S V → checksGiven d R m S e e V →
+              solvesAt d R m S p n V) ∧
+       (∀ lift, orients lift → ∀ b d, rc_count Q e o b → IntrinsicSum Q b b d →
+          ∃ g h, parentTests d Q b g ∧ parentTests b Q d h ∧
+            ∀ F, binary b Q F → sameOn b Q (g (h F)) F) ∧
+       (∀ b d g h, parentTests d Q b g → parentTests b Q d h →
+          (∀ F, binary b Q F → sameOn b Q (g (h F)) F) →
+          ∀ m S V, legal b Q m S V →
+            let W := fun F => V (g F)
+            legal d Q m S W ∧
+            (∀ k q, checksGiven b Q m S k q V → checksGiven d Q m S k q W) ∧
+            ∀ k q, solvesAt d Q m S k q W → solvesAt b Q m S k q V) ∧
+       (∀ t n d p m z, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → prices n d p m R → ∃ V, pattern d R z V) ∧
+       (∀ lift, orients lift → ∀ b d, rc_count Q e o b → IntrinsicSum Q b b d →
+          ∀ z V, pattern b Q z V →
+            ∃ W, legal d Q z Q W ∧ checksGiven d Q z Q b e W ∧
+              ∀ k h, solvesAt d Q z Q k h W → ¬ ro_less Q e o k b ∧ ¬ ro_less Q e o h b) ∧
+       (∀ b d, SameRow Q b d → ∀ R k h,
+          completeAt b R k h → completeAt d R k h) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          ∀ n d, rpow_at Q e o t n d → ∀ R, SameViews Q R → ∀ B,
+            (allAt t d R B ↔ room B d d)) ∧
+       (∀ t n d p m, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R → prices n d p m R → ∀ choose, selects t choose →
+          ∀ B, (fromOne t d R B → room B p n) ∧
+            (¬ SameRow Q n o → room B p n → fromOne t d R B)) ∧
+       (∀ (B : X → X → X → Prop) n b d, rc_count Q e o b → IntrinsicSum Q b b d →
+          room (B n) b b → room (combinedBudget B B n) d d) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          ∀ B, accommodates t oneBudget B →
+            (∀ n d, rpow_at Q e o t n d → fromOne t d Q (B n)) ∧
+            (∀ n d p m, rpow_at Q e o t n d → rc_count Q e o p → IntrinsicSum Q p e d →
+              IntrinsicSum Q d d m → prices n d p m Q → room (B n) p n) ∧
+            ∀ n, rc_count Q e o n → room (B n) e e) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          ∀ B C, accommodates t oneBudget B → accommodates t B C →
+            enough t (combinedBudget C C)) ∧
+       (∀ t L, passesFamilies t L ↔ acrossLevels t L) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose → ∀ L,
+          (passesFamilies t L ↔ completeScale t L) ∧
+          (completeScale t L ↔ allFamilies t L) ∧
+          (passesFamilies t L ↔ ∃ B C, generated L B ∧ generated L C ∧
+            accommodates t oneBudget B ∧ accommodates t B C)) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          (∀ B, generated small B → ∃ c, rc_count Q e o c ∧
+            (∀ n k h, B n k h → SameRow Q h c) ∧
+            ∃ n d p m, IntrinsicSum Q c e n ∧ rpow_at Q e o t n d ∧
+              rc_count Q e o p ∧ IntrinsicSum Q p e d ∧ IntrinsicSum Q d d m ∧
+              legal d Q m Q (exclusions d Q) ∧ checksGiven d Q m Q e e (exclusions d Q) ∧
+              ¬ solveIn d Q m Q (exclusions d Q) (B n)) ∧ ¬ passesFamilies t small) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose → ∀ L,
+          (completeScale t L → ∃ B, generated L B ∧
+            ∀ P, works t P solveIn B ∧ works t P checkIn B) ∧
+          (sameFamilies t L ↔ passesFamilies t L) ∧ (sameFamilies t L ↔ completeScale t L)) ∧
+       (∃ t choose, IntrinsicSum Q e e t ∧ selects t choose ∧ rates t ∧
+          (∀ n, rc_count Q e o n → ∃ d p m, rpow_at Q e o t n d ∧
+            rc_count Q e o p ∧ IntrinsicSum Q p e d ∧ IntrinsicSum Q d d m ∧
+            ∀ R, SameViews Q R → prices n d p m R ∧
+              (∀ B, ¬ SameRow Q n o → (fromOne t d R B ↔ room B p n)) ∧
+              (∀ B, allAt t d R B ↔ room B d d) ∧
+              ∀ a l, rpow_at Q e o t a l → ∀ S, SameViews Q S → ∀ V, legal d R l S V →
+                checksGiven d R l S e e V →
+                  (doubleAt d R l S V (choose n R (doubleAt d R l S V)) ∧ solvesAt d R l S e e V) ∨
+                  (¬ finds d R (doubleAt d R l S V) ∧ covered d R l S V (chosen d R l S V (choose a)) ∧
+                    hitsWithin d R l S V d)) ∧
+          (∀ L, (passesFamilies t L ↔ completeScale t L) ∧
+            (completeScale t L ↔ allFamilies t L) ∧
+            (passesFamilies t L ↔ ∃ B C, generated L B ∧ generated L C ∧
+              accommodates t oneBudget B ∧ accommodates t B C)) ∧
+          (∀ L, (sameFamilies t L ↔ completeScale t L) ∧
+            (sameFamilies t L → ∃ B, generated L B ∧ ∀ P, works t P solveIn B ∧ works t P checkIn B)) ∧
+          ¬ sameFamilies t small ∧ sameFamilies t (whole t))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -5027,7 +5249,33 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
       branch_execute_normal w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_execute_suffices w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_execute_exact w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
-      branch_execute_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
+      branch_execute_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_rate_selector w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_rate_image w ee,
+      branch_rate_two w ee,
+      branch_rate_corners w ee,
+      branch_rate_sides w ee,
+      branch_rate_compare Q e o,
+      branch_rate_split w ee,
+      branch_rate_cover w ee,
+      branch_rate_reduce w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_rate_pad w,
+      branch_rate_upper w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_rate_half w,
+      branch_rate_pull w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_rate_pattern w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_rate_section w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_rate_move w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_rate_full w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_rate_sharp w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_rate_sum w,
+      branch_rate_first w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_rate_next w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_rate_families Q e o,
+      branch_rate_criterion w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_rate_fixed w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_rate_equality w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_rate_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -9169,6 +9417,104 @@ theorem complexity_model :
          (follows d R m S V Y k h ↔ ¬ ro_less Q e o h j) ∧
          (built d R m S V Y k h c v p s ↔ ¬ ro_less Q e o h j) ∧
          ((∀ A, level b Q A → solvesAt d R m S k h (restricted V Y A)) ↔ ¬ ro_less Q e o h j)
+       let reads := fun d R (M : (((X → X → Prop) → Prop) → X → X → Prop)) (B : ((X → X → Prop) → Prop) → Prop) =>
+         (∀ F, binary d R F → B F ∨ ¬ B F) ∧
+         ∀ F G, binary d R F → binary d R G → equal (M F) (M G) → (B F ↔ B G)
+       let checksGiven := fun d R m S k h (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) =>
+         ∀ A, level m S A → ∃ Y, pathAt d R k h Y ∧ reads d R Y (fun F => V F A)
+       let localAt := fun d R (B : (((X → X → Prop) → Prop) → Prop)) A =>
+         ∀ F G, binary d R F → binary d R G → (F A ↔ G A) → (B F ↔ B G)
+       let singleAt := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) =>
+         ∀ U, level m S U → ∃ A, level d R A ∧ localAt d R (fun F => V F U) A
+       let retains := fun d R (W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∀ F G, binary d R F → binary d R G → equal (W F) (W G) → sameOn d R F G
+       let completeAt := fun d R k h =>
+         ∃ Y, pathAt d R k h Y ∧ retains d R Y
+       let prices := fun n d p m R =>
+         checksGiven d R m R e e (exclusions d R) ∧
+         solvesAt d R m R p n (exclusions d R) ∧
+         (∀ k h, solvesAt d R m R k h (exclusions d R) →
+           ¬ ro_less Q e o k p ∧ ¬ ro_less Q e o h n) ∧
+         completeAt d R d d ∧
+         ∀ k h, completeAt d R k h → ¬ ro_less Q e o k d ∧ ¬ ro_less Q e o h d
+       let upAt := fun d R m S
+           (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) A U =>
+         level m S U ∧ ∀ F, binary d R F → F A → V F U
+       let downAt := fun d R m S
+           (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) A U =>
+         level m S U ∧ ∀ F, binary d R F → ¬ F A → V F U
+       let side := fun d R m S V A U => upAt d R m S V A U ∨ downAt d R m S V A U
+       let doubleAt := fun d R m S V A =>
+         level d R A ∧ finds m S (upAt d R m S V A) ∧ finds m S (downAt d R m S V A)
+       let chosen := fun d R m S V
+           (pick : (X → X → Prop) → ((X → X → Prop) → Prop) → X → X → Prop) A =>
+         pick S (side d R m S V A)
+       let covered := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) (H : (X → X → Prop) → X → X → Prop) =>
+         (∀ A B, level d R A → level d R B → equal A B → equal (H A) (H B)) ∧
+         (∀ A, level d R A → level m S (H A)) ∧
+         ∀ F, binary d R F → finds m S (V F) → ∃ A, level d R A ∧ V F (H A)
+       let room := fun (B : X → X → Prop) i j =>
+         ∃ k h, rc_count Q e o k ∧ rc_count Q e o h ∧ B k h ∧
+           ¬ ro_less Q e o k i ∧ ¬ ro_less Q e o h j
+       let checkIn := fun d R m S V (B : X → X → Prop) =>
+         ∃ k h, rc_count Q e o k ∧ rc_count Q e o h ∧ B k h ∧ checksGiven d R m S k h V
+       let solveIn := fun d R m S V (B : X → X → Prop) =>
+         ∃ k h, rc_count Q e o k ∧ rc_count Q e o h ∧ B k h ∧ solvesAt d R m S k h V
+       let fromOne := fun t d R B =>
+         ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S → ∀ V, legal d R m S V →
+           checksGiven d R m S e e V → solveIn d R m S V B
+       let allAt := fun t d R B =>
+         ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S → ∀ V, legal d R m S V →
+           solveIn d R m S V B
+       let parentTests := fun d R b (g : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) =>
+         (∀ F, binary d R F → binary b Q (g F)) ∧
+         ∀ T, level b Q T → ∃ A, level d R A ∧ localAt d R (fun F => g F T) A
+       let selects := fun t
+           (choose : X → (X → X → Prop) → ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ n d, rpow_at Q e o t n d → rule d (choose n)
+       let rates := fun t =>
+         ∀ n, rc_count Q e o n → ∃ d p m, rpow_at Q e o t n d ∧
+           rc_count Q e o p ∧ IntrinsicSum Q p e d ∧ IntrinsicSum Q d d m ∧
+           ∀ R, SameViews Q R → prices n d p m R
+       let pattern := fun d R z V =>
+         legal d R z Q V ∧ checksGiven d R z Q d e V ∧
+         ∀ k h, solvesAt d R z Q k h V → ¬ ro_less Q e o k d ∧ ¬ ro_less Q e o h d
+       let accommodates := fun t (B C : X → X → X → Prop) =>
+         ∀ n d, rpow_at Q e o t n d → ∀ R, SameViews Q R →
+         ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S → ∀ V, legal d R m S V →
+           checkIn d R m S V (B n) → solveIn d R m S V (C n)
+       let oneBudget := fun (_ : X) k h => SameRow Q k e ∧ SameRow Q h e
+       let enough := fun t (B : X → X → X → Prop) =>
+         ∀ n d, rpow_at Q e o t n d → room (B n) d d
+       let combinedBudget := fun (B C : X → X → X → Prop) (n k h : X) =>
+         ∃ i j a b, rc_count Q e o i ∧ rc_count Q e o j ∧ rc_count Q e o a ∧ rc_count Q e o b ∧
+           B n i j ∧ C n a b ∧ IntrinsicSum Q i a k ∧ IntrinsicSum Q j b h
+       let generated := fun (L : (X → X → X → Prop) → Prop) B =>
+         ∀ P : (X → X → X → Prop) → Prop, P oneBudget → (∀ A, L A → P A) →
+           (∀ A C, P A → P C → P (combinedBudget A C)) → P B
+       let acrossLevels := fun t L =>
+         ∀ B, generated L B → ∃ C, generated L C ∧ accommodates t B C
+       let completeScale := fun t L => ∃ B, generated L B ∧ enough t B
+       let works := fun t (P : X → X → (X → X → Prop) → X → X → (X → X → Prop) →
+           (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop)) → Prop)
+           (test : X → (X → X → Prop) → X → (X → X → Prop) →
+           (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop)) → (X → X → Prop) → Prop)
+           (B : X → X → X → Prop) =>
+         ∀ n d, rpow_at Q e o t n d → ∀ R, SameViews Q R →
+         ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S → ∀ V, legal d R m S V →
+           P n d R a m S V → test d R m S V (B n)
+       let passesFamilies := fun t L =>
+         ∀ P, (∃ B, generated L B ∧ works t P checkIn B) →
+           ∃ C, generated L C ∧ works t P solveIn C
+       let allFamilies := fun t L =>
+         ∃ B, generated L B ∧ ∀ n d, rpow_at Q e o t n d →
+           ∀ R, SameViews Q R → allAt t d R (B n)
+       let small := fun (_ : X → X → X → Prop) => ¬ Q e e
+       let whole := fun t => fun (B : X → X → X → Prop) =>
+         ∀ n k h, B n k h ↔ rpow_at Q e o t n k ∧ SameRow Q k h
+       let sameFamilies := fun t L =>
+         ∀ P, (∃ B, generated L B ∧ works t P solveIn B) ↔
+           ∃ C, generated L C ∧ works t P checkIn C
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -9546,7 +9892,131 @@ theorem complexity_model :
                         ∃ k c v s x, rpow_at Q e o t j c ∧ IntrinsicSum Q j p k ∧
                           IntrinsicSum Q c c v ∧ IntrinsicSum Q i j s ∧ IntrinsicSum Q s p x ∧
                           built d R m S V Y k j c v p s ∧ ¬ ro_less Q e o s r ∧
-                          solvesAt d R m S x s V)) ∧
+                          solvesAt d R m S x s V) ∧
+       (∀ t, IntrinsicSum Q e e t →
+          ∃ choose : X → (X → X → Prop) → ((X → X → Prop) → Prop) → X → X → Prop,
+            ∀ n d, rpow_at Q e o t n d → rule d (choose n)) ∧
+       (∀ b m S, rc_count Q e o b → ∀ D, indexed b D →
+          ∀ H : (X → X → Prop) → X → X → Prop,
+            (∀ A B, D A → D B → equal A B → equal (H A) (H B)) →
+            (∀ A, D A → level m S (H A)) →
+            ∃ T, binary m S T ∧ (∀ B, T B → level m S B) ∧ (∀ A, D A → T (H A)) ∧
+              ∃ k, rc_count Q e o k ∧ ¬ ro_less Q e o b k ∧ indexed k T) ∧
+       (∀ d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) A U B,
+          legal d R m S V → level d R A → level m S U → level m S B →
+          (∀ F, binary d R F → F A → V F U) →
+          (∀ F, binary d R F → ¬ F A → V F B) →
+          solvesAt d R m S e e V) ∧
+       (∀ d R m S V, singleAt d R m S V → ∀ A, level d R A → ∀ U, level m S U →
+          (upAt d R m S V A U ↔ V (fun _ => Q e e) U ∧ V (equal A) U) ∧
+          (downAt d R m S V A U ↔ V (fun _ => ¬ Q e e) U ∧ V (fun B => ¬ equal A B) U)) ∧
+       (∀ d R m S V, legal d R m S V → singleAt d R m S V → ∀ A, level d R A →
+          binary m S (upAt d R m S V A) ∧ binary m S (downAt d R m S V A) ∧
+            binary m S (side d R m S V A)) ∧
+       (∀ d R m S V A B, equal A B →
+            (∀ U, upAt d R m S V A U ↔ upAt d R m S V B U) ∧
+            (∀ U, downAt d R m S V A U ↔ downAt d R m S V B U) ∧
+            (∀ U, side d R m S V A U ↔ side d R m S V B U) ∧
+            (doubleAt d R m S V A ↔ doubleAt d R m S V B)) ∧
+       (∀ d R, SameViews Q R → ∀ take, rule d take → ∀ m S, SameViews Q S →
+          ∀ pick, rule m pick → ∀ V, legal d R m S V → singleAt d R m S V →
+            binary d R (doubleAt d R m S V) ∧
+            (doubleAt d R m S V (take R (doubleAt d R m S V)) ∨ ¬ finds d R (doubleAt d R m S V))) ∧
+       (∀ d R m S, SameViews Q S → ∀ pick, rule m pick →
+          ∀ V, legal d R m S V → singleAt d R m S V → ¬ finds d R (doubleAt d R m S V) →
+          let H := chosen d R m S V pick
+          (∀ A B, level d R A → level d R B → equal A B → equal (H A) (H B)) ∧
+          (∀ A, level d R A → level m S (H A)) ∧
+          ∀ F, binary d R F → finds m S (V F) → ∃ A, level d R A ∧ V F (H A)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ take, rule d take → ∀ m S, SameViews Q S →
+            ∀ pick, rule m pick → ∀ V, legal d R m S V → checksGiven d R m S e e V →
+              (doubleAt d R m S V (take R (doubleAt d R m S V)) ∧ solvesAt d R m S e e V) ∨
+              (¬ finds d R (doubleAt d R m S V) ∧ covered d R m S V (chosen d R m S V pick) ∧
+                hitsWithin d R m S V d)) ∧
+       (∀ d R m S V i j B,
+            (room B i j → checksGiven d R m S i j V → checkIn d R m S V B) ∧
+            (room B i j → solvesAt d R m S i j V → solveIn d R m S V B) ∧
+            ((∀ k h, solvesAt d R m S k h V → ¬ ro_less Q e o k i ∧ ¬ ro_less Q e o h j) →
+              solveIn d R m S V B → room B i j)) ∧
+       (∀ t n d p, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d → ¬ SameRow Q n o →
+          ∀ R, SameViews Q R → ∀ take, rule d take → ∀ m S, SameViews Q S →
+            ∀ pick, rule m pick → ∀ V, legal d R m S V → checksGiven d R m S e e V →
+              solvesAt d R m S p n V) ∧
+       (∀ lift, orients lift → ∀ b d, rc_count Q e o b → IntrinsicSum Q b b d →
+          ∃ g h, parentTests d Q b g ∧ parentTests b Q d h ∧
+            ∀ F, binary b Q F → sameOn b Q (g (h F)) F) ∧
+       (∀ b d g h, parentTests d Q b g → parentTests b Q d h →
+          (∀ F, binary b Q F → sameOn b Q (g (h F)) F) →
+          ∀ m S V, legal b Q m S V →
+            let W := fun F => V (g F)
+            legal d Q m S W ∧
+            (∀ k q, checksGiven b Q m S k q V → checksGiven d Q m S k q W) ∧
+            ∀ k q, solvesAt d Q m S k q W → solvesAt b Q m S k q V) ∧
+       (∀ t n d p m z, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → prices n d p m R → ∃ V, pattern d R z V) ∧
+       (∀ lift, orients lift → ∀ b d, rc_count Q e o b → IntrinsicSum Q b b d →
+          ∀ z V, pattern b Q z V →
+            ∃ W, legal d Q z Q W ∧ checksGiven d Q z Q b e W ∧
+              ∀ k h, solvesAt d Q z Q k h W → ¬ ro_less Q e o k b ∧ ¬ ro_less Q e o h b) ∧
+       (∀ b d, SameRow Q b d → ∀ R k h,
+          completeAt b R k h → completeAt d R k h) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          ∀ n d, rpow_at Q e o t n d → ∀ R, SameViews Q R → ∀ B,
+            (allAt t d R B ↔ room B d d)) ∧
+       (∀ t n d p m, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          rc_count Q e o p → IntrinsicSum Q p e d → IntrinsicSum Q d d m →
+          ∀ R, SameViews Q R → prices n d p m R → ∀ choose, selects t choose →
+          ∀ B, (fromOne t d R B → room B p n) ∧
+            (¬ SameRow Q n o → room B p n → fromOne t d R B)) ∧
+       (∀ (B : X → X → X → Prop) n b d, rc_count Q e o b → IntrinsicSum Q b b d →
+          room (B n) b b → room (combinedBudget B B n) d d) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          ∀ B, accommodates t oneBudget B →
+            (∀ n d, rpow_at Q e o t n d → fromOne t d Q (B n)) ∧
+            (∀ n d p m, rpow_at Q e o t n d → rc_count Q e o p → IntrinsicSum Q p e d →
+              IntrinsicSum Q d d m → prices n d p m Q → room (B n) p n) ∧
+            ∀ n, rc_count Q e o n → room (B n) e e) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          ∀ B C, accommodates t oneBudget B → accommodates t B C →
+            enough t (combinedBudget C C)) ∧
+       (∀ t L, passesFamilies t L ↔ acrossLevels t L) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose → ∀ L,
+          (passesFamilies t L ↔ completeScale t L) ∧
+          (completeScale t L ↔ allFamilies t L) ∧
+          (passesFamilies t L ↔ ∃ B C, generated L B ∧ generated L C ∧
+            accommodates t oneBudget B ∧ accommodates t B C)) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          (∀ B, generated small B → ∃ c, rc_count Q e o c ∧
+            (∀ n k h, B n k h → SameRow Q h c) ∧
+            ∃ n d p m, IntrinsicSum Q c e n ∧ rpow_at Q e o t n d ∧
+              rc_count Q e o p ∧ IntrinsicSum Q p e d ∧ IntrinsicSum Q d d m ∧
+              legal d Q m Q (exclusions d Q) ∧ checksGiven d Q m Q e e (exclusions d Q) ∧
+              ¬ solveIn d Q m Q (exclusions d Q) (B n)) ∧ ¬ passesFamilies t small) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose → ∀ L,
+          (completeScale t L → ∃ B, generated L B ∧
+            ∀ P, works t P solveIn B ∧ works t P checkIn B) ∧
+          (sameFamilies t L ↔ passesFamilies t L) ∧ (sameFamilies t L ↔ completeScale t L)) ∧
+       (∃ t choose, IntrinsicSum Q e e t ∧ selects t choose ∧ rates t ∧
+          (∀ n, rc_count Q e o n → ∃ d p m, rpow_at Q e o t n d ∧
+            rc_count Q e o p ∧ IntrinsicSum Q p e d ∧ IntrinsicSum Q d d m ∧
+            ∀ R, SameViews Q R → prices n d p m R ∧
+              (∀ B, ¬ SameRow Q n o → (fromOne t d R B ↔ room B p n)) ∧
+              (∀ B, allAt t d R B ↔ room B d d) ∧
+              ∀ a l, rpow_at Q e o t a l → ∀ S, SameViews Q S → ∀ V, legal d R l S V →
+                checksGiven d R l S e e V →
+                  (doubleAt d R l S V (choose n R (doubleAt d R l S V)) ∧ solvesAt d R l S e e V) ∨
+                  (¬ finds d R (doubleAt d R l S V) ∧ covered d R l S V (chosen d R l S V (choose a)) ∧
+                    hitsWithin d R l S V d)) ∧
+          (∀ L, (passesFamilies t L ↔ completeScale t L) ∧
+            (completeScale t L ↔ allFamilies t L) ∧
+            (passesFamilies t L ↔ ∃ B C, generated L B ∧ generated L C ∧
+              accommodates t oneBudget B ∧ accommodates t B C)) ∧
+          (∀ L, (sameFamilies t L ↔ completeScale t L) ∧
+            (sameFamilies t L → ∃ B, generated L B ∧ ∀ P, works t P solveIn B ∧ works t P checkIn B)) ∧
+          ¬ sameFamilies t small ∧ sameFamilies t (whole t))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧

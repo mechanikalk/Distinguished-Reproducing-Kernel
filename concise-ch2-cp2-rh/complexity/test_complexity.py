@@ -1471,6 +1471,82 @@ class Boundary(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Changed conclusion"):
                     check.validate(self.change(root, 2, changed), self.args, self.names)
 
+    def test_one_selector_is_built_across_depths(self):
+        for rule in ("branch_root_choice", "branch_leaf_row", "branch_root_level", "branch_change"):
+            self.check_missing_link("branch_rate_selector", rule)
+        self.check_missing_link("branch_rate_return", "branch_rate_selector")
+        for name in ("branch_rate_selector", "branch_rate_cover", "branch_rate_reduce", "branch_rate_upper"):
+            used = check.lock.closure(self.data, check.NS + name)
+            for rule in ("branch_fiber_trace", "branch_local_archive", "branch_span_archive",
+                         "branch_slot_exact", "branch_span_minimum", "branch_rate_pattern"):
+                self.assertNotIn(check.NS + rule, used)
+
+    def test_one_parent_per_supplied_check_and_shared_candidate_bound(self):
+        for rule in ("branch_table_test", "branch_negate"):
+            self.check_missing_link("branch_rate_corners", rule)
+        self.check_missing_link("branch_rate_sides", "branch_rate_corners")
+        for name in ("branch_rate_split", "branch_rate_cover"):
+            for rule in ("branch_rate_sides", "branch_rate_compare"):
+                self.check_missing_link(name, rule)
+        for rule in ("branch_extend_support", "branch_cut_successor"):
+            self.check_missing_link("branch_rate_image", rule)
+        self.check_missing_link("branch_rate_two", "branch_gate")
+        for rule in ("branch_slot_single", "branch_rate_two", "branch_rate_cover",
+                     "branch_rate_split", "branch_rate_image", "branch_index_level"):
+            self.check_missing_link("branch_rate_reduce", rule)
+        for rule in ("branch_rate_reduce", "branch_slot_pad", "branch_slot_direct"):
+            self.check_missing_link("branch_rate_upper", rule)
+        for rule in ("branch_rate_upper", "branch_span_choice", "branch_rate_pad"):
+            self.check_missing_link("branch_rate_sharp", rule)
+
+    def test_half_pattern_is_a_real_retraction(self):
+        for rule in ("branch_root_level", "branch_project", "branch_product_congr"):
+            self.check_missing_link("branch_rate_half", rule)
+        self.check_missing_link("branch_rate_pull", "branch_slot_compose")
+        for rule in ("branch_rate_half", "branch_rate_pull"):
+            self.check_missing_link("branch_rate_section", rule)
+        for rule in ("branch_span_archive", "branch_fiber_sharp", "branch_slot_supplied"):
+            self.check_missing_link("branch_rate_pattern", rule)
+        for rule in ("branch_level_move", "branch_fresh_stock", "branch_execute_mono"):
+            self.check_missing_link("branch_rate_move", rule)
+        for rule in ("branch_rate_move", "branch_fiber_sharp", "branch_fiber_universal"):
+            self.check_missing_link("branch_rate_full", rule)
+
+    def test_two_transfers_force_room_for_the_full_pattern(self):
+        self.check_missing_link("branch_rate_pad", "branch_slot_pad")
+        self.check_missing_link("branch_rate_sum", "branch_shift")
+        for rule in ("branch_rate_sharp", "branch_rate_pattern", "branch_slot_pad"):
+            self.check_missing_link("branch_rate_first", rule)
+        for rule in ("branch_rate_first", "branch_rate_pattern", "branch_rate_section",
+                     "branch_rate_sum", "branch_orientation", "branch_cut_successor"):
+            self.check_missing_link("branch_rate_next", rule)
+        for rule in ("branch_rate_families", "branch_rate_next", "branch_rate_full"):
+            self.check_missing_link("branch_rate_criterion", rule)
+        for rule in ("branch_rate_criterion", "branch_rate_first", "branch_span_choice"):
+            self.check_missing_link("branch_rate_fixed", rule)
+        for rule in ("branch_rate_criterion", "branch_rate_full", "branch_slot_supplied"):
+            self.check_missing_link("branch_rate_equality", rule)
+        for rule in ("branch_rate_equality", "branch_rate_criterion", "branch_rate_fixed",
+                     "branch_rate_sharp", "branch_fiber_rates", "branch_rate_reduce"):
+            self.check_missing_link("branch_rate_return", rule)
+        self.check_missing_link("complexity_return", "branch_rate_return")
+
+    def test_family_scale_and_candidate_quantifiers_are_locked(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"selects\s+t\s+choose\s+∧\s+rates\s+t",
+                            r"fromOne\s+t\s+d\s+R\s+B\s+↔\s+room\s+B\s+p\s+n",
+                            r"covered\s+d\s+R\s+l\s+S\s+V\s+\(chosen",
+                            r"enough\s+t\s+\(combinedBudget\s+C\s+C\)",
+                            r"accommodates\s+t\s+oneBudget\s+B\s+∧",
+                            r"passesFamilies\s+t\s+L\s+↔\s+completeScale\s+t\s+L",
+                            r"sameFamilies\s+t\s+L\s+↔\s+completeScale\s+t\s+L",
+                            r"works\s+t\s+P\s+solveIn\s+B\s+∧\s+works\s+t\s+P\s+checkIn\s+B",
+                            r"sameFamilies\s+t\s+small\s+∧\s+sameFamilies\s+t\s+\(whole\s+t\)"):
+                changed, count = re.subn(pattern, r"False → \g<0>", self.data[root][2], count=1)
+                self.assertEqual(count, 1)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]
