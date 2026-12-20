@@ -263,7 +263,18 @@ where the mathematical inputs enter.
 | [Two transfers](BranchRateNext.lean) | [The first](BranchRateFirst.lean) admits the exclusions and also handles depth zero. The second takes a task on one chosen child per earlier parent. [Adding the counts](BranchRateSum.lean) then gives room for the full level. |
 | [Family criterion](BranchRateCriterion.lean) | [Group all tasks checked at one schedule](BranchRateFamilies.lean) to compare allowances for whole families. The two transfers force the complete scale. A schedule covering the full pattern works for all tasks. |
 | [Class comparison](BranchRateReturn.lean) | [Agreement in both directions](BranchRateEquality.lean) follows by also constructing the supplied checks. [Fixed bounds](BranchRateFixed.lean) fail at the next depth. Including the complete schedule supplies the positive example. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L5283) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [Binary names](BranchScaleEncode.lean) | Index the alternatives and transfer to another level. [The full pattern](BranchScaleMarks.lean) uses the existing archive and the lower bound on distinct returns. [Uniqueness](BranchScaleUnique.lean) tests both proposed depths on actual levels. |
+| [Two widths](BranchScaleMeasure.lean) | Apply the same capacity condition to one parent and the whole assignment. [One further split](BranchScaleStep.lean) changes the widths by successor and doubling respectively. |
+| [Late choice](BranchScaleLater.lean) | Transfer [complete records](BranchScaleRecord.lean) along agreeing rows and enlarge allowances. One return supports every subsequent parent question exactly when it distinguishes the full pattern. |
+| [Test depths](BranchScaleTower.lean) | Take two successive binary levels. The order reflects twice. [One more index](BranchScaleSquare.lean) squares the result and covers its double. [Products](BranchScaleProduct.lean) use dilation and the zero case. [Both operations](BranchScalePair.lean) fit the next level by [enlarging a bound](BranchScaleWiden.lean). |
+| [Fixed offsets](BranchScaleBound.lean) | [Start](BranchScaleStart.lean) with the unit and the width of one parent. [Increase](BranchScalePromote.lean) two offsets to a common sum and [combine](BranchScaleCombine.lean) the schedules. The same estimate holds under restriction. |
+| [Strict gap](BranchScaleGap.lean) | A level [exceeds its depth](BranchScaleRise.lean). Three successors above the offset give an intermediate index before the next binary level. This leaves a strict gap even to the predecessor of the parent count. |
+| [One family](BranchScaleSeparate.lean) | Transfer the [unit checks](BranchScaleCheck.lean) across equivalent level presentations. At the depth from the gap, exhibit the legal exclusions and apply their total-step lower bound. |
+| [Same test on both objects](BranchScaleReturn.lean) | [Full input width](BranchScaleWhole.lean) covers the parent pattern directly. Apply the family criterion on the same binary base as the separation and the late-choice comparison. |
+| [Existence reading](BranchScaleReading.lean) | [Index the prefix](BranchScalePrefix.lean) from the parent level. [Join](BranchScaleFold.lean) one additional mark at a time. A single final question returns just the requested bit, with no assumption of a cheap implementation of the probe. |
+| [Decision threshold](BranchScaleDecisions.lean) | [Restrict to the candidate level](BranchScaleVerdict.lean) to establish a definite existence question. The reverse bound [uses the exclusion task](BranchScaleNeed.lean) at every depth and transfers between representatives of the binary base. |
+| [Three returns](BranchScaleDecision.lean) | [One question](BranchScaleContrast.lean) separates the two thresholds even after closing under fixed sums. [Apply the two widths](BranchScaleWidths.lean) to the total allowance for decision as well as the earlier paired allowances. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L5487) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -1015,3 +1026,71 @@ this comparison and leaves the choice of low cost open. It neither
 assumes nor derives an identification with an external class. The
 proof uses the same inherited quantification over predicates and
 logical rules as the locked development.
+
+## Which choice was made at the size comparison?
+
+The proof tests two different objects using the same relation `width`.
+An encoding must respect and reflect agreement. The existential encoding
+can vary with the target level. No canonical code or inverse is assumed.
+The marking family is exactly `binary` from the earlier path theorems,
+including stability and a definite answer at every parent. No input
+compression law is added. The local predicate `laterAt` puts the path
+before the choice of parent. The test for a supplied candidate puts
+that candidate first.
+
+The comparison `computed` asks what follows under fixed uses of the
+unit, the measured size, sums, products and weakening. Its least-closure
+form quantifies over predicates. A smaller schedule may choose any
+pairs bounded in both coordinates by an available pair at the same
+depth. Membership is needed for **one** schedule across all depths.
+The displacement in `bounded` serves only as a proof of a growth
+estimate on a subsequence. Existence of this displacement is proved
+for every generated schedule using the parent width. Neither a growth
+bound nor a preferred scale is a hypothesis of the public return.
+
+The rates used in the late-choice, checking and separation proofs
+come from `branch_rate_return`. The exclusion family is specified
+by the doubled level, agreement on the candidate level and agreement
+of the task with the original exclusions there. No assumption about
+the cost of a test occurs in this specification. The separation
+uses a legal instance of this very family for each proposed schedule.
+The positive result uses the existing family comparison after proving
+that the measured input supplies its threshold.
+
+The remaining choice concerns what varies freely, which operations
+are charged and what the output must determine. The two derived
+sizes have different meanings and give opposite answers for these
+paths. No premise identifies either size or the comparison of witness
+production with supplied checks with an external complexity class.
+The arguments retain the locked logical substrate, including predicate
+quantification, and introduce no independent law of logic.
+
+## Does existence need the full return?
+
+The predicate `verdictAt` requires a definite yes or no to whether
+there is an eligible candidate. It asks that this bit agree whenever
+two inputs give the same final result. It does not require a record
+from which every later check can be read. The proof uses `positions`
+from the existing index of the parent level. Agreement on an initial
+part of that index is maintained through joins. The last probe is
+permitted because the recovered selector decides the question on
+the restricted candidate level. This probe can depend on the whole
+intermediate table. Only its bit needs to leave the path.
+
+For every collection of schedules, the implication from supplied
+checking to deciding existence holds for all families exactly when
+one generated schedule can cover the pair consisting of the parent
+count and the unit, at all depths. The lower bound uses the exclusion
+family with its supplied checks already proved. Its proof comes
+from `branch_fresh_return`, independently of the upper construction.
+The comparison `passesDecisions` concerns this implication. Testing
+a given relation on a supplied candidate is a different demand from
+testing nonemptiness, so there is no assumed converse on the same
+relation. The depth of an admissible candidate set is allowed to
+vary independently of input depth.
+
+The exact counts leave open the internal work of probing a table,
+the uniform realization of these path rules, and the identification
+of the intended input and verifier. The example with one question
+does not equate the existence of a definite probe with an efficient
+implementation of that probe.

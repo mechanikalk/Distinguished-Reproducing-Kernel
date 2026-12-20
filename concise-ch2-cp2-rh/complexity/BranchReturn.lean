@@ -1,4 +1,4 @@
-import BranchRateReturn
+import BranchScaleDecision
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -4256,6 +4256,61 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
        let sameFamilies := fun t L =>
          ∀ P, (∃ B, generated L B ∧ works t P solveIn B) ↔
            ∃ C, generated L C ∧ works t P checkIn C
+       let injects := fun (T : (X → X → Prop) → Prop) b =>
+         ∃ get : (X → X → Prop) → X → X → Prop,
+           (∀ A, T A → level b Q (get A)) ∧
+           ∀ A B, T A → T B → (equal (get A) (get B) ↔ equal A B)
+       let within := fun d i => rc_count Q e o i ∧ ¬ ro_less Q e o d i
+       let lossless := fun d R b => ∃ Y, fits d R b Y ∧ reflects d R Y
+       let width := fun t (test : X → Prop) r => rc_count Q e o r ∧
+         ∀ h b, rpow_at Q e o t h b → (test b ↔ ¬ ro_less Q e o h r)
+       let parentSize := fun t R n r =>
+         ∃ d, rpow_at Q e o t n d ∧ width t (injects (level d R)) r
+       let inputSize := fun t R n r =>
+         ∃ d, rpow_at Q e o t n d ∧ width t (lossless d R) r
+       let laterAt := fun d R k h =>
+         ∃ Y, pathAt d R k h Y ∧ ∀ A, level d R A → reads d R Y (fun F => F A)
+       let laterEverywhere := fun t L =>
+         ∃ B, generated L B ∧ ∀ n d, rpow_at Q e o t n d → ∀ R, SameViews Q R →
+           ∃ k h, rc_count Q e o k ∧ rc_count Q e o h ∧ B n k h ∧ laterAt d R k h
+       let tower := fun t i n => ∃ x, rpow_at Q e o t i x ∧ rpow_at Q e o t x n
+       let baseBudget := fun (size : X → X → Prop) n k h => size n k ∧ SameRow Q k h
+       let productBudget := fun (B C : X → X → X → Prop) (n k h : X) =>
+         ∃ i j a b, rc_count Q e o i ∧ rc_count Q e o j ∧ rc_count Q e o a ∧ rc_count Q e o b ∧
+           B n i j ∧ C n a b ∧ am_mul Q e o i a k ∧ am_mul Q e o j b h
+       let underBudget := fun (A C : X → X → X → Prop) =>
+         ∀ n k h, rc_count Q e o n → rc_count Q e o k → rc_count Q e o h → C n k h → room (A n) k h
+       let computed := fun size B => ∀ P : (X → X → X → Prop) → Prop,
+         P oneBudget → P (baseBudget size) →
+         (∀ A C, P A → P C → P (combinedBudget A C)) →
+         (∀ A C, P A → P C → P (productBudget A C)) →
+         (∀ A C, P A → underBudget A C → P C) → P B
+       let bounded := fun t (B : X → X → X → Prop) r => rc_count Q e o r ∧
+         ∀ i n j y, tower t i n → IntrinsicSum Q i r j → tower t j y →
+           ∀ k h, rc_count Q e o k → rc_count Q e o h → B n k h → within y k ∧ within y h
+       let exclusionFamily := fun (_ : X) d R (_ : X) m S
+           (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) =>
+         IntrinsicSum Q d d m ∧ (∀ A, level m S A ↔ level m R A) ∧
+         ∀ F A, binary d R F → level m S A → (V F A ↔ exclusions d R F A)
+       let positions := fun d R (I : X → (X → X → Prop) → Prop) =>
+         (∀ i, rc_count Q e o i → ro_less Q e o i d → ∃ U, I i U) ∧
+         (∀ U, level d R U ↔ ∃ i, I i U) ∧
+         ∀ i U, I i U → rc_count Q e o i ∧ ro_less Q e o i d ∧
+           ∀ j V, I j V → (SameRow Q i j ↔ equal U V)
+       let prefixMark := fun (I : X → (X → X → Prop) → Prop) i
+           (F : (X → X → Prop) → Prop) a (_ : X) => ro_less Q e o a i ∧ ∃ A, I a A ∧ F A
+       let bitTable := fun (B : (((X → X → Prop) → Prop) → Prop)) F (_ _ : X) => B F
+       let verdictAt := fun d R m S k h (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) =>
+         ∃ Y, pathAt d R k h Y ∧ reads d R Y (fun F => finds m S (V F))
+       let verdictIn := fun d R m S V (B : X → X → Prop) =>
+         ∃ k h, rc_count Q e o k ∧ rc_count Q e o h ∧ B k h ∧ verdictAt d R m S k h V
+       let verdictScale := fun t L =>
+         ∃ B, generated L B ∧ ∀ n d, rpow_at Q e o t n d → room (B n) d e
+       let passesDecisions := fun t L =>
+         ∀ P, (∃ B, generated L B ∧ works t P checkIn B) →
+           ∃ C, generated L C ∧ works t P verdictIn C
+       let singleQuestion := fun t (B : X → X → X → Prop) =>
+         ∀ n k h, B n k h ↔ rpow_at Q e o t n k ∧ SameRow Q h e
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -4757,7 +4812,125 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
               accommodates t oneBudget B ∧ accommodates t B C)) ∧
           (∀ L, (sameFamilies t L ↔ completeScale t L) ∧
             (sameFamilies t L → ∃ B, generated L B ∧ ∀ P, works t P solveIn B ∧ works t P checkIn B)) ∧
-          ¬ sameFamilies t small ∧ sameFamilies t (whole t))) ∧
+          ¬ sameFamilies t small ∧ sameFamilies t (whole t)) ∧
+       (∀ t n d h b, IntrinsicSum Q e e t → rpow_at Q e o t n d → rpow_at Q e o t h b →
+          ∀ T, indexed d T → (injects T b ↔ ¬ ro_less Q e o h n)) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t →
+          ∀ n d, rpow_at Q e o t n d → ∀ R, SameViews Q R →
+            ∀ k h, rc_count Q e o k → rc_count Q e o h →
+              (completeAt d R k h ↔ ¬ ro_less Q e o k d ∧ ¬ ro_less Q e o h d)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ro_less Q e o n d) ∧
+       (∀ d m i j k, rc_count Q e o d → ¬ SameRow Q d o → am_mul Q e o d d m →
+          within d i → within d j → am_mul Q e o i j k → rc_count Q e o k →
+          ¬ ro_less Q e o m k) ∧
+       (∀ t n d z, IntrinsicSum Q e e t → rpow_at Q e o t n d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → ∀ h b, rpow_at Q e o t h b →
+            (lossless d R b ↔ injects (level z Q) b) ∧
+            (lossless d R b ↔ ¬ ro_less Q e o h d)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ test i, width t test i →
+          ∀ j, width t test j ↔ SameRow Q j i) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ r,
+            (parentSize t R n r ↔ SameRow Q r n) ∧ (inputSize t R n r ↔ SameRow Q r d)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ n j, rc_count Q e o n → IntrinsicSum Q n e j →
+          ∀ R, SameViews Q R → ∀ a b i l,
+            parentSize t R n a → parentSize t R j b → inputSize t R n i → inputSize t R j l →
+              IntrinsicSum Q a e b ∧ IntrinsicSum Q i i l) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t →
+          (∀ n d, rpow_at Q e o t n d → ∀ R, SameViews Q R →
+            ∀ k h, rc_count Q e o k → rc_count Q e o h →
+              (laterAt d R k h ↔ completeAt d R k h) ∧
+              (laterAt d R k h ↔ ¬ ro_less Q e o k d ∧ ¬ ro_less Q e o h d)) ∧
+          ∀ L, laterEverywhere t L ↔ completeScale t L) ∧
+       (∀ t, IntrinsicSum Q e e t →
+          (∀ i, rc_count Q e o i → ∃ n, tower t i n) ∧
+          ∀ i n j m, tower t i n → tower t j m →
+            (ro_less Q e o i j ↔ ro_less Q e o n m)) ∧
+       (∀ t i x j y, IntrinsicSum Q e e t → tower t i x → tower t j y → IntrinsicSum Q i e j →
+          am_mul Q e o x x y ∧ ∃ u, IntrinsicSum Q x x u ∧ ¬ ro_less Q e o y u) ∧
+       (∀ a b c, within b a → rc_count Q e o b → ¬ ro_less Q e o c b → within c a) ∧
+       (∀ t i x j y, IntrinsicSum Q e e t → tower t i x → tower t j y → IntrinsicSum Q i e j →
+          ∀ a b k, within x a → within x b → rc_count Q e o k →
+            (IntrinsicSum Q a b k → within y k) ∧ (am_mul Q e o a b k → within y k)) ∧
+       (∀ t B r s, IntrinsicSum Q e e t → bounded t B r → rc_count Q e o s →
+          ¬ ro_less Q e o s r → bounded t B s) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R →
+          bounded t oneBudget o ∧ bounded t (baseBudget (parentSize t R)) o) ∧
+       (∀ t B C r s, IntrinsicSum Q e e t → bounded t B r → bounded t C s →
+          ∃ p, bounded t (combinedBudget B C) p ∧ bounded t (productBudget B C) p) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R →
+          ∀ B, generated (computed (parentSize t R)) B → ∃ r, bounded t B r) ∧
+       (∀ t B r, IntrinsicSum Q e e t → bounded t B r →
+          ∃ n, rc_count Q e o n ∧ ∀ d p, rpow_at Q e o t n d →
+            rc_count Q e o p → IntrinsicSum Q p e d →
+            ∀ k h, rc_count Q e o k → rc_count Q e o h → B n k h →
+              ro_less Q e o k p ∧ ro_less Q e o h p) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → works t exclusionFamily checkIn oneBudget) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ R, SameViews Q R →
+          works t exclusionFamily checkIn oneBudget ∧
+          (¬ ∃ B, generated (computed (parentSize t R)) B ∧ works t exclusionFamily solveIn B) ∧
+          ¬ sameFamilies t (computed (parentSize t R))) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R →
+          completeScale t (computed (inputSize t R))) ∧
+       (∃ t, IntrinsicSum Q e e t ∧
+          (∀ L, sameFamilies t L ↔ laterEverywhere t L) ∧
+          ∀ R, SameViews Q R →
+            (∀ n d, rpow_at Q e o t n d → ∀ r,
+              (parentSize t R n r ↔ SameRow Q r n) ∧ (inputSize t R n r ↔ SameRow Q r d)) ∧
+            (∀ n j, rc_count Q e o n → IntrinsicSum Q n e j → ∀ a b i l,
+              parentSize t R n a → parentSize t R j b → inputSize t R n i → inputSize t R j l →
+                IntrinsicSum Q a e b ∧ IntrinsicSum Q i i l) ∧
+            (∀ n d, rpow_at Q e o t n d → ∀ k h, rc_count Q e o k → rc_count Q e o h →
+              (laterAt d R k h ↔ completeAt d R k h) ∧
+              (laterAt d R k h ↔ ¬ ro_less Q e o k d ∧ ¬ ro_less Q e o h d)) ∧
+            works t exclusionFamily checkIn oneBudget ∧
+            (¬ ∃ B, generated (computed (parentSize t R)) B ∧ works t exclusionFamily solveIn B) ∧
+            ¬ sameFamilies t (computed (parentSize t R)) ∧
+            sameFamilies t (computed (inputSize t R)) ∧
+            ∃ B, generated (computed (inputSize t R)) B ∧ ∀ P, works t P solveIn B ∧ works t P checkIn B) ∧
+       (∀ d R I, positions d R I → ∀ i,
+          (∀ F G, binary d R F → binary d R G → (equal (prefixMark I i F) (prefixMark I i G) ↔
+            ∀ a A, I a A → ro_less Q e o a i → (F A ↔ G A))) ∧
+          (rc_count Q e o i → ∀ j, IntrinsicSum Q i e j → ∀ U, I i U →
+            mix (binary d R) (prefixMark I i) (fun F _ _ => F U) (prefixMark I j))) ∧
+       (∀ d R I, positions d R I → ∀ B, clear d R B →
+          ∀ l, rc_count Q e o l → ∀ i j, rc_count Q e o i →
+            IntrinsicSum Q i l d → IntrinsicSum Q l e j →
+            ∀ S : ((((X → X → Prop) → Prop) → X → X → Prop) → Prop),
+              (∀ W, offers d R W → S W) → S (prefixMark I i) →
+              flexible j e (binary d R) S (bitTable B)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ R, SameViews Q R →
+          ∀ B, clear d R B → pathAt d R d e (bitTable B)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ R, SameViews Q R →
+          ∀ m S, SameViews Q S → ∀ pick, rule m pick → ∀ V, legal d R m S V →
+          ∀ k h, rc_count Q e o k → rc_count Q e o h → ¬ ro_less Q e o k d → ¬ ro_less Q e o h e →
+            verdictAt d R m S k h V) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ B, works t exclusionFamily verdictIn B →
+          ∀ n d, rpow_at Q e o t n d → room (B n) d e) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          ∀ L, (passesDecisions t L ↔ verdictScale t L) ∧
+            ((∃ B, generated L B ∧ works t exclusionFamily verdictIn B) ↔ verdictScale t L) ∧
+            (verdictScale t L → ∃ B, generated L B ∧ ∀ P, works t P verdictIn B)) ∧
+       (∀ t, IntrinsicSum Q e e t →
+          verdictScale t (singleQuestion t) ∧ ¬ completeScale t (singleQuestion t)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R →
+          ¬ verdictScale t (computed (parentSize t R)) ∧
+          verdictScale t (computed (inputSize t R))) ∧
+       (∃ t, IntrinsicSum Q e e t ∧
+          (∀ L, (passesDecisions t L ↔ verdictScale t L) ∧
+            ((∃ B, generated L B ∧ works t exclusionFamily verdictIn B) ↔ verdictScale t L) ∧
+            (verdictScale t L → ∃ B, generated L B ∧ ∀ P, works t P verdictIn B) ∧
+            (passesFamilies t L ↔ completeScale t L) ∧
+            (sameFamilies t L ↔ laterEverywhere t L)) ∧
+          passesDecisions t (singleQuestion t) ∧ ¬ passesFamilies t (singleQuestion t) ∧
+          ¬ laterEverywhere t (singleQuestion t) ∧
+          ∀ R, SameViews Q R →
+            works t exclusionFamily checkIn oneBudget ∧
+            (¬ ∃ B, generated (computed (parentSize t R)) B ∧ works t exclusionFamily verdictIn B) ∧
+            ¬ passesDecisions t (computed (parentSize t R)) ∧
+            ¬ passesFamilies t (computed (parentSize t R)) ∧
+            passesDecisions t (computed (inputSize t R)) ∧
+            passesFamilies t (computed (inputSize t R)))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -5275,7 +5448,38 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
       branch_rate_criterion w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_rate_fixed w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_rate_equality w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
-      branch_rate_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
+      branch_rate_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_scale_encode w ee,
+      branch_scale_record w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_scale_rise w,
+      branch_scale_product w,
+      branch_scale_marks w ee,
+      branch_scale_unique w,
+      branch_scale_measure w ee,
+      branch_scale_step w ee,
+      branch_scale_later w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_scale_tower w,
+      branch_scale_square w,
+      branch_scale_widen w,
+      branch_scale_pair w,
+      branch_scale_promote w,
+      branch_scale_start w ee,
+      branch_scale_combine w,
+      branch_scale_bound w ee,
+      branch_scale_gap w,
+      branch_scale_check w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_scale_separate w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_scale_whole w ee,
+      branch_scale_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_scale_prefix w,
+      branch_scale_fold w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_scale_reading w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_scale_verdict w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_scale_need w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_scale_decisions w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_scale_contrast w,
+      branch_scale_widths w ee,
+      branch_scale_decision w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -9515,6 +9719,61 @@ theorem complexity_model :
        let sameFamilies := fun t L =>
          ∀ P, (∃ B, generated L B ∧ works t P solveIn B) ↔
            ∃ C, generated L C ∧ works t P checkIn C
+       let injects := fun (T : (X → X → Prop) → Prop) b =>
+         ∃ get : (X → X → Prop) → X → X → Prop,
+           (∀ A, T A → level b Q (get A)) ∧
+           ∀ A B, T A → T B → (equal (get A) (get B) ↔ equal A B)
+       let within := fun d i => rc_count Q e o i ∧ ¬ ro_less Q e o d i
+       let lossless := fun d R b => ∃ Y, fits d R b Y ∧ reflects d R Y
+       let width := fun t (test : X → Prop) r => rc_count Q e o r ∧
+         ∀ h b, rpow_at Q e o t h b → (test b ↔ ¬ ro_less Q e o h r)
+       let parentSize := fun t R n r =>
+         ∃ d, rpow_at Q e o t n d ∧ width t (injects (level d R)) r
+       let inputSize := fun t R n r =>
+         ∃ d, rpow_at Q e o t n d ∧ width t (lossless d R) r
+       let laterAt := fun d R k h =>
+         ∃ Y, pathAt d R k h Y ∧ ∀ A, level d R A → reads d R Y (fun F => F A)
+       let laterEverywhere := fun t L =>
+         ∃ B, generated L B ∧ ∀ n d, rpow_at Q e o t n d → ∀ R, SameViews Q R →
+           ∃ k h, rc_count Q e o k ∧ rc_count Q e o h ∧ B n k h ∧ laterAt d R k h
+       let tower := fun t i n => ∃ x, rpow_at Q e o t i x ∧ rpow_at Q e o t x n
+       let baseBudget := fun (size : X → X → Prop) n k h => size n k ∧ SameRow Q k h
+       let productBudget := fun (B C : X → X → X → Prop) (n k h : X) =>
+         ∃ i j a b, rc_count Q e o i ∧ rc_count Q e o j ∧ rc_count Q e o a ∧ rc_count Q e o b ∧
+           B n i j ∧ C n a b ∧ am_mul Q e o i a k ∧ am_mul Q e o j b h
+       let underBudget := fun (A C : X → X → X → Prop) =>
+         ∀ n k h, rc_count Q e o n → rc_count Q e o k → rc_count Q e o h → C n k h → room (A n) k h
+       let computed := fun size B => ∀ P : (X → X → X → Prop) → Prop,
+         P oneBudget → P (baseBudget size) →
+         (∀ A C, P A → P C → P (combinedBudget A C)) →
+         (∀ A C, P A → P C → P (productBudget A C)) →
+         (∀ A C, P A → underBudget A C → P C) → P B
+       let bounded := fun t (B : X → X → X → Prop) r => rc_count Q e o r ∧
+         ∀ i n j y, tower t i n → IntrinsicSum Q i r j → tower t j y →
+           ∀ k h, rc_count Q e o k → rc_count Q e o h → B n k h → within y k ∧ within y h
+       let exclusionFamily := fun (_ : X) d R (_ : X) m S
+           (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) =>
+         IntrinsicSum Q d d m ∧ (∀ A, level m S A ↔ level m R A) ∧
+         ∀ F A, binary d R F → level m S A → (V F A ↔ exclusions d R F A)
+       let positions := fun d R (I : X → (X → X → Prop) → Prop) =>
+         (∀ i, rc_count Q e o i → ro_less Q e o i d → ∃ U, I i U) ∧
+         (∀ U, level d R U ↔ ∃ i, I i U) ∧
+         ∀ i U, I i U → rc_count Q e o i ∧ ro_less Q e o i d ∧
+           ∀ j V, I j V → (SameRow Q i j ↔ equal U V)
+       let prefixMark := fun (I : X → (X → X → Prop) → Prop) i
+           (F : (X → X → Prop) → Prop) a (_ : X) => ro_less Q e o a i ∧ ∃ A, I a A ∧ F A
+       let bitTable := fun (B : (((X → X → Prop) → Prop) → Prop)) F (_ _ : X) => B F
+       let verdictAt := fun d R m S k h (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) =>
+         ∃ Y, pathAt d R k h Y ∧ reads d R Y (fun F => finds m S (V F))
+       let verdictIn := fun d R m S V (B : X → X → Prop) =>
+         ∃ k h, rc_count Q e o k ∧ rc_count Q e o h ∧ B k h ∧ verdictAt d R m S k h V
+       let verdictScale := fun t L =>
+         ∃ B, generated L B ∧ ∀ n d, rpow_at Q e o t n d → room (B n) d e
+       let passesDecisions := fun t L =>
+         ∀ P, (∃ B, generated L B ∧ works t P checkIn B) →
+           ∃ C, generated L C ∧ works t P verdictIn C
+       let singleQuestion := fun t (B : X → X → X → Prop) =>
+         ∀ n k h, B n k h ↔ rpow_at Q e o t n k ∧ SameRow Q h e
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -10016,7 +10275,125 @@ theorem complexity_model :
               accommodates t oneBudget B ∧ accommodates t B C)) ∧
           (∀ L, (sameFamilies t L ↔ completeScale t L) ∧
             (sameFamilies t L → ∃ B, generated L B ∧ ∀ P, works t P solveIn B ∧ works t P checkIn B)) ∧
-          ¬ sameFamilies t small ∧ sameFamilies t (whole t))) ∧
+          ¬ sameFamilies t small ∧ sameFamilies t (whole t)) ∧
+       (∀ t n d h b, IntrinsicSum Q e e t → rpow_at Q e o t n d → rpow_at Q e o t h b →
+          ∀ T, indexed d T → (injects T b ↔ ¬ ro_less Q e o h n)) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t →
+          ∀ n d, rpow_at Q e o t n d → ∀ R, SameViews Q R →
+            ∀ k h, rc_count Q e o k → rc_count Q e o h →
+              (completeAt d R k h ↔ ¬ ro_less Q e o k d ∧ ¬ ro_less Q e o h d)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ro_less Q e o n d) ∧
+       (∀ d m i j k, rc_count Q e o d → ¬ SameRow Q d o → am_mul Q e o d d m →
+          within d i → within d j → am_mul Q e o i j k → rc_count Q e o k →
+          ¬ ro_less Q e o m k) ∧
+       (∀ t n d z, IntrinsicSum Q e e t → rpow_at Q e o t n d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → ∀ h b, rpow_at Q e o t h b →
+            (lossless d R b ↔ injects (level z Q) b) ∧
+            (lossless d R b ↔ ¬ ro_less Q e o h d)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ test i, width t test i →
+          ∀ j, width t test j ↔ SameRow Q j i) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ r,
+            (parentSize t R n r ↔ SameRow Q r n) ∧ (inputSize t R n r ↔ SameRow Q r d)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ n j, rc_count Q e o n → IntrinsicSum Q n e j →
+          ∀ R, SameViews Q R → ∀ a b i l,
+            parentSize t R n a → parentSize t R j b → inputSize t R n i → inputSize t R j l →
+              IntrinsicSum Q a e b ∧ IntrinsicSum Q i i l) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t →
+          (∀ n d, rpow_at Q e o t n d → ∀ R, SameViews Q R →
+            ∀ k h, rc_count Q e o k → rc_count Q e o h →
+              (laterAt d R k h ↔ completeAt d R k h) ∧
+              (laterAt d R k h ↔ ¬ ro_less Q e o k d ∧ ¬ ro_less Q e o h d)) ∧
+          ∀ L, laterEverywhere t L ↔ completeScale t L) ∧
+       (∀ t, IntrinsicSum Q e e t →
+          (∀ i, rc_count Q e o i → ∃ n, tower t i n) ∧
+          ∀ i n j m, tower t i n → tower t j m →
+            (ro_less Q e o i j ↔ ro_less Q e o n m)) ∧
+       (∀ t i x j y, IntrinsicSum Q e e t → tower t i x → tower t j y → IntrinsicSum Q i e j →
+          am_mul Q e o x x y ∧ ∃ u, IntrinsicSum Q x x u ∧ ¬ ro_less Q e o y u) ∧
+       (∀ a b c, within b a → rc_count Q e o b → ¬ ro_less Q e o c b → within c a) ∧
+       (∀ t i x j y, IntrinsicSum Q e e t → tower t i x → tower t j y → IntrinsicSum Q i e j →
+          ∀ a b k, within x a → within x b → rc_count Q e o k →
+            (IntrinsicSum Q a b k → within y k) ∧ (am_mul Q e o a b k → within y k)) ∧
+       (∀ t B r s, IntrinsicSum Q e e t → bounded t B r → rc_count Q e o s →
+          ¬ ro_less Q e o s r → bounded t B s) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R →
+          bounded t oneBudget o ∧ bounded t (baseBudget (parentSize t R)) o) ∧
+       (∀ t B C r s, IntrinsicSum Q e e t → bounded t B r → bounded t C s →
+          ∃ p, bounded t (combinedBudget B C) p ∧ bounded t (productBudget B C) p) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R →
+          ∀ B, generated (computed (parentSize t R)) B → ∃ r, bounded t B r) ∧
+       (∀ t B r, IntrinsicSum Q e e t → bounded t B r →
+          ∃ n, rc_count Q e o n ∧ ∀ d p, rpow_at Q e o t n d →
+            rc_count Q e o p → IntrinsicSum Q p e d →
+            ∀ k h, rc_count Q e o k → rc_count Q e o h → B n k h →
+              ro_less Q e o k p ∧ ro_less Q e o h p) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → works t exclusionFamily checkIn oneBudget) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ R, SameViews Q R →
+          works t exclusionFamily checkIn oneBudget ∧
+          (¬ ∃ B, generated (computed (parentSize t R)) B ∧ works t exclusionFamily solveIn B) ∧
+          ¬ sameFamilies t (computed (parentSize t R))) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R →
+          completeScale t (computed (inputSize t R))) ∧
+       (∃ t, IntrinsicSum Q e e t ∧
+          (∀ L, sameFamilies t L ↔ laterEverywhere t L) ∧
+          ∀ R, SameViews Q R →
+            (∀ n d, rpow_at Q e o t n d → ∀ r,
+              (parentSize t R n r ↔ SameRow Q r n) ∧ (inputSize t R n r ↔ SameRow Q r d)) ∧
+            (∀ n j, rc_count Q e o n → IntrinsicSum Q n e j → ∀ a b i l,
+              parentSize t R n a → parentSize t R j b → inputSize t R n i → inputSize t R j l →
+                IntrinsicSum Q a e b ∧ IntrinsicSum Q i i l) ∧
+            (∀ n d, rpow_at Q e o t n d → ∀ k h, rc_count Q e o k → rc_count Q e o h →
+              (laterAt d R k h ↔ completeAt d R k h) ∧
+              (laterAt d R k h ↔ ¬ ro_less Q e o k d ∧ ¬ ro_less Q e o h d)) ∧
+            works t exclusionFamily checkIn oneBudget ∧
+            (¬ ∃ B, generated (computed (parentSize t R)) B ∧ works t exclusionFamily solveIn B) ∧
+            ¬ sameFamilies t (computed (parentSize t R)) ∧
+            sameFamilies t (computed (inputSize t R)) ∧
+            ∃ B, generated (computed (inputSize t R)) B ∧ ∀ P, works t P solveIn B ∧ works t P checkIn B) ∧
+       (∀ d R I, positions d R I → ∀ i,
+          (∀ F G, binary d R F → binary d R G → (equal (prefixMark I i F) (prefixMark I i G) ↔
+            ∀ a A, I a A → ro_less Q e o a i → (F A ↔ G A))) ∧
+          (rc_count Q e o i → ∀ j, IntrinsicSum Q i e j → ∀ U, I i U →
+            mix (binary d R) (prefixMark I i) (fun F _ _ => F U) (prefixMark I j))) ∧
+       (∀ d R I, positions d R I → ∀ B, clear d R B →
+          ∀ l, rc_count Q e o l → ∀ i j, rc_count Q e o i →
+            IntrinsicSum Q i l d → IntrinsicSum Q l e j →
+            ∀ S : ((((X → X → Prop) → Prop) → X → X → Prop) → Prop),
+              (∀ W, offers d R W → S W) → S (prefixMark I i) →
+              flexible j e (binary d R) S (bitTable B)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ R, SameViews Q R →
+          ∀ B, clear d R B → pathAt d R d e (bitTable B)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ R, SameViews Q R →
+          ∀ m S, SameViews Q S → ∀ pick, rule m pick → ∀ V, legal d R m S V →
+          ∀ k h, rc_count Q e o k → rc_count Q e o h → ¬ ro_less Q e o k d → ¬ ro_less Q e o h e →
+            verdictAt d R m S k h V) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ B, works t exclusionFamily verdictIn B →
+          ∀ n d, rpow_at Q e o t n d → room (B n) d e) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          ∀ L, (passesDecisions t L ↔ verdictScale t L) ∧
+            ((∃ B, generated L B ∧ works t exclusionFamily verdictIn B) ↔ verdictScale t L) ∧
+            (verdictScale t L → ∃ B, generated L B ∧ ∀ P, works t P verdictIn B)) ∧
+       (∀ t, IntrinsicSum Q e e t →
+          verdictScale t (singleQuestion t) ∧ ¬ completeScale t (singleQuestion t)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R →
+          ¬ verdictScale t (computed (parentSize t R)) ∧
+          verdictScale t (computed (inputSize t R))) ∧
+       (∃ t, IntrinsicSum Q e e t ∧
+          (∀ L, (passesDecisions t L ↔ verdictScale t L) ∧
+            ((∃ B, generated L B ∧ works t exclusionFamily verdictIn B) ↔ verdictScale t L) ∧
+            (verdictScale t L → ∃ B, generated L B ∧ ∀ P, works t P verdictIn B) ∧
+            (passesFamilies t L ↔ completeScale t L) ∧
+            (sameFamilies t L ↔ laterEverywhere t L)) ∧
+          passesDecisions t (singleQuestion t) ∧ ¬ passesFamilies t (singleQuestion t) ∧
+          ¬ laterEverywhere t (singleQuestion t) ∧
+          ∀ R, SameViews Q R →
+            works t exclusionFamily checkIn oneBudget ∧
+            (¬ ∃ B, generated (computed (parentSize t R)) B ∧ works t exclusionFamily verdictIn B) ∧
+            ¬ passesDecisions t (computed (parentSize t R)) ∧
+            ¬ passesFamilies t (computed (parentSize t R)) ∧
+            passesDecisions t (computed (inputSize t R)) ∧
+            passesFamilies t (computed (inputSize t R)))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧

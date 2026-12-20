@@ -100,6 +100,13 @@ one generated schedule covers the full parent pattern at all depths.
 The [two examples](BranchRateReturn.lean) give opposite outcomes
 with the datum unchanged.
 
+[Choosing a parent after the return](BranchScaleLater.lean) requires
+enough information to recover every mark. The [same capacity test](BranchScaleReturn.lean)
+applied to one parent and to the full input gives different rates
+under a split and opposite family comparisons. [Deciding existence](BranchScaleDecision.lean)
+needs the full total allowance in the worst case, yet a single final
+question suffices in the stated model.
+
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
 each terminal, compare its answers after every common return to the
@@ -2829,6 +2836,112 @@ of admissible diagrams and the relation of these counts to the
 paper's edge and interface entropy. It does not identify a face
 with either class.
 
+## Which branch has to survive a shortcut?
+
+At depth $n$ there are $d=2^n$ parents. Take $n=3$, giving eight
+parents. Each carries an independent mark.
+If the problem is to return a child of any marked parent when one
+exists, [eight possible sole survivors](BranchSpanChoice.lean) force
+eight distinguishable answers. Three binary answers suffice to name
+one of them. The [path bound](BranchFreshReturn.lean) also counts joins.
+It gives seven total steps and three questions in the worst case.
+These counts say nothing about a minimum number of geometric crossings.
+
+| What must the return do? | Total steps | Binary questions |
+| --- | ---: | ---: |
+| Check a supplied child in this example | 1 required and attained | 1 required and attained |
+| Decide if any child passes | 8 required and attained | 1 required and attained |
+| Return an eligible child if possible | 7 required and attained | 3 required and attained |
+| Answer a question about any parent picked afterward | 8 required and attained | 8 required and attained |
+
+For the witness row, group the inputs by the two readings that
+come back. A [direct rule](BranchExecuteDirect.lean) can use those
+readings without a record of the route exactly when, in each group,
+one candidate works on every input that has a solution.
+
+For the last row, **one path** has to return before the parent is specified.
+If any mark can then be requested, inputs disagreeing on it must have
+different returns. Conversely, distinguishing all such inputs suffices
+to answer each later question. This [equivalence](BranchScaleLater.lean)
+also characterizes when checking and finding cover the same families
+for a collection of schedules. It requires the ability to recover
+the marks, with no requirement to store the crossing map or its history.
+
+### When only existence matters
+
+[Ask whether any candidate passes](BranchScaleDecision.lean).
+For every starting collection of schedules, the implication from
+supplied checking to deciding existence holds across all families
+exactly when one generated schedule can offer **$d$ total steps and
+one question** at every depth. The same offered pair must meet both
+bounds. The [exclusion family alone](BranchScaleNeed.lean) forces them.
+
+For the reverse implication, [use the first mark](BranchScaleReading.lean)
+and join one further mark at a time. The last question is definite
+by the earlier selection theorem on the candidate level. The path
+may use a large intermediate table, but only the resulting bit has to
+come back. The path rules count one probe even if evaluating its
+predicate requires substantial internal work.
+
+Allow the pair $(d,1)$ at every depth and any fixed finite sums of
+these pairs and the unit. Then existence can be decided for every
+legal task. Each fixed sum still has a constant question bound,
+so the [family implication for witnesses](BranchScaleDecision.lean)
+fails. Also, no such schedule can answer an arbitrary parent
+question posed only after the return at every depth.
+This separates the two requirements even when total capacity is ample.
+
+### One measurement applied to two different objects
+
+For a family of distinguishable values, ask which binary levels can
+name every value while preserving and reflecting agreement. The
+[least such depth](BranchScaleUnique.lean) is unique up to row
+agreement. At depth $n$ put $d=2^n$.
+
+* A [single parent](BranchScaleEncode.lean) has $d$ possible values.
+  Its least depth is $n$.
+* The [assignment of marks](BranchScaleMarks.lean) has one independent
+  choice at each of the $d$ parents. Its least depth is $d$.
+
+The [same split](BranchScaleStep.lean) adds one to the first count
+and doubles the second. Both readings use the same unit, incidence
+relation and binary levels. The second applies to the entire freely
+varying pattern, even if only a few of its entries will be read.
+
+### Can a single rule of growth absorb that difference?
+
+[Compare both sizes](BranchScaleReturn.lean) with exactly the same
+operations. Start with the unit and the measured size in both path
+coordinates. Allow fixed finite sums, products and smaller allowances.
+Addition tests concatenation. Multiplication tests repeated use up
+to a given count. These are comparisons of counts. No premise says
+an actual path must realize a product or that these are all the costs
+available in the geometry.
+
+| Size used to form allowances | Result for the two path counts |
+| --- | --- |
+| Least depth naming one parent | [The exclusion family](BranchScaleSeparate.lean) passes the supplied checks with the unit pair. Every such schedule fails at some depth for [existence](BranchScaleWidths.lean) and for witness production. |
+| Least depth retaining the whole pattern | [The base measurement](BranchScaleWhole.lean) already has room for the entire pattern. The full pattern suffices for existence, checking and witness production across every legal family. |
+
+To see why the first conclusion holds for every fixed expression,
+test it on the depths $T(i)=2^{2^i}$. One step takes $T(i)$ to
+its square, which also covers its double. Each expression therefore
+has a [fixed offset](BranchScaleBound.lean) $r$ such that both
+allowances at depth $T(i)$ fit in $T(i+r)$. Smaller schedules still
+fit. At $i=r+3$, the next index $i+r+1$ equals $2(i-1)$, strictly
+below $2^i$. Thus both $T(i+r)$ and its successor in this sequence
+are strictly below $T(2^i)=2^{T(i)}$. Even after removing one parent,
+the [remaining count](BranchScaleGap.lean) exceeds the total allowance.
+This is where the exclusion example forces failure. The proof uses
+only the recovered sum, product, order and power relations.
+
+These outcomes distinguish a parent address from an entire input.
+They do not select a unique measure of computational work. The paths
+still allow local readings and do not charge the evaluation of all
+maps. They compare supplied tests, existence and witness production. An
+independent identification of the intended decision question and its
+intrinsic resources remains open.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -3050,9 +3163,9 @@ answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 485 files add 618 theorems and no mathematical definitions. The
-general proof has 3,883 declarations, exactly the 3,266 in the locked
-selection plus 617 named theorems. The [closed example](BranchReturn.lean#L5283)
+The 516 files add 649 theorems and no mathematical definitions. The
+general proof has 3,914 declarations, exactly the 3,266 in the locked
+selection plus 648 named theorems. The [closed example](BranchReturn.lean#L5487)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -3071,7 +3184,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 550 files in a temporary directory under the
+The last command builds the 581 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

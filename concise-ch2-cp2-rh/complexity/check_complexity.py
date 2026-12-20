@@ -151,7 +151,18 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchRateMove", "BranchRateFull", "BranchRateSharp",
     "BranchRateSum", "BranchRateFirst", "BranchRateNext",
     "BranchRateFamilies", "BranchRateCriterion", "BranchRateFixed",
-    "BranchRateEquality", "BranchRateReturn", "BranchReturn")]
+    "BranchRateEquality", "BranchRateReturn",
+    "BranchScaleEncode", "BranchScaleRecord", "BranchScaleRise",
+    "BranchScaleProduct", "BranchScaleMarks", "BranchScaleUnique",
+    "BranchScaleMeasure", "BranchScaleStep", "BranchScaleLater",
+    "BranchScaleTower", "BranchScaleSquare", "BranchScaleWiden",
+    "BranchScalePair", "BranchScalePromote", "BranchScaleStart",
+    "BranchScaleCombine", "BranchScaleBound", "BranchScaleGap",
+    "BranchScaleCheck", "BranchScaleSeparate", "BranchScaleWhole",
+    "BranchScaleReturn", "BranchScalePrefix", "BranchScaleFold",
+    "BranchScaleReading", "BranchScaleVerdict", "BranchScaleNeed",
+    "BranchScaleDecisions", "BranchScaleContrast", "BranchScaleWidths",
+    "BranchScaleDecision", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -297,6 +308,17 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_rate_sum", "branch_rate_first", "branch_rate_next",
           "branch_rate_families", "branch_rate_criterion", "branch_rate_fixed",
           "branch_rate_equality", "branch_rate_return",
+          "branch_scale_encode", "branch_scale_record", "branch_scale_rise",
+          "branch_scale_product", "branch_scale_marks", "branch_scale_unique",
+          "branch_scale_measure", "branch_scale_step", "branch_scale_later",
+          "branch_scale_tower", "branch_scale_square", "branch_scale_widen",
+          "branch_scale_pair", "branch_scale_promote", "branch_scale_start",
+          "branch_scale_combine", "branch_scale_bound", "branch_scale_gap",
+          "branch_scale_check", "branch_scale_separate", "branch_scale_whole",
+          "branch_scale_return", "branch_scale_prefix", "branch_scale_fold",
+          "branch_scale_reading", "branch_scale_verdict", "branch_scale_need",
+          "branch_scale_decisions", "branch_scale_contrast", "branch_scale_widths",
+          "branch_scale_decision",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -311,8 +333,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "008f73d7e10406861b4eee16afb408bda468f94a770643c8f781fb0a75522ae0",
-    MODEL: "5db828068002983d668b20cd76165a1c84915e8a1a34252058a635709e18998d",
+    ENTRY: "0f9a24f848c6e92dd5158cebed45c3d15ce104df42534887a6eced1031870559",
+    MODEL: "6e46746f12ba045e5a8d5f0dc1f1b8de340b0109d193e39af9c117de734fde5d",
 }
 
 
@@ -547,7 +569,38 @@ def driver(stage):
             n == `{NS}branch_rate_criterion ||
             n == `{NS}branch_rate_fixed ||
             n == `{NS}branch_rate_equality ||
-            n == `{NS}branch_rate_return then
+            n == `{NS}branch_rate_return ||
+            n == `{NS}branch_scale_encode ||
+            n == `{NS}branch_scale_record ||
+            n == `{NS}branch_scale_rise ||
+            n == `{NS}branch_scale_product ||
+            n == `{NS}branch_scale_marks ||
+            n == `{NS}branch_scale_unique ||
+            n == `{NS}branch_scale_measure ||
+            n == `{NS}branch_scale_step ||
+            n == `{NS}branch_scale_later ||
+            n == `{NS}branch_scale_tower ||
+            n == `{NS}branch_scale_square ||
+            n == `{NS}branch_scale_widen ||
+            n == `{NS}branch_scale_pair ||
+            n == `{NS}branch_scale_promote ||
+            n == `{NS}branch_scale_start ||
+            n == `{NS}branch_scale_combine ||
+            n == `{NS}branch_scale_bound ||
+            n == `{NS}branch_scale_gap ||
+            n == `{NS}branch_scale_check ||
+            n == `{NS}branch_scale_separate ||
+            n == `{NS}branch_scale_whole ||
+            n == `{NS}branch_scale_return ||
+            n == `{NS}branch_scale_prefix ||
+            n == `{NS}branch_scale_fold ||
+            n == `{NS}branch_scale_reading ||
+            n == `{NS}branch_scale_verdict ||
+            n == `{NS}branch_scale_need ||
+            n == `{NS}branch_scale_decisions ||
+            n == `{NS}branch_scale_contrast ||
+            n == `{NS}branch_scale_widths ||
+            n == `{NS}branch_scale_decision then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -1533,7 +1586,76 @@ def validate(data, args, names):
         "branch_rate_return": {"branch_fiber_rates", "branch_rate_selector", "branch_rate_criterion",
                                "branch_rate_equality", "branch_rate_fixed", "branch_rate_full",
                                "branch_rate_sharp", "branch_rate_reduce", "branch_power_cancel"},
-        "complexity_return": {"branch_rate_selector", "branch_rate_image", "branch_rate_two",
+        "branch_scale_encode": {"branch_power_cancel", "branch_index_level", "branch_depth_order",
+                                "branch_distinct_images", "branch_size_mono", "branch_change",
+                                "branch_wire_recode"},
+        "branch_scale_record": {"branch_rate_move", "branch_slot_pad"},
+        "branch_scale_rise": {"branch_power_cancel", "branch_positive_power", "branch_add",
+                              "branch_cut_successor", "rpow_induct", "roc_gap"},
+        "branch_scale_product": {"am_zero", "ro_times", "ro_dilate",
+                                 "aq_comm"},
+        "branch_scale_marks": {"branch_index_level", "branch_scale_encode", "branch_answer_capacity",
+                               "branch_span_archive"},
+        "branch_scale_unique": {"rpow_total", "branch_count_row"},
+        "branch_scale_measure": {"branch_scale_encode", "branch_index_level", "branch_power_cancel",
+                                 "rpow_total", "branch_scale_marks", "branch_scale_unique"},
+        "branch_scale_step": {"rpow_total", "branch_double_depth", "branch_scale_measure"},
+        "branch_scale_later": {"branch_scale_record"},
+        "branch_scale_tower": {"rpow_total", "branch_power_cancel", "branch_depth_order"},
+        "branch_scale_square": {"branch_double_depth", "branch_depth_order", "branch_prefix_order",
+                                "branch_positive_power", "branch_first", "rpow_add_iff",
+                                "rpow_step"},
+        "branch_scale_widen": {"ro_total", "ro_lt_rows", "ro_trans"},
+        "branch_scale_pair": {"branch_scale_square", "branch_power_cancel", "branch_positive_power",
+                              "branch_scale_widen", "branch_bound_add", "branch_add",
+                              "branch_scale_product"},
+        "branch_scale_promote": {"branch_scale_tower", "branch_add", "branch_prefix_order",
+                                 "branch_power_cancel", "branch_scale_widen"},
+        "branch_scale_start": {"branch_scale_tower", "branch_power_cancel", "branch_positive_power",
+                               "branch_first", "branch_scale_widen", "branch_scale_measure"},
+        "branch_scale_combine": {"branch_add", "branch_scale_promote", "branch_lower",
+                                 "branch_scale_tower", "branch_scale_pair"},
+        "branch_scale_bound": {"branch_scale_start", "branch_scale_combine", "branch_power_cancel",
+                               "branch_scale_widen"},
+        "branch_scale_gap": {"rpow_total", "branch_power_cancel", "branch_double_depth",
+                             "branch_add", "branch_scale_rise", "branch_prefix_order",
+                             "branch_shift", "branch_scale_tower", "branch_cut_successor"},
+        "branch_scale_check": {"branch_level_move", "branch_fresh_stock", "branch_execute_mono"},
+        "branch_scale_separate": {"branch_scale_check", "branch_scale_bound", "branch_scale_gap",
+                                  "rpow_total", "branch_span_choice"},
+        "branch_scale_whole": {"branch_power_cancel", "branch_scale_measure"},
+        "branch_scale_return": {"branch_rate_return", "branch_scale_later", "branch_scale_separate",
+                                "branch_scale_whole", "branch_scale_measure", "branch_scale_step"},
+        "branch_scale_prefix": {"branch_cut_successor"},
+        "branch_scale_fold": {"branch_scale_prefix", "branch_add", "branch_fresh_stock",
+                              "rc_induct", "rc_add_step"},
+        "branch_scale_reading": {"branch_power_cancel", "branch_positive_power", "branch_index_level",
+                                 "branch_scale_fold", "branch_fresh_stock", "branch_scale_prefix",
+                                 "branch_first"},
+        "branch_scale_verdict": {"branch_fiber_restrict", "branch_fiber_boolean", "branch_scale_reading",
+                                 "branch_slot_pad"},
+        "branch_scale_need": {"branch_fresh_return", "branch_span_choice"},
+        "branch_scale_decisions": {"branch_scale_check", "branch_scale_need", "branch_scale_verdict"},
+        "branch_scale_contrast": {"branch_power_cancel", "branch_add", "rpow_total",
+                                  "branch_scale_rise"},
+        "branch_scale_widths": {"branch_scale_bound", "branch_scale_gap", "rpow_total",
+                                "branch_power_cancel", "branch_positive_power", "branch_scale_whole",
+                                "branch_scale_widen", "branch_first"},
+        "branch_scale_decision": {"branch_rate_return", "branch_scale_decisions", "branch_scale_later",
+                                  "branch_scale_contrast", "branch_scale_widths", "branch_scale_separate",
+                                  "branch_scale_whole"},
+        "complexity_return": {"branch_scale_encode", "branch_scale_record", "branch_scale_rise",
+                              "branch_scale_product", "branch_scale_marks", "branch_scale_unique",
+                              "branch_scale_measure", "branch_scale_step", "branch_scale_later",
+                              "branch_scale_tower", "branch_scale_square", "branch_scale_widen",
+                              "branch_scale_pair", "branch_scale_promote", "branch_scale_start",
+                              "branch_scale_combine", "branch_scale_bound", "branch_scale_gap",
+                              "branch_scale_check", "branch_scale_separate", "branch_scale_whole",
+                              "branch_scale_return", "branch_scale_prefix", "branch_scale_fold",
+                              "branch_scale_reading", "branch_scale_verdict", "branch_scale_need",
+                              "branch_scale_decisions", "branch_scale_contrast", "branch_scale_widths",
+                              "branch_scale_decision",
+                              "branch_rate_selector", "branch_rate_image", "branch_rate_two",
                               "branch_rate_corners", "branch_rate_sides", "branch_rate_compare",
                               "branch_rate_split", "branch_rate_cover", "branch_rate_reduce",
                               "branch_rate_pad", "branch_rate_upper", "branch_rate_half",
@@ -2045,6 +2167,24 @@ def validate(data, args, names):
                     "branch_rate_pattern", "branch_rate_full", "branch_rate_first"}
         require(not cone.intersection(NS + k for k in excluded),
                 "Parent selection assumes the complete pattern in " + name)
+    # The two width tests and the gap use no supplied
+    # witness-path lower bound or assumption of family equality.
+    for name in ("branch_scale_measure", "branch_scale_step", "branch_scale_gap",
+                 "branch_scale_bound"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_rate_return", "branch_rate_equality", "branch_rate_criterion",
+                    "branch_rate_fixed", "branch_fiber_rates", "branch_scale_later",
+                    "branch_scale_separate"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Branch measurement presupposes a path comparison in " + name)
+    # Reading just the verdict cannot assume a previously
+    # computed complete return or either family criterion.
+    for name in ("branch_scale_fold", "branch_scale_reading", "branch_scale_verdict"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_scale_record", "branch_scale_later", "branch_fiber_rates",
+                    "branch_scale_measure", "branch_scale_separate", "branch_rate_return"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Decision assumes a complete return in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)

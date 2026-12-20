@@ -1547,6 +1547,100 @@ class Boundary(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Changed conclusion"):
                     check.validate(self.change(root, 2, changed), self.args, self.names)
 
+    def test_decision_does_not_assume_a_returned_pattern(self):
+        self.check_missing_link("branch_scale_prefix", "branch_cut_successor")
+        for rule in ("branch_fresh_stock", "branch_scale_prefix"):
+            self.check_missing_link("branch_scale_fold", rule)
+        for rule in ("branch_index_level", "branch_scale_fold", "branch_fresh_stock"):
+            self.check_missing_link("branch_scale_reading", rule)
+        for rule in ("branch_scale_reading", "branch_fiber_restrict", "branch_fiber_boolean",
+                     "branch_slot_pad"):
+            self.check_missing_link("branch_scale_verdict", rule)
+        used = check.lock.closure(self.data, check.NS + "branch_scale_verdict")
+        for rule in ("branch_scale_record", "branch_scale_later", "branch_fiber_rates",
+                     "branch_scale_measure", "branch_scale_separate", "branch_rate_return"):
+            self.assertNotIn(check.NS + rule, used)
+
+    def test_total_and_question_thresholds_have_different_suppliers(self):
+        for rule in ("branch_fresh_return", "branch_span_choice"):
+            self.check_missing_link("branch_scale_need", rule)
+        for rule in ("branch_scale_check", "branch_scale_need", "branch_scale_verdict"):
+            self.check_missing_link("branch_scale_decisions", rule)
+        for rule in ("branch_scale_bound", "branch_scale_gap", "branch_scale_whole"):
+            self.check_missing_link("branch_scale_widths", rule)
+        for rule in ("branch_scale_contrast", "branch_scale_later", "branch_rate_return",
+                     "branch_scale_decisions", "branch_scale_widths", "branch_scale_separate"):
+            self.check_missing_link("branch_scale_decision", rule)
+        self.check_missing_link("complexity_return", "branch_scale_decision")
+
+    def test_two_binary_widths_and_one_step(self):
+        for rule in ("branch_index_level", "branch_distinct_images", "branch_size_mono",
+                     "branch_wire_recode", "branch_depth_order"):
+            self.check_missing_link("branch_scale_encode", rule)
+        for rule in ("branch_scale_encode", "branch_answer_capacity", "branch_span_archive"):
+            self.check_missing_link("branch_scale_marks", rule)
+        for rule in ("branch_scale_encode", "branch_scale_marks", "branch_scale_unique"):
+            self.check_missing_link("branch_scale_measure", rule)
+        for rule in ("branch_scale_measure", "branch_double_depth"):
+            self.check_missing_link("branch_scale_step", rule)
+
+    def test_late_choice_uses_one_return_for_all_parents(self):
+        for rule in ("branch_rate_move", "branch_slot_pad"):
+            self.check_missing_link("branch_scale_record", rule)
+        self.check_missing_link("branch_scale_later", "branch_scale_record")
+        self.check_missing_link("branch_scale_return", "branch_scale_later")
+
+    def test_fixed_offsets_survive_sums_products_and_restriction(self):
+        for rule in ("ro_dilate", "am_zero", "aq_comm"):
+            self.check_missing_link("branch_scale_product", rule)
+        self.check_missing_link("branch_scale_widen", "ro_total")
+        self.check_missing_link("branch_scale_tower", "branch_depth_order")
+        self.check_missing_link("branch_scale_square", "rpow_add_iff")
+        self.check_missing_link("branch_scale_square", "branch_first")
+        for rule in ("branch_scale_product", "branch_scale_square", "branch_bound_add"):
+            self.check_missing_link("branch_scale_pair", rule)
+        for rule in ("branch_scale_pair", "branch_scale_promote", "branch_scale_tower"):
+            self.check_missing_link("branch_scale_combine", rule)
+        for rule in ("branch_scale_start", "branch_scale_combine", "branch_scale_widen"):
+            self.check_missing_link("branch_scale_bound", rule)
+        for rule in ("branch_scale_tower", "branch_scale_rise", "branch_cut_successor"):
+            self.check_missing_link("branch_scale_gap", rule)
+        for name in ("branch_scale_measure", "branch_scale_bound", "branch_scale_gap"):
+            used = check.lock.closure(self.data, check.NS + name)
+            for rule in ("branch_fiber_rates", "branch_rate_criterion", "branch_rate_equality"):
+                self.assertNotIn(check.NS + rule, used)
+
+    def test_same_exclusions_and_two_measured_schedules(self):
+        for rule in ("branch_level_move", "branch_fresh_stock", "branch_execute_mono"):
+            self.check_missing_link("branch_scale_check", rule)
+        for rule in ("branch_scale_check", "branch_scale_gap", "branch_scale_bound",
+                     "branch_span_choice"):
+            self.check_missing_link("branch_scale_separate", rule)
+        self.check_missing_link("branch_scale_whole", "branch_scale_measure")
+        for rule in ("branch_rate_return", "branch_scale_later", "branch_scale_separate",
+                     "branch_scale_whole", "branch_scale_step", "branch_scale_measure"):
+            self.check_missing_link("branch_scale_return", rule)
+        self.check_missing_link("complexity_return", "branch_scale_return")
+
+    def test_size_and_late_choice_quantifiers_are_locked(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"passesDecisions\s+t\s+L\s+↔\s+verdictScale\s+t\s+L",
+                            r"passesDecisions\s+t\s+\(singleQuestion\s+t\)",
+                            r"passesFamilies\s+t\s+\(singleQuestion\s+t\)",
+                            r"works\s+t\s+exclusionFamily\s+verdictIn\s+B",
+                            r"parentSize\s+t\s+R\s+n\s+r\s+↔\s+(?:\w+\.)*SameRow\s+Q\s+r\s+n",
+                            r"inputSize\s+t\s+R\s+n\s+r\s+↔\s+(?:\w+\.)*SameRow\s+Q\s+r\s+d",
+                            r"laterAt\s+d\s+R\s+k\s+h\s+↔\s+completeAt",
+                            r"sameFamilies\s+t\s+L\s+↔\s+laterEverywhere\s+t\s+L",
+                            r"works\s+t\s+exclusionFamily\s+checkIn\s+oneBudget",
+                            r"works\s+t\s+exclusionFamily\s+solveIn\s+B",
+                            r"sameFamilies\s+t\s+\(computed\s+\(parentSize\s+t\s+R\)\)",
+                            r"sameFamilies\s+t\s+\(computed\s+\(inputSize\s+t\s+R\)\)"):
+                changed, count = re.subn(pattern, r"False → \g<0>", self.data[root][2], count=1)
+                self.assertEqual(count, 1)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]
