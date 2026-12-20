@@ -107,6 +107,12 @@ under a split and opposite family comparisons. [Deciding existence](BranchScaleD
 needs the full total allowance in the worst case, yet a single final
 question suffices in the stated model.
 
+[Expanding the joins](BranchHeightReturn.lean) to questions about
+individual parents gives an exact height for the task. [Two local
+equations](BranchHeightLaw.lean) determine it independently of the
+route. In this comparison the family thresholds for existence and
+witness production coincide.
+
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
 each terminal, compare its answers after every common return to the
@@ -2942,6 +2948,108 @@ maps. They compare supplied tests, existence and witness production. An
 independent identification of the intended decision question and its
 intrinsic resources remains open.
 
+## What does a split itself force?
+
+Consider the eight parents in the preceding example. One final
+question can distinguish whether any parent passes, after seven
+joins. How much branching did that description leave inside the
+joins? To answer, return to the two alternatives at a single parent.
+A primitive path asks only for a mark at one parent, choosing the
+next parent from earlier answers. Its height counts the greatest
+number of such splits along a path. A constant answer needs none.
+
+[The comparison of routes](BranchHeightNormalize.lean) preserves the
+returned table itself. At every count $k$, three conditions on that
+table are equivalent.
+
+1. It can be returned within height $k$ using parent questions.
+2. It can be returned within height $k$ with questions through the
+   paired reading, using the local entry condition on the supplied
+   live tables.
+3. It can be returned with at most $k$ joins and questions in total
+   by a flexible path, allowing any separate question allowance.
+
+In the third case, both allowances can then be taken equal to $k$.
+This is an equality of attainable bounds. It leaves the individual
+joins free to have different realizations. An expanded tree can
+contain many nodes that the input never visits.
+
+### A test that mentions no route
+
+Fix the task. Keep the inputs still possible after the answers so
+far. For any such set $C$ with definite membership respecting agreement,
+ask whether a height is sufficient on $C$. For a witness, an input
+without a solution imposes no success requirement.
+
+* At zero, one eligible candidate must work on **all** successful
+  inputs in $C$. If none succeed, every eligible candidate works.
+* At $i+1$, there must be **one** parent $A$ for which $i$ suffices
+  on each of the two parts of $C$ obtained by fixing the mark at $A$.
+
+The [two equations](BranchHeightLaw.lean) are consequences of the
+primitive return paths. Every other test satisfying them gives the
+same answer at every recovered count. The proof establishes that
+these answers are definite. It does not take a minimum over an
+undecided collection of routes.
+
+[The minimum exists](BranchHeightMinimum.lean), is attained by a
+paired path and is unique up to agreement of rows. If it is $i+1$,
+[every choice of first parent](BranchHeightTask.lean) leaves at least
+one part needing $i$ or more. Some parent leaves both parts within
+$i$, and at least one of its parts needs exactly $i$. Both parts
+have actual minima, including empty parts. This gives an intrinsic
+height **within the three equivalent descriptions**.
+
+### What changes when each join is expanded?
+
+[The three least heights](BranchHeightThree.lean) exist for the same
+task and the same two levels. The first bounds the checks of all
+supplied candidates, allowing the path to depend on the candidate.
+The second answers the existence question. The third returns a
+witness. A definite answer can be expressed as a choice of one of
+the [first two tables](BranchHeightTags.lean) without changing the
+[least height](BranchHeightReport.lean).
+
+| Demand in the eight-parent example | Least expanded height |
+| --- | ---: |
+| Check a supplied child | 1 |
+| Decide whether any child passes | 8 |
+| Return a passing child if possible | 7 |
+| Answer a parent question chosen afterward | 8 |
+
+Thus three remains the sharp number of adaptive questions for the
+witness when joins are budgeted separately. Seven is the least
+expanded height for the same output requirement. A route need only
+produce its answer. The comparison does not require recording the
+intermediate maps.
+
+[Across families](BranchHeightReturn.lean), use the total coordinate
+of each offered pair as a bound on expanded height. Each offered pair
+still has to exist at the depth in question. A separate bound on
+questions before expansion no longer restricts the tree. With the
+same fixed sums of schedules as before, the following are equivalent.
+
+* Every family checkable at that scale has witnesses at that scale.
+* Every family checkable at that scale has existence answers at that scale.
+* The checkable and witness-producing families agree.
+* One generated schedule has room for the measured width of the
+  entire independent input at every depth.
+
+[The exclusion family](BranchHeightRequire.lean) forces the last
+condition. Its witness height falls one short of that width. Adding
+the available unit once works across every depth. Conversely,
+[one schedule](BranchHeightSupply.lean) reaching that width suffices
+for all three demands. This explains why the pair $(d,1)$ yields
+different conclusions when its second bound is kept and when the
+joins are expanded. The theorem proves both conclusions together.
+
+The height equations fix the answer after choosing what a primitive
+question reads. They leave open whether every admissible transition
+of the datum has such a local decomposition, how to account for
+forming a probe or choosing a parent, and which scale the geometry
+selects across families. Those identifications are needed to turn
+this criterion into an unconditional answer about sectoral cost.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -3163,9 +3271,9 @@ answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 516 files add 649 theorems and no mathematical definitions. The
-general proof has 3,914 declarations, exactly the 3,266 in the locked
-selection plus 648 named theorems. The [closed example](BranchReturn.lean#L5487)
+The 544 files add 677 theorems and no mathematical definitions. The
+general proof has 3,942 declarations, exactly the 3,266 in the locked
+selection plus 676 named theorems. The [closed example](BranchReturn.lean#L5732)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -3184,7 +3292,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 581 files in a temporary directory under the
+The last command builds the 609 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

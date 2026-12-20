@@ -274,7 +274,16 @@ where the mathematical inputs enter.
 | [Existence reading](BranchScaleReading.lean) | [Index the prefix](BranchScalePrefix.lean) from the parent level. [Join](BranchScaleFold.lean) one additional mark at a time. A single final question returns just the requested bit, with no assumption of a cheap implementation of the probe. |
 | [Decision threshold](BranchScaleDecisions.lean) | [Restrict to the candidate level](BranchScaleVerdict.lean) to establish a definite existence question. The reverse bound [uses the exclusion task](BranchScaleNeed.lean) at every depth and transfers between representatives of the binary base. |
 | [Three returns](BranchScaleDecision.lean) | [One question](BranchScaleContrast.lean) separates the two thresholds even after closing under fixed sums. [Apply the two widths](BranchScaleWidths.lean) to the total allowance for decision as well as the earlier paired allowances. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L5487) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [First split](BranchHeightTop.lean) | Recover a leaf at height zero and both continuations at a successor. Transport between agreeing counts during the induction. [Zero](BranchHeightZero.lean) handles empty contexts. [One step](BranchHeightStep.lean) transports candidate agreement in both directions. |
+| [Local determination](BranchHeightLaw.lean) | [Both restricted contexts](BranchHeightSides.lean) are definite and respect agreement. The two equations hold for parent paths. Induction on the recovered count determines the test on every such context. |
+| [Definiteness](BranchHeightTest.lean) | At zero, [test one common candidate](BranchHeightCommon.lean) by excluding counterexamples on successful inputs. At a successor the selector tests the conjunction of both continuations on a single parent. |
+| [Height comparison](BranchHeightNormalize.lean) | Use the existing reduction to a single-parent question and the paired realization. [Restrict the requirement](BranchHeightPaths.lean) to a context without changing the input of the path. Enlarge both allowances together. |
+| [Least height](BranchHeightMinimum.lean) | The full record supplies an upper bound. The earlier finite minimum theorem uses the definite upward cut. A paired path attains the result. [Uniqueness](BranchHeightUnique.lean) compares the two proposed cuts. |
+| [Two branches](BranchHeightBalance.lean) | The [predecessor cut](BranchHeightCut.lean) applies to the same first parent on both sides. Compare the two actual least counts. [The task theorem](BranchHeightTask.lean) supplies both restricted minima for every parent. |
+| [Bit representation](BranchHeightReport.lean) | Obtain [two different first children](BranchHeightTags.lean) from the level index. [The corresponding task](BranchHeightBit.lean) is legal and always has an answer. An agreeing change of the returned reading gives the same tag at no extra height. |
+| [Three heights](BranchHeightThree.lean) | [Every definite bit](BranchHeightQuestion.lean) has an upward cut. [Existence and supplied checks](BranchHeightDefinite.lean) are definite. [Test all supplied candidates](BranchHeightAll.lean) using the selector on counterexamples and [take the least count](BranchHeightLeast.lean). |
+| [Expanded family comparison](BranchHeightFamilies.lean) | [Translate all three tasks](BranchHeightEqual.lean) by the same path equivalence. [The exclusions](BranchHeightRequire.lean) supply necessity and [one schedule](BranchHeightSupply.lean) supplies sufficiency. [Test the measured width](BranchHeightCover.lean) and [compare both readings](BranchHeightReturn.lean) of the allowances. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L5732) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -1094,3 +1103,50 @@ the uniform realization of these path rules, and the identification
 of the intended input and verifier. The example with one question
 does not equate the existence of a definite probe with an efficient
 implementation of that probe.
+
+## Primitive height and the cost boundary
+
+The new question comes from a discrepancy in the earlier path counts.
+A single question can be asked of a table formed by many joins. Does
+expanding a route into the original binary choices change the least
+total required by its output? The answer uses the exact equivalences
+for `direct`, `returnsViaPair` and `pathAt`. The last class permits
+the free reconstruction of a supplied table subject to the existing
+entry condition. The equivalence quantifies over the same final map.
+It is an existence statement and does not give a bound on building
+the replacement tree.
+
+The local equations in `branchLaw` only mention inputs, their marks,
+eligible candidates, agreement and the two child tests. Neither a
+cost functional nor a solution of these equations occurs in the
+datum. The proof supplies `canGive` and shows agreement of every
+solution with it on definite contexts. The height bound is a separate
+argument. It uses the full pattern construction and finite selection
+to prove that the cut is definite and inhabited. `clear` on the
+initial context is proved, as is closure under either answer at a
+parent. Empty contexts and tasks with no successful inputs are
+included. Correctness on a context restricts what has to be answered.
+It does not add knowledge of the input to the path.
+
+The three minima in `triple` are witnessed separately on the same
+legal task. For the first, the path can be chosen after the candidate
+is given. A verification relation accepting every supplied candidate
+for the same input would make a different demand. For existence the
+answer distinguishes the two cases of having and lacking an eligible
+candidate. For construction only success on solvable inputs is
+required. A single path answering every later request is compared
+separately.
+
+`byDepth` uses the total coordinate of an available schedule. It
+does not independently bound the number of questions in the expanded
+tree. For every collection of schedules the implication from checking
+to construction with this reading is equivalent to the implication
+from checking to existence with the earlier two allowances. For the
+schedule offering the full total and one question, equality holds
+after expansion and fails with the original two allowances. These
+results use the same datum and the same exclusion family. The
+alternative measurements of the input still give opposite answers.
+The proof does not assume that one of these measures of work is
+selected, or that every admissible sector has the local path
+description. Those are the remaining identifications. The inherited
+logical rules and the external proof-data boundary are unchanged.

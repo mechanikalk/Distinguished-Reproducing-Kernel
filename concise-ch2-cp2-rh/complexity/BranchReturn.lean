@@ -1,4 +1,4 @@
-import BranchScaleDecision
+import BranchHeightReturn
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -4311,6 +4311,84 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
            ∃ C, generated L C ∧ works t P verdictIn C
        let singleQuestion := fun t (B : X → X → X → Prop) =>
          ∀ n k h, B n k h ↔ rpow_at Q e o t n k ∧ SameRow Q h e
+       let direct := fun d R k W =>
+         ∀ P : X → (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+           (∀ i T, rc_count Q e o i → P i (fun _ => T)) →
+           (∀ i j A Y Z V, rc_count Q e o i → IntrinsicSum Q i e j →
+             level d R A → P i Y → P i Z →
+             (∀ F, binary d R F → (F A → equal (V F) (Y F)) ∧ (¬ F A → equal (V F) (Z F))) →
+             P j V) → P k W
+       let viaPair := fun d R (B : ((X → X → Prop) → Prop) → Prop) =>
+         ∃ W, cells d R W ∧ ∀ F, binary d R F →
+           SameViews Q (W F) ∧ (cross (paired (W F)) e e ↔ B F)
+       let returnsViaPair := fun d R h W =>
+         ∀ P : X → (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+           (∀ j T, rc_count Q e o j → P j (fun _ => T)) →
+           (∀ i j (B : ((X → X → Prop) → Prop) → Prop) Y Z V,
+             rc_count Q e o i → IntrinsicSum Q i e j →
+             (∀ F, binary d R F → B F ∨ ¬ B F) → viaPair d R B → P i Y → P i Z →
+             (∀ F, binary d R F → (B F → equal (V F) (Y F)) ∧ (¬ B F → equal (V F) (Z F))) →
+             P j V) → P h W
+       let top := fun d R i (W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∃ A Y Z, level d R A ∧ direct d R i Y ∧ direct d R i Z ∧
+           ∀ F, binary d R F → (F A → equal (W F) (Y F)) ∧ (¬ F A → equal (W F) (Z F))
+       let unanimous := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop)))
+           (C : (((X → X → Prop) → Prop) → Prop)) =>
+         ∃ A, level m S A ∧ ∀ F, binary d R F → C F → finds m S (V F) → V F A
+       let accepted := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop)))
+           (C : (((X → X → Prop) → Prop) → Prop)) (W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∀ F, binary d R F → C F → level m S (W F) ∧ (finds m S (V F) → V F (W F))
+       let canGive := fun d R m S V C k => ∃ W, direct d R k W ∧ accepted d R m S V C W
+       let yesSide := fun (C : (((X → X → Prop) → Prop) → Prop)) (A : X → X → Prop)
+           (F : (X → X → Prop) → Prop) => C F ∧ F A
+       let noSide := fun (C : (((X → X → Prop) → Prop) → Prop)) (A : X → X → Prop)
+           (F : (X → X → Prop) → Prop) => C F ∧ ¬ F A
+       let splitsAt := fun d R m S V C i A =>
+         canGive d R m S V (yesSide C A) i ∧ canGive d R m S V (noSide C A) i
+       let height := fun d R m S V C j => rc_count Q e o j ∧
+         ∀ k, rc_count Q e o k → (canGive d R m S V C k ↔ ¬ ro_less Q e o k j)
+       let allInputs := fun (_ : (X → X → Prop) → Prop) => Q e e
+       let branchLaw := fun d R m S V
+           (J : ((((X → X → Prop) → Prop) → Prop) → X → Prop)) =>
+         (∀ C, clear d R C → ∀ k, SameRow Q k o → (J C k ↔ unanimous d R m S V C)) ∧
+         ∀ C, clear d R C → ∀ i j, rc_count Q e o i → IntrinsicSum Q i e j →
+           (J C j ↔ ∃ A, level d R A ∧ J (yesSide C A) i ∧ J (noSide C A) i)
+       let tagTask := fun (U Z : X → X → Prop)
+           (B : (((X → X → Prop) → Prop) → Prop)) F A =>
+         (B F ∧ equal U A) ∨ (¬ B F ∧ equal Z A)
+       let reports := fun d R B k => ∃ Y, direct d R k Y ∧ reads d R Y B
+       let threshold := fun (H : X → Prop) i =>
+         rc_count Q e o i ∧ ∀ k, rc_count Q e o k → (H k ↔ ¬ ro_less Q e o k i)
+       let rangeTest := fun (H : X → Prop) d =>
+         (∀ k, rc_count Q e o k → H k ∨ ¬ H k) ∧
+         (∀ i j, rc_count Q e o i → rc_count Q e o j → ¬ ro_less Q e o j i → H i → H j) ∧ H d
+       let checkedAt := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) k =>
+         ∀ A, level m S A → reports d R (fun F => V F A) k
+       let answerable := fun d R m S V => canGive d R m S V allInputs
+       let existsAt := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) =>
+         reports d R (fun F => finds m S (V F))
+       let leastHeight := fun (H : X → Prop) d i =>
+         threshold H i ∧ H i ∧ ¬ ro_less Q e o d i ∧ ∀ j, threshold H j → SameRow Q i j
+       let triple := fun d R m S V i j k =>
+         leastHeight (checkedAt d R m S V) d i ∧ leastHeight (existsAt d R m S V) d j ∧
+         leastHeight (answerable d R m S V) d k
+       let byDepth := fun (H : X → (X → X → Prop) → X → (X → X → Prop) →
+           (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop)) → X → Prop)
+           d R m S V (B : X → X → Prop) =>
+         ∃ k h, rc_count Q e o k ∧ rc_count Q e o h ∧ B k h ∧ H d R m S V k
+       let coversDepth := fun t (B : X → X → X → Prop) =>
+         ∀ n d, rpow_at Q e o t n d →
+           ∃ k h, rc_count Q e o k ∧ rc_count Q e o h ∧ B n k h ∧ ¬ ro_less Q e o k d
+       let primitiveScale := fun t L => ∃ B, generated L B ∧ coversDepth t B
+       let coversWidth := fun t R L =>
+         ∃ B, generated L B ∧ ∀ n, rc_count Q e o n → ∃ d, inputSize t R n d ∧
+           ∃ k h, rc_count Q e o k ∧ rc_count Q e o h ∧ B n k h ∧ ¬ ro_less Q e o k d
+       let primitivePass := fun t L H =>
+         ∀ P, (∃ B, generated L B ∧ works t P (byDepth checkedAt) B) →
+           ∃ A, generated L A ∧ works t P (byDepth H) A
+       let primitiveSame := fun t L =>
+         ∀ P, (∃ B, generated L B ∧ works t P (byDepth answerable) B) ↔
+           ∃ A, generated L A ∧ works t P (byDepth checkedAt) A
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -4930,7 +5008,146 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
             ¬ passesDecisions t (computed (parentSize t R)) ∧
             ¬ passesFamilies t (computed (parentSize t R)) ∧
             passesDecisions t (computed (inputSize t R)) ∧
-            passesFamilies t (computed (inputSize t R)))) ∧
+            passesFamilies t (computed (inputSize t R))) ∧
+       (∀ d R A, level d R A → ∀ k W, direct d R k W →
+          (SameRow Q k o → ∃ T, ∀ F, binary d R F → equal (W F) T) ∧
+          ∀ i, rc_count Q e o i → IntrinsicSum Q i e k → top d R i W) ∧
+       (∀ d R, resolves d R → ∀ m S, SameViews Q S → ∀ pick, rule m pick →
+          ∀ V, legal d R m S V → ∀ C, clear d R C →
+            unanimous d R m S V C ∨ ¬ unanimous d R m S V C) ∧
+       (∀ t, IntrinsicSum Q e e t → ∃ U V, level t Q U ∧ level t Q V ∧ ¬ equal U V) ∧
+       (∀ d R A, level d R A → resolves d R → ∀ m S, (∃ U, level m S U) →
+          ∀ V, legal d R m S V → ∀ C, clear d R C → ∀ k, SameRow Q k o →
+            (canGive d R m S V C k ↔ unanimous d R m S V C)) ∧
+       (∀ d R U, level d R U → ∀ m S V, legal d R m S V →
+          ∀ C i j, rc_count Q e o i → IntrinsicSum Q i e j →
+            (canGive d R m S V C j ↔ finds d R (splitsAt d R m S V C i))) ∧
+       (∀ d R C, clear d R C →
+          (∀ A, level d R A → clear d R (yesSide C A) ∧ clear d R (noSide C A)) ∧
+          ∀ m S V i, stable (splitsAt d R m S V C i)) ∧
+       (∀ d R, SameViews Q R → resolves d R → ∀ take, rule d take →
+          ∀ m S, SameViews Q S → ∀ pick, rule m pick → ∀ V, legal d R m S V →
+          ∀ k, rc_count Q e o k → ∀ C, clear d R C →
+            canGive d R m S V C k ∨ ¬ canGive d R m S V C k) ∧
+       (∀ d R A, level d R A → resolves d R → ∀ m S, (∃ U, level m S U) → ∀ V, legal d R m S V →
+          branchLaw d R m S V (canGive d R m S V) ∧
+          ∀ J, branchLaw d R m S V J → ∀ C, clear d R C → ∀ k, rc_count Q e o k →
+            (J C k ↔ canGive d R m S V C k)) ∧
+       (∀ d R A, level d R A → ∀ k W,
+          (direct d R k W ↔ returnsViaPair d R k W) ∧
+          (direct d R k W ↔ pathAt d R k k W) ∧
+          (direct d R k W ↔ ∃ h, pathAt d R k h W)) ∧
+       (∀ d R A, level d R A → ∀ m S V C k,
+          (canGive d R m S V C k ↔ ∃ W, returnsViaPair d R k W ∧ accepted d R m S V C W) ∧
+          (canGive d R m S V C k ↔ ∃ h W, pathAt d R k h W ∧ accepted d R m S V C W) ∧
+          (∀ j, rc_count Q e o j → ¬ ro_less Q e o j k → canGive d R m S V C k → canGive d R m S V C j)) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          ∀ n d, rpow_at Q e o t n d → ∀ R, SameViews Q R →
+          ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S → ∀ V, legal d R m S V →
+          ∀ C, clear d R C → ∃ j, height d R m S V C j ∧ ¬ ro_less Q e o d j ∧
+            (∀ i, height d R m S V C i → SameRow Q j i) ∧
+            (∃ W, returnsViaPair d R j W ∧ accepted d R m S V C W) ∧
+            ∀ k h W, pathAt d R k h W → accepted d R m S V C W → ¬ ro_less Q e o k j) ∧
+       (∀ d R m S V C i j, height d R m S V C i → height d R m S V C j → SameRow Q i j) ∧
+       (∀ d R U, level d R U → ∀ m S V, legal d R m S V → ∀ C i j, rc_count Q e o i →
+          IntrinsicSum Q i e j → height d R m S V C j →
+          ∀ k, rc_count Q e o k → (finds d R (splitsAt d R m S V C k) ↔ ¬ ro_less Q e o k i)) ∧
+       (∀ d R U, level d R U → ∀ m S V, legal d R m S V → ∀ C i j, rc_count Q e o i →
+          IntrinsicSum Q i e j → height d R m S V C j →
+          (∀ A, level d R A → ∀ a b, height d R m S V (yesSide C A) a →
+            height d R m S V (noSide C A) b → ¬ ro_less Q e o a i ∨ ¬ ro_less Q e o b i) ∧
+          ∃ A, level d R A ∧ ∀ a b, height d R m S V (yesSide C A) a →
+            height d R m S V (noSide C A) b →
+              ¬ ro_less Q e o i a ∧ ¬ ro_less Q e o i b ∧ (SameRow Q a i ∨ SameRow Q b i)) ∧
+       (∀ t U Z, level t Q U → level t Q Z → ¬ equal U Z →
+          ∀ d R B, clear d R B →
+            legal d R t Q (tagTask U Z B) ∧
+            ∀ F, binary d R F → finds t Q (tagTask U Z B F) ∧
+              ∀ A, tagTask U Z B F A → (B F ↔ equal U A)) ∧
+       (∀ t U Z, level t Q U → level t Q Z → ¬ equal U Z →
+          ∀ d R A, level d R A → ∀ B, clear d R B → ∀ k,
+            (reports d R B k ↔ canGive d R t Q (tagTask U Z B) allInputs k) ∧
+            (reports d R B k ↔ ∃ Y, pathAt d R k k Y ∧ reads d R Y B)) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          ∀ n d, rpow_at Q e o t n d → ∀ R, SameViews Q R → ∀ B, clear d R B →
+            rangeTest (reports d R B) d) ∧
+       (∀ d R m S, SameViews Q S → ∀ pick, rule m pick → ∀ V, legal d R m S V →
+          clear d R (fun F => finds m S (V F)) ∧
+          ∀ A, level m S A → clear d R (fun F => V F A)) ∧
+       (∀ d R m S, SameViews Q S → ∀ pick, rule m pick → ∀ V, legal d R m S V →
+          (∀ A, level m S A → rangeTest (reports d R (fun F => V F A)) d) →
+            rangeTest (checkedAt d R m S V) d) ∧
+       (∀ H d, rc_count Q e o d → rangeTest H d →
+          ∃ i, threshold H i ∧ H i ∧ ¬ ro_less Q e o d i ∧ ∀ j, threshold H j → SameRow Q i j) ∧
+       (∀ d R A, level d R A → ∀ m S V k,
+          (checkedAt d R m S V k ↔ checksGiven d R m S k k V) ∧
+          (existsAt d R m S V k ↔ verdictAt d R m S k k V) ∧
+          (answerable d R m S V k ↔ solvesAt d R m S k k V) ∧
+          ∀ h, (checksGiven d R m S k h V → checkedAt d R m S V k) ∧
+            (verdictAt d R m S k h V → existsAt d R m S V k) ∧
+            (solvesAt d R m S k h V → answerable d R m S V k)) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          ∀ n d, rpow_at Q e o t n d → ∀ R, SameViews Q R →
+          ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S → ∀ V, legal d R m S V →
+            ∃ i j k, triple d R m S V i j k) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R → ∀ L,
+          (primitiveScale t L ↔ coversWidth t R L) ∧
+          (primitiveScale t L ↔ verdictScale t L)) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          ∀ B, coversDepth t B → ∀ P,
+            works t P (byDepth checkedAt) B ∧ works t P (byDepth existsAt) B ∧
+            works t P (byDepth answerable) B) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          works t exclusionFamily (byDepth checkedAt) oneBudget ∧
+          ∀ B, (works t exclusionFamily (byDepth existsAt) B → coversDepth t B) ∧
+            (works t exclusionFamily (byDepth answerable) B → coversDepth t (combinedBudget B oneBudget))) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          ∀ L, (primitiveSame t L ↔ primitiveScale t L) ∧
+            (primitivePass t L answerable ↔ primitiveScale t L) ∧
+            (primitivePass t L existsAt ↔ primitiveScale t L) ∧
+            ((∃ B, generated L B ∧ works t exclusionFamily (byDepth answerable) B) ↔ primitiveScale t L) ∧
+            ((∃ B, generated L B ∧ works t exclusionFamily (byDepth existsAt) B) ↔ primitiveScale t L) ∧
+            (primitiveScale t L → ∃ B, generated L B ∧ ∀ P,
+              works t P (byDepth checkedAt) B ∧ works t P (byDepth existsAt) B ∧
+              works t P (byDepth answerable) B)) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          ∀ n d, rpow_at Q e o t n d → ∀ R, SameViews Q R →
+          ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S → ∀ V, legal d R m S V →
+            (∃ i j k, triple d R m S V i j k) ∧
+            branchLaw d R m S V (canGive d R m S V) ∧
+            (∀ J, branchLaw d R m S V J → ∀ C, clear d R C → ∀ k, rc_count Q e o k →
+              (J C k ↔ canGive d R m S V C k)) ∧
+            clear d R allInputs ∧
+            ∀ C, clear d R C → ∃ j, height d R m S V C j ∧
+              (∀ k, height d R m S V C k → SameRow Q j k) ∧
+              (∃ W, returnsViaPair d R j W ∧ accepted d R m S V C W) ∧
+              (∀ k h W, pathAt d R k h W → accepted d R m S V C W → ¬ ro_less Q e o k j) ∧
+              (SameRow Q j o ↔ unanimous d R m S V C) ∧
+              ∀ i, rc_count Q e o i → IntrinsicSum Q i e j →
+                (∀ A, level d R A → ∃ b c, height d R m S V (yesSide C A) b ∧
+                  height d R m S V (noSide C A) c ∧ (¬ ro_less Q e o b i ∨ ¬ ro_less Q e o c i)) ∧
+                ∃ A b c, level d R A ∧ height d R m S V (yesSide C A) b ∧
+                  height d R m S V (noSide C A) c ∧ ¬ ro_less Q e o i b ∧ ¬ ro_less Q e o i c ∧
+                    (SameRow Q b i ∨ SameRow Q c i)) ∧
+       (∃ t, IntrinsicSum Q e e t ∧
+          (∀ n d, rpow_at Q e o t n d → ∀ R, SameViews Q R →
+            ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S → ∀ V, legal d R m S V →
+              (∃ i j k, triple d R m S V i j k) ∧
+              branchLaw d R m S V (canGive d R m S V) ∧
+              (∀ J, branchLaw d R m S V J → ∀ C, clear d R C → ∀ k, rc_count Q e o k →
+                (J C k ↔ canGive d R m S V C k)) ∧
+              ∀ C, clear d R C → ∃ j, height d R m S V C j ∧
+                (∃ W, returnsViaPair d R j W ∧ accepted d R m S V C W) ∧
+                (∀ k h W, pathAt d R k h W → accepted d R m S V C W → ¬ ro_less Q e o k j) ∧
+                (SameRow Q j o ↔ unanimous d R m S V C)) ∧
+          (∀ R, SameViews Q R → ∀ L,
+            (primitiveSame t L ↔ coversWidth t R L) ∧
+            (primitivePass t L answerable ↔ coversWidth t R L) ∧
+            (primitivePass t L existsAt ↔ coversWidth t R L) ∧
+            (primitiveSame t L ↔ passesDecisions t L)) ∧
+          primitiveSame t (singleQuestion t) ∧ ¬ sameFamilies t (singleQuestion t) ∧
+          ∀ R, SameViews Q R →
+            ¬ primitiveSame t (computed (parentSize t R)) ∧ primitiveSame t (computed (inputSize t R)))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -5479,7 +5696,35 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
       branch_scale_decisions w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_scale_contrast w,
       branch_scale_widths w ee,
-      branch_scale_decision w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
+      branch_scale_decision w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_height_top w,
+      branch_height_common Q e o ee,
+      branch_height_tags w ee,
+      branch_height_zero w,
+      branch_height_step w,
+      branch_height_sides Q e o,
+      branch_height_test w ee,
+      branch_height_law w,
+      branch_height_normalize w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_height_paths w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_height_minimum w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_height_unique w,
+      branch_height_cut w,
+      branch_height_balance w,
+      branch_height_bit w ee,
+      branch_height_report w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_height_question w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_height_definite Q e o ee,
+      branch_height_all Q e o,
+      branch_height_least w,
+      branch_height_equal w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_height_three w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_height_cover w ee,
+      branch_height_supply w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_height_require w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_height_families w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_height_task w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_height_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -9774,6 +10019,84 @@ theorem complexity_model :
            ∃ C, generated L C ∧ works t P verdictIn C
        let singleQuestion := fun t (B : X → X → X → Prop) =>
          ∀ n k h, B n k h ↔ rpow_at Q e o t n k ∧ SameRow Q h e
+       let direct := fun d R k W =>
+         ∀ P : X → (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+           (∀ i T, rc_count Q e o i → P i (fun _ => T)) →
+           (∀ i j A Y Z V, rc_count Q e o i → IntrinsicSum Q i e j →
+             level d R A → P i Y → P i Z →
+             (∀ F, binary d R F → (F A → equal (V F) (Y F)) ∧ (¬ F A → equal (V F) (Z F))) →
+             P j V) → P k W
+       let viaPair := fun d R (B : ((X → X → Prop) → Prop) → Prop) =>
+         ∃ W, cells d R W ∧ ∀ F, binary d R F →
+           SameViews Q (W F) ∧ (cross (paired (W F)) e e ↔ B F)
+       let returnsViaPair := fun d R h W =>
+         ∀ P : X → (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+           (∀ j T, rc_count Q e o j → P j (fun _ => T)) →
+           (∀ i j (B : ((X → X → Prop) → Prop) → Prop) Y Z V,
+             rc_count Q e o i → IntrinsicSum Q i e j →
+             (∀ F, binary d R F → B F ∨ ¬ B F) → viaPair d R B → P i Y → P i Z →
+             (∀ F, binary d R F → (B F → equal (V F) (Y F)) ∧ (¬ B F → equal (V F) (Z F))) →
+             P j V) → P h W
+       let top := fun d R i (W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∃ A Y Z, level d R A ∧ direct d R i Y ∧ direct d R i Z ∧
+           ∀ F, binary d R F → (F A → equal (W F) (Y F)) ∧ (¬ F A → equal (W F) (Z F))
+       let unanimous := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop)))
+           (C : (((X → X → Prop) → Prop) → Prop)) =>
+         ∃ A, level m S A ∧ ∀ F, binary d R F → C F → finds m S (V F) → V F A
+       let accepted := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop)))
+           (C : (((X → X → Prop) → Prop) → Prop)) (W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∀ F, binary d R F → C F → level m S (W F) ∧ (finds m S (V F) → V F (W F))
+       let canGive := fun d R m S V C k => ∃ W, direct d R k W ∧ accepted d R m S V C W
+       let yesSide := fun (C : (((X → X → Prop) → Prop) → Prop)) (A : X → X → Prop)
+           (F : (X → X → Prop) → Prop) => C F ∧ F A
+       let noSide := fun (C : (((X → X → Prop) → Prop) → Prop)) (A : X → X → Prop)
+           (F : (X → X → Prop) → Prop) => C F ∧ ¬ F A
+       let splitsAt := fun d R m S V C i A =>
+         canGive d R m S V (yesSide C A) i ∧ canGive d R m S V (noSide C A) i
+       let height := fun d R m S V C j => rc_count Q e o j ∧
+         ∀ k, rc_count Q e o k → (canGive d R m S V C k ↔ ¬ ro_less Q e o k j)
+       let allInputs := fun (_ : (X → X → Prop) → Prop) => Q e e
+       let branchLaw := fun d R m S V
+           (J : ((((X → X → Prop) → Prop) → Prop) → X → Prop)) =>
+         (∀ C, clear d R C → ∀ k, SameRow Q k o → (J C k ↔ unanimous d R m S V C)) ∧
+         ∀ C, clear d R C → ∀ i j, rc_count Q e o i → IntrinsicSum Q i e j →
+           (J C j ↔ ∃ A, level d R A ∧ J (yesSide C A) i ∧ J (noSide C A) i)
+       let tagTask := fun (U Z : X → X → Prop)
+           (B : (((X → X → Prop) → Prop) → Prop)) F A =>
+         (B F ∧ equal U A) ∨ (¬ B F ∧ equal Z A)
+       let reports := fun d R B k => ∃ Y, direct d R k Y ∧ reads d R Y B
+       let threshold := fun (H : X → Prop) i =>
+         rc_count Q e o i ∧ ∀ k, rc_count Q e o k → (H k ↔ ¬ ro_less Q e o k i)
+       let rangeTest := fun (H : X → Prop) d =>
+         (∀ k, rc_count Q e o k → H k ∨ ¬ H k) ∧
+         (∀ i j, rc_count Q e o i → rc_count Q e o j → ¬ ro_less Q e o j i → H i → H j) ∧ H d
+       let checkedAt := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) k =>
+         ∀ A, level m S A → reports d R (fun F => V F A) k
+       let answerable := fun d R m S V => canGive d R m S V allInputs
+       let existsAt := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) =>
+         reports d R (fun F => finds m S (V F))
+       let leastHeight := fun (H : X → Prop) d i =>
+         threshold H i ∧ H i ∧ ¬ ro_less Q e o d i ∧ ∀ j, threshold H j → SameRow Q i j
+       let triple := fun d R m S V i j k =>
+         leastHeight (checkedAt d R m S V) d i ∧ leastHeight (existsAt d R m S V) d j ∧
+         leastHeight (answerable d R m S V) d k
+       let byDepth := fun (H : X → (X → X → Prop) → X → (X → X → Prop) →
+           (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop)) → X → Prop)
+           d R m S V (B : X → X → Prop) =>
+         ∃ k h, rc_count Q e o k ∧ rc_count Q e o h ∧ B k h ∧ H d R m S V k
+       let coversDepth := fun t (B : X → X → X → Prop) =>
+         ∀ n d, rpow_at Q e o t n d →
+           ∃ k h, rc_count Q e o k ∧ rc_count Q e o h ∧ B n k h ∧ ¬ ro_less Q e o k d
+       let primitiveScale := fun t L => ∃ B, generated L B ∧ coversDepth t B
+       let coversWidth := fun t R L =>
+         ∃ B, generated L B ∧ ∀ n, rc_count Q e o n → ∃ d, inputSize t R n d ∧
+           ∃ k h, rc_count Q e o k ∧ rc_count Q e o h ∧ B n k h ∧ ¬ ro_less Q e o k d
+       let primitivePass := fun t L H =>
+         ∀ P, (∃ B, generated L B ∧ works t P (byDepth checkedAt) B) →
+           ∃ A, generated L A ∧ works t P (byDepth H) A
+       let primitiveSame := fun t L =>
+         ∀ P, (∃ B, generated L B ∧ works t P (byDepth answerable) B) ↔
+           ∃ A, generated L A ∧ works t P (byDepth checkedAt) A
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -10393,7 +10716,146 @@ theorem complexity_model :
             ¬ passesDecisions t (computed (parentSize t R)) ∧
             ¬ passesFamilies t (computed (parentSize t R)) ∧
             passesDecisions t (computed (inputSize t R)) ∧
-            passesFamilies t (computed (inputSize t R)))) ∧
+            passesFamilies t (computed (inputSize t R))) ∧
+       (∀ d R A, level d R A → ∀ k W, direct d R k W →
+          (SameRow Q k o → ∃ T, ∀ F, binary d R F → equal (W F) T) ∧
+          ∀ i, rc_count Q e o i → IntrinsicSum Q i e k → top d R i W) ∧
+       (∀ d R, resolves d R → ∀ m S, SameViews Q S → ∀ pick, rule m pick →
+          ∀ V, legal d R m S V → ∀ C, clear d R C →
+            unanimous d R m S V C ∨ ¬ unanimous d R m S V C) ∧
+       (∀ t, IntrinsicSum Q e e t → ∃ U V, level t Q U ∧ level t Q V ∧ ¬ equal U V) ∧
+       (∀ d R A, level d R A → resolves d R → ∀ m S, (∃ U, level m S U) →
+          ∀ V, legal d R m S V → ∀ C, clear d R C → ∀ k, SameRow Q k o →
+            (canGive d R m S V C k ↔ unanimous d R m S V C)) ∧
+       (∀ d R U, level d R U → ∀ m S V, legal d R m S V →
+          ∀ C i j, rc_count Q e o i → IntrinsicSum Q i e j →
+            (canGive d R m S V C j ↔ finds d R (splitsAt d R m S V C i))) ∧
+       (∀ d R C, clear d R C →
+          (∀ A, level d R A → clear d R (yesSide C A) ∧ clear d R (noSide C A)) ∧
+          ∀ m S V i, stable (splitsAt d R m S V C i)) ∧
+       (∀ d R, SameViews Q R → resolves d R → ∀ take, rule d take →
+          ∀ m S, SameViews Q S → ∀ pick, rule m pick → ∀ V, legal d R m S V →
+          ∀ k, rc_count Q e o k → ∀ C, clear d R C →
+            canGive d R m S V C k ∨ ¬ canGive d R m S V C k) ∧
+       (∀ d R A, level d R A → resolves d R → ∀ m S, (∃ U, level m S U) → ∀ V, legal d R m S V →
+          branchLaw d R m S V (canGive d R m S V) ∧
+          ∀ J, branchLaw d R m S V J → ∀ C, clear d R C → ∀ k, rc_count Q e o k →
+            (J C k ↔ canGive d R m S V C k)) ∧
+       (∀ d R A, level d R A → ∀ k W,
+          (direct d R k W ↔ returnsViaPair d R k W) ∧
+          (direct d R k W ↔ pathAt d R k k W) ∧
+          (direct d R k W ↔ ∃ h, pathAt d R k h W)) ∧
+       (∀ d R A, level d R A → ∀ m S V C k,
+          (canGive d R m S V C k ↔ ∃ W, returnsViaPair d R k W ∧ accepted d R m S V C W) ∧
+          (canGive d R m S V C k ↔ ∃ h W, pathAt d R k h W ∧ accepted d R m S V C W) ∧
+          (∀ j, rc_count Q e o j → ¬ ro_less Q e o j k → canGive d R m S V C k → canGive d R m S V C j)) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          ∀ n d, rpow_at Q e o t n d → ∀ R, SameViews Q R →
+          ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S → ∀ V, legal d R m S V →
+          ∀ C, clear d R C → ∃ j, height d R m S V C j ∧ ¬ ro_less Q e o d j ∧
+            (∀ i, height d R m S V C i → SameRow Q j i) ∧
+            (∃ W, returnsViaPair d R j W ∧ accepted d R m S V C W) ∧
+            ∀ k h W, pathAt d R k h W → accepted d R m S V C W → ¬ ro_less Q e o k j) ∧
+       (∀ d R m S V C i j, height d R m S V C i → height d R m S V C j → SameRow Q i j) ∧
+       (∀ d R U, level d R U → ∀ m S V, legal d R m S V → ∀ C i j, rc_count Q e o i →
+          IntrinsicSum Q i e j → height d R m S V C j →
+          ∀ k, rc_count Q e o k → (finds d R (splitsAt d R m S V C k) ↔ ¬ ro_less Q e o k i)) ∧
+       (∀ d R U, level d R U → ∀ m S V, legal d R m S V → ∀ C i j, rc_count Q e o i →
+          IntrinsicSum Q i e j → height d R m S V C j →
+          (∀ A, level d R A → ∀ a b, height d R m S V (yesSide C A) a →
+            height d R m S V (noSide C A) b → ¬ ro_less Q e o a i ∨ ¬ ro_less Q e o b i) ∧
+          ∃ A, level d R A ∧ ∀ a b, height d R m S V (yesSide C A) a →
+            height d R m S V (noSide C A) b →
+              ¬ ro_less Q e o i a ∧ ¬ ro_less Q e o i b ∧ (SameRow Q a i ∨ SameRow Q b i)) ∧
+       (∀ t U Z, level t Q U → level t Q Z → ¬ equal U Z →
+          ∀ d R B, clear d R B →
+            legal d R t Q (tagTask U Z B) ∧
+            ∀ F, binary d R F → finds t Q (tagTask U Z B F) ∧
+              ∀ A, tagTask U Z B F A → (B F ↔ equal U A)) ∧
+       (∀ t U Z, level t Q U → level t Q Z → ¬ equal U Z →
+          ∀ d R A, level d R A → ∀ B, clear d R B → ∀ k,
+            (reports d R B k ↔ canGive d R t Q (tagTask U Z B) allInputs k) ∧
+            (reports d R B k ↔ ∃ Y, pathAt d R k k Y ∧ reads d R Y B)) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          ∀ n d, rpow_at Q e o t n d → ∀ R, SameViews Q R → ∀ B, clear d R B →
+            rangeTest (reports d R B) d) ∧
+       (∀ d R m S, SameViews Q S → ∀ pick, rule m pick → ∀ V, legal d R m S V →
+          clear d R (fun F => finds m S (V F)) ∧
+          ∀ A, level m S A → clear d R (fun F => V F A)) ∧
+       (∀ d R m S, SameViews Q S → ∀ pick, rule m pick → ∀ V, legal d R m S V →
+          (∀ A, level m S A → rangeTest (reports d R (fun F => V F A)) d) →
+            rangeTest (checkedAt d R m S V) d) ∧
+       (∀ H d, rc_count Q e o d → rangeTest H d →
+          ∃ i, threshold H i ∧ H i ∧ ¬ ro_less Q e o d i ∧ ∀ j, threshold H j → SameRow Q i j) ∧
+       (∀ d R A, level d R A → ∀ m S V k,
+          (checkedAt d R m S V k ↔ checksGiven d R m S k k V) ∧
+          (existsAt d R m S V k ↔ verdictAt d R m S k k V) ∧
+          (answerable d R m S V k ↔ solvesAt d R m S k k V) ∧
+          ∀ h, (checksGiven d R m S k h V → checkedAt d R m S V k) ∧
+            (verdictAt d R m S k h V → existsAt d R m S V k) ∧
+            (solvesAt d R m S k h V → answerable d R m S V k)) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          ∀ n d, rpow_at Q e o t n d → ∀ R, SameViews Q R →
+          ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S → ∀ V, legal d R m S V →
+            ∃ i j k, triple d R m S V i j k) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R → ∀ L,
+          (primitiveScale t L ↔ coversWidth t R L) ∧
+          (primitiveScale t L ↔ verdictScale t L)) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          ∀ B, coversDepth t B → ∀ P,
+            works t P (byDepth checkedAt) B ∧ works t P (byDepth existsAt) B ∧
+            works t P (byDepth answerable) B) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          works t exclusionFamily (byDepth checkedAt) oneBudget ∧
+          ∀ B, (works t exclusionFamily (byDepth existsAt) B → coversDepth t B) ∧
+            (works t exclusionFamily (byDepth answerable) B → coversDepth t (combinedBudget B oneBudget))) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          ∀ L, (primitiveSame t L ↔ primitiveScale t L) ∧
+            (primitivePass t L answerable ↔ primitiveScale t L) ∧
+            (primitivePass t L existsAt ↔ primitiveScale t L) ∧
+            ((∃ B, generated L B ∧ works t exclusionFamily (byDepth answerable) B) ↔ primitiveScale t L) ∧
+            ((∃ B, generated L B ∧ works t exclusionFamily (byDepth existsAt) B) ↔ primitiveScale t L) ∧
+            (primitiveScale t L → ∃ B, generated L B ∧ ∀ P,
+              works t P (byDepth checkedAt) B ∧ works t P (byDepth existsAt) B ∧
+              works t P (byDepth answerable) B)) ∧
+       (∀ t, IntrinsicSum Q e e t → rates t → ∀ choose, selects t choose →
+          ∀ n d, rpow_at Q e o t n d → ∀ R, SameViews Q R →
+          ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S → ∀ V, legal d R m S V →
+            (∃ i j k, triple d R m S V i j k) ∧
+            branchLaw d R m S V (canGive d R m S V) ∧
+            (∀ J, branchLaw d R m S V J → ∀ C, clear d R C → ∀ k, rc_count Q e o k →
+              (J C k ↔ canGive d R m S V C k)) ∧
+            clear d R allInputs ∧
+            ∀ C, clear d R C → ∃ j, height d R m S V C j ∧
+              (∀ k, height d R m S V C k → SameRow Q j k) ∧
+              (∃ W, returnsViaPair d R j W ∧ accepted d R m S V C W) ∧
+              (∀ k h W, pathAt d R k h W → accepted d R m S V C W → ¬ ro_less Q e o k j) ∧
+              (SameRow Q j o ↔ unanimous d R m S V C) ∧
+              ∀ i, rc_count Q e o i → IntrinsicSum Q i e j →
+                (∀ A, level d R A → ∃ b c, height d R m S V (yesSide C A) b ∧
+                  height d R m S V (noSide C A) c ∧ (¬ ro_less Q e o b i ∨ ¬ ro_less Q e o c i)) ∧
+                ∃ A b c, level d R A ∧ height d R m S V (yesSide C A) b ∧
+                  height d R m S V (noSide C A) c ∧ ¬ ro_less Q e o i b ∧ ¬ ro_less Q e o i c ∧
+                    (SameRow Q b i ∨ SameRow Q c i)) ∧
+       (∃ t, IntrinsicSum Q e e t ∧
+          (∀ n d, rpow_at Q e o t n d → ∀ R, SameViews Q R →
+            ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S → ∀ V, legal d R m S V →
+              (∃ i j k, triple d R m S V i j k) ∧
+              branchLaw d R m S V (canGive d R m S V) ∧
+              (∀ J, branchLaw d R m S V J → ∀ C, clear d R C → ∀ k, rc_count Q e o k →
+                (J C k ↔ canGive d R m S V C k)) ∧
+              ∀ C, clear d R C → ∃ j, height d R m S V C j ∧
+                (∃ W, returnsViaPair d R j W ∧ accepted d R m S V C W) ∧
+                (∀ k h W, pathAt d R k h W → accepted d R m S V C W → ¬ ro_less Q e o k j) ∧
+                (SameRow Q j o ↔ unanimous d R m S V C)) ∧
+          (∀ R, SameViews Q R → ∀ L,
+            (primitiveSame t L ↔ coversWidth t R L) ∧
+            (primitivePass t L answerable ↔ coversWidth t R L) ∧
+            (primitivePass t L existsAt ↔ coversWidth t R L) ∧
+            (primitiveSame t L ↔ passesDecisions t L)) ∧
+          primitiveSame t (singleQuestion t) ∧ ¬ sameFamilies t (singleQuestion t) ∧
+          ∀ R, SameViews Q R →
+            ¬ primitiveSame t (computed (parentSize t R)) ∧ primitiveSame t (computed (inputSize t R)))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧

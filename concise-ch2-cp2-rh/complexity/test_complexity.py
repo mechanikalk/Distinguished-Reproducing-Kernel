@@ -1641,6 +1641,76 @@ class Boundary(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Changed conclusion"):
                     check.validate(self.change(root, 2, changed), self.args, self.names)
 
+    def test_zero_and_successor_are_derived_from_the_path(self):
+        for rule in ("branch_count_row", "rc_injective", "roc_live"):
+            self.check_missing_link("branch_height_top", rule)
+        for name in ("branch_height_zero", "branch_height_step"):
+            for rule in ("branch_height_top", "branch_change"):
+                self.check_missing_link(name, rule)
+        for rule in ("branch_height_zero", "branch_height_step", "branch_height_sides", "rc_induct"):
+            self.check_missing_link("branch_height_law", rule)
+        for name in ("branch_height_law", "branch_height_balance"):
+            used = check.lock.closure(self.data, check.NS + name)
+            for rule in ("branch_fresh_total", "branch_rate_return", "branch_height_minimum",
+                         "branch_height_bit", "branch_height_families", "branch_fiber_rates"):
+                self.assertNotIn(check.NS + rule, used)
+
+    def test_attainment_and_the_two_sides_of_a_minimum(self):
+        for rule in ("branch_fiber_boolean", "branch_fiber_restrict"):
+            self.check_missing_link("branch_height_common", rule)
+        for rule in ("branch_height_common", "branch_height_step", "branch_height_sides"):
+            self.check_missing_link("branch_height_test", rule)
+        for rule in ("branch_fresh_total", "branch_run_scan", "branch_fresh_stock"):
+            self.check_missing_link("branch_height_normalize", rule)
+        for rule in ("branch_height_paths", "branch_height_test", "branch_span_least",
+                     "branch_fiber_universal", "branch_scale_record", "branch_local_resolve"):
+            self.check_missing_link("branch_height_minimum", rule)
+        self.check_missing_link("branch_height_cut", "branch_height_step")
+        self.check_missing_link("branch_height_balance", "branch_height_cut")
+        for rule in ("branch_height_balance", "branch_height_unique", "branch_height_minimum",
+                     "branch_height_law", "branch_height_three"):
+            self.check_missing_link("branch_height_task", rule)
+
+    def test_all_three_heights_use_recovered_bits(self):
+        self.check_missing_link("branch_height_tags", "branch_index_level")
+        self.check_missing_link("branch_height_bit", "branch_table_test")
+        for rule in ("branch_height_bit", "branch_fiber_post", "branch_height_normalize"):
+            self.check_missing_link("branch_height_report", rule)
+        for rule in ("branch_height_tags", "branch_height_report", "branch_height_test"):
+            self.check_missing_link("branch_height_question", rule)
+        for rule in ("branch_height_question", "branch_height_all", "branch_height_least",
+                     "branch_height_definite", "branch_height_minimum"):
+            self.check_missing_link("branch_height_three", rule)
+
+    def test_expanded_height_uses_the_full_input_width(self):
+        self.check_missing_link("branch_height_equal", "branch_height_normalize")
+        self.check_missing_link("branch_height_cover", "branch_scale_measure")
+        self.check_missing_link("branch_height_supply", "branch_height_three")
+        for rule in ("branch_scale_need", "branch_scale_check", "branch_span_choice",
+                     "branch_height_equal"):
+            self.check_missing_link("branch_height_require", rule)
+        for rule in ("branch_height_supply", "branch_height_require"):
+            self.check_missing_link("branch_height_families", rule)
+        for rule in ("branch_rate_return", "branch_height_families", "branch_height_cover",
+                     "branch_scale_contrast", "branch_scale_widths", "branch_height_task"):
+            self.check_missing_link("branch_height_return", rule)
+        self.check_missing_link("complexity_return", "branch_height_return")
+
+    def test_height_equations_and_family_tests_are_locked(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"branchLaw\s+d\s+R\s+m\s+S\s+V\s+\(canGive",
+                            r"J\s+C\s+k\s+↔\s+canGive\s+d\s+R\s+m\s+S\s+V\s+C\s+k",
+                            r"returnsViaPair\s+d\s+R\s+j\s+W\s+∧\s+accepted",
+                            r"triple\s+d\s+R\s+m\s+S\s+V\s+i\s+j\s+k",
+                            r"primitivePass\s+t\s+L\s+answerable\s+↔\s+coversWidth",
+                            r"primitivePass\s+t\s+L\s+existsAt\s+↔\s+coversWidth",
+                            r"primitiveSame\s+t\s+L\s+↔\s+passesDecisions",
+                            r"primitiveSame\s+t\s+\(singleQuestion\s+t\)"):
+                changed, count = re.subn(pattern, r"False → \g<0>", self.data[root][2], count=1)
+                self.assertEqual(count, 1)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

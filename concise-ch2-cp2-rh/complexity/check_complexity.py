@@ -162,7 +162,17 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchScaleReturn", "BranchScalePrefix", "BranchScaleFold",
     "BranchScaleReading", "BranchScaleVerdict", "BranchScaleNeed",
     "BranchScaleDecisions", "BranchScaleContrast", "BranchScaleWidths",
-    "BranchScaleDecision", "BranchReturn")]
+    "BranchScaleDecision",
+    "BranchHeightTop", "BranchHeightCommon", "BranchHeightTags",
+    "BranchHeightZero", "BranchHeightStep", "BranchHeightSides",
+    "BranchHeightTest", "BranchHeightLaw", "BranchHeightNormalize",
+    "BranchHeightPaths", "BranchHeightMinimum", "BranchHeightUnique",
+    "BranchHeightCut", "BranchHeightBalance", "BranchHeightBit",
+    "BranchHeightReport", "BranchHeightQuestion", "BranchHeightDefinite",
+    "BranchHeightAll", "BranchHeightLeast", "BranchHeightEqual",
+    "BranchHeightThree", "BranchHeightCover", "BranchHeightSupply",
+    "BranchHeightRequire", "BranchHeightFamilies", "BranchHeightTask",
+    "BranchHeightReturn", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -319,6 +329,16 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_scale_reading", "branch_scale_verdict", "branch_scale_need",
           "branch_scale_decisions", "branch_scale_contrast", "branch_scale_widths",
           "branch_scale_decision",
+          "branch_height_top", "branch_height_common", "branch_height_tags",
+          "branch_height_zero", "branch_height_step", "branch_height_sides",
+          "branch_height_test", "branch_height_law", "branch_height_normalize",
+          "branch_height_paths", "branch_height_minimum", "branch_height_unique",
+          "branch_height_cut", "branch_height_balance", "branch_height_bit",
+          "branch_height_report", "branch_height_question", "branch_height_definite",
+          "branch_height_all", "branch_height_least", "branch_height_equal",
+          "branch_height_three", "branch_height_cover", "branch_height_supply",
+          "branch_height_require", "branch_height_families", "branch_height_task",
+          "branch_height_return",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -333,8 +353,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "0f9a24f848c6e92dd5158cebed45c3d15ce104df42534887a6eced1031870559",
-    MODEL: "6e46746f12ba045e5a8d5f0dc1f1b8de340b0109d193e39af9c117de734fde5d",
+    ENTRY: "0ceec11111a5761bbe5731732b8fbf05a18aa85a0542de5b94d40d5fc4b0143d",
+    MODEL: "990f4eb902c99363e29d4d2d901122dcffe81a5160e9fa46075356e33f1fd2ee",
 }
 
 
@@ -600,7 +620,35 @@ def driver(stage):
             n == `{NS}branch_scale_decisions ||
             n == `{NS}branch_scale_contrast ||
             n == `{NS}branch_scale_widths ||
-            n == `{NS}branch_scale_decision then
+            n == `{NS}branch_scale_decision ||
+            n == `{NS}branch_height_top ||
+            n == `{NS}branch_height_common ||
+            n == `{NS}branch_height_tags ||
+            n == `{NS}branch_height_zero ||
+            n == `{NS}branch_height_step ||
+            n == `{NS}branch_height_sides ||
+            n == `{NS}branch_height_test ||
+            n == `{NS}branch_height_law ||
+            n == `{NS}branch_height_normalize ||
+            n == `{NS}branch_height_paths ||
+            n == `{NS}branch_height_minimum ||
+            n == `{NS}branch_height_unique ||
+            n == `{NS}branch_height_cut ||
+            n == `{NS}branch_height_balance ||
+            n == `{NS}branch_height_bit ||
+            n == `{NS}branch_height_report ||
+            n == `{NS}branch_height_question ||
+            n == `{NS}branch_height_definite ||
+            n == `{NS}branch_height_all ||
+            n == `{NS}branch_height_least ||
+            n == `{NS}branch_height_equal ||
+            n == `{NS}branch_height_three ||
+            n == `{NS}branch_height_cover ||
+            n == `{NS}branch_height_supply ||
+            n == `{NS}branch_height_require ||
+            n == `{NS}branch_height_families ||
+            n == `{NS}branch_height_task ||
+            n == `{NS}branch_height_return then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -1644,7 +1692,61 @@ def validate(data, args, names):
         "branch_scale_decision": {"branch_rate_return", "branch_scale_decisions", "branch_scale_later",
                                   "branch_scale_contrast", "branch_scale_widths", "branch_scale_separate",
                                   "branch_scale_whole"},
-        "complexity_return": {"branch_scale_encode", "branch_scale_record", "branch_scale_rise",
+        "branch_height_top": {"branch_count_row", "rc_injective", "roc_live"},
+        "branch_height_common": {"branch_fiber_restrict", "branch_fiber_boolean"},
+        "branch_height_tags": {"branch_index_level", "ro_strict"},
+        "branch_height_zero": {"branch_height_top", "branch_change"},
+        "branch_height_step": {"branch_change", "branch_height_top"},
+        "branch_height_test": {"branch_height_zero", "branch_height_common", "branch_height_sides",
+                               "branch_height_step", "rc_induct"},
+        "branch_height_law": {"branch_height_zero", "branch_height_step", "branch_height_sides",
+                              "rc_induct"},
+        "branch_height_normalize": {"branch_fresh_total", "branch_run_scan", "branch_local_relax",
+                                    "branch_run_bound", "branch_fresh_include", "branch_fresh_stock"},
+        "branch_height_paths": {"branch_height_normalize", "branch_slot_pad"},
+        "branch_height_minimum": {"branch_power_cancel", "rpow_total", "branch_span_archive",
+                                  "branch_local_resolve", "branch_height_paths", "branch_height_test",
+                                  "branch_scale_record", "branch_fiber_universal", "branch_span_least"},
+        "branch_height_unique": {"ro_total", "ro_strict"},
+        "branch_height_cut": {"branch_prefix_order", "branch_height_step"},
+        "branch_height_balance": {"branch_height_cut", "branch_bounds"},
+        "branch_height_bit": {"branch_table_test"},
+        "branch_height_report": {"branch_height_bit", "branch_height_normalize", "branch_fiber_post",
+                                 "branch_change"},
+        "branch_height_question": {"branch_power_cancel", "rpow_total", "branch_span_archive",
+                                   "branch_local_resolve", "branch_height_tags", "branch_height_report",
+                                   "branch_height_bit", "branch_height_test", "branch_height_paths",
+                                   "branch_height_minimum"},
+        "branch_height_definite": {"branch_fiber_restrict", "branch_fiber_boolean"},
+        "branch_height_all": {"branch_change"},
+        "branch_height_least": {"branch_span_least", "branch_bounds"},
+        "branch_height_equal": {"branch_height_normalize"},
+        "branch_height_three": {"branch_power_cancel", "branch_height_definite", "branch_height_question",
+                                "branch_height_least", "branch_height_all", "branch_height_minimum",
+                                "branch_bounds"},
+        "branch_height_cover": {"rpow_total", "branch_scale_measure", "branch_lower"},
+        "branch_height_supply": {"branch_height_three", "branch_scale_widen", "branch_power_cancel"},
+        "branch_height_require": {"branch_height_equal", "branch_scale_check", "branch_scale_need",
+                                  "rpow_total", "branch_span_choice", "branch_prefix_order"},
+        "branch_height_families": {"branch_height_require", "branch_height_supply"},
+        "branch_height_task": {"branch_power_cancel", "rpow_total", "branch_span_archive",
+                               "branch_local_resolve", "branch_height_law", "branch_height_minimum",
+                               "branch_height_three", "branch_height_unique", "branch_bounds",
+                               "branch_height_sides", "branch_height_balance"},
+        "branch_height_return": {"branch_rate_return", "branch_height_families", "branch_scale_decisions",
+                                 "branch_height_cover", "branch_scale_contrast", "branch_height_task",
+                                 "branch_scale_widths"},
+        "complexity_return": {"branch_height_top", "branch_height_common", "branch_height_tags",
+                              "branch_height_zero", "branch_height_step", "branch_height_sides",
+                              "branch_height_test", "branch_height_law", "branch_height_normalize",
+                              "branch_height_paths", "branch_height_minimum", "branch_height_unique",
+                              "branch_height_cut", "branch_height_balance", "branch_height_bit",
+                              "branch_height_report", "branch_height_question", "branch_height_definite",
+                              "branch_height_all", "branch_height_least", "branch_height_equal",
+                              "branch_height_three", "branch_height_cover", "branch_height_supply",
+                              "branch_height_require", "branch_height_families", "branch_height_task",
+                              "branch_height_return",
+                              "branch_scale_encode", "branch_scale_record", "branch_scale_rise",
                               "branch_scale_product", "branch_scale_marks", "branch_scale_unique",
                               "branch_scale_measure", "branch_scale_step", "branch_scale_later",
                               "branch_scale_tower", "branch_scale_square", "branch_scale_widen",
@@ -2185,6 +2287,17 @@ def validate(data, args, names):
                     "branch_scale_measure", "branch_scale_separate", "branch_rate_return"}
         require(not cone.intersection(NS + k for k in excluded),
                 "Decision assumes a complete return in " + name)
+    # The local equations are independent of the supplied
+    # height bound, the tag construction and any family criterion.
+    for name in ("branch_height_zero", "branch_height_step", "branch_height_sides",
+                 "branch_height_law", "branch_height_balance"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_fresh_total", "branch_fiber_rates", "branch_scale_decision",
+                    "branch_scale_record", "branch_scale_measure", "branch_rate_return",
+                    "branch_height_normalize", "branch_height_minimum", "branch_height_bit",
+                    "branch_height_families"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Local split assumes a route or budget comparison in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)
