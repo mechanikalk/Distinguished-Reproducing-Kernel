@@ -190,7 +190,19 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchRepeatIndex", "BranchRepeatIntrinsic", "BranchRepeatForget",
     "BranchRepeatPositive", "BranchRepeatNegative", "BranchRepeatNecessary",
     "BranchRepeatRow", "BranchRepeatOutput", "BranchRepeatSharp",
-    "BranchRepeatWitness", "BranchRepeatReturn", "BranchReturn")]
+    "BranchRepeatWitness", "BranchRepeatReturn",
+    "BranchTraceCommon", "BranchTraceLocal", "BranchTraceFactors",
+    "BranchTraceControl", "BranchTracePoints", "BranchTraceSparse",
+    "BranchTraceMatch", "BranchTraceCount", "BranchTraceRecover",
+    "BranchTraceFlip", "BranchTraceReverse", "BranchTraceDiagonal",
+    "BranchTraceSharp", "BranchTraceLoss", "BranchTraceZero",
+    "BranchTraceCorner", "BranchTracePair", "BranchTraceNamed",
+    "BranchTraceJoin", "BranchTraceTree", "BranchTraceObstruction",
+    "BranchTraceWalk", "BranchTraceHeight", "BranchTraceShadow",
+    "BranchTraceEmpty", "BranchTraceDual", "BranchTraceDefinite",
+    "BranchTraceSign", "BranchTracePresence", "BranchTraceStart",
+    "BranchTraceShort", "BranchTraceDecision", "BranchTraceFull",
+    "BranchTraceUnit", "BranchTraceReturn", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -375,6 +387,18 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_repeat_positive", "branch_repeat_negative", "branch_repeat_necessary",
           "branch_repeat_row", "branch_repeat_output", "branch_repeat_sharp",
           "branch_repeat_witness", "branch_repeat_return",
+          "branch_trace_common", "branch_trace_local", "branch_trace_factors",
+          "branch_trace_control", "branch_trace_points", "branch_trace_sparse",
+          "branch_trace_match", "branch_trace_count", "branch_trace_recover",
+          "branch_trace_flip", "branch_trace_reverse", "branch_trace_diagonal",
+          "branch_trace_sharp", "branch_trace_loss", "branch_trace_zero",
+          "branch_trace_corner", "branch_trace_pair", "branch_trace_named",
+          "branch_trace_join", "branch_trace_tree", "branch_trace_obstruction",
+          "branch_trace_walk", "branch_trace_height", "branch_trace_shadow",
+          "branch_trace_empty", "branch_trace_dual", "branch_trace_definite",
+          "branch_trace_sign", "branch_trace_presence", "branch_trace_start",
+          "branch_trace_short", "branch_trace_decision", "branch_trace_full",
+          "branch_trace_unit", "branch_trace_return",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -389,8 +413,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "81f6dae4c2c59445ea85f813593ea887dab902a13d9e23cb0286f24491d1db6a",
-    MODEL: "88b24ae81d2467ac0f50620160b8a3d28adbbddfabe8b46ee090c2367314a98a",
+    ENTRY: "d0f934a58f06831411fe6facfc8e11360a907fe0de37d5a69a79bb9cdc560bc6",
+    MODEL: "f1909da76f2afcac384095ba378c8b7500e6659e2017bb0936108c86028fe4d1",
 }
 
 
@@ -735,7 +759,42 @@ def driver(stage):
             n == `{NS}branch_repeat_output ||
             n == `{NS}branch_repeat_sharp ||
             n == `{NS}branch_repeat_witness ||
-            n == `{NS}branch_repeat_return then
+            n == `{NS}branch_repeat_return ||
+            n == `{NS}branch_trace_common ||
+            n == `{NS}branch_trace_local ||
+            n == `{NS}branch_trace_factors ||
+            n == `{NS}branch_trace_control ||
+            n == `{NS}branch_trace_points ||
+            n == `{NS}branch_trace_sparse ||
+            n == `{NS}branch_trace_match ||
+            n == `{NS}branch_trace_count ||
+            n == `{NS}branch_trace_recover ||
+            n == `{NS}branch_trace_flip ||
+            n == `{NS}branch_trace_reverse ||
+            n == `{NS}branch_trace_diagonal ||
+            n == `{NS}branch_trace_sharp ||
+            n == `{NS}branch_trace_loss ||
+            n == `{NS}branch_trace_zero ||
+            n == `{NS}branch_trace_corner ||
+            n == `{NS}branch_trace_pair ||
+            n == `{NS}branch_trace_named ||
+            n == `{NS}branch_trace_join ||
+            n == `{NS}branch_trace_tree ||
+            n == `{NS}branch_trace_obstruction ||
+            n == `{NS}branch_trace_walk ||
+            n == `{NS}branch_trace_height ||
+            n == `{NS}branch_trace_shadow ||
+            n == `{NS}branch_trace_empty ||
+            n == `{NS}branch_trace_dual ||
+            n == `{NS}branch_trace_definite ||
+            n == `{NS}branch_trace_sign ||
+            n == `{NS}branch_trace_presence ||
+            n == `{NS}branch_trace_start ||
+            n == `{NS}branch_trace_short ||
+            n == `{NS}branch_trace_decision ||
+            n == `{NS}branch_trace_full ||
+            n == `{NS}branch_trace_unit ||
+            n == `{NS}branch_trace_return then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -1938,7 +1997,80 @@ def validate(data, args, names):
                                  "branch_repeat_sharp", "branch_sparse_domain", "branch_repeat_witness",
                                  "branch_repeat_raw", "branch_repeat_row", "branch_repeat_output",
                                  "branch_repeat_negative"},
-        "complexity_return": {"branch_repeat_points", "branch_repeat_bound", "branch_repeat_product",
+        "branch_trace_common": {"branch_index_level", "branch_count", "branch_diagonal_product",
+                                "branch_last", "branch_repeat_axis", "branch_edge_depth",
+                                "branch_transport", "roc_gap"},
+        "branch_trace_local": {"branch_identify"},
+        "branch_trace_factors": {"branch_product_contact", "branch_identify", "branch_product_congr",
+                                 "branch_cancel_table", "branch_commute"},
+        "branch_trace_control": {"branch_trace_factors", "branch_trace_local", "branch_product_congr"},
+        "branch_trace_points": {"branch_trace_factors", "branch_product_contact"},
+        "branch_trace_sparse": {"branch_trace_points", "branch_trace_control"},
+        "branch_trace_match": {"branch_trace_control", "branch_trace_factors", "branch_product_contact",
+                               "branch_identify", "branch_trace_points"},
+        "branch_trace_count": {"branch_index_level", "branch_trace_match"},
+        "branch_trace_recover": {"branch_trace_match", "branch_change"},
+        "branch_trace_flip": {"branch_transport"},
+        "branch_trace_reverse": {"branch_transport", "views_through_column", "views_through"},
+        "branch_trace_diagonal": {"branch_sparse_native", "branch_product_congr"},
+        "branch_trace_sharp": {"branch_trace_common", "branch_trace_diagonal", "branch_sparse_native",
+                               "branch_repeat_raw", "branch_trace_flip", "branch_trace_sparse"},
+        "branch_trace_loss": {"branch_trace_count", "branch_trace_recover", "branch_index_level",
+                              "branch_power_cancel", "branch_sparse_index", "branch_trace_factors",
+                              "branch_count", "roc_gap"},
+        "branch_trace_zero": {"branch_index_level", "branch_power_cancel", "branch_sparse_index",
+                              "branch_count"},
+        "branch_trace_corner": {"branch_identify"},
+        "branch_trace_pair": {"branch_identify", "branch_trace_local", "branch_trace_corner",
+                              "branch_product_congr", "branch_commute"},
+        "branch_trace_named": {"branch_identify", "branch_product_contact", "branch_transport"},
+        "branch_trace_join": {"branch_transport", "branch_trace_reverse", "branch_commute",
+                              "branch_product_congr", "branch_four"},
+        "branch_trace_tree": {"branch_trace_pair", "branch_trace_named", "branch_trace_join"},
+        "branch_trace_obstruction": {"branch_trace_tree", "branch_identify", "branch_product_congr",
+                                     "branch_cancel_table", "branch_commute"},
+        "branch_trace_walk": {"branch_leaf_row", "branch_gate", "branch_two_halves"},
+        "branch_trace_height": {"branch_add", "rc_induct", "rc_add_step",
+                                "rc_add_zero"},
+        "branch_trace_shadow": {"branch_identify", "branch_trace_named", "branch_product_congr"},
+        "branch_trace_empty": {"branch_trace_shadow", "branch_expand_layers", "rpow_total",
+                               "branch_join_support", "branch_table_test", "branch_power_cancel",
+                               "branch_size_mono", "branch_index_level", "branch_depth_order",
+                               "ro_total"},
+        "branch_trace_dual": {"branch_walk", "branch_walk_reads", "branch_walk_product",
+                              "branch_follow", "branch_trace_walk", "branch_marks",
+                              "branch_row_cases"},
+        "branch_trace_definite": {"branch_trace_named", "branch_entry", "branch_row_cases",
+                                  "ap_total", "ap_compat", "ap_unique"},
+        "branch_trace_sign": {"branch_trace_definite"},
+        "branch_trace_presence": {"branch_sparse_block", "branch_identify", "branch_trace_named"},
+        "branch_trace_start": {"branch_trace_flip"},
+        "branch_trace_short": {"branch_trace_start", "branch_trace_height", "branch_sparse_domain",
+                               "branch_trace_empty", "branch_trace_sign", "branch_trace_definite",
+                               "branch_trace_presence", "branch_sparse_native", "branch_first",
+                               "branch_trace_zero", "branch_depth_order"},
+        "branch_trace_decision": {"branch_trace_start", "branch_trace_short", "branch_trace_dual",
+                                  "branch_trace_sharp", "ro_total"},
+        "branch_trace_full": {"branch_sparse_domain", "branch_index_level", "branch_sparse_index",
+                              "branch_power_cancel", "branch_depth_order", "branch_lower",
+                              "branch_trace_obstruction", "branch_trace_zero", "branch_trace_decision"},
+        "branch_trace_unit": {"branch_trace_sharp", "branch_sparse_domain", "branch_identify"},
+        "branch_trace_return": {"branch_trace_unit", "branch_diagonal_product", "branch_trace_full",
+                                "branch_trace_sharp", "branch_sparse_domain", "branch_trace_loss",
+                                "branch_trace_dual", "branch_trace_zero", "branch_trace_decision"},
+        "complexity_return": {"branch_trace_common", "branch_trace_local", "branch_trace_factors",
+                              "branch_trace_control", "branch_trace_points", "branch_trace_sparse",
+                              "branch_trace_match", "branch_trace_count", "branch_trace_recover",
+                              "branch_trace_flip", "branch_trace_reverse", "branch_trace_diagonal",
+                              "branch_trace_sharp", "branch_trace_loss", "branch_trace_zero",
+                              "branch_trace_corner", "branch_trace_pair", "branch_trace_named",
+                              "branch_trace_join", "branch_trace_tree", "branch_trace_obstruction",
+                              "branch_trace_walk", "branch_trace_height", "branch_trace_shadow",
+                              "branch_trace_empty", "branch_trace_dual", "branch_trace_definite",
+                              "branch_trace_sign", "branch_trace_presence", "branch_trace_start",
+                              "branch_trace_short", "branch_trace_decision", "branch_trace_full",
+                              "branch_trace_unit", "branch_trace_return",
+                              "branch_repeat_points", "branch_repeat_bound", "branch_repeat_product",
                               "branch_repeat_axis", "branch_repeat_reverse", "branch_repeat_raw",
                               "branch_repeat_step", "branch_repeat_normal", "branch_repeat_canonical",
                               "branch_repeat_read", "branch_repeat_fiber", "branch_repeat_cross",
@@ -2542,6 +2674,19 @@ def validate(data, args, names):
                     "branch_repeat_bound", "branch_repeat_raw", "branch_repeat_reverse"}
         require(not cone.intersection(NS + k for k in excluded),
                 "Return invariant assumes a mark selection or path bound in " + name)
+    # Recover the middle row and the four-corner obstruction without
+    # consulting a parent selector or assuming an upper construction.
+    for name in ("branch_trace_common", "branch_trace_control", "branch_trace_points",
+                 "branch_trace_sparse", "branch_trace_match", "branch_trace_count",
+                 "branch_trace_recover", "branch_trace_loss", "branch_trace_obstruction",
+                 "branch_trace_presence", "branch_trace_empty", "branch_trace_sign"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_uniform_choice", "branch_scan_support", "branch_height_law",
+                    "branch_sparse_native", "branch_repeat_raw", "branch_repeat_bound",
+                    "branch_walk", "branch_walk_reads", "branch_trace_walk",
+                    "branch_trace_sharp", "branch_trace_decision"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Row or product comparison assumes a selector or upper construction in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)

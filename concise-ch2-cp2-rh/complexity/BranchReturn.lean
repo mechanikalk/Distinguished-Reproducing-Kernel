@@ -1,4 +1,4 @@
-import BranchRepeatReturn
+import BranchTraceReturn
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -4488,6 +4488,99 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
            (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
          ∃ get : (X → X → Prop) → X → X → Prop,
            ∀ F, C F → finds d R F → ∀ T, equal (W F) T → level d R (get T) ∧ F (get T)
+       let flip := fun (A : X → X → Prop) i j => A j i
+       let diag := fun A => ReadThrough Q A (flip A)
+       let pos := fun A => SameViews Q A ∧ ∃ z, A z z
+       let productAt := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (W Y : ((X → X → Prop) → Prop) → X → X → Prop) i j =>
+         ∀ F, C F → (ReadThrough Q (W F) (Y F) i j ↔ finds d R F)
+       let matchAt := fun (W Y : ((X → X → Prop) → Prop) → X → X → Prop) i j F x =>
+         move (W F) i x ∧ Y F x j
+       let matched := fun (C : ((X → X → Prop) → Prop) → Prop) W Y i j x =>
+         ∃ F, C F ∧ matchAt W Y i j F x
+       let indexedRows := fun d (H : X → Prop) =>
+         ∃ I : X → X → Prop,
+           (∀ i, rc_count Q e o i → ro_less Q e o i d → ∃ x, I i x) ∧
+           (∀ x, H x ↔ ∃ i, I i x) ∧
+           ∀ i x, I i x → rc_count Q e o i ∧ ro_less Q e o i d ∧
+             ∀ j y, I j y → (SameRow Q i j ↔ SameRow Q x y)
+       let recoverAt := fun d R (C : ((X → X → Prop) → Prop) → Prop) W Y i j =>
+         ∃ get : X → X → X → Prop, ∀ F, C F → ∀ x, matchAt W Y i j F x →
+           ∀ y, SameRow Q x y → level d R (get y) ∧ F (get y)
+       let oneProduct := fun d R C =>
+         ∃ W Y i j, takes d R C W ∧ takes d R C Y ∧ productAt d R C W Y i j
+       let bothOrders := fun d R C j =>
+         takes d R C (raw d R) ∧ takes d R C (fun F => flip (raw d R F)) ∧
+         productAt d R C (raw d R) (fun F => flip (raw d R F)) e j ∧
+         productAt d R C (fun F => flip (raw d R F)) (raw d R) e j
+       let directCell := fun d R C =>
+         ∃ W i j, takes d R C W ∧ ∀ F, C F → (W F i j ↔ finds d R F)
+       let duo := fun A B U => point A U ∨ point B U
+       let acrossPair := fun A B (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         SameViews Q (W off) ∧
+         equal (ReadThrough Q (W (point A)) (W (point B)))
+           (ReadThrough Q (W off) (W (duo A B)))
+       let threeLive := fun A B (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         SameViews Q (W (point A)) ∧ SameViews Q (W (point B)) ∧ SameViews Q (W (duo A B))
+       let products := fun d R C W =>
+         ∀ P : (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+           (∀ Z, takes d R C Z → P Z) →
+           (∀ Z, P Z → P (fun F => flip (Z F))) →
+           (∀ U V, P U → P V → P (fun F => ReadThrough Q (U F) (V F))) → P W
+       let reportsAt := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (Z : ((X → X → Prop) → Prop) → X → X → Prop) i j =>
+         ∀ F, C F → (Z F i j ↔ finds d R F)
+       let throughTree := fun d R C => ∃ Z i j, products d R C Z ∧ reportsAt d R C Z i j
+       let marks := fun t i A => SameViews Q A ∧ ∃ a, move A e a ∧ rpow_at Q e o t i a
+       let choose := fun (p : Prop) (U V : X → X → Prop) i j => (p ∧ U i j) ∨ (¬ p ∧ V i j)
+       let walk := fun t n d R M Y H =>
+         ∀ P : X → X → (X → X → Prop) →
+             (((X → X → Prop) → Prop) → X → X → Prop) →
+             (((X → X → Prop) → Prop) → X → X → Prop) →
+             (((X → X → Prop) → Prop) → (X → X → Prop) → Prop) → Prop,
+           (∀ j k A D, SameRow Q j o → SameRow Q k e → SameViews Q A → marks t e D →
+             P j k A (fun F => choose (F A) D Q) (fun _ => A) (fun _ _ => ¬ Q e e)) →
+           (∀ i j k l A S T B C V W J L,
+             rc_count Q e o i → IntrinsicSum Q i e j → rc_count Q e o k → IntrinsicSum Q k k l →
+             SameViews Q A → root A S → root A T → ¬ equal S T →
+             P i k S B V J → P i k T C W L →
+             P j l A (fun F => ReadThrough Q (B F) (C F))
+               (fun F => choose (query Q e e (B F)) (W F) (V F))
+               (fun F U => level k S U ∨
+                 (query Q e e (B F) ∧ L F U) ∨ (¬ query Q e e (B F) ∧ J F U))) →
+           P n d R M Y H
+       let productLayers := fun d R C h W =>
+         ∀ P : X → (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+           (∀ i Z, SameRow Q i o → takes d R C Z → P i Z) →
+           (∀ i Z, P i Z → P i (fun F => flip (Z F))) →
+           (∀ i j Z, rc_count Q e o i → IntrinsicSum Q i e j → P i Z → P j Z) →
+           (∀ i j U V, rc_count Q e o i → IntrinsicSum Q i e j → P i U → P i V →
+             P j (fun F => ReadThrough Q (U F) (V F))) → P h W
+       let fixedAt := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) A =>
+         ∀ F G, binary d R F → binary d R G → (F A ↔ G A) → equal (W F) (W G)
+       let initial := fun d R W => ∃ A, level d R A ∧ fixedAt d R W A
+       let combines := fun d R (Y Z V : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∀ F G, binary d R F → binary d R G →
+           equal (Y F) (Y G) → equal (Z F) (Z G) → equal (V F) (V G)
+       let layers := fun d R h W =>
+         ∀ P : X → (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+           (∀ i Y, SameRow Q i o → initial d R Y → P i Y) →
+           (∀ i j Y Z V, rc_count Q e o i → IntrinsicSum Q i e j →
+             combines d R Y Z V → P i Y → P i Z → P j V) → P h W
+       let shadow := fun d R (W V : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         V off e e ∧ ∀ F, binary d R F → V F e e →
+           ∀ A, level d R A → F A → equal (W off) (W (point A))
+       let signalsEmpty := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (W : ((X → X → Prop) → Prop) → X → X → Prop) i j =>
+         ∀ F, C F → (W F i j ↔ ¬ finds d R F)
+       let chooses := fun d R (Y : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         (∀ F, binary d R F → level d R (Y F) ∧ (F (Y F) ↔ finds d R F)) ∧
+         ∀ F G, binary d R F → binary d R G → sameOn d R F G → equal (Y F) (Y G)
+       let readsExistence := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (Z : ((X → X → Prop) → Prop) → X → X → Prop) i j =>
+         ∀ F G, C F → C G → (Z F i j ↔ Z G i j) → (finds d R F ↔ finds d R G)
+       let decidesBy := fun d R C h =>
+         ∃ k W i j, ¬ ro_less Q e o h k ∧ productLayers d R C k W ∧ readsExistence d R C W i j
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -5523,7 +5616,155 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
                 equal (unpack (stream d R lift F)) (raw d R F)) ∧
               ∀ h G W i k, cycles h G → takes d R (oneSource d R) W →
                 (passAt d R (oneSource d R) W G i k → ¬ ro_less Q e o h n) ∧
-                (emptyAt d R (oneSource d R) W G i k → ¬ ro_less Q e o e d))) ∧
+                (emptyAt d R (oneSource d R) W G i k → ¬ ro_less Q e o e d)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∃ H j, pos H ∧ Contact.A Q e j ∧ H e j ∧
+            (∀ A, level d R A → equal (diag A) H ∧ equal (diag (flip A)) H) ∧
+            (equal H Q ↔ equal (diag R) Q)) ∧
+       (∀ d R C W, basic d R C → (∀ F, C F → binary d R F) → takes d R C W →
+          ∀ A, level d R A → SameViews Q (W (point A)) →
+            equal (W (point A)) (W off) ∨
+            ∀ F, C F → F A → equal (W (point A)) (W F)) ∧
+       (∀ d R C W Y, takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+          ∀ F G, C F → C G → finds d R F → finds d R G →
+            SameViews Q (W F) ∧ SameViews Q (Y F) ∧
+            equal (ReadThrough Q (W F) (Y F)) (ReadThrough Q (W G) (Y G)) ∧
+            (equal (W F) (W G) ↔ equal (Y F) (Y G))) ∧
+       (∀ d R C W Y, basic d R C → (∀ F, C F → binary d R F) →
+          takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+            ∀ F A, C F → level d R A → F A →
+              equal (W (point A)) (W F) ∧ equal (Y (point A)) (Y F)) ∧
+       (∀ d R C W Y, basic d R C → (∀ F, C F → binary d R F) →
+          takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+            separatesPoints d R W ∧ separatesPoints d R Y) ∧
+       (∀ d R C W Y, basic d R C → (∀ F, C F → binary d R F) →
+          takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+            ∀ F, C F → sparse d R F) ∧
+       (∀ d R C W Y, basic d R C → (∀ F, C F → binary d R F) →
+          takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+            ∀ F G A B x y, C F → C G → level d R A → level d R B → F A → G B →
+              matchAt W Y i j F x → matchAt W Y i j G y → (SameRow Q x y ↔ equal A B)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C W Y, basic d R C → (∀ F, C F → binary d R F) →
+            takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+              indexedRows d (matched C W Y i j)) ∧
+       (∀ d R C W Y, basic d R C → (∀ F, C F → binary d R F) →
+          takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+            recoverAt d R C W Y i j) ∧
+       (∀ d R C W, takes d R C W →
+          takes d R C (fun F => flip (W F))) ∧
+       (∀ A B, SameViews Q A → SameViews Q B →
+          equal (flip (ReadThrough Q A B)) (ReadThrough Q (flip B) (flip A))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ H, (∀ A, level d R A →
+            equal (diag A) H ∧ equal (diag (flip A)) H) →
+            ∀ F, oneSource d R F → ∀ i j,
+              (diag (raw d R F) i j ↔ finds d R F ∧ H i j) ∧
+              (diag (flip (raw d R F)) i j ↔ finds d R F ∧ H i j)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∃ H j, pos H ∧ Contact.A Q e j ∧ H e j ∧
+            (equal H Q ↔ equal (diag R) Q) ∧
+            (∀ F, oneSource d R F → ∀ i k,
+              (diag (raw d R F) i k ↔ finds d R F ∧ H i k) ∧
+              (diag (flip (raw d R F)) i k ↔ finds d R F ∧ H i k)) ∧
+            ∀ C, basic d R C → (∀ F, C F → binary d R F) →
+              (oneProduct d R C ↔ ∀ F, C F → oneSource d R F) ∧
+              ((∀ F, C F → oneSource d R F) → bothOrders d R C j)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C W Y, basic d R C → (∀ F, C F → binary d R F) →
+            takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+              indexedRows d (matched C W Y i j) ∧ recoverAt d R C W Y i j ∧
+              (getMarked d R C (fun F => ReadThrough Q (W F) (Y F)) ↔ ¬ ro_less Q e o e d)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C, basic d R C → (∀ F, C F → binary d R F) →
+            (directCell d R C ↔ ¬ ro_less Q e o e d)) ∧
+       (∀ d R C W, basic d R C → (∀ F, C F → binary d R F) → takes d R C W →
+          ∀ A B, level d R A → level d R B → ¬ equal A B →
+            SameViews Q (W (point A)) → equal (W (point A)) (W (point B)) →
+              equal (W (point A)) (W off)) ∧
+       (∀ d R C W, basic d R C → (∀ F, C F → binary d R F) → takes d R C W →
+          ∀ A B, level d R A → level d R B → ¬ equal A B → C (duo A B) →
+            SameViews Q (W (point A)) → SameViews Q (W (point B)) →
+            SameViews Q (W (duo A B)) → acrossPair A B W) ∧
+       (∀ U V, named U → named V →
+          named (ReadThrough Q U V) ∧
+          (SameViews Q (ReadThrough Q U V) ↔ SameViews Q U ∧ SameViews Q V) ∧
+          named (flip U) ∧ (SameViews Q (flip U) ↔ SameViews Q U)) ∧
+       (∀ A B W, threeLive A B W → acrossPair A B W →
+          acrossPair A B (fun F => flip (W F)) ∧
+          ∀ Y, threeLive A B Y → acrossPair A B Y →
+            acrossPair A B (fun F => ReadThrough Q (W F) (Y F))) ∧
+       (∀ d R C, basic d R C → (∀ F, C F → binary d R F) →
+          ∀ A B, level d R A → level d R B → ¬ equal A B → C (duo A B) →
+            ∀ Z, products d R C Z →
+              (∀ F, C F → named (Z F)) ∧ (threeLive A B Z → acrossPair A B Z)) ∧
+       (∀ d R C, basic d R C → (∀ F, C F → binary d R F) → throughTree d R C →
+          ∀ A B, level d R A → level d R B → C (duo A B) → equal A B) ∧
+       (∀ t n d R M Y H, walk t n d R M Y H →
+          ∀ C, (∀ F, C F → binary d R F) → productLayers d R C n M) ∧
+       (∀ d R C W, products d R C W ↔ ∃ h, rc_count Q e o h ∧ productLayers d R C h W) ∧
+       (∀ d R C, basic d R C →
+          ∀ h W, productLayers d R C h W → named (W off) ∧
+            (SameViews Q (W off) → ∃ V, layers d R h V ∧ shadow d R W V)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C, basic d R C →
+            ∀ h W, productLayers d R C h W → SameViews Q (W off) → seesPoints d R W →
+              ¬ ro_less Q e o h n) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∃ M Y H, walk t n d R M Y H ∧ chooses d R Y ∧
+            ∀ C, (∀ F, C F → binary d R F) →
+              productLayers d R C n M ∧ signalsEmpty d R C M e e ∧
+              (∀ F, C F → (¬ M F e e ↔ finds d R F)) ∧ readsExistence d R C M e e) ∧
+       (∀ d R C Z, products d R C Z → ∀ F, C F →
+          named (Z F) ∧ ∀ i j, Z F i j ∨ ¬ Z F i j) ∧
+       (∀ d R C, basic d R C → (∃ A, level d R A) →
+          ∀ W, products d R C W → ∀ i j, readsExistence d R C W i j →
+            reportsAt d R C W i j ∨ signalsEmpty d R C W i j) ∧
+       (∀ d R C, basic d R C → (∀ F, C F → binary d R F) →
+          ∀ W, products d R C W → (∀ A, level d R A → SameViews Q (W (point A))) →
+            SameViews Q (W off) ∨ ∀ F, C F → sparse d R F) ∧
+       (∀ d R C h W, productLayers d R C h W →
+          rc_count Q e o h ∧ (SameRow Q h o → takes d R C W)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C, basic d R C → (∀ F, C F → binary d R F) →
+            ∀ h W, productLayers d R C h W → ∀ i j, readsExistence d R C W i j →
+              ro_less Q e o h n →
+                reportsAt d R C W i j ∧ (∀ F, C F → oneSource d R F) ∧ ¬ ro_less Q e o h e) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C, basic d R C → (∀ F, C F → binary d R F) →
+            ∀ h, rc_count Q e o h →
+              (decidesBy d R C h ↔ ¬ ro_less Q e o h n ∨
+                (¬ ro_less Q e o h e ∧ ∀ F, C F → oneSource d R F))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            (throughTree d R (binary d R) ↔ ¬ ro_less Q e o e d) ∧
+            ∀ h, rc_count Q e o h →
+              (decidesBy d R (binary d R) h ↔ ¬ ro_less Q e o h n)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            (productAt d R (oneSource d R) (raw d R) (fun F => flip (raw d R F)) e e ↔
+              equal (diag R) Q) ∧
+            (equal (diag R) Q → bothOrders d R (oneSource d R) e)) ∧
+       (∃ t, IntrinsicSum Q e e t ∧ ∀ n d, rpow_at Q e o t n d →
+          bothOrders d Q (oneSource d Q) e ∧
+          ∀ R, SameViews Q R →
+            (throughTree d R (binary d R) ↔ ¬ ro_less Q e o e d) ∧
+            (∀ h, rc_count Q e o h → (decidesBy d R (binary d R) h ↔ ¬ ro_less Q e o h n)) ∧
+            (∃ M Y H, walk t n d R M Y H ∧ chooses d R Y ∧
+              ∀ C, (∀ F, C F → binary d R F) →
+                productLayers d R C n M ∧ signalsEmpty d R C M e e ∧
+                (∀ F, C F → (¬ M F e e ↔ finds d R F)) ∧ readsExistence d R C M e e) ∧
+            ∃ j, Contact.A Q e j ∧ bothOrders d R (oneSource d R) j ∧
+              indexedRows d (matched (oneSource d R) (raw d R) (fun F => flip (raw d R F)) e j) ∧
+              recoverAt d R (oneSource d R) (raw d R) (fun F => flip (raw d R F)) e j ∧
+              (getMarked d R (oneSource d R) (fun F => diag (raw d R F)) ↔ ¬ ro_less Q e o e d) ∧
+              ∀ C, basic d R C → (∀ F, C F → binary d R F) →
+                (directCell d R C ↔ ¬ ro_less Q e o e d) ∧
+                (oneProduct d R C ↔ ∀ F, C F → oneSource d R F) ∧
+                (∀ h, rc_count Q e o h → (decidesBy d R C h ↔ ¬ ro_less Q e o h n ∨
+                  (¬ ro_less Q e o h e ∧ ∀ F, C F → oneSource d R F))) ∧
+                ∀ W Y i k, takes d R C W → takes d R C Y → productAt d R C W Y i k →
+                  indexedRows d (matched C W Y i k) ∧ recoverAt d R C W Y i k)) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -6151,7 +6392,42 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
       branch_repeat_output w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_repeat_sharp w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_repeat_witness w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
-      branch_repeat_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
+      branch_repeat_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_trace_common w ee,
+      branch_trace_local w ee,
+      branch_trace_factors w ee,
+      branch_trace_control w ee,
+      branch_trace_points w ee,
+      branch_trace_sparse w ee,
+      branch_trace_match w ee,
+      branch_trace_count w ee,
+      branch_trace_recover w ee,
+      branch_trace_flip w ee,
+      branch_trace_reverse w ee,
+      branch_trace_diagonal w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_trace_sharp w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_trace_loss w ee,
+      branch_trace_zero w ee,
+      branch_trace_corner w ee,
+      branch_trace_pair w ee,
+      branch_trace_named w ee,
+      branch_trace_join w ee,
+      branch_trace_tree w ee,
+      branch_trace_obstruction w ee,
+      branch_trace_walk w ee,
+      branch_trace_height w,
+      branch_trace_shadow w ee,
+      branch_trace_empty w ee,
+      branch_trace_dual w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_trace_definite w ee,
+      branch_trace_sign w ee,
+      branch_trace_presence w ee,
+      branch_trace_start w ee,
+      branch_trace_short w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_trace_decision w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_trace_full w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_trace_unit w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_trace_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -10623,6 +10899,99 @@ theorem complexity_model :
            (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
          ∃ get : (X → X → Prop) → X → X → Prop,
            ∀ F, C F → finds d R F → ∀ T, equal (W F) T → level d R (get T) ∧ F (get T)
+       let flip := fun (A : X → X → Prop) i j => A j i
+       let diag := fun A => ReadThrough Q A (flip A)
+       let pos := fun A => SameViews Q A ∧ ∃ z, A z z
+       let productAt := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (W Y : ((X → X → Prop) → Prop) → X → X → Prop) i j =>
+         ∀ F, C F → (ReadThrough Q (W F) (Y F) i j ↔ finds d R F)
+       let matchAt := fun (W Y : ((X → X → Prop) → Prop) → X → X → Prop) i j F x =>
+         move (W F) i x ∧ Y F x j
+       let matched := fun (C : ((X → X → Prop) → Prop) → Prop) W Y i j x =>
+         ∃ F, C F ∧ matchAt W Y i j F x
+       let indexedRows := fun d (H : X → Prop) =>
+         ∃ I : X → X → Prop,
+           (∀ i, rc_count Q e o i → ro_less Q e o i d → ∃ x, I i x) ∧
+           (∀ x, H x ↔ ∃ i, I i x) ∧
+           ∀ i x, I i x → rc_count Q e o i ∧ ro_less Q e o i d ∧
+             ∀ j y, I j y → (SameRow Q i j ↔ SameRow Q x y)
+       let recoverAt := fun d R (C : ((X → X → Prop) → Prop) → Prop) W Y i j =>
+         ∃ get : X → X → X → Prop, ∀ F, C F → ∀ x, matchAt W Y i j F x →
+           ∀ y, SameRow Q x y → level d R (get y) ∧ F (get y)
+       let oneProduct := fun d R C =>
+         ∃ W Y i j, takes d R C W ∧ takes d R C Y ∧ productAt d R C W Y i j
+       let bothOrders := fun d R C j =>
+         takes d R C (raw d R) ∧ takes d R C (fun F => flip (raw d R F)) ∧
+         productAt d R C (raw d R) (fun F => flip (raw d R F)) e j ∧
+         productAt d R C (fun F => flip (raw d R F)) (raw d R) e j
+       let directCell := fun d R C =>
+         ∃ W i j, takes d R C W ∧ ∀ F, C F → (W F i j ↔ finds d R F)
+       let duo := fun A B U => point A U ∨ point B U
+       let acrossPair := fun A B (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         SameViews Q (W off) ∧
+         equal (ReadThrough Q (W (point A)) (W (point B)))
+           (ReadThrough Q (W off) (W (duo A B)))
+       let threeLive := fun A B (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         SameViews Q (W (point A)) ∧ SameViews Q (W (point B)) ∧ SameViews Q (W (duo A B))
+       let products := fun d R C W =>
+         ∀ P : (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+           (∀ Z, takes d R C Z → P Z) →
+           (∀ Z, P Z → P (fun F => flip (Z F))) →
+           (∀ U V, P U → P V → P (fun F => ReadThrough Q (U F) (V F))) → P W
+       let reportsAt := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (Z : ((X → X → Prop) → Prop) → X → X → Prop) i j =>
+         ∀ F, C F → (Z F i j ↔ finds d R F)
+       let throughTree := fun d R C => ∃ Z i j, products d R C Z ∧ reportsAt d R C Z i j
+       let marks := fun t i A => SameViews Q A ∧ ∃ a, move A e a ∧ rpow_at Q e o t i a
+       let choose := fun (p : Prop) (U V : X → X → Prop) i j => (p ∧ U i j) ∨ (¬ p ∧ V i j)
+       let walk := fun t n d R M Y H =>
+         ∀ P : X → X → (X → X → Prop) →
+             (((X → X → Prop) → Prop) → X → X → Prop) →
+             (((X → X → Prop) → Prop) → X → X → Prop) →
+             (((X → X → Prop) → Prop) → (X → X → Prop) → Prop) → Prop,
+           (∀ j k A D, SameRow Q j o → SameRow Q k e → SameViews Q A → marks t e D →
+             P j k A (fun F => choose (F A) D Q) (fun _ => A) (fun _ _ => ¬ Q e e)) →
+           (∀ i j k l A S T B C V W J L,
+             rc_count Q e o i → IntrinsicSum Q i e j → rc_count Q e o k → IntrinsicSum Q k k l →
+             SameViews Q A → root A S → root A T → ¬ equal S T →
+             P i k S B V J → P i k T C W L →
+             P j l A (fun F => ReadThrough Q (B F) (C F))
+               (fun F => choose (query Q e e (B F)) (W F) (V F))
+               (fun F U => level k S U ∨
+                 (query Q e e (B F) ∧ L F U) ∨ (¬ query Q e e (B F) ∧ J F U))) →
+           P n d R M Y H
+       let productLayers := fun d R C h W =>
+         ∀ P : X → (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+           (∀ i Z, SameRow Q i o → takes d R C Z → P i Z) →
+           (∀ i Z, P i Z → P i (fun F => flip (Z F))) →
+           (∀ i j Z, rc_count Q e o i → IntrinsicSum Q i e j → P i Z → P j Z) →
+           (∀ i j U V, rc_count Q e o i → IntrinsicSum Q i e j → P i U → P i V →
+             P j (fun F => ReadThrough Q (U F) (V F))) → P h W
+       let fixedAt := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) A =>
+         ∀ F G, binary d R F → binary d R G → (F A ↔ G A) → equal (W F) (W G)
+       let initial := fun d R W => ∃ A, level d R A ∧ fixedAt d R W A
+       let combines := fun d R (Y Z V : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∀ F G, binary d R F → binary d R G →
+           equal (Y F) (Y G) → equal (Z F) (Z G) → equal (V F) (V G)
+       let layers := fun d R h W =>
+         ∀ P : X → (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+           (∀ i Y, SameRow Q i o → initial d R Y → P i Y) →
+           (∀ i j Y Z V, rc_count Q e o i → IntrinsicSum Q i e j →
+             combines d R Y Z V → P i Y → P i Z → P j V) → P h W
+       let shadow := fun d R (W V : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         V off e e ∧ ∀ F, binary d R F → V F e e →
+           ∀ A, level d R A → F A → equal (W off) (W (point A))
+       let signalsEmpty := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (W : ((X → X → Prop) → Prop) → X → X → Prop) i j =>
+         ∀ F, C F → (W F i j ↔ ¬ finds d R F)
+       let chooses := fun d R (Y : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         (∀ F, binary d R F → level d R (Y F) ∧ (F (Y F) ↔ finds d R F)) ∧
+         ∀ F G, binary d R F → binary d R G → sameOn d R F G → equal (Y F) (Y G)
+       let readsExistence := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (Z : ((X → X → Prop) → Prop) → X → X → Prop) i j =>
+         ∀ F G, C F → C G → (Z F i j ↔ Z G i j) → (finds d R F ↔ finds d R G)
+       let decidesBy := fun d R C h =>
+         ∃ k W i j, ¬ ro_less Q e o h k ∧ productLayers d R C k W ∧ readsExistence d R C W i j
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -11658,7 +12027,155 @@ theorem complexity_model :
                 equal (unpack (stream d R lift F)) (raw d R F)) ∧
               ∀ h G W i k, cycles h G → takes d R (oneSource d R) W →
                 (passAt d R (oneSource d R) W G i k → ¬ ro_less Q e o h n) ∧
-                (emptyAt d R (oneSource d R) W G i k → ¬ ro_less Q e o e d))) ∧
+                (emptyAt d R (oneSource d R) W G i k → ¬ ro_less Q e o e d)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∃ H j, pos H ∧ Contact.A Q e j ∧ H e j ∧
+            (∀ A, level d R A → equal (diag A) H ∧ equal (diag (flip A)) H) ∧
+            (equal H Q ↔ equal (diag R) Q)) ∧
+       (∀ d R C W, basic d R C → (∀ F, C F → binary d R F) → takes d R C W →
+          ∀ A, level d R A → SameViews Q (W (point A)) →
+            equal (W (point A)) (W off) ∨
+            ∀ F, C F → F A → equal (W (point A)) (W F)) ∧
+       (∀ d R C W Y, takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+          ∀ F G, C F → C G → finds d R F → finds d R G →
+            SameViews Q (W F) ∧ SameViews Q (Y F) ∧
+            equal (ReadThrough Q (W F) (Y F)) (ReadThrough Q (W G) (Y G)) ∧
+            (equal (W F) (W G) ↔ equal (Y F) (Y G))) ∧
+       (∀ d R C W Y, basic d R C → (∀ F, C F → binary d R F) →
+          takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+            ∀ F A, C F → level d R A → F A →
+              equal (W (point A)) (W F) ∧ equal (Y (point A)) (Y F)) ∧
+       (∀ d R C W Y, basic d R C → (∀ F, C F → binary d R F) →
+          takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+            separatesPoints d R W ∧ separatesPoints d R Y) ∧
+       (∀ d R C W Y, basic d R C → (∀ F, C F → binary d R F) →
+          takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+            ∀ F, C F → sparse d R F) ∧
+       (∀ d R C W Y, basic d R C → (∀ F, C F → binary d R F) →
+          takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+            ∀ F G A B x y, C F → C G → level d R A → level d R B → F A → G B →
+              matchAt W Y i j F x → matchAt W Y i j G y → (SameRow Q x y ↔ equal A B)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C W Y, basic d R C → (∀ F, C F → binary d R F) →
+            takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+              indexedRows d (matched C W Y i j)) ∧
+       (∀ d R C W Y, basic d R C → (∀ F, C F → binary d R F) →
+          takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+            recoverAt d R C W Y i j) ∧
+       (∀ d R C W, takes d R C W →
+          takes d R C (fun F => flip (W F))) ∧
+       (∀ A B, SameViews Q A → SameViews Q B →
+          equal (flip (ReadThrough Q A B)) (ReadThrough Q (flip B) (flip A))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ H, (∀ A, level d R A →
+            equal (diag A) H ∧ equal (diag (flip A)) H) →
+            ∀ F, oneSource d R F → ∀ i j,
+              (diag (raw d R F) i j ↔ finds d R F ∧ H i j) ∧
+              (diag (flip (raw d R F)) i j ↔ finds d R F ∧ H i j)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∃ H j, pos H ∧ Contact.A Q e j ∧ H e j ∧
+            (equal H Q ↔ equal (diag R) Q) ∧
+            (∀ F, oneSource d R F → ∀ i k,
+              (diag (raw d R F) i k ↔ finds d R F ∧ H i k) ∧
+              (diag (flip (raw d R F)) i k ↔ finds d R F ∧ H i k)) ∧
+            ∀ C, basic d R C → (∀ F, C F → binary d R F) →
+              (oneProduct d R C ↔ ∀ F, C F → oneSource d R F) ∧
+              ((∀ F, C F → oneSource d R F) → bothOrders d R C j)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C W Y, basic d R C → (∀ F, C F → binary d R F) →
+            takes d R C W → takes d R C Y → ∀ i j, productAt d R C W Y i j →
+              indexedRows d (matched C W Y i j) ∧ recoverAt d R C W Y i j ∧
+              (getMarked d R C (fun F => ReadThrough Q (W F) (Y F)) ↔ ¬ ro_less Q e o e d)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C, basic d R C → (∀ F, C F → binary d R F) →
+            (directCell d R C ↔ ¬ ro_less Q e o e d)) ∧
+       (∀ d R C W, basic d R C → (∀ F, C F → binary d R F) → takes d R C W →
+          ∀ A B, level d R A → level d R B → ¬ equal A B →
+            SameViews Q (W (point A)) → equal (W (point A)) (W (point B)) →
+              equal (W (point A)) (W off)) ∧
+       (∀ d R C W, basic d R C → (∀ F, C F → binary d R F) → takes d R C W →
+          ∀ A B, level d R A → level d R B → ¬ equal A B → C (duo A B) →
+            SameViews Q (W (point A)) → SameViews Q (W (point B)) →
+            SameViews Q (W (duo A B)) → acrossPair A B W) ∧
+       (∀ U V, named U → named V →
+          named (ReadThrough Q U V) ∧
+          (SameViews Q (ReadThrough Q U V) ↔ SameViews Q U ∧ SameViews Q V) ∧
+          named (flip U) ∧ (SameViews Q (flip U) ↔ SameViews Q U)) ∧
+       (∀ A B W, threeLive A B W → acrossPair A B W →
+          acrossPair A B (fun F => flip (W F)) ∧
+          ∀ Y, threeLive A B Y → acrossPair A B Y →
+            acrossPair A B (fun F => ReadThrough Q (W F) (Y F))) ∧
+       (∀ d R C, basic d R C → (∀ F, C F → binary d R F) →
+          ∀ A B, level d R A → level d R B → ¬ equal A B → C (duo A B) →
+            ∀ Z, products d R C Z →
+              (∀ F, C F → named (Z F)) ∧ (threeLive A B Z → acrossPair A B Z)) ∧
+       (∀ d R C, basic d R C → (∀ F, C F → binary d R F) → throughTree d R C →
+          ∀ A B, level d R A → level d R B → C (duo A B) → equal A B) ∧
+       (∀ t n d R M Y H, walk t n d R M Y H →
+          ∀ C, (∀ F, C F → binary d R F) → productLayers d R C n M) ∧
+       (∀ d R C W, products d R C W ↔ ∃ h, rc_count Q e o h ∧ productLayers d R C h W) ∧
+       (∀ d R C, basic d R C →
+          ∀ h W, productLayers d R C h W → named (W off) ∧
+            (SameViews Q (W off) → ∃ V, layers d R h V ∧ shadow d R W V)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C, basic d R C →
+            ∀ h W, productLayers d R C h W → SameViews Q (W off) → seesPoints d R W →
+              ¬ ro_less Q e o h n) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∃ M Y H, walk t n d R M Y H ∧ chooses d R Y ∧
+            ∀ C, (∀ F, C F → binary d R F) →
+              productLayers d R C n M ∧ signalsEmpty d R C M e e ∧
+              (∀ F, C F → (¬ M F e e ↔ finds d R F)) ∧ readsExistence d R C M e e) ∧
+       (∀ d R C Z, products d R C Z → ∀ F, C F →
+          named (Z F) ∧ ∀ i j, Z F i j ∨ ¬ Z F i j) ∧
+       (∀ d R C, basic d R C → (∃ A, level d R A) →
+          ∀ W, products d R C W → ∀ i j, readsExistence d R C W i j →
+            reportsAt d R C W i j ∨ signalsEmpty d R C W i j) ∧
+       (∀ d R C, basic d R C → (∀ F, C F → binary d R F) →
+          ∀ W, products d R C W → (∀ A, level d R A → SameViews Q (W (point A))) →
+            SameViews Q (W off) ∨ ∀ F, C F → sparse d R F) ∧
+       (∀ d R C h W, productLayers d R C h W →
+          rc_count Q e o h ∧ (SameRow Q h o → takes d R C W)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C, basic d R C → (∀ F, C F → binary d R F) →
+            ∀ h W, productLayers d R C h W → ∀ i j, readsExistence d R C W i j →
+              ro_less Q e o h n →
+                reportsAt d R C W i j ∧ (∀ F, C F → oneSource d R F) ∧ ¬ ro_less Q e o h e) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C, basic d R C → (∀ F, C F → binary d R F) →
+            ∀ h, rc_count Q e o h →
+              (decidesBy d R C h ↔ ¬ ro_less Q e o h n ∨
+                (¬ ro_less Q e o h e ∧ ∀ F, C F → oneSource d R F))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            (throughTree d R (binary d R) ↔ ¬ ro_less Q e o e d) ∧
+            ∀ h, rc_count Q e o h →
+              (decidesBy d R (binary d R) h ↔ ¬ ro_less Q e o h n)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            (productAt d R (oneSource d R) (raw d R) (fun F => flip (raw d R F)) e e ↔
+              equal (diag R) Q) ∧
+            (equal (diag R) Q → bothOrders d R (oneSource d R) e)) ∧
+       (∃ t, IntrinsicSum Q e e t ∧ ∀ n d, rpow_at Q e o t n d →
+          bothOrders d Q (oneSource d Q) e ∧
+          ∀ R, SameViews Q R →
+            (throughTree d R (binary d R) ↔ ¬ ro_less Q e o e d) ∧
+            (∀ h, rc_count Q e o h → (decidesBy d R (binary d R) h ↔ ¬ ro_less Q e o h n)) ∧
+            (∃ M Y H, walk t n d R M Y H ∧ chooses d R Y ∧
+              ∀ C, (∀ F, C F → binary d R F) →
+                productLayers d R C n M ∧ signalsEmpty d R C M e e ∧
+                (∀ F, C F → (¬ M F e e ↔ finds d R F)) ∧ readsExistence d R C M e e) ∧
+            ∃ j, Contact.A Q e j ∧ bothOrders d R (oneSource d R) j ∧
+              indexedRows d (matched (oneSource d R) (raw d R) (fun F => flip (raw d R F)) e j) ∧
+              recoverAt d R (oneSource d R) (raw d R) (fun F => flip (raw d R F)) e j ∧
+              (getMarked d R (oneSource d R) (fun F => diag (raw d R F)) ↔ ¬ ro_less Q e o e d) ∧
+              ∀ C, basic d R C → (∀ F, C F → binary d R F) →
+                (directCell d R C ↔ ¬ ro_less Q e o e d) ∧
+                (oneProduct d R C ↔ ∀ F, C F → oneSource d R F) ∧
+                (∀ h, rc_count Q e o h → (decidesBy d R C h ↔ ¬ ro_less Q e o h n ∨
+                  (¬ ro_less Q e o h e ∧ ∀ F, C F → oneSource d R F))) ∧
+                ∀ W Y i k, takes d R C W → takes d R C Y → productAt d R C W Y i k →
+                  indexedRows d (matched C W Y i k) ∧ recoverAt d R C W Y i k)) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧

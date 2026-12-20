@@ -1880,6 +1880,132 @@ class Boundary(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Changed conclusion"):
                     check.validate(self.change(root, 2, changed), self.args, self.names)
 
+    def test_matching_rows_are_derived_before_the_upper_construction(self):
+        for name in ("branch_trace_common", "branch_trace_control", "branch_trace_points",
+                     "branch_trace_sparse", "branch_trace_match", "branch_trace_count",
+                     "branch_trace_recover", "branch_trace_loss", "branch_trace_obstruction",
+                     "branch_trace_presence", "branch_trace_empty", "branch_trace_sign"):
+            cone = check.lock.closure(self.data, check.NS + name)
+            for rule in ("branch_uniform_choice", "branch_scan_support", "branch_height_law",
+                         "branch_sparse_native", "branch_repeat_raw", "branch_repeat_bound",
+                         "branch_walk", "branch_walk_reads", "branch_trace_walk", "branch_trace_sharp",
+                         "branch_trace_decision"):
+                self.assertNotIn(check.NS + rule, cone)
+        for rule in ("branch_count", "branch_diagonal_product", "branch_edge_depth",
+                     "branch_index_level", "branch_last", "branch_repeat_axis", "branch_transport",
+                     "roc_gap"):
+            self.check_missing_link("branch_trace_common", rule)
+        self.check_missing_link("branch_trace_local", "branch_identify")
+        for rule in ("branch_cancel_table", "branch_commute", "branch_identify",
+                     "branch_product_congr", "branch_product_contact"):
+            self.check_missing_link("branch_trace_factors", rule)
+        for rule in ("branch_product_congr", "branch_trace_factors", "branch_trace_local"):
+            self.check_missing_link("branch_trace_control", rule)
+        for rule in ("branch_product_contact", "branch_trace_factors"):
+            self.check_missing_link("branch_trace_points", rule)
+        for rule in ("branch_trace_control", "branch_trace_points"):
+            self.check_missing_link("branch_trace_sparse", rule)
+
+    def test_a_middle_row_recovers_the_parent(self):
+        for rule in ("branch_identify", "branch_product_contact", "branch_trace_control",
+                     "branch_trace_factors", "branch_trace_points"):
+            self.check_missing_link("branch_trace_match", rule)
+        for rule in ("branch_index_level", "branch_trace_match"):
+            self.check_missing_link("branch_trace_count", rule)
+        for rule in ("branch_change", "branch_trace_match"):
+            self.check_missing_link("branch_trace_recover", rule)
+
+    def test_the_two_orders_use_the_same_input(self):
+        self.check_missing_link("branch_trace_flip", "branch_transport")
+        for rule in ("branch_transport", "views_through", "views_through_column"):
+            self.check_missing_link("branch_trace_reverse", rule)
+        for rule in ("branch_product_congr", "branch_sparse_native"):
+            self.check_missing_link("branch_trace_diagonal", rule)
+        for rule in ("branch_repeat_raw", "branch_sparse_native", "branch_trace_common",
+                     "branch_trace_diagonal", "branch_trace_flip", "branch_trace_sparse"):
+            self.check_missing_link("branch_trace_sharp", rule)
+
+    def test_a_fixed_positive_product_loses_the_parent(self):
+        for rule in ("branch_count", "branch_index_level", "branch_power_cancel",
+                     "branch_sparse_index", "branch_trace_count", "branch_trace_factors",
+                     "branch_trace_recover", "roc_gap"):
+            self.check_missing_link("branch_trace_loss", rule)
+        for rule in ("branch_count", "branch_index_level", "branch_power_cancel",
+                     "branch_sparse_index"):
+            self.check_missing_link("branch_trace_zero", rule)
+
+    def test_the_pair_obstruction_survives_composition(self):
+        self.check_missing_link("branch_trace_corner", "branch_identify")
+        for rule in ("branch_commute", "branch_identify", "branch_product_congr",
+                     "branch_trace_corner", "branch_trace_local"):
+            self.check_missing_link("branch_trace_pair", rule)
+        for rule in ("branch_identify", "branch_product_contact", "branch_transport"):
+            self.check_missing_link("branch_trace_named", rule)
+        for rule in ("branch_commute", "branch_four", "branch_product_congr", "branch_trace_reverse",
+                     "branch_transport"):
+            self.check_missing_link("branch_trace_join", rule)
+        for rule in ("branch_trace_join", "branch_trace_named", "branch_trace_pair"):
+            self.check_missing_link("branch_trace_tree", rule)
+        for rule in ("branch_cancel_table", "branch_commute", "branch_identify",
+                     "branch_product_congr", "branch_trace_tree"):
+            self.check_missing_link("branch_trace_obstruction", rule)
+
+    def test_product_height_uses_the_internal_count(self):
+        for rule in ("branch_gate", "branch_leaf_row", "branch_two_halves"):
+            self.check_missing_link("branch_trace_walk", rule)
+        for rule in ("branch_add", "rc_add_step", "rc_add_zero", "rc_induct"):
+            self.check_missing_link("branch_trace_height", rule)
+        for rule in ("branch_identify", "branch_product_congr", "branch_trace_named"):
+            self.check_missing_link("branch_trace_shadow", rule)
+        for rule in ("branch_depth_order", "branch_expand_layers", "branch_index_level",
+                     "branch_join_support", "branch_power_cancel", "branch_size_mono",
+                     "branch_table_test", "branch_trace_shadow", "ro_total", "rpow_total"):
+            self.check_missing_link("branch_trace_empty", rule)
+        for rule in ("branch_follow", "branch_marks", "branch_row_cases", "branch_trace_walk",
+                     "branch_walk", "branch_walk_product", "branch_walk_reads"):
+            self.check_missing_link("branch_trace_dual", rule)
+
+    def test_a_short_decision_forces_its_sign_and_domain(self):
+        for rule in ("ap_compat", "ap_total", "ap_unique", "branch_entry", "branch_row_cases",
+                     "branch_trace_named"):
+            self.check_missing_link("branch_trace_definite", rule)
+        self.check_missing_link("branch_trace_sign", "branch_trace_definite")
+        for rule in ("branch_identify", "branch_sparse_block", "branch_trace_named"):
+            self.check_missing_link("branch_trace_presence", rule)
+        self.check_missing_link("branch_trace_start", "branch_trace_flip")
+        for rule in ("branch_depth_order", "branch_first", "branch_sparse_domain",
+                     "branch_sparse_native", "branch_trace_definite", "branch_trace_empty",
+                     "branch_trace_height", "branch_trace_presence", "branch_trace_sign",
+                     "branch_trace_start", "branch_trace_zero"):
+            self.check_missing_link("branch_trace_short", rule)
+
+    def test_the_same_product_bound_has_two_directions(self):
+        for rule in ("branch_trace_dual", "branch_trace_sharp", "branch_trace_short",
+                     "branch_trace_start", "ro_total"):
+            self.check_missing_link("branch_trace_decision", rule)
+        for rule in ("branch_depth_order", "branch_index_level", "branch_lower", "branch_power_cancel",
+                     "branch_sparse_domain", "branch_sparse_index", "branch_trace_decision",
+                     "branch_trace_obstruction", "branch_trace_zero"):
+            self.check_missing_link("branch_trace_full", rule)
+        for rule in ("branch_identify", "branch_sparse_domain", "branch_trace_sharp"):
+            self.check_missing_link("branch_trace_unit", rule)
+        for rule in ("branch_diagonal_product", "branch_sparse_domain", "branch_trace_decision",
+                     "branch_trace_dual", "branch_trace_full", "branch_trace_loss",
+                     "branch_trace_sharp", "branch_trace_unit", "branch_trace_zero"):
+            self.check_missing_link("branch_trace_return", rule)
+        self.check_missing_link("complexity_return", "branch_trace_return")
+
+    def test_product_height_and_recovery_cannot_be_added_as_premises(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"oneProduct\s+d\s+R\s+C\s+↔", r"decidesBy\s+d\s+R\s+C\s+h\s+↔",
+                            r"recoverAt\s+d\s+R\s+C\s+W\s+Y", r"indexedRows\s+d\s+\(matched",
+                            r"throughTree\s+d\s+R\s+\(binary", r"directCell\s+d\s+R\s+C\s+↔",
+                            r"signalsEmpty\s+d\s+R\s+C\s+M", r"bothOrders\s+d\s+Q\s+\(oneSource"):
+                changed, count = re.subn(pattern, r"False → \g<0>", self.data[root][2], count=1)
+                self.assertEqual(count, 1)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

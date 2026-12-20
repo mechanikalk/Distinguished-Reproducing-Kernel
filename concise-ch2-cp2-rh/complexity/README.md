@@ -125,6 +125,12 @@ determines how many two-sided returns occurred among fixed products.
 within each such group. [A contact anywhere in the unit row](BranchRepeatReturn.lean)
 and a contact in one fixed cell give different requirements.
 
+[One product with the transpose](BranchTraceSharp.lean) detects a
+mark at every depth on contact inputs. A [middle row](BranchTraceLoss.lean)
+can still identify the parent after the final table has lost that
+information. [The least product height](BranchTraceDecision.lean)
+changes when several parents may be marked together.
+
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
 each terminal, compare its answers after every common return to the
@@ -3284,6 +3290,138 @@ compares the row, cell and parent on a single construction. The
 datum supplies these operations. Whether they exhaust the ways
 a general question can be answered remains open.
 
+### Can a different product give a shorter answer?
+
+Yes. For eight parents the preceding test uses three two-sided
+returns to put the answer in one fixed cell. Allow the transpose
+of the varying table as a factor. On the same contact inputs,
+**one product gives the answer**. The distinction matters because
+a fixed probe and the transpose of the input vary differently.
+
+Write $A_F$ for the union of the parents marked by $F$. A contact
+input has at most one marked parent up to agreement. Either $A_F$
+is blank, or it agrees with the marked parent. The two readings
+
+$$
+A_F\star A_F^{\mathsf T},\qquad A_F^{\mathsf T}\star A_F
+$$
+
+[agree at every cell](BranchTraceSharp.lean). They are blank on
+failure. On success both give one [positive table](BranchTraceCommon.lean)
+$H$ fixed by the base and depth. Choose a unit-axis entry $(e,j)$
+of $H$ once. Reading this entry in either product gives exactly the
+existence of a mark. For [base $Q$](BranchTraceUnit.lean), $(e,e)$
+works for every depth.
+
+The claim also has a converse. Fix a domain of definite markings
+containing the empty marking and all singletons. At each input, each
+entry of a supplied live or blank table must be determined there
+by one parent's mark. The parent may vary with the entry and input.
+Allow two such tables $W_F,Y_F$, prepared independently. Some fixed
+entry of their product is positive exactly on success **if and only
+if** every input in the domain is a contact input. The proof
+[compares each successful input with its singletons](BranchTraceControl.lean).
+The two factors [distinguish the singletons](BranchTracePoints.lean),
+so two different parents cannot both be marked. A [direct entry](BranchTraceZero.lean)
+without a product suffices exactly when there is at most one parent.
+
+### Where did the information about the parent go?
+
+At a positive entry $(i,j)$ of $W_F\star Y_F$, the product means
+there is a middle name $x$ satisfying
+
+$$
+(\forall k,\ W_F(i,k)\leftrightarrow Q(x,k))\quad\text{and}\quad
+Y_F(x,j).
+$$
+
+For **any** pair of supplied factors giving the positive existence
+test above, [two such names have the same row](BranchTraceMatch.lean)
+exactly when the marked parents agree. Each success therefore has
+one row class. Across all successes there are [exactly $2^n$
+classes](BranchTraceCount.lean). A [single decoder](BranchTraceRecover.lean)
+takes any representative of the class to a marked parent.
+
+The recipient of a yes or no needs no stored map. Every successful
+product agrees at the chosen cell and therefore agrees everywhere.
+Even its [whole final table](BranchTraceLoss.lean) suffices to
+recover a marked parent exactly when there is at most one parent.
+The middle name is a witness to the product relation. The argument
+leaves the work of finding such a name open.
+
+### How much product height does a single decision require?
+
+Count the greatest number of nested products on a path. A supplied
+table starts at height zero. Transposition leaves the bound unchanged.
+A product adds one to a common bound on the two factors. Allow
+padding. [Every finite expression](BranchTraceHeight.lean) formed
+this way has a height bound in the recovered counts.
+
+A fixed cell decides existence if any two inputs agreeing at that
+cell agree on existence. This permits either sign. On the same
+domains as above, the [exact height test](BranchTraceDecision.lean)
+for $d=2^n$ parents and allowance $h$ is
+
+$$
+\text{a decision exists within }h
+\quad\Longleftrightarrow\quad
+h\ge n\quad\lor\quad
+(h\ge 1\ \land\ \text{every input is a contact input}).
+$$
+
+| Inputs with eight possible parents | Least height | Reading |
+| --- | ---: | --- |
+| Empty and singletons | 1 | A positive entry means a mark exists. |
+| Empty, singletons and even one multiple marking | 3 | A positive entry can report emptiness. |
+| All definite markings | 3 | Only the emptiness sign works. |
+
+Here is why the short case forces the domain. An initially live
+output that changes on every singleton must have [height at least
+$n$](BranchTraceEmpty.lean). At each initially live leaf a single
+positive entry is controlled by one parent. [Following these
+entries](BranchTraceShadow.lean) through products and transposes
+covers every parent whose singleton changes the output. Height $h$
+allows at most $2^h$ such parents. Hence any shorter decision has
+blank output on the empty input. [Definiteness](BranchTraceDefinite.lean)
+forces [the positive sign](BranchTraceSign.lean) on success. Being
+live on every singleton and blank on the empty input [forces
+at most one mark per input](BranchTracePresence.lean), even if the
+domain omits every isolated pair. [Height zero](BranchTraceShort.lean)
+cannot achieve this when there is more than one parent.
+
+Conversely the [walk on all markings](BranchTraceDual.lean)
+builds a product of height $n$ whose unit entry is positive on the
+empty marking and negative on success. The same walk also gives
+a parent selector using intermediate readings. The proof makes no
+claim that this selector reads the final product alone.
+
+For an isolated pair $A,B$, a stronger [obstruction](BranchTraceObstruction.lean)
+applies at **every** height. If the two singletons and their pair
+give live outputs, the empty input gives a live output too, with
+
+$$
+W_{\{A\}}\star W_{\{B\}}=W_{\varnothing}\star W_{\{A,B\}}.
+$$
+
+This [identity](BranchTraceTree.lean) would carry a common positive
+entry on the three successes to the empty input. Thus on the
+[full domain](BranchTraceFull.lean) with more than one parent a
+decision has to use the opposite sign.
+
+The [joint theorem](BranchTraceReturn.lean) keeps the same unit and
+level in these comparisons. Height measures nesting. One product
+already asks for agreement of a whole row. The count gives no price
+for obtaining that agreement, for preparing every entry or for
+extracting a witness. Extending it to all ways of answering a question
+would require a further derivation.
+
+This is the distinction behind the [paper's comparison of checking
+and constructing a witness](../../papers/determining-algorithmic-complexity/tex/main.tex#L341).
+The same product can determine a yes or no and erase every distinction
+between successful inputs. To compare the two tasks across all allowed
+routes, we still need to know which other readings can replace whole-row
+agreement and what branching those readings require.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -3505,9 +3643,9 @@ answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 595 files add 728 theorems and no mathematical definitions. The
-general proof has 3,993 declarations, exactly the 3,266 in the locked
-selection plus 727 named theorems. The [closed example](BranchReturn.lean#L6159)
+The 630 files add 763 theorems and no mathematical definitions. The
+general proof has 4,028 declarations, exactly the 3,266 in the locked
+selection plus 762 named theorems. The [closed example](BranchReturn.lean#L6435)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -3526,7 +3664,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 660 files in a temporary directory under the
+The last command builds the 695 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

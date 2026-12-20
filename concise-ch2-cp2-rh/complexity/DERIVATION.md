@@ -300,7 +300,11 @@ where the mathematical inputs enter.
 | What an output determines | [Evaluation and agreement](BranchRepeatRead.lean) and [one positive entry](BranchRepeatFiber.lean) identify all named inputs giving a common live output. The [opposite reading](BranchRepeatCross.lean) gives the same two-sided operation. [Indexing one group](BranchRepeatIndex.lean) and [comparing two groups](BranchRepeatIntrinsic.lean) recover the count up to row agreement. [Reading a question](BranchRepeatForget.lean) requires precisely agreement on each power fiber of live inputs. |
 | Fixed positive cell | [Distinct singleton inputs](BranchRepeatPoints.lean) and [the available size](BranchRepeatBound.lean) give the obstruction. [A common positive entry](BranchRepeatPositive.lean) identifies all positive outputs. [Necessity](BranchRepeatNecessary.lean) uses these on one domain and one preparation, including the earlier sparse marking obstruction. [A live unmarked input](BranchRepeatReverse.lean) and [the opposite signal](BranchRepeatNegative.lean) force at most one parent. |
 | Same contact input | [A unit-axis contact](BranchRepeatAxis.lean) exists for each live table. [Entry dependence](BranchRepeatRaw.lean) identifies the union of marked parents with the earlier return for every orientation. [A row](BranchRepeatRow.lean) detects existence throughout. [The full output](BranchRepeatOutput.lean) gives one fixed entry at the recovered depth. [The sharp criterion](BranchRepeatSharp.lean), [parent recovery](BranchRepeatWitness.lean) and [the combined construction](BranchRepeatReturn.lean) compare the three readings. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L6159) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| Both product orders | [One positive table](BranchTraceCommon.lean) is shared by every parent at the level. [Locality under transposition](BranchTraceFlip.lean), [reversal of order](BranchTraceReverse.lean) and [the marked product](BranchTraceDiagonal.lean) give a common fixed entry in [both orders](BranchTraceSharp.lean). [At the unit](BranchTraceUnit.lean) both coordinates can be fixed independently of depth. |
+| Middle row | [Entry dependence](BranchTraceLocal.lean), [the two factors](BranchTraceFactors.lean) and [control by a singleton](BranchTraceControl.lean) distinguish the [singleton preparations](BranchTracePoints.lean) and force [at most one mark](BranchTraceSparse.lean). [Matching](BranchTraceMatch.lean) identifies row agreement exactly with parent agreement. [Indexing](BranchTraceCount.lean) and [decoding](BranchTraceRecover.lean) give the [whole product comparison](BranchTraceLoss.lean). A [direct cell](BranchTraceZero.lean) works only for a single parent. |
+| A positive entry on pairs | [The fourth corner](BranchTraceCorner.lean) and the [local product identity](BranchTracePair.lean) compare the empty marking, both singletons and their pair. [Liveness](BranchTraceNamed.lean) and [composition](BranchTraceJoin.lean) propagate the identity up the [whole tree](BranchTraceTree.lean). This [excludes a positive entry](BranchTraceObstruction.lean) whenever the domain contains such a pair. |
+| Either sign of the answer | [The walk](BranchTraceWalk.lean) supplies [an emptiness test](BranchTraceDual.lean). [Product heights](BranchTraceHeight.lean) exist by recovered counting. [Control of live leaves](BranchTraceShadow.lean) gives the [height requirement on an initially live output](BranchTraceEmpty.lean). [Definite entries](BranchTraceDefinite.lean) force [one sign](BranchTraceSign.lean). [Presence](BranchTracePresence.lean) and [height zero](BranchTraceStart.lean) restrict [every shorter reading](BranchTraceShort.lean). [The exact bound](BranchTraceDecision.lean), [the full domain](BranchTraceFull.lean) and [the combined result](BranchTraceReturn.lean) use the same recovered count. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L6435) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -1257,3 +1261,59 @@ determine. It leaves open the branch requirements for obtaining
 a whole row and the range of operations on arbitrary inputs.
 It adds no cost axiom, external identification or premise about
 which of these readings a problem must use.
+
+## What needs to be kept after a product?
+
+The original selection still supplies `w`, `ee`, the two faces,
+their order and the first turn. The doubling element is the sum
+of the recovered unit with itself. A base, a depth, a product and an
+input family are variables of the comparison. The combined theorem
+instantiates the comparisons on the actual contact family and on all
+definite markings. It constructs the positive column, the two factors
+and the walk. There is no supplied cost order, decoder, separator,
+choice of sign or list of matches.
+
+The relation `takes` permits any preparation that is live or blank
+and for which the value of each entry at an input is fixed by one
+parent's mark there. The controlling parent can vary with the input
+and the entry. The conclusions quantify over these preparations.
+We have no derivation restricting every way of reading a table to
+such a preparation. The requirement that the domain contain the empty
+marking and the singletons is checked for both concrete families.
+
+The height comparison uses `productLayers`. A supplied table starts
+at zero, transposition leaves the bound unchanged, and two equal
+bounds yield a successor bound on the product. Padding allows the
+two sides to have different depths. Every finite product has a bound.
+The necessity proof uses the selected unit for all the counts. It
+does not consult the walk or take a successful construction as input.
+The sign follows from definiteness of a cell, proved by the recovered
+pairing and row tests. The upper construction produces a cell of
+the opposite sign on the full domain. Its separate parent selector
+can use intermediate readings.
+
+A matching row is an existential witness inside `ReadThrough`.
+`recoverAt` concerns what can be recovered if that row is supplied.
+The existence test itself outputs a truth value and retains no map.
+The proof counts distinct possible matching rows up to agreement
+across successful inputs. It leaves the work to obtain a matching
+row or evaluate the decoder open. Counting products and counting
+two-sided returns answer different questions. Neither count is
+assumed to measure every allowable derivation.
+
+The same restrictions on inherited host logic apply here. In
+particular the universal predicates used to express closure under
+products are stated in the host language. These results do not
+recover that language from the datum.
+
+The 35 product and matching proofs directly reference 24 host
+declarations already present in the selection. The [inventory](../verification/complexity/summary.json)
+gives their consumers under `inherited_host`.
+
+| Operation in the proof language | Direct dependencies of the new proofs |
+| --- | --- |
+| Joint statements | `And`, `And.casesOn`, `And.intro`, `And.left`, `And.right` |
+| Exhibiting a witness and using it | `Exists`, `Exists.casesOn`, `Exists.intro` |
+| Negation and contradiction | `Not`, `False`, `False.elim` |
+| Equivalence of readings | `Iff`, `Iff.intro`, `Iff.mp`, `Iff.mpr`, `Iff.rfl`, `Iff.symm`, `Iff.trans` |
+| Alternatives | `Or`, `Or.casesOn`, `Or.inl`, `Or.inr`, `Or.resolve_left`, `Or.resolve_right` |
