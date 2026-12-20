@@ -233,7 +233,15 @@ where the mathematical inputs enter.
 | [Direct witness](BranchSlotDirect.lean) | A [one-step path](BranchSlotParent.lean) localizes [each check](BranchSlotSingle.lean). [Substitute](BranchSlotPlace.lean) in the recovered walk by [composition](BranchSlotCompose.lean) and [pullback](BranchSlotPull.lean). [Change the leaves](BranchSlotApply.lean). The [two constructions](BranchSlotExact.lean) share the same bound on alternatives. |
 | [Final alternatives](BranchSlotMinimum.lean) | Singleton inputs force different parent squares. A single recovered orientation realizes the bound. For the [archive task](BranchSlotPinned.lean), the range of the archive supplies the lower and upper bounds. Neither proof uses a length estimate. |
 | [Threshold](BranchSlotThreshold.lean) | [Pad unused steps](BranchSlotPad.lean). At [zero](BranchSlotZero.lean) use [constancy](BranchSlotConstant.lean) and select on the all-off input. For [supplied checks](BranchSlotSupplied.lean) assemble [one test](BranchSlotCheck.lean) from the full indexed support. The [joint conclusion](BranchSlotReturn.lean) supplies the archive, the forced output relation, its checks and its lower bound, and the construction at each candidate depth. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L4324) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| [Last orientation](BranchSpanBit.lean) | The original pair determines the square. The [tag](BranchSpanTag.lean) separates the two lifts of that square. [One step](BranchSpanStep.lean) moves this tag across a product, giving [packing and both projections](BranchSpanProduct.lean) by induction on the second depth. [Agreement](BranchSpanCompare.lean) holds both ways. |
+| [Cover and reading](BranchSpanCapacity.lean) | The recovered finite selector picks a passing place when one exists. In the reverse direction, take one common candidate per value and count only distinct candidates. An eligible default comes from the candidate level. |
+| [Second reading](BranchSpanConditional.lean) | [Restricting](BranchSpanMask.lean) to the first value preserves definiteness and agreement. [Restrict a joint choice](BranchSpanSlice.lean) for necessity. [Finite selection](BranchSpanSelect.lean) by deletion gives compatible [lists at every value](BranchSpanRows.lean). [Assemble](BranchSpanPatch.lean) a single second reading, using the input again. |
+| [Joint capacity](BranchSpanJoint.lean) | [The sum of depths](BranchSpanParallel.lean) uses both directions of the recovered product. For a [serial passage](BranchSpanSerial.lean), [recode](BranchSpanRecode.lean) the narrower level in the wider one. The later value is determined by the first. |
+| [Existence of a minimum](BranchSpanMinimum.lean) | [Index a subset](BranchSpanSubset.lean) and [decide the count bound](BranchSpanCount.lean). [Close membership under agreement](BranchSpanMembers.lean) and [test coverage](BranchSpanHit.lean). [Decidability](BranchSpanDecision.lean), monotonicity and the full candidate level supply the three requirements for the [least count](BranchSpanLeast.lean). [The least depth](BranchSpanDepth.lean) uses the same argument for powers. |
+| [Loss under the pair](BranchSpanLoss.lean) | [Zero extra depth](BranchSpanZero.lean) means a common answer at the first value. A collision of opposite lifts rules this out for the pinned archive. [One common repair](BranchSpanRepair.lean) separates all the original distinctions. Allowing the unit instead supplies a common answer. |
+| [Interface laws](BranchSpanInterfaces.lean) | [Index input patterns directly](BranchSpanArchive.lean) to bound the minimum by the number of patterns. [The two minima](BranchSpanValue.lean) are attained and unique up to row agreement. [A minimum that is a power](BranchSpanExact.lean) and [the exclusions](BranchSpanChoice.lean) supply exact thresholds. |
+| [Supplied answer](BranchSpanSupplied.lean) | The reading uses the definite answer on the input and supplied candidate. [Transfer](BranchSpanTransfer.lean) uses the full archive task in the intermediate range. [The combined theorem](BranchSpanReturn.lean) supplies that task, the orientation, levels, powers, selection and all bounds from the same solution. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L4685) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -837,3 +845,43 @@ binary questions remain restrictions of the comparison. The argument
 has no implication identifying those counts with the intrinsic cost
 of arbitrary sectoral diagrams. No such identification has been
 entered as a hypothesis.
+
+## What can be proved without choosing a path measure?
+
+The [comparison](BranchReturn.lean#L3934) starts with agreement of
+inputs, the two lifts of one square and the condition for a common
+candidate. It quantifies over readings of those inputs. A reading
+may consult the whole input unless the statement says that a prior
+reading determines it. In the latter case agreement of the first
+values must imply agreement of the second ones. No first or second
+reading, list of candidates, decoder, covering bound or path cost
+is added to the input of the general theorem.
+
+The hypotheses on a relation describe the tests being compared. On
+eligible inputs and candidates, those tests respect agreement and
+give definite answers. The [last theorem](BranchSpanReturn.lean)
+proves these requirements for the exclusion and pinned examples.
+It proves the bounds for every relation with those properties. In
+particular, the statement does not infer that every predicate on
+arbitrary tables is definite. Deciding a covering test requires
+finite resolution on both levels. The proof supplies both resolutions
+and the upper bounds needed for least counts. An empty set can meet
+every success when there are none. The proof still supplies eligible
+values for unused places.
+
+The [audit](check_complexity.py) excludes the earlier history
+construction and the path thresholds from the dependencies of the
+new comparison. The full product and the binary repair are independent
+of the minimum and the choice of witness task. The one repair is
+uniform across tasks for a fixed original reading. A supplied-answer
+reading is uniform over input and candidate pairs for a fixed
+relation. It may use the value of that relation. Neither uniformity
+claim provides one implementation for a family of depths.
+
+The counts constrain what reaches the final choice. They leave
+open the work of forming a reading, transporting it and recovering
+the common answer. Equating these counts with admissible interface
+entropy, assuming that evaluation is free, or choosing a family
+scale would each require further justification. None is used in
+the proof. The comparison leaves the general internal P versus NP
+question open.

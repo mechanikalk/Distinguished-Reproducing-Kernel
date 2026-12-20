@@ -1,4 +1,4 @@
-import BranchSlotReturn
+import BranchSpanReturn
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -3897,6 +3897,332 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
                 (hitsWithin d R l S V b ↔ ∃ k, IntrinsicSum Q h p k ∧ solvesAt d R l S k h V) ∧
                 (checksGiven d R l S e e V →
                   (hitsWithin d R l S V b ↔ solvesAt d R l S q h V)))) ∧
+      (let equal := fun A B : X → X → Prop => ∀ i j, A i j ↔ B i j
+       let move := fun (A : X → X → Prop) i j => ∀ k, A i k ↔ Q j k
+       let stage := fun d x T => SameViews Q T ∧ ∃ a, move T e a ∧ rpow_at Q e o a d x
+       let level := fun d R T => SameViews Q R ∧ ∃ x, move R e x ∧ stage d x T
+       let stable := fun F : (X → X → Prop) → Prop => ∀ U V, equal U V → (F U ↔ F V)
+       let binary := fun d R (F : (X → X → Prop) → Prop) =>
+         stable F ∧ ∀ U, level d R U → F U ∨ ¬ F U
+       let sameOn := fun d R (F G : (X → X → Prop) → Prop) =>
+         ∀ U, level d R U → (F U ↔ G U)
+       let admissibleAnswers := fun m S (H : (X → X → Prop) → Prop) =>
+         (∀ A B, level m S A → equal A B → (H A ↔ H B)) ∧
+         ∀ A, level m S A → H A ∨ ¬ H A
+       let legal := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) =>
+         (∀ F, binary d R F → admissibleAnswers m S (V F)) ∧
+         ∀ F G, binary d R F → binary d R G → sameOn d R F G → sameOn m S (V F) (V G)
+       let finds := fun d R (P : (X → X → Prop) → Prop) => ∃ U, level d R U ∧ P U
+       let indexed := fun d (F : (X → X → Prop) → Prop) =>
+         ∃ I : X → (X → X → Prop) → Prop,
+           (∀ i, rc_count Q e o i → ro_less Q e o i d → ∃ U, I i U) ∧
+           (∀ U, F U ↔ ∃ i, I i U) ∧
+           ∀ i U, I i U → rc_count Q e o i ∧ ro_less Q e o i d ∧
+             ∀ j V, I j V → (SameRow Q i j ↔ equal U V)
+       let hitsWithin := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) b =>
+         ∃ T : (X → X → Prop) → Prop, (∀ A, T A → level m S A) ∧
+           (∀ F, binary d R F → finds m S (V F) → ∃ A, T A ∧ V F A) ∧
+           ∃ k, rc_count Q e o k ∧ ¬ ro_less Q e o b k ∧ indexed k T
+       let fits := fun d R b (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ F, binary d R F → level b Q (W F)
+       let visible := fun d R (W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∀ F G, binary d R F → binary d R G → sameOn d R F G → equal (W F) (W G)
+       let common := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) (Y : (((X → X → Prop) → Prop) → X → X → Prop)) F A =>
+         ∀ G, binary d R G → equal (Y F) (Y G) → finds m S (V G) → V G A
+       let shared := fun d R m S V Y =>
+         ∀ F, binary d R F → ∃ A, level m S A ∧ common d R m S V Y F A
+       let via := fun d R m S V b =>
+         ∃ Y, fits d R b Y ∧ visible d R Y ∧ shared d R m S V Y
+       let together := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop)))
+           (Y Z : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∀ F, binary d R F → ∃ U, level m S U ∧ ∀ G, binary d R G →
+           equal (Y F) (Y G) → equal (Z F) (Z G) → finds m S (V G) → V G U
+       let after := fun d R m S V Y c =>
+         ∃ Z, fits d R c Z ∧ visible d R Z ∧ together d R m S V Y Z
+       let joint := fun d R m S V b c =>
+         ∃ Y, fits d R b Y ∧ visible d R Y ∧ after d R m S V Y c
+       let restricted := fun (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop)))
+           (Y : (((X → X → Prop) → Prop) → X → X → Prop)) A F U =>
+         equal A (Y F) ∧ V F U
+       let perValue := fun d R m S V b Y c =>
+         ∀ A, level b Q A → hitsWithin d R m S (restricted V Y A) c
+       let derives := fun d R (Y Z : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∀ F G, binary d R F → binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G)
+       let serial := fun d R m S V b c =>
+         ∃ Y Z, fits d R b Y ∧ visible d R Y ∧ fits d R c Z ∧
+           derives d R Y Z ∧ shared d R m S V Z
+       let minimum := fun d R m S V l => rc_count Q e o l ∧
+         ∀ b, rc_count Q e o b → (hitsWithin d R m S V b ↔ ¬ ro_less Q e o b l)
+       let depth := fun t l r => rc_count Q e o r ∧
+         ∀ i b, rpow_at Q e o t i b → (¬ ro_less Q e o b l ↔ ¬ ro_less Q e o i r)
+       let interfaces := fun t d R m S V r =>
+         (∀ i b, rpow_at Q e o t i b →
+           (via d R m S V b ↔ ¬ ro_less Q e o i r)) ∧
+         ∀ i b j c, rpow_at Q e o t i b → rpow_at Q e o t j c →
+           (serial d R m S V b c ↔ ¬ ro_less Q e o i r ∧ ¬ ro_less Q e o j r) ∧
+           (∀ Y, fits d R b Y → visible d R Y →
+             (after d R m S V Y c ↔ perValue d R m S V b Y c)) ∧
+           ∀ h, IntrinsicSum Q i j h →
+             (joint d R m S V b c ↔ ¬ ro_less Q e o h r) ∧
+             (¬ ro_less Q e o h r ↔
+               ∃ Y, fits d R b Y ∧ visible d R Y ∧ perValue d R m S V b Y c)
+       let measured := fun t d R m S V l r =>
+         minimum d R m S V l ∧ depth t l r ∧ interfaces t d R m S V r ∧
+         (∀ k, minimum d R m S V k → SameRow Q l k) ∧
+         ∀ h, depth t l h → SameRow Q r h
+       let suppliedVia := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) b =>
+         ∃ W : ((X → X → Prop) → Prop) → (X → X → Prop) → X → X → Prop,
+           ∀ F U, binary d R F → level m S U → level b Q (W F U) ∧
+             ∀ G T, binary d R G → level m S T →
+               (equal (W F U) (W G T) ↔ (V F U ↔ V G T))
+       let transfers := fun t d R b =>
+         ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S →
+           ∀ V, legal d R m S V → suppliedVia d R m S V b → via d R m S V b
+       let constantAnswer := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) =>
+         ∀ F U G T, binary d R F → level m S U → binary d R G → level m S T →
+           (V F U ↔ V G T)
+       let opposite := fun x y => ∃ a b c g,
+         ap_value Q e o x e a ∧ ap_value Q e o x f b ∧
+         ap_value Q e o y e c ∧ ap_value Q e o y f g ∧
+         IntrinsicSum Q a c o ∧ IntrinsicSum Q b g o
+       let cross := fun (U : X → X → Prop) i j => ∃ x, opposite i x ∧ U x j
+       let paired := fun U => ReadThrough Q U (cross U)
+       let across := fun (W : ((X → X → Prop) → Prop) → X → X → Prop) F => paired (W F)
+       let reflects := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ F G, binary d R F → binary d R G → (equal (W F) (W G) ↔ sameOn d R F G)
+       let outputs := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) T =>
+         ∃ F, binary d R F ∧ equal (W F) T
+       let archive := fun d R b (Y : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         fits d R b Y ∧ reflects d R Y ∧ ∀ T, outputs d R Y T ↔ level b Q T
+       let pinned := fun (Y : (((X → X → Prop) → Prop) → X → X → Prop)) F A => equal (Y F) A
+       let withUnit := fun (Y : (((X → X → Prop) → Prop) → X → X → Prop)) F A => equal Q A ∨ equal (Y F) A
+       let query := fun S i j V => ReadThrough Q V (ReadThrough Q S V) i j
+       let target := fun S i j u v =>
+         ∃ x p, move S i x ∧ ap_value Q e o x j p ∧ ap_value Q e o u v p
+       let forbid := fun d R (F : (X → X → Prop) → Prop) j =>
+         level d R (target Q e j) ∧ ¬ F (target Q e j)
+       let avoids := fun (B : X → Prop) U => ∀ j, B j → ¬ query Q e j U
+       let exclusions := fun d R F => avoids (forbid d R F)
+       let rectangle := fun b c a
+           (pack : (X → X → Prop) → (X → X → Prop) → X → X → Prop)
+           (left right : (X → X → Prop) → X → X → Prop) =>
+         (∀ U V, level b Q U → level c Q V → level a Q (pack U V)) ∧
+         (∀ W, level a Q W → level b Q (left W) ∧ level c Q (right W)) ∧
+         ∀ U V W, level b Q U → level c Q V → level a Q W →
+           (equal (pack U V) W ↔ equal U (left W) ∧ equal V (right W))
+       let root := fun A B => SameViews Q B ∧ equal (ReadThrough Q B B) A
+       let orients := fun (lift : ((X → X → Prop) → X → X → Prop)) =>
+         (∀ A, SameViews Q A → root A (lift A)) ∧
+         ∀ A B, SameViews Q A → SameViews Q B → (equal (lift A) (lift B) ↔ equal A B)
+       let lastBit := fun (lift : ((X → X → Prop) → X → X → Prop)) (U : X → X → Prop) =>
+         equal U (lift (ReadThrough Q U U))
+       let tags := fun (name : (X → X → Prop) → Prop → X → X → Prop) =>
+         (∀ A, SameViews Q A → ∀ p : Prop, (p ∨ ¬ p) → root A (name A p)) ∧
+         ∀ A B, SameViews Q A → SameViews Q B → ∀ p q : Prop, (p ∨ ¬ p) → (q ∨ ¬ q) →
+           (equal (name A p) (name B q) ↔ equal A B ∧ (p ↔ q))
+       let mark := fun (name : (X → X → Prop) → Prop → X → X → Prop) =>
+         lastBit (fun A => name A (Q e e))
+       let square := fun A => ReadThrough Q A A
+       let coherent := fun get : (X → X → Prop) → X → X → Prop =>
+         ∀ A B, equal A B → equal (get A) (get B)
+       let listing := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) b H =>
+         coherent H ∧ (∀ A, level b Q A → level m S (H A)) ∧
+         ∀ F, binary d R F → finds m S (V F) → ∃ A, level b Q A ∧ V F (H A)
+       let coversAt := fun d R m S V b => ∃ H, listing d R m S V b H
+       let clear := fun d R (C : (((X → X → Prop) → Prop) → Prop)) =>
+         (∀ F, binary d R F → C F ∨ ¬ C F) ∧
+         ∀ F G, binary d R F → binary d R G → sameOn d R F G → (C F ↔ C G)
+       let resolves := fun d R => ∀ C, clear d R C →
+         (∃ F, binary d R F ∧ C F) ∨ ¬ (∃ F, binary d R F ∧ C F)
+       let rule := fun d (pick : (X → X → Prop) → ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ R F, SameViews Q R → binary d R F →
+           level d R (pick R F) ∧ (F (pick R F) ↔ finds d R F) ∧
+           ∀ S G, equal R S → binary d S G → sameOn d R F G → equal (pick R F) (pick S G)
+       let represented := fun (S : ((X → X → Prop) → Prop)) A => ∃ U, S U ∧ equal A U
+       let hits := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop)))
+           (H : (X → X → Prop) → Prop) =>
+         ∀ F, binary d R F → finds m S (V F) → ∃ A, level m S A ∧ H A ∧ V F A
+       let boundedSet := fun m S (H : (X → X → Prop) → Prop) b =>
+         ∃ k, rc_count Q e o k ∧ ¬ ro_less Q e o b k ∧ indexed k (fun A => level m S A ∧ H A)
+       (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
+          (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
+            (lastBit lift U ∨ ¬ lastBit lift U)) ∧
+          ∀ U V, level c Q U → level c Q V →
+            (equal U V ↔ equal (ReadThrough Q U U) (ReadThrough Q V V) ∧
+              (lastBit lift U ↔ lastBit lift V))) ∧
+       (∀ d, rc_count Q e o d → ∀ S, indexed d S →
+          (∀ A U, S A → S U → equal A U ∨ ¬ equal A U) →
+          ∀ B : (X → X → Prop) → ((X → X → Prop) → X → X → Prop) → Prop,
+            (∀ A, S A → ∃ H, B A H) →
+            (∀ A U H, S A → S U → equal A U → B A H → B U H) →
+            (∀ A H (J : (X → X → Prop) → X → X → Prop), S A → B A H →
+              (∀ T, equal (H T) (J T)) → B A J) →
+            ∃ get : (X → X → Prop) → (X → X → Prop) → X → X → Prop,
+              (∀ A, S A → B A (get A)) ∧
+              ∀ A U, S A → S U → equal A U → ∀ T, equal (get A T) (get U T)) ∧
+       (∀ name, tags name → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
+          (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
+            (mark name U ∨ ¬ mark name U)) ∧
+          ∀ A, level b Q A → ∀ p : Prop, (p ∨ ¬ p) →
+            level c Q (name A p) ∧ ∀ U, level c Q U →
+              (equal (name A p) U ↔ equal A (ReadThrough Q U U) ∧ (p ↔ mark name U))) ∧
+       (∀ name, tags name → ∀ b c a v z, rc_count Q e o c → IntrinsicSum Q c c v →
+          rc_count Q e o a → IntrinsicSum Q a a z →
+          ∀ pack left right, rectangle b c a pack left right →
+            rectangle b v z (fun U V => name (pack U (square V)) (mark name V))
+              (fun W => left (square W)) (fun W => name (right (square W)) (mark name W))) ∧
+       (∀ t i b j c h a, IntrinsicSum Q e e t → rpow_at Q e o t i b → rpow_at Q e o t j c →
+          IntrinsicSum Q i j h → rpow_at Q e o t h a →
+            am_mul Q e o b c a ∧ ∃ pack left right, rectangle b c a pack left right) ∧
+       (∀ b c a pack left right, rectangle b c a pack left right →
+          (∀ U V A B, level b Q U → level c Q V → level b Q A → level c Q B →
+            (equal (pack U V) (pack A B) ↔ equal U A ∧ equal V B)) ∧
+          ∀ W Z, level a Q W → level a Q Z →
+            (equal W Z ↔ equal (left W) (left Z) ∧ equal (right W) (right Z))) ∧
+       (∀ d R m S V, legal d R m S V →
+          ∀ b Y, fits d R b Y → visible d R Y → ∀ A, level b Q A →
+            legal d R m S (restricted V Y A) ∧
+            ∀ F, binary d R F →
+              (finds m S (restricted V Y A F) ↔ equal A (Y F) ∧ finds m S (V F))) ∧
+       (∀ d R, resolves d R → ∀ m S, SameViews Q S → (∃ U, level m S U) →
+          ∀ pick, rule m pick → ∀ V, legal d R m S V →
+            ∀ t i b, IntrinsicSum Q e e t → rpow_at Q e o t i b →
+              (hitsWithin d R m S V b ↔ via d R m S V b)) ∧
+       (∀ d R, resolves d R → ∀ m S, (∃ U, level m S U) →
+          ∀ b c Y Z, fits d R b Y → visible d R Y → fits d R c Z → visible d R Z →
+          ∀ V, together d R m S V Y Z → ∀ A, level b Q A →
+            shared d R m S (restricted V Y A) Z) ∧
+       (∀ t i b, IntrinsicSum Q e e t → rpow_at Q e o t i b →
+          ∀ d R m S V, legal d R m S V →
+          ∀ (Y : (((X → X → Prop) → Prop) → X → X → Prop)) c,
+            (∀ A, level b Q A → coversAt d R m S (restricted V Y A) c) →
+            ∃ H : (X → X → Prop) → (X → X → Prop) → X → X → Prop,
+              (∀ A, level b Q A → listing d R m S (restricted V Y A) c (H A)) ∧
+              ∀ A U, level b Q A → level b Q U → equal A U → ∀ T, equal (H A T) (H U T)) ∧
+       (∀ t i b, IntrinsicSum Q e e t → rpow_at Q e o t i b →
+          ∀ d R m S V, legal d R m S V →
+            ∀ Y, fits d R b Y → visible d R Y →
+            ∀ c pick, rule c pick →
+              (∀ A, level b Q A → coversAt d R m S (restricted V Y A) c) →
+                after d R m S V Y c) ∧
+       (∀ d R, resolves d R → ∀ m S, SameViews Q S → (∃ U, level m S U) →
+          ∀ pick, rule m pick → ∀ V, legal d R m S V →
+            ∀ t i b j c, IntrinsicSum Q e e t → rpow_at Q e o t i b → rpow_at Q e o t j c →
+              ∀ Y, fits d R b Y → visible d R Y →
+                (after d R m S V Y c ↔ perValue d R m S V b Y c)) ∧
+       (∀ b c a pack left right, rectangle b c a pack left right →
+          ∀ d R m S V, joint d R m S V b c ↔ via d R m S V a) ∧
+       (∀ d R, resolves d R → ∀ m S, SameViews Q S → (∃ U, level m S U) →
+          ∀ pick, rule m pick → ∀ V, legal d R m S V →
+          ∀ t i b j c h a, IntrinsicSum Q e e t → rpow_at Q e o t i b → rpow_at Q e o t j c →
+          IntrinsicSum Q i j h → rpow_at Q e o t h a →
+              (joint d R m S V b c ↔ hitsWithin d R m S V a) ∧
+              (hitsWithin d R m S V a ↔
+                ∃ Y, fits d R b Y ∧ visible d R Y ∧ perValue d R m S V b Y c)) ∧
+       (∀ b c, rc_count Q e o b → rc_count Q e o c → ¬ ro_less Q e o c b →
+          indexed b (level b Q) → indexed c (level c Q) →
+          ∀ d R Y, fits d R b Y →
+            ∃ Z, fits d R c Z ∧ derives d R Y Z ∧ derives d R Z Y) ∧
+       (∀ B : X → Prop, (∀ k, rc_count Q e o k → B k ∨ ¬ B k) →
+          (∀ k h, rc_count Q e o k → rc_count Q e o h → ¬ ro_less Q e o h k → B k → B h) →
+          ∀ m, rc_count Q e o m → B m →
+            ∃ l, rc_count Q e o l ∧ ¬ ro_less Q e o m l ∧
+              (∀ k, rc_count Q e o k → (B k ↔ ¬ ro_less Q e o k l)) ∧
+              ∀ r, rc_count Q e o r → (∀ k, rc_count Q e o k → (B k ↔ ¬ ro_less Q e o k r)) →
+                SameRow Q l r) ∧
+       (∀ m S, rc_count Q e o m → indexed m (level m S) → ∀ H, binary m S H →
+          ∃ k, rc_count Q e o k ∧ ¬ ro_less Q e o m k ∧
+            indexed k (fun A => level m S A ∧ H A)) ∧
+       (∀ d R, resolves d R → ∀ m S, SameViews Q S → ∀ pick, rule m pick →
+          ∀ V, legal d R m S V → clear m S (hits d R m S V)) ∧
+       (∀ t i b j c, IntrinsicSum Q e e t → rpow_at Q e o t i b → rpow_at Q e o t j c →
+          ∀ d R m S V, serial d R m S V b c ↔ via d R m S V b ∧ via d R m S V c) ∧
+       (∀ m S k, rc_count Q e o k → ∀ T, indexed k T → (∀ A, T A → level m S A) →
+          binary m S (represented T) ∧ indexed k (fun A => level m S A ∧ represented T A)) ∧
+       (∀ m S, rc_count Q e o m → indexed m (level m S) → ∀ b, rc_count Q e o b →
+          clear m S (fun H => boundedSet m S H b)) ∧
+       (∀ d R, resolves d R → ∀ m S, SameViews Q S → rc_count Q e o m →
+          indexed m (level m S) → resolves m S → ∀ pick, rule m pick → ∀ V, legal d R m S V →
+            ∀ b, rc_count Q e o b →
+              (hitsWithin d R m S V b ↔ ∃ H, binary m S H ∧ hits d R m S V H ∧ boundedSet m S H b) ∧
+              (hitsWithin d R m S V b ∨ ¬ hitsWithin d R m S V b)) ∧
+       (∀ d R, resolves d R → ∀ m S, SameViews Q S → rc_count Q e o m →
+          indexed m (level m S) → resolves m S → ∀ pick, rule m pick → ∀ V, legal d R m S V →
+            ∃ l, minimum d R m S V l ∧ ¬ ro_less Q e o m l ∧
+              (∃ T, (∀ A, T A → level m S A) ∧ indexed l T ∧
+                ∀ F, binary d R F → finds m S (V F) → ∃ A, T A ∧ V F A) ∧
+              ∀ r, minimum d R m S V r → SameRow Q l r) ∧
+       (∀ t l d z, IntrinsicSum Q e e t → rc_count Q e o l → rpow_at Q e o t d z →
+          ¬ ro_less Q e o z l →
+          ∃ r, depth t l r ∧ ¬ ro_less Q e o d r ∧ ∀ q, depth t l q → SameRow Q r q) ∧
+       (∀ d R m S V Y, after d R m S V Y e ↔ shared d R m S V Y) ∧
+       (∀ t b c, IntrinsicSum Q e e t → rc_count Q e o b → IntrinsicSum Q b b c →
+          ∀ d R Y, fits d R c Y → visible d R Y →
+            ∃ Z, fits d R t Z ∧ visible d R Z ∧
+              (∀ F G, binary d R F → binary d R G →
+                (equal (Y F) (Y G) ↔ equal (across Y F) (across Y G) ∧ equal (Z F) (Z G))) ∧
+              ∀ m S V, shared d R m S V Y → together d R m S V (across Y) Z) ∧
+       (∀ t b z, IntrinsicSum Q e e t → rc_count Q e o b → IntrinsicSum Q b b z →
+          ∀ d R Y, archive d R z Y →
+            ¬ after d R z Q (pinned Y) (across Y) e ∧
+            after d R z Q (pinned Y) (across Y) t ∧
+            after d R z Q (withUnit Y) (across Y) e) ∧
+       (∀ d R, resolves d R → ∀ m S, SameViews Q S → (∃ U, level m S U) →
+          ∀ pick, rule m pick → ∀ V, legal d R m S V →
+            ∀ t l r, IntrinsicSum Q e e t → minimum d R m S V l → depth t l r →
+              interfaces t d R m S V r) ∧
+       (∀ t n d b, IntrinsicSum Q e e t → rpow_at Q e o t n d → rpow_at Q e o t d b →
+          ∀ R, SameViews Q R → ∃ Y, archive d R b Y) ∧
+       (∀ t n d z, IntrinsicSum Q e e t → rpow_at Q e o t n d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S →
+            (∃ A, level m S A) ∧ ∀ V, legal d R m S V →
+              ∃ l r, measured t d R m S V l r ∧
+                ¬ ro_less Q e o m l ∧ ¬ ro_less Q e o z l ∧
+                ¬ ro_less Q e o a r ∧ ¬ ro_less Q e o d r ∧
+                ∃ T : (X → X → Prop) → Prop, (∀ A, T A → level m S A) ∧ indexed l T ∧
+                  ∀ F, binary d R F → finds m S (V F) → ∃ A, T A ∧ V F A) ∧
+       (∀ t n d z, IntrinsicSum Q e e t → rpow_at Q e o t n d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S →
+            ∀ V, legal d R m S V → ∀ h l, rpow_at Q e o t h l → minimum d R m S V l →
+              interfaces t d R m S V h) ∧
+       (∀ t n d m z, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          IntrinsicSum Q d d m → rpow_at Q e o t d z → ∀ R, SameViews Q R →
+            legal d R m R (exclusions d R) ∧ minimum d R m R (exclusions d R) d ∧
+              interfaces t d R m R (exclusions d R) n) ∧
+       (∀ t h b, IntrinsicSum Q e e t → rpow_at Q e o t h b →
+          ∀ d R m S V, legal d R m S V →
+            (suppliedVia d R m S V b ↔ ¬ SameRow Q h o ∨ constantAnswer d R m S V)) ∧
+       (∀ t n d z, IntrinsicSum Q e e t → rpow_at Q e o t n d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → ∀ V, legal d R z Q V → interfaces t d R z Q V d →
+            ∀ h b, rpow_at Q e o t h b →
+              (transfers t d R b ↔ SameRow Q h o ∨ ¬ ro_less Q e o h d)) ∧
+       (∃ t, IntrinsicSum Q e e t ∧ rc_count Q e o o ∧ rc_count Q e o e ∧
+          (∀ i j, rc_count Q e o i → rc_count Q e o j → ∃ b c h a,
+            rpow_at Q e o t i b ∧ rpow_at Q e o t j c ∧
+            IntrinsicSum Q i j h ∧ rpow_at Q e o t h a ∧ am_mul Q e o b c a ∧
+            ∃ pack left right, rectangle b c a pack left right) ∧
+          ∀ n, rc_count Q e o n → ∃ d m z, rpow_at Q e o t n d ∧
+            IntrinsicSum Q d d m ∧ rpow_at Q e o t d z ∧ level d Q Q ∧
+            ∀ R, SameViews Q R →
+              (legal d R m R (exclusions d R) ∧ suppliedVia d R m R (exclusions d R) t ∧
+                minimum d R m R (exclusions d R) d ∧ interfaces t d R m R (exclusions d R) n) ∧
+              (∃ Y, archive d R z Y ∧ legal d R z Q (pinned Y) ∧
+                suppliedVia d R z Q (pinned Y) t ∧ minimum d R z Q (pinned Y) z ∧
+                interfaces t d R z Q (pinned Y) d ∧
+                ¬ after d R z Q (pinned Y) (across Y) e ∧
+                after d R z Q (pinned Y) (across Y) t ∧
+                after d R z Q (withUnit Y) (across Y) e) ∧
+              (∀ h, rc_count Q e o h → ∃ b, rpow_at Q e o t h b ∧
+                (transfers t d R b ↔ SameRow Q h o ∨ ¬ ro_less Q e o h d)) ∧
+              ∀ a, rc_count Q e o a → ∃ m, rpow_at Q e o t a m ∧ ∀ S, SameViews Q S →
+              (∃ A, level m S A) ∧ ∀ V, legal d R m S V →
+                (∀ h b, rpow_at Q e o t h b →
+                  (suppliedVia d R m S V b ↔ ¬ SameRow Q h o ∨ constantAnswer d R m S V)) ∧
+                ∃ l r, measured t d R m S V l r ∧
+                  ¬ ro_less Q e o m l ∧ ¬ ro_less Q e o z l ∧
+                  ¬ ro_less Q e o a r ∧ ¬ ro_less Q e o d r ∧
+                  ∃ T : (X → X → Prop) → Prop, (∀ A, T A → level m S A) ∧ indexed l T ∧
+                    ∀ F, binary d R F → finds m S (V F) → ∃ A, T A ∧ V F A)) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -4317,6 +4643,41 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
       branch_slot_threshold w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_slot_pinned w ee,
       branch_slot_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
+    ⟨branch_span_bit w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_span_select w,
+      branch_span_tag w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_span_step w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_span_product w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_span_compare Q e o,
+      branch_span_mask w ee,
+      branch_span_capacity w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_span_slice w ee,
+      branch_span_rows w ee,
+      branch_span_patch w ee,
+      branch_span_conditional w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_span_joint Q e o,
+      branch_span_parallel w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_span_recode w,
+      branch_span_least w,
+      branch_span_subset w ee,
+      branch_span_hit Q e o ee,
+      branch_span_serial w ee,
+      branch_span_members w ee,
+      branch_span_count w ee,
+      branch_span_decision w ee,
+      branch_span_minimum w ee,
+      branch_span_depth w,
+      branch_span_zero w ee,
+      branch_span_repair w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_span_loss w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_span_interfaces w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_span_archive w ee,
+      branch_span_value w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_span_exact w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_span_choice w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_span_supplied w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_span_transfer w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_span_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -8197,6 +8558,332 @@ theorem complexity_model :
                 (hitsWithin d R l S V b ↔ ∃ k, IntrinsicSum Q h p k ∧ solvesAt d R l S k h V) ∧
                 (checksGiven d R l S e e V →
                   (hitsWithin d R l S V b ↔ solvesAt d R l S q h V)))) ∧
+      (let equal := fun A B : X → X → Prop => ∀ i j, A i j ↔ B i j
+       let move := fun (A : X → X → Prop) i j => ∀ k, A i k ↔ Q j k
+       let stage := fun d x T => SameViews Q T ∧ ∃ a, move T e a ∧ rpow_at Q e o a d x
+       let level := fun d R T => SameViews Q R ∧ ∃ x, move R e x ∧ stage d x T
+       let stable := fun F : (X → X → Prop) → Prop => ∀ U V, equal U V → (F U ↔ F V)
+       let binary := fun d R (F : (X → X → Prop) → Prop) =>
+         stable F ∧ ∀ U, level d R U → F U ∨ ¬ F U
+       let sameOn := fun d R (F G : (X → X → Prop) → Prop) =>
+         ∀ U, level d R U → (F U ↔ G U)
+       let admissibleAnswers := fun m S (H : (X → X → Prop) → Prop) =>
+         (∀ A B, level m S A → equal A B → (H A ↔ H B)) ∧
+         ∀ A, level m S A → H A ∨ ¬ H A
+       let legal := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) =>
+         (∀ F, binary d R F → admissibleAnswers m S (V F)) ∧
+         ∀ F G, binary d R F → binary d R G → sameOn d R F G → sameOn m S (V F) (V G)
+       let finds := fun d R (P : (X → X → Prop) → Prop) => ∃ U, level d R U ∧ P U
+       let indexed := fun d (F : (X → X → Prop) → Prop) =>
+         ∃ I : X → (X → X → Prop) → Prop,
+           (∀ i, rc_count Q e o i → ro_less Q e o i d → ∃ U, I i U) ∧
+           (∀ U, F U ↔ ∃ i, I i U) ∧
+           ∀ i U, I i U → rc_count Q e o i ∧ ro_less Q e o i d ∧
+             ∀ j V, I j V → (SameRow Q i j ↔ equal U V)
+       let hitsWithin := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) b =>
+         ∃ T : (X → X → Prop) → Prop, (∀ A, T A → level m S A) ∧
+           (∀ F, binary d R F → finds m S (V F) → ∃ A, T A ∧ V F A) ∧
+           ∃ k, rc_count Q e o k ∧ ¬ ro_less Q e o b k ∧ indexed k T
+       let fits := fun d R b (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ F, binary d R F → level b Q (W F)
+       let visible := fun d R (W : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∀ F G, binary d R F → binary d R G → sameOn d R F G → equal (W F) (W G)
+       let common := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) (Y : (((X → X → Prop) → Prop) → X → X → Prop)) F A =>
+         ∀ G, binary d R G → equal (Y F) (Y G) → finds m S (V G) → V G A
+       let shared := fun d R m S V Y =>
+         ∀ F, binary d R F → ∃ A, level m S A ∧ common d R m S V Y F A
+       let via := fun d R m S V b =>
+         ∃ Y, fits d R b Y ∧ visible d R Y ∧ shared d R m S V Y
+       let together := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop)))
+           (Y Z : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∀ F, binary d R F → ∃ U, level m S U ∧ ∀ G, binary d R G →
+           equal (Y F) (Y G) → equal (Z F) (Z G) → finds m S (V G) → V G U
+       let after := fun d R m S V Y c =>
+         ∃ Z, fits d R c Z ∧ visible d R Z ∧ together d R m S V Y Z
+       let joint := fun d R m S V b c =>
+         ∃ Y, fits d R b Y ∧ visible d R Y ∧ after d R m S V Y c
+       let restricted := fun (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop)))
+           (Y : (((X → X → Prop) → Prop) → X → X → Prop)) A F U =>
+         equal A (Y F) ∧ V F U
+       let perValue := fun d R m S V b Y c =>
+         ∀ A, level b Q A → hitsWithin d R m S (restricted V Y A) c
+       let derives := fun d R (Y Z : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         ∀ F G, binary d R F → binary d R G → equal (Y F) (Y G) → equal (Z F) (Z G)
+       let serial := fun d R m S V b c =>
+         ∃ Y Z, fits d R b Y ∧ visible d R Y ∧ fits d R c Z ∧
+           derives d R Y Z ∧ shared d R m S V Z
+       let minimum := fun d R m S V l => rc_count Q e o l ∧
+         ∀ b, rc_count Q e o b → (hitsWithin d R m S V b ↔ ¬ ro_less Q e o b l)
+       let depth := fun t l r => rc_count Q e o r ∧
+         ∀ i b, rpow_at Q e o t i b → (¬ ro_less Q e o b l ↔ ¬ ro_less Q e o i r)
+       let interfaces := fun t d R m S V r =>
+         (∀ i b, rpow_at Q e o t i b →
+           (via d R m S V b ↔ ¬ ro_less Q e o i r)) ∧
+         ∀ i b j c, rpow_at Q e o t i b → rpow_at Q e o t j c →
+           (serial d R m S V b c ↔ ¬ ro_less Q e o i r ∧ ¬ ro_less Q e o j r) ∧
+           (∀ Y, fits d R b Y → visible d R Y →
+             (after d R m S V Y c ↔ perValue d R m S V b Y c)) ∧
+           ∀ h, IntrinsicSum Q i j h →
+             (joint d R m S V b c ↔ ¬ ro_less Q e o h r) ∧
+             (¬ ro_less Q e o h r ↔
+               ∃ Y, fits d R b Y ∧ visible d R Y ∧ perValue d R m S V b Y c)
+       let measured := fun t d R m S V l r =>
+         minimum d R m S V l ∧ depth t l r ∧ interfaces t d R m S V r ∧
+         (∀ k, minimum d R m S V k → SameRow Q l k) ∧
+         ∀ h, depth t l h → SameRow Q r h
+       let suppliedVia := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) b =>
+         ∃ W : ((X → X → Prop) → Prop) → (X → X → Prop) → X → X → Prop,
+           ∀ F U, binary d R F → level m S U → level b Q (W F U) ∧
+             ∀ G T, binary d R G → level m S T →
+               (equal (W F U) (W G T) ↔ (V F U ↔ V G T))
+       let transfers := fun t d R b =>
+         ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S →
+           ∀ V, legal d R m S V → suppliedVia d R m S V b → via d R m S V b
+       let constantAnswer := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) =>
+         ∀ F U G T, binary d R F → level m S U → binary d R G → level m S T →
+           (V F U ↔ V G T)
+       let opposite := fun x y => ∃ a b c g,
+         ap_value Q e o x e a ∧ ap_value Q e o x f b ∧
+         ap_value Q e o y e c ∧ ap_value Q e o y f g ∧
+         IntrinsicSum Q a c o ∧ IntrinsicSum Q b g o
+       let cross := fun (U : X → X → Prop) i j => ∃ x, opposite i x ∧ U x j
+       let paired := fun U => ReadThrough Q U (cross U)
+       let across := fun (W : ((X → X → Prop) → Prop) → X → X → Prop) F => paired (W F)
+       let reflects := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ F G, binary d R F → binary d R G → (equal (W F) (W G) ↔ sameOn d R F G)
+       let outputs := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) T =>
+         ∃ F, binary d R F ∧ equal (W F) T
+       let archive := fun d R b (Y : (((X → X → Prop) → Prop) → X → X → Prop)) =>
+         fits d R b Y ∧ reflects d R Y ∧ ∀ T, outputs d R Y T ↔ level b Q T
+       let pinned := fun (Y : (((X → X → Prop) → Prop) → X → X → Prop)) F A => equal (Y F) A
+       let withUnit := fun (Y : (((X → X → Prop) → Prop) → X → X → Prop)) F A => equal Q A ∨ equal (Y F) A
+       let query := fun S i j V => ReadThrough Q V (ReadThrough Q S V) i j
+       let target := fun S i j u v =>
+         ∃ x p, move S i x ∧ ap_value Q e o x j p ∧ ap_value Q e o u v p
+       let forbid := fun d R (F : (X → X → Prop) → Prop) j =>
+         level d R (target Q e j) ∧ ¬ F (target Q e j)
+       let avoids := fun (B : X → Prop) U => ∀ j, B j → ¬ query Q e j U
+       let exclusions := fun d R F => avoids (forbid d R F)
+       let rectangle := fun b c a
+           (pack : (X → X → Prop) → (X → X → Prop) → X → X → Prop)
+           (left right : (X → X → Prop) → X → X → Prop) =>
+         (∀ U V, level b Q U → level c Q V → level a Q (pack U V)) ∧
+         (∀ W, level a Q W → level b Q (left W) ∧ level c Q (right W)) ∧
+         ∀ U V W, level b Q U → level c Q V → level a Q W →
+           (equal (pack U V) W ↔ equal U (left W) ∧ equal V (right W))
+       let root := fun A B => SameViews Q B ∧ equal (ReadThrough Q B B) A
+       let orients := fun (lift : ((X → X → Prop) → X → X → Prop)) =>
+         (∀ A, SameViews Q A → root A (lift A)) ∧
+         ∀ A B, SameViews Q A → SameViews Q B → (equal (lift A) (lift B) ↔ equal A B)
+       let lastBit := fun (lift : ((X → X → Prop) → X → X → Prop)) (U : X → X → Prop) =>
+         equal U (lift (ReadThrough Q U U))
+       let tags := fun (name : (X → X → Prop) → Prop → X → X → Prop) =>
+         (∀ A, SameViews Q A → ∀ p : Prop, (p ∨ ¬ p) → root A (name A p)) ∧
+         ∀ A B, SameViews Q A → SameViews Q B → ∀ p q : Prop, (p ∨ ¬ p) → (q ∨ ¬ q) →
+           (equal (name A p) (name B q) ↔ equal A B ∧ (p ↔ q))
+       let mark := fun (name : (X → X → Prop) → Prop → X → X → Prop) =>
+         lastBit (fun A => name A (Q e e))
+       let square := fun A => ReadThrough Q A A
+       let coherent := fun get : (X → X → Prop) → X → X → Prop =>
+         ∀ A B, equal A B → equal (get A) (get B)
+       let listing := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop))) b H =>
+         coherent H ∧ (∀ A, level b Q A → level m S (H A)) ∧
+         ∀ F, binary d R F → finds m S (V F) → ∃ A, level b Q A ∧ V F (H A)
+       let coversAt := fun d R m S V b => ∃ H, listing d R m S V b H
+       let clear := fun d R (C : (((X → X → Prop) → Prop) → Prop)) =>
+         (∀ F, binary d R F → C F ∨ ¬ C F) ∧
+         ∀ F G, binary d R F → binary d R G → sameOn d R F G → (C F ↔ C G)
+       let resolves := fun d R => ∀ C, clear d R C →
+         (∃ F, binary d R F ∧ C F) ∨ ¬ (∃ F, binary d R F ∧ C F)
+       let rule := fun d (pick : (X → X → Prop) → ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ R F, SameViews Q R → binary d R F →
+           level d R (pick R F) ∧ (F (pick R F) ↔ finds d R F) ∧
+           ∀ S G, equal R S → binary d S G → sameOn d R F G → equal (pick R F) (pick S G)
+       let represented := fun (S : ((X → X → Prop) → Prop)) A => ∃ U, S U ∧ equal A U
+       let hits := fun d R m S (V : (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop)))
+           (H : (X → X → Prop) → Prop) =>
+         ∀ F, binary d R F → finds m S (V F) → ∃ A, level m S A ∧ H A ∧ V F A
+       let boundedSet := fun m S (H : (X → X → Prop) → Prop) b =>
+         ∃ k, rc_count Q e o k ∧ ¬ ro_less Q e o b k ∧ indexed k (fun A => level m S A ∧ H A)
+       (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
+          (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
+            (lastBit lift U ∨ ¬ lastBit lift U)) ∧
+          ∀ U V, level c Q U → level c Q V →
+            (equal U V ↔ equal (ReadThrough Q U U) (ReadThrough Q V V) ∧
+              (lastBit lift U ↔ lastBit lift V))) ∧
+       (∀ d, rc_count Q e o d → ∀ S, indexed d S →
+          (∀ A U, S A → S U → equal A U ∨ ¬ equal A U) →
+          ∀ B : (X → X → Prop) → ((X → X → Prop) → X → X → Prop) → Prop,
+            (∀ A, S A → ∃ H, B A H) →
+            (∀ A U H, S A → S U → equal A U → B A H → B U H) →
+            (∀ A H (J : (X → X → Prop) → X → X → Prop), S A → B A H →
+              (∀ T, equal (H T) (J T)) → B A J) →
+            ∃ get : (X → X → Prop) → (X → X → Prop) → X → X → Prop,
+              (∀ A, S A → B A (get A)) ∧
+              ∀ A U, S A → S U → equal A U → ∀ T, equal (get A T) (get U T)) ∧
+       (∀ name, tags name → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
+          (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
+            (mark name U ∨ ¬ mark name U)) ∧
+          ∀ A, level b Q A → ∀ p : Prop, (p ∨ ¬ p) →
+            level c Q (name A p) ∧ ∀ U, level c Q U →
+              (equal (name A p) U ↔ equal A (ReadThrough Q U U) ∧ (p ↔ mark name U))) ∧
+       (∀ name, tags name → ∀ b c a v z, rc_count Q e o c → IntrinsicSum Q c c v →
+          rc_count Q e o a → IntrinsicSum Q a a z →
+          ∀ pack left right, rectangle b c a pack left right →
+            rectangle b v z (fun U V => name (pack U (square V)) (mark name V))
+              (fun W => left (square W)) (fun W => name (right (square W)) (mark name W))) ∧
+       (∀ t i b j c h a, IntrinsicSum Q e e t → rpow_at Q e o t i b → rpow_at Q e o t j c →
+          IntrinsicSum Q i j h → rpow_at Q e o t h a →
+            am_mul Q e o b c a ∧ ∃ pack left right, rectangle b c a pack left right) ∧
+       (∀ b c a pack left right, rectangle b c a pack left right →
+          (∀ U V A B, level b Q U → level c Q V → level b Q A → level c Q B →
+            (equal (pack U V) (pack A B) ↔ equal U A ∧ equal V B)) ∧
+          ∀ W Z, level a Q W → level a Q Z →
+            (equal W Z ↔ equal (left W) (left Z) ∧ equal (right W) (right Z))) ∧
+       (∀ d R m S V, legal d R m S V →
+          ∀ b Y, fits d R b Y → visible d R Y → ∀ A, level b Q A →
+            legal d R m S (restricted V Y A) ∧
+            ∀ F, binary d R F →
+              (finds m S (restricted V Y A F) ↔ equal A (Y F) ∧ finds m S (V F))) ∧
+       (∀ d R, resolves d R → ∀ m S, SameViews Q S → (∃ U, level m S U) →
+          ∀ pick, rule m pick → ∀ V, legal d R m S V →
+            ∀ t i b, IntrinsicSum Q e e t → rpow_at Q e o t i b →
+              (hitsWithin d R m S V b ↔ via d R m S V b)) ∧
+       (∀ d R, resolves d R → ∀ m S, (∃ U, level m S U) →
+          ∀ b c Y Z, fits d R b Y → visible d R Y → fits d R c Z → visible d R Z →
+          ∀ V, together d R m S V Y Z → ∀ A, level b Q A →
+            shared d R m S (restricted V Y A) Z) ∧
+       (∀ t i b, IntrinsicSum Q e e t → rpow_at Q e o t i b →
+          ∀ d R m S V, legal d R m S V →
+          ∀ (Y : (((X → X → Prop) → Prop) → X → X → Prop)) c,
+            (∀ A, level b Q A → coversAt d R m S (restricted V Y A) c) →
+            ∃ H : (X → X → Prop) → (X → X → Prop) → X → X → Prop,
+              (∀ A, level b Q A → listing d R m S (restricted V Y A) c (H A)) ∧
+              ∀ A U, level b Q A → level b Q U → equal A U → ∀ T, equal (H A T) (H U T)) ∧
+       (∀ t i b, IntrinsicSum Q e e t → rpow_at Q e o t i b →
+          ∀ d R m S V, legal d R m S V →
+            ∀ Y, fits d R b Y → visible d R Y →
+            ∀ c pick, rule c pick →
+              (∀ A, level b Q A → coversAt d R m S (restricted V Y A) c) →
+                after d R m S V Y c) ∧
+       (∀ d R, resolves d R → ∀ m S, SameViews Q S → (∃ U, level m S U) →
+          ∀ pick, rule m pick → ∀ V, legal d R m S V →
+            ∀ t i b j c, IntrinsicSum Q e e t → rpow_at Q e o t i b → rpow_at Q e o t j c →
+              ∀ Y, fits d R b Y → visible d R Y →
+                (after d R m S V Y c ↔ perValue d R m S V b Y c)) ∧
+       (∀ b c a pack left right, rectangle b c a pack left right →
+          ∀ d R m S V, joint d R m S V b c ↔ via d R m S V a) ∧
+       (∀ d R, resolves d R → ∀ m S, SameViews Q S → (∃ U, level m S U) →
+          ∀ pick, rule m pick → ∀ V, legal d R m S V →
+          ∀ t i b j c h a, IntrinsicSum Q e e t → rpow_at Q e o t i b → rpow_at Q e o t j c →
+          IntrinsicSum Q i j h → rpow_at Q e o t h a →
+              (joint d R m S V b c ↔ hitsWithin d R m S V a) ∧
+              (hitsWithin d R m S V a ↔
+                ∃ Y, fits d R b Y ∧ visible d R Y ∧ perValue d R m S V b Y c)) ∧
+       (∀ b c, rc_count Q e o b → rc_count Q e o c → ¬ ro_less Q e o c b →
+          indexed b (level b Q) → indexed c (level c Q) →
+          ∀ d R Y, fits d R b Y →
+            ∃ Z, fits d R c Z ∧ derives d R Y Z ∧ derives d R Z Y) ∧
+       (∀ B : X → Prop, (∀ k, rc_count Q e o k → B k ∨ ¬ B k) →
+          (∀ k h, rc_count Q e o k → rc_count Q e o h → ¬ ro_less Q e o h k → B k → B h) →
+          ∀ m, rc_count Q e o m → B m →
+            ∃ l, rc_count Q e o l ∧ ¬ ro_less Q e o m l ∧
+              (∀ k, rc_count Q e o k → (B k ↔ ¬ ro_less Q e o k l)) ∧
+              ∀ r, rc_count Q e o r → (∀ k, rc_count Q e o k → (B k ↔ ¬ ro_less Q e o k r)) →
+                SameRow Q l r) ∧
+       (∀ m S, rc_count Q e o m → indexed m (level m S) → ∀ H, binary m S H →
+          ∃ k, rc_count Q e o k ∧ ¬ ro_less Q e o m k ∧
+            indexed k (fun A => level m S A ∧ H A)) ∧
+       (∀ d R, resolves d R → ∀ m S, SameViews Q S → ∀ pick, rule m pick →
+          ∀ V, legal d R m S V → clear m S (hits d R m S V)) ∧
+       (∀ t i b j c, IntrinsicSum Q e e t → rpow_at Q e o t i b → rpow_at Q e o t j c →
+          ∀ d R m S V, serial d R m S V b c ↔ via d R m S V b ∧ via d R m S V c) ∧
+       (∀ m S k, rc_count Q e o k → ∀ T, indexed k T → (∀ A, T A → level m S A) →
+          binary m S (represented T) ∧ indexed k (fun A => level m S A ∧ represented T A)) ∧
+       (∀ m S, rc_count Q e o m → indexed m (level m S) → ∀ b, rc_count Q e o b →
+          clear m S (fun H => boundedSet m S H b)) ∧
+       (∀ d R, resolves d R → ∀ m S, SameViews Q S → rc_count Q e o m →
+          indexed m (level m S) → resolves m S → ∀ pick, rule m pick → ∀ V, legal d R m S V →
+            ∀ b, rc_count Q e o b →
+              (hitsWithin d R m S V b ↔ ∃ H, binary m S H ∧ hits d R m S V H ∧ boundedSet m S H b) ∧
+              (hitsWithin d R m S V b ∨ ¬ hitsWithin d R m S V b)) ∧
+       (∀ d R, resolves d R → ∀ m S, SameViews Q S → rc_count Q e o m →
+          indexed m (level m S) → resolves m S → ∀ pick, rule m pick → ∀ V, legal d R m S V →
+            ∃ l, minimum d R m S V l ∧ ¬ ro_less Q e o m l ∧
+              (∃ T, (∀ A, T A → level m S A) ∧ indexed l T ∧
+                ∀ F, binary d R F → finds m S (V F) → ∃ A, T A ∧ V F A) ∧
+              ∀ r, minimum d R m S V r → SameRow Q l r) ∧
+       (∀ t l d z, IntrinsicSum Q e e t → rc_count Q e o l → rpow_at Q e o t d z →
+          ¬ ro_less Q e o z l →
+          ∃ r, depth t l r ∧ ¬ ro_less Q e o d r ∧ ∀ q, depth t l q → SameRow Q r q) ∧
+       (∀ d R m S V Y, after d R m S V Y e ↔ shared d R m S V Y) ∧
+       (∀ t b c, IntrinsicSum Q e e t → rc_count Q e o b → IntrinsicSum Q b b c →
+          ∀ d R Y, fits d R c Y → visible d R Y →
+            ∃ Z, fits d R t Z ∧ visible d R Z ∧
+              (∀ F G, binary d R F → binary d R G →
+                (equal (Y F) (Y G) ↔ equal (across Y F) (across Y G) ∧ equal (Z F) (Z G))) ∧
+              ∀ m S V, shared d R m S V Y → together d R m S V (across Y) Z) ∧
+       (∀ t b z, IntrinsicSum Q e e t → rc_count Q e o b → IntrinsicSum Q b b z →
+          ∀ d R Y, archive d R z Y →
+            ¬ after d R z Q (pinned Y) (across Y) e ∧
+            after d R z Q (pinned Y) (across Y) t ∧
+            after d R z Q (withUnit Y) (across Y) e) ∧
+       (∀ d R, resolves d R → ∀ m S, SameViews Q S → (∃ U, level m S U) →
+          ∀ pick, rule m pick → ∀ V, legal d R m S V →
+            ∀ t l r, IntrinsicSum Q e e t → minimum d R m S V l → depth t l r →
+              interfaces t d R m S V r) ∧
+       (∀ t n d b, IntrinsicSum Q e e t → rpow_at Q e o t n d → rpow_at Q e o t d b →
+          ∀ R, SameViews Q R → ∃ Y, archive d R b Y) ∧
+       (∀ t n d z, IntrinsicSum Q e e t → rpow_at Q e o t n d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S →
+            (∃ A, level m S A) ∧ ∀ V, legal d R m S V →
+              ∃ l r, measured t d R m S V l r ∧
+                ¬ ro_less Q e o m l ∧ ¬ ro_less Q e o z l ∧
+                ¬ ro_less Q e o a r ∧ ¬ ro_less Q e o d r ∧
+                ∃ T : (X → X → Prop) → Prop, (∀ A, T A → level m S A) ∧ indexed l T ∧
+                  ∀ F, binary d R F → finds m S (V F) → ∃ A, T A ∧ V F A) ∧
+       (∀ t n d z, IntrinsicSum Q e e t → rpow_at Q e o t n d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → ∀ a m, rpow_at Q e o t a m → ∀ S, SameViews Q S →
+            ∀ V, legal d R m S V → ∀ h l, rpow_at Q e o t h l → minimum d R m S V l →
+              interfaces t d R m S V h) ∧
+       (∀ t n d m z, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          IntrinsicSum Q d d m → rpow_at Q e o t d z → ∀ R, SameViews Q R →
+            legal d R m R (exclusions d R) ∧ minimum d R m R (exclusions d R) d ∧
+              interfaces t d R m R (exclusions d R) n) ∧
+       (∀ t h b, IntrinsicSum Q e e t → rpow_at Q e o t h b →
+          ∀ d R m S V, legal d R m S V →
+            (suppliedVia d R m S V b ↔ ¬ SameRow Q h o ∨ constantAnswer d R m S V)) ∧
+       (∀ t n d z, IntrinsicSum Q e e t → rpow_at Q e o t n d → rpow_at Q e o t d z →
+          ∀ R, SameViews Q R → ∀ V, legal d R z Q V → interfaces t d R z Q V d →
+            ∀ h b, rpow_at Q e o t h b →
+              (transfers t d R b ↔ SameRow Q h o ∨ ¬ ro_less Q e o h d)) ∧
+       (∃ t, IntrinsicSum Q e e t ∧ rc_count Q e o o ∧ rc_count Q e o e ∧
+          (∀ i j, rc_count Q e o i → rc_count Q e o j → ∃ b c h a,
+            rpow_at Q e o t i b ∧ rpow_at Q e o t j c ∧
+            IntrinsicSum Q i j h ∧ rpow_at Q e o t h a ∧ am_mul Q e o b c a ∧
+            ∃ pack left right, rectangle b c a pack left right) ∧
+          ∀ n, rc_count Q e o n → ∃ d m z, rpow_at Q e o t n d ∧
+            IntrinsicSum Q d d m ∧ rpow_at Q e o t d z ∧ level d Q Q ∧
+            ∀ R, SameViews Q R →
+              (legal d R m R (exclusions d R) ∧ suppliedVia d R m R (exclusions d R) t ∧
+                minimum d R m R (exclusions d R) d ∧ interfaces t d R m R (exclusions d R) n) ∧
+              (∃ Y, archive d R z Y ∧ legal d R z Q (pinned Y) ∧
+                suppliedVia d R z Q (pinned Y) t ∧ minimum d R z Q (pinned Y) z ∧
+                interfaces t d R z Q (pinned Y) d ∧
+                ¬ after d R z Q (pinned Y) (across Y) e ∧
+                after d R z Q (pinned Y) (across Y) t ∧
+                after d R z Q (withUnit Y) (across Y) e) ∧
+              (∀ h, rc_count Q e o h → ∃ b, rpow_at Q e o t h b ∧
+                (transfers t d R b ↔ SameRow Q h o ∨ ¬ ro_less Q e o h d)) ∧
+              ∀ a, rc_count Q e o a → ∃ m, rpow_at Q e o t a m ∧ ∀ S, SameViews Q S →
+              (∃ A, level m S A) ∧ ∀ V, legal d R m S V →
+                (∀ h b, rpow_at Q e o t h b →
+                  (suppliedVia d R m S V b ↔ ¬ SameRow Q h o ∨ constantAnswer d R m S V)) ∧
+                ∃ l r, measured t d R m S V l r ∧
+                  ¬ ro_less Q e o m l ∧ ¬ ro_less Q e o z l ∧
+                  ¬ ro_less Q e o a r ∧ ¬ ro_less Q e o d r ∧
+                  ∃ T : (X → X → Prop) → Prop, (∀ A, T A → level m S A) ∧ indexed l T ∧
+                    ∀ F, binary d R F → finds m S (V F) → ∃ A, T A ∧ V F A)) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧

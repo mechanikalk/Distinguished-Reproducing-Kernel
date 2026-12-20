@@ -77,6 +77,11 @@ how many binary answers are needed when the total may vary. For
 one-step checks a direct construction returns a witness without
 keeping a history of the questions.
 
+The [same pair](BranchSpanLoss.lean) needs an extra binary answer
+to recover a prescribed original value. It needs none if the unit
+also works. The [least number of alternatives](BranchSpanReturn.lean)
+is attained for every eligible task, without counting histories.
+
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
 each terminal, compare its answers after every common return to the
@@ -2369,6 +2374,112 @@ are forced for every admissible realization, and which scale the
 datum selects for a family, remain open. The threshold is a decision
 about these path allowances only.
 
+## What does the shortcut itself have to preserve?
+
+Keep the same paired return and change only which answers the task
+accepts. [Pairing a complete reading of the input](BranchSpanLoss.lean)
+merges two values. If the task requires the original value back, the
+pair alone fails. **One extra binary distinction suffices.** If the
+unit is also accepted on every input, the same pair needs **no extra
+distinction**. The proof gives both tasks at every recovered input
+depth.
+
+The [repair](BranchSpanRepair.lean) has a stronger property. For any
+reading at a doubled level, the extra reading can be fixed before the
+task is specified. The paired value together with the last orientation
+distinguishes exactly the original values. The same repair therefore
+works for every task the original reading could serve. A reading whose
+range already avoids collisions needs no repair.
+
+### A minimum without a history of the route
+
+Call an input successful if it has at least one eligible answer.
+A reading suffices precisely when every group of inputs it merges
+admits one eligible answer common to **all successes in the group**.
+It need not distinguish a failure from a success or reproduce every
+check. Even a group with no success gets an eligible default. The
+[decoder](BranchFiberIndexed.lean) shows why this condition permits
+an actual choice. The answer need not include a copy of the path,
+an inverse on inputs or a description of the map.
+
+Consider any relation that respects agreement and has definite
+answers on the two eligible levels. Write $l$ for the least size
+of a set of eligible candidates meeting every successful input,
+counting distinct tables up to agreement. The [minimum](BranchSpanMinimum.lean)
+is attained. Its [binary depth](BranchSpanDepth.lean) is the least
+$r$ with $2^r\ge l$. Both are unique up to row agreement. If there
+are no successful inputs, $l=0$. If a single candidate serves every
+success and there is a success, $l=1$. Both give $r=0$. A level of
+depth zero has one place.
+
+The proof [counts subsets](BranchSpanSubset.lean) and
+[decides the covering test](BranchSpanDecision.lean) using recovered
+finite comparison. It then [passes in both directions](BranchSpanCapacity.lean)
+between a covering set and a reading of the input. The
+[general result](BranchSpanValue.lean) gives $l\le m$ and $l\le 2^d$,
+where $m=2^a$ is the candidate count and $d=2^n$ the parent count.
+In particular $r\le a$ and $r\le d$. This proof never has to count
+the histories leading to a reading.
+
+### Does a second reading help?
+
+The comparison uses readings that agree whenever the original input
+marks agree. Depth $i$ means a recovered level with $2^i$ places.
+The [interface laws](BranchSpanInterfaces.lean) specify exactly what
+is available at the final choice.
+
+| Information available | Necessary and sufficient condition |
+| --- | --- |
+| One freely chosen reading of depth $i$ | $i\ge r$ |
+| Only the second of two readings of depths $i,j$, where the first determines the second | $i\ge r$ and $j\ge r$ |
+| Both freely chosen readings, each allowed to consult the original input | $i+j\ge r$ |
+| A prescribed first reading and a further reading of depth $j$ allowed to consult the input | Within **each** value of the first reading, at most $2^j$ candidates suffice to meet all successes there. |
+
+For [successive readings](BranchSpanSerial.lean), a distinction
+lost by the first cannot be recovered by the second alone. For
+[joint readings](BranchSpanParallel.lean), the two levels together
+correspond to one level of the summed depth. This follows by
+[splitting off the last orientation](BranchSpanTag.lean) and
+[recombining the levels](BranchSpanProduct.lean) in both directions.
+Two particular readings may still duplicate one another. For a
+[fixed first reading](BranchSpanConditional.lean), different
+values may call for different lists of candidates. The proof
+[chooses the lists together](BranchSpanRows.lean) and
+[assembles one second reading](BranchSpanPatch.lean).
+
+For the [exclusion task](BranchSpanChoice.lean) on eight parents,
+$l=8$ and $r=3$. Depths one and two **can** suffice together,
+because two places paired with four supply eight possibilities.
+Those depths fail in succession when only the second survives.
+Three measures binary depth here. No conclusion requires three
+geometric crossings or a unit charge for a crossing.
+
+### What if a candidate has already been supplied?
+
+Fix one relation at one pair of levels. [One reading of the input
+and the supplied candidate](BranchSpanSupplied.lean) can distinguish
+exactly the yes and no answers. Zero depth suffices exactly when the
+answer is constant over all such pairs. Every positive depth suffices
+because the two orientations can name the two results. This measures
+the information **after** the test. The construction uses the result
+of the test, so it gives no bound on the work to evaluate it.
+
+At fixed $d$, [the implication](BranchSpanTransfer.lean) from such a
+reading at depth $h$ to an input-only witness reading at that depth
+holds for every eligible relation and candidate level exactly when
+$h=0$ or $h\ge d$. At zero the premise forces constancy. In between,
+[the archive](BranchSpanArchive.lean) requires $2^d$ different final
+values. At and above $d$ all input patterns fit. The
+[combined theorem](BranchSpanReturn.lean) constructs these levels
+and examples from the same marked solution.
+
+This comparison has no choice of elementary paths or unit costs.
+It measures which distinctions must be available to return an answer.
+The [paper](../../papers/determining-algorithmic-complexity/tex/main.tex#L247)
+also asks about the work to form and transfer readings and the
+scale across an entire family. An information bound alone does
+not settle those questions.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -2562,8 +2673,8 @@ entropy functional, polynomial bound or identification of either face
 with a complexity class.
 
 The proof derives a least support for repeated return within symmetric
-families. It leaves open which distinctions a general witness task
-requires. In particular the two selected faces exhibit a choice that
+families. For finite eligible witness tasks it also determines the least
+number of alternatives a final reading must allow. In particular the two selected faces exhibit a choice that
 is unique under symmetric continuation and a choice for which symmetry
 cannot separate the alternatives.
 
@@ -2585,14 +2696,14 @@ For the family obtained by varying a common return, the proof now
 separates existence, common choice and preservation of every check.
 For variable prohibitions, the proof also identifies the full family
 of minimal supports under agreement of the retained entries.
-The least branching required across all ways of obtaining the
+The work required across all admissible ways of obtaining the
 answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 387 files add 520 theorems and no mathematical definitions. The
-general proof has 3,785 declarations, exactly the 3,266 in the locked
-selection plus 519 named theorems. The [closed example](BranchReturn.lean#L4324)
+The 422 files add 555 theorems and no mathematical definitions. The
+general proof has 3,820 declarations, exactly the 3,266 in the locked
+selection plus 554 named theorems. The [closed example](BranchReturn.lean#L4685)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -2611,7 +2722,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 452 files in a temporary directory under the
+The last command builds the 487 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

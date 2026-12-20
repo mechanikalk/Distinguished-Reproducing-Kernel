@@ -120,7 +120,16 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchSlotConstant", "BranchSlotImage", "BranchSlotList", "BranchSlotSet",
     "BranchSlotZero", "BranchSlotDirect", "BranchSlotExact", "BranchSlotMinimum",
     "BranchSlotCheck", "BranchSlotSupplied", "BranchSlotThreshold", "BranchSlotPinned",
-    "BranchSlotReturn", "BranchReturn")]
+    "BranchSlotReturn",
+    "BranchSpanBit", "BranchSpanSelect", "BranchSpanTag", "BranchSpanStep",
+    "BranchSpanProduct", "BranchSpanCompare", "BranchSpanMask", "BranchSpanCapacity",
+    "BranchSpanSlice", "BranchSpanRows", "BranchSpanPatch", "BranchSpanConditional",
+    "BranchSpanJoint", "BranchSpanParallel", "BranchSpanRecode", "BranchSpanLeast",
+    "BranchSpanSubset", "BranchSpanHit", "BranchSpanSerial", "BranchSpanMembers",
+    "BranchSpanCount", "BranchSpanDecision", "BranchSpanMinimum", "BranchSpanDepth",
+    "BranchSpanZero", "BranchSpanRepair", "BranchSpanLoss", "BranchSpanInterfaces",
+    "BranchSpanArchive", "BranchSpanValue", "BranchSpanExact", "BranchSpanChoice",
+    "BranchSpanSupplied", "BranchSpanTransfer", "BranchSpanReturn", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -235,6 +244,15 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_slot_zero", "branch_slot_direct", "branch_slot_exact", "branch_slot_minimum",
           "branch_slot_check", "branch_slot_supplied", "branch_slot_threshold", "branch_slot_pinned",
           "branch_slot_return",
+          "branch_span_bit", "branch_span_select", "branch_span_tag", "branch_span_step",
+          "branch_span_product", "branch_span_compare", "branch_span_mask", "branch_span_capacity",
+          "branch_span_slice", "branch_span_rows", "branch_span_patch", "branch_span_conditional",
+          "branch_span_joint", "branch_span_parallel", "branch_span_recode", "branch_span_least",
+          "branch_span_subset", "branch_span_hit", "branch_span_serial", "branch_span_members",
+          "branch_span_count", "branch_span_decision", "branch_span_minimum", "branch_span_depth",
+          "branch_span_zero", "branch_span_repair", "branch_span_loss", "branch_span_interfaces",
+          "branch_span_archive", "branch_span_value", "branch_span_exact", "branch_span_choice",
+          "branch_span_supplied", "branch_span_transfer", "branch_span_return",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -249,8 +267,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "621ade805d3d15c799cfb4aa39237203f58d307e01f137f8422ee9c1e3ca113e",
-    MODEL: "a3f4e0d6515459de030e3c7a27a1e6ab311a5ba50e89852a0fe724a034d18d93",
+    ENTRY: "3b711d73b23130bc8784005055197fc5b7cd740068ae55d8bd6c7d8ad7b013d7",
+    MODEL: "dfeeff67f18df15c42784ea6b7845f32b978f35e88b8f27eb9b3ca9abc569d18",
 }
 
 
@@ -387,7 +405,42 @@ def driver(stage):
             n == `{NS}branch_slot_supplied ||
             n == `{NS}branch_slot_threshold ||
             n == `{NS}branch_slot_pinned ||
-            n == `{NS}branch_slot_return then
+            n == `{NS}branch_slot_return ||
+            n == `{NS}branch_span_bit ||
+            n == `{NS}branch_span_select ||
+            n == `{NS}branch_span_tag ||
+            n == `{NS}branch_span_step ||
+            n == `{NS}branch_span_product ||
+            n == `{NS}branch_span_compare ||
+            n == `{NS}branch_span_mask ||
+            n == `{NS}branch_span_capacity ||
+            n == `{NS}branch_span_slice ||
+            n == `{NS}branch_span_rows ||
+            n == `{NS}branch_span_patch ||
+            n == `{NS}branch_span_conditional ||
+            n == `{NS}branch_span_joint ||
+            n == `{NS}branch_span_parallel ||
+            n == `{NS}branch_span_recode ||
+            n == `{NS}branch_span_least ||
+            n == `{NS}branch_span_subset ||
+            n == `{NS}branch_span_hit ||
+            n == `{NS}branch_span_serial ||
+            n == `{NS}branch_span_members ||
+            n == `{NS}branch_span_count ||
+            n == `{NS}branch_span_decision ||
+            n == `{NS}branch_span_minimum ||
+            n == `{NS}branch_span_depth ||
+            n == `{NS}branch_span_zero ||
+            n == `{NS}branch_span_repair ||
+            n == `{NS}branch_span_loss ||
+            n == `{NS}branch_span_interfaces ||
+            n == `{NS}branch_span_archive ||
+            n == `{NS}branch_span_value ||
+            n == `{NS}branch_span_exact ||
+            n == `{NS}branch_span_choice ||
+            n == `{NS}branch_span_supplied ||
+            n == `{NS}branch_span_transfer ||
+            n == `{NS}branch_span_return then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -1191,7 +1244,84 @@ def validate(data, args, names):
                                "branch_slot_supplied", "branch_slot_minimum", "branch_slot_pinned",
                                "branch_slot_threshold", "branch_uniform_choice", "branch_slot_zero",
                                "branch_slot_exact"},
-        "complexity_return": {"branch_slot_pull", "branch_slot_fill", "branch_slot_parent",
+        "branch_span_bit": {"branch_wire_bit", "branch_project", "branch_product_congr",
+                            "branch_last", "branch_paired_reading"},
+        "branch_span_select": {"rc_induct", "branch_bounds", "branch_count_row",
+                               "branch_delete", "branch_gate"},
+        "branch_span_tag": {"branch_span_bit", "branch_last", "branch_root_level"},
+        "branch_span_step": {"branch_span_tag"},
+        "branch_span_product": {"branch_report", "rpow_induct", "branch_level_move",
+                                "branch_leaf_row", "branch_add", "rpow_total",
+                                "branch_span_step", "branch_power_cancel"},
+        "branch_span_mask": {"branch_table_test"},
+        "branch_span_capacity": {"branch_slot_set", "branch_uniform_choice", "branch_slot_choose",
+                                 "branch_fiber_indexed", "branch_table_test", "branch_slot_fill"},
+        "branch_span_slice": {"branch_table_test"},
+        "branch_span_rows": {"branch_power_cancel", "branch_index_level", "branch_span_select",
+                             "branch_table_test", "branch_change"},
+        "branch_span_patch": {"branch_span_rows", "branch_span_mask", "branch_slot_read"},
+        "branch_span_conditional": {"branch_span_mask", "branch_span_slice", "branch_span_capacity",
+                                    "branch_uniform_choice", "branch_span_patch", "branch_slot_set"},
+        "branch_span_joint": {"branch_span_compare"},
+        "branch_span_parallel": {"branch_span_product", "branch_span_joint", "branch_span_capacity",
+                                 "branch_span_conditional"},
+        "branch_span_recode": {"branch_wire_recode", "branch_change"},
+        "branch_span_least": {"rc_induct", "branch_bounds", "branch_cut_successor"},
+        "branch_span_subset": {"branch_bounds", "rc_induct", "branch_cut_successor",
+                               "branch_extend_support", "branch_change"},
+        "branch_span_hit": {"branch_fiber_restrict", "branch_fiber_boolean"},
+        "branch_span_serial": {"branch_power_cancel", "branch_index_level", "branch_span_recode"},
+        "branch_span_members": {"rc_induct", "branch_bounds", "branch_count_row",
+                                "branch_table_test", "branch_delete", "branch_wire_close",
+                                "branch_change"},
+        "branch_span_count": {"branch_span_subset", "branch_size_mono"},
+        "branch_span_decision": {"branch_span_hit", "branch_span_count", "branch_span_members"},
+        "branch_span_minimum": {"branch_span_decision", "branch_bounds", "branch_span_least"},
+        "branch_span_depth": {"rpow_total", "branch_power_cancel", "branch_depth_order",
+                              "branch_span_least"},
+        "branch_span_zero": {"branch_leaf_row"},
+        "branch_span_repair": {"branch_report", "branch_span_tag", "branch_span_bit",
+                               "branch_last", "branch_paired_reading", "branch_root_level",
+                               "branch_unit_return"},
+        "branch_span_loss": {"branch_add", "branch_unit_return", "branch_span_zero",
+                             "branch_fiber_collision", "branch_span_repair"},
+        "branch_span_interfaces": {"branch_power_cancel", "branch_span_capacity", "branch_span_serial",
+                                   "branch_span_conditional", "branch_add", "rpow_total",
+                                   "branch_span_parallel"},
+        "branch_span_archive": {"branch_power_cancel", "branch_all_answers", "branch_index_output",
+                                "branch_index_level", "branch_wire_recode", "branch_bounds",
+                                "branch_change", "branch_answer_capacity"},
+        "branch_span_value": {"branch_power_cancel", "branch_span_archive", "branch_local_resolve",
+                              "rpow_total", "branch_index_level", "branch_uniform_choice",
+                              "branch_span_minimum", "branch_fiber_restrict", "branch_span_capacity",
+                              "branch_span_depth", "branch_span_interfaces"},
+        "branch_span_exact": {"branch_span_archive", "branch_local_resolve", "branch_uniform_choice",
+                              "branch_span_interfaces", "branch_depth_order"},
+        "branch_span_choice": {"branch_power_cancel", "branch_exclusions", "branch_project",
+                               "branch_slot_minimum", "branch_span_exact"},
+        "branch_span_supplied": {"branch_leaf_row", "branch_report", "rpow_total",
+                                 "branch_power_cancel", "branch_root_level", "branch_unit_return"},
+        "branch_span_transfer": {"branch_span_supplied", "branch_span_value", "branch_unit_return",
+                                 "branch_power_cancel"},
+        "branch_span_return": {"rpow_total", "branch_add", "branch_span_product",
+                               "branch_power_cancel", "branch_positive_power", "branch_unit_return",
+                               "branch_span_archive", "branch_span_choice", "branch_fiber_examples",
+                               "branch_fiber_verify", "branch_slot_pinned", "branch_span_exact",
+                               "branch_span_supplied", "branch_span_loss", "branch_span_transfer",
+                               "branch_span_value"},
+        "complexity_return": {"branch_span_bit", "branch_span_select", "branch_span_tag",
+                              "branch_span_step", "branch_span_product", "branch_span_compare",
+                              "branch_span_mask", "branch_span_capacity", "branch_span_slice",
+                              "branch_span_rows", "branch_span_patch", "branch_span_conditional",
+                              "branch_span_joint", "branch_span_parallel", "branch_span_recode",
+                              "branch_span_least", "branch_span_subset", "branch_span_hit",
+                              "branch_span_serial", "branch_span_members", "branch_span_count",
+                              "branch_span_decision", "branch_span_minimum", "branch_span_depth",
+                              "branch_span_zero", "branch_span_repair", "branch_span_loss",
+                              "branch_span_interfaces", "branch_span_archive", "branch_span_value",
+                              "branch_span_exact", "branch_span_choice", "branch_span_supplied",
+                              "branch_span_transfer", "branch_span_return",
+                              "branch_slot_pull", "branch_slot_fill", "branch_slot_parent",
                               "branch_slot_read", "branch_slot_necessary", "branch_slot_choose",
                               "branch_slot_depth", "branch_slot_single", "branch_slot_compose",
                               "branch_slot_place", "branch_slot_apply", "branch_slot_pad",
@@ -1611,6 +1741,26 @@ def validate(data, args, names):
                     "branch_local_archive"}
         require(not cone.intersection(NS + k for k in excluded),
                 "Direct substitution depends on a history in " + name)
+    # Capacities and the comparison of interfaces are derived without
+    # assuming a cost for a path, or recording the path's answers.
+    for name in ("branch_span_capacity", "branch_span_conditional", "branch_span_joint",
+                 "branch_span_serial", "branch_span_value", "branch_span_transfer",
+                 "branch_span_archive", "branch_span_return"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_history", "branch_local_archive", "branch_slot_threshold", "branch_slot_exact", "branch_slot_supplied",
+                    "branch_slot_direct", "branch_slot_necessary", "branch_fiber_rates",
+                    "branch_fiber_trace", "branch_wire_history", "branch_wire_exact",
+                    "branch_fresh_history", "branch_local_history", "branch_run_history"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Interface comparison uses a path calculation in " + name)
+    # The paired product comes from the two-child correspondence alone.
+    for name in ("branch_span_product", "branch_span_repair"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_span_minimum", "branch_span_decision", "branch_span_value",
+                    "branch_span_parallel", "branch_span_select", "branch_slot_minimum",
+                    "branch_local_archive", "branch_fiber_collision", "branch_fiber_verify"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Full-level geometry uses a witness task in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)

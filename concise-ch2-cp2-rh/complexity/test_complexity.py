@@ -1264,6 +1264,63 @@ class Boundary(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Changed conclusion"):
                     check.validate(self.change(root, 2, changed), self.args, self.names)
 
+    def test_full_levels_split_and_recombine(self):
+        self.check_missing_link("branch_span_tag", "branch_span_bit")
+        self.check_missing_link("branch_span_step", "branch_span_tag")
+        self.check_missing_link("branch_span_product", "branch_span_step")
+        self.check_missing_link("branch_span_joint", "branch_span_compare")
+        for rule in ("branch_span_product", "branch_span_joint", "branch_span_conditional"):
+            self.check_missing_link("branch_span_parallel", rule)
+
+    def test_least_cover_and_depth_are_supplied(self):
+        self.check_missing_link("branch_span_count", "branch_span_subset")
+        for rule in ("branch_span_count", "branch_span_members", "branch_span_hit"):
+            self.check_missing_link("branch_span_decision", rule)
+        for rule in ("branch_span_decision", "branch_span_least"):
+            self.check_missing_link("branch_span_minimum", rule)
+        self.check_missing_link("branch_span_depth", "branch_span_least")
+        for rule in ("branch_span_minimum", "branch_span_depth", "branch_span_interfaces"):
+            self.check_missing_link("branch_span_value", rule)
+
+    def test_fixed_joint_and_serial_readings(self):
+        self.check_missing_link("branch_span_rows", "branch_span_select")
+        for rule in ("branch_span_rows", "branch_span_mask"):
+            self.check_missing_link("branch_span_patch", rule)
+        for rule in ("branch_span_patch", "branch_span_slice", "branch_span_capacity"):
+            self.check_missing_link("branch_span_conditional", rule)
+        self.check_missing_link("branch_span_serial", "branch_span_recode")
+        for rule in ("branch_span_serial", "branch_span_conditional", "branch_span_parallel"):
+            self.check_missing_link("branch_span_interfaces", rule)
+
+    def test_same_pair_different_requirements_and_no_history(self):
+        for rule in ("branch_span_repair", "branch_span_zero", "branch_fiber_collision"):
+            self.check_missing_link("branch_span_loss", rule)
+        for rule in ("branch_all_answers", "branch_index_output", "branch_wire_recode"):
+            self.check_missing_link("branch_span_archive", rule)
+        for rule in ("branch_span_supplied", "branch_span_value"):
+            self.check_missing_link("branch_span_transfer", rule)
+        for rule in ("branch_span_loss", "branch_span_archive", "branch_span_transfer",
+                     "branch_span_choice", "branch_span_value"):
+            self.check_missing_link("branch_span_return", rule)
+        self.check_missing_link("complexity_return", "branch_span_return")
+        for name in ("branch_span_return", "branch_span_archive", "branch_span_value"):
+            used = check.lock.closure(self.data, check.NS + name)
+            for rule in ("branch_history", "branch_local_archive", "branch_slot_necessary",
+                         "branch_fiber_trace", "branch_wire_history", "branch_slot_threshold"):
+                self.assertNotIn(check.NS + rule, used)
+
+    def test_interface_conclusions_cannot_become_assumptions(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"joint\s+d\s+R\s+m\s+S\s+V\s+b\s+c\s+↔",
+                            r"serial\s+d\s+R\s+m\s+S\s+V\s+b\s+c\s+↔",
+                            r"transfers\s+t\s+d\s+R\s+b\s+↔",
+                            r"minimum\s+d\s+R\s+m\s+R\s+\(exclusions\s+d\s+R\)\s+d",
+                            r"measured\s+t\s+d\s+R\s+m\s+S\s+V\s+l\s+r"):
+                changed, count = re.subn(pattern, r"False → \g<0>", self.data[root][2], count=1)
+                self.assertEqual(count, 1)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]
