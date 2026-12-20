@@ -156,6 +156,12 @@ performs the whole reassignment. For eight parents and at most
 one marked parent the presence question takes one observation on
 the parent union and eight on the child union.
 
+[Expose the middle row](BranchMatchGraph.lean) by reading through
+row agreement itself. On the same copied input, one observed cell
+now settles presence. [Which half contains the mark?](BranchMatchLaw.lean)
+For eight parents the specified half still takes four observations
+to decide and three to return a witness whenever possible.
+
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
 each terminal, compare its answers after every common return to the
@@ -3985,8 +3991,8 @@ On $D_F$ even unrestricted product nesting gives
 sense of attainable answers at every observation count.
 [One family](BranchPoolFamilies.lean) admits a single polynomial
 observation bound for checking. Neither construction nor decision
-admits such a bound across that family on this presentation. This compares access to the two
-unions with the same measurement of their information.
+admits such a bound across that family on this presentation. Both
+unions have the same measured information content.
 
 The [paper's interface question](../../papers/determining-algorithmic-complexity/tex/main.tex#L248)
 now has a concrete case. Is the entrywise reassignment available
@@ -3996,6 +4002,141 @@ direction. Its whole action is outside this product calculus.
 No price for assembling it or matching a row was assumed.
 Neither presentation has been selected as the universal one for
 arbitrary diagrams. The internal equality question remains open.
+
+## Can the middle row itself be read?
+
+The product already asks for a match. Keep the name of that row
+as the output column. Write $E(x,y)$ for row agreement in $Q$ and
+$A(x,y)$ for [the direction test](../Directions.lean#L8). The
+[graph of the middle row](BranchMatchGraph.lean) has an exact
+description on arbitrary tables, including ones with no matching row.
+
+$$
+  (T\star E)(i,z) \iff
+  \forall k,\ T(i,k)\leftrightarrow Q(z,k).
+$$
+
+For any continuation $B$, a hit of $T\star B$ at $(i,j)$ is now
+equivalent to a hit of this graph at $(i,z)$ together with $B(z,j)$
+for some $z$. No representative of a row has to be chosen.
+
+[Testing a proposed probe on $Q$ alone](BranchMatchProbe.lean)
+suffices. It gives this graph for every $T$ exactly when $Q$ read
+through that probe gives $E$. If the probe respects row agreement
+in its first argument, it must itself agree with $E$.
+The [two recovered relations](BranchMatchBase.lean) have no
+matching row or column at all. They are outside the earlier choice
+of fixed live or blank tables. Both occur in the definitions used
+by the datum. Making them available as tables in subsequent products
+is the change in the observation rule tested here.
+
+### Which mark patterns can the origin distinguish?
+
+Start with the unchanged union of marked tables $T$. Read its
+unit row at the origin after one and two products with $E$.
+The [first hit](BranchMatchSignal.lean) says there is no mark.
+The second says the marks are not confined to one parent up to
+agreement. For binary markings the resulting answers are
+
+| Marked parents | $(T\star E)(e,o)$ | $((T\star E)\star E)(e,o)$ |
+| --- | --- | --- |
+| None | Yes | No |
+| Exactly one | No | No |
+| Two or more | No | Yes |
+
+Indeed the first graph contains the origin exactly when the incoming
+row is empty. For one marked parent, it contains the actual matching
+row. Two distinct marked parents cannot simultaneously match, so
+the graph row is empty and the next origin test succeeds.
+
+For the union $D_F$ that copies each mark to both children the
+middle case is impossible. For [every right table](BranchMatchWindow.lean)
+the exact equation is
+
+$$
+  (D_F\star B)(e,j)
+  \iff
+  \text{no parent is marked}\ \land\
+  \exists z,\ \operatorname{Origin}(z)\land B(z,j).
+$$
+
+So the first product can never give a hit at the unit on a
+nonempty copied marking. At every recovered doubling level, one
+fixed cell of the twice-composed expression decides presence on
+binary copied markings. The equation makes no claim that comparing
+the entire incoming row costs one branch.
+
+### Can further products locate the mark?
+
+Allow the copied input as often as desired, fixed live or blank
+tables, $E$, $A$, arbitrary products and transpose. On **nonempty**
+binary markings every resulting cell is [constant or exactly one
+parent test](BranchMatchLiteral.lean). This includes markings on
+several parents. The proof allows tests that distinguish the empty
+marking.
+
+The [classification](BranchMatchForm.lean) is by the expression
+itself. A fixed live factor transports entries. A transported union
+retains distinct members with each cell pulled back to an original
+position. The other expressions give a fixed table on each of
+two collections separately, the empty markings and the markings
+with at least two distinct members. The fixed table either has no
+matching row or column, with controlled origin readings, or depends
+only on whether each endpoint is an origin. In the latter case two
+representatives suffice to test row emptiness. The two [sides of
+a product](BranchMatchProduct.lean) use the same origin. This
+closes the comparison under further composition in either order.
+
+### Decide whether a specified half contains a mark
+
+Now use the contact domain, where at most one parent is marked.
+At positive depth $n$, the two roots of the base give a
+[disjoint split](BranchMatchDivide.lean) of the $d=2^n$ parents
+into two parts of size $b=2^{n-1}$. Fix one of these parts. A
+candidate succeeds if it belongs to that part and is marked. The
+input is still the whole copied union. Its width is still $n+1$.
+
+| Request | Binary observations | Eight parents |
+| --- | ---: | ---: |
+| Decide whether any parent is marked | 1 suffices | 1 |
+| Verify a candidate for the specified half | At most 1 | At most 1 |
+| Decide whether that half contains a mark | Exactly $b$ | 4 |
+| Return a mark in that half whenever possible | Exactly $b-1$ | 3 |
+
+The [upper bounds](BranchMatchUpper.lean) ask about the parents in
+the part. For construction the last untested parent can be returned
+by default. When $b=1$, this needs no observations.
+
+For the lower bounds, consider the route which follows the forced
+answers on nonempty inputs and says no to each individual question.
+It has a [common output](BranchMatchHidden.lean) for every singleton
+that avoids the tested parents. If fewer than $b$ parents are
+tested, a singleton from each side remains. No one decision answers
+both. To return a witness, two different singletons **inside** the
+part cannot share the default. This forces all but one of that
+part's parents to be tested. The argument applies to any adaptive
+route, whether or not an input traverses its entire default path.
+
+[The family comparison](BranchMatchReturn.lean) uses one family and
+one measurement on both presentations. Take the legal requests
+for which each supplied candidate can be checked in one observation
+on the copied presentation with row agreement and direction available.
+The checking tree can depend on the candidate. With the parent union,
+ordinary product observations admit polynomial bounds for checking,
+construction and decision. On the copied presentation no polynomial
+observation bound works across that family for construction or for
+decision, even with a separate tree for each request. The proof
+doubles the successor of each proposed schedule and applies the
+earlier gap to this larger schedule. A request about half the
+parents then defeats the original offer at the selected positive
+depth. A schedule offering nothing at the selected depth already
+fails there.
+
+This settles the effect of exposing the middle row for these
+products. Returning each member separately still supplies another
+route. Which interfaces can realize those returns across arbitrary
+diagrams, and how many fundamental branches they require, remains
+open.
 
 ## What can a measurement of a transition distinguish?
 
@@ -4231,7 +4372,9 @@ admit three different readings of that count.
 * With at most one marked parent, the width is $n+1$. One product
   entry on that union decides presence.
 * Copy the same mark to both children. The width stays $n+1$.
-  Even with products, presence now takes $2^n$ observations.
+  Using products with fixed live or blank tables, presence now
+  takes $2^n$ observations. Exposing the middle row makes presence
+  easy but [still leaves a sharp cost for one half](BranchMatchReturn.lean).
 
 [Returning each member](BranchPoolExtension.lean) takes the third
 presentation back to the second in one application. Each of its
@@ -4242,9 +4385,9 @@ comparison. The width alone leaves that question open.
 
 ## Verification
 
-The 751 files add 884 theorems and no new global definitions. The
-general proof has 4,149 declarations, exactly the 3,266 in the locked
-selection plus 883 named theorems. The [closed example](BranchReturn.lean#L7275)
+The 786 files add 919 theorems and no new global definitions. The
+general proof has 4,184 declarations, exactly the 3,266 in the locked
+selection plus 918 named theorems. The [closed example](BranchReturn.lean#L7478)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -4263,7 +4406,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 816 files in a temporary directory under the
+The last command builds the 851 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

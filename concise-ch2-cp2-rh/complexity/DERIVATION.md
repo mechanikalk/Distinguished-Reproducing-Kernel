@@ -336,7 +336,14 @@ where the mathematical inputs enter.
 | Returning each member | [The common operation](BranchPoolUnion.lean) agrees with squaring on live tables and commutes with unions. [Lowering](BranchPoolLower.lean) recovers the existential return. [Undoing the copy](BranchPoolUndo.lean) and [the reverse trip](BranchPoolSymmetry.lean) compare exactly the same marks using the compact exchange. |
 | Two child questions | [Two unit entries](BranchPoolEntry.lean) supply a parent answer. [One product cell](BranchPoolTwo.lean) fails on the empty, singleton and pair tests. |
 | Repetition | [The witnessing chain](BranchPoolIterate.lean) uses power induction on unmodified pools. [Live ancestry](BranchPoolFollow.lean) and [the lower bound](BranchPoolMinimum.lean) apply to every common operation. [The combined proof](BranchPoolExtension.lean) exhibits the operation and a positive unit cell. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L7275) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| Reading the match | [Factorization](BranchMatchGraph.lean) recovers the actual middle relation. [The test at Q](BranchMatchProbe.lean) determines its probe up to row saturation. [Two origin entries](BranchMatchSignal.lean) test absence and failure of sparsity. [An arbitrary continuation](BranchMatchWindow.lean) sees only origins on the empty copied input. |
+| Fixed relations | [Origin preservation](BranchMatchKind.lean) and [two representatives](BranchMatchThin.lean) control rows. [Row agreement and direction](BranchMatchBase.lean) have no matching rows or columns. [Transport](BranchMatchShift.lean), [the two origin classes](BranchMatchTransport.lean) and [reversal](BranchMatchFlip.lean) preserve the alternatives. |
+| Entire expressions | [A transported union](BranchMatchImage.lean) with multiple marks can only match at origins. The [left factor](BranchMatchLeft.lean) and [right factor](BranchMatchRight.lean) yield the [product rule](BranchMatchProduct.lean) and [closure](BranchMatchForm.lean). [Cells on positive markings](BranchMatchLiteral.lean) are determined without searching for a mark. |
+| Presence and support | [Both signs of presence](BranchMatchPresence.lean) use the same probes. [Earlier paths](BranchMatchInclude.lean) remain available. [A common leaf](BranchMatchSupport.lean) yields [a common answer on missed singletons](BranchMatchHidden.lean). |
+| Requests on a contained level | [Membership](BranchMatchHalf.lean) is definite. [Two halves](BranchMatchDivide.lean) come from the first two roots. [Reading a parent](BranchMatchMark.lean), [one question](BranchMatchUnit.lean) and [checking](BranchMatchCheck.lean) use the actual input. [Executing the plan](BranchMatchPlan.lean) supplies [upper bounds](BranchMatchUpper.lean). |
+| Decision and construction | [Returning a marked parent](BranchMatchMake.lean) can omit exactly one in the part. [Deciding for half the parents](BranchMatchDecide.lean) needs the full half. [The common comparison](BranchMatchLaw.lean) includes deciding unrestricted presence. |
+| All schedules | [Order under doubling](BranchMatchDouble.lean) and [the enlarged schedule](BranchMatchOffer.lean) reduce the [half-level obstruction](BranchMatchGap.lean) to the earlier bound. [The same family](BranchMatchFamilies.lean) enters [both presentations](BranchMatchReturn.lean). |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L7478) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -1501,3 +1508,41 @@ cell of a product and a cell of this operation uses independent
 child marks, including the pair. Symmetry is needed for the reverse
 trip to restore every mark. It is a conclusion in the equivalence,
 and is not required for the test of existence.
+
+## Exposing the middle row
+
+The proposed probe is checked against the matching operation
+already in the datum. The comparison at Q is an equivalence.
+Independence of row names is required only for pointwise uniqueness
+of an arbitrary probe. The exhibited probe is row agreement.
+The presence calculation reads column $o$, whose $Q$ row is blank,
+at the live unit $e$.
+
+The closure in `matchTerm` is a comparison of observations. It
+contains the two fixed relations on the original Q, and does not
+grant the ability to form arbitrary tests on intermediate tables.
+The `blocked` and `flat` properties occur on the conclusion side
+of the classification. No requirement to have either property is
+placed on the input. The two collections in `batch` suffice because
+a nonempty copied marking has distinct positive children. The
+answers need only be constant separately on each collection.
+The proof of `branch_match_literal` uses no selection on the input.
+Passing from failure of sparsity to an affirmative existential
+reading in `branch_match_presence` uses the earlier derived
+selector to establish definiteness. That selector is absent from
+the expression whose cell is read.
+
+The first split supplies an actual request with a definite check,
+without presupposing a count for any route. The support lemma
+selects a path in an existing tree for the lower bound. It does
+not require the input to follow that path. The upper bounds build
+trees on the whole copied input. The auxiliary schedule is derived
+from the two sum generators in the original comparison. The
+zero-depth case is covered even for schedules with no offer there.
+
+The positive and negative results concern the same domain of
+records and the same family, with different operations made
+available. The theorem does not infer the cost of exposing a
+matching relation, or that these operations exhaust the diagrams
+obtainable from the datum. No internal or external class equality
+is assumed.

@@ -2485,6 +2485,162 @@ class Boundary(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Changed conclusion"):
                     check.validate(self.change(root, 2, changed), self.args, self.names)
 
+    def test_a_live_move_preserves_the_origin(self):
+        for rule in ("ag_classify", "views_row", "views_transpose"):
+            self.check_missing_link("branch_match_kind", rule)
+        for rule in ("branch_examples",):
+            self.check_missing_link("branch_match_thin", rule)
+        for rule in ("branch_row_cases", "branch_second"):
+            self.check_missing_link("branch_match_base", rule)
+
+    def test_a_live_shift_preserves_the_two_static_cases(self):
+        for rule in ("branch_match_kind", "views_reverse", "views_row", "views_transpose"):
+            self.check_missing_link("branch_match_shift", rule)
+        for rule in ("branch_match_kind",):
+            self.check_missing_link("branch_match_transport", rule)
+        for rule in ("branch_transport",):
+            self.check_missing_link("branch_match_flip", rule)
+
+    def test_two_distinct_members_leave_only_origin_matches(self):
+        for rule in ("branch_included_rows",):
+            self.check_missing_link("branch_match_image", rule)
+        for rule in ("branch_match_image", "branch_match_thin"):
+            self.check_missing_link("branch_match_left", rule)
+        for rule in ("branch_pool_row",):
+            self.check_missing_link("branch_match_right", rule)
+
+    def test_products_close_before_asking_a_question(self):
+        for rule in ("branch_match_left", "branch_match_right", "branch_match_shift",
+                     "branch_match_transport", "branch_pool_shift", "branch_product_congr",
+                     "views_product"):
+            self.check_missing_link("branch_match_product", rule)
+        for rule in ("branch_last", "branch_match_base", "branch_match_flip",
+                     "branch_match_product"):
+            self.check_missing_link("branch_match_form", rule)
+
+    def test_the_middle_graph_and_its_uniqueness_test(self):
+        for rule in ("ra_origin",):
+            self.check_missing_link("branch_match_graph", rule)
+        for rule in ("am_refl",):
+            self.check_missing_link("branch_match_probe", rule)
+
+    def test_a_repeated_row_match_distinguishes_multiple_parents(self):
+        for rule in ("branch_identify", "branch_included_rows", "branch_last", "branch_match_graph"):
+            self.check_missing_link("branch_match_signal", rule)
+        for rule in ("branch_match_graph", "branch_match_signal", "branch_pool_children"):
+            self.check_missing_link("branch_match_window", rule)
+
+    def test_the_row_and_direction_tests_distinguish_absence(self):
+        for rule in ("branch_add", "branch_cases", "branch_match_form", "branch_pool_cell",
+                     "branch_pool_children", "branch_project", "branch_row"):
+            self.check_missing_link("branch_match_literal", rule)
+        for rule in ("branch_count", "branch_match_signal", "branch_pool_children",
+                     "branch_uniform_choice"):
+            self.check_missing_link("branch_match_presence", rule)
+
+    def test_a_positive_route_has_a_common_leaf(self):
+        for rule in ("branch_bounds", "branch_change", "branch_extend_support", "ro_trans",
+                     "roc_next"):
+            self.check_missing_link("branch_match_support", rule)
+        for rule in ("branch_count", "branch_inquiry_range", "branch_match_literal",
+                     "branch_match_support"):
+            self.check_missing_link("branch_match_hidden", rule)
+
+    def test_the_two_contained_levels_really_split_the_input(self):
+        for rule in ("branch_change", "branch_identify", "branch_inquiry_level", "branch_last",
+                     "branch_occurs"):
+            self.check_missing_link("branch_match_half", rule)
+        for rule in ("ad_right", "branch_exchange", "branch_orientation", "branch_power_cancel",
+                     "branch_two_halves", "rpow_induct"):
+            self.check_missing_link("branch_match_divide", rule)
+
+    def test_a_supplied_answer_on_the_half_costs_one_test(self):
+        for rule in ("branch_pool_children", "branch_pool_index"):
+            self.check_missing_link("branch_match_mark", rule)
+        for rule in ("branch_match_half", "branch_match_mark", "branch_match_unit"):
+            self.check_missing_link("branch_match_check", rule)
+
+    def test_the_upper_bounds_run_on_the_unaltered_input(self):
+        for rule in ("branch_inquiry_parents", "branch_inquiry_supply", "branch_match_mark"):
+            self.check_missing_link("branch_match_plan", rule)
+        for rule in ("branch_change", "branch_count", "branch_inquiry_full", "branch_inquiry_omit",
+                     "branch_match_plan", "branch_sparse_domain"):
+            self.check_missing_link("branch_match_upper", rule)
+
+    def test_the_lower_bounds_apply_to_adaptive_positive_paths(self):
+        for rule in ("branch_match_hidden", "branch_match_upper", "branch_negate", "branch_omit",
+                     "branch_size_mono", "branch_uniform_choice"):
+            self.check_missing_link("branch_match_make", rule)
+        for rule in ("branch_change", "branch_count", "branch_index_level", "branch_match_hidden",
+                     "branch_match_upper", "branch_size_mono"):
+            self.check_missing_link("branch_match_decide", rule)
+
+    def test_doubling_the_successor_uses_the_same_budget_generators(self):
+        for rule in ("branch_cut_successor", "branch_prefix_order", "branch_shift", "ro_total",
+                     "ro_trans"):
+            self.check_missing_link("branch_match_double", rule)
+        for rule in ("branch_add", "rc_succ"):
+            self.check_missing_link("branch_match_offer", rule)
+
+    def test_the_level_and_family_comparisons_have_suppliers(self):
+        for rule in ("branch_count", "branch_inquiry_predecessor", "branch_match_check",
+                     "branch_match_decide", "branch_match_divide", "branch_match_make",
+                     "branch_match_presence", "branch_match_unit"):
+            self.check_missing_link("branch_match_law", rule)
+        for rule in ("branch_bounds", "branch_count", "branch_inquiry_gap", "branch_match_check",
+                     "branch_match_double", "branch_match_law", "branch_match_offer",
+                     "branch_row_cases", "rc_injective", "rpow_congr"):
+            self.check_missing_link("branch_match_gap", rule)
+        for rule in ("branch_match_gap",):
+            self.check_missing_link("branch_match_families", rule)
+        for rule in ("branch_count", "branch_match_families", "branch_match_law",
+                     "branch_match_literal", "branch_match_presence", "branch_pool_families"):
+            self.check_missing_link("branch_match_return", rule)
+
+    def test_all_row_matching_conclusions_reach_the_same_root(self):
+        for rule in ("branch_match_base", "branch_match_check", "branch_match_decide",
+                     "branch_match_divide", "branch_match_double", "branch_match_families",
+                     "branch_match_flip", "branch_match_form", "branch_match_gap",
+                     "branch_match_graph", "branch_match_half", "branch_match_hidden",
+                     "branch_match_image", "branch_match_include", "branch_match_kind",
+                     "branch_match_law", "branch_match_left", "branch_match_literal",
+                     "branch_match_make", "branch_match_mark", "branch_match_offer",
+                     "branch_match_plan", "branch_match_presence", "branch_match_probe",
+                     "branch_match_product", "branch_match_return", "branch_match_right",
+                     "branch_match_shift", "branch_match_signal", "branch_match_support",
+                     "branch_match_thin", "branch_match_transport", "branch_match_unit",
+                     "branch_match_upper", "branch_match_window"):
+            self.check_missing_link("complexity_return", rule)
+
+    def test_the_middle_graph_cannot_use_prior_search(self):
+        for name in ("branch_match_image", "branch_match_shift", "branch_match_form",
+                     "branch_match_graph", "branch_match_signal", "branch_match_literal",
+                     "branch_match_window"):
+            key = check.NS + name
+            for rule in ("branch_inquiry_filter", "branch_uniform_choice", "branch_source_supply"):
+                edges = self.data[key][3] + [check.NS + rule]
+                with self.assertRaisesRegex(ValueError, "Row matching"):
+                    check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_the_row_test_and_both_half_thresholds_are_conclusions(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"matchTerm\s+d\s+R\s+W\s+→\s+matchForm",
+                            r"splitTests\s+d\s+R\s+\(binary\s+d\s+R\)",
+                            r"matchTests\s+d\s+R\s+\(finds\s+d\s+R\)",
+                            r"matchDecide\s+d\s+R\s+d\s+R\s+identityTask\s+e",
+                            r"halves\s+d\s+R\s+b\s+S\s+T\s+∧\s+legal",
+                            r"matchCheck\s+d\s+R\s+d\s+R\s+\(portion\s+b\s+S\)\s+e",
+                            r"matchMake\s+d\s+R\s+d\s+R\s+\(portion\s+b\s+S\)\s+h\s+↔",
+                            r"matchDecide\s+d\s+R\s+d\s+R\s+\(portion\s+b\s+S\)\s+h\s+↔",
+                            r"move\s+\(bothChildren\s+m\s+R\s+F\)\s+e\s+z\s+↔",
+                            r"P\s+matchCheck\s+∧",
+                            r"P\s+matchMake\s+∧",
+                            r"P\s+matchDecide\s*[\)∧]"):
+                changed, count = re.subn(pattern, r"False → \g<0>", self.data[root][2], count=1)
+                self.assertEqual(count, 1, pattern)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

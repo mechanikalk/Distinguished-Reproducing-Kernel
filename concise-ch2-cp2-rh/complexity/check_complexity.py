@@ -244,7 +244,18 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchPoolLower", "BranchPoolUndo", "BranchPoolSymmetry",
     "BranchPoolEntry", "BranchPoolTwo", "BranchPoolIterate",
     "BranchPoolFollow", "BranchPoolMinimum", "BranchPoolExtension",
-    "BranchReturn")]
+    "BranchMatchKind", "BranchMatchThin", "BranchMatchBase",
+    "BranchMatchShift", "BranchMatchTransport", "BranchMatchFlip",
+    "BranchMatchImage", "BranchMatchLeft", "BranchMatchRight",
+    "BranchMatchProduct", "BranchMatchForm", "BranchMatchGraph",
+    "BranchMatchSignal", "BranchMatchLiteral", "BranchMatchPresence",
+    "BranchMatchInclude", "BranchMatchSupport", "BranchMatchHalf",
+    "BranchMatchDivide", "BranchMatchMark", "BranchMatchUnit",
+    "BranchMatchCheck", "BranchMatchPlan", "BranchMatchUpper",
+    "BranchMatchHidden", "BranchMatchMake", "BranchMatchDecide",
+    "BranchMatchLaw", "BranchMatchDouble", "BranchMatchOffer",
+    "BranchMatchGap", "BranchMatchFamilies", "BranchMatchProbe",
+    "BranchMatchWindow", "BranchMatchReturn", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -482,6 +493,18 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_pool_lower", "branch_pool_undo", "branch_pool_symmetry",
           "branch_pool_entry", "branch_pool_two", "branch_pool_iterate",
           "branch_pool_follow", "branch_pool_minimum", "branch_pool_extension",
+          "branch_match_kind", "branch_match_thin", "branch_match_base",
+          "branch_match_shift", "branch_match_transport", "branch_match_flip",
+          "branch_match_image", "branch_match_left", "branch_match_right",
+          "branch_match_product", "branch_match_form", "branch_match_graph",
+          "branch_match_signal", "branch_match_literal", "branch_match_presence",
+          "branch_match_include", "branch_match_support", "branch_match_half",
+          "branch_match_divide", "branch_match_mark", "branch_match_unit",
+          "branch_match_check", "branch_match_plan", "branch_match_upper",
+          "branch_match_hidden", "branch_match_make", "branch_match_decide",
+          "branch_match_law", "branch_match_double", "branch_match_offer",
+          "branch_match_gap", "branch_match_families", "branch_match_probe",
+          "branch_match_window", "branch_match_return",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -496,8 +519,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "af62c9ccd234c27999e987dc2dc4818e5b2bb27cedde6ea1d915c648db262ea2",
-    MODEL: "6a114333b499027693a08af274a9557b241e94f7c4a8face28df03b0f4c99662",
+    ENTRY: "055ff63942cc5333fc9a13fa8b4d0b47becf4f731910824426db622a46988267",
+    MODEL: "61bf544973f26f1923b46094dfbec5c5108db0dd9966f95952c3c9cced525ed7",
 }
 
 
@@ -998,7 +1021,42 @@ def driver(stage):
             n == `{NS}branch_pool_iterate ||
             n == `{NS}branch_pool_follow ||
             n == `{NS}branch_pool_minimum ||
-            n == `{NS}branch_pool_extension then
+            n == `{NS}branch_pool_extension ||
+            n == `{NS}branch_match_kind ||
+            n == `{NS}branch_match_thin ||
+            n == `{NS}branch_match_base ||
+            n == `{NS}branch_match_shift ||
+            n == `{NS}branch_match_transport ||
+            n == `{NS}branch_match_flip ||
+            n == `{NS}branch_match_image ||
+            n == `{NS}branch_match_left ||
+            n == `{NS}branch_match_right ||
+            n == `{NS}branch_match_product ||
+            n == `{NS}branch_match_form ||
+            n == `{NS}branch_match_graph ||
+            n == `{NS}branch_match_signal ||
+            n == `{NS}branch_match_literal ||
+            n == `{NS}branch_match_presence ||
+            n == `{NS}branch_match_include ||
+            n == `{NS}branch_match_support ||
+            n == `{NS}branch_match_half ||
+            n == `{NS}branch_match_divide ||
+            n == `{NS}branch_match_mark ||
+            n == `{NS}branch_match_unit ||
+            n == `{NS}branch_match_check ||
+            n == `{NS}branch_match_plan ||
+            n == `{NS}branch_match_upper ||
+            n == `{NS}branch_match_hidden ||
+            n == `{NS}branch_match_make ||
+            n == `{NS}branch_match_decide ||
+            n == `{NS}branch_match_law ||
+            n == `{NS}branch_match_double ||
+            n == `{NS}branch_match_offer ||
+            n == `{NS}branch_match_gap ||
+            n == `{NS}branch_match_families ||
+            n == `{NS}branch_match_probe ||
+            n == `{NS}branch_match_window ||
+            n == `{NS}branch_match_return then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -2482,7 +2540,74 @@ def validate(data, args, names):
         "branch_pool_extension": {"branch_pool_union", "branch_pool_iterate", "branch_repeat_axis",
                                   "branch_pool_minimum", "branch_pool_undo", "branch_pool_symmetry",
                                   "branch_pool_entry", "branch_pool_two"},
-        "complexity_return": {"branch_pool_cell", "branch_pool_shift", "branch_pool_flip",
+        "branch_match_kind": {"views_row", "views_transpose", "ag_classify"},
+        "branch_match_thin": {"branch_examples"},
+        "branch_match_base": {"branch_row_cases", "branch_second"},
+        "branch_match_shift": {"branch_match_kind", "views_row", "views_reverse",
+                               "views_transpose"},
+        "branch_match_transport": {"branch_match_kind"},
+        "branch_match_flip": {"branch_transport"},
+        "branch_match_image": {"branch_included_rows"},
+        "branch_match_left": {"branch_match_image", "branch_match_thin"},
+        "branch_match_right": {"branch_pool_row"},
+        "branch_match_product": {"branch_product_congr", "branch_pool_shift", "branch_match_shift",
+                                 "branch_match_transport", "branch_match_left", "branch_match_right",
+                                 "views_product"},
+        "branch_match_form": {"branch_match_base", "branch_match_flip", "branch_match_product",
+                              "branch_last"},
+        "branch_match_graph": {"ra_origin"},
+        "branch_match_signal": {"branch_match_graph", "branch_identify", "branch_last",
+                                "branch_included_rows"},
+        "branch_match_literal": {"branch_pool_children", "branch_match_form", "branch_row",
+                                 "branch_cases", "branch_pool_cell", "branch_add",
+                                 "branch_project"},
+        "branch_match_presence": {"branch_pool_children", "branch_count", "branch_match_signal",
+                                  "branch_uniform_choice"},
+        "branch_match_support": {"branch_bounds", "branch_extend_support", "branch_change",
+                                 "ro_trans", "roc_next"},
+        "branch_match_half": {"branch_identify", "branch_last", "branch_occurs",
+                              "branch_change", "branch_inquiry_level"},
+        "branch_match_divide": {"branch_orientation", "branch_exchange", "branch_two_halves",
+                                "branch_power_cancel", "rpow_induct", "ad_right"},
+        "branch_match_mark": {"branch_pool_children", "branch_pool_index"},
+        "branch_match_check": {"branch_match_half", "branch_match_unit", "branch_match_mark"},
+        "branch_match_plan": {"branch_inquiry_supply", "branch_inquiry_parents", "branch_match_mark"},
+        "branch_match_upper": {"branch_match_plan", "branch_count", "branch_inquiry_full",
+                               "branch_change", "branch_sparse_domain", "branch_inquiry_omit"},
+        "branch_match_hidden": {"branch_inquiry_range", "branch_match_literal", "branch_count",
+                                "branch_match_support"},
+        "branch_match_make": {"branch_match_upper", "branch_match_hidden", "branch_uniform_choice",
+                              "branch_negate", "branch_omit", "branch_size_mono"},
+        "branch_match_decide": {"branch_match_upper", "branch_match_hidden", "branch_count",
+                                "branch_size_mono", "branch_index_level", "branch_change"},
+        "branch_match_law": {"branch_match_unit", "branch_match_presence", "branch_match_divide",
+                             "branch_inquiry_predecessor", "branch_match_check", "branch_count",
+                             "branch_match_decide", "branch_match_make"},
+        "branch_match_double": {"branch_prefix_order", "branch_shift", "branch_cut_successor",
+                                "ro_total", "ro_trans"},
+        "branch_match_offer": {"branch_add", "rc_succ"},
+        "branch_match_gap": {"branch_match_offer", "branch_inquiry_gap", "branch_row_cases",
+                             "branch_count", "branch_match_check", "branch_bounds",
+                             "branch_match_law", "branch_match_double", "rpow_congr",
+                             "rc_injective"},
+        "branch_match_families": {"branch_match_gap"},
+        "branch_match_probe": {"am_refl"},
+        "branch_match_window": {"branch_pool_children", "branch_match_signal", "branch_match_graph"},
+        "branch_match_return": {"branch_match_presence", "branch_match_literal", "branch_count",
+                                "branch_match_law", "branch_match_families", "branch_pool_families"},
+        "complexity_return": {"branch_match_kind", "branch_match_thin", "branch_match_base",
+                              "branch_match_shift", "branch_match_transport", "branch_match_flip",
+                              "branch_match_image", "branch_match_left", "branch_match_right",
+                              "branch_match_product", "branch_match_form", "branch_match_graph",
+                              "branch_match_signal", "branch_match_literal", "branch_match_presence",
+                              "branch_match_include", "branch_match_support", "branch_match_half",
+                              "branch_match_divide", "branch_match_mark", "branch_match_unit",
+                              "branch_match_check", "branch_match_plan", "branch_match_upper",
+                              "branch_match_hidden", "branch_match_make", "branch_match_decide",
+                              "branch_match_law", "branch_match_double", "branch_match_offer",
+                              "branch_match_gap", "branch_match_families", "branch_match_probe",
+                              "branch_match_window", "branch_match_return",
+                              "branch_pool_cell", "branch_pool_shift", "branch_pool_flip",
                               "branch_pool_row", "branch_pool_collision", "branch_pool_product",
                               "branch_pool_normal", "branch_pool_count", "branch_pool_signal",
                               "branch_pool_tests", "branch_pool_split", "branch_pool_support",
@@ -3195,6 +3320,21 @@ def validate(data, args, names):
                     "branch_source_supply", "branch_pool_tests", "branch_pool_tasks"}
         require(not cone.intersection(NS + k for k in excluded),
                 "Pooled observation uses a prior decision or filter in " + name)
+    # The row classification and its two presence readings are
+    # independent of a search for the marked parent.
+    for name in ("branch_match_base", "branch_match_shift", "branch_match_flip",
+                 "branch_match_image", "branch_match_left", "branch_match_right",
+                 "branch_match_product", "branch_match_form", "branch_match_graph",
+                 "branch_match_signal", "branch_match_literal", "branch_match_probe",
+                 "branch_match_window", "branch_match_mark"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_inquiry_filter", "branch_inquiry_products", "branch_inquiry_choice",
+                    "branch_trace_sharp", "branch_repeat_raw", "branch_repeat_output",
+                    "branch_sparse_native", "branch_uniform_choice", "branch_inquiry_answers",
+                    "branch_source_supply", "branch_pool_tests", "branch_pool_tasks",
+                    "branch_match_presence", "branch_match_gap"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Row matching uses a prior decision or filter in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)
