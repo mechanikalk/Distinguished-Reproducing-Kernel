@@ -1,4 +1,4 @@
-import BranchSparseCrossing
+import BranchRepeatReturn
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -4458,6 +4458,36 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
        let literalAt := fun m R (F : (X → X → Prop) → Prop) S i j =>
          ∀ U, level m R U → (F (square U) ↔ query S i j U)
        let oneProbe := fun m R F => ∃ S i j, SameViews Q S ∧ literalAt m R F S i j
+       let tie := fun S U => ReadThrough Q U (ReadThrough Q S U)
+       let cycles := fun h (J : (X → X → Prop) → X → X → Prop) =>
+         ∀ P : X → ((X → X → Prop) → X → X → Prop) → Prop,
+           (∀ i, SameRow Q i o → P i (fun U => U)) →
+           (∀ i A S, SameViews Q S → P i A → P i (fun U => ReadThrough Q S (A U))) →
+           (∀ i j A S, rc_count Q e o i → IntrinsicSum Q i e j → SameViews Q S →
+             P i A → P j (fun U => tie S (A U))) → P h J
+       let normalized := fun m K (J : (X → X → Prop) → X → X → Prop) =>
+         SameViews Q K ∧ (∀ U, blank U → blank (J U)) ∧
+         ∀ U, SameViews Q U → ∃ A, level m A U ∧ equal (J U) (ReadThrough Q K A)
+       let merged := fun (J : (X → X → Prop) → X → X → Prop) U V =>
+         named V ∧ equal (J U) (J V)
+       let survives := fun (J : (X → X → Prop) → X → X → Prop)
+           (F : (X → X → Prop) → Prop) =>
+         ∃ G, stable G ∧ ∀ U, SameViews Q U → (F U ↔ G (J U))
+       let passAt := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (W : ((X → X → Prop) → Prop) → X → X → Prop)
+           (J : (X → X → Prop) → X → X → Prop) i j =>
+         ∀ F, C F → (J (W F) i j ↔ finds d R F)
+       let emptyAt := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (W : ((X → X → Prop) → Prop) → X → X → Prop)
+           (J : (X → X → Prop) → X → X → Prop) i j =>
+         ∀ F, C F → (J (W F) i j ↔ ¬ finds d R F)
+       let rowHit := fun (U : X → X → Prop) => ∃ j, Contact.A Q e j ∧ U e j
+       let atSomeDepth := fun d R C =>
+         ∃ h J W i j, cycles h J ∧ takes d R C W ∧ passAt d R C W J i j
+       let getMarked := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∃ get : (X → X → Prop) → X → X → Prop,
+           ∀ F, C F → finds d R F → ∀ T, equal (W F) T → level d R (get T) ∧ F (get T)
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -5400,7 +5430,100 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
               answersAny d R (oneSource d R) (stream d R lift) ∧
               saysYes d R (oneSource d R) (stream d R lift) ∧
               ∀ A, level d R A →
-                sendsChild d m R (oneSource d R) (stream d R lift) (fun T => lift (reserve A T)))) ∧
+                sendsChild d m R (oneSource d R) (stream d R lift) (fun T => lift (reserve A T))) ∧
+       (∀ d R C W, basic d R C → (∀ F, C F → binary d R F) →
+          takes d R C W → seesPoints d R W → separatesPoints d R W) ∧
+       (∀ t n d h m, IntrinsicSum Q e e t → rpow_at Q e o t n d → rpow_at Q e o t h m →
+          ∀ R, SameViews Q R → ∀ W, separatesPoints d R W → ∀ S, SameViews Q S →
+            (∀ A, level d R A → level m S (W (point A))) → ¬ ro_less Q e o h n) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          (∀ R U, level d R U → level m (square R) U) ∧
+          ∀ S T U V, SameViews Q S → SameViews Q T → SameViews Q U → SameViews Q V →
+            equal (ReadThrough Q (ReadThrough Q S T) (ReadThrough Q U V))
+              (ReadThrough Q (ReadThrough Q S U) (ReadThrough Q T V))) ∧
+       (∀ R, SameViews Q R → ∃ j, Contact.A Q e j ∧ R e j) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C W, basic d R C → (∀ F, C F → binary d R F) →
+            takes d R C W → seesPoints d R W → SameViews Q (W off) → ¬ ro_less Q e o e d) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C : ((X → X → Prop) → Prop) → Prop,
+            (∀ F, C F → binary d R F) → (∀ F, C F → sparse d R F) →
+              takes d R C (raw d R) ∧ ∀ lift, orients lift → ∀ F, C F →
+                equal (unpack (stream d R lift F)) (raw d R F)) ∧
+       (∀ m b, rc_count Q e o m → IntrinsicSum Q m m b →
+          ∀ S, SameViews Q S → ∀ K J, normalized m K J →
+            normalized b (ReadThrough Q S (square K)) (fun U => tie S (J U))) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ h J, cycles h J →
+          rc_count Q e o h ∧ ∀ m, rpow_at Q e o t h m → ∃ K, normalized m K J) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∃ J, cycles n J ∧ normalized d Q J) ∧
+       (∀ m K J, normalized m K J →
+          (∀ U, named U → named (J U)) ∧
+          (∀ U, named U → ∀ i j, J U i j → SameViews Q U ∧ SameViews Q (J U)) ∧
+          (∀ U V, named U → equal U V → equal (J U) (J V)) ∧
+          ∀ S U, level m S U → equal (J U) (ReadThrough Q K S)) ∧
+       (∀ m K J, normalized m K J → ∀ W, named W → ∀ i j, J W i j →
+          ∃ S, level m S W ∧ ∀ U, named U →
+            (J U i j ↔ level m S U) ∧ (J U i j ↔ equal (J W) (J U))) ∧
+       (∀ S, SameViews Q S → ∀ U, named U →
+          equal (tie S U) (ReadThrough Q S (unpack U))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ J, cycles n J → ∀ U, SameViews Q U → indexed d (merged J U)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ n h J G, cycles n J → cycles h G →
+          ∀ U, SameViews Q U → (∀ V, merged J U V ↔ merged G U V) → SameRow Q n h) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ J, cycles n J →
+          ∀ F, survives J F ↔ ∀ S U V, level d S U → level d S V → (F U ↔ F V)) ∧
+       (∀ m K J, normalized m K J → ∀ d R C W, basic d R C → takes d R C W →
+          ∀ i j, passAt d R C W J i j →
+            seesPoints d R W ∧
+            ∀ F G, C F → C G → finds d R F → finds d R G → equal (J (W F)) (J (W G))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C W, basic d R C → (∀ F, C F → binary d R F) →
+            takes d R C W → ∀ h J, cycles h J → ∀ i j, emptyAt d R C W J i j →
+              ¬ ro_less Q e o e d) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C W, basic d R C → (∀ F, C F → binary d R F) →
+            takes d R C W → ∀ h J, cycles h J → ∀ i j, passAt d R C W J i j →
+              (∀ F, C F → sparse d R F) ∧ ¬ ro_less Q e o h n ∧
+              (separatesPoints d R (fun F => J (W F)) → ¬ ro_less Q e o e d)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ F, oneSource d R F →
+            (rowHit (raw d R F) ↔ finds d R F) ∧
+            ∀ h J, cycles h J → (rowHit (J (raw d R F)) ↔ finds d R F)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ J, normalized d Q J → ∀ R, SameViews Q R → ∀ F, oneSource d R F →
+            ∀ i j, J (raw d R F) i j ↔ finds d R F ∧ R i j) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ J, cycles n J → normalized d Q J → ∀ R, SameViews Q R →
+            ∃ j, Contact.A Q e j ∧ R e j ∧
+              ∀ C, basic d R C → (∀ F, C F → binary d R F) →
+                (atSomeDepth d R C ↔ ∀ F, C F → oneSource d R F) ∧
+                ((∀ F, C F → oneSource d R F) →
+                  takes d R C (raw d R) ∧ passAt d R C (raw d R) J e j) ∧
+                ∀ h G W i k, cycles h G → takes d R C W → passAt d R C W G i k →
+                  ¬ ro_less Q e o h n) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            getMarked d R (oneSource d R) (raw d R) ∧
+            ∀ C W, basic d R C → (∀ F, C F → binary d R F) → takes d R C W →
+              ∀ h J, cycles h J → ∀ i j, passAt d R C W J i j →
+                (getMarked d R C (fun F => J (W F)) ↔ ¬ ro_less Q e o e d)) ∧
+       (∃ t, IntrinsicSum Q e e t ∧ ∀ n d, rpow_at Q e o t n d →
+          ∃ J, cycles n J ∧ normalized d Q J ∧
+            (∀ U, SameViews Q U → indexed d (merged J U)) ∧
+            (∀ F, survives J F ↔ ∀ S U V, level d S U → level d S V → (F U ↔ F V)) ∧
+            ∀ R, SameViews Q R → ∃ j, Contact.A Q e j ∧ R e j ∧
+              takes d R (oneSource d R) (raw d R) ∧
+              getMarked d R (oneSource d R) (raw d R) ∧
+              (∀ F, oneSource d R F → (rowHit (raw d R F) ↔ finds d R F) ∧
+                ∀ i k, J (raw d R F) i k ↔ finds d R F ∧ R i k) ∧
+              passAt d R (oneSource d R) (raw d R) J e j ∧
+              (getMarked d R (oneSource d R) (fun F => J (raw d R F)) ↔ ¬ ro_less Q e o e d) ∧
+              (∀ lift, orients lift → ∀ F, oneSource d R F →
+                equal (unpack (stream d R lift F)) (raw d R F)) ∧
+              ∀ h G W i k, cycles h G → takes d R (oneSource d R) W →
+                (passAt d R (oneSource d R) W G i k → ¬ ro_less Q e o h n) ∧
+                (emptyAt d R (oneSource d R) W G i k → ¬ ro_less Q e o e d))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -6005,7 +6128,30 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
       branch_sparse_pin w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
       branch_sparse_input w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
       branch_sparse_criteria w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
-      branch_sparse_crossing w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
+      branch_sparse_crossing w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_repeat_points w ee,
+      branch_repeat_bound w ee,
+      branch_repeat_product w ee,
+      branch_repeat_axis w ee,
+      branch_repeat_reverse w ee,
+      branch_repeat_raw w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_repeat_step w ee,
+      branch_repeat_normal w ee,
+      branch_repeat_canonical w ee,
+      branch_repeat_read w ee,
+      branch_repeat_fiber w ee,
+      branch_repeat_cross w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1,
+      branch_repeat_index w ee,
+      branch_repeat_intrinsic w ee,
+      branch_repeat_forget w ee,
+      branch_repeat_positive w ee,
+      branch_repeat_negative w ee,
+      branch_repeat_necessary w ee,
+      branch_repeat_row w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_repeat_output w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_repeat_sharp w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_repeat_witness w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_repeat_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -10447,6 +10593,36 @@ theorem complexity_model :
        let literalAt := fun m R (F : (X → X → Prop) → Prop) S i j =>
          ∀ U, level m R U → (F (square U) ↔ query S i j U)
        let oneProbe := fun m R F => ∃ S i j, SameViews Q S ∧ literalAt m R F S i j
+       let tie := fun S U => ReadThrough Q U (ReadThrough Q S U)
+       let cycles := fun h (J : (X → X → Prop) → X → X → Prop) =>
+         ∀ P : X → ((X → X → Prop) → X → X → Prop) → Prop,
+           (∀ i, SameRow Q i o → P i (fun U => U)) →
+           (∀ i A S, SameViews Q S → P i A → P i (fun U => ReadThrough Q S (A U))) →
+           (∀ i j A S, rc_count Q e o i → IntrinsicSum Q i e j → SameViews Q S →
+             P i A → P j (fun U => tie S (A U))) → P h J
+       let normalized := fun m K (J : (X → X → Prop) → X → X → Prop) =>
+         SameViews Q K ∧ (∀ U, blank U → blank (J U)) ∧
+         ∀ U, SameViews Q U → ∃ A, level m A U ∧ equal (J U) (ReadThrough Q K A)
+       let merged := fun (J : (X → X → Prop) → X → X → Prop) U V =>
+         named V ∧ equal (J U) (J V)
+       let survives := fun (J : (X → X → Prop) → X → X → Prop)
+           (F : (X → X → Prop) → Prop) =>
+         ∃ G, stable G ∧ ∀ U, SameViews Q U → (F U ↔ G (J U))
+       let passAt := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (W : ((X → X → Prop) → Prop) → X → X → Prop)
+           (J : (X → X → Prop) → X → X → Prop) i j =>
+         ∀ F, C F → (J (W F) i j ↔ finds d R F)
+       let emptyAt := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (W : ((X → X → Prop) → Prop) → X → X → Prop)
+           (J : (X → X → Prop) → X → X → Prop) i j =>
+         ∀ F, C F → (J (W F) i j ↔ ¬ finds d R F)
+       let rowHit := fun (U : X → X → Prop) => ∃ j, Contact.A Q e j ∧ U e j
+       let atSomeDepth := fun d R C =>
+         ∃ h J W i j, cycles h J ∧ takes d R C W ∧ passAt d R C W J i j
+       let getMarked := fun d R (C : ((X → X → Prop) → Prop) → Prop)
+           (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∃ get : (X → X → Prop) → X → X → Prop,
+           ∀ F, C F → finds d R F → ∀ T, equal (W F) T → level d R (get T) ∧ F (get T)
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -11389,7 +11565,100 @@ theorem complexity_model :
               answersAny d R (oneSource d R) (stream d R lift) ∧
               saysYes d R (oneSource d R) (stream d R lift) ∧
               ∀ A, level d R A →
-                sendsChild d m R (oneSource d R) (stream d R lift) (fun T => lift (reserve A T)))) ∧
+                sendsChild d m R (oneSource d R) (stream d R lift) (fun T => lift (reserve A T))) ∧
+       (∀ d R C W, basic d R C → (∀ F, C F → binary d R F) →
+          takes d R C W → seesPoints d R W → separatesPoints d R W) ∧
+       (∀ t n d h m, IntrinsicSum Q e e t → rpow_at Q e o t n d → rpow_at Q e o t h m →
+          ∀ R, SameViews Q R → ∀ W, separatesPoints d R W → ∀ S, SameViews Q S →
+            (∀ A, level d R A → level m S (W (point A))) → ¬ ro_less Q e o h n) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          (∀ R U, level d R U → level m (square R) U) ∧
+          ∀ S T U V, SameViews Q S → SameViews Q T → SameViews Q U → SameViews Q V →
+            equal (ReadThrough Q (ReadThrough Q S T) (ReadThrough Q U V))
+              (ReadThrough Q (ReadThrough Q S U) (ReadThrough Q T V))) ∧
+       (∀ R, SameViews Q R → ∃ j, Contact.A Q e j ∧ R e j) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C W, basic d R C → (∀ F, C F → binary d R F) →
+            takes d R C W → seesPoints d R W → SameViews Q (W off) → ¬ ro_less Q e o e d) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C : ((X → X → Prop) → Prop) → Prop,
+            (∀ F, C F → binary d R F) → (∀ F, C F → sparse d R F) →
+              takes d R C (raw d R) ∧ ∀ lift, orients lift → ∀ F, C F →
+                equal (unpack (stream d R lift F)) (raw d R F)) ∧
+       (∀ m b, rc_count Q e o m → IntrinsicSum Q m m b →
+          ∀ S, SameViews Q S → ∀ K J, normalized m K J →
+            normalized b (ReadThrough Q S (square K)) (fun U => tie S (J U))) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ h J, cycles h J →
+          rc_count Q e o h ∧ ∀ m, rpow_at Q e o t h m → ∃ K, normalized m K J) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∃ J, cycles n J ∧ normalized d Q J) ∧
+       (∀ m K J, normalized m K J →
+          (∀ U, named U → named (J U)) ∧
+          (∀ U, named U → ∀ i j, J U i j → SameViews Q U ∧ SameViews Q (J U)) ∧
+          (∀ U V, named U → equal U V → equal (J U) (J V)) ∧
+          ∀ S U, level m S U → equal (J U) (ReadThrough Q K S)) ∧
+       (∀ m K J, normalized m K J → ∀ W, named W → ∀ i j, J W i j →
+          ∃ S, level m S W ∧ ∀ U, named U →
+            (J U i j ↔ level m S U) ∧ (J U i j ↔ equal (J W) (J U))) ∧
+       (∀ S, SameViews Q S → ∀ U, named U →
+          equal (tie S U) (ReadThrough Q S (unpack U))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ J, cycles n J → ∀ U, SameViews Q U → indexed d (merged J U)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ n h J G, cycles n J → cycles h G →
+          ∀ U, SameViews Q U → (∀ V, merged J U V ↔ merged G U V) → SameRow Q n h) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ J, cycles n J →
+          ∀ F, survives J F ↔ ∀ S U V, level d S U → level d S V → (F U ↔ F V)) ∧
+       (∀ m K J, normalized m K J → ∀ d R C W, basic d R C → takes d R C W →
+          ∀ i j, passAt d R C W J i j →
+            seesPoints d R W ∧
+            ∀ F G, C F → C G → finds d R F → finds d R G → equal (J (W F)) (J (W G))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C W, basic d R C → (∀ F, C F → binary d R F) →
+            takes d R C W → ∀ h J, cycles h J → ∀ i j, emptyAt d R C W J i j →
+              ¬ ro_less Q e o e d) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C W, basic d R C → (∀ F, C F → binary d R F) →
+            takes d R C W → ∀ h J, cycles h J → ∀ i j, passAt d R C W J i j →
+              (∀ F, C F → sparse d R F) ∧ ¬ ro_less Q e o h n ∧
+              (separatesPoints d R (fun F => J (W F)) → ¬ ro_less Q e o e d)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ F, oneSource d R F →
+            (rowHit (raw d R F) ↔ finds d R F) ∧
+            ∀ h J, cycles h J → (rowHit (J (raw d R F)) ↔ finds d R F)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ J, normalized d Q J → ∀ R, SameViews Q R → ∀ F, oneSource d R F →
+            ∀ i j, J (raw d R F) i j ↔ finds d R F ∧ R i j) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ J, cycles n J → normalized d Q J → ∀ R, SameViews Q R →
+            ∃ j, Contact.A Q e j ∧ R e j ∧
+              ∀ C, basic d R C → (∀ F, C F → binary d R F) →
+                (atSomeDepth d R C ↔ ∀ F, C F → oneSource d R F) ∧
+                ((∀ F, C F → oneSource d R F) →
+                  takes d R C (raw d R) ∧ passAt d R C (raw d R) J e j) ∧
+                ∀ h G W i k, cycles h G → takes d R C W → passAt d R C W G i k →
+                  ¬ ro_less Q e o h n) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            getMarked d R (oneSource d R) (raw d R) ∧
+            ∀ C W, basic d R C → (∀ F, C F → binary d R F) → takes d R C W →
+              ∀ h J, cycles h J → ∀ i j, passAt d R C W J i j →
+                (getMarked d R C (fun F => J (W F)) ↔ ¬ ro_less Q e o e d)) ∧
+       (∃ t, IntrinsicSum Q e e t ∧ ∀ n d, rpow_at Q e o t n d →
+          ∃ J, cycles n J ∧ normalized d Q J ∧
+            (∀ U, SameViews Q U → indexed d (merged J U)) ∧
+            (∀ F, survives J F ↔ ∀ S U V, level d S U → level d S V → (F U ↔ F V)) ∧
+            ∀ R, SameViews Q R → ∃ j, Contact.A Q e j ∧ R e j ∧
+              takes d R (oneSource d R) (raw d R) ∧
+              getMarked d R (oneSource d R) (raw d R) ∧
+              (∀ F, oneSource d R F → (rowHit (raw d R F) ↔ finds d R F) ∧
+                ∀ i k, J (raw d R F) i k ↔ finds d R F ∧ R i k) ∧
+              passAt d R (oneSource d R) (raw d R) J e j ∧
+              (getMarked d R (oneSource d R) (fun F => J (raw d R F)) ↔ ¬ ro_less Q e o e d) ∧
+              (∀ lift, orients lift → ∀ F, oneSource d R F →
+                equal (unpack (stream d R lift F)) (raw d R F)) ∧
+              ∀ h G W i k, cycles h G → takes d R (oneSource d R) W →
+                (passAt d R (oneSource d R) W G i k → ¬ ro_less Q e o h n) ∧
+                (emptyAt d R (oneSource d R) W G i k → ¬ ro_less Q e o e d))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧

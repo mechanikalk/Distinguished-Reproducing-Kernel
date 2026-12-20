@@ -1808,6 +1808,78 @@ class Boundary(unittest.TestCase):
             self.check_missing_link("branch_sparse_crossing", rule)
         self.check_missing_link("complexity_return", "branch_sparse_crossing")
 
+    def test_repeated_power_and_fibers_precede_any_marking_bound(self):
+        for name in ("branch_repeat_step", "branch_repeat_normal", "branch_repeat_index",
+                     "branch_repeat_intrinsic", "branch_repeat_forget", "branch_repeat_cross"):
+            cone = check.lock.closure(self.data, check.NS + name)
+            for rule in ("branch_uniform_choice", "branch_scan_support", "branch_sparse_native",
+                         "branch_sparse_block", "branch_repeat_raw", "branch_repeat_bound"):
+                self.assertNotIn(check.NS + rule, cone)
+        for rule in ("branch_four", "branch_project", "branch_terminal_product"):
+            self.check_missing_link("branch_repeat_product", rule)
+        for rule in ("branch_commute", "branch_repeat_product", "branch_product_congr"):
+            self.check_missing_link("branch_repeat_step", rule)
+        for rule in ("branch_leaf_row", "branch_repeat_step", "rpow_total"):
+            self.check_missing_link("branch_repeat_normal", rule)
+        self.check_missing_link("branch_repeat_canonical", "branch_repeat_step")
+        self.check_missing_link("branch_repeat_cross", "branch_paired_reading")
+
+    def test_history_free_reading_and_number_of_returns(self):
+        self.check_missing_link("branch_repeat_read", "branch_leaf")
+        for rule in ("branch_repeat_read", "branch_cancel_table", "branch_identify"):
+            self.check_missing_link("branch_repeat_fiber", rule)
+        for rule in ("branch_repeat_normal", "branch_repeat_fiber", "branch_index_level"):
+            self.check_missing_link("branch_repeat_index", rule)
+        for rule in ("branch_repeat_index", "branch_size_mono", "branch_depth_order"):
+            self.check_missing_link("branch_repeat_intrinsic", rule)
+        for rule in ("branch_repeat_normal", "branch_repeat_read", "branch_repeat_fiber"):
+            self.check_missing_link("branch_repeat_forget", rule)
+
+    def test_one_cell_bound_and_both_signs(self):
+        self.check_missing_link("branch_repeat_points", "branch_identify")
+        for rule in ("branch_index_level", "branch_distinct_images", "branch_depth_order"):
+            self.check_missing_link("branch_repeat_bound", rule)
+        self.check_missing_link("branch_repeat_reverse", "branch_sparse_index")
+        for rule in ("branch_repeat_reverse", "branch_repeat_normal", "branch_repeat_read"):
+            self.check_missing_link("branch_repeat_negative", rule)
+        self.check_missing_link("branch_repeat_positive", "branch_repeat_fiber")
+        for rule in ("branch_sparse_block", "branch_repeat_positive", "branch_repeat_points",
+                     "branch_repeat_fiber", "branch_repeat_bound", "branch_sparse_index"):
+            self.check_missing_link("branch_repeat_necessary", rule)
+
+    def test_same_table_for_row_cell_and_parent(self):
+        self.check_missing_link("branch_repeat_axis", "branch_level")
+        for rule in ("branch_query", "branch_query_test", "branch_sparse_form"):
+            self.check_missing_link("branch_repeat_raw", rule)
+        for rule in ("branch_repeat_axis", "branch_repeat_normal", "branch_repeat_read"):
+            self.check_missing_link("branch_repeat_row", rule)
+        self.check_missing_link("branch_repeat_output", "branch_repeat_read")
+        for rule in ("branch_repeat_raw", "branch_repeat_output", "branch_repeat_necessary"):
+            self.check_missing_link("branch_repeat_sharp", rule)
+        for rule in ("branch_repeat_necessary", "branch_sparse_index", "branch_sparse_domain"):
+            self.check_missing_link("branch_repeat_witness", rule)
+        for rule in ("branch_repeat_canonical", "branch_repeat_index", "branch_repeat_forget",
+                     "branch_repeat_sharp", "branch_repeat_witness", "branch_repeat_row",
+                     "branch_repeat_output", "branch_repeat_negative"):
+            self.check_missing_link("branch_repeat_return", rule)
+        self.check_missing_link("complexity_return", "branch_repeat_return")
+
+    def test_return_count_and_readings_cannot_be_promoted_to_premises(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"cycles\s+n\s+J\s+∧\s+normalized\s+d\s+Q\s+J",
+                            r"merged\s+J\s+U\s+V\s+↔\s+merged\s+G\s+U\s+V",
+                            r"indexed\s+d\s+\(merged\s+J\s+U\)",
+                            r"survives\s+J\s+F\s+↔",
+                            r"rowHit\s+\(raw\s+d\s+R\s+F\)\s+↔",
+                            r"atSomeDepth\s+d\s+R\s+C\s+↔",
+                            r"passAt\s+d\s+R\s+\(oneSource",
+                            r"emptyAt\s+d\s+R\s+\(oneSource",
+                            r"getMarked\s+d\s+R\s+\(oneSource"):
+                changed, count = re.subn(pattern, r"False → \g<0>", self.data[root][2], count=1)
+                self.assertEqual(count, 1)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

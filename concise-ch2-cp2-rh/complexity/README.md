@@ -119,6 +119,12 @@ table. [The same crossing](BranchSparseReturn.lean) can recover
 every mark and a witness on those inputs. Allowing one fixed
 fallback changes the exact criterion for a witness alone.
 
+[One group of inputs giving the same live output](BranchRepeatIntrinsic.lean)
+determines how many two-sided returns occurred among fixed products.
+[A question survives](BranchRepeatForget.lean) exactly when it agrees
+within each such group. [A contact anywhere in the unit row](BranchRepeatReturn.lean)
+and a contact in one fixed cell give different requirements.
+
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
 each terminal, compare its answers after every common return to the
@@ -3178,6 +3184,106 @@ reading is available at the same branching cost as one entry, remain
 open. The comparison does not establish a family-wide sectoral
 complexity equality or separation.
 
+## Can the last output tell us how many returns occurred?
+
+Suppose there are eight eligible parents and at most one is
+marked. Start with the table returned by the paired reading.
+It is blank if nothing was marked and agrees with the marked
+parent otherwise. What can we learn from it?
+
+| What we ask for | What the same table gives |
+| --- | --- |
+| Does the unit row have any contact on its axis? | This already detects existence before any further return. |
+| Can one **fixed cell** report existence? | Exactly three further uses of the two-sided return suffice and are required in the comparison below. |
+| Which parent was marked? | The starting table itself supplies it on success. Once a fixed cell reports existence, even the whole last table loses this distinction. |
+
+Checking a whole row can involve many entries. The first answer
+counts no further two-sided returns. It gives no price for checking
+the row. The second answer counts repetitions of a particular
+operation. The earlier three adaptive questions have a different
+meaning.
+
+### Which part of the count belongs to the map?
+
+For a fixed live probe $S$, use the operation in the datum,
+
+$$
+B_S(U)=U\star(S\star U).
+$$
+
+Start with $U$. Permit any sequence of these operations, even
+with different fixed probes. Also allow left products by fixed live
+tables anywhere along the way. Count only the occurrences of $B$.
+No operation chooses a probe by inspecting the varying input.
+[Each such return](BranchRepeatCross.lean) is also $S\star D(U)$
+for live and blank inputs, with $D$ the paired reading crossed back.
+
+[All the probe choices](BranchRepeatNormal.lean) leave a single
+common factor $K$. After $h$ returns the final table $J(U)$ agrees
+with $K\star U^{2^h}$ for every live $U$. Blank stays blank.
+Here a power is specified by the same unit action used in the
+branch count. At each step the common factor becomes $S\star K^2$
+while the power doubles. A left product changes only the factor.
+
+Fix a live $U$ and forget the construction. Consider all live or
+blank $V$ for which $J(V)$ agrees with $J(U)$. This set, the fiber at $J(U)$, has
+[exactly $2^h$ distinct tables](BranchRepeatIndex.lean).
+Consequently, if two constructions yield the same fiber even at
+one live input, [their counts agree](BranchRepeatIntrinsic.lean).
+The count is intrinsic to the identifications made by this family
+of maps. Seeing a single output value alone does not tell us the
+fiber of inputs that produced it. Charging for each trip between
+geometries would require an additional argument.
+
+### What has to survive?
+
+A question on live inputs can be [read from the final table](BranchRepeatForget.lean)
+exactly when its truth agrees for all inputs with the same
+$2^h$-th power. No inverse, probe list or record of intermediate
+tables is required by the recipient. The proof constructs a
+predicate on outputs by asking whether a live input giving that
+output satisfies the question. This is a criterion for what the
+output determines. It leaves the work of evaluating that predicate
+open.
+
+For a concrete reading, take $d=2^n$ parents above $R$ and
+use the same contact inputs as before. Write $A_F$ for the union
+of the marked parents. It [agrees with the earlier return](BranchRepeatRaw.lean)
+for every initial orientation. A [unit-row contact](BranchRepeatRow.lean)
+on $A_F$ detects a mark, and so does a unit-row contact after
+any of these returns. For a **fixed** entry, take all probes equal
+to $Q$ and repeat $n$ times. [Every output cell](BranchRepeatOutput.lean)
+then satisfies
+
+$$
+J(A_F)(i,j)\iff (\exists A\text{ marked})\land R(i,j).
+$$
+
+Choose one positive unit-axis entry of $R$ before seeing $F$.
+This gives the desired cell. The same sequence of returns works for every
+base at this depth. The final column may depend on $R$.
+
+[The lower bound](BranchRepeatNecessary.lean) allows any
+preparation of one live or blank table satisfying the preceding
+one-parent condition on its entries. Each singleton must differ
+from the unmarked case. Locality then forces all $d$ singleton
+tables to be distinct. One common positive entry puts them
+all in a fiber of size $2^h$, forcing $h$ to be at least $n$.
+[Reversing the signal](BranchRepeatNegative.lean) so a positive
+entry means empty would require at most one parent. This last
+restriction concerns actual positive entries. A recipient may
+still negate the answer after reading it.
+
+The [sharp criterion](BranchRepeatSharp.lean) holds on every
+domain of definite markings containing the empty marking and all
+singletons. Some such fixed-cell return exists exactly when every
+marking is a contact input. Moreover, [decoding the marked parent](BranchRepeatWitness.lean)
+from its whole final table works exactly when there is at most
+one eligible parent. The [combined theorem](BranchRepeatReturn.lean)
+compares the row, cell and parent on a single construction. The
+datum supplies these operations. Whether they exhaust the ways
+a general question can be answered remains open.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -3399,9 +3505,9 @@ answer remains open. External identifications remain separate.
 
 ## Verification
 
-The 572 files add 705 theorems and no mathematical definitions. The
-general proof has 3,970 declarations, exactly the 3,266 in the locked
-selection plus 704 named theorems. The [closed example](BranchReturn.lean#L6013)
+The 595 files add 728 theorems and no mathematical definitions. The
+general proof has 3,993 declarations, exactly the 3,266 in the locked
+selection plus 727 named theorems. The [closed example](BranchReturn.lean#L6159)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -3420,7 +3526,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 637 files in a temporary directory under the
+The last command builds the 660 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

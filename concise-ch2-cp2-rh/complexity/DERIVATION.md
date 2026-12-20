@@ -296,7 +296,11 @@ where the mathematical inputs enter.
 | [Simultaneous return](BranchSparseTogether.lean) | The same table provides the answer and the accepted child on contact inputs. [The joint result](BranchSparseReturn.lean) supplies a single orientation and both counts over every recovered power, with no domain given as a premise. |
 | [Literal readings](BranchSparseAxis.lean) | Transport the inverse scale to the original unit axis by adjunction. A [free probe](BranchSparseProbe.lean) fixes its target. The [axis equivalence](BranchSparseLiteral.lean) includes both orientations and the [target calculation](BranchSparsePin.lean) distinguishes an ineligible target from one returning its original table. |
 | [All probes](BranchSparseInput.lean) | Target equality is definite even outside the level. [The exact criteria](BranchSparseCriteria.lean) use the literal return query. [The combined result](BranchSparseCrossing.lean) supplies the input and orientation for every probe and every unit-axis column. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L6013) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| Count from one group of inputs | [Doubling and exchange](BranchRepeatProduct.lean), [two-sided step](BranchRepeatStep.lean), [normal form](BranchRepeatNormal.lean) and [unit probes](BranchRepeatCanonical.lean) reduce all the indicated compositions to one common live factor and a power. Unit probes attain the power itself. The induction uses the counts and doubling recovered at the same unit. |
+| What an output determines | [Evaluation and agreement](BranchRepeatRead.lean) and [one positive entry](BranchRepeatFiber.lean) identify all named inputs giving a common live output. The [opposite reading](BranchRepeatCross.lean) gives the same two-sided operation. [Indexing one group](BranchRepeatIndex.lean) and [comparing two groups](BranchRepeatIntrinsic.lean) recover the count up to row agreement. [Reading a question](BranchRepeatForget.lean) requires precisely agreement on each power fiber of live inputs. |
+| Fixed positive cell | [Distinct singleton inputs](BranchRepeatPoints.lean) and [the available size](BranchRepeatBound.lean) give the obstruction. [A common positive entry](BranchRepeatPositive.lean) identifies all positive outputs. [Necessity](BranchRepeatNecessary.lean) uses these on one domain and one preparation, including the earlier sparse marking obstruction. [A live unmarked input](BranchRepeatReverse.lean) and [the opposite signal](BranchRepeatNegative.lean) force at most one parent. |
+| Same contact input | [A unit-axis contact](BranchRepeatAxis.lean) exists for each live table. [Entry dependence](BranchRepeatRaw.lean) identifies the union of marked parents with the earlier return for every orientation. [A row](BranchRepeatRow.lean) detects existence throughout. [The full output](BranchRepeatOutput.lean) gives one fixed entry at the recovered depth. [The sharp criterion](BranchRepeatSharp.lean), [parent recovery](BranchRepeatWitness.lean) and [the combined construction](BranchRepeatReturn.lean) compare the three readings. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L6159) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -1214,3 +1218,42 @@ number of requested entries. The present proof supplies exact
 single-query and one-table statements. It leaves open the rules
 for obtaining whole tables and for measuring arbitrary compositions
 across families. The logical and proof-data boundary is unchanged.
+
+## Repetition of the same return
+
+The initial expression is the two-sided reading in the last clause
+of `polar_select`. The varying table appears twice. A fixed live
+probe may change at every step. The test also allows intervening
+products on the left by any fixed live table. The local predicate
+`cycles` describes exactly the sequences being compared by closure
+under these operations. Its index counts only the two-sided steps.
+This is a question about those expressions. No premise says that
+all operations have this form, that a product costs nothing, or
+that every two-sided expression is a required physical traversal.
+
+`normalized` records the common live factor, the blank case and the
+description at every live input. It is proved for every sequence.
+The same positive output of one live input identifies a group of
+inputs, counted up to entrywise agreement. Its size recovers the
+sequence index. The recipient of a decision need only be given the
+final value when the question is constant on these groups. The
+factorization in `survives` supplies a predicate by existence. It
+carries no estimate for evaluating that predicate.
+
+The second comparison uses the same entry dependence and named
+table condition as the preceding section. The necessity statements
+range over every domain of definite markings containing the empty
+marking and all singletons. The contact inputs are proved to have
+these properties. In the combined construction the parameter two,
+the route at every depth, the table preparation, the positive column
+and the decoder of the original marked parent are all supplied by
+the proof. `getMarked` asks only for a marked parent on successful
+inputs, and permits any representative of the final table. Even
+that request fails after a fixed cell reports existence when there
+is more than one eligible parent.
+
+The proof compares what a whole row and a single fixed cell
+determine. It leaves open the branch requirements for obtaining
+a whole row and the range of operations on arbitrary inputs.
+It adds no cost axiom, external identification or premise about
+which of these readings a problem must use.

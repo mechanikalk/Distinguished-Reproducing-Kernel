@@ -182,7 +182,15 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchSparseTogether", "BranchSparsePrice", "BranchSparseReturn",
     "BranchSparseProbe", "BranchSparseAxis", "BranchSparseLiteral",
     "BranchSparsePin", "BranchSparseInput", "BranchSparseCriteria",
-    "BranchSparseCrossing", "BranchReturn")]
+    "BranchSparseCrossing",
+    "BranchRepeatPoints", "BranchRepeatBound", "BranchRepeatProduct",
+    "BranchRepeatAxis", "BranchRepeatReverse", "BranchRepeatRaw",
+    "BranchRepeatStep", "BranchRepeatNormal", "BranchRepeatCanonical",
+    "BranchRepeatRead", "BranchRepeatFiber", "BranchRepeatCross",
+    "BranchRepeatIndex", "BranchRepeatIntrinsic", "BranchRepeatForget",
+    "BranchRepeatPositive", "BranchRepeatNegative", "BranchRepeatNecessary",
+    "BranchRepeatRow", "BranchRepeatOutput", "BranchRepeatSharp",
+    "BranchRepeatWitness", "BranchRepeatReturn", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -359,6 +367,14 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_sparse_probe", "branch_sparse_axis", "branch_sparse_literal",
           "branch_sparse_pin", "branch_sparse_input", "branch_sparse_criteria",
           "branch_sparse_crossing",
+          "branch_repeat_points", "branch_repeat_bound", "branch_repeat_product",
+          "branch_repeat_axis", "branch_repeat_reverse", "branch_repeat_raw",
+          "branch_repeat_step", "branch_repeat_normal", "branch_repeat_canonical",
+          "branch_repeat_read", "branch_repeat_fiber", "branch_repeat_cross",
+          "branch_repeat_index", "branch_repeat_intrinsic", "branch_repeat_forget",
+          "branch_repeat_positive", "branch_repeat_negative", "branch_repeat_necessary",
+          "branch_repeat_row", "branch_repeat_output", "branch_repeat_sharp",
+          "branch_repeat_witness", "branch_repeat_return",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -373,8 +389,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "7404bf81b6e223992ef764623a031bef682b5eca4654a9b26f31d316807b90d7",
-    MODEL: "a709c580ad4befe1ce9c02b1422587aa4c87d1087d35800b6d542d0105b3f8ed",
+    ENTRY: "81f6dae4c2c59445ea85f813593ea887dab902a13d9e23cb0286f24491d1db6a",
+    MODEL: "88b24ae81d2467ac0f50620160b8a3d28adbbddfabe8b46ee090c2367314a98a",
 }
 
 
@@ -696,7 +712,30 @@ def driver(stage):
             n == `{NS}branch_sparse_pin ||
             n == `{NS}branch_sparse_input ||
             n == `{NS}branch_sparse_criteria ||
-            n == `{NS}branch_sparse_crossing then
+            n == `{NS}branch_sparse_crossing ||
+            n == `{NS}branch_repeat_points ||
+            n == `{NS}branch_repeat_bound ||
+            n == `{NS}branch_repeat_product ||
+            n == `{NS}branch_repeat_axis ||
+            n == `{NS}branch_repeat_reverse ||
+            n == `{NS}branch_repeat_raw ||
+            n == `{NS}branch_repeat_step ||
+            n == `{NS}branch_repeat_normal ||
+            n == `{NS}branch_repeat_canonical ||
+            n == `{NS}branch_repeat_read ||
+            n == `{NS}branch_repeat_fiber ||
+            n == `{NS}branch_repeat_cross ||
+            n == `{NS}branch_repeat_index ||
+            n == `{NS}branch_repeat_intrinsic ||
+            n == `{NS}branch_repeat_forget ||
+            n == `{NS}branch_repeat_positive ||
+            n == `{NS}branch_repeat_negative ||
+            n == `{NS}branch_repeat_necessary ||
+            n == `{NS}branch_repeat_row ||
+            n == `{NS}branch_repeat_output ||
+            n == `{NS}branch_repeat_sharp ||
+            n == `{NS}branch_repeat_witness ||
+            n == `{NS}branch_repeat_return then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -1850,7 +1889,64 @@ def validate(data, args, names):
         "branch_sparse_crossing": {"branch_orientation", "branch_power_cancel", "branch_sparse_literal",
                                    "branch_sparse_criteria", "branch_sparse_together", "branch_sparse_input",
                                    "branch_sparse_probe", "branch_binary_entry", "branch_sparse_pin"},
-        "complexity_return": {"branch_sparse_bound", "branch_sparse_target", "branch_sparse_cells",
+        "branch_repeat_points": {"branch_identify"},
+        "branch_repeat_bound": {"branch_power_cancel", "branch_index_level", "branch_distinct_images",
+                                "branch_depth_order", "branch_size_mono", "branch_change"},
+        "branch_repeat_product": {"branch_four", "branch_project", "branch_last",
+                                  "branch_terminal_product"},
+        "branch_repeat_axis": {"branch_identify", "branch_level", "am_star_total",
+                               "ap_swap", "ap_scalar", "am_star_rev"},
+        "branch_repeat_reverse": {"branch_identify", "branch_index_level", "branch_sparse_index",
+                                  "branch_power_cancel"},
+        "branch_repeat_raw": {"branch_count", "branch_uniform_choice", "branch_query",
+                              "branch_last", "branch_change", "branch_query_test",
+                              "branch_sparse_native", "branch_sparse_form"},
+        "branch_repeat_step": {"branch_repeat_product", "branch_commute", "branch_product_congr"},
+        "branch_repeat_normal": {"branch_leaf_row", "branch_product_congr", "rpow_total",
+                                 "branch_repeat_step", "branch_power_cancel", "rpow_congr",
+                                 "rpow_succ", "ad_right"},
+        "branch_repeat_canonical": {"branch_leaf_row", "branch_repeat_step", "branch_power_cancel",
+                                    "branch_product_congr", "rpow_induct"},
+        "branch_repeat_read": {"branch_last", "branch_leaf", "branch_product_congr",
+                               "branch_change"},
+        "branch_repeat_fiber": {"branch_repeat_read", "branch_identify", "branch_cancel_table"},
+        "branch_repeat_cross": {"branch_paired_reading", "branch_commute", "branch_product_congr"},
+        "branch_repeat_index": {"branch_repeat_normal", "branch_identify", "branch_repeat_fiber",
+                                "branch_index_level", "branch_last"},
+        "branch_repeat_intrinsic": {"branch_repeat_normal", "rpow_total", "branch_power_cancel",
+                                    "branch_repeat_index", "branch_size_mono", "branch_depth_order",
+                                    "ro_total"},
+        "branch_repeat_forget": {"branch_repeat_normal", "branch_repeat_read", "branch_last",
+                                 "branch_identify", "branch_repeat_fiber"},
+        "branch_repeat_positive": {"branch_repeat_read", "branch_repeat_fiber"},
+        "branch_repeat_negative": {"branch_repeat_normal", "rpow_total", "branch_repeat_read",
+                                   "branch_repeat_reverse"},
+        "branch_repeat_necessary": {"branch_repeat_normal", "rpow_total", "branch_repeat_positive",
+                                    "branch_repeat_points", "branch_index_level", "branch_power_cancel",
+                                    "branch_sparse_block", "branch_count", "branch_repeat_fiber",
+                                    "branch_repeat_bound", "branch_sparse_index", "roc_gap"},
+        "branch_repeat_row": {"branch_sparse_native", "branch_repeat_axis", "branch_last",
+                              "branch_repeat_normal", "rpow_total", "branch_repeat_read"},
+        "branch_repeat_output": {"branch_sparse_native", "branch_repeat_read", "branch_change",
+                                 "branch_repeat_axis"},
+        "branch_repeat_sharp": {"branch_repeat_axis", "branch_sparse_native", "branch_repeat_raw",
+                                "branch_repeat_output", "branch_repeat_necessary"},
+        "branch_repeat_witness": {"branch_sparse_native", "branch_change", "branch_repeat_necessary",
+                                  "branch_index_level", "branch_sparse_index", "branch_power_cancel",
+                                  "branch_sparse_domain"},
+        "branch_repeat_return": {"branch_repeat_canonical", "branch_repeat_index", "branch_repeat_forget",
+                                 "branch_repeat_sharp", "branch_sparse_domain", "branch_repeat_witness",
+                                 "branch_repeat_raw", "branch_repeat_row", "branch_repeat_output",
+                                 "branch_repeat_negative"},
+        "complexity_return": {"branch_repeat_points", "branch_repeat_bound", "branch_repeat_product",
+                              "branch_repeat_axis", "branch_repeat_reverse", "branch_repeat_raw",
+                              "branch_repeat_step", "branch_repeat_normal", "branch_repeat_canonical",
+                              "branch_repeat_read", "branch_repeat_fiber", "branch_repeat_cross",
+                              "branch_repeat_index", "branch_repeat_intrinsic", "branch_repeat_forget",
+                              "branch_repeat_positive", "branch_repeat_negative", "branch_repeat_necessary",
+                              "branch_repeat_row", "branch_repeat_output", "branch_repeat_sharp",
+                              "branch_repeat_witness", "branch_repeat_return",
+                              "branch_sparse_bound", "branch_sparse_target", "branch_sparse_cells",
                               "branch_sparse_block", "branch_sparse_omit", "branch_sparse_collision",
                               "branch_sparse_sharp", "branch_sparse_native", "branch_sparse_read",
                               "branch_sparse_form", "branch_sparse_decision", "branch_sparse_skip",
@@ -2434,6 +2530,18 @@ def validate(data, args, names):
                     "branch_sparse_native", "branch_sparse_decision", "branch_sparse_witness"}
         require(not cone.intersection(NS + k for k in excluded),
                 "Entry calculation assumes a selector or path bound in " + name)
+    # A common power and the test for forgetting the input must follow
+    # directly from the returns, independently of a selector or mark bound.
+    for name in ("branch_repeat_product", "branch_repeat_step", "branch_repeat_normal",
+                 "branch_repeat_canonical", "branch_repeat_read", "branch_repeat_fiber",
+                 "branch_repeat_cross", "branch_repeat_index", "branch_repeat_intrinsic",
+                 "branch_repeat_forget"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_uniform_choice", "branch_scan_support", "branch_height_law",
+                    "branch_sparse_block", "branch_sparse_native", "branch_repeat_points",
+                    "branch_repeat_bound", "branch_repeat_raw", "branch_repeat_reverse"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Return invariant assumes a mark selection or path bound in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)
