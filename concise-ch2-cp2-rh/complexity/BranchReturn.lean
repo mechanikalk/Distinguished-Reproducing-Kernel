@@ -1,4 +1,4 @@
-import BranchSourceReturn
+import BranchPoolExtension
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -4725,6 +4725,64 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
          ∀ T, level m S T → returnsFrom t d R h (markedBit (fun F => V F T))
        let sourceMake := fun t d R m S V h => returnsFrom t d R h (candidate m S V)
        let sourceDecide := fun t d R m S V h => returnsFrom t d R h (markedBit (fun F => finds m S (V F)))
+       let poolTerm := fun d R W =>
+         ∀ P : (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+           P (raw d R) → (∀ S, named S → P (fun _ => S)) →
+           (∀ U, P U → P (fun F => flip (U F))) →
+           (∀ U V, P U → P V → P (fun F => ReadThrough Q (U F) (V F))) → P W
+       let poolImage := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         (∃ lift, (∀ A, level d R A → SameViews Q (lift A)) ∧
+           (∀ A B, level d R A → level d R B → equal (lift A) (lift B) → equal A B) ∧
+           ∀ F, equal (W F) (stream d R lift F)) ∧
+         ∀ i j, ∃ x y, ∀ F, W F i j ↔ raw d R F x y
+       let onlySingle := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ F i j, W F i j → sparse d R F ∧ finds d R F
+       let fixedLive := fun W : ((X → X → Prop) → Prop) → X → X → Prop =>
+         ∃ S, SameViews Q S ∧ ∀ F, equal (W F) S
+       let poolForm := fun d R W => fixedLive W ∨ poolImage d R W ∨ onlySingle d R W
+       let rightRow := fun W : ((X → X → Prop) → Prop) → X → X → Prop =>
+         ∀ F i j, W F i j → ∃ k, Q i k
+       let poolTests := fun d R (B : ((X → X → Prop) → Prop) → Prop) =>
+         ∃ W i j, poolTerm d R W ∧ ∀ F, binary d R F → (W F i j ↔ B F)
+       let splits := fun d R (B : ((X → X → Prop) → Prop) → Prop) =>
+         (B off ∨ ¬ B off) ∧
+         ((∃ A, level d R A ∧ ∀ F, binary d R F → ¬ F A → (B off ↔ B F)) ∨
+           ∀ F, binary d R F → ¬ sparse d R F → (B off ↔ B F))
+       let guards := fun d R (C : ((X → X → Prop) → Prop) → Prop) h
+           (V : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∃ H k, binary d R H ∧ (∀ A, H A → level d R A) ∧ rc_count Q e o k ∧ indexed k H ∧
+           ((¬ ro_less Q e o h k ∧ ∀ F, C F → (∀ A, H A → ¬ F A) → equal (V off) (V F)) ∨
+             (ro_less Q e o k h ∧ ∀ F, C F → (∀ A, H A → ¬ F A) →
+               ¬ sparse d R F → equal (V off) (V F)))
+       let poolBound := fun d R (C : ((X → X → Prop) → Prop) → Prop) h =>
+         ¬ ro_less Q e o h d ∨ ∃ H k, binary d R H ∧ (∀ A, H A → level d R A) ∧
+           rc_count Q e o k ∧ indexed k H ∧ ro_less Q e o k h ∧
+           ∀ F, C F → (∀ A, H A → ¬ F A) → sparse d R F
+       let siblings := fun (F : (X → X → Prop) → Prop) U => F (ReadThrough Q U U)
+       let bothChildren := fun m R F => raw m R (siblings F)
+       let childTests := fun d R (B : ((X → X → Prop) → Prop) → Prop) =>
+         ∃ m W i j, IntrinsicSum Q d d m ∧ poolTerm m R W ∧
+           ∀ F, binary d R F → (W (siblings F) i j ↔ B F)
+       let parentCheck := fun d R m S V h => verification (oneSource d R) (poolTests d R) h m S V
+       let parentMake := fun d R m S V h => construction (oneSource d R) (poolTests d R) h m S V
+       let parentDecide := fun d R m S V h => decision (oneSource d R) (poolTests d R) h m S V
+       let childCheck := fun d R m S V h => verification (oneSource d R) (childTests d R) h m S V
+       let childMake := fun d R m S V h => construction (oneSource d R) (childTests d R) h m S V
+       let childDecide := fun d R m S V h => decision (oneSource d R) (childTests d R) h m S V
+       let mergedTables := fun (F : (X → X → Prop) → Prop) i j => ∃ U, F U ∧ U i j
+       let memberSquare := fun T i j => ∃ U, SameViews Q U ∧ contact U T ∧ square U i j
+       let respectsPools := fun H : (X → X → Prop) → X → X → Prop =>
+         (∀ U, SameViews Q U → equal (H U) (square U)) ∧
+         ∀ F, (∀ U, F U → SameViews Q U) → ∀ T, equal T (mergedTables F) →
+           ∀ i j, H T i j ↔ ∃ U, F U ∧ H U i j
+       let lowerMarks := fun (F : (X → X → Prop) → Prop) A => ∃ U, root A U ∧ F U
+       let invariantMarks := fun m R (F : (X → X → Prop) → Prop) A =>
+         ∀ U, level m R U → (F U ↔ F (ReadThrough Q U A))
+       let memberSteps := fun (H : (X → X → Prop) → X → X → Prop) n J =>
+         ∀ P : X → ((X → X → Prop) → X → X → Prop) → Prop,
+           (∀ i, SameRow Q i o → P i (fun T => T)) →
+           (∀ i j K, rc_count Q e o i → IntrinsicSum Q i e j → P i K → P j (fun T => K (H T))) →
+           P n J
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -6247,7 +6305,185 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
               ¬ atScale t (computed (contactSize t R)) P contactDecide) ∧
             ∀ P, atScale t (computed (contactSize t R)) P (sourceCheck t) ∧
               atScale t (computed (contactSize t R)) P (sourceMake t) ∧
-              atScale t (computed (contactSize t R)) P (sourceDecide t))) ∧
+              atScale t (computed (contactSize t R)) P (sourceDecide t)) ∧
+       (∀ d, rc_count Q e o d → ∀ R, SameViews Q R → ∀ i j,
+            (∀ F, ¬ raw d R F i j) ∨ ∃ A, level d R A ∧ ∀ F, stable F → (raw d R F i j ↔ F A)) ∧
+       (∀ d R U V, fixedLive U → poolImage d R V →
+          poolImage d R (fun F => ReadThrough Q (U F) (V F))) ∧
+       (∀ d R W, poolForm d R W → poolForm d R (fun F => flip (W F))) ∧
+       (∀ d R W, fixedLive W ∨ poolImage d R W → rightRow W) ∧
+       (∀ d R U V, poolImage d R U → rightRow V →
+          onlySingle d R (fun F => ReadThrough Q (U F) (V F))) ∧
+       (∀ d R U V, poolForm d R U → poolForm d R V →
+          poolForm d R (fun F => ReadThrough Q (U F) (V F))) ∧
+       (∀ d R W, poolTerm d R W → poolForm d R W) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ F, binary d R F →
+            (finds d R F ∨ ¬ finds d R F) ∧ (sparse d R F ∨ ¬ sparse d R F)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∃ j, Contact.A Q e j ∧
+            ∀ F, binary d R F → (diag (raw d R F) e j ↔ sparse d R F ∧ finds d R F)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            (∀ B, markTests d R B → poolTests d R B) ∧
+            poolTests d R (fun F => sparse d R F ∧ finds d R F) ∧
+            ∀ F, binary d R F →
+              (sparse d R F ∧ finds d R F) ∨ ¬ (sparse d R F ∧ finds d R F)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ B, poolTests d R B → splits d R B) ∧
+       (∀ d R C J, C off → (∀ F, C F → binary d R F) → (∀ B, J B → splits d R B) →
+          ∀ h V, inquiries C J h V → guards d R C h V) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h, rc_count Q e o h →
+            (poolBound d R (binary d R) h ↔ ¬ ro_less Q e o h d)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C, basic d R C → (∀ F, C F → binary d R F) →
+            ∀ h, rc_count Q e o h → delivers C (poolTests d R) h (returnBit d R) → poolBound d R C h) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C h L,
+            delivers C (markTests d R) h L → delivers C (poolTests d R) h L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C, (∀ F, C F → binary d R F) →
+            ∀ h, rc_count Q e o h → poolBound d R C h → delivers C (poolTests d R) h (returnBit d R)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h, rc_count Q e o h →
+            (∀ C, basic d R C → (∀ F, C F → binary d R F) →
+              (delivers C (poolTests d R) h (returnBit d R) ↔ poolBound d R C h)) ∧
+            (delivers (binary d R) (poolTests d R) h (returnBit d R) ↔ ¬ ro_less Q e o h d) ∧
+            inputSize t R n d) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m → ∀ R,
+          (∀ A, level d R A → ∃ U V, level m R U ∧ level m R V ∧ root A U ∧ root A V ∧
+            ¬ equal U V ∧ ∀ W, root A W → equal U W ∨ equal V W) ∧
+          ∀ F, binary d R F → binary m R (siblings F) ∧
+            (finds m R (siblings F) ↔ finds d R F) ∧
+            (sparse m R (siblings F) ↔ ¬ finds d R F)) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m → ∀ R A, level d R A →
+          (∃ j, Contact.A Q e j ∧ ∀ F, binary d R F → (raw d R F e j ↔ F A)) ∧
+          ∀ U, root A U → ∃ j, Contact.A Q e j ∧
+            ∀ F, binary d R F → (bothChildren m R F e j ↔ F A)) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m → ∀ R F G, binary d R F → binary d R G →
+          (equal (bothChildren m R F) (bothChildren m R G) ↔ sameOn d R F G) ∧
+          (equal (raw d R F) (raw d R G) ↔ sameOn d R F G)) ∧
+       (∀ d, rc_count Q e o d → ∀ R, SameViews Q R → ∀ B, childTests d R B →
+          (∀ F, binary d R F → B F) ∨ (∀ F, binary d R F → ¬ B F) ∨
+          ∃ A, level d R A ∧ ∀ F, binary d R F → (B F ↔ F A)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C, (∀ F, C F → binary d R F) →
+            readsParents d R C (childTests d R)) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m → ∀ R, SameViews Q R →
+          (∀ i j, (∀ F, binary d R F → ¬ raw d R F i j) ∨
+            ∃ k, Contact.A Q e k ∧ ∀ F, binary d R F → (raw d R F i j ↔ bothChildren m R F e k)) ∧
+          (∀ i j, (∀ F, binary d R F → ¬ bothChildren m R F i j) ∨
+            ∃ k, Contact.A Q e k ∧ ∀ F, binary d R F → (bothChildren m R F i j ↔ raw d R F e k))) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m → ∀ R W, poolTerm m R W →
+          (fixedLive W ∨ ∀ F, binary d R F → ¬ SameViews Q (W (siblings F))) ∧
+          ∀ F G, binary d R F → binary d R G → named (W (siblings F)) → named (W (siblings G)) →
+            equal (W (siblings F)) (W (siblings G))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ m, IntrinsicSum Q d d m →
+            ¬ ∃ W, poolTerm m R W ∧ ∀ F, oneSource d R F →
+              equal (W (siblings F)) (raw d R F)) ∧
+       (∀ h J, cycles h J → ∀ d R, poolTerm d R (fun F => J (raw d R F))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h, rc_count Q e o h → ∀ B, reading t d R h B →
+            ∃ E, poolTests d R E ∧ ∀ F, oneSource d R F → (E F ↔ B F)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h L,
+            returnsFrom t d R h L → delivers (oneSource d R) (poolTests d R) h L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h, rc_count Q e o h → ∀ L,
+            delivers (oneSource d R) (childTests d R) h L ↔
+            delivers (oneSource d R) (allTests d R) h L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j, IntrinsicSum Q n e j →
+            tasks t d R (fun m S V =>
+              (parentCheck d R m S V j ∧ parentMake d R m S V j ∧ parentDecide d R m S V j) ∧
+              ∀ h, rc_count Q e o h →
+                (childCheck d R m S V h ↔ contactCheck d R m S V h) ∧
+                (childMake d R m S V h ↔ contactMake d R m S V h) ∧
+                (childDecide d R m S V h ↔ contactDecide d R m S V h))) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R →
+          (∀ P, atScale t (computed (contactSize t R)) P parentCheck ∧
+            atScale t (computed (contactSize t R)) P parentMake ∧
+            atScale t (computed (contactSize t R)) P parentDecide) ∧
+          ∃ P, atScale t (computed (contactSize t R)) P childCheck ∧
+            ¬ atScale t (computed (contactSize t R)) P childMake ∧
+            ¬ atScale t (computed (contactSize t R)) P childDecide) ∧
+       (∃ t, IntrinsicSum Q e e t ∧ ∀ R, SameViews Q R →
+          (∀ n d, rpow_at Q e o t n d →
+            (∀ h, rc_count Q e o h →
+              (∀ C, basic d R C → (∀ F, C F → binary d R F) →
+                (delivers C (poolTests d R) h (returnBit d R) ↔ poolBound d R C h)) ∧
+              (delivers (binary d R) (poolTests d R) h (returnBit d R) ↔ ¬ ro_less Q e o h d) ∧
+              inputSize t R n d) ∧
+            ∃ m j, IntrinsicSum Q d d m ∧ IntrinsicSum Q n e j ∧ contactSize t R n j ∧
+              (∀ F G, binary d R F → binary d R G →
+                (equal (bothChildren m R F) (bothChildren m R G) ↔ equal (raw d R F) (raw d R G))) ∧
+              (∀ i k, (∀ F, binary d R F → ¬ raw d R F i k) ∨
+                ∃ x, Contact.A Q e x ∧ ∀ F, binary d R F → (raw d R F i k ↔ bothChildren m R F e x)) ∧
+              (∀ i k, (∀ F, binary d R F → ¬ bothChildren m R F i k) ∨
+                ∃ x, Contact.A Q e x ∧ ∀ F, binary d R F → (bothChildren m R F i k ↔ raw d R F e x)) ∧
+              (¬ ∃ W, poolTerm m R W ∧ ∀ F, oneSource d R F → equal (W (siblings F)) (raw d R F)) ∧
+              (∀ B, childTests d R B →
+                (∀ F, binary d R F → B F) ∨ (∀ F, binary d R F → ¬ B F) ∨
+                ∃ A, level d R A ∧ ∀ F, binary d R F → (B F ↔ F A)) ∧
+              tasks t d R (fun b S V =>
+                parentCheck d R b S V j ∧ parentMake d R b S V j ∧ parentDecide d R b S V j)) ∧
+          (∀ P, atScale t (computed (contactSize t R)) P parentCheck ∧
+            atScale t (computed (contactSize t R)) P parentMake ∧
+            atScale t (computed (contactSize t R)) P parentDecide) ∧
+          ∃ P, atScale t (computed (contactSize t R)) P childCheck ∧
+            ¬ atScale t (computed (contactSize t R)) P childMake ∧
+            ¬ atScale t (computed (contactSize t R)) P childDecide) ∧
+       ((∀ U, SameViews Q U → equal (memberSquare U) (square U)) ∧
+        (∀ F T, equal T (mergedTables F) → ∀ i j,
+          memberSquare T i j ↔ ∃ U, F U ∧ memberSquare U i j) ∧
+        respectsPools memberSquare ∧
+        ∀ H, respectsPools H → ∀ F, (∀ U, F U → SameViews Q U) →
+          ∀ T, equal T (mergedTables F) → equal (H T) (memberSquare T)) ∧
+       (∀ H, respectsPools H → ∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R F T, equal T (raw m R F) → equal (H T) (raw d R (lowerMarks F))) ∧
+       (∀ H, respectsPools H → ∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R F, stable F → equal (H (bothChildren m R F)) (raw d R F)) ∧
+       (∀ H, respectsPools H → ∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R F, binary m R F →
+            equal (H (raw m R F)) (raw d R (lowerMarks F)) ∧
+            (equal (bothChildren m R (lowerMarks F)) (raw m R F) ↔ invariantMarks m R F (Links K))) ∧
+       (∀ H, respectsPools H → ∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R A, level d R A → ∃ i j k, Contact.A Q e i ∧ Contact.A Q e j ∧ Contact.A Q e k ∧
+            ∀ F, stable F →
+              (H (raw m R F) e i ↔ lowerMarks F A) ∧
+              (lowerMarks F A ↔ raw m R F e j ∨ raw m R F e k)) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m → ∀ R A, level d R A →
+          ¬ poolTests m R (fun F => lowerMarks F A)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ H, respectsPools H → ∃ J, memberSteps H n J ∧
+            ∀ R, SameViews Q R → ∀ F T, equal T (raw d R F) →
+              ∀ i j, J T i j ↔ finds d R F ∧ R i j) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ H, respectsPools H → ∀ h J, memberSteps H h J →
+          ∃ b, rpow_at Q e o t h b ∧ ∀ U, SameViews Q U → level b (J U) U) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ H, respectsPools H → ∀ h J, memberSteps H h J →
+            ∀ i j, (∀ A, level d R A → J (raw d R (point A)) i j) → ¬ ro_less Q e o h n) ∧
+       (∃ H, respectsPools H ∧
+          (∀ G, respectsPools G → ∀ F, (∀ U, F U → SameViews Q U) →
+            ∀ T, equal T (mergedTables F) → equal (G T) (H T)) ∧
+          (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+            ∃ J, memberSteps H n J ∧ ∀ R, SameViews Q R →
+              (∀ F T, equal T (raw d R F) → ∀ i j, J T i j ↔ finds d R F ∧ R i j) ∧
+              (∃ j, Contact.A Q e j ∧ ∀ F, J (raw d R F) e j ↔ finds d R F) ∧
+              ∀ G, respectsPools G → ∀ h V, memberSteps G h V →
+                ∀ i j, (∀ A, level d R A → V (raw d R (point A)) i j) → ¬ ro_less Q e o h n) ∧
+          ∀ d m, rc_count Q e o d → IntrinsicSum Q d d m → ∀ R,
+            (∀ F, stable F → equal (H (bothChildren m R F)) (raw d R F)) ∧
+            (∀ F, binary m R F →
+              (equal (bothChildren m R (lowerMarks F)) (raw m R F) ↔ invariantMarks m R F (Links K))) ∧
+            ∀ A, level d R A →
+              (∃ i j k, Contact.A Q e i ∧ Contact.A Q e j ∧ Contact.A Q e k ∧
+                ∀ F, stable F →
+                  (H (raw m R F) e i ↔ lowerMarks F A) ∧
+                  (lowerMarks F A ↔ raw m R F e j ∨ raw m R F e k)) ∧
+              ¬ poolTests m R (fun F => lowerMarks F A))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -6989,7 +7225,49 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
       branch_source_equivalence w ee,
       branch_source_tasks w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_source_families w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
-      branch_source_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
+      branch_source_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_cell w ee,
+      branch_pool_shift w ee,
+      branch_pool_flip w ee,
+      branch_pool_row Q e o,
+      branch_pool_collision w ee,
+      branch_pool_product w ee,
+      branch_pool_normal w ee,
+      branch_pool_count w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_signal w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_tests w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_split w ee,
+      branch_pool_support w ee,
+      branch_pool_full w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_need w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_include w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_supply w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_exact w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_children w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_index w ee,
+      branch_pool_preserve w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_literal w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_parents w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_reindex w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_live w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_obstruction w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_cycle Q e o,
+      branch_pool_stage w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_path w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_compare w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_tasks w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_families w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_union w ee,
+      branch_pool_lower w,
+      branch_pool_undo w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_symmetry w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_entry w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_two w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_pool_iterate w ee,
+      branch_pool_follow w ee,
+      branch_pool_minimum w ee,
+      branch_pool_extension w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -11698,6 +11976,64 @@ theorem complexity_model :
          ∀ T, level m S T → returnsFrom t d R h (markedBit (fun F => V F T))
        let sourceMake := fun t d R m S V h => returnsFrom t d R h (candidate m S V)
        let sourceDecide := fun t d R m S V h => returnsFrom t d R h (markedBit (fun F => finds m S (V F)))
+       let poolTerm := fun d R W =>
+         ∀ P : (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+           P (raw d R) → (∀ S, named S → P (fun _ => S)) →
+           (∀ U, P U → P (fun F => flip (U F))) →
+           (∀ U V, P U → P V → P (fun F => ReadThrough Q (U F) (V F))) → P W
+       let poolImage := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         (∃ lift, (∀ A, level d R A → SameViews Q (lift A)) ∧
+           (∀ A B, level d R A → level d R B → equal (lift A) (lift B) → equal A B) ∧
+           ∀ F, equal (W F) (stream d R lift F)) ∧
+         ∀ i j, ∃ x y, ∀ F, W F i j ↔ raw d R F x y
+       let onlySingle := fun d R (W : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∀ F i j, W F i j → sparse d R F ∧ finds d R F
+       let fixedLive := fun W : ((X → X → Prop) → Prop) → X → X → Prop =>
+         ∃ S, SameViews Q S ∧ ∀ F, equal (W F) S
+       let poolForm := fun d R W => fixedLive W ∨ poolImage d R W ∨ onlySingle d R W
+       let rightRow := fun W : ((X → X → Prop) → Prop) → X → X → Prop =>
+         ∀ F i j, W F i j → ∃ k, Q i k
+       let poolTests := fun d R (B : ((X → X → Prop) → Prop) → Prop) =>
+         ∃ W i j, poolTerm d R W ∧ ∀ F, binary d R F → (W F i j ↔ B F)
+       let splits := fun d R (B : ((X → X → Prop) → Prop) → Prop) =>
+         (B off ∨ ¬ B off) ∧
+         ((∃ A, level d R A ∧ ∀ F, binary d R F → ¬ F A → (B off ↔ B F)) ∨
+           ∀ F, binary d R F → ¬ sparse d R F → (B off ↔ B F))
+       let guards := fun d R (C : ((X → X → Prop) → Prop) → Prop) h
+           (V : ((X → X → Prop) → Prop) → X → X → Prop) =>
+         ∃ H k, binary d R H ∧ (∀ A, H A → level d R A) ∧ rc_count Q e o k ∧ indexed k H ∧
+           ((¬ ro_less Q e o h k ∧ ∀ F, C F → (∀ A, H A → ¬ F A) → equal (V off) (V F)) ∨
+             (ro_less Q e o k h ∧ ∀ F, C F → (∀ A, H A → ¬ F A) →
+               ¬ sparse d R F → equal (V off) (V F)))
+       let poolBound := fun d R (C : ((X → X → Prop) → Prop) → Prop) h =>
+         ¬ ro_less Q e o h d ∨ ∃ H k, binary d R H ∧ (∀ A, H A → level d R A) ∧
+           rc_count Q e o k ∧ indexed k H ∧ ro_less Q e o k h ∧
+           ∀ F, C F → (∀ A, H A → ¬ F A) → sparse d R F
+       let siblings := fun (F : (X → X → Prop) → Prop) U => F (ReadThrough Q U U)
+       let bothChildren := fun m R F => raw m R (siblings F)
+       let childTests := fun d R (B : ((X → X → Prop) → Prop) → Prop) =>
+         ∃ m W i j, IntrinsicSum Q d d m ∧ poolTerm m R W ∧
+           ∀ F, binary d R F → (W (siblings F) i j ↔ B F)
+       let parentCheck := fun d R m S V h => verification (oneSource d R) (poolTests d R) h m S V
+       let parentMake := fun d R m S V h => construction (oneSource d R) (poolTests d R) h m S V
+       let parentDecide := fun d R m S V h => decision (oneSource d R) (poolTests d R) h m S V
+       let childCheck := fun d R m S V h => verification (oneSource d R) (childTests d R) h m S V
+       let childMake := fun d R m S V h => construction (oneSource d R) (childTests d R) h m S V
+       let childDecide := fun d R m S V h => decision (oneSource d R) (childTests d R) h m S V
+       let mergedTables := fun (F : (X → X → Prop) → Prop) i j => ∃ U, F U ∧ U i j
+       let memberSquare := fun T i j => ∃ U, SameViews Q U ∧ contact U T ∧ square U i j
+       let respectsPools := fun H : (X → X → Prop) → X → X → Prop =>
+         (∀ U, SameViews Q U → equal (H U) (square U)) ∧
+         ∀ F, (∀ U, F U → SameViews Q U) → ∀ T, equal T (mergedTables F) →
+           ∀ i j, H T i j ↔ ∃ U, F U ∧ H U i j
+       let lowerMarks := fun (F : (X → X → Prop) → Prop) A => ∃ U, root A U ∧ F U
+       let invariantMarks := fun m R (F : (X → X → Prop) → Prop) A =>
+         ∀ U, level m R U → (F U ↔ F (ReadThrough Q U A))
+       let memberSteps := fun (H : (X → X → Prop) → X → X → Prop) n J =>
+         ∀ P : X → ((X → X → Prop) → X → X → Prop) → Prop,
+           (∀ i, SameRow Q i o → P i (fun T => T)) →
+           (∀ i j K, rc_count Q e o i → IntrinsicSum Q i e j → P i K → P j (fun T => K (H T))) →
+           P n J
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -13220,7 +13556,185 @@ theorem complexity_model :
               ¬ atScale t (computed (contactSize t R)) P contactDecide) ∧
             ∀ P, atScale t (computed (contactSize t R)) P (sourceCheck t) ∧
               atScale t (computed (contactSize t R)) P (sourceMake t) ∧
-              atScale t (computed (contactSize t R)) P (sourceDecide t))) ∧
+              atScale t (computed (contactSize t R)) P (sourceDecide t)) ∧
+       (∀ d, rc_count Q e o d → ∀ R, SameViews Q R → ∀ i j,
+            (∀ F, ¬ raw d R F i j) ∨ ∃ A, level d R A ∧ ∀ F, stable F → (raw d R F i j ↔ F A)) ∧
+       (∀ d R U V, fixedLive U → poolImage d R V →
+          poolImage d R (fun F => ReadThrough Q (U F) (V F))) ∧
+       (∀ d R W, poolForm d R W → poolForm d R (fun F => flip (W F))) ∧
+       (∀ d R W, fixedLive W ∨ poolImage d R W → rightRow W) ∧
+       (∀ d R U V, poolImage d R U → rightRow V →
+          onlySingle d R (fun F => ReadThrough Q (U F) (V F))) ∧
+       (∀ d R U V, poolForm d R U → poolForm d R V →
+          poolForm d R (fun F => ReadThrough Q (U F) (V F))) ∧
+       (∀ d R W, poolTerm d R W → poolForm d R W) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ F, binary d R F →
+            (finds d R F ∨ ¬ finds d R F) ∧ (sparse d R F ∨ ¬ sparse d R F)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∃ j, Contact.A Q e j ∧
+            ∀ F, binary d R F → (diag (raw d R F) e j ↔ sparse d R F ∧ finds d R F)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R →
+            (∀ B, markTests d R B → poolTests d R B) ∧
+            poolTests d R (fun F => sparse d R F ∧ finds d R F) ∧
+            ∀ F, binary d R F →
+              (sparse d R F ∧ finds d R F) ∨ ¬ (sparse d R F ∧ finds d R F)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ B, poolTests d R B → splits d R B) ∧
+       (∀ d R C J, C off → (∀ F, C F → binary d R F) → (∀ B, J B → splits d R B) →
+          ∀ h V, inquiries C J h V → guards d R C h V) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h, rc_count Q e o h →
+            (poolBound d R (binary d R) h ↔ ¬ ro_less Q e o h d)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C, basic d R C → (∀ F, C F → binary d R F) →
+            ∀ h, rc_count Q e o h → delivers C (poolTests d R) h (returnBit d R) → poolBound d R C h) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C h L,
+            delivers C (markTests d R) h L → delivers C (poolTests d R) h L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C, (∀ F, C F → binary d R F) →
+            ∀ h, rc_count Q e o h → poolBound d R C h → delivers C (poolTests d R) h (returnBit d R)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h, rc_count Q e o h →
+            (∀ C, basic d R C → (∀ F, C F → binary d R F) →
+              (delivers C (poolTests d R) h (returnBit d R) ↔ poolBound d R C h)) ∧
+            (delivers (binary d R) (poolTests d R) h (returnBit d R) ↔ ¬ ro_less Q e o h d) ∧
+            inputSize t R n d) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m → ∀ R,
+          (∀ A, level d R A → ∃ U V, level m R U ∧ level m R V ∧ root A U ∧ root A V ∧
+            ¬ equal U V ∧ ∀ W, root A W → equal U W ∨ equal V W) ∧
+          ∀ F, binary d R F → binary m R (siblings F) ∧
+            (finds m R (siblings F) ↔ finds d R F) ∧
+            (sparse m R (siblings F) ↔ ¬ finds d R F)) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m → ∀ R A, level d R A →
+          (∃ j, Contact.A Q e j ∧ ∀ F, binary d R F → (raw d R F e j ↔ F A)) ∧
+          ∀ U, root A U → ∃ j, Contact.A Q e j ∧
+            ∀ F, binary d R F → (bothChildren m R F e j ↔ F A)) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m → ∀ R F G, binary d R F → binary d R G →
+          (equal (bothChildren m R F) (bothChildren m R G) ↔ sameOn d R F G) ∧
+          (equal (raw d R F) (raw d R G) ↔ sameOn d R F G)) ∧
+       (∀ d, rc_count Q e o d → ∀ R, SameViews Q R → ∀ B, childTests d R B →
+          (∀ F, binary d R F → B F) ∨ (∀ F, binary d R F → ¬ B F) ∨
+          ∃ A, level d R A ∧ ∀ F, binary d R F → (B F ↔ F A)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ C, (∀ F, C F → binary d R F) →
+            readsParents d R C (childTests d R)) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m → ∀ R, SameViews Q R →
+          (∀ i j, (∀ F, binary d R F → ¬ raw d R F i j) ∨
+            ∃ k, Contact.A Q e k ∧ ∀ F, binary d R F → (raw d R F i j ↔ bothChildren m R F e k)) ∧
+          (∀ i j, (∀ F, binary d R F → ¬ bothChildren m R F i j) ∨
+            ∃ k, Contact.A Q e k ∧ ∀ F, binary d R F → (bothChildren m R F i j ↔ raw d R F e k))) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m → ∀ R W, poolTerm m R W →
+          (fixedLive W ∨ ∀ F, binary d R F → ¬ SameViews Q (W (siblings F))) ∧
+          ∀ F G, binary d R F → binary d R G → named (W (siblings F)) → named (W (siblings G)) →
+            equal (W (siblings F)) (W (siblings G))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ m, IntrinsicSum Q d d m →
+            ¬ ∃ W, poolTerm m R W ∧ ∀ F, oneSource d R F →
+              equal (W (siblings F)) (raw d R F)) ∧
+       (∀ h J, cycles h J → ∀ d R, poolTerm d R (fun F => J (raw d R F))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h, rc_count Q e o h → ∀ B, reading t d R h B →
+            ∃ E, poolTests d R E ∧ ∀ F, oneSource d R F → (E F ↔ B F)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h L,
+            returnsFrom t d R h L → delivers (oneSource d R) (poolTests d R) h L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h, rc_count Q e o h → ∀ L,
+            delivers (oneSource d R) (childTests d R) h L ↔
+            delivers (oneSource d R) (allTests d R) h L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j, IntrinsicSum Q n e j →
+            tasks t d R (fun m S V =>
+              (parentCheck d R m S V j ∧ parentMake d R m S V j ∧ parentDecide d R m S V j) ∧
+              ∀ h, rc_count Q e o h →
+                (childCheck d R m S V h ↔ contactCheck d R m S V h) ∧
+                (childMake d R m S V h ↔ contactMake d R m S V h) ∧
+                (childDecide d R m S V h ↔ contactDecide d R m S V h))) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R →
+          (∀ P, atScale t (computed (contactSize t R)) P parentCheck ∧
+            atScale t (computed (contactSize t R)) P parentMake ∧
+            atScale t (computed (contactSize t R)) P parentDecide) ∧
+          ∃ P, atScale t (computed (contactSize t R)) P childCheck ∧
+            ¬ atScale t (computed (contactSize t R)) P childMake ∧
+            ¬ atScale t (computed (contactSize t R)) P childDecide) ∧
+       (∃ t, IntrinsicSum Q e e t ∧ ∀ R, SameViews Q R →
+          (∀ n d, rpow_at Q e o t n d →
+            (∀ h, rc_count Q e o h →
+              (∀ C, basic d R C → (∀ F, C F → binary d R F) →
+                (delivers C (poolTests d R) h (returnBit d R) ↔ poolBound d R C h)) ∧
+              (delivers (binary d R) (poolTests d R) h (returnBit d R) ↔ ¬ ro_less Q e o h d) ∧
+              inputSize t R n d) ∧
+            ∃ m j, IntrinsicSum Q d d m ∧ IntrinsicSum Q n e j ∧ contactSize t R n j ∧
+              (∀ F G, binary d R F → binary d R G →
+                (equal (bothChildren m R F) (bothChildren m R G) ↔ equal (raw d R F) (raw d R G))) ∧
+              (∀ i k, (∀ F, binary d R F → ¬ raw d R F i k) ∨
+                ∃ x, Contact.A Q e x ∧ ∀ F, binary d R F → (raw d R F i k ↔ bothChildren m R F e x)) ∧
+              (∀ i k, (∀ F, binary d R F → ¬ bothChildren m R F i k) ∨
+                ∃ x, Contact.A Q e x ∧ ∀ F, binary d R F → (bothChildren m R F i k ↔ raw d R F e x)) ∧
+              (¬ ∃ W, poolTerm m R W ∧ ∀ F, oneSource d R F → equal (W (siblings F)) (raw d R F)) ∧
+              (∀ B, childTests d R B →
+                (∀ F, binary d R F → B F) ∨ (∀ F, binary d R F → ¬ B F) ∨
+                ∃ A, level d R A ∧ ∀ F, binary d R F → (B F ↔ F A)) ∧
+              tasks t d R (fun b S V =>
+                parentCheck d R b S V j ∧ parentMake d R b S V j ∧ parentDecide d R b S V j)) ∧
+          (∀ P, atScale t (computed (contactSize t R)) P parentCheck ∧
+            atScale t (computed (contactSize t R)) P parentMake ∧
+            atScale t (computed (contactSize t R)) P parentDecide) ∧
+          ∃ P, atScale t (computed (contactSize t R)) P childCheck ∧
+            ¬ atScale t (computed (contactSize t R)) P childMake ∧
+            ¬ atScale t (computed (contactSize t R)) P childDecide) ∧
+       ((∀ U, SameViews Q U → equal (memberSquare U) (square U)) ∧
+        (∀ F T, equal T (mergedTables F) → ∀ i j,
+          memberSquare T i j ↔ ∃ U, F U ∧ memberSquare U i j) ∧
+        respectsPools memberSquare ∧
+        ∀ H, respectsPools H → ∀ F, (∀ U, F U → SameViews Q U) →
+          ∀ T, equal T (mergedTables F) → equal (H T) (memberSquare T)) ∧
+       (∀ H, respectsPools H → ∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R F T, equal T (raw m R F) → equal (H T) (raw d R (lowerMarks F))) ∧
+       (∀ H, respectsPools H → ∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R F, stable F → equal (H (bothChildren m R F)) (raw d R F)) ∧
+       (∀ H, respectsPools H → ∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R F, binary m R F →
+            equal (H (raw m R F)) (raw d R (lowerMarks F)) ∧
+            (equal (bothChildren m R (lowerMarks F)) (raw m R F) ↔ invariantMarks m R F (Links K))) ∧
+       (∀ H, respectsPools H → ∀ d m, rc_count Q e o d → IntrinsicSum Q d d m →
+          ∀ R A, level d R A → ∃ i j k, Contact.A Q e i ∧ Contact.A Q e j ∧ Contact.A Q e k ∧
+            ∀ F, stable F →
+              (H (raw m R F) e i ↔ lowerMarks F A) ∧
+              (lowerMarks F A ↔ raw m R F e j ∨ raw m R F e k)) ∧
+       (∀ d m, rc_count Q e o d → IntrinsicSum Q d d m → ∀ R A, level d R A →
+          ¬ poolTests m R (fun F => lowerMarks F A)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ H, respectsPools H → ∃ J, memberSteps H n J ∧
+            ∀ R, SameViews Q R → ∀ F T, equal T (raw d R F) →
+              ∀ i j, J T i j ↔ finds d R F ∧ R i j) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ H, respectsPools H → ∀ h J, memberSteps H h J →
+          ∃ b, rpow_at Q e o t h b ∧ ∀ U, SameViews Q U → level b (J U) U) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ H, respectsPools H → ∀ h J, memberSteps H h J →
+            ∀ i j, (∀ A, level d R A → J (raw d R (point A)) i j) → ¬ ro_less Q e o h n) ∧
+       (∃ H, respectsPools H ∧
+          (∀ G, respectsPools G → ∀ F, (∀ U, F U → SameViews Q U) →
+            ∀ T, equal T (mergedTables F) → equal (G T) (H T)) ∧
+          (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+            ∃ J, memberSteps H n J ∧ ∀ R, SameViews Q R →
+              (∀ F T, equal T (raw d R F) → ∀ i j, J T i j ↔ finds d R F ∧ R i j) ∧
+              (∃ j, Contact.A Q e j ∧ ∀ F, J (raw d R F) e j ↔ finds d R F) ∧
+              ∀ G, respectsPools G → ∀ h V, memberSteps G h V →
+                ∀ i j, (∀ A, level d R A → V (raw d R (point A)) i j) → ¬ ro_less Q e o h n) ∧
+          ∀ d m, rc_count Q e o d → IntrinsicSum Q d d m → ∀ R,
+            (∀ F, stable F → equal (H (bothChildren m R F)) (raw d R F)) ∧
+            (∀ F, binary m R F →
+              (equal (bothChildren m R (lowerMarks F)) (raw m R F) ↔ invariantMarks m R F (Links K))) ∧
+            ∀ A, level d R A →
+              (∃ i j k, Contact.A Q e i ∧ Contact.A Q e j ∧ Contact.A Q e k ∧
+                ∀ F, stable F →
+                  (H (raw m R F) e i ↔ lowerMarks F A) ∧
+                  (lowerMarks F A ↔ raw m R F e j ∨ raw m R F e k)) ∧
+              ¬ poolTests m R (fun F => lowerMarks F A))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧

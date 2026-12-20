@@ -2318,6 +2318,173 @@ class Boundary(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Changed conclusion"):
                     check.validate(self.change(root, 2, changed), self.args, self.names)
 
+    def test_every_transported_cell_reads_one_original_position(self):
+        for rule in ("branch_identify", "branch_last", "branch_occurs"):
+            self.check_missing_link("branch_pool_cell", rule)
+        for rule in ("branch_cancel_table", "branch_product_congr", "views_product", "views_through"):
+            self.check_missing_link("branch_pool_shift", rule)
+        self.check_missing_link("branch_pool_flip", "branch_transport")
+        for rule in ("views_row", "views_transpose"):
+            self.check_missing_link("branch_pool_row", rule)
+
+    def test_arbitrary_products_cannot_restore_a_collapsed_pool(self):
+        self.check_missing_link("branch_pool_collision", "branch_included_rows")
+        for rule in ("branch_pool_collision", "branch_pool_row", "branch_pool_shift",
+                     "branch_product_congr", "views_product"):
+            self.check_missing_link("branch_pool_product", rule)
+        for rule in ("branch_last", "branch_pool_flip", "branch_pool_product"):
+            self.check_missing_link("branch_pool_normal", rule)
+
+    def test_the_diagonal_detects_a_single_mark_on_unrestricted_inputs(self):
+        for rule in ("branch_sparse_skip", "branch_table_test", "branch_uniform_choice"):
+            self.check_missing_link("branch_pool_count", rule)
+        for rule in ("branch_last", "branch_pool_collision", "branch_pool_row", "branch_sparse_native",
+                     "branch_trace_common", "branch_trace_diagonal", "branch_transport"):
+            self.check_missing_link("branch_pool_signal", rule)
+        for rule in ("branch_identify", "branch_last", "branch_pool_count", "branch_pool_signal"):
+            self.check_missing_link("branch_pool_tests", rule)
+
+    def test_adaptive_paths_retain_a_strict_count_for_blind_questions(self):
+        for rule in ("branch_cases", "branch_count", "branch_pool_cell", "branch_pool_normal",
+                     "branch_row"):
+            self.check_missing_link("branch_pool_split", rule)
+        for rule in ("branch_bounds", "branch_change", "branch_cut_successor", "branch_extend_support",
+                     "rc_cases", "ro_total"):
+            self.check_missing_link("branch_pool_support", rule)
+
+    def test_the_complement_forces_full_width_on_independent_markings(self):
+        for rule in ("branch_cut_successor", "branch_negate", "branch_omit", "branch_size_mono",
+                     "branch_uniform_choice"):
+            self.check_missing_link("branch_pool_full", rule)
+        for rule in ("branch_count", "branch_index_level", "branch_pool_count", "branch_pool_split",
+                     "branch_pool_support", "branch_size_mono"):
+            self.check_missing_link("branch_pool_need", rule)
+
+    def test_the_multiple_marking_bound_is_attained_on_the_unmodified_input(self):
+        self.check_missing_link("branch_pool_include", "branch_pool_tests")
+        for rule in ("branch_bounds", "branch_cut_successor", "branch_gate", "branch_inquiry_bit",
+                     "branch_inquiry_full", "branch_inquiry_parents", "branch_inquiry_supply",
+                     "branch_pool_include", "branch_pool_tests"):
+            self.check_missing_link("branch_pool_supply", rule)
+        for rule in ("branch_pool_full", "branch_pool_need", "branch_pool_supply",
+                     "branch_scale_measure", "branch_sparse_domain"):
+            self.check_missing_link("branch_pool_exact", rule)
+
+    def test_both_roots_retain_the_original_mark(self):
+        for rule in ("branch_change", "branch_cover", "branch_exchange", "branch_last",
+                     "branch_orientation", "branch_product_congr", "branch_project"):
+            self.check_missing_link("branch_pool_children", rule)
+        for rule in ("branch_change", "branch_identify", "branch_last", "branch_product_congr",
+                     "branch_project", "branch_repeat_axis"):
+            self.check_missing_link("branch_pool_index", rule)
+        for rule in ("branch_pool_children", "branch_pool_index", "branch_project"):
+            self.check_missing_link("branch_pool_preserve", rule)
+
+    def test_child_observations_reduce_to_individual_parent_tests(self):
+        for rule in ("branch_add", "branch_cases", "branch_pool_cell", "branch_pool_children",
+                     "branch_pool_normal", "branch_project", "branch_row"):
+            self.check_missing_link("branch_pool_literal", rule)
+        for rule in ("branch_count", "branch_pool_children", "branch_pool_index",
+                     "branch_pool_literal", "branch_sparse_domain"):
+            self.check_missing_link("branch_pool_parents", rule)
+
+    def test_reassignment_of_cells_need_not_be_a_product(self):
+        for rule in ("branch_add", "branch_pool_cell", "branch_pool_children", "branch_pool_index",
+                     "branch_project"):
+            self.check_missing_link("branch_pool_reindex", rule)
+        for rule in ("branch_identify", "branch_pool_children", "branch_pool_collision",
+                     "branch_pool_normal", "branch_pool_row", "views_right_unit"):
+            self.check_missing_link("branch_pool_live", rule)
+        for rule in ("branch_count", "branch_identify", "branch_last", "branch_pool_live",
+                     "branch_sparse_domain", "branch_sparse_native"):
+            self.check_missing_link("branch_pool_obstruction", rule)
+
+    def test_the_original_stage_questions_survive_on_the_parent_union(self):
+        for rule in ("branch_pool_cycle", "branch_source_normal", "branch_sparse_native",
+                     "rpow_total"):
+            self.check_missing_link("branch_pool_stage", rule)
+        self.check_missing_link("branch_pool_path", "branch_pool_stage")
+
+    def test_both_presentations_use_the_same_contact_size_and_family(self):
+        for rule in ("branch_inquiry_exact", "branch_inquiry_range", "branch_pool_parents"):
+            self.check_missing_link("branch_pool_compare", rule)
+        for rule in ("branch_pool_compare", "branch_pool_path", "branch_source_tasks"):
+            self.check_missing_link("branch_pool_tasks", rule)
+        for rule in ("branch_inquiry_separation", "branch_pool_compare", "branch_pool_path",
+                     "branch_source_families"):
+            self.check_missing_link("branch_pool_families", rule)
+        for rule in ("branch_count", "branch_inquiry_size", "branch_pool_exact",
+                     "branch_pool_families", "branch_pool_literal", "branch_pool_obstruction",
+                     "branch_pool_preserve", "branch_pool_reindex", "branch_pool_tasks"):
+            self.check_missing_link("branch_pool_return", rule)
+
+    def test_the_member_square_respects_and_is_forced_on_live_unions(self):
+        for rule in ("branch_identify", "branch_product_congr"):
+            self.check_missing_link("branch_pool_union", rule)
+        for rule in ("branch_last", "branch_project", "branch_root_level"):
+            self.check_missing_link("branch_pool_lower", rule)
+        for rule in ("branch_pool_children", "branch_pool_lower"):
+            self.check_missing_link("branch_pool_undo", rule)
+        for rule in ("branch_add", "branch_erasure", "branch_pool_children", "branch_pool_lower",
+                     "branch_pool_preserve", "branch_root_choice"):
+            self.check_missing_link("branch_pool_symmetry", rule)
+
+    def test_the_two_child_disjunction_cannot_be_one_product_entry(self):
+        for rule in ("branch_identify", "branch_last", "branch_lower_stable", "branch_pool_children",
+                     "branch_pool_lower", "branch_repeat_axis"):
+            self.check_missing_link("branch_pool_entry", rule)
+        for rule in ("branch_add", "branch_pool_cell", "branch_pool_children", "branch_pool_normal",
+                     "branch_table_test"):
+            self.check_missing_link("branch_pool_two", rule)
+
+    def test_repeated_member_return_has_sharp_depth_on_arbitrary_marks(self):
+        for rule in ("ad_right", "branch_leaf_row", "branch_pool_lower", "branch_power_cancel",
+                     "branch_project", "branch_root_level", "rpow_induct"):
+            self.check_missing_link("branch_pool_iterate", rule)
+        for rule in ("branch_change", "branch_leaf", "branch_power_cancel", "branch_project",
+                     "rpow_move", "rpow_succ", "views_product"):
+            self.check_missing_link("branch_pool_follow", rule)
+        for rule in ("branch_count", "branch_identify", "branch_index_level", "branch_last",
+                     "branch_pool_follow", "branch_reparent", "branch_repeat_bound"):
+            self.check_missing_link("branch_pool_minimum", rule)
+        for rule in ("branch_pool_entry", "branch_pool_iterate", "branch_pool_minimum",
+                     "branch_pool_symmetry", "branch_pool_two", "branch_pool_undo",
+                     "branch_pool_union", "branch_repeat_axis"):
+            self.check_missing_link("branch_pool_extension", rule)
+        for name in ("branch_pool_normal", "branch_pool_cycle", "branch_pool_support",
+                     "branch_pool_exact", "branch_pool_preserve", "branch_pool_literal",
+                     "branch_pool_obstruction", "branch_pool_families", "branch_pool_return",
+                     "branch_pool_two", "branch_pool_iterate", "branch_pool_extension"):
+            self.check_missing_link("complexity_return", name)
+
+    def test_pooled_observations_do_not_assume_selection(self):
+        for name in ("branch_pool_normal", "branch_pool_literal", "branch_pool_live",
+                     "branch_pool_reindex", "branch_pool_preserve"):
+            key = check.NS + name
+            for rule in ("branch_inquiry_filter", "branch_uniform_choice", "branch_source_supply"):
+                edges = self.data[key][3] + [check.NS + rule]
+                with self.assertRaisesRegex(ValueError, "Pooled observation"):
+                    check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_pooled_results_remain_conclusions(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"respectsPools\s+memberSquare",
+                            r"memberSteps\s+H\s+n\s+J",
+                            r"lowerMarks\s+F\s+A\s+↔\s+raw",
+                            r"invariantMarks\s+m\s+R\s+F",
+                            r"poolTerm\s+d\s+R\s+W\s+→\s+poolForm",
+                            r"poolBound\s+d\s+R\s+\(binary\s+d\s+R\)\s+h",
+                            r"equal\s+\(bothChildren\s+m\s+R\s+F\)\s+\(bothChildren",
+                            r"readsParents\s+d\s+R\s+C\s+\(childTests",
+                            r"fixedLive\s+W\s+∨\s+∀",
+                            r"poolTerm\s+m\s+R\s+W\s+∧\s+∀\s+\(F\s+:\s+\(X\s+→\s+X\s+→\s+Prop\)\s+→\s+Prop\),\s+oneSource",
+                            r"parentCheck\s+d\s+R\s+m\s+S\s+V\s+j",
+                            r"childDecide\s+d\s+R\s+m\s+S\s+V\s+h"):
+                changed, count = re.subn(pattern, r"False → \g<0>", self.data[root][2], count=1)
+                self.assertEqual(count, 1, pattern)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

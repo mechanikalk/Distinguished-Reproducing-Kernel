@@ -149,6 +149,13 @@ Four binary answers taken from the stages in reverse order recover
 all marks. [No path of binary observations](BranchSourceWidth.lean)
 respecting mark agreement can do this in fewer questions.
 
+[Copying each mark to both children](BranchPoolReturn.lean)
+preserves every answer. Each entry of either presentation reads
+at most one entry of the other. [No single product expression](BranchPoolObstruction.lean)
+performs the whole reassignment. For eight parents and at most
+one marked parent the presence question takes one observation on
+the parent union and eight on the child union.
+
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
 each terminal, compare its answers after every common return to the
@@ -3816,6 +3823,180 @@ in the datum. This result concerns markings represented by a
 single live or blank table. Independently varying marks and a
 comparison over all admissible diagrams remain separate.
 
+## What happens if both children carry the same answer?
+
+Start with the same level of $d=2^n$ parents above a live base $R$.
+A marking $F$ can assign a definite answer to each parent, respecting
+agreement. Pool the positive cells of the marked parents into $A_F$.
+Or first pass every mark to **both** children and pool their cells
+into $D_F$. In $D_F$ the mark on $U$ is the mark on $U \star U$.
+The [root calculation](BranchPoolChildren.lean) supplies the two
+distinct children at every parent and proves that this is exhaustive.
+
+These two tables distinguish [exactly the same inputs](BranchPoolPreserve.lean).
+For [each entry in either one](BranchPoolReindex.lean), either the
+entry is always absent or it equals one fixed unit-row entry of
+the other table on **all** inputs. A parent may be read using
+[either child](BranchPoolIndex.lean). This statement gives the
+position of a cell independently of the marks. It imposes no
+choice of orientation on the input.
+
+### Can products perform this reassignment?
+
+Give a recipient one table. Allow any finite expression using that
+table as often as desired, fixed live or blank tables, transpose,
+and the original whole-row product. A binary question reads one
+cell of the result. After seeing the answer one may choose a
+different expression or cell. No additional expression is supplied
+with entries prepared from the marks.
+
+[No expression](BranchPoolObstruction.lean) takes $D_F$ to $A_F$
+on all contact inputs, even if there is only one possible parent.
+Here is the reason. For any raw pool the
+[product and transpose laws](BranchPoolNormal.lean) give three
+possibilities for an expression.
+
+1. Its value is a fixed live table.
+2. It is a union of transformed parents that remain distinct.
+   Each of its cells is a fixed cell of the original pool.
+3. A positive entry requires exactly one marked parent up to
+   agreement.
+
+A live fixed left factor shifts a union injectively. With the
+union on the left, a [positive match](BranchPoolCollision.lean)
+against a live middle row forces all its members to agree. A
+silent middle row cannot give a hit in the other surviving forms.
+This also handles products in which both factors vary.
+
+On $D_F$ the third form is always blank. Every success supplies
+two distinct children. A transformed union with those two members
+cannot itself be live. Hence [any expression that ever becomes
+live](BranchPoolLive.lean) is fixed. To give $A_F$ it would have
+to be live on a singleton and blank on the empty input. The
+entrywise comparison is therefore a real additional operation
+if it is permitted before a product.
+
+### How many observations does a decision need?
+
+For the parent pool, the [diagonal product](BranchPoolSignal.lean)
+with its transpose detects **exactly one** marked parent. Its
+positive entry works for all singletons at the given level.
+It is silent on both the empty input and every multiple marking.
+
+Let $C$ be any collection of binary markings including the empty
+input and all singletons. The [exact criterion](BranchPoolExact.lean)
+for deciding presence from $A_F$ in at most $h$ observations is
+
+* $h$ covers all $d$ individual questions, or
+* there is a set of $k<h$ parents such that every input in $C$
+  missing this set marks at most one parent.
+
+For necessity, follow the route on the empty input. Each observation
+either depends on just one mark there or agrees with the empty
+answer on every multiple marking. If the first kind accounts for
+the entire path, every singleton must be covered. Otherwise the
+individual questions retained on this route number strictly less
+than $h$. Every multiple marking must hit at least one of them.
+For sufficiency, the diagonal question handles all singletons.
+The retained parents catch every remaining success. No mark set
+is filtered before taking that product.
+
+With eight parents the difference is visible already.
+
+| Allowed markings | Parent pool | Both children |
+| --- | ---: | ---: |
+| Empty or singleton | 1 | 8 |
+| Also allow all pairs containing one designated parent | 2 | 8 |
+| All independent marks | 8 | 8 |
+
+For the middle row a single parent catches every allowed pair.
+No zero-parent set does. For the last row, the
+[complement argument](BranchPoolFull.lean) shows that at most one
+parent can be omitted. Eight is also the measured width of all
+independent marks. With both children, [every cell](BranchPoolLiteral.lean)
+is constant or reads one parent on every marking. The empty route
+must therefore examine all eight to exclude the singletons.
+
+### What if we return each member separately?
+
+There is a [single operation](BranchPoolUnion.lean) on tables
+that needs no list of members, choice of a root or knowledge of
+the level. For any input $T$, define
+
+$$
+  M(T)(i,j) \iff
+    \exists U\text{ live},\quad
+    U\text{ and }T\text{ share a positive cell}
+    \quad\land\quad (U\star U)(i,j).
+$$
+
+A positive cell shared by two live tables forces them to agree.
+Thus $M$ agrees with the original square on each live table.
+It also commutes with arbitrary unions, including the empty one.
+Every operation with these two properties agrees with $M$ on
+every pool of live members. Commutation is a comparison of
+operations here. The witness satisfies it by proof. The original
+whole-row square does not always satisfy it.
+
+For [both children of each marked parent](BranchPoolUndo.lean),
+$M(D_F)=A_F$ for all stable markings. With arbitrary marks on the
+children, the [parent is marked](BranchPoolLower.lean) exactly when
+one or both of its children are. For binary child markings, copying
+that mark back to both children [restores the original table](BranchPoolSymmetry.lean)
+if and only if the marks were invariant under the compact exchange.
+This gives a precise distinction between retaining existence and
+retaining every earlier answer.
+
+For stable markings, one [entry of this new output](BranchPoolEntry.lean) reads the
+disjunction of two fixed unit-row entries of the child union.
+On independent child markings [no cell of any product expression](BranchPoolTwo.lean)
+can give this same answer. With one parent, the empty input,
+the two singletons and the marked pair already exhibit the difference.
+
+[Repeating the operation](BranchPoolExtension.lean) $n$ times on a
+pool at depth $n$ gives an exact rule for every marking. An output
+cell is positive exactly when some member was marked and the
+corresponding base cell is positive. A fixed unit-row cell therefore
+detects presence. Every operation with the
+two properties above needs at least $n$ repetitions for a cell to
+be positive on every singleton. The lower bound uses the live
+ancestors of the singletons. The upper bound uses the common
+operation on the actual union.
+
+For eight independent parents this is three repetitions. Expanding
+the last observation into its two child questions and continuing to
+the initial entries exposes all eight parent positions. The three
+repetitions and the eight individual observations answer different
+resource questions. No unit price for a return of a whole union
+has been derived.
+
+### Which comparison survives across families?
+
+For contact inputs the common measured size is $n+1$. Both
+presentations determine exactly the same records. With $A_F$,
+each [original stage reading](BranchPoolStage.lean) can be reproduced
+by a cell of an allowed expression. Checking a supplied witness,
+returning a witness on success and deciding existence each take
+at most $n+1$ binary observations for each legal request. Checking
+may use a different inquiry tree for each supplied candidate.
+
+On $D_F$ even unrestricted product nesting gives
+[exactly the individual tests](BranchPoolCompare.lean) in the
+sense of attainable answers at every observation count.
+[One family](BranchPoolFamilies.lean) admits a single polynomial
+observation bound for checking. Neither construction nor decision
+admits such a bound across that family on this presentation. This compares access to the two
+unions with the same measurement of their information.
+
+The [paper's interface question](../../papers/determining-algorithmic-complexity/tex/main.tex#L248)
+now has a concrete case. Is the entrywise reassignment available
+as one whole table for the next product, and what branches does
+that require? Its individual entries are accessible in either
+direction. Its whole action is outside this product calculus.
+No price for assembling it or matching a row was assumed.
+Neither presentation has been selected as the universal one for
+arbitrary diagrams. The internal equality question remains open.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -4035,11 +4216,35 @@ of minimal supports under agreement of the retained entries.
 The work required across all admissible ways of obtaining the
 answer remains open. External identifications remain separate.
 
+**Which bound would decide the internal question?** A polynomial
+bound has to hold across the family. It matters whose branches we
+count. A bound for checking a supplied answer can also hold for
+deciding whether an answer exists. Defining checking to require
+failure of the decision bound would settle the comparison by
+definition.
+
+For [the two unions](BranchPoolReturn.lean), the same $2^n$ parents
+admit three different readings of that count.
+
+* With independent marks, the $2^n$ individual questions needed
+  for presence on the parent union equal the input width.
+* With at most one marked parent, the width is $n+1$. One product
+  entry on that union decides presence.
+* Copy the same mark to both children. The width stays $n+1$.
+  Even with products, presence now takes $2^n$ observations.
+
+[Returning each member](BranchPoolExtension.lean) takes the third
+presentation back to the second in one application. Each of its
+output entries on these inputs can be read from a fixed child
+position, or is blank. What remains to derive is the branching
+needed to supply those entries together to the next whole-row
+comparison. The width alone leaves that question open.
+
 ## Verification
 
-The 709 files add 842 theorems and no new global definitions. The
-general proof has 4,107 declarations, exactly the 3,266 in the locked
-selection plus 841 named theorems. The [closed example](BranchReturn.lean#L6997)
+The 751 files add 884 theorems and no new global definitions. The
+general proof has 4,149 declarations, exactly the 3,266 in the locked
+selection plus 883 named theorems. The [closed example](BranchReturn.lean#L7275)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -4058,7 +4263,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 774 files in a temporary directory under the
+The last command builds the 816 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

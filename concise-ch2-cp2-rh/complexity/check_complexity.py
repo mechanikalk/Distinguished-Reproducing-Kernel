@@ -229,7 +229,22 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchSourceNeed", "BranchSourceExact", "BranchSourceReflect",
     "BranchSourceLower", "BranchSourceWidth", "BranchSourceSign",
     "BranchSourceHeight", "BranchSourceEquivalence", "BranchSourceTasks",
-    "BranchSourceFamilies", "BranchSourceReturn", "BranchReturn")]
+    "BranchSourceFamilies", "BranchSourceReturn",
+    "BranchPoolCell", "BranchPoolShift", "BranchPoolFlip",
+    "BranchPoolRow", "BranchPoolCollision", "BranchPoolProduct",
+    "BranchPoolNormal", "BranchPoolCount", "BranchPoolSignal",
+    "BranchPoolTests", "BranchPoolSplit", "BranchPoolSupport",
+    "BranchPoolFull", "BranchPoolNeed", "BranchPoolInclude",
+    "BranchPoolSupply", "BranchPoolExact", "BranchPoolChildren",
+    "BranchPoolIndex", "BranchPoolPreserve", "BranchPoolLiteral",
+    "BranchPoolParents", "BranchPoolReindex", "BranchPoolLive",
+    "BranchPoolObstruction", "BranchPoolCycle", "BranchPoolStage",
+    "BranchPoolPath", "BranchPoolCompare", "BranchPoolTasks",
+    "BranchPoolFamilies", "BranchPoolReturn", "BranchPoolUnion",
+    "BranchPoolLower", "BranchPoolUndo", "BranchPoolSymmetry",
+    "BranchPoolEntry", "BranchPoolTwo", "BranchPoolIterate",
+    "BranchPoolFollow", "BranchPoolMinimum", "BranchPoolExtension",
+    "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -453,6 +468,20 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_source_lower", "branch_source_width", "branch_source_sign",
           "branch_source_height", "branch_source_equivalence", "branch_source_tasks",
           "branch_source_families", "branch_source_return",
+          "branch_pool_cell", "branch_pool_shift", "branch_pool_flip",
+          "branch_pool_row", "branch_pool_collision", "branch_pool_product",
+          "branch_pool_normal", "branch_pool_count", "branch_pool_signal",
+          "branch_pool_tests", "branch_pool_split", "branch_pool_support",
+          "branch_pool_full", "branch_pool_need", "branch_pool_include",
+          "branch_pool_supply", "branch_pool_exact", "branch_pool_children",
+          "branch_pool_index", "branch_pool_preserve", "branch_pool_literal",
+          "branch_pool_parents", "branch_pool_reindex", "branch_pool_live",
+          "branch_pool_obstruction", "branch_pool_cycle", "branch_pool_stage",
+          "branch_pool_path", "branch_pool_compare", "branch_pool_tasks",
+          "branch_pool_families", "branch_pool_return", "branch_pool_union",
+          "branch_pool_lower", "branch_pool_undo", "branch_pool_symmetry",
+          "branch_pool_entry", "branch_pool_two", "branch_pool_iterate",
+          "branch_pool_follow", "branch_pool_minimum", "branch_pool_extension",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -467,8 +496,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "74ac2c3b54ec43f9907c624efbb411530f1b9e6b47560d9667075ddaf55127da",
-    MODEL: "b3a70643ac8e78d65f13a8dd08f594447e85663409a337a88292c15049b07ac8",
+    ENTRY: "af62c9ccd234c27999e987dc2dc4818e5b2bb27cedde6ea1d915c648db262ea2",
+    MODEL: "6a114333b499027693a08af274a9557b241e94f7c4a8face28df03b0f4c99662",
 }
 
 
@@ -898,7 +927,7 @@ def driver(stage):
             n == `{NS}branch_inquiry_products ||
             n == `{NS}branch_inquiry_choice ||
             n == `{NS}branch_inquiry_encounter ||
-            n == `{NS}branch_trace_return ||
+            n == `{NS}branch_inquiry_triangle ||
             n == `{NS}branch_source_record ||
             n == `{NS}branch_source_read ||
             n == `{NS}branch_source_normal ||
@@ -927,7 +956,49 @@ def driver(stage):
             n == `{NS}branch_source_equivalence ||
             n == `{NS}branch_source_tasks ||
             n == `{NS}branch_source_families ||
-            n == `{NS}branch_source_return then
+            n == `{NS}branch_source_return ||
+            n == `{NS}branch_pool_cell ||
+            n == `{NS}branch_pool_shift ||
+            n == `{NS}branch_pool_flip ||
+            n == `{NS}branch_pool_row ||
+            n == `{NS}branch_pool_collision ||
+            n == `{NS}branch_pool_product ||
+            n == `{NS}branch_pool_normal ||
+            n == `{NS}branch_pool_count ||
+            n == `{NS}branch_pool_signal ||
+            n == `{NS}branch_pool_tests ||
+            n == `{NS}branch_pool_split ||
+            n == `{NS}branch_pool_support ||
+            n == `{NS}branch_pool_full ||
+            n == `{NS}branch_pool_need ||
+            n == `{NS}branch_pool_include ||
+            n == `{NS}branch_pool_supply ||
+            n == `{NS}branch_pool_exact ||
+            n == `{NS}branch_pool_children ||
+            n == `{NS}branch_pool_index ||
+            n == `{NS}branch_pool_preserve ||
+            n == `{NS}branch_pool_literal ||
+            n == `{NS}branch_pool_parents ||
+            n == `{NS}branch_pool_reindex ||
+            n == `{NS}branch_pool_live ||
+            n == `{NS}branch_pool_obstruction ||
+            n == `{NS}branch_pool_cycle ||
+            n == `{NS}branch_pool_stage ||
+            n == `{NS}branch_pool_path ||
+            n == `{NS}branch_pool_compare ||
+            n == `{NS}branch_pool_tasks ||
+            n == `{NS}branch_pool_families ||
+            n == `{NS}branch_pool_return ||
+            n == `{NS}branch_pool_union ||
+            n == `{NS}branch_pool_lower ||
+            n == `{NS}branch_pool_undo ||
+            n == `{NS}branch_pool_symmetry ||
+            n == `{NS}branch_pool_entry ||
+            n == `{NS}branch_pool_two ||
+            n == `{NS}branch_pool_iterate ||
+            n == `{NS}branch_pool_follow ||
+            n == `{NS}branch_pool_minimum ||
+            n == `{NS}branch_pool_extension then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -2334,7 +2405,98 @@ def validate(data, args, names):
         "branch_source_return": {"branch_source_chain", "branch_inquiry_separation", "branch_source_families",
                                  "branch_source_height", "branch_source_width", "branch_inquiry_size",
                                  "branch_source_exact"},
-        "complexity_return": {"branch_source_record", "branch_source_read", "branch_source_normal",
+        "branch_pool_cell": {"branch_occurs", "branch_identify", "branch_last"},
+        "branch_pool_shift": {"branch_product_congr", "branch_cancel_table", "views_product",
+                              "views_through"},
+        "branch_pool_flip": {"branch_transport"},
+        "branch_pool_row": {"views_row", "views_transpose"},
+        "branch_pool_collision": {"branch_included_rows"},
+        "branch_pool_product": {"branch_pool_collision", "branch_product_congr", "branch_pool_row",
+                                "branch_pool_shift", "views_product"},
+        "branch_pool_normal": {"branch_pool_flip", "branch_pool_product", "branch_last"},
+        "branch_pool_count": {"branch_uniform_choice", "branch_sparse_skip", "branch_table_test"},
+        "branch_pool_signal": {"branch_trace_common", "branch_last", "branch_transport",
+                               "branch_pool_row", "branch_pool_collision", "branch_sparse_native",
+                               "branch_trace_diagonal"},
+        "branch_pool_tests": {"branch_pool_signal", "branch_last", "branch_identify",
+                              "branch_pool_count"},
+        "branch_pool_split": {"branch_pool_normal", "branch_row", "branch_cases",
+                              "branch_pool_cell", "branch_count"},
+        "branch_pool_support": {"branch_bounds", "branch_change", "branch_extend_support",
+                                "branch_cut_successor", "ro_total", "rc_cases"},
+        "branch_pool_full": {"branch_negate", "branch_uniform_choice", "branch_omit",
+                             "branch_size_mono", "branch_cut_successor"},
+        "branch_pool_need": {"branch_pool_support", "branch_pool_split", "branch_size_mono",
+                             "branch_count", "branch_index_level", "branch_pool_count"},
+        "branch_pool_include": {"branch_pool_tests"},
+        "branch_pool_supply": {"branch_inquiry_parents", "branch_pool_include", "branch_inquiry_bit",
+                               "branch_inquiry_supply", "branch_inquiry_full", "branch_bounds",
+                               "branch_cut_successor", "branch_pool_tests", "branch_gate"},
+        "branch_pool_exact": {"branch_pool_need", "branch_pool_supply", "branch_sparse_domain",
+                              "branch_scale_measure", "branch_pool_full"},
+        "branch_pool_children": {"branch_orientation", "branch_project", "branch_last",
+                                 "branch_exchange", "branch_change", "branch_cover",
+                                 "branch_product_congr"},
+        "branch_pool_index": {"branch_last", "branch_repeat_axis", "branch_identify",
+                              "branch_project", "branch_change", "branch_product_congr"},
+        "branch_pool_preserve": {"branch_pool_index", "branch_pool_children", "branch_project"},
+        "branch_pool_literal": {"branch_pool_children", "branch_pool_normal", "branch_row",
+                                "branch_cases", "branch_pool_cell", "branch_add",
+                                "branch_project"},
+        "branch_pool_parents": {"branch_count", "branch_sparse_domain", "branch_pool_literal",
+                                "branch_pool_children", "branch_pool_index"},
+        "branch_pool_reindex": {"branch_pool_children", "branch_pool_index", "branch_pool_cell",
+                                "branch_add", "branch_project"},
+        "branch_pool_live": {"branch_pool_children", "branch_pool_normal", "branch_pool_row",
+                             "branch_pool_collision", "branch_identify", "views_right_unit"},
+        "branch_pool_obstruction": {"branch_sparse_domain", "branch_last", "branch_sparse_native",
+                                    "branch_pool_live", "branch_count", "branch_identify"},
+        "branch_pool_stage": {"rpow_total", "branch_source_normal", "branch_pool_cycle",
+                              "branch_sparse_native"},
+        "branch_pool_path": {"branch_pool_stage"},
+        "branch_pool_compare": {"branch_inquiry_range", "branch_pool_parents", "branch_inquiry_exact"},
+        "branch_pool_tasks": {"branch_source_tasks", "branch_pool_path", "branch_pool_compare"},
+        "branch_pool_families": {"branch_source_families", "branch_pool_path", "branch_inquiry_separation",
+                                 "branch_pool_compare"},
+        "branch_pool_return": {"branch_pool_families", "branch_count", "branch_pool_reindex",
+                               "branch_pool_exact", "branch_inquiry_size", "branch_pool_obstruction",
+                               "branch_pool_literal", "branch_pool_preserve", "branch_pool_tasks"},
+        "branch_pool_union": {"branch_identify", "branch_product_congr"},
+        "branch_pool_lower": {"branch_last", "branch_project", "branch_root_level"},
+        "branch_pool_undo": {"branch_pool_children", "branch_pool_lower"},
+        "branch_pool_symmetry": {"branch_add", "branch_root_choice", "branch_pool_children",
+                                 "branch_pool_preserve", "branch_erasure", "branch_pool_lower"},
+        "branch_pool_entry": {"branch_pool_children", "branch_last", "branch_repeat_axis",
+                              "branch_identify", "branch_pool_lower", "branch_lower_stable"},
+        "branch_pool_two": {"branch_add", "branch_pool_children", "branch_table_test",
+                            "branch_pool_normal", "branch_pool_cell"},
+        "branch_pool_iterate": {"branch_leaf_row", "branch_power_cancel", "branch_pool_lower",
+                                "branch_root_level", "branch_project", "rpow_induct",
+                                "ad_right"},
+        "branch_pool_follow": {"branch_leaf", "branch_project", "branch_power_cancel",
+                               "branch_change", "rpow_succ", "rpow_move",
+                               "views_product"},
+        "branch_pool_minimum": {"branch_pool_follow", "branch_last", "branch_count",
+                                "branch_index_level", "branch_repeat_bound", "branch_identify",
+                                "branch_reparent"},
+        "branch_pool_extension": {"branch_pool_union", "branch_pool_iterate", "branch_repeat_axis",
+                                  "branch_pool_minimum", "branch_pool_undo", "branch_pool_symmetry",
+                                  "branch_pool_entry", "branch_pool_two"},
+        "complexity_return": {"branch_pool_cell", "branch_pool_shift", "branch_pool_flip",
+                              "branch_pool_row", "branch_pool_collision", "branch_pool_product",
+                              "branch_pool_normal", "branch_pool_count", "branch_pool_signal",
+                              "branch_pool_tests", "branch_pool_split", "branch_pool_support",
+                              "branch_pool_full", "branch_pool_need", "branch_pool_include",
+                              "branch_pool_supply", "branch_pool_exact", "branch_pool_children",
+                              "branch_pool_index", "branch_pool_preserve", "branch_pool_literal",
+                              "branch_pool_parents", "branch_pool_reindex", "branch_pool_live",
+                              "branch_pool_obstruction", "branch_pool_cycle", "branch_pool_stage",
+                              "branch_pool_path", "branch_pool_compare", "branch_pool_tasks",
+                              "branch_pool_families", "branch_pool_return", "branch_pool_union",
+                              "branch_pool_lower", "branch_pool_undo", "branch_pool_symmetry",
+                              "branch_pool_entry", "branch_pool_two", "branch_pool_iterate",
+                              "branch_pool_follow", "branch_pool_minimum", "branch_pool_extension",
+                              "branch_source_record", "branch_source_read", "branch_source_normal",
                               "branch_source_chain", "branch_source_axis", "branch_source_probe",
                               "branch_source_part", "branch_source_capacity", "branch_source_entry",
                               "branch_source_certain", "branch_source_outside", "branch_source_classify",
@@ -3015,6 +3177,24 @@ def validate(data, args, names):
                     "branch_height_law"}
         require(not cone.intersection(NS + k for k in excluded),
                 "Source observation uses a prepared table or a prior answer in " + name)
+    # Closure of the expression rules must be established before
+    # using any selection on marks, prepared filter or task answer.
+    for name in ("branch_pool_cell", "branch_pool_shift", "branch_pool_flip",
+                 "branch_pool_row", "branch_pool_collision", "branch_pool_product",
+                 "branch_pool_normal", "branch_pool_split", "branch_pool_support",
+                 "branch_pool_children", "branch_pool_index", "branch_pool_preserve",
+                 "branch_pool_literal", "branch_pool_reindex", "branch_pool_live",
+                 "branch_pool_cycle", "branch_pool_union", "branch_pool_lower",
+                 "branch_pool_undo", "branch_pool_symmetry", "branch_pool_entry",
+                 "branch_pool_two", "branch_pool_iterate", "branch_pool_follow",
+                 "branch_pool_minimum", "branch_pool_extension"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_inquiry_filter", "branch_inquiry_products", "branch_inquiry_choice",
+                    "branch_trace_sharp", "branch_repeat_raw", "branch_repeat_output",
+                    "branch_sparse_native", "branch_uniform_choice", "branch_inquiry_answers",
+                    "branch_source_supply", "branch_pool_tests", "branch_pool_tasks"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Pooled observation uses a prior decision or filter in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)

@@ -327,7 +327,16 @@ where the mathematical inputs enter.
 | Exact binary bound | [Capacity](BranchSourceCapacity.lean) codes observations by the recovered halves. [Necessity](BranchSourceNeed.lean) and the [equivalence](BranchSourceExact.lean) compare all definite paths respecting input agreement. [Reflection](BranchSourceReflect.lean), the [lower bound](BranchSourceLower.lean) and [attainment](BranchSourceWidth.lean) identify the minimum for retaining every mark. |
 | A single presence test | [Sign](BranchSourceSign.lean) uses the blank input and a recovered member. [Height](BranchSourceHeight.lean) compares the entire positive level in both directions to force the exact return count. |
 | Families of contact tasks | [The three requests](BranchSourceTasks.lean) use candidate labels from the same solution. [Families](BranchSourceFamilies.lean) gives the one measured schedule. [Return](BranchSourceReturn.lean) compares both kinds of observation, the exact counts and the original chain at one recovered doubling. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L6997) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| Original parent union | [Cell](BranchPoolCell.lean) uses occurrence and table identification. [Shift](BranchPoolShift.lean), [transpose](BranchPoolFlip.lean), [live middle row](BranchPoolRow.lean) and [collision](BranchPoolCollision.lean) give [product closure](BranchPoolProduct.lean) and the [three forms](BranchPoolNormal.lean) by induction over expressions. |
+| Empty route | [Definiteness](BranchPoolCount.lean) omits one chosen parent on a second search. [The diagonal](BranchPoolSignal.lean) gives the singleton signal. [Available tests](BranchPoolTests.lean), [the alternatives](BranchPoolSplit.lean) and [support](BranchPoolSupport.lean) separate individual observations from tests missing every multiple marking. |
+| Presence bound | [Full markings](BranchPoolFull.lean) use the complement of a support. [Necessity](BranchPoolNeed.lean) uses the empty route. [Inclusion](BranchPoolInclude.lean) embeds the individual tests. [Sufficiency](BranchPoolSupply.lean) joins a diagonal test to a scan. [Equivalence](BranchPoolExact.lean) includes the independent input width. |
+| Copying the marks | [Both children](BranchPoolChildren.lean) come from the orientation and compact exchange. [Unit indices](BranchPoolIndex.lean) give [preservation](BranchPoolPreserve.lean). [Every expression cell](BranchPoolLiteral.lean) is constant or one mark. [All parent questions](BranchPoolParents.lean) occur. |
+| Individual and simultaneous return | [Reassignment](BranchPoolReindex.lean) works for each entry in both directions. [Any live output](BranchPoolLive.lean) is fixed. [The impossibility proof](BranchPoolObstruction.lean) tests the empty and singleton inputs on the same expression. |
+| Common requests | [Fixed cycles](BranchPoolCycle.lean) provide the [stage observation](BranchPoolStage.lean) and [adaptive path](BranchPoolPath.lean) on the parent union. [Comparison](BranchPoolCompare.lean) supplies both directions on the children. [Tasks](BranchPoolTasks.lean), [families](BranchPoolFamilies.lean) and the [joint statement](BranchPoolReturn.lean) keep the input measurement and units common. |
+| Returning each member | [The common operation](BranchPoolUnion.lean) agrees with squaring on live tables and commutes with unions. [Lowering](BranchPoolLower.lean) recovers the existential return. [Undoing the copy](BranchPoolUndo.lean) and [the reverse trip](BranchPoolSymmetry.lean) compare exactly the same marks using the compact exchange. |
+| Two child questions | [Two unit entries](BranchPoolEntry.lean) supply a parent answer. [One product cell](BranchPoolTwo.lean) fails on the empty, singleton and pair tests. |
+| Repetition | [The witnessing chain](BranchPoolIterate.lean) uses power induction on unmodified pools. [Live ancestry](BranchPoolFollow.lean) and [the lower bound](BranchPoolMinimum.lean) apply to every common operation. [The combined proof](BranchPoolExtension.lean) exhibits the operation and a positive unit cell. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L7275) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -1445,3 +1454,50 @@ restricted the union to a selected set. The dependency audit checks
 this for the initial table, stages, entries, fixed-probe classification,
 descent and the two lower-bound ingredients. No new carrier or
 primitive logical rule enters the general proof.
+
+## Products on the same unchanged union
+
+`poolTerm` quantifies over closure under the given pool, fixed live
+or blank tables, reversal and the original product. The three forms
+are derived in `branch_pool_normal`. The input may itself have many
+distinct members and lack the supplied form. There is no premise
+that a member has been chosen or that all members agree. The support
+proof needs the empty answer to be definite. `branch_pool_split`
+derives it before any selection on the markings. `branch_pool_count`
+uses the existing selector solely for definiteness of the finite
+alternatives, without assigning a price to that selection.
+
+`poolBound` is an independently stated test on sets of parents.
+The necessity proof uses the empty marking and each singleton in
+the specified domain. The sufficiency proof works without those
+inclusions. The full domain is exhibited by `branch_sparse_domain`.
+No input width for arbitrary subcollections is assumed.
+
+`siblings` copies the answer through the original square. The two
+distinct roots exist and the inherited marks are binary. The literal
+cell result covers all independent marks. The comparison of families
+then uses the earlier contact domain, with `contactSize` unchanged
+because the two unions distinguish precisely the same records. The
+cost counted is the number of answers along one path. The proofs
+neither account for all paths at once nor charge one answer for
+building a whole relation. The first unresolved step for this
+comparison is whether an entrywise reassignment can itself be
+supplied to a whole-row match at the required intrinsic bound.
+
+`respectsPools` compares a proposed operation with the original
+square on every live table and with unions of live tables. These
+are tests on a candidate. `branch_pool_union` constructs the
+candidate `memberSquare` from common entries and the original
+product, proves both properties, and proves uniqueness on pools.
+The statement does not promote every table to a live one or
+require the original square to distribute over a union.
+
+`branch_pool_extension` supplies this candidate in the same proof
+as the repeated calculation and the sharp lower bound. Its
+`memberSteps` count is the number of compositions on tables.
+Each parent question is given by two child questions, with both
+columns independent of the marks. The comparison between a fixed
+cell of a product and a cell of this operation uses independent
+child marks, including the pair. Symmetry is needed for the reverse
+trip to restore every mark. It is a conclusion in the equivalence,
+and is not required for the test of existence.
