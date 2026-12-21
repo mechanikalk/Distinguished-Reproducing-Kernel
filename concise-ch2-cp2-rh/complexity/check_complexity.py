@@ -255,7 +255,20 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchMatchHidden", "BranchMatchMake", "BranchMatchDecide",
     "BranchMatchLaw", "BranchMatchDouble", "BranchMatchOffer",
     "BranchMatchGap", "BranchMatchFamilies", "BranchMatchProbe",
-    "BranchMatchWindow", "BranchMatchReturn", "BranchReturn")]
+    "BranchMatchWindow", "BranchMatchReturn",
+    "BranchTwinTriple", "BranchTwinForce", "BranchTwinInclude",
+    "BranchTwinRows", "BranchTwinAxis", "BranchTwinSymmetry",
+    "BranchTwinApart", "BranchTwinAlign", "BranchTwinThree",
+    "BranchTwinPair", "BranchTwinExtend", "BranchTwinWitness",
+    "BranchTwinTransport", "BranchTwinViews", "BranchTwinReference",
+    "BranchTwinProduct", "BranchTwinMultiply", "BranchTwinFlip",
+    "BranchTwinMembers", "BranchTwinInput", "BranchTwinPin",
+    "BranchTwinCells", "BranchTwinSteps", "BranchTwinChange",
+    "BranchTwinChain", "BranchTwinStage", "BranchTwinPath",
+    "BranchTwinTotal", "BranchTwinHeight", "BranchTwinCertain",
+    "BranchTwinForget", "BranchTwinExact", "BranchTwinPart",
+    "BranchTwinHalf", "BranchTwinTasks", "BranchTwinFamilies",
+    "BranchTwinReturn", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -505,6 +518,19 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_match_law", "branch_match_double", "branch_match_offer",
           "branch_match_gap", "branch_match_families", "branch_match_probe",
           "branch_match_window", "branch_match_return",
+          "branch_twin_triple", "branch_twin_force", "branch_twin_include",
+          "branch_twin_rows", "branch_twin_axis", "branch_twin_symmetry",
+          "branch_twin_apart", "branch_twin_align", "branch_twin_three",
+          "branch_twin_pair", "branch_twin_extend", "branch_twin_witness",
+          "branch_twin_transport", "branch_twin_views", "branch_twin_reference",
+          "branch_twin_product", "branch_twin_multiply", "branch_twin_flip",
+          "branch_twin_members", "branch_twin_input", "branch_twin_pin",
+          "branch_twin_cells", "branch_twin_steps", "branch_twin_change",
+          "branch_twin_chain", "branch_twin_stage", "branch_twin_path",
+          "branch_twin_total", "branch_twin_height", "branch_twin_certain",
+          "branch_twin_forget", "branch_twin_exact", "branch_twin_part",
+          "branch_twin_half", "branch_twin_tasks", "branch_twin_families",
+          "branch_twin_return",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -519,8 +545,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "055ff63942cc5333fc9a13fa8b4d0b47becf4f731910824426db622a46988267",
-    MODEL: "61bf544973f26f1923b46094dfbec5c5108db0dd9966f95952c3c9cced525ed7",
+    ENTRY: "32bf01ce1b826c6f5067e12bf80957cf7830fe3e64d64d05953b3abf81a838c9",
+    MODEL: "1f1e201cdc0963ed0f11de6092795b2d264032ffb454c8e786830894aa52f449",
 }
 
 
@@ -1056,7 +1082,44 @@ def driver(stage):
             n == `{NS}branch_match_families ||
             n == `{NS}branch_match_probe ||
             n == `{NS}branch_match_window ||
-            n == `{NS}branch_match_return then
+            n == `{NS}branch_match_return ||
+            n == `{NS}branch_twin_triple ||
+            n == `{NS}branch_twin_force ||
+            n == `{NS}branch_twin_include ||
+            n == `{NS}branch_twin_rows ||
+            n == `{NS}branch_twin_axis ||
+            n == `{NS}branch_twin_symmetry ||
+            n == `{NS}branch_twin_apart ||
+            n == `{NS}branch_twin_align ||
+            n == `{NS}branch_twin_three ||
+            n == `{NS}branch_twin_pair ||
+            n == `{NS}branch_twin_extend ||
+            n == `{NS}branch_twin_witness ||
+            n == `{NS}branch_twin_transport ||
+            n == `{NS}branch_twin_views ||
+            n == `{NS}branch_twin_reference ||
+            n == `{NS}branch_twin_product ||
+            n == `{NS}branch_twin_multiply ||
+            n == `{NS}branch_twin_flip ||
+            n == `{NS}branch_twin_members ||
+            n == `{NS}branch_twin_input ||
+            n == `{NS}branch_twin_pin ||
+            n == `{NS}branch_twin_cells ||
+            n == `{NS}branch_twin_steps ||
+            n == `{NS}branch_twin_change ||
+            n == `{NS}branch_twin_chain ||
+            n == `{NS}branch_twin_stage ||
+            n == `{NS}branch_twin_path ||
+            n == `{NS}branch_twin_total ||
+            n == `{NS}branch_twin_height ||
+            n == `{NS}branch_twin_certain ||
+            n == `{NS}branch_twin_forget ||
+            n == `{NS}branch_twin_exact ||
+            n == `{NS}branch_twin_part ||
+            n == `{NS}branch_twin_half ||
+            n == `{NS}branch_twin_tasks ||
+            n == `{NS}branch_twin_families ||
+            n == `{NS}branch_twin_return then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -2595,7 +2658,84 @@ def validate(data, args, names):
         "branch_match_window": {"branch_pool_children", "branch_match_signal", "branch_match_graph"},
         "branch_match_return": {"branch_match_presence", "branch_match_literal", "branch_count",
                                 "branch_match_law", "branch_match_families", "branch_pool_families"},
-        "complexity_return": {"branch_match_kind", "branch_match_thin", "branch_match_base",
+        "branch_twin_triple": {"branch_second", "branch_entry", "branch_difference",
+                               "an_fixed", "an_group"},
+        "branch_twin_force": {"branch_row_cases", "branch_unique", "an_group"},
+        "branch_twin_include": {"branch_twin_triple", "branch_twin_force"},
+        "branch_twin_rows": {"branch_compact", "branch_twin_include", "views_equal",
+                             "ag_classify"},
+        "branch_twin_axis": {"branch_twin_rows", "branch_row_cases", "an_map",
+                             "frame_direction"},
+        "branch_twin_symmetry": {"branch_compact", "views_through"},
+        "branch_twin_apart": {"branch_identify", "branch_compact", "an_fixed"},
+        "branch_twin_align": {"branch_twin_rows"},
+        "branch_twin_three": {"branch_twin_align", "branch_twin_symmetry", "branch_twin_rows",
+                              "branch_twin_force"},
+        "branch_twin_pair": {"branch_twin_align", "branch_twin_rows", "branch_single",
+                             "branch_twin_symmetry", "branch_twin_apart", "an_map",
+                             "frame_direction"},
+        "branch_twin_extend": {"branch_twin_align", "branch_twin_triple", "branch_twin_rows",
+                               "branch_twin_apart", "branch_twin_pair"},
+        "branch_twin_witness": {"branch_twin_extend", "branch_twin_three", "views_row",
+                                "views_transpose"},
+        "branch_twin_transport": {"branch_compact", "views_through"},
+        "branch_twin_views": {"branch_compact", "branch_commute", "branch_twin_axis",
+                              "branch_twin_symmetry", "branch_twin_transport", "views_paired",
+                              "views_commute_iff", "views_table"},
+        "branch_twin_reference": {"branch_twin_views", "branch_compact", "branch_twin_rows",
+                                  "branch_twin_include", "views_row", "views_congr"},
+        "branch_twin_product": {"branch_twin_views", "branch_twin_transport", "views_through"},
+        "branch_twin_multiply": {"branch_twin_views", "branch_product_square", "branch_product_congr",
+                                 "branch_twin_product", "views_product"},
+        "branch_twin_flip": {"branch_transport", "branch_compact", "branch_product_congr",
+                             "branch_trace_reverse", "branch_commute"},
+        "branch_twin_members": {"branch_identify", "branch_exchange", "branch_cover",
+                                "branch_orientation", "views_product"},
+        "branch_twin_input": {"branch_project", "branch_count", "branch_sparse_native",
+                              "branch_twin_members", "branch_identify", "branch_change"},
+        "branch_twin_pin": {"branch_twin_members", "branch_identify", "branch_product_congr"},
+        "branch_twin_cells": {"branch_cell", "branch_twin_members", "branch_identify",
+                              "branch_orientation", "branch_repeat_axis", "branch_twin_pin"},
+        "branch_twin_steps": {"rc_induct", "rc_succ", "rc_null"},
+        "branch_twin_chain": {"branch_twin_members", "branch_source_chain", "branch_twin_change",
+                              "branch_twin_multiply", "branch_product_congr", "rpow_move",
+                              "views_through"},
+        "branch_twin_stage": {"branch_twin_steps", "branch_twin_cells", "branch_twin_input",
+                              "branch_sparse_native", "branch_twin_chain"},
+        "branch_twin_path": {"branch_twin_stage"},
+        "branch_twin_total": {"branch_twin_members", "branch_twin_cells"},
+        "branch_twin_height": {"branch_twin_chain", "branch_twin_steps", "rpow_total",
+                               "branch_source_normal", "branch_twin_cells", "branch_source_height",
+                               "branch_source_sign", "branch_twin_total", "branch_source_axis",
+                               "rpow_move", "rpow_count"},
+        "branch_twin_certain": {"branch_twin_steps", "branch_source_chain", "branch_twin_cells",
+                                "branch_twin_chain", "branch_twin_input", "branch_sparse_native",
+                                "branch_cases", "branch_change"},
+        "branch_twin_exact": {"branch_source_width", "branch_twin_certain", "branch_twin_path",
+                              "branch_source_supply", "branch_source_need", "branch_twin_forget",
+                              "rc_succ", "rpow_count"},
+        "branch_twin_part": {"branch_source_axis", "branch_twin_stage", "branch_source_part"},
+        "branch_twin_half": {"branch_match_law", "branch_twin_part", "branch_match_unit"},
+        "branch_twin_tasks": {"branch_twin_path", "branch_source_tasks"},
+        "branch_twin_families": {"branch_inquiry_size", "branch_twin_tasks", "rc_succ",
+                                 "rpow_count"},
+        "branch_twin_return": {"branch_sparse_native", "branch_twin_input", "branch_identify",
+                               "branch_twin_reference", "branch_twin_exact", "branch_inquiry_size",
+                               "branch_twin_tasks", "branch_match_families", "branch_twin_families"},
+        "complexity_return": {"branch_twin_triple", "branch_twin_force", "branch_twin_include",
+                              "branch_twin_rows", "branch_twin_axis", "branch_twin_symmetry",
+                              "branch_twin_apart", "branch_twin_align", "branch_twin_three",
+                              "branch_twin_pair", "branch_twin_extend", "branch_twin_witness",
+                              "branch_twin_transport", "branch_twin_views", "branch_twin_reference",
+                              "branch_twin_product", "branch_twin_multiply", "branch_twin_flip",
+                              "branch_twin_members", "branch_twin_input", "branch_twin_pin",
+                              "branch_twin_cells", "branch_twin_steps", "branch_twin_change",
+                              "branch_twin_chain", "branch_twin_stage", "branch_twin_path",
+                              "branch_twin_total", "branch_twin_height", "branch_twin_certain",
+                              "branch_twin_forget", "branch_twin_exact", "branch_twin_part",
+                              "branch_twin_half", "branch_twin_tasks", "branch_twin_families",
+                              "branch_twin_return",
+                              "branch_match_kind", "branch_match_thin", "branch_match_base",
                               "branch_match_shift", "branch_match_transport", "branch_match_flip",
                               "branch_match_image", "branch_match_left", "branch_match_right",
                               "branch_match_product", "branch_match_form", "branch_match_graph",
@@ -3335,6 +3475,19 @@ def validate(data, args, names):
                     "branch_match_presence", "branch_match_gap"}
         require(not cone.intersection(NS + k for k in excluded),
                 "Row matching uses a prior decision or filter in " + name)
+    # The two-face comparison and repeated self-composition are
+    # evaluated before picking any parent, request or answer.
+    for name in ("branch_twin_reference", "branch_twin_views", "branch_twin_product",
+                 "branch_twin_multiply", "branch_twin_members", "branch_twin_flip",
+                 "branch_twin_pin", "branch_twin_cells", "branch_twin_chain",
+                 "branch_twin_total", "branch_twin_witness", "branch_twin_three", "branch_twin_pair"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_inquiry_filter", "branch_inquiry_products", "branch_uniform_choice",
+                    "branch_pool_undo", "branch_pool_extension", "branch_inquiry_answers",
+                    "branch_sparse_native", "branch_source_supply", "branch_match_presence",
+                    "branch_match_law", "branch_twin_input", "branch_twin_tasks"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Paired reference uses a prior search or decision in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)

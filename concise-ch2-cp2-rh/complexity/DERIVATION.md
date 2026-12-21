@@ -343,7 +343,13 @@ where the mathematical inputs enter.
 | Requests on a contained level | [Membership](BranchMatchHalf.lean) is definite. [Two halves](BranchMatchDivide.lean) come from the first two roots. [Reading a parent](BranchMatchMark.lean), [one question](BranchMatchUnit.lean) and [checking](BranchMatchCheck.lean) use the actual input. [Executing the plan](BranchMatchPlan.lean) supplies [upper bounds](BranchMatchUpper.lean). |
 | Decision and construction | [Returning a marked parent](BranchMatchMake.lean) can omit exactly one in the part. [Deciding for half the parents](BranchMatchDecide.lean) needs the full half. [The common comparison](BranchMatchLaw.lean) includes deciding unrestricted presence. |
 | All schedules | [Order under doubling](BranchMatchDouble.lean) and [the enlarged schedule](BranchMatchOffer.lean) reduce the [half-level obstruction](BranchMatchGap.lean) to the earlier bound. [The same family](BranchMatchFamilies.lean) enters [both presentations](BranchMatchReturn.lean). |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L7478) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| Both selected faces | [Three contacts](BranchTwinTriple.lean) and [uniqueness on one face](BranchTwinForce.lean) constrain [inclusion](BranchTwinInclude.lean). This gives [exact row agreement](BranchTwinRows.lean), [every direction](BranchTwinAxis.lean) and [symmetry](BranchTwinSymmetry.lean). |
+| Positive certificates | [Disjointness](BranchTwinApart.lean) and [a change of column name](BranchTwinAlign.lean) establish [three-column sufficiency](BranchTwinThree.lean) and [two-column ambiguity](BranchTwinPair.lean). [Existence at every active row](BranchTwinExtend.lean) yields the [entry test](BranchTwinWitness.lean). |
+| Matching reference | [Row transport](BranchTwinTransport.lean) and the paired motion give [both views](BranchTwinViews.lean). [Uniqueness](BranchTwinReference.lean) additionally compares inclusion of the original contacts. [The product](BranchTwinProduct.lean) respects these views. |
+| Represented tables | [Products with blank cases](BranchTwinMultiply.lean) and [transpose](BranchTwinFlip.lean) preserve the correspondence. [All roots](BranchTwinMembers.lean) give the [actual copied input](BranchTwinInput.lean). [One positive contact](BranchTwinPin.lean) gives [fixed cell translations](BranchTwinCells.lean) and [existence and uniqueness](BranchTwinTotal.lean). |
+| Repeated squares | [Realizable counts](BranchTwinSteps.lean), [change of names](BranchTwinChange.lean) and [the chain](BranchTwinChain.lean) give [one cell per stage](BranchTwinStage.lean) and [route transfer](BranchTwinPath.lean). [Height](BranchTwinHeight.lean) is exact on all represented sources. |
+| Contact requests | [Definite answers](BranchTwinCertain.lean) and [forgetting stage order](BranchTwinForget.lean) yield [the sharp record bound](BranchTwinExact.lean). [Contained levels](BranchTwinPart.lean) include the [specified half](BranchTwinHalf.lean). [All requests](BranchTwinTasks.lean) and [all families](BranchTwinFamilies.lean) enter the [common comparison](BranchTwinReturn.lean). |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L7649) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -1546,3 +1552,33 @@ available. The theorem does not infer the cost of exposing a
 matching relation, or that these operations exhaust the diagrams
 obtainable from the datum. No internal or external class equality
 is assumed.
+
+## Using the selected faces together
+
+The additional conclusions use the same $Q,e,o,K$ already supplied
+by the common selection. The reference $G$ is a local expression
+for the union of $Q$ with the incidence of $K$. No new return
+datum is applied to $G$. Preservation of directions, both sets
+of views, the exact product and the criterion for uniqueness
+are proved from the original data. The positive-column test
+quantifies over supplied witnesses. Its converse constructs such
+witnesses from a positive match.
+
+The variable parent and its partner union are compared in a local
+relation. The proof identifies all members of the latter, proves
+its existence and uniqueness, and establishes that the supplied
+copied input has this relation to the parent union. The earlier
+selector is used in proving the description of contact records.
+It does not occur in the chain of self-compositions. Neither the
+separate member operation nor a prepared restriction is used to
+evaluate a stage.
+
+The stage index, the count of binary observations and the work of
+implementing a full-row comparison are distinct. The chain starts
+at the supplied table, and the only successor is its square relative
+to $G$. A descending path of height $n+1$ reads at most one cell
+at each of the first $n+1$ stages. Necessity for record recovery
+allows any stage order. The request comparison reuses the existing
+legal requests, the same copied records and the earlier family.
+It leaves the cost of realizing these matches and the completeness
+of the request domain open.

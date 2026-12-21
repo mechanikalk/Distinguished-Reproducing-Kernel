@@ -162,6 +162,11 @@ now settles presence. [Which half contains the mark?](BranchMatchLaw.lean)
 For eight parents the specified half still takes four observations
 to decide and three to return a witness whenever possible.
 
+[Keep both selected faces](BranchTwinReference.lean) as the matching
+reference. The same half then has a [single-cell test](BranchTwinHalf.lean)
+after two self-compositions. [Three positive columns](BranchTwinWitness.lean)
+certify a match. Their cost of discovery remains open.
+
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
 each terminal, compare its answers after every common return to the
@@ -4138,6 +4143,100 @@ route. Which interfaces can realize those returns across arbitrary
 diagrams, and how many fundamental branches they require, remains
 open.
 
+## Can both children be read together?
+
+With eight parents, suppose at most one is marked. The input contains
+both children of the marked parent, or it is blank. Consider asking
+whether the mark is in a particular half. Under the fixed $Q$ matching
+rules this takes four observations in the worst case. On the same
+input, [two successive squares and one cell](BranchTwinHalf.lean)
+suffice when the matching reference keeps both faces. The first
+square uses the copied input twice. The second uses that result twice.
+Neither step filters the input or picks one of the children.
+
+### Which reference works?
+
+Write $K$ for the selected compact incidence table and put
+
+$$
+G = Q \cup K, \qquad
+D(U) = U \cup (U\star_Q K).
+$$
+
+Here $\star_H$ is the existing operation of matching a full row
+against $H$ and looking up its name in the second table.
+The two summands of $D(U)$ are precisely the two live roots of
+$U\star_Q U$. In particular $D(Q)=G$.
+
+[Row agreement in $G$](BranchTwinRows.lean) identifies exactly the
+two opposite row names, modulo agreement already present in $Q$.
+[Every direction test](BranchTwinAxis.lean) has the same answer as
+before. The original paired motions therefore give
+[the same row and column views](BranchTwinViews.lean) in $G$ and
+$D(U)$ for every live $U$. Conversely, suppose a candidate reference
+contains every contact of $Q$ and has the views of $D(U)$. It
+[must agree with $G$ at every cell](BranchTwinReference.lean).
+This uniqueness statement uses both comparisons. For a blank
+input there is no identification of the reference from that
+observation alone.
+
+The row test itself changes. In $Q$ two distinct positive columns
+suffice to identify a row. In $G$ [each such pair](BranchTwinPair.lean)
+also fits another row. A [third distinct positive column](BranchTwinThree.lean)
+pins the complete row. Distinctness here means distinct rows in $G$.
+Every inhabited row has such a triple. A positive product entry is
+[equivalent to a common middle row](BranchTwinWitness.lean) matching
+three positive columns and giving the requested output contact.
+This counts supplied positive columns for certifying a match. It
+leaves open the work of locating them and the middle row.
+
+### The return through both faces
+
+The [product law](BranchTwinProduct.lean) is
+
+$$
+D(U)\star_G D(V)=D(U\star_Q V).
+$$
+
+Say $B$ represents $A$ if both are blank or $B=D(U)$ for a live
+root $U$ of $A$. [Every named parent](BranchTwinTotal.lean) has
+a unique representation and agreement is reflected. The actual
+[copied input](BranchTwinInput.lean) represents the parent union
+on every contact record. The [two products](BranchTwinMultiply.lean)
+and [reversing both tables](BranchTwinFlip.lean) preserve this
+correspondence. Each cell on either side translates to
+[one fixed cell on the other](BranchTwinCells.lean), chosen before
+the input.
+
+Starting with the copied table $B_0$, use
+
+$$ B_{h+1}=B_h\star_G B_h. $$
+
+[Each stage](BranchTwinChain.lean) represents the corresponding
+parent ancestor. On all represented sources, the height at which
+a single cell can test membership in a given level is
+[forced](BranchTwinHeight.lean). With the input restricted to
+contact records, every contained level has a
+[one-cell test at its own height](BranchTwinPart.lean).
+
+[Descending routes](BranchTwinPath.lean) use the same stage order
+for every request. At height $n$, the permitted questions follow
+stages $n,n-1,\ldots,0$ with the next cell allowed to depend on
+earlier answers. Thus one may retain the $n$ squares and use at
+most $n+1$ cell observations along a path. A route exists exactly
+when each pattern of marks allows a common answer across all its
+names. [Returning the full record](BranchTwinExact.lean) requires
+$n+1$ observations even if their order is unrestricted.
+
+This gives [checking, construction and decision](BranchTwinReturn.lean)
+at the measured width for every legal contact request, including
+the family for which the two latter bounds fail with fixed $Q$
+matching. These are existence statements about routes on contact
+records. Their depth counts binary observations. Charging a
+full-row match, finding the cells or constructing the route from
+a description of a request requires further results. The derivation
+does not select a universal computation cost or decide P versus NP.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -4385,9 +4484,9 @@ comparison. The width alone leaves that question open.
 
 ## Verification
 
-The 786 files add 919 theorems and no new global definitions. The
-general proof has 4,184 declarations, exactly the 3,266 in the locked
-selection plus 918 named theorems. The [closed example](BranchReturn.lean#L7478)
+The 823 files add 956 theorems and no new global definitions. The
+general proof has 4,221 declarations, exactly the 3,266 in the locked
+selection plus 955 named theorems. The [closed example](BranchReturn.lean#L7649)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -4406,7 +4505,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 851 files in a temporary directory under the
+The last command builds the 888 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

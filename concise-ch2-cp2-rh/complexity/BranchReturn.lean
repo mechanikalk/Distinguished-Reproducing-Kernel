@@ -1,4 +1,4 @@
-import BranchMatchReturn
+import BranchTwinReturn
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -4822,6 +4822,31 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
        let halves := fun d R b S T => ∀ A, (level d R A ↔ level b S A ∨ level b T A) ∧
          ¬ (level b S A ∧ level b T A)
        let twiceNext := fun B => combinedBudget (combinedBudget B oneBudget) (combinedBudget B oneBudget)
+       let gate := fun i j => Q i j ∨ Links K i j
+       let twin := fun (U : X → X → Prop) i j => U i j ∨ ReadThrough Q U (Links K) i j
+       let represents := fun A B => (blank A ∧ blank B) ∨ ∃ U, root A U ∧ equal B (twin U)
+       let twinSteps := fun h (J : (X → X → Prop) → X → X → Prop) =>
+         ∀ P : X → ((X → X → Prop) → X → X → Prop) → Prop,
+           (∀ i, SameRow Q i o → P i (fun U => U)) →
+           (∀ i j A, rc_count Q e o i → IntrinsicSum Q i e j → P i A →
+             P j (fun U => ReadThrough gate (A U) (A U))) → P h J
+       let twinReading := fun d R i (B : ((X → X → Prop) → Prop) → Prop) =>
+         ∃ m J x y, IntrinsicSum Q d d m ∧ twinSteps i J ∧
+           ∀ F, oneSource d R F → (J (bothChildren m R F) x y ↔ B F)
+       let twinTests := fun d R B => ∃ i, twinReading d R i B
+       let twinDown := fun d R h V =>
+         ∀ P : X → (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+           (∀ i T, rc_count Q e o i → P i (fun _ => T)) →
+           (∀ i j B Y Z W, rc_count Q e o i → IntrinsicSum Q i e j → twinReading d R i B →
+             P i Y → P i Z →
+             (∀ F, oneSource d R F → (B F → equal (W F) (Y F)) ∧ (¬ B F → equal (W F) (Z F))) →
+             P j W) → P h V
+       let twinRoute := fun d R h L =>
+         ∃ V, twinDown d R h V ∧ ∀ F, oneSource d R F → agreeable L F (V F)
+       let twinCheck := fun d R m S (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop) h =>
+         ∀ T, level m S T → twinRoute d R h (markedBit (fun F => V F T))
+       let twinMake := fun d R m S V h => twinRoute d R h (candidate m S V)
+       let twinDecide := fun d R m S V h => twinRoute d R h (markedBit (fun F => finds m S (V F)))
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -6651,7 +6676,116 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
             atScale t (computed (contactSize t R)) P parentDecide ∧
             atScale t (computed (contactSize t R)) P matchCheck ∧
             ¬ atScale t (computed (contactSize t R)) P matchMake ∧
-            ¬ atScale t (computed (contactSize t R)) P matchDecide)) ∧
+            ¬ atScale t (computed (contactSize t R)) P matchDecide) ∧
+       (∀ x t, Q x t → ∃ u v, Q x u ∧ Q x v ∧
+          ¬ SameRow Q t u ∧ ¬ SameRow Q t v ∧ ¬ SameRow Q u v) ∧
+       (∀ x y t u v, Q x t → Q x u → Q x v → gate y t → gate y u → gate y v →
+          ¬ SameRow Q t u → ¬ SameRow Q t v → ¬ SameRow Q u v →
+          SameRow Q x y ∨ IntrinsicSum Q x y o) ∧
+       (∀ x y, (∃ t, Q x t) → (∀ i, Q x i → gate y i) →
+          SameRow Q x y ∨ IntrinsicSum Q x y o) ∧
+       (∀ x y, SameRow gate x y ↔ SameRow Q x y ∨ IntrinsicSum Q x y o) ∧
+       (∀ x y, Contact.A gate x y ↔ Contact.A Q x y) ∧
+       (∀ i j, (gate i j → gate j i) ∧ (twin Q i j ↔ gate i j)) ∧
+       (∀ i j, Q i j → ¬ Links K i j) ∧
+       (∀ i j, gate i j → ∃ z, SameRow gate j z ∧ Q i z) ∧
+       (∀ x y t u v, gate x t → gate x u → gate x v → gate y t → gate y u → gate y v →
+          ¬ SameRow gate t u → ¬ SameRow gate t v → ¬ SameRow gate u v → SameRow gate x y) ∧
+       (∀ x t u, gate x t → gate x u → ¬ SameRow gate t u →
+          ∃ y, gate y t ∧ gate y u ∧ ¬ SameRow gate x y) ∧
+       (∀ x, (∃ j, gate x j) →
+          ∃ t u v, gate x t ∧ gate x u ∧ gate x v ∧ ¬ SameRow gate t u ∧
+            ¬ SameRow gate t v ∧ ¬ SameRow gate u v ∧
+            ∃ y, gate y t ∧ gate y u ∧ ¬ SameRow gate x y) ∧
+       (∀ A B, (SameViews gate A ∨ blank A) → (SameViews gate B ∨ blank B) →
+          ∀ i j, ReadThrough gate A B i j ↔
+            ∃ z t u v, A i t ∧ A i u ∧ A i v ∧ gate z t ∧ gate z u ∧ gate z v ∧
+              ¬ SameRow gate t u ∧ ¬ SameRow gate t v ∧ ¬ SameRow gate u v ∧ B z j) ∧
+       (∀ U i x, move U i x → ∀ j, twin U i j ↔ gate x j) ∧
+       (∀ U, SameViews Q U → SameViews gate (twin U)) ∧
+       (∀ U, SameViews Q U → ∀ B,
+          ((∀ i j, Q i j → B i j) ∧ SameViews B (twin U) ↔ equal B gate)) ∧
+       (∀ U V, SameViews Q U → SameViews Q V →
+          equal (ReadThrough gate (twin U) (twin V)) (twin (ReadThrough Q U V))) ∧
+       (∀ A B C E, represents A B → represents C E →
+          represents (ReadThrough Q A C) (ReadThrough gate B E)) ∧
+       (∀ A B, represents A B → represents (flip A) (flip B)) ∧
+       (∀ A B, represents A B ↔
+          named A ∧ ∀ i j, B i j ↔ ∃ U, root A U ∧ U i j) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ m, IntrinsicSum Q d d m →
+            ∀ F, oneSource d R F → represents (raw d R F) (bothChildren m R F)) ∧
+       (∀ U, SameViews Q U → ∀ i j, U i j → ∀ A B, represents A B →
+          (B i j ↔ equal (ReadThrough Q U U) A)) ∧
+       (∀ i j,
+          (∃ x y, ∀ A B, represents A B → (A i j ↔ B x y)) ∧
+          (∃ x y, ∀ A B, represents A B → (B i j ↔ A x y))) ∧
+       (∀ h, rc_count Q e o h ↔ ∃ J, twinSteps h J) ∧
+       (∀ A B C, represents A B → equal A C → represents C B) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ h J, twinSteps h J →
+          ∀ A B, represents A B → represents (atStage t h A) (J B)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h, rc_count Q e o h → ∀ B, reading t d R h B →
+            twinReading d R h B) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h L, returnsFrom t d R h L → twinRoute d R h L) ∧
+       (∀ A, named A ↔ ∃ B, represents A B ∧
+          ∀ C E, represents C E → (equal A C ↔ equal B E)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h,
+            (∃ J i j, twinSteps h J ∧ ∀ A B, represents A B → (J B i j ↔ level d R A)) ↔
+              SameRow Q h n) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ B, twinTests d R B → respectsMarks d R B) ∧
+       (∀ d R h L, twinRoute d R h L → delivers (oneSource d R) (twinTests d R) h L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j, IntrinsicSum Q n e j →
+            (∀ L, labelsHere d R L ↔ twinRoute d R j L) ∧
+            twinRoute d R j (appears d R) ∧
+            ∀ h, rc_count Q e o h → delivers (oneSource d R) (twinTests d R) h (appears d R) →
+              ¬ ro_less Q e o h j) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j b, rpow_at Q e o t j b → ∀ S, SameViews Q S →
+            (∀ A, level b S A → level d R A) →
+            twinReading d R j (fun F => finds d R (portion b S F))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ¬ SameRow Q n o → ∃ b j p S T, rpow_at Q e o t j b ∧
+            IntrinsicSum Q b b d ∧ rc_count Q e o p ∧ IntrinsicSum Q p e b ∧
+            SameViews Q S ∧ SameViews Q T ∧ halves d R b S T ∧ legal d R d R (portion b S) ∧
+            matchCheck d R d R (portion b S) e ∧
+            (∀ h, rc_count Q e o h →
+              (matchDecide d R d R (portion b S) h ↔ ¬ ro_less Q e o h b) ∧
+              (matchMake d R d R (portion b S) h ↔ ¬ ro_less Q e o h p)) ∧
+            twinReading d R j (fun F => finds d R (portion b S F)) ∧
+            decision (oneSource d R) (twinTests d R) e d R (portion b S)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j, IntrinsicSum Q n e j → tasks t d R (fun m S V =>
+            twinCheck d R m S V j ∧ twinMake d R m S V j ∧ twinDecide d R m S V j)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R →
+          (∀ P, works t P (byDepth twinCheck) (baseBudget (contactSize t R)) ∧
+            works t P (byDepth twinMake) (baseBudget (contactSize t R)) ∧
+            works t P (byDepth twinDecide) (baseBudget (contactSize t R))) ∧
+          ∀ P, atScale t (computed (contactSize t R)) P twinCheck ∧
+            atScale t (computed (contactSize t R)) P twinMake ∧
+            atScale t (computed (contactSize t R)) P twinDecide) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R →
+          (∀ n d, rpow_at Q e o t n d → ∀ m, IntrinsicSum Q d d m →
+            (∀ F, oneSource d R F →
+              (blank (bothChildren m R F) ↔ ¬ finds d R F) ∧
+              (finds d R F → ∀ H, ((∀ i j, Q i j → H i j) ∧
+                SameViews H (bothChildren m R F) ↔ equal H gate))) ∧
+            ∀ j, IntrinsicSum Q n e j → contactSize t R n j ∧
+              twinRoute d R j (appears d R) ∧
+              (∀ h, rc_count Q e o h → delivers (oneSource d R) (twinTests d R) h (appears d R) →
+                ¬ ro_less Q e o h j) ∧
+              tasks t d R (fun b S V =>
+                twinCheck d R b S V j ∧ twinMake d R b S V j ∧ twinDecide d R b S V j)) ∧
+          ∃ P, atScale t (computed (contactSize t R)) P matchCheck ∧
+            ¬ atScale t (computed (contactSize t R)) P matchMake ∧
+            ¬ atScale t (computed (contactSize t R)) P matchDecide ∧
+            works t P (byDepth twinCheck) (baseBudget (contactSize t R)) ∧
+            works t P (byDepth twinMake) (baseBudget (contactSize t R)) ∧
+            works t P (byDepth twinDecide) (baseBudget (contactSize t R)))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -7470,7 +7604,44 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
       branch_match_families w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_match_probe Q,
       branch_match_window w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
-      branch_match_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
+      branch_match_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_twin_triple w ee,
+      branch_twin_force w ee faces.2.2.1,
+      branch_twin_include w ee faces.2.2.1,
+      branch_twin_rows w ee faces.2.2.1,
+      branch_twin_axis w ee faces.2.2.1,
+      branch_twin_symmetry w faces.2.2.1,
+      branch_twin_apart w ee faces.2.2.1,
+      branch_twin_align w ee faces.2.2.1,
+      branch_twin_three w ee faces.2.2.1,
+      branch_twin_pair w ee faces.2.2.1,
+      branch_twin_extend w ee faces.2.2.1,
+      branch_twin_witness w ee faces.2.2.1,
+      branch_twin_transport w faces.2.2.1,
+      branch_twin_views w ee faces.2.2.1,
+      branch_twin_reference w ee faces.2.2.1,
+      branch_twin_product w ee faces.2.2.1,
+      branch_twin_multiply w ee faces.2.2.1,
+      branch_twin_flip w ee faces.2.2.1,
+      branch_twin_members w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_twin_input w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_twin_pin w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_twin_cells w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_twin_steps Q e o _,
+      branch_twin_change Q _,
+      branch_twin_chain w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_twin_stage w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_twin_path w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_twin_total w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_twin_height w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_twin_certain w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_twin_forget Q e o _,
+      branch_twin_exact w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_twin_part w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_twin_half w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_twin_tasks w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_twin_families w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_twin_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -12276,6 +12447,31 @@ theorem complexity_model :
        let halves := fun d R b S T => ∀ A, (level d R A ↔ level b S A ∨ level b T A) ∧
          ¬ (level b S A ∧ level b T A)
        let twiceNext := fun B => combinedBudget (combinedBudget B oneBudget) (combinedBudget B oneBudget)
+       let gate := fun i j => Q i j ∨ Links K i j
+       let twin := fun (U : X → X → Prop) i j => U i j ∨ ReadThrough Q U (Links K) i j
+       let represents := fun A B => (blank A ∧ blank B) ∨ ∃ U, root A U ∧ equal B (twin U)
+       let twinSteps := fun h (J : (X → X → Prop) → X → X → Prop) =>
+         ∀ P : X → ((X → X → Prop) → X → X → Prop) → Prop,
+           (∀ i, SameRow Q i o → P i (fun U => U)) →
+           (∀ i j A, rc_count Q e o i → IntrinsicSum Q i e j → P i A →
+             P j (fun U => ReadThrough gate (A U) (A U))) → P h J
+       let twinReading := fun d R i (B : ((X → X → Prop) → Prop) → Prop) =>
+         ∃ m J x y, IntrinsicSum Q d d m ∧ twinSteps i J ∧
+           ∀ F, oneSource d R F → (J (bothChildren m R F) x y ↔ B F)
+       let twinTests := fun d R B => ∃ i, twinReading d R i B
+       let twinDown := fun d R h V =>
+         ∀ P : X → (((X → X → Prop) → Prop) → X → X → Prop) → Prop,
+           (∀ i T, rc_count Q e o i → P i (fun _ => T)) →
+           (∀ i j B Y Z W, rc_count Q e o i → IntrinsicSum Q i e j → twinReading d R i B →
+             P i Y → P i Z →
+             (∀ F, oneSource d R F → (B F → equal (W F) (Y F)) ∧ (¬ B F → equal (W F) (Z F))) →
+             P j W) → P h V
+       let twinRoute := fun d R h L =>
+         ∃ V, twinDown d R h V ∧ ∀ F, oneSource d R F → agreeable L F (V F)
+       let twinCheck := fun d R m S (V : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop) h =>
+         ∀ T, level m S T → twinRoute d R h (markedBit (fun F => V F T))
+       let twinMake := fun d R m S V h => twinRoute d R h (candidate m S V)
+       let twinDecide := fun d R m S V h => twinRoute d R h (markedBit (fun F => finds m S (V F)))
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -14105,7 +14301,116 @@ theorem complexity_model :
             atScale t (computed (contactSize t R)) P parentDecide ∧
             atScale t (computed (contactSize t R)) P matchCheck ∧
             ¬ atScale t (computed (contactSize t R)) P matchMake ∧
-            ¬ atScale t (computed (contactSize t R)) P matchDecide)) ∧
+            ¬ atScale t (computed (contactSize t R)) P matchDecide) ∧
+       (∀ x t, Q x t → ∃ u v, Q x u ∧ Q x v ∧
+          ¬ SameRow Q t u ∧ ¬ SameRow Q t v ∧ ¬ SameRow Q u v) ∧
+       (∀ x y t u v, Q x t → Q x u → Q x v → gate y t → gate y u → gate y v →
+          ¬ SameRow Q t u → ¬ SameRow Q t v → ¬ SameRow Q u v →
+          SameRow Q x y ∨ IntrinsicSum Q x y o) ∧
+       (∀ x y, (∃ t, Q x t) → (∀ i, Q x i → gate y i) →
+          SameRow Q x y ∨ IntrinsicSum Q x y o) ∧
+       (∀ x y, SameRow gate x y ↔ SameRow Q x y ∨ IntrinsicSum Q x y o) ∧
+       (∀ x y, Contact.A gate x y ↔ Contact.A Q x y) ∧
+       (∀ i j, (gate i j → gate j i) ∧ (twin Q i j ↔ gate i j)) ∧
+       (∀ i j, Q i j → ¬ Links K i j) ∧
+       (∀ i j, gate i j → ∃ z, SameRow gate j z ∧ Q i z) ∧
+       (∀ x y t u v, gate x t → gate x u → gate x v → gate y t → gate y u → gate y v →
+          ¬ SameRow gate t u → ¬ SameRow gate t v → ¬ SameRow gate u v → SameRow gate x y) ∧
+       (∀ x t u, gate x t → gate x u → ¬ SameRow gate t u →
+          ∃ y, gate y t ∧ gate y u ∧ ¬ SameRow gate x y) ∧
+       (∀ x, (∃ j, gate x j) →
+          ∃ t u v, gate x t ∧ gate x u ∧ gate x v ∧ ¬ SameRow gate t u ∧
+            ¬ SameRow gate t v ∧ ¬ SameRow gate u v ∧
+            ∃ y, gate y t ∧ gate y u ∧ ¬ SameRow gate x y) ∧
+       (∀ A B, (SameViews gate A ∨ blank A) → (SameViews gate B ∨ blank B) →
+          ∀ i j, ReadThrough gate A B i j ↔
+            ∃ z t u v, A i t ∧ A i u ∧ A i v ∧ gate z t ∧ gate z u ∧ gate z v ∧
+              ¬ SameRow gate t u ∧ ¬ SameRow gate t v ∧ ¬ SameRow gate u v ∧ B z j) ∧
+       (∀ U i x, move U i x → ∀ j, twin U i j ↔ gate x j) ∧
+       (∀ U, SameViews Q U → SameViews gate (twin U)) ∧
+       (∀ U, SameViews Q U → ∀ B,
+          ((∀ i j, Q i j → B i j) ∧ SameViews B (twin U) ↔ equal B gate)) ∧
+       (∀ U V, SameViews Q U → SameViews Q V →
+          equal (ReadThrough gate (twin U) (twin V)) (twin (ReadThrough Q U V))) ∧
+       (∀ A B C E, represents A B → represents C E →
+          represents (ReadThrough Q A C) (ReadThrough gate B E)) ∧
+       (∀ A B, represents A B → represents (flip A) (flip B)) ∧
+       (∀ A B, represents A B ↔
+          named A ∧ ∀ i j, B i j ↔ ∃ U, root A U ∧ U i j) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ m, IntrinsicSum Q d d m →
+            ∀ F, oneSource d R F → represents (raw d R F) (bothChildren m R F)) ∧
+       (∀ U, SameViews Q U → ∀ i j, U i j → ∀ A B, represents A B →
+          (B i j ↔ equal (ReadThrough Q U U) A)) ∧
+       (∀ i j,
+          (∃ x y, ∀ A B, represents A B → (A i j ↔ B x y)) ∧
+          (∃ x y, ∀ A B, represents A B → (B i j ↔ A x y))) ∧
+       (∀ h, rc_count Q e o h ↔ ∃ J, twinSteps h J) ∧
+       (∀ A B C, represents A B → equal A C → represents C B) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ h J, twinSteps h J →
+          ∀ A B, represents A B → represents (atStage t h A) (J B)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h, rc_count Q e o h → ∀ B, reading t d R h B →
+            twinReading d R h B) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h L, returnsFrom t d R h L → twinRoute d R h L) ∧
+       (∀ A, named A ↔ ∃ B, represents A B ∧
+          ∀ C E, represents C E → (equal A C ↔ equal B E)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h,
+            (∃ J i j, twinSteps h J ∧ ∀ A B, represents A B → (J B i j ↔ level d R A)) ↔
+              SameRow Q h n) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ B, twinTests d R B → respectsMarks d R B) ∧
+       (∀ d R h L, twinRoute d R h L → delivers (oneSource d R) (twinTests d R) h L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j, IntrinsicSum Q n e j →
+            (∀ L, labelsHere d R L ↔ twinRoute d R j L) ∧
+            twinRoute d R j (appears d R) ∧
+            ∀ h, rc_count Q e o h → delivers (oneSource d R) (twinTests d R) h (appears d R) →
+              ¬ ro_less Q e o h j) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j b, rpow_at Q e o t j b → ∀ S, SameViews Q S →
+            (∀ A, level b S A → level d R A) →
+            twinReading d R j (fun F => finds d R (portion b S F))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ¬ SameRow Q n o → ∃ b j p S T, rpow_at Q e o t j b ∧
+            IntrinsicSum Q b b d ∧ rc_count Q e o p ∧ IntrinsicSum Q p e b ∧
+            SameViews Q S ∧ SameViews Q T ∧ halves d R b S T ∧ legal d R d R (portion b S) ∧
+            matchCheck d R d R (portion b S) e ∧
+            (∀ h, rc_count Q e o h →
+              (matchDecide d R d R (portion b S) h ↔ ¬ ro_less Q e o h b) ∧
+              (matchMake d R d R (portion b S) h ↔ ¬ ro_less Q e o h p)) ∧
+            twinReading d R j (fun F => finds d R (portion b S F)) ∧
+            decision (oneSource d R) (twinTests d R) e d R (portion b S)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j, IntrinsicSum Q n e j → tasks t d R (fun m S V =>
+            twinCheck d R m S V j ∧ twinMake d R m S V j ∧ twinDecide d R m S V j)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R →
+          (∀ P, works t P (byDepth twinCheck) (baseBudget (contactSize t R)) ∧
+            works t P (byDepth twinMake) (baseBudget (contactSize t R)) ∧
+            works t P (byDepth twinDecide) (baseBudget (contactSize t R))) ∧
+          ∀ P, atScale t (computed (contactSize t R)) P twinCheck ∧
+            atScale t (computed (contactSize t R)) P twinMake ∧
+            atScale t (computed (contactSize t R)) P twinDecide) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R →
+          (∀ n d, rpow_at Q e o t n d → ∀ m, IntrinsicSum Q d d m →
+            (∀ F, oneSource d R F →
+              (blank (bothChildren m R F) ↔ ¬ finds d R F) ∧
+              (finds d R F → ∀ H, ((∀ i j, Q i j → H i j) ∧
+                SameViews H (bothChildren m R F) ↔ equal H gate))) ∧
+            ∀ j, IntrinsicSum Q n e j → contactSize t R n j ∧
+              twinRoute d R j (appears d R) ∧
+              (∀ h, rc_count Q e o h → delivers (oneSource d R) (twinTests d R) h (appears d R) →
+                ¬ ro_less Q e o h j) ∧
+              tasks t d R (fun b S V =>
+                twinCheck d R b S V j ∧ twinMake d R b S V j ∧ twinDecide d R b S V j)) ∧
+          ∃ P, atScale t (computed (contactSize t R)) P matchCheck ∧
+            ¬ atScale t (computed (contactSize t R)) P matchMake ∧
+            ¬ atScale t (computed (contactSize t R)) P matchDecide ∧
+            works t P (byDepth twinCheck) (baseBudget (contactSize t R)) ∧
+            works t P (byDepth twinMake) (baseBudget (contactSize t R)) ∧
+            works t P (byDepth twinDecide) (baseBudget (contactSize t R)))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧

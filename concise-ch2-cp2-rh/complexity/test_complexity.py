@@ -2641,6 +2641,163 @@ class Boundary(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Changed conclusion"):
                     check.validate(self.change(root, 2, changed), self.args, self.names)
 
+    def test_three_distinct_contacts_force_the_paired_row(self):
+        for rule in ("an_fixed", "an_group", "branch_difference", "branch_entry", "branch_second"):
+            self.check_missing_link("branch_twin_triple", rule)
+        for rule in ("an_group", "branch_row_cases", "branch_unique"):
+            self.check_missing_link("branch_twin_force", rule)
+        for rule in ("branch_twin_force", "branch_twin_triple"):
+            self.check_missing_link("branch_twin_include", rule)
+        for rule in ("ag_classify", "branch_compact", "branch_twin_include", "views_equal"):
+            self.check_missing_link("branch_twin_rows", rule)
+
+    def test_forgetting_signs_preserves_directions(self):
+        for rule in ("an_map", "branch_row_cases", "branch_twin_rows", "frame_direction"):
+            self.check_missing_link("branch_twin_axis", rule)
+        for rule in ("branch_compact", "views_through"):
+            self.check_missing_link("branch_twin_symmetry", rule)
+        for rule in ("an_fixed", "branch_compact", "branch_identify"):
+            self.check_missing_link("branch_twin_apart", rule)
+        for rule in ("branch_twin_rows",):
+            self.check_missing_link("branch_twin_align", rule)
+
+    def test_a_third_positive_column_is_necessary_and_sufficient(self):
+        for rule in ("an_map", "branch_single", "branch_twin_align", "branch_twin_apart",
+                     "branch_twin_rows", "branch_twin_symmetry", "frame_direction"):
+            self.check_missing_link("branch_twin_pair", rule)
+        for rule in ("branch_twin_align", "branch_twin_force", "branch_twin_rows",
+                     "branch_twin_symmetry"):
+            self.check_missing_link("branch_twin_three", rule)
+        for rule in ("branch_twin_align", "branch_twin_apart", "branch_twin_pair",
+                     "branch_twin_rows", "branch_twin_triple"):
+            self.check_missing_link("branch_twin_extend", rule)
+        for rule in ("branch_twin_extend", "branch_twin_three", "views_row", "views_transpose"):
+            self.check_missing_link("branch_twin_witness", rule)
+
+    def test_the_joint_reference_is_forced_by_views_and_inclusion(self):
+        for rule in ("branch_compact", "views_through"):
+            self.check_missing_link("branch_twin_transport", rule)
+        for rule in ("branch_commute", "branch_compact", "branch_twin_axis", "branch_twin_symmetry",
+                     "branch_twin_transport", "views_commute_iff", "views_paired", "views_table"):
+            self.check_missing_link("branch_twin_views", rule)
+        for rule in ("branch_compact", "branch_twin_include", "branch_twin_rows",
+                     "branch_twin_views", "views_congr", "views_row"):
+            self.check_missing_link("branch_twin_reference", rule)
+
+    def test_the_input_correspondence_respects_both_products_and_reversal(self):
+        for rule in ("branch_twin_transport", "branch_twin_views", "views_through"):
+            self.check_missing_link("branch_twin_product", rule)
+        for rule in ("branch_product_congr", "branch_product_square", "branch_twin_product",
+                     "branch_twin_views", "views_product"):
+            self.check_missing_link("branch_twin_multiply", rule)
+        for rule in ("branch_commute", "branch_compact", "branch_product_congr",
+                     "branch_trace_reverse", "branch_transport"):
+            self.check_missing_link("branch_twin_flip", rule)
+
+    def test_the_copied_input_already_represents_the_parent(self):
+        for rule in ("branch_cover", "branch_exchange", "branch_identify", "branch_orientation",
+                     "views_product"):
+            self.check_missing_link("branch_twin_members", rule)
+        for rule in ("branch_change", "branch_count", "branch_identify", "branch_project",
+                     "branch_sparse_native", "branch_twin_members"):
+            self.check_missing_link("branch_twin_input", rule)
+        for rule in ("branch_identify", "branch_product_congr", "branch_twin_members"):
+            self.check_missing_link("branch_twin_pin", rule)
+        for rule in ("branch_cell", "branch_identify", "branch_orientation", "branch_repeat_axis",
+                     "branch_twin_members", "branch_twin_pin"):
+            self.check_missing_link("branch_twin_cells", rule)
+        for rule in ("branch_twin_cells", "branch_twin_members"):
+            self.check_missing_link("branch_twin_total", rule)
+
+    def test_each_recovered_count_gives_the_correct_iteration(self):
+        for rule in ("rc_induct", "rc_null", "rc_succ"):
+            self.check_missing_link("branch_twin_steps", rule)
+        for rule in ("branch_product_congr", "branch_source_chain", "branch_twin_change",
+                     "branch_twin_members", "branch_twin_multiply", "rpow_move", "views_through"):
+            self.check_missing_link("branch_twin_chain", rule)
+        for rule in ("branch_sparse_native", "branch_twin_cells", "branch_twin_chain",
+                     "branch_twin_input", "branch_twin_steps"):
+            self.check_missing_link("branch_twin_stage", rule)
+        for rule in ("branch_twin_stage",):
+            self.check_missing_link("branch_twin_path", rule)
+
+    def test_a_single_cell_for_an_entire_level_has_a_forced_height(self):
+        for rule in ("branch_source_axis", "branch_source_height", "branch_source_normal",
+                     "branch_source_sign", "branch_twin_cells", "branch_twin_chain",
+                     "branch_twin_steps", "branch_twin_total", "rpow_count", "rpow_move",
+                     "rpow_total"):
+            self.check_missing_link("branch_twin_height", rule)
+
+    def test_all_record_questions_are_definite_and_the_width_is_sharp(self):
+        for rule in ("branch_cases", "branch_change", "branch_source_chain", "branch_sparse_native",
+                     "branch_twin_cells", "branch_twin_chain", "branch_twin_input",
+                     "branch_twin_steps"):
+            self.check_missing_link("branch_twin_certain", rule)
+        for rule in ("branch_source_need", "branch_source_supply", "branch_source_width",
+                     "branch_twin_certain", "branch_twin_forget", "branch_twin_path", "rc_succ",
+                     "rpow_count"):
+            self.check_missing_link("branch_twin_exact", rule)
+
+    def test_a_half_has_a_direct_reading_on_the_copied_input(self):
+        for rule in ("branch_source_axis", "branch_source_part", "branch_twin_stage"):
+            self.check_missing_link("branch_twin_part", rule)
+        for rule in ("branch_match_law", "branch_match_unit", "branch_twin_part"):
+            self.check_missing_link("branch_twin_half", rule)
+
+    def test_both_family_results_concern_the_same_copied_records(self):
+        for rule in ("branch_source_tasks", "branch_twin_path"):
+            self.check_missing_link("branch_twin_tasks", rule)
+        for rule in ("branch_inquiry_size", "branch_twin_tasks", "rc_succ", "rpow_count"):
+            self.check_missing_link("branch_twin_families", rule)
+        for rule in ("branch_identify", "branch_inquiry_size", "branch_match_families",
+                     "branch_sparse_native", "branch_twin_exact", "branch_twin_families",
+                     "branch_twin_input", "branch_twin_reference", "branch_twin_tasks"):
+            self.check_missing_link("branch_twin_return", rule)
+
+    def test_all_paired_reference_conclusions_reach_the_same_root(self):
+        for rule in ("branch_twin_align", "branch_twin_apart", "branch_twin_axis",
+                     "branch_twin_cells", "branch_twin_certain", "branch_twin_chain",
+                     "branch_twin_change", "branch_twin_exact", "branch_twin_extend",
+                     "branch_twin_families", "branch_twin_flip", "branch_twin_force",
+                     "branch_twin_forget", "branch_twin_half", "branch_twin_height",
+                     "branch_twin_include", "branch_twin_input", "branch_twin_members",
+                     "branch_twin_multiply", "branch_twin_pair", "branch_twin_part",
+                     "branch_twin_path", "branch_twin_pin", "branch_twin_product",
+                     "branch_twin_reference", "branch_twin_return", "branch_twin_rows",
+                     "branch_twin_stage", "branch_twin_steps", "branch_twin_symmetry",
+                     "branch_twin_tasks", "branch_twin_three", "branch_twin_total",
+                     "branch_twin_transport", "branch_twin_triple", "branch_twin_views",
+                     "branch_twin_witness"):
+            self.check_missing_link("complexity_return", rule)
+
+    def test_joint_reference_and_three_contacts_do_not_consume_a_search(self):
+        for name in ("branch_twin_reference", "branch_twin_witness", "branch_twin_product",
+                     "branch_twin_chain", "branch_twin_cells", "branch_twin_total"):
+            key = check.NS + name
+            for rule in ("branch_uniform_choice", "branch_pool_undo", "branch_twin_tasks"):
+                edges = self.data[key][3] + [check.NS + rule]
+                with self.assertRaisesRegex(ValueError, "Paired reference"):
+                    check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_paired_comparisons_are_conclusions_of_both_roots(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"SameRow\s+gate\s+x\s+y\s+↔",
+                            r"SameViews\s+B\s+\(twin\s+U\)\s+↔\s+equal\s+B\s+gate",
+                            r"ReadThrough\s+gate\s+A\s+B\s+i\s+j\s+↔",
+                            r"represents\s+\(raw\s+d\s+R\s+F\)\s+\(bothChildren",
+                            r"represents\s+\(atStage\s+t\s+h\s+A\)\s+\(J\s+B\)",
+                            r"twinSteps\s+h\s+J\s+∧",
+                            r"labelsHere\s+d\s+R\s+L\s+↔\s+twinRoute",
+                            r"twinRoute\s+d\s+R\s+j\s+\(appears\s+d\s+R\)",
+                            r"twinReading\s+d\s+R\s+j\s+fun\s+F\s+=>\s+finds\s+d\s+R\s+\(portion",
+                            r"byDepth\s+twinCheck",
+                            r"byDepth\s+twinMake",
+                            r"byDepth\s+twinDecide"):
+                changed, count = re.subn(pattern, r"False → \g<0>", self.data[root][2], count=1)
+                self.assertEqual(count, 1, pattern)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]
