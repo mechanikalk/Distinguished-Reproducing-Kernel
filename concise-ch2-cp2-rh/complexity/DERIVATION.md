@@ -27,8 +27,40 @@ graph, external logic of search, time unit or input-size law is supplied.
 The [machine-generated inventory](../verification/complexity/premises.md)
 gives the complete statement of every new theorem, including proposition
 arguments and intermediate implications. Each path leads back to the
-public theorem or its closed instance. The following table explains
-where the mathematical inputs enter.
+public theorem or its closed instance.
+
+### How to check the internal separation
+
+1. [The public theorem](BranchReturn.lean#L19) calls
+   [`polar_select given`](BranchReturn.lean#L7231) and
+   [supplies the double of the unit](BranchReturn.lean#L6272).
+   For the comparison table one can always take the original relation
+   by [`views_self`](../profiles/RHViewsFixed.lean#L13).
+2. [The scale](BranchReturn.lean#L4283) starts with one and the
+   recovered width and permits sums, products and smaller allowances.
+   [`atScale`](BranchReturn.lean#L4676) places the bound outside the
+   [quantifier over requests and depths](BranchReturn.lean#L4239).
+   Each request can have its own route. A route must work across its
+   [entire input domain](BranchReturn.lean#L4598).
+3. [The task formulas](BranchReturn.lean#L7181) identify exact raw
+   bounds by counting marks that change an answer. The
+   [family equivalences](BranchReturn.lean#L7189) allow arbitrary
+   definite questions respecting agreement when both depth and
+   the contacts fixing each question at the blank are bounded.
+4. [The family](BranchFootFamily.lean#L147) uses only the verification
+   condition. [The proof against each proposed bound](BranchFootFamily.lean#L152)
+   supplies a legal marked-parent request and its check. The resulting
+   obstruction rules out every polynomial construction bound and
+   every polynomial existence test under this measure.
+5. [One conjunction](BranchReturn.lean#L7193) gives all three conclusions
+   for that same family and compares them with access to every square.
+   [The proof](BranchReturn.lean#L8142) supplies the inputs to
+   `branch_foot_return` from the same selected pair. The class
+   names in the README abbreviate these predicates. No premise
+   chooses a preferred route or identifies the branch count with an
+   external quantity.
+
+### Derivation by step
 
 | Step | Supplier and use |
 | --- | --- |
@@ -1007,8 +1039,9 @@ open the work of forming a reading, transporting it and recovering
 the common answer. Equating these counts with admissible interface
 entropy, assuming that evaluation is free, or choosing a family
 scale would each require further justification. None is used in
-the proof. The comparison leaves the general internal P versus NP
-question open.
+the proof. The later [separation by branch count](BranchReturn.lean#L7193)
+uses the recovered contact width and counts the original distinctions
+that can change an answer.
 
 ## Where does minimality enter the pairing argument?
 

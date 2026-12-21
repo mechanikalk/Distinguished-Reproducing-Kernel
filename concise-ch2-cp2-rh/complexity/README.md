@@ -2,12 +2,15 @@
 
 ## Does low branching for verification imply low branching for construction?
 
-**No, when branching includes the original distinctions a question
-must resolve.** The [internal counterexample](BranchFootReturn.lean)
-is a family with polynomially bounded verification and no polynomially
-bounded construction or decision under this measure. One family is
-enough to refute the universal implication. The proof allows any
-successful route. The datum need not select one.
+**No. Counting the original branch distinctions gives
+$P_{\mathrm{branch}} \ne NP_{\mathrm{branch}}$ internally.** Here
+$P_{\mathrm{branch}}$ means families admitting polynomially bounded
+witness construction and $NP_{\mathrm{branch}}$ means families
+admitting polynomially bounded verification. These names describe
+the [comparison in the public theorem](BranchReturn.lean#L7193).
+The proof exhibits one family in the second class and outside the
+first. Even deciding whether a witness exists exceeds every generated
+polynomial bound for that family.
 
 Here is the test that makes this statement precise. At depth $n$ the
 input is blank or marks one of $2^n$ parents. Its recovered width is
@@ -19,11 +22,21 @@ polynomial comparison for arbitrary definite questions respecting
 agreement, with polynomial bounds on both route depth and the number
 of original contacts fixing each question at the blank.
 
-For the request accepting exactly the marked parent, a proposed
-parent takes one test. A constructor must cover $2^n-1$ alternatives.
-Deciding existence must cover all $2^n$. A shortcut can reduce the
-number of questions. It cannot make both that number and the number
-of contacts needed per question polynomial for this family.
+For example, accept exactly the marked parent. With eight possible
+parents, checking one proposed parent takes one test. A constructor
+can leave one parent untested and return it if all seven tests miss.
+Leaving two untested would require the same answer to be correct for
+either mark. Deciding existence must also distinguish the blank
+from the eighth mark. The three exact counts at depth $n$ are
+$1$, $2^n-1$ and $2^n$.
+
+The [family is fixed](BranchFootFamily.lean#L147) before any proposed
+polynomial bound. It contains all legal requests that admit the
+one-question check with one original contact per question. The marked
+parent request belongs at every depth. For each proposed bound the
+proof finds a depth where that request defeats it. The route may
+vary with the request and the depth. Only the bound must work
+across the family.
 
 **What changes if the last square is already available?** The
 [same internal comparison](BranchReachReturn.lean) then permits
@@ -33,11 +46,11 @@ these records. One entry of the last square can settle existence.
 $2^n$ original contacts. Both statements are proved from the same
 datum.
 
-The [paper's question about all admissible diagrams](../../papers/determining-algorithmic-complexity/tex/main.tex#L265)
-also asks what it costs to supply such an entry. Whether every
-low-entropy transition has polynomially bounded contact requirements
-is a further internal question. No external computation model is
-used in either comparison.
+The [paper](../../papers/determining-algorithmic-complexity/tex/main.tex#L361)
+guides the verification and construction comparison. Whether every
+low-entropy transition in its wider setting has polynomially bounded
+contact requirements is a separate question. The branch-count
+separation uses no identification with entropy or machine time.
 
 ## How the two branches arise
 
@@ -297,9 +310,9 @@ be formed together. Both counts are sharp. For a witness alone,
 pairing can remove one more combination when $d$ exceeds one.
 That saves a whole layer only at the first split.
 
-**The internal P versus NP question stays open.** The depth and
-parent counts answer different questions. A general law relating
-them to intrinsic cost remains to be derived.
+Depth counts successive layers. The [branch comparison](BranchFootReturn.lean#L157)
+counts the original distinctions those layers resolve. The counts
+can differ even when the outcome is a single bit.
 
 ## Why the same table occurs twice
 
@@ -4291,8 +4304,8 @@ the family for which the two latter bounds fail with fixed $Q$
 matching. These are existence statements about routes on contact
 records. Their depth counts binary observations. Charging a
 full-row match, finding the cells or constructing the route from
-a description of a request requires further results. The derivation
-does not select a universal computation cost or decide P versus NP.
+a description of a request requires further results. This depth
+bound is compatible with the [separation by original contacts](BranchReturn.lean#L7193).
 
 ## How many stages does a shortcut need?
 
@@ -4380,8 +4393,9 @@ first comparison and admits all three routes in the second.
 The cut measures which tables can be read. The proof does not supply
 the work needed to materialize a square, find the three positive
 columns of a row, or produce a route uniformly from a description.
-Neither choice of cut is asserted as the intrinsic cost of all
-computation. An unrestricted decision of P versus NP remains open.
+This comparison treats the chosen stages as available. The
+[contact count](BranchRelayExact.lean) measures how many original
+distinctions can affect an available reading.
 
 ## What does one square reading hide?
 
@@ -4533,10 +4547,8 @@ At the recovered contact width $n+1$, [one family](BranchFootReturn.lean)
 has bounded checking while both construction and decision exceed
 every generated polynomial allowance. Supplying arbitrary square
 readings gives all three routes for that same family. The proof
-derives the counts inside the datum. It leaves open whether an
-arbitrary admissible transition must pay for the contacts which fix
-its answer. This is still needed for an unrestricted internal
-P versus NP conclusion.
+derives the counts inside the datum. Which counts describe entropy
+for arbitrary admissible transitions remains a separate question.
 
 ## What can a measurement of a transition distinguish?
 
@@ -4757,12 +4769,11 @@ of minimal supports under agreement of the retained entries.
 The work required across all admissible ways of obtaining the
 answer remains open. External identifications remain separate.
 
-**Which bound would decide the internal question?** A polynomial
-bound has to hold across the family. It matters whose branches we
-count. A bound for checking a supplied answer can also hold for
-deciding whether an answer exists. Defining checking to require
-failure of the decision bound would settle the comparison by
-definition.
+**Why does one family settle the branch comparison?** Equality
+would give a polynomial construction bound for every family with
+a polynomial verification bound. [The counterexample](BranchFootReturn.lean#L157)
+violates that implication. The verification condition alone says
+nothing about failure of construction. Some families admit both.
 
 For [the two unions](BranchPoolReturn.lean), the same $2^n$ parents
 admit three different readings of that count.
