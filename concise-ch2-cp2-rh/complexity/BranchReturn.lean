@@ -1,4 +1,4 @@
-import BranchReachReturn
+import BranchRelayExact
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -4873,6 +4873,40 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
        let firstHalf := fun t d h => ∀ n j, rpow_at Q e o t n d → rc_count Q e o j →
          IntrinsicSum Q j h n → ¬ ro_less Q e o j h
        let everyStage := fun (_ _ : X) => Q e e
+       let atGate := fun A i j => ∃ B : X → X → Prop, represents A B ∧ B i j
+       let gateMatch := fun (B : X → X → Prop) i j z => (∀ k, B i k ↔ gate z k) ∧ B z j
+       let gateStep := fun i j z => ∃ A B, represents A B ∧ gateMatch B i j z
+       let gateWalk := fun h (W : X → X → X → Prop) =>
+         ∀ P : X → (X → X → X → Prop) → Prop,
+           (∀ k, SameRow Q k o → P k (fun i _ z => SameRow gate i z)) →
+           (∀ k l (D : X → X → X → Prop), rc_count Q e o k → IntrinsicSum Q k e l → P k D →
+             P l (fun i j z => ∃ x, gateStep i j x ∧ D x j z)) → P h W
+       let endRows := fun d R (W : X → X → X → Prop) i j =>
+         (∀ z, W i j z → ∃ A, level d R A ∧ atGate A z j) ∧
+         (∀ A, level d R A → ∃ z, W i j z ∧ atGate A z j) ∧
+         ∀ A U x y, W i j x → W i j y → atGate A x j → atGate U y j →
+           (equal A U ↔ SameRow gate x y)
+       let indexedGate := fun d (F : X → Prop) =>
+         ∃ I : X → X → Prop,
+           (∀ u, rc_count Q e o u → ro_less Q e o u d → ∃ x, I u x) ∧
+           (∀ x, F x ↔ ∃ u, I u x) ∧
+           ∀ u x, I u x → rc_count Q e o u ∧ ro_less Q e o u d ∧
+             ∀ v y, I v y → (SameRow Q u v ↔ SameRow gate x y)
+       let gateNames := fun (W : X → X → X → Prop) i j (T : X → X → Prop) =>
+         ∃ z, W i j z ∧ ∀ x y, T x y ↔ gate z x
+       let rawSlots := fun k (H : X → X → X → Prop) =>
+         (∀ u, rc_count Q e o u → ro_less Q e o u k → ∃ x y, H u x y) ∧
+         ∀ u v x y z l, H u x y → H v z l → SameRow Q u v →
+           ∀ A, atGate A x y → atGate A z l
+       let rawHit := fun k (H : X → X → X → Prop) (B : X → X → Prop) =>
+         ∃ u x y, rc_count Q e o u ∧ ro_less Q e o u k ∧ H u x y ∧ B x y
+       let quietAt := fun k H (J : (X → X → Prop) → X → X → Prop) i j =>
+         ∀ A B, represents A B → ¬ rawHit k H B → ¬ J B i j
+       let rawAgreement := fun k (H : X → X → X → Prop) (B T : X → X → Prop) =>
+         ∀ u x y, rc_count Q e o u → ro_less Q e o u k → H u x y → (B x y ↔ T x y)
+       let fixesCell := fun k H (J : (X → X → Prop) → X → X → Prop) i j B =>
+         ∀ S T, represents S T → rawAgreement k H B T → (J B i j ↔ J T i j)
+       let repBlank := fun (_ _ : X) => ¬ Q e e
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -6958,7 +6992,77 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
           stageSame t everyStage (computed (contactSize t R)) ∧
           ∀ P, atScale t (computed (contactSize t R)) P (usingStage t everyStage stagedCheck) ∧
             atScale t (computed (contactSize t R)) P (usingStage t everyStage stagedMake) ∧
-            atScale t (computed (contactSize t R)) P (usingStage t everyStage stagedDecide))) ∧
+            atScale t (computed (contactSize t R)) P (usingStage t everyStage stagedDecide)) ∧
+       (∀ R i j, atGate R i j → SameViews Q R ∧ ∀ A, atGate A i j ↔ equal R A) ∧
+       (∀ A B U V, represents A B → represents U V → (equal A U ↔ equal B V)) ∧
+       (∀ x y, SameRow gate x y → ∀ i j,
+          (∀ A B, represents A B → (B x j ↔ B y j)) ∧ (gateStep i j x ↔ gateStep i j y)) ∧
+       (∀ x y, SameRow gate x y → ∀ j,
+          (∀ A, atGate A x j ↔ atGate A y j) ∧ ∀ z, gateStep x j z ↔ gateStep y j z) ∧
+       (∀ i j z, gateStep i j z → ∀ A B, represents A B → (gateMatch B i j z ↔ B z j)) ∧
+       (∀ R i j, atGate R i j →
+          (∀ z, gateStep i j z → ∃ A, root R A ∧ atGate A z j) ∧
+          (∀ A, root R A → ∃ z, gateStep i j z ∧ atGate A z j) ∧
+          ∀ A U x y, gateStep i j x → gateStep i j y → atGate A x j → atGate U y j →
+            (equal A U ↔ SameRow gate x y)) ∧
+       (∀ R i j, atGate R i j → ∃ x y, gateStep i j x ∧ gateStep i j y ∧
+          ¬ SameRow gate x y ∧ (∀ z, gateStep i j z ↔ SameRow gate x z ∨ SameRow gate y z) ∧
+          ∀ A B, represents A B → (ReadThrough gate B B i j ↔ B x j ∨ B y j) ∧
+            (B x j → ¬ B y j)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ W, gateWalk n W →
+          ∀ R i j, atGate R i j → endRows d R W i j) ∧
+       (∀ h, rc_count Q e o h ↔ ∃ W, gateWalk h W) ∧
+       (∀ R, SameViews Q R → ∃ j, Contact.A Q e j ∧ atGate R e j) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ J, twinSteps n J →
+          ∀ R i j, atGate R i j → ∀ A B, represents A B → (J B i j ↔ level d R A)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ W, gateWalk n W →
+          ∀ R i j, atGate R i j → indexedGate d (W i j)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ J, twinSteps n J → ∀ R i j, atGate R i j →
+          ∀ k (H : X → X → X → Prop), rc_count Q e o k →
+            (∀ u v x y z l, H u x y → H v z l → SameRow Q u v →
+              ∀ A, atGate A x y → atGate A z l) →
+            (∀ A B, represents A B → J B i j →
+              ∃ u x y, rc_count Q e o u ∧ ro_less Q e o u k ∧ H u x y ∧ B x y) →
+            ¬ ro_less Q e o k d) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ J W, twinSteps n J → gateWalk n W →
+          ∀ R i j, atGate R i j → ∀ A B, represents A B →
+            (J B i j ↔ ∃ z, W i j z ∧ B z j) ∧
+            ∀ x y, W i j x → W i j y → B x j → B y j → SameRow gate x y) ∧
+       (∀ i j z, gateStep i j z →
+          ∃ a b c, gate z a ∧ gate z b ∧ gate z c ∧ ¬ SameRow gate a b ∧
+            ¬ SameRow gate a c ∧ ¬ SameRow gate b c ∧
+            ∀ A B, represents A B → B z j → B i a ∧ B i b ∧ B i c) ∧
+       (∀ R i j, atGate R i j → ∀ A T, root R A → root A T →
+          ∀ x, move T i x → gateStep i j x ∧ atGate A x j) ∧
+       (∀ i j x y, gateStep i j x → gateStep i j y → ¬ SameRow gate x y →
+          (∀ z, gateStep i j z ↔ SameRow gate x z ∨ SameRow gate y z) ∧
+          ∀ A B, represents A B → (ReadThrough gate B B i j ↔ B x j ∨ B y j) ∧ (B x j → ¬ B y j)) ∧
+       (∃ lift, orients lift ∧ ∀ f, orients f → ∀ i j,
+          ((∀ A B, represents A B → ¬ B i j) ∧ ∀ z, ¬ gateStep i j z) ∨
+          ∃ U, SameViews Q U ∧ U i j ∧ (∀ V, SameViews Q V → (V i j ↔ equal U V)) ∧
+            ∃ x y, move (f U) i x ∧ move (f (ReadThrough Q U (Links K))) i y ∧
+              ¬ SameRow gate x y ∧ (∀ z, gateStep i j z ↔ SameRow gate x z ∨ SameRow gate y z) ∧
+              ∀ A B, represents A B → (ReadThrough gate B B i j ↔ B x j ∨ B y j) ∧ (B x j → ¬ B y j)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ W, gateWalk n W → ∀ R i j, atGate R i j →
+          indexed d (gateNames W i j) ∧ width t (injects (gateNames W i j)) n) ∧
+       (∀ A B, represents A B → ∀ i j, (B i j ∨ ¬ B i j) ∧ (B i j ↔ atGate A i j)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ J W, twinSteps n J → gateWalk n W → ∀ R i j, atGate R i j →
+          ∃ H, rawSlots d H ∧ (∀ u x y, H u x y → W i j x ∧
+            ∀ A B, represents A B → (B x y ↔ B x j)) ∧
+            ∀ A B, represents A B → (J B i j ↔ rawHit d H B)) ∧
+       (∀ k H, rc_count Q e o k → rawSlots k H → ∀ A B, represents A B →
+          rawHit k H B ∨ ¬ rawHit k H B) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ J, twinSteps n J → ∀ R i j, atGate R i j →
+          ∀ k H, rc_count Q e o k → rawSlots k H → quietAt k H J i j → ¬ ro_less Q e o k d) ∧
+       (∀ A B, represents A B → SameViews Q A →
+          ∃ y, B e y ∧ ∀ S T, represents S T → T e y →
+            equal B T ∧ ∀ n J, twinSteps n J → equal (J B) (J T)) ∧
+       (∀ n J, twinSteps n J → ∀ k H i j,
+          (quietAt k H J i j ↔ fixesCell k H J i j repBlank)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ J, twinSteps n J → ∀ R i j, atGate R i j →
+          (∃ H, rawSlots d H ∧ ∀ A B, represents A B → fixesCell d H J i j B) ∧
+          ∀ k H, rc_count Q e o k → rawSlots k H → fixesCell k H J i j repBlank →
+            ¬ ro_less Q e o k d)) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -7849,7 +7953,33 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
       branch_reach_families w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_reach_half w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_reach_full w ee,
-      branch_reach_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
+      branch_reach_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_relay_cell w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_relay_same w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_relay_shift w ee faces.2.2.1,
+      branch_relay_rows w ee faces.2.2.1,
+      branch_relay_test w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_relay_step w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_relay_two w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_relay_walk w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_relay_steps Q e o _,
+      branch_relay_active w ee faces.2.2.1 first,
+      branch_relay_read w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_relay_count w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_relay_cover w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_relay_unfold w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_relay_triple w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_relay_root w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_relay_pair w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_relay_prepare w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_relay_width w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_relay_literal w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_relay_supply w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_relay_definite w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_relay_silent w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_relay_stable w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_relay_blank Q e o _ ee,
+      branch_relay_exact w ee faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -12706,6 +12836,40 @@ theorem complexity_model :
        let firstHalf := fun t d h => ∀ n j, rpow_at Q e o t n d → rc_count Q e o j →
          IntrinsicSum Q j h n → ¬ ro_less Q e o j h
        let everyStage := fun (_ _ : X) => Q e e
+       let atGate := fun A i j => ∃ B : X → X → Prop, represents A B ∧ B i j
+       let gateMatch := fun (B : X → X → Prop) i j z => (∀ k, B i k ↔ gate z k) ∧ B z j
+       let gateStep := fun i j z => ∃ A B, represents A B ∧ gateMatch B i j z
+       let gateWalk := fun h (W : X → X → X → Prop) =>
+         ∀ P : X → (X → X → X → Prop) → Prop,
+           (∀ k, SameRow Q k o → P k (fun i _ z => SameRow gate i z)) →
+           (∀ k l (D : X → X → X → Prop), rc_count Q e o k → IntrinsicSum Q k e l → P k D →
+             P l (fun i j z => ∃ x, gateStep i j x ∧ D x j z)) → P h W
+       let endRows := fun d R (W : X → X → X → Prop) i j =>
+         (∀ z, W i j z → ∃ A, level d R A ∧ atGate A z j) ∧
+         (∀ A, level d R A → ∃ z, W i j z ∧ atGate A z j) ∧
+         ∀ A U x y, W i j x → W i j y → atGate A x j → atGate U y j →
+           (equal A U ↔ SameRow gate x y)
+       let indexedGate := fun d (F : X → Prop) =>
+         ∃ I : X → X → Prop,
+           (∀ u, rc_count Q e o u → ro_less Q e o u d → ∃ x, I u x) ∧
+           (∀ x, F x ↔ ∃ u, I u x) ∧
+           ∀ u x, I u x → rc_count Q e o u ∧ ro_less Q e o u d ∧
+             ∀ v y, I v y → (SameRow Q u v ↔ SameRow gate x y)
+       let gateNames := fun (W : X → X → X → Prop) i j (T : X → X → Prop) =>
+         ∃ z, W i j z ∧ ∀ x y, T x y ↔ gate z x
+       let rawSlots := fun k (H : X → X → X → Prop) =>
+         (∀ u, rc_count Q e o u → ro_less Q e o u k → ∃ x y, H u x y) ∧
+         ∀ u v x y z l, H u x y → H v z l → SameRow Q u v →
+           ∀ A, atGate A x y → atGate A z l
+       let rawHit := fun k (H : X → X → X → Prop) (B : X → X → Prop) =>
+         ∃ u x y, rc_count Q e o u ∧ ro_less Q e o u k ∧ H u x y ∧ B x y
+       let quietAt := fun k H (J : (X → X → Prop) → X → X → Prop) i j =>
+         ∀ A B, represents A B → ¬ rawHit k H B → ¬ J B i j
+       let rawAgreement := fun k (H : X → X → X → Prop) (B T : X → X → Prop) =>
+         ∀ u x y, rc_count Q e o u → ro_less Q e o u k → H u x y → (B x y ↔ T x y)
+       let fixesCell := fun k H (J : (X → X → Prop) → X → X → Prop) i j B =>
+         ∀ S T, represents S T → rawAgreement k H B T → (J B i j ↔ J T i j)
+       let repBlank := fun (_ _ : X) => ¬ Q e e
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -14791,7 +14955,77 @@ theorem complexity_model :
           stageSame t everyStage (computed (contactSize t R)) ∧
           ∀ P, atScale t (computed (contactSize t R)) P (usingStage t everyStage stagedCheck) ∧
             atScale t (computed (contactSize t R)) P (usingStage t everyStage stagedMake) ∧
-            atScale t (computed (contactSize t R)) P (usingStage t everyStage stagedDecide))) ∧
+            atScale t (computed (contactSize t R)) P (usingStage t everyStage stagedDecide)) ∧
+       (∀ R i j, atGate R i j → SameViews Q R ∧ ∀ A, atGate A i j ↔ equal R A) ∧
+       (∀ A B U V, represents A B → represents U V → (equal A U ↔ equal B V)) ∧
+       (∀ x y, SameRow gate x y → ∀ i j,
+          (∀ A B, represents A B → (B x j ↔ B y j)) ∧ (gateStep i j x ↔ gateStep i j y)) ∧
+       (∀ x y, SameRow gate x y → ∀ j,
+          (∀ A, atGate A x j ↔ atGate A y j) ∧ ∀ z, gateStep x j z ↔ gateStep y j z) ∧
+       (∀ i j z, gateStep i j z → ∀ A B, represents A B → (gateMatch B i j z ↔ B z j)) ∧
+       (∀ R i j, atGate R i j →
+          (∀ z, gateStep i j z → ∃ A, root R A ∧ atGate A z j) ∧
+          (∀ A, root R A → ∃ z, gateStep i j z ∧ atGate A z j) ∧
+          ∀ A U x y, gateStep i j x → gateStep i j y → atGate A x j → atGate U y j →
+            (equal A U ↔ SameRow gate x y)) ∧
+       (∀ R i j, atGate R i j → ∃ x y, gateStep i j x ∧ gateStep i j y ∧
+          ¬ SameRow gate x y ∧ (∀ z, gateStep i j z ↔ SameRow gate x z ∨ SameRow gate y z) ∧
+          ∀ A B, represents A B → (ReadThrough gate B B i j ↔ B x j ∨ B y j) ∧
+            (B x j → ¬ B y j)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ W, gateWalk n W →
+          ∀ R i j, atGate R i j → endRows d R W i j) ∧
+       (∀ h, rc_count Q e o h ↔ ∃ W, gateWalk h W) ∧
+       (∀ R, SameViews Q R → ∃ j, Contact.A Q e j ∧ atGate R e j) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ J, twinSteps n J →
+          ∀ R i j, atGate R i j → ∀ A B, represents A B → (J B i j ↔ level d R A)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ W, gateWalk n W →
+          ∀ R i j, atGate R i j → indexedGate d (W i j)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ J, twinSteps n J → ∀ R i j, atGate R i j →
+          ∀ k (H : X → X → X → Prop), rc_count Q e o k →
+            (∀ u v x y z l, H u x y → H v z l → SameRow Q u v →
+              ∀ A, atGate A x y → atGate A z l) →
+            (∀ A B, represents A B → J B i j →
+              ∃ u x y, rc_count Q e o u ∧ ro_less Q e o u k ∧ H u x y ∧ B x y) →
+            ¬ ro_less Q e o k d) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ J W, twinSteps n J → gateWalk n W →
+          ∀ R i j, atGate R i j → ∀ A B, represents A B →
+            (J B i j ↔ ∃ z, W i j z ∧ B z j) ∧
+            ∀ x y, W i j x → W i j y → B x j → B y j → SameRow gate x y) ∧
+       (∀ i j z, gateStep i j z →
+          ∃ a b c, gate z a ∧ gate z b ∧ gate z c ∧ ¬ SameRow gate a b ∧
+            ¬ SameRow gate a c ∧ ¬ SameRow gate b c ∧
+            ∀ A B, represents A B → B z j → B i a ∧ B i b ∧ B i c) ∧
+       (∀ R i j, atGate R i j → ∀ A T, root R A → root A T →
+          ∀ x, move T i x → gateStep i j x ∧ atGate A x j) ∧
+       (∀ i j x y, gateStep i j x → gateStep i j y → ¬ SameRow gate x y →
+          (∀ z, gateStep i j z ↔ SameRow gate x z ∨ SameRow gate y z) ∧
+          ∀ A B, represents A B → (ReadThrough gate B B i j ↔ B x j ∨ B y j) ∧ (B x j → ¬ B y j)) ∧
+       (∃ lift, orients lift ∧ ∀ f, orients f → ∀ i j,
+          ((∀ A B, represents A B → ¬ B i j) ∧ ∀ z, ¬ gateStep i j z) ∨
+          ∃ U, SameViews Q U ∧ U i j ∧ (∀ V, SameViews Q V → (V i j ↔ equal U V)) ∧
+            ∃ x y, move (f U) i x ∧ move (f (ReadThrough Q U (Links K))) i y ∧
+              ¬ SameRow gate x y ∧ (∀ z, gateStep i j z ↔ SameRow gate x z ∨ SameRow gate y z) ∧
+              ∀ A B, represents A B → (ReadThrough gate B B i j ↔ B x j ∨ B y j) ∧ (B x j → ¬ B y j)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ W, gateWalk n W → ∀ R i j, atGate R i j →
+          indexed d (gateNames W i j) ∧ width t (injects (gateNames W i j)) n) ∧
+       (∀ A B, represents A B → ∀ i j, (B i j ∨ ¬ B i j) ∧ (B i j ↔ atGate A i j)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ J W, twinSteps n J → gateWalk n W → ∀ R i j, atGate R i j →
+          ∃ H, rawSlots d H ∧ (∀ u x y, H u x y → W i j x ∧
+            ∀ A B, represents A B → (B x y ↔ B x j)) ∧
+            ∀ A B, represents A B → (J B i j ↔ rawHit d H B)) ∧
+       (∀ k H, rc_count Q e o k → rawSlots k H → ∀ A B, represents A B →
+          rawHit k H B ∨ ¬ rawHit k H B) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ J, twinSteps n J → ∀ R i j, atGate R i j →
+          ∀ k H, rc_count Q e o k → rawSlots k H → quietAt k H J i j → ¬ ro_less Q e o k d) ∧
+       (∀ A B, represents A B → SameViews Q A →
+          ∃ y, B e y ∧ ∀ S T, represents S T → T e y →
+            equal B T ∧ ∀ n J, twinSteps n J → equal (J B) (J T)) ∧
+       (∀ n J, twinSteps n J → ∀ k H i j,
+          (quietAt k H J i j ↔ fixesCell k H J i j repBlank)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ J, twinSteps n J → ∀ R i j, atGate R i j →
+          (∃ H, rawSlots d H ∧ ∀ A B, represents A B → fixesCell d H J i j B) ∧
+          ∀ k H, rc_count Q e o k → rawSlots k H → fixesCell k H J i j repBlank →
+            ¬ ro_less Q e o k d)) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧

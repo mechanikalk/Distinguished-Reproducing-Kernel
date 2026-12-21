@@ -172,6 +172,11 @@ minima for detecting a mark, returning a candidate and recovering
 the whole record. [The family comparison](BranchReachReturn.lean)
 changes between half the height and the full height.
 
+[One square](BranchRelayPrepare.lean) at an active cell has two
+possible middle rows. After $n$ squares the [blank answer](BranchRelayExact.lean)
+requires $2^n$ original contacts to fix. On a live input,
+[one positive contact](BranchRelayStable.lean) can fix all the stages.
+
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
 each terminal, compare its answers after every common return to the
@@ -4331,6 +4336,69 @@ columns of a row, or produce a route uniformly from a description.
 Neither choice of cut is asserted as the intrinsic cost of all
 computation. An unrestricted decision of P versus NP remains open.
 
+## What does one square reading hide?
+
+Take the last reading in the eight-parent example. With the last
+square already available, one answer settles presence. How many
+contacts in the input itself would fix that answer?
+
+On the blank, **eight** raw contacts are necessary and sufficient.
+On a nonblank represented input, **one** well-chosen positive contact
+fixes the entire input up to agreement and therefore fixes every later
+square. Finding that contact is a separate question.
+
+### Where the two branches come from
+
+Write $G$ for the union of the two faces. A joint row is a row of
+$G$, identified by its values at all columns. A represented input
+$B$ is blank or consists of the two children of a live original
+table. The definition of the square asks for a middle name $z$
+satisfying both conditions
+
+$$
+(\forall k,\ B(i,k)\leftrightarrow G(z,k))
+\quad\text{and}\quad B(z,j).
+$$
+
+Fix the target $(i,j)$ first. Call a middle name possible if some
+represented input satisfies both conditions there. A positive raw
+contact [identifies the original table](BranchRelayCell.lean).
+Consequently, for a possible name, [the right contact alone](BranchRelayTest.lean)
+forces the whole left comparison. This implication uses the two
+children on the same input.
+
+At a cell which can be positive, [exactly two joint rows](BranchRelayTwo.lean)
+are possible. One may [prepare both](BranchRelayPrepare.lean)
+before seeing the input. Every admissible choice of roots gives the
+same two rows up to agreement and exchange. The square is positive
+exactly when one of the two raw contacts in column $j$ is positive.
+They cannot both be positive.
+
+### Repeat the comparison
+
+Follow these possible rows backwards through $n$ squares, keeping
+the column fixed. The [endpoints](BranchRelayWalk.lean) correspond
+exactly to the original tables at the recovered level $d=2^n$.
+Their [number](BranchRelayCount.lean) is $d$ and the [least width](BranchRelayWidth.lean)
+of a lossless binary description of one of these rows is $n$.
+[Reading that column](BranchRelayUnfold.lean) at all the endpoints
+gives the answer. At most one distinct endpoint can succeed.
+
+Now let a proposed list name any raw contacts, even in other columns.
+Repeated contacts are allowed. A slot can have several names provided
+they give the same answer on every represented input. Suppose that
+agreement with the blank on these slots suffices to keep the output
+negative. Each of the $d$ original tables giving a positive answer
+must hit some slot. A single slot cannot serve two distinct originals,
+since a hit pins the original. This [forces at least $d$ slots](BranchRelaySilent.lean).
+The [endpoint list](BranchRelayExact.lean) attains the bound on the
+blank and works for every represented input.
+
+Thus a returned row can have a short name even when fixing a blank
+answer requires many contacts. This measures the information needed
+from a specified presentation. It leaves open how to charge other
+ways of supplying the same answer.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -4578,9 +4646,9 @@ comparison. The width alone leaves that question open.
 
 ## Verification
 
-The 858 files add 991 theorems and no new global definitions. The
-general proof has 4,256 declarations, exactly the 3,266 in the locked
-selection plus 990 named theorems. The [closed example](BranchReturn.lean#L7857)
+The 884 files add 1,017 theorems and no new global definitions. The
+general proof has 4,282 declarations, exactly the 3,266 in the locked
+selection plus 1,016 named theorems. The [closed example](BranchReturn.lean#L7987)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -4599,7 +4667,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 923 files in a temporary directory under the
+The last command builds the 949 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

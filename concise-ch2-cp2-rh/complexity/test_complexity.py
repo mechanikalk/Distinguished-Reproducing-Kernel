@@ -3009,6 +3009,161 @@ class Boundary(unittest.TestCase):
                 self.assertEqual(actual, (groups, groups + h - 1, groups + h), (n, h))
 
 
+    def test_represented_contacts_fix_the_original_and_respect_row_names(self):
+        for rule in ("branch_twin_change", "branch_twin_members", "branch_twin_pin"):
+            self.check_missing_link("branch_relay_cell", rule)
+        for rule in ("branch_twin_cells",):
+            self.check_missing_link("branch_relay_same", rule)
+        for rule in ("branch_twin_views",):
+            self.check_missing_link("branch_relay_shift", rule)
+        for rule in ("branch_relay_shift",):
+            self.check_missing_link("branch_relay_rows", rule)
+
+    def test_two_intermediate_rows_are_forced_by_one_active_entry(self):
+        for rule in ("branch_relay_cell", "branch_relay_same"):
+            self.check_missing_link("branch_relay_test", rule)
+        for rule in ("branch_relay_cell", "branch_relay_same", "branch_relay_shift",
+                     "branch_relay_test", "branch_twin_multiply", "branch_twin_total"):
+            self.check_missing_link("branch_relay_step", rule)
+        for rule in ("branch_cover", "branch_exchange", "branch_orientation", "branch_relay_cell",
+                     "branch_relay_shift", "branch_relay_step", "branch_relay_test"):
+            self.check_missing_link("branch_relay_two", rule)
+
+    def test_walks_recover_the_level_and_read_each_active_entry(self):
+        for rule in ("branch_front", "branch_leaf", "branch_leaf_row", "branch_power_cancel",
+                     "branch_relay_cell", "branch_relay_rows", "branch_relay_step"):
+            self.check_missing_link("branch_relay_walk", rule)
+        for rule in ("branch_orientation", "branch_repeat_axis"):
+            self.check_missing_link("branch_relay_active", rule)
+        for rule in ("branch_leaf", "branch_level_move", "branch_relay_cell", "branch_relay_same",
+                     "branch_source_axis", "branch_twin_chain"):
+            self.check_missing_link("branch_relay_read", rule)
+
+    def test_the_endpoint_count_and_cover_follow_from_the_walk_and_contacts(self):
+        for rule in ("branch_index_level", "branch_relay_cell", "branch_relay_walk"):
+            self.check_missing_link("branch_relay_count", rule)
+        for rule in ("branch_count", "branch_distinct_images", "branch_index_level", "branch_last",
+                     "branch_relay_cell", "branch_relay_read", "branch_size_mono",
+                     "branch_table_test", "branch_twin_total", "branch_wire_select"):
+            self.check_missing_link("branch_relay_cover", rule)
+        for rule in ("branch_change", "branch_relay_cell", "branch_relay_read", "branch_relay_same",
+                     "branch_relay_walk"):
+            self.check_missing_link("branch_relay_unfold", rule)
+
+    def test_the_root_and_three_contacts_prepare_both_row_tests(self):
+        for rule in ("branch_relay_test", "branch_twin_extend", "branch_twin_views"):
+            self.check_missing_link("branch_relay_triple", rule)
+        for rule in ("branch_relay_same", "branch_twin_multiply", "branch_twin_transport",
+                     "branch_twin_views"):
+            self.check_missing_link("branch_relay_root", rule)
+        for rule in ("branch_relay_shift", "branch_relay_test", "branch_relay_two",
+                     "branch_twin_multiply"):
+            self.check_missing_link("branch_relay_pair", rule)
+        for rule in ("branch_cell", "branch_exchange", "branch_orientation", "branch_relay_pair",
+                     "branch_relay_root", "branch_relay_step", "branch_twin_members",
+                     "branch_twin_multiply"):
+            self.check_missing_link("branch_relay_prepare", rule)
+
+    def test_endpoint_width_and_the_supplied_column_use_the_same_rows(self):
+        for rule in ("branch_relay_count", "branch_scale_encode"):
+            self.check_missing_link("branch_relay_width", rule)
+        for rule in ("branch_cases", "branch_relay_same", "branch_twin_cells",
+                     "branch_twin_members"):
+            self.check_missing_link("branch_relay_literal", rule)
+        for rule in ("branch_relay_count", "branch_relay_literal", "branch_relay_rows",
+                     "branch_relay_unfold"):
+            self.check_missing_link("branch_relay_supply", rule)
+
+    def test_a_blank_answer_requires_a_definite_cover_of_all_contacts(self):
+        for rule in ("branch_bounds", "branch_cut_successor", "branch_relay_literal"):
+            self.check_missing_link("branch_relay_definite", rule)
+        for rule in ("branch_relay_cover", "branch_relay_definite"):
+            self.check_missing_link("branch_relay_silent", rule)
+        for rule in ("branch_product_congr", "branch_relay_active", "branch_relay_cell",
+                     "branch_relay_literal", "branch_relay_same"):
+            self.check_missing_link("branch_relay_stable", rule)
+        for rule in ("branch_relay_blank", "branch_relay_silent", "branch_relay_steps",
+                     "branch_relay_supply"):
+            self.check_missing_link("branch_relay_exact", rule)
+
+    def test_all_structural_row_contact_results_reach_the_same_root(self):
+        for rule in ("branch_relay_active", "branch_relay_blank", "branch_relay_cell",
+                     "branch_relay_count", "branch_relay_cover", "branch_relay_definite",
+                     "branch_relay_exact", "branch_relay_literal", "branch_relay_pair",
+                     "branch_relay_prepare", "branch_relay_read", "branch_relay_root",
+                     "branch_relay_rows", "branch_relay_same", "branch_relay_shift",
+                     "branch_relay_silent", "branch_relay_stable", "branch_relay_step",
+                     "branch_relay_steps", "branch_relay_supply", "branch_relay_test",
+                     "branch_relay_triple", "branch_relay_two", "branch_relay_unfold",
+                     "branch_relay_walk", "branch_relay_width"):
+            self.check_missing_link("complexity_return", rule)
+
+    def test_row_contact_lower_bounds_do_not_consume_the_supplied_list(self):
+        supplied = check.NS + "branch_relay_supply"
+        for name in ("branch_relay_step", "branch_relay_test", "branch_relay_prepare",
+                     "branch_relay_walk", "branch_relay_count", "branch_relay_cover",
+                     "branch_relay_silent"):
+            with self.subTest(theorem=name):
+                key = check.NS + name
+                self.assertNotIn(supplied, self.data[key][3])
+                edges = self.data[key][3] + [supplied]
+                with self.assertRaisesRegex(ValueError, r"Row contact bound uses a supplied list in branch_relay_\w+$"):
+                    check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_row_contacts_and_the_blank_bound_remain_conclusions_of_both_roots(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"atGate\s+A\s+i\s+j\s+↔\s+equal\s+R\s+A",
+                            r"gateMatch\s+B\s+i\s+j\s+z\s+↔\s+B\s+z\s+j",
+                            r"gateStep\s+i\s+j\s+z\s+↔\s+[\w.]*SameRow\s+gate\s+x\s+z",
+                            r"endRows\s+d\s+R\s+W\s+i\s+j",
+                            r"indexedGate\s+d\s+\(W\s+i\s+j\)",
+                            r"W\s+i\s+j\s+z\s+∧\s+B\s+z\s+j",
+                            r"width\s+t\s+\(injects\s+\(gateNames\s+W\s+i\s+j\)\)\s+n",
+                            r"J\s+B\s+i\s+j\s+↔\s+rawHit\s+d\s+H\s+B",
+                            r"quietAt\s+k\s+H\s+J\s+i\s+j\s+↔\s+fixesCell",
+                            r"fixesCell\s+d\s+H\s+J\s+i\s+j\s+B",
+                            r"fixesCell\s+k\s+H\s+J\s+i\s+j\s+repBlank\s+→\s+¬\s*[\w.]*ro_less"):
+                changed, count = re.subn(pattern, r"False → \g<0>", self.data[root][2], count=1)
+                self.assertEqual(count, 1, pattern)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
+    def test_row_matching_and_minimal_blank_contact_lists(self):
+        # A finite illustration of the contact comparison, outside the proof.
+        # Each opposite pair has two names. Compare entire rows literally.
+        from itertools import combinations
+
+        names = range(16)
+        gate = tuple(frozenset((i, (i + 8) % 16)) for i in names)
+        tables = [tuple(gate[(i + a) % 16] for i in names) for a in range(8)]
+        tables.append(tuple(frozenset() for _ in names))
+
+        def square(table):
+            return tuple(frozenset(j for z in names if row == gate[z] for j in table[z])
+                         for row in table)
+
+        def contacts(i, j):
+            return frozenset(a for a, table in enumerate(tables) if j in table[i])
+
+        # Aliases, repeated cells and changes of column give no new signatures.
+        signatures = {contacts(i, j) for i in names for j in names}
+        self.assertEqual(signatures, {frozenset([a]) for a in range(8)})
+        covers = [set().union(*cells) for k in range(len(signatures) + 1)
+                  for cells in combinations(signatures, k)]
+        stage = tables
+        endpoints = {0}
+        for height in range(4):
+            hits = {a for a, table in enumerate(stage) if 0 in table[0]}
+            self.assertNotIn(8, hits)
+            self.assertEqual(len({gate[x] for x in endpoints}), 2 ** height)
+            for a, table in enumerate(tables):
+                positive = {gate[x] for x in endpoints if 0 in table[x]}
+                self.assertEqual(len(positive), int(a in hits))
+            self.assertEqual(min(len(c) for c in covers if hits <= c), 2 ** height)
+            endpoints = {z for x in endpoints for table in tables for z in names
+                         if table[x] == gate[z] and 0 in table[z]}
+            stage = [square(table) for table in stage]
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

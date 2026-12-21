@@ -280,7 +280,16 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchReachMake", "BranchReachSharp", "BranchReachDual",
     "BranchReachCut", "BranchReachUnit", "BranchReachNecessary",
     "BranchReachAllowance", "BranchReachFamilies", "BranchReachHalf",
-    "BranchReachFull", "BranchReachReturn", "BranchReturn")]
+    "BranchReachFull", "BranchReachReturn",
+    "BranchRelayCell", "BranchRelaySame", "BranchRelayShift",
+    "BranchRelayRows", "BranchRelayTest", "BranchRelayStep",
+    "BranchRelayTwo", "BranchRelayWalk", "BranchRelaySteps",
+    "BranchRelayActive", "BranchRelayRead", "BranchRelayCount",
+    "BranchRelayCover", "BranchRelayUnfold", "BranchRelayTriple",
+    "BranchRelayRoot", "BranchRelayPair", "BranchRelayPrepare",
+    "BranchRelayWidth", "BranchRelayLiteral", "BranchRelaySupply",
+    "BranchRelayDefinite", "BranchRelaySilent", "BranchRelayStable",
+    "BranchRelayBlank", "BranchRelayExact", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -555,6 +564,15 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_reach_cut", "branch_reach_unit", "branch_reach_necessary",
           "branch_reach_allowance", "branch_reach_families", "branch_reach_half",
           "branch_reach_full", "branch_reach_return",
+          "branch_relay_cell", "branch_relay_same", "branch_relay_shift",
+          "branch_relay_rows", "branch_relay_test", "branch_relay_step",
+          "branch_relay_two", "branch_relay_walk", "branch_relay_steps",
+          "branch_relay_active", "branch_relay_read", "branch_relay_count",
+          "branch_relay_cover", "branch_relay_unfold", "branch_relay_triple",
+          "branch_relay_root", "branch_relay_pair", "branch_relay_prepare",
+          "branch_relay_width", "branch_relay_literal", "branch_relay_supply",
+          "branch_relay_definite", "branch_relay_silent", "branch_relay_stable",
+          "branch_relay_blank", "branch_relay_exact",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -569,8 +587,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "7d859b6dd1493adcbc982963b99355c64acdfc7d6cfa8b14f0e0c66083a6afca",
-    MODEL: "69dd85806020d5e62b05cef6b1308d77f47756f7eb2e0fdef0d309cdea80c7cb",
+    ENTRY: "666e7cde55776426e90d80572281f16309053bcbbe58297bc50babffd7d22dfe",
+    MODEL: "335de5ec413bba0b0c2ac84c37ccd8422bc11d9120e5ccc13007736d11bcfbd1",
 }
 
 
@@ -1178,7 +1196,33 @@ def driver(stage):
             n == `{NS}branch_reach_families ||
             n == `{NS}branch_reach_half ||
             n == `{NS}branch_reach_full ||
-            n == `{NS}branch_reach_return then
+            n == `{NS}branch_reach_return ||
+            n == `{NS}branch_relay_cell ||
+            n == `{NS}branch_relay_same ||
+            n == `{NS}branch_relay_shift ||
+            n == `{NS}branch_relay_rows ||
+            n == `{NS}branch_relay_test ||
+            n == `{NS}branch_relay_step ||
+            n == `{NS}branch_relay_two ||
+            n == `{NS}branch_relay_walk ||
+            n == `{NS}branch_relay_steps ||
+            n == `{NS}branch_relay_active ||
+            n == `{NS}branch_relay_read ||
+            n == `{NS}branch_relay_count ||
+            n == `{NS}branch_relay_cover ||
+            n == `{NS}branch_relay_unfold ||
+            n == `{NS}branch_relay_triple ||
+            n == `{NS}branch_relay_root ||
+            n == `{NS}branch_relay_pair ||
+            n == `{NS}branch_relay_prepare ||
+            n == `{NS}branch_relay_width ||
+            n == `{NS}branch_relay_literal ||
+            n == `{NS}branch_relay_supply ||
+            n == `{NS}branch_relay_definite ||
+            n == `{NS}branch_relay_silent ||
+            n == `{NS}branch_relay_stable ||
+            n == `{NS}branch_relay_blank ||
+            n == `{NS}branch_relay_exact then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -2882,7 +2926,64 @@ def validate(data, args, names):
                               "rpow_zero", "ro_strict"},
         "branch_reach_return": {"branch_reach_unit", "branch_reach_half", "branch_reach_families",
                                 "branch_reach_full", "branch_reach_necessary", "branch_reach_allowance"},
-        "complexity_return": {"branch_reach_pad", "branch_reach_distance", "branch_reach_projection",
+        "branch_relay_cell": {"branch_twin_members", "branch_twin_change", "branch_twin_pin",
+                              "views_congr"},
+        "branch_relay_same": {"branch_twin_cells"},
+        "branch_relay_shift": {"branch_twin_views", "views_equal"},
+        "branch_relay_rows": {"branch_relay_shift"},
+        "branch_relay_test": {"branch_relay_cell", "branch_relay_same"},
+        "branch_relay_step": {"branch_relay_cell", "branch_twin_multiply", "branch_twin_total",
+                              "branch_relay_same", "branch_relay_test", "branch_relay_shift"},
+        "branch_relay_two": {"branch_relay_cell", "branch_orientation", "branch_exchange",
+                             "branch_relay_step", "branch_cover", "branch_relay_shift",
+                             "branch_relay_test"},
+        "branch_relay_walk": {"branch_relay_cell", "branch_relay_rows", "branch_leaf_row",
+                              "rpow_total", "branch_front", "branch_power_cancel",
+                              "branch_relay_step", "branch_leaf", "am_unit",
+                              "am_refl", "ad_right", "an_group"},
+        "branch_relay_steps": {"rc_induct", "rc_null", "rc_succ"},
+        "branch_relay_active": {"branch_orientation", "branch_repeat_axis"},
+        "branch_relay_read": {"branch_twin_chain", "branch_relay_cell", "branch_source_axis",
+                              "branch_level_move", "branch_leaf", "branch_relay_same",
+                              "rpow_congr", "am_refl"},
+        "branch_relay_count": {"branch_relay_walk", "branch_relay_cell", "branch_index_level"},
+        "branch_relay_cover": {"branch_relay_cell", "branch_count", "branch_index_level",
+                               "branch_twin_total", "branch_last", "branch_relay_read",
+                               "branch_wire_select", "branch_table_test", "branch_distinct_images",
+                               "branch_size_mono"},
+        "branch_relay_unfold": {"branch_relay_walk", "branch_relay_read", "branch_relay_same",
+                                "branch_relay_cell", "branch_change"},
+        "branch_relay_triple": {"branch_twin_views", "branch_twin_extend", "branch_relay_test",
+                                "views_reverse"},
+        "branch_relay_root": {"branch_twin_multiply", "branch_relay_same", "branch_twin_transport",
+                              "branch_twin_views"},
+        "branch_relay_pair": {"branch_twin_multiply", "branch_relay_two", "branch_relay_shift",
+                              "branch_relay_test"},
+        "branch_relay_prepare": {"branch_orientation", "branch_cell", "branch_twin_members",
+                                 "branch_twin_multiply", "branch_exchange", "branch_relay_root",
+                                 "branch_relay_step", "branch_relay_pair", "views_reverse"},
+        "branch_relay_width": {"branch_relay_count", "branch_scale_encode", "rpow_count"},
+        "branch_relay_literal": {"branch_twin_cells", "branch_twin_members", "branch_cases",
+                                 "branch_relay_same", "views_reverse"},
+        "branch_relay_supply": {"branch_relay_count", "branch_relay_literal", "branch_relay_rows",
+                                "branch_relay_unfold"},
+        "branch_relay_definite": {"branch_bounds", "branch_relay_literal", "branch_cut_successor",
+                                  "rc_induct", "am_refl", "roc_next"},
+        "branch_relay_silent": {"branch_relay_cover", "branch_relay_definite"},
+        "branch_relay_stable": {"branch_relay_active", "branch_relay_literal", "branch_relay_cell",
+                                "branch_relay_same", "branch_product_congr"},
+        "branch_relay_exact": {"branch_relay_steps", "branch_relay_supply", "branch_relay_silent",
+                               "branch_relay_blank", "rpow_count"},
+        "complexity_return": {"branch_relay_cell", "branch_relay_same", "branch_relay_shift",
+                              "branch_relay_rows", "branch_relay_test", "branch_relay_step",
+                              "branch_relay_two", "branch_relay_walk", "branch_relay_steps",
+                              "branch_relay_active", "branch_relay_read", "branch_relay_count",
+                              "branch_relay_cover", "branch_relay_unfold", "branch_relay_triple",
+                              "branch_relay_root", "branch_relay_pair", "branch_relay_prepare",
+                              "branch_relay_width", "branch_relay_literal", "branch_relay_supply",
+                              "branch_relay_definite", "branch_relay_silent", "branch_relay_stable",
+                              "branch_relay_blank", "branch_relay_exact",
+                              "branch_reach_pad", "branch_reach_distance", "branch_reach_projection",
                               "branch_reach_mark", "branch_reach_cell", "branch_reach_inhabited",
                               "branch_reach_local", "branch_reach_residual", "branch_reach_certain",
                               "branch_reach_avoid", "branch_reach_late", "branch_reach_constant",
@@ -3670,6 +3771,15 @@ def validate(data, args, names):
                     "branch_reach_allowance", "branch_reach_families", "branch_reach_return"}
         require(not cone.intersection(NS + k for k in excluded),
                 "Stage lower bound uses a constructed route in " + name)
+    # Prove the number of possible rows and the minimum at the blank
+    # without using the list constructed to attain the minimum.
+    for name in ("branch_relay_step", "branch_relay_test", "branch_relay_prepare",
+                 "branch_relay_walk", "branch_relay_count", "branch_relay_cover",
+                 "branch_relay_silent"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_relay_supply", "branch_relay_exact"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Row contact bound uses a supplied list in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)

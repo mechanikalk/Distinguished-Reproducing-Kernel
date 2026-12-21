@@ -354,7 +354,12 @@ where the mathematical inputs enter.
 | Attainment | A [definite question](BranchReachJoin.lean) combines paths. [Scanning](BranchReachScan.lean) and [descent](BranchReachUpper.lean) attain [presence](BranchReachPresence.lean) and [record recovery](BranchReachExact.lean). [A single parent](BranchReachSingle.lean) can be [checked](BranchReachCheck.lean) on the input. [All tasks](BranchReachTasks.lean) use existing answer suppliers. |
 | A default candidate | [One extra observation](BranchReachExtra.lean) suffices for full recovery. [Picking within a part](BranchReachPick.lean) yields a live table even for a blank. [Omitting a part](BranchReachMake.lean) then attains [all three minima](BranchReachSharp.lean). [The reverse transfer](BranchReachDual.lean) tests a second candidate on the earlier request with a fixed answer. |
 | Varying the cut | [Each cut](BranchReachCut.lean) is recovered at the given input count. [One-question checks](BranchReachUnit.lean) force [necessary room](BranchReachNecessary.lean). Adding the [input width](BranchReachAllowance.lean) supplies the converse for [all families](BranchReachFamilies.lean). The [first half](BranchReachHalf.lean) and [full height](BranchReachFull.lean) instantiate the comparison with [opposite results](BranchReachReturn.lean). |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L7857) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| A possible middle row | A [represented hit](BranchRelayCell.lean) pins the original up to entrywise agreement. [Agreement transfers both ways](BranchRelaySame.lean). Changing the [middle](BranchRelayShift.lean) or [initial](BranchRelayRows.lean) row name preserves the possibilities. For a possible middle row, [one right contact](BranchRelayTest.lean) certifies the full match and forces [three fixed left contacts](BranchRelayTriple.lean). |
+| One square | At an active cell the [possible rows correspond to roots](BranchRelayStep.lean). There are [two classes](BranchRelayTwo.lean), and [any distinct pair](BranchRelayPair.lean) gives mutually exclusive tests. [Taking another root](BranchRelayRoot.lean) supplies the rows. [Preparation](BranchRelayPrepare.lean) derives an orientation and works for every orientation. A silent cell has no possible middle row. |
+| Repeated squares | Each live original has an [active unit-row cell](BranchRelayActive.lean). [Walks exist](BranchRelaySteps.lean) at exactly the recovered counts. At an active cell the [endpoints](BranchRelayWalk.lean) and [stage reading](BranchRelayRead.lean) give the same level. [Unfolding](BranchRelayUnfold.lean) tests the original column on the represented input. All successful endpoints agree as joint rows. |
+| Rows and readings | At height `n` the [endpoint count](BranchRelayCount.lean) is `d = 2^n` and the [width of a lossless row description](BranchRelayWidth.lean) is `n`. A [raw cell](BranchRelayLiteral.lean) and a [finite list of slots](BranchRelayDefinite.lean) have definite answers. [Covering all positive readings](BranchRelayCover.lean) needs at least `d` slots. The [endpoint list](BranchRelaySupply.lean) attains this with no false positives. |
+| Fixing an answer | For a live original, [one positive contact](BranchRelayStable.lean) chosen for that input fixes every stage. At the [blank](BranchRelayBlank.lean), fixing an answer means that missing all listed cells rules out success. This [forces the full count](BranchRelaySilent.lean) for an active cell. [One fixed list](BranchRelayExact.lean) of `d` raw slots fixes that cell on every represented input. The comparison counts slots, without pricing the preparation of a stage. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L7987) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -1612,3 +1617,33 @@ request family is supplied as a new argument to the root. The cost of
 implementing a full-row match and the identification of a universal
 computation model remain open. The finite enumeration in the regression
 tests checks the illustration independently and supplies no proof data.
+
+## What fixes a single answer after repeated squares?
+
+The starting relation is the union of the two faces already selected
+at the same unit. Both factors in each square are the same represented
+input. Possibility of a middle name is quantified over all such inputs.
+The proof derives the two possible rows before taking a particular
+input. It derives existence of an orientation and allows any orientation.
+No map choosing preferred representatives is an argument to the root.
+
+The level, count of rows and minimum width use the earlier internal
+power and counting laws. Replacing a row by a name with the same
+contacts preserves the comparison. The proof of the lower bound
+allows different columns and repetitions. It uses neither the
+endpoint list constructed for the upper bound nor a premise asserting
+the existence of a shortest list.
+
+For a fixed active output, the lower bound is for lists whose agreement
+with the blank fixes that output. The upper bound supplies one list
+working on every represented input. The positive contact preserving
+all stages on a live input may depend on that input. The result does
+not identify preparing a reading with a single primitive operation,
+or show that every possible computation must present its input in
+this form.
+
+A finite illustration in the tests uses sixteen row names in opposite
+pairs and eight translations, plus a blank. It compares entire rows,
+groups identical raw readings across columns and tries all subsets of
+these readings. This illustration supplies no proof data and makes no
+claim that a finite cycle models the full datum.
