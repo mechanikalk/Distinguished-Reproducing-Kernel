@@ -2798,6 +2798,217 @@ class Boundary(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Changed conclusion"):
                     check.validate(self.change(root, 2, changed), self.args, self.names)
 
+    def test_each_stage_is_the_union_of_its_marked_parts(self):
+        for rule in ("branch_change", "branch_identify", "branch_last", "branch_leaf",
+                     "branch_level_move", "branch_nested", "branch_sparse_native", "rpow_congr"):
+            self.check_missing_link("branch_reach_projection", rule)
+        for rule in ("branch_last", "branch_nested", "branch_twin_part"):
+            self.check_missing_link("branch_reach_mark", rule)
+        for rule in ("branch_count", "branch_pool_cell", "branch_reach_mark",
+                     "branch_reach_projection", "branch_reparent", "branch_twin_cells",
+                     "branch_twin_chain", "branch_twin_input"):
+            self.check_missing_link("branch_reach_cell", rule)
+
+    def test_earlier_questions_can_only_detect_one_fixed_part(self):
+        for rule in ("rc_add_zero", "rc_cases", "rc_distance", "roc_gap", "roc_live"):
+            self.check_missing_link("branch_reach_distance", rule)
+        for rule in ("an_group", "branch_count", "branch_index_level", "rc_null", "roc_gap"):
+            self.check_missing_link("branch_reach_inhabited", rule)
+        for rule in ("an_group", "branch_add", "branch_nested", "branch_reach_cell",
+                     "branch_reach_distance", "branch_reach_inhabited", "rpow_count", "rpow_total"):
+            self.check_missing_link("branch_reach_local", rule)
+        for rule in ("branch_twin_certain",):
+            self.check_missing_link("branch_reach_certain", rule)
+
+    def test_a_negative_prefix_leaves_a_single_common_continuation(self):
+        for rule in ("an_group", "branch_bounds", "branch_change", "branch_extend_support",
+                     "rc_add_step", "rc_add_zero", "rc_cases", "rc_injective"):
+            self.check_missing_link("branch_reach_residual", rule)
+        for rule in ("branch_count", "branch_index_level", "branch_negate", "branch_size_mono",
+                     "branch_uniform_choice", "ro_total"):
+            self.check_missing_link("branch_reach_avoid", rule)
+        for rule in ("branch_leaf", "branch_reach_avoid", "branch_reach_local",
+                     "branch_reach_residual", "branch_source_record", "branch_source_reflect"):
+            self.check_missing_link("branch_reach_late", rule)
+        for rule in ("roc_live",):
+            self.check_missing_link("branch_reach_constant", rule)
+
+    def test_lower_bounds_apply_to_adaptive_paths_in_any_order(self):
+        for rule in ("an_group", "branch_last", "branch_nested", "branch_reach_constant",
+                     "branch_reach_inhabited", "branch_reach_late", "branch_source_record",
+                     "rc_null"):
+            self.check_missing_link("branch_reach_need", rule)
+        for rule in ("an_group", "branch_count", "branch_inquiry_next", "branch_inquiry_size",
+                     "branch_last", "branch_level_move", "branch_lower", "branch_nested",
+                     "branch_prefix_order", "branch_reach_certain", "branch_reach_distance",
+                     "branch_reach_late", "branch_source_capacity", "branch_source_lower",
+                     "branch_source_record", "branch_source_reflect", "roc_next", "rpow_congr",
+                     "rpow_count", "views_self"):
+            self.check_missing_link("branch_reach_lower", rule)
+
+    def test_one_scan_covers_every_part_and_the_blank_case(self):
+        for rule in ("branch_bounds", "branch_cut_successor", "branch_inquiry_next", "rc_cases",
+                     "ro_strict"):
+            self.check_missing_link("branch_reach_pad", rule)
+        for rule in ("branch_gate", "branch_reach_certain"):
+            self.check_missing_link("branch_reach_join", rule)
+        for rule in ("an_group", "branch_add", "branch_bounds", "branch_count_row", "branch_delete",
+                     "branch_lower", "branch_reach_join", "branch_reach_mark", "branch_reach_pad",
+                     "branch_reparent", "branch_table_test", "rc_add_step", "rc_induct",
+                     "rc_injective", "rc_null", "rc_succ", "ro_strict", "roc_next", "rpow_count"):
+            self.check_missing_link("branch_reach_scan", rule)
+        for rule in ("branch_count", "branch_index_level", "branch_inquiry_next", "branch_last",
+                     "branch_nested", "branch_reach_scan", "branch_source_descend",
+                     "branch_source_labels", "branch_twin_path", "ro_strict", "rpow_count"):
+            self.check_missing_link("branch_reach_upper", rule)
+
+    def test_the_presence_and_recovery_bounds_are_attained(self):
+        for rule in ("an_group", "branch_count", "branch_index_level", "branch_nested",
+                     "branch_reach_need", "branch_reach_scan", "rc_null"):
+            self.check_missing_link("branch_reach_presence", rule)
+        for rule in ("an_group", "branch_add", "branch_count", "branch_reach_certain",
+                     "branch_reach_lower", "branch_reach_upper", "branch_source_need",
+                     "branch_twin_exact", "rpow_count"):
+            self.check_missing_link("branch_reach_exact", rule)
+
+    def test_one_question_checks_a_parent_at_any_cut(self):
+        for rule in ("an_group", "branch_bounds", "branch_last", "branch_leaf", "branch_reach_mark",
+                     "rpow_zero"):
+            self.check_missing_link("branch_reach_single", rule)
+        for rule in ("an_group", "branch_reach_join", "branch_reach_single", "rc_null"):
+            self.check_missing_link("branch_reach_check", rule)
+
+    def test_a_default_candidate_saves_exactly_one_question(self):
+        for rule in ("branch_change", "branch_last", "branch_reach_certain", "branch_reach_join",
+                     "branch_reach_single", "branch_source_capacity", "branch_source_record",
+                     "branch_sparse_domain", "rpow_total", "views_self"):
+            self.check_missing_link("branch_reach_extra", rule)
+        for rule in ("an_group", "branch_exchange", "branch_inquiry_next", "branch_leaf_row",
+                     "branch_orientation", "branch_power_cancel", "branch_reach_join",
+                     "branch_twin_part", "branch_two_halves", "rc_null", "ro_strict", "rpow_count",
+                     "rpow_induct"):
+            self.check_missing_link("branch_reach_pick", rule)
+        for rule in ("branch_last", "branch_nested", "branch_omit", "branch_reach_inhabited",
+                     "branch_reach_pick", "branch_reach_scan", "branch_reparent",
+                     "branch_table_test", "rc_injective", "rpow_count"):
+            self.check_missing_link("branch_reach_make", rule)
+        for rule in ("an_group", "branch_add", "branch_prefix_order", "branch_reach_exact",
+                     "branch_reach_extra", "branch_reach_make", "branch_reach_pad",
+                     "branch_reach_presence", "rc_add_step", "rc_null", "rc_succ", "rpow_count"):
+            self.check_missing_link("branch_reach_sharp", rule)
+
+    def test_the_bounds_cover_all_requests_and_the_reverse_transfer(self):
+        for rule in ("branch_inquiry_answers", "branch_reach_upper"):
+            self.check_missing_link("branch_reach_tasks", rule)
+        for rule in ("branch_reach_need", "branch_uniform_choice"):
+            self.check_missing_link("branch_reach_dual", rule)
+
+    def test_one_polynomial_must_cover_the_remaining_parts(self):
+        for rule in ("branch_bounds", "branch_depth_order", "branch_reach_distance",
+                     "branch_scale_widen", "ro_strict", "rpow_count", "rpow_total"):
+            self.check_missing_link("branch_reach_cut", rule)
+        for rule in ("an_group", "rc_null", "rc_succ"):
+            self.check_missing_link("branch_reach_unit", rule)
+        for rule in ("an_group", "branch_add", "branch_count", "branch_inquiry_extra",
+                     "branch_inquiry_unit", "branch_lower", "branch_reach_check",
+                     "branch_reach_cut", "branch_reach_dual", "branch_reach_extra",
+                     "branch_reach_lower", "branch_reach_need", "branch_scale_widen", "rc_null",
+                     "rc_succ", "rpow_count", "views_self"):
+            self.check_missing_link("branch_reach_necessary", rule)
+        for rule in ("an_group", "branch_add", "branch_count", "branch_inquiry_size",
+                     "branch_prefix_order", "branch_reach_pad", "branch_reach_tasks",
+                     "branch_scale_widen", "rc_succ", "roc_next", "rpow_count"):
+            self.check_missing_link("branch_reach_allowance", rule)
+        for rule in ("branch_reach_allowance", "branch_reach_necessary", "branch_reach_unit"):
+            self.check_missing_link("branch_reach_families", rule)
+
+    def test_the_first_half_and_the_entire_height_give_different_transfers(self):
+        for rule in ("branch_bounds", "branch_count", "branch_depth_order",
+                     "branch_inquiry_polynomial", "branch_inquiry_predecessor",
+                     "branch_scale_bound", "branch_scale_combine", "branch_scale_gap",
+                     "branch_scale_widen", "rc_succ", "roc_next", "rpow_add_iff", "rpow_count",
+                     "rpow_total"):
+            self.check_missing_link("branch_reach_half", rule)
+        for rule in ("an_group", "branch_bounds", "branch_reach_cut", "rc_null", "rc_succ",
+                     "ro_strict", "rpow_count", "rpow_zero"):
+            self.check_missing_link("branch_reach_full", rule)
+        for rule in ("branch_reach_allowance", "branch_reach_families", "branch_reach_full",
+                     "branch_reach_half", "branch_reach_necessary", "branch_reach_unit"):
+            self.check_missing_link("branch_reach_return", rule)
+
+    def test_all_stage_cost_conclusions_reach_the_same_root(self):
+        for rule in ("branch_reach_allowance", "branch_reach_avoid", "branch_reach_cell",
+                     "branch_reach_certain", "branch_reach_check", "branch_reach_constant",
+                     "branch_reach_cut", "branch_reach_distance", "branch_reach_dual",
+                     "branch_reach_exact", "branch_reach_extra", "branch_reach_families",
+                     "branch_reach_full", "branch_reach_half", "branch_reach_inhabited",
+                     "branch_reach_join", "branch_reach_late", "branch_reach_local",
+                     "branch_reach_lower", "branch_reach_make", "branch_reach_mark",
+                     "branch_reach_necessary", "branch_reach_need", "branch_reach_pad",
+                     "branch_reach_pick", "branch_reach_presence", "branch_reach_projection",
+                     "branch_reach_residual", "branch_reach_return", "branch_reach_scan",
+                     "branch_reach_sharp", "branch_reach_single", "branch_reach_tasks",
+                     "branch_reach_unit", "branch_reach_upper"):
+            self.check_missing_link("complexity_return", rule)
+
+    def test_stage_lower_bounds_do_not_consume_the_scanning_route(self):
+        for name in ("branch_reach_local", "branch_reach_residual", "branch_reach_late",
+                     "branch_reach_need", "branch_reach_lower", "branch_reach_half"):
+            key = check.NS + name
+            for rule in ("branch_reach_scan", "branch_reach_upper", "branch_reach_make"):
+                edges = self.data[key][3] + [check.NS + rule]
+                with self.assertRaisesRegex(ValueError, "Stage lower bound"):
+                    check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_stage_thresholds_are_conclusions_of_both_roots(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"partMark\s+d\s+R\s+b\s+F",
+                            r"throughStage\s+d\s+R\s+h\s+B",
+                            r"residue\s+b\s+H\s+F",
+                            r"stageCost\s+d\s+R\s+h\s+q\s+\(markedBit",
+                            r"stageCost\s+d\s+R\s+h\s+i\s+\(appears",
+                            r"stagedMake\s+h\s+d\s+R\s+d\s+R\s+identityTask\s+k",
+                            r"stagedDecide\s+h\s+d\s+R\s+d\s+R\s+identityTask\s+k",
+                            r"stageRoom\s+t\s+C\s+\(computed",
+                            r"stageSame\s+t\s+\(firstHalf",
+                            r"stageSame\s+t\s+everyStage"):
+                changed, count = re.subn(pattern, r"False → \g<0>", self.data[root][2], count=1)
+                self.assertEqual(count, 1, pattern)
+                with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                    check.validate(self.change(root, 2, changed), self.args, self.names)
+
+    def test_small_adaptive_routes_at_every_cut(self):
+        # Independent finite check of the group interpretation, outside the Lean tree.
+        # Each bit denotes one possible record. The last bit represents the blank.
+        from functools import lru_cache
+
+        for n in range(4):
+            parents = 1 << n
+            blank = 1 << parents
+            questions = []
+            for h in range(n + 1):
+                width = 1 << h
+                questions.extend(((1 << width) - 1) << start
+                                 for start in range(0, parents, width))
+
+                @lru_cache(None)
+                def depth(records, task):
+                    live = records & (blank - 1)
+                    if task == "presence" and (not live or not records & blank):
+                        return 0
+                    if task == "candidate" and not live & (live - 1):
+                        return 0
+                    if not records & (records - 1):
+                        return 0
+                    return 1 + min(max(depth(records & q, task), depth(records & ~q, task))
+                                   for q in questions if records & q and records & ~q)
+
+                groups = parents // width
+                actual = tuple(depth(2 * blank - 1, task)
+                               for task in ("presence", "candidate", "record"))
+                self.assertEqual(actual, (groups, groups + h - 1, groups + h), (n, h))
+
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

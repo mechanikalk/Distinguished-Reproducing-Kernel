@@ -1,4 +1,4 @@
-import BranchTwinReturn
+import BranchReachReturn
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -4847,6 +4847,32 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
          ∀ T, level m S T → twinRoute d R h (markedBit (fun F => V F T))
        let twinMake := fun d R m S V h => twinRoute d R h (candidate m S V)
        let twinDecide := fun d R m S V h => twinRoute d R h (markedBit (fun F => finds m S (V F)))
+       let partMark := fun d R b F S => finds d R (portion b S F)
+       let localTo := fun d R b A (B : ((X → X → Prop) → Prop) → Prop) =>
+         ∀ F, oneSource d R F → B F → finds b A F
+       let residue := fun b (H : (X → X → Prop) → Prop) (F : (X → X → Prop) → Prop) =>
+         ∀ A, H A → ¬ finds b A F
+       let throughStage := fun d R h B => ∃ i, within h i ∧ twinReading d R i B
+       let stageCost := fun d R h k L => delivers (oneSource d R) (throughStage d R h) k L
+       let stagedCheck := fun h d R m S V k => verification (oneSource d R) (throughStage d R h) k m S V
+       let stagedMake := fun h d R m S V k => construction (oneSource d R) (throughStage d R h) k m S V
+       let stagedDecide := fun h d R m S V k => decision (oneSource d R) (throughStage d R h) k m S V
+       let allowedStage := fun t (C : X → X → Prop) d h =>
+         (SameRow Q h o ∨ C d h) ∧ ∀ n, rpow_at Q e o t n d → within n h
+       let usingStage := fun t C (H : X → X → (X → X → Prop) → X → (X → X → Prop) →
+           (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop)) → X → Prop) d R m S V k =>
+         ∃ h, allowedStage t C d h ∧ H h d R m S V k
+       let stageRoom := fun t C L =>
+         ∃ B, generated L B ∧ ∀ n d, rpow_at Q e o t n d →
+           ∃ k u j q h b, rc_count Q e o k ∧ rc_count Q e o u ∧ B n k u ∧
+             allowedStage t C d h ∧ rpow_at Q e o t j q ∧ rpow_at Q e o t h b ∧
+             IntrinsicSum Q j h n ∧ ¬ ro_less Q e o k q
+       let stageSame := fun t C L => ∀ P,
+         atScale t L P (usingStage t C stagedCheck) ↔ atScale t L P (usingStage t C stagedMake)
+       let unitStage := fun t C (_ d : X) (U : X → X → Prop) (_ m : X) (S : X → X → Prop) V => usingStage t C stagedCheck d U m S V e
+       let firstHalf := fun t d h => ∀ n j, rpow_at Q e o t n d → rc_count Q e o j →
+         IntrinsicSum Q j h n → ¬ ro_less Q e o j h
+       let everyStage := fun (_ _ : X) => Q e e
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -6785,7 +6811,154 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
             ¬ atScale t (computed (contactSize t R)) P matchDecide ∧
             works t P (byDepth twinCheck) (baseBudget (contactSize t R)) ∧
             works t P (byDepth twinMake) (baseBudget (contactSize t R)) ∧
-            works t P (byDepth twinDecide) (baseBudget (contactSize t R)))) ∧
+            works t P (byDepth twinDecide) (baseBudget (contactSize t R))) ∧
+       (∀ C J i j, rc_count Q e o i → rc_count Q e o j → ¬ ro_less Q e o j i →
+          ∀ V, inquiries C J i V → inquiries C J j V) ∧
+       (∀ h i, rc_count Q e o h → within h i → ∃ a, rc_count Q e o a ∧ IntrinsicSum Q a i h) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ F, oneSource d R F →
+              equal (atStage t h (raw d R F)) (raw q R (partMark d R b F))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ S, level q R S →
+              twinReading d R h (fun F => finds b S F) ∧
+              (∀ F, partMark d R b F S ↔ finds b S F)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ B, twinReading d R h B →
+              (∀ F, oneSource d R F → ¬ B F) ∨
+              ∃ S, level q R S ∧ ∀ F, oneSource d R F → (B F ↔ finds b S F)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∃ A, level d R A) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ B, throughStage d R h B →
+              ∃ A, level q R A ∧ localTo d R b A B) ∧
+       (∀ d R q b J, (∀ B, J B → ∃ A, level q R A ∧ localTo d R b A B) →
+          ∀ i V, inquiries (oneSource d R) J i V →
+            ∀ p h, rc_count Q e o p → rc_count Q e o h → IntrinsicSum Q h p i →
+              ∃ H k W, binary q R H ∧ (∀ A, H A → level q R A) ∧ rc_count Q e o k ∧
+                ¬ ro_less Q e o p k ∧ indexed k H ∧ inquiries (oneSource d R) J h W ∧
+                ∀ F, oneSource d R F → residue b H F → equal (V F) (W F)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h B, throughStage d R h B → respectsMarks d R B) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ H, binary d R H → ∀ k p, rc_count Q e o k → rc_count Q e o p →
+            ¬ ro_less Q e o p k → indexed k H → ro_less Q e o p d →
+              ∃ A, level d R A ∧ ¬ H A) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ i V, inquiries (oneSource d R) (throughStage d R h) i V →
+              ∀ p l, rc_count Q e o p → rc_count Q e o l → IntrinsicSum Q l p i → ro_less Q e o p q →
+                ∃ A W, level q R A ∧ inquiries (oneSource d R) (throughStage d R h) l W ∧
+                  ∀ U, contactRecords b A U →
+                    equal (V (fun T => contact T U)) (W (fun T => contact T U))) ∧
+       (∀ C J V, inquiries C J o V → ∀ F G, equal (V F) (V G)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ i, rc_count Q e o i → stageCost d R h i (markedBit (finds d R)) →
+              ¬ ro_less Q e o i q) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ i, rc_count Q e o i → stageCost d R h i (appears d R) →
+              ∀ z, IntrinsicSum Q h q z → ¬ ro_less Q e o i z) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h i j B (L : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop),
+            rc_count Q e o i → IntrinsicSum Q i e j → throughStage d R h B →
+            stageCost d R h i (fun F T => B F → L F T) →
+            stageCost d R h i (fun F T => ¬ B F → L F T) →
+            stageCost d R h j L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ k l, rc_count Q e o k → rc_count Q e o l →
+              ∀ H, indexed k H → (∀ A, H A → level q R A) → ∀ i, IntrinsicSum Q l k i →
+                ∀ L : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop,
+                  (∀ A, H A → stageCost d R h l (fun F T => finds b A F → L F T)) →
+                  stageCost d R h l (fun F T => residue b H F → L F T) →
+                  stageCost d R h i L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ i, IntrinsicSum Q h q i →
+              ∀ L, labelsHere d R L → stageCost d R h i L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → stageCost d R h q (markedBit (finds d R)) ∧
+              ∀ i, rc_count Q e o i → stageCost d R h i (markedBit (finds d R)) → ¬ ro_less Q e o i q) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ i, IntrinsicSum Q h q i →
+              (∀ L, labelsHere d R L ↔ stageCost d R h i L) ∧
+              stageCost d R h i (appears d R) ∧
+              ∀ k, rc_count Q e o k → stageCost d R h k (appears d R) → ¬ ro_less Q e o k i) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h, rc_count Q e o h → ∀ A, level d R A →
+            throughStage d R h (fun F => F A)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h, rc_count Q e o h →
+            legal d R d R identityTask ∧ stagedCheck h d R d R identityTask e) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ i, IntrinsicSum Q h q i → tasks t d R (fun m S V =>
+              stagedCheck h d R m S V i ∧ stagedMake h d R m S V i ∧ stagedDecide h d R m S V i)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h i z, rc_count Q e o h → rc_count Q e o i →
+            IntrinsicSum Q i e z → stagedMake h d R d R identityTask i →
+              stageCost d R h z (appears d R)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h b, rpow_at Q e o t h b →
+            ∀ A, SameViews Q A → (∀ U, level b A U → level d R U) →
+              stageCost d R h h (fun F T => level d R T ∧ (finds b A F → F T))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ p i, rc_count Q e o p → IntrinsicSum Q p e q → IntrinsicSum Q h p i →
+              stagedMake h d R d R identityTask i) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ p i z, rc_count Q e o p → IntrinsicSum Q p e q → IntrinsicSum Q h p i →
+              IntrinsicSum Q h q z → ∀ k, rc_count Q e o k →
+                (stagedMake h d R d R identityTask k ↔ ¬ ro_less Q e o k i) ∧
+                (stagedDecide h d R d R identityTask k ↔ ¬ ro_less Q e o k q) ∧
+                (stageCost d R h k (appears d R) ↔ ¬ ro_less Q e o k z)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ A B, ¬ equal A B → level t Q B → ∀ i, rc_count Q e o i →
+              stagedCheck h d R t Q (extraTask d R A) i → ¬ ro_less Q e o i q) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ C,
+          allowedStage t C d o ∧
+          (∀ h, within n h → C d h → allowedStage t C d h) ∧
+          ∀ h, allowedStage t C d h → ∃ j q b,
+            rpow_at Q e o t j q ∧ rpow_at Q e o t h b ∧ IntrinsicSum Q j h n) ∧
+       (∀ t C L, atScale t L (unitStage t C) (usingStage t C stagedCheck)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ C L,
+          (atScale t L (unitStage t C) (usingStage t C stagedMake) → stageRoom t C L) ∧
+          (atScale t L (unitStage t C) (usingStage t C stagedDecide) → stageRoom t C L) ∧
+          (passesTo t L (usingStage t C stagedMake) (usingStage t C stagedCheck) → stageRoom t C L)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ C R, SameViews Q R →
+          stageRoom t C (computed (contactSize t R)) →
+          ∀ P, atScale t (computed (contactSize t R)) P (usingStage t C stagedCheck) ∧
+            atScale t (computed (contactSize t R)) P (usingStage t C stagedMake) ∧
+            atScale t (computed (contactSize t R)) P (usingStage t C stagedDecide)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ C R, SameViews Q R →
+          (passesTo t (computed (contactSize t R)) (usingStage t C stagedCheck) (usingStage t C stagedMake) ↔
+            stageRoom t C (computed (contactSize t R))) ∧
+          (passesTo t (computed (contactSize t R)) (usingStage t C stagedCheck) (usingStage t C stagedDecide) ↔
+            stageRoom t C (computed (contactSize t R))) ∧
+          (passesTo t (computed (contactSize t R)) (usingStage t C stagedMake) (usingStage t C stagedCheck) ↔
+            stageRoom t C (computed (contactSize t R))) ∧
+          (stageSame t C (computed (contactSize t R)) ↔ stageRoom t C (computed (contactSize t R)))) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R →
+          ¬ stageRoom t (firstHalf t) (computed (contactSize t R))) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ L, stageRoom t everyStage L) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R →
+          (∃ P, atScale t (computed (contactSize t R)) P (usingStage t (firstHalf t) stagedCheck) ∧
+            ¬ atScale t (computed (contactSize t R)) P (usingStage t (firstHalf t) stagedMake) ∧
+            ¬ atScale t (computed (contactSize t R)) P (usingStage t (firstHalf t) stagedDecide)) ∧
+          (¬ stageSame t (firstHalf t) (computed (contactSize t R))) ∧
+          stageSame t everyStage (computed (contactSize t R)) ∧
+          ∀ P, atScale t (computed (contactSize t R)) P (usingStage t everyStage stagedCheck) ∧
+            atScale t (computed (contactSize t R)) P (usingStage t everyStage stagedMake) ∧
+            atScale t (computed (contactSize t R)) P (usingStage t everyStage stagedDecide))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧
@@ -7641,7 +7814,42 @@ theorem complexity_return (given : (∃ x y, Q x y) ∧
       branch_twin_half w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_twin_tasks w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
       branch_twin_families w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
-      branch_twin_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
+      branch_twin_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_pad w,
+      branch_reach_distance w,
+      branch_reach_projection w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_mark w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_cell w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_inhabited w ee,
+      branch_reach_local w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_residual w ee,
+      branch_reach_certain w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_avoid w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_late w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_constant w,
+      branch_reach_need w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_lower w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_join w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_scan w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_upper w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_presence w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_exact w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_single w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_check w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_tasks w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_extra w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_pick w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_make w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_sharp w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_dual w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_cut w,
+      branch_reach_unit w _,
+      branch_reach_necessary w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_allowance w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_families w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_half w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first,
+      branch_reach_full w ee,
+      branch_reach_return w ee faces.1 faces.2.2.1 faces.2.2.2 (hs_face_order sol).1 first⟩,
     fun _ => branch_match w ee,fun _ => branch_through w.1,branch_examples w ee⟩
 
 /-- Nonvacuity by returning from the predecessor's closed example to
@@ -12472,6 +12680,32 @@ theorem complexity_model :
          ∀ T, level m S T → twinRoute d R h (markedBit (fun F => V F T))
        let twinMake := fun d R m S V h => twinRoute d R h (candidate m S V)
        let twinDecide := fun d R m S V h => twinRoute d R h (markedBit (fun F => finds m S (V F)))
+       let partMark := fun d R b F S => finds d R (portion b S F)
+       let localTo := fun d R b A (B : ((X → X → Prop) → Prop) → Prop) =>
+         ∀ F, oneSource d R F → B F → finds b A F
+       let residue := fun b (H : (X → X → Prop) → Prop) (F : (X → X → Prop) → Prop) =>
+         ∀ A, H A → ¬ finds b A F
+       let throughStage := fun d R h B => ∃ i, within h i ∧ twinReading d R i B
+       let stageCost := fun d R h k L => delivers (oneSource d R) (throughStage d R h) k L
+       let stagedCheck := fun h d R m S V k => verification (oneSource d R) (throughStage d R h) k m S V
+       let stagedMake := fun h d R m S V k => construction (oneSource d R) (throughStage d R h) k m S V
+       let stagedDecide := fun h d R m S V k => decision (oneSource d R) (throughStage d R h) k m S V
+       let allowedStage := fun t (C : X → X → Prop) d h =>
+         (SameRow Q h o ∨ C d h) ∧ ∀ n, rpow_at Q e o t n d → within n h
+       let usingStage := fun t C (H : X → X → (X → X → Prop) → X → (X → X → Prop) →
+           (((X → X → Prop) → Prop) → ((X → X → Prop) → Prop)) → X → Prop) d R m S V k =>
+         ∃ h, allowedStage t C d h ∧ H h d R m S V k
+       let stageRoom := fun t C L =>
+         ∃ B, generated L B ∧ ∀ n d, rpow_at Q e o t n d →
+           ∃ k u j q h b, rc_count Q e o k ∧ rc_count Q e o u ∧ B n k u ∧
+             allowedStage t C d h ∧ rpow_at Q e o t j q ∧ rpow_at Q e o t h b ∧
+             IntrinsicSum Q j h n ∧ ¬ ro_less Q e o k q
+       let stageSame := fun t C L => ∀ P,
+         atScale t L P (usingStage t C stagedCheck) ↔ atScale t L P (usingStage t C stagedMake)
+       let unitStage := fun t C (_ d : X) (U : X → X → Prop) (_ m : X) (S : X → X → Prop) V => usingStage t C stagedCheck d U m S V e
+       let firstHalf := fun t d h => ∀ n j, rpow_at Q e o t n d → rc_count Q e o j →
+         IntrinsicSum Q j h n → ¬ ro_less Q e o j h
+       let everyStage := fun (_ _ : X) => Q e e
        (∀ lift, orients lift → ∀ b c, rc_count Q e o b → IntrinsicSum Q b b c →
           (∀ U, level c Q U → level b Q (ReadThrough Q U U) ∧
             (lastBit lift U ∨ ¬ lastBit lift U)) ∧
@@ -14410,7 +14644,154 @@ theorem complexity_model :
             ¬ atScale t (computed (contactSize t R)) P matchDecide ∧
             works t P (byDepth twinCheck) (baseBudget (contactSize t R)) ∧
             works t P (byDepth twinMake) (baseBudget (contactSize t R)) ∧
-            works t P (byDepth twinDecide) (baseBudget (contactSize t R)))) ∧
+            works t P (byDepth twinDecide) (baseBudget (contactSize t R))) ∧
+       (∀ C J i j, rc_count Q e o i → rc_count Q e o j → ¬ ro_less Q e o j i →
+          ∀ V, inquiries C J i V → inquiries C J j V) ∧
+       (∀ h i, rc_count Q e o h → within h i → ∃ a, rc_count Q e o a ∧ IntrinsicSum Q a i h) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ F, oneSource d R F →
+              equal (atStage t h (raw d R F)) (raw q R (partMark d R b F))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ S, level q R S →
+              twinReading d R h (fun F => finds b S F) ∧
+              (∀ F, partMark d R b F S ↔ finds b S F)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ B, twinReading d R h B →
+              (∀ F, oneSource d R F → ¬ B F) ∨
+              ∃ S, level q R S ∧ ∀ F, oneSource d R F → (B F ↔ finds b S F)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∃ A, level d R A) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ B, throughStage d R h B →
+              ∃ A, level q R A ∧ localTo d R b A B) ∧
+       (∀ d R q b J, (∀ B, J B → ∃ A, level q R A ∧ localTo d R b A B) →
+          ∀ i V, inquiries (oneSource d R) J i V →
+            ∀ p h, rc_count Q e o p → rc_count Q e o h → IntrinsicSum Q h p i →
+              ∃ H k W, binary q R H ∧ (∀ A, H A → level q R A) ∧ rc_count Q e o k ∧
+                ¬ ro_less Q e o p k ∧ indexed k H ∧ inquiries (oneSource d R) J h W ∧
+                ∀ F, oneSource d R F → residue b H F → equal (V F) (W F)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h B, throughStage d R h B → respectsMarks d R B) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ H, binary d R H → ∀ k p, rc_count Q e o k → rc_count Q e o p →
+            ¬ ro_less Q e o p k → indexed k H → ro_less Q e o p d →
+              ∃ A, level d R A ∧ ¬ H A) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ i V, inquiries (oneSource d R) (throughStage d R h) i V →
+              ∀ p l, rc_count Q e o p → rc_count Q e o l → IntrinsicSum Q l p i → ro_less Q e o p q →
+                ∃ A W, level q R A ∧ inquiries (oneSource d R) (throughStage d R h) l W ∧
+                  ∀ U, contactRecords b A U →
+                    equal (V (fun T => contact T U)) (W (fun T => contact T U))) ∧
+       (∀ C J V, inquiries C J o V → ∀ F G, equal (V F) (V G)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ i, rc_count Q e o i → stageCost d R h i (markedBit (finds d R)) →
+              ¬ ro_less Q e o i q) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ i, rc_count Q e o i → stageCost d R h i (appears d R) →
+              ∀ z, IntrinsicSum Q h q z → ¬ ro_less Q e o i z) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h i j B (L : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop),
+            rc_count Q e o i → IntrinsicSum Q i e j → throughStage d R h B →
+            stageCost d R h i (fun F T => B F → L F T) →
+            stageCost d R h i (fun F T => ¬ B F → L F T) →
+            stageCost d R h j L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ k l, rc_count Q e o k → rc_count Q e o l →
+              ∀ H, indexed k H → (∀ A, H A → level q R A) → ∀ i, IntrinsicSum Q l k i →
+                ∀ L : ((X → X → Prop) → Prop) → (X → X → Prop) → Prop,
+                  (∀ A, H A → stageCost d R h l (fun F T => finds b A F → L F T)) →
+                  stageCost d R h l (fun F T => residue b H F → L F T) →
+                  stageCost d R h i L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ i, IntrinsicSum Q h q i →
+              ∀ L, labelsHere d R L → stageCost d R h i L) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → stageCost d R h q (markedBit (finds d R)) ∧
+              ∀ i, rc_count Q e o i → stageCost d R h i (markedBit (finds d R)) → ¬ ro_less Q e o i q) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ i, IntrinsicSum Q h q i →
+              (∀ L, labelsHere d R L ↔ stageCost d R h i L) ∧
+              stageCost d R h i (appears d R) ∧
+              ∀ k, rc_count Q e o k → stageCost d R h k (appears d R) → ¬ ro_less Q e o k i) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h, rc_count Q e o h → ∀ A, level d R A →
+            throughStage d R h (fun F => F A)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h, rc_count Q e o h →
+            legal d R d R identityTask ∧ stagedCheck h d R d R identityTask e) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ i, IntrinsicSum Q h q i → tasks t d R (fun m S V =>
+              stagedCheck h d R m S V i ∧ stagedMake h d R m S V i ∧ stagedDecide h d R m S V i)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h i z, rc_count Q e o h → rc_count Q e o i →
+            IntrinsicSum Q i e z → stagedMake h d R d R identityTask i →
+              stageCost d R h z (appears d R)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ h b, rpow_at Q e o t h b →
+            ∀ A, SameViews Q A → (∀ U, level b A U → level d R U) →
+              stageCost d R h h (fun F T => level d R T ∧ (finds b A F → F T))) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ p i, rc_count Q e o p → IntrinsicSum Q p e q → IntrinsicSum Q h p i →
+              stagedMake h d R d R identityTask i) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ p i z, rc_count Q e o p → IntrinsicSum Q p e q → IntrinsicSum Q h p i →
+              IntrinsicSum Q h q z → ∀ k, rc_count Q e o k →
+                (stagedMake h d R d R identityTask k ↔ ¬ ro_less Q e o k i) ∧
+                (stagedDecide h d R d R identityTask k ↔ ¬ ro_less Q e o k q) ∧
+                (stageCost d R h k (appears d R) ↔ ¬ ro_less Q e o k z)) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d →
+          ∀ R, SameViews Q R → ∀ j q h b,
+            rpow_at Q e o t j q → rpow_at Q e o t h b → IntrinsicSum Q j h n → ∀ A B, ¬ equal A B → level t Q B → ∀ i, rc_count Q e o i →
+              stagedCheck h d R t Q (extraTask d R A) i → ¬ ro_less Q e o i q) ∧
+       (∀ t n d, IntrinsicSum Q e e t → rpow_at Q e o t n d → ∀ C,
+          allowedStage t C d o ∧
+          (∀ h, within n h → C d h → allowedStage t C d h) ∧
+          ∀ h, allowedStage t C d h → ∃ j q b,
+            rpow_at Q e o t j q ∧ rpow_at Q e o t h b ∧ IntrinsicSum Q j h n) ∧
+       (∀ t C L, atScale t L (unitStage t C) (usingStage t C stagedCheck)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ C L,
+          (atScale t L (unitStage t C) (usingStage t C stagedMake) → stageRoom t C L) ∧
+          (atScale t L (unitStage t C) (usingStage t C stagedDecide) → stageRoom t C L) ∧
+          (passesTo t L (usingStage t C stagedMake) (usingStage t C stagedCheck) → stageRoom t C L)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ C R, SameViews Q R →
+          stageRoom t C (computed (contactSize t R)) →
+          ∀ P, atScale t (computed (contactSize t R)) P (usingStage t C stagedCheck) ∧
+            atScale t (computed (contactSize t R)) P (usingStage t C stagedMake) ∧
+            atScale t (computed (contactSize t R)) P (usingStage t C stagedDecide)) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ C R, SameViews Q R →
+          (passesTo t (computed (contactSize t R)) (usingStage t C stagedCheck) (usingStage t C stagedMake) ↔
+            stageRoom t C (computed (contactSize t R))) ∧
+          (passesTo t (computed (contactSize t R)) (usingStage t C stagedCheck) (usingStage t C stagedDecide) ↔
+            stageRoom t C (computed (contactSize t R))) ∧
+          (passesTo t (computed (contactSize t R)) (usingStage t C stagedMake) (usingStage t C stagedCheck) ↔
+            stageRoom t C (computed (contactSize t R))) ∧
+          (stageSame t C (computed (contactSize t R)) ↔ stageRoom t C (computed (contactSize t R)))) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R →
+          ¬ stageRoom t (firstHalf t) (computed (contactSize t R))) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ L, stageRoom t everyStage L) ∧
+       (∀ t, IntrinsicSum Q e e t → ∀ R, SameViews Q R →
+          (∃ P, atScale t (computed (contactSize t R)) P (usingStage t (firstHalf t) stagedCheck) ∧
+            ¬ atScale t (computed (contactSize t R)) P (usingStage t (firstHalf t) stagedMake) ∧
+            ¬ atScale t (computed (contactSize t R)) P (usingStage t (firstHalf t) stagedDecide)) ∧
+          (¬ stageSame t (firstHalf t) (computed (contactSize t R))) ∧
+          stageSame t everyStage (computed (contactSize t R)) ∧
+          ∀ P, atScale t (computed (contactSize t R)) P (usingStage t everyStage stagedCheck) ∧
+            atScale t (computed (contactSize t R)) P (usingStage t everyStage stagedMake) ∧
+            atScale t (computed (contactSize t R)) P (usingStage t everyStage stagedDecide))) ∧
       (∀ R, SameViews Q R → ∀ x,
         ((∀ i, ¬ R x i) ∧ (∀ y, (∀ i, R x i ↔ Q y i) ↔ Origin Q y)) ∨
         ((∃ s, R x s) ∧

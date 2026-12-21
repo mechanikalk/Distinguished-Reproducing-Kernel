@@ -268,7 +268,19 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchTwinTotal", "BranchTwinHeight", "BranchTwinCertain",
     "BranchTwinForget", "BranchTwinExact", "BranchTwinPart",
     "BranchTwinHalf", "BranchTwinTasks", "BranchTwinFamilies",
-    "BranchTwinReturn", "BranchReturn")]
+    "BranchTwinReturn",
+    "BranchReachPad", "BranchReachDistance", "BranchReachProjection",
+    "BranchReachMark", "BranchReachCell", "BranchReachInhabited",
+    "BranchReachLocal", "BranchReachResidual", "BranchReachCertain",
+    "BranchReachAvoid", "BranchReachLate", "BranchReachConstant",
+    "BranchReachNeed", "BranchReachLower", "BranchReachJoin",
+    "BranchReachScan", "BranchReachUpper", "BranchReachPresence",
+    "BranchReachExact", "BranchReachSingle", "BranchReachCheck",
+    "BranchReachTasks", "BranchReachExtra", "BranchReachPick",
+    "BranchReachMake", "BranchReachSharp", "BranchReachDual",
+    "BranchReachCut", "BranchReachUnit", "BranchReachNecessary",
+    "BranchReachAllowance", "BranchReachFamilies", "BranchReachHalf",
+    "BranchReachFull", "BranchReachReturn", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -531,6 +543,18 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_twin_forget", "branch_twin_exact", "branch_twin_part",
           "branch_twin_half", "branch_twin_tasks", "branch_twin_families",
           "branch_twin_return",
+          "branch_reach_pad", "branch_reach_distance", "branch_reach_projection",
+          "branch_reach_mark", "branch_reach_cell", "branch_reach_inhabited",
+          "branch_reach_local", "branch_reach_residual", "branch_reach_certain",
+          "branch_reach_avoid", "branch_reach_late", "branch_reach_constant",
+          "branch_reach_need", "branch_reach_lower", "branch_reach_join",
+          "branch_reach_scan", "branch_reach_upper", "branch_reach_presence",
+          "branch_reach_exact", "branch_reach_single", "branch_reach_check",
+          "branch_reach_tasks", "branch_reach_extra", "branch_reach_pick",
+          "branch_reach_make", "branch_reach_sharp", "branch_reach_dual",
+          "branch_reach_cut", "branch_reach_unit", "branch_reach_necessary",
+          "branch_reach_allowance", "branch_reach_families", "branch_reach_half",
+          "branch_reach_full", "branch_reach_return",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -545,8 +569,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "32bf01ce1b826c6f5067e12bf80957cf7830fe3e64d64d05953b3abf81a838c9",
-    MODEL: "1f1e201cdc0963ed0f11de6092795b2d264032ffb454c8e786830894aa52f449",
+    ENTRY: "7d859b6dd1493adcbc982963b99355c64acdfc7d6cfa8b14f0e0c66083a6afca",
+    MODEL: "69dd85806020d5e62b05cef6b1308d77f47756f7eb2e0fdef0d309cdea80c7cb",
 }
 
 
@@ -1119,7 +1143,42 @@ def driver(stage):
             n == `{NS}branch_twin_half ||
             n == `{NS}branch_twin_tasks ||
             n == `{NS}branch_twin_families ||
-            n == `{NS}branch_twin_return then
+            n == `{NS}branch_twin_return ||
+            n == `{NS}branch_reach_pad ||
+            n == `{NS}branch_reach_distance ||
+            n == `{NS}branch_reach_projection ||
+            n == `{NS}branch_reach_mark ||
+            n == `{NS}branch_reach_cell ||
+            n == `{NS}branch_reach_inhabited ||
+            n == `{NS}branch_reach_local ||
+            n == `{NS}branch_reach_residual ||
+            n == `{NS}branch_reach_certain ||
+            n == `{NS}branch_reach_avoid ||
+            n == `{NS}branch_reach_late ||
+            n == `{NS}branch_reach_constant ||
+            n == `{NS}branch_reach_need ||
+            n == `{NS}branch_reach_lower ||
+            n == `{NS}branch_reach_join ||
+            n == `{NS}branch_reach_scan ||
+            n == `{NS}branch_reach_upper ||
+            n == `{NS}branch_reach_presence ||
+            n == `{NS}branch_reach_exact ||
+            n == `{NS}branch_reach_single ||
+            n == `{NS}branch_reach_check ||
+            n == `{NS}branch_reach_tasks ||
+            n == `{NS}branch_reach_extra ||
+            n == `{NS}branch_reach_pick ||
+            n == `{NS}branch_reach_make ||
+            n == `{NS}branch_reach_sharp ||
+            n == `{NS}branch_reach_dual ||
+            n == `{NS}branch_reach_cut ||
+            n == `{NS}branch_reach_unit ||
+            n == `{NS}branch_reach_necessary ||
+            n == `{NS}branch_reach_allowance ||
+            n == `{NS}branch_reach_families ||
+            n == `{NS}branch_reach_half ||
+            n == `{NS}branch_reach_full ||
+            n == `{NS}branch_reach_return then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -2722,7 +2781,120 @@ def validate(data, args, names):
         "branch_twin_return": {"branch_sparse_native", "branch_twin_input", "branch_identify",
                                "branch_twin_reference", "branch_twin_exact", "branch_inquiry_size",
                                "branch_twin_tasks", "branch_match_families", "branch_twin_families"},
-        "complexity_return": {"branch_twin_triple", "branch_twin_force", "branch_twin_include",
+        "branch_reach_pad": {"branch_inquiry_next", "branch_bounds", "branch_cut_successor",
+                             "rc_cases", "ro_strict"},
+        "branch_reach_distance": {"rc_distance", "rc_cases", "rc_add_zero",
+                                  "roc_gap", "roc_live"},
+        "branch_reach_projection": {"branch_nested", "branch_sparse_native", "branch_level_move",
+                                    "branch_identify", "branch_last", "branch_change",
+                                    "branch_leaf", "rpow_congr"},
+        "branch_reach_mark": {"branch_nested", "branch_twin_part", "branch_last"},
+        "branch_reach_cell": {"branch_twin_cells", "branch_twin_chain", "branch_twin_input",
+                              "branch_reach_projection", "branch_pool_cell", "branch_count",
+                              "branch_reparent", "branch_reach_mark"},
+        "branch_reach_inhabited": {"branch_index_level", "branch_count", "roc_gap",
+                                   "rc_null", "an_group"},
+        "branch_reach_local": {"branch_reach_distance", "branch_add", "rpow_total",
+                               "branch_reach_cell", "branch_reach_inhabited", "branch_nested",
+                               "rpow_count", "an_group"},
+        "branch_reach_residual": {"branch_bounds", "branch_extend_support", "branch_change",
+                                  "rc_cases", "rc_add_zero", "an_group",
+                                  "rc_injective", "rc_add_step"},
+        "branch_reach_certain": {"branch_twin_certain"},
+        "branch_reach_avoid": {"branch_uniform_choice", "branch_negate", "branch_size_mono",
+                               "branch_count", "branch_index_level", "ro_total"},
+        "branch_reach_late": {"branch_reach_local", "branch_reach_residual", "branch_reach_avoid",
+                              "branch_source_reflect", "branch_source_record", "branch_leaf"},
+        "branch_reach_constant": {"roc_live"},
+        "branch_reach_need": {"branch_reach_late", "branch_reach_inhabited", "branch_last",
+                              "branch_nested", "branch_source_record", "branch_reach_constant",
+                              "an_group", "rc_null"},
+        "branch_reach_lower": {"branch_reach_certain", "branch_inquiry_next", "branch_source_lower",
+                               "branch_lower", "branch_reach_distance", "branch_prefix_order",
+                               "branch_count", "branch_reach_late", "branch_source_capacity",
+                               "branch_inquiry_size", "branch_last", "branch_level_move",
+                               "branch_nested", "branch_source_reflect", "branch_source_record",
+                               "an_group", "rpow_count", "views_self",
+                               "rpow_congr", "roc_next"},
+        "branch_reach_join": {"branch_gate", "branch_reach_certain"},
+        "branch_reach_scan": {"branch_reach_pad", "branch_add", "branch_lower",
+                              "branch_bounds", "branch_count_row", "branch_delete",
+                              "branch_reach_mark", "branch_reach_join", "branch_table_test",
+                              "branch_reparent", "rc_induct", "rc_null",
+                              "rc_succ", "roc_next", "an_group",
+                              "rpow_count", "ro_strict", "rc_add_step",
+                              "rc_injective"},
+        "branch_reach_upper": {"branch_source_labels", "branch_reach_scan", "branch_count",
+                               "branch_index_level", "branch_nested", "branch_source_descend",
+                               "branch_last", "branch_twin_path", "branch_inquiry_next",
+                               "rpow_count", "ro_strict"},
+        "branch_reach_presence": {"branch_reach_need", "branch_reach_scan", "branch_count",
+                                  "branch_index_level", "branch_nested", "rc_null",
+                                  "an_group"},
+        "branch_reach_exact": {"branch_add", "branch_count", "branch_reach_certain",
+                               "branch_reach_upper", "branch_twin_exact", "branch_source_need",
+                               "branch_reach_lower", "rpow_count", "an_group"},
+        "branch_reach_single": {"branch_reach_mark", "branch_leaf", "branch_last",
+                                "branch_bounds", "rpow_zero", "an_group"},
+        "branch_reach_check": {"branch_reach_single", "branch_reach_join", "rc_null",
+                               "an_group"},
+        "branch_reach_tasks": {"branch_reach_upper", "branch_inquiry_answers"},
+        "branch_reach_extra": {"branch_sparse_domain", "branch_reach_single", "branch_last",
+                               "branch_source_record", "branch_reach_join", "branch_change",
+                               "branch_reach_certain", "rpow_total", "branch_source_capacity",
+                               "views_self"},
+        "branch_reach_pick": {"branch_leaf_row", "branch_inquiry_next", "branch_orientation",
+                              "branch_exchange", "branch_two_halves", "branch_power_cancel",
+                              "branch_twin_part", "branch_reach_join", "rpow_induct",
+                              "ro_strict", "rc_null", "rpow_count",
+                              "an_group"},
+        "branch_reach_make": {"branch_reach_inhabited", "branch_omit", "branch_reach_pick",
+                              "branch_last", "branch_nested", "branch_reach_scan",
+                              "branch_table_test", "branch_reparent", "rc_injective",
+                              "rpow_count"},
+        "branch_reach_sharp": {"branch_add", "branch_reach_pad", "branch_reach_exact",
+                               "branch_reach_presence", "branch_reach_make", "branch_reach_extra",
+                               "branch_prefix_order", "rpow_count", "rc_succ",
+                               "rc_add_step", "an_group", "rc_null"},
+        "branch_reach_dual": {"branch_reach_need", "branch_uniform_choice"},
+        "branch_reach_cut": {"branch_bounds", "branch_depth_order", "branch_scale_widen",
+                             "branch_reach_distance", "rpow_total", "rpow_count",
+                             "ro_strict"},
+        "branch_reach_unit": {"rc_succ", "rc_null", "an_group"},
+        "branch_reach_necessary": {"branch_reach_check", "branch_reach_cut", "branch_reach_extra",
+                                   "branch_reach_lower", "branch_count", "branch_lower",
+                                   "branch_scale_widen", "branch_add", "branch_reach_need",
+                                   "branch_inquiry_unit", "branch_inquiry_extra", "branch_reach_dual",
+                                   "rc_succ", "rc_null", "an_group",
+                                   "views_self", "rpow_count"},
+        "branch_reach_allowance": {"branch_count", "branch_add", "branch_prefix_order",
+                                   "branch_scale_widen", "branch_inquiry_size", "branch_reach_pad",
+                                   "branch_reach_tasks", "an_group", "rpow_count",
+                                   "rc_succ", "roc_next"},
+        "branch_reach_families": {"branch_reach_necessary", "branch_reach_allowance", "branch_reach_unit"},
+        "branch_reach_half": {"branch_inquiry_polynomial", "branch_scale_bound", "branch_scale_widen",
+                              "branch_scale_combine", "branch_scale_gap", "rpow_total",
+                              "branch_inquiry_predecessor", "branch_bounds", "branch_count",
+                              "branch_depth_order", "rpow_count", "rpow_add_iff",
+                              "rc_succ", "roc_next"},
+        "branch_reach_full": {"branch_reach_cut", "branch_bounds", "rc_succ",
+                              "rc_null", "an_group", "rpow_count",
+                              "rpow_zero", "ro_strict"},
+        "branch_reach_return": {"branch_reach_unit", "branch_reach_half", "branch_reach_families",
+                                "branch_reach_full", "branch_reach_necessary", "branch_reach_allowance"},
+        "complexity_return": {"branch_reach_pad", "branch_reach_distance", "branch_reach_projection",
+                              "branch_reach_mark", "branch_reach_cell", "branch_reach_inhabited",
+                              "branch_reach_local", "branch_reach_residual", "branch_reach_certain",
+                              "branch_reach_avoid", "branch_reach_late", "branch_reach_constant",
+                              "branch_reach_need", "branch_reach_lower", "branch_reach_join",
+                              "branch_reach_scan", "branch_reach_upper", "branch_reach_presence",
+                              "branch_reach_exact", "branch_reach_single", "branch_reach_check",
+                              "branch_reach_tasks", "branch_reach_extra", "branch_reach_pick",
+                              "branch_reach_make", "branch_reach_sharp", "branch_reach_dual",
+                              "branch_reach_cut", "branch_reach_unit", "branch_reach_necessary",
+                              "branch_reach_allowance", "branch_reach_families", "branch_reach_half",
+                              "branch_reach_full", "branch_reach_return",
+                              "branch_twin_triple", "branch_twin_force", "branch_twin_include",
                               "branch_twin_rows", "branch_twin_axis", "branch_twin_symmetry",
                               "branch_twin_apart", "branch_twin_align", "branch_twin_three",
                               "branch_twin_pair", "branch_twin_extend", "branch_twin_witness",
@@ -3488,6 +3660,16 @@ def validate(data, args, names):
                     "branch_match_law", "branch_twin_input", "branch_twin_tasks"}
         require(not cone.intersection(NS + k for k in excluded),
                 "Paired reference uses a prior search or decision in " + name)
+    # Lower bounds use the available readings and must cover all paths.
+    # The scanning construction and its consequences are downstream.
+    for name in ("branch_reach_local", "branch_reach_residual", "branch_reach_late",
+                 "branch_reach_need", "branch_reach_lower", "branch_reach_half"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_reach_scan", "branch_reach_upper", "branch_reach_presence",
+                    "branch_reach_make", "branch_reach_exact", "branch_reach_tasks",
+                    "branch_reach_allowance", "branch_reach_families", "branch_reach_return"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Stage lower bound uses a constructed route in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)

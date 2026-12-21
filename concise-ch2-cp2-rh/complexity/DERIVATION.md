@@ -349,7 +349,12 @@ where the mathematical inputs enter.
 | Represented tables | [Products with blank cases](BranchTwinMultiply.lean) and [transpose](BranchTwinFlip.lean) preserve the correspondence. [All roots](BranchTwinMembers.lean) give the [actual copied input](BranchTwinInput.lean). [One positive contact](BranchTwinPin.lean) gives [fixed cell translations](BranchTwinCells.lean) and [existence and uniqueness](BranchTwinTotal.lean). |
 | Repeated squares | [Realizable counts](BranchTwinSteps.lean), [change of names](BranchTwinChange.lean) and [the chain](BranchTwinChain.lean) give [one cell per stage](BranchTwinStage.lean) and [route transfer](BranchTwinPath.lean). [Height](BranchTwinHeight.lean) is exact on all represented sources. |
 | Contact requests | [Definite answers](BranchTwinCertain.lean) and [forgetting stage order](BranchTwinForget.lean) yield [the sharp record bound](BranchTwinExact.lean). [Contained levels](BranchTwinPart.lean) include the [specified half](BranchTwinHalf.lean). [All requests](BranchTwinTasks.lean) and [all families](BranchTwinFamilies.lean) enter the [common comparison](BranchTwinReturn.lean). |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L7649) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| Available stages | [Distance](BranchReachDistance.lean) recovers the complementary count. The [projection](BranchReachProjection.lean), [readable parts](BranchReachMark.lean) and [converse](BranchReachCell.lean) force the interpretation of each cell. [Inhabitation](BranchReachInhabited.lean) handles silent cells in the [locality bound](BranchReachLocal.lean). |
+| A negative prefix | [Padding](BranchReachPad.lean) keeps outputs unchanged. [Definiteness](BranchReachCertain.lean) uses contact records. A [residual path](BranchReachResidual.lean) and [an untouched part](BranchReachAvoid.lean) give a [shared continuation](BranchReachLate.lean). [Constancy at zero](BranchReachConstant.lean) forces the [presence bound](BranchReachNeed.lean). Counting records in the part gives the [full lower bound](BranchReachLower.lean). |
+| Attainment | A [definite question](BranchReachJoin.lean) combines paths. [Scanning](BranchReachScan.lean) and [descent](BranchReachUpper.lean) attain [presence](BranchReachPresence.lean) and [record recovery](BranchReachExact.lean). [A single parent](BranchReachSingle.lean) can be [checked](BranchReachCheck.lean) on the input. [All tasks](BranchReachTasks.lean) use existing answer suppliers. |
+| A default candidate | [One extra observation](BranchReachExtra.lean) suffices for full recovery. [Picking within a part](BranchReachPick.lean) yields a live table even for a blank. [Omitting a part](BranchReachMake.lean) then attains [all three minima](BranchReachSharp.lean). [The reverse transfer](BranchReachDual.lean) tests a second candidate on the earlier request with a fixed answer. |
+| Varying the cut | [Each cut](BranchReachCut.lean) is recovered at the given input count. [One-question checks](BranchReachUnit.lean) force [necessary room](BranchReachNecessary.lean). Adding the [input width](BranchReachAllowance.lean) supplies the converse for [all families](BranchReachFamilies.lean). The [first half](BranchReachHalf.lean) and [full height](BranchReachFull.lean) instantiate the comparison with [opposite results](BranchReachReturn.lean). |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L7857) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -1582,3 +1587,28 @@ allows any stage order. The request comparison reuses the existing
 legal requests, the same copied records and the earlier family.
 It leaves the cost of realizing these matches and the completeness
 of the request domain open.
+
+## What remains when only some squares are available?
+
+The source restriction, the two selected faces and the binary observations
+are the same as in the preceding comparison. The additional variable is
+the height through which a route can read. The input is always available.
+All heights, widths, path lengths and the split of the depth use the
+existing relational counts. The part sizes follow from nesting and the
+two-way cell description. The proof derives both the lower bounds and
+the routes attaining them from this description.
+
+The blank is included in the record count. A candidate is required to be
+eligible on every input and marked whenever a mark exists. The extra
+observation argument uses the answer on the blank input and disjointness
+of distinct live tables. It requires neither a predetermined choice of a
+marked parent nor an oracle deciding which candidate leaves are reachable.
+
+The stage relation is quantified in the conclusion. The comparison
+specializes it to the first half and to every stage. Both cases use the
+same datum, input size, polynomial operations and meanings of verification,
+construction and decision. No access relation, budget bound, selector or
+request family is supplied as a new argument to the root. The cost of
+implementing a full-row match and the identification of a universal
+computation model remain open. The finite enumeration in the regression
+tests checks the illustration independently and supplies no proof data.

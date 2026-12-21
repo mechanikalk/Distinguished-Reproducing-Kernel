@@ -167,6 +167,11 @@ reference. The same half then has a [single-cell test](BranchTwinHalf.lean)
 after two self-compositions. [Three positive columns](BranchTwinWitness.lean)
 certify a match. Their cost of discovery remains open.
 
+[Allowing only some squares](BranchReachSharp.lean) gives exact
+minima for detecting a mark, returning a candidate and recovering
+the whole record. [The family comparison](BranchReachReturn.lean)
+changes between half the height and the full height.
+
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
 each terminal, compare its answers after every common return to the
@@ -4237,6 +4242,95 @@ full-row match, finding the cells or constructing the route from
 a description of a request requires further results. The derivation
 does not select a universal computation cost or decide P versus NP.
 
+## How many stages does a shortcut need?
+
+Consider eight possible parents. There is at most one mark, and the
+input contains both children of the marked parent. A blank input is
+also possible. On that input the candidate request accepts any parent.
+Full recovery must distinguish a blank from every mark.
+
+| Highest available square | Parts left | Detect any mark | Return a candidate | Recover the record |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 8 | 8 | 7 | 8 |
+| 1 | 4 | 4 | 4 | 5 |
+| 2 | 2 | 2 | 3 | 4 |
+| 3 | 1 | 1 | 3 | 4 |
+
+The last three columns give the **least worst-case numbers of binary
+observations**. One observation is the answer at a fixed cell of the
+copied input or an available square. At each node of the route, the
+choice of stage and cell may depend on all preceding answers. The
+last square halves the number of questions needed for presence. It
+saves no questions on either of the other tasks.
+
+### What an earlier question reveals
+
+At depth $n$ allow stages $0$ through $h$ and write $j+h=n$. The
+[ancestor table](BranchReachProjection.lean) at this cut is the
+union of the marked parts. There are $q=2^j$ parts, each containing
+$b=2^h$ parents. A [single cell](BranchReachMark.lean) reads each
+part. Conversely [every cell at the cut](BranchReachCell.lean)
+is silent or reads one of these parts. At any earlier stage a
+[positive answer](BranchReachLocal.lean) still requires a mark in
+one fixed part.
+
+Follow the route as long as its questions receive negative answers.
+Each answer can touch at most one part. After fewer than $q$
+questions [one continuation](BranchReachLate.lean) must still work
+for a blank and all $b$ marks in one untouched part. With no questions
+left it cannot report presence. With $h$ questions left it cannot
+return the full record, since there are $b+1$ distinguishable records.
+The argument applies to an arbitrary route, including one which
+tries to reconstruct a later reading using earlier stages.
+
+### What a route can save
+
+A [scan](BranchReachScan.lean) of the $q$ parts decides presence.
+A positive answer followed by a [descent](BranchReachPick.lean)
+of height $h$ finds the parent. For a candidate one can [omit a
+part](BranchReachMake.lean) and descend in that part if all other
+answers are negative. This works even on the blank.
+
+Conversely, take any candidate route. Let $T$ be its output on the
+blank input. [Ask about $T$ first](BranchReachExtra.lean). A yes
+returns the full record. After a no, use the original route with
+the contacts of $T$ removed from every output. A blank then gives
+the empty table. A different marked parent has no contact in common
+with $T$, so it survives intact. No extra observation is needed
+to decide which leaf to change.
+
+Together these give the [three exact minima](BranchReachSharp.lean)
+$q$, $q+h-1$ and $q+h$. [Checking a proposed parent](BranchReachCheck.lean)
+uses one question even on the unsquared table. [Every legal request](BranchReachTasks.lean)
+admits checking, construction and decision within $q+h$ observations.
+
+### The family comparison
+
+Allow the input at every depth and let $C(d,h)$ specify which further
+stages are available at parent count $d$. The route may choose any
+permitted height up to the input depth. The comparison holds **for
+every** such relation. At the previously recovered input width $n+1$,
+[checking transfers to construction](BranchReachFamilies.lean)
+for all families exactly when one generated polynomial allowance can
+cover the remaining $q$ at some available cut for each depth. The
+same threshold governs checking to decision and construction to
+checking. The allowance is shared across depths. A different
+polynomial for every individual instance would not give this result.
+
+[Access through the first half](BranchReachHalf.lean) fails the
+criterion. There $h\leq j$, so $b\leq q$. If a polynomial covered
+$q$, its square would cover $qb=2^n$, contradicting the previously
+derived growth bound. [Access through the full height](BranchReachFull.lean)
+satisfies the criterion with $q=1$. The [same family](BranchReachReturn.lean)
+checked with one question separates construction and decision in the
+first comparison and admits all three routes in the second.
+
+The cut measures which tables can be read. The proof does not supply
+the work needed to materialize a square, find the three positive
+columns of a row, or produce a route uniformly from a description.
+Neither choice of cut is asserted as the intrinsic cost of all
+computation. An unrestricted decision of P versus NP remains open.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -4484,9 +4578,9 @@ comparison. The width alone leaves that question open.
 
 ## Verification
 
-The 823 files add 956 theorems and no new global definitions. The
-general proof has 4,221 declarations, exactly the 3,266 in the locked
-selection plus 955 named theorems. The [closed example](BranchReturn.lean#L7649)
+The 858 files add 991 theorems and no new global definitions. The
+general proof has 4,256 declarations, exactly the 3,266 in the locked
+selection plus 990 named theorems. The [closed example](BranchReturn.lean#L7857)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -4505,7 +4599,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 888 files in a temporary directory under the
+The last command builds the 923 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at
