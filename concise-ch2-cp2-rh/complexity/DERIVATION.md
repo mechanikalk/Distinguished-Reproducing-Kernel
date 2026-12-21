@@ -359,7 +359,13 @@ where the mathematical inputs enter.
 | Repeated squares | Each live original has an [active unit-row cell](BranchRelayActive.lean). [Walks exist](BranchRelaySteps.lean) at exactly the recovered counts. At an active cell the [endpoints](BranchRelayWalk.lean) and [stage reading](BranchRelayRead.lean) give the same level. [Unfolding](BranchRelayUnfold.lean) tests the original column on the represented input. All successful endpoints agree as joint rows. |
 | Rows and readings | At height `n` the [endpoint count](BranchRelayCount.lean) is `d = 2^n` and the [width of a lossless row description](BranchRelayWidth.lean) is `n`. A [raw cell](BranchRelayLiteral.lean) and a [finite list of slots](BranchRelayDefinite.lean) have definite answers. [Covering all positive readings](BranchRelayCover.lean) needs at least `d` slots. The [endpoint list](BranchRelaySupply.lean) attains this with no false positives. |
 | Fixing an answer | For a live original, [one positive contact](BranchRelayStable.lean) chosen for that input fixes every stage. At the [blank](BranchRelayBlank.lean), fixing an answer means that missing all listed cells rules out success. This [forces the full count](BranchRelaySilent.lean) for an active cell. [One fixed list](BranchRelayExact.lean) of `d` raw slots fixes that cell on every represented input. The comparison counts slots, without pricing the preparation of a stage. |
-| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L7987) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
+| Support at the blank | On contact records, a [shared positive cell](BranchFootShared.lean) forces agreement on every mark. [One raw slot](BranchFootInput.lean) suffices to fix a parent test at the blank. For a [reading after `h` squares](BranchFootStage.lean), `2^h` slots suffice. |
+| A fixed list and a route | A [list before a continuation](BranchFootPrefix.lean) and the [list recovered from a raw route](BranchFootReverse.lean) give the [exact criterion for a prescribed output](BranchFootValue.lean). The output must respect mark agreement and the list must fix its value at the blank. For a [reported bit](BranchFootBit.lean), [the corresponding criterion](BranchFootReading.lean) includes definiteness on the records. |
+| Following the blank | [Continuation](BranchFootContinue.lean) needs a raw route matching the requested output wherever the question gives its blank answer. On the other side only stability of that output under mark agreement is required. The [recovered product](BranchFootProduct.lean) bounds [simulation](BranchFootSimulate.lean) by `k × b` raw readings for depth `k` and `b` slots per question. [Transfer](BranchFootTransfer.lean) preserves arbitrary answer relations. For the identity task the [product must cover](BranchFootNeed.lean) at least `d − 1` parents for construction and `d` for presence. |
+| Counting changes | [Raw readings and parent tests](BranchFootParents.lean) give the same plans. For a definite question respecting mark agreement, [index the parents](BranchFootChanges.lean) whose individual marks change the blank answer. [Their count](BranchFootScore.lean) gives the [exact threshold](BranchFootLimit.lean) both for raw depth and for support at the blank. |
+| Every legal task | [Definiteness and invariance](BranchFootValid.lean) give [three exact raw thresholds](BranchFootTasks.lean). Verification bounds changes separately for each proposed answer. Construction needs one [default candidate valid at the blank](BranchFootDefault.lean) and counts individual marks where an answer exists but that candidate fails. Decision counts changes in existence itself. |
+| Families | [Embedding](BranchFootEmbed.lean) preserves raw depth. [Closure under squaring](BranchFootBudget.lean) gives the [converse comparison](BranchFootCompare.lean) when one allowance bounds depth and slots per question. For any size relation the [change counts characterize all three family bounds](BranchFootIntrinsic.lean) under the generated polynomial rules. At contact width [one family](BranchFootFamily.lean) admits verification alone under these bounds. [The same family](BranchFootReturn.lean) admits all three when every stage is available. These comparisons leave the cost of preparing stages open. |
+| Recording and model | The proof of the full conjunction precedes the application of `hs_member_rule sol`. The argument-free [closed example](BranchReturn.lean#L8147) uses `polar_closed`, recovers the original input with `polar_recover` and enters the same general theorem. |
 
 ## Logical boundary
 
@@ -1647,3 +1653,39 @@ pairs and eight translations, plus a blank. It compares entire rows,
 groups identical raw readings across columns and tries all subsets of
 these readings. This illustration supplies no proof data and makes no
 claim that a finite cycle models the full datum.
+
+## When does the answer on the blank determine the cost?
+
+The input domain remains the blank and the records of one marked
+parent at the recovered level. No observer or assignment of costs is
+an argument to the general root. The proof compares raw contacts,
+arbitrary definite questions respecting mark agreement and the
+previously derived square readings. The size of a fixing list is an
+internal count, with the earlier equivalence on names of a slot.
+
+For a prescribed output the proof distinguishes agreement on marks
+from dependence on a fixed list at the blank. Both are necessary and
+together suffice for a raw route. In particular, the proof of the
+converse for a bit does not extract a decision rule for an arbitrary
+proposition stored in a leaf table. Each legal check supplies the
+required definiteness. For existence the proof uses the recovered
+choice on the answer level. These supplies also decide the validity
+of a proposed default.
+
+Membership in the set of changed parents is invariant under changing
+a name, and definite on the level. The earlier subset theorem supplies
+its count. The count comparison for construction quantifies over all
+valid blank answers. No rule choosing a distinguished answer or a
+distinguished route across depths is assumed.
+
+At each generated scale a shared allowance for depth and list size
+can be squared in the same family of allowances. Neither the count
+criterion nor the simulation uses the later separation between
+families. The width used for that separation is the recovered contact
+width. The different comparison with unrestricted access to square
+readings changes what one observation can reveal.
+
+The independent finite test enumerates all 1,024 assignments of
+accepted answers to the blank and four single marks when two candidates
+are available. It minimizes depth directly over raw tests. It supplies
+no data to the Lean proofs.

@@ -1,5 +1,46 @@
 # Branching in the return law
 
+## Does low branching for verification imply low branching for construction?
+
+**No, when branching includes the original distinctions a question
+must resolve.** The [internal counterexample](BranchFootReturn.lean)
+is a family with polynomially bounded verification and no polynomially
+bounded construction or decision under this measure. One family is
+enough to refute the universal implication. The proof allows any
+successful route. The datum need not select one.
+
+Here is the test that makes this statement precise. At depth $n$ the
+input is blank or marks one of $2^n$ parents. Its recovered width is
+$n+1$. Count how many individual marks change a given answer from
+the blank. [The three task formulas](BranchFootTasks.lean) turn
+those counts into exact raw branching bounds for any legal request.
+The [family theorem](BranchFootIntrinsic.lean) gives the same
+polynomial comparison for arbitrary definite questions respecting
+agreement, with polynomial bounds on both route depth and the number
+of original contacts fixing each question at the blank.
+
+For the request accepting exactly the marked parent, a proposed
+parent takes one test. A constructor must cover $2^n-1$ alternatives.
+Deciding existence must cover all $2^n$. A shortcut can reduce the
+number of questions. It cannot make both that number and the number
+of contacts needed per question polynomial for this family.
+
+**What changes if the last square is already available?** The
+[same internal comparison](BranchReachReturn.lean) then permits
+verification, construction and decision for every legal family on
+these records. One entry of the last square can settle existence.
+[Fixing its answer at the blank](BranchRelayExact.lean) requires
+$2^n$ original contacts. Both statements are proved from the same
+datum.
+
+The [paper's question about all admissible diagrams](../../papers/determining-algorithmic-complexity/tex/main.tex#L265)
+also asks what it costs to supply such an entry. Whether every
+low-entropy transition has polynomially bounded contact requirements
+is a further internal question. No external computation model is
+used in either comparison.
+
+## How the two branches arise
+
 **Every nonblank input on a unit axis allows exactly two different
 return tables. Both yield the same composite at every point. At the unit,
 those two tables are precisely the incidence tables of the two selected
@@ -176,6 +217,12 @@ changes between half the height and the full height.
 possible middle rows. After $n$ squares the [blank answer](BranchRelayExact.lean)
 requires $2^n$ original contacts to fix. On a live input,
 [one positive contact](BranchRelayStable.lean) can fix all the stages.
+
+[Counting the marks that change an answer](BranchFootTasks.lean)
+gives exact raw costs for verification, construction and decision on
+these records. The same counts [characterize the families](BranchFootIntrinsic.lean)
+when a shared polynomial bounds both depth and the contacts needed
+to fix each question at the blank.
 
 [Counting distinguishable answers](BranchReturn.lean#L441)
 makes the difference precise. For a test with a definite answer on
@@ -2363,7 +2410,7 @@ reading, or realizing a bridge. It leaves open whether the datum
 forces a low-cost common record, or a cheaper path with common
 witnesses, from a low-cost supplied verifier in the
 [paper's sense](../../papers/determining-algorithmic-complexity/tex/main.tex#L369).
-The answer counts alone leave the internal P versus NP question open.
+The answer counts alone do not settle the cost of resolving those answers. See the [change counts](BranchFootTasks.lean) for the comparison on original contacts.
 
 ## Can the return dispense with a record of the route?
 
@@ -4016,7 +4063,7 @@ that require? Its individual entries are accessible in either
 direction. Its whole action is outside this product calculus.
 No price for assembling it or matching a row was assumed.
 Neither presentation has been selected as the universal one for
-arbitrary diagrams. The internal equality question remains open.
+arbitrary diagrams. The [family comparison](BranchFootReturn.lean) addresses what happens when branching counts the original contacts.
 
 ## Can the middle row itself be read?
 
@@ -4399,6 +4446,98 @@ answer requires many contacts. This measures the information needed
 from a specified presentation. It leaves open how to charge other
 ways of supplying the same answer.
 
+## Can we read the cost from the answers alone?
+
+For the blank and the records with a single marked parent, **yes,
+when the route reads original cells**. The result applies to every
+legal request on those records, including requests with several
+acceptable answers or none.
+
+Fix a definite question that respects agreement of marks. Ask it
+on the blank. Then mark each possible parent in turn, counting the
+distinct parents that change the answer. Call this the change count.
+It depends only on the answers to the question. The
+[exact cost theorem](BranchFootScore.lean) identifies it with both
+
+* the least worst-case number of raw readings needed to answer the
+  question on every represented input
+* the least number of raw contacts whose agreement with the blank
+  fixes the answer there.
+
+Repeated names of the same parent count once. The [index of the
+changed parents](BranchFootChanges.lean) is derived from the recovered
+counting laws. No choice of route enters the index.
+
+### Three counts for one request
+
+[For any allowance](BranchFootTasks.lean), checking, construction
+and decision each fit precisely when the corresponding count fits.
+
+| Task | What to count |
+| --- | --- |
+| Check a proposed answer | For each possible answer, count the parents whose individual marks change its acceptance. The allowance must cover every answer. |
+| Construct a candidate | Choose one candidate valid on the blank. Count the parents whose individual marks leave some answer available but invalidate this candidate. Some choice must fit the allowance. |
+| Decide existence | Count the parents whose individual marks change whether any answer is available. |
+
+When there is no accepted answer, every eligible candidate is
+allowed as a construction output. This convention matters for the
+[choice of a default](BranchFootDefault.lean).
+
+For example, suppose both answers are accepted on the blank.
+Parents 1 and 2 individually accept only A, parent 3 only B, and
+parent 4 neither. Checking A can require two readings. Checking B
+can require three. Choosing A as the default fails only on parent 3,
+so a single reading suffices for construction. A single reading
+of parent 4 decides existence. The two one-reading tasks ask
+different questions.
+
+In the eight-parent example only the marked parent is accepted.
+Checking a particular parent changes at just that parent. A default
+candidate fails at the other seven. Existence changes at all eight.
+These give the raw minima 1, 7 and 8.
+
+### What if a question is itself a shortcut?
+
+Allow an adaptive route to ask **any** definite question respecting
+mark agreement. Each question can have its own list of raw contacts.
+The only requirement on that list is that inputs missing it give
+the same answer as the blank. A [cell after $h$ squares](BranchFootStage.lean)
+always has such a list of length $2^h$.
+
+A positive raw contact [identifies the marks](BranchFootShared.lean).
+Thus a positive reading in a list fixes the final output of any
+route respecting mark agreement. When the whole list misses, it is
+enough to [continue on the branch taken by the blank](BranchFootContinue.lean).
+The proof needs no raw continuation for the other branch. Reversing
+the argument, [follow the blank through a raw route](BranchFootReverse.lean)
+to recover a list fixing its full output.
+
+For depth $k$ with at most $b$ contacts per question, the
+[simulation](BranchFootSimulate.lean) gives at most $kb$ raw readings.
+It preserves the whole output up to entrywise agreement. Even for
+a [nonunique output](BranchFootTransfer.lean), the product must
+therefore cover the raw minimum. In particular, for $2^n$ possible
+parents, detecting any mark requires $kb$ at least $2^n$.
+The bound is on the product. A small depth alone can hide a question
+whose answer depends on many parents.
+
+### What persists across depths?
+
+If a generated polynomial allowance covers both the depth and each
+question's list, its square covers the raw cost. Conversely, a raw
+route is [already allowed](BranchFootEmbed.lean) within the same
+depth. The [three change counts](BranchFootIntrinsic.lean) therefore
+characterize the three family bounds in this comparison.
+
+At the recovered contact width $n+1$, [one family](BranchFootReturn.lean)
+has bounded checking while both construction and decision exceed
+every generated polynomial allowance. Supplying arbitrary square
+readings gives all three routes for that same family. The proof
+derives the counts inside the datum. It leaves open whether an
+arbitrary admissible transition must pay for the contacts which fix
+its answer. This is still needed for an unrestricted internal
+P versus NP conclusion.
+
 ## What can a measurement of a transition distinguish?
 
 The paper asks whether constructing and checking a witness can incur
@@ -4646,9 +4785,9 @@ comparison. The width alone leaves that question open.
 
 ## Verification
 
-The 884 files add 1,017 theorems and no new global definitions. The
-general proof has 4,282 declarations, exactly the 3,266 in the locked
-selection plus 1,016 named theorems. The [closed example](BranchReturn.lean#L7987)
+The 910 files add 1,043 theorems and no new global definitions. The
+general proof has 4,308 declarations, exactly the 3,266 in the locked
+selection plus 1,042 named theorems. The [closed example](BranchReturn.lean#L8147)
 adds the last theorem. It has no arguments and uses the existing model
 via `polar_closed`. That model inherits Lean natural numbers. The separate
 general replay uses neither the model nor those numbers. Neither proof
@@ -4667,7 +4806,7 @@ python3 -B complexity/test_complexity.py
 python3 -B complexity/check_complexity.py --replay
 ```
 
-The last command builds the 949 files in a temporary directory under the
+The last command builds the 975 files in a temporary directory under the
 shared single-worker guard with both memory limits set to 9,536 MiB.
 It checks the compiler and predecessor proof data, uses the original
 direct-cycle patch on the temporary copies and replays the result at

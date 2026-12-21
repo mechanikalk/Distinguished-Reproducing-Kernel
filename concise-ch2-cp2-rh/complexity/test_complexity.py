@@ -3164,6 +3164,193 @@ class Boundary(unittest.TestCase):
                          if table[x] == gate[z] and 0 in table[z]}
             stage = [square(table) for table in stage]
 
+    def test_one_raw_contact_identifies_the_source_and_reads_a_parent(self):
+        for rule in ("branch_add",):
+            self.check_missing_link("branch_foot_product", rule)
+        for rule in ("branch_identify", "branch_last", "branch_relay_cell", "branch_twin_input"):
+            self.check_missing_link("branch_foot_shared", rule)
+        for rule in ("branch_last", "branch_relay_active", "branch_relay_cell",
+                     "branch_relay_literal", "branch_sparse_native", "branch_twin_input"):
+            self.check_missing_link("branch_foot_input", rule)
+
+    def test_blank_support_and_raw_inquiries_determine_each_other(self):
+        for rule in ("branch_add", "branch_bounds", "branch_cut_successor", "branch_foot_shared",
+                     "branch_lower", "branch_reach_join", "branch_reach_pad",
+                     "branch_relay_literal", "branch_twin_input"):
+            self.check_missing_link("branch_foot_prefix", rule)
+        for rule in ("branch_relay_blank", "branch_relay_exact", "branch_relay_prepare",
+                     "branch_sparse_domain", "branch_twin_certain", "branch_twin_chain",
+                     "branch_twin_input"):
+            self.check_missing_link("branch_foot_stage", rule)
+        for rule in ("branch_bounds", "branch_cut_successor", "branch_inquiry_next",
+                     "branch_relay_same", "branch_sparse_domain", "branch_twin_input"):
+            self.check_missing_link("branch_foot_reverse", rule)
+        for rule in ("branch_foot_reverse", "branch_reach_certain", "branch_source_need",
+                     "branch_sparse_domain"):
+            self.check_missing_link("branch_foot_bit", rule)
+        for rule in ("branch_foot_prefix", "branch_foot_reverse", "branch_reach_certain",
+                     "branch_source_need", "branch_sparse_domain"):
+            self.check_missing_link("branch_foot_value", rule)
+        for rule in ("branch_foot_bit", "branch_foot_value"):
+            self.check_missing_link("branch_foot_reading", rule)
+
+    def test_simulation_multiplies_the_question_and_contact_counts(self):
+        for rule in ("branch_foot_prefix",):
+            self.check_missing_link("branch_foot_continue", rule)
+        for rule in ("branch_foot_continue", "branch_foot_product", "branch_sparse_domain"):
+            self.check_missing_link("branch_foot_simulate", rule)
+        for rule in ("branch_foot_simulate",):
+            self.check_missing_link("branch_foot_transfer", rule)
+        for rule in ("branch_foot_transfer", "branch_reach_sharp"):
+            self.check_missing_link("branch_foot_need", rule)
+        for rule in ("branch_foot_input", "branch_foot_need", "branch_foot_product",
+                     "branch_inquiry_polynomial", "branch_inquiry_predecessor", "branch_match_unit",
+                     "branch_scale_bound", "branch_scale_combine", "branch_scale_gap"):
+            self.check_missing_link("branch_foot_family", rule)
+
+    def test_squaring_a_generated_budget_preserves_the_family_comparison(self):
+        for rule in ("branch_bounds", "branch_foot_reading", "branch_lower", "branch_match_unit",
+                     "branch_reach_certain", "branch_reach_pad"):
+            self.check_missing_link("branch_foot_embed", rule)
+        for rule in ("branch_foot_budget", "branch_foot_embed", "branch_foot_product",
+                     "branch_foot_transfer"):
+            self.check_missing_link("branch_foot_compare", rule)
+
+    def test_the_changed_parents_count_the_required_raw_contacts(self):
+        for rule in ("branch_inquiry_exact", "branch_last", "branch_leaf", "branch_reach_certain",
+                     "branch_reach_local", "branch_reach_single", "branch_sparse_domain"):
+            self.check_missing_link("branch_foot_parents", rule)
+        for rule in ("branch_change", "branch_count", "branch_index_level", "branch_span_subset",
+                     "branch_sparse_domain"):
+            self.check_missing_link("branch_foot_changes", rule)
+        for rule in ("branch_foot_changes", "branch_foot_parents", "branch_foot_reading",
+                     "branch_pool_count", "branch_size_mono", "branch_sparse_domain"):
+            self.check_missing_link("branch_foot_score", rule)
+
+    def test_one_default_and_its_exceptions_characterize_construction(self):
+        for rule in ("branch_height_definite", "branch_uniform_choice"):
+            self.check_missing_link("branch_foot_valid", rule)
+        for rule in ("branch_change", "branch_foot_parents", "branch_foot_reading",
+                     "branch_foot_reverse", "branch_foot_valid", "branch_inquiry_answers",
+                     "branch_source_labels", "branch_sparse_domain"):
+            self.check_missing_link("branch_foot_default", rule)
+        for rule in ("branch_foot_changes", "branch_foot_score"):
+            self.check_missing_link("branch_foot_limit", rule)
+        for rule in ("branch_foot_default", "branch_foot_limit", "branch_foot_valid"):
+            self.check_missing_link("branch_foot_tasks", rule)
+
+    def test_intrinsic_counts_recover_the_family_comparison(self):
+        for rule in ("branch_foot_compare", "branch_foot_tasks"):
+            self.check_missing_link("branch_foot_intrinsic", rule)
+        for rule in ("branch_foot_family", "branch_foot_intrinsic", "branch_reach_return"):
+            self.check_missing_link("branch_foot_return", rule)
+
+    def test_all_blank_support_results_reach_the_same_root(self):
+        for rule in ("branch_foot_bit", "branch_foot_budget", "branch_foot_changes",
+                     "branch_foot_compare", "branch_foot_continue", "branch_foot_default",
+                     "branch_foot_embed", "branch_foot_family", "branch_foot_input",
+                     "branch_foot_intrinsic", "branch_foot_limit", "branch_foot_need",
+                     "branch_foot_parents", "branch_foot_prefix", "branch_foot_product",
+                     "branch_foot_reading", "branch_foot_return", "branch_foot_reverse",
+                     "branch_foot_score", "branch_foot_shared", "branch_foot_simulate",
+                     "branch_foot_stage", "branch_foot_tasks", "branch_foot_transfer",
+                     "branch_foot_valid", "branch_foot_value"):
+            self.check_missing_link("complexity_return", rule)
+
+    def test_blank_support_arguments_cannot_use_family_conclusions(self):
+        for name in ("branch_foot_reverse", "branch_foot_continue", "branch_foot_simulate",
+                     "branch_foot_score", "branch_foot_default", "branch_foot_tasks"):
+            key = check.NS + name
+            for other in ("branch_foot_family", "branch_foot_return", "branch_reach_return",
+                          "branch_reach_full"):
+                with self.subTest(theorem=name, excluded=other):
+                    excluded = check.NS + other
+                    self.assertNotIn(excluded, self.data[key][3])
+                    edges = self.data[key][3] + [excluded]
+                    message = "Blank support argument uses a family conclusion in " + name + "$"
+                    with self.assertRaisesRegex(ValueError, message):
+                        check.validate(self.change(key, 3, edges), self.args, self.names)
+
+    def test_blank_support_and_changed_parent_counts_are_conclusions_of_both_roots(self):
+        for root in (check.ENTRY, check.MODEL):
+            for pattern in (r"\brc_count\s+Q\s+e\s+o\s+k\s+∧\s+[\w.]*am_mul\s+Q\s+e\s+o\s+i\s+b\s+k",
+                            r"bothChildren\s+m\s+R\s+G\s+x\s+y\s+→\s+sameOn\s+d\s+R\s+F\s+G",
+                            r"level\s+d\s+R\s+A\s+→\s+nearBlank\s+d\s+R\s+e\b",
+                            r"rawHit\s+b\s+H\s+\(bothChildren\s+m\s+R\s+F\)\s+→\s+equal\s+\(V\s+F\)\s+T",
+                            r"twinReading\s+d\s+R\s+h\s+B\s+→\s+nearBlank\s+d\s+R\s+b\s+B",
+                            r"\(throughStage\s+d\s+R\s+o\)\s+k\s+V\s+→\s+∃[^,]*,\s*[\w.]*IntrinsicSum\s+Q\s+d\s+d\s+m\s+∧\s+rawSlots\s+k\s+H",
+                            r"stageCost\s+d\s+R\s+o\s+k\s+\(markedBit\s+B\)\s+→\s+\(?nearBlank",
+                            r"rawPrice\s+d\s+R\s+k\s+V\s+↔\s+keepsMarks\s+d\s+R\s+V\s+∧\s+blankList",
+                            r"B\s+F\s+∨\s+¬\s*B\s+F\)\s+∧\s+stageCost\s+d\s+R\s+o\s+k\s+\(markedBit\s+B\)",
+                            r"rawPrice\s+d\s+R\s+i\s+Y\s+→\s+rawPrice\s+d\s+R\s+l\s+W",
+                            r"\bam_mul\s+Q\s+e\s+o\s+k\s+b\s+l\s+→\s+rawPrice\s+d\s+R\s+l\s+V",
+                            r"localRoute\s+d\s+R\s+b\s+k\s+L\s+→\s+stageCost\s+d\s+R\s+o\s+l\s+L",
+                            r"localRoute\s+d\s+R\s+b\s+k\s+\(candidate\s+d\s+R\s+identityTask\)\s+→\s+¬\s*[\w.]*ro_less",
+                            r"localRoute\s+d\s+R\s+b\s+k\s+\(markedBit\b",
+                            r"atScale\s+t\s+\(computed\s+\(contactSize\s+t\s+R\)\)\s+P\s+footCheck",
+                            r"¬\s*atScale\s+t\s+\(computed\s+\(contactSize\s+t\s+R\)\)\s+P\s+footMake",
+                            r"¬\s*atScale\s+t\s+\(computed\s+\(contactSize\s+t\s+R\)\)\s+P\s+footDecide",
+                            r"stageCost\s+d\s+R\s+o\s+k\s+L\s+→\s+localRoute\s+d\s+R\s+k\s+k\s+L",
+                            r"generated\s+\(computed\s+size\)\s+\(productBudget\s+B\s+B\)",
+                            r"footCheck\s+↔\s+atScale\s+t\s+\(computed\s+size\)\s+P\s+\(stagedCheck\s+o\)",
+                            r"footMake\s+↔\s+atScale\s+t\s+\(computed\s+size\)\s+P\s+\(stagedMake\s+o\)",
+                            r"footDecide\s+↔\s+atScale\s+t\s+\(computed\s+size\)\s+P\s+\(stagedDecide\s+o\)",
+                            r"stageCost\s+d\s+R\s+o\s+k\s+L\s+↔\s+plan\s+d\s+R\s+\(oneSource\s+d\s+R\)\s+k\s+L",
+                            r"within\s+d\s+c\s+∧\s+indexed\s+c\s+\(changes\s+d\s+R\s+B\)",
+                            r"nearBlank\s+d\s+R\s+k\s+B\s+↔\s+¬\s*[\w.]*ro_less\s+Q\s+e\s+o\s+k\s+c",
+                            r"respectsMarks\s+d\s+R\s+\(fitsDefault\s+m\s+S\s+V\s+T\)",
+                            r"candidate\s+m\s+S\s+V\s+off\s+T\s+∧\s+nearBlank\s+d\s+R\s+k\s+\(fitsDefault",
+                            r"smallChange\s+d\s+R\s+k\s+B\s+↔\s+nearBlank\s+d\s+R\s+k\s+B",
+                            r"stagedCheck\s+o\s+d\s+R\s+m\s+S\s+V\s+k\s+↔\s+∀[^,]*,\s*level\s+m\s+S\s+T\s+→\s+smallChange",
+                            r"stagedMake\s+o\s+d\s+R\s+m\s+S\s+V\s+k\s+↔\s+∃[^,]*,\s*candidate\s+m\s+S\s+V\s+off\s+T\s+∧\s+smallChange",
+                            r"stagedDecide\s+o\s+d\s+R\s+m\s+S\s+V\s+k\s+↔\s+smallChange",
+                            r"footCheck\s+↔\s+atScale\s+t\s+\(computed\s+size\)\s+P\s+countCheck",
+                            r"footMake\s+↔\s+atScale\s+t\s+\(computed\s+size\)\s+P\s+countMake",
+                            r"footDecide\s+↔\s+atScale\s+t\s+\(computed\s+size\)\s+P\s+countDecide",
+                            r"atScale\s+t\s+\(computed\s+\(contactSize\s+t\s+R\)\)\s+P\s+countCheck",
+                            r"¬\s*atScale\s+t\s+\(computed\s+\(contactSize\s+t\s+R\)\)\s+P\s+countMake",
+                            r"¬\s*atScale\s+t\s+\(computed\s+\(contactSize\s+t\s+R\)\)\s+P\s+countDecide"):
+                with self.subTest(root=root, pattern=pattern):
+                    changed, count = re.subn(pattern, r"False → \g<0>", self.data[root][2], count=1)
+                    self.assertEqual(count, 1, pattern)
+                    with self.assertRaisesRegex(ValueError, "Changed conclusion"):
+                        check.validate(self.change(root, 2, changed), self.args, self.names)
+
+    def test_all_two_answer_requests_on_four_parents_and_a_blank(self):
+        # Every record gets any subset of the two possible answers. Minimize
+        # depth over raw question trees without using the change formulas.
+        from functools import lru_cache
+        from itertools import product
+
+        @lru_cache(None)
+        def depth(options):
+            # options[0] is the blank. Only the other records can be queried.
+            common = 3
+            for allowed in options:
+                common &= allowed
+            if common:
+                return 0
+            return 1 + min(max(depth((options[i],)), depth(options[:i] + options[i+1:]))
+                           for i in range(1, len(options)))
+
+        def bit(values):
+            return tuple(2 if v else 1 for v in values)
+
+        def changes(values):
+            return sum(v != values[0] for v in values[1:])
+
+        for request in product(range(4), repeat=5):
+            for answer in (1, 2):
+                verification = bit(r & answer for r in request)
+                self.assertEqual(depth(verification), changes(verification), request)
+            presence = bit(request)
+            self.assertEqual(depth(presence), changes(presence), request)
+            # If no answer is accepted, either candidate is allowed.
+            valid = tuple(r or 3 for r in request)
+            costs = [sum(not (v & default) for v in valid[1:])
+                     for default in (1, 2) if valid[0] & default]
+            self.assertEqual(depth(valid), min(costs), request)
+
     def test_lost_proof(self):
         key = check.ENTRY
         edges = [n for n in self.data[key][3] if n != check.NS + "branch_examples"]

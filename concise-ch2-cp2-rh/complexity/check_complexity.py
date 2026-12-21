@@ -289,7 +289,16 @@ NEW = [HERE / (name + ".lean") for name in (
     "BranchRelayRoot", "BranchRelayPair", "BranchRelayPrepare",
     "BranchRelayWidth", "BranchRelayLiteral", "BranchRelaySupply",
     "BranchRelayDefinite", "BranchRelaySilent", "BranchRelayStable",
-    "BranchRelayBlank", "BranchRelayExact", "BranchReturn")]
+    "BranchRelayBlank", "BranchRelayExact",
+    "BranchFootProduct", "BranchFootShared", "BranchFootInput",
+    "BranchFootPrefix", "BranchFootStage", "BranchFootReverse",
+    "BranchFootBit", "BranchFootValue", "BranchFootReading",
+    "BranchFootContinue", "BranchFootSimulate", "BranchFootTransfer",
+    "BranchFootNeed", "BranchFootFamily", "BranchFootEmbed",
+    "BranchFootBudget", "BranchFootCompare", "BranchFootParents",
+    "BranchFootChanges", "BranchFootScore", "BranchFootValid",
+    "BranchFootDefault", "BranchFootLimit", "BranchFootTasks",
+    "BranchFootIntrinsic", "BranchFootReturn", "BranchReturn")]
 ENTRY, MODEL = NS + "complexity_return", NS + "complexity_model"
 GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_normal", "branch_faces", "branch_extend", "branch_common", "branch_axis",
@@ -573,6 +582,15 @@ GROUPS = ["branch_entry", "branch_unique", "branch_pin", "branch_pin_unique",
           "branch_relay_width", "branch_relay_literal", "branch_relay_supply",
           "branch_relay_definite", "branch_relay_silent", "branch_relay_stable",
           "branch_relay_blank", "branch_relay_exact",
+          "branch_foot_product", "branch_foot_shared", "branch_foot_input",
+          "branch_foot_prefix", "branch_foot_stage", "branch_foot_reverse",
+          "branch_foot_bit", "branch_foot_value", "branch_foot_reading",
+          "branch_foot_continue", "branch_foot_simulate", "branch_foot_transfer",
+          "branch_foot_need", "branch_foot_family", "branch_foot_embed",
+          "branch_foot_budget", "branch_foot_compare", "branch_foot_parents",
+          "branch_foot_changes", "branch_foot_score", "branch_foot_valid",
+          "branch_foot_default", "branch_foot_limit", "branch_foot_tasks",
+          "branch_foot_intrinsic", "branch_foot_return",
           "complexity_return", "complexity_model"]
 ROOTS = [MODEL, JOINT + "hs_member_write"]
 # Local direct references in the preceding return proof (0d0c87f54).
@@ -587,8 +605,8 @@ DIRECT_HOST = frozenset("""
 # Reviewed complete kernel statements. This also catches conditions added
 # inside a conclusion, after the three locked binder domains.
 STATEMENTS = {
-    ENTRY: "666e7cde55776426e90d80572281f16309053bcbbe58297bc50babffd7d22dfe",
-    MODEL: "335de5ec413bba0b0c2ac84c37ccd8422bc11d9120e5ccc13007736d11bcfbd1",
+    ENTRY: "7ae37a5388365e88c41d414f6e343aad17da1be93b6a37d9be84ad0727b6449e",
+    MODEL: "83d33ef6794f45085a0c1de50749a363bd51017938db06e7a98406c09f42879a",
 }
 
 
@@ -1222,7 +1240,33 @@ def driver(stage):
             n == `{NS}branch_relay_silent ||
             n == `{NS}branch_relay_stable ||
             n == `{NS}branch_relay_blank ||
-            n == `{NS}branch_relay_exact then
+            n == `{NS}branch_relay_exact ||
+            n == `{NS}branch_foot_product ||
+            n == `{NS}branch_foot_shared ||
+            n == `{NS}branch_foot_input ||
+            n == `{NS}branch_foot_prefix ||
+            n == `{NS}branch_foot_stage ||
+            n == `{NS}branch_foot_reverse ||
+            n == `{NS}branch_foot_bit ||
+            n == `{NS}branch_foot_value ||
+            n == `{NS}branch_foot_reading ||
+            n == `{NS}branch_foot_continue ||
+            n == `{NS}branch_foot_simulate ||
+            n == `{NS}branch_foot_transfer ||
+            n == `{NS}branch_foot_need ||
+            n == `{NS}branch_foot_family ||
+            n == `{NS}branch_foot_embed ||
+            n == `{NS}branch_foot_budget ||
+            n == `{NS}branch_foot_compare ||
+            n == `{NS}branch_foot_parents ||
+            n == `{NS}branch_foot_changes ||
+            n == `{NS}branch_foot_score ||
+            n == `{NS}branch_foot_valid ||
+            n == `{NS}branch_foot_default ||
+            n == `{NS}branch_foot_limit ||
+            n == `{NS}branch_foot_tasks ||
+            n == `{NS}branch_foot_intrinsic ||
+            n == `{NS}branch_foot_return then
           (opt.setBool `pp.deepTerms true).set `pp.maxSteps (1000000 : Nat)
         else opt""")
     target = stage / "SectorCheck.lean"
@@ -2974,7 +3018,78 @@ def validate(data, args, names):
                                 "branch_relay_same", "branch_product_congr"},
         "branch_relay_exact": {"branch_relay_steps", "branch_relay_supply", "branch_relay_silent",
                                "branch_relay_blank", "rpow_count"},
-        "complexity_return": {"branch_relay_cell", "branch_relay_same", "branch_relay_shift",
+        "branch_foot_product": {"branch_add", "rc_induct", "rc_null",
+                                "am_refl", "am_total", "am_unit",
+                                "ad_right", "an_group"},
+        "branch_foot_shared": {"branch_twin_input", "branch_relay_cell", "branch_identify",
+                               "branch_last"},
+        "branch_foot_input": {"branch_relay_active", "branch_last", "branch_twin_input",
+                              "branch_sparse_native", "branch_relay_cell", "branch_relay_literal",
+                              "an_group", "rc_null", "am_refl"},
+        "branch_foot_prefix": {"branch_reach_pad", "branch_add", "branch_lower",
+                               "branch_bounds", "branch_reach_join", "branch_cut_successor",
+                               "branch_twin_input", "branch_relay_literal", "branch_foot_shared",
+                               "rc_induct", "rc_null", "am_refl",
+                               "roc_next", "ro_strict", "an_group",
+                               "rc_add_step"},
+        "branch_foot_stage": {"branch_twin_certain", "branch_twin_input", "branch_sparse_domain",
+                              "branch_relay_prepare", "branch_twin_chain", "branch_relay_exact",
+                              "branch_relay_blank"},
+        "branch_foot_reverse": {"branch_sparse_domain", "branch_bounds", "branch_inquiry_next",
+                                "branch_twin_input", "branch_relay_same", "branch_cut_successor",
+                                "an_group", "rc_null", "am_refl",
+                                "ro_strict", "roc_next"},
+        "branch_foot_bit": {"branch_reach_certain", "branch_source_need", "branch_foot_reverse",
+                            "branch_sparse_domain", "rc_succ"},
+        "branch_foot_value": {"branch_source_need", "branch_reach_certain", "branch_foot_reverse",
+                              "branch_sparse_domain", "branch_foot_prefix", "rc_null",
+                              "am_refl", "an_group"},
+        "branch_foot_reading": {"branch_foot_bit", "branch_foot_value"},
+        "branch_foot_continue": {"branch_foot_prefix"},
+        "branch_foot_simulate": {"branch_sparse_domain", "branch_foot_product", "branch_foot_continue",
+                                 "ad_right", "an_group"},
+        "branch_foot_transfer": {"branch_foot_simulate"},
+        "branch_foot_need": {"branch_foot_transfer", "branch_reach_sharp", "an_group",
+                             "rpow_zero", "am_unit"},
+        "branch_foot_family": {"branch_inquiry_polynomial", "branch_scale_bound", "branch_scale_combine",
+                               "branch_scale_gap", "rpow_total", "branch_inquiry_predecessor",
+                               "branch_match_unit", "branch_foot_input", "branch_foot_product",
+                               "branch_foot_need", "rc_succ", "rc_null",
+                               "am_refl", "an_group", "am_unit",
+                               "roc_next"},
+        "branch_foot_embed": {"branch_bounds", "branch_match_unit", "branch_foot_reading",
+                              "branch_reach_certain", "branch_reach_pad", "branch_lower",
+                              "rc_cases", "roc_next", "am_refl",
+                              "rc_succ", "rc_null", "an_group"},
+        "branch_foot_compare": {"branch_foot_budget", "branch_foot_product", "branch_foot_transfer",
+                                "branch_foot_embed"},
+        "branch_foot_parents": {"branch_sparse_domain", "branch_reach_certain", "branch_reach_local",
+                                "branch_leaf", "branch_last", "branch_reach_single",
+                                "branch_inquiry_exact", "rpow_zero", "am_unit",
+                                "an_group", "rc_null", "am_refl"},
+        "branch_foot_changes": {"branch_sparse_domain", "branch_change", "branch_span_subset",
+                                "branch_count", "branch_index_level"},
+        "branch_foot_score": {"branch_sparse_domain", "branch_foot_parents", "branch_size_mono",
+                              "branch_foot_changes", "branch_pool_count", "branch_foot_reading",
+                              "ro_total", "am_refl"},
+        "branch_foot_valid": {"branch_uniform_choice", "branch_height_definite"},
+        "branch_foot_default": {"branch_sparse_domain", "branch_foot_valid", "branch_foot_reverse",
+                                "branch_foot_parents", "branch_foot_reading", "branch_inquiry_answers",
+                                "branch_source_labels", "branch_change"},
+        "branch_foot_limit": {"branch_foot_score", "branch_foot_changes"},
+        "branch_foot_tasks": {"branch_foot_valid", "branch_foot_limit", "branch_foot_default"},
+        "branch_foot_intrinsic": {"branch_foot_compare", "branch_foot_tasks"},
+        "branch_foot_return": {"branch_foot_family", "branch_foot_intrinsic", "branch_reach_return"},
+        "complexity_return": {"branch_foot_product", "branch_foot_shared", "branch_foot_input",
+                              "branch_foot_prefix", "branch_foot_stage", "branch_foot_reverse",
+                              "branch_foot_bit", "branch_foot_value", "branch_foot_reading",
+                              "branch_foot_continue", "branch_foot_simulate", "branch_foot_transfer",
+                              "branch_foot_need", "branch_foot_family", "branch_foot_embed",
+                              "branch_foot_budget", "branch_foot_compare", "branch_foot_parents",
+                              "branch_foot_changes", "branch_foot_score", "branch_foot_valid",
+                              "branch_foot_default", "branch_foot_limit", "branch_foot_tasks",
+                              "branch_foot_intrinsic", "branch_foot_return",
+                              "branch_relay_cell", "branch_relay_same", "branch_relay_shift",
                               "branch_relay_rows", "branch_relay_test", "branch_relay_step",
                               "branch_relay_two", "branch_relay_walk", "branch_relay_steps",
                               "branch_relay_active", "branch_relay_read", "branch_relay_count",
@@ -3780,6 +3895,15 @@ def validate(data, args, names):
         excluded = {"branch_relay_supply", "branch_relay_exact"}
         require(not cone.intersection(NS + k for k in excluded),
                 "Row contact bound uses a supplied list in " + name)
+    # Neither the raw cost formula nor the simulation may presuppose
+    # the family separation or the availability of the last square.
+    for name in ("branch_foot_reverse", "branch_foot_continue", "branch_foot_simulate",
+                 "branch_foot_score", "branch_foot_default", "branch_foot_tasks"):
+        cone = lock.closure(data, NS + name)
+        excluded = {"branch_foot_family", "branch_foot_return", "branch_reach_return",
+                    "branch_reach_full"}
+        require(not cone.intersection(NS + k for k in excluded),
+                "Blank support argument uses a family conclusion in " + name)
     direct = {n for n, uses in inherited_host(data, names).items() if uses}
     require(direct <= DIRECT_HOST, "Additional direct host dependency " + str(sorted(direct - DIRECT_HOST)))
     return arithmetic_boundary(data)
