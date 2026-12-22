@@ -1,6 +1,6 @@
 # Odd perfect numbers and Landau’s fourth problem
 
-[Research list](../RESEARCH-TOPICS.md) · [Count supplier](../number-theory/README.md) · [Public result](OPReturn.lean#L1722) · [Witness](OPReturn.lean#L1742)
+[Research list](../RESEARCH-TOPICS.md) · [Count supplier](../number-theory/README.md) · [Public result](OPReturn.lean#L4191) · [Witness](OPReturn.lean#L4214)
 
 There are two questions about the counts recovered by stepping from zero with the selected unit.
 
@@ -9,9 +9,18 @@ There are two questions about the counts recovered by stepping from zero with th
 
 Both questions remain open in this development. The statements below use equality of comparison rows. The letters and ordinary integer formulas explain the observations in familiar coordinates. No ordinary integer operations enter the general proof.
 
-Odd perfection requires [four distinct prime divisors](DIVISOR-CHAINS.md#four-distinct-primes) and [a prime fourth power dividing the endpoint](DIVISOR-CHAINS.md#a-prime-fourth-power). After removing one full odd prime power, the [remaining divisor sum](DIVISOR-CHAINS.md#recovering-a-missing-full-power) determines the only possible completion. The common multiplier [exceeds five](DIVISOR-CHAINS.md#why-five-is-impossible), which forces $3Q^2<n$ for [every dividing prime power](OPTripleLimit.lean#L17) $Q>1$. The [cycle of two smaller scans](DIVISOR-CHAINS.md#when-a-prime-cube-reaches-the-divisor-sum) would require two distinct primes each giving the same exact sum. The [two return laws](DIVISOR-CHAINS.md#why-every-prime-cube-is-smaller-than-the-sum) force both primes to be three. This gives [$p^3<2n$](OPPrimeStrict.lean#L44) for every prime divisor of an odd perfect count. The [two outer readings](#reading-a-divisor-sum-from-two-paths) recover the divisor sum at the diamond and repeated cube.
+| Question | What the current proof gives | What would settle it |
+|---|---|---|
+| Odd perfection | For any $K$ there is [one threshold](DIVISOR-CHAINS.md#a-uniform-threshold-for-prime-powers) beyond which $KQ^2<n$ for **every** prime power $Q>1$ dividing any odd perfect $n$. A [fixed number of distinct prime rows](DIVISOR-CHAINS.md#a-bound-at-each-distinct-prime-count) bounds the entire count. Near the cubic bound [one prime power has sum exactly $p$](DIVISOR-CHAINS.md#an-exact-prime-sum-near-the-cubic-bound). The [predecessor of its base](DIVISOR-CHAINS.md#a-large-prime-divisor-of-the-predecessor) must have a large prime divisor. That divisor [is strictly smaller](DIVISOR-CHAINS.md#a-strict-decrease-of-prime-lengths) than the first length. [Every other prime power](DIVISOR-CHAINS.md#every-remaining-prime-power) outside these two bases is small. For each fixed $H\ge1$, [one threshold](DIVISOR-CHAINS.md#excluding-eleven-in-the-same-factorization) gives $(13H-1)p^3<2Hn$ for every prime $p$ dividing a larger odd perfect $n$. | Find an odd $n=Am$ with $A=p^k>1$ a full prime power and [one multiplier](DIVISOR-CHAINS.md#the-same-multiplier-in-both-equations) $v$ satisfying $\sigma(m)=vA$ and $2m=v\sigma(A)$, or prove the equations always conflict. |
+| Landau | With [one fixed positive coefficient](#two-power-bounds-at-one-input), beyond every bound there is an even $x$ with squarefree $x^2+1=pq$, $p>x$ prime, $x^q\le 2^{Cx}$ and $x^x<2^{Cp}$. [Arbitrarily many marks](#many-marks-sharing-a-cofactor-without-small-divisors) can share one squarefree cofactor missing every nonunit divisor through a prescribed bound. If the cofactor exceeds one we can [keep one smaller input](#a-shared-smaller-input-above-the-bound) above the bound for all the marks. [Chains of first contacts](#how-far-the-first-shared-input-transfers) can have arbitrary length with the same prime starting norm. [Two later composite norms](#prescribing-the-exact-common-divisor) can reproduce any two prescribed divisors of an earlier even input’s norm, including their shared multiplicities. The [first later hit](#the-first-later-input) for positive even $y$ lies beyond $2y$ exactly when $y^2+1$ is prime. | Force $q=1$ at some such input beyond each bound. The [single auxiliary input](#one-auxiliary-norm-and-its-input) gives an equivalent test. |
 
-For Landau, the [first encounter](#first-encounter-and-exact-return) with an immediate image occurs beyond every bound and its mark is unique at a fixed positive even input. The open condition is whether the return has the row of that very mark at arbitrarily large inputs.
+## What the comparisons force
+
+Odd perfection requires [four distinct prime divisors](DIVISOR-CHAINS.md#four-distinct-primes) and [a prime fourth power dividing the endpoint](DIVISOR-CHAINS.md#a-prime-fourth-power). After removing one full odd prime power, the [remaining divisor sum](DIVISOR-CHAINS.md#recovering-a-missing-full-power) determines the only possible completion. The common multiplier [must be composite](DIVISOR-CHAINS.md#why-every-common-multiplier-is-composite) and [exceeds twenty-five](DIVISOR-CHAINS.md#why-the-multiplier-exceeds-twenty-five). If $v$ is odd and divisible by five, [either some prime divisor is one modulo five or $5^6$ divides $v$ and $m$](DIVISOR-CHAINS.md#when-the-multiplier-contains-five). The general bound gives $26Q^2<26Q\,\sigma(Q)\le2n$ for [every dividing prime power](OPFifthLimit.lean) $Q>1$. The [cycle of two smaller scans](DIVISOR-CHAINS.md#when-a-prime-cube-reaches-the-divisor-sum) would require two distinct primes each giving the same exact sum. The [two return laws](DIVISOR-CHAINS.md#why-every-prime-cube-is-smaller-than-the-sum) force both primes to be three. Revisiting the [difference between the two scans](DIVISOR-CHAINS.md#why-every-prime-cube-lies-below-the-endpoint) gives [$p^3<n$](OPPrimeBelow.lean#L18). Excluding the [threefold return](DIVISOR-CHAINS.md#excluding-the-threefold-return) strengthens this to $5p^3<3n$. The [fivefold case](DIVISOR-CHAINS.md#twice-every-prime-cube) sharpens this to $2p^3<n$. The [next comparison](DIVISOR-CHAINS.md#three-times-every-prime-cube) gives $3p^3<n$. The [sevenfold exclusion](DIVISOR-CHAINS.md#seven-times-every-prime-cube) gives $7p^3<2n$ for every prime divisor of an odd perfect count. Together the [exclusions](DIVISOR-CHAINS.md#excluding-the-sevenfold-return) give $v\ge9A$ when the full power $A$ has prime sum and divides $v$. The [ninefold exclusion](DIVISOR-CHAINS.md#excluding-the-ninefold-return) and the [comparison at eleven](OPQuadEleven.lean) now give **$4p^3<n$ for every prime divisor**. The [two outer readings](#reading-a-divisor-sum-from-two-paths) recover the divisor sum at the diamond and repeated cube.
+
+For Landau, the [first encounter](#first-encounter-and-exact-return) with an immediate image occurs beyond every bound and its mark is unique at a fixed positive even input. The open condition is whether the return has the row of that very mark at arbitrarily large inputs. The [comparison at three inputs](#one-image-at-three-inputs) states the question using only agreement of the successful centers. The [new selection](#distance-between-successful-centers) forces agreement or a separation by more than the chosen factor. The [interval can be fixed](#one-interval-survives-removal) before removing a prescribed number of rows, each of which can exclude several primes. The [same mark on two grids](#the-same-first-mark-on-two-grids) recovers the exact cofactor of the nonzero return. A [single divisibility comparison](#a-single-comparison-for-the-whole-scan) selects precisely the prime returns in a finite interval. [Two products with a common shift](#one-shift-for-all-first-marks) recover the cofactor for every prime mark above the scan endpoint and test both faces on the same mark. [Arbitrarily many marks](#many-first-marks-with-one-cofactor) can have the same cofactor. [Three such indices in one covered block](#three-indices-in-one-block) would force that cofactor to be one. The [two tests on a fixed family](#what-nonzero-rows-force-together) distinguish pairwise coprime cofactors from a unit return. We can [fix a width](#one-width-for-every-lower-bound) for arbitrarily late intervals carrying any prescribed number of marks with pairwise coprime cofactors. After fixing the width we may [prescribe arbitrarily many repetitions](#comparing-two-hits-on-the-same-scan) of each cofactor. Divisibility between two hit indices tests primality for every witness of the first index. The [two stages of exclusion](#excluding-prime-divisors-in-two-stages) allow a list of possible divisors to be chosen after the scan size is fixed and a second list after the marks are known. The [two distance comparisons](#recovering-the-cofactor-from-distances) read the whole cofactor from any two or three inputs in the group. The [least count sharing a prime with every cofactor](#the-least-count-sharing-a-prime-with-every-cofactor) gives a finite test for a unit in this selection. [Counting roots](#counting-simultaneous-roots-below-the-minimum) makes it enough to test norms whose prime factors have all appeared earlier. [Three fixed norms](#recovering-each-least-prime-with-three-norms) suffice to recover a single copy of each least cofactor prime, unless a unit occurs.
+
+The [two selected tables](#one-motion-on-both-faces) give a formulation without bounds. Can one motion returning the unit column have an immediate image that misses a prescribed nonzero count row? The [diamond](#a-comparison-of-the-two-orders) tests the equality at a first encounter. A separate [factorial comparison](#factors-absent-from-every-return) identifies divisors absent from every column return. Given any prescribed multiple and scale, [one earlier column](#one-earlier-column-contains-all-the-shared-divisors) captures the entire cofactor of a first mark. For [every sufficiently long scan](#every-sufficiently-long-scan), one immediate image misses all positive rows through the chosen multiple of the last input.
 
 A [single two-step path](#testing-primality-with-two-steps) to a divisor detects compositeness at any positive input. [Two tests together](#combining-small-divisors-and-nearly-equal-factors) decide primality when their ranges cover the input. [Any two fixed ranges](#fixed-lists-can-fail-together) admit arbitrarily late composite values. A [square divisibility test](#reading-the-cofactor-from-one-period) recovers the cofactor of a prime above the input. Landau asks whether the test hits at index one for arbitrarily large such inputs. A [residue test](#when-one-residue-forces-a-prime-norm) forces this at a strict cubic threshold. A [larger set of inputs](#an-interval-beyond-the-cubic-threshold) now admits the same test. We can [construct these inputs](#producing-the-interval-above-every-bound) above any bound while excluding all primes through that bound. The [repeated cube](#constructing-the-repeated-cube-above-every-bound) can occur with both primes beyond any given bound.
 
@@ -20,6 +29,42 @@ The [immediate image](#transferring-an-immediate-image) gives a prime test witho
 The [nonrecursive test](#a-nonrecursive-test-on-the-unit-column) for even positive $y$ looks for a second pair of coordinates for $y^2+1$. [Two additive moves](#generating-the-obstructions-by-addition) generate all the obstructions. [Transfer of a whole interval](#transferring-a-whole-interval) keeps all small divisibility readings at every offset and excludes every small gap throughout the new interval. Both gap tests and divisor tests [can fail together](#when-both-kinds-of-bounded-tests-fail) at any fixed cutoff.
 
 The [interval test](#a-single-test-for-the-interval-from-n-to-twice-n) forms one gcd at $n$ without a list of primes. It differs from one exactly when some input in $(n,2n]$ has prime norm, for $n\ge2$. The [separation of the two scans](OPDoubleBandSeparate.lean#L19) shows why the old factors cannot supply a new hit after doubling.
+
+## One motion on both faces
+
+The [compact and partner cells](OPDualRead.lean#L18) apply at **every** recovered count $x$, including zero. Use the two tables $K,L$ selected at the same unit. Reflect the first input of the partner cell. With $n=x^2+1$ the equations on rows are
+
+$$
+K(x,x)=n^3,\qquad K(x,x)L(-x,x)=1.
+$$
+
+This uses the recovered table equations for the compact and noncompact faces. No topology or limit enters. The partner cell exists at the reflected input because the compact reading is nonzero. There is no assertion that all count inputs belong to a geometric ball.
+
+Take a paired motion $A$ marking the unit with a count $p$. The [two tests](OPDualMark.lean#L20) each use this same motion three times.
+
+| Test | Observation | Equation in count coordinates |
+|---|---|---|
+| Compact | Starting at the unit, reach the compact diagonal | $p^3=n^3$ |
+| Partner | Starting at the reflected partner reading, reach the unit | $p^3/n^3=1$ |
+
+The [comparison](OPDualTest.lean#L20) proves each test equivalent to the unit column returning the mark $p$, for every turn. [Cubes distinguish count rows](OPDualCube.lean#L36), so this step never chooses a cube root. The comparison precedes the use of primes. It explains why adding the second reading leaves the selected mark unchanged.
+
+### A question with no size bound
+
+For every nonzero count row $z$, can we choose an input and **one** paired motion passing both tests whose image of the counts is immediate and misses $z$? An immediate image is proper and has no proper intermediate image above it. This formulation uses no ordering of the input relative to $z$.
+
+The [two directions](OPDualLandau.lean#L20) identify that question with Landau’s fourth problem.
+
+- Given a bound $m$, take for $z$ one positive common multiple of every positive count through $m^2+1$. Immediacy gives primality of the mark. The two tests identify the mark with $x^2+1$. If $x\le m$, the image contains $z$, contradicting the required miss.
+- Given a nonzero $z$, a prime return at $x>z$ supplies an immediate image. Its mark exceeds $z$ and hence cannot divide it.
+
+The quantifier over $z$ carries the demand for new images internally. The bound occurs only in the identification. [Strict inclusion](OPDualTest.lean#L41) can also occur for every prescribed $z$. One motion passes both tests and misses $z$. Its image lies strictly inside another immediate image missing $z$. The first motion is then non-immediate. This construction leaves open whether another input gives a single motion with all the required properties.
+
+For example, set $z=7$. At $x=8$ the compact reading is $274625=65^3$, and its partner is $1/274625$. The image of multiples of $65$ lies inside that of $13$, and both omit $7$. Only the first passes the two tests. Only the second is immediate. At $x=10$, the mark $101$ does everything at once for this $z$.
+
+### A comparison of the two orders
+
+At a positive even input with a first mark $p$, fix any aligned shift. The [diamond comparison](OPFirstDiamond.lean#L19) says the column returns $p$ exactly when every pair of two-step paths ending at a common divisor of $x+i$ has the same amplitude row. For a prime return there are no such paths. In the other direction write $x^2+1=pq$. If $q>1$, choose a prime $r$ dividing it. The first encounter gives $q\le x<p$, so $r$ and $p$ differ. The [two orders](OPRowDiamond.lean#L41) have a common trace and distinct last norms. Their amplitudes therefore differ at the chosen shift. At $8+i=(2-i)(3+2i)$ the zero-shift readings after scaling are $66+5=71$ and $66+13=79$. This compares different orders of prime steps, whereas the two cell readings above apply a single motion repeatedly.
 
 ## First encounter and exact return
 
@@ -56,6 +101,615 @@ In ordinary labels, the return is $N(x)=x^2+1$. A first mark is exactly a prime 
 | $18$ | $325$ | None | Both $5$ and $13$ already occurred. |
 
 The [unbounded equivalence](OPFirstRowReturn.lean#L19) identifies simultaneous first encounter and exact return with Landau's fourth problem. The implication to count primes uses one existing turn. The reverse direction gives the same mark at every turn. The equivalence does not assert either unbounded conclusion.
+
+## One image at three inputs
+
+The first encounter uses the whole earlier even scan. The next comparison starts from two operations on a single input. Reflect $x$ in a count $p>x$, then compare that result with translating $x$ by twice $p$. We ask whether **one motion** puts the three returns in the image of the count rows. The [definition](OPGapCommon.lean#L51) uses the same motion and the same turn at all three positions. The mark $g$ of the motion can differ from $p$.
+
+- [Existence](OPReturnCenter.lean#L18) holds for every even $x$. Use the returned row itself as both the center $p$ and the mark $g$. This center is beyond $x$ and works for every turn.
+- [Agreement](OPCenterAgreement.lean#L18) asks whether any two centers beyond $x$ that work with their **own** marks have the same row. The turns and motions may differ between the two tests. At positive even inputs, [agreement is equivalent](OPCenterAgreement.lean#L25) to the original return generating an immediate image.
+- [Disagreement](OPCenterAgreement.lean#L43) occurs above every bound. A first mark and the original return can be distinct successful centers for the very same input, each working for every turn.
+
+This gives an [internal statement of Landau](OPCenterLandau.lean#L19). Above every bound, is there an even input where the successful centers agree? The statement mentions neither primes nor earlier inputs. Universal existence of a center prevents agreement from holding vacuously. The proof identifies the question and leaves its unbounded existence clause open.
+
+### What the comparison measures
+
+Write $N(x)=x^2+1$ and $p=x+h$. The reflected input is $p+h=2p-x$ and the translated one is $x+p+p=2p+x$. For $x$ even, [the exact test](OPSharedImage.lean#L18) is
+$$
+g\mid N(x),\quad g\mid N(2p-x),\quad g\mid N(2p+x)
+\quad\Longleftrightarrow\quad
+g\mid N(x),\quad g\mid p.
+$$
+
+Indeed, once $g$ divides the first return it is odd. The [gap product](OPGapProduct.lean#L19) reduces the two further tests to $g\mid p(p-x)$ and $g\mid p(p+x)$. Their [difference](OPGapCommon.lean#L19) gives $g\mid 2px$, hence $g\mid px$. Subtract $px^2$ from $pN(x)$ to obtain $g\mid p$. Conversely a divisor of $p$ divides both products. No assumption on the factorization of the center is needed.
+
+Setting $g=p$ shows that the successful centers are exactly the divisors of $N(x)$ above $x$. The [uniqueness proof](OPReturnCenter.lean#L32) uses image inclusion directly. If a proper nonunit divisor lies at or below $x$, its partner must lie above $x$, since their product exceeds $x^2$. The partner supplies a second center. If a proper nonunit divisor lies above $x$, it already supplies one.
+
+| Input | Original return | First mark | All successful centers |
+| --- | --- | --- | --- |
+| $8$ | $65$ | $13$ | $13,65$ |
+| $10$ | $101$ | $101$ | $101$ |
+| $18$ | $325$ | None | $25,65,325$ |
+| $32$ | $1025$ | $41$ | $41,205,1025$ |
+
+At a first mark $p$ write $N(x)=pq$. The [complete list of centers](OPFirstCenter.lean#L19) is $pj$ for $j\mid q$. A divisor missing $p$ divides $q\le x$, so it cannot be a center beyond $x$. This explains the intermediate center at $32$ and why repeated factors matter. At $18$, the repeated cube still gives three centers even though there is no first mark.
+
+The [two later returns](OPFirstCenter.lean#L46) at a first mark $p$ both belong to the original return's image exactly when the mark is the original return. Either later test on its own can mislead. At $x=8$, $65$ divides $N(18)$ but misses $N(34)$. At $x=28$, $785$ misses $N(286)$ but divides $N(342)$. Evenness also matters. At $x=3$ and $p=5$, all three returns $10,50,170$ are multiples of ten although ten does not divide five. The [example checks](test_examples.py) keep these failures separate from the existence question.
+
+## Distance between successful centers
+
+At every recovered bound $B$, [select one even input](OPCenterRatio.lean#L19) $y>B$ with a first mark $p$ and a returned row $n$. Both work as centers under every turn. The selection gives
+
+$$
+Bp<n\quad\text{or}\quad \text{all successful centers at }y\text{ agree}.
+$$
+
+The same input and the same two centers occur throughout. For $B>0$, a comparison $n\le Bp$ at this input would force agreement. For an arbitrary first mark the conclusion fails. At $B=5$, $y=8$, $p=13$ and $n=65$, the comparison holds with equality and the centers disagree.
+
+The [stronger count statement](OPFirstRatio.lean#L19) writes $n=pq$. Either $q>B$, or $n$ has the row of $p$ and **every positive count through $B$ divides $y$**. The first alternative could hold at every scale. Consequently this result alone gives neither unbounded agreement nor unbounded disagreement by an arbitrarily large factor. If agreement were absent above a fixed threshold, it would force arbitrarily large ratios above that threshold.
+
+### Why a new mark appears
+
+Use the existing product of consecutive returns with zero offset. Write $F(d,m)$ for its reading, with inputs $d,2d,\ldots,md$. Write $N(x)$ for the return. The notation $m!$ abbreviates the [product of the positive rows through $m$](OPFact.lean#L17).
+
+1. For a prime $p$ dividing $F(d,m)$, [select an actual row](OPBatchPeak.lean#L19) $k$ containing a highest power $A$ of $p$ among these rows. The prime misses $d$, since $p$ cannot divide both $dk$ and its squared successor.
+2. At any other row $j$, every power of $p$ there divides both returns. Cancel $d^2$ from their difference. That power [divides $|j-k|(j+k)$](OPPeakDistance.lean#L19). Both factors matter. At stride one, the rows at two and three both contain five, although the difference of the inputs is one.
+3. Multiplying these comparisons on the two sides of $k$ [puts every power](OPPeakProduct.lean#L18) of $p$ in $F(d,m)$ into $A(2m)!$. The two products of distances fit into $(m-k)!(m+k)!$, which [divides](OPFactDvd.lean#L19) $(2m)!$. The peak can depend on the prime. The argument never replaces a repeated occurrence by a single copy.
+4. [Choose](OPScanParameters.lean#L18) a positive common multiple $g$ through $B+33$ and put $h=g^8$, $m=g^{12}$. Compare $S=F(2,h)$ and $U=F(2g,m)$. These lengths are witnesses for the comparisons. There is no uniqueness claim for them.
+
+The [short product](OPScanShort.lean#L18) and the [long product](OPBatchLower.lean#L19) satisfy
+
+$$
+S^{g^2}(2m)! < g^m(2m)! \le U.
+$$
+
+Indeed $N(2h)$ and $N(2gm)$ are at most $g^g$. Thus $S^{g^2}\le g^{g^3h}$ and $g^3h<m$. The long product pairs the consecutive rows $2j-1,2j$ at every step. If a prime of $U$ also divides $S$, its peak power divides $S^{g^2}$ because $p^{g^2}\ge g^g$. The comparison in step 3 would therefore account for its entire contribution. The strict inequality [exhibits a prime](OPScanFresh.lean#L18) of $U$ absent from $S$. This uses exact products and divisibility. No frequency of prime returns is assumed.
+
+### Why the ratio has two possibilities
+
+[Recover an even root](OPScanRoot.lean#L39) $y<p$ for the missing prime. Its absence from the short product places $y$ above $h$. This gives a first mark by the existing test. There are two ways the prime can sit relative to the endpoint $x=2gm$.
+
+- If $p\le x$, then $q\le B$ would give $pq\le xg<h^2<y^2+1=pq$.
+- If $p>x$, an actual hit on the long scan is already below $p$. Take that input as $y$. Now $g$ divides $y$. If $q\le B$, then $q$ divides both $y^2$ and $y^2+1$, so [it equals one](OPScanRatio.lean#L19).
+
+This isolates the unresolved step. One needs agreement at arbitrarily large inputs. The exact prime-power comparison only selects a mark with the stated alternatives. The [identification with prime norms](OPCenterLandau.lean#L19) is separate from that selection.
+
+## One interval survives removal
+
+For every bound $B$, [fix two counts](OPCoverRows.lean#L19) $B<h<x$ **before** choosing any rows to remove. Write $D=N(x)=x^2+1$. Choose up to $h$ positive rows through $D$. There is an even input $h<y\le x$ with a first mark $p$ dividing none of the chosen rows. At this same input the centers $p$ and $N(y)$ work under every turn and
+$$
+Bp<N(y)\quad\text{or all successful centers agree at }y.
+$$
+In particular, one can remove entire earlier returns and thereby exclude every prime dividing them. Choosing the previously obtained marks themselves gives at least $h+1$ distinct marks in this interval in the ordinary count interpretation. Each is at most $D$ since it divides a return through $D$. Uniqueness at a fixed input gives distinct inputs as well.
+
+The [underlying statement](OPCoverFirst.lean#L18) accepts any positive count $E\le D^h$. For a selection of rows take their product as $E$. [Removing one row at a time](OPDelete.lean) shows every chosen row divides the product, which is positive and [within the bound](OPDeleteLimit.lean#L30). Zero would invalidate the assertion since every prime divides zero.
+
+The [motion statement](OPCoverMotions.lean#L19) instead selects at most $h$ **input** rows through $x$. They may include zero and odd inputs. [Follow their returns](OPCoverInputs.lean#L20), multiplying one returned row for each removed input. Every first mark at the surviving input has the same row. Every paired motion with such a mark misses every selected return, even when the turn producing a selected return differs from the turn used for the first encounter. The proof identifies returning the mark with agreement at that very input.
+
+Keep $g,h,m,S,U$ from the preceding argument and put $x=2gm$. Both $S$ and $E$ are at most $(g^g)^h$. The [product comparison](OPCoverShort.lean#L18) now reads
+$$
+(SE)^{g^2}\le g^{2g^3h}<g^{g^4h}=g^m
+$$
+because $2<g$. The same comparison for a prime's highest power [gives a prime](OPCoverFresh.lean#L18) of $U$ missing both factors. Its [first input cannot exceed $x$](OPCoverEndpoint.lean#L18), since the long product already supplies an even hit by then. The cofactor alternative and the divisibility of $y$ in the agreement case are unchanged.
+
+A [small check](test_examples.py) isolates the remaining issue. Use even inputs through $46$ and multiples of $12$ through $84$. The primes appearing only in the second product have first encounters
+$$
+(y,p,N(y)/p)=(48,461,5),\ (50,61,41),\ (60,277,13),\ (84,7057,1).
+$$
+For example $61$ occurs at $72=2\cdot61-50$. Removing $N(84)$ leaves three marks from this comparison, all with ratios above three. These small lengths illustrate the alternatives only. They do not have the prescribed sizes in the existence proof. A fresh mark can coexist with a second successful center. We still need a reason that forces agreement beyond each bound.
+
+## Factors absent from every return
+
+A [positive count](OPSilent.lean#L17) $a$ qualifies if none of its prime divisors divides any return $x^2+1$. Two is excluded by the unit input. The following separate calculation measures exactly what a factorial comparison can lose. It supplies no premise for the two cell tests.
+
+For every recovered count $h$, [there are](OPSilentFar.lean#L18) an odd $k$ and such a divisor $a$ of $(2k)!$ with
+
+$$
+2^{hk}\le a^3.
+$$
+
+Start with $k=a=1$. Put $z=2ka$ and pair each position of the first $z$ counts with the position $z$ steps later. Split each half into $a$ consecutive blocks of length $2k$. Every such [block product](OPTrail.lean) contains $(2k)!$ as a divisor. In a first block [distribute](OPStripFactor.lean) a copy of $a$ over its positions $x$, taking factors $s$ of $x$ whose product is $a$. Each $s$ divides $z$ and hence also $x+z$.
+
+For odd $x$, the two quotients after removing $s$ are odd and differ by twice the odd count $ka/s$. They cannot both be one modulo four. The [residue comparison](OPSilentClass.lean) gives a prime absent from every return in one of the quotients. Thus the pair contributes a divisor of at least $2s^2$ with the required property. At an even position we keep $s^2$. Each [pair of blocks](OPSilentBlock.lean) contributes at least $a^2 2^k$. After all $a$ pairs, append one block of length $2k$ giving one more $a$. The [next count](OPSilentStep.lean#L17) is $n=k(2a+1)$, and the new divisor is at least $a^{2a+1}2^{ka}$. Cubing gives the step from $h$ to $h+1$ because $3ka\ge n$.
+
+Let $F$ be the product of $(2j)^2+1$ for $1\le j\le k$. For any $0<y<a$, the [product comparison](OPStridePeak.lean#L19) gives $F\nmid (2k)!\,y$. Indeed $a$ is coprime to $F$, so divisibility would give $aF\mid(2k)!\,y$ despite $F\ge(2k)!$. The [peak comparison](OPStridePeak.lean#L58) now exhibits a prime power dividing a single return on this scan that fails to divide $y$. Consequently every positive common multiple of these returns is at least $a$. This controls the combined divisibility of the scan. It does not force a prime power to be a full return.
+
+## Every sufficiently long scan
+
+Fix positive even counts $F$ and $R$. There is a positive threshold $z$ such that **for every** $k\ge z$, the scan $F,2F,\ldots,kF$ contains an input $x=Fj$ with
+
+$$
+1\le j\le k,\qquad x^2+1=pq,\qquad p\ \text{prime},\qquad p>RFk,\qquad Rq\le x .
+$$
+
+The [prime divisor](OPGridPrime.lean) comes from that very scan. The [same motion](OPGridMotion.lean) marks $p$ at the unit and has an immediate image containing the nonzero return. The image misses **every positive row through $RFk$**. The compact and partner tests each hold exactly when $q=1$.
+
+For example, take $F=R=2$ and $k=6$. The required miss is through $24$. At $x=12$ the return is $145=29\cdot5$. The mark $29$ clears the entire interval and both tests fail. At $x=10$ the return is $101$ and both tests pass. This is an example of the two outcomes at one endpoint. The theorem supplies no small numerical threshold. Nor can one drop the threshold in general. For $F=2,R=6,k=2$, the only returns are $5$ and $17$, both below $24$.
+
+### A single product for both readings
+
+Which primes can occur in a column return? Use the existing root test $p\mid r^2+1$. For a positive square $k$, write $L=16k=m^2$. The [division scan](OPGridDistPoint.lean) gives two digits for each of the $L$ positions, both below $m$. For two points $(a,b),(c,d)$ take the sum of the squared coordinate gaps. [Changing names](OPGridDistRows.lean) preserves this reading. [A zero reading](OPGridDist.lean) forces the two index rows to agree. The [running product](OPGridExists.lean) $W$ over all ordered pairs of distinct points therefore satisfies
+$$
+0<W\le(2L)^{L^2}.
+$$
+The proof constructs this product **before** using any prime or root. Each new position contributes the square of the product of its distances to earlier positions.
+
+At an odd prime with a root, [label each point](OPGridLabels.lean) by the two remainders of $a+rb$ and $b+ra$ modulo $p$. Matching either label puts $p$ into the squared distance. Matching both puts $p$ into each coordinate gap, hence [$p^2$ into the same distance](OPGridFace.lean). At two this fails. The points $(0,0),(1,1)$ agree twice for $r=1$ and their squared distance is two. These labels come from interchanging the two count coordinates. The compact and partner cell tests enter later.
+
+Let $s$ count ordered pairs of distinct positions agreeing in one label. Adding a position to a label already read $a$ times adds $2a$ to $s$. The [square of a gap](OPGridSquare.lean) at each label yields [$2cL\le L+s+pc^2$](OPGridEnergy.lean). Thus $p(h+1)\le L$ gives $hL\le s$. [Using both labels](OPGridTotal.lean) gives $p^{2Lh}\mid W$. Every factor is charged to its actual pair.
+
+### Comparing the factorial on the same product
+
+At $v=v_p(k!)$ the [quotient scan](OPGridFactDivision.lean) gives $v=j+v_p(j!)$ for the quotient $j$ of $k$ by $p$. This gives [$(p-1)v\le k$](OPGridFact.lean). For $5\le p\le k$, we get $4pv\le5k$, hence [$p(12v+1)\le16k$](OPGridLevel.lean). Take $h=12v$. Every such prime with a root therefore supplies $p^{24Lv}\mid W$.
+
+For **any** positive divisor $V$ of $k!$ supported on these primes, [multiplicity order](OPGridLevelJoin.lean) now gives $V^{24L}\mid W$. [Cancelling the positive exponent $8L$](OPGridVisible.lean) gives
+$$
+V^3\le(32k)^{2k}.
+$$
+The [factorization](OPGridSplit.lean) supplies the needed divisor. Write $k!=A\,2^j V$ where no prime of $A$ occurs in any return, $j$ is the exact multiplicity of two and all primes of $V$ admit a root and are at least five. The doubled-unit part [costs at most $2^k$](OPGridEven.lean).
+
+For $k=4b$ with $b$ a positive square, the [last $3b$ factors](OPGridTail.lean) give $b^{3b}\le k!$. Cube this inequality and cancel $b^{8b}$ to obtain the [uniform comparison](OPGridMass.lean)
+$$
+b^b\le A^3 C^b,\qquad C=2^{12}\,128^8.
+$$
+
+### From squares to every endpoint
+
+Prescribe a count $h$ and put $c=C\,2^{8h}$. For every square $b\ge c$ the preceding inequality gives $2^{8hb}\le A^3$. For any $k\ge2c^2$ the [doubling construction](OPGridWindow.lean) supplies a square $b\ge c$ with $2b\le k\le8b$. Start at $b=c^2$ and double the side whenever the next endpoint exceeds $8b$. Thus $(4b)!$ divides $(2k)!$, and the [same unavailable divisor](OPGridUniform.lean) satisfies
+$$
+A\mid(2k)!,\qquad 2^{hk}\le A^3.
+$$
+
+Take $h=36RF+1$. The [common multiple through $RFk$](OPGridPeakSelect.lean) has cube strictly below $A$. As in the [earlier comparison](#how-the-step-and-scale-are-chosen), a prime power on the scan escapes this cube, so its [base exceeds $RFk$](OPGridPeakCover.lean). The threshold depends on the step and the multiplier. Increasing $R$ after seeing $k$ would require checking the threshold again. To settle Landau by this route we would need a mark equal to the entire return at unbounded inputs.
+
+## The same first mark on two grids
+
+Start with the [existing motion](OPGridMotion.lean) for step two and multiplier four. For every sufficiently large positive side $m$, take $L=m^2$ positions and the [positive distance product](#a-single-product-for-both-readings) $W_m$ of the ordered pairs. The motion supplies an even $x\le 2L$ and a nonzero column return
+$$
+N=x^2+1=pq,\qquad p>8L,\qquad 4q\le x.
+$$
+Here $p$ is prime and marks the first encounter. Keep the input, turn and motion fixed.
+
+1. **On side $m$**, [the common divisor](OPInsideSmall.lean) satisfies $\gcd(W_m,N)=q$. Every distance is at most $2L$, so $p\nmid W_m$. Since $2q\le L$, the two coordinate readings give [$q^{2L}\mid W_m$](OPCellWindow.lean). Also $x\ge m$, since every earlier positive input contributes the distance from $(0,0)$ to $(x,1)$.
+2. **On side $x$**, [the same prime](OPInsideOwn.lean) satisfies $p\nmid W_x$ exactly when $q=1$. The argument below proves this separately for whole and split returns. The [compact and partner tests](OPInsideMotion.lean) each agree with this second absence for the very motion that supplied the first.
+
+The [column exists](OPColumnReturn.lean#L50) at every input. [Agreement at a nonzero row](OPColumnMeasures.lean#L19) supplies four readings of that very $N$. Apply the [existing agreement theorem](OPWideAgreement.lean#L20) with $W_m$ and $x$, since the first has common divisor $q$ with $N$ and the second is coprime to $N$. Writing $\Omega$ for the number of prime factors with repetitions gives $\Omega(N)=1+\Omega(q)$. In the [same public conclusion](OPReturn.lean#L3458),
+$$
+ p\nmid W_x\quad\Longleftrightarrow\quad
+ \Omega(N)=1\quad\Longleftrightarrow\quad
+ \tau(N)=2\quad\Longleftrightarrow\quad
+ \sigma(N)=N+1\quad\Longleftrightarrow\quad \varphi(N)+1=N.
+$$
+Equivalently $W_m$ and $x$ agree on divisibility by every divisor of $N$. If $q>1$, the row $q$ itself witnesses disagreement.
+
+Both examples below pass the first size test at $m=4$. They illustrate the alternatives independently of the threshold for existence.
+
+| Input | Nonzero return | First mark | Common divisor with $W_4$ | Does the mark divide $W_x$? |
+| --- | --- | --- | --- | --- |
+| 14 | 197 | 197 | 1 | No |
+| 28 | 785 | 157 | 5 | Yes, $6^2+11^2=157$ |
+
+The existing selection gives a mark missing from $W_m$ at every sufficiently large side. Whether a mark can be selected that still misses $W_x$ at arbitrarily large inputs remains open.
+
+## A single comparison for the whole scan
+
+Use the same product $W_m$ for any positive side $m$. Let $U_k$ be the running product of $(2j)^2+1$ for $1\le j\le k$. For
+$$
+ k\le m,\qquad 3((2k)^2+1)\le 5m^2,
+$$
+the [scan comparison](OPInsideBatch.lean) gives
+$$
+ U_k\nmid W_m\quad\Longleftrightarrow\quad
+ \text{some even }x\text{ with }m\le x\le 2k\text{ has }x^2+1\text{ prime}.
+$$
+More precisely the [prime divisors of $U_k/\gcd(U_k,W_m)$](OPInsideRemainder.lean) are exactly those prime returns. Each misses $W_m$ altogether. At $m=14,k=9$ the returns in range are $197,257,325$. The last is $5^2\cdot13$. The quotient detects the first two and loses every copy of five and thirteen. At $m=7,k=4$ the only candidate is $65$ and $U_4$ divides $W_7$.
+
+### Why the two readings separate
+
+- **Earlier rows.** The [whole prefix](OPCellPriorBatch.lean) with $0<x<m$ divides $W_m$. Its returns occur at distinct pairs of positions.
+- **Whole returns.** For $p=x^2+1$ prime with $x\ge m$, [no distance](OPInsideMiss.lean) is divisible by $p$. Write the gaps as $a,b<m$ with $b>0$ after interchanging them if needed. If $p\mid a^2+b^2$, then $p\mid (xb-a)(xb+a)$. [Both factors](OPInsideDigit.lean) are positive and at most $x^2$.
+- **Split returns.** Suppose $N=x^2+1$ is composite at an even input and $3N\le5L$. Every nonunit divisor is at least five. For a prime $r$ of multiplicity $i>0$ in $N$, [choose](OPInsideWeight.lean) $z=1$ at $i=1$ and $z=r^{i-2}$ otherwise. Then $i+1\le3z$ and $5z\le N/r$, so $r(i+1)\le L$. Applying the two labels at this multiplicity and assembling over primes gives [$N^{2L}\mid W_m$](OPInsideFull.lean).
+- **Repeated factors across the scan.** [A shortfall in multiplicity](OPCellBulk.lean) for $r$ gives an actual row $x\ge m$ carrying $r$. Since $r\ge5$, the [size comparison](OPInsideBatchBound.lean) gives $U_k\le r^{2L}$. A split return there would put even the largest power of $r$ dividing $U_k$ into $W_m$. Hence [that very row](OPInsidePart.lean) returns $r$.
+
+At a first encounter $N=pq$ there is also a [separate window](OPCellTest.lean). When $2L<N$ and $2N\le5L$, the conditions $p\mid W_m$, $N^{2L}\mid W_m$ and $q\ne1$ agree. This comparison takes the first encounter as given.
+
+### What remains for Landau
+
+[The unbounded comparison](OPInsideLandau.lean) asks whether above every bound there are $m,k$ satisfying the scan inequalities with $U_k\nmid W_m$. A prime return at an even $x$ permits $m=x$ and $2k=x$ by the [endpoint inequality](OPInsideEnd.lean). In the other direction the scan supplies an actual $x\ge m$. Both products exist and are positive for every admissible choice. The comparison still needs a witness beyond every bound.
+
+## One shift for all first marks
+
+At every even input the column returns a nonzero row. The [existing construction](OPGridMotion.lean) also supplies a first mark beyond the last input for every sufficiently long scan. The question is whether the **same** mark equals the returned row. We can test all the marks above the endpoint with the same two products.
+
+Take the even inputs through $2k$. Write
+$$
+U=\prod_{1\le j\le k}((2j)^2+1).
+$$
+The [common shift](OPLock.lean) satisfies $z\equiv p\pmod{p^2}$ for every prime $p\mid U$. Remove a full prime power, choose the shift for the rest, and preserve it modulo the square of the remaining product when inserting the new prime. This uses the recovered coprime return. The [two products exist](OPLiftBatchExists.lean) before any particular mark is selected. Write
+$$
+V_t=\prod_{1\le j\le k}\bigl(((2+tz)j)^2+1\bigr),\qquad V=V_1.
+$$
+
+### Why two readings suffice
+
+For every prime $p\mid U$ the [product identity](OPLockLine.lean) gives
+$$
+V_t+tU\equiv U+tV\pmod{p^2}.
+$$
+The terms of degree at least two in the shift contain $z^2$. The proof [combines the individual readings](OPLockLineProduct.lean) along the scan using addition and multiplication of rows.
+
+Take a prime $p>2k$ dividing $U$. There is exactly one $x=2j$ in the scan with $x^2+1=pq$. The [even root comparison](OPLiftBatchPull.lean) forces any occurrence in the shifted scan to have the very same index $j$, even when the shifted inputs exceed $p$. Thus two different indices cannot [supply the square together](OPLiftBatchSquare.lean). The original product contains $p$ once and $1\le q\le x<p$.
+
+At this index the shifted norm is
+$$
+(x+tzj)^2+1\equiv pq+tzx^2\equiv p(q-t)\pmod{p^2}.
+$$
+The [simultaneous reading](OPLiftBatchAll.lean) is therefore
+$$
+p\mid V_t,\qquad
+p^2\mid V_t\quad\Longleftrightarrow\quad U+tV\equiv tU\pmod{p^2}
+\quad\Longleftrightarrow\quad t\equiv q\pmod p .
+$$
+The first hit is $q$. In particular $p^2\mid V$ exactly when $q=1$. The test does not require forming any further shifted products.
+
+### An actual mark and a prescribed gap
+
+Fix any recovered count $b$. Choose a common multiple $c$ of the positive counts through $b+1$. Use the existing first encounters at step $2c$ and keep them in the full even scan through $2k=2cm$. For every sufficiently large $m$ the [same motion on both faces](OPLiftBatchMotion.lean) has a first mark $p>2k$ at an input $x>b$. Its column return is nonzero. Every divisor of $q$ through $b$ divides $c$ and hence $x$, as well as $x^2+1$. Thus every such divisor is one. We have
+$$
+q=1\quad\text{or}\quad q>b.
+$$
+The compact and partner tests on that motion each hold exactly when $p^2\mid V$.
+
+For example, take $b=3$, $c=12$ and the full scan through $48$. These two rows use one shift and the same $U,V$.
+
+| Input $x$ | Nonzero return | First mark $p$ | First square hit $q$ | Both faces pass |
+|---|---|---|---|---|
+| $24$ | $577$ | $577$ | $1$ | Yes |
+| $48$ | $2305$ | $461$ | $5$ | No |
+
+Both marks even exceed twice the endpoint. This [finite example](test_examples.py) illustrates the distinction at one row. It does not exclude a successful row elsewhere.
+
+### The remaining selection
+
+[Landau's fourth problem](OPLiftBatchLandau.lean) is equivalent to obtaining unbounded primes $p>2k$ with $p\mid U$ and $p^2\mid V$. A sufficiently large prime return gives such a mark by ending the scan at its input. In reverse, ask for a mark exceeding $i^2+1$. Its square hit at one makes it the whole return, so the corresponding input exceeds $i$.
+
+The common shift and the existence of a first hit are unconditional. The hit can depend on the scan. Increasing $b$ also changes the input and the mark, so exclusion of hits from $2$ through $b$ has yet to force a hit at one.
+
+## Many first marks with one cofactor
+
+For any bound $b$ and positive count $H$, [the two faces](OPManyMotion.lean) now give **$H$ distinct first marks with the same cofactor**. This holds on every sufficiently long scan in the family below. Every selected input exceeds $b$. All the returns are nonzero. Each mark $p$ is prime and each return is $pq$ with the very same $q$. Every divisor of $q$ through $b$ is one.
+
+Take the product $P$ of these marks. In the full even scan above, with the same shift $z$ for every prime of $U$, there is a band $1\le q\le L$ on which
+$$
+0\le t\le L\quad\Longrightarrow\quad
+\bigl(P^2\mid V_t\ \Longleftrightarrow\ t=q\bigr).
+$$
+The [joint test](OPManyJoint.lean) includes construction of the actual product at $q$. Each individual prime square must divide it. Since the marks are distinct, [their squares combine](OPCrowdJoin.lean). Conversely, the positive family has a member, so a hit of the product fixes $t$ by that one member. For **every** selected input, its norm is prime exactly when $P^2\mid V_1$. Both tests on that input's motion give the same answer.
+
+### Removing a fixed fraction of the scan
+
+Fix positive even counts $F,R$. Take the $k$ inputs $x=Fa$ for $1\le a\le k$, and put $D=RFk$. Once $k$ reaches a threshold depending only on $F,R$, choose any $h$ with $144h\le k$ and any positive $E\le(D^2)^h$. The [supply theorem](OPManySupply.lean) produces
+$$
+x^2+1=pq,\quad p\ \text{prime},\quad D<p\le D^2,\quad p\nmid E,\quad Rq\le x .
+$$
+For instance $E$ can be the product of any $h$ returns from this scan. The fresh mark misses every one of them.
+
+The proof uses the [existing factorial comparison](#every-sufficiently-long-scan). Write $B=n^2$ with $2B\le k\le8B$. It supplies a divisor $A$ of $(2k)!$ absent from the column, with $B^B\le A^3G^B$ for a fixed $G$. Put $Y=2^{32RF}$. Choose the threshold so that $n\ge8RF$ and $n>Y^9G$. A common multiple $c$ through $D$ can be chosen with $c\le2^{4D}\le Y^B$. Also $D\le n^3$ and $18h\le B$, so [the removed product](OPManyWindow.lean) satisfies $E^3\le n^{18h}\le n^B$. If $A\le c^3E$ then
+$$
+(n^2)^B\le A^3G^B\le(Y^9nG)^B,
+$$
+contrary to the choice of $n$. Hence [$c^3E<A$](OPManyPrice.lean). The [prime power comparison](OPManyFresh.lean) gives a power in a single return that fails to divide $c^3E$. A base through $D$ would put the whole power in $c^3$. A larger base can occur only once since the return is at most $D^2$, so it misses $E$.
+
+### Why one cofactor repeats
+
+Choose $F$ twice a common multiple through $b+1$. Put $R=144FH$ and take $k=144HL$, so $Fk=RL$. [Repeated removal](OPCrowd.lean) produces $HL+1$ distinct marks, each with $Rq\le x\le RL$. There are only $L$ positive cofactor rows through $L$. [Separating one row at a time](OPCrowdBand.lean) leaves [a family of size $H$](OPManyEqual.lean) with one $q$. The [stride](OPManyFamily.lean) rules out any nonunit divisor of $q$ through $b$, because it would also divide $x$. Embedding these inputs into the full even scan gives the simultaneous test above.
+
+## Three indices in one block
+
+There is a second restriction on that same kind of cofactor. Suppose every positive count through a block width $J$ divides $F$. In any block of $J$ consecutive indices, if a count $q$ divides both $(Fa)^2+1$ and $(Fc)^2+1$ at distinct indices, it divides
+$$
+F^2(a-c)(a+c).
+$$
+It is coprime to $F$ and the positive gap divides $F$. Thus [the entire divisor](OPNearCancel.lean) divides $a+c$. With a third distinct index $g$ it divides $a+g$ too. It then divides the gap between $c$ and $g$, hence $F$, forcing [$q=1$](OPNearThree.lean).
+
+[The combined construction](OPManyCross.lean) chooses $J=288H$ and a fixed even stride covering the width and exceeding $b$. For all sufficiently large $L$ it uses $L$ blocks, $k=JL$, $R=FJ$. This time removal gives $2HL+1$ marks. [Discard blocks with fewer than $H$ marks](OPCrowdFanPrune.lean). More than $HL$ remain. The [two selections](OPManyFan.lean) give $H$ marks with the same cofactor, **each in a block that contains at least $H$ large marks**. The blocks can differ. A triple with the same cofactor in one block would suffice for primality. The proof has yet to force that overlap.
+
+For a small [example](test_examples.py), use stride six and the full even scan through $108$.
+
+| Stride indices | Prime marks | Shared square hit |
+|---|---|---|
+| $11,14,15$ | $4357,7057,8101$ | $1$ |
+| $13,17,18$ | $1217,2081,2333$ | $5$ |
+
+Both families pass the nonzero test. Each block $13$ through $15$ and $16$ through $18$ has three marks above $648$. Yet the three hits of five lie across the two blocks. Widening to six would introduce the gap five, which fails to divide the stride. This illustrates the local distinction. It makes no claim about the threshold of the construction.
+
+## What nonzero rows force together
+
+Fix a lower bound $b$. For an even $x>b$ write $N(x)=x^2+1=pq$ with $p$ prime and $p>x$. The [first encounter](OPFirstRow.lean) marks $p$. The [cofactor](OPNestPrime.lean) $q$ is determined by that marked row, even across scans. Indeed the even root below $p$ is [unique](OPNestThresholdUnique.lean), so the two norms agree and cancellation fixes $q$.
+
+Choose $H$ distinct marks first. Then give an observer $k$ nonunit count rows. A row meets a mark when it divides its cofactor. [Avoidance through $k$](OPNestUnit.lean) means that every choice of at most $k$ such rows misses some mark. The missed mark may depend on the choice. The observer can use composite rows and can choose after seeing the marks.
+
+| Which choices must miss a mark? | Exact condition on this family |
+|---|---|
+| All choices of fewer than $H$ rows | A unit cofactor occurs, or distinct marks have pairwise coprime cofactors. |
+| All choices of at most $H$ rows | A unit cofactor occurs. |
+
+The [second test](OPNestThreshold.lean) follows by taking the distinct cofactor rows themselves if every cofactor is a nonunit. Conversely no nonunit divides one. For the [first test](OPNestSharp.lean), a common nonunit divisor at two marks would let one row meet both. [Remove these two marks](OPNestCollision.lean) and cover the others by their own cofactors, using at most $H-1$ rows in total. In the other direction pairwise coprimality lets each nonunit divisor meet at most one mark. The argument counts rows throughout, including when one row has several representatives.
+
+### What we can choose
+
+For every $b$ and positive $H$ the [construction](OPNestAlmost.lean) supplies $H$ marks passing the first test. Each selected cofactor also occurs at $H$ distinct marks above the bound. These additional witnesses can lie outside the selected family.
+
+To see how, multiply the marks chosen so far to get $v$. Each previous cofactor satisfies $q\le x<p\le v$. Run the [common cofactor construction](OPNestFresh.lean) with cutoff $b+v$. Every new mark exceeds $v$. Every nonunit divisor of its cofactor exceeds $v$ too. [Keep one new mark](OPNestGather.lean) and retain the others as witnesses. No average or limiting density enters the comparison.
+
+[Both faces](OPNestMotion.lean) read the same family. Every mark has a nonzero column return. The second test holds exactly when some first mark in the family admits a single motion satisfying both the compact and partner tests. Thus [requiring the second test for every bound and positive size](OPNestLandau.lean) is equivalent to Landau's fourth problem. Prime norms above every bound would let us [choose each next mark](OPNestPrime.lean) above the preceding product. Conversely size one already suffices. The construction for the first test allows all the cofactors to be nonunits.
+
+### What fits in one block
+
+[Reverse the order of the two selections](OPNestFan.lean). In every sufficiently long scan, one block of $288H$ stride indices now contains $H$ distinct marks, each with $H$ witnesses for its cofactor somewhere in the scan. [Index uniqueness](OPNestIndex.lean) puts each cofactor at the corresponding position inside the block. A nonunit divisor cannot meet three of the selected marks, by the [three-index comparison](OPNestThin.lean). Thus this [single block](OPNestBlock.lean) passes the avoidance test for every $k$ with $2k<H$.
+
+A small [example](test_examples.py) separates the two tests. On the stride $12$, take $x=12i$ and the three successive indices below. Each indicated quotient $N(x)/q$ is a prime exceeding $691200$.
+
+| Index $i$ | Cofactor $q$ | Two other indices with this cofactor |
+|---|---|---|
+| 1085 | 97 | 952, 988 |
+| 1086 | 25 | 386, 461 |
+| 1087 | 13 | 265, 853 |
+
+Any two nonunit rows miss at least one cofactor. The three rows $97,5,13$ meet all of them. This illustrates the distinction on a fixed family. It does not exclude other choices of marks. In fact the next index, $1088$, gives a unit cofactor.
+
+## One width for every lower bound
+
+Choose a family size $H$. The [width theorem](OPSpaceWindow.lean) gives a single positive $W$. For **every** lower bound $b$ we can then find $H$ distinct first marks $p$ with even inputs $x>b$ in the same interval $(A,A+W]$. Write
+$$
+x^2+1=pq,\qquad x<p.
+$$
+The cofactors $q$ of distinct marks are pairwise coprime. Each $q$ also occurs at $H$ distinct marks above $b$, possibly outside the interval. Thus [any fewer than $H$ nonunit rows](OPNestSharp.lean) miss some cofactor even if chosen after seeing the interval and all its marks. The location $A$ can depend on $b$.
+
+### Where shared divisors go
+
+Take a block of $m$ consecutive indices at step $F=2g$ with every positive count through $m$ dividing $F$. Suppose a divisor $c$ meets the cofactors at two distinct indices $i,j$. It divides both norms. The [two-index comparison](OPSpacePairShift.lean) gives $c\mid i+j$ because the nonzero gap divides $F$ and $F$ is coprime to each norm. Thus for $a=|j-i|$,
+$$
+c\mid (ga)^2+1,\qquad c\mid U=\prod_{a=1}^{m}((ga)^2+1).
+$$
+This [product](OPSpacePair.lean) is independent of the block location. Each shared nonunit exceeds $m$. A factor shared by two marks is [coprime to every third cofactor](OPNestThin.lean).
+
+### Selecting the marks
+
+Choose $k$ with $n=(H+1)k$, $m=288n$ and a step as above for which $U<(m^k)^k$. The [width construction](OPSpaceWidth.lean) obtains the strict inequality from the [common multiple](OPSpaceWidthCover.lean) and the [bound on the product](OPSpaceWidthBatch.lean). We take $W=Fm$. The [block construction](OPNestFan.lean) supplies $n$ marks in one block. To put the inputs beyond $b$ it suffices to start with a scan whose prime threshold reaches $b^2+1$. Each prime exceeds that threshold and divides its own norm, so [its input exceeds $b$](OPSpaceFar.lean).
+
+Take one mark and call another a neighbor if their cofactors share a nonunit divisor. There are two cases in the [selection proof](OPSpacePick.lean).
+
+- With fewer than $k$ neighbors, keep the mark and set aside its neighbors. This uses at most $k$ marks.
+- With at least $k$ neighbors, discard this mark alone. Choose one shared nonunit for each of $k$ neighbors. These divisors are pairwise coprime. Their product is at least $m^k$ and [divides $U$](OPSpaceStrip.lean). After division every shared divisor between remaining marks still divides the quotient.
+
+The second case cannot occur $k$ times since the quotient stays positive. The first case therefore supplies $H$ marks. [Reading back the indices](OPSpaceFinish.lean) keeps their inputs in the original interval.
+
+For example, the [four consecutive indices](test_examples.py) from $78473$ to $78476$ at step $12$ have cofactors $377,2885,29,65$. The first shares $29$ with the third and $13$ with the fourth. Removing both factors from the gap product leaves the $5$ shared by the second and fourth. The second and third have coprime cofactors, both larger than one. This is why the conclusion still leaves the test with all $H$ rows open.
+
+## Comparing two hits on the same scan
+
+The [width can now be fixed](OPChorusWindow.lean) before choosing how many times to see each cofactor. Choose the number $H$ of nearby marks. This gives a positive width $W$. Now choose any positive repetition count $T$ and lower bound $b$. Set
+$$
+R=WT,\qquad u=RL,\qquad v=Ru.
+$$
+For **every sufficiently large $L$**, scan the even inputs through $u$. In one interval $(A,A+W]$ ending at or below $u$, there are $H$ distinct first marks $p$. Their inputs $x$ exceed $b$, their marks exceed $v$, and the cofactors $q$ in $x^2+1=pq$ are pairwise coprime. Each $q$ lies between one and $L$ and occurs at $T$ distinct marks above $v$ on this same scan. The extra witnesses can lie outside the interval. Their number can be prescribed independently of $W$.
+
+### Why the width stays fixed
+
+Use the preceding [gap product](#one-width-for-every-lower-bound) to fix a stride $F$, a target of $n$ marks before selection, and blocks of $m=288n$ indices, with $W=Fm$. The [existing supply](OPNestPrep.lean) at the larger size $nT$ gives more than $2nTL$ marks across $L$ blocks of $mT$ indices. [Subdivide each block](OPChorusBlock.lean) into $T$ blocks of $m$ indices. There are now $TL$ block labels and still only $L$ cofactor labels.
+
+Discard the marks at each cofactor occurring fewer than $nT$ times. More than $nTL$ marks remain, so [one short block](OPChorusFan.lean) contains at least $n$ of them. This uses the exact equality $n(TL)=(nT)L$. The [selection](OPChorusPack.lean) retains $H$ marks with pairwise coprime cofactors, and keeps $T$ witnesses of each cofactor. Each selected mark still refers to its original input.
+
+### Divisibility tests the whole return
+
+Use the [common shift](#one-shift-for-all-first-marks) $z$ for the full even scan. For $0\le t\le L$ put
+$$
+V_t=\prod_{a=1}^{u/2}\bigl(((2+zt)a)^2+1\bigr).
+$$
+A hit for $p$ means $p^2\mid V_t$. At the selected mark, [a hit exists and its row is unique](OPChorusHit.lean). If $P$ is the product of the $T$ witnesses of its cofactor $q$, then on this band the [joint reading](OPChorusJoint.lean) is
+$$
+p^2\mid V_t \quad\Longleftrightarrow\quad t=q
+\quad\Longleftrightarrow\quad P^2\mid V_t.
+$$
+Take distinct selected marks $p,r$ and any of their respective hits $t,s$. The two hit indices are coprime. Consequently
+$$
+t\mid s \quad\Longleftrightarrow\quad t=1
+\quad\Longleftrightarrow\quad x^2+1=p.
+$$
+The [two faces](OPChorusMotion.lean) of the first motion both test this same divisibility. The original column is nonzero in all cases. The [same comparison](OPChorusReturn.lean) decides primality of the norms at **all $T$ witnesses** for that first cofactor. Reversing the comparison tests the other motion. A [common hit](OPChorusCommon.lean) forces two distinct prime norms.
+
+For a finite [test](test_examples.py), take $W=4$, $T=2$, $L=39$. All six marks below exceed $2496$. The same $z$ serves every entry of the even scan through $312$.
+
+| Inputs | First marks | Hit indices | Prime norms |
+|---|---|---|---|
+| $54,56$ | $2917,3137$ | $1,1$ | Both |
+| $150,152$ | $22501,4621$ | $1,5$ | First |
+| $310,312$ | $5653,19469$ | $17,5$ | Neither |
+
+The pairs illustrate the tests on actual marks. They do not compute the general width or threshold. The last pair shows the issue with using nonzero returns alone. Both hits exist, and neither divides the other. The outstanding step is to force a divisible pair above every lower bound or otherwise supply a unit return.
+
+## Excluding prime divisors in two stages
+
+The [column exists](OPColumnReturn.lean) and [its row is nonzero](OPColumnMeasures.lean). At $x=8$ those statements apply to $65$. The first prime mark is $13$ and the remaining factor is $5$. The [split theorem](OPFirstRowFar.lean) supplies examples of this distinction above every bound. How many choices for the remaining factor can we exclude while keeping a first mark?
+
+Fix $H>0$. The [window theorem](OPSiftWindow.lean) fixes a stride $F$, a block length $m$ and width $W=Fm$. Choose any repetition count $T>0$ and lower bound $b$. For every sufficiently large $L$ the scan has $k=mTL$ stride positions, with endpoint $u=Fk$ and threshold $v=WTu$. In particular $k=288a$ for a positive count $a$. We can specify two lists of prime rows at different times.
+
+1. **After fixing the scan size**, give a list $E$. For each prime $c$ in it choose a positive width $m_c<c$ and enough blocks $B_c$ that $m_cB_c\ge k$. The [allowance](OPSiftBudget.lean) is $\sum_{c\in E}2B_c\le a$. It counts whole prime rows once each. No average over inputs is needed.
+2. **After seeing the selected marks**, give any further list of fewer than $H$ prime rows. There is no restriction on their sizes.
+
+The first choice leaves $H$ distinct marks in a single interval of width $W$. Their inputs exceed $b$, the marks exceed $v$, and the cofactors $q$ are pairwise coprime. Each $q$ is at most $L$ and occurs at $T$ distinct first marks on the scan. All prime divisors of every selected $q$ exceed $m$ and miss $E$. For the second choice, [one of those cofactors](OPSiftAfter.lean) still misses the whole list. Either that cofactor is one, giving $T$ prime norms, or some prime $c$ in $(m,L]$ outside **both** lists divides all $T$ returns of that group.
+
+### Why two places suffice
+
+At two distinct indices $i,j$ of one short block, a prime $c$ dividing both norms divides $F^2(i-j)(i+j)$. It misses $F$ because the norm differs from a multiple of the input by one. The gap has magnitude less than $c$. Thus [$c\mid i+j$](OPSiftThinGap.lean). Three such indices would put $c$ in a [nonzero gap](OPSiftThin.lean) within the block. A first mark above the endpoint has a unique index. Consequently at most [two marks per block](OPSiftCost.lean) can be lost to $c$.
+
+With stride two, the indices $21,24,26$ have first marks $353,461,541$ and common cofactor $5$. The first two fit in a block of four positions. A block of six can contain all three. Primality of the row also matters. At indices $69,74,126$ the common cofactor is $65$ and the first marks are $293,337,977$. All three indices fit in fewer than $65$ positions. These are [local checks](test_examples.py) of the two-place argument.
+
+### What survives
+
+Double the number of initial candidates per short block compared with the [earlier selection](#why-the-width-stays-fixed). The existing supply gives more than $2a$ first marks. [Removing hits](OPSiftBudget.lean) of the first list leaves more than $a$. Write $a=2nTL$, with $n$ the required number of marks before selecting pairwise coprime cofactors. The [two labels](OPSiftFan.lean) still give one block containing $n$ marks whose cofactors each occur at least $nT$ times. [Select the $H$ marks](OPSiftPack.lean) inside this block. Each retains its earlier divisor exclusions, the joint shift test and $T$ witnesses. Fewer than $H$ further primes can meet at most that many of the selected cofactors.
+
+There is an [explicit supply](OPSiftList.lean) for the first list. Whenever $L=576AB$ with $A,B$ positive, any $A$ prime rows above $576A$ fit. Use width $576A$ for all of them. The number of blocks is $k/(576A)$, so the total charge is exactly $k/288$. The public theorem constructs this allowance at the same $k$. For a finite check take $k=576$, $F=2$ and $c=857$. The input $1064$ at position $532$ actually loses a first mark when $857$ is excluded. This example tests the removal rule independently of the much larger existence threshold.
+
+The order of the choices matters. The interval can depend on $E$. The second list can depend on the interval. The construction has yet to cover all possible residual prime rows on the same scan. In particular, allowing an arbitrary second list of size $H$ would already force the unit by the [threshold test](#what-nonzero-rows-force-together).
+
+### A scan with two surviving nonunit cofactors
+
+Take $F=12$, $m=3$, $W=36$, $T=2$, $H=2$, $b=10000$ and $L=1152$. The scan has $k=6912$ positions, $u=82944$ and $v=5971968$. For the first list choose $577$. Twelve blocks of width $576$ use exactly $24=k/288$ places. This removes an actual first mark at index $5768$, since $69216^2+1=577\cdot8303041$.
+
+The block at indices $973,974,975$ contains no prime norm. The last two positions give the following marks above $v$, each with another witness on this scan.
+
+| Input $x$ | Mark $p$ | Cofactor $q$ | Second input | Second mark |
+|---|---|---|---|---|
+| $11688$ | $27321869$ | $5$ | $11712$ | $27434189$ |
+| $11700$ | $8052353$ | $17$ | $13596$ | $10873601$ |
+
+Even the largest permissible block widths for $5$ and $17$ would each exceed the first allowance in total charges. The second list can name one prime. Choosing either prime leaves both witnesses of the other group composite. This [finite check](test_examples.py) concerns the selected block and the exclusion rules. It makes no claim about the existence threshold or the other blocks.
+
+## Recovering the cofactor from distances
+
+Write $N(x)=x^2+1$. Take a group of first marks with even inputs above $b$, each of the form $N(x)=p_xq$ with $p_x>x$ prime and the same $q$. The [test for an input](OPSpacingPair.lean) asks only for $p_x\mid N(x)$ with the mark in the group. The [uniqueness of the even root](OPNestThresholdUnique.lean) recovers the same cofactor at any representative of that mark.
+
+The group supplies [two distinct inputs](OPSpacingExists.lean) when it has at least two marks, and [three ordered inputs](OPSpacingThree.lean) when it has at least three. Indeed, at fixed $q$, equal inputs would force equal marks by cancellation. These existence proofs are separate from the measurements below.
+
+### Two inputs
+
+For $x<z=x+2h$ the [exact reading](OPSpacingGCD.lean) is
+$$
+\gcd\bigl(N(z),hN(h)\bigr)=q.
+$$
+Put $y=x+h$. Subtraction gives $q\mid hy$ because $q$ is odd. The [identity](OPSpacingIdentity.lean)
+$$
+hN(z)=hN(h)+hy(z+h)
+$$
+gives $q\mid hN(h)$. Conversely, $q\le x$ gives $(z+h)q\le(z+h)y=z^2-h^2<N(z)$, so $p_z>z+h$. If $p_z$ divided $hN(h)$ it would divide the product $hy(z+h)$, whose three positive factors are smaller. Thus the gcd retains exactly $q$, with multiplicity.
+
+### Three inputs
+
+For $x<y<z$ write $y-x=2h$ and $z-y=2k$. The [second reading](OPSpacingTriangle.lean) uses just the product of the three half-gaps and the last norm,
+$$
+\gcd\bigl(N(z),hk(h+k)\bigr)=q.
+$$
+The two consecutive comparisons give $q\mid h(y-h)$ and $q\mid k(y+k)$. Multiply by $k$ and $h$ respectively and [subtract](OPSpacingTriple.lean). This gives $q\mid hk(h+k)$, including when different factors of $q$ divide different distances. All three half-gaps lie below $p_z$, so the product misses $p_z$.
+
+In either measurement, coprimality is equivalent to $q=1$. One such test determines primality at [every input of the group](OPSpacingFamily.lean), including inputs outside the chosen pair or triple.
+
+### What is fixed by the gaps alone
+
+The following [four triples](test_examples.py) have identical consecutive half-gaps $57,60$ and total half-gap $117$. Every displayed mark is prime and exceeds its input.
+
+| Inputs | Marks | Common cofactor |
+|---|---|---|
+| $2,116,236$ | $5,13457,55697$ | $1$ |
+| $458,572,692$ | $41953,65437,95773$ | $5$ |
+| $190,304,424$ | $2777,7109,13829$ | $13$ |
+| $138,252,372$ | $293,977,2129$ | $65$ |
+
+For the last triple, no single distance is divisible by $65$. The distance $60$ supplies five and $117$ supplies thirteen. The product is common to all four examples. The last norm distinguishes all four readings.
+
+Take $T\ge3$ in the [two-stage construction](#excluding-prime-divisors-in-two-stages). After both lists are fixed, [one group](OPSpacingAfter.lean) has the following alternative. Either all its $T$ returns are prime or **one prime** $c$ in $(m,L]$ outside both lists divides every pair reading $hN(h)$ and every triple product $hk(h+k)$ in that group. The same $c$ must work throughout.
+
+For instance, the three inputs $36,66,264$ have half-gaps $15,99,114$. The gcd of their three pair readings is six. Neither two nor three can divide their norms, so no such common prime exists. This is a finite example. The construction still needs to force the absence of such a prime above each bound, or otherwise produce a unit return.
+
+## The least count sharing a prime with every cofactor
+
+Take the $H$ marked rows from the [first selection](OPSiftWindow.lean). Let $q_p$ be the cofactor at mark $p$. Say a positive count $y$ **meets** a mark if a prime divides both $y$ and $q_p$. The prime may vary with the mark. The [comparison](OPContactTest.lean) either finds such a prime for every mark or supplies a mark with $\gcd(y,q_p)=1$.
+
+For each mark we can instead use [the distances](OPContactDistances.lean) in a group of $T\ge3$ repetitions. A prime of $y$ must divide both readings of every pair and both readings of every triple. The [existence of pairs and triples](OPSpacingFamily.lean) matters here. Either set of comparisons alone recovers divisibility by that prime, even when the cofactor has a repeated factor.
+
+The selected cofactors are pairwise coprime. If any $q_p=1$, no $y$ meets all the marks. Otherwise [there is a least positive such count](OPContactMinimum.lean). Its row is unique and its value is
+$$
+M=\prod_p c_p,\qquad c_p=\text{least prime divisor of }q_p.
+$$
+To see necessity, take any $y$ meeting all the marks. Remove one mark $p$ and divide $y$ by one of its witnesses $r\mid q_p$. No other mark uses $r$, by coprimality. Thus [the quotient still meets the remaining marks](OPContactCut.lean). It is at least their minimum, and $r\ge c_p$. Conversely, multiplying their minimum by $c_p$ [restores the removed mark](OPContactPush.lean). The empty product starts at one.
+
+All $H$ factors are distinct and outside the first exclusion list. Since $m<c_p\le L$, the [bounds](OPContactBound.lean) are
+$$
+(m+1)^H\le M\le L^H.
+$$
+The lower inequality is strict for $H>1$. Below $M$ every positive count misses a whole group. In particular, the [finite test](OPContactWindow.lean) detects a unit exactly when **every** positive $y\le L^H$ fails the distance comparisons for at least one mark. The lower bound alone only rules out an initial part of this range.
+
+For [an example](test_examples.py) take inputs $112,122,138$ with cofactor $65$ and $30,64,106$ with cofactor $17$. The first count meeting both groups is $85=5\cdot17$. Another is $221=13\cdot17$, which is not divisible by $85$. With cofactors $5,25$ a single factor of five suffices for both. The product formula needs coprimality even when the marks are distinct.
+
+## Counting simultaneous roots below the minimum
+
+Write $N(x)=x^2+1$. When no cofactor is a unit, the least count $M$ above is a product of $H$ distinct odd primes. Each divides a norm. How many rows $x<M$ satisfy $M\mid N(x)$, and which of them could introduce a new prime?
+
+1. Each [prime factor](OPForkPrime.lean) admits exactly two roots, exchanged by reflection. For coprime factors, [each pair of roots](OPForkLift.lean) lifts to one row below the product. Conversely each root projects to such a pair. Adding a prime therefore [doubles the count](OPForkStep.lean). Starting with the single row $0$ below $1$ gives [exactly $2^H$ rows](OPForkCount.lean).
+2. For $H\ge1$ reflection $x\mapsto M-x$ pairs the even rows with the odd ones. Thus [exactly $2^{H-1}$ are even](OPForkEven.lean).
+3. A prime $p>x$ of $N(x)$ must [divide $M$](OPForkRare.lean). Otherwise $M$ divides the complementary factor, which is at most $x<M$. If an earlier even root exists, its norm also contains $p$. That contradicts uniqueness of the even root below $p$. So only the least even root can introduce a new prime. At every later even root [each prime has already appeared](OPForkHistory.lean) on an earlier even norm and no turn gives a first encounter.
+
+For $M=65$ the even roots are $8,18$. The first introduces $13$. The second gives $325=5^2\cdot13$. For $M=85$ the even roots are $38,72$ and neither introduces a new prime. Indeed $N(72)=5\cdot17\cdot61$ meets both example groups. Although $72<85$, its norm exceeds $65^2$.
+
+For the selected family with $H\ge2$ and $T\ge3$, we can now [test for a unit](OPForkWindow.lean) using just the even inputs $x<L^H$ at which every prime factor of $N(x)$ has appeared earlier and no turn gives a first encounter. A unit occurs exactly when every such norm fails the distance comparisons for at least one mark. The bound is on **the input** $x$. Indeed a unit cofactor prevents every norm from meeting all the marks. Conversely, if there is no unit, removing the least even root leaves [at least $2^{H-1}-1$ witnesses](OPForkContact.lean) below $M\le L^H$, each passing every comparison. This counts witnesses under the nonunit assumption. It does not force that assumption to fail above an arbitrary lower bound.
+
+## Recovering each least prime with three norms
+
+Write $N(u)=u^2+1$. The previous test asks if a single norm shares some prime with each group. Can we recover **exactly one copy of each least prime** by comparing the same few inputs with every group?
+
+Take $H\ge2$ first marks with pairwise coprime cofactors. For a mark $p$ let $w$ be its even input below $p$, with $N(w)=pq_p$. For each positive divisor $s$ of $N(w)$ the [input bound](OPTrioBelow.lean) gives
+$$
+s\le w\quad\Longleftrightarrow\quad s\mid q_p.
+$$
+Indeed $q_p\le w<p$. A divisor below $p$ misses $p$ and divides the cofactor. The converse follows from the bound on $q_p$.
+
+For three distinct auxiliary inputs $x,y,z$, keep all $s\le w$ dividing the four norms
+$$
+N(w),\qquad N(x),\qquad N(y),\qquad N(z).
+$$
+The [test](OPTrioBelow.lean) requires these divisors to be exactly $1,r$ for some prime $r$ at each mark. The same triple serves all the marks. This measurement uses only their original inputs, marks and the three auxiliary norms. If a cofactor is one, its input permits [only the divisor one](OPTrioTest.lean), so no triple passes.
+
+### Constructing the three inputs
+
+Suppose all the cofactors exceed one. As above, let $M$ be the product of their least primes. Remove the [least factor](OPTrioLeast.lean) $c$, writing $M=hc$. At one root below $h$ take the two [lifts](OPTrioLift.lean) below $M$, ordered as $y<x$. Write $z=M-x$. These are three distinct roots, and $h\mid x-y$.
+
+- Every prime of the three norms that misses $M$ [is smaller than $c$](OPTrioSmall.lean). Indeed a common prime $r\nmid M$ gives $z\equiv x\pmod r$ from the two reflected roots. From $y$ we get $r\mid x-y$ or $r\mid y+z=M-(x-y)$. Both numbers are positive multiples of $h$ strictly below $M$. Cancel $h$ to obtain $r<c$.
+- A prime dividing $M$ occurs [only once in the product](OPTrioSimple.lean). Its square cannot divide both [reflected norms](OPTrioPower.lean). Otherwise their difference would force that prime to divide $x-z$ as well as $x+z$. The prime is odd and misses $x$.
+- Every prime of $q_p$ is at least $c$. Of the primes of $M$, only [the least prime of $q_p$](OPTrioShared.lean) can divide it, by coprimality between groups. Therefore [intersecting the four readings](OPTrioExact.lean) leaves exactly the divisors of that prime.
+
+The [three inputs](OPTrioRoots.lean) are below $M$. If every $q_p\le L$, they are [below $L^H$](OPTrioWindow.lean). A different bound uses only the original marks. Replacing each mark with a prime of its cofactor gives [a count meeting every group](OPTrioBound.lean) at most the product of the marks. The minimum is at most this count.
+
+### Examples and the remaining existence question
+
+For marks $41$ and $89$ the inputs $32$ and $34$ have cofactors $25$ and $13$. Thus $M=65$. Take $(x,y,z)=(57,18,8)$. The first two norms both contain $25$, and the last removes the extra five. At $(302,157,191)$ the two reflected norms both contain $17\cdot37$, and the middle one removes $37$. Also the three norms alone can share extra primes. At $(242,83,447)$ their gcd is $5\cdot13\cdot53$, while $M=13\cdot53$. The [examples](test_examples.py) check the intersection at each original input.
+
+For every lower bound and $H\ge2$, the [supply theorem](OPTrioMarks.lean) constructs $H$ marks with repeated readings and all the earlier avoidance tests below $H$. For **any** such family, a unit occurs exactly when no triple below the product of the marks passes. The [two directions](OPTrioLandau.lean) identify Landau with the existence above each bound, for each $H\ge2$, of a family passing those shorter avoidance tests and admitting no such triple. The reverse direction uses just $H=2$. The supply gives the family and the decision. What remains is to force the outcome with no triple.
+
+## One earlier column contains all the shared divisors
+
+[Column existence](OPColumnReturn.lean#L50) and [agreement at every nonzero count](../number-theory/CountAgreement.lean#L159) apply to the same row. Take any input $x$ and any divisor $z$ of $x$. The returned row $N=x^2+1$ is nonzero. Every immediate image containing $N$ [misses $z$](OPColumnOmit.lean), since any common divisor divides the unit increment. The [four readings](OPColumnMeasures.lean) exist on $N$. An immediate mark in that row's divisor scan is itself the returned row exactly when the path has length one.
+
+For example, the input $8$ returns $65=5\cdot13$. Its divisor count is $4$, divisor sum $84$, totient $48$ and path length $2$. All four readings exist. Each rejects immediacy. The two prime marks both miss $8$.
+
+There is more structure when we choose the input. Fix **any** positive counts $z,B$. The [construction](OPWideInput.lean) gives
+
+$$
+x=2zj,\qquad j>0,\qquad N=x^2+1=pq,\qquad p>2zBx,\qquad Bq\le j,
+$$
+
+with $p$ prime. The [same motion](OPWideMotion.lean) gives a first mark $p$ and misses $z$. For any turn, take $y$ to be $2z$ times the remainder of $j$ upon division by $q$. Then $By<x$. On the [two sides](OPWideDisplace.lean) and at the [earlier column](OPWidePrior.lean) we have
+
+$$
+\gcd(N,x-y)=\gcd(N,y^2+1)=q,\qquad \gcd(N,x+y)=1.
+$$
+
+The reason is that $q$ divides $x-y$ and hence $y^2+1$. The prime $p$ exceeds $2x$ and its image misses every earlier even return. A divisor of $N$ common to both sides would divide $2x$ and hence $x^2$ because $x$ is even. It must divide the unit. The same cancellation shows that every divisor shared with **any** earlier even return already divides $y^2+1$.
+
+The [path length](OPWideAgreement.lean) of $N$ is one more than the length of $q$. The following tests on the same input are equivalent.
+
+- The immediate motion marked by $p$ passes the compact test.
+- That motion passes the partner test.
+- The two sides $x-y$ and $x+y$ have the same divisors in common with $N$.
+- The earlier input is zero, $q$ is the unit, and the path of $N$ has length one.
+
+For $z=3,B=2$, take $j=13$. Then $x=78$, $N=6085=1217\cdot5$, $y=18$ and $y^2+1=325$. The common part is $5$. At $z=1,B=3,j=3$ we have $x=6$, $N=37$ and $y=0$. Thus the construction permits both readings. The outstanding question in [the formulation without a bound](#a-question-with-no-size-bound) asks for a joint success missing each prescribed row. Requiring the input also to be a multiple of that row would strengthen the request.
+
+### How the step and scale are chosen
+
+A [factorial comparison](OPSplitCover.lean) puts a gap at every position $i$ from $1$ to $m$. If $m!$ divides $c(i-1)!(m-i)!$ at every gap, every such $i$ divides $c$. [Doubling the range](OPSplitDouble.lean) multiplies $c$ by the middle coefficient $(2m)!/(m!)^2$. The [two ways to shorten a split](OPPascalSize.lean) bound this factor by $2^{2m}$. Starting with the unit gives a [positive common multiple](OPShortCover.lean) through $n$ of size at most $2^{4n}$. The [cube of this multiple](OPCoverCube.lean) contains every power at most $n^2$ with positive base at most $n$. Pair the factors in the power into two equal blocks and at most one extra copy of the base. Each block is at most $n$.
+
+Put $D=2z$, $R=DB$ and $M=RD$. Use $h=36M+1$ in the preceding factorial construction. At its $k$ choose the common multiple $c$ through $n=Mk$. The [comparison of cubes](OPCoverSelect.lean) gives $c^9\le 2^{36Mk}<2^{hk}\le a^3$, hence $c^3<a$. Apply the [product comparison at step $D$](OPStridePeak.lean#L58). Some power dividing a return on this scan misses $c^3$. Every return is at most $n^2$, so the base prime [exceeds $n$](OPWidePrime.lean). This gives $p>RDk\ge Rx$. Since $p q=x^2+1$, [cancelling the input](OPWideRatio.lean) gives $Rq\le x$, hence $Bq\le j$. Both $z$ and $B$ were fixed before the scan.
 
 ## A single remainder test
 
@@ -181,7 +835,7 @@ To make this a counterexample we must check all three input clauses again.
 2. Directions, agreement and silence [pass through evaluation](OPNameAxis.lean#L20). A link on names gives one on the old points by pulling back each test. The converse for the [link to a blank row](OPNameLink.lean#L19) needs care. Fix any invariant test on pairs of names. Each allowed projection can use any names of either endpoint. Holding one endpoint fixed shows that the test is constant across all names at the other. Thus the assertion of constancy at a pair is itself invariant, as is the implication from blankness of its second row to constancy. That implication holds at the starting pair because the second row has an entry. Across the link it forces constancy at the blank end, which transfers back to the start. We can now use constant names to check the link. The old symmetry supplies the reverse return.
 3. The [views argument](OPNameViews.lean#L38) treats an arbitrary table having the same views as $Q'$. Each whole row occurs in its own direction, so matching it to a row of $Q'$ makes it depend only on the value of the column name at $o$. Matching whole columns does the same for the first input. Restriction to constant names therefore recovers a table with the old views. Conversely the old witnessing table lifts to all names. The [two successive readings](OPNameRepeat.lean#L18) can each use constant names in one direction and evaluation in the other.
 
-The [construction](OPNameRepeat.lean#L49) applies selection again to the new table. The [closed example](OPReturn.lean#L1742) recovers the original input on that table and proves all the count laws there. The same table witnesses the failure of name uniqueness and the validity of all the path comparisons.
+The [construction](OPNameRepeat.lean#L49) applies selection again to the new table. The [closed example](OPReturn.lean#L4214) recovers the original input on that table and proves all the count laws there. The same table witnesses the failure of name uniqueness and the validity of all the path comparisons.
 
 The [dependency check](test_op.py) separates the two arguments. The construction uses only the frozen selection dependencies, one new definition, eleven theorems and five generated pattern matches.
 
@@ -1040,13 +1694,244 @@ For example, $101$ at $x=10$ is retained from scale five through scale nine and 
 
 The [unbounded equivalence](OPDoubleBandUnbounded.lean#L18) leaves one existence question. Does $G_n$ differ from one for arbitrarily large $n$? In one direction a prime norm at a sufficiently large input has even input $x$, so take $n=x/2$. In the other direction the recovered input exceeds $n$. The tests at different scales can be formed independently. The proof gives no rule forcing a successful scale beyond a successful one.
 
+## Squarefree norms in one interval
+
+For any prescribed number $H$ of marks the [selection](OPCleanWindow.lean) fixes a width $W$ before the lower bound $b$ or the positive repetition count $T$ is chosen. It finds $H$ distinct marks at inputs above $b$ in one interval of width $W$. Their cofactors are pairwise coprime and squarefree. Each occurs at $T$ distinct marks above the bound on the same scan. Only the first selection is required to fit in the interval.
+
+### Removing all repeated prime factors
+
+A hit on the stride $F$ has $(Fi)^2+1=pq$ with $1\le i\le k$ and $p>Fk$. We work with the hits whose cofactor satisfies $1\le q\le k$. Suppose a prime $c$ has $c^2\mid q$. It cannot divide $F$, since it would divide two consecutive rows. The [difference and sum comparisons](OPCleanThinSum.lean) show that two distinct hit indices in a block of width less than $c^2$ have sum divisible by $c^2$. Indeed, the difference of the two norms contains the product of the index difference and sum, after removing the two factors of $F$. The prime cannot divide both terms, since it misses two and the hit input. The difference is too small to carry the square. Three such indices would force two of them to have difference divisible by $c^2$, which is impossible. The [same index](OPCleanThin.lean) cannot contribute two different marks.
+
+Write $c=j+1$ with $j>0$. A block of length $jc$ is shorter than the square. If this prime occurs, then $jc<c^2\le k$. The [next whole block](OPCleanCharge.lean) gives $k\le jcB\le2k$. At most two marks per block give $jc\,a\le4k$ for the number $a$ charged to this prime.
+
+The [tail induction](OPCleanTail.lean) treats an arbitrary finite selection where each mark has some prime square in its cofactor with prime greater than $j$. Split the selection according to one witness per mark. For the $a$ assigned to $j+1$ use the block comparison. For the remaining $b'$ use the induction bound $c b'\le4k$. Then
+
+$$
+c\,j(a+b')\le 4k+j\,4k=c\,4k.
+$$
+
+Cancelling the positive $c$ gives $j(a+b')\le4k$. The induction ends once the cutoff reaches $k$ because $c^2\le k$. This comparison counts distinct marks even if a cofactor has several squared primes.
+
+For the existing scan $k=Jh$ the [stride](OPCleanWindow.lean) covers every positive count through $4J$. No prime in that initial range can divide a cofactor. The tail therefore removes at most $h$ marks from more than $2h$. The [remaining marks](OPCleanFilter.lean) keep their cofactor and interval labels. The [repetition](OPCleanFan.lean) and [short interval](OPCleanPack.lean) selections now apply to those same marks.
+
+### The remaining unit test
+
+Since $p>x$ and $q\le x$, the mark misses its own cofactor. [Adjoining that prime](OPCleanTest.lean) preserves squarefreeness in both directions. Thus [the actual norms](OPCleanGather.lean) are squarefree beyond every bound. When $H\ge2$, the three-norm test still distinguishes the two cases. The proof supplies the family and the decision, leaving open whether we can force the unit case beyond every bound.
+
+For example, $42^2+1=353\cdot5$ and $44^2+1=149\cdot13$. The cofactors recur at $22^2+1=97\cdot5$ and $34^2+1=89\cdot13$. All four marks exceed $44$. This [finite control](test_examples.py) checks proximity, repetition, squarefreeness and pairwise coprimality of the selected cofactors. It makes no claim about every interval or every stride.
+
+## Two power bounds at one input
+
+For [one positive count $C$](OPLogPower.lean) and every bound $b$ there is an even $x>b$ such that
+
+$$x^2+1=pq\text{ is squarefree},\quad p>x\text{ is prime},\quad x^q\le2^{Cx},\quad x^x<2^{Cp}.$$
+
+The exact test on that same input is $x^2+1$ prime if and only if $q=1$.
+
+Here is where the powers enter. Fix the requested number of marks $H$. The [width and coefficient](OPLogWindow.lean) $W>0,C$ can be chosen before $b$ and the requested number of repetitions $T>b$. Put $R=WT$. The [family](OPLogPack.lean) has $H$ marks in one input interval of width $W$. Distinct marks have coprime cofactors. For each such cofactor there are $T$ distinct prime marks with that cofactor, possibly including the original mark. The repeats can be outside the interval. Each of these readings satisfies
+
+$$b<x\le2^{CR},\qquad Rx<p,\qquad Rq\le x.$$
+
+The [scan](OPLogScan.lean) keeps the endpoint of the preceding construction. At the chosen step $F$ and grid constant $g$, take $A=296F+g+1$, $s=R\,2^{AR}$ and $k=2s^2$. The [side comparison](OPLogSide.lean) gives $8RF\le s$ and $g(2^{32RF})^9<s$. This supplies the [factorial comparison](OPLogSupply.lean) on that scan. With $C=2F+2(A+1)$ the endpoint $Fk$ lies below or at $2^{CR}$. The [squarefree selection](OPLogBlock.lean) and [reading of each hit](OPLogMark.lean) retain this endpoint.
+
+[Choose $T=b+1$](OPLogFar.lean) and specialize to one mark. At $b=1$, the inequality $1<x\le2^{CR}$ excludes $C=0$. At any $b$ we can now raise the same upper bound for $x$ to $q$ and $x$ respectively. The exponents satisfy $CRq\le Cx$ and $CRx<Cp$, as required.
+
+For a finite check take $H=2$, $b=1$, $W=4$, $T=2$, $R=8$ and $C=1$. Both $164^2+1=2069\cdot13$ and $166^2+1=1621\cdot17$ meet the tests in $(162,166]$. The cofactors recur at $190$ and $140$. All four values are composite. This [example](test_examples.py) tests the conditions at one bound. It says nothing about whether another selection could contain a prime value.
+
+## Many marks sharing a cofactor without small divisors
+
+The [window theorem](OPRoughWindow.lean) chooses one positive $C$ first. Given any bound $b$, put $B=b+1$ and $Y=2^{4B}$. For **every** positive $T$ there are $T$ distinct prime marks $p$, a single positive squarefree cofactor $q$, and a single $R\ge T$. For each mark there is an even input $x$ with
+$$
+b<x\le 2^{CY^2 T},\qquad x^2+1=pq\text{ squarefree},\qquad p>Rx,\qquad Rq\le x.
+$$
+Every positive divisor of $q$ through $B$ is one. In particular [taking $T=Y$](OPRoughFar.lean) gives $q=1$ or $q>B$ for the entire family. Both $q$ and $R$ are chosen after $T$.
+
+The [short common multiple](OPShortCover.lean) gives a positive $c\le Y$ divisible by every positive count through $B$. Include $c$ in the spacing before [selecting the marks](OPRoughScan.lean). A divisor of $q$ through $B$ would then divide both $x$ and $x^2+1$, so [the same cofactor](OPRoughBlock.lean) passes every exclusion. The spacing enters twice in the [upper bound](OPRoughPrice.lean), giving $Y^2$.
+
+For $b=4$ and $T=3$ the following inputs satisfy the displayed conditions with $R=4$ and $q=13$.
+
+| $x$ | $p$ | $x^2+1$ |
+|---:|---:|---:|
+| 60 | 277 | 3,601 |
+| 720 | 39,877 | 518,401 |
+| 840 | 54,277 | 705,601 |
+
+The [finite controls](test_examples.py) also give sixteen marks sharing $q=5$ at $b=0$, where $T=Y=16$. These are examples of the local conclusions with $q>1$. They say nothing against a different choice with $q=1$. To obtain Landau's conclusion we still need a prime norm above each bound. A change of $b$ may change $q$, so the exclusion at every fixed size does not by itself force a single cofactor to be one.
+
+## A shared smaller input above the bound
+
+Write $N(x)=x^2+1$. Fix a recovered bound $b$ and independently a positive number of marks $T$. The [family theorem](OPFirstFamily.lean) applies the preceding construction at $b^2$, so every nonunit divisor of the common $q$ exceeds $b^2+1$. Each mark has $N(x)=pq$ with $x>b$ even, $R\ge T$, $Rx<p$ and $Rq\le x$.
+
+If $q=1$, every marked norm is prime. Otherwise take the least prime $c\mid q$. The [smaller input](OPFirstBranch.lean) is the unique even $y<c$ with $c\mid N(y)$. It satisfies
+
+$$
+b<y<c,\qquad N(y)=ct,\qquad 1\le t\le y,\qquad \gcd(t,q)=1.
+$$
+
+Indeed $y\le b$ would give $c\le N(y)\le b^2+1$. Any prime common to $t$ and $q$ would have to be both at most $y$ and at least $c$. The old prime $p>x$ also misses $t$. Thus for **every** mark in the family [the same $y$ satisfies](OPFirstCommon.lean)
+
+$$
+Ry<x,\qquad \gcd(N(y),q)=\gcd(N(y),N(x))=c.
+$$
+
+The [comparison of the two norms](OPFirstLink.lean) uses the factor readings independently of the construction of the family. The new norm is prime exactly when $t=1$.
+
+For $b=3$ the three marks in the table above meet the stronger exclusion. Here $c=q=13$ gives $y=8$ and $N(8)=65=13\cdot5$. The new factor $5$ misses all three old norms. At $x=30$ with $N(30)=53\cdot17$, the corresponding input $4$ gives $N(4)=17$. These [controls](test_examples.py) distinguish exact agreement on the common prime from primality of the whole norm. They also explain the role of the least prime. For $N(112)=193\cdot65$, choosing $13$ instead of $5$ gives a common divisor of $65$.
+
+The original exclusion through $b^2+1$ belongs to $q$. It need not hold for $t$. With $b=3$ and $q=13$, the next factor $5$ takes us to $y=2$, below the bound. Repeating the descent therefore needs a further argument to produce a prime norm at an input above $b$.
+
+## How far the first shared input transfers
+
+Write $N(x)=x^2+1$. Mark an even input $x$ when some prime divisor of $N(x)$ exceeds $x$. Draw an [edge](OPShiftEdge.lean) $y\to x$ if $x$ is marked and $y<x$ is the first even input whose norm shares a prime with $N(x)$. We use **first** in the order of the inputs. The definition leaves the size of the shared prime and the primality of both norms open.
+
+| Input $x$ | $N(x)$ | First earlier input |
+|---:|---:|---:|
+| $2$ | $5$ | none |
+| $8$ | $5\cdot13$ | $2$ |
+| $60$ | $13\cdot277$ | $8$ |
+| $2710$ | $277\cdot26513$ | $60$ |
+| $209394$ | $26513\cdot1653749$ | $2710$ |
+
+The input $60$ has already lost the factor $5$. It still traces back to $2$. We can [extend any marked input](OPShiftPath.lean) by any recovered number of steps with every new input above any fixed bound.
+
+### Existence with a prescribed first input
+
+Start with a prime $p>y$ dividing $N(y)$, a bound $m$ and a positive even scale $R$. We can [choose a later input](OPShiftParent.lean) $x>m$ with $y\to x$ and
+
+$$
+N(x)=lq,\qquad l\text{ prime},\qquad Rx<l,\qquad Rq\le x,\qquad
+p\mid q,\qquad \gcd(N(x),N(y))=p.
+$$
+
+Here $p$ is the least prime of $q$, and every prime of $q$ through $m$ equals $p$. The old [prescription](OPPrescribe.lean) gives an intermediate input $a>m+N(y)$ with the required first contact but **all** prime factors at most $a$. The new [shift](OPShiftLift.lean) keeps $N(a)\mid q$ and the same divisibility tests through $m+N(y)$ while introducing $l$. This covers every divisor of every earlier norm through $N(y)$, so no earlier contact has been introduced. Since $p\mid q$, these later norms are necessarily composite.
+
+### A shifted scan at every sufficiently large length
+
+Fix positive $a$, $F=2g>0$ and positive even $R$. Suppose either $N(a)^2\mid g$ or $\gcd(N(a),F)=1$. For **every** sufficiently large $k$ the [shifted scan](OPShiftPrime.lean) gives
+
+$$
+1\le j\le k,\quad x=a+Fj,\quad p\mid N(x),\quad
+p\text{ prime},\quad p>R(a+F)k.
+$$
+
+The threshold may depend on $a,F,R$. Compare the product of the $k$ norms with the same [factorial](OPShiftLower.lean) and [missing divisors](OPShiftMiss.lean) as at offset zero. The product is at least $g^k(2k)!$. To test whether every prime factor is at most $n=R(a+F)k$, choose the [cover](OPShiftCover.lean) $Y$ for these prime powers. There is a divisor $A$ of $(2k)!$ coprime to every norm with $Y^2<A$.
+
+* If $p\mid F$, the coprime case excludes it. In the other case [each term](OPShiftFixedTerm.lean) has its entire $p$ part dividing $g$. Preserving a single power may fail. For $a=2$ a stride of $10$ reaches $N(32)=1025$, divisible by $25$. A stride of $50$ fixes the exponent of five at one.
+* If $p\nmid F$, write $x_i=a+Fi$. Choose $c$ maximizing the exponent of $p$ in $N(x_c)$, then $h$ maximizing it in $x_c+x_h$ for $0\le c,h\le k$. Subtracting the first pair of norms and then the two sums [bounds the prime part](OPShiftCharge.lean) at $j$ by divisibility into $|j-c|\,|j-h|$. Replace a zero distance by $Y$. For either center the product of the distances [divides](OPShiftBill.lean) $k!Y$.
+
+Thus if every prime passed the cutoff, the whole product would divide $g^k(2k)!Y^2$. Since $A$ is coprime to the product and divides $(2k)!$, the product times $A$ would also divide that count, contradicting the lower bound. The [selected input](OPShiftSelect.lean) has $N(x)=pq$ and $Rq\le x$. It has prime norm precisely when $q=1$.
+
+### Necessity and the remaining question
+
+The [first contact](OPShiftUnique.lean) is unique by rows. Its earlier input $y$ is marked, and $N(y)\mid N(x)$ holds [exactly when](OPShiftEdge.lean) $N(y)$ is prime. The word *first* matters. At $252$ the norm is $5\cdot13\cdot977$. It contains all of $N(8)=65$, but the first contact is $2$.
+
+Every marked input has a [finite chain](OPShiftOrigin.lean) from a prime norm. At a composite norm the Gaussian split supplies a prime at most the input. Its earlier hit gives a first contact. Descent on recovered counts terminates at a [prime norm](OPShiftRoot.lean). Both the starting row and the number of steps are [forced](OPShiftDepth.lean) even when the representatives and cutoffs vary.
+
+[Landau's question](OPShiftLandau.lean) is therefore equivalent to the following. For every bound $b$, is there a marked input unreachable from **every** input through $b$ by chains of **any** recovered length, including zero? Extending one chain gives arbitrarily large endpoints. The starting row stays fixed.
+
+## Prescribing the exact common divisor
+
+Write $N(y)=y^2+1$. Choose an even $y$, any divisor $g$ of $r=N(y)$, a cutoff $m$ and a positive even scale $R$. The [construction](OPExactTransfer.lean#L22) produces an even $x>m,y$ with
+
+$$
+x\equiv y\pmod g,\qquad N(x)=pq\ \text{composite},\qquad
+p\ \text{prime},\qquad Rx<p,\qquad Rq\le x,\qquad q=g\ell.
+$$
+
+Here $\ell>m$ has no prime divisor through $m$, and $\gcd(r,q)=\gcd(r,N(x))=g$. For every $i\le m$ the divisibility tests $i\mid q$ and $i\mid N(x)$ both agree with $i\mid g$. For $0<i\le m$ the two gcd readings agree with $\gcd(i,g)$. This includes the multiplicities.
+
+Taking $g=1$ explains why extending the range of fixed tests has a limit. For **every** $m$ we can produce a composite norm that passes all the nonunit tests through $m$, even with the large prime factor above $Rx$. For example $64^2+1=17\cdot241$ passes through $10$ with $R=2$. The test range needed to force primality of a norm at $x$ can depend on $x$.
+
+### Keeping repeated factors
+
+Write $y=2h$ and $r=g(j+1)$. The [adjusted input](OPExactAdjust.lean) $z=(gj+2)h$ satisfies
+$$
+z\equiv y\pmod g,\qquad z^2+1\equiv g\pmod{g^2}.
+$$
+Indeed $z^2+1\equiv r+gjy^2\equiv r-gj\pmod{g^2}$. Matching $y$ modulo $g$ alone could keep too much. For $y=18$ and $g=5$, $68\equiv18\pmod5$ yet $\gcd(68^2+1,325)=25$.
+
+Set $K=m+y+r$. [Match](OPExactFree.lean) $z$ modulo $g^2$ at an even $a>K$, making $a$ divisible by every prime through $K$ missing $g$. Then $N(a)=gt$ where $t$ is coprime to $g$ and has no prime divisor through $K$. In the [shifted construction](OPExactExtend.lean) use cutoff $gK$. Preserving the test at $gi$ lets us cancel $g$ and test $i$ on $\ell$. The factor $N(a)$ survives in $q$, so $t\mid\ell$ with $t>1$. The [divisibility and gcd comparisons](OPExactTests.lean) apply to both $g\ell$ and $g\ell p$ because $p>K$.
+
+### Splitting one earlier norm between two later ones
+
+Choose any two divisors $g,h$ of $r$. The [pair construction](OPExactPair.lean#L27) supplies $y<x<z$ with both [later inputs](OPExactLater.lean) beyond $m$ at the same scale $R$. Write $q,s$ for the respective cofactors. Both $q,N(x)$ have gcd $g$ with $r$ and both $s,N(z)$ have gcd $h$ with $r$. Furthermore
+
+$$
+\gcd(q,s)=\gcd(q,N(z))=\gcd(N(x),s)=\gcd(N(x),N(z))=\gcd(g,h).
+$$
+
+First use cutoff $m+r$ so the test at $h$ is included. Then use cutoff $N(x)$ for the second construction so both $q$ and $N(x)$ are included. In particular, no extra shared factor is needed. For $y=18$, $r=325=5\cdot65$, the choices $x=208$ and $z=928$ give $N(x)=509\cdot85$ and $N(z)=13249\cdot65$. All four cross comparisons return $5$.
+
+**Existence for a composite.** For positive even $y$ with composite $r$, [take proper factors](OPExactSplit.lean#L33) $gh=r$. Then $r$ divides both $qs$ and $N(x)N(z)$, yet divides none of $q,s,N(x),N(z)$. The four common divisors above coincide and divide $r$. They need not be one.
+
+**Necessity for a prime.** For prime $r$ dividing both products, one cofactor and one full norm must each contain $r$ by prime divisibility. The [joint test](OPExactLandau.lean#L20) requires those two conclusions for every ordered pair with the specified common divisor readings and both product divisibilities. By the preceding construction [this is equivalent](OPExactLandau.lean#L30) to primality at $y$ for each fixed $m,R$.
+
+The [unbounded statement](OPExactLandau.lean#L51) still requires $y$ beyond each bound passing the test for all qualifying pairs. Even choosing $m,R$ after $y$ does not weaken this requirement. We have no construction of such unbounded $y$.
+
+## How far four first contacts must go
+
+Write $N(y)=y^2+1$. On an [edge](OPShiftEdge.lean) from $y$ to $x$, $y$ is the **first earlier** even input whose norm shares a prime with $N(x)$. The later even input $x$ has a prime mark $P>x$ dividing its norm. The [earlier comparison](#how-far-the-first-shared-input-transfers) gives a shared prime $p>y$.
+
+Suppose $x\le3y$. Both inputs are positive. The odd prime $p$ divides $x-y$ or $x+y$. Both readings are even, the difference is below $2p$ and the sum is below $4p$. Hence [the sum is $2p$](OPCloseSum.lean). The [cofactor of $P$](OPCloseFactor.lean) is an odd multiple of $p$ at most $x<3p$, so $N(x)=pP$.
+
+Put $r=p-y$. Then $x=p+r$ and $r^2+1=pk$ for a count $k$. [Reading the same product again](OPCloseStep.lean) with $P=x+s$ gives
+
+$$s=r+k,\qquad s^2+1=Pk.$$
+
+At a shared endpoint of two such edges the mark above the input is unique. Thus [the same $k$ persists](OPCloseNext.lean). Neither mark can equal five. The only positive even root below five is two, and [its reflection](OPCloseFive.lean) through five is eight, already beyond three times two.
+
+Four short edges would give five successive gaps and marks. [Compare modulo five](OPCloseBlock.lean). If $5\nmid k$, the gaps traverse all five residues and one has square congruent to $-1$. Its mark must be divisible by five. If $5\mid k$, the gaps have the same nonzero residue and the marks advance by twice that residue. Again a mark must be divisible by five.
+
+Consequently [four edges](OPCloseFour.lean) from $y$ to $x$ force $x>3y$. A [path of length $4m$](OPClosePath.lean) gives $3^my\le x$, strictly for $m>0$. Three short edges really occur, at $382,516,670,844$ with marks $449,593,757,941$ and $k=10$. Growth along a path leaves open how many starting rows are needed.
+
+## The first later input
+
+Keep a positive even input $y$ fixed. Let $x$ be the first even input **after** $y$ whose norm shares a prime with $N(y)$. These are different orders of comparison. For example, $30$ is the first earlier input for $76$ via $53$, but the first later input for $30$ is $38$ via $17$.
+
+1. **Existence and uniqueness.** Translating $y$ by $2N(y)$ gives a hit. The [ordered scan](OPAheadFirst.lean) supplies the first one. [Any two first hits](OPAheadNext.lean) agree by rows. Neither step requires the norm to be prime.
+2. **Composite norm.** [Split](OPAheadSplit.lean) $N(y)=qp$ with $q\le y$ prime and $p>y$. If $2q\le y$, take $y+2q$. Otherwise put $y=2h$. [At least one](OPAheadCompare.lean) of $2q,p$ is at most $3h$. Both exceed $y$, so [reflecting](OPAheadReflect.lean) $y$ through the smaller gives an even hit in $(y,2y]$. A prime dividing that midpoint and $N(y)$ still divides the new norm. The [constructed hit](OPAheadWitness.lean) bounds the first one.
+3. **Prime norm.** Any shared prime must be $N(y)$ itself. The first even reflection gives [the exact answer](OPAheadPrime.lean) $x=2N(y)-y>2y$.
+
+Thus $N(y)$ is prime exactly when $x>2y$. The [unbounded equivalence](OPAheadLandau.lean) also handles the exceptional odd input one. It remains to produce such a gap beyond every input bound.
+
+### A long delay can still come from a composite norm
+
+For any prescribed counts $b,m,R$ there is an even $y>b$ with **composite** norm whose first later hit $x=y+k$ satisfies
+
+$$m<k,\qquad Rk\le2y.$$
+
+The [transfer at zero](OPAheadFar.lean) gives $N(y)=pq$ with $p>Ry$, $q>1$ and all prime divisors above $m^2+4$. A [shared prime](OPAheadGap.lean) divides $k$ or $x+y$. In the second case $k\equiv-2y$ modulo that prime, so it divides $k^2+4$. In either case it is at most $k^2+4$. Hence $k>m$. Translating by $2q$ gives another hit, so $k\le2q$. The [product comparison](OPAheadUpper.lean) gives $Rq\le y$ and therefore $Rk\le2y$.
+
+Both bounds hold for [one first hit](OPAheadDelay.lean). For instance, $y=7400$ gives $N(y)=73\cdot750137$ and $k=92$, so $8<k$ while $100k\le2y$. This separates an arbitrarily large additive delay from the required delay $k>y$.
+
+## One auxiliary norm and its input
+
+For each selected prime $p$ read an even $x<p$ with $p\mid x^2+1$. The divisors of $x^2+1$ through $x$ are [exactly the divisors of $q$](OPTrioBelow.lean). This lets us ask a question using just the marks and the original norms.
+
+Let $V$ be the product of the marks. Is there [one input](OPSoloRow.lean) $y<V$ working at every mark as follows?
+
+- Among the divisors through $x$, those dividing $y^2+1$ are exactly the divisors of the least prime in the original list.
+- Those dividing $y$ are exactly the divisors of some count $t$.
+
+For squarefree, pairwise coprime cofactors the [answer](OPSoloMarks.lean) is yes exactly when **every cofactor exceeds one**. A unit cofactor leaves no prime in its list. Conversely, for each nonunit $q$, let $c$ be its least prime and write $q=ct$. The [two local requirements](OPSoloLocal.lean) $y\equiv x\pmod c$ and $y\equiv0\pmod t$ agree because $c$ and $t$ are coprime. Any common divisor of $y$ and $y^2+1$ divides one. Thus
+
+$$\gcd(y^2+1,q)=c,\qquad \gcd(y,q)=t.$$
+
+The [induction over marks](OPSoloSelect.lean) combines these requirements modulo the product of the cofactors, at most $V$. A representative below that product works for every mark. The cofactor at a given mark is independent of the input representative by the earlier uniqueness result. The [same family](OPSoloMarks.lean) retains the power comparisons and its repeated marks.
+
+For example, take $138^2+1=293\cdot65$ and $104^2+1=373\cdot29$. At $y=273$, the first norm gives $(c,t)=(5,13)$ and the second gives $(29,1)$. The input and its norm read both parts of each cofactor simultaneously. In the preceding four-value example $y=21$ works for both marked cofactors.
+
+[Two independent implications](OPSoloLandau.lean) identify unbounded prime values with being able to choose a family of any positive size past each bound using even inputs and primes larger than their inputs, with squarefree pairwise coprime cofactors and **no** successful $y$. The forward implication selects prime values directly. The converse uses size one. The family existence proof supplies no guarantee that the simultaneous input is absent.
+
 ## What remains open
 
-**Odd perfection.** The [single factor of two](DIVISOR-CHAINS.md#exactly-one-factor-of-two) forces a unique exceptional prime $p$ and $n=p^k y^2$ with $p\equiv k\equiv1\pmod4$. The [two complementary equations](DIVISOR-CHAINS.md#the-same-multiplier-in-both-equations) must hold for one [multiplier of at least six](DIVISOR-CHAINS.md#why-five-is-impossible). [Removing a group of powers](DIVISOR-CHAINS.md#removing-a-group-of-prime-powers) constrains the complementary sum. The [multiplicities at three](DIVISOR-CHAINS.md#a-prime-fourth-power) force a prime fourth power to divide the endpoint. The [strict cubic comparison](DIVISOR-CHAINS.md#why-every-prime-cube-is-smaller-than-the-sum) gives $p^3<2n$ even for the exceptional prime when it occurs only once. The [test on a smaller count](DIVISOR-CHAINS.md#a-test-using-only-the-smaller-scan) gives necessary and sufficient conditions using its own divisor sum. Does any positive odd $m$ pass?
+**Odd perfection.** The [single factor of two](DIVISOR-CHAINS.md#exactly-one-factor-of-two) forces a unique exceptional prime $p$ and $n=p^k y^2$ with $p\equiv k\equiv1\pmod4$. The [two complementary equations](DIVISOR-CHAINS.md#the-same-multiplier-in-both-equations) must hold for one [composite multiplier of at least twenty-six](DIVISOR-CHAINS.md#why-the-multiplier-exceeds-twenty-five). [Removing a group of powers](DIVISOR-CHAINS.md#removing-a-group-of-prime-powers) constrains the complementary sum. The [multiplicities at three](DIVISOR-CHAINS.md#a-prime-fourth-power) force a prime fourth power to divide the endpoint. The [strict cubic comparison](DIVISOR-CHAINS.md#four-times-every-prime-cube) gives $4p^3<n$ even for the exceptional prime when it occurs only once. For larger candidates the [uniform bound](DIVISOR-CHAINS.md#a-stronger-bound-for-every-prime-divisor) gives $6p^3<n$ above a single threshold. It leaves larger ratios and the range below the threshold unresolved. The [test on a smaller count](DIVISOR-CHAINS.md#a-test-using-only-the-smaller-scan) gives necessary and sufficient conditions using its own divisor sum. Does any positive odd $m$ pass?
 
-**Landau.** Every prime value from an even positive input belongs to the [unrestricted family](#a-prime-above-the-input) with $q=1$. The [two-step test](#testing-primality-with-two-steps) asks for arbitrarily late points where no divisor admits two steps. Equivalently, we need unbounded even inputs whose norms are coprime to every earlier even norm. The [longer interval test](#a-longer-interval-with-one-square-test) decides each candidate there. The [two cutoffs](#how-much-of-each-test-suffices) allow a shorter return interval. The [fixed cutoffs](#fixed-lists-can-fail-together) can miss composites arbitrarily far out. We still need passing inputs above every bound with both tests covering those inputs. Equivalently we need arbitrarily large primes passing the [lower root test](#a-single-lower-root) or its [whole interval version](#a-test-over-the-whole-interval). In the [residue comparison](#when-one-residue-forces-a-prime-norm), can we construct a divisor $D$ of $x$ with $D^3>x^2$ and a prime of the norm in class one modulo $D$ at unbounded inputs? The [interval construction](#producing-the-interval-above-every-bound) gives another sufficient route if a prime divisor in class one occurs at unbounded inputs there. The [power construction](#why-the-power-construction-misses-the-interval) misses the interval at its guaranteed modulus once the exponent reaches eight. The [prime divisor bound](DIVISOR-CHAINS.md#a-bound-on-every-prime-divisor) shows that the whole family [excludes perfection](OPPrimeLimit.lean#L75). Its norm is odd and has a prime $p$ exceeding its cofactor. This exclusion holds for both prime and composite values.
+**Landau.** We can choose $H$ marks in [one interval of fixed width](#one-width-for-every-lower-bound) for which [fewer than $H$ nonunit divisors](#what-nonzero-rows-force-together) always miss a cofactor. Extending this to $H$ divisors would force a unit return. For a family with pairwise coprime cofactors and $H$ at least two, a unit occurs exactly when there are two different marks whose [hit indices](#divisibility-tests-the-whole-return) are comparable by divisibility. Before choosing the marks, we can [exclude a further list](#excluding-prime-divisors-in-two-stages) using the two possible hits per block. Such a prime must also divide [all pair and triple distance readings](#what-is-fixed-by-the-gaps-alone) of one group. The [minimum comparison](OPContactWindow.lean) shows exactly what is left to exclude. For $T\ge3$ and $H\ge2$, can we force every [even input below $L^H$ with no new prime](#counting-simultaneous-roots-below-the-minimum) to miss one group, for some selection above each bound? The [three-norm test](#recovering-each-least-prime-with-three-norms) asks instead whether one can force the absence of a triple. The [uniform scan](#every-sufficiently-long-scan) gives $Rq\le x$ with $R$ fixed before the threshold. The [repeated cofactor](#many-first-marks-with-one-cofactor) can still exceed one. In the [block construction](#three-indices-in-one-block) a selected mark has many neighbors, but their cofactors may differ. Every prime value from an even positive input belongs to the [unrestricted family](#a-prime-above-the-input) with $q=1$. The [two-step test](#testing-primality-with-two-steps) asks for arbitrarily late points where no divisor admits two steps. Equivalently, we need unbounded even inputs whose norms are coprime to every earlier even norm. The [longer interval test](#a-longer-interval-with-one-square-test) decides each candidate there. The [two cutoffs](#how-much-of-each-test-suffices) allow a shorter return interval. The [fixed cutoffs](#fixed-lists-can-fail-together) can miss composites arbitrarily far out. We still need passing inputs above every bound with both tests covering those inputs. Equivalently we need arbitrarily large primes passing the [lower root test](#a-single-lower-root) or its [whole interval version](#a-test-over-the-whole-interval). In the [residue comparison](#when-one-residue-forces-a-prime-norm), can we construct a divisor $D$ of $x$ with $D^3>x^2$ and a prime of the norm in class one modulo $D$ at unbounded inputs? The [interval construction](#producing-the-interval-above-every-bound) gives another sufficient route if a prime divisor in class one occurs at unbounded inputs there. The [power construction](#why-the-power-construction-misses-the-interval) misses the interval at its guaranteed modulus once the exponent reaches eight. The [prime divisor bound](DIVISOR-CHAINS.md#a-bound-on-every-prime-divisor) shows that the whole family [excludes perfection](OPPrimeLimit.lean#L75). Its norm is odd and has a prime $p$ exceeding its cofactor. This exclusion holds for both prime and composite values.
 
 The [prescription theorem](#prescribing-the-first-new-divisor) obtains a new least divisor whenever the proposed immediate image admits a root. Can a weaker requirement on the smaller images produce an immediate step from the unit to the whole norm above every bound? In the additive version, can we construct arbitrarily large even totals outside all of the generated positive triples? Can we produce a [new shift](#a-single-shift-and-its-direction) covering the larger input itself?
+
+For the [first later input](#the-first-later-input), the missing implication concerns the gap on the same input. For every bound $b$, can we find even $y>b$ for which every even $t$ in $(y,2y]$ has $N(t)$ coprime to $N(y)$? The [additive delay](#a-long-delay-can-still-come-from-a-composite-norm) allows an arbitrarily long initial interval of coprime norms while the first hit still lies inside $(y,2y]$.
 
 ## Reading the two questions in ordinary integers
 
@@ -1056,10 +1941,28 @@ In a realization with the usual full interpretation of predicates, label the zer
 
 The zero and step equations for addition give the ordinary sum of the labels by induction on the second input. Applying distributivity and the unit and zero product laws to the same induction gives the ordinary product. Thus a [strict gap](../RHDescent.lean#L17) is exactly a positive difference. The [factor tests](../number-theory/CountDivisibility.lean#L18) range over every nonnegative integer quotient or factor pair. They express ordinary divisibility and primality.
 
-- The [scan](../number-theory/CountDivisorRead.lean#L18) visits each label from $1$ to $n$ once. Induction on the visits identifies the two totals with $\tau(n)$ and $\sigma(n)$. As the last hit contributes $n$, the test $\sigma(n)=2n$ means precisely that the proper positive divisors sum to $n$. Failure of division by two imposes oddness. The unit and successor steps of the recovered power relation give the labels $1$ and $p^{k+1}=p^k p$. Thus the new witness is an ordinary prime with $p^4\mid n$. The common divisor universal property identifies $v$ with the ordinary gcd. The product $av=u$ then fixes the exact quotient. The gap exists precisely when $\sigma(m)\le 2m$ and has label $2m-\sigma(m)$. For any prime power $Q$ dividing $n$, the strict gap from $Q^2$ to $n$ means $Q<\sqrt n$. For positive exponent the gap from $5Q^2$ to the scan total $2n$ means $Q<\sqrt{2n/5}$. The latest gap $3Q^2<n$ sharpens this to $Q<\sqrt{n/3}$. For each prime divisor the sixth power scan reads $1+3+9+27+81+243+729=1093$. Its predecessor is twice $546$. The comparison therefore means $546p^3<1093n$, including for the prime of odd multiplicity. The cycle reads the ordinary sums on $A$ and $C$ and compares their product with $n/p$. Its exclusion gives the strict bound $p^3<2n$ in the same labels.
-- The labels of $x$, its square and the next row are $k$, $k^2$ and $k^2+1$. The same labeling applies to every bound. Having a successful input above each bound is equivalent to infinitely many distinct prime values, since $k^2+1$ increases strictly for nonnegative $k$. The extra test asks if any nonnegative integer has square $2k$. The earlier tests ask whether each pair of norm labels has only the unit as a common positive divisor. In the two tests the offset equation compares $y^2+1$ with $t(2x+t)$. A [turn modulo a positive count](../number-theory/CountRoot.lean#L19) asks for some nonnegative $y$ with $b\mid y^2+1$. This is exactly a root of $-1$ modulo $b$, since each residue class has a nonnegative representative. For $b=p^2$ the condition $2z<b$ selects the lower representative. Division by $p+2$ uses its actual label, so changing the representative can change the answer. In the index test, the product and sum clauses give the label $(py+2)h$. Equal remainders are ordinary congruence modulo $p$. The multiplicity tally counts occurrences of a prime in the factorization, so doubling the tally doubles the ordinary exponent. The cubic comparison reads $D^3>x^2$ in the same labels. A double step followed by a different step contributes the divisor $p^2q$ in every order. The interval uses the same quotient $t=x/D$ at both ends. Class equality on a chain compares ordinary divisors modulo that same $D$.
+- The [scan](../number-theory/CountDivisorRead.lean#L18) visits each label from $1$ to $n$ once. Induction on the visits identifies the two totals with $\tau(n)$ and $\sigma(n)$. As the last hit contributes $n$, the test $\sigma(n)=2n$ means precisely that the proper positive divisors sum to $n$. Failure of division by two imposes oddness. The unit and successor steps of the recovered power relation give the labels $1$ and $p^{k+1}=p^k p$. Thus the new witness is an ordinary prime with $p^4\mid n$. The common divisor universal property identifies $v$ with the ordinary gcd. The product $av=u$ then fixes the exact quotient. The gap exists precisely when $\sigma(m)\le 2m$ and has label $2m-\sigma(m)$. For any prime power $Q$ dividing $n$, the strict gap from $Q^2$ to $n$ means $Q<\sqrt n$. For positive exponent the gap from $5Q^2$ to the scan total $2n$ means $Q<\sqrt{2n/5}$. The [full reading](OPFifthLimit.lean) gives $26Q^2<26Q\,\sigma(Q)\le2n$, so $Q<\sqrt{2n/26}$. For a full power $Q=p^k>1$ set $m=n/Q$. The [factorization](OPSpanComposite.lean) labels $v=\gcd(2m,\sigma(m))=qr>9$ with $q$ prime and $r$ a positive integer different from one. Thus $v$ is composite. The [multiplier bound](OPFifthExclude.lean) gives $v\ge26$. If $v$ is odd and $5\mid k+1$, the [fivefold comparison](OPFifthObstruction.lean) gives an ordinary prime divisor of $v$ in class one modulo five. If $v=3F$ is odd and $3\nmid F$, the [additional prime](OPQuinObstruction.lean) has ordinary label $r\mid F$ with $r\equiv1\pmod3$. For each prime divisor the sixth power scan reads $1+3+9+27+81+243+729=1093$. Its predecessor is twice $546$. The comparison therefore means $546p^3<1093n$, including for the prime of odd multiplicity. The cycle reads the ordinary sums on $A$ and $C$ and compares their product with $n/p$. Its exclusion gives $p^3<2n$. The [later exclusions](OPQuadCube.lean) give $4p^3<n$ in the same labels. In the [threshold theorem](OPCapBeyond.lean) the order of the quantifiers gives a single ordinary integer $N(K)$ for all integers $n>N(K)$ and all prime powers dividing them, conditional on odd perfection. Along any unbounded increasing sequence of odd perfect integers the largest such power divided by $\sqrt n$ would tend to zero.
+- The [complete row product](OPTailRows.lean) visits each prime label dividing the input once. Thus the [bound on every subfamily](OPTailFew.lean) is equivalent to having at most $k$ distinct prime factors. For the converse take the complete family. The threshold at each $k$ transfers to the same statement for ordinary positive integers.
+- In the [large prime divisor condition](OPOrbitFar.lean), the label of the predecessor is exactly the prime label minus one. A prime length dividing the predecessor therefore gives an ordinary prime divisor of that integer. The threshold is chosen before the candidate and its prime divisor.
+- The [shared smaller input](OPFirstFamily.lean) is unique among even labels below the least prime of the cofactor. The two greatest common divisors use all positive common divisors in the recovered order. A prime label for the smaller norm still requires a unit cofactor.
+- The [two lengths](OPOrbitTail.lean) are the numbers of terms in the two ordinary geometric sums. For every $h>0$ the threshold is fixed before choosing $n,p$ or any second power. Thus $hx\le k$ holds with the same $k$ for all specified powers.
+- Under the count labels, [a chain](OPShiftPath.lean) is a finite sequence of inputs with the stated first contacts. Induction on the number of steps gives a recovered chain for each such sequence. In reverse, the [last step](OPShiftPath.lean) exposes the preceding sequence until the length label is zero. [Uniqueness](OPShiftDepth.lean) compares the starting labels and the lengths. Arbitrarily many steps from one fixed start only give one starting prime.
+- For the [prime power separation](OPMixedSeparation.lean) a power label comes from the count iteration. Cancelling the two distinct prime bases puts every remaining power in the complement. The [gap](OPCubicFar.lean) is a positive count with label $up^3-2n$. The bound on its multiple uses $H$ chosen before the threshold.
+- For a [pair of later inputs](OPExactPair.lean), the scaled common divisor property gives the greatest common divisor on the labels by taking scale one. Conversely, for a positive ordinary gcd, multiplying both inputs by a nonnegative integer scales the gcd by that integer, giving the required property for every scale, including zero. Products, order and divisibility are recovered independently of the [joint test](OPExactLandau.lean). The test quantifies over every eligible pair of labels, with no requirement that the inputs be consecutive.
+- In the [stronger uniform bound](OPRaiseUniform.lean) the label of $3\cdot3+2+2$ is thirteen. The proof compares sums, including the extra $p^3$ on the right. Subtraction is only a way to display that comparison on ordinary integer labels.
+- In a [first later hit](OPAheadNext.lean), a prime label divides both norm labels and every intervening even label has coprime norm. Conversely each ordinary hit and the intervening labels lift to count rows, giving both the witness and its minimality. This uses the independent prime, divisor and order comparisons. It does not assume that arbitrarily late first hits occur beyond the double.
+- The labels of $x$, its square and the next row are $k$, $k^2$ and $k^2+1$. The same labeling applies to every bound. Having a successful input above each bound is equivalent to infinitely many distinct prime values, since $k^2+1$ increases strictly for nonnegative $k$. The extra test asks if any nonnegative integer has square $2k$. The earlier tests ask whether each pair of norm labels has only the unit as a common positive divisor. In the two tests the offset equation compares $y^2+1$ with $t(2x+t)$. A [turn modulo a positive count](../number-theory/CountRoot.lean#L19) asks for some nonnegative $y$ with $b\mid y^2+1$. This is exactly a root of $-1$ modulo $b$, since each residue class has a nonnegative representative. For $b=p^2$ the condition $2z<b$ selects the lower representative. Division by $p+2$ uses its actual label, so changing the representative can change the answer. In the index test, the product and sum clauses give the label $(py+2)h$. Equal remainders are ordinary congruence modulo $p$. The multiplicity tally counts occurrences of a prime in the factorization, so doubling the tally doubles the ordinary exponent. The cubic comparison reads $D^3>x^2$ in the same labels. A double step followed by a different step contributes the divisor $p^2q$ in every order. The interval uses the same quotient $t=x/D$ at both ends. Class equality on a chain compares ordinary divisors modulo that same $D$. The [power comparisons](OPLogPower.lean) read $q\log_2 x\le Cx$ and $x\log_2 x<Cp$ by monotonicity of the ordinary logarithm. The internal statement uses only powers. The [single auxiliary input](OPSoloLandau.lean) asks about ordinary divisors of $x^2+1$ at most $x$. Its bound is the product of the distinct prime labels.
 - The label of each generator identifies its multiples image with the ordinary multiples. Thus $a\prec b$ for positive $a,b$ means $a\mid b$ and $b/a$ is prime. The [transferred step](#what-transfers-beyond-every-bound) has quotient $P$ and the step from the unit has quotient $PT$.
 - The product scan starts at one and multiplies by the norm of $Aj+B$ at step $j$. Its label is therefore the ordinary product. The gcd comparison takes the predecessor of $W_m$ and this same product. In the doubled interval $A=2$, $B=0$ and $m=n^2+1$. Its nonunit test asks only whether that gcd differs from one.
+- For the [common shift](#one-shift-for-all-first-marks) take $A=2+tz$ and $B=0$. The remainder rows identify $z$ modulo $p^2$ by ordinary quotient and remainder. When $p>2k$, the cofactor is the unique hit in the labels $0,\ldots,p-1$. Thus the value of the test at one is independent of the chosen representative of $z$.
+- In the [fixed-width result](#one-width-for-every-lower-bound), each step of the row product removes one entire comparison row. The count $H$ therefore measures distinct prime labels. The sum $A+W=C$ fixes the interval length. The selected labels $x$ are distinct because at most one prime larger than a given positive even input divides its norm. The cofactor equations use those same inputs. The other occurrences of a given cofactor need only lie above $b$. Nothing requires their labels to fit in that interval. In the [repetition theorem](OPChorusWindow.lean), the same induction reads $T$ distinct primes at the common cofactor. The label of a hit is the integer $t$ for which the shifted product $V_t$ contains the prime square. The relation between hits means ordinary divisibility of the two indices. In the [first list](OPSiftBudget.lean), removing a row removes all its representatives. Reading the recursion in ordinary labels adds $2B_c$ per removed prime and leaves a nonnegative unused allowance at the empty list. Conversely these charges and any unused allowance reconstruct the recursion by adjoining one row at a time. The second list counts distinct prime labels by the same row product as the marks.
+- The [distance tests](#recovering-the-cofactor-from-distances) use two successive equal summands, giving the ordinary positive half-difference of two even inputs. The greatest common divisor compares the labeled products with the last norm. In particular, it recovers the whole integer quotient, including repeated prime factors.
+- In the [minimum comparison](OPContactMinimum.lean) positive rows have ordinary labels $1,2,\ldots$. Sharing a prime is equivalent to an ordinary gcd greater than one. The least such label is an order minimum, and each row of its product contributes a different prime. A unit cofactor means $x^2+1=p$ at the selected input. For the converse at that input, primality forces $q=1$ because $p$ is a nonunit factor.
+- Each [root row](OPForkPrime.lean) has a unique label $0\le x<M$ with $x^2\equiv-1\pmod M$. Conversely each such integer supplies a root row by recovery of the quotient. The product counts distinct rows, so the two totals count all residues and the subset with even representatives in this range. The [history test](OPForkHistory.lean) means every prime of $x^2+1$ divides some $y^2+1$ with $y$ even and $0\le y<x$. The earlier-prime equivalence and the first-row test give the converse.
+- The [three-norm measurement](OPTrioBelow.lean) compares ordinary divisors of four integers with the label of the original input. A prime $r$ has divisors $1,r$, so the test says that the common divisors through that input are precisely those two. Conversely, if the labels have exactly those two divisors with $r$ prime, each representative passes by recovery. The search uses three distinct nonnegative integers below the product of the original marks. No primality assertion concerns the auxiliary inputs themselves.
+- The [five-exponent test](OPFiveSixth.lean) uses the count of copies of five in the product, so its label is the ordinary exponent. The two tally equalities identify the same exponent in $v$ and $m$. The sixth power has label $15625$ and a class-one prime has ordinary remainder one on division by five.
+- A [source](OPShareSource.lean) labels a full prime power of the complement because the tally is its exact multiplicity. The equation for its reading becomes $\sigma(q^j)=gp^x$. The successor of $k$ labels $k+1$, giving the ordinary square $(v(k+1))^2$.
+- The [squarefree predicate](OPCleanTest.lean) excludes every prime square by the recovered multiplication and division tests. Conversely, a repeated prime in the integer factorization gives a square divisor, whose labels supply a witness against the predicate. This argument is independent of the three-norm test.
 - Each additive step reads as one row of the [table](#generating-the-obstructions-by-addition). Closure under these steps and exchange is equivalent to finite generation. Indeed, the set reachable by finite paths contains the seeds and is closed, and induction along any finite path gives membership in every closed predicate containing the seeds. Thus a hit means that a positive triple along such a path sums to the specified input.
 - At any turn the Gaussian coordinates label $a+bi$ with $a,b$ integral. Conjugation changes the sign of $b$, and the norm reads $a^2+b^2$. Norm one gives the four units. The common generator of $U=a+bi$ and $z=x+i$ also generates the common divisors of $a-bx$ and $z$, by subtraction of $bz$. By the [scalar comparison](OPDivisors.lean#L69), its norm divides $|a-bx|$ as well as $N$. Conversely any common count divisor lifts to a [Gaussian divisor](OPDivisors.lean#L94) of $z$ that also divides $a-bx$, hence divides the common generator. This identifies the norm with $\gcd(N,a-bx)$. The other face gives $\gcd(N,a+bx)$. Each class of norm $x^2+1$ has a unique representative with both coordinates positive, since $x^2<x^2+1<(x+1)^2$ excludes the axes.
 
@@ -1067,15 +1970,39 @@ These interpretations identify the questions independently. Neither supplies the
 
 ## Input and checks
 
-The [public theorem](OPReturn.lean#L1722) uses the three original clauses of [polar_select](../polarization/RHPolarSelection.lean#L46) at `4fe8bb34e237fd70fa1e1bedb40c763a40bf5e69`. It constructs the unit, origin, solution and [laws](OPReturn.lean#L17) before recording them. A turn exists and the comparison works at every turn. The [closed witness](OPReturn.lean#L1742) starts with the old field example. It recovers the input first on that table and again on the [table with repeated names](#two-names-for-one-row). The field example uses native naturals. It supplies no hypothesis to the general argument.
+The [public theorem](OPReturn.lean#L4191) uses the three original clauses of [polar_select](../polarization/RHPolarSelection.lean#L46) at `4fe8bb34e237fd70fa1e1bedb40c763a40bf5e69`. It constructs the unit, origin and solution, then proves the [count laws](OPReturn.lean#L17) and the [motion tests on the selected tables](OPReturn.lean#L3442) before recording them. A turn exists and the comparison works at every turn. The [closed witness](OPReturn.lean#L4214) starts with the old field example. It recovers the input first on that table and again on the [table with repeated names](#two-names-for-one-row). The field example uses native naturals. It supplies no hypothesis to the general argument.
 
 The count proofs start at [CountReturn](../number-theory/CountReturn.lean). The path comparison uses the existing [residual proofs](../residual/RHResidualCover.lean), [diamond](../RHDiamond.lean) and [triple readings](../RHTripleReading.lean). The checker pins these local sources and rebuilds both residual modules. It rejects any dependency on the distinct-axis hypothesis in the general proof. The general proof inherits 82 host declarations, 14 project primitives and 13 extra recursors. These include binding, quantification over predicates, logic, equality, case analysis and reduction as recorded in the [count dependency audit](../number-theory/FOUNDATIONS.md). No elimination of these host rules is claimed.
 
-The [checker](check_op.py) pins the number-theory summary, checks supplier source fingerprints, compares shared declarations and theorem recordings, tests the original input, runs a separate general replay without the field example and rejects a corrupted public proof. [Negative controls](test_op.py) exercise the import boundary, changed premises, dependencies, independence of the divisor and interval arguments and closed recovery. The image controls reject dependence on the prime predicate or the earlier sieve and check that the paired motion occurs in the proof. The gap controls check that the generating rules use no count product, divisibility or prime predicate. They also separate the interval construction from the composite family and the unbounded equivalence. The cycle controls check the two proof directions independently. The class controls keep the two-face test independent of primality and check the separate existence and uniqueness proofs. The full-power controls trace the second exact contribution through the square comparison and the strict weight bound. The scan controls separate construction, simultaneous correction and length divisibility. The transfer controls separate the two directions of the image criterion, the quadratic bound and the composite construction. The product and power construction and the reverse implication are checked independently of the prime predicate. The new controls separate the length argument from the cycle, construction of the common count from its readings, and the composite intervals from the final endpoint. The orbit controls separate the two independent size bounds and the application to the cycle. The interval controls reject dependence on primality during construction and separate recovery from retention. The first encounter controls check the two predicates before identification and separate the unbounded supply, the counterexamples and the equivalence. [Finite examples](test_examples.py) are independent of Lean.
+The [checker](check_op.py) pins the number-theory summary, checks supplier source fingerprints, compares shared declarations and theorem recordings, tests the original input, runs a separate general replay without the field example and rejects a corrupted public proof. [Negative controls](test_op.py) exercise the import boundary, changed premises, dependencies, independence of the divisor and interval arguments and closed recovery. The image controls reject dependence on the prime predicate or the earlier sieve and check that the paired motion occurs in the proof. The gap controls check that the generating rules use no count product, divisibility or prime predicate. They also separate the interval construction from the composite family and the unbounded equivalence. The cycle controls check the two proof directions independently. The class controls keep the two-face test independent of primality and check the separate existence and uniqueness proofs. The full-power controls trace the second exact contribution through the square comparison and the strict weight bound. The scan controls separate construction, simultaneous correction and length divisibility. The transfer controls separate the two directions of the image criterion, the quadratic bound and the composite construction. The product and power construction and the reverse implication are checked independently of the prime predicate. The new controls separate the length argument from the cycle, construction of the common count from its readings, and the composite intervals from the final endpoint. The orbit controls separate the two independent size bounds and the application to the cycle. The interval controls reject dependence on primality during construction and separate recovery from retention. The first encounter controls check the two predicates before identification and separate the unbounded supply, the counterexamples and the equivalence. The prime-power checks separate the comparison of scans from the selection of the first mark and agreement. The carry checks exclude the older quarter argument and the requirement of two exact contributions from the [stronger cycle exclusion](DIVISOR-CHAINS.md#three-exact-carries-exclude-the-cycle-for-either-parity). The removal checks separate the product of the selected returns from the selection of a fresh mark. The threefold cycle must close independently of the earlier cycle proof. [Finite examples](test_examples.py) are independent of Lean.
 
-One worker ran the replay under the shared memory guard. The guard stopped one attempt after the object write for `OPExactHalf`. The recorded peak child RSS at that stop was 816.9 MiB. The checker discarded the output and rebuilt the source under the same guard.
+The motion checks reject a change of table, a change of motion between tests, and a change of omitted row image. They keep the test at a fixed input independent of primality and check that the strict example is independent of the Landau equivalence. The order comparison must use the actual diamond. The factorial controls separate the construction of a divisor absent from the column from the scan on which it has an effect. The bound on twice the cube must reach the fivefold case independently of the earlier cube bound. The new controls trace the original existence and nonzero readings into the same motion and check that the prescribed step precedes the face tests. They also separate the two cases in the exclusion of the fivefold return. The sevenfold checks require both possible lengths. The distance checks separate the exclusion of primes from the inclusion of composite powers and test the two grids independently of the unbounded equivalence. The [common shift controls](test_op.py) separate the product identity, the fixed-index proof and the construction of the shift. They check that the supply of actual marks is independent of the Landau equivalence. The prime cube checks trace the two mixed squares separately from the elevenfold case. The new controls separate the source of repeated marks from the three-index obstruction and from the Landau equivalence. They separate the exact gap at seven from both growth and length, and require the square argument at six and seven. The checks for odd prime multipliers separate the return length from the growth comparison. The checks for nine track both square donors and the return length separately. The avoidance checks separate the choice of marks, the three-index restriction, the two face tests and the equivalence with Landau.
 
-The [fresh guarded replay](../verification/odd-perfect-landau/replay.txt) checked the three public input domains and rejected a corrupted proof. The separate general run checked 4,447 declarations with 3,786 theorems. Including the model, the empty-kernel run checked 7,705 declarations with 6,231 theorems. Peak child memory was 984.1 MiB under the 9,536 MiB guard. The [inventory](../verification/odd-perfect-landau/summary.json) covers all 807 package theorems and 42 definitions. The [kernel record](../verification/odd-perfect-landau/kernel.json.gz) lists direct dependencies. All 40 controls, 133 independent examples and 20 path tests passed.
+The [prime length controls](test_op.py) trace the grid bound through both returns, separate the label count from the cubic hypothesis, and check that the residue gap uses the same scan. At $r=3$ the second base is one, so different positions can coincide. The [numerical controls](test_examples.py) also change the half reading from $1$ to $-1$ modulo $r$, which can destroy the gap divisibility. On the unit column the common input and greatest common divisor proofs are checked separately from the existence of a family. The tests change the cofactor, weaken $Ry<x$ and substitute the wrong common divisor in the public statement.
+
+The [shifted scan controls](test_op.py) separate primes in the stride from the two distance products. They also separate extension of a chain from recovery and uniqueness of its start. The comparison of the two lengths uses the full power on the half reading. The tests change the exponent bound and reverse the strict inequality in the public statement. The [examples](test_examples.py) exhibit loss of divisibility when the modulus is weakened and a later contact that contains an entire composite norm.
+
+The [multiplier controls](test_op.py) require the two half-length bounds in the same proof and separate the exclusion of primes from the lower bound of ten. The width checks require both steps of the selection proof, the gap product and the original block indices. They reject replacing the cofactor in the interval with the unit or changing the number of allowed rows from fewer than $H$ to at most $H$.
+
+The controls for ten require both locations of the factor five. The comparison at fourteen separately needs the exclusion of prime multipliers and the parity of the half. The shift controls keep the choice of the width independent of the repetition count. They check the square of the product and each single square on the same scan. They reject reversing the divisibility on just one face.
+
+The controls for fourteen trace the same residual square through the exponent calculation and the growth comparison. They distinguish keeping the whole sum from keeping two terms or only the square. The controls for one factor of three trace both ways of finding a prime in the required class. They check that no special property of five is used in the general theorem. The two-stage tests alter the width, the cofactor row, the number of places allowed and the residual prime. The examples exercise the role of primality and both width endpoints.
+
+The controls for eighteen trace the two exceptional powers and the return length separately from the growth contradiction. The distance controls reject including the cofactor, primality or gcd in the input selection. They separate pair and triple existence from measurement and the two measurement proofs from one another.
+
+The controls for twenty-one and twenty-two check that neither exclusion uses the other. They trace both through the stronger bound. Further controls separate the distance comparisons from the proof of the minimum. They reject a changed upper endpoint, a missing coprimality conclusion or a strict lower bound without the extra row.
+
+The controls for twenty-five check that the square multiplier and the two nonsquare factors give independent arguments before the exclusion combines them. The root controls separate counting, reflection and first encounters. They reject changing the number of roots, omitting one projection, or testing the input in place of its norm. The [examples](test_examples.py) include the square at $x=3$, a shared five on either sign, and a product with no new prime even at its least even root.
+
+The controls for multiples of five separate the prime supplied by the first reading, equality of multiplicities and the two shorter readings at five. The three-norm controls keep the cofactor and its least prime out of the measurement. They require independent proofs of the bound on extra primes and the exclusion of repeated copies. The selection and both directions of the [unbounded equivalence](OPTrioLandau.lean) have separate dependency checks.
+
+The [multiplier and first contact examples](test_examples.py) check that both lengths can supply eleven locally, that thirteen can occur as an entire sum and that three short edges can coexist. They distinguish the first earlier input from the first later one and exercise all three constructions for a composite norm. The delay controls check the two inequalities on the same input.
+
+The prime power controls separate the common divisor estimate from the signed expansion at a full power. They check that the geometric gap, product identity and odd upper bound can be obtained separately before applying the cubic restriction. The norm controls separate adjusting a residue, removing small factors and obtaining a large prime. They reject a dependence of the splitting construction on the joint test. The examples include a common divisor smaller than the full power, a unit reading at a composite norm and a split whose two factors share a prime.
+
+One worker rebuilt all 1,454 sources under the shared memory guard. The guard stopped 7 replay attempts after object writes. The preceding build had 1 such stop. The checker discarded those outputs and rebuilt each source under the same guard. The replay log records each retry.
+
+The [fresh guarded replay](../verification/odd-perfect-landau/replay.txt) checked the three public input domains and rejected a corrupted proof. The separate general run checked 5,778 declarations with 5,029 theorems. Including the model, the empty-kernel run checked 9,036 declarations with 7,474 theorems. Peak child memory was 1,336.3 MiB under the 9,536 MiB guard. The [inventory](../verification/odd-perfect-landau/summary.json) covers all 2,041 package theorems and 126 definitions. The [kernel record](../verification/odd-perfect-landau/kernel.json.gz) lists direct dependencies. All 109 controls, 290 independent examples and 20 path tests passed.
 
 The datum lock and its seven controls also passed. The number theory branch has no thermodynamics imports.
 

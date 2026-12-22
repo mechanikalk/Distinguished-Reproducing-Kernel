@@ -1,6 +1,6 @@
 # How the divisor sum forces four distinct primes and a fourth power
 
-[Jump to the fourth prime](#four-distinct-primes) · [Prime fourth power](#a-prime-fourth-power) · [Recovering a power](#recovering-a-missing-full-power) · [Power bound](#three-times-the-square) · [Prime bound](#why-every-prime-cube-is-smaller-than-the-sum) · [Public theorem](OPReturn.lean#L1722) · [Input and checks](README.md#input-and-checks)
+[Jump to the fourth prime](#four-distinct-primes) · [Prime fourth power](#a-prime-fourth-power) · [Recovering a power](#recovering-a-missing-full-power) · [Power bound](#three-times-the-square) · [Prime bound](#why-every-prime-cube-is-smaller-than-the-sum) · [Public theorem](OPReturn.lean#L4191) · [Input and checks](README.md#input-and-checks)
 
 Start with the [divisor scan](../number-theory/CountDivisorRead.lean#L106) and its [two distinct primes](OPFactors.lean#L19). The [third-prime theorem](OPChains.lean#L100) forces a further prime outside any such pair whenever the endpoint is odd and perfect. This argument applies to arbitrary counts, including those outside the unit column. It does not require a formula for the sum of divisors.
 
@@ -477,6 +477,389 @@ $$
 
 At $n=268^2+1=5^2\cdot13^2\cdot17$ every power passes the previous bound $5Q^2<2n$, but $3\cdot169^2=85683>71825$. The strict bound excludes this endpoint. It leaves the [existence question](#a-test-using-only-the-smaller-scan) open.
 
+## Why the multiplier reaches seven
+
+Take a full prime power $A=p^k$ with $k>0$ in a positive odd perfect count $n=Am$, so $p\nmid m$. Put $B=\sigma(A)$ and $L=k+1$. If the common multiplier were six, the [two readings](OPStairMultiplier.lean) would give
+$$
+\sigma(m)=6A,\qquad m=3B.
+$$
+
+### The exceptional power is five
+
+Exactly one factor of two in $\sigma(m)$ gives $m=s^jR$ with $s$ prime, $s\equiv1\pmod4$, $j$ odd and $R$ a square prime to $s$. Thus $s\ge5$ and $3\mid R$. The odd reading $\sigma(R)$ divides $3A$. Every [full power](OPHexBlock.lean) $q^h$ in $R$ has reading greater than three, hence divisible by $p$. So $q^{h+1}\equiv1\pmod p$ at an odd length.
+
+Consequently [both $R$ and three](OPHexRest.lean) return to one modulo $p$ at odd lengths. Since $B\equiv1\pmod p$, so does [$s^j=3B/R$](OPHexReturn.lean). Thus $s$ itself returns at an odd length. Write $j=2i+1$. The [factor](OPHexHalf.lean) $s^{i+1}+1$ of $\sigma(s^j)$ misses $p$, since raising $s^{i+1}\equiv-1$ to that odd length would give $1\equiv-1$. Hence $s^{i+1}+1\mid6$. Its [lower bound](OPHexFive.lean) forces [$s=5$ and $j=1$](OPHexSpecial.lean). [Cancelling $\sigma(5)=6$](OPHexSplit.lean) leaves
+$$
+5R=3B,\qquad \sigma(R)=A.
+$$
+
+### The square is too small
+
+Since $R$ is a square divisible by three, $9\mid R$ and $3\mid B$. Also $B$ is odd, so $k$ is even. The [test at three](OPDonorThreeLength.lean) gives $p\equiv1\pmod3$ and $3\mid L$. Thus $R\mid3B\mid(p-1)B=p^L-1$.
+
+For each full power $q^h$ in $R$, its reading divides $A$, so it is a power of $p$ and returns to one at length $L$ modulo $q^h$. Since $\sigma(q^h)=1+q\sigma(q^{h-1})$ and $q\nmid\sigma(q^{h-1})$, the [return law](OPReturnOrder.lean) gives $q^{h-1}\mid L$. Since $h\ge2$, [assembling the powers](OPStairSquare.lean) gives $R\mid L^2$. But $p\ge5$ and $k\ge2$, so [growth](OPPowerGrowth.lean) gives the [contradiction](OPStairResidual.lean)
+$$
+2L^2<p^k\le B\le2R\le2L^2.
+$$
+
+The [previous bound](OPTripleFull.lean) was $v>5$. Now [$v\ge7$](OPStairMultiplier.lean), hence $7A\le\sigma(m)<2m$. Every [dividing prime power](OPStairLimit.lean) $Q=p^h$ with $h>0$ satisfies $Q\le A$, giving
+$$
+\boxed{7Q^2<2n.}
+$$
+For example, $1925=5^2\cdot7\cdot11$ passes $3Q^2<n$ for every such power but fails the new bound at $Q=25$. At $m=405=5\cdot3^4$ the equation $\sigma(m)=6\cdot 11^2$ holds, yet $3\sigma(11^2)=399$. The second reading matters even after the exceptional power has been identified.
+
+## Why the multiplier reaches nine
+
+Keep $A=p^k$, $B=\sigma(A)$, $L=k+1$ and $n=Am$. A multiplier of seven would give
+$$
+\sigma(m)=7A,\qquad 2m=7B.
+$$
+The [prime multiplier argument](OPNotFivePower.lean) puts seven in $m$. The first reading is odd, so $m$ is a square. The second puts exactly one factor of two in $B$, hence $p\equiv1\pmod4$ and $p\ge5$.
+
+### Seven in the count
+
+Let $7^h$ be the full power in $m$. Its reading misses seven and therefore divides $p^k$. At $h=2$ this would put $3\mid57=\sigma(7^2)$ into $p^k$, contrary to $p\equiv1\pmod4$. Since $h$ is even, [the square root contains two sevens](OPSeptLengthRoot.lean). Thus $7^3\mid B$.
+
+Now $p^L=1+(p-1)B$ returns to one modulo $7^3$. So does $\sigma(7^h)$ raised to length $L$, since the reading is a power of $p$. Its difference from one has exactly one factor of seven. The [return order](OPSeptLengthOrder.lean) forces $49\mid L$. The [growth argument](OPSeptLength.lean) needs only $L\ge25$.
+
+### Seven in the reading
+
+[Separate](OPSeptSplit.lean) the full power $Y=q^j$ supplying seven to $\sigma(m)$. Here $q\ne7$. Write
+$$
+m=YC,\qquad W=\sigma(Y),\qquad V=\sigma(C).
+$$
+We have $WV=7A$, $7\mid W$, $V\mid A$, $q^2\le Y$ and $C$ is a square divisible by $49$. Two constraints now act on these same factors.
+
+1. **A return at the residual square.** Since $7\mid B$, [repeating the return](OPSeptRepeat.lean) seven times gives $7B\mid p^{7L}-1$. Indeed $p^L=1+(p-1)B$, and the sum of the seven powers of $p^L$ starting at one is divisible by seven. Now $C\mid7B$ and $V\mid A$. The [same square argument](OPSeptBound.lean) used for six gives $C\mid(7L)^2$.
+2. **An exact gap at the other power.** We have $Y\mid7B$, so $7pA\equiv7\pmod Y$. Also $(q-1)W=qY-1$. Substituting $WV=7A$ and multiplying by $q-1$ gives the [positive multiple](OPSeptGap.lean)
+   $$
+   Y\mid pV+7(q-1).
+   $$
+   If $q\le14$, then $7(q-1)\le98\le pV$ since $V\ge C\ge49$. Otherwise $14q\le q^2\le Y$. Either way [$Y\le2pV$](OPSeptGapLimit.lean).
+
+For example, $\sigma(53^2)=7\cdot409$ with $409\equiv1\pmod4$. At $L=1378$ the [local gap test](test_examples.py) holds with $V=409^{1376}$, yet $49\nmid L$. The example tests the two product identities used in the gap calculation.
+
+### Comparing the same remainder
+
+Since $Y\le W$ and $A\le B$, we have $YV\le WV=7A\le7B=2YC$. Thus $V\le2C$. Together the [two upper bounds](OPSeptCap.lean) give
+$$
+A\le B\le m=YC\le 2pVC\le4pC^2.
+$$
+But $C\le(7L)^2$ and $L\ge25$. The [earlier growth calculation](OPGrowthFiveDouble.lean) gives $4C<10(10L)^2<2^k$. Cancelling two, squaring, then using $p\ge5$ gives $4C^2<4^{k-1}\le p^{k-1}$. Multiplication by $p$ yields [the opposite strict inequality](OPSeptGrowth.lean). This [excludes seven](OPSeptScan.lean).
+
+The multiplier cannot be divisible by four since it divides $2n$ and $n$ is odd. [Excluding eight](OPSeptNine.lean) gives $v\ge9$. Thus $9A\le\sigma(m)<2m$, and [every dividing prime power](OPSeptLimit.lean) $Q>1$ satisfies
+$$
+\boxed{9Q^2<2n.}
+$$
+For example, $n=3^5\cdot7\cdot11\cdot13$ satisfies $4p^3<n$ and $4Q^2<n$ at every prime and dividing power. It fails the new comparison at $Q=3^5$. The necessary condition leaves odd perfect existence open.
+
+### A bound for every odd prime multiplier
+
+The comparison at seven also gives a [general bound](OPPrimeScale.lean). If $\sigma(m)=SA$ for an odd prime $S$, then $2m=SB$. The [same split](OPSeptSplit.lean) gives $m=YC$ with $Y=q^j$ supplying $S$ and $C$ a square divisible by $S^2$. Write $V=\sigma(C)$. The [return at length $SL$](OPSeptBound.lean) gives $C\mid(SL)^2$. Since $V\ge S^2$ and $p\ge2$, the [gap comparison](OPSeptGapLimit.lean) gives $Y\le2pV$. With $V\le2C$ we obtain
+$$
+A<m=YC\le4pC^2\le4p(SL)^4.
+$$
+
+### An odd prime multiplier occurs exactly twice
+
+Now compare the return length with the multiplier itself. The parity test on $B$ and the earlier multiplier bound give [$p,S\ge5$](OPPrimeScaleFloor.lean). Suppose $S^2\le L$. Then $25\le L$ and $(SL)^2\le L^3$. The [doubling comparison](OPPrimeScaleDouble.lean) gives $4L^3<2^{L-1}$. It starts with the [square of $10\cdot25$](OPPrimeScaleBase.lean) at length 25. At each [successor](OPPrimeScaleStep.lean), the increase of the cube is at most $5L^2\le L^3$. Thus $2(SL)^2<2^{k-1}$. Squaring and multiplying by $p$ gives
+$$
+4p(SL)^4 < p\,4^{k-1}\le p^k.
+$$
+This contradicts the complementary bound. Hence [$k+1<S^2$](OPPrimeScaleShort.lean).
+
+The two readings force $S\mid m$ and $m$ square. If $S^4\mid m$ then $S^3\mid B$ by $2m=SB$. The full power of $S$ in $m$ has divisor sum dividing $A$. That sum minus one has exactly one factor of $S$. Applying the [return order](OPPrimeScaleOrder.lean) would give $S^2\mid L$, impossible by the strict length comparison. Write the root of $m$ as $Sw$. Then $S$ misses $w$, so it also misses $w^2$. This proves the [exact factorization and reading](OPPrimeScaleExact.lean)
+$$
+m=S^2w^2,\qquad S\nmid w,\qquad \sigma(S^2)=S^2+S+1=p^h,\quad 1\le h\le k.
+$$
+In particular the period of $S$ modulo $p$ is three, since $p\ne3$. Thus $p\equiv1\pmod3$ as well as $p\equiv1\pmod4$. This restricts every odd prime multiplier at once. It does not rule them all out.
+
+## Why the multiplier exceeds nine
+
+Suppose the [two readings](OPNonaMiss.lean) give $\sigma(m)=9A$ and $2m=9B$. Then $m$ is a square divisible by nine, $p\ne3$, and $B$ contains exactly one factor of two. Thus $p\equiv1\pmod4$ and $L=k+1$ is even.
+
+### The two squares supplying three
+
+Each [full power supplying three](OPTriDonor.lean) contributes exactly one three. [Removing both](OPTriSplit.lean) gives distinct primes $q,y\equiv1\pmod3$ and a square $C$ with
+$$
+m=q^2y^2C,\quad 9\mid C,\quad V=\sigma(C)\mid A,\quad
+q^2+q+1=3p^h,\quad y^2+y+1=3p^i.
+$$
+Order them so $0<h\le i$, hence $q<y$. Since $p\mid q^2+q+1$ and $p\ne3$, the [order of $q$ modulo $p$](OPPeriodFiveClass.lean) is three. Thus $p\equiv1\pmod3$ and [$p>12$](OPTwelveBound.lean).
+
+Subtracting the readings gives $p^h\mid(y-q)(y+q+1)$. Both factors contain three. If $p$ divided both, it would divide $2q+1$ and hence $4(q^2+q+1)-(2q+1)^2=3$. Thus [one factor](OPNonaPairPower.lean) contains $3p^h$. Comparing with $y+q+1$ gives [$q^2\le y$ and $p^h\le y$](OPNonaPair.lean).
+
+As before, $q^2y^2V\le9A\le2m$ gives $V\le2C$. Now $y^2\mid3B$ and $\sigma(y^2)p^hV=3A$. Applying the [gap comparison at $y^2$](OPNonaSide.lean) gives $y^2\le2p^{h+1}V\le4pyC$. Hence $y\le4pC$ and the [upper bound](OPNonaUpper.lean) is
+$$
+A\le m\le y^3C\le(4pC)^3(4C).
+$$
+
+### Three in the count
+
+Let $3^a$ be the full power in $m$. Its reading misses three, so it divides $A$. At $a=2$ we have $\sigma(9)=13$, forcing $p=13$. Write $m=9x^2$. Then $B=2x^2\equiv1\pmod{13}$ would give [$2^6\equiv1\pmod{13}$](OPNonaLengthTwo.lean) since $x^{12}\equiv1\pmod{13}$. This contradicts $64\equiv-1\pmod{13}$. At $a=4$ the reading [$121=11^2$](OPNonaFour.lean) forces $p=11$, contrary to $p\equiv1\pmod4$. Thus $3^6\mid m$ and $3^4\mid B$.
+
+Both $p$ and the power of $p$ given by $\sigma(3^a)$ return to one at length $L$ modulo $3^4$. Since $\sigma(3^a)-1$ contains exactly one three, the [return order](OPNonaLengthOrder.lean) gives $27\mid L$. Writing $L=2j$ gives [$27\mid j$](OPNonaHalf.lean), so $j\ge27$, which supplies the needed $j\ge25$.
+
+Starting with $p^L-1=(p-1)B$, [cubing twice](OPNonaRepeat.lean) gives $9B\mid p^{9L}-1$. Each cubing adds a factor divisible by three. Since $C\mid9B$ and $V\mid A$, the [square argument](OPNonaLower.lean) gives $C\mid(9L)^2$. Now $2C\le8(10j)^2<2^{j-1}$ by the [doubling comparison](OPGrowthFiveDouble.lean). [Squaring twice](OPNonaGrowth.lean) gives
+$$
+(4C)^4\le2^{2L}<8^{k-3}\le p^{k-3},
+$$
+since $L>12$ gives $2L<3(k-3)$. Multiplying by $p^3$ [contradicts the upper bound](OPNonaScan.lean).
+
+### Five times the square
+
+The [multiplier](OPNonaMultiplier.lean) now reaches at least ten. Thus $10A\le\sigma(m)<2m$ and $5A<m$. Every [dividing prime power](OPNonaLimit.lean) $Q>1$ is at most its full power $A$, giving
+$$
+\boxed{5Q^2<n.}
+$$
+For example, $n=3^4\cdot5\cdot7\cdot11=31185$ passes $9Q^2<2n$ for every such power. It fails the new bound at $Q=81$, where $5Q^2=32805$. This necessary condition leaves odd perfect existence open.
+
+## Why every common multiplier is composite
+
+Fix any full power $A=p^k>1$ in an odd perfect $n=Am$. Write $B=\sigma(A)$. Suppose the common multiplier is a prime $S$. Since $S>9$, it is odd. The [exact reading](OPPrimeScaleExact.lean) gives
+$$
+\sigma(m)=SA,\qquad 2m=SB,\qquad m=S^2w^2,\qquad S^2+S+1=p^h.
+$$
+Since $B$ contains exactly one factor of two, [$k+1=2J$ with $J$ odd](OPSpanLength.lean). The congruences $p\equiv1$ modulo three and four give [$p>12$](OPTwelveBound.lean).
+
+### The return at half the length
+
+The reading $p^h$ lies strictly between $S^2$ and $(S+1)^2$, so [$h$ is odd](OPSpanOdd.lean). It also gives $p^h\equiv1\pmod S$. An earlier positive return at $a<h$ would make both $p^a$ and $p^{h-a}$ at least $S+1$. Their product would then reach $(S+1)^2$, contradicting the square reading. Thus [$h$ divides every return length](OPSpanOrder.lean).
+
+Since $S^2\mid m$ and $2m=SB$, we have $S\mid B$. Thus $p^{2J}=1+(p-1)B$ returns to one modulo $S$. The odd divisor $h$ of $2J$ divides $J$, giving [$p^J\equiv1\pmod S$ and $S^2\le p^J$](OPSpanRoot.lean). In the [split reading](OPSpanSplit.lean)
+$$
+B=\sigma(p^{J-1})(p^J+1),
+$$
+the second factor is two modulo $S$. Thus $S$ divides the first. This [excludes $J=1,3$](OPSpanFive.lean). At one the first factor is one. At three, $S\mid p^2+p+1$ would give $S\equiv1\pmod3$ and hence $3\mid S^2+S+1=p^h$. So $J\ge5$.
+
+### Two bounds on the shorter quotient
+
+Write $\sigma(p^{J-1})=Si$ and $p^J+1=2T$. Cancelling $2S^2$ in $2m=SB$ gives [$w^2=iT$](OPSpanPrice.lean), and $2i\le Si\le(p-1)Si=p^J-1$ gives $i\le T$. Independently, [remove the full power](OPSpanDonor.lean) $Y=q^j$ supplying $S$ to $\sigma(m)$. The [residual square](OPSpanRemainder.lean) $C=S^2u$ divides $(2SJ)^2$ by the earlier return comparison. Cancelling $S^2$ and using oddness gives
+$$
+iT=Yu,\qquad u\mid J^2.
+$$
+If $q\mid i$, the identity $p^J-1=(p-1)Si$ gives $p^J\equiv1\pmod q$, so the odd prime $q$ misses $T$. Thus $Y$ divides one quotient in full and [the other divides $u$](OPSpanOther.lean). Either way $i\le u\le J^2$.
+
+The [shorter reading](OPSpanCost.lean) also gives $p^{J-1}\le Si$, so
+$$
+p^{2J-2}\le S^2i^2\le p^J J^4.
+$$
+Cancelling $p^J$ contradicts [$J^4<p^{J-2}$](OPSpanGrowth.lean). At five, $5^4<12^3$. Each successor multiplies the fourth power by at most four while the other side grows by $p$.
+
+This [excludes every prime multiplier](OPSpanMiss.lean). For each full power the [recovered common divisor](OPSpanComposite.lean) therefore satisfies
+$$
+\boxed{v=\gcd(2m,\sigma(m))=qr>9,\qquad q\text{ prime},\quad r>1.}
+$$
+The factors $q$ and $r$ may coincide. Whether composite multipliers can satisfy all the readings together remains open.
+
+## Why the multiplier reaches fourteen
+
+The multiplier $v$ exceeds nine and is composite. The smallest remaining candidate, ten, would give [two equations](OPDecaTen.lean) at the same full prime power $A=p^k$ of $n=Am$,
+$$
+m=5\sigma(A),\qquad \sigma(m)=10A.
+$$
+Both $m$ and $A$ are odd, so $\sigma(m)$ has exactly one factor of two. The [exceptional power](OPDecaSplit.lean) in $m=s^jR$ has $s$ prime, $s\ge5$, $j$ odd, $s\nmid R$ and $R$ a square. Its reading is even, so $\sigma(R)$ divides $5A$. Where does the factor five of $m$ occur?
+
+**If $s=5$**, the [odd exponent](OPDecaFiveSource.lean) puts three in $\sigma(5^j)$ and hence in $10A$. Thus $p=3$. Five misses its own reading, forcing $5\mid\sigma(R)$. Consequently $\sigma(R)=5\cdot 3^a$ for some $a\ge0$. The [earlier split at five](OPFiveSplit.lean) would give a full fourth power in $R$ whose reading is divisible by three. At any prime $q$, the sum $1+q+q^2+q^3+q^4$ is nonzero modulo three. This [excludes the first case](OPDecaFive.lean).
+
+**If $s\ne5$**, five divides $R$. Every nonunit full power $q^h$ of $R$ has an odd reading dividing $5A$. Its exponent is even, so the power itself reaches nine. Its [reading exceeds five](OPDecaBackBlock.lean) and therefore contains $p$. Each such $q$ returns to one modulo $p$ at the odd length $h+1$. Thus both $R$ and five return at odd lengths. Since $\sigma(A)$ is one modulo $p$, the identity $s^jR=5\sigma(A)$ gives [an odd return for $s^j$](OPDecaBack.lean). Write $j=2i+1$. As in the exclusion of six, $s^{i+1}+1$ divides $\sigma(s^j)$ and misses $p$. It must divide ten. A divisor of ten above five is ten, so $s^{i+1}=9$, [impossible for a prime at least five](OPDecaBackImpossible.lean).
+
+Here are two [examples](test_examples.py) that pass the first equation and the required shape of $m$.
+
+| $A$ | $m=5\sigma(A)$ | $\sigma(m)$ | $10A$ |
+|---|---|---|---|
+| $3^4$ | $5\cdot11^2$ | $798$ | $810$ |
+| $11^4$ | $3221\cdot5^2$ | $99882$ | $146410$ |
+
+An [odd composite above nine](OPDecaLimitOdd.lean) reaches fifteen. An even multiplier above ten has odd half because $4\nmid v$. Thus [$v\ge14$](OPDecaLimitMultiplier.lean) in either case. The reduced gap is positive, so $14A\le vA=\sigma(m)<2m$. Multiplying $7A<m$ by $A$ and comparing each prime power with its full power gives the [strict bound](OPDecaLimit.lean)
+$$
+\boxed{7Q^2<n\quad\text{for every prime power }Q>1\text{ dividing }n.}
+$$
+
+## Why the multiplier exceeds fourteen
+
+Fix a full prime power $A=p^k$ in an odd perfect count $n=Am$ and put $B=\sigma(A)$. The [case $v=14$](OPFortMiss.lean) would require both
+$$
+m=7B,\qquad \sigma(m)=14A.
+$$
+They can hold separately. At $A=11^2$ we have $7B=7^2\cdot19=931$ with reading $1140\ne14A$. At $A=31$ the count $m=13\cdot5^2=325$ has reading $434=14A$, but $7B=224$.
+
+**Which power supplies the factor two?** The single two in $\sigma(m)$ gives $m=s^jR$ with $s\equiv1\pmod4$ prime, $j$ odd, $R$ a square and $s\nmid R$. As $s\ne7$, seven divides $R$. Each nonunit full power of $R$ has an odd reading dividing $7A$. That reading [exceeds seven](OPFortBackBlock.lean) and contains $p$. The same [odd return argument](OPFortBackReturn.lean) as for ten now applies to seven and to all of $R$. Consequently $s^j$ has an odd return modulo $p$.
+
+Write $j=2i+1$. The [half-length factor](OPFortBackSpecial.lean) $s^{i+1}+1$ divides $\sigma(s^j)$ and misses $p$. This even divisor of fourteen exceeds two, so it is fourteen. Since $s\ge5$, $i>0$ would give $s^{i+1}\ge25$. Hence [$s=13$ and $j=1$](OPFortBack.lean). Cancellation leaves
+$$
+13R=7B,\qquad 7\mid R,\qquad \sigma(R)=p^k.
+$$
+
+**How long is the return?** Put $j'=k+1$. Seven divides the square $R$, so $49\mid R$ and $7\mid B$. Since $B$ is odd, $j'$ is odd. The return $p^{j'}\equiv1\pmod7$ [rules out $p=3$](OPFortLengthBase.lean), because $3^3+1=4\cdot7$. If seven occurred exactly twice in $R$, the factor $\sigma(7^2)=57$ of $p^k$ would force $p=3$. Thus [$7^4\mid R$](OPFortLengthRoot.lean) and $7^3\mid B$.
+
+The full power of seven in $R$ has a reading that is a power of $p$. Its predecessor is divisible by seven exactly once. Returning that reading to one modulo $7^3$ at length $j'$ therefore [forces $49\mid j'$](OPFortLengthOrder.lean). The [comparison](OPFortLength.lean) uses just $j'\ge25$ and $p\ge5$.
+
+**Where the equations conflict.** The [repeated return](OPSeptRepeat.lean) puts $7B$ in $p^{7j'}-1$ as a divisor. From $\sigma(R)=p^k$ and $R\mid 7B$, the [square comparison](OPStairSquare.lean) gives $R\mid(7j')^2$. The [growth comparison](OPSeptGrowth.lean) now gives the [contradiction](OPFortBound.lean)
+$$
+A\le B\le m=13R\le4pR^2<A.
+$$
+Here $R\ge7$ supplies $13\le4pR$. This excludes fourteen. No assumption about the distribution of primes enters.
+
+**Keep the divisor sum.** The [multiplier is at least fifteen](OPFortLimitMultiplier.lean), and the original product gives $2n=vA\sigma(A)$. Any nonunit dividing power $Q$ of $p$ satisfies $Q\le A$ and [$\sigma(Q)\le\sigma(A)$](OPFortLimitRead.lean). Keeping the [first two terms](OPFortLimitSum.lean) gives
+$$
+\boxed{15Q^2<15Q(Q+Q/p)\le15Q\,\sigma(Q)\le2n.}
+$$
+At $Q=25$, $n=5675$ passes the two-term inequality but fails the full sum test. The [strict square bound](OPFortLimit.lean) is a consequence. These are necessary conditions. The next case is fifteen.
+
+## An odd multiplier with exactly one three
+
+Let $n=Am$ be odd perfect, with $A=p^k>1$ a full prime power. Write $B=\sigma(A)$. The [general obstruction](OPQuinObstruction.lean) uses both readings
+$$
+\sigma(m)=3FA,\qquad 2m=3FB
+$$
+for **any odd $F$ not divisible by three**. It forces a prime $r\mid F$ with $r\equiv1\pmod3$. The proof does not assume $F$ is prime. For example it rules out $F=5,11,17,25,55,125$. At $F=35$ the prime seven supplies the required class even though $35$ itself is two modulo three.
+
+**Where three enters.** As $\sigma(m)$ is odd, $m$ is a square. Three divides $m$ and hence $9\mid m$. The second equation gives $3\mid B$ and $p\ne3$. The same equation makes $B$ even with exactly one two, so $k+1=2J$ with $J$ positive and odd.
+
+Take a full power $q^j$ of $m$ supplying three. The exponent is even and the [donor comparison](OPQuinClassSource.lean) gives $3\mid j+1$ and $q\equiv1\pmod3$. The shorter reading $S=q^2+q+1$ divides $\sigma(m)$. A prime shared by $S$ and $F$ is one modulo three and finishes the proof. Otherwise the scaled gcd law gives $S\mid3A$. Since $S>3$, it contains $p$, so $p\equiv1\pmod3$. The reading $B$ then agrees with $k+1$ modulo three. Thus [$3\mid J$](OPQuinClass.lean).
+
+**The factor between consecutive squares.** Write $J=3h$, $x=p^h$ and $C=x^2-x+1$. The [two halves](OPSpanSplit.lean) give
+$$
+B=V(p^J+1)=V(x+1)C,\qquad V=\sigma(p^{J-1}).
+$$
+Since $x>1$, [$(x-1)^2<C<x^2$](OPQuinGap.lean). The factor $C$ is odd, divides $m$ and cannot be a square. It must [share a prime](OPQuinShared.lean) with $m/C$. Otherwise the two divisor readings multiply, giving $\sigma(C)$ odd and forcing $C$ to be a square.
+
+Every common prime of $C$ and $x+1$ divides three, but [$3\nmid C$](OPQuinMiss.lean) because $x\equiv1\pmod3$. A prime of $V$ divides $p^J-1$ and cannot divide the odd factor $C$ of $p^J+1$. The [shared prime](OPQuinPart.lean) must therefore divide the multiplier. As $C=(x-1)x+1$, the [three-term comparison](OPQuinForce.lean) puts that prime in class one modulo three. Thus in this case too it divides $F$.
+
+The second step can be exercised separately. Take $p=13$, $J=3$, $U=B/2=201117$ and $m=U^2$. We have $2m=UB$ and $C=157$ is a prime divisor of $U$. This tests the forced prime in the multiplier independently of $\sigma(m)=UA$.
+
+**Consequence for all dividing powers.** In particular [fifteen is excluded](OPQuinExclude.lean). Sixteen is divisible by four. The [norm test at four](OPQuinLimitPrime.lean) proves seventeen prime, so the earlier composite multiplier result excludes it. Therefore [$v\ge18$](OPQuinLimitMultiplier.lean). Keeping the full reading of each dividing prime power $Q>1$ gives
+$$
+\boxed{9Q^2 < 9Q\,\sigma(Q)\le n.}
+$$
+The [full sum bound and strict square bound](OPQuinLimit.lean) are necessary. At $n=6525$, $Q=25$ passes the square comparison but fails the full sum comparison. We examine eighteen next.
+
+## Why eighteen fails
+
+For a full prime power $A=p^k$ put $B=\sigma(A)$ and $L=k+1$. The [two equations at eighteen](OPOctBoundMiss.lean) would give
+$$
+m=9B,\qquad \sigma(m)=18A.
+$$
+Each equation can hold separately. When $A=13$ and $m=17\cdot9$, the sum is $234=18A$, but $9B=126$. When $A=13^2$ and $m=9\cdot183$, the first equation holds, but $\sigma(m)=2480\ne3042$.
+
+### The only possible exceptional powers
+
+Three divides $m$ and $p$ misses $m$. The odd reading $B$ gives [odd $L$](OPOctBackStart.lean). Write $m=s^jR$, with $s$ the prime of odd exponent, $s\equiv1\pmod4$, $s\nmid R$ and $R$ a square. Thus $9\mid R$. Each nonunit full prime power of $R$ has odd reading greater than nine dividing $9A$, so $p$ divides each reading. The [odd returns](OPOctBackReturn.lean) of the bases, including three, give an odd return of $s^j$ modulo $p$ by $s^jR=9B$ and $B\equiv1\pmod p$.
+
+Write $j=2i+1$. The factor $s^{i+1}+1$ of $\sigma(s^j)$ misses $p$, so it divides eighteen. Since $s\ge5$, the [only possibilities](OPOctBackSpecial.lean) are six and eighteen with $i=0$. Cancelling that factor gives [two cases](OPOctBack.lean).
+
+| $s$ | Input | Reading |
+|---|---|---|
+| $5$ | $5R=9B$ | $\sigma(R)=3A$ |
+| $17$ | $17R=9B$ | $\sigma(R)=A$ |
+
+### The full power of three fixes the length
+
+Let $3^a$ be the full power of three in $R$. Its reading misses three, so it [divides $A$](OPOctLengthRoot.lean) in either case. At $a=2$ this reading is thirteen. It would inherit the return of $p$ at length $L$ modulo $s$, since $s\mid B$ and $p^L-1=(p-1)B$. Yet [$13^2+1=10\cdot17$](OPOctLengthValue.lean) is divisible by both possible values of $s$. The square of thirteen cannot return to one at an odd length.
+
+This gives $a\ge4$ and hence $9\mid B$. An odd number of alternating terms would sum to one modulo three, so $p\equiv1\pmod3$. At $a=4$ the reading [$121=11^2$](OPOctLengthShort.lean) would force eleven to be a power of $p$, again impossible. Thus $a\ge6$ and $81\mid B$. The [length comparison](OPOctLength.lean) in the unit class gives $81\mid L$. We use only $L\ge25$ and $p\ge5$ in the final growth comparison.
+
+### Returning at three times that length
+
+The reading at length $3L$ contains $3B$ because $p\equiv1\pmod3$. Multiplying by $p-1$ supplies a second three, giving [$9B\mid p^{3L}-1$](OPOctBoundReturn.lean). Consequently any odd square $C\mid m$ with $\sigma(C)\mid A$ satisfies $C\mid(3L)^2$ by the [square comparison](OPStairSquare.lean). The [growth bound](OPSeptGrowth.lean) gives $4pC^2<A$.
+
+- At $s=17$ take $C=R$. Then $A\le B=17R/9\le4pR^2$.
+- At $s=5$, [remove the full power supplying three](OPTriTake.lean). It is $q^2$, with $q\ne3$, $R=q^2C$, $9\mid C$ and $V=\sigma(C)\mid A$. Now $9A\le5R$ gives $A\le R$ and $3A\le2R$. Since $\sigma(q^2)V=3A$, the [remaining sum](OPOctBoundResidual.lean) satisfies $V\le2C$. From $q^2\mid3B$ the [gap comparison](OPOctBoundFive.lean) gives $q^2\le2pV$. Hence $A\le q^2C\le4pC^2$.
+
+Both cases [contradict the same strict bound](OPOctBound.lean). Nineteen is prime, since any nonunit factor would have a prime divisor at least five and a proper split would reach twenty-five. Twenty contains four. Thus the [multiplier reaches twenty-one](OPOctLimitMultiplier.lean). Comparing the whole divisor reading with that of any nonunit dividing prime power $Q$ gives the [necessary condition](OPOctLimit.lean)
+$$
+\boxed{21Q^2<21Q\,\sigma(Q)\le 2n.}
+$$
+For $Q=25$, $n=6975$ passes the previous bound and the new strict square comparison, but fails the full reading comparison. The case $v=21$ survives the prime class test because $7\equiv1\pmod3$.
+
+## Why the multiplier reaches twenty-five
+
+Write $n=Am$ with $A=p^k>1$ a full prime power. Put $B=\sigma(A)$. In a solution the same $v$ must satisfy $\sigma(m)=vA$ and $2m=vB$.
+
+### Twenty-one and its odd multiples
+
+Suppose $v=21U$ with $U$ odd, $3\nmid U$ and no prime of $U$ congruent to one modulo three. This includes $U=1$. Then $\sigma(m)$ is odd, so $m$ is a square. Since $3\mid m$, we have $9\mid m$ and $3\mid B$.
+
+A [prime power supplying three](OPClassSevenSource.lean) has base $q\equiv1\pmod3$ and a length divisible by three. Its shorter reading $q^2+q+1>21$ divides $21UA$, so it shares a prime with $UA$. Every prime of the shorter reading is three or one modulo three. None divides $U$. Hence $p$ divides it, and $p\ne3$ since $p\nmid m$. Now $p\equiv1\pmod3$, and the [half length](OPClassSevenHalf.lean) satisfies $(k+1)/2=3h$.
+
+At $x=p^h$ the [prime shared](OPQuinForce.lean) by $x^2-x+1$ and $v$ in class one modulo three must be seven. Return to the [full power of three](OPClassSevenLength.lean).
+
+- If $27\mid m$, then $9\mid B$. The length law gives $9\mid k+1$, hence $3\mid h$. Since $7\mid m$ and $p\nmid m$, we get $p^6\equiv1\pmod7$ and $x^2\equiv1\pmod7$.
+- Otherwise nine is the full power. Thus $13=\sigma(9)$ divides $21UA$. The restrictions on $U$ force $p=13$, so again $x^2\equiv1\pmod7$.
+
+But $7\mid x^2-x+1$ would then give $x\equiv2\pmod7$, [incompatible](OPClassSevenContradiction.lean) with $x^2\equiv1\pmod7$. This [excludes the whole family](OPClassSeven.lean).
+
+### Twenty-two
+
+Now $m=11B=s^{2i+1}R$ with $s$ prime, $s\equiv1\pmod4$, $s\nmid R$ and $R$ a square. Thus $11\mid R$. Each nonunit full prime power in $R$ has an odd [reading greater than twelve](OPClassElevenBlock.lean) dividing $11A$. Thus $p$ divides each such reading and its base returns to one modulo $p$ at an odd length. This applies to eleven itself. Since $B\equiv1\pmod p$, the [quotient $11B/R$](OPClassElevenBack.lean) inherits an odd return. Hence $p\nmid s^{i+1}+1$. This even factor of $\sigma(s^{2i+1})$ must divide $22$. It exceeds two, forcing [$s^{i+1}=21=3\cdot7$](OPClassElevenHalf.lean), impossible for a prime power.
+
+With [twenty-two excluded](OPClassEleven.lean), primality rules out twenty-three and $4\mid24$ rules out twenty-four. Thus [$v\ge25$](OPClassLimitMultiplier.lean). From $2n=vA\sigma(A)$, every [dividing prime power](OPClassLimit.lean) $Q>1$ satisfies
+$$
+\boxed{25Q^2<25Q\,\sigma(Q)\le2n.}
+$$
+This necessary condition leaves existence open.
+
+## Why the multiplier exceeds twenty-five
+
+Let $n=p^k m$ be odd and perfect, with $k>0$ and $p\nmid m$. As above, write $A=p^k$, $B=\sigma(A)$, $L=k+1$. The two readings are
+$$
+\sigma(m)=vA,\qquad 2m=vB.
+$$
+The two parts of the argument ask different questions about the same length $L$.
+
+**Which lengths can a square multiplier supply?** Suppose $v=F^2$ with $F$ prime and $F\equiv1\pmod4$. Then $\sigma(m)$ is odd, so $m$ is a square. The reading $B$ is even with exactly one factor of two. Thus $p\equiv1\pmod4$ and $L=2J$ for $J$ odd.
+
+We have $F\mid m$. If $F^2$ were its full power, $1+F+F^2$ would divide $F^2A$. It misses $F$ and hence is a power of $p$. Its class is three modulo four, impossible. Thus [$F^4\mid m$](OPFifthLengthRoot.lean), giving $F^2\mid B$. The reading of the full $F$ power in $m$ is itself a power of $p$. Its predecessor contains exactly one $F$. Since $p^L=1+(p-1)B$, this reading returns to one at length $L$ modulo $F^2$. The [return order](OPFifthLengthOrder.lean) forces $F\mid L$, hence [$F\mid J$](OPFifthLength.lean).
+
+**What does a factor five in the length require?** Now take *any* odd $v$ and suppose $5\mid L$. Again $m$ is square and $L=2J$ with $J$ odd. Write $J=5r$, put $x=p^r$ and $a=x^2$. The [shorter divisor reading](OPFifthRead.lean) gives
+$$
+B=\sigma(p^{2r-1})H,\qquad
+H=1+a+a^2+a^3+a^4=D_+D_-,\qquad
+D_\pm=x^4\pm x^3+x^2\pm x+1.
+$$
+The [two factors](OPFifthSigns.lean) have no common odd prime. A common odd prime would divide both $x+x^3$ and $1+x(x+x^3)$. Each factor is a nonsquare. For odd $x\ge5$ put $h=x^2+(x-1)/2$ and $t=2x^2-x$. The [positive sign](OPFifthPlusGap.lean) and [negative sign](OPFifthMinus.lean) give
+$$
+h^2<D_+<(h+1)^2,\qquad t^2<4D_-<(t+1)^2.
+$$
+The lower endpoint matters. At $x=3$ the positive sign gives $121$.
+
+As $m=v(\sigma(p^{2r-1})/2)D_+D_-$ is square, each nonsquare factor [shares an odd prime](OPFifthShare.lean) with $v(\sigma(p^{2r-1})/2)$. These primes differ, so choose one $q\ne5$. If $q$ divided the shorter reading, then $a\equiv1\pmod q$, giving $H\equiv5\pmod q$. Thus $q\mid v$. The [identity](OPFifthTurn.lean) $(a-1)H+1=a^5$ gives a return at five, and a return at one would again give $q=5$. The [period comparison](OPFifthClass.lean) gives $q\equiv1\pmod5$. This proves the [necessary condition](OPFifthObstruction.lean) for every odd multiplier at such a length.
+
+At $v=25$ the first argument forces $5\mid J$. The second requires a prime of $25$ different from five. This [excludes twenty-five](OPFifthExclude.lean). Combined with the earlier bound, every common multiplier [is at least twenty-six](OPFifthExclude.lean). Every [dividing prime power](OPFifthLimit.lean) $Q>1$, including a shorter one, therefore satisfies
+$$
+\boxed{26Q^2<26Q\,\sigma(Q)\le2n.}
+$$
+For example $n=9725$ and $Q=25$ pass the previous sum comparison and the new square comparison, yet $26\cdot25\cdot31=20150>19450$. The stronger test still leaves the existence question open.
+
+## When the multiplier contains five
+
+The [previous argument](#why-the-multiplier-exceeds-twenty-five) started with a factor five in $k+1$. We can start instead with **any odd multiplier $v$ divisible by five**. Keep $n=p^k m$, $p\nmid m$, $k>0$, $B=\sigma(p^k)$ and the two equations $\sigma(m)=vp^k$, $2m=vB$.
+
+Write $H$ for the exact exponent of five in $v$. The [two possible outcomes](OPFiveSixth.lean) are
+
+- a prime $r\mid v$ with $r\equiv1\pmod5$, or
+- $5^6=15625$ divides both $v$ and $m$, $p\equiv1\pmod5$, and the exponent of five in $m$ is also $H$. This exponent is even and $H+1$ is divisible by neither three nor five.
+
+In particular if $H$ is odd, $3\mid H+1$ or $5\mid H+1$, the [first outcome is necessary](OPFiveFamily.lean). This excludes every odd $v$ with $5\mid v$ and $5^6\nmid v$ that has no prime factor in the required class. It leaves open which of the other multipliers can satisfy both equations.
+
+### Which reading supplies the five
+
+As $\sigma(m)$ is odd, $m$ is square. A full power $s^j$ of $m$ supplies five in its reading. The even exponent forces $s\equiv1\pmod5$ and $5\mid j+1$. Thus $\sigma(s^4)$ divides $\sigma(m)$. This shorter reading exceeds five and contains exactly one five. Any prime of its quotient by five is [one modulo five](OPFiveSupply.lean). If it misses $v$, it must equal $p$.
+
+The first equation alone permits this. Take $m=11^4$. Then $\sigma(m)=16105=5\cdot3221$ where $3221$ is prime. The second equation would require $29282=5\cdot3222$, which fails.
+
+Now suppose that the multiplier has no prime divisor in this class. If $5\mid B$, then $p\equiv1\pmod5$ forces $5\mid k+1$. The two nonsquare factors from the fivefold return would give exactly the missing prime in $v$. So $5\nmid B$. In $vB=2m$ both $B$ and two miss five. The [product tallies](OPFiveTally.lean) give [the same exponent](OPFiveBalance.lean) on $v$ and $m$. It is positive and even since $m$ is square.
+
+### Return to the full power of five
+
+The reading $\sigma(5^H)$ divides $vp^k$. Also $p\equiv1\pmod4$, since $B$ is even with just one two.
+
+- If $3\mid H+1$, the shorter reading [$\sigma(5^2)=31$](OPFiveThirtyRead.lean) divides $\sigma(5^H)$. It also equals $\sigma(2^4)$, which gives a prime test using the fivefold comparison. As $31\equiv3\pmod4$, [it divides $v$](OPFiveThirty.lean).
+- If $5\mid H+1$, the shorter reading $\sigma(5^4)$ contains [eleven](OPFiveElevenRead.lean). Indeed $5\equiv4^2\pmod{11}$, so $5^5\equiv4^{10}\equiv1\pmod{11}$, and eleven misses $5-1$. Again [it divides $v$](OPFiveEleven.lean) since eleven is three modulo four.
+
+Both primes are one modulo five. These two exclusions remove $H=2$ and $H=4$ and apply again at every multiple of the corresponding reading length.
+
 ## A cubic bound on every prime
 
 For every prime divisor $p$ of a positive odd perfect $n$, the [new comparison](OPPrimeCubic.lean#L18) gives
@@ -673,3 +1056,548 @@ $$
 \boxed{p^3<2n\ \text{for every prime }p\mid n\text{ of an odd perfect }n.}
 $$
 The [strict inequality](OPPrimeStrict.lean#L44) leaves open whether an odd perfect count exists with all its primes below that threshold.
+
+## Why every prime cube lies below the endpoint
+
+The preceding cycle exclusion also gives a sharper [necessary condition](OPPrimeBelow.lean#L18) for odd perfection,
+$$
+\boxed{p^3<n\quad\text{for every prime divisor }p\text{ of }n.}
+$$
+The repeated case follows from $p^4<n$. Suppose $p$ occurs once. As before write $n=pm$, $\sigma(m)=pv$, $(p+1)v=2m$. Since $v$ divides the odd count $m$, it is odd. The full power $A=r^k$ supplying $p$ in the scan of $m$ satisfies
+$$
+B=\sigma(A)=pj,\qquad v=ji,\qquad A\mid(p+1)v.
+$$
+Here $B,j,i$ are all odd. We need the [stronger comparison](OPDonorTriple.lean#L18) $3A\le jv$ unless $j=1$ and $A=v$.
+
+If $r$ misses $p+1$, then $A\mid v$. The odd multiple $jv$ of $A$ either equals $A$ or contains [at least three copies](OPOddMultiple.lean#L18). Equality implies $A=v$ and $j=1$.
+
+If $r\mid p+1$, put $L=r-1$. The [difference](OPDonorDifference.lean#L17)
+$$
+G=Lv-i=(Lj-1)i
+$$
+is positive and divisible by $A$ since $L(p+1)v=rAi+G$. It is odd, and $G<Lv\le jv$ because $r\mid j+1$. The remaining question is whether $G=A$.
+
+### The same length cannot return both signs
+
+[Suppose $G=A$](OPDonorUnequal.lean#L20). Then $F=Lj-1$ divides $A=r^k$, so $F$ is itself a power of $r$. Take a prime $s$ of $j$ using $j\ge L\ge2$. It is odd. Since $s\mid B$, the geometric identity gives $r^{k+1}\equiv1\pmod s$. Therefore $F^{k+1}\equiv1\pmod s$. But $F\equiv-1\pmod s$, forcing $k+1$ even. The sum $B$ consists of $k+1$ odd terms and is odd. This rules out equality. Thus $3A\le G<jv$.
+
+The need to read the parity of $B$ can be checked locally. With $A=3^3$, $B=40$, $j=5$, $i=3$ the difference equals $27=A$. This example tests the difference alone and does not give a prime $p=B/j$. In the odd case $A=81$, $B=121$, $j=11$, $v=297$, one finds $G=7A$.
+
+### Returning to the full count
+
+In the exceptional case $j=1$, $A=v$, the complementary scan gives the [excluded cycle](OPPrimeStrict.lean#L19). In every remaining case the [geometric comparison](OPOddMultiple.lean#L35) gives $2pj=2B<3A\le jv$. [Cancelling $j$](OPDonorDouble.lean#L18) gives $2p<v$. Hence $2p^2<pv<(p+1)v=2m$, so [the complement exceeds $p^2$](OPSingleCube.lean#L18). Multiplying by $p$ gives the claimed bound. Whether any odd endpoint meets all the necessary conditions remains open.
+
+## Three exact carries exclude the cycle for either parity
+
+The [new cycle exclusion](OPCarryCycle.lean#L18) uses
+$$
+A=r^k,\qquad \sigma(A)=p,\qquad \sigma(C)=A,\qquad 2C=p+1
+$$
+with $r,p$ prime and $r$ odd. It places **no parity condition on $C$**. It also needs only [one exact contribution](OPCycleDonor.lean) from $C$. The broader question of an odd perfect count remains open because the reduction to this cycle requires additional size or equality conditions.
+
+The earlier [two return laws](#the-two-return-laws) give an exact integer at each index. For a start $t$ and its orbit of remainders, [write](OPOrbitCarry.lean#L18)
+$$
+2R_i(t)+z=R_{i+1}(t)+R_{i+g}(t)+z d_i(t).
+$$
+Both sums of two remainders are below $2z$ and they agree modulo $z$. Thus [the carry](OPCarry.lean#L22) is one of $0,1,2$. Recording that integer retains exactly what is needed to compare two starts. If the two carries agree, the multiples of $z$ cancel, leaving [the equality](OPCarryLift.lean#L31) $2D_i=D_{i+1}+D_{i+g}$ for the offsets $D_i=z+R_i(t)-R_i(u)$.
+
+If $z>3^a$, [two starts](OPCarryMatch.lean#L32) agree on the carries throughout a period. Repetition and propagation from a maximum give $D_0=D_1$. The earlier cancellation at two distinct starts then forces $r\equiv1\pmod z$. Hence [the sharper bound](OPCarryBound.lean#L40) is $z\le3^a$ whenever $r$ misses the unit modulo $z$. The argument needs both return laws. It uses no estimate of how often a digit appears.
+
+Apply this to the exact contribution $\sigma(q^j)=r$ and the larger repeated base $z$ of the same length with $\sigma(z^j)=r^a$. If $q$ were odd, the [combined bounds](OPCarryDonor.lean#L18) would give
+$$
+3^a\le q^a\le z\le3^a .
+$$
+This would make the prime $z>q\ge3$ a positive power of three. Thus $q=2$.
+
+But the exact contribution from two gives [$4\mid r+1$](OPCarryEven.lean#L18) since $j>0$. The reading $p$ is odd because $p+1=2C$, so the scan of the odd base $r$ has even exponent $k$. The two-term sum [$r+1$ divides $p-1$](OPEvenReturn.lean#L18). Also $2\mid C$ since $q\mid C$, giving $4\mid p+1$. The two divisibilities [would force four to divide two](OPCarryParity.lean#L19).
+
+## Excluding the threefold return
+
+For every prime $p$ dividing an odd perfect count $n$, the [new comparison](OPMixedCube.lean#L19) gives
+$$
+\boxed{5p^3<3n.}
+$$
+
+When $p$ occurs once, keep $n=pm$, $2X=p+1$, $m=Xv$, $\sigma(m)=pv$, $A=r^k$, $\sigma(A)=pj$ and $j\mid v$ from above. The [refined comparison](OPMixedFive.lean#L38) gives $5A\le jv$ except when $j=1$ and either $v=A$ or $v=3A$.
+
+- If $r\mid p+1$, the odd count $j$ satisfies $r\mid j+1$, so $2r\le j+1$. The [same odd difference](OPMixedGap.lean) now gives $6A\le 2G<2(r-1)v\le jv$.
+- Otherwise $A\mid v$. The prime $r$ misses $\sigma(A)$, so $j$ and $A$ are coprime. If $j>1$, then $v=A$ would force the nonunit $j$ to divide both $A$ and $\sigma(A)$. Thus $v\ge3A$ by oddness and $jv\ge2v\ge6A$. For $j=1$ the only positive odd multiples of $A$ below $5A$ are $A$ and $3A$.
+
+The first exception gives the preceding cycle. In the second, the same complementary reading would give
+$$
+\sigma(A)=p,\qquad 2X=p+1,\qquad C=3X,\qquad \sigma(C)=3A.
+$$
+Here $C$ is odd. Also $r\ne3$, since $A$ is the full power of $r$ removed from $m$ and $3\mid C$. The [threefold return](OPMixedCycle.lean#L19) is impossible for the following reasons.
+
+### Which power supplies three
+
+The [split of the scan](OPMixedSplit.lean#L19) forces $C=q^2R$, with $q\ne3$ prime, $q\nmid R$, $3\mid R$, and
+$$
+q^2+q+1=3r^a,\qquad a>0,\qquad \sigma(R)\mid A.
+$$
+Thus $q$ has order three modulo $r$. Since $X\equiv1\pmod r$, the remaining product satisfies $R\equiv3q\pmod r$. All its prime powers read powers of the same $r$. Sharing that prime matters. At $441=7^2\cdot3^2$ the two sums are $3\cdot19$ and $13$.
+
+Call the exponent of a full prime power plus one its length. If length three were missing from $R$, the return laws for $R$ and its base three would give a return of $q$ with exponent prime to three. This [forces a full square](OPRepeatMixedThird.lean#L19) $z^2$ in $R$. A parallel [comparison for other lengths](OPRepeatMixed.lean#L18) forces any other length to occur at two different bases. In particular, a full power with sum exactly $r$ [must have length three](OPMixedOnly.lean#L18). Otherwise the larger base at that length would have both return laws, and the carry bound would force the smaller base to be two.
+
+### Why the square contributes exactly one copy
+
+The [power of three in the remainder](OPThirdLarge.lean#L19) and the order of $q$ give $r>9$. Write $\sigma(z^2)=r^b$. The square divides $3X$, so $z\mid X$ even when $z=3$. This supplies the second return law. If $b\ge2$, then $r\le z$ and the [size comparison](OPThirdSize.lean) and [carry bound](OPThirdCarry.lean#L18) force $3^b\le z\le3^b$, impossible for a prime. Thus $\sigma(z^2)=r$. The base is unique because $z^2+z+1$ increases strictly.
+
+The [mixed square](OPMixedHigh.lean#L18) has $q>z$ and $q\ge r$ by the common length. Hence $q^2+q+1>3r$ and $r^2\mid q^2+q+1$. Its return of length three now holds modulo $r^2$. Every other power left after removing $z^2$ from $R$ also has its sum divisible by $r^2$. The [remaining product](OPMixedBlock.lean#L18) therefore returns to one modulo $r^2$ at an exponent prime to $r$.
+
+### Comparing the correction modulo the square
+
+The first scan gives $2(X-1)\equiv r\pmod{r^2}$. If $z\ne3$, write $X=z^2M$. The factor $M$ retains a return at an exponent prime to $r$, since the factor three being removed also has such a return. The [single exact contribution test](OPWeightMiss.lean) excludes this possibility. If $z=3$, the factor left in $X$ is a single three. Now $3^3=1+2r$ and the [correction for a single three](OPMixedSingle.lean#L18) contradicts the same first scan. This [closes both cases](OPMixedFinish.lean#L19).
+
+For example, $A=7^4$ gives the prime $\sigma(A)=2801$ and $X=1401$. Taking $v=3A$ would fail the desired comparison $10p<3v$. The actual second scan gives $\sigma(3X)=6084$, whereas $3A=7203$.
+
+With both [exceptions removed](OPMixedClose.lean#L18), we have $10pj<15A\le3jv$, hence [$10p<3v$](OPMixedStrict.lean#L20). It follows that $10p^2<3(p+1)v=6m$. Multiplying by $p$ gives $5p^3<3n$. If $p$ occurs at least twice, [the square of the dividing power](OPPowerHistory.lean#L19) gives $p^4<n$. Hence $5p^3\le3p^4<3n$. This is a necessary condition for odd perfection. It leaves the existence question open.
+
+## Twice every prime cube
+
+The [new comparison](OPSixCube.lean#L19) gives $2p^3<n$ for every prime divisor $p$ of a positive odd perfect count $n$. If $p$ occurs at least twice, $p^4<n$ already suffices. For a single occurrence write $n=pm$, $2X=p+1$, $\sigma(m)=pv$ and $m=Xv$. Take a full power $A=r^k$ in $m$ with $\sigma(A)=pj$ and $j\mid v$ as above. The new target is $4p<v$.
+
+The [split](OPSixSplit.lean#L18) gives $6A\le jv$ unless $j=1$ and $A\mid v$.
+
+- If $r\mid p+1$, the [difference](OPSixGap.lean#L18) $(r-1)v-v/j$ is an odd multiple of $A$ larger than $A$. So $(r-1)v\ge 3A$. The same scan forces $j\ge 2(r-1)$.
+- Otherwise cancellation gives $A\mid v$. If $j>1$, equality $v=A$ would make $j$ divide both $A$ and its divisor sum. Thus $v\ge 3A$ and $jv\ge 2v$.
+
+When $6A\le jv$, the geometric reading $2pj<3A$ gives $4p<v$. In the exceptional branch $j=1$, the preceding two exclusions remove $v=A$ and $v=3A$. The only remaining multiple below $6A$ is $v=5A$.
+
+In this case $m=5AX$, so the second scan has $\sigma(5X)=5A$. The [period of five](OPFiveException.lean#L21) forces $r\equiv1\pmod 5$. The fourth-power reading also excludes $r=3$. Therefore $r\ge5$ and the [sharper geometric comparison](OPFiveLarge.lean) gives $4p<5A=v$. This argument allows the fivefold case to remain possible.
+
+The [strict comparison](OPSixStrict.lean#L20) now gives $4p^2<(p+1)v=2m$, hence $2p^3<n$. For a check on why the second scan matters, take $A=9$ and $p=13$. Then $4p>5A$, but $X=7$ gives $\sigma(5X)=48\ne45$.
+
+### Excluding the fivefold return
+
+The [fivefold exclusion](OPQuintCycle.lean) resolves the remaining case of this comparison. For odd primes $p,r$ with $r\ne5$, take $A=r^k$, $\sigma(A)=p$, $2X=p+1$ and $5X$ odd. Suppose $\sigma(5X)=5A$. The [split](OPQuintSplit.lean) gives $5X=q^4 R$, $5\mid R$, $\sigma(q^4)=5r^a$ with $a>0$, and $\sigma(R)\mid A$.
+
+Any full power of $R$ reading exactly $r$ [has length five](OPQuintLength.lean). Its [correction modulo $r^2$](OPQuintExact.lean) contradicts $2(X-1)\equiv r\pmod{r^2}$. In the absence of such a power, [$R$ and $5$ return to one](OPQuintPeriod.lean) modulo $r^2$ at exponents prime to $r$, and [so does $R/5$](OPMixedFree.lean). For $a\ge 2$ this [forces $X\equiv1\pmod{r^2}$](OPQuintFree.lean). For $a=1$ the [same comparison](OPQuintMixed.lean) gives $1\equiv8(q-1)\pmod r$, impossible since [$8(q-1)<r$](OPQuintLow.lean) and this positive even count cannot equal one.
+
+In the branch with $j=1$ and $A\mid v$, the second scan runs on $m/A$. At $v=5A$ this is $5X$, already free of $r$ because $A$ was the full power in $m$. Hence $r\ne 5$. The exclusions of $A$, $3A$ and $5A$ give [$7A\le v$](OPQuintMin.lean) by oddness. The other branches remain possible.
+
+## Three times every prime cube
+
+Every prime divisor $p$ of a positive odd perfect count $n$ [satisfies](OPSevenCube.lean)
+$$
+\boxed{3p^3<n.}
+$$
+For a single occurrence retain $n=pm$, $(p+1)v=2m$, $A=r^k$, $\sigma(A)=pj$ and $j\mid v$. It suffices to show $6p<v$.
+
+The [split](OPSevenSplit.lean) gives $9A\le jv$ unless $j=1$ and $A\mid v$.
+
+- If $r\nmid p+1$, cancellation gives $A\mid v$. For $j>1$, both $j$ and $v/A$ are odd and greater than one, since $v=A$ would make $j$ divide both $A$ and $\sigma(A)$.
+- If $r\mid p+1$, write $L=r-1$, $v=ji$. The [gap](OPSevenGap.lean) $G=Lv-i$ is an odd multiple of $A$ greater than $A$. Since $r\mid j+1$ and $j$ is odd, [either $j\ge3L$ or $j+1=2r$](OPSevenBack.lean). In the first case $jv\ge3Lv\ge9A$. In the second, $r=3$ would force five to divide an odd reading of a power of three, so [$r\ge5$ and $j\ge9$](OPSevenSmall.lean). The [factorization](OPSevenFactor.lean) $G=(j-2)ri$ gives $A\mid ri$ because $j-2=2r-3$ is prime to $r$. Hence $A\le ri\le v$.
+
+In the [unit case](OPSevenUnit.lean), $v\ge7A$ by the fivefold exclusion. Above equality, oddness gives $v\ge9A$. Whenever $9A\le jv$, the [geometric comparison](OPSevenCompare.lean) gives $6pj<9A\le jv$.
+
+When $j=1$ and $v=7A$, put $2X=p+1$. The complement $7X$ has reading $7A$. The full power of seven in $7X$ has a divisor sum prime to seven, so this sum divides $A$. The [pure reading excludes three and five](OPSevenBase.lean) as bases of $A$, giving $r\ge7$ and $6p<7A=v$. For example, taking $A=9$, $p=13$ and $X=7$ would give $6p>7A$. The second scan fails since $\sigma(49)=57\ne63$.
+
+Thus [$6p<v$](OPSevenStrict.lean) gives [$3p^2<m$](OPSevenSingle.lean). For repeated primes $3p^3\le p^4<n$ already. The next step examines equality at $v=7A$.
+
+### Excluding the sevenfold return
+
+Suppose $j=1$ and $v=7A$. Then $\sigma(A)=p$, $2X=p+1$ and $\sigma(7X)=7A$. Since $7X=m/A$ is free of $r$, the preceding bound $r\ge7$ gives $r>7$. The [full power supplying seven](OPHeptDonor.lean) gives
+$$
+7X=q^{E-1}R,\qquad \sigma(q^{E-1})=7r^a,\qquad a>0,\qquad 7\mid R,\qquad \sigma(R)\mid A.
+$$
+Here $R$ is a square and $q$ is a [prime at least seven](OPHeptLower.lean) distinct from seven. There are [two possible lengths](OPHeptDonorLength.lean). If $q\equiv1\pmod7$ the length is seven. Otherwise the [odd return](OPHeptDonorTurn.lean) gives length three. In each case the shorter sum already contains both seven and $r$, so the [length comparison](OPDonorThreeLength.lean) rules out a longer multiple.
+
+The [first scan](OPCycleCoefficient.lean) gives $2(X-1)\equiv r\pmod{r^2}$. A full power of $R$ with sum exactly $r$ [must have length $E$](OPHeptLength.lean). It would be unique and [force $a\ge2$](OPHeptHigh.lean). All other blocks would then return to one modulo $r^2$ at exponents prime to $r$. For a base other than seven the [single contribution test](OPHeptFinish.lean) contradicts the first scan. At seven, removing one copy leaves exponent $E-2$ in $X$. The [correction](OPHeptSingle.lean) gives $E\equiv12(E-2)\pmod r$, impossible since both sides are below $r$ and have opposite parity.
+
+With [no such power](OPHeptExact.lean), $R$ and seven, hence $R/7$, return to one modulo $r^2$ at exponents prime to $r$. If $a\ge2$, so does $q$, forcing [$X\equiv1\pmod{r^2}$](OPFreeEqual.lean). Thus $a=1$. Since $X\equiv1$ and $q^E\equiv1$ modulo $r$, we have $R/7\equiv q\pmod r$. The return of $R/7$ lifts $(R/7)^E\equiv1$ to modulus $r^2$. Comparing $X^E$ with $(q^E)^{E-1}$ using $q^E=1+7r(q-1)$ gives the [common correction](OPHeptReturn.lean)
+$$
+E\equiv14(E-1)(q-1)\pmod r.
+$$
+
+- At [length seven](OPHeptLong.lean), $1\equiv12(q-1)\pmod r$. The right side is positive, even and [below $r$](OPHeptLow.lean).
+- At [length three](OPHeptDonorShort.lean), substitute $3\equiv28(q-1)\pmod r$ into $7r=(q-1)(q+2)+3$. Since $r\nmid q-1$, this gives [$r\mid q+30$](OPHeptDonorCorrection.lean). Now $r\ge q+1$, so $q+30<5r$. Neither two nor three divides $q+30$, forcing $q+30=r$. The order of $q$ modulo $r$ gives $r\equiv1\pmod3$. Then $q\equiv1\pmod3$ and $3\mid q^2+q+1=7r$, a contradiction.
+
+This [excludes the sevenfold return](OPHeptCycle.lean). For $j=1$ we have [$A\mid v$](OPNineUnit.lean), so oddness now gives [$9A\le v$](OPHeptMin.lean).
+
+## Seven times every prime cube
+
+Every prime divisor $p$ of a positive odd perfect count $n$ [satisfies](OPNineFinish.lean)
+$$
+\boxed{7p^3<2n.}
+$$
+For a single occurrence keep $n=pm$, $m=Xv$, $\sigma(A)=pj$ and $j\mid v$. The [earlier split](OPSevenSplit.lean) and the sevenfold exclusion give $9A\le jv$. At $r=3$ we need $11A\le jv$.
+
+- For $j=1$, $v=9A$ would put three in $m/A=9X$. The [next odd multiple](OPNineMore.lean) is $11A$.
+- For $j>1$ with $3\mid p+1$, we have $3\mid j+1$. The even multiple six would put [five in the odd reading of a power of three](OPSevenSmall.lean). Thus [$j\ge8$](OPNineGapBack.lean). The [gap](OPNineGapScan.lean) gives $2v\ge3A$.
+- Otherwise $j>1$ and $A\mid v$. Since $3\nmid\sigma(A)$, the odd $j$ is at least four and $v\ne A$. Thus $v\ge3A$. In both nonunit cases [$jv\ge12A$](OPNineGap.lean).
+
+For $r\ge5$ the geometric reading gives $8pj<10A$. For $r=3$ it gives $8pj<12A$. [Removing one copy](OPNineCompare.lean) using $A\le pj$ gives $7pj<jv$ in either case. Thus [$7p<v$](OPNineStrict.lean) gives [$7p^2<(p+1)v=2m$](OPNineFinishSingle.lean). For a repeated prime, the [dividing power bound](OPThreePowers.lean) gives $7p^3\le3p^4<2n$. This necessary condition leaves the existence of odd perfect counts open.
+
+### Excluding the ninefold return
+
+In the case $j=1$, suppose $v=9A$ with $A=r^k$ and $r\ne3$. The [two scans](OPTriCycle.lean) have
+$$
+\sigma(A)=p,\qquad 2X=p+1,\qquad \sigma(9X)=9A.
+$$
+Again $2(X-1)\equiv r\pmod{r^2}$, so $X$ returns to one modulo $r$ but fails to do so modulo $r^2$. Call a factor free here if some power of it with exponent prime to $r$ returns to one modulo $r^2$. Products and exact quotients of free factors are free. If $X$ were free, the [lifting comparison](OPFreeEqual.lean) would force $X\equiv1\pmod{r^2}$.
+
+Each [full prime power supplying three](OPTriDonor.lean) is a square $q^2$ with $q\equiv1\pmod3$ and reading $3r^a$, $a>0$. Indeed, the sum of length three contains exactly one three and already contains $r$. A [longer multiple](OPTriLength.lean) of this length would require another prime. Removing [two distinct squares](OPTriSplit.lean) gives
+$$
+9X=q^2y^2R,\qquad R=9V,\qquad \sigma(R)\mid A,\qquad
+\sigma(q^2)=3r^a,\qquad \sigma(y^2)=3r^b.
+$$
+Both mixed squares return at length three modulo $r$, so [$V^3\equiv1\pmod r$](OPTriCube.lean).
+
+1. Suppose a full power in $R$ has sum exactly $r$. Its [length is three](OPTriLengthNine.lean). Any other length would [repeat](OPTriRepeat.lean) at a larger prime base. That base exceeds three and divides $X$, so the return rule from the first scan applies and contradicts the [carry test](OPCarryDonor.lean). The [unique exact square](OPTriRest.lean) forces both mixed readings to contain $r^2$ by the [mixed comparison](OPMixedHigh.lean). Thus both mixed squares are free. If the exact square is nine, removing it leaves $X$ free. At any other base, removing nine leaves just the one exact square among free factors. The [single contribution comparison](OPTriFinish.lean) excludes that case.
+2. With no exact reading in $R$, both $R$ and three are free, hence so is $V$. If neither mixed reading contains $r^2$, both equal $3r$, which [forces equal bases](OPTriPair.lean). Otherwise one mixed square is free. For the other, write its base as $q$. The [correction for a single remaining square](OPTriSole.lean) requires
+$$
+3r=q^2+q+1,\qquad 3\equiv12(q-1)\pmod r.
+$$
+Since $r\nmid q-1$, substituting the second relation in $3r=(q-1)(q+2)+3$ gives [$r\mid q+14$](OPTriCorrection.lean). Also $3\mid q+14$ because $q\equiv1\pmod3$. But $q\ge4$ gives [$0<q+14\le q^2+q<3r$](OPTriShortMiss.lean).
+
+Together these [exclude the ninefold reading](OPTriNine.lean). The argument uses the return rule only away from three, where a prime dividing $9X$ must divide $X$.
+
+## One square for all pure readings
+
+Write $n=Am$ with $A=p^k$ a full prime power, $k>0$, and let $L=k+1$. The [same multiplier](OPSharePerfect.lean) satisfies
+
+$$
+\sigma(m)=v A,\qquad 2m=v\,\sigma(A),\qquad v\ge26,\qquad p\nmid v.
+$$
+
+For **every** divisor $C$ of $m$ with $\sigma(C)\mid A$, we get the simultaneous restriction
+
+$$
+C\mid(v L)^2.
+$$
+
+The [pure reading comparison](OPSharePure.lean) uses the oddness of $p$ and $C$. The reading $\sigma(C)$ is odd because it divides $p^k$, so $C$ is a square. For each full power $q^j$ in $C$, its reading divides $A$. Also $q^j$ divides $v\,\sigma(A)$. If $q^{j-1}$ is already in $v$, the desired divisibility of $q^{j-1}$ by $vL$ follows. Otherwise [split](OPSharePureSplit.lean) $q^{j-1}=g t$ with $g\mid v$ and $qt\mid\sigma(A)$. The geometric sum gives return of $p^L$ to the unit modulo $qt$. The reading of $q^j$ is a power of $p$, and its predecessor contains $q$ exactly once. The earlier order comparison gives $t\mid L$. Thus $q^{j-1}\mid vL$. Since $j$ is even and positive, $j\le2(j-1)$, which suffices for the common square.
+
+For example $p=31$, $k=2$, $m=25\cdot61$ give $\sigma(m)=31\cdot62=2p^2$. The first equation alone allows $C=25$ with $\sigma(C)=31$, yet $25\nmid(2\cdot3)^2$. The second equation fails. This [control](test_examples.py) tests the use of both readings.
+
+### Removing the multiplier
+
+Choose any $t$ with $v\le2^t$. Such a choice exists internally, for example $t=v$. The [descent](OPShareDescent.lean) removes one full power of $m$ at a time. A prime of the nonunit multiplier is supplied by the reading of a full power $Y$. The [split](OPShareDonor.lean) gives
+$\sigma(Y)=g p^b$, $\sigma(m/Y)=u p^a$, $gu=v$ and $a+b=k$, with $g>1$. Consequently $u\le2^{t-1}$. Restoring each removed power [preserves the multiplicity](OPShareSource.lean) of a different prime in the remainder.
+
+At the unit multiplier the remaining divisor $C$ has $\sigma(C)=p^i\mid A$. Each removal preserves the bound $\sigma(C)\le2C$ because the removed reading is at least its input. Retaining a removed power with greatest exponent $x$ gives [one joint conclusion](OPShareLimit.lean)
+
+$$
+p^i=\sigma(C)\le2C,\qquad C\mid(vL)^2,\qquad
+k\le i+t x,\qquad \sigma(q^j)=g p^x
+$$
+
+for a full $q^j$ of $m$ with $1<g\mid v$. The exponent $x$ may be zero. These are necessary conditions for an odd perfect count. Whether they conflict for all possible completions remains open.
+
+## A bound at each distinct prime count
+
+Fix a count $k$. [One positive bound $L$](OPIsolateFew.lean) works for **all** odd perfect $n$ with at most $k$ distinct prime divisors. Above that same bound we obtain $k+1$ actual distinct prime rows from the divisor scan. The bound depends on $k$. An odd perfect number, if one exists, may therefore lie below its own bound.
+
+[OPFew](OPTailFew.lean) counts distinct rows. The [complete product](OPTailRows.lean) reads every prime divisor row once, and the [alternative](OPTailCases.lean) either bounds every subfamily by $k$ or exhibits $k+1$ rows. Removing a full power of a prime removes exactly one prime row. No ordering or bound on the set of all primes is assumed.
+
+For a scan with at most $k$ prime rows, suppose every prime dividing $n$ exceeds $t$. Then [the scan satisfies](OPTailSlope.lean)
+$$
+t\,\sigma(n)\le (t+k)n
+$$
+with strict inequality when $n>1$. Remove the full power $A$ of the least prime. Its reading gives $t\sigma(A)<(t+1)A$. All remaining primes exceed $t+1$, so the decrease of the available count from $k$ to $k-1$ compensates exactly for the increase of $t$. It follows that if $(B+1)n\le B\sigma(n)$, the [least prime](OPTailPoint.lean) is at most $Bk$. For a perfect count take $B=1$.
+
+### Why the threshold is uniform at fixed count
+
+There is a reason to retain an excess instead of studying the equality alone. The [more general comparison](OPIsolateGap.lean) has
+$$
+v\sigma(n)=un+g,\qquad u\le B,\qquad 2\mid u,\qquad v>0,\qquad 4\nmid v\sigma(n).
+$$
+Assume $n$ odd, $Lg<n$, and either $g=0$ or $4\mid u$. [Induction on the prime count](OPIsolateStep.lean) constructs a positive $L=L(k,B)$ for which $n\le L$. Hence $g=0$. In particular, when $4\mid u$ the same $L$ forces $n\le Lg$ even without assuming $Lg<n$.
+
+For zero prime rows the bound is one. At $k+1$ rows the proof first forms
+$$
+T=B(k+1),\quad H=L(k,BT),\quad I=2H,\quad S=I(B+1),\quad
+Y=L(k,BS),\quad L=IT+SY+1.
+$$
+For $n>1$ the [comparison of coefficients](OPIsolateChoose.lean) yields $(B+1)n\le B\sigma(n)$. Write $n=A m$ for the full power $A$ of the least prime $p\le T$. The remainder has at most $k$ prime rows.
+
+* If $A\le S$, [pass to $m$](OPIsolateSmall.lean) with coefficients $uA,v\sigma(A)$ and the **same** $g$. The inequality $Yg<m$ follows from $Lg<n$. Hence $m\le Y$ and $n\le SY$.
+* If $S<A$, the [geometric identity](OPIsolateFactorGap.lean) gives a positive $G$ with
+  $$
+  pv\sigma(m)=u(p-1)m+G,\qquad AG=(p-1)g+v\sigma(m).
+  $$
+  Now $4\mid u(p-1)$ and $4\nmid pv\sigma(m)$. The [two terms](OPIsolateHalves.lean) satisfy $I(p-1)g<n$ and $Iv\sigma(m)\le Sm<n$, using $v\sigma(m)\le(B+1)m$. Thus $HG<m$. The preceding comparison at $k,BT$ forces $G=0$, a contradiction.
+
+Taking $B=u=2$, $v=1$, $g=0$ gives the stated bound because $4\nmid 2n$ when $n$ is odd. This proof uses neither the bound on a dividing prime power nor any cubic hypothesis.
+
+## An exact prime sum near the cubic bound
+
+Fix $K$ and a height $h$. The [combined theorem](OPFocusReturn.lean) chooses a threshold before $n$ and $p$. Suppose an odd perfect $n$ above the threshold has a prime divisor $p$ with $n\le Kp^3$. Then $p$ occurs just once, and
+$$
+n=pAR,\qquad A=r^k,\qquad r\nmid R,\qquad k>h,\qquad k+1\ \text{prime},\qquad \sigma(A)=p
+$$
+for a prime $r$. The rest of the scan satisfies
+$$
+\sigma(R)=Au,\qquad 2R=(p+1)u,\qquad 1<u<4K,\qquad 2\nmid u.
+$$
+In addition $R$ has a divisor $C$ with more than $h$ distinct prime rows and $\sigma(C)$ a power of $r$. For each displayed prime $q$ in $C$, the length $a+1$ of its full power $q^a$ is an odd prime dividing $r-1$. [In particular](OPFocusCube.lean), $r-1$ cannot be a power of two. Different rows may have equal lengths.
+
+### How the two multipliers separate
+
+The [prime power bound](#a-uniform-threshold-for-prime-powers) applied to $p^2$ [rules out a second occurrence](OPFocusBase.lean). Write $m=n/p$. The [same multiplier](OPScaleSingle.lean) appears in $\sigma(m)=pv$ and $2m=(p+1)v$, with $v\le 2Kp$. Select a full power $A=r^k$ supplying $p$ to the scan of $m$. Write $m=AR$, $\sigma(A)=pj$, $i=\sigma(R)$ and $v=ji$.
+
+Set $W=2K$, $J=2W$. [Reading the two factors](OPFocusRead.lean) gives $pj<2v$, $j<J$ and $i=r^x T$ with $r\nmid T$ and $T<J$. If $r\nmid p+1$, then $AT\mid v$. Otherwise $r\le W$ and $AT$ divides the positive difference $(r-1)v-i$. The [linear bound](OPScaleLinear.lean) uses the oddness of $\sigma(A)$ and the exclusion of equality of that difference with $A$. The [weaker bound](OPScaleBound.lean) $j<W(W+1)$ is independent of this last argument.
+
+Choose $Z=h+J^2$ and $H=Z+J+1$. The distinct prime bound forces enough rows of $n$ to survive removing $p$, $r$ and at most $J$ further prime rows of $R$. Each [further removal](OPPureTail.lean) consumes a factor of at least two from $T\le 2^J$. This leaves [a divisor $C$](OPFocusMany.lean) with at least $H$ prime rows and $\sigma(C)=r^y\mid i$. [Each prime row](OPFocusCount.lean) contributes at least one copy of $r$, so
+$$
+r^H\le r^y\le v\le Wp\le W\sigma(A)<JA.
+$$
+As $J\le r^J$, this [forces $k>Z$](OPFocusGrowth.lean).
+
+For each proper divisor $x$ of $k+1$, the [shorter sum comparison](OPFocusPrimePower.lean) gives $r^{x-1}\le j<J$. Thus $x\le J$. A nontrivial factorization of $k+1$ would put **both** factors at most $J$, impossible since $J^2\le k$. At [prime length](OPFocusPrime.lean), a prime dividing the sum must either be the length or return to one modulo that length. Since $j$ is smaller than the length, [it is one](OPFocusUnit.lean).
+
+This is the first multiplier. Now $i=v$, and $A$ [divides $v$](OPNineUnit.lean). Write $v=Au$. Cancelling $A$ gives the two remaining equations above. The case $u=1$ would be the [excluded cycle](OPCycleImpossible.lean). The [bound on the remaining multiplier](OPFocusRest.lean) still permits odd $u>1$. The result is necessary under the cubic hypothesis. It does not rule out those multipliers or handle every odd $n$ by itself.
+
+## A large prime divisor of the predecessor
+
+The prime lengths just obtained might repeat. How many different prime rows can have short lengths?
+
+Fix $K$ and a height $h$. The [threshold theorem](OPOrbitFar.lean) chooses $N$ first. For every odd perfect $n>N$ and every prime $p\mid n$ with $n\le Kp^3$, the preceding factorization can be chosen so that a [single full power](OPOrbitLong.lean) $q^j$ of $C$ satisfies
+
+$$
+q\ge 4K+h+1,\qquad q\mid Z=\frac{p+1}{2},\qquad
+\sigma(q^j)=r^x,\qquad j+1>h+1,\qquad j+1\mid r-1.
+$$
+
+Here $j+1$ is an odd prime. Thus even the largest prime divisor of $r-1$ must exceed any prescribed height once the threshold is chosen. This concerns a possible odd perfect count in the stated range. It gives no example of such a count.
+
+### Counting the two exponents
+
+Set $m=h+1$, $J=4K+m$, $W=(4m+1)2m$. Ask the [earlier theorem](OPFocusReturn.lean) for more than $J+mW$ prime rows of $C$. As $R=uZ$ and $u<J$, any of those primes $q\ge J$ divides $Z$. The [nonempty family](OPOrbitBase.lean) already rules out $r=3$.
+
+At such a row we have two returns modulo $q$. The sum $\sigma(q^j)=r^x$ gives $r^x\equiv1$. From $q\mid Z$ and $\sigma(r^k)=p$ we obtain $r^{k+1}+r\equiv2$. [Squaring](OPOrbitStepSquare.lean) gives
+
+$$
+r^L\equiv s\pmod q,\qquad L=2(k+1),\qquad s=(r-2)^2,\qquad 1<s\le r^2,\qquad r\nmid s.
+$$
+
+If $j+1\le m$, these returns [force $x<W$](OPOrbitMark.lean). To see why, suppose $x\ge W$. Set $D=2m$ and take $N'=\lfloor x/D\rfloor+1$. [Division with remainder](OPOrbitSize.lean) gives $DN'>x$ and $(2D+N')m\le x$. Then [the divisor scan](OPOrbitCompare.lean) forces $r^{2D+N'}\le q$. Otherwise $\sigma(q^j)\le (r^{2D+N'})^j<r^x$.
+
+Now consider $s^i r^a$ for $0\le i<D$, $0\le a<N'$. Every entry is [less than $q$](OPOrbitLess.lean). Its residue depends only on the remainder of $Li+a$ upon division by $x$. A [repeated remainder](OPOrbitRect.lean) would give equal entries. Their multiplicities at $r$ give equal $a$, then $s>1$ gives [equal $i$](OPOrbitUnique.lean). Thus [there are at most $x$ positions](OPOrbitLimit.lean), contradicting $DN'>x$. This uses a positive return at $x$ without requiring it to be the first.
+
+Assign each $q<J$ its own label. For $q\ge J$ with $j+1\le m$, assign [the label](OPOrbitLabel.lean) $J+jW+x$. Equal labels [recover both exponents](OPOrbitTag.lean). At a fixed positive exponent $j$, the sum $1+q+\cdots+q^j$ determines $q$. Hence the labels distinguish all short rows and lie below $J+mW$. The [finite count](OPOrbitInject.lean) supplies a remaining row with both $q\ge J$ and $j+1>m$.
+
+### The odd part of the same predecessor
+
+Write $r-1=2^t H$ with $H$ odd. The [same reading](OPResidueExact.lean) gives a square $Y\mid R$ with
+
+$$
+Y<u,\qquad \sigma(Y)\mid u,\qquad r\mid u^H-Y^H,\qquad r<u^H.
+$$
+
+[Split $R=YB$](OPResidueSplit.lean) by taking for $B$ the full prime powers whose sums are divisible by $r$. The remaining sum divides $u$. [The strict comparison](OPResidueSmall.lean) also handles $Y=1$. Since $\sigma(R)=r^k u$ is odd, every exponent in the odd $R$ is even.
+
+For each $q^a$ in $B$, $q^{a+1}\equiv1\bmod r$ and $a+1$ is odd. The [two returns](OPResidueTail.lean) at $a+1$ and $2^t H$ imply $(q^a)^H\equiv1\bmod r$. Multiplying gives $B^H\equiv1$. Also $Z\equiv1\bmod r$, so $YB=R=uZ$ gives $Y^H\equiv u^H\bmod r$. The [gap is positive](OPResidueGap.lean) since $Y<u$. The [choice of $Y$](OPResidueParts.lean) precedes the choice of a power of two dividing $r-1$. [Removing all twos](OPResidueBound.lean) gives the stated bound.
+
+## A strict decrease of prime lengths
+
+Fix $K$ and a positive count $h$. The [new threshold](OPOrbitTail.lean) applies to every odd perfect $n$ beyond it and every prime $p\mid n$ satisfying $n\le Kp^3$. Use the same $r^k$, $C$ and $Z=(p+1)/2$ as above. In this section $L=k+1$, the prime length of the first sum $\sigma(r^k)=p$.
+
+One full prime power $Y=q^j$ of $C$ satisfies
+
+$$
+Y\mid Z,\qquad \sigma(Y)=r^x,\qquad
+4h<j+1<L,\qquad j+1\text{ is prime},\qquad j+1\mid r-1,\qquad hx\le k.
+$$
+
+Indeed the chosen $q$ exceeds $u$. Since $Y\mid C\mid uZ$, its **whole power** divides $Z$. Moreover $hx\le k$ holds simultaneously for **every** positive prime power $Y\mid Z$ with $\sigma(Y)=r^x$. This is a necessary restriction under the cubic comparison. To repeat the decrease we would have to derive the same hypotheses for the next divisor sum. In particular $r^x$ can have exponent greater than one, and the next half reading has not been supplied.
+
+### Reading a full power in both sums
+
+For $x=1$, the identity $(q-1)r+1=qY$ gives $q\mid r-1$. Together with $Y\mid p+1$ this [lifts the return](OPOrbitUnitStep.lean) to $qY$ since
+
+$$
+r^{k+1}+r-2=(r-1)(p+1).
+$$
+
+Multiplying by $q-1$ and using $(q-1)r\equiv-1$ gives $(2q-1)(q-1)^k\equiv\pm1\pmod{qY}$. The [size comparison](OPOrbitUnit.lean) forces $j\le k$. Merely knowing $q\mid Z$ would lose the modulus. For $r=13$, $q=3$, $j=2$, $k=10$ the half reading is divisible by three but not nine, and the return fails modulo $27$.
+
+For $x\ge2$ divide $L=ux+c$ with $c<x$, using $u$ locally for the quotient. Write $H=(q-1)^u$. Since $(q-1)r^x+1=qY$ and $Y\mid p+1$, the [two signs](OPOrbitSign.lean) give
+
+$$
+r^c\equiv\pm(r-2)H\pmod Y.
+$$
+
+The sides [cannot be equal](OPOrbitUnequal.lean) because $1<r-2<r$ and $r$ is prime. Consequently $Y\le r^c+(r-2)H$. Multiplying by $r$ and using $r^{c+1}\le r^x<2Y$ gives [$Y\le rH$](OPOrbitRatioHeight.lean). Squaring yields
+
+$$
+Y^2\le r^2H^2\le r^x q^{2u}<qY q^{2u}.
+$$
+
+Hence [$j\le2u$](OPOrbitRatio.lean). Since $2u\le ux\le L$ and $L$ is odd, $j\le k$ here too. Equality at the selected length would give $L=j+1\mid r-1$, so $p=\sigma(r^k)\equiv L\equiv0\pmod L$. This contradicts $L<r\le p$ and primality, giving the [strict decrease](OPOrbitDrop.lean).
+
+### A bound uniform over the half reading
+
+Take $m=4h$, $W=(4m+1)2m$ and $B=m+hW$. When $k>B$, any such sum with $j+1\le m$ has $x<W$ by the [earlier short length bound](OPOrbitMark.lean). For $j+1>m$ we have $4h\le j$. If $x=1$, use $j\le k$. Otherwise $2h\le u$ gives $2hx\le ux\le k+1\le2k$. Thus [one threshold](OPOrbitUniform.lean) works for all those powers. Requesting height $B$ in the preceding existence result gives the selected prime length above $B+1$ on the very same candidate.
+
+## Every remaining prime power
+
+Fix $K,h$ before choosing $n$ or $p$. Suppose a sufficiently large odd perfect $n$ has a prime divisor $p$ with $n\le Kp^3$. In the [factorization](OPMixedFar.lean#L34)
+
+$$
+n=pAR,\qquad A=r^k,\qquad p=\sigma(A),\qquad 2Z=p+1,\qquad R=uZ,\qquad \sigma(R)=Au
+$$
+
+we can take $2h<k$ and $h\le r$. Here $p$ occurs once, $r\nmid R$, $k+1$ is prime and $u$ is odd with $1<u<4K$.
+
+For **every** prime $q\mid R$ take its full power $Y=q^j$ in $R$. The [same comparison](OPMixedRows.lean) gives
+
+$$
+\sigma(Y)=g r^x,\qquad r\nmid g,\qquad g\mid u,\qquad 2hx\le k,\qquad \sigma(Y)^h<A.
+$$
+
+This includes $q\mid u$. The bound on the sum holds for every shorter power of $q$ dividing $R$ by comparison of scans. For example, $\sigma(3)<\sigma(9)$ even though $4\nmid13$. Only the full power supplied the factorization of the sum.
+
+[Returning to $n$](OPMixedSeparation.lean#L21), $r\ne p$, $A<p$ and every prime divisor $q\ne p$ has $q^h<A$. For $q$ outside $\{p,r\}$ **every power** $Y$ of $q$ dividing $n$ satisfies $Y^h<A$. Indeed, cancel $p$ and $A$ from the divisibility test to put $Y$ in $R$. For $q=r$ the prime bound follows directly from $h<k$.
+
+### Why the multiplier does not hide a large power
+
+Put $m=2h$ and $T=3+(m+3)m$. Apply the [large predecessor divisor theorem](OPOrbitFar.lean) at height $m+mT+16K$. This ensures $4u\le r$ and $k>mT$. The [full power scan](OPMixedFactor.lean) gives $g\mid u$ by stripping all copies of $r$ from $\sigma(Y)$ and using $\sigma(Y)\mid\sigma(R)$.
+
+Suppose $mx>k$. Divide $k+1=vx+c$ with $0\le c<x$, so $v\le m$. Set
+$$
+G=r-2,\qquad C=r^c,\qquad H=[g(q-1)]^v.
+$$
+For any positive common divisor $D$ of $Y$ and $Z$ the [two geometric identities](OPMixedSign.lean) give
+$$
+r^{k+1}\equiv-G,\qquad g(q-1)r^x\equiv-1\pmod D.
+$$
+Multiplication gives $C\equiv\pm GH\pmod D$. Since $1<G<r$, $G$ cannot divide $C$, so equality is excluded even for the positive sign.
+
+Take $D=\gcd(Y,Z)$. From $Y\mid uZ$ the [scaled greatest divisor property](OPMixedPart.lean) gives $Y\le uD$. Using $D\le C+GH$, $rC\le r^x\le\sigma(Y)<2Y$ and $4u\le r$ gives $2uC\le Y$, hence [the bound](OPMixedSmall.lean) $Y\le 2urH$. Keeping this common divisor matters. For $q=3$, $Y=9$, $r=13$, $k=10$ and $u=3$, the local equations give $Z\equiv3\bmod9$. The whole $Y$ divides $uZ$ even though it does not divide $Z$.
+
+Either $q\mid u$ or $Y\mid Z$. In the latter case use $D=Y$. The [signed expansion](OPMixedPrime.lean) of $(q-1)^v$ modulo $Y$ discards multiples of $q^j$. Each remaining power is at most $Y/q$, and the two retained sums are bounded by $2^vY/q$. With $2C\le Y$ and $G\nmid C$, [this forces](OPMixedCut.lean) $q\le 2G(2g)^v$. In either case $q\le r^{m+2}$ and $g(q-1)\le r^{m+3}$. Consequently
+$$
+r^x\le\sigma(Y)<2Y\le4urH\le r^T.
+$$
+Now $x<T$ contradicts $k<mx$. Thus $2hx\le k$. With $2h<k$ we have $h(x+1)<k$, so [raising the sum](OPMixedPower.lean) gives $\sigma(Y)^h\le r^{h(x+1)}<A$.
+
+## An odd multiplier just above the double reading
+
+For fixed $K$ and any fixed positive $H$, [one threshold](OPCubicFar.lean) suffices for all odd perfect $n$ above it and primes $p\mid n$ satisfying $n\le Kp^3$. There are an odd $u$ and a positive gap $D$ with
+
+$$
+8<u<2K,\qquad 2n+D=up^3,\qquad HD<p^3.
+$$
+
+Use the preceding factorization at height $4KH$, giving $Hu\le r$. Write $p=A+B$. The [geometric identity](OPCubicGap.lean) yields $rB+1=p$. Thus $Y=Bp-A>0$ and
+$$
+A(p+1)+Y=p^2,\qquad HuY\le rY<p^2.
+$$
+[Multiplying by $up$](OPCubicProduct.lean) gives the asserted gap $D=upY$. By the [strict cube bound](OPQuadCube.lean), $8p^3<2n$. Also $up^3=2n+D<(2K+1)p^3$. Since $u$ is odd, [the upper endpoint](OPCubicLower.lean) is strictly below $2K$.
+
+For example, take $K=5$. These inequalities alone leave only $u=9$. The [uniform bound](OPCubicUniform.lean) applies to every prime divisor $p$ of every sufficiently large candidate, with no cubic upper assumption. For each fixed $H\ge1$ it gives $9Hp^3<2Hn+p^3$, or $(9H-1)p^3<2Hn$ in ordinary coordinates. When $n>5p^3$ this last inequality holds directly. Taking $H=4$ gives $35p^3<8n$. The threshold may grow with $H$. Fixing $n$ and then sending $H$ to infinity would discard that dependence. This necessary condition neither supplies a prime in the specified range nor excludes all odd perfect counts.
+
+## Excluding eleven in the same factorization
+
+The inequality $8<u<2K$ discarded information. The very same $u$ must satisfy
+
+$$
+p=\sigma(A),\qquad A=r^k,\qquad 2Z=p+1,\qquad R=uZ,\qquad \sigma(R)=uA.
+$$
+
+We can [keep these equations](OPRaiseSelect.lean) and the gap estimate together. Increase the height from $4KH$ to $4KH+T'$ for a prescribed floor $T'$. This gives both $Hu\le r$ and $T'\le r$. If $u=9$, then $3\mid R$ and $r\nmid R$, so $r\ne3$. The [ninefold exclusion](OPRaiseNine.lean) now applies to this very $R$. Thus $11\le u<2K$.
+
+### A prime multiplier with two possible lengths
+
+The [next exclusion](OPRaiseCycle.lean) needs no perfect count. Fix odd primes $E,F$ with $F=2E+1$ and $3^{E-1}>F$. Put $B=2F^3$ and $T=B^F$. If $r>T$ and $p=\sigma(r^k)$ are prime, $2Z=p+1$ and $FZ$ is odd, then
+
+$$
+\sigma(FZ)\ne F r^k.
+$$
+
+Suppose the readings agree. [Split off](OPRaiseSplit.lean) a full power $q^J$ in $FZ$ whose sum supplies $F$. Its base differs from $F$, the exponent $J$ is even, and the remaining factor is a square whose sum divides $r^k$.
+
+1. The [return of the powers](OPRaiseTurn.lean) compares $q^{J+1}$ and $q^{2E}$ modulo $F$. If $q$ returns the unit, $F$ divides $J+1$. Otherwise $E$ divides $J+1$ and $F$ divides the sum of length $E$.
+2. In the second case that shorter sum is at least $3^{E-1}>F$ and divides $Fr^k$, so it also contains $r$. The [length comparison](OPRaiseLength.lean) rules out any further repetitions. In the unit case the prime length comparison gives $J+1=F$. In both cases $J+1$ is one of $E,F$ and $r\mid\sigma(q^J)$.
+3. If $q<B$, the [whole sum](OPRaiseHigh.lean) is at most $B^F<r$. Hence $q\ge B$. At either length the [second reading](OPRaiseCase.lean) from the [sevenfold argument](#excluding-the-sevenfold-return) gives
+   $$
+   \sigma(q^J)=Fr,\qquad J+1\equiv U\pmod r,\qquad U=2JF(q-1).
+   $$
+4. The [size comparison](OPRaiseMiss.lean) gives $FU\le B(q-1)\le q^2\le q^J<Fr$. Both $U$ and $J+1$ are below $r$. Equality of their residues forces equality of an even and an odd count.
+
+### A stronger bound for every prime divisor
+
+[Take $E=5,F=11$](OPRaiseEleven.lean). Choose the base floor above $T$ and retain any earlier requested floor. The [same factorization](OPRaiseFar.lean) now has
+
+$$
+13\le u<2K,\qquad 2n+D=up^3,\qquad 0<HD<p^3.
+$$
+
+For $K=6$ this is impossible. More generally, for each fixed $H\ge1$ there is a [single threshold](OPRaiseUniform.lean) above which **every** prime divisor of an odd perfect count satisfies
+
+$$
+13Hp^3<2Hn+p^3,\qquad\text{equivalently}\qquad (13H-1)p^3<2Hn.
+$$
+
+Use $K=13$ for the factorization. When $n>13p^3$ the inequality follows directly. Taking $H=1$ gives $6p^3<n$ and taking $H=4$ gives $51p^3<8n$, each above its own threshold. These are necessary conditions.
+
+At $F=13$ the half predecessor is composite. In fact $\sigma(3^2)=13$ supplies the entire multiplier without supplying $r$, and $\sigma(3^8)=13\cdot757$ permits a longer multiple of that short length locally. Neither example satisfies the full set of equations by itself. The argument leaves the multiplier $13$ and larger possibilities to be examined.
+
+## A uniform threshold for prime powers
+
+Choose any count $K$. There is [one threshold](OPCapBeyond.lean) $N$ such that every odd perfect count $n>N$ satisfies
+
+$$KQ^2<n\quad\text{for every prime power } Q>1 \text{ dividing }n.$$
+
+The order of the choices matters. $N$ is fixed before the endpoint, prime and exponent. There is no assumption that any such endpoint exists.
+
+### How the threshold follows from a bound on the multiplier
+
+Suppose $n\le KQ^2$. [Extend](OPCapTransfer.lean) $Q$ to the full power $A=p^k$ of the same prime in $n=Am$. Read the divisor sum at the two factors. Since $2m=v\sigma(A)$ and $A\le\sigma(A)$, we have
+
+$$vA^2\le2n\le2KQ^2\le2KA^2.$$
+
+Thus $v\le2K$. For each positive $v$, we will [bound $A$](OPCapFixed.lean) by a count chosen using only $v$. [Induction through $2K$](OPCapBand.lean) gives one bound $D$ for the entire range. Take $N=2KD^2$. This contradicts $n>N$.
+
+### What limits a full power at fixed multiplier
+
+Use the [preceding descent](OPShareLimit.lean) with $t=v$. Write $L=k+1$. We have $p^i\le 2(vL)^2$, $k\le i+vx$, and a full power $Y=q^j$ of $m$ with $\sigma(Y)=g p^x$, $1<g\mid v$. In particular $Y\mid v\sigma(A)$ and $p\nmid v$.
+
+If $k\le2i$, put $J=i+1$ and $B=24+2v^2$. Were $J>B$, we would have $J\ge25$ and $L\le2J$, giving the impossible chain
+
+$$2^i\le p^i\le2(vL)^2\le4J^3<2^i.$$
+
+The [last comparison](OPCapShortIndex.lean) uses the recovered doubling inequality. Hence $J\le B$ and [squaring](OPCapShort.lean) gives $A\le(2(2vB)^2)^2$.
+
+If $2i<k$, the exponent $x$ is positive and $x\le k$ because $p^x\mid\sigma(m)=v p^k$ and $p\nmid v$. [Divide the length](OPCapLength.lean) by $x$ to obtain
+
+$$L=ux+c,\qquad c+r=x,\qquad r>0,\qquad 1\le u\le2v.$$
+
+Put $G=g(q-1)$, $H=G^u$, $H'=HG$, $C=p^c$ and $D'=p^r$. The geometric sums give $G p^x+1=qY$ and $Y\mid v(p^L-1)$. Reading $L$ first as $ux+c$ and then using $L+r=(u+1)x$ gives [two linked returns](OPCapReturnPair.lean) modulo $Y$
+
+$$vC\equiv(-1)^u vH,\qquad vH'D'\equiv(-1)^{u+1}v.$$
+
+The signs abbreviate the two possible addition and divisibility statements. Since $g>1$ divides $v$ and $p\nmid v$, we have $C\ne H$. Also $H'D'>1$. In either sign case $Y\le v(C+H)$ and $Y\le v(H'D'+1)$. Now $CD'=p^x\le Y$ by the [prime power sum bound](OPCapBase.lean) and $g\ge2$. [Cancelling](OPCapAdjacent.lean) gives
+
+$$D'\le v(H+1),\qquad C\le v(H'+1).$$
+
+We still need to control $q$. If $q>v$, then $Y\mid\sigma(A)$ and the first return holds with multiplier one. [Induction](OPCapFold.lean) writes $(q-1)^u$ modulo $Y$ as $a-b$ with $a,b\le2^u(Y/q)$. The step takes the difference between the shifted and unshifted readings. A shift reaching $Y$ contributes zero. If $q>2(2g)^u$, both $g^u a$ and $g^u b$ are below $Y/2$. Also $2C\le CD'\le Y$. The two sides of the signed congruence therefore lie below $Y$ after moving the negative term across. Equality of rows would imply $g^u\mid C$, which is [impossible](OPCapPrime.lean).
+
+Together [these comparisons](OPCapMixed.lean) give $q\le v$ or $q\le2(2g)^u$. With $T=2v$, $E=T+1$ and $B'=v(v+2(2v)^T)$ we have $G\le B'$, $H,H'\le (B')^E$ and $k\le Ex$. This gives the [second bound](OPCapEnvelope.lean)
+
+$$A\le (CD')^E\le\big(v((B')^E+1)\big)^{2E}.$$
+
+The sum of the two bounds works in either case. The argument still allows $v$ to grow with the endpoint. Setting $K$ after observing $n$ does not ensure that $n$ exceeds the corresponding threshold.
+
+## Four times every prime cube
+
+Every prime divisor $p$ of a positive odd perfect count $n$ [satisfies](OPQuadCube.lean)
+$$
+\boxed{4p^3<n.}
+$$
+For a single occurrence, write $n=pm$, $2X=p+1$, $m=Xv$ and $\sigma(m)=pv$. Keep the full power $A=r^k$ in $m$ with $\sigma(A)=pj$ and $j\mid v$. The [strict comparison $8p<v$](OPQuadStrict.lean) uses two cases.
+
+### When $j>1$
+
+We have [$12A\le jv$](OPQuadNonunit.lean), so $8pj<12A\le jv$ by the geometric reading.
+
+- If $r\nmid p+1$, then $A\mid v$. Both $j$ and $v/A$ are odd and [at least three](OPQuadFree.lean). The only pair with $jv<12A$ is $j=3$, $v=3A$. Here [$3\nmid p+1$](OPQuadTriple.lean). Indeed, if three divided $p+1$, then $p\ne3$ and the [length test](OPDonorThree.lean) on $\sigma(A)=3p$ would give $k=2$, hence $p\equiv1\pmod3$. Since $m$ and $\sigma(m)$ are odd, [$m$ is a square](OPSquareRead.lean). Thus $3\mid v$ and $3\nmid p+1$ force [$9\mid v$](OPQuadSquare.lean). This would put three in both $A$ and $\sigma(A)$.
+- If $r\mid p+1$, write $L=r-1$ and $v=ji$. Since $j+1$ is an even multiple of $r$, [either $j\ge4L$ or $j+1=2r$](OPQuadBack.lean). In the first case the [gap](OPQuadGap.lean) gives $Lv>Lv-i\ge3A$. In the second, $j\ge9$ and [factoring the gap](OPQuadFactor.lean) gives $A\le ri$. Thus [$3A\le3ri\le2ji=2v$](OPQuadHalf.lean), so $12A\le8v\le jv$.
+
+### When $j=1$
+
+Here $A\mid v$ and $v\ge9A$. For $r\ge5$, the [ninefold exclusion](OPTriCycle.lean) gives $v\ge10A$, while $4p<5A$. For $r=3$ we already have $v\ge11A$. Equality would give $\sigma(11X)=11A$, so $11X$ would be a square. Yet $X\equiv1\pmod3$ by the [first reading](OPCycleOnce.lean), making [$11X\equiv2\pmod3$](OPQuadEleven.lean). Thus [$v\ge12A$](OPQuadUnit.lean) and $8p<12A$.
+
+In either case [$8p^2<(p+1)v=2m$](OPQuadSingle.lean), so $4p^3<n$. For a repeated prime, [apply the dividing power bound](OPTripleLimit.lean) to $p^2$ to get $4p^3\le3p^4<n$. This necessary condition leaves odd perfection open.
