@@ -34,44 +34,44 @@ The declaration names in the ledger cannot enumerate the checker's built-in oper
 | `Reversible.mk` | Constructor for Reversible | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 2 |
 | `TableAction` | Two-sided action respecting table rows | [abc_return](AbcReturn.lean#L33) | Upstream only | 5 |
 | `TableAction.mk` | Constructor for TableAction | [abc_return](AbcReturn.lean#L33) | Upstream only | 5 |
-| `Eq` | Equality and transport | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 7 |
-| `Eq.casesOn` | Equality and transport | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 8 |
+| `Eq` | Equality and transport | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 8 |
+| `Eq.casesOn` | Equality and transport | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 9 |
 | `Eq.ndrec` | Equality and transport | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 6 |
 | `Eq.rec` | Equality and transport | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 6 |
-| `Eq.refl` | Equality and transport | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 7 |
-| `Eq.symm` | Equality and transport | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 8 |
-| `Exists` | Existential witness | [abc_power_count](AbcPowers.lean#L16) | [abc_power](AbcPowers.lean#L24) | 7 |
-| `Exists.casesOn` | Existential witness | [abc_power_count](AbcPowers.lean#L16) | [abc_power](AbcPowers.lean#L24) | 9 |
+| `Eq.refl` | Equality and transport | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 8 |
+| `Eq.symm` | Equality and transport | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 9 |
+| `Exists` | Existential witness | [abc_power_count](AbcPowers.lean#L16) | [abc_power](AbcPowers.lean#L24) | 8 |
+| `Exists.casesOn` | Existential witness | [abc_power_count](AbcPowers.lean#L16) | [abc_power](AbcPowers.lean#L24) | 10 |
 | `Exists.elim` | Existential witness | [abc_return](AbcReturn.lean#L33) | Upstream only | 5 |
-| `Exists.imp` | Existential witness | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 8 |
-| `Exists.intro` | Existential witness | [abc_power_count](AbcPowers.lean#L16) | [abc_power](AbcPowers.lean#L24) | 7 |
-| `Exists.rec` | Existential witness | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 9 |
+| `Exists.imp` | Existential witness | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 9 |
+| `Exists.intro` | Existential witness | [abc_power_count](AbcPowers.lean#L16) | [abc_power](AbcPowers.lean#L24) | 8 |
+| `Exists.rec` | Existential witness | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 10 |
 | `False` | Contradiction | [abc_power_count](AbcPowers.lean#L16) | [abc_extract](AbcExtract.lean#L19) | 0 |
-| `False.elim` | Contradiction | [abc_power_count](AbcPowers.lean#L16) | [abc_indicator_exists](AbcRadical.lean#L36) | 8 |
-| `False.rec` | Contradiction | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 8 |
-| `Function.comp` | Function composition | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 6 |
-| `HEq` | Heterogeneous equality | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 8 |
-| `HEq.refl` | Heterogeneous equality | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 8 |
-| `Iff` | Equivalence | [abc_power_count](AbcPowers.lean#L16) | [AbcRadical](AbcRadical.lean#L18) | 7 |
-| `Iff.intro` | Equivalence | [abc_power_count](AbcPowers.lean#L16) | [abc_indicator_radical](AbcRadical.lean#L73) | 7 |
-| `Iff.mp` | Equivalence | [abc_power_count](AbcPowers.lean#L16) | [abc_power_mono](AbcPowers.lean#L50) | 6 |
-| `Iff.mpr` | Equivalence | [abc_power_count](AbcPowers.lean#L16) | [abc_power_mono](AbcPowers.lean#L50) | 6 |
-| `Iff.refl` | Equivalence | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 10 |
-| `Iff.rfl` | Equivalence | [abc_power_count](AbcPowers.lean#L16) | [abc_support_laws](AbcSupport.lean#L167) | 10 |
-| `Iff.symm` | Equivalence | [abc_power_count](AbcPowers.lean#L16) | [abc_repeat_test](AbcRepeat.lean#L55) | 6 |
-| `Iff.trans` | Equivalence | [abc_power_count](AbcPowers.lean#L16) | [abc_repeat_test](AbcRepeat.lean#L55) | 6 |
+| `False.elim` | Contradiction | [abc_power_count](AbcPowers.lean#L16) | [abc_indicator_exists](AbcRadical.lean#L36) | 9 |
+| `False.rec` | Contradiction | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 9 |
+| `Function.comp` | Function composition | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 11 |
+| `HEq` | Heterogeneous equality | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 9 |
+| `HEq.refl` | Heterogeneous equality | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 9 |
+| `Iff` | Equivalence | [abc_power_count](AbcPowers.lean#L16) | [AbcRadical](AbcRadical.lean#L18) | 8 |
+| `Iff.intro` | Equivalence | [abc_power_count](AbcPowers.lean#L16) | [abc_indicator_radical](AbcRadical.lean#L73) | 8 |
+| `Iff.mp` | Equivalence | [abc_power_count](AbcPowers.lean#L16) | [abc_power_mono](AbcPowers.lean#L50) | 11 |
+| `Iff.mpr` | Equivalence | [abc_power_count](AbcPowers.lean#L16) | [abc_power_mono](AbcPowers.lean#L50) | 11 |
+| `Iff.refl` | Equivalence | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 12 |
+| `Iff.rfl` | Equivalence | [abc_power_count](AbcPowers.lean#L16) | [abc_support_laws](AbcSupport.lean#L167) | 12 |
+| `Iff.symm` | Equivalence | [abc_power_count](AbcPowers.lean#L16) | [abc_repeat_test](AbcRepeat.lean#L55) | 11 |
+| `Iff.trans` | Equivalence | [abc_power_count](AbcPowers.lean#L16) | [abc_repeat_test](AbcRepeat.lean#L55) | 11 |
 | `Not` | Negation | [abc_power_count](AbcPowers.lean#L16) | [abc_power](AbcPowers.lean#L24) | 0 |
-| `Or` | Disjunction and cases | [abc_power_count](AbcPowers.lean#L16) | [abc_prime_equal](AbcRadical.lean#L30) | 7 |
+| `Or` | Disjunction and cases | [abc_power_count](AbcPowers.lean#L16) | [abc_prime_equal](AbcRadical.lean#L30) | 8 |
 | `Or.casesOn` | Disjunction and cases | [abc_power_count](AbcPowers.lean#L16) | [abc_indicator_exists](AbcRadical.lean#L36) | 6 |
-| `Or.elim` | Disjunction and cases | [abc_power_count](AbcPowers.lean#L16) | [abc_growth](AbcGrowth.lean#L19) | 8 |
+| `Or.elim` | Disjunction and cases | [abc_power_count](AbcPowers.lean#L16) | [abc_growth](AbcGrowth.lean#L19) | 9 |
 | `Or.imp` | Disjunction and cases | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 2 |
 | `Or.imp_left` | Disjunction and cases | [abc_return](AbcReturn.lean#L33) | Upstream only | 5 |
 | `Or.imp_right` | Disjunction and cases | [abc_return](AbcReturn.lean#L33) | Upstream only | 5 |
-| `Or.inl` | Disjunction and cases | [abc_power_count](AbcPowers.lean#L16) | [abc_indicator_exists](AbcRadical.lean#L36) | 7 |
-| `Or.inr` | Disjunction and cases | [abc_power_count](AbcPowers.lean#L16) | [abc_indicator_exists](AbcRadical.lean#L36) | 7 |
+| `Or.inl` | Disjunction and cases | [abc_power_count](AbcPowers.lean#L16) | [abc_indicator_exists](AbcRadical.lean#L36) | 8 |
+| `Or.inr` | Disjunction and cases | [abc_power_count](AbcPowers.lean#L16) | [abc_indicator_exists](AbcRadical.lean#L36) | 8 |
 | `Or.rec` | Disjunction and cases | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 6 |
-| `Or.resolve_left` | Disjunction and cases | [abc_power_count](AbcPowers.lean#L16) | [abc_power_step](AbcPowers.lean#L65) | 11 |
-| `Or.resolve_right` | Disjunction and cases | [abc_power_count](AbcPowers.lean#L16) | [abc_repeat](AbcRepeat.lean#L18) | 8 |
+| `Or.resolve_left` | Disjunction and cases | [abc_power_count](AbcPowers.lean#L16) | [abc_power_step](AbcPowers.lean#L65) | 13 |
+| `Or.resolve_right` | Disjunction and cases | [abc_power_count](AbcPowers.lean#L16) | [abc_repeat](AbcRepeat.lean#L18) | 9 |
 | `Or.symm` | Disjunction and cases | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 2 |
 | `PUnit` | Unit type | [abc_return](AbcReturn.lean#L33) | Upstream only | 5 |
 | `PUnit.unit` | Unit type | [abc_return](AbcReturn.lean#L33) | Upstream only | 5 |
@@ -87,13 +87,13 @@ The declaration names in the ledger cannot enumerate the checker's built-in oper
 | `Unit` | Unit type | [abc_return](AbcReturn.lean#L33) | Upstream only | 5 |
 | `Unit.unit` | Unit type | [abc_return](AbcReturn.lean#L33) | Upstream only | 5 |
 | `_private.Init.Core.0.Exists.elim.match_1_1` | Elaborated logical case split | [abc_return](AbcReturn.lean#L33) | Upstream only | 5 |
-| `_private.Init.Prelude.0.Or.elim.match_1_1` | Elaborated logical case split | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 8 |
-| `_private.Init.PropLemmas.0.Exists.imp.match_1_1` | Elaborated logical case split | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 8 |
-| `absurd` | Contradiction | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 8 |
+| `_private.Init.Prelude.0.Or.elim.match_1_1` | Elaborated logical case split | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 9 |
+| `_private.Init.PropLemmas.0.Exists.imp.match_1_1` | Elaborated logical case split | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 9 |
+| `absurd` | Contradiction | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 9 |
 | `and_congr` | Logical congruence | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 2 |
 | `exists_congr` | Logical congruence | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 2 |
 | `forall_congr'` | Logical congruence | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 2 |
-| `id` | Identity | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 8 |
+| `id` | Identity | [abc_power_count](AbcPowers.lean#L16) | [abc_column_motion](AbcColumnMotion.lean#L24) | 9 |
 | `imp_congr` | Logical congruence | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 2 |
 | `imp_congr_ctx` | Logical congruence | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 2 |
 | `imp_congr_left` | Logical congruence | [abc_power_count](AbcPowers.lean#L16) | Upstream only | 2 |
@@ -286,15 +286,12 @@ Each module links to its declared suppliers. Following these links gives the sou
 | [AbcRadicalSplit](AbcRadicalSplit.lean) | [AbcBucketIndices](AbcBucketIndices.lean), [AbcTightRadical](AbcTightRadical.lean) |
 | [AbcVaryingCut](AbcVaryingCut.lean) | [AbcMassLaws](AbcMassLaws.lean) |
 | [AbcBucketLaws](AbcBucketLaws.lean) | [AbcBucketSparse](AbcBucketSparse.lean), [AbcRadicalSplit](AbcRadicalSplit.lean), [AbcVaryingCut](AbcVaryingCut.lean) |
-| [AbcCapacity](AbcCapacity.lean) | [AbcCeilingMass](AbcCeilingMass.lean) |
-| [AbcCapacityLaws](AbcCapacityLaws.lean) | [AbcCapacity](AbcCapacity.lean) |
-| [AbcCeilingObstruction](AbcCeilingObstruction.lean) | [AbcCeilingMass](AbcCeilingMass.lean) |
+| [AbcFullCount](AbcFullCount.lean) | [AbcAllCeiling](AbcAllCeiling.lean) |
 | [AbcFixedDegree](AbcFixedDegree.lean) | [AbcMassLaws](AbcMassLaws.lean) |
 | [AbcDegreeRatio](AbcDegreeRatio.lean) | [AbcFixedDegree](AbcFixedDegree.lean) |
-| [AbcDistinct](AbcDistinct.lean) | [AbcSpend](AbcSpend.lean), [AbcOddLength](AbcOddLength.lean) |
-| [AbcLargeExamples](AbcLargeExamples.lean) | [AbcLargeTerm](AbcLargeTerm.lean), [AbcLengthSupply](AbcLengthSupply.lean) |
-| [AbcDistinctLaws](AbcDistinctLaws.lean) | [AbcDistinct](AbcDistinct.lean), [AbcLargeExamples](AbcLargeExamples.lean) |
-| [AbcFullCount](AbcFullCount.lean) | [AbcAllCeiling](AbcAllCeiling.lean) |
+| [AbcCeilingObstruction](AbcCeilingObstruction.lean) | [AbcCeilingMass](AbcCeilingMass.lean) |
+| [AbcCapacity](AbcCapacity.lean) | [AbcCeilingMass](AbcCeilingMass.lean) |
+| [AbcCapacityLaws](AbcCapacityLaws.lean) | [AbcCapacity](AbcCapacity.lean) |
 | [AbcMomentLaws](AbcMomentLaws.lean) | [AbcBucketLaws](AbcBucketLaws.lean), [AbcFullCount](AbcFullCount.lean), [AbcDegreeRatio](AbcDegreeRatio.lean), [AbcCeilingObstruction](AbcCeilingObstruction.lean), [AbcCapacityLaws](AbcCapacityLaws.lean) |
 | [AbcSlopeDivisor](AbcSlopeDivisor.lean) | [AbcMomentLaws](AbcMomentLaws.lean) |
 | [AbcSlopeEqual](AbcSlopeEqual.lean) | [AbcMomentLaws](AbcMomentLaws.lean) |
@@ -505,7 +502,15 @@ Each module links to its declared suppliers. Following these links gives the sou
 | [AbcFoldSplit](AbcFoldSplit.lean) | [AbcFoldTrial](AbcFoldTrial.lean) |
 | [AbcFoldFresh](AbcFoldFresh.lean) | [AbcFoldQuotient](AbcFoldQuotient.lean), [AbcFoldRoots](AbcFoldRoots.lean) |
 | [AbcFoldRecord](AbcFoldRecord.lean) | [AbcFoldResidue](AbcFoldResidue.lean), [AbcFoldSplit](AbcFoldSplit.lean), [AbcFoldFresh](AbcFoldFresh.lean) |
+| [AbcFoldWitness](AbcFoldWitness.lean) | [AbcFoldRecord](AbcFoldRecord.lean) |
+| [AbcFoldOrder](AbcFoldOrder.lean) | [AbcFoldRecord](AbcFoldRecord.lean) |
+| [AbcFoldKeep](AbcFoldKeep.lean) | [AbcFoldWitness](AbcFoldWitness.lean), [AbcFoldOrder](AbcFoldOrder.lean) |
+| [AbcFoldPeel](AbcFoldPeel.lean) | [AbcFoldRecord](AbcFoldRecord.lean) |
+| [AbcFoldTest](AbcFoldTest.lean) | [AbcFoldRecord](AbcFoldRecord.lean) |
+| [AbcFoldFermat](AbcFoldFermat.lean) | [AbcFoldKeep](AbcFoldKeep.lean), [AbcFoldPeel](AbcFoldPeel.lean), [AbcFoldTest](AbcFoldTest.lean) |
+| [AbcFoldReading](AbcFoldReading.lean) | [AbcFoldFermat](AbcFoldFermat.lean) |
 | [AbcFoldAttach](AbcFoldAttach.lean) | [AbcFoldRecord](AbcFoldRecord.lean) |
+| [AbcFoldSource](AbcFoldSource.lean) | [AbcFoldReading](AbcFoldReading.lean), [AbcFoldAttach](AbcFoldAttach.lean) |
 | [AbcFoldRange](AbcFoldRange.lean) | [AbcFoldRoots](AbcFoldRoots.lean) |
 | [AbcFoldRatio](AbcFoldRatio.lean) | [AbcFoldRange](AbcFoldRange.lean) |
 | [AbcFoldTail](AbcFoldTail.lean) | [AbcFoldTrial](AbcFoldTrial.lean) |
@@ -514,36 +519,240 @@ Each module links to its declared suppliers. Following these links gives the sou
 | [AbcFoldMeasure](AbcFoldMeasure.lean) | [AbcFoldRecord](AbcFoldRecord.lean), [AbcFoldRatio](AbcFoldRatio.lean), [AbcFoldExchange](AbcFoldExchange.lean), [AbcFoldSlack](AbcFoldSlack.lean) |
 | [AbcFoldLimit](AbcFoldLimit.lean) | [AbcFoldTail](AbcFoldTail.lean) |
 | [AbcFoldBound](AbcFoldBound.lean) | [AbcFoldMeasure](AbcFoldMeasure.lean), [AbcFoldLimit](AbcFoldLimit.lean) |
-| [AbcFoldOuter](AbcFoldOuter.lean) | [AbcLiftLaws](AbcLiftLaws.lean) |
-| [AbcFoldInnerData](AbcFoldInnerData.lean) | [AbcLiftLaws](AbcLiftLaws.lean) |
-| [AbcFoldInner](AbcFoldInner.lean) | [AbcFoldInnerData](AbcFoldInnerData.lean) |
-| [AbcFoldCollect](AbcFoldCollect.lean) | [AbcFoldOuter](AbcFoldOuter.lean), [AbcFoldInner](AbcFoldInner.lean) |
 | [AbcRaisedPair](AbcRaisedPair.lean) | [AbcSliceLaws](AbcSliceLaws.lean) |
 | [AbcRaisedRoot](AbcRaisedRoot.lean) | [AbcRaisedPair](AbcRaisedPair.lean) |
 | [AbcRaisedTransfer](AbcRaisedTransfer.lean) | [AbcRaisedCompare](AbcRaisedCompare.lean), [AbcRaisedData](AbcRaisedData.lean) |
 | [AbcRaisedDescent](AbcRaisedDescent.lean) | [AbcRaisedRoot](AbcRaisedRoot.lean), [AbcRaisedTransfer](AbcRaisedTransfer.lean) |
 | [AbcFoldCost](AbcFoldCost.lean) | [AbcFoldTransfer](AbcFoldTransfer.lean), [AbcRaisedDescent](AbcRaisedDescent.lean) |
+| [AbcFoldOuter](AbcFoldOuter.lean) | [AbcLiftLaws](AbcLiftLaws.lean) |
+| [AbcFoldInnerData](AbcFoldInnerData.lean) | [AbcLiftLaws](AbcLiftLaws.lean) |
+| [AbcFoldInner](AbcFoldInner.lean) | [AbcFoldInnerData](AbcFoldInnerData.lean) |
+| [AbcFoldCollect](AbcFoldCollect.lean) | [AbcFoldOuter](AbcFoldOuter.lean), [AbcFoldInner](AbcFoldInner.lean) |
 | [AbcFoldSend](AbcFoldSend.lean) | [AbcFoldPair](AbcFoldPair.lean), [AbcFoldCost](AbcFoldCost.lean), [AbcFoldCollect](AbcFoldCollect.lean) |
 | [AbcFoldMinimumTest](AbcFoldMinimumTest.lean) | [AbcFoldPeriod](AbcFoldPeriod.lean) |
 | [AbcFoldMinimum](AbcFoldMinimum.lean) | [AbcFoldMinimumTest](AbcFoldMinimumTest.lean) |
 | [AbcFoldLower](AbcFoldLower.lean) | [AbcFoldTrial](AbcFoldTrial.lean) |
 | [AbcFoldReturn](AbcFoldReturn.lean) | [AbcFoldSend](AbcFoldSend.lean), [AbcFoldMinimum](AbcFoldMinimum.lean), [AbcFoldLower](AbcFoldLower.lean), [AbcFoldTail](AbcFoldTail.lean) |
 | [AbcFoldDemand](AbcFoldDemand.lean) | [AbcFoldBound](AbcFoldBound.lean), [AbcFoldReturn](AbcFoldReturn.lean) |
-| [AbcFoldWitness](AbcFoldWitness.lean) | [AbcFoldRecord](AbcFoldRecord.lean) |
-| [AbcFoldOrder](AbcFoldOrder.lean) | [AbcFoldRecord](AbcFoldRecord.lean) |
-| [AbcFoldKeep](AbcFoldKeep.lean) | [AbcFoldWitness](AbcFoldWitness.lean), [AbcFoldOrder](AbcFoldOrder.lean) |
-| [AbcFoldPeel](AbcFoldPeel.lean) | [AbcFoldRecord](AbcFoldRecord.lean) |
-| [AbcFoldTest](AbcFoldTest.lean) | [AbcFoldRecord](AbcFoldRecord.lean) |
-| [AbcFoldFermat](AbcFoldFermat.lean) | [AbcFoldKeep](AbcFoldKeep.lean), [AbcFoldPeel](AbcFoldPeel.lean), [AbcFoldTest](AbcFoldTest.lean) |
-| [AbcFoldReading](AbcFoldReading.lean) | [AbcFoldFermat](AbcFoldFermat.lean) |
-| [AbcFoldSource](AbcFoldSource.lean) | [AbcFoldReading](AbcFoldReading.lean), [AbcFoldAttach](AbcFoldAttach.lean) |
 | [AbcFoldTarget](AbcFoldTarget.lean) | [AbcFoldDemand](AbcFoldDemand.lean) |
 | [AbcFoldPrime](AbcFoldPrime.lean) | [AbcFoldSource](AbcFoldSource.lean), [AbcFoldTarget](AbcFoldTarget.lean) |
 | [AbcFoldUnique](AbcFoldUnique.lean) | [AbcFoldRecord](AbcFoldRecord.lean) |
 | [AbcFoldLaws](AbcFoldLaws.lean) | [AbcFoldPrime](AbcFoldPrime.lean), [AbcFoldUnique](AbcFoldUnique.lean) |
+| [AbcDirectStep](AbcDirectStep.lean) | [AbcFoldLaws](AbcFoldLaws.lean) |
+| [AbcDirectRepeat](AbcDirectRepeat.lean) | [AbcFoldLaws](AbcFoldLaws.lean) |
+| [AbcDirectScale](AbcDirectScale.lean) | [AbcFoldLaws](AbcFoldLaws.lean) |
+| [AbcDirectData](AbcDirectData.lean) | [AbcDirectStep](AbcDirectStep.lean), [AbcDirectRepeat](AbcDirectRepeat.lean), [AbcDirectScale](AbcDirectScale.lean) |
+| [AbcDirectFresh](AbcDirectFresh.lean) | [AbcFoldLaws](AbcFoldLaws.lean) |
+| [AbcDirectApart](AbcDirectApart.lean) | [AbcDirectFresh](AbcDirectFresh.lean) |
+| [AbcDirectChain](AbcDirectChain.lean) | [AbcDirectData](AbcDirectData.lean), [AbcDirectApart](AbcDirectApart.lean) |
+| [AbcDirectAll](AbcDirectAll.lean) | [AbcDirectChain](AbcDirectChain.lean) |
+| [AbcDirectLight](AbcDirectLight.lean) | [AbcFoldLaws](AbcFoldLaws.lean) |
+| [AbcDirectRange](AbcDirectRange.lean) | [AbcDirectData](AbcDirectData.lean), [AbcDirectLight](AbcDirectLight.lean) |
+| [AbcDirectSplit](AbcDirectSplit.lean) | [AbcFoldLaws](AbcFoldLaws.lean) |
+| [AbcDirectReading](AbcDirectReading.lean) | [AbcDirectData](AbcDirectData.lean), [AbcDirectFresh](AbcDirectFresh.lean), [AbcDirectSplit](AbcDirectSplit.lean) |
+| [AbcDirectExample](AbcDirectExample.lean) | [AbcDirectReading](AbcDirectReading.lean) |
+| [AbcDirectOrder](AbcDirectOrder.lean) | [AbcDirectData](AbcDirectData.lean) |
+| [AbcDirectFilter](AbcDirectFilter.lean) | [AbcDirectData](AbcDirectData.lean) |
+| [AbcDirectJoin](AbcDirectJoin.lean) | [AbcFoldLaws](AbcFoldLaws.lean) |
+| [AbcDirectHit](AbcDirectHit.lean) | [AbcDirectFilter](AbcDirectFilter.lean), [AbcDirectChain](AbcDirectChain.lean), [AbcDirectJoin](AbcDirectJoin.lean) |
+| [AbcDirectUnion](AbcDirectUnion.lean) | [AbcDirectHit](AbcDirectHit.lean) |
+| [AbcDirectProbe](AbcDirectProbe.lean) | [AbcDirectUnion](AbcDirectUnion.lean), [AbcDirectReading](AbcDirectReading.lean) |
+| [AbcDirectCommon](AbcDirectCommon.lean) | [AbcDirectProbe](AbcDirectProbe.lean) |
+| [AbcDirectSquare](AbcDirectSquare.lean) | [AbcDirectCommon](AbcDirectCommon.lean) |
+| [AbcDirectMirror](AbcDirectMirror.lean) | [AbcDirectReading](AbcDirectReading.lean) |
+| [AbcDirectAbsorb](AbcDirectAbsorb.lean) | [AbcFoldLaws](AbcFoldLaws.lean) |
+| [AbcDirectRoot](AbcDirectRoot.lean) | [AbcFoldLaws](AbcFoldLaws.lean) |
+| [AbcDirectThreshold](AbcDirectThreshold.lean) | [AbcDirectAbsorb](AbcDirectAbsorb.lean), [AbcDirectRoot](AbcDirectRoot.lean), [AbcDirectData](AbcDirectData.lean) |
+| [AbcDirectTest](AbcDirectTest.lean) | [AbcDirectCommon](AbcDirectCommon.lean), [AbcDirectThreshold](AbcDirectThreshold.lean) |
+| [AbcDirectReturn](AbcDirectReturn.lean) | [AbcDirectTest](AbcDirectTest.lean) |
+| [AbcDirectLow](AbcDirectLow.lean) | [AbcDirectReturn](AbcDirectReturn.lean) |
+| [AbcDirectHigh](AbcDirectHigh.lean) | [AbcDirectMirror](AbcDirectMirror.lean), [AbcDirectLow](AbcDirectLow.lean) |
+| [AbcDirectRare](AbcDirectRare.lean) | [AbcDirectOrder](AbcDirectOrder.lean), [AbcDirectSquare](AbcDirectSquare.lean), [AbcDirectHigh](AbcDirectHigh.lean) |
+| [AbcDirectRestricted](AbcDirectRestricted.lean) | [AbcDirectRare](AbcDirectRare.lean) |
+| [AbcDirectPeriod](AbcDirectPeriod.lean) | [AbcDirectReading](AbcDirectReading.lean) |
+| [AbcDirectTall](AbcDirectTall.lean) | [AbcDirectReading](AbcDirectReading.lean), [AbcDirectPeriod](AbcDirectPeriod.lean) |
+| [AbcDirectWitness](AbcDirectWitness.lean) | [AbcDirectRestricted](AbcDirectRestricted.lean), [AbcDirectTall](AbcDirectTall.lean) |
+| [AbcDirectLaws](AbcDirectLaws.lean) | [AbcDirectAll](AbcDirectAll.lean), [AbcDirectRange](AbcDirectRange.lean), [AbcDirectExample](AbcDirectExample.lean), [AbcDirectWitness](AbcDirectWitness.lean) |
+| [AbcWindowZero](AbcWindowZero.lean) | [AbcDirectLaws](AbcDirectLaws.lean) |
+| [AbcWindowClock](AbcWindowClock.lean) | [AbcWindowZero](AbcWindowZero.lean) |
+| [AbcWindowProduct](AbcWindowProduct.lean) | [AbcDirectLaws](AbcDirectLaws.lean) |
+| [AbcWindowSplit](AbcWindowSplit.lean) | [AbcDirectLaws](AbcDirectLaws.lean) |
+| [AbcWindowReading](AbcWindowReading.lean) | [AbcWindowClock](AbcWindowClock.lean), [AbcWindowProduct](AbcWindowProduct.lean), [AbcWindowSplit](AbcWindowSplit.lean) |
+| [AbcWindowProject](AbcWindowProject.lean) | [AbcWindowReading](AbcWindowReading.lean) |
+| [AbcWindowHit](AbcWindowHit.lean) | [AbcWindowClock](AbcWindowClock.lean) |
+| [AbcWindowTest](AbcWindowTest.lean) | [AbcWindowHit](AbcWindowHit.lean) |
+| [AbcWindowEarly](AbcWindowEarly.lean) | [AbcWindowTest](AbcWindowTest.lean) |
+| [AbcWindowLaws](AbcWindowLaws.lean) | [AbcWindowProject](AbcWindowProject.lean), [AbcWindowEarly](AbcWindowEarly.lean) |
+| [AbcBandCube](AbcBandCube.lean) | [AbcWindowLaws](AbcWindowLaws.lean) |
+| [AbcBandDegree](AbcBandDegree.lean) | [AbcWindowLaws](AbcWindowLaws.lean) |
+| [AbcBandRoom](AbcBandRoom.lean) | [AbcWindowLaws](AbcWindowLaws.lean) |
+| [AbcBandFactors](AbcBandFactors.lean) | [AbcBandRoom](AbcBandRoom.lean), [AbcBandCube](AbcBandCube.lean), [AbcBandDegree](AbcBandDegree.lean) |
+| [AbcBandMixed](AbcBandMixed.lean) | [AbcWindowLaws](AbcWindowLaws.lean) |
+| [AbcBandPair](AbcBandPair.lean) | [AbcWindowLaws](AbcWindowLaws.lean) |
+| [AbcBandShort](AbcBandShort.lean) | [AbcWindowLaws](AbcWindowLaws.lean) |
+| [AbcBandLower](AbcBandLower.lean) | [AbcBandMixed](AbcBandMixed.lean), [AbcBandPair](AbcBandPair.lean), [AbcBandShort](AbcBandShort.lean) |
+| [AbcBandSplit](AbcBandSplit.lean) | [AbcBandLower](AbcBandLower.lean) |
+| [AbcBandMultiple](AbcBandMultiple.lean) | [AbcBandSplit](AbcBandSplit.lean) |
+| [AbcBandRange](AbcBandRange.lean) | [AbcWindowLaws](AbcWindowLaws.lean) |
+| [AbcBandRangeBound](AbcBandRangeBound.lean) | [AbcWindowLaws](AbcWindowLaws.lean) |
+| [AbcBandFamily](AbcBandFamily.lean) | [AbcBandMultiple](AbcBandMultiple.lean), [AbcBandRange](AbcBandRange.lean), [AbcBandRangeBound](AbcBandRangeBound.lean) |
+| [AbcBandGcd](AbcBandGcd.lean) | [AbcWindowLaws](AbcWindowLaws.lean) |
+| [AbcBandLimit](AbcBandLimit.lean) | [AbcBandFactors](AbcBandFactors.lean) |
+| [AbcBandReading](AbcBandReading.lean) | [AbcBandGcd](AbcBandGcd.lean), [AbcBandLimit](AbcBandLimit.lean) |
+| [AbcBandTransfer](AbcBandTransfer.lean) | [AbcBandReading](AbcBandReading.lean) |
+| [AbcBandTest](AbcBandTest.lean) | [AbcBandTransfer](AbcBandTransfer.lean) |
+| [AbcBandLinear](AbcBandLinear.lean) | [AbcBandLimit](AbcBandLimit.lean) |
+| [AbcBandLaws](AbcBandLaws.lean) | [AbcBandTest](AbcBandTest.lean), [AbcBandFamily](AbcBandFamily.lean), [AbcBandLinear](AbcBandLinear.lean) |
+| [AbcCommonColumn](AbcCommonColumn.lean) | [AbcBandLaws](AbcBandLaws.lean) |
+| [AbcCommonHeight](AbcCommonHeight.lean) | [AbcCommonColumn](AbcCommonColumn.lean) |
+| [AbcCommonLinear](AbcCommonLinear.lean) | [AbcCommonHeight](AbcCommonHeight.lean) |
+| [AbcCommonLaws](AbcCommonLaws.lean) | [AbcCommonLinear](AbcCommonLinear.lean) |
+| [AbcQuietLower](AbcQuietLower.lean) | [AbcCommonLaws](AbcCommonLaws.lean) |
+| [AbcColumnMotion](AbcColumnMotion.lean) | [AbcQuietLower](AbcQuietLower.lean) |
+| [AbcColumnUnit](AbcColumnUnit.lean) | [AbcColumnMotion](AbcColumnMotion.lean) |
+| [AbcColumnNine](AbcColumnNine.lean) | [AbcQuietLower](AbcQuietLower.lean), [AbcParcelNine](AbcParcelNine.lean) |
+| [AbcColumnTurn](AbcColumnTurn.lean) | [AbcQuietLower](AbcQuietLower.lean) |
+| [AbcColumnContrast](AbcColumnContrast.lean) | [AbcColumnUnit](AbcColumnUnit.lean), [AbcColumnNine](AbcColumnNine.lean), [AbcColumnTurn](AbcColumnTurn.lean) |
+| [AbcDistinct](AbcDistinct.lean) | [AbcSpend](AbcSpend.lean), [AbcOddLength](AbcOddLength.lean) |
+| [AbcLargeExamples](AbcLargeExamples.lean) | [AbcLargeTerm](AbcLargeTerm.lean), [AbcLengthSupply](AbcLengthSupply.lean) |
+| [AbcDistinctLaws](AbcDistinctLaws.lean) | [AbcDistinct](AbcDistinct.lean), [AbcLargeExamples](AbcLargeExamples.lean) |
+| [AbcFirstGcd](AbcFirstGcd.lean) | [AbcColumnContrast](AbcColumnContrast.lean) |
+| [AbcQuietDecide](AbcQuietDecide.lean) | [AbcCommonLaws](AbcCommonLaws.lean) |
+| [AbcFirstInput](AbcFirstInput.lean) | [AbcFirstGcd](AbcFirstGcd.lean), [AbcQuietDecide](AbcQuietDecide.lean) |
+| [AbcFirstLeast](AbcFirstLeast.lean) | [AbcFirstInput](AbcFirstInput.lean) |
+| [AbcFirstResidual](AbcFirstResidual.lean) | [AbcColumnContrast](AbcColumnContrast.lean) |
+| [AbcFirstJump](AbcFirstJump.lean) | [AbcFirstLeast](AbcFirstLeast.lean), [AbcFirstResidual](AbcFirstResidual.lean) |
+| [AbcFirstFixed](AbcFirstFixed.lean) | [AbcFirstLeast](AbcFirstLeast.lean) |
+| [AbcFirstBranch](AbcFirstBranch.lean) | [AbcColumnContrast](AbcColumnContrast.lean) |
+| [AbcLayerMove](AbcLayerMove.lean) | [AbcFirstBranch](AbcFirstBranch.lean) |
+| [AbcFirstCoprime](AbcFirstCoprime.lean) | [AbcColumnContrast](AbcColumnContrast.lean) |
+| [AbcFirstRoom](AbcFirstRoom.lean) | [AbcColumnContrast](AbcColumnContrast.lean) |
+| [AbcFirstEnvelope](AbcFirstEnvelope.lean) | [AbcColumnContrast](AbcColumnContrast.lean) |
+| [AbcFirstGrowth](AbcFirstGrowth.lean) | [AbcLayerMove](AbcLayerMove.lean), [AbcFirstCoprime](AbcFirstCoprime.lean), [AbcFirstRoom](AbcFirstRoom.lean), [AbcFirstEnvelope](AbcFirstEnvelope.lean) |
+| [AbcFirstTower](AbcFirstTower.lean) | [AbcFirstGrowth](AbcFirstGrowth.lean), [AbcQuietDecide](AbcQuietDecide.lean) |
+| [AbcFirstSmallScale](AbcFirstSmallScale.lean) | [AbcFirstBranch](AbcFirstBranch.lean) |
+| [AbcFirstSmall](AbcFirstSmall.lean) | [AbcFirstSmallScale](AbcFirstSmallScale.lean) |
+| [AbcFirstNarrow](AbcFirstNarrow.lean) | [AbcColumnContrast](AbcColumnContrast.lean) |
+| [AbcFirstCluster](AbcFirstCluster.lean) | [AbcFirstTower](AbcFirstTower.lean), [AbcFirstSmall](AbcFirstSmall.lean), [AbcFirstNarrow](AbcFirstNarrow.lean) |
+| [AbcFirstCube](AbcFirstCube.lean) | [AbcFirstCluster](AbcFirstCluster.lean) |
+| [AbcFirstLocal](AbcFirstLocal.lean) | [AbcFirstCluster](AbcFirstCluster.lean) |
+| [AbcQuietBlock](AbcQuietBlock.lean) | [AbcQuietDecide](AbcQuietDecide.lean) |
+| [AbcQuietPool](AbcQuietPool.lean) | [AbcCommonLaws](AbcCommonLaws.lean) |
+| [AbcQuietSide](AbcQuietSide.lean) | [AbcCommonLaws](AbcCommonLaws.lean) |
+| [AbcQuietCodes](AbcQuietCodes.lean) | [AbcQuietPool](AbcQuietPool.lean), [AbcQuietSide](AbcQuietSide.lean) |
+| [AbcQuietPowers](AbcQuietPowers.lean) | [AbcQuietCodes](AbcQuietCodes.lean) |
+| [AbcQuietIndices](AbcQuietIndices.lean) | [AbcQuietPowers](AbcQuietPowers.lean) |
+| [AbcQuietScale](AbcQuietScale.lean) | [AbcQuietIndices](AbcQuietIndices.lean) |
+| [AbcQuietInterval](AbcQuietInterval.lean) | [AbcQuietBlock](AbcQuietBlock.lean), [AbcQuietLower](AbcQuietLower.lean), [AbcQuietScale](AbcQuietScale.lean) |
+| [AbcQuietLaws](AbcQuietLaws.lean) | [AbcQuietInterval](AbcQuietInterval.lean) |
+| [AbcMirrorProduct](AbcMirrorProduct.lean) | [AbcQuietLaws](AbcQuietLaws.lean) |
+| [AbcFirstProduct](AbcFirstProduct.lean) | [AbcMirrorProduct](AbcMirrorProduct.lean) |
+| [AbcFirstBound](AbcFirstBound.lean) | [AbcFirstProduct](AbcFirstProduct.lean), [AbcFirstLeast](AbcFirstLeast.lean) |
+| [AbcFirstPolynomial](AbcFirstPolynomial.lean) | [AbcFirstLocal](AbcFirstLocal.lean), [AbcFirstBound](AbcFirstBound.lean) |
+| [AbcFirstExample](AbcFirstExample.lean) | [AbcFirstPolynomial](AbcFirstPolynomial.lean) |
+| [AbcFirstLaws](AbcFirstLaws.lean) | [AbcFirstJump](AbcFirstJump.lean), [AbcFirstFixed](AbcFirstFixed.lean), [AbcFirstCube](AbcFirstCube.lean), [AbcFirstExample](AbcFirstExample.lean) |
+| [AbcFanCount](AbcFanCount.lean) | [AbcFirstLaws](AbcFirstLaws.lean) |
+| [AbcFanLift](AbcFanLift.lean) | [AbcFirstLaws](AbcFirstLaws.lean) |
+| [AbcFanSplit](AbcFanSplit.lean) | [AbcFirstLaws](AbcFirstLaws.lean) |
+| [AbcFanScale](AbcFanScale.lean) | [AbcFanLift](AbcFanLift.lean), [AbcFanSplit](AbcFanSplit.lean) |
+| [AbcFanRun](AbcFanRun.lean) | [AbcFanScale](AbcFanScale.lean) |
+| [AbcFanStep](AbcFanStep.lean) | [AbcFanRun](AbcFanRun.lean) |
+| [AbcFanPower](AbcFanPower.lean) | [AbcFanStep](AbcFanStep.lean) |
+| [AbcFanStart](AbcFanStart.lean) | [AbcFanPower](AbcFanPower.lean) |
+| [AbcFanForce](AbcFanForce.lean) | [AbcFanStart](AbcFanStart.lean) |
+| [AbcFanDivisor](AbcFanDivisor.lean) | [AbcFanForce](AbcFanForce.lean), [AbcFanCount](AbcFanCount.lean) |
+| [AbcFanIndex](AbcFanIndex.lean) | [AbcFirstLaws](AbcFirstLaws.lean) |
+| [AbcFanTest](AbcFanTest.lean) | [AbcFanDivisor](AbcFanDivisor.lean) |
+| [AbcFanReturn](AbcFanReturn.lean) | [AbcFanTest](AbcFanTest.lean), [AbcFanIndex](AbcFanIndex.lean) |
+| [AbcFanMany](AbcFanMany.lean) | [AbcFanReturn](AbcFanReturn.lean) |
+| [AbcFanLaws](AbcFanLaws.lean) | [AbcFanMany](AbcFanMany.lean) |
+| [AbcReturnSplit](AbcReturnSplit.lean) | [AbcFanLaws](AbcFanLaws.lean) |
+| [AbcReturnDecide](AbcReturnDecide.lean) | [AbcFanLaws](AbcFanLaws.lean) |
+| [AbcReturnJoin](AbcReturnJoin.lean) | [AbcReturnSplit](AbcReturnSplit.lean), [AbcReturnDecide](AbcReturnDecide.lean) |
+| [AbcReturnPrefix](AbcReturnPrefix.lean) | [AbcReturnJoin](AbcReturnJoin.lean) |
+| [AbcReturnPart](AbcReturnPart.lean) | [AbcReturnPrefix](AbcReturnPrefix.lean) |
+| [AbcReturnMaximum](AbcReturnMaximum.lean) | [AbcReturnPart](AbcReturnPart.lean) |
 | [AbcNormRoot](AbcNormRoot.lean) | [AbcRightLaws](AbcRightLaws.lean) |
 | [AbcNormLaws](AbcNormLaws.lean) | [AbcNormRoot](AbcNormRoot.lean) |
+| [AbcReturnSquare](AbcReturnSquare.lean) | [AbcReturnMaximum](AbcReturnMaximum.lean), [AbcNormLaws](AbcNormLaws.lean), [AbcTurnUniform](AbcTurnUniform.lean) |
+| [AbcReturnEscape](AbcReturnEscape.lean) | [AbcReturnSquare](AbcReturnSquare.lean) |
+| [AbcReturnLaws](AbcReturnLaws.lean) | [AbcReturnEscape](AbcReturnEscape.lean) |
+| [AbcTriViews](AbcTriViews.lean) | [AbcReturnLaws](AbcReturnLaws.lean) |
+| [AbcTriCodes](AbcTriCodes.lean) | [AbcTriViews](AbcTriViews.lean), [AbcQuietCodes](AbcQuietCodes.lean) |
+| [AbcTriTest](AbcTriTest.lean) | [AbcReturnLaws](AbcReturnLaws.lean) |
+| [AbcTriSmall](AbcTriSmall.lean) | [AbcReturnLaws](AbcReturnLaws.lean) |
+| [AbcTriFit](AbcTriFit.lean) | [AbcTriTest](AbcTriTest.lean), [AbcTriSmall](AbcTriSmall.lean), [AbcTriViews](AbcTriViews.lean) |
+| [AbcTriPool](AbcTriPool.lean) | [AbcTriCodes](AbcTriCodes.lean), [AbcTriFit](AbcTriFit.lean) |
+| [AbcTriCount](AbcTriCount.lean) | [AbcTriPool](AbcTriPool.lean) |
+| [AbcTriPowers](AbcTriPowers.lean) | [AbcQuietPowers](AbcQuietPowers.lean) |
+| [AbcTriScale](AbcTriScale.lean) | [AbcTriCount](AbcTriCount.lean), [AbcTriPowers](AbcTriPowers.lean) |
+| [AbcTriCube](AbcTriCube.lean) | [AbcTriScale](AbcTriScale.lean) |
+| [AbcTriPrefix](AbcTriPrefix.lean) | [AbcTriTest](AbcTriTest.lean) |
+| [AbcTriReturn](AbcTriReturn.lean) | [AbcTriCube](AbcTriCube.lean), [AbcTriPrefix](AbcTriPrefix.lean) |
+| [AbcTriUniform](AbcTriUniform.lean) | [AbcTriTest](AbcTriTest.lean) |
+| [AbcTriShort](AbcTriShort.lean) | [AbcTriUniform](AbcTriUniform.lean) |
+| [AbcTriLaws](AbcTriLaws.lean) | [AbcTriReturn](AbcTriReturn.lean), [AbcTriShort](AbcTriShort.lean) |
+| [AbcMirrorForm](AbcMirrorForm.lean) | [AbcTriLaws](AbcTriLaws.lean) |
+| [AbcMirrorSupport](AbcMirrorSupport.lean) | [AbcTriLaws](AbcTriLaws.lean) |
+| [AbcMirrorImage](AbcMirrorImage.lean) | [AbcMirrorForm](AbcMirrorForm.lean), [AbcMirrorSupport](AbcMirrorSupport.lean) |
+| [AbcMirrorPair](AbcMirrorPair.lean) | [AbcTriLaws](AbcTriLaws.lean) |
+| [AbcMirrorEven](AbcMirrorEven.lean) | [AbcMirrorPair](AbcMirrorPair.lean) |
+| [AbcMirrorOdd](AbcMirrorOdd.lean) | [AbcTriLaws](AbcTriLaws.lean) |
+| [AbcMirrorConstruct](AbcMirrorConstruct.lean) | [AbcMirrorImage](AbcMirrorImage.lean), [AbcMirrorEven](AbcMirrorEven.lean), [AbcMirrorOdd](AbcMirrorOdd.lean) |
+| [AbcMirrorPower](AbcMirrorPower.lean) | [AbcTriLaws](AbcTriLaws.lean) |
+| [AbcMirrorCompare](AbcMirrorCompare.lean) | [AbcMirrorConstruct](AbcMirrorConstruct.lean), [AbcMirrorPower](AbcMirrorPower.lean) |
+| [AbcMirrorFailed](AbcMirrorFailed.lean) | [AbcMirrorCompare](AbcMirrorCompare.lean) |
+| [AbcMirrorChoice](AbcMirrorChoice.lean) | [AbcMirrorCompare](AbcMirrorCompare.lean) |
+| [AbcMirrorReturn](AbcMirrorReturn.lean) | [AbcMirrorChoice](AbcMirrorChoice.lean) |
+| [AbcMirrorShort](AbcMirrorShort.lean) | [AbcMirrorReturn](AbcMirrorReturn.lean) |
+| [AbcMirrorLaws](AbcMirrorLaws.lean) | [AbcMirrorFailed](AbcMirrorFailed.lean), [AbcMirrorShort](AbcMirrorShort.lean) |
+| [AbcRayStep](AbcRayStep.lean) | [AbcMirrorLaws](AbcMirrorLaws.lean) |
+| [AbcRayStart](AbcRayStart.lean) | [AbcMirrorLaws](AbcMirrorLaws.lean) |
+| [AbcRayAxes](AbcRayAxes.lean) | [AbcRayStep](AbcRayStep.lean), [AbcRayStart](AbcRayStart.lean) |
+| [AbcRayIndex](AbcRayIndex.lean) | [AbcRayAxes](AbcRayAxes.lean) |
+| [AbcRayPrime](AbcRayPrime.lean) | [AbcMirrorLaws](AbcMirrorLaws.lean) |
+| [AbcRayDivisors](AbcRayDivisors.lean) | [AbcRayAxes](AbcRayAxes.lean), [AbcRayPrime](AbcRayPrime.lean) |
+| [AbcRayInput](AbcRayInput.lean) | [AbcRayDivisors](AbcRayDivisors.lean) |
+| [AbcRayForce](AbcRayForce.lean) | [AbcRayIndex](AbcRayIndex.lean), [AbcRayInput](AbcRayInput.lean) |
+| [AbcRayJump](AbcRayJump.lean) | [AbcMirrorLaws](AbcMirrorLaws.lean) |
+| [AbcRayTest](AbcRayTest.lean) | [AbcRayForce](AbcRayForce.lean), [AbcRayJump](AbcRayJump.lean) |
+| [AbcRayBirth](AbcRayBirth.lean) | [AbcRayJump](AbcRayJump.lean) |
+| [AbcRayNine](AbcRayNine.lean) | [AbcRayTest](AbcRayTest.lean), [AbcRayBirth](AbcRayBirth.lean) |
+| [AbcRayLaws](AbcRayLaws.lean) | [AbcRayNine](AbcRayNine.lean) |
+| [AbcLayerProduct](AbcLayerProduct.lean) | [AbcRayLaws](AbcRayLaws.lean) |
+| [AbcLayerPower](AbcLayerPower.lean) | [AbcRayLaws](AbcRayLaws.lean) |
+| [AbcLayerPrefix](AbcLayerPrefix.lean) | [AbcLayerPower](AbcLayerPower.lean) |
+| [AbcLayerRead](AbcLayerRead.lean) | [AbcLayerPrefix](AbcLayerPrefix.lean) |
+| [AbcLayerSequence](AbcLayerSequence.lean) | [AbcLayerProduct](AbcLayerProduct.lean), [AbcLayerRead](AbcLayerRead.lean) |
+| [AbcLayerLimit](AbcLayerLimit.lean) | [AbcRayLaws](AbcRayLaws.lean) |
+| [AbcLayerPeak](AbcLayerPeak.lean) | [AbcLayerSequence](AbcLayerSequence.lean), [AbcLayerLimit](AbcLayerLimit.lean) |
+| [AbcLayerWidth](AbcLayerWidth.lean) | [AbcRayLaws](AbcRayLaws.lean) |
+| [AbcLayerBound](AbcLayerBound.lean) | [AbcRayLaws](AbcRayLaws.lean) |
+| [AbcLayerSize](AbcLayerSize.lean) | [AbcLayerPeak](AbcLayerPeak.lean), [AbcLayerWidth](AbcLayerWidth.lean), [AbcLayerBound](AbcLayerBound.lean) |
+| [AbcLayerForce](AbcLayerForce.lean) | [AbcLayerSequence](AbcLayerSequence.lean) |
+| [AbcLayerNine](AbcLayerNine.lean) | [AbcLayerSize](AbcLayerSize.lean), [AbcLayerForce](AbcLayerForce.lean) |
+| [AbcLayerTest](AbcLayerTest.lean) | [AbcLayerForce](AbcLayerForce.lean) |
+| [AbcLayerLaws](AbcLayerLaws.lean) | [AbcLayerNine](AbcLayerNine.lean), [AbcLayerTest](AbcLayerTest.lean) |
+| [AbcLateClass](AbcLateClass.lean) | [AbcLayerLaws](AbcLayerLaws.lean) |
+| [AbcLateGap](AbcLateGap.lean) | [AbcLayerLaws](AbcLayerLaws.lean) |
+| [AbcLateRadical](AbcLateRadical.lean) | [AbcLayerLaws](AbcLayerLaws.lean) |
+| [AbcLateSelect](AbcLateSelect.lean) | [AbcLateGap](AbcLateGap.lean), [AbcLateRadical](AbcLateRadical.lean) |
+| [AbcLateOdd](AbcLateOdd.lean) | [AbcLateSelect](AbcLateSelect.lean) |
+| [AbcLateProduct](AbcLateProduct.lean) | [AbcLayerLaws](AbcLayerLaws.lean) |
+| [AbcLateUpper](AbcLateUpper.lean) | [AbcLayerLaws](AbcLayerLaws.lean) |
+| [AbcLateRange](AbcLateRange.lean) | [AbcLateOdd](AbcLateOdd.lean), [AbcLateProduct](AbcLateProduct.lean), [AbcLateUpper](AbcLateUpper.lean) |
+| [AbcLateStage](AbcLateStage.lean) | [AbcLateRange](AbcLateRange.lean) |
+| [AbcLateDecide](AbcLateDecide.lean) | [AbcLateStage](AbcLateStage.lean) |
+| [AbcLateFinite](AbcLateFinite.lean) | [AbcLateDecide](AbcLateDecide.lean) |
+| [AbcLateJoin](AbcLateJoin.lean) | [AbcLayerLaws](AbcLayerLaws.lean) |
+| [AbcLateGood](AbcLateGood.lean) | [AbcLateClass](AbcLateClass.lean), [AbcLateFinite](AbcLateFinite.lean), [AbcLateJoin](AbcLateJoin.lean) |
+| [AbcLateScan](AbcLateScan.lean) | [AbcLateGood](AbcLateGood.lean) |
+| [AbcLateRow](AbcLateRow.lean) | [AbcLateScan](AbcLateScan.lean) |
+| [AbcLateForce](AbcLateForce.lean) | [AbcLateRow](AbcLateRow.lean) |
+| [AbcLateTest](AbcLateTest.lean) | [AbcLateForce](AbcLateForce.lean) |
+| [AbcLateNine](AbcLateNine.lean) | [AbcLateForce](AbcLateForce.lean) |
+| [AbcLateLaws](AbcLateLaws.lean) | [AbcLateTest](AbcLateTest.lean), [AbcLateNine](AbcLateNine.lean) |
 | [AbcRaisedSparse](AbcRaisedSparse.lean) | [AbcRaisedPair](AbcRaisedPair.lean) |
 | [AbcRaisedLaws](AbcRaisedLaws.lean) | [AbcRaisedDescent](AbcRaisedDescent.lean), [AbcRaisedSparse](AbcRaisedSparse.lean) |
-| [AbcReturn](AbcReturn.lean) | [AbcNormLaws](AbcNormLaws.lean), [AbcDistinctLaws](AbcDistinctLaws.lean), [AbcRaisedLaws](AbcRaisedLaws.lean), [AbcFoldLaws](AbcFoldLaws.lean), [AbcCensusLaws](AbcCensusLaws.lean) |
+| [AbcReturn](AbcReturn.lean) | [AbcNormLaws](AbcNormLaws.lean), [AbcDistinctLaws](AbcDistinctLaws.lean), [AbcRaisedLaws](AbcRaisedLaws.lean), [AbcLateLaws](AbcLateLaws.lean), [AbcQuietLaws](AbcQuietLaws.lean), [AbcCensusLaws](AbcCensusLaws.lean) |
 | [AbcModel](AbcModel.lean) | [AbcReturn](AbcReturn.lean) |

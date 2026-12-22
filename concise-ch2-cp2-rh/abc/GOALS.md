@@ -6,6 +6,30 @@ Both goals start with the unchanged [selection input](../polarization/RHPolarSel
 
 For every positive recovered count $k$, derive one positive count $C_k$ such that for every coprime positive sum $a+b=c$ we have $c^k\le C_k\operatorname{rad}(abc)^{k+1}$. Supply the exact distinct-prime radical and all intermediate constructions, including arbitrary prime multiplicities. **Open.** The [abc development](README.md) constructs the radical and [reduces the bound](AbcReduction.lean#L58) to a height question for products. [The first two grouped indices](AbcGroupHeight.lean#L126) have no exceptions. The [finite reduction](DIGITS.md) works for all indices.
 
+### Identification in the original relation
+
+[One column at each index](IDENTIFICATION.md) is equivalent to ordinary abc. [Every bounded selection](AbcCommonColumn.lean#L45) already has a common column. [The linear comparison](AbcCommonLinear.lean#L25) shows why this alone cannot give a global column. The open case is [the power comparison](AbcCommonHeight.lean#L52) on all heights.
+
+[The quarter-turn identification](AbcColumnUnit.lean#L50) asks for one positive input per index whose return has the same residue as the unit at every selected height. [The gap from the unit](IDENTIFICATION.md#what-the-quarter-turn-return-identifies) supplies a common count. The full return misses height nine from index five on.
+
+[One square per selected original height](SYMMETRIC.md) gives an exact test. For each positive index and every sufficiently large $Y$, one input $x$ passes through every cutoff up to $Y$ with $x<(Y^4)^V$ and $V^2<Y$. The condition $4x\le Y^2$ remains open.
+
+[For the lifted squares](THREE-READINGS.md) an input through $H$ covering every selected lift through $H^2$ at all sufficiently large $H$ is equivalent to abc. The input can vary with $H$. A finite construction gives an input below $Y^V$ through $Y$, where $V^3<Y$. The smaller input remains open.
+
+[The same quarter-turn output](FULL-RETURN.md) can cover all attainable tests through any chosen cutoff. At each fixed index it would suffice to find one output divisible by every selected height dividing some output. The [equivalence](AbcReturnSquare.lean#L82) holds even when testing only the roots of the attainable selected squares. [Examples with varying index](AbcReturnEscape.lean#L44) preclude using one output for all indices together.
+
+[The prime factors that enter the least input](PRIME-CHANGES.md) are known exactly through any cutoff. For arbitrarily large $K$, it suffices to find a power of two $V\ge4$ and an index $j$ with $KV\le j+1$ for which primes $1$ modulo $V$ eventually cease to enter the successive quotients. The [alternative bound](AbcRayTest.lean#L28) only asks for polynomial growth of divisors supported on those primes, with a fixed degree for all $K$. Both tests remain open.
+
+[All powers of each prime](PRIME-POWERS.md) now have an exact cutoff test. For one $B$ passing every doubling, each prime power is at most $Y$. For primes one modulo $V$, the resulting $B\le Y^{\omega(B)}$ with $\omega(B)V<Y$ gives a fixed power estimate through $Y\le(E+1)V$. [Eventual control](AbcLayerTest.lean#L19) is open.
+
+[The simultaneous power tests](FINITE-POWERS.md) determine a unique row at each positive cutoff. Each candidate $a\le Y$ needs only degrees $2^t<a^2$ at the first eligible index. [Controlling this row across cutoffs](AbcLateLaws.lean#L47) remains equivalent to ordinary abc.
+
+[Intervals of agreement](QUIET.md) now exist at every sufficiently large scale. The number of exceptional heights through $2N$ is below $\sqrt N$ for every fixed positive index. The missing implication is that the changes cease altogether.
+
+[The least positive input](FIRST.md) is now determined up to row agreement at every cutoff. A common input exists exactly when that least row stops changing. [The short interval criterion](AbcFirstPolynomial.lean#L21) needs some fixed positive $E,F$ with a passing input $x\le u^E$ on $F(c-u)\le u$, $c\ge u$, at all sufficiently large selected starts $u$ for each index. [The available exponent](AbcFirstPolynomial.lean#L63) is $2U$ with $U^2<u$. Replacing it by a fixed exponent remains open.
+
+[The two squares together](RESIDUES.md) force $p=2^t$ distinct divisor squares at index $j=2p(k+1)-1$ for each selected source height at $k$. Each of the $p$ lifts of a single residue occurs. [The open step](RESIDUES.md#the-open-step) is to find, for arbitrarily large ratios $(j+1)/p$, a fixed pair of parameters where all sufficiently late windows fail full coverage.
+
 ### Repeated factors and gaps
 
 The [same three images](AbcGapImage.lean#L41) determine a unique row for the repeated factors when the common multiplier is the radical. [Iteration](ITERATION.md) recovers this radical as the least positive multiplier whose iterates admit the unit gap. A common multiplier $2^k$ is [proved for the class](AbcPairUniform.lean#L20) where the larger two terms have cube-free product, with no multiplicity restriction on the smaller term. For the product $m$ of the larger two terms, [the same bound](AbcPairResidual.lean#L19) holds when $(m/\gcd(m,r^2))^k\le r^2$. The [remaining estimate](AbcOutside.lean#L21) needs one multiplier for all sums and all positive $s$ whose iterates admit the unit but for which no allowed factor $q^k\le s^2$ yields a positive gap within both summands at $s^2q$.
@@ -36,9 +60,21 @@ The [same three images](AbcGapImage.lean#L41) determine a unique row for the rep
 
 The [transformation](FOLD.md) now supplies a power representation of a new sum from every input, at any prescribed degree and cutoff. [The remaining prime-degree estimate](FOLD.md#the-estimate-still-needed) concerns the unique count detected by comparing the roots at the degree and at each prime predecessor. The [equivalence](AbcFoldPrime.lean) includes both directions. The required common bound on repetitions is open.
 
+### Repetitions measured at the original sum
+
+[The simultaneous reading](DIRECT.md) identifies the contribution from prime degrees directly at any input. The [remaining estimate](DIRECT.md#the-question-still-open) can be restricted to an odd gap with a square quotient. For each exponent it needs one threshold valid for all the indicated pairs. [The test cases exist at every threshold](AbcDirectWitness.lean). The [equivalence](AbcDirectRestricted.lean) leaves the uniform bound open.
+
+### Transferring the residue readings
+
+[The simultaneous power test](WINDOW.md) recovers the radical as the first positive base giving three zero residues and a unit residue. Even a hit at an arbitrary positive exponent transfers to every covered endpoint. The open step is [uniform exclusion of sufficiently small bases](AbcWindowEarly.lean) for all large sums.
+
+### Mixed residues and cube heights
+
+[The mixed reading](BAND.md) detects two primes on opposite sides of one cutoff. It gives a lower bound for the first successful base and coefficient one on [an explicit family](AbcBandFamily.lean) with unbounded multiplicity. [The remaining test](AbcBandTest.lean) needs one threshold per index on sums with height $m^3$ and every prime at most $m$ in the product of the three terms. [The reduction](AbcBandTransfer.lean) covers every starting sum. The threshold remains open.
+
 ## Finish the quaternionic structure in Lean
 
-Derive the operator algebra of the scalar and perpendicular quarter-turns on the recovered plane. Show how the generators arise, derive their relations and the multiplication law, and prove faithful four-coordinate representation over the fixed scalars, conjugation, norm, division away from zero and the family of unit imaginary quarter-turns. State explicitly which choices remain. **Proved over the recovered fixed scalar rows.** See [the derivation](https://github.com/mechanikalk/Distinguished-Reproducing-Kernel/blob/codex/quaternions/concise-ch2-cp2-rh/quaternions/README.md), [the general theorem](https://github.com/mechanikalk/Distinguished-Reproducing-Kernel/blob/codex/quaternions/concise-ch2-cp2-rh/quaternions/QuatReturn.lean#L50) and [the kernel inventory](https://github.com/mechanikalk/Distinguished-Reproducing-Kernel/blob/codex/quaternions/concise-ch2-cp2-rh/verification/quaternions/summary.json). Identifying the fixed axis with the external real continuum would require further proof.
+Derive the operator algebra of the scalar and perpendicular quarter-turns on the recovered plane. Show how the generators arise, derive their relations and the multiplication law, and prove faithful four-coordinate representation over the fixed scalars, conjugation, norm, division away from zero and the family of unit imaginary quarter-turns. State explicitly which choices remain. **Proved over the recovered fixed scalar rows.** See [the derivation](https://github.com/mechanikalk/Distinguished-Reproducing-Kernel/blob/b50aad92b7e5c77e3f0fbc31eba583b9ef2706a3/concise-ch2-cp2-rh/quaternions/README.md), [the general theorem](https://github.com/mechanikalk/Distinguished-Reproducing-Kernel/blob/b50aad92b7e5c77e3f0fbc31eba583b9ef2706a3/concise-ch2-cp2-rh/quaternions/QuatReturn.lean#L50) and [the kernel inventory](https://github.com/mechanikalk/Distinguished-Reproducing-Kernel/blob/b50aad92b7e5c77e3f0fbc31eba583b9ef2706a3/concise-ch2-cp2-rh/verification/quaternions/summary.json). Identifying the fixed axis with the external real continuum would require further proof.
 
 ## Shared checks
 

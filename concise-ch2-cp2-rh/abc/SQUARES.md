@@ -2,6 +2,8 @@
 
 **Ordinary abc is equivalent to a uniform estimate on the squares of Gaussian rows at any one recovered quarter-turn.** The [public result](AbcRightLaws.lean#L34) supplies the turn, the two readings and a construction from every original coprime sum. The uniform estimate itself is open.
 
+[Using both original summands symmetrically](SYMMETRIC.md) also gives a primitive square. For this placement the comparison at $4k+3$ with coefficient $d^4$ descends to $k$ with coefficient $d$.
+
 ## The question and its source
 
 [Combining three image tests](ITERATION.md#what-the-combined-answer-loses) retained only the product $abc$. The two summands still have individual rows. Which information survives if we put one summand and the height on perpendicular axes and square the resulting row?
@@ -76,6 +78,12 @@ Fix $p$ **before the original sum** and take $D=H_{4p+3}$ from the square estima
 
 Thus [one common multiplier](AbcTurnUniform.lean#L21) is $C_p=2^{p+1}H_{4p+3}$. All indices, powers and this product are constructed before the proof introduces $a,b$. The two implications establish equivalence with [the primitive sum of squares question](AbcTurnUniform.lean#L52) and [the Gaussian square question](AbcTurnUniform.lean#L57). The proof needs no classification of all right triangles.
 
+## Comparing with actual quarter-turn outputs
+
+[One full return at each index](FULL-RETURN.md) suffices if it realizes every selected height dividing some return. Indeed the root of minus one modulo the primitive norm $K$ makes this a test that some return passes. It even suffices to capture its root $z$ at the common output. The [resulting estimate](AbcReturnSquare.lean#L61) gives a coefficient for this family and the preceding descent then applies.
+
 ## The missing estimate
 
 The identities constrain the norm and the contributing prime images. They leave open how large $K^p$ can be relative to $s^{p+1}$ across *all* primitive observations at a fixed $p$. The exact formula for $s$ gives the upper bound needed to descend. Bounding the height requires control in the opposite direction. A proof has to construct one $H_p$ independent of the Gaussian input and all prime multiplicities. A disproof would require one fixed positive $p$ for which every proposed multiplier fails.
+
+[Three readings of a lifted square](THREE-READINGS.md) show how each leg and the height give separate ways to reconstruct the same height. They also give a counting bound and an equivalent question on the size of a quarter-turn input.

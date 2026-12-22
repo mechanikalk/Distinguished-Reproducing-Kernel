@@ -1237,6 +1237,1255 @@ class AbcInventory(unittest.TestCase):
                          "abc_two_hits", "tally_exists"} <= self.reached("abc_span_iff"))
         self.assertTrue({"abc_spacing_laws", "abc_span_iff", "abc_span_unscaled"} <= self.reached("abc_return"))
 
+    def test_height_side_uses_the_same_product_and_both_factors(self):
+        dep = self.reached("abc_quiet_side")
+        self.assertTrue({"abc_common_height", "abc_split_radical", "abc_radical_exists",
+                         "abc_mul_mono", "abc_power_mono", "read_no_back"} <= dep)
+        self.assertFalse({"AbcCommonTest", "AbcUniform", "AbcBandBound"} & dep)
+        src = " ".join((audit.HERE / "AbcQuietSide.lean").read_text().split())
+        self.assertIn("AbcSmooth Q e o a c ∨ ∃ i j, AbcSmooth Q e o a i ∧ "
+                      "AbcSmooth Q e o a j ∧ IntrinsicSum Q i j c", src)
+
+    def test_support_pool_is_constructed_without_choosing_a_global_order(self):
+        self.assertTrue({"rc_induct", "abc_quiet_union", "odd_upper"} <= self.reached("abc_quiet_pool"))
+        dep = self.reached("abc_quiet_codes")
+        self.assertTrue({"abc_quiet_pool", "abc_quiet_pair", "abc_quiet_side", "abc_smooth_pack",
+                         "abc_smooth_unpack", "abc_quiet_widen"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcTail", "AbcCommonTest", "AbcQuietScale"} & dep)
+        self.assertTrue({"abc_smooth_width", "abc_quiet_widen", "abc_power_mono"}
+                        <= self.reached("abc_quiet_width"))
+
+    def test_height_exponents_share_the_base_and_ceiling(self):
+        dep = self.reached("abc_quiet_scale")
+        self.assertTrue({"abc_ceiling_room", "abc_quiet_sizes", "abc_quiet_codes",
+                         "abc_quiet_width", "abc_quiet_powers", "abc_quiet_cost", "abc_swap_indices",
+                         "rpow_product", "abc_power_iterate", "smaller_cancel"} <= dep)
+        src = " ".join((audit.HERE / "AbcQuietIndices.lean").read_text().split())
+        self.assertIn("IntrinsicSum Q g E i ∧ IntrinsicSum Q i e a ∧ IntrinsicSum Q n t b ∧ "
+                      "IntrinsicSum Q a b K ∧ IntrinsicSum Q K e h", src)
+        src = " ".join((audit.HERE / "AbcQuietScale.lean").read_text().split())
+        self.assertIn("rpow_at Q e o B h H ∧ Within Q e o Y H ∧ rpow_at Q e o B a V ∧ "
+                      "rpow_at Q e o B b I", src)
+        self.assertIn("am_mul Q e o I V x ∧ Smaller Q e o x N ∧ am_mul Q e o U U y ∧ "
+                      "Smaller Q e o y N ∧ am_mul Q e o I I z ∧ Smaller Q e o Y z", src)
+
+    def test_early_height_decision_uses_a_finite_search(self):
+        dep = self.reached("abc_quiet_decide")
+        self.assertTrue({"abc_quiet_scan", "cd_scan", "abc_common_height", "abc_quiet_move",
+                         "count_gcd", "abc_point_exists", "abc_point_unique", "abc_reading_exists",
+                         "rpow_congr"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcTail", "AbcCommonTest", "AbcQuietScale"} & dep)
+        self.assertTrue({"abc_quiet_decide", "abc_quiet_rows", "abc_smooth_unpack", "abc_pigeon"}
+                        <= self.reached("abc_quiet_block"))
+
+    def test_blocks_cover_every_sum_and_every_lower_index(self):
+        src = " ".join((audit.HERE / "AbcQuietInterval.lean").read_text().split())
+        self.assertIn("Within Q e o N p ∧ IntrinsicSum Q p I q ∧ Within Q e o q Y", src)
+        self.assertIn("∃ v, ∀ j, rc_count Q e o j → Within Q e o j k → AbcCommonColumn", src)
+        self.assertIn("Smaller Q e o c p) v ↔ AbcCommonColumn Q e o "
+                      "(fun c => AbcEarlyHeight Q e o j c ∧ Smaller Q e o c q) v", src)
+        self.assertIn("∀ a b n r, AbcPoint Q e o a b c n r → AbcEstimate Q e o c r j e", src)
+        dep = self.reached("abc_quiet_interval")
+        self.assertTrue({"abc_quiet_block", "abc_quiet_clean", "abc_quiet_lower", "abc_fold_lower",
+                         "abc_common_column_prefix"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcCommonTest", "abc_common_test", "AbcTail"} & dep)
+
+    def test_height_bound_precedes_every_interval(self):
+        src = " ".join((audit.HERE / "AbcQuietLaws.lean").read_text().split())
+        self.assertIn("∀ N, rc_count Q e o N → Smaller Q e o Z N → ∃ Y U V I, IntrinsicSum Q N N Y", src)
+        self.assertIn("SameRow Q c d ∧ SameRow Q c f' ∧ Within Q e o c Y ∧ ∃ j, "
+                      "rc_count Q e o j ∧ Within Q e o j k ∧ AbcEarlyHeight Q e o j c", src)
+        self.assertLess(src.index("∀ k t,"), src.index("∃ E m g l n h i a b K Z,"))
+        self.assertLess(src.index("∃ E m g l n h i a b K Z,"), src.index("∀ N,"))
+        self.assertTrue({"abc_quiet_indices", "abc_quiet_count", "abc_quiet_scale",
+                         "abc_quiet_interval"} <= self.reached("abc_quiet_laws"))
+        self.assertTrue({"abc_quiet_laws", "AbcQuietLaws"} <= self.reached("abc_return"))
+        self.assertFalse({"AbcUniform", "AbcCommonTest", "AbcTail"} & self.reached("abc_quiet_laws"))
+
+    def test_no_assumed_stability_for_the_upper_half(self):
+        self.data[audit.NS + "abc_quiet_interval"][3].append(audit.NS + "assumed_stability")
+        self.rejected("Missing dependency")
+
+    def test_no_native_scan_for_early_heights(self):
+        self.data[audit.NS + "abc_quiet_decide"][3].append("Nat")
+        self.rejected("Additional host declarations")
+
+    def test_no_unproved_selection_of_the_shorter_side(self):
+        self.data[audit.NS + "abc_quiet_side"][3].append(audit.NS + "assumed_support_cut")
+        self.rejected("Missing dependency")
+
+    def test_no_assumed_uniform_width(self):
+        self.data[audit.NS + "abc_quiet_width"][3].append(audit.NS + "assumed_width")
+        self.rejected("Missing dependency")
+
+    def test_ray_least_input_primes_have_an_actual_first_step(self):
+        dep = self.reached("abc_ray_support")
+        self.assertTrue({"abc_ray_birth", "abc_first_jump", "abc_first_exists",
+                         "abc_quiet_decide", "count_euclid"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcRayStop", "AbcRaySmall"} & dep)
+        src = " ".join((audit.HERE / "AbcRayBirth.lean").read_text().split())
+        self.assertIn("AbcEarlyHeight Q e o j c ∧ CountDvd Q e o p c ∧ "
+                      "AbcFirstInput Q e o j h x ∧ AbcFirstInput Q e o j c y", src)
+        self.assertIn("(¬ CountDvd Q e o p x) ∧ rc_count Q e o q ∧ am_mul Q e o x q y ∧ CountDvd Q e o p q", src)
+
+    def test_ray_unit_through_the_modulus(self):
+        dep = self.reached("abc_ray_prefix")
+        self.assertTrue({"abc_ray_support", "abc_ray_above", "residue_gap_dvd",
+                         "count_prime_factor"} <= dep)
+        self.assertFalse({"AbcUniform"} & dep)
+
+    def test_ray_diagonals_belong_to_the_same_selected_lift(self):
+        dep = self.reached("abc_ray_seed")
+        self.assertTrue({"abc_ray_start", "abc_ray_below", "abc_mirror_pick",
+                         "abc_mirror_choice", "abc_mirror_descent"} <= dep)
+        self.assertFalse({"AbcUniform"} & dep)
+        src = " ".join((audit.HERE / "AbcRayAxes.lean").read_text().split())
+        self.assertIn("rpow_at Q e o a q x ∧ rpow_at Q e o b q y ∧ "
+                      "IntrinsicSum Q y u z ∧ IntrinsicSum Q z u x", src)
+
+    def test_ray_two_powers_and_the_index_double_together(self):
+        dep = self.reached("abc_ray_index")
+        self.assertTrue({"abc_ray_seed", "abc_ray_double", "abc_ray_step", "abc_first_branch",
+                         "abc_fan_next", "rpow_add"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcRayStop"} & dep)
+        src = " ".join((audit.HERE / "AbcRayIndex.lean").read_text().split())
+        self.assertIn("am_mul Q e o d p q ∧ am_mul Q e o d q V ∧ rc_count Q e o j ∧ "
+                      "(¬ SameRow Q j o) ∧ IntrinsicSum Q j e i ∧ am_mul Q e o V l i ∧ "
+                      "∀ c, AbcEarlyHeight Q e o k c", src)
+
+    def test_ray_prime_test_uses_the_same_two_powers(self):
+        dep = self.reached("abc_ray_predecessor")
+        self.assertTrue({"abc_ray_prime", "abc_negative_order", "abc_prime_return",
+                         "abc_swap_indices", "abc_support_coprime"} <= dep)
+        self.assertFalse({"AbcUniform"} & dep)
+        src = " ".join((audit.HERE / "AbcRayPrime.lean").read_text().split())
+        self.assertIn("rpow_at Q e o a u x) (by' : rpow_at Q e o b u y) "
+                      "(xy : IntrinsicSum Q x y s)", src)
+
+    def test_ray_outer_source_preserves_multiplicities(self):
+        dep = self.reached("abc_ray_divisors")
+        self.assertTrue({"abc_ray_double", "abc_ray_predecessor", "abc_fresh_divisors",
+                         "AbcFirstSource", "AbcRayTrack"} <= dep)
+        self.assertFalse({"AbcUniform"} & dep)
+        src = " ".join((audit.HERE / "AbcRayDivisors.lean").read_text().split())
+        self.assertIn("∀ b, rc_count Q e o b → CountDvd Q e o b B → CongruentCount Q e o V b e", src)
+
+    def test_ray_divisor_fits_every_passing_input(self):
+        dep = self.reached("abc_ray_input")
+        self.assertTrue({"abc_first_gcd", "count_greatest", "abc_first_exists", "abc_mul_mono"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcRayStop", "AbcRaySmall"} & dep)
+        src = " ".join((audit.HERE / "AbcRayInput.lean").read_text().split())
+        self.assertIn("Smaller Q e o L b ∧ (∀ a, rc_count Q e o a → CountDvd Q e o a b → "
+                      "CongruentCount Q e o V a e) ∧ ∀ x, rc_count Q e o x → "
+                      "AbcFirstPass Q e o j Y x → CountDvd Q e o b x", src)
+
+    def test_ray_degree_before_modulus_and_height(self):
+        dep = self.reached("abc_ray_force")
+        self.assertTrue({"abc_ray_input", "abc_ray_divisors", "abc_ray_index",
+                         "abc_first_cube_source", "abc_first_tower", "abc_first_step",
+                         "abc_quiet_lower"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcRayStop", "AbcRaySmall"} & dep)
+        src = " ".join((audit.HERE / "AbcRayForce.lean").read_text().split())
+        self.assertIn("IntrinsicSum Q E E F ∧ IntrinsicSum Q F F L ∧ IntrinsicSum Q F L I ∧ "
+                      "IntrinsicSum Q I e T ∧ rpow_at Q e o d T P' ∧ ∀ k", src)
+        self.assertIn("∀ V j, rc_count Q e o j → AbcRayScale Q e o d K V j → "
+                      "∀ c, AbcEarlyHeight Q e o k c → AbcRayLarge Q e o E V j c", src)
+
+    def test_ray_late_quotients_preserve_all_prime_powers(self):
+        dep = self.reached("abc_ray_still_bound")
+        self.assertTrue({"abc_first_mono", "abc_first_exists", "abc_direct_coprime",
+                         "crt_product_dvd", "abc_dvd_cancel"} <= dep)
+        self.assertFalse({"AbcUniform"} & dep)
+        src = " ".join((audit.HERE / "AbcRayJump.lean").read_text().split())
+        self.assertIn("am_mul Q e o x q y → CountPrime Q e o p → CountDvd Q e o p q → "
+                      "¬ CongruentCount Q e o V p e", src)
+
+    def test_nine_examples_use_only_the_selected_height(self):
+        for name in ("abc_ray_nine", "abc_fan_nine", "abc_first_example"):
+            with self.subTest(name=name):
+                dep = self.reached(name)
+                self.assertTrue({"abc_column_seed", "abc_column_nine", "abc_smooth_nine"} <= dep)
+                self.assertFalse({"AbcUniform", "AbcColumnLaws", "abc_column_laws"} & dep)
+
+    def test_late_selection_uses_the_predecessor_of_the_odd_power(self):
+        dep = self.reached("abc_late_select")
+        self.assertTrue({"abc_late_gap", "abc_square_difference", "abc_late_radical",
+                         "abc_power_strict", "abc_dilate", "abc_common_height", "abc_quiet_lower"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcLayerSmall", "AbcLateSmall"} & dep)
+        src = " ".join((audit.HERE / "AbcLateSelect.lean").read_text().split())
+        self.assertIn("(odd : ¬ CountDvd Q e o d a) (dr : rpow_at Q e o d t r)", src)
+        self.assertIn("(aa : am_mul Q e o a a u) (ur : Within Q e o u r)", src)
+        self.assertIn("(Tl : Within Q e o T l) : AbcEarlyHeight Q e o j c", src)
+
+    def test_late_one_degree_bounds_every_prime_power(self):
+        dep = self.reached("abc_late_range")
+        self.assertTrue({"abc_layer_single", "abc_late_upper", "abc_layer_growth",
+                         "abc_dilate", "abc_fold_divides"} <= dep)
+        self.assertFalse({"AbcLayerSequence", "abc_layer_peak", "abc_late_select"} & dep)
+        src = " ".join((audit.HERE / "AbcLateRange.lean").read_text().split())
+        self.assertIn("rpow_at Q e o p s a → CountDvd Q e o a B → Within Q e o a Y", src)
+        self.assertIn("(Ur : Smaller Q e o U r)", src)
+
+    def test_late_large_degree_on_odd_products_both_directions(self):
+        dep = self.reached("abc_late_iff")
+        self.assertTrue({"abc_late_range", "abc_late_select", "abc_late_product", "abc_late_odd",
+                         "abc_fan_root", "abc_layer_read", "abc_block_power", "multiplicity_order",
+                         "multiplicity_greatest", "multiplicity_power_test"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcLateSmall"} & dep)
+        src = " ".join((audit.HERE / "AbcLateRange.lean").read_text().split())
+        self.assertIn("(odd : ¬ CountDvd Q e o d B)", src)
+        self.assertIn("CountDvd Q e o Z x ↔ AbcLateRange Q e o Y B", src)
+
+    def test_late_stage_uses_the_first_index_only(self):
+        dep = self.reached("abc_late_step_decide")
+        self.assertTrue({"abc_first_exists", "abc_layer_read", "abc_late_stage", "cd_decide"} <= dep)
+        src = " ".join((audit.HERE / "AbcLateStage.lean").read_text().split())
+        self.assertIn("rpow_at Q e o d t r → Smaller Q e o r U → IntrinsicSum Q r r T", src)
+        self.assertIn("IntrinsicSum Q j e l → am_mul Q e o T i l → rpow_at Q e o Y T W → "
+                      "rpow_at Q e o a r A → AbcLayerRead Q e o j W A", src)
+
+    def test_late_finite_at_the_candidates_own_square(self):
+        dep = self.reached("abc_late_finite")
+        self.assertTrue({"abc_late_restrict", "abc_late_odd", "abc_late_cover",
+                         "abc_prime_power_high", "abc_first_narrow_cancel", "abc_quiet_lower"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcLateSmall", "AbcLateRow"} & dep)
+        src = " ".join((audit.HERE / "AbcLateFinite.lean").read_text().split())
+        self.assertIn("(aa : am_mul Q e o a a U)", src)
+        self.assertIn("(aY : Within Q e o a Y) : AbcLayerSequence Q e o d h Y a ↔ "
+                      "AbcLatePass Q e o d h Y U a", src)
+
+    def test_late_decision_and_class_have_suppliers(self):
+        dep = self.reached("abc_late_good_decide")
+        self.assertTrue({"abc_late_class", "abc_late_exclude", "abc_late_decide",
+                         "abc_late_step_decide", "abc_quiet_scan", "abc_late_finite",
+                         "abc_ray_above", "count_prime_induction", "abc_fresh_divisors"} <= dep)
+        src = " ".join((audit.HERE / "AbcLateDecide.lean").read_text().split())
+        self.assertIn("∀ t, rc_count Q e o t → Smaller Q e o t U → AbcLateStage", src)
+
+    def test_late_join_keeps_each_full_prime_power(self):
+        dep = self.reached("abc_late_scan")
+        self.assertTrue({"abc_late_join", "abc_return_split", "abc_direct_join", "abc_late_unit",
+                         "abc_late_down", "abc_late_combine", "abc_late_good_decide"} <= dep)
+        src = " ".join((audit.HERE / "AbcLateJoin.lean").read_text().split())
+        self.assertIn("rpow_at Q e o p s y → CountDvd Q e o y c → "
+                      "CountDvd Q e o y a ∨ CountDvd Q e o y b", src)
+
+    def test_late_row_definition_has_no_infinite_sequence(self):
+        dep = self.reached("AbcLateRow")
+        self.assertTrue({"AbcLatePass", "AbcLateStage", "AbcLateClass", "AbcLayerRead"} <= dep)
+        self.assertFalse({"AbcLayerSequence", "AbcLateGood", "AbcLateForce", "AbcUniform",
+                          "AbcLateSmall", "AbcLayerSmall"} & dep)
+        src = " ".join((audit.HERE / "AbcLateRow.lean").read_text().split())
+        self.assertIn("Within Q e o a Y → AbcLateClass Q e o V a → am_mul Q e o a a U → "
+                      "AbcLatePass Q e o d h Y U a → CountDvd Q e o a x", src)
+
+    def test_late_every_positive_divisor_no_product_cutoff(self):
+        dep = self.reached("abc_late_exact")
+        self.assertTrue({"abc_late_row", "abc_late_scan", "abc_late_unique", "cd_antisymm",
+                         "abc_late_include", "abc_late_product", "abc_layer_peak"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcLateSmall", "AbcLayerSmall"} & dep)
+        src = " ".join((audit.HERE / "AbcLateRow.lean").read_text().split())
+        self.assertIn("(hB : rc_count Q e o B) (nB : ¬ SameRow Q B o) : "
+                      "CountDvd Q e o B z ↔ AbcLateGood Q e o d h V Y B", src)
+
+    def test_late_first_and_later_rows(self):
+        self.assertTrue({"abc_late_exact", "count_prime_factor", "abc_layer_peak", "abc_ray_above"}
+                        <= self.reached("abc_late_start"))
+        dep = self.reached("abc_late_nine")
+        self.assertTrue({"abc_column_seed", "abc_column_nine", "abc_late_force", "abc_layer_size",
+                         "abc_index_order", "abc_late_scale", "abc_late_exact"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcLateSmall", "AbcLayerSmall"} & dep)
+        src = " ".join((audit.HERE / "AbcLateNine.lean").read_text().split())
+        self.assertIn("CountLength Q e o r t ∧ Smaller Q e o E t ∧ rpow_at Q e o Y t u ∧ "
+                      "Within Q e o z u ∧ am_mul Q e o t V x ∧ Smaller Q e o x Y", src)
+
+    def test_late_selected_height_forces_a_large_finite_row(self):
+        dep = self.reached("abc_late_force")
+        self.assertTrue({"abc_layer_force", "abc_late_scale", "abc_late_row", "abc_late_exact",
+                         "divisor_within"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcLateSmall", "AbcLayerSmall"} & dep)
+        src = " ".join((audit.HERE / "AbcLateForce.lean").read_text().split())
+        self.assertIn("∀ c, AbcEarlyHeight Q e o k c → ∃ Y z H, rc_count Q e o Y ∧ "
+                      "Within Q e o c Y ∧ AbcLateRow Q e o d h V Y z ∧ "
+                      "rpow_at Q e o Y E H ∧ Smaller Q e o H z", src)
+
+    def test_late_equivalence_exposes_the_remaining_quantifiers(self):
+        dep = self.reached("abc_late_laws")
+        self.assertTrue({"abc_late_start", "abc_late_nine", "abc_late_iff", "abc_late_uniform",
+                         "abc_tail_uniform", "abc_late_small", "abc_layer_small"} <= dep)
+        self.assertIn("abc_late_laws", self.reached("abc_return"))
+        self.assertFalse({"AbcUniform", "AbcLayerSmall", "AbcLateGood", "AbcLayerSequence"}
+                         & self.reached("AbcLateSmall"))
+        src = " ".join((audit.HERE / "AbcLateTest.lean").read_text().split())
+        self.assertIn("∃ E, rc_count Q e o E ∧ (¬ SameRow Q E o) ∧ ∀ d K", src)
+        self.assertIn("∀ Y z H, rc_count Q e o Y → Smaller Q e o Z Y → "
+                      "AbcLateRow Q e o d h V Y z → rpow_at Q e o Y E H → Within Q e o z H", src)
+
+    def test_late_no_assumed_late_selection(self):
+        self.data[audit.NS + "abc_late_select"][3].append(audit.NS + "assumed_large_degree")
+        self.rejected("Missing dependency")
+
+    def test_late_no_native_scan(self):
+        self.data[audit.NS + "abc_late_decide"][3].append("Nat")
+        self.rejected("Additional host declarations")
+
+    def test_late_no_unproved_join(self):
+        self.data[audit.NS + "abc_late_join"][3].append(audit.NS + "assumed_join")
+        self.rejected("Missing dependency")
+
+    def test_late_no_assumed_uniform_estimate(self):
+        self.data[audit.NS + "abc_late_uniform"][3].append(audit.NS + "assumed_fixed_power")
+        self.rejected("Missing dependency")
+
+    def test_layer_power_uses_odd_height_exponent(self):
+        dep = self.reached("abc_layer_power")
+        self.assertTrue({"abc_layer_strip", "abc_fold_witness_strip", "abc_quiet_scan",
+                         "abc_quiet_decide", "abc_fan_root", "abc_dvd_cancel", "count_euclid"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcRaySmall", "AbcLayerSmall"} & dep)
+        src = " ".join((audit.HERE / "AbcLayerPower.lean").read_text().split())
+        self.assertIn("(ns : IntrinsicSum Q n e s) (nn : IntrinsicSum Q n n t) "
+                      "(tu : IntrinsicSum Q t e u)", src)
+        self.assertIn("CountDvd Q e o a x ↔ ∃ c, rc_count Q e o c ∧ Within Q e o c Y ∧ "
+                      "AbcEarlyHeight Q e o j c ∧ CountDvd Q e o b c", src)
+        self.assertEqual(src.count("abc_layer_strip w hp pu"), 2)
+
+    def test_layer_read_all_powers_of_the_same_divisor(self):
+        dep = self.reached("abc_layer_read")
+        self.assertTrue({"abc_layer_power", "multiplicity_greatest", "multiplicity_power_test",
+                         "multiplicity_order"} <= dep)
+        src = " ".join((audit.HERE / "AbcLayerRead.lean").read_text().split())
+        self.assertIn("rpow_at Q e o p s b → rpow_at Q e o p u c → CountDvd Q e o b a → "
+                      "∃ h, rc_count Q e o h ∧ Within Q e o h Y", src)
+        self.assertIn("CountDvd Q e o a x ↔ AbcLayerRead Q e o j Y a", src)
+
+    def test_layer_prefix_reaches_boundary(self):
+        dep = self.reached("abc_layer_prefix")
+        self.assertTrue({"abc_layer_power", "abc_ray_above", "abc_dvd_power", "abc_power_strict"} <= dep)
+        src = " ".join((audit.HERE / "AbcLayerPrefix.lean").read_text().split())
+        self.assertIn("(Vu : rpow_at Q e o V u W) (YW : Within Q e o Y W)", src)
+        self.assertIn("(bs : rpow_at Q e o b s a) (ax : CountDvd Q e o a x)", src)
+
+    def test_layer_inner_point_and_coprime_product(self):
+        dep = self.reached("abc_first_step")
+        self.assertTrue({"abc_first_branch", "abc_first_double", "abc_first_power_coprime",
+                         "abc_first_product_coprime"} <= dep)
+        self.assertIn("abc_layer_point_move", self.reached("abc_first_tower"))
+        src = " ".join((audit.HERE / "AbcFirstGrowth.lean").read_text().split())
+        self.assertIn("AbcFirstPoint Q e o d j a b c → Within Q e o u c → Within Q e o c v", src)
+        self.assertIn("CountCoprime Q e o r c → T r → am_mul Q e o c r s → T s", src)
+        self.assertIn("abc_first_product_band", self.reached("abc_first_cluster"))
+
+    def test_layer_product_requires_each_square_at_the_new_index(self):
+        dep = self.reached("abc_layer_product")
+        self.assertTrue({"abc_first_pick", "abc_quiet_lower", "abc_power_mono", "abc_fan_root",
+                         "abc_first_power_coprime", "crt_product_dvd"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcLayerSmall", "AbcLayerForce"} & dep)
+        src = " ".join((audit.HERE / "AbcLayerProduct.lean").read_text().split())
+        self.assertIn("(rr : IntrinsicSum Q r r T)", src)
+        self.assertIn("(YW : rpow_at Q e o Y T W)", src)
+        self.assertIn("(Br : rpow_at Q e o B r Z) : CountDvd Q e o Z x", src)
+
+    def test_layer_one_product_before_every_degree(self):
+        dep = self.reached("abc_layer_force")
+        self.assertTrue({"abc_ray_product", "abc_first_cube_source", "abc_ray_divisors", "abc_ray_index",
+                         "abc_first_tower", "abc_layer_sequence", "abc_layer_product", "abc_layer_read",
+                         "abc_layer_power", "abc_first_narrow_cancel"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcLayerSmall", "abc_ray_force"} & dep)
+        src = " ".join((audit.HERE / "AbcLayerSequence.lean").read_text().split())
+        self.assertIn("(e o d h Y B : X) : Prop := ∀ t r T i j l H W A", src)
+        self.assertIn("am_mul Q e o T i H → Within Q e o H l → rpow_at Q e o Y T W → "
+                      "rpow_at Q e o B r A → AbcLayerRead Q e o j W A", src)
+        src = " ".join((audit.HERE / "AbcLayerForce.lean").read_text().split())
+        self.assertIn("IntrinsicSum Q E E L ∧ IntrinsicSum Q E L I ∧ IntrinsicSum Q I e T ∧ "
+                      "rpow_at Q e o d T P' ∧ ∀ k", src)
+        self.assertIn("∀ c, AbcEarlyHeight Q e o k c → ∃ Y B H", src)
+        self.assertIn("Smaller Q e o H B ∧", src)
+
+    def test_layer_prime_power_limit_uses_recovered_counts(self):
+        dep = self.reached("abc_layer_peak")
+        self.assertTrue({"abc_layer_single", "abc_layer_limit", "abc_layer_growth", "abc_prime_power_high",
+                         "abc_power_iterate", "abc_fan_next", "abc_dilate"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcLayerSmall", "abc_layer_force"} & dep)
+        src = " ".join((audit.HERE / "AbcLayerPeak.lean").read_text().split())
+        self.assertIn("(ab : CountDvd Q e o a B) : Within Q e o a Y", src)
+
+    def test_layer_count_is_the_length_of_the_radical(self):
+        dep = self.reached("abc_layer_size")
+        self.assertTrue({"abc_layer_peak", "abc_layer_bound", "abc_smooth_strip", "abc_length_cap",
+                         "abc_layer_width", "abc_layer_list", "abc_pigeon", "abc_radical_exists",
+                         "tally_exists"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcLayerSmall"} & dep)
+        src = " ".join((audit.HERE / "AbcLayerSize.lean").read_text().split())
+        self.assertIn("AbcRadical Q e o B r ∧ CountLength Q e o r t ∧ rpow_at Q e o Y t u ∧ "
+                      "am_mul Q e o t V z ∧ Within Q e o B u ∧ Smaller Q e o z Y", src)
+
+    def test_layer_nine_survives_all_degrees(self):
+        dep = self.reached("abc_layer_nine")
+        self.assertTrue({"abc_column_seed", "abc_column_nine", "abc_layer_force", "abc_layer_size",
+                         "abc_index_order"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcColumnLaws", "AbcLayerSmall"} & dep)
+        src = " ".join((audit.HERE / "AbcLayerNine.lean").read_text().split())
+        self.assertIn("CountLength Q e o r t ∧ Smaller Q e o E t ∧ am_mul Q e o t V z ∧ "
+                      "Smaller Q e o z Y", src)
+
+    def test_layer_uniformity_keeps_degree_outside_scale(self):
+        dep = self.reached("abc_layer_laws")
+        self.assertTrue({"abc_layer_small", "abc_first_fixed", "abc_layer_uniform", "abc_tail_uniform",
+                         "abc_layer_force", "abc_layer_nine", "abc_layer_prefix"} <= dep)
+        self.assertIn("abc_layer_laws", self.reached("abc_return"))
+        src = " ".join((audit.HERE / "AbcLayerTest.lean").read_text().split())
+        self.assertIn("∃ E, rc_count Q e o E ∧ (¬ SameRow Q E o) ∧ ∀ d K", src)
+        self.assertIn("rc_count Q e o Z ∧ (¬ SameRow Q Z o) ∧ ∀ Y B H", src)
+        self.assertIn("AbcLayerSequence Q e o d h Y B → Within Q e o B H", src)
+
+    def test_layer_no_assumed_multiplicity_bound(self):
+        self.data[audit.NS + "abc_layer_peak"][3].append(audit.NS + "assumed_power_limit")
+        self.rejected("Missing dependency")
+
+    def test_layer_no_host_limit(self):
+        self.data[audit.NS + "abc_layer_limit"][3].append("Nat")
+        self.rejected("Additional host declarations")
+
+    def test_layer_no_assumed_common_product(self):
+        self.data[audit.NS + "abc_layer_sequence"][3].append(audit.NS + "assumed_repetition")
+        self.rejected("Missing dependency")
+
+    def test_layer_no_assumed_degree(self):
+        self.data[audit.NS + "abc_layer_uniform"][3].append(audit.NS + "assumed_degree")
+        self.rejected("Missing dependency")
+
+    def test_ray_nine_at_every_modulus(self):
+        dep = self.reached("abc_ray_nine")
+        self.assertTrue({"abc_ray_birth", "abc_ray_prefix", "abc_ray_above", "abc_ray_force",
+                         "abc_column_nine"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcRaySmall", "AbcRayStop"} & dep)
+
+    def test_ray_two_identifications_and_threshold_order(self):
+        dep = self.reached("abc_ray_laws")
+        self.assertTrue({"abc_ray_force", "abc_ray_nine", "abc_ray_stop", "abc_ray_small",
+                         "abc_ray_uniform", "abc_ray_still_of_uniform", "abc_ray_still_bound",
+                         "abc_tail_uniform", "abc_first_fixed"} <= dep)
+        src = " ".join((audit.HERE / "AbcRayTest.lean").read_text().split())
+        self.assertIn("∃ E, rc_count Q e o E ∧ (¬ SameRow Q E o) ∧ ∀ d K", src)
+        self.assertIn("rc_count Q e o Z ∧ (¬ SameRow Q Z o) ∧ ∀ Y x b L", src)
+        self.assertIn("(∀ a, rc_count Q e o a → CountDvd Q e o a b → CongruentCount Q e o V a e) "
+                      "→ rpow_at Q e o Y E L → Within Q e o b L", src)
+        self.assertIn("abc_ray_laws", self.reached("abc_return"))
+
+    def test_ray_no_native_prime_classification(self):
+        self.data[audit.NS + "abc_ray_prime"][3].append("Nat")
+        self.rejected("Additional host declarations")
+
+    def test_ray_no_assumption_of_a_prime_source(self):
+        self.data[audit.NS + "abc_first_step"][3].append(audit.NS + "assumed_source")
+        self.rejected("Missing dependency")
+
+    def test_ray_no_assumption_of_small_divisors(self):
+        self.data[audit.NS + "abc_ray_uniform"][3].append(audit.NS + "assumed_small")
+        self.rejected("Missing dependency")
+
+    def test_mirror_constructs_both_parities(self):
+        dep = self.reached("abc_mirror_construct")
+        self.assertTrue({"abc_mirror_even", "abc_mirror_pair", "abc_mirror_even_size",
+                         "abc_mirror_odd", "abc_mirror_halves", "abc_mirror_odd_size",
+                         "abc_mirror_swap", "abc_mirror_form_swap", "abc_mirror_image",
+                         "abc_right_lift"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcMirrorCommon", "AbcMirrorShort"} & dep)
+
+    def test_mirror_image_agrees_after_exchange_and_row_changes(self):
+        dep = self.reached("abc_mirror_unique")
+        self.assertTrue({"abc_mirror_form_unique", "abc_mirror_gap_unique", "abc_point_unique"} <= dep)
+        src = " ".join((audit.HERE / "AbcMirrorLaws.lean").read_text().split())
+        self.assertIn("SameRow Q a A → SameRow Q b B → SameRow Q K L ∧ SameRow Q s S", src)
+        self.assertIn("AbcMirrorImage Q e o b a c r K s ∧", src)
+
+    def test_mirror_exact_support(self):
+        dep = self.reached("abc_mirror_construct")
+        self.assertTrue({"abc_mirror_radical", "abc_leg_radical", "abc_support_product",
+                         "abc_mirror_factors", "count_euclid"} <= dep)
+        src = " ".join((audit.HERE / "AbcMirrorImage.lean").read_text().split())
+        self.assertIn("am_mul Q e o c h u ∧ Smaller Q e o u z ∧ am_mul Q e o z z K ∧ "
+                      "am_mul Q e o r h H ∧ am_mul Q e o H z W ∧ AbcRadical Q e o W s", src)
+
+    def test_mirror_descent_uses_the_same_strict_gain(self):
+        dep = self.reached("abc_mirror_descent")
+        self.assertTrue({"abc_mirror_gain", "abc_mirror_power", "abc_power_strict",
+                         "abc_power_mono", "abc_dilate"} <= dep)
+        self.assertFalse({"AbcUniform", "abc_leg_descent", "AbcMirrorShort"} & dep)
+        src = " ".join((audit.HERE / "AbcMirrorLaws.lean").read_text().split())
+        self.assertIn("am_mul Q e o c s x → am_mul Q e o r K y → Smaller Q e o x y", src)
+
+    def test_mirror_coefficient_precedes_the_original_sums(self):
+        dep = self.reached("abc_mirror_transfer")
+        self.assertTrue({"abc_mirror_construct", "abc_reading_exists", "abc_mirror_index",
+                         "abc_mirror_descent", "abc_smooth_reach"} <= dep)
+        self.assertFalse({"AbcUniform"} & dep)
+        src = " ".join((audit.HERE / "AbcMirrorFailed.lean").read_text().split())
+        self.assertIn("AbcMirrorIndex Q e k p ∧ am_mul Q e o d d U ∧ am_mul Q e o U U V ∧ "
+                      "∀ a b c n r, AbcPoint Q e o a b c n r → AbcEstimate Q e o c r k d ∨", src)
+        self.assertIn("AbcMirrorImage Q e o a b c r K s ∧ "
+                      "AbcReading Q e o K s p V x y z ∧ Smaller Q e o z x", src)
+
+    def test_mirror_selection_uses_a_failing_decomposition(self):
+        dep = self.reached("abc_mirror_choice")
+        self.assertTrue({"abc_common_height", "abc_mirror_construct", "abc_smooth_reach"} <= dep)
+        self.assertFalse({"AbcUniform"} & dep)
+        src = " ".join((audit.HERE / "AbcMirrorChoice.lean").read_text().split())
+        self.assertIn("SameRow Q c d ∧ AbcPoint Q e o a b d n r ∧ "
+                      "(¬ AbcEstimate Q e o d r k e) ∧ AbcMirrorImage Q e o a b d r K s", src)
+
+    def test_mirror_one_product_through_smaller_cutoffs(self):
+        dep = self.reached("abc_mirror_bound")
+        self.assertTrue({"abc_quiet_laws", "abc_mirror_product", "abc_mirror_return",
+                         "abc_mirror_choice", "abc_mirror_ceiling", "abc_return_prefix",
+                         "abc_return_move", "abc_norm_root", "crt_restrict", "residue_exists"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcMirrorCommon", "AbcMirrorShort"} & dep)
+        src = " ".join((audit.HERE / "AbcMirrorReturn.lean").read_text().split())
+        self.assertIn("am_mul Q e o V V B ∧ Smaller Q e o B Y ∧ am_mul Q e o Y Y U ∧ "
+                      "am_mul Q e o U U W ∧ rpow_at Q e o W V v ∧ Smaller Q e o x v ∧ "
+                      "∀ h, Within Q e o h Y → AbcMirrorPass Q e o k h x", src)
+
+    def test_mirror_global_witness_precedes_the_choice_of_image(self):
+        dep = self.reached("abc_mirror_common")
+        self.assertTrue({"abc_mirror_pick", "abc_mirror_choice", "abc_tri_common",
+                         "abc_tri_choice", "abc_mirror_descent"} <= dep)
+        src = " ".join((audit.HERE / "AbcMirrorShort.lean").read_text().split())
+        self.assertIn("∃ n, AbcFullReturn Q e o n ∧ ∀ c, AbcEarlyHeight Q e o k c → "
+                      "∃ K, AbcMirrorChoice Q e o k c K ∧ CountDvd Q e o K n", src)
+
+    def test_mirror_input_floor_and_short_return_identification(self):
+        dep = self.reached("abc_mirror_uniform")
+        self.assertTrue({"abc_mirror_size", "abc_tri_beyond", "abc_mirror_floor",
+                         "abc_tail_uniform"} <= dep)
+        src = " ".join((audit.HERE / "AbcMirrorShort.lean").read_text().split())
+        self.assertIn("∃ x u v C, AbcMirrorPass Q e o k Y x ∧ IntrinsicSum Q x x u ∧ "
+                      "IntrinsicSum Q u u v ∧ am_mul Q e o Y Y C ∧ Within Q e o v C", src)
+        self.assertTrue({"abc_mirror_laws", "abc_mirror_transfer", "abc_mirror_bound",
+                         "abc_mirror_unique", "abc_mirror_common", "abc_mirror_short",
+                         "abc_mirror_uniform"} <= self.reached("abc_return"))
+
+    def test_mirror_no_native_supply_of_representatives(self):
+        self.data[audit.NS + "abc_mirror_return"][3].append("Nat")
+        self.rejected("Additional host declarations")
+
+    def test_mirror_no_assumption_of_a_ratio_gain(self):
+        self.data[audit.NS + "abc_mirror_gain"][3].append(audit.NS + "assumed_gain")
+        self.rejected("Missing dependency")
+
+    def test_mirror_no_assumption_of_uniformity(self):
+        self.data[audit.NS + "abc_mirror_bound"][3].append(audit.NS + "assumed_common_return")
+        self.rejected("Missing dependency")
+
+    def test_tri_reads_three_parts_of_one_lift(self):
+        dep = self.reached("abc_tri_views")
+        self.assertTrue({"abc_split_radical", "abc_square_join", "abc_square_difference",
+                         "AbcTriRead", "AbcRightLift", "AbcSmooth"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcTriCommon", "AbcTriShort"} & dep)
+        src = " ".join((audit.HERE / "AbcTriViews.lean").read_text().split())
+        self.assertIn("am_mul Q e o A B T ∧ am_mul Q e o T C s", src)
+        self.assertIn("CountDvd Q e o A R ∨ CountDvd Q e o B R ∨ CountDvd Q e o C R", src)
+
+    def test_tri_exact_residual_product_and_label(self):
+        dep = self.reached("abc_tri_fit")
+        self.assertTrue({"abc_tri_views", "abc_tri_small", "abc_tri_split",
+                         "abc_residual_data", "abc_dvd_cancel", "abc_power_mono"} <= dep)
+        src = " ".join((audit.HERE / "AbcTriTest.lean").read_text().split())
+        self.assertIn("am_mul Q e o R q m ∧ CountDvd Q e o s m ∧ am_mul Q e o j j x ∧ "
+                      "am_mul Q e o x j y ∧ am_mul Q e o y q v", src)
+        self.assertIn("rpow_at Q e o v l u ∧ Smaller Q e o u t", src)
+
+    def test_tri_counts_distinct_pairs_with_one_width(self):
+        dep = self.reached("abc_tri_cube")
+        self.assertTrue({"abc_tri_width", "abc_tri_cost", "abc_tri_powers", "abc_tri_count",
+                         "abc_tri_pool", "abc_tri_codes", "abc_tri_half_bound", "abc_quiet_pool",
+                         "abc_smooth_unpack", "abc_pigeon", "abc_ceiling_room", "abc_quiet_width"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcTriShort", "AbcTriCommon"} & dep)
+        src = " ".join((audit.HERE / "AbcTriScale.lean").read_text().split())
+        self.assertIn("am_mul Q e o V V x ∧ am_mul Q e o x V y ∧ Smaller Q e o y Y", src)
+        self.assertIn("∀ R b, rc_count Q e o R → (¬ SameRow Q R o) → rpow_at Q e o Y A b → "
+                      "Within Q e o R b → AbcTriCount Q e o R k Y V", src)
+        self.assertIn("SameRow Q K c ∧ Within Q e o K Y ∧ AbcTriHit Q e o R k K j",
+                      (audit.HERE / "AbcTriCount.lean").read_text())
+
+    def test_tri_selects_actual_lifts_by_bounded_scan(self):
+        dep = self.reached("abc_tri_decide")
+        self.assertTrue({"abc_quiet_scan", "abc_tri_below", "abc_lift_unique",
+                         "abc_point_unique", "abc_right_lift", "abc_tri_lift_move"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcTriCommon"} & dep)
+
+    def test_tri_input_uses_only_listed_heights(self):
+        dep = self.reached("abc_tri_return")
+        self.assertTrue({"abc_selected_product", "abc_tri_decide", "abc_tri_label",
+                         "abc_tri_move", "abc_return_prefix", "residue_exists", "crt_restrict",
+                         "abc_return_move", "abc_norm_root"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcTriShort", "AbcTriCommon"} & dep)
+        src = " ".join((audit.HERE / "AbcTriReturn.lean").read_text().split())
+        self.assertIn("rpow_at Q e o Y V p ∧ rc_count Q e o x ∧ Smaller Q e o x p", src)
+        self.assertIn("∀ K, Within Q e o K Y → AbcTriPick Q e o k K → CountDvd Q e o K n", src)
+
+    def test_tri_common_return_precedes_the_lifts(self):
+        dep = self.reached("abc_tri_common")
+        self.assertTrue({"abc_tri_choice", "abc_return_selected", "abc_right_lift",
+                         "abc_leg_descent", "abc_tri_output", "abc_norm_root"} <= dep)
+        src = " ".join((audit.HERE / "AbcTriUniform.lean").read_text().split())
+        self.assertIn("∃ n, AbcFullReturn Q e o n ∧ ∀ K, AbcTriPick Q e o k K → CountDvd Q e o K n", src)
+        self.assertIn("AbcUniform Q e o ↔ AbcTriCommon Q e o", src)
+
+    def test_tri_short_allows_different_inputs_at_each_square(self):
+        self.assertTrue({"abc_tri_beyond", "abc_tri_common", "abc_return_prefix",
+                         "abc_radix_previous", "cd_diff"} <= self.reached("abc_tri_short"))
+        src = " ".join((audit.HERE / "AbcTriShort.lean").read_text().split())
+        self.assertIn("∀ H Y, rc_count Q e o H → Smaller Q e o Z H → am_mul Q e o H H Y → "
+                      "∃ x a n, rc_count Q e o x ∧ Within Q e o x H", src)
+        self.assertIn("AbcUniform Q e o ↔ AbcTriShort Q e o", src)
+        self.assertTrue({"abc_tri_laws", "abc_tri_cube", "abc_tri_return", "abc_tri_short",
+                         "abc_tri_escape"} <= self.reached("abc_return"))
+
+    def test_tri_escape_allows_the_index_to_change(self):
+        dep = self.reached("abc_tri_escape")
+        self.assertTrue({"abc_linear_fails", "abc_return_cost", "abc_tri_choice",
+                         "abc_right_lift", "abc_leg_descent"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcTriCommon", "AbcTriShort"} & dep)
+
+    def test_tri_no_unproved_support_reading(self):
+        self.data[audit.NS + "abc_tri_views"][3].append(audit.NS + "assumed_leg_reading")
+        self.rejected("Missing dependency")
+
+    def test_tri_no_native_scan(self):
+        self.data[audit.NS + "abc_tri_decide"][3].append("Nat")
+        self.rejected("Additional host declarations")
+
+    def test_tri_no_assumption_of_a_small_input(self):
+        self.data[audit.NS + "abc_tri_return"][3].append(audit.NS + "assumed_short_input")
+        self.rejected("Missing dependency")
+
+    def test_full_return_motion_and_divisors(self):
+        dep = self.reached("AbcFullReturn")
+        self.assertTrue({"AbcColumnMotion", "pmv_pair", "Turn", "rc_count"} <= dep)
+        self.assertFalse({"AbcPoint", "AbcUniform", "AbcEarlyHeight", "TurnRoot"} & dep)
+        self.assertTrue({"abc_return_read", "turn_exists", "abc_column_motion",
+                         "norm_squares", "TurnRoot"} <= self.reached("abc_return_root"))
+
+    def test_full_return_join_handles_shared_prime_powers(self):
+        src = (audit.HERE / "AbcReturnJoin.lean").read_text()
+        signature = src.split("theorem abc_return_join", 1)[1].split(":= by", 1)[0]
+        self.assertNotIn("CountCoprime", signature)
+        self.assertTrue({"abc_return_split", "abc_residual_data", "count_prime_induction",
+                         "abc_first_product_coprime", "crt_exists", "crt_product_dvd",
+                         "abc_return_move"} <= self.reached("abc_return_join"))
+
+    def test_full_return_decision_reduces_arbitrary_inputs(self):
+        dep = self.reached("abc_return_decide")
+        self.assertTrue({"abc_return_move", "abc_quiet_scan", "residue_exists",
+                         "cd_decide", "residue_dvd_transport"} <= dep)
+        self.assertFalse({"AbcEarlyHeight", "CountPrime", "AbcUniform"} & dep)
+
+    def test_full_return_prefix_retains_an_earlier_output(self):
+        dep = self.reached("abc_return_prefix")
+        self.assertTrue({"abc_return_extend", "abc_return_join", "abc_return_decide",
+                         "abc_return_root", "rc_induct"} <= dep)
+        self.assertFalse({"AbcEarlyHeight", "AbcUniform", "AbcTail"} & dep)
+        src = " ".join((audit.HERE / "AbcReturnPrefix.lean").read_text().split())
+        self.assertIn("∃ n, AbcFullReturn Q e o n ∧ CountDvd Q e o m n ∧ ∀ d,", src)
+        self.assertIn("Within Q e o d h → (CountDvd Q e o d n ↔ TurnRoot Q e o d)", src)
+
+    def test_full_return_greatest_part_is_attained(self):
+        dep = self.reached("abc_return_part")
+        self.assertTrue({"abc_return_parts", "abc_return_prefix", "abc_return_part_mono",
+                         "count_gcd", "count_greatest", "cd_antisymm"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcTail", "AbcPoint", "AbcFirstInput"} & dep)
+
+    def test_full_return_finite_scope_and_uniform_scope(self):
+        dep = self.reached("abc_return_finite")
+        self.assertTrue({"abc_return_parts", "count_common_multiple",
+                         "AbcFirstInput", "AbcReturnPart"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcReturnAll", "AbcReturnSquares"} & dep)
+        src = " ".join((audit.HERE / "AbcReturnMaximum.lean").read_text().split())
+        self.assertIn("∃ n, AbcFullReturn Q e o n ∧ ∀ k j, Within Q e o j h → "
+                      "AbcReturnMaximum Q e o k j n", src)
+        self.assertIn("∀ k, rc_count Q e o k → (¬ SameRow Q k o) → ∃ n, AbcFullReturn Q e o n ∧ "
+                      "∀ h, rc_count Q e o h → AbcReturnMaximum Q e o k h n", src)
+        self.assertIn("∃ n, AbcFullReturn Q e o n ∧ ∀ c m, AbcEarlyHeight Q e o k c → "
+                      "AbcFullReturn Q e o m → CountDvd Q e o c m → CountDvd Q e o c n", src)
+
+    def test_full_return_identification_uses_the_whole_norm(self):
+        dep = self.reached("abc_return_iff")
+        self.assertTrue({"abc_return_selected", "abc_return_square_selected", "abc_return_all",
+                         "abc_return_square_all", "abc_first_exists", "abc_fan_root",
+                         "abc_return_right", "abc_right_equiv", "abc_norm_root", "abc_leg_descent",
+                         "abc_common_height", "abc_column_identify"} <= dep)
+        self.assertTrue({"abc_return_iff", "abc_return_finite", "abc_return_escape",
+                         "abc_return_part", "abc_return_laws"} <= self.reached("abc_return"))
+        self.assertFalse({"AbcPoint", "AbcRadical", "AbcUniform", "AbcRightBound",
+                          "AbcTail"} & self.reached("AbcReturnSelected"))
+
+    def test_full_return_selected_squares_are_unbounded_across_indices(self):
+        dep = self.reached("abc_return_escape")
+        self.assertTrue({"abc_return_cost", "abc_linear_fails", "abc_right_lift",
+                         "abc_leg_descent", "abc_norm_root", "abc_first_pick"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcReturnAll", "AbcReturnSquares"} & dep)
+
+    def test_full_return_no_native_root_search(self):
+        self.data[audit.NS + "abc_return_decide"][3].append("Nat")
+        self.rejected("Additional host declarations")
+
+    def test_full_return_no_assumed_common_output(self):
+        self.data[audit.NS + "abc_return_extend"][3].append(audit.NS + "assumed_common_return")
+        self.rejected("Missing dependency")
+
+    def test_full_return_no_assumed_norm_root(self):
+        self.data[audit.NS + "abc_return_right"][3].append(audit.NS + "assumed_norm_root")
+        self.rejected("Missing dependency")
+
+    def test_fan_split_recovers_both_lifts_on_either_side(self):
+        dep = self.reached("abc_fan_split")
+        self.assertTrue({"abc_fan_split_gap", "abc_fan_split_odd", "abc_lift_parity",
+                         "residue_gap_dvd", "rc_distance"} <= dep)
+        dep = self.reached("abc_fan_lift")
+        self.assertTrue({"abc_fan_lift_step", "abc_square_difference", "count_euclid",
+                         "abc_prime_of_power", "rpow_induct"} <= dep)
+        self.assertFalse({"AbcEarlyHeight", "AbcUniform", "AbcFanFull"} & dep)
+
+    def test_fan_two_squares_control_the_same_modulus(self):
+        dep = self.reached("abc_fan_step")
+        self.assertTrue({"abc_fan_factor", "abc_fan_scale", "abc_fan_join", "abc_fan_split",
+                         "abc_fan_lift", "abc_first_branch", "abc_first_room", "abc_first_double",
+                         "abc_fold_inner", "abc_fold_outer", "abc_square_descent"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcTail", "AbcFirstLocal"} & dep)
+        src = " ".join((audit.HERE / "AbcFanRun.lean").read_text().split())
+        self.assertIn("∀ y, CongruentCount Q e o l u y → ∃ x, AbcFanMark Q e o d j m x ∧ "
+                      "Within Q e o u x ∧ Within Q e o x v ∧ CongruentCount Q e o m x y", src)
+        self.assertIn("am_mul Q e o p r l → am_mul Q e o p l m", src)
+
+    def test_fan_force_fixes_the_index_before_source_heights(self):
+        src = " ".join((audit.HERE / "AbcFanForce.lean").read_text().split())
+        self.assertIn("IntrinsicSum Q j e i ∧ am_mul Q e o p b i ∧ ∀ J, rc_count Q e o J → "
+                      "Within Q e o j J → ∀ c, AbcEarlyHeight Q e o k c → AbcFanFamily", src)
+        self.assertIn("CountDvd Q e o c r ∧ CountDvd Q e o F r ∧ AbcFanGap Q e o p r u", src)
+        self.assertIn("rpow_at Q e o F p A ∧ am_mul Q e o A u v", src)
+        dep = self.reached("abc_fan_force")
+        self.assertTrue({"abc_fan_family", "abc_fan_power", "abc_fan_next", "abc_fan_start",
+                         "abc_fan_unit", "abc_fan_step", "abc_fan_promote"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcTail", "AbcFanSparse", "AbcFanOmit"} & dep)
+
+    def test_fan_observes_only_divisors_of_one_input(self):
+        dep = self.reached("AbcFanFull")
+        self.assertTrue({"AbcFanDivisor", "CountDvd", "am_mul", "CongruentCount"} <= dep)
+        self.assertFalse({"AbcPoint", "AbcEarlyHeight", "AbcUniform", "AbcFanMark",
+                          "AbcFanCover", "AbcFirstPass", "AbcFirstInput"} & dep)
+        self.assertTrue({"abc_fan_root", "abc_first_gcd", "abc_dvd_cancel", "count_greatest",
+                         "crt_restrict"} <= self.reached("abc_fan_full"))
+        self.assertTrue({"abc_fan_count", "abc_fan_count_gap", "residue_gap_dvd"}
+                        <= self.reached("abc_fan_lower"))
+
+    def test_fan_actual_obstruction_at_each_large_index(self):
+        src = " ".join((audit.HERE / "AbcFanMany.lean").read_text().split())
+        self.assertIn("∀ W j H, rc_count Q e o W → (¬ SameRow Q W o) → rc_count Q e o j → "
+                      "am_mul Q e o B W H → Smaller Q e o H j → ∃ t p,", src)
+        self.assertIn("rpow_at Q e o d p y ∧ Within Q e o y u", src)
+        self.assertIn("∀ a, rc_count Q e o a → (¬ SameRow Q a o) → AbcFirstPass Q e o j v a → "
+                      "¬ AbcAtMost Q e o W", src)
+        self.assertTrue({"abc_column_nine", "abc_fan_all", "abc_fan_index", "abc_digits_range",
+                         "abc_fan_input", "abc_fan_many", "abc_fan_lower"} <= self.reached("abc_fan_nine"))
+        self.assertFalse({"AbcFanOmit", "AbcFanSparse", "AbcUniform"} & self.reached("abc_fan_all"))
+
+    def test_fan_parameters_are_chosen_before_the_window(self):
+        src = " ".join((audit.HERE / "AbcFanTest.lean").read_text().split())
+        self.assertIn("am_mul Q e o K W H ∧ Smaller Q e o H j ∧ ∀ d F t p,", src)
+        self.assertIn("am_mul Q e o p K H ∧ Within Q e o H i ∧ rc_count Q e o Z ∧ "
+                      "(¬ SameRow Q Z o) ∧ ∀ l m u v x", src)
+        self.assertTrue({"abc_fan_sparse", "abc_fan_ceiling", "abc_column_identify",
+                         "abc_fan_omit", "abc_fan_tail", "abc_tail_uniform", "abc_first_exists"}
+                        <= self.reached("abc_fan_iff"))
+        for entry in ("abc_return", "abc_model"):
+            self.assertTrue({"AbcFanLaws", "abc_fan_laws", "abc_fan_iff", "abc_fan_nine",
+                             "abc_fan_force", "abc_fan_all"} <= self.reached(entry))
+
+    def test_no_imported_parity_or_native_power_of_two(self):
+        self.data[audit.NS + "abc_fan_lift"][3].append("Nat")
+        self.rejected("Additional host declarations")
+
+    def test_no_assumed_surjection_onto_residue_classes(self):
+        self.data[audit.NS + "abc_fan_step"][3].append(audit.NS + "assumed_coverage")
+        self.rejected("Missing dependency")
+
+    def test_no_assumed_divisor_bound_for_the_least_input(self):
+        self.data[audit.NS + "abc_fan_tail"][3].append(audit.NS + "assumed_divisor_count")
+        self.rejected("Missing dependency")
+
+    def test_no_missing_square_reflection_step(self):
+        self.data[audit.NS + "abc_fan_full"][3].append(audit.NS + "assumed_square_reflection")
+        self.rejected("Missing dependency")
+
+    def test_first_positive_input_generates_all_passing_rows(self):
+        src = " ".join((audit.HERE / "AbcFirstInput.lean").read_text().split())
+        self.assertIn("rc_count Q e o x ∧ (¬ SameRow Q x o) ∧ ∀ y, rc_count Q e o y → "
+                      "(AbcFirstPass Q e o k h y ↔ CountDvd Q e o x y)", src)
+        dep = self.reached("abc_first_exists")
+        self.assertTrue({"abc_first_gcd", "abc_first_least", "count_greatest", "cd_decide",
+                         "abc_quiet_decide", "count_common_multiple"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcFirstLocal", "AbcColumnUnit"} & dep)
+        self.assertIn("abc_column_motion", self.reached("abc_first_motion"))
+
+    def test_first_jump_retains_the_full_residual(self):
+        dep = self.reached("abc_first_jump")
+        self.assertTrue({"abc_first_last", "abc_first_mono", "abc_first_residual",
+                         "abc_residual_data", "abc_dvd_cancel"} <= dep)
+        src = " ".join((audit.HERE / "AbcFirstJump.lean").read_text().split())
+        self.assertIn("am_mul Q e o x x a ∧ CountGCD Q e o c a g ∧ rc_count Q e o d ∧ "
+                      "am_mul Q e o g d c", src)
+        self.assertIn("CountDvd Q e o q t ↔ (AbcEarlyHeight Q e o k c → CountDvd Q e o d b)", src)
+
+    def test_first_stabilization_uses_the_inputs_own_square(self):
+        dep = self.reached("abc_first_fixed")
+        self.assertTrue({"abc_column_unit", "abc_common_column_iff", "abc_first_exists",
+                         "abc_first_motion", "abc_first_read"} <= dep)
+        src = " ".join((audit.HERE / "AbcFirstFixed.lean").read_text().split())
+        self.assertIn("∃ x u, rc_count Q e o x ∧ am_mul Q e o x x u ∧ ∀ j, rc_count Q e o j → "
+                      "Within Q e o u j → AbcFirstInput Q e o k j x", src)
+
+    def test_first_available_exponent_is_chosen_after_the_scale(self):
+        src = " ".join((audit.HERE / "AbcFirstPolynomial.lean").read_text().split())
+        self.assertIn("∀ N, rc_count Q e o N → Smaller Q e o Z N → ∃ U V E, "
+                      "rc_count Q e o U ∧ am_mul Q e o U U V ∧ Smaller Q e o V N ∧ "
+                      "IntrinsicSum Q U U E ∧ ∀ j F", src)
+        dep = self.reached("abc_first_available")
+        self.assertTrue({"abc_first_scale", "abc_first_bound", "abc_first_product",
+                         "abc_quiet_laws", "abc_quiet_lower", "abc_first_twice"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcFirstLocal", "AbcTail"} & dep)
+
+    def test_first_cluster_picks_one_index_for_every_source_height(self):
+        src = " ".join((audit.HERE / "AbcFirstCluster.lean").read_text().split())
+        self.assertIn("∃ j, rc_count Q e o j ∧ (¬ SameRow Q j o) ∧ ∀ c, AbcEarlyHeight Q e o k c → "
+                      "∃ u v B W", src)
+        self.assertIn("Within Q e o W B ∧ ∀ X', rc_count Q e o X' → "
+                      "AbcFirstBand Q e o j u v X' → CountDvd Q e o B X'", src)
+        dep = self.reached("abc_first_cluster")
+        self.assertTrue({"abc_first_tower", "abc_first_step", "abc_first_narrow", "abc_span_bernoulli",
+                         "abc_first_small", "abc_first_small_finish", "abc_first_envelope",
+                         "abc_square_descent", "abc_fold_inner", "abc_fold_outer",
+                         "abc_first_power_coprime", "crt_product_dvd"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcTail", "AbcFirstLocal"} & dep)
+        self.assertTrue({"abc_first_tower", "abc_first_cubic", "abc_first_cubic_power"}
+                        <= self.reached("abc_first_cube"))
+
+    def test_first_local_keeps_the_two_parameters_before_every_index(self):
+        src = " ".join((audit.HERE / "AbcFirstLocal.lean").read_text().split())
+        self.assertIn("∃ E F, rc_count Q e o E ∧ (¬ SameRow Q E o) ∧ rc_count Q e o F ∧ "
+                      "(¬ SameRow Q F o) ∧ ∀ j, rc_count Q e o j → (¬ SameRow Q j o) → "
+                      "∃ Z, rc_count Q e o Z ∧ (¬ SameRow Q Z o) ∧ ∀ u", src)
+        self.assertTrue({"AbcColumnMotion", "AbcEarlyHeight", "AbcFirstNear", "CongruentCount"}
+                        <= self.reached("AbcFirstLocal"))
+        self.assertFalse({"AbcUniform", "AbcTail", "AbcFirstInput", "AbcFirstBound"}
+                         & self.reached("AbcFirstLocal"))
+        self.assertTrue({"abc_tail_iff", "abc_first_obstruction", "abc_first_exclude", "abc_first_trial",
+                         "abc_first_cluster"} <= self.reached("abc_first_polynomial"))
+
+    def test_first_trial_fails_arbitrarily_late_with_varying_index(self):
+        src = " ".join((audit.HERE / "AbcFirstLaws.lean").read_text().split())
+        self.assertIn("∀ E F H, rc_count Q e o E → rc_count Q e o F → rc_count Q e o H → ∃ j u,", src)
+        self.assertIn("Smaller Q e o H u ∧ AbcEarlyHeight Q e o j u ∧ ¬ AbcFirstTrial Q e o E F j u", src)
+        self.assertTrue({"abc_column_nine", "abc_first_small", "abc_first_obstruction"}
+                        <= self.reached("abc_first_example"))
+        for entry in ("abc_return", "abc_model"):
+            self.assertTrue({"AbcFirstLaws", "abc_first_laws", "abc_first_fixed", "abc_first_unique",
+                             "abc_first_polynomial", "abc_first_jump", "abc_first_available",
+                             "abc_first_cube", "abc_first_example"} <= self.reached(entry))
+
+    def test_no_assumption_of_stable_first_input(self):
+        self.data[audit.NS + "abc_first_fixed"][3].append(audit.NS + "assumed_stabilization")
+        self.rejected("Missing dependency")
+
+    def test_no_native_minimum_for_the_first_input(self):
+        self.data[audit.NS + "abc_first_least"][3].append("Nat")
+        self.rejected("Additional host declarations")
+
+    def test_no_assumption_that_the_two_factors_are_coprime(self):
+        self.data[audit.NS + "abc_first_step"][3].append(audit.NS + "assumed_coprime")
+        self.rejected("Missing dependency")
+
+    def test_no_assumed_fixed_degree_in_a_short_interval(self):
+        self.data[audit.NS + "abc_first_polynomial"][3].append(audit.NS + "assumed_local_degree")
+        self.rejected("Missing dependency")
+
+    def test_motion_returns_the_square_plus_one_for_every_turn(self):
+        body = " ".join((audit.HERE / "AbcColumnMotion.lean").read_text().split())
+        self.assertIn("∃ A B z t v, IntrinsicSum Q x i z ∧ pmv_pair Q A B ∧ A e z ∧ B t e ∧ "
+                      "A t v ∧ SameRow Q v n", body)
+        self.assertIn("(∃ n, AbcColumnMotion Q e i x n) ∧ "
+                      "∀ p, AbcColumnMotion Q e i x p ↔ IntrinsicSum Q a e p", body)
+        dep = self.reached("abc_column_motion")
+        self.assertTrue({"norm_squares", "norm_unique", "norm_zero", "am_exact"} <= dep)
+        self.assertFalse({"AbcCommonTest", "AbcUniform", "AbcEarlyHeight"} & dep)
+
+    def test_positive_input_precedes_turn_and_all_selected_heights(self):
+        src = " ".join((audit.HERE / "AbcColumnUnit.lean").read_text().split())
+        self.assertIn("∃ x, rc_count Q e o x ∧ (¬ SameRow Q x o) ∧ ∀ i n, Turn Q e o i → "
+                      "AbcColumnMotion Q e i x n → ∀ c, rc_count Q e o c → (¬ SameRow Q c o) → "
+                      "T c → CongruentCount Q e o c e n", src)
+        dep = self.reached("abc_column_unit")
+        self.assertTrue({"abc_common_column_read", "turn_exists", "abc_column_motion",
+                         "residue_add_multiple", "residue_gap_dvd", "ag_classify"} <= dep)
+        self.assertFalse({"AbcCommonTest", "AbcTail", "AbcUniform", "AbcEarlyHeight"} & dep)
+
+    def test_return_itself_is_excluded_on_a_selected_height(self):
+        dep = self.reached("abc_column_laws")
+        self.assertTrue({"abc_column_nine", "abc_smooth_nine", "abc_parcel_nine",
+                         "abc_column_miss", "abc_column_turn", "count_prime_root_iff",
+                         "count_prime_three", "residue_small_eq", "abc_quiet_lower"} <= dep)
+        src = " ".join((audit.HERE / "AbcColumnContrast.lean").read_text().split())
+        self.assertIn("∀ v, Q n v → ¬ AbcCommonColumn Q e o (AbcEarlyHeight Q e o k) v", src)
+        self.assertIn("am_mul Q e o t t c ∧ AbcEarlyHeight Q e o j c", src)
+        self.assertFalse({"AbcUniform", "AbcCommonTest"} & self.reached("abc_column_miss"))
+
+    def test_column_identification_is_in_public_and_closed_proofs(self):
+        self.assertTrue({"abc_column_unit", "abc_common_test"} <= self.reached("abc_column_identify"))
+        self.assertTrue({"abc_column_identify", "abc_common_column_prefix",
+                         "abc_column_unit"} <= self.reached("abc_column_laws"))
+        self.assertTrue({"abc_column_laws", "AbcColumnLaws"} <= self.reached("abc_return"))
+        self.assertIn("abc_column_laws", self.reached("abc_model"))
+
+    def test_no_global_input_assumed_in_column_identification(self):
+        self.data[audit.NS + "abc_column_unit"][3].append(audit.NS + "assumed_global_input")
+        self.rejected("Missing dependency")
+
+    def test_no_native_nine_computation(self):
+        self.data[audit.NS + "abc_column_nine"][3].append("Nat")
+        self.rejected("Additional host declarations")
+
+    def test_common_column_requires_one_test_across_all_images(self):
+        text = " ".join((audit.HERE / "AbcCommonColumn.lean").read_text().split())
+        self.assertIn("(∃ u, rc_count Q e o u ∧ Q u v) ∧ ∀ c, rc_count Q e o c → "
+                      "(¬ SameRow Q c o) → T c → ∀ C, AbcImage Q e o c C → ∃ x, C x ∧ Q x v", text)
+        dep = self.reached("abc_common_column_read")
+        self.assertTrue({"ac_level", "cd_axis", "abc_image_exists", "abc_image_read",
+                         "count_image_inside", "cd_move"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcCommonTest", "count_common_multiple"} & dep)
+
+    def test_common_test_uses_only_the_early_readings_and_incidence(self):
+        dep = self.reached("AbcCommonTest")
+        self.assertTrue({"AbcCommonColumn", "AbcEarlyHeight", "AbcWindowHit", "AbcImage",
+                         "RowMoved", "pmv_pair", "CongruentCount", "rpow_at", "Smaller"} <= dep)
+        self.assertFalse({"AbcPoint", "AbcRadical", "AbcReading", "CountPrime", "CountCoprime",
+                          "CountDvd", "AbcUniform", "AbcTail", "AbcWindow", "AbcCap"} & dep)
+        text = " ".join((audit.HERE / "AbcCommonHeight.lean").read_text().split())
+        self.assertIn("∀ k, rc_count Q e o k → (¬ SameRow Q k o) → "
+                      "∃ v, AbcCommonColumn Q e o (AbcEarlyHeight Q e o k) v", text)
+        self.assertIn("IntrinsicSum Q k e l ∧ rpow_at Q e o c k x ∧ rpow_at Q e o s l y ∧ "
+                      "Smaller Q e o y x ∧ (¬ SameRow Q j o) ∧ AbcWindowHit Q e o j a b c s", text)
+
+    def test_common_column_prefix_is_supplied_for_arbitrary_predicates(self):
+        dep = self.reached("abc_common_column_prefix")
+        self.assertTrue({"count_common_multiple", "ag_classify", "am_is_zero", "abc_common_column_read"} <= dep)
+        self.assertFalse({"AbcPoint", "AbcUniform", "AbcEarlyHeight", "AbcCommonTest"} & dep)
+        text = " ".join((audit.HERE / "AbcCommonLaws.lean").read_text().split())
+        self.assertIn("∀ (T : X → Prop) h, rc_count Q e o h → "
+                      "∃ v, AbcCommonColumn Q e o (fun c => T c ∧ Within Q e o c h) v", text)
+        self.assertTrue({"abc_common_column_prefix", "abc_common_column_iff", "divisor_within"}
+                        <= self.reached("abc_common_column_stable"))
+
+    def test_common_column_identification_uses_both_directions(self):
+        dep = self.reached("abc_common_test")
+        self.assertTrue({"abc_common_height", "abc_window_clock", "abc_window_early", "abc_window_hit",
+                         "abc_window_first", "abc_power_mono", "abc_common_column_iff",
+                         "abc_tail_uniform", "abc_uniform_tail"} <= dep)
+        self.assertTrue({"abc_common_test", "abc_common_linear", "abc_common_column_stable",
+                         "abc_common_laws"} <= self.reached("abc_return"))
+        text = " ".join((audit.HERE / "AbcCommonLaws.lean").read_text().split())
+        self.assertIn("(AbcUniform Q e o ↔ AbcCommonTest Q e o)", text)
+
+    def test_persistent_linear_hits_defeat_every_proposed_column(self):
+        dep = self.reached("abc_common_linear")
+        self.assertTrue({"abc_common_escape", "abc_window_linear", "abc_linear_fails",
+                         "ac_level", "read_no_back", "abc_image_exists"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcCommonTest", "AbcEarlyHeight"} & dep)
+        text = " ".join((audit.HERE / "AbcCommonLinear.lean").read_text().split())
+        self.assertIn("∀ H t, Within Q e o c H → AbcWindow Q e o H t → AbcWindowHit Q e o t e b c s", text)
+        self.assertIn("Smaller Q e o h c ∧ ∀ C, AbcImage Q e o c C → ¬ ∃ x, C x ∧ Q x v", text)
+
+    def test_common_column_rejects_an_assumed_global_hit(self):
+        self.data[audit.NS + "abc_common_test"][3].append(audit.NS + "assumed_global_column")
+        self.rejected("Missing dependency")
+
+    def test_common_column_rejects_a_missing_contact_proof(self):
+        self.data[audit.NS + "abc_common_column_read"][3].append(audit.NS + "assumed_contact")
+        self.rejected("Missing dependency")
+
+    def test_common_column_rejects_native_cutoff_arithmetic(self):
+        self.data[audit.NS + "abc_common_column_prefix"][3].append("Nat")
+        self.rejected("Additional host declarations")
+
+    def test_mixed_return_uses_both_parts_and_the_same_cut(self):
+        dep = self.reached("abc_band_split")
+        self.assertTrue({"abc_band_mixed", "abc_window_parts", "count_prime_factor",
+                         "abc_prime_of_power", "abc_window_one", "AbcFoldPrefix"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcBandTest", "AbcBandBound"} & dep)
+        src = " ".join((audit.HERE / "AbcBandSplit.lean").read_text().split())
+        self.assertIn("((¬ CountDvd Q e o n x) ∧ (¬ CongruentCount Q e o n x e)) ↔", src)
+        self.assertIn("Within Q e o q m ∧ Smaller Q e o m p", src)
+
+    def test_mixed_lower_bound_and_short_cofactor(self):
+        dep = self.reached("abc_band_lower")
+        self.assertTrue({"abc_band_mixed", "abc_band_short", "abc_band_divides",
+                         "abc_band_pair_single", "abc_band_pair", "abc_window_early",
+                         "abc_window_first", "abc_raise_radical", "abc_dilate"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcBandBound", "AbcBandTest"} & dep)
+        src = " ".join((audit.HERE / "AbcBandLower.lean").read_text().split())
+        self.assertIn("IntrinsicSum Q m e i → am_mul Q e o d i j → Within Q e o j r", src)
+        self.assertIn("am_mul Q e o d d i → am_mul Q e o i m j → Within Q e o c j → "
+                      "am_mul Q e o p q c ∧ CountDvd Q e o c r ∧ ∀ k, AbcEstimate Q e o c r k e", src)
+
+    def test_mixed_family_has_unbounded_exact_multiplicity(self):
+        dep = self.reached("abc_band_family")
+        self.assertTrue({"abc_band_range_bound", "abc_band_range", "abc_digits_range",
+                         "abc_band_multiple", "count_primes_unbounded", "abc_index_strict",
+                         "abc_band_split", "tally_product", "abc_divisor_radical", "abc_band_unit"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcBandBound", "AbcBandTest", "AbcFoldTrial"} & dep)
+        src = " ".join((audit.HERE / "AbcBandFamily.lean").read_text().split())
+        for text in ("Smaller Q e o L j", "CountMultiplicity Q e o d c j", "AbcRadical Q e o c r",
+                     "Smaller Q e o u x ∧ Within Q e o x v", "∃ b n s, AbcPoint Q e o e b c n s",
+                     "∀ a b n s, AbcPoint Q e o a b c n s → AbcEstimate Q e o c s k e"):
+            self.assertIn(text, src)
+
+    def test_cube_root_cutoff_comes_from_both_power_identities(self):
+        dep = self.reached("abc_band_send")
+        self.assertTrue({"abc_band_degree", "abc_band_send"} <= self.reached("abc_band_laws"))
+        self.assertTrue({"AbcBandDegree", "abc_band_powers", "abc_band_cube", "abc_band_room",
+                         "abc_square_difference", "abc_fold_send", "abc_band_trial", "abc_band_roots",
+                         "abc_band_limit", "abc_band_factors", "abc_support_product"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcBandBound", "AbcBandTest"} & dep)
+        src = " ".join((audit.HERE / "AbcBandLimit.lean").read_text().split())
+        self.assertIn("am_mul Q e o m m v ∧ am_mul Q e o m v c", src)
+        self.assertIn("∀ p, CountPrime Q e o p → CountDvd Q e o p n → Within Q e o p m", src)
+        self.assertFalse({"AbcFoldTrial", "AbcWindowHit", "AbcRadical"} & self.reached("AbcBand"))
+
+    def test_cube_gcd_is_the_first_base_even_with_repetitions(self):
+        dep = self.reached("abc_band_reading")
+        self.assertTrue({"abc_window_hit", "abc_window_first", "abc_band_gcd", "abc_band_base_cap",
+                         "abc_divisor_radical", "abc_radical_single", "abc_groups_cap_test",
+                         "multiplicity_forward", "count_greatest"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcBandBound", "AbcBandTest"} & dep)
+
+    def test_cube_question_and_transfers(self):
+        clause = self.reached("AbcBandTest")
+        self.assertTrue({"AbcWindowHit", "CountGCD", "AbcFoldBase", "AbcEstimate"} <= clause)
+        self.assertFalse({"AbcPoint", "AbcUniform", "AbcRadical", "AbcFoldTrial", "AbcBand"} & clause)
+        src = " ".join((audit.HERE / "AbcBandTest.lean").read_text().split())
+        self.assertLess(src.index("∃ h,"), src.index("∀ m v c B t,"))
+        self.assertLess(src.index("∀ m v c B t,"), src.index("∀ a b u n g,"))
+        self.assertTrue({"abc_band_forward", "abc_band_back", "abc_band_hit", "abc_band_trial",
+                         "abc_band_all", "abc_fold_iff", "abc_fold_back", "abc_uniform_tail",
+                         "abc_fold_base", "abc_window_clock"} <= self.reached("abc_band_iff"))
+        self.assertTrue({"abc_band_laws", "abc_band_family", "abc_band_lower", "abc_band_send",
+                         "abc_band_linear", "abc_band_iff"} <= self.reached("abc_return"))
+
+    def test_cube_heights_still_defeat_linear_comparison(self):
+        dep = self.reached("abc_band_linear")
+        self.assertTrue({"abc_linear_fails", "abc_band_scale", "abc_band_roots",
+                         "abc_fold_power", "abc_dilate", "abc_band_cube"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcBandBound", "AbcBandTest"} & dep)
+
+    def test_no_native_supplier_for_the_power_gap(self):
+        self.data[audit.NS + "abc_band_cube"][3].append("Nat")
+        self.rejected("Additional host declarations")
+
+    def test_no_assumed_prime_cap_for_the_cube(self):
+        self.data[audit.NS + "abc_band_roots"][3].append(audit.NS + "assumed_prime_cap")
+        self.rejected("Missing dependency")
+
+    def test_no_assumed_bound_on_the_short_cofactor(self):
+        self.data[audit.NS + "abc_band_short"][3].append(audit.NS + "assumed_short_bound")
+        self.rejected("Missing dependency")
+
+    def test_no_assumed_mixed_family(self):
+        self.data[audit.NS + "abc_band_family"][3].append(audit.NS + "assumed_height")
+        self.rejected("Missing dependency")
+
+    def test_no_assumed_cube_exclusion(self):
+        self.data[audit.NS + "abc_band_iff"][3].append(audit.NS + "assumed_cube_exclusion")
+        self.rejected("Missing dependency")
+
+    def test_window_exponent_comes_before_the_base_and_modulus(self):
+        src = " ".join((audit.HERE / "AbcWindowLaws.lean").read_text().split())
+        self.assertIn("∀ H, rc_count Q e o H → ∃ t, AbcWindow Q e o H t", src)
+        self.assertIn("∃ x y, rpow_at Q e o s t x ∧ rc_count Q e o y ∧ IntrinsicSum Q e y x ∧ "
+                      "∀ n, rc_count Q e o n", src)
+        self.assertTrue({"abc_fold_minimum", "abc_fold_period"} <= self.reached("abc_window_clock"))
+        self.assertFalse({"AbcUniform", "AbcWindowTest", "AbcWindowHit"} & self.reached("abc_window_clock"))
+
+    def test_window_consecutive_gcd_split_preserves_multiplicities(self):
+        dep = self.reached("abc_window_project")
+        self.assertTrue({"abc_window_product_power", "multiplicity_order", "multiplicity_greatest",
+                         "abc_window_parts", "abc_window_split", "abc_window_parts_unique",
+                         "abc_window_unit", "abc_window_zero", "count_gcd", "crt_product_dvd"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcWindowExclusion", "AbcWindowHit"} & dep)
+        self.assertFalse({"AbcWindow", "CountGCD", "AbcFoldPeriod"} & self.reached("AbcWindowParts"))
+        src = " ".join((audit.HERE / "AbcWindowReading.lean").read_text().split())
+        self.assertIn("am_mul Q e o A B n ∧ CountCoprime Q e o A B", src)
+
+    def test_window_four_readings_do_not_mention_the_radical(self):
+        dep = self.reached("AbcWindowHit")
+        self.assertTrue({"rpow_at", "CongruentCount"} <= dep)
+        self.assertFalse({"AbcRadical", "AbcPoint", "CountPrime", "AbcSmooth", "CountCoprime",
+                          "AbcWindow", "AbcWindowParts", "AbcUniform"} & dep)
+        src = " ".join((audit.HERE / "AbcWindowHit.lean").read_text().split())
+        self.assertIn("CongruentCount Q e o a x o ∧ CongruentCount Q e o b x o ∧ "
+                      "CongruentCount Q e o c x o ∧ CongruentCount Q e o b u e", src)
+        self.assertIn("AbcWindowHit Q e o t a b c s ↔ CountDvd Q e o r s", src)
+
+    def test_window_linear_failure_survives_all_larger_cutoffs(self):
+        dep = self.reached("abc_window_linear")
+        self.assertTrue({"abc_window_first", "abc_window_hit", "abc_window_one", "abc_window_smooth",
+                         "abc_window_cap", "abc_linear_fails", "abc_smooth_support"} <= dep)
+        self.assertFalse({"AbcWindowExclusion", "AbcUniform"} & dep)
+        src = " ".join((audit.HERE / "AbcWindowTest.lean").read_text().split())
+        self.assertIn("∀ H t, Within Q e o c H → AbcWindow Q e o H t → AbcWindowHit Q e o t e b c s", src)
+
+    def test_window_isolated_returns_transfer_without_assuming_a_period(self):
+        dep = self.reached("AbcWindowExclusion")
+        self.assertTrue({"AbcWindowHit", "Smaller", "IntrinsicSum"} <= dep)
+        self.assertFalse({"AbcWindow", "AbcFoldPeriod", "AbcRadical", "AbcUniform", "CountPrime",
+                          "CountCoprime", "AbcWindowTest"} & dep)
+        self.assertTrue({"abc_window_early", "abc_window_forward", "abc_window_back", "abc_tail_uniform",
+                         "abc_window_clock", "abc_window_first"} <= self.reached("abc_window_exclusion"))
+        self.assertTrue({"abc_window_laws", "abc_window_stable", "abc_window_exclusion",
+                         "abc_window_project"} <= self.reached("abc_return"))
+
+    def test_native_simultaneous_power_supplier_is_rejected(self):
+        self.data[audit.NS + "abc_window_product_power"][3].append("Nat")
+        self.rejected("Additional host declarations")
+
+    def test_assumed_gcd_split_is_rejected(self):
+        self.data[audit.NS + "abc_window_split"][3].append(audit.NS + "assumed_gcd_split")
+        self.rejected("Missing dependency")
+
+    def test_assumed_residue_exclusion_is_rejected(self):
+        self.data[audit.NS + "abc_window_exclusion"][3].append(audit.NS + "assumed_exclusion")
+        self.rejected("Missing dependency")
+
+    def test_direct_step_reads_both_gaps_before_any_bound(self):
+        src = " ".join((audit.HERE / "AbcDirectStep.lean").read_text().split())
+        self.assertIn("AbcRepeatLeg Q e o b A ∧ AbcRepeatLeg Q e o y B ∧ am_mul Q e o A U B", src)
+        self.assertTrue({"abc_direct_data", "abc_direct_unique", "abc_direct_equal",
+                         "abc_direct_compare", "abc_direct_chain", "abc_point_unique"} <=
+                        self.reached("abc_direct_all"))
+        self.assertFalse({"AbcUniform", "AbcDirectTest", "AbcDirectCheck", "AbcFoldPair"} &
+                         self.reached("abc_direct_all"))
+
+    def test_direct_powers_multiply_gap_repetitions(self):
+        dep = self.reached("abc_direct_chain")
+        self.assertTrue({"abc_power_iterate", "abc_direct_compose", "abc_repeat_leg_unique",
+                         "abc_direct_unique", "am_cancel"} <= dep)
+        self.assertFalse({"abc_direct_reading", "abc_direct_pair", "AbcDirectProbe"} & dep)
+
+    def test_direct_reading_needs_no_simultaneous_period(self):
+        dep = self.reached("abc_direct_reading")
+        self.assertTrue({"abc_direct_fermat", "abc_direct_new", "abc_direct_fresh",
+                         "abc_direct_split", "abc_fold_order", "abc_fold_keep", "abc_fold_peel",
+                         "abc_fold_reading_unique", "abc_fresh_divisors"} <= dep)
+        self.assertFalse({"AbcFoldPair", "AbcFoldPeriod", "AbcFoldTrial", "AbcUniform"} & dep)
+
+    def test_direct_probe_does_not_contain_its_divisibility_construction(self):
+        dep = self.reached("AbcDirectProbe")
+        self.assertTrue({"CountPrime", "CountDvd", "rpow_at", "CongruentCount", "Within"} <= dep)
+        self.assertFalse({"AbcRadical", "AbcDirectUnion", "AbcDirectData", "AbcFoldTrial",
+                          "AbcDirectCheck", "AbcEstimate", "AbcUniform"} & dep)
+        src = " ".join((audit.HERE / "AbcDirectProbe.lean").read_text().split())
+        self.assertIn("CountDvd Q e o A T ↔ (¬ CountDvd Q e o p n) ∧ CongruentCount Q e o B C G", src)
+        self.assertIn("(¬ CountDvd Q e o d b) ∧ Within Q e o d H", src)
+
+    def test_direct_union_requires_one_supplier_for_each_whole_prime_power(self):
+        dep = self.reached("abc_direct_identify")
+        self.assertTrue({"abc_direct_join", "abc_direct_pair", "abc_direct_apart",
+                         "abc_direct_union", "abc_direct_union_unique", "abc_direct_probe_unique",
+                         "abc_direct_common", "abc_direct_decide", "abc_direct_hit_skip",
+                         "abc_direct_hit_step", "abc_direct_reading", "crt_product_dvd"} <= dep)
+        src = " ".join((audit.HERE / "AbcDirectUnion.lean").read_text().split())
+        self.assertIn("CountDvd Q e o A T ↔ AbcDirectHit Q e o a b c H A", src)
+        self.assertFalse({"AbcUniform", "AbcDirectTest"} & dep)
+
+    def test_direct_range_chooses_one_coefficient_for_all_degrees(self):
+        src = " ".join((audit.HERE / "AbcDirectRange.lean").read_text().split())
+        self.assertIn("∃ l I, IntrinsicSum Q k e l ∧ rpow_at Q e o N l I ∧ rc_count Q e o I ∧ "
+                      "(¬ SameRow Q I o) ∧ ∀ a b c n r d x y z m s q U T", src)
+        self.assertIn("Within Q e o l d → am_mul Q e o N r T → Within Q e o U T → "
+                      "AbcEstimate Q e o z s k I", src)
+        dep = self.reached("abc_direct_range")
+        self.assertTrue({"abc_direct_light", "abc_direct_compare", "abc_fold_exchange_back",
+                         "abc_fold_slack"} <= dep)
+        self.assertFalse({"AbcDirectTest", "AbcUniform", "AbcFoldPeriod"} & dep)
+
+    def test_direct_square_example_has_unbounded_multiplicity(self):
+        src = " ".join((audit.HERE / "AbcDirectExample.lean").read_text().split())
+        self.assertIn("am_mul Q e o p U q ∧ rpow_at Q e o p H U ∧ Smaller Q e o H U", src)
+        self.assertTrue({"abc_direct_reading", "abc_square_difference", "count_prime_three",
+                         "abc_occurrence_growth"} <= self.reached("abc_direct_example"))
+
+    def test_direct_test_threshold_precedes_the_pair(self):
+        src = " ".join((audit.HERE / "AbcDirectTest.lean").read_text().split())
+        self.assertIn("∃ N, rc_count Q e o N ∧ (¬ SameRow Q N o) ∧ ∀ a b c n r T V B l", src)
+        self.assertFalse({"AbcEstimate", "AbcUniform", "AbcDirectUnion", "AbcDirectData"} &
+                         self.reached("AbcDirectTest"))
+        self.assertTrue({"abc_direct_threshold", "abc_direct_lower", "abc_direct_forward",
+                         "abc_direct_root", "abc_direct_absorb", "abc_direct_tail", "abc_direct_back",
+                         "abc_fold_limit", "abc_tail_uniform"} <= self.reached("abc_direct_iff"))
+
+    def test_direct_mirror_proves_the_radical_product(self):
+        src = " ".join((audit.HERE / "AbcDirectMirror.lean").read_text().split())
+        self.assertIn("(rb : AbcRadical Q e o b B) : am_mul Q e o s B S", src)
+        self.assertTrue({"abc_direct_mirror_product", "abc_split_radical", "abc_direct_reading",
+                         "abc_direct_equal", "abc_direct_mirror", "abc_fold_exchange_back"} <=
+                        self.reached("abc_direct_convert"))
+
+    def test_direct_restricted_case_carries_no_target_inequality(self):
+        dep = self.reached("AbcDirectCase")
+        self.assertTrue({"AbcPoint", "AbcFoldPair", "AbcDirectProbe", "CountPrime", "Smaller"} <= dep)
+        self.assertFalse({"AbcDirectCheck", "AbcDirectData", "AbcFoldTrial", "AbcEstimate",
+                          "AbcUniform", "AbcDirectRare"} & dep)
+        src = " ".join((audit.HERE / "AbcDirectRare.lean").read_text().split())
+        self.assertIn("am_mul Q e o U U W ∧ CountDvd Q e o q W", src)
+        self.assertIn("Within Q e o p H → ¬ CountDvd Q e o p U", src)
+        self.assertIn("Smaller Q e o N U ∧ am_mul Q e o c U V ∧ am_mul Q e o N r B ∧ "
+                      "Smaller Q e o B V", src)
+
+    def test_direct_high_conditions_are_simultaneous_for_every_cutoff(self):
+        dep = self.reached("abc_direct_witness_high")
+        self.assertTrue({"abc_direct_case", "abc_direct_high", "abc_direct_sort", "abc_direct_order",
+                         "abc_direct_dense", "abc_direct_square", "abc_direct_tall", "abc_direct_period",
+                         "abc_fold_minimum", "count_primes_unbounded", "abc_growth_radical"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcDirectRare", "AbcDirectTest", "AbcFoldQuestion"} & dep)
+        src = " ".join((audit.HERE / "AbcDirectWitness.lean").read_text().split())
+        self.assertIn("(hN : rc_count Q e o N) : ∃ a b c n r q U V B W, "
+                      "AbcDirectCase Q e o d H N a b c n r e q U V B W", src)
+
+    def test_direct_restricted_question_and_both_transfers_reach_return(self):
+        dep = self.reached("abc_direct_restricted")
+        self.assertTrue({"abc_direct_restrict", "abc_direct_low", "abc_direct_trial_high",
+                         "abc_direct_trials", "abc_direct_restore", "abc_direct_convert",
+                         "abc_direct_threshold", "abc_fold_exact", "abc_fold_iff", "abc_fold_send"} <= dep)
+        self.assertFalse({"AbcUniform", "AbcEstimate", "AbcFoldQuestion", "AbcDirectTest"} &
+                         self.reached("AbcDirectRare"))
+        self.assertTrue({"abc_direct_laws", "abc_direct_restricted", "abc_direct_range",
+                         "abc_direct_iff", "abc_direct_witness_high"} <= self.reached("abc_return"))
+        src = " ".join((audit.HERE / "AbcDirectLaws.lean").read_text().split())
+        self.assertIn("AbcUniform Q e o ↔ AbcDirectRare Q e o d H", src)
+
+    def test_native_repetition_union_is_rejected(self):
+        self.data[audit.NS + "abc_direct_union"][3].append("Nat")
+        self.rejected("Additional host declarations")
+
+    def test_assumed_prime_degree_separation_is_rejected(self):
+        self.data[audit.NS + "abc_direct_pair"][3].append(audit.NS + "assumed_separation")
+        self.rejected("Missing dependency")
+
+    def test_assumed_dense_witness_is_rejected(self):
+        self.data[audit.NS + "abc_direct_case"][3].append(audit.NS + "assumed_dense_quotient")
+        self.rejected("Missing dependency")
+
+    def test_assumed_upper_bound_in_the_high_range_is_rejected(self):
+        self.data[audit.NS + "abc_direct_restricted"][3].append(audit.NS + "assumed_high_bound")
+        self.rejected("Missing dependency")
+
     def test_fold_period_is_supplied_for_all_small_moduli_and_units(self):
         src = " ".join((audit.HERE / "AbcFoldPeriod.lean").read_text().split())
         self.assertIn("∀ n x y, rc_count Q e o n → (¬ SameRow Q n o) → Within Q e o n m → "

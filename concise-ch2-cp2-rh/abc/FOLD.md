@@ -1,5 +1,7 @@
 # Two residue tests for repeated prime factors
 
+[The comparison at the original sum](DIRECT.md) also applies when the endpoints have no prescribed residues. Its restricted square test uses the transfer in this chapter.
+
 **Ordinary abc is open.** The [public laws](AbcFoldLaws.lean) prove three reductions and an exact way to read repetitions. The [last reduction](AbcFoldPrime.lean) uses only the primes of a root product and two comparisons of powers. The outstanding estimate is stated below.
 
 The [odd-power calculation](ODD-LIFT.md) left sums without a sufficiently high power representation. Here we first transform **every** positive coprime sum. Choosing a degree and a cutoff is part of the question. The datum supplies the operations, the transformed sum and the comparisons at those choices. No preference for a particular degree is attributed to the datum.
