@@ -58,9 +58,9 @@ theorem abc_images (w : rw_marked Q e o f M D P) : AbcImages Q e o := by
     fun _ => abc_reaches_iff w point ia ib ic,fun _ => abc_reaches_least w point ia ib ic,
     fun _ => abc_reaches_at w point ia ib ic⟩
 
-/-- The same motion works for either choice of turn. Every bounded
-    selection has a witness. The two unrestricted statements below are
-    identifications, with no assertion that a global witness exists. -/
+/-- For each count, every permitted turn admits a paired motion.
+    The motion can vary. Its output row is always the square plus the unit.
+    Every cutoff has a witness. The last two equivalences leave uniform existence open. -/
 def AbcResult (Q : X → X → Prop) (e o : X) : Prop :=
   AbcImages Q e o ∧ (∃ i, Turn Q e o i) ∧
   (∀ x, rc_count Q e o x → ∃ a, rc_count Q e o a ∧ am_mul Q e o x x a) ∧
