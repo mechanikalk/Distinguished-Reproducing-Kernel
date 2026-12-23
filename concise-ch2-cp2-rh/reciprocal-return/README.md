@@ -1,5 +1,9 @@
 # The reciprocal return and the arithmetic weights
 
+The [first-reader guide](../../v2/output/datum-return-review.md) explains the
+datum and gives a worked example. The [review packet](../../v2/output/datum-return-review.zip)
+includes the sources needed to check the saved records offline.
+
 For each positive input $n$, the arithmetic graph has a unique view that
 takes every parent to its first successor. This is exactly the test $T$
 for which the return at $n$ gives $Q$. Even if the two successors are left
@@ -53,16 +57,16 @@ as the repeated witness, the resulting scalar is $h=u^2$.
 Let $t$ be a parent and $x,y$ its two successors. The predecessor $p$
 satisfies $p+e=n$. Conservation and the predecessor comparison give
 
-$
+$$
 x+y=t,\qquad px=y,\qquad nx=(p+e)x=t .
-$
+$$
 
-This calculation does not use the starting weight. Since $U$ acts twice
-by multiplication by $n$, and admissible views commute, every test $S$
+This calculation does not use the starting weight. The composed action
+$U^2$ acts by multiplication by $n$. Admissible views commute, so every test $S$
 satisfies
-$
+$$
 S(t,a)\ \Longleftrightarrow\ (USU)(x,a).
-$
+$$
 If $S(t,\cdot)$ and $Q(x,\cdot)$ share even one positive entry, then
 $USU$ and $Q$ share it at row $x$ and hence agree everywhere. Conversely,
 $USU=Q$ gives agreement on the entire child row. At a blank child every
@@ -100,9 +104,12 @@ $h_1=1$ and $h_{n+1}=(1-v)^2 h_n$.
 ## What determines the graph
 
 At fixed $n$, put $b=1-u$. Reading the two complementary rows against the
-same probe with sum $t$ gives children $ut$ and $bt$. Conversely these
-children admit a common probe. Equivalently, their sum is $t$ and the second
-is $n-1$ times the first. Induction on the two counts gives $u^k b^j h$
+same probe with sum $t$ gives children $ut$ and $bt$. Conversely, for
+a split parent $t$, these children admit a common probe precisely when
+$t$ lies on the scalar axis. This holds for the arithmetic graph.
+See [RRProbeSplit](RRProbeSplit.lean#L65). The split equations say that
+the children sum to $t$ and the second is $n-1$ times the first.
+Induction on the two counts gives $u^k b^j h$
 for any starting row $h$. When $h=u^2$, the resulting graph agrees with
 the compact-table weights at the diagonal entry $(1+n^2)^3$.
 
