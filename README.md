@@ -1,5 +1,7 @@
 # Distinguished Reproducing Kernel
 
+For the compact-dual Lean proofs, start with [the datum and six proof packages](concise-ch2-cp2-rh/README.md). [Arrow of time](concise-ch2-cp2-rh/arrow-of-time/README.md) covers stage order and kernel reconstruction.
+
 Current manuscript copies were integrated on September 12, 2026. See the
 [updated manuscript index](docs/updated-manuscripts-2026-09-12.md) for the DRK
 foundation, extended FPL, preserved 14-page FPL and standalone Casimir paper.

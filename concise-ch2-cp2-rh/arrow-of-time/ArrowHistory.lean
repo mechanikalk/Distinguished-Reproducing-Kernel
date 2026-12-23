@@ -325,7 +325,7 @@ def RetentionAfter (Q : X → X → Prop) (e o : X) (K L : X → X → X → Pro
     (∀ i j W', F i W' → IntrinsicSum Q i e j →
       F j (RetainedRows Q e o K L W')) → F n V'
 
-/-- All labels seen at some recovered count from the blank. -/
+/-- Union for blank-start retention. thermal_pair_union identifies it with the union for unit-start replacement. -/
 def ReachedRows (Q : X → X → Prop) (e o : X) (K L : X → X → X → Prop) (z : X) : Prop :=
   ∃ n V', RetentionAfter Q e o K L (SameRow Q o) n V' ∧ V' z
 

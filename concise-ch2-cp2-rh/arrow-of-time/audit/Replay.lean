@@ -8,6 +8,8 @@ namespace ModularAudit
 open Lean
 set_option maxHeartbeats 0
 set_option maxRecDepth 16000
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
 
 /- The elaborator normalizes private names from different modules to
 the same short name. Submit directly to the type-checking kernel with
@@ -174,8 +176,33 @@ run_cmd do
   IO.println "No extra host foundations, native arithmetic or field model in the general arguments."
   let (_,generalExtra) ← replay general
   IO.println s!"General proof replay passed ({general.size} declarations and {generalExtra} extra recursors)."
-  let (_,generated) ← replay input
+  let (checked,generated) ← replay input
   IO.println s!"Replay with both closed witnesses passed ({input.size} declarations and {generated} extra recursors)."
   IO.println "Both replays started empty with zero trust. No axioms, placeholders, unsafe terms or quotients."
+
+  -- A valid replay must reject a replacement of either proof by Prop.
+  for n in entries do
+    let some (.thmInfo th) := input[n]? | throwError s!"Missing theorem {n}"
+    let bad := Declaration.thmDecl {th with name := `ModularAudit.invalid, value := mkSort .zero}
+    match checked.toKernelEnv.addDeclCore 0 bad none with
+    | .ok _ => throwError s!"Accepted damaged proof for {n}"
+    | .error _ => IO.println s!"Rejected a damaged proof for {n.getString!}."
+
+  -- Only this package's ledger is new. The checked predecessor ledger
+  -- supplies the other signatures and bodies for offline inspection.
+  let mut rows := #[]
+  for n in localNames.toList.toArray.qsort Name.lt do
+    let c := input[n]!
+    let statement ← liftTermElabM do
+      withOptions (fun opt => opt.setBool `pp.proofs true) do
+        return (← Meta.ppExpr c.type).pretty 110
+    let mut body := ""
+    if let .defnInfo d := c then
+      body ← liftTermElabM do return (← Meta.ppExpr d.value).pretty 110
+    if statement.contains '⋯' || body.contains '⋯' then throwError s!"Elided local term {n}"
+    let deps := c.getUsedConstantsAsSet.toList.toArray.qsort Name.lt
+    rows := rows.push (Json.arr #[toJson n.toString, toJson (kindOf c), toJson statement,
+      toJson (deps.map Name.toString), toJson body])
+  IO.FS.writeFile "local.json" (Json.arr rows).compress
 
 end ModularAudit

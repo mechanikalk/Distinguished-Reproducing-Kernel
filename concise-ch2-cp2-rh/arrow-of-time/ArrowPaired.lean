@@ -341,7 +341,7 @@ theorem thermal_pair_blank (w : rw_marked Q e o f M D P) (ee : Q e e)
   exact .inl ⟨x,y,.inr ⟨u,v,mu,sphere v vv,vx⟩,.inr ⟨u,t,mu,sphere t tt,ty⟩,
     (kc _ _ _).mpr ((ac_move w am_refl am_refl oz).1 ((kc _ _ _).mp xy))⟩
 
-/-- Iterate just the two matched tables, starting with the unit. -/
+/-- Unit-start replacement. The successor clause uses PairedOutputs alone. See thermal_pair_keep for retention. -/
 def PairedAfter (Q : X → X → Prop) (e o : X) (K L : X → X → X → Prop)
     (n : X) (V' : X → Prop) : Prop :=
   ∀ F : X → (X → Prop) → Prop,

@@ -24,7 +24,7 @@ def thermal_rebuild_trace (F : (X → Prop) → X → Prop) (H : X → Prop) (x 
 def thermal_rebuild_contact (T : X → X → X → Prop) (x y : X) : Prop :=
   ∃ b, T x y b ∧ ∀ z, T b b z → ∀ a, T a a z
 
-/-- Every emission has at most two sources, even on the matched side.
+/-- One pair suffices to force an output. Different pairs may force the same output.
 This proves the relation keeps exactly the generated part of the operator. -/
 theorem thermal_rebuild_context (Q : X → X → Prop) (e o : X) (K L : X → X → X → Prop)
     (H U : X → Prop) (z : X) :
@@ -309,28 +309,35 @@ theorem thermal_rebuild_from_datum (given : (∃ x y, Q x y) ∧
     let R := ContactLevel (thermal_rebuild_contact T)
     let G := fun x y z => H x ∧ H y ∧ T x y z
     let result :=
+      -- The two constructions have the same union. The output support of T is exactly H.
       (∀ z, H z ↔ ∃ n U, PairedAfter Q e o K L n U ∧ U z) ∧
       (∀ z, H z ↔ ∃ x y, T x y z) ∧
       (∀ U z, (H z ∧ F U z) ↔ ∃ x y, U x ∧ U y ∧ T x y z) ∧
       (∀ n U, PairedAfter Q e o K L n U →
         ∀ z, F U z ↔ ∃ x y, U x ∧ U y ∧ T x y z) ∧
+      -- Recognize the unit, the blank and compact contact by the pattern of incidences.
       (∀ i, (∀ a, T a a i) ↔ SameRow Q e i) ∧
       (∀ b, ((∃ x y, T x y b) ∧ ∀ z, T b b z → ∀ a, T a a z) ↔ SameRow Q o b) ∧
       Equivalent (thermal_rebuild_contact T) (Links K) ∧
+      -- Normalize contact to recover Q, then recover every cell of both tables.
       Equivalent Q R ∧
       (∀ x y z, K x y z ↔ ∃ i, (∀ a, T a a i) ∧ PathCompact R i x y z) ∧
       (∀ x y z, L x y z ↔ ∃ i, (∀ a, T a a i) ∧ PathPartner R i x y z) ∧
+      -- Check the original three datum clauses again on the reconstructed relation R.
       ((∃ x y, R x y) ∧
         (∀ x k t, R k t ↔ ∃ o d z, Origin R o ∧
           ActiveLink R x k d o ∧ ActiveLink R d o x z ∧ R t z) ∧
         (∀ e x, R e e → Contact.A R e x → ∃ T, (SameViews R T ∨ ∀ i j, ¬ T i j) ∧
           ∀ S, SameViews R S → ∀ a, Contact.A R e a →
             (S x a ↔ ReadThrough R T (ReadThrough R S T) e a))) ∧
+      -- Compare indistinguishability of inputs before and after reconstruction.
       (∀ x y, SameRow Q x y ↔ ∀ u z, T x u z ↔ T y u z) ∧
+      -- With inputs also confined to H, G recovers compact contact on H.
       ((∀ x y z, G x y z ↔ H x ∧ H y ∧
         ∀ U : X → Prop, (∀ t, U t → H t) → U x → U y → F U z) ∧
       (∀ x y, (H x ∧ H y ∧ Links K x y) ↔
         ∃ b, G x y b ∧ ∀ z, G b b z → ∀ a, (∃ i, G a a i) → G a a z)) ∧
+      -- Allow any total correspondence in both directions preserving the observed triples.
       (∀ (Y : Type) (V : Y → Y → Y → Prop) (J : X → Y → Prop),
         (∀ x, ∃ u, J x u) → (∀ u, ∃ x, J x u) → ir_carry J T V →
         let S := ContactLevel (thermal_rebuild_contact V)

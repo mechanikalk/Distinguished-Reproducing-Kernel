@@ -86,8 +86,8 @@ theorem thermal_paired_cut (w : rw_marked Q e o f M D P)
   refine ⟨fun _ start next => next a b B (earlier _ start next) ab,?_⟩
   exact (ih a B earlier).imp (thermal_pair_map Q e o K L) (thermal_pair_map Q e o K L)
 
-/-- Starting with exactly the three clauses of polar_select, compare
-    successive peaks with reading the new peak in the unit column. -/
+/-- Order the generated stages by new answers and recover the immediate successor.
+    Compare the next two peaks with the output from the unit column. -/
 theorem thermal_feedback_from_datum (given : (∃ x y, Q x y) ∧
     (∀ x k t, Q k t ↔ ∃ o d z, Origin Q o ∧
       ActiveLink Q x k d o ∧ ActiveLink Q d o x z ∧ Q t z) ∧
@@ -98,17 +98,21 @@ theorem thermal_feedback_from_datum (given : (∃ x y, Q x y) ∧
     Origin Q o ∧ rax_solution Q e K L ∧
     let F := PairedOutputs Q e o K L
     let H := ReachedRows Q e o K L
+    -- H contains the unit and is the least nonempty collection closed under F.
     H e ∧ (∀ z, F H z ↔ H z) ∧
     (∀ A : X → Prop, (∃ x, A x) → (∀ z, F A z → A z) → ∀ z, H z → A z) ∧
     (∀ n, rc_count Q e o n → ∃ U, PairedAfter Q e o K L n U) ∧
+    -- Hide the two stage indices. An answer means some row passes this test.
     (let answers := fun (U : X → Prop) t => ∃ a, U a ∧ LabelMate K L e a t
      ∀ U V, (∃ n, PairedAfter Q e o K L n U) → (∃ j, PairedAfter Q e o K L j V) →
       ((∀ z, U z → V z) ∨ (∀ z, V z → U z)) ∧
       ((∃ z, V z ∧ ¬ U z) ↔ ∀ z, F U z → V z) ∧
       ((∃ z, V z ∧ ¬ U z) ↔ ∃ t, answers V t ∧ ¬ answers U t) ∧
+      -- The immediate successor is the least stage exhibiting a new row.
       ((∀ z, F U z ↔ V z) ↔ (∃ z, V z ∧ ¬ U z) ∧
         ∀ B, (∃ k, PairedAfter Q e o K L k B) →
           (∃ z, B z ∧ ¬ U z) → ∀ z, V z → B z)) ∧
+    -- The next peak is fresh even up to row agreement. Both faces attain it.
     ∀ n U, PairedAfter Q e o K L n U →
       let V := F U
       let W := F V
@@ -117,6 +121,7 @@ theorem thermal_feedback_from_datum (given : (∃ x y, Q x y) ∧
         (∃ y, MatchedRows Q e o K L U y ∧ L y y d) ∧
         ac_shift Q e o r d ∧ am_mul Q e o d d s ∧
         RadiusPeak Q e o V d s ∧ ro_less Q e o r s ∧ (∀ z, U z → ¬ SameRow Q d z) ∧
+        -- One step later, compare the unit column and diagonal at the same new input.
         ∃ a b t, K d e a ∧ ac_shift Q e o d a ∧ W a ∧
           K d d b ∧ ac_shift Q e o s b ∧ (∃ y, MatchedRows Q e o K L V y ∧ L y y b) ∧
           am_mul Q e o b b t ∧ RadiusPeak Q e o W b t ∧ ro_less Q e o s t ∧
