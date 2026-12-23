@@ -1,4 +1,4 @@
-"""Recheck both results with the shared project guard. Run python3 -B check.py."""
+"""Recheck the four general results and their witnesses with the shared project guard. Run python3 -B check.py."""
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -26,20 +26,39 @@ PROOFS = {
     "ArrowPaired": "ArrowHistory",
     "ThermalFeedbackComparison": "ArrowPaired",
     "ThermalReconstruction": "ArrowPaired",
+    "SightViews": "ArrowGeometry",
+    "SightCollision": "ArrowGeometry",
+    "SightFacts": "ArrowGeometry",
+    "SightLoss": "SightCollision SightFacts",
+    "SightReturn": "SightViews SightLoss",
+    "ThermalException": "ThermalReconstruction",
+    "ThermalSight": "ThermalFeedbackComparison SightReturn",
+    "ThermalSymmetry": "ThermalFeedbackComparison",
+    "ThermalObservability": "ThermalSight ThermalSymmetry ThermalException",
 }
 
 
 NS = ("Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction."
       "Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH.")
-# Printed full types from the independently checked results at 44fe2df4b.
+# Preserve the full statement hashes from 44fe2df4b and 9fc26aff1.
+WITNESSES = {
+    "thermal_feedback_witness": "thermal_feedback_from_datum",
+    "thermal_rebuild_witness": "thermal_rebuild_from_datum",
+    "sight_model": "sight_return",
+    "thermal_sight_witness": "thermal_sight_from_datum",
+}
 STATEMENTS = {
     "thermal_feedback_from_datum": "72905fc06d17256cc32832da12a7d023c615a91e2cb7cdb055e386a41e48ca91",
     "thermal_feedback_witness": "d2a5d077aa698e789893ec67d1c5c0b13adb62ba6b8ac40da09571c2ca58afb3",
     "thermal_rebuild_from_datum": "95bf218df6dcf7d50c2776c003ad0bf6a6037054d8a72e58ef2d41de169027ac",
     "thermal_rebuild_witness": "631faf54017fb10b5ab496f9650f66f1eefb6fd9e7430e93348f15819ccc7daa",
+    "sight_return": "8367f7c63b25db1bb0733d3299c3167080425216c25b38a3ed5be14a13e090aa",
+    "sight_model": "8e86160060ec84bb340f16557fab46a246f3464bfe3068dd03890b3da3f09805",
+    "thermal_sight_from_datum": "337d59d184ca71454cc8ccd87efc04c08d27eb7605a2067030d91ff94ae1ca1b",
+    "thermal_sight_witness": "82cf70dd220af3191f7f10a3180c9f707886a0290a796689d6c73c9b9a6990f3",
 }
 BASE_LEDGER = "e62848a4eb20e855fcd2f147e3690056e641ffd6b40e601649a0026c1aeb0250"
-LOCAL_LEDGER = "3c432e3dc288251c32c6e4d887385aee0b48e573f4d6f6649d68d10ba9742057"
+LOCAL_LEDGER = "1cc996bd16d3f4bb9f0882ca8966270b77f9ebe641838eab7c53ef0f65aec797"
 
 
 def require(condition, message):
@@ -54,7 +73,7 @@ def files(root):
     for name, dependency in PROOFS.items():
         text = (root / (name + ".lean")).read_text()
         imports = re.findall(r"^\s*import[ \t]+([^\n]+)$", text, re.M)
-        require(imports == [dependency], "Changed imports in " + name)
+        require(imports == dependency.split(), "Changed imports in " + name)
     return {p: sha256((root / p).read_bytes()).hexdigest() for p in sorted(paths)}
 
 
@@ -83,19 +102,24 @@ def validate(data, local):
                 "Changed full statement of " + short)
         deps = set(reachable(data, name))
         used.update(deps)
-        if short.endswith("_witness"):
-            main = NS + short.removesuffix("_witness") + "_from_datum"
+        if short in WITNESSES:
+            main = NS + WITNESSES[short]
             require({main, NS + "polar_closed", NS + "polar_recover"} <= deps,
                     "Missing witness supplier for " + short)
         else:
             require(original <= deps, "Missing selection dependency in " + short)
             general.update(deps)
+        if short == "thermal_sight_from_datum":
+            bridge = {"sight_loss", "sight_readback", "thermal_sight_stage",
+                      "thermal_exception_reach", "thermal_rebuild_detect",
+                      "thermal_stage_symmetry", "thermal_stage_order", "thermal_stage_mate"}
+            require({NS + item for item in bridge} <= deps, "Missing link to the exceptional case")
     require(local <= used, "Unused local declarations")
     require(all(n.startswith(("Concise.", "Contact.")) and data[n][1] in ("theorem", "definition")
                 for n in general - original), "Additional host dependency")
     require(not any(n.startswith("Concise.FieldModel.") for n in general) and
             NS + "polar_closed" not in general, "Model in a general proof")
-    require((len(general), len(used)) == (3510, 6746), "Unexpected proof closure")
+    require((len(general), len(used)) == (3564, 6802), "Unexpected proof closure")
     return {n: data[n] for n in used}
 
 
@@ -196,7 +220,7 @@ def main():
     elif args.why:
         why(data, *args.why)
     else:
-        print("Saved checks passed for four full statements and 6,746 declarations.", flush=True)
+        print("Saved checks passed for eight full statements and 6,802 declarations.", flush=True)
         if not args.saved:
             replay()
 

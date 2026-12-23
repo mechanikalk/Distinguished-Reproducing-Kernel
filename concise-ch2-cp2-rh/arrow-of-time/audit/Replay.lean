@@ -1,5 +1,4 @@
-import ThermalFeedbackComparison
-import ThermalReconstruction
+import ThermalObservability
 import Lean.PrettyPrinter
 
 /- This driver is deliberately outside the proof library. Only the
@@ -122,8 +121,10 @@ open Elab Command in
 run_cmd do
   let src ← getEnv
   let scope := `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH
-  let entries := [scope ++ `thermal_feedback_from_datum, scope ++ `thermal_rebuild_from_datum]
-  let examples := [scope ++ `thermal_feedback_witness, scope ++ `thermal_rebuild_witness]
+  let entries := [scope ++ `thermal_feedback_from_datum, scope ++ `thermal_rebuild_from_datum,
+    scope ++ `sight_return, scope ++ `thermal_sight_from_datum]
+  let examples := [scope ++ `thermal_feedback_witness, scope ++ `thermal_rebuild_witness,
+    scope ++ `sight_model, scope ++ `thermal_sight_witness]
   let goal := scope ++ `polar_select
   let original ← collect src [goal]
   let general ← collect src entries
@@ -154,7 +155,8 @@ run_cmd do
       throwError s!"Model or native arithmetic in general argument {n}"
 
   let files := [`ArrowGeometry, `ArrowMeasurements, `ArrowHistory, `ArrowPaired,
-    `ThermalFeedbackComparison, `ThermalReconstruction]
+    `ThermalFeedbackComparison, `ThermalReconstruction, `SightViews, `SightCollision, `SightFacts,
+    `SightLoss, `SightReturn, `ThermalException, `ThermalSight, `ThermalSymmetry, `ThermalObservability]
   let mut localNames : NameSet := {}
   for file in files do
     let some idx := src.header.moduleNames.idxOf? file | throwError s!"Absent module {file}"
@@ -177,10 +179,10 @@ run_cmd do
   let (_,generalExtra) ← replay general
   IO.println s!"General proof replay passed ({general.size} declarations and {generalExtra} extra recursors)."
   let (checked,generated) ← replay input
-  IO.println s!"Replay with both closed witnesses passed ({input.size} declarations and {generated} extra recursors)."
+  IO.println s!"Replay with all closed witnesses passed ({input.size} declarations and {generated} extra recursors)."
   IO.println "Both replays started empty with zero trust. No axioms, placeholders, unsafe terms or quotients."
 
-  -- A valid replay must reject a replacement of either proof by Prop.
+  -- A valid replay must reject a replacement of each proof by Prop.
   for n in entries do
     let some (.thmInfo th) := input[n]? | throwError s!"Missing theorem {n}"
     let bad := Declaration.thmDecl {th with name := `ModularAudit.invalid, value := mkSort .zero}

@@ -69,6 +69,25 @@ class ReviewTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Changed imports"):
                 check.files(root)
 
+    def test_joint_proof_needs_both_paths(self):
+        goal = check.NS + "thermal_sight_from_datum"
+        # Keep the printed conclusion intact and remove one proof dependency at a time.
+        for short in ("thermal_exception_reach", "thermal_sight_stage", "thermal_stage_symmetry"):
+            with self.subTest(short=short):
+                deps = self.data[goal][3].copy()
+                deps.remove(check.NS + short)
+                with self.assertRaisesRegex(ValueError, "Missing link to the exceptional case"):
+                    check.validate(self.altered(goal, 3, deps), self.local)
+
+    def test_all_witnesses_are_separate(self):
+        for witness, theorem in check.WITNESSES.items():
+            with self.subTest(theorem=theorem):
+                model = check.NS + "polar_closed"
+                self.assertNotIn(model, check.reachable(self.data, check.NS + theorem))
+                direct = self.data[check.NS + witness][3]
+                self.assertIn(check.NS + theorem, direct)
+                self.assertIn(model, direct)
+
     def test_readback(self):
         self.assertIn("PairedOutputs", self.bodies[check.resolve(self.data, "PairedAfter")])
         self.assertIn("IntrinsicSum", self.bodies[check.resolve(self.data, "ContactLevel")])

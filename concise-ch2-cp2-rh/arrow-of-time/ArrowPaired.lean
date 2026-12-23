@@ -113,12 +113,12 @@ theorem thermal_pair_sphere (w : rw_marked Q e o f M D P)
 
 /-- Halve the second sixth root v. The two shifts A=1−v/2 and C=A*
     satisfy C=vA. Their product is three times the squared radius of v/2. -/
-theorem thermal_pair_shift (w : rw_marked Q e o f M D P) :
+theorem thermal_pair_shift_full (w : rw_marked Q e o f M D P) :
     ∃ p a t A C m v n, Aligned Q e p ∧ ap_value Q e o p p a ∧
       IntrinsicSum Q a a t ∧ IntrinsicSum Q t t e ∧ IntrinsicSum Q t a m ∧
       ro_positive Q e o m ∧ IntrinsicSum Q A p e ∧ am_star Q e o A C ∧
       am_mul Q e o A C m ∧ am_mul Q e o v A C ∧
-      IntrinsicSum Q e n o ∧ hs_cube Q e o v n := by
+      IntrinsicSum Q p p v ∧ IntrinsicSum Q e n o ∧ hs_cube Q e o v n := by
   have g := an_group w
   obtain ⟨u,v,pair⟩ := sixth_pair w
   obtain ⟨n,neg⟩ := g.reversible.onto e o
@@ -173,7 +173,19 @@ theorem thermal_pair_shift (w : rw_marked Q e o f M D P) :
     exact nv (am_trans (am_rev ((rc_add_zero w z).mp pp)) z)
   have pos : ro_positive Q e o a := ⟨ro_diag w diag,fun z => np ((ah_anisotropic w diag).mp z)⟩
   exact ⟨p,a,t,A,C,m,v,n,rp,diag,aa,tt,ta,
-    ro_rise w (ro_add w pos.1 pos.1 aa) pos ta,Ap,ac,norm,scaled,neg,cv⟩
+    ro_rise w (ro_add w pos.1 pos.1 aa) pos ta,Ap,ac,norm,scaled,pp,neg,cv⟩
+
+/-- The original inverse-shift construction uses only the two radii.
+    The exceptional output also needs the half-root identity above. -/
+theorem thermal_pair_shift (w : rw_marked Q e o f M D P) :
+    ∃ p a t A C m v n, Aligned Q e p ∧ ap_value Q e o p p a ∧
+      IntrinsicSum Q a a t ∧ IntrinsicSum Q t t e ∧ IntrinsicSum Q t a m ∧
+      ro_positive Q e o m ∧ IntrinsicSum Q A p e ∧ am_star Q e o A C ∧
+      am_mul Q e o A C m ∧ am_mul Q e o v A C ∧
+      IntrinsicSum Q e n o ∧ hs_cube Q e o v n := by
+  obtain ⟨p,a,t,A,C,m,v,n,rp,diag,aa,tt,ta,pm,Ap,ac,norm,scaled,_,neg,cv⟩ :=
+    thermal_pair_shift_full w
+  exact ⟨p,a,t,A,C,m,v,n,rp,diag,aa,tt,ta,pm,Ap,ac,norm,scaled,neg,cv⟩
 
 /-- Two partner cells can give labels whose compact pairing is −1.
     The squared sizes required of the two input pairings are 1/4 and 1/3. -/
