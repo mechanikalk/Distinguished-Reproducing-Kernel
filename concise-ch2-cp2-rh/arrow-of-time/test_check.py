@@ -81,6 +81,16 @@ class ReviewTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Missing link to the exceptional case"):
                     check.validate(self.altered(goal, 3, deps), self.local)
 
+    def test_first_occurrence_needs_absence_and_production(self):
+        goal = check.NS + "thermal_three_from_datum"
+        for short in ("thermal_second_no_blank", "thermal_pair_blank", "thermal_sight_stage",
+                      "thermal_exception_reach"):
+            with self.subTest(short=short):
+                deps = self.data[goal][3].copy()
+                deps.remove(check.NS + short)
+                with self.assertRaisesRegex(ValueError, "Missing first-occurrence proof"):
+                    check.validate(self.altered(goal, 3, deps), self.local)
+
     def test_all_witnesses_are_separate(self):
         for witness, theorem in check.WITNESSES.items():
             with self.subTest(theorem=theorem):

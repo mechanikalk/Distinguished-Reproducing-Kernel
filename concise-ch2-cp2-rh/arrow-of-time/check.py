@@ -1,4 +1,4 @@
-"""Recheck the four general results and their witnesses with the shared project guard. Run python3 -B check.py."""
+"""Recheck the five general results and their witnesses with the shared project guard. Run python3 -B check.py."""
 from hashlib import file_digest, sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -35,18 +35,20 @@ PROOFS = {
     "ThermalSight": "ThermalFeedbackComparison SightReturn",
     "ThermalSymmetry": "ThermalFeedbackComparison",
     "ThermalObservability": "ThermalSight ThermalSymmetry ThermalException",
+    "ThermalThree": "ThermalObservability",
 }
 
 
 NS = ("Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction."
       "Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH.")
-# Pair the four general results with their closed witnesses.
+# Pair the five general results with their closed witnesses.
 # STATEMENTS hashes their complete printed types in this package.
 WITNESSES = {
     "thermal_feedback_witness": "thermal_feedback_from_datum",
     "thermal_rebuild_witness": "thermal_rebuild_from_datum",
     "sight_model": "sight_return",
     "thermal_sight_witness": "thermal_sight_from_datum",
+    "thermal_three_witness": "thermal_three_from_datum",
 }
 STATEMENTS = {
     "thermal_feedback_from_datum": "72905fc06d17256cc32832da12a7d023c615a91e2cb7cdb055e386a41e48ca91",
@@ -57,12 +59,14 @@ STATEMENTS = {
     "sight_model": "8e86160060ec84bb340f16557fab46a246f3464bfe3068dd03890b3da3f09805",
     "thermal_sight_from_datum": "337d59d184ca71454cc8ccd87efc04c08d27eb7605a2067030d91ff94ae1ca1b",
     "thermal_sight_witness": "82cf70dd220af3191f7f10a3180c9f707886a0290a796689d6c73c9b9a6990f3",
+    "thermal_three_from_datum": "63b7ab094f195fdbcbb1dc6f07ceb5fe0ae3cc92c3b0767e43dfc8f3a171417c",
+    "thermal_three_witness": "f2795491ec9c72cc8f829e277a8eeaef5f4d9853ff35ca23b4a1de20ea4ec92f",
 }
 # Digest of the sorted selection ledger at 4fe8bb34e, shared with abc-internal/check.py.
 SELECTION = "adb9fe4c2e12308887e485dead9cd3ae0c82e789a7ed72f0761b39c35de41219"
-MANIFEST = "d038c1c22c6672062f860bcac203544ff1da1fdeca44970a0f2c47884baee1e3"
+MANIFEST = "78de905bf874c0a115f133084a0cf40b00c3fe4f2d2cfadb84356a9abf6f1d43"
 BASE_LEDGER = "e62848a4eb20e855fcd2f147e3690056e641ffd6b40e601649a0026c1aeb0250"
-LOCAL_LEDGER = "220a63eafd626c8b6bd26fa8ba0e653b4e57da8b9363b656c20e8ae2660916f9"
+LOCAL_LEDGER = "6d9c53f31774aad3eae2046c03dd35936d0cbd9b4e2caaa2f8dc8979cdbd7e7c"
 
 
 def require(condition, message):
@@ -132,6 +136,18 @@ def validate(data, local, excluded=()):
                       "thermal_stage_symmetry", "thermal_stage_order", "thermal_stage_mate",
                       "thermal_stage_threshold", "thermal_sight_peak"}
             require({NS + item for item in bridge} <= deps, "Missing link to the exceptional case")
+        if short == "thermal_three_from_datum":
+            bridge = {"thermal_first_disk", "thermal_blank_product", "thermal_blank_lower",
+                      "thermal_blank_diameter", "thermal_blank_impossible", "thermal_second_no_blank",
+                      "thermal_pair_blank", "thermal_sight_stage", "thermal_exception_reach",
+                      "thermal_paired_cut"}
+            # The union theorem also uses thermal_pair_blank. Its indirect presence
+            # alone does not certify that this proof uses the third-stage production.
+            direct = {"thermal_second_no_blank", "thermal_pair_blank",
+                      "thermal_sight_stage", "thermal_exception_reach"}
+            require({NS + item for item in bridge} <= deps and
+                    {NS + item for item in direct} <= set(data[name][3]),
+                    "Missing first-occurrence proof")
     require(local <= used, "Unused local declarations")
     require(used.isdisjoint(excluded) and not any(n.startswith(NS + "InternalAbc.") for n in used),
             "Unrelated shared theorem in proof")
@@ -144,7 +160,7 @@ def validate(data, local, excluded=()):
     require(not any(n.startswith("Concise.FieldModel.") or n.split(".")[0] in
                     {"Nat", "OfNat", "HAdd", "HMul", "Add", "Mul"} for n in general) and
             NS + "polar_closed" not in general, "Model in a general proof")
-    require((len(general), len(used)) == (3565, 6803), "Unexpected proof closure")
+    require((len(general), len(used)) == (3578, 6817), "Unexpected proof closure")
     return {n: data[n] for n in used}
 
 

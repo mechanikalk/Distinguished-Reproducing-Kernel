@@ -1,4 +1,4 @@
-import ThermalObservability
+import ThermalThree
 import Lean.PrettyPrinter
 
 /- This driver is deliberately outside the proof library. Only the
@@ -122,9 +122,9 @@ run_cmd do
   let src ← getEnv
   let scope := `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH
   let entries := [scope ++ `thermal_feedback_from_datum, scope ++ `thermal_rebuild_from_datum,
-    scope ++ `sight_return, scope ++ `thermal_sight_from_datum]
+    scope ++ `sight_return, scope ++ `thermal_sight_from_datum, scope ++ `thermal_three_from_datum]
   let examples := [scope ++ `thermal_feedback_witness, scope ++ `thermal_rebuild_witness,
-    scope ++ `sight_model, scope ++ `thermal_sight_witness]
+    scope ++ `sight_model, scope ++ `thermal_sight_witness, scope ++ `thermal_three_witness]
   let goal := scope ++ `polar_select
   let original ← collect src [goal]
   let general ← collect src entries
@@ -156,7 +156,8 @@ run_cmd do
 
   let files := [`ArrowGeometry, `ArrowMeasurements, `ArrowHistory, `ArrowPaired,
     `ThermalFeedbackComparison, `ThermalReconstruction, `SightViews, `SightCollision, `SightFacts,
-    `SightLoss, `SightReturn, `ThermalException, `ThermalSight, `ThermalSymmetry, `ThermalObservability]
+    `SightLoss, `SightReturn, `ThermalException, `ThermalSight, `ThermalSymmetry, `ThermalObservability,
+    `ThermalThree]
   let mut localNames : NameSet := {}
   for file in files do
     let some idx := src.header.moduleNames.idxOf? file | throwError s!"Absent module {file}"
