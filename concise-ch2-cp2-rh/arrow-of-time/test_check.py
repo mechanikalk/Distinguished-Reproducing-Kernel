@@ -1,5 +1,6 @@
 """Offline regression tests. All mutations are in memory or in a temporary copy."""
 import json
+from unittest.mock import patch
 import gzip
 import shutil
 import tempfile
@@ -72,7 +73,8 @@ class ReviewTests(unittest.TestCase):
     def test_joint_proof_needs_both_paths(self):
         goal = check.NS + "thermal_sight_from_datum"
         # Keep the printed conclusion intact and remove one proof dependency at a time.
-        for short in ("thermal_exception_reach", "thermal_sight_stage", "thermal_stage_symmetry"):
+        for short in ("thermal_exception_reach", "thermal_sight_stage", "thermal_stage_symmetry",
+                      "thermal_stage_threshold"):
             with self.subTest(short=short):
                 deps = self.data[goal][3].copy()
                 deps.remove(check.NS + short)
@@ -87,6 +89,36 @@ class ReviewTests(unittest.TestCase):
                 direct = self.data[check.NS + witness][3]
                 self.assertIn(check.NS + theorem, direct)
                 self.assertIn(model, direct)
+
+    def test_selection_and_witness_kind(self):
+        for short in ("polar_select", "thermal_sight_witness", "thermal_stage_threshold"):
+            with self.subTest(short=short), self.assertRaisesRegex(
+                    ValueError, "Selection changed|Expected theorem|Unsupported declaration"):
+                check.validate(self.altered(check.NS + short, 1, "axiom"), self.local)
+
+    def test_printed_premise_survives_statement_repinning(self):
+        # A changed datum must still fail if a new full statement hash is supplied.
+        short = "thermal_sight_from_datum"
+        name = check.NS + short
+        altered = self.data[name][2].replace("∃ x y, Q x y", "∃ x y, Q y x", 1)
+        with patch.dict(check.STATEMENTS, {short: check.sha256(altered.encode()).hexdigest()}):
+            with self.assertRaisesRegex(ValueError, "Changed input"):
+                check.validate(self.altered(name, 2, altered), self.local)
+
+    def test_shared_project_exclusion(self):
+        with self.assertRaisesRegex(ValueError, "Unrelated shared theorem"):
+            check.validate(self.data, self.local, {check.NS + "polar_recover"})
+
+    def test_offline_shared_input_hashes(self):
+        for name in check.SUPPORT:
+            with self.subTest(name=name), patch.dict(check.SUPPORT, {name: "damaged"}):
+                with self.assertRaisesRegex(ValueError, "Unexpected shared dependency"):
+                    check.saved()
+
+    def test_manifest_must_be_pinned(self):
+        with patch.object(check, "MANIFEST", "damaged"):
+            with self.assertRaisesRegex(ValueError, "Source manifest changed"):
+                check.saved()
 
     def test_readback(self):
         self.assertIn("PairedOutputs", self.bodies[check.resolve(self.data, "PairedAfter")])

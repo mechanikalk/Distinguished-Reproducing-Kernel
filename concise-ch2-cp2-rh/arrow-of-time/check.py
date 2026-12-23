@@ -1,5 +1,5 @@
 """Recheck the four general results and their witnesses with the shared project guard. Run python3 -B check.py."""
-from hashlib import sha256
+from hashlib import file_digest, sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import argparse
@@ -40,7 +40,8 @@ PROOFS = {
 
 NS = ("Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction."
       "Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH.")
-# Preserve the full statement hashes from 44fe2df4b and 9fc26aff1.
+# Pair the four general results with their closed witnesses.
+# STATEMENTS hashes their complete printed types in this package.
 WITNESSES = {
     "thermal_feedback_witness": "thermal_feedback_from_datum",
     "thermal_rebuild_witness": "thermal_rebuild_from_datum",
@@ -57,8 +58,11 @@ STATEMENTS = {
     "thermal_sight_from_datum": "337d59d184ca71454cc8ccd87efc04c08d27eb7605a2067030d91ff94ae1ca1b",
     "thermal_sight_witness": "82cf70dd220af3191f7f10a3180c9f707886a0290a796689d6c73c9b9a6990f3",
 }
+# Digest of the sorted selection ledger at 4fe8bb34e, shared with abc-internal/check.py.
+SELECTION = "adb9fe4c2e12308887e485dead9cd3ae0c82e789a7ed72f0761b39c35de41219"
+MANIFEST = "d038c1c22c6672062f860bcac203544ff1da1fdeca44970a0f2c47884baee1e3"
 BASE_LEDGER = "e62848a4eb20e855fcd2f147e3690056e641ffd6b40e601649a0026c1aeb0250"
-LOCAL_LEDGER = "1cc996bd16d3f4bb9f0882ca8966270b77f9ebe641838eab7c53ef0f65aec797"
+LOCAL_LEDGER = "220a63eafd626c8b6bd26fa8ba0e653b4e57da8b9363b656c20e8ae2660916f9"
 
 
 def require(condition, message):
@@ -90,44 +94,78 @@ def reachable(data, root):
     return previous
 
 
-def validate(data, local):
+def printed_input(statement):
+    """Compare the entire printed prefix offline. Replay compares the three Lean domains."""
+    given, mark, _ = statement.partition(" →\n    (∃ e, Q e e)")
+    require(mark, "Missing end of the printed datum")
+    return given
+
+
+def validate(data, local, excluded=()):
     require(all("⋯" not in data[n][2] and "⋯" not in data[n][4] for n in local if n in data),
             "Elided local term")
     original = set(reachable(data, NS + "polar_select"))
-    require(len(original) == 3266 and original.isdisjoint(local), "Selection changed")
+    locked = json.dumps(sorted(data[n] for n in original), ensure_ascii=False, separators=(",", ":"))
+    require(len(original) == 3266 and original.isdisjoint(local) and
+            sha256(locked.encode()).hexdigest() == SELECTION, "Selection changed")
+    given = printed_input(data[NS + "polar_select"][2])
     general, used = set(), set()
     for short, expected in STATEMENTS.items():
         name = NS + short
-        require(name in local and sha256(data[name][2].encode()).hexdigest() == expected,
+        require(name in local and name in data and data[name][1] == "theorem", "Expected theorem " + short)
+        require(sha256(data[name][2].encode()).hexdigest() == expected,
                 "Changed full statement of " + short)
         deps = set(reachable(data, name))
         used.update(deps)
         if short in WITNESSES:
             main = NS + WITNESSES[short]
-            require({main, NS + "polar_closed", NS + "polar_recover"} <= deps,
+            require(data[name][2].startswith("∃ ") and
+                    {main, NS + "polar_closed", NS + "polar_recover"} <= set(data[name][3]),
                     "Missing witness supplier for " + short)
         else:
+            require(printed_input(data[name][2]) == given, "Changed input in " + short)
             require(original <= deps, "Missing selection dependency in " + short)
             general.update(deps)
         if short == "thermal_sight_from_datum":
             bridge = {"sight_loss", "sight_readback", "thermal_sight_stage",
                       "thermal_exception_reach", "thermal_rebuild_detect",
-                      "thermal_stage_symmetry", "thermal_stage_order", "thermal_stage_mate"}
+                      "thermal_stage_symmetry", "thermal_stage_order", "thermal_stage_mate",
+                      "thermal_stage_threshold", "thermal_sight_peak"}
             require({NS + item for item in bridge} <= deps, "Missing link to the exceptional case")
     require(local <= used, "Unused local declarations")
+    require(used.isdisjoint(excluded) and not any(n.startswith(NS + "InternalAbc.") for n in used),
+            "Unrelated shared theorem in proof")
+    allowed = {"theorem", "definition", "inductive", "constructor", "recursor"}
+    for n in used:
+        require(data[n][1] in allowed and n != "sorryAx" and not n.startswith(("Mathlib", "Drk")),
+                "Unsupported declaration " + n)
     require(all(n.startswith(("Concise.", "Contact.")) and data[n][1] in ("theorem", "definition")
                 for n in general - original), "Additional host dependency")
-    require(not any(n.startswith("Concise.FieldModel.") for n in general) and
+    require(not any(n.startswith("Concise.FieldModel.") or n.split(".")[0] in
+                    {"Nat", "OfNat", "HAdd", "HMul", "Add", "Mul"} for n in general) and
             NS + "polar_closed" not in general, "Model in a general proof")
-    require((len(general), len(used)) == (3564, 6802), "Unexpected proof closure")
+    require((len(general), len(used)) == (3565, 6803), "Unexpected proof closure")
     return {n: data[n] for n in used}
 
 
+def check_support(root):
+    for name, expected in SUPPORT.items():
+        with (root / name).open("rb") as handle:
+            require(file_digest(handle, "sha256").hexdigest() == expected, "Unexpected shared dependency " + name)
+
+
+def manifest():
+    raw = (HERE / "audit/files.json").read_bytes()
+    require(sha256(raw).hexdigest() == MANIFEST, "Source manifest changed")
+    return json.loads(raw)
+
+
 def saved():
-    require(files(HERE) == json.loads((HERE / "audit/files.json").read_text()), "Source hash mismatch")
+    require(files(HERE) == manifest(), "Source hash mismatch")
+    check_support(SHARED)
     base = (SHARED / "support/ledger.json.gz").read_bytes()
     require(sha256(base).hexdigest() == BASE_LEDGER, "Shared ledger changed")
-    rows, _, _, bodies, _ = json.loads(gzip.decompress(base))
+    rows, _, _, bodies, excluded = json.loads(gzip.decompress(base))
     local = gzip.decompress((HERE / "audit/local.json.gz").read_bytes())
     require(sha256(local).hexdigest() == LOCAL_LEDGER, "Local ledger changed")
     added = json.loads(local)
@@ -135,7 +173,26 @@ def saved():
     require(len(data) == len(rows) + len(added), "Duplicate declarations")
     body = dict(bodies)
     body.update({r[0]: r[4] for r in added if r[4]})
-    return validate(data, {r[0] for r in added}), body
+    used = validate(data, {r[0] for r in added}, excluded)
+    return used, body
+
+
+def review(data):
+    """Summarize the actual recorded closures without starting Lean."""
+    baseline = set(reachable(data, NS + "polar_select"))
+    print("Recorded dependencies only. Use --replay for a fresh kernel check.")
+    print(f"polar_select   {len(baseline):,} declarations in the locked input proof")
+    print("Each printed input matches polar_select. Counts include transitive dependencies.")
+    general = set()
+    for witness, theorem in WITNESSES.items():
+        proof = set(reachable(data, NS + theorem))
+        example = set(reachable(data, NS + witness))
+        general.update(proof)
+        print(f"  {theorem:30} {len(proof):5,}   with {witness}  {len(example):,}")
+    print(f"Union of general proofs   {len(general):,} declarations")
+    print(f"With closed witnesses     {len(data):,} declarations")
+    print("The general proofs exclude native Nat arithmetic and the field model.")
+    print("No axiom, quotient or InternalAbc declaration is in the recorded dependencies.")
 
 
 def resolve(data, query):
@@ -180,9 +237,11 @@ def prepare(stage):
         else:
             target = "Basis.lean" if name == "audit/Load.lean" else Path(name).name
             (stage / target).write_bytes(data)
-    for name in [*PROOFS, "audit/Replay"]:
-        path = HERE / (name + ".lean")
-        (stage / path.name).write_bytes(path.read_bytes())
+    # Verify the actual bytes staged for compilation, even after the saved check.
+    for name, expected in manifest().items():
+        data = (HERE / name).read_bytes()
+        require(sha256(data).hexdigest() == expected, "Source changed before replay " + name)
+        (stage / Path(name).name).write_bytes(data)
 
 
 def replay():
@@ -211,16 +270,20 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--show", nargs="+", metavar="NAME", help="inspect declarations without Lean")
     mode.add_argument("--why", nargs=2, metavar=("FROM", "TO"), help="trace one dependency path")
+    mode.add_argument("--review", action="store_true", help="compare saved inputs and proof sizes")
     mode.add_argument("--saved", action="store_true", help="check recorded evidence only")
     mode.add_argument("--replay", action="store_true", help="also run guarded Lean (default)")
     args = parser.parse_args()
     data, bodies = saved()
-    if args.show:
+    if args.review:
+        review(data)
+    elif args.show:
         show(data, bodies, args.show)
     elif args.why:
         why(data, *args.why)
     else:
-        print("Saved checks passed for eight full statements and 6,802 declarations.", flush=True)
+        print(f"Saved checks passed for {len(STATEMENTS)} full statements and {len(data):,} declarations.",
+              flush=True)
         if not args.saved:
             replay()
 

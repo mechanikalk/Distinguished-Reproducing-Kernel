@@ -8,7 +8,7 @@ Start with a type $X$ and a relation $Q(x,y)$. Different positions may represent
 
 1. **An entry exists.** There are $x,y$ with $Q(x,y)$. A diagonal entry is proved later.
 2. **Entries return exactly.** For every $x,k,t$, the entry $Q(k,t)$ holds if and only if there are $o,d,z$ with a blank row at $o$, links from $(x,k)$ to $(d,o)$ and from $(d,o)$ to $(x,z)$, and $Q(t,z)$. [ActiveLink](particle-return/proof/InternalDirectionsAndRows.lean#L76-L84) tests agreement for **every binary predicate** invariant under the specified simultaneous projections.
-3. **Local readings return exactly.** At each self-related $e$ and each $x$ in its direction, one table $T$ must work for every view-equivalent table $S$ and every $a$ in that direction. The allowed $T$ has the same views as $Q$ or is empty. Reading through $T$ twice in the [specified order](particle-return/proof/InternalSelection.lean#L5773-L5775) must give back $S(x,a)$.
+3. **Local readings return exactly.** At each self-related $e$ and each $x$ in its direction, one table $T$ must work for every view-equivalent table $S$ and every $a$ in that direction. The allowed $T$ has the same views as $Q$ or is empty. Form the intermediate table by reading through $S$ into $T$. Reading through $T$ into that intermediate table at $(e,a)$ must [give back the entry](particle-return/proof/InternalSelection.lean#L5773-L5775) $S(x,a)$.
 
 [Directions and agreement](particle-return/proof/InternalDirectionsAndRows.lean#L10-L25) explain where the tests apply. [SameViews and ReadThrough](particle-return/proof/InternalDirectionsAndRows.lean#L65-L90) compare whole rows and columns and describe how an intermediate row is used. These quantifiers over predicates and tables are part of the input. A reviewer checking a proposed example must verify both exact returns, even when the relation is symmetric.
 
@@ -24,7 +24,7 @@ When a later proof introduces a frame or a marked origin, follow its calls to `p
 
 | Package and Lean entry | What the entry establishes | Scope to keep in view |
 | --- | --- | --- |
-| [Arrow of time](arrow-of-time/README.md) · [order](arrow-of-time/ThermalFeedbackComparison.lean#L91) · [reconstruction](arrow-of-time/ThermalReconstruction.lean#L298) · [exceptional pair](arrow-of-time/ThermalObservability.lean#L22) | The first new diagonal separates all scalar rows. The exceptional partner test detects the second stage and all later ones. The same subgroup of global kernel actions stabilizes every stage. | Order concerns the specified iteration. Full recovery tests every original pair, even when the outputs are restricted to reached rows. |
+| [Arrow of time](arrow-of-time/README.md) · [order](arrow-of-time/ThermalFeedbackComparison.lean#L91) · [reconstruction](arrow-of-time/ThermalReconstruction.lean#L298) · [exceptional pair](arrow-of-time/ThermalObservability.lean#L22) | The unit and its first compact diagonal together distinguish all scalar rows. The exceptional partner test first succeeds at the second step. A global kernel action carrying any one stage into itself fixes every reached row up to row agreement. | Order concerns the specified iteration. Full recovery tests every original pair, even when the outputs are restricted to reached rows. |
 | [Particle return](particle-return/README.md) · [two frames](particle-return/proof/InternalSimultaneous.lean#L1963) | Two related frames test return throughout a family of frames and constrain six samples to two free coefficients. | The classification concerns couplings. Physical particle identification is separate. |
 | [Reciprocal return](reciprocal-return/README.md) · [arithmetic](reciprocal-return/RRDirect.lean#L115) · [either face](reciprocal-return/RRReturn.lean#L66) | The common successor and reproduction tests fix a reciprocal weight and relate it to the compact diagonal. | The comparison is internal to the recovered rows. |
 | [Adjoint return](adjoint-return/README.md) · [mixed action](adjoint-return/NativeMixed.lean#L62) | The paired actions preserve both tables and distinguish the two adjoint returns. | There is no identification here with classical zeta zeros. |
@@ -36,13 +36,13 @@ When a later proof introduces a frame or a marked origin, follow its calls to `p
 Run these **saved checks** from this directory. They inspect recorded proof information without launching Lean. The last command uses the historical selection Git object, as explained in the [return verification notes](verification/datum-return/README.md#verification).
 
 ```sh
-python3 -B arrow-of-time/check.py --saved
+python3 -B arrow-of-time/check.py --review
 python3 -B particle-return/check.py
 python3 -B abc-internal/check.py
 python3 -B odd-perfect-landau/check.py
 python3 -B verification/datum-return/check_returns.py
 ```
 
-For **kernel replay**, run the appropriate command with `--replay` instead of `--saved`, or add `--replay` to a command with no flag. Check each package's compiler and archive requirements first. Run one replay at a time. The particle package [locally replays the implications](particle-return/README.md#verification) and links its historical witness separately. [Arrow of time](arrow-of-time/README.md#check-the-proofs) replays its four general results first and then includes all four closed examples.
+For **kernel replay**, run the appropriate command with `--replay` instead of `--review`, or add `--replay` to a command with no flag. Check each package's compiler and archive requirements first. Run one replay at a time. The particle package [locally replays the implications](particle-return/README.md#verification) and links its historical witness separately. [Arrow of time](arrow-of-time/README.md#check-the-proofs) replays its four general results first and then includes all four closed examples.
 
 An empty axiom report concerns Lean declarations. The proofs remain checked in Lean type theory. The general arguments and the model used to demonstrate existence have different dependencies. In particular, the Arrow examples use native naturals while its general arguments do not.
