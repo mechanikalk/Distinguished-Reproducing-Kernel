@@ -74,7 +74,7 @@ theorem odd_first (w : rw_marked Q e o f M D₀ P)
     have eq := group.cancel (an_swap w ok) (an_swap w ny) am_refl
     exact (am_zero w bt).mp (group.cancel dx (zero _).2 eq)
   · intro vanish
-    exact (ag_rows w (am_rev ((rc_add_zero w ((am_zero w bt).mpr vanish)).mp dx))
+    exact (ag_rows w ((rc_add_zero w ((am_zero w bt).mpr vanish)).mp dx)
       am_refl am_refl).mp ny
 
 /-- All comparisons after an odd number of further applications of n.

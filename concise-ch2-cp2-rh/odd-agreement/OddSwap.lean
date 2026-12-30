@@ -124,10 +124,56 @@ theorem odd_start (w : rw_marked Q e o f M D₀ P)
   obtain ⟨dv,dg⟩ := odd_second w other bm dm zm
   exact ⟨u,h,v,t,⟨x,j,U,H,A,B,V,G,C,D,one,second_start w rz ra,legs,other,du,dh,dv,dg⟩,shape,nt⟩
 
+/-- The shape is necessary for every realization, not only a chosen
+    set of representatives for the columns. -/
+theorem odd_shape (w : rw_marked Q e o f M D₀ P)
+    (rz : Aligned Q e z) (nz : ¬ SameRow Q z o)
+    (rb : Aligned Q e b) (rc : Aligned Q e c) (rd : Aligned Q e d)
+    (ad : ¬ SameRow Q a d) (bc : ¬ SameRow Q b c)
+    (start : SwapStart Q e o z a b c d u h v) :
+    ∃ t, SwapShape Q e o z u h v t ∧ ¬ SameRow Q t o := by
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,one,_,legs,other,du,dh,dv,_⟩ := start
+  have group := an_group w
+  obtain ⟨m,bm⟩ := group.reversible.onto b c
+  obtain ⟨n,an⟩ := group.reversible.onto a d
+  have mm : ¬ SameRow Q m o := fun mo => bc ((rc_add_zero w mo).mp bm)
+  have nn : ¬ SameRow Q n o := fun no => ad ((rc_add_zero w no).mp an)
+  obtain ⟨_,dm,_⟩ := am_total w rd m
+  obtain ⟨r,zm,_⟩ := am_total w rz m
+  obtain ⟨t,rn,_⟩ := am_total w (am_closed w zm (az_diff_axis w rb rc bm)) n
+  have nr : ¬ SameRow Q r o := fun ro => ((am_zero w zm).mp ro).elim nz mm
+  have nt : ¬ SameRow Q t o := fun to' => ((am_zero w rn).mp to').elim nr nn
+  obtain ⟨_,_,_,_,_,_,_,_,two,three,four,rev,five,six⟩ := legs
+  obtain ⟨_,_,du',dh',vu,_,zv,ht⟩ := odd_flux w one two three four rev five six bm dm zm an rn
+  have vv := group.cancel (odd_second w other bm dm zm).1 dv am_refl
+  exact ⟨t,⟨(ag_rows w vv am_refl (group.cancel du' du am_refl)).mp vu,
+    _,am_move w zv am_refl vv am_refl,(ag_rows w (group.cancel dh' dh am_refl) am_refl am_refl).mp ht⟩,nt⟩
+
+/-- Require every odd continuation for every reading of the same swap. -/
+def OddComparison (Q : X → X → Prop) (e o z a b c d n : X) : Prop :=
+  ∀ u h v, SwapStart Q e o z a b c d u h v → OddTies Q e o z n u h v
+
+theorem odd_comparison (w : rw_marked Q e o f M D₀ P)
+    (rz : Aligned Q e z) (nz : ¬ SameRow Q z o)
+    (ra : Aligned Q e a) (rb : Aligned Q e b) (rc : Aligned Q e c) (rd : Aligned Q e d)
+    (ad : ¬ SameRow Q a d) (bc : ¬ SameRow Q b c)
+    (rn : Aligned Q e n) (ez : IntrinsicSum Q e z l) :
+    OddComparison Q e o z a b c d n ↔ IntrinsicSum Q n l o := by
+  constructor
+  · intro every
+    obtain ⟨_,_,_,_,start,shape,live⟩ := odd_start w rz nz ra rb rc rd ad bc
+    exact (odd_criterion w rn ez shape live).mp (every _ _ _ start)
+  · intro root u h v start
+    obtain ⟨_,shape,live⟩ := odd_shape w rz nz rb rc rd ad bc start
+    exact (odd_criterion w rn ez shape live).mpr root
+
 #print axioms odd_flux
 #print axioms SwapLeg
 #print axioms odd_leg
 #print axioms odd_second
 #print axioms SwapStart
 #print axioms odd_start
+#print axioms odd_shape
+#print axioms OddComparison
+#print axioms odd_comparison
 end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH

@@ -61,9 +61,20 @@ class Evidence(unittest.TestCase):
             "bzf_classify": common+"first second sum",
             "bzf_rank": common+"hj hl sum",
             "bzf_obstruction": common+"hj hl sum",
+            "bzf_covered": "w hA hB mask hp avoid cover hm mj jk kp",
+            "bzf_window": "w hA hB mask hp avoid cover two hm nm im mj jk kp",
+            "bzf_challenge": "w base",
             "bzf_core": "w", "bzf_joint": "w", "bzf_direct": "given", "bzf_return": "given",
         }.items():
             self.assertEqual([b[0] for b in self.args[NS+name] if b[1]], binders.split(), name)
+
+    def test_presentation_covers_prime(self):
+        self.data[NS+"BZfChallenge"][3].remove(NS+"BACovers")
+        self.rejected("Missing statement component")
+
+    def test_same_weight_restrictions(self):
+        self.data[NS+"BZfWindow"][3].remove(NS+"BZcMoment")
+        self.rejected("Missing statement component")
 
     def test_missing_nonzero(self):
         self.data[NS+"BZfSignal"][3].remove(audit.ROW)

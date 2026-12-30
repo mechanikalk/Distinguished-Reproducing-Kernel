@@ -141,6 +141,23 @@ def composite():
     print("One endpoint 24+32i at shift -5. Five-step traces 36,36 become 156,96 at seven.")
 
 
+def same_endpoint():
+    # Pin all four initial Gaussian marks and preserve the product, not just its norm.
+    a, b, c, d = (1, 1), (2, 1), (3, 0), (3, 2)
+    q, l, r = (2, 0), (1, 1), (1, -1)
+    assert endpoint((l, r)) == endpoint((r, l)) == q
+    bases = ((a, b, c, d), (a, c, b, d))
+    for tail, expected in [((q,), (166, 166)), ((q, q), (216, -664)),
+                           ((q, q, q), (-664, -664)), ((q,)*5, (2656, 2656)),
+                           ((l, r, q, r, l), (-4184, 1096))]:
+        paths = [w + tail for w in bases]
+        assert endpoint(paths[0]) == endpoint(paths[1])
+        if tail in [(q, q, q), (l, r, q, r, l)]:
+            assert endpoint(paths[0]) == (-72, 264)
+        assert tuple(at(trace(tuple(map(norm, w))), -5) for w in paths) == expected
+    print("At endpoint -72+264i, the seven-step traces are -664,-664 and the nine-step traces -4184,1096.")
+
+
 def refinement():
     # U is the scaled amplitude of RHColumns' first column from (1,1).
     # At z=−1−N the continuant has diagonal entries n−N.
@@ -161,7 +178,10 @@ def refinement():
             fine = c + (N,) + c[::-1]
             assert prod(coarse) == prod(fine) == N**3
             assert at(gap(left + coarse, right + coarse), z) == 0
+            # Refining a single slot may change the parity of the whole path.
+            single = at(gap(left + c, right + c), z)
             u, v = amplitude(c, N), amplitude(c[::-1], N)
+            assert single == z*4*(13*v-2*u) and single != 0
             l, r = amplitude(c[:-1], N), amplitude(c[:-1][::-1], N)
             assert (-1)**k*u > 0 and (-1)**k*v > 0 and l*v < 0 and r*u < 0
             value = -c[-1]*l*v - N*r*u
@@ -204,5 +224,6 @@ if __name__ == "__main__":
     all_orders()
     mixed_odd()
     composite()
+    same_endpoint()
     refinement()
     powers()

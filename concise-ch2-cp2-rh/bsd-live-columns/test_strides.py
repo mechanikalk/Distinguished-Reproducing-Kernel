@@ -1,6 +1,6 @@
 """Independent arithmetic checks on the original rows. No input to Lean."""
 from itertools import accumulate
-from math import gcd
+from math import gcd, lcm
 from pathlib import Path
 from runpy import run_path
 import unittest
@@ -80,6 +80,66 @@ class Strides(unittest.TestCase):
                             self.assertGreater(m,0)
         self.assertEqual(live,{(i,masked) for i in range(5) for masked in (True,False)
                                if i or not masked})
+
+    def test_covered_prime_family(self):
+        # One scaled equation across the whole interval. The mask depends
+        # on its upper endpoint. Both weight bounds hold for 2 ≤ m ≤ p-2.
+        factor = 1
+        for d in range(1,20):
+            factor *= d
+        curve = (0,8*factor**6)
+        h = general["omitted"](*curve)
+        self.assertNotEqual(h,0)
+        self.assertTrue(all(h%d == 0 for d in range(1,20)))
+        self.assertEqual(general["error"](*curve,-7*factor**2//4,13*factor**3//8),0)
+        first,second = layers(curve)[1:3]
+        for p in (5,7,11,13,17,19):
+            x,_,a = old["scans"](first[:p+1])
+            _,_,b = old["scans"](second[:p+1])
+            self.assertEqual((a[p],b[p],a[p]-b[p]),(p-1,p-2,1))
+            self.assertEqual(2*x,p*p+p)
+            for m in range(2,p-1):
+                self.assertLessEqual(m,b[p])
+                self.assertLessEqual(m*a[p],p*p)
+                self.assertGreater(m*x,p*p)
+
+    def test_prime_outside_the_actual_mask(self):
+        # A separate finite check. The covered-prime theorem cannot itself
+        # be applied here, because each scale stops one index earlier.
+        for p in general["PRIMES"]:
+            if not 5 <= p <= 53:
+                continue
+            factor = lcm(*range(1,p))
+            curve = (0,8*factor**6)
+            h = general["omitted"](*curve)
+            self.assertEqual(gcd(p,h),1)
+            self.assertTrue(all(h%d == 0 for d in range(1,p)))
+            first,second = layers(curve)[1:3]
+            x,_,a = old["scans"](first[:p+1])
+            _,_,b = old["scans"](second[:p+1])
+            self.assertEqual(a[p],general["count"](0,8,p)-2)
+            self.assertEqual(a[p]-b[p],1)
+            self.assertEqual(first[1:p],(1,)*(p-1))
+            self.assertEqual(2*x,p*p+p+2*(first[p]-1))
+            self.assertLessEqual(3,b[p])
+            self.assertLessEqual(3*a[p],p*p)
+            self.assertGreater(3*x,p*p)
+
+    def test_fixed_presentation(self):
+        curve = (0,8)
+        n, m, t = 83,17,95
+        self.assertEqual(gcd(n,general["omitted"](*curve)),1)
+        row,seen = old["SignedTotals"]().compare(curve,1,None,n,m,t,(-425,99113,82,81))
+        u = anchored(row,t)
+        self.assertEqual(seen[t][0],-528)
+        for p,expected,loss in [(5,[138,59,0],-157),(19,[65,0,0],-455)]:
+            self.assertEqual([stride(u,p**i) for i in (1,2,3)],expected)
+            self.assertEqual(seen[t][0]-seen[t//p][0],loss)
+            cells = {(x,y) for x in range(p) for y in range(p)
+                     if general["error"](*curve,x,y) % p == 0}
+            point = (-7*pow(4,-1,p)%p,13*pow(8,-1,p)%p)
+            self.assertIn(point,cells)
+            self.assertEqual(reading(u,p,1,cells,set())-reading(u,p,1,cells,{point}),expected[0])
 
     def test_intersection_decrements_count(self):
         # The same cell twice contributes once. The two opposite points here remain distinct.

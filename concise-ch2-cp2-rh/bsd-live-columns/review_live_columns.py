@@ -51,10 +51,10 @@ def review(path):
         print("Inputs", name, *[b[0] for b in records[key] if b[1]])
         print("Proof references", name, *sorted(k.removeprefix(NS)
               for k in set(rows[key][3])-set(rows[key][4]) if k.startswith(NS)))
-    for name in ("bzf_bound","bzf_detect","bzf_cross","bzf_moment","bzf_union","bzf_seen"):
+    for name in ("bzf_bound","bzf_detect","bzf_cross","bzf_moment","bzf_union","bzf_seen","bzf_covered","bzf_window"):
         require(not ({"BOThin","BOFades","BUIndependent"} & routes[NS+name].keys()),
                 "Review added hypothesis "+name)
-    for name in ("BZfPeak","BZfColumn","BZfSeen","BZfMute","bzf_classify","BZfJoint"):
+    for name in ("BZfPeak","BZfColumn","BZfSeen","BZfMute","bzf_classify","BZfJoint","BZfWindow","BZfChallenge"):
         print("New measurement", *sources[name])
 
 

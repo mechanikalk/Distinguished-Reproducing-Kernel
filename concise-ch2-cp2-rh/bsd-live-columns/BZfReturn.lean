@@ -1,5 +1,6 @@
 import BZfDirect
 import BZfJoint
+import BZfChallenge
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -19,7 +20,7 @@ variable {R S T U V W Y Z : X → X → Prop}
 variable {α β γ δ η θ ι κ μ ν ξ ρ σ τ υ φ χ ψ ω : X}
 
 def BZfResult (Q : X → X → Prop) (e o : X) (K L : X → X → X → Prop) : Prop :=
-  BZeResult Q e o K L ∧ BZfCore Q e o ∧ BZfJoint Q e o
+  BZeResult Q e o K L ∧ BZfCore Q e o ∧ BZfJoint Q e o ∧ BZfChallenge Q e o
 
 theorem bzf_return (given : (∃ x y, Q x y) ∧
     (∀ x k t, Q k t ↔ ∃ o d z, Origin Q o ∧
@@ -102,7 +103,7 @@ theorem bzf_return (given : (∃ x y, Q x y) ∧
   have priorC : BZcResult Q e o K L := ⟨latest,now,bzc_joint w⟩
   have priorD : BZdResult Q e o K L := ⟨priorC,latestNew,bzd_joint w⟩
   have priorE : BZeResult Q e o K L := ⟨priorD,newestProof,bze_joint w⟩
-  have proof : BZfResult Q e o K L := ⟨priorE,latestProof,bzf_joint w⟩
+  have proof : BZfResult Q e o K L := ⟨priorE,latestProof,bzf_joint w,bzf_challenge w example₀⟩
   exact ⟨o,K,L,origin,sol,proof,(hs_member_rule sol _).mp proof⟩
 
 #print axioms BZfResult
