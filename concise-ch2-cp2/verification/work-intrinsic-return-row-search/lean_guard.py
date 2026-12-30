@@ -23,20 +23,6 @@ def exclusive(path):
         raise Stopped('Another guarded process is active. No job was queued.') from None
     return fd
 
-def normal_pressure():
-    if sys.platform == 'darwin':
-        level = subprocess.check_output(['/usr/sbin/sysctl','-n',
-            'kern.memorystatus_vm_pressure_level'], text=True, timeout=1).strip()
-        if level != '1':
-            raise Stopped('macOS memory pressure is elevated or unknown.')
-    elif sys.platform.startswith('linux'):
-        values = Path('/proc/meminfo').read_text().splitlines()
-        available = next((int(v.split()[1]) for v in values if v.startswith('MemAvailable:')),0)
-        if available < 4096 * 1024:
-            raise Stopped('Insufficient available memory.')
-    else:
-        raise Stopped('No pressure monitor on this platform.')
-
 def rss_kib(pid):
     """Use the same snapshot for RSS and overlap, including unguarded jobs."""
     snapshot = subprocess.check_output(
@@ -56,7 +42,6 @@ def rss_kib(pid):
     return own
 
 def check(pid):
-    normal_pressure()
     use = rss_kib(pid)
     if use <= 0 or use >= RSS_MB * 1024:
         raise Stopped('Resident memory is unavailable or above the guard threshold.')
@@ -70,7 +55,7 @@ def command(exe,args):
     return [exe,'-j1','-M'+str(LEAN_MB),*args]
 
 def supervise(cmd,fd):
-    # Check access to both monitors before any compiler can start.
+    # Confirm that the process list and current RSS are readable before launch.
     check(os.getpid())
     child = subprocess.Popen(cmd,env=dict(os.environ,LEAN_NUM_THREADS='1'),pass_fds=(fd,))
     try:

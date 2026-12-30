@@ -1,0 +1,1865 @@
+% Standalone source. Compile twice with pdfLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,allcolors=MidnightBlue,bookmarksnumbered=true]{hyperref}
+\urlstyle{same}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\author{Karl J. Kreder III}
+\date{}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\word}{\mathbf p}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\shift}{\mathfrak z}
+\title{Finite prime traces, the critical line,\\
+and a spectral criterion for the Riemann hypothesis}
+\hypersetup{pdftitle={Finite prime traces, the critical line, and a spectral criterion for the Riemann hypothesis},pdfauthor={Karl J. Kreder III}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two finite constructions arise from the same contact relation.
+A stationary trial with nonzero midpoint on a doubled prime list
+detects a trace zero and forces its parameter onto the critical line.
+On the unit axis the action taking each arithmetic weight to its
+first successor is the unique test that returns the original relation.
+The test also reproduces the initial weight \(n^{-2}\), and this
+second property distinguishes the scale. We derive the moment
+array and its rational cuts over the reconstructed field.
+In the classical complex realization the moments give a normally
+convergent expansion of the Riemann zeta function after subtraction
+of its pole. The midpoint resolvent gives the spectral measure of
+a finite trace, with an arcsine limit for repeated primes. Deleting
+one Euler factor gives a spectral criterion at every nontrivial
+zeta zero. We distinguish the reflected adjoint from the adjoint
+at the original zero and deduce the latter return by applying
+Alp\"oge's arithmetic theorem.
+\end{abstract}
+
+\part{Internal mathematics}\label{part:internal}
+\section{Introduction}
+
+A return identity tests a family of rows simultaneously. The same
+operation may determine a comparison of successive rows even when
+it leaves two ways to reproduce one row. We study this distinction
+in two calculations. In the first, joining two copies of a list
+makes the value at the join detect the trace of one copy. In the
+second, the two successors of a single arithmetic coefficient
+distinguish the view that implements the reciprocal action.
+
+Our starting point is the nonempty contact relation and the two
+return identities of \cite{Selection}. We use the reconstructed
+plane, with names identified by equality of rows. In this part all
+calculations take place over the recovered fields or with rational
+bounds. The analytic interpretations are given in
+Part~\ref{part:external}. The finite line theorem and the arithmetic
+return have been formalized in Lean. \Cref{sec:formal} gives the
+scope of the verification.
+
+We take inner products linear in the first variable. For a nonempty
+ordered list \(\word=(p_1,\ldots,p_m)\) of Gaussian
+primes put \(n_j=p_j\bar p_j\) and define
+\begin{equation}\label{eq:transfer}
+ A_j(z)=\begin{pmatrix}n_j+z&1\\z&1\end{pmatrix},\quad
+ M(z)=A_m(z)\cdots A_1(z),\quad
+ \tau(z)=\tr M(z),\quad v(z)=M(z)_{12}.
+\end{equation}
+We allow repetitions and use the same \(z\) at every step. By a
+\emph{trace zero} at a parameter \(s\) we mean
+\(\tau(\shift(s))=0\), where \(\shift(s)=(2s-1)^2\).
+The arithmetic interpretation uses primes. The matrix argument
+applies to all nonzero scalars \(p_j\).
+
+We extend the labels periodically and concatenate two copies.
+Set \(x_0=x_{2m}=0\), and on the \(2m-1\) interior coordinates
+define
+\begin{equation}\label{eq:edge-operator}
+ (Dx)_j=x_j-\bar p_j x_{j-1}\quad(1\le j\le 2m),\qquad
+ L=D^*D .
+\end{equation}
+The coordinate vector \(e_m\) is at the join. In
+\cref{th:internal} the nonvanishing of \(x_m\) separates the
+solutions detected by the trace from the other stationary trials.
+In \cref{th:arithmetic} a single nonblank output row plays a
+related role. At a positive input \(n\) it suffices to recognize
+the view carrying the array one step in its first index, before
+calculating the starting value.
+
+\section{From the Hermitian comparison to the transfer}\label{sec:form}
+\subsection{The scalar coordinate}
+Let \(E\) be an ordered field in which every positive element has a
+square root. Put \(F=E(i)\), \(i^2=-1\), with conjugation fixing
+\(E\) and sending \(i\) to \(-i\). These are the scalar fields of the
+reconstruction in \cite{Selection}. In \(F^2\) take
+\(h(x,y)=x_1\bar y_1+x_2\bar y_2\) and a unit \(e\).
+We denote the partner table by \(B\) to reserve \(L\) for the operator in \eqref{eq:edge-operator}. The two normalized tables are
+\[
+ K(x,y)=(1+h(x,y))^3,\qquad
+ B(x,y)=\operatorname{inv}_0((1-h(x,y))^3),
+\]
+where the reciprocal of zero is assigned zero. The scalar axis is
+\(x=ue\), with \(h(ue,ve)=u\bar v\). The arguments of this
+section are algebraic. We write \(|u|^2=u\bar u\)
+and \(\re u=(u+\bar u)/2\). The order of \(E\) implies characteristic
+zero, so the subring generated by \(1,i\) is a copy of \(\Z[i]\).
+
+The pairing itself can be read from the tables without choosing
+a cube root. For \(H(x,y)=K(x,y)-\operatorname{inv}_0(B(x,y))\)
+and \(a=h(x,y)\), one has
+\begin{equation}\label{eq:decode}
+ H(x,y)=6a+2a^3,\qquad
+ h(x,y)=\frac{8H(x,y)-H(2x,y)}{36}.
+\end{equation}
+Indeed the inverse operation is involutive even at zero, and doubling
+\(x\) multiplies the cubic term by eight. A single cell would be
+ambiguous. The two distinct pairings \(a=\pm i\sqrt3\) both give
+\((K,B)=(-8,-1/8)\). Equivalently a candidate scalar \(a\)
+is the value \(h(x,y)\) precisely when the two tables agree at
+\((x,y)\) and \((ae,e)\), and also at \((2x,y)\) and \((2ae,e)\).
+Necessity follows from the formulas for the tables, and sufficiency
+from \eqref{eq:decode}.
+
+For \(s\in F\) put \(s^\sharp=1-\bar s\). The difference
+\(|s|^2-|s^\sharp|^2=s+\bar s-1\) shows that either diagonal
+comparison, between \(se\) and \(s^\sharp e\), detects exactly
+the line \(s+\bar s=1\). Indeed the maps
+\(r\mapsto(1+r)^3\) and \(r\mapsto\operatorname{inv}_0((1-r)^3)\)
+are injective on \(E\). We next derive the line from stationarity,
+without requiring agreement of these diagonal entries.
+
+For clarity, the Gaussian primes here can be described entirely in
+the coordinate ring \(\Z[i]\). A proper inclusion
+\(b\Z[i]\subsetneq a\Z[i]\) of nonzero principal ideals has no
+intermediate principal ideal precisely when \(b=ap\) with \(p\)
+irreducible. Indeed any factorization into two nonunits gives an
+intermediate ideal, and conversely. Gaussian integers are Euclidean
+for the squared modulus, since rounding both coordinates of a
+quotient leaves squared error at most \(1/2\). Thus the step is a
+prime, determined up to a unit by the two ideals. Multiplication by
+a unit changes no norm in \eqref{eq:transfer}.
+
+If the column at \(x\) is transported by requiring \(u\) to satisfy
+\[
+ h(y,u)=h(py,x)\qquad\text{for every }y,
+\]
+nondegeneracy determines \(u=\bar p x\). The difference \(Dx\) in
+\cref{th:main} compares the next value with this transported column.
+No ordering of the primes of a terminal ideal is implicit in this
+definition. We keep the chosen list throughout.
+
+\subsection{A line theorem before a recurrence}
+Put \(d=s-(1-s)=2s-1\). Let \(R\) be any relation between two
+finite tuples of vectors in a positive-definite Hermitian space
+over \(F\). Fix the two tuple lengths, allowing them to differ. For \((x,r),(y,t)\in R\) consider the form
+\begin{equation}\label{eq:form}
+ \mathcal B_d((x,r),(y,t))
+ =\sum_j\ip{r_j}{t_j}+\sum_j\ip{dx_j}{\bar d y_j}.
+\end{equation}
+The two scalar actions in the second term contribute \(d^2\).
+Their placement is part of the definition of the comparison.
+
+\begin{proposition}\label{prop:line}
+If some \((x,r)\in R\) with \(x\ne0\) pairs to zero under
+\(\mathcal B_d\) against every member of \(R\), then
+\(\re s=1/2\). Conversely, for each \(s\) on this line there is a
+one-coordinate relation with such a pair.
+\end{proposition}
+\begin{proof}
+Use the given pair as its own test. Then
+\[
+ 0=\sum_j\norm{r_j}^2+d^2\sum_j\norm{x_j}^2 .
+\]
+The second sum is positive, so \(d^2\) is real and nonpositive.
+This includes \(d=0\) and implies \(d+\bar d=0\).
+Indeed, writing \(d=a+ib\) with \(a,b\in E\) gives \(2ab=0\),
+and if \(b=0\), nonpositivity of \(a^2\) forces \(a=0\).
+Conversely take \(R=\{(x,dx):x\in F\}\) and use the pair
+\((1,d)\). When \(\bar d=-d\),
+the two coefficients \(\abs d^2\) and \(d^2\) cancel for every test.
+\end{proof}
+The relation in the converse can change with \(s\). For a fixed
+list we now take the graph of \(D\), which is independent of \(s\).
+For this graph the condition on a trial \(x\) is
+\[
+ 0=\ip{Dx}{Dy}+d^2\ip{x}{y}
+   =\ip{(L+d^2I)x}{y}\qquad\text{for all }y\in F^{2m-1}.
+\]
+This is exactly \((L+d^2I)x=0\) by nondegeneracy. Since \(D\)
+has trivial kernel by forward substitution from \(x_0=0\), a
+nonzero trial forces \(d^2<0\). This argument works for any
+two lists joined end to end if the exterior values vanish and
+the position at the join is nonzero. Repetition enters when we
+identify this condition with a single trace.
+
+\subsection{Boundary values on one edge}
+Write \(z=d^2\) and use scalar values \(x,y\) at the ends of one edge
+with label \(p\). Let \(h_0,h_1\) be its two boundary values, defined
+by testing \(\xi,\eta\) independently in
+\[
+ h_0\bar\xi+(y-\bar p x)\overline{(\eta-\bar p\xi)}
+              +zx\bar\xi=h_1\bar\eta.
+\]
+The two coefficients give \(h_1=y-\bar p x\) and
+\(p h_1=h_0+zx\). For a trial on an interval each edge determines its own two
+boundary values. Add the displayed identities over the edges with
+exterior test values zero. The coefficient of the conjugate test
+at an interior vertex is the outgoing value of the preceding
+edge minus the incoming value of the next. Each interior test is
+arbitrary, so stationarity is equivalent to matching these values
+at every vertex.
+
+Let \(b\) be the product of preceding edge labels. Put
+\(U=bx,\ H=bh_0,\ Y=bpy,\ J=bph_1\). Then
+\begin{equation}\label{eq:flux}
+ J=H+zU,\qquad Y=|p|^2 U+J .
+\end{equation}
+This is exactly \eqref{eq:transfer}. The flux form explains why the
+same matrix applies when a list is repeated, even though the running
+product \(b\) changes.
+
+The same step admits a direct reading from the Hermitian plane.
+In coordinates of any orthonormal frame evaluate
+\[
+ t_p=h((\bar d,p),(d,p))=\bar d^2+p\bar p,\qquad
+ h((U,H),(t_p,1))=U(z+p\bar p)+H .
+\]
+Repeating this test with \(p=0\) gives \(Uz+H\). The ordered pair
+of readings is precisely \((Y,J)\) of \eqref{eq:flux}, and
+\eqref{eq:decode} evaluates each pairing. The choice of these tests
+specifies the observable. The update follows from their evaluation.
+
+\subsection{The algebraic critical-line theorem}
+\begin{theorem}\label{th:internal}
+Let \(p_1,\ldots,p_m\ne0\) be in \(F\), \(m\ge1\), and
+\(s\in F\). At \(z=(2s-1)^2\), the trace vanishes if and only if
+the doubled interval has a stationary trial over \(F\) with zero
+exterior values and nonzero midpoint. Every such zero satisfies
+\(s+\bar s=1\) and \(s\ne\bar s\).
+\end{theorem}
+\begin{proof}
+Let \(P=\prod_{j=1}^m p_j\). Start at \(x_0=0\) with incoming
+boundary value \(H_0\). By \eqref{eq:flux} and the matching rule,
+the scaled midpoint and final positions are
+\[
+ P x_m=M_{12}H_0,\qquad P^2x_{2m}=(M^2)_{12}H_0.
+\]
+Conversely this propagation gives a trial satisfying every interior
+equation, since the running products are nonzero. The identity
+\((M^2)_{12}=\tau M_{12}\) yields
+\(P x_{2m}=\tau x_m\), proving one implication.
+
+Suppose \(\tau=0\) and take \(H_0=1\). The final position vanishes.
+If \(x_m=0\), the first interval alone has zero endpoints.
+Its first value is \(x_1=1/p_1\ne0\), which immediately excludes
+\(m=1\). For \(m>1\), testing the first interval against itself
+gives \(z=-\norm{D_1x}^2/\norm{x}^2\in E\), where \(D_1\) is
+the difference operator on that interval and \(x\) here denotes
+its interior vector. All entries of \(M\) then belong to \(E\).
+Since \(M_{12}=0\) and \(\tau=0\), we get
+\[
+ 0<\prod_{j=1}^m n_j=\det M=-M_{11}^2\le0,
+\]
+a contradiction. Thus \(x_m\ne0\). The self-test on the doubled
+interval gives \(d^2<0\), hence \(d+\bar d=0\) and \(d\ne0\).
+These are exactly the two stated restrictions on \(s\).
+\end{proof}
+
+For the one-edge list \((p)\), \(\tau(z)=z+1+p\bar p\), so both
+\(s=(1\pm i\sqrt{1+p\bar p})/2\) exist already in \(F\).
+This supplies a witness for each prime, including \(1+i\).
+The proof makes no assumption that every polynomial splits in \(F\).
+
+\section{The arithmetic reading of the unit axis}\label{sec:arithmetic}
+
+The transfer above compares consecutive vertices of a list. A second
+operation is available before choosing any list. Start at the blank
+row and add the unit successively. At the resulting points \(ne\)
+the compact diagonal has value \((1+n^2)^3\). For \(n>0\) this
+determines \(n\) by strict increase. Only inversion on the image of
+the diagonal is used. We shall recover a coefficient for each point
+and two operations on its successors.
+
+\subsection{What a return does to a test}
+
+Write \(Q\) for the original contact relation. In the recovered
+coordinates \(Q(x,y)\) means \(h(x,y)=1\). Identify points having
+the same row. By the reconstruction theorem of \cite{Selection},
+the nonempty admissible comparison relations, called views, act by
+the nonzero scalars. Write \(S_c(x,a)=Q(cx,a)\) for \(c\in F^\times\).
+The product obtained by matching the output row of one view to the
+input row of the next satisfies
+\[
+ S_c S_d=S_{cd},\qquad S_1=Q .
+\]
+In particular two views that share one positive entry coincide.
+Indeed \(c\,h(x,a)=d\,h(x,a)=1\) forces \(c=d\).
+We abbreviate \(S_c(te,a)\) to \(S_c(t,a)\), and use the same
+convention for \(Q\).
+
+A view \(U\) reproduces the nonzero scalar \(n\) when
+\begin{equation}\label{eq:input-return}
+ S(n,a)\quad\Longleftrightarrow\quad(USU)(1,a)
+ \qquad\text{for every view \(S\) and every axis column \(a\)} .
+\end{equation}
+The empty relation cannot witness this identity, since the row of
+\(n\) meets the axis. For \(U=S_r\) the identity is equivalent to
+\(r^2=n\). Taking \(S=Q\) proves necessity by separation on the
+axis, and the product law proves sufficiency. Thus \(S\mapsto USU\)
+is a permutation of all views, independent of the witness for \(n\).
+In particular there is a unique test \(T\) whose result is \(Q\).
+Can the arithmetic operation distinguish this test without
+prescribing a contact?
+
+\begin{lemma}[A single common entry]\label{lem:single-entry}
+Let \(t,x\in F\) satisfy \(nx=t\), and let \(U\) reproduce \(n\ne0\).
+For every view \(S\) and every column \(a\),
+\begin{equation}\label{eq:transport-view}
+ S(t,a)\quad\Longleftrightarrow\quad (USU)(x,a).
+\end{equation}
+If \(x\ne0\), the equality \(USU=Q\) is equivalent to agreement of
+the rows \(S(t,\cdot)\) and \(Q(x,\cdot)\). A single common entry
+of the two rows suffices. If \(x=0\), every view gives the blank row.
+\end{lemma}
+\begin{proof}
+For \(S=S_c\) the two sides of \eqref{eq:transport-view} read
+\(Q(ct,a)\) and \(Q(r^2cx,a)\). A common entry of the indicated
+rows is therefore a common entry of \(USU\) and \(Q\). Conversely
+if these views agree, the two rows coincide, and a nonzero row on
+the axis has a contact with the column \(\bar x^{-1}e\).
+\end{proof}
+
+\subsection{The split and the scale}
+
+Fix \(n>0\) in the ordered field. Write \(p+1=n\).
+For a parent \(t\), let \(x\) and \(y\) be the two readings whose
+sum is the parent and whose relative multiplier is the predecessor,
+\begin{equation}\label{eq:ordered-split}
+ x+y=t,\qquad y=px .
+\end{equation}
+Equivalently, the rows \(u=1/n\) and \(b=1-u\) are evaluated
+against a common axis column with sum \(t\). Indeed, writing the column
+as \(ae\) gives \(u\bar a+b\bar a=\bar a=t\). Conversely
+\eqref{eq:ordered-split} gives \(nx=t\), so \(x=ut\),
+\(y=bt\), and \(a=\bar t\) realizes both readings. This identifies
+the column on the axis. It does not assert that arbitrary
+observations employ a common column.
+
+The scale can be calculated independently. Put \(v=1/(n+1)\).
+The gap between consecutive reciprocal rows satisfies
+\(u-v=uv=h(ve,ue)\). Compare the mixed pairing with the two rows
+by asking for its coefficient \(\eta\) in
+\begin{equation}\label{eq:mixed-base}
+ \eta\,h(ve,a)=h(ve,ue)\,h(ue,a)\qquad\text{for every column }a .
+\end{equation}
+At \(a=e\) this reads \(\eta v=(u-v)u\). Since \(v\ne0\),
+there is precisely one solution, \(\eta=u^2\), and substitution
+verifies all columns. The same value is the self-pairing of \(ue\).
+Advancing first one argument of this pairing and then the other
+multiplies its value by \(v/u=1-v\) at each step. Consequently
+\begin{equation}\label{eq:base-recurrence}
+ \eta_1=1,\qquad \eta_{n+1}=(1-v)^2\eta_n .
+\end{equation}
+This recurrence determines all the counted values by induction.
+
+\begin{theorem}[The successor and the return]\label{th:arithmetic}
+Start with any \(H\in F\) at \((0,0)\). Require
+\((W_{k+1,j},W_{k,j+1})\) to be the split
+\eqref{eq:ordered-split} of \(W_{k,j}\) at all nonnegative counts.
+The unique array is \(W_{k,j}=Hu^kb^j\).
+For \(H\ne0\), there is exactly one view taking every parent
+to its first child. For every witness \(U\) of \(n\), this view is
+exactly the test \(T\) with \(UTU=Q\).
+
+Among all these arrays, the one for which this same view also
+reproduces \(H\) has
+\begin{equation}\label{eq:weights-arithmetic}
+ H=\eta_n,\qquad W_{k,j}(n)=n^{-2-k}(1-1/n)^j .
+\end{equation}
+For this array, even if the two children of the starting row are
+left unordered, exactly one witness reproducing that row takes it
+to either child. It is \(T\).
+\end{theorem}
+\begin{proof}
+The two multipliers commute. The displayed product satisfies both
+recursions, and induction on \(k+j\) proves uniqueness, with
+zeroth powers equal to one. For \(H\ne0\), the first child \(uH\)
+of the base is nonzero. By \cref{lem:single-entry}, agreement there
+forces \(UTU=Q\), which in turn gives agreement on every first
+step, even at a blank parent. Thus \(T=S_u\). In particular
+\(T(n,e)\) follows from the calculation.
+
+The same view reproduces \(H\) exactly when \(H=u^2\) by
+\eqref{eq:input-return}. No nonempty view reproduces the blank.
+For this \(H\) the only witnesses are \(S_u\) and \(S_{-u}\).
+Writing \(x=uH\) and \(y=bH\), the latter sends \(H\) to \(-x\).
+It cannot reach \(x\), since \(x\ne0\) in characteristic zero.
+If it reached \(y\), conservation would give \(H=x+y=0\).
+This proves the assertion without distinguishing a child in the test.
+\end{proof}
+
+\begin{example}[What is fixed by the starting row]
+At \(n=3\) the children of \(1/9\) are \(1/27\) and \(2/27\).
+Multiplication by \(-1/3\) reproduces \(1/9\) yet reaches neither
+child. Multiplication by \(2/3\) realizes the second successor
+throughout the array, but its return at three is \(S_2\).
+If we change the base to \(4/9\), this latter view both reproduces
+the base and reaches its second child. The unordered test thus
+identifies a witness for the given arithmetic base. It cannot first
+determine the base.
+
+There is a separate freedom of scale even with the children ordered.
+Starting at \(u^3\) preserves both successor rules, the starting value
+at \(n=1\), and the view implementing every first step. That view
+reproduces the new base only when \(u^3=u^2\), hence only at \(n=1\).
+The agreement of the two roles in \cref{th:arithmetic} follows for
+the coefficients of \eqref{eq:mixed-base}. The return identity alone
+allows other evaluations.
+\end{example}
+
+\subsection{Finite sums and rational cuts}\label{sec:internal-cuts}
+
+For positive counts \(N\) put
+\[
+ S_{k,j}(N)=\sum_{n=1}^{N}W_{k,j}(n).
+\]
+We have \(S_{k,j}=S_{k+1,j}+S_{k,j+1}\) at each endpoint.
+Since \(0<W_{k,j}(N+1)\le (N+1)^{-2}<1/N-1/(N+1)\),
+the rational intervals
+\[
+ [S_{k,j}(N),\, S_{k,j}(N)+1/N]
+\]
+are nested. They determine a located cut \(M_{k,j}\) of the
+rationals. Put a rational below the cut if it is strictly below some
+left endpoint, and above it if it is strictly above some right
+endpoint. Nesting separates the classes. For \(a<b\) rational take
+\(1/N<b-a\). Then \(a\) is below the cut or \(b\) is above it.
+The classes are rounded by rational density. Any cut lying in all
+the intervals must contain both classes and hence equal this one,
+by roundedness and locatedness. This construction requires no
+completeness of \(E\).
+
+The finite binomial identity
+\begin{equation}\label{eq:finite-moments}
+ S_{k,0}(N)=\sum_{j=0}^k(-1)^j\binom{k}{j} S_{0,j}(N)
+\end{equation}
+is obtained by expanding \(u^k=(1-b)^k\) at every index. We have
+therefore obtained the integer orders and their moment relations
+before introducing a complex power.
+
+\subsection{The moment of a unit subdivision}\label{sec:unit-subdivision}
+There is a rational comparison for the second index \(j\). Choose
+a positive count \(N\). Resolve a vector of squared length
+\(1-1/N\) along two perpendicular axes, with squared components
+\(a,b\). Keep the second component and complete the vector to
+squared length one. The new first squared component is \(c=1-b\).
+Thus \(c-a=1/N\). Every \(a\) between zero and \(1-1/N\)
+occurs, by taking square roots of \(a\) and \(1-1/N-a\).
+The disjoint cover of \([0,1)\) by intervals \([a,c)\) of this
+kind starts at zero, and each successive uncovered endpoint forces
+the next start. Its endpoints are \(i/N\) for \(0\le i\le N\).
+
+For \(j\ge1\) and consecutive endpoints \(a,c\), factor the
+difference of powers to obtain
+\[
+ (j+1)(c-a)a^j\ \le\ c^{j+1}-a^{j+1}\
+                 \le\ (j+1)(c-a)c^j .
+\]
+Summation places \(1/(j+1)\) between the lower and upper sums
+of the \(j\)-th powers with weight \(1/N\). The difference of
+the sums telescopes to \(1/N\). For \(j=0\) both sums are one.
+Hence the rational comparison singles out \(1/(j+1)\) for each
+order. It uses the length of each interval in the squared
+component. The resulting difference
+\[
+ D_j=M_{0,j}-\frac1{j+1}
+\]
+is a rational translate of a cut. Its analytic role is explained
+in \cref{sec:moment-expansion}.
+
+\clearpage
+\part{External mathematics and identification}\label{part:external}
+\section{Complex spectral data and the classical question}\label{sec:analytic}
+We now specialize to \(E=\R\) and \(F=\C\). We use completeness,
+complex spectral theory and analytic continuation in this part. In
+particular neither the identification of a function of a complex
+variable nor a statement about its classical zeros is a premise of
+Part~\ref{part:internal}.
+
+\begin{theorem}[Midpoint formula]\label{th:main}
+With the notation of \eqref{eq:edge-operator} we have
+\begin{equation}\label{eq:midpoint}
+ \det(L+zI)=v(z)\tau(z),\qquad
+ \ip{(L+zI)^{-1}e_m}{e_m}=\frac{v(z)}{\tau(z)}
+\end{equation}
+as polynomial and rational identities, respectively. The \(m\)
+zeros of \(\tau\) are simple, negative, and disjoint from the zeros
+of \(v\). They are precisely the values for which
+\((L+zI)x=0\) has a solution with \(x_m\ne0\).
+Consequently every zero of \(\tau((2s-1)^2)\) has real part
+\(1/2\).
+\end{theorem}
+
+The scalar resolvent entry extends across the roots of \(v\),
+where the full inverse is undefined. Those roots account for
+the modes missed by the midpoint. The matrix \(L\) is a finite
+Jacobi matrix up to a diagonal unitary change of basis. For the
+general theory see Teschl \cite{Teschl}. The line assertion itself was proved over the original field in
+\cref{th:internal}.
+
+For the second result, fix the rational prime \(q=2\), the norm of
+\(1+i\). The argument applies without change to any rational prime
+that is a Gaussian prime norm. Put
+\[
+ G(s)=\zeta(s)\zeta(1-s),\qquad
+ G_q(s)=(1-q^{-s})(1-q^{s-1})G(s).
+\]
+For a zero \(\rho\) of \(\zeta\) in \(0<\re\rho<1\), let \(c,c_q\)
+be the respective first nonzero Taylor coefficients of \(G,G_q\)
+at \(\rho\). The orders agree, and \(c\ne0\). Define
+\begin{equation}\label{eq:delta}
+ \delta_q(\rho)=-q\,c_q/c,\qquad
+ I_q=[-(\sqrt q+1)^2,-(\sqrt q-1)^2].
+\end{equation}
+
+\begin{theorem}[One-prime criterion]\label{th:criterion}
+For the list consisting of \(a\) copies of a prime of norm \(q\),
+write \(\tau_a\) for its trace and \(\mu_{q,a}\) for the probability
+measure that puts the residue of \(v/\tau_a\) at each of its poles
+in the \(z\)-plane.
+The measures \(\mu_{q,a}\) converge weakly to the arcsine law
+\(\mu_q\) on \(I_q\). At each nontrivial zero \(\rho\) the following
+conditions are equivalent.
+\begin{enumerate}
+ \item \(\re\rho=1/2\).
+ \item \(\delta_q(\rho)\in\supp\mu_q\).
+ \item \(\abs{\tau_a(\delta_q(\rho))}\le 2q^{a/2}\) for every
+ \(a=2^j\), \(j\ge0\).
+\end{enumerate}
+More precisely, for every integer \(a\ge1\),
+\begin{equation}\label{eq:error}
+ \left|\frac{\log\max\{1,q^{-a/2}\abs{\tau_a(\delta_q(\rho))}\}}
+ {a\log q}-\left|\re\rho-\frac12\right|\right|
+ \le \frac{\log 2}{a\log q}.
+\end{equation}
+\end{theorem}
+
+The first theorem locates all the zeros of a specified polynomial
+family. The second uses a different parameter, \(\delta_q(\rho)\).
+It tests membership in a closed interval, including its endpoints,
+without requiring a zero of any single trace polynomial.
+The Euler factors in \(\delta_q\) act by multiplication at the
+given parameter. The arithmetic assertion is that every nontrivial
+zero passes this test, as proved in \cref{cor:classical-tests}.
+
+The relation to the classical zero equation takes a second form in
+\cref{sec:classical}. Each zero \(\rho\) gives a nonzero radial
+solution \(F_\rho\) of eigenvalue \((2\rho-1)^2-1\), normalized
+by \(F_\rho(0)=1\). We identify its first derivative with the
+reciprocal of a Mellin integral and recover both cubic readings
+at the reflected arguments. This connects the spectral interval
+test to the action of a dilation followed by its adjoint. The
+adjoint at \(1-\bar\rho\) undoes the dilation at \(\rho\). For
+the adjoint at \(\rho\) itself, the question reduces to whether
+the returned constant coefficient depends only on \(F_\rho\).
+In \cref{sec:return-all} we prove that it does, using
+Alp\"oge's theorem \cite{Alpoge}. We also compare the doubled
+interval with one period at phase \(\pi/2\).
+
+\section{The doubled interval}\label{sec:double}
+We first count the trace roots and compute their weights.
+\begin{proof}[Proof of \cref{th:main}]
+For \(j\ge1\) let \(v_j=(A_j\cdots A_1)_{12}\), with indices
+extended periodically. In the second column \((U,H)\) starts at
+\((0,1)\). Eliminating \(H\) in \eqref{eq:flux} gives
+\begin{equation}\label{eq:rec}
+ v_0=0,\qquad v_1=1,\qquad
+ v_{j+1}=(1+n_{j+1}+z)v_j-n_jv_{j-1}.
+\end{equation}
+The diagonal of \(L+zI\) at vertex \(j\) is \(1+n_{j+1}+z\),
+and \(L_{j-1,j}=-p_j\), \(L_{j,j-1}=-\bar p_j\) for \(2\le j<2m\).
+To remove the phases by unitary conjugation, start with
+\(b_1=1\) and take \(b_j=-\bar p_j b_{j-1}/|p_j|\), so the upper
+entries of \(\operatorname{diag}(b)^*L\operatorname{diag}(b)\)
+are \(|p_j|\). Expansion along the last row of the leading minor
+\(\Delta_j\) of \(L+zI\) gives
+\[
+ \Delta_0=1,\quad \Delta_1=1+n_2+z,\quad
+ \Delta_j=(1+n_{j+1}+z)\Delta_{j-1}-n_j\Delta_{j-2}
+ \quad(2\le j<2m).
+\]
+Hence \(\Delta_j=v_{j+1}\) by \eqref{eq:rec}.
+
+In particular the full determinant is \(v_{2m}=(M^2)_{12}\).
+Cayley--Hamilton yields
+\[
+ M^2-\tau M+\left(\prod_{j=1}^m n_j\right)I=0,
+ \qquad v_{2m}=v_m\tau .
+\]
+Deleting the midpoint leaves two identical minors \(v_m\), each of
+size \(m-1\), by periodicity. For \(m=1\) both are empty.
+The diagonal cofactor formula gives \(v_m^2/(v_m\tau)=v/\tau\)
+where \(L+zI\) is invertible, hence as a rational identity.
+
+The matrix \(L\) is positive definite. Its nonzero consecutive
+off-diagonal entries determine an eigenvector from its first
+coordinate by successive elimination. Thus every eigenspace is
+one-dimensional, and Hermitian diagonalization gives simple
+eigenvalues. The polynomial \(v_m\) is monic of degree \(m-1\)
+by \eqref{eq:rec}. Consequently \(\tau\) is monic of degree \(m\)
+and the two factors have disjoint simple negative roots. For the
+orthonormal eigenvectors \(u_\ell\) of \(L\), with eigenvalues
+\(\lambda_\ell\), we have
+\begin{equation}\label{eq:partial}
+ \frac{v(z)}{\tau(z)}
+ =\sum_{\ell=1}^{2m-1}
+    \frac{\abs{u_\ell(m)}^2}{z+\lambda_\ell}.
+\end{equation}
+At \(z=-\lambda_\ell\) there is a pole precisely when
+\(u_\ell(m)\ne0\). Its residue is positive, and the residues sum to
+\(\norm{e_m}^2=1\) by Parseval. This proves the midpoint formula.
+The line assertion follows from \cref{th:internal}.
+\end{proof}
+
+\begin{example}[An invisible mode]\label{ex:invisible}
+Take \(p=1+i\). One step has trace \(z+3\). Two steps have
+\[
+ \tau(z)=(z+3)^2-4,\qquad v(z)=z+3 .
+\]
+For the doubled two-step list, \(z=-3\) is a determinant zero and
+\(\tau(-3)=-4\). Indeed the trial with exterior endpoints included
+is \((0,1,0,i,0)\). The middle equation reads
+\(-\bar p-pi=0\), and both other interior equations have zero
+diagonal at this shift. Its midpoint vanishes. The two visible zeros
+are \(-1\) and \(-5\), each with mass \(1/2\).
+\end{example}
+
+\subsection{The two signs}
+The squared equation loses the sign of the displacement. Consider
+the self-adjoint operator and the vector
+\[
+ T=\begin{pmatrix}0&D^*\\D&0\end{pmatrix}
+ \quad\text{on }\C^{2m-1}\oplus\C^{2m},\qquad N=(e_m,0).
+\]
+Let \(\mathcal H_N\) be the span of \(T^jN\) for \(j\ge0\). It is
+invariant under \(T\) and is determined before any zero is tested.
+
+\begin{corollary}[Signed weights]\label{cor:signed}
+The spectrum of \(T|_{\mathcal H_N}\) is simple. For each root
+\(r\) of \(\tau\) the two eigenvalues \(\pm\sqrt{-r}\) each have
+spectral mass
+\begin{equation}\label{eq:weights}
+ w_\pm(r)=\frac{v(r)}{2\tau'(r)}
+\end{equation}
+at \(N\), and there are no other eigenvalues on \(\mathcal H_N\).
+The corresponding points on the critical line are
+\(s=1/2\pm i\sqrt{-r}/2\).
+\end{corollary}
+\begin{proof}
+For a unit eigenvector \(Lu=\lambda u\) the two normalized vectors
+\[
+ 2^{-1/2}(u,\ \pm Du/\sqrt\lambda)
+\]
+have eigenvalues \(\pm\sqrt\lambda\). The remaining kernel of \(T\)
+is \(\{0\}\oplus\ker D^*\), one-dimensional by the rank of \(D\)
+and orthogonal to \(N\). For each spectral value \(\gamma\),
+the Lagrange polynomial that is one at \(\gamma\) and zero at
+the other spectral values gives the spectral projection
+\(P_\gamma\) when applied to \(T\). Therefore
+\(\mathcal H_N=\operatorname{span}\{P_\gamma N\}\).
+At \(r=-\lambda\), \eqref{eq:partial} gives
+\(\abs{u(m)}^2=v(r)/\tau'(r)\) for a visible mode. The inner
+product of either displayed vector with \(N\) has squared modulus
+\(\abs{u(m)}^2/2\), proving \eqref{eq:weights}.
+\end{proof}
+
+\section{Changing the position of the cut}\label{sec:cuts}
+A cyclic change of the starting edge preserves the trace and can
+change the midpoint weights. We compute their average. For
+\(1\le j\le m\) start with edge \(j\) and put
+\[
+ M^{(j)}=A_{j-1}\cdots A_1 A_m\cdots A_j,\qquad
+ v^{(j)}=(M^{(j)})_{12}.
+\]
+Empty products are identities. Each of the \(m\) positions is counted
+once, even when two of the resulting lists coincide.
+
+\begin{proposition}\label{prop:average}
+The trace derivative and the averaged midpoint resolvent satisfy
+\begin{equation}\label{eq:average}
+ \tau'(z)=\sum_{j=1}^m v^{(j)}(z),\qquad
+ \frac1m\sum_{j=1}^m\frac{v^{(j)}(z)}{\tau(z)}
+    =\frac1m\sum_{\tau(r)=0}\frac1{z-r}.
+\end{equation}
+Thus the mean mass of each root is \(1/m\), and the mean mass of
+each sign is \(1/(2m)\).
+\end{proposition}
+\begin{proof}
+With \(b_1,b_2\) the coordinate columns of \(\C^2\), one has
+\(A_j'=A_j b_2 b_1^{\mathsf t}\). Differentiate \(\tr M\) one
+factor at a time. Cyclicity of trace turns the term differentiated
+at \(j\) into
+\[
+ \tr\!\left(A_m\cdots A_j b_2 b_1^{\mathsf t} A_{j-1}\cdots A_1\right)
+ =b_1^{\mathsf t}M^{(j)} b_2=v^{(j)}.
+\]
+Divide by
+\(m\tau\) and use the logarithmic derivative of a polynomial with
+simple roots. The mass assertions follow by taking residues and
+applying \cref{cor:signed}.
+\end{proof}
+
+For example the norms \(2,5\) give
+\(\tau=z^2+9z+11\), with the two numerators \(z+6\) and \(z+3\).
+At \(r=(-9+\sqrt{37})/2\) the two position masses are
+\[
+ \frac12+\frac{3}{2\sqrt{37}},\qquad
+ \frac12-\frac{3}{2\sqrt{37}}.
+\]
+The imbalance shows that even for a list of length two the averaging
+in \eqref{eq:average} contains information beyond trace invariance.
+
+\section{The spectral interval of a repeated prime}\label{sec:band}
+Here any repeated label of squared modulus \(q>0\) will do.
+For Gaussian primes this includes composite norms such as
+\(9=N(3)\). The rational prime restriction returns in \cref{sec:deletion}.
+Repeat the label exactly \(a\) times. All cuts now
+coincide, so \(\tau_a'=a v\) for this list. In particular
+\(\mu_{q,a}\) gives equal mass \(1/a\) to each trace zero.
+Write \(\alpha,\beta\) for the two roots of
+\begin{equation}\label{eq:quad}
+ X^2-(z+q+1)X+q=0 .
+\end{equation}
+By triangularizing one step we have
+\(\tau_a(z)=\alpha^a+\beta^a\), including the case of coincident
+roots. This is the Chebyshev parametrization
+\[
+ z=2\sqrt q\cos\theta-(q+1)
+ \quad\Longrightarrow\quad
+ \tau_a(z)=2q^{a/2}\cos(a\theta).
+\]
+The \(a\) distinct roots and their probability measure are therefore
+\begin{equation}\label{eq:nodes}
+ r_{a,k}=2\sqrt q\cos\frac{(2k-1)\pi}{2a}-(q+1),\qquad
+ \mu_{q,a}=\frac1a\sum_{k=1}^a\delta_{r_{a,k}} ,
+\end{equation}
+where \(\delta_x\) here denotes a unit point mass.
+
+For every continuous function \(f\) on \(I_q\), the integral of
+\(f\) against \(\mu_{q,a}\) is the midpoint sum for
+\[
+ \frac1\pi\int_0^\pi f(2\sqrt q\cos\theta-(q+1))\dd\theta .
+\]
+The sums converge by continuity. The map
+\(x=2\sqrt q\cos\theta-(q+1)\) carries the uniform probability
+measure on \([0,\pi]\) to the weak limit. Since
+\(|dx/d\theta|=\sqrt{4q-(x+q+1)^2}\) on the interior, we obtain
+\begin{equation}\label{eq:arcsine}
+ \dd\mu_q(x)=\frac{\dd x}
+ {\pi\sqrt{4q-(x+q+1)^2}}
+ \qquad (x\text{ in the interior of }I_q),
+\end{equation}
+with no atoms and support \(I_q\). In fact the preimage of a point
+has measure zero, while every relative neighborhood of either
+endpoint contains the image of an interval of positive length.
+The endpoints have a simple
+interpretation. They are the coincident-root cases in \eqref{eq:quad}
+and are approached by trace zeros without ever being attained.
+For example the gap between the upper edge and \(r_{a,1}\) is
+\(2\sqrt q(1-\cos(\pi/(2a)))\le\sqrt q\,\pi^2/(4a^2)\).
+
+A distinction between support and individual roots is already
+visible here. The central node \(z=-(q+1)\) occurs at every odd
+length and at no even length. Counting the number of lists giving
+a zero would therefore give a different quantity from its
+multiplicity for a single list.
+
+\section{The compact diagonal and the Riemann series}\label{sec:zeta}
+We next recover the Riemann series and compare its zero condition
+with the finite trace equations. The unit axis singles out the
+points \(x_n=ne\) obtained by starting at \(0\) and adding \(e\)
+successively. At these points
+\[
+ K(x_n,x_n)=(1+n^2)^3,\qquad
+ \left(\sqrt[3]{K(x_n,x_n)}-1\right)^{1/2}=n\quad(n\ge1).
+\]
+For instance the first three diagonal readings are \(8,125,1000\).
+Use positive real roots and the usual Mellin weight
+\(r^{-s}=\exp(-s\log r)\) on positive lengths. This is an analytic
+choice of evaluation. The \(M\)-term observation is
+\begin{equation}\label{eq:dirichlet}
+ S_M(s)=\sum_{n=1}^M
+ \left(\sqrt[3]{K(x_n,x_n)}-1\right)^{-s/2}
+ =\sum_{n=1}^M n^{-s}.
+\end{equation}
+There is one contribution per positive integer. In particular we
+are summing neither over all Gaussian integers nor over prime
+factorizations. For \(\sigma=\re s>1\) the limit is
+\(\zeta(s)\) by the defining series \cite[\S25.2]{DLMF}.
+
+\subsection{The diagonal moments and the pole}\label{sec:moment-expansion}
+
+The rational differences from \cref{sec:unit-subdivision} give a second
+way to recover the function of \eqref{eq:dirichlet}. Completeness now realizes
+the cuts in \cref{sec:internal-cuts} as real numbers. Put
+\[
+ M_j=M_{0,j}=\sum_{n\ge1}n^{-2}(1-1/n)^j,\qquad
+ D_j=M_j-\frac1{j+1},\qquad
+ c_j(s)=\prod_{\ell=1}^j\left(1+\frac{1-s}{\ell}\right).
+\]
+The empty product is one. At \(s=k+2\), \(c_j(s)=(-1)^j\binom{k}{j}\),
+so the series below extends the finite binomial rule
+\eqref{eq:finite-moments}.
+
+\begin{proposition}\label{prop:moment-expansion}
+For \(\re s>0\), \(s\ne1\),
+\begin{equation}\label{eq:moment-expansion}
+ \zeta(s)=\frac1{s-1}+\sum_{j\ge0}c_j(s)D_j ,
+\end{equation}
+where the series converges absolutely and locally uniformly on the
+whole right half-plane.
+\end{proposition}
+\begin{proof}
+The function \(f_j(x)=x^{-2}(1-1/x)^j\) on \([1,\infty)\) has
+integral \(1/(j+1)\) by the change of variable \(v=1-1/x\).
+On every unit interval the error of the left endpoint rule is at
+most the variation there. The maximum occurs at \(x=(j+2)/2\),
+with \(f_j\) increasing before this point and decreasing afterwards.
+Thus \(|D_j|\le 2\max f_j\le 8/(j+2)^2\). On a compact set with
+\(\re s\ge\sigma_0>0\) we have
+\(\abs{c_j(s)}\ll (j+1)^{1-\sigma_0}\), by bounding the squared
+modulus of factor \(\ell\) by
+\(\exp(2(1-\sigma_0)/\ell+\abs{1-s}^2/\ell^2)\) and summing the
+exponents. This proves normal convergence.
+
+For \(\re s>1\) the uncorrected moments \(M_j=O((j+1)^{-1})\)
+also give absolute convergence. The binomial series
+\(\sum_j c_j(s)v^j=(1-v)^{s-2}\) may therefore be summed against
+the discrete weights or integrated on \([0,1]\) term by term. The
+first operation gives \(\sum_{n\ge1}n^{-s}\), the second \(1/(s-1)\).
+Subtraction and continuation prove \eqref{eq:moment-expansion}.
+\end{proof}
+
+\subsection{What the analytic completion adds}
+
+The pole subtraction in \eqref{eq:moment-expansion} and the gamma
+factor have different origins. For the latter, evaluate the squared
+indices by the Gaussian
+\(\Theta(t)=1+2\sum_{n\ge1}\exp(-\pi n^2t)\). For \(\re s>1\),
+\[
+ \frac12\int_0^\infty(\Theta(t)-1)t^{s/2-1}\dd t
+   =\pi^{-s/2}\Gamma(s/2)\zeta(s)=:\Lambda(s).
+\]
+Termwise integration follows from absolute convergence at \(\re s\),
+and the substitution \(r=\pi n^2t\) explains both the power of
+\(\pi\) and the half argument. Splitting at one and using the
+theta transformation \(\Theta(t)=t^{-1/2}\Theta(1/t)\)
+\cite[Eq.~20.7.32]{Theta} gives
+\[
+ \Lambda(s)=\frac{1}{s(s-1)}+
+ \frac12\int_1^\infty(\Theta(t)-1)
+   \bigl(t^{s/2-1}+t^{(1-s)/2-1}\bigr)\dd t .
+\]
+The integral is entire by exponential decay. This proves the symmetry
+under \(s\mapsto1-s\) for this analytic evaluation. Symmetry and the
+two residues do not characterize the normalization, since
+\(\exp(a s(1-s))\Lambda(s)\) has the same properties for all \(a\in\C\).
+The Gaussian, the integral and the theta transformation enter here
+as external mathematics.
+
+One can isolate the contribution from the contact calculation. At
+the complementary rows \(s\) and \(1-s\), the multiplier carrying
+the first reading to the second on every common column is
+\(R(s)=(1-s)/s\) for \(s\ne0\), by testing at the unit. In the strip
+the gamma recurrence gives
+\[
+ \frac{\Gamma(2-s)}{\Gamma(1+s)}
+ =R(s)\,\frac{\Gamma(1-s)}{\Gamma(s)} .
+\]
+The rational factor is the directional ratio of \cite{Selection}.
+The remaining quotient depends on a choice of analytic evaluation.
+For the cubic section and the nonconstant phase on the line see
+\cite{Moments}.
+
+\subsection{A finite test in the strip}
+
+\begin{proposition}[Finite sections]\label{prop:sections}
+For \(s\ne1\), \(\sigma>-1\), put
+\[
+ C_M(s)=S_M(s)-\frac{M^{1-s}}{1-s}-\frac12 M^{-s}.
+\]
+Then
+\begin{equation}\label{eq:em}
+ \abs{\zeta(s)-C_M(s)}\le
+ \frac{\abs{s(s+1)}}{8(\sigma+1)}M^{-\sigma-1}.
+\end{equation}
+Consequently a point of the open critical strip is a zero if and only if
+\begin{equation}\label{eq:all}
+ 8(\sigma+1)M^{\sigma+1}\abs{C_M(s)}\le\abs{s(s+1)}
+ \qquad\text{for every integer }M\ge1 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For \(f(x)=x^{-s}\), two integrations by parts give the elementary
+trapezoid remainder
+\begin{align*}
+ C_{M+1}-C_M
+ &=\frac{f(M)+f(M+1)}2-\int_M^{M+1}f(x)\dd x\\
+ &=\frac12\int_M^{M+1}(x-M)(M+1-x)f''(x)\dd x .
+\end{align*}
+The weight is at most \(1/8\), and
+\(f''(x)=s(s+1)x^{-s-2}\). On each compact set in
+\(\{\sigma>-1\}\setminus\{1\}\) there are constants \(B>0\) and
+\(\epsilon>0\) with \(|s(s+1)|\le B\) and \(\sigma+1\ge\epsilon\).
+The differences are then bounded by \(B M^{-1-\epsilon}/8\).
+Thus \(C_M\) converges locally uniformly to a holomorphic function.
+For \(\sigma>1\) the two correction terms vanish in the limit, so
+the identity theorem identifies the limit with \(\zeta\). Integrating
+the bound from \(M\) to infinity gives \eqref{eq:em}. At a zero
+this implies \eqref{eq:all}, and conversely those inequalities force
+\(C_M(s)\to0\).
+\end{proof}
+
+\begin{corollary}\label{cor:exclude}
+At every nontrivial zeta zero \(s\), with \(\sigma=\re s\),
+\[
+ \abs{2s-1}^2\ge 23+16\abs{\sigma-\tfrac12}.
+\]
+For any list with \(n_j\le13\) for every \(j\), the equation
+\(\tau(\shift(s))=0\) therefore has no solution among the
+nontrivial zeta zeros.
+\end{corollary}
+\begin{proof}
+Since \(C_1=-(1+s)/(2(1-s))\), the first inequality in
+\eqref{eq:all} gives \(\abs{s(s-1)}\ge4(\sigma+1)\).
+Using \(4s(s-1)=(2s-1)^2-1\) and the triangle inequality yields
+\(\abs{2s-1}^2\ge16(\sigma+1)-1\). In the strip the functional
+equation \cite[Eq.~25.4.1]{DLMF} reads
+\begin{equation}\label{eq:functional}
+ \zeta(1-s)=2(2\pi)^{-s}\cos(\pi s/2)\Gamma(s)\zeta(s).
+\end{equation}
+The multiplier is holomorphic and nonzero there. Thus \(1-s\)
+is a zero as well. Taking the larger of the two bounds proves
+the first assertion.
+
+At a trace zero use the trial of \cref{th:internal}. Both the
+vectors \((x_j)_{j=1}^{2m}\) and \((x_{j-1})_{j=1}^{2m}\) have
+the norm of the interior vector, since the two endpoints vanish.
+The self-test and the triangle inequality now give
+\[
+ \abs{2s-1}^2=\frac{\norm{Dx}^2}{\norm{x}^2}
+ \le (1+\max_j\abs{p_j})^2\le(1+\sqrt{13})^2<23 .
+\]
+\end{proof}
+
+In particular \(s=(1+i)/2\) gives \(\shift(s)=-1\), one of the
+visible zeros in \cref{ex:invisible}, while \(\zeta(s)\ne0\).
+This example rules out equality of the union of the finite zero
+sets with the zeta zero set. It says nothing about the reverse
+question of representing a given zeta zero. We now study a
+parameter defined directly at every such zero.
+
+\section{Deleting one Euler factor}\label{sec:deletion}
+Fix a rational prime \(q\) that is a Gaussian prime norm, for
+instance \(q=2\). For \(\re s>1\) ordinary subtraction of the multiples of \(q\)
+gives
+\[
+ \zeta_{(q)}(s)=\sum_{q\nmid n} n^{-s}
+              =(1-q^{-s})\zeta(s).
+\]
+Continue the identity first and form
+\(G_q(s)=\zeta_{(q)}(s)\zeta_{(q)}(1-s)\) afterwards. This step
+uses no Euler product inside the strip. There both removed factors
+are nonzero, since \(\abs{q^{-s}}<1\) and
+\(\abs{q^{s-1}}<1\). If \(\rho\) is a zero of multiplicity \(b\),
+the nonvanishing multiplier in \eqref{eq:functional} gives the
+same order at \(1-\rho\), and hence \(G,G_q\) have order \(2b\) at \(\rho\).
+Multiplication of the Taylor series gives
+\begin{equation}\label{eq:ratio}
+ \frac{c_q}{c}=(1-q^{-\rho})(1-q^{\rho-1}),\qquad
+ \delta_q(\rho)=q^\rho+q^{1-\rho}-(q+1).
+\end{equation}
+The ratio uses the first nonzero coefficients at the same order.
+No simplicity of a zeta zero is assumed.
+
+\begin{proof}[Proof of \cref{th:criterion}]
+The measure assertion was proved in \cref{sec:band}. Evaluating
+\eqref{eq:quad} at \eqref{eq:ratio} shows that its roots are
+\(q^\rho,q^{1-\rho}\). They have product \(q\).
+A value of \(z\) lies in \(I_q\) exactly when the two roots have
+modulus \(\sqrt q\), by the parametrization
+\(\sqrt q\,e^{\pm i\theta}\), including \(\theta=0,\pi\).
+This gives the equivalence of the first two conditions.
+
+Put \(u=q^{\rho-1/2}\) and \(R=\max(\abs u,\abs{u}^{-1})\).
+By the power formula,
+\begin{equation}\label{eq:local}
+ q^{-a/2}\tau_a(\delta_q(\rho))=u^a+u^{-a},\qquad
+ R=q^{|\re\rho-1/2|}.
+\end{equation}
+When \(R=1\), the sum has modulus at most two. When \(R>1\),
+the lower bound \(R^a-R^{-a}\) tends to infinity even along
+the dyadic subsequence. This proves the remaining equivalence.
+For the quantitative statement observe that
+\[
+ \tfrac12 R^a\le\max\{1,\abs{u^a+u^{-a}}\}\le2R^a.
+\]
+Indeed \(R^a\le\abs{u^a+u^{-a}}+R^{-a}\). Taking logarithms and
+dividing by \(a\log q\) proves \eqref{eq:error}.
+\end{proof}
+
+\subsection{A logarithmic potential}
+The same distance to the line occurs in the logarithmic potential of
+the limiting measure. Extend \(\delta_q\) by the right side of
+\eqref{eq:ratio} to every complex \(s\).
+\begin{proposition}\label{prop:log}
+For all \(s\in\C\),
+\begin{equation}\label{eq:potential}
+ \int_{I_q}\log\abs{\delta_q(s)-x}\dd\mu_q(x)
+ =\left(\frac12+\left|\re s-\frac12\right|\right)\log q .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write \(u=q^{s-1/2}\) and \(x=2\sqrt q\cos\theta-(q+1)\). Then
+\[
+ \delta_q(s)-x=\sqrt q\,\frac{(u-e^{i\theta})(u-e^{-i\theta})}{u}.
+\]
+With the normalization \(\dd\theta/\pi\) on \([0,\pi]\), the two
+logarithms contribute twice the circular mean of
+\(\log\abs{u-e^{i\theta}}\). This mean is \(\log\max\{1,\abs u\}\).
+Indeed, for \(\abs u<1\) integrate the real part of the uniformly
+convergent series for \(\log(1-ue^{-i\theta})\) over a full turn.
+For \(\abs u>1\) first factor out \(u\). On the circle rotation
+reduces the mean to that of \(\log(2\abs{\sin(\theta/2)})\).
+All singularities are integrable since \(\sin t\sim t\) at zero.
+Writing \(J=\int_0^{\pi/2}\log(\sin t)\dd t\), reflection and
+the double-angle identity give
+\[
+ 2J=\int_0^{\pi/2}\log\big(\tfrac12\sin(2t)\big)\dd t
+    =J-\tfrac\pi2\log 2 .
+\]
+Thus the circular mean is zero in this case. Adding the constant
+\(\tfrac12\log q-\log\abs u\) gives
+\(\tfrac12\log q+|\log\abs u|\), proving \eqref{eq:potential}.
+\end{proof}
+
+It would be incorrect to deduce this integral by applying weak
+convergence directly to the logarithm at a point of the interval.
+For example the central node occurs at infinitely many lengths.
+At each such length the corresponding discrete logarithmic integral
+is \(-\infty\). The maximum in \eqref{eq:error} avoids that singularity.
+
+\subsection{What a finite set of tests can decide}
+The interval criterion admits a direct geometric expression. Write
+\(\ell,r\) for the left and right endpoints of \(I_q\). For
+\(z=\delta_q(s)\) and \(u=q^{s-1/2}\) we have
+\[
+ z-\ell=\sqrt q\,(u+1)^2/u,\qquad z-r=\sqrt q\,(u-1)^2/u.
+\]
+Consequently
+\begin{equation}\label{eq:ellipse}
+ \frac{|z-\ell|+|z-r|}{r-\ell}
+ =\frac{|u|^2+1}{2|u|}
+ =\cosh\big((\re s-\tfrac12)\log q\big).
+\end{equation}
+In particular equality in the triangle inequality for this pair of
+distances detects the entire closed interval, including its endpoints.
+The image of a vertical line off the critical line is an ellipse with
+these two foci.
+
+For the trace tests there is a quantitative distinction between a
+fixed cutoff and all lengths. For any \(s\in\C\) the calculation
+in \eqref{eq:local} holds with \(s\) in place of \(\rho\).
+If \(\abs{\tau_A(\delta_q(s))}\le2q^{A/2}\) at length \(A\), then
+\(R^A-R^{-A}\le2\) in the notation of \eqref{eq:local}, whence
+\[
+ \left|\re s-\tfrac12\right|\le
+       \frac{\log(1+\sqrt2)}{A\log q}.
+\]
+On the other hand take \(s_0=1/2+it\) with \(t\log q/\pi\)
+irrational. Then \(2|\cos(at\log q)|<2\) for every positive integer
+\(a\). For each \emph{finite} list of lengths the inequalities
+remain strict in a neighborhood of \(s_0\), including points off the
+line. This argument concerns the local parameter as a function
+of \(s\). It makes no claim that any of those nearby points is
+a zero of \(\zeta\).
+
+\subsection{The one-prime formulation}
+\begin{corollary}\label{cor:rh}
+The Riemann hypothesis is equivalent to the inclusion
+\[
+ \left\{-2\,\frac{c_2(\rho)}{c(\rho)}:
+              0<\re\rho<1,\ \zeta(\rho)=0\right\}
+ \ \subseteq\ [-(\sqrt2+1)^2,-(\sqrt2-1)^2].
+\]
+Equivalently, for every such \(\rho\) and every \(j\ge0\),
+\[
+ 2^{-2^j/2}\abs{\tau_{2^j}(\delta_2(\rho))}\le2,
+\]
+where the prime in the trace is \(1+i\).
+\end{corollary}
+\begin{proof}
+The support of \(\mu_2\) is the displayed closed interval by
+\eqref{eq:arcsine}. Apply \cref{th:criterion} with \(q=2\)
+to each zero in the strip. In either formulation the condition
+holds at all those zeros exactly when every one of them has
+real part \(1/2\), which is the Riemann hypothesis
+\cite[\S25.10]{DLMF}.
+\end{proof}
+
+In \eqref{eq:ratio} the common zero of the two products cancels.
+The resulting function of \(s\) is defined throughout the strip.
+We next retain the vanishing equation itself and recover the first
+coefficient of a differential equation from its integral remainder.
+
+\section{The radial response at a classical zero}\label{sec:classical}
+Let \(\{x\}=x-\lfloor x\rfloor\). We use the remainder in
+\cref{prop:sections} with its sign, writing
+\[
+ P(x)=\tfrac12\{x\}(1-\{x\}),\qquad
+ I(s)=\int_1^\infty P(x)x^{-s-2}\dd x,\qquad
+ \lambda(s)=4s(s-1)=\shift(s)-1.
+\]
+The integral converges absolutely for \(\re s>-1\). The shift by
+one in \(\lambda\) is important for the radial operator
+\[
+ \mathcal C F=-y(1-y)F''-(2-3y)F'.
+\]
+Here \(y\) is the series variable. We write \([y^n]F\) for the
+coefficient of \(y^n\).
+
+\begin{theorem}[Classical zeros and normalized solutions]\label{th:germ}
+For every \(s\) there is a unique formal series \(F_s\) with
+\(F_s(0)=1\) and \(\mathcal C F_s=\lambda(s)F_s\). It converges
+for \(|y|<1\) and satisfies \(F_{1-s}=F_s\). Throughout the strip
+\(0<\re s<1\) one has the exact equivalence
+\begin{equation}\label{eq:zero-germ}
+ \zeta(s)=0\quad\Longleftrightarrow\quad I(s)F_s'(0)=1 .
+\end{equation}
+In particular, for every nontrivial zeta zero \(\rho\) the derivative
+is nonzero and \(F_\rho'(0)=I(\rho)^{-1}\).
+\end{theorem}
+\begin{proof}
+Put \(F_s(y)=\sum_{n\ge0}a_n(s)y^n\). Comparing coefficients gives
+\begin{equation}\label{eq:radial}
+ a_0=1,\qquad
+ (n+1)(n+2)a_{n+1}=\bigl(n(n+2)-\lambda(s)\bigr)a_n .
+\end{equation}
+This proves existence, uniqueness and the reflection identity.
+Either the series terminates or the ratio of consecutive coefficients
+tends to one, proving convergence on the stated disk. At \(n=0\)
+we find \(F_s'(0)=-\lambda(s)/2=2s(1-s)\).
+
+Summing the trapezoid remainders in \cref{prop:sections} starting at
+\(M=1\) gives
+\[
+ \zeta(s)=C_1(s)+s(s+1)I(s)
+         =\frac{1+s}{2(1-s)}\bigl(I(s)F_s'(0)-1\bigr).
+\]
+The prefactor is finite and nonzero throughout the strip.
+\end{proof}
+
+\subsection{The arithmetic root space}
+There is a single linear map that realizes these solutions at all
+the arithmetic roots. To describe it, let
+\(\beta(s)=\sum_{n\ge0}(-1)^n(2n+1)^{-s}\) for \(\re s>0\).
+Summation by parts gives locally uniform convergence there, since
+the partial sums of the signs are bounded and on compact subsets
+the consecutive power differences are \(O((n+1)^{-1-\epsilon})\)
+for some \(\epsilon>0\). Put
+\[
+ \Xi_G(s)=s(s-1)\pi^{-s}\Gamma(s)\zeta(s)\beta(s),\qquad
+ \mathcal A=\{s:0<\re s<1,\ \Xi_G(s)=0\}.
+\]
+The prefactor has no zero or pole in the strip. Thus \(\mathcal A\)
+contains every nontrivial zero of \(\zeta\), as well as the strip
+zeros of \(L(s,\chi_{-4})=\beta(s)\). Each distinct root occurs once.
+
+Let \(V\) be the space of finitely supported complex functions on
+\(\mathcal A\), with coordinate vectors \(e_r\). Define
+\[
+ C_{\mathcal A}e_r=\lambda(r)e_r,\qquad
+ \mathcal U e_r=F_r .
+\]
+Then \(\mathcal C\mathcal U=\mathcal U C_{\mathcal A}\) by
+\eqref{eq:radial} and linearity. Each \(\mathcal U e_r\) is nonzero,
+since its constant coefficient is one. In particular every classical
+zero supplies a solution of the same radial equation. For a nontrivial zeta zero \(\rho\), \eqref{eq:functional}
+places \(1-\rho\) in the same root set. The two roots have the
+same image. They are distinct by
+\cref{cor:exclude}, so the radial series alone loses their orientation.
+
+\subsection{The two cubic values}
+At a classical zero one can read both cubic values from this same
+derivative. Put \(d=2\rho-1\), \(z=d^2\), and use the unit \(e\)
+of \cref{sec:form}. Since \(h(de,\bar d e)=z\),
+\cref{th:germ} gives
+\begin{equation}\label{eq:zero-pair}
+ K(de,\bar d e)=8\bigl(1-F_\rho'(0)\bigr)^3,\qquad
+ B(de,\bar d e)=I(\rho)^3/8 .
+\end{equation}
+Indeed \(1-z=2F_\rho'(0)\ne0\). In particular the reciprocal here
+is ordinary division.
+
+\begin{proposition}\label{prop:joint}
+At any nontrivial zero \(\rho\) of \(\zeta\), the following are
+equivalent.
+\begin{enumerate}
+ \item \(\re\rho=1/2\).
+ \item The eigenvalue \(\lambda(\rho)\) is real.
+ \item All coefficients of \(F_\rho\) are real.
+ \item \(I(\rho)\) is real.
+ \item \(K(de,\bar d e)+B(de,\bar d e)^{-1}\) is real.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Write \(\rho=\sigma+i\gamma\). By \cref{cor:exclude},
+\(|d|^2\ge23\) and \(|\re d|<1\), hence \(\gamma\ne0\).
+Now \(\im\lambda(\rho)=8(\sigma-1/2)\gamma\).
+The recurrence \eqref{eq:radial} gives real coefficients for real
+\(\lambda\), and the linear coefficient is \(-\lambda/2\).
+Equation \eqref{eq:zero-germ} gives the fourth equivalence.
+
+For the last test the sum is \((1+z)^3+(1-z)^3=2+6z^2\).
+A priori a purely imaginary \(z\) would pass the reality test as
+well. But \(\re z=2(\re d)^2-|d|^2<0\). Thus
+\(\im(z^2)=2\re z\,\im z\) vanishes precisely when \(z\) is real.
+\end{proof}
+
+\subsection{Reproduction and adjoint return}
+There are two natural operations on the series. The coefficient
+of degree \(n\) of the ball kernel is \(\binom{n+2}{2}\) in the
+pairing variable. Its angular and radial moments in the normalization
+of \cite{Selection} yield the multiplier
+\begin{equation}\label{eq:moments}
+ \binom{n+2}{2}
+ \left(\int_0^1 v^n\dd v\right)
+ \left(\int_0^1 2x^{n+1}\dd x\right)
+ =\frac{(n+1)(n+2)}2\frac1{n+1}\frac2{n+2}=1 .
+\end{equation}
+Consequently every coefficient of every \(F_\rho\) is reproduced
+under arbitrarily many iterations. This calculation acts on formal
+coefficients and requires no square-integrability assumption.
+
+For the second operation set \(u_t(s)=\exp((s-1/2)t)\) for real
+\(t\). We retain the root label since \(F_r=F_{1-r}\) while the two
+scale factors can differ. The dilation \(e_r\mapsto u_t(r)e_r\)
+has response
+\(u_t(r)F_r\) under \(\mathcal U\). On a fixed root component
+the adjoint scalar is \(\overline{u_t(r)}\), as one sees by pairing
+any two coefficients in \(\C\). Hence the forward step followed
+by its adjoint acts by
+\begin{equation}\label{eq:two-sided}
+ (r,F_r)\longmapsto \bigl(r,\exp((2\re r-1)t)F_r\bigr) .
+\end{equation}
+Taking the constant term shows that for \(t\ne0\) this operation fixes
+\(F_r\) exactly when \(\re r=1/2\).
+
+For \(t=\log q\) and \(r=\rho\) a zeta zero, the scalar \(u_t(\rho)\)
+is exactly \(u\) in \eqref{eq:local}. Thus the interval condition of
+\cref{th:criterion}, the reality conditions of \cref{prop:joint}
+and the fixed point condition in \eqref{eq:two-sided} are equivalent
+at the same classical zero.
+
+\subsection{Which adjoint returns the response?}\label{sec:which}
+The comparison tables in \cite{Selection} are \(R_c(x,y)\) given by
+\(c\,h(x,y)=1\), \(c\ne0\). Since the \(x\)-row is the \(cx\)-row
+of \(Q=R_1\), we have
+\[
+ R_c\star R_b=R_{cb},\qquad R_c^{\mathsf t}=R_{\bar c}.
+\]
+In the return law (S), \(R_c\star(R_b\star R_c)\) at \(e\) gives the
+row of \(R_b\) at \(c^2e\), for every \(b\). Transposing the last
+table gives the row at \(|c|^2e\). This agrees with the row at \(e\)
+for all \(b\) exactly when \(|c|^2=1\), by taking \(b=1\) and
+testing at \(e\).
+
+For different actions on the two arguments, taking \(b=1/\bar c\) gives
+\begin{equation}\label{eq:mixed}
+ h(cx,by)=c\bar b\,h(x,y)=h(x,y).
+\end{equation}
+Thus \(c=1+i\) and \(b=(1+i)/2\) preserve every entry of
+\(Q,K,B\) together. Multiplication by \(c\) followed by its own
+adjoint sends \(x\) to \(2x\). Already \(Q(e,e)\) distinguishes
+\(2e\) from \(e\).
+
+Let \(\mathcal P\) denote the coefficient reproduction in \eqref{eq:moments},
+and let \(U_s\) act on series by \(U_s F=u_t(s)F\), with \(t\) fixed.
+Its coefficientwise adjoint is \(U_s^*F=\overline{u_t(s)}F\).
+Write \(s^\sharp=1-\bar s\).
+
+\begin{theorem}[Return at reflected zeros]\label{th:reflection-return}
+Let \(\rho\) be a nontrivial zero of \(\zeta\). For every real \(t\)
+and integer \(n\ge0\),
+\begin{equation}\label{eq:reflected-return}
+ U_{\rho^\sharp}^*\mathcal P^n U_\rho F_\rho=F_\rho,\qquad
+ U_\rho^*\mathcal P^n U_\rho F_\rho=m_\rho F_\rho,\qquad
+ m_\rho=e^{(2\re\rho-1)t}.
+\end{equation}
+The roots \(\rho\) and \(1-\rho\) have the same normalized solution.
+The following statements are equivalent for \(t\ne0\).
+\begin{enumerate}
+ \item The constant coefficients of \(U_r^*\mathcal P^n U_r F_r\)
+       agree for \(r=\rho\) and \(r=1-\rho\).
+ \item \(U_\rho^*\mathcal P^n U_\rho F_\rho=F_\rho\).
+ \item \(\re\rho=1/2\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The functional equation gives the zero \(1-\rho\), and conjugation
+gives \(\rho^\sharp\). Indeed \(\zeta(\bar s)=\overline{\zeta(s)}\)
+holds first by the Dirichlet series and then by continuation.
+Since \(\overline{u_t(\rho^\sharp)}=u_t(\rho)^{-1}\), the first
+formula is the pairing in \eqref{eq:mixed}. The second follows by
+multiplying the two scalars in \eqref{eq:two-sided}. In both formulas
+\(\mathcal P^n\) reproduces every coefficient of the scaled series.
+
+By \cref{th:germ}, \(F_{1-\rho}=F_\rho\) and their constant
+coefficient is one. The two returned constants are therefore
+\(m_\rho\) and \(m_\rho^{-1}\). They coincide precisely when
+\(m_\rho=1\), since \(m_\rho>0\). This proves both equivalences.
+\end{proof}
+
+\begin{corollary}\label{cor:descent}
+Fix \(t\ne0\) and \(n\ge0\). The Riemann hypothesis is equivalent
+to the existence of a function on the set of normalized series at
+nontrivial zeros taking \(F_\rho\) to
+\([y^0]U_\rho^*\mathcal P^n U_\rho F_\rho\) for every such \(\rho\).
+\end{corollary}
+\begin{proof}
+Any such function takes equal values at \(F_\rho\) and \(F_{1-\rho}\),
+so \cref{th:reflection-return} applies at every zero. Conversely, on
+the critical line the constant function one has the required property.
+\end{proof}
+
+The restriction to zeros matters. At the test parameter \(s=3/4+i\)
+the series still satisfies \(F_s=F_{1-s}\) and the reflected
+adjoint returns it. Yet for \(t=1\) the constants are \(e^{1/2}\)
+and \(e^{-1/2}\). In fact \(\abs{2s-1}^2=17/4<23\), so
+\cref{cor:exclude} excludes this parameter. For the return at
+every nontrivial zero see \cref{th:original}.
+
+\clearpage
+\appendix
+\section{Formal verification}\label{sec:formal}
+\small
+\renewcommand{\code}[1]{{\footnotesize\texttt{#1}}}
+\begingroup
+\raggedright
+The finite proofs in \code{concise-ch2-cp2-rh} use one positive
+contact and the two return identities of \cite{Selection}.
+Equality means agreement of rows. The classical root construction
+uses a separate Lean development over \(\C\).
+
+\paragraph{Comparison and transfer.}
+The one-diagonal test is \code{exact\_line}. The pairing and transfer
+are recovered in \code{hs\_decode\_pair} and \code{probe\_step\_iff}.
+In \code{RHColumns} the initial columns are \((1,1)\) and \((0,1)\).
+If their images are \((u,h)\) and \((v,g)\), the trace is \(u-v+g\)
+by subtraction of columns, as in \eqref{eq:transfer}.
+
+\paragraph{Finite zeros.}
+In \code{incidence-line}, \code{incidence\_line} characterizes
+\(s+s^*=1\) by existence of a null comparison. One pads the position
+tuple with its initial zero to match the two index sets.
+For a represented order, \code{joined\_mode\_iff} gives the
+equivalence of \cref{th:internal}. The theorem
+\code{incidence\_trace\_return} quantifies over orders at a fixed
+endpoint and proves the line implication. The closed example
+\code{incidence\_model} includes the prime \(1+i\).
+
+\paragraph{Weights and powers.}
+The results \code{hn\_return}, \code{hv\_return}, \code{hw\_return}
+and \code{hx\_return} give the observed self-adjoint action, nonzero
+linear trace coefficient, equal signed weights and the value \(1/(2a)\)
+for a repeated prime. The divided difference at zero increment
+is \(\tau'(r)\) in polynomial coordinates. See \code{powers\_repeat}
+for the power sum and \code{window\_sample} for the shift \(-1\).
+
+\paragraph{Diagonal and reflection.}
+The finite evaluations are \code{zeta\_diagonal} and
+\code{zeta\_section} in \code{zeta-axis}. The last test of
+\cref{prop:joint} uses the algebraic identity in
+\code{joint-reflection/RHJointSolution.lean}.
+
+\paragraph{The arithmetic reading.}
+The package \code{reciprocal-return} has two entries,
+\code{rr\_direct} and \code{rr\_return}, with the same input as
+\code{polar\_select}. The former derives the arithmetic laws before
+using the old diagonal weights. The latter compares the constructions
+and recovers the statements from either table.
+The permutation and contact test are \code{rr\_sweep} and
+\code{rr\_neutral\_iff}. The transfer of a test in
+\cref{lem:single-entry} is \code{rr\_transport}, with the
+single-entry criterion in \code{rr\_one\_entry}. The proof of
+\code{rr\_step\_view\_iff} uses neither the starting weight nor the
+contact criterion. The split and the independent computation of its
+scale use \code{rr\_index\_product}, \code{rr\_through\_iff} and
+\code{rr\_gap\_square}. See \code{rr\_selection},
+\code{rr\_either} and \code{rr\_scale} for \cref{th:arithmetic},
+and \code{rr\_second} for the second successor at three. The example
+with base \(4/9\) is a direct calculation in the text.
+The comparison with the earlier sums and rational cuts is
+\code{rr\_comparison}. For the subdivisions see \code{thermal\_span\_return}.
+The elementary bounds for their moments are proved in the text.
+
+\paragraph{Classical roots.}
+In the \code{riemann-hypothesis} development, \code{arithmetic\_coverage}
+places every nontrivial zeta zero in \(\mathcal A\).
+In \code{root-packet-proof/lean/RootPacket.lean},
+\code{zeta\_zero\_has\_arithmetic\_response} and
+\code{zeta\_zero\_has\_kernel\_response} give its nonzero vector and
+normalized formal solution. The same file proves
+\code{riemannHypothesis\_iff\_real\_casimir\_at\_zeros}.
+
+\paragraph{The two actions.}
+In \code{spectral-compatibility-proof-v2}, the theorem
+\code{arithmeticRoot\_joint\_recursion} gives reproduction by
+\eqref{eq:moments}. In \code{TwoSidedClosure.lean},
+\code{twoSidedStep\_eq} gives \eqref{eq:two-sided} and
+\code{two\_sided\_closure\_iff\_RH} proves the equivalence over
+all zeros of the Riemann factor.
+
+\paragraph{Reflected adjoints.}
+The proof of \eqref{eq:mixed} uses \code{contact\_tables} and
+\code{packet}. The example \(1+i\) is \code{native\_mixed} in
+\code{adjoint-return/NativeMixed.lean}, with a closed instance in
+\code{native\_mixed\_model}. In the classical development,
+\code{exists\_reflected\_zeta\_root} supplies \(1-\rho\).
+In the accompanying \code{AdjointReturn.lean},
+\code{zeta\_zero\_reflected\_return} proves the first identity
+of \eqref{eq:reflected-return} at every nontrivial zeta zero.
+See \code{reflected\_constant\_iff\_return} for the pointwise test
+and \code{constant\_on\_zeta\_germs\_iff\_RH} for \cref{cor:descent}.
+
+The moment continuation, theta calculation, resolvent proof, cyclic
+average, weak limit, Mellin evaluation,
+\eqref{eq:zero-germ} and the one-prime criterion are arguments in
+this article.
+\par\endgroup
+
+\clearpage
+\normalsize
+\section{Adjoint return at every classical zero}\label{sec:return-all}
+
+\subsection{The adjoint at the original zero}
+There are two reflections in \cref{sec:which}. The identity
+\(F_{1-s}=F_s\) concerns \(s\mapsto 1-s\). The adjoint in the first
+part of \eqref{eq:reflected-return} concerns \(s\mapsto s^\sharp=1-\bar s\).
+At a nontrivial zero the first reflection changes the label and the
+second fixes it. We give the arithmetic justification for the latter
+assertion explicitly.
+
+\begin{theorem}[Return at the original label]\label{th:original}
+Let \(\zeta(\rho)=0\), with \(\rho\notin\{-2,-4,\ldots\}\).
+For every \(t\in\R\), every integer \(n\ge0\), and every
+\(F\in\C[[y]]\),
+\begin{equation}\label{eq:original}
+ \rho^\sharp=\rho,\qquad U_\rho^*\mathcal P^n U_\rho F=F .
+\end{equation}
+In particular the normalized arithmetic response returns at its own
+zero, and the function of \cref{cor:descent} is identically one.
+\end{theorem}
+\begin{proof}
+We use the arithmetic theorem of Alp\"oge \cite{Alpoge,Verification}
+in its Riemann zeta specialization. It states that
+\[
+ \zeta(s)=0,\quad s\ne-2(k+1)\ (k=0,1,\ldots),\quad s\ne1
+ \quad\Longrightarrow\quad \re s=\tfrac12 .
+\]
+The pole is excluded for a classical zero. Equivalently, in the
+formal treatment, arithmetic coverage already gives \(0<\re\rho<1\).
+Writing \(\rho=\sigma+i\gamma\), we obtain
+\(\rho^\sharp=1-\sigma+i\gamma=\sigma+i\gamma\).
+For an arbitrary coefficient \(a=[y^j]F\), \eqref{eq:moments} gives
+\[
+ [y^j]U_\rho^*\mathcal P^n U_\rho F
+ =\overline{u_t(\rho^\sharp)}\,u_t(\rho)a
+ =e^{(1/2-\rho)t}e^{(\rho-1/2)t}a=a.
+\]
+This includes \(t=0\) and \(n=0\). Set \(F=F_\rho\) and use
+\(F_\rho(0)=1\) for the final assertion.
+\end{proof}
+
+In the complex realization of \cref{sec:form}, the two diagonal
+comparisons now agree at \(\rho e\) and \(\rho^\sharp e\).
+More strongly, for \(c=u_t(\rho)\) we have \(1/\bar c=c\), so
+\eqref{eq:mixed} reads \(h(cx,cy)=h(x,y)\) for all vectors \(x,y\).
+The same dilation therefore preserves both tables and the contact
+relation on both arguments.
+
+The arithmetic theorem enters only through the equality of labels. In
+the other direction, taking \(F=F_\rho\), \(t=1\) and \(n=0\)
+in the return identity gives \(e^{2\sigma-1}=1\) at once.
+Thus \eqref{eq:original} is a consequence of the cited theorem.
+Using it again to prove that theorem would be circular.
+
+\begin{corollary}\label{cor:classical-tests}
+At every such zero, \(I(\rho)=2/(1+4\gamma^2)>0\) and
+\[
+ \delta_q(\rho)=2\sqrt q\cos(\gamma\log q)-(q+1)\in I_q .
+\]
+All the tests in \cref{th:criterion,prop:joint} hold.
+\end{corollary}
+\begin{proof}
+Now \(2\rho(1-\rho)=(1+4\gamma^2)/2\). Apply
+\eqref{eq:zero-germ} and substitute \(\rho=1/2+i\gamma\)
+in \eqref{eq:ratio}. The two cited results give the remaining tests.
+\end{proof}
+
+\subsection{What exact reproduction determines}\label{sec:forms}
+The common constant section gives a second way to compute the
+positive adjoint. The two degree-zero moments in \cite{Selection}
+are both one. Take the orthogonal direct sum of these spaces with
+equal weights. In the resulting orthonormal coordinates the common
+section spans the diagonal in \(\C^2\). Its orthogonal projection
+and the forward action there are
+\[
+ P_0=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix},
+ \qquad A_s=u_t(s)P_0,\qquad v=(1,1)^{\mathsf t}.
+\]
+The normalized response has readout \(v\). After scaling and any
+number of reproductions it has readout \(u_t(s)v\). Since
+\(P_0=P_0^*=P_0^2\),
+\[
+ A_s^*A_s=|u_t(s)|^2P_0,\qquad
+ A_\rho^*A_\rho v=v .
+\]
+The first formula is a computation for all \(s\). The second follows
+from \cref{th:original}. No separate preservation of a norm has been
+imposed on the response.
+
+A different adjoint occurs in the three-dimensional representation.
+With \(c=u_t(s)\ne0\), put
+\[
+ W=\operatorname{diag}(c,1/\bar c,\bar c/c),\qquad
+ J=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},
+ \qquad X^\dagger=JX^*J .
+\]
+Direct multiplication gives \(W^*JW=J\). Since \(J^2=I\),
+\((W^k)^\dagger W^k=I\) for every \(k\ge0\) at every parameter.
+The first two entries of \(W\) are \(u_t(s)\) and \(u_t(s^\sharp)\).
+The form has signature \((2,1)\), so this calculation pairs the
+two entries. For the ordinary positive adjoint the first diagonal
+entry of \(W^*W\) is \(|c|^2\). The example \(c=1+i\) in
+\cref{sec:which} separates the calculations away from the zero set.
+
+One can see exactly what is lost on retaining only the normalized
+series. The value and first scale derivative form the pair
+\[
+ \mathcal J_s=\left(F_s,\left.\frac{d}{dt}u_t(s)F_s\right|_{t=0}\right)
+             =\bigl(F_s,(s-1/2)F_s\bigr).
+\]
+The constant term of the second component recovers \(s-1/2\). Thus
+\(\mathcal J_s=\mathcal J_r\) if and only if \(s=r\).
+Even at a classical zero, \(F_\rho=F_{1-\rho}\) while
+\(\mathcal J_\rho\ne\mathcal J_{1-\rho}\) by \cref{cor:exclude}.
+The equality used in \eqref{eq:original} is instead
+\(\mathcal J_\rho=\mathcal J_{\rho^\sharp}\).
+
+
+\paragraph{A self-adjoint realization on the root coordinates.}
+Let \(Z\subset\mathcal A\) consist of the distinct nontrivial zeta
+zeros. On \(\ell^2(Z)\), \cref{th:original} makes
+\((x_\rho)\mapsto(u_t(\rho)x_\rho)\) unitary, with inverse at
+\(-t\). The restriction of \(C_{\mathcal A}\) to finite sums
+over \(Z\) has self-adjoint closure
+\[
+ Cx=(\lambda(\rho)x_\rho)_{\rho\in Z},\qquad
+ \operatorname{Dom} C=\{x\in\ell^2(Z):
+       \textstyle\sum_{\rho\in Z}|\lambda(\rho)x_\rho|^2<\infty\}.
+\]
+Indeed \(\lambda(\rho)=-1-4\gamma^2\) is real. Truncation to finite
+subsets converges in the graph norm. Testing the adjoint against
+each coordinate vector forces its values to be
+\(\lambda(\rho)x_\rho\), hence forces membership in the displayed
+domain. Conversely Cauchy--Schwarz gives the adjoint identity on
+this domain. The map \(\mathcal U\) of \cref{sec:classical}
+intertwines the two expressions on finite sums. It kills
+\(e_\rho-e_{1-\rho}\), so the construction gives no unitary transfer
+to a domain for the radial differential expression.
+
+\subsection{Return before Mellin evaluation}\label{sec:carrier}
+There is a positive Hilbert space adjoint for which the return
+at every zero can be proved directly from the zeta integral, before
+using the arithmetic theorem. This also explains why one must specify
+where the adjoint acts.
+
+On \(L^2(\R,dv)\) put \(T_tg(v)=g(v+t)\) and
+\[
+ g_0(v)=\mathbf1_{\{v>0\}}e^{-v/2}\{e^v\},\qquad
+ \mathcal W=\operatorname{span}\{T_tg_0:t\in\R\}.
+\]
+The exponential bound gives \(g_0\in L^2\). For \(0<\re s<1\) define
+\[
+ E_sg=\int_{\R} e^{-(s-1/2)v}g(v)\dd v\qquad(g\in\mathcal W).
+\]
+The integrand for \(g_0\) is bounded by \(e^{-(\re s)v}\) on the
+positive half-line and vanishes elsewhere. A change of variables
+therefore gives absolute convergence on \(\mathcal W\) and
+\(E_sT_t=u_t(s)E_s\). Substitution \(x=e^v\) gives
+\begin{equation}\label{eq:fract}
+ E_sg_0=\int_1^\infty\{x\}x^{-s-1}\dd x
+       =\frac1{s-1}-\frac{\zeta(s)}s .
+\end{equation}
+Indeed for \(\re s>1\), integrating
+\(\lfloor x\rfloor=\sum_{j\ge1}\mathbf1_{[j,\infty)}(x)\)
+termwise gives \(\zeta(s)/s\). The fractional part integral is
+holomorphic for \(\re s>0\) by local domination, giving
+\eqref{eq:fract} by continuation.
+
+\begin{proposition}\label{prop:carrier}
+For a nontrivial zero \(\rho\), define
+\(H_\rho=(\rho-1)g_0 F_\rho\in\mathcal W[[y]]\). Acting coefficientwise,
+\[
+ E_\rho H_\rho=F_\rho,\qquad
+ E_\rho T_t^*\mathcal P^n T_t H_\rho=F_\rho .
+\]
+For \(t\ne0\), the equality
+\(E_\rho T_t^*H_\rho=U_\rho^* E_\rho H_\rho\)
+is equivalent to \(\re\rho=1/2\).
+\end{proposition}
+\begin{proof}
+The first equality is \eqref{eq:fract} at a zero.
+Translation invariance gives \(T_t^*=T_{-t}\), and the multiplier
+in \eqref{eq:moments} is one also on vector coefficients.
+This proves the second equality. The two sides in the last test
+are \(u_t(\rho)^{-1}F_\rho\) and
+\(\overline{u_t(\rho)}F_\rho\). Comparing their constant terms
+gives \(|u_t(\rho)|^2=1\), as required.
+\end{proof}
+
+In fact \(E_\rho\) is unbounded in the \(L^2\) norm on \(\mathcal W\),
+even on the critical line. Otherwise its continuous extension to
+\(\overline{\mathcal W}\) would have a nonzero representing vector
+\(h\), by \eqref{eq:fract}. This subspace is invariant under all
+translations and their inverses. The identity \(E_\rho T_1=u_1(\rho)E_\rho\)
+would imply \(T_{-1}h=\overline{u_1(\rho)}h\). Norms force
+\(|u_1(\rho)|=1\), and then \(|h|\) is periodic almost everywhere,
+impossible for a nonzero element of \(L^2(\R)\).
+
+\subsection{The radial and holomorphic variables}\label{sec:radial-proj}
+Write \(x=\|z\|^2\), with \(\epsilon=1\) on the compact chart
+and \(\epsilon=-1\) on the ball. The metric of \cite{Selection}
+has inverse entries \((1+\epsilon x)^2,1+\epsilon x\) at
+\((\sqrt x,0)\). Contracting with the complex Hessian of \(f(x)\)
+gives
+\[
+ \Delta_\epsilon f=x(1+\epsilon x)^2 f''
+                 +(1+\epsilon x)(2+\epsilon x)f'.
+\]
+For \(y=\epsilon x/(1+\epsilon x)\), the chain rule gives
+\(-\epsilon\Delta_\epsilon(F\circ y)=(\mathcal C F)\circ y\).
+On the ball the series disk covers only \(x<1/2\).
+Also, \eqref{eq:zero-pair} evaluates the algebraic table \(B\).
+The two arguments have norm at least \(\sqrt{23}\) by
+\cref{cor:exclude}, outside the domain of the ball kernel.
+
+For clarity we compute the actual section projections.
+Put \(a=2s,\ b=2-2s\), with \(0<\re s<1\).
+By \eqref{eq:radial}, \(F_s(y)={}_2F_1(a,b;2;y)\).
+Its coefficients are \(O_s(1/(n+1))\) by the gamma ratio asymptotic.
+Thus \(F_s(z_1)\) belongs to the holomorphic ball space since its
+squared norm is \(\sum_{n\ge0}2|a_n(s)|^2/((n+1)(n+2))\).
+This is an analytic realization of \eqref{eq:moments}.
+
+For the radial input \(\phi_{\epsilon,s}(z)=F_s(y(x))\), rotations
+kill every positive degree in the kernel. The projection is a
+constant in the affine frame. With the measures of \cite{Selection}
+its values are
+\begin{align}
+ C_-&=2\int_0^1 x F_s(-x/(1-x))\dd x
+     =\tfrac12\Gamma(1+a)\Gamma(3-a),\label{eq:minusproj}\\
+ C_+&=20\int_0^1 y(1-y)^3 F_s(y)\dd y
+     =\frac{720}{\Gamma(6-a)\Gamma(6-b)}.\label{eq:plusproj}
+\end{align}
+For the first integral Euler's representation bounds \(F_s(-R)\)
+uniformly for \(R\ge0\), since \(|(1+Rv)^{-a}|\le1\) on
+\(0<v<1\). On the compact side the coefficient bound gives at most
+logarithmic growth at \(y=1\). Both inputs are square integrable
+for the stated measures.
+
+For \eqref{eq:minusproj} use Pfaff's transformation
+\(F_s(-x/(1-x))=(1-x)^a{}_2F_1(a,a;2;x)\).
+Termwise beta integration in the two formulas gives, respectively,
+\[
+ 2\mathrm B(2,a+1){}_2F_1(a,a;a+3;1),\qquad
+ {}_2F_1(a,b;6;1).
+\]
+The integrals of the absolute terms are \(O_s(n^{\re a-4})\)
+and \(O_s(n^{-5})\) by the same gamma ratio estimate. Gauss
+summation applies since \(\re(3-a)>0\) and \(6-a-b=4\)
+\cite{Gauss}. This proves both evaluations. Neither constant
+vanishes. At a zero, scaling either projected section and applying
+its positive scalar adjoint therefore returns that section by
+\cref{th:original}. Projecting a radial function still loses
+all its nonconstant modes. No symmetry of \(\mathcal C\) on a
+space of holomorphic functions is required.
+
+
+\subsection{The finite comparison and its scope}\label{sec:floquet}
+The extra information in the doubled interval can be identified
+by comparing it with a single period at phase \(\pi/2\).
+In the notation of \eqref{eq:transfer}, set \(a_j=|p_j|\),
+\(A=\prod_{j=1}^m a_j\). On the coordinates \(x_0,\ldots,x_{m-1}\)
+define
+\[
+ (D_i x)_j=x_j-a_jx_{j-1}\quad(1\le j\le m),\qquad
+ x_m=i x_0,\qquad L_i=D_i^*D_i.
+\]
+Then
+\begin{equation}\label{eq:floquet}
+ \det(L_i+zI)=\tau(z),\qquad
+ \ip{(L_i+zI)^{-1}e_0}{e_0}=v(z)/\tau(z).
+\end{equation}
+Indeed, the endpoint term in the edge test is
+\((-ih_m-h_0)\bar\xi_0\), so \(h_m=i h_0\).
+The transfer condition on the initial pair becomes
+\[
+ M(z)\binom{x_0}{h_0}=iA\binom{x_0}{h_0},\qquad
+ \det(M(z)-iAI)=-iA\tau(z),
+\]
+since \(\det M=A^2\). This is the Floquet condition for the
+normalized transfer \(M/A\) \cite[\S7.2]{Teschl}.
+The flux equations recover the trial from any such pair and force
+the pair to vanish for the zero trial. The \(m\) simple zeros of
+\(\tau\) and monicity give the first identity in \eqref{eq:floquet}.
+Deleting vertex zero gives \(v_m=v\) by \eqref{eq:rec}, proving
+the second, including the empty minor for \(m=1\).
+
+Consequently \(p(L)e_m\mapsto p(L_i)e_0\) is a unitary map from
+the cyclic subspace of the join onto \(\C^m\). Indeed the two
+resolvents have identical expansions at infinity, giving all moments
+and hence all inner products of polynomial vectors. The image has
+dimension \(m\) by the \(m\) distinct poles. The doubled path
+exhibits the other \(m-1\) modes as the orthogonal complement
+and gives the two signed vectors of \cref{cor:signed}.
+
+The Euler deletion has a different role. If \(H\) is holomorphic
+with finite order of vanishing at \(\rho\), multiplication by
+\(D_q(s)=(1-q^{-s})(1-q^{s-1})\) multiplies its leading coefficient
+by \(D_q(\rho)\) in the strip. This explains the cancellation
+in \eqref{eq:ratio}. The inclusion of all the zero parameters in
+the limiting interval follows from \cref{cor:classical-tests}.
+It requires no matching of classical zeros to roots of finite trace
+polynomials.
+
+\subsection{Proof sources and verification}\label{sec:return-audit}
+\begingroup\small\raggedright
+The arithmetic source is the original release of 20 November 2026,
+whose \code{Main.lean} exports \code{riemannHypothesis} with type
+\code{RiemannHypothesis}. The proof, developed with Claude, and the independent checks
+are recorded in \cite{Alpoge,Verification}. This is the result
+cited in the Hilbert--P\'olya notes
+\code{arithmetic-closure-from-dirichlet-grh.txt}. The Dirichlet
+extension is unnecessary for \cref{th:original}.
+
+\paragraph{The arithmetic step.}
+The accompanying \code{ZetaAdjointLaw.lean} expresses equality
+of the labels and positive adjoint return on each coefficient.
+It derives the exclusion of the pole from
+\code{riemannZeta\_ne\_zero\_of\_one\_le\_re}.
+The proof of \code{zetaAdjointLaw\_iff} compares the statement
+in both directions with Mathlib's definition.
+The separate source \code{PublishedReturn.lean} imports the
+published proof and applies this comparison to
+\code{riemannHypothesis}. The original release uses Lean 4.33.1.
+The checks in \cite{Verification} cover the arithmetic proof.
+The application in the accompanying source is separate from those checks.
+
+\paragraph{The local step.}
+The Lean 4.29.1 check
+\code{python3 -B papers/compact-dual-and-riemann/verification/check\_classical.py}
+rebuilds the comparison in the local development.
+In \code{ZeroAdjoint.lean}, \code{everyZeroReturns\_iff\_law}
+uses \code{reproducedLoop\_reflected} to pass from the arithmetic
+statement to the full series. The theorem
+\code{arithmetic\_readout\_return\_iff\_law} checks the same conclusion
+on the original root vectors via \code{arithmeticRH\_twoSided\_return}.
+That last theorem takes the arithmetic result as an argument.
+The two builds are separate. The local check neither imports the
+published archive nor postulates its conclusion.
+
+\paragraph{Other operators.}
+The reciprocal identity uses
+\code{arithmeticPacketFrame\_pow\_preserves\_reciprocal\_form}.
+The positive constant-section calculation is
+\code{arithmeticRoot\_jointSection\_adjoint\_return} in
+\code{KernelDualAdjoint.lean}. For \cref{sec:carrier} the underlying
+results are \code{logScaleShift\_norm}, \code{mellin\_fractInv} and
+\code{fractTailIntegral\_eq\_of\_re\_pos}.
+The proof on the span of translates, the two projection integrals
+and the comparison with the twisted period are arguments in this
+appendix.
+\par\endgroup
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{Alpoge}
+L.~Alp\"oge, \href{https://alpo.ge/remark.pdf}{\emph{Announcement
+of a proof of the Riemann hypothesis}}, 20 November 2026.
+\href{https://github.com/leanprover-community/riemann-hypothesis/blob/original/src/Main.lean}{Original Lean proof, exported statements}.
+\bibitem{Verification}
+A.~V. Sutherland, \href{https://math.mit.edu/~drew/grh/}{\emph{Verification
+files for the Lean proof of the Riemann Hypothesis}}, MIT,
+27 November 2026.
+\bibitem{Gauss}
+\emph{NIST Digital Library of Mathematical Functions},
+\href{https://dlmf.nist.gov/5.11.E12}{5.11.12},
+\href{https://dlmf.nist.gov/15.2.E1}{15.2.1},
+\href{https://dlmf.nist.gov/15.4.E20}{15.4.20},
+\href{https://dlmf.nist.gov/15.6.E1}{15.6.1} and
+\href{https://dlmf.nist.gov/15.8.E1}{15.8.1}.
+
+\bibitem{Selection}
+K.~J. Kreder III, \emph{Selection of the compact dual pair \(\C\mathrm H^2\)
+and \(\C\mathrm P^2\): From a contact relation to two cubic kernels},
+companion manuscript.
+\bibitem{DLMF}
+T.~M. Apostol, \emph{Zeta and related functions}, in
+\emph{NIST Digital Library of Mathematical Functions}, Chapter~25,
+\href{https://dlmf.nist.gov/25.2}{\S25.2},
+\href{https://dlmf.nist.gov/25.4}{\S25.4} and
+\href{https://dlmf.nist.gov/25.10}{\S25.10}.
+\bibitem{Moments}
+K.~J. Kreder III, \emph{Reciprocal weights, diagonal moments and the
+completed zeta function}, companion note.
+\bibitem{Theta}
+\emph{NIST Digital Library of Mathematical Functions}, Chapter~20,
+\href{https://dlmf.nist.gov/20.7.E32}{theta transformation, Eq.~20.7.32}.
+\bibitem{Teschl}
+G.~Teschl, \emph{Jacobi Operators and Completely Integrable Nonlinear
+Lattices}, Mathematical Surveys and Monographs, vol.~72,
+American Mathematical Society, Providence, RI, 2000.
+\href{https://www.mat.univie.ac.at/~gerald/ftp/book-jac/}{Author's edition}.
+\end{thebibliography}
+\end{document}

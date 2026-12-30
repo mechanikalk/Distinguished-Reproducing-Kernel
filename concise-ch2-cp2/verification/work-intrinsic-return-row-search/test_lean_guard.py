@@ -40,10 +40,16 @@ class GuardTest(unittest.TestCase):
                 self.assertEqual(child.wait.call_count,2)
 
     def test_target(self):
-        with patch.object(g,'normal_pressure'),patch.object(g,'rss_kib',return_value=1536*1024):
+        with patch.object(g,'rss_kib',return_value=1536*1024):
             self.assertRaises(g.Stopped,g.check,13)
-        with patch.object(g,'normal_pressure'),patch.object(g,'rss_kib',return_value=300):
+        with patch.object(g,'rss_kib',return_value=300):
             self.assertIsNone(g.check(13))
+
+    def test_only_process_rss_and_overlap_are_polled(self):
+        with patch.object(subprocess,'check_output',return_value='13 512 lean') as snapshot:
+            g.check(13)
+            snapshot.assert_called_once()
+            self.assertEqual(snapshot.call_args.args[0][0],'/bin/ps')
 
     def test_process_list(self):
         for snapshot in ('', '24 5000 other', '13 10 /path with spaces/lean\n23 40 /bin/lake',
@@ -57,8 +63,7 @@ class GuardTest(unittest.TestCase):
     def test_unguarded_job_before_start(self):
         for exe in g.PROOF_JOBS:
             snapshot = f'{os.getpid()} 500 python3\n999991 900 /tool chain/bin/{exe}'
-            with patch.object(g, 'normal_pressure'), \
-                 patch.object(subprocess, 'check_output', return_value=snapshot), \
+            with patch.object(subprocess, 'check_output', return_value=snapshot), \
                  patch.object(subprocess, 'Popen') as new:
                 self.assertRaises(g.Stopped, g.supervise, ['mock'], 0)
                 new.assert_not_called()
@@ -68,8 +73,7 @@ class GuardTest(unittest.TestCase):
         child.wait.side_effect = [subprocess.TimeoutExpired('child', 0.25), -9]
         child.poll.return_value = None
         samples = [f'{os.getpid()} 500 python3', '13 512 lean\n19 3000 /bin/lean']
-        with patch.object(g, 'normal_pressure'), \
-             patch.object(subprocess, 'check_output', side_effect=samples), \
+        with patch.object(subprocess, 'check_output', side_effect=samples), \
              patch.object(subprocess, 'Popen', return_value=child), \
              patch.object(os, 'kill') as signal_other:
             self.assertRaises(g.Stopped, g.supervise, ['mock'], 0)
@@ -81,8 +85,7 @@ class GuardTest(unittest.TestCase):
         kib = 22 * 1024 * 1024
         jobs = [f'{os.getpid()+i} {kib} /tool chain/bin/lean' for i in (1, 2, 3)]
         snapshot = '\n'.join([f'{os.getpid()} 500 python3', *jobs])
-        with patch.object(g, 'normal_pressure'), \
-             patch.object(subprocess, 'check_output', return_value=snapshot), \
+        with patch.object(subprocess, 'check_output', return_value=snapshot), \
              patch.object(subprocess, 'Popen') as launch, \
              patch.object(os, 'kill') as signal_other:
             self.assertRaises(g.Stopped, g.supervise, ['mock'], 0)
@@ -94,8 +97,7 @@ class GuardTest(unittest.TestCase):
         child.wait.side_effect = [subprocess.TimeoutExpired('child', 0.25)] * 2 + [-9]
         child.poll.return_value = None
         samples = [f'{os.getpid()} 500 python3', '13 4096 lean', f'13 {22*1024*1024} lean']
-        with patch.object(g, 'normal_pressure'), \
-             patch.object(subprocess, 'check_output', side_effect=samples), \
+        with patch.object(subprocess, 'check_output', side_effect=samples), \
              patch.object(subprocess, 'Popen', return_value=child) as launch, \
              patch.object(os, 'kill') as signal_other:
             self.assertRaises(g.Stopped, g.supervise, ['mock'], 0)

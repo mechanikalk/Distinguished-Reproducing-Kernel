@@ -1,0 +1,1720 @@
+% Self-contained source. Compile with pdfLaTeX until references stabilize.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype}
+\usepackage{fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{21,59,85}
+\definecolor{accent}{RGB}{143,68,24}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  bookmarksnumbered=true,pdfauthor={Karl J. Kreder III},
+  pdftitle={Sharp Growth of Jacobi Transfers and Finite Prime Traces}]{hyperref}
+\usepackage[nameinlink,noabbrev,capitalise]{cleveref}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Sharp Growth of Jacobi Transfers and Finite Prime Traces}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\inv}{\operatorname{inv}_0}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\mcP}{\mathcal P}
+\newcommand{\mcB}{\mathcal B}
+\newcommand{\mcZ}{\mathcal Z}
+\newcommand{\mcV}{\mathcal V}
+\newcommand{\vect}[2]{\binom{#1}{#2}}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\title{\vspace{-1.7em}\textbf{Sharp Growth of Jacobi Transfers\\[2pt]and Finite Prime Traces}}
+\author{Karl J. Kreder III}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+\begin{abstract}
+How slowly can a product of Jacobi transfer matrices grow when the
+coefficients and their order are free to vary? For alternating
+couplings $-a_j,1$ with $a_j>0$, we bound the modulus of the
+expanding multiplier at a nonreal energy $w$ above and below
+by products of explicit functions of the individual coefficients.
+We classify equality in both bounds. On the positive imaginary
+axis the upper bound is attained precisely for constant lists.
+The lower bound on this axis is attained precisely when every two
+cyclic neighbors have product $1+|w|^2$. Thus if $a<b$ are
+consecutive allowed lengths with $ab>1$, at $w=i\sqrt{ab-1}$
+the alternating list uniquely minimizes the normalized trace
+in every even period, up to cyclic shift. We also characterize
+growth at the universal lower rate for unbounded coefficients.
+For lengths of Gaussian primes we derive the trace from a comparison
+of Hermitian pairings, identify its zeros by a midpoint test and
+determine their closure by repetitions of single primes.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Repeating the matrix with the smallest spectral radius can be a
+poor way to minimize the growth of a product. Even for symmetric
+positive definite matrices, a change of eigendirections between
+successive factors can reduce growth. For the Jacobi transfers
+considered here we can identify energies at which a mixed product
+grows more slowly than every constant choice. We can also determine
+the order of its factors.
+
+An example comes from the lengths of Gaussian primes. Put
+\begin{equation}\label{eq:transfer}
+ A_n(z)=\begin{pmatrix} n+z&1\\z&1\end{pmatrix},\qquad
+ M_P(z)=A_{n_m}(z)\cdots A_{n_1}(z),\qquad
+ \tau_P(z)=\tr M_P(z).
+\end{equation}
+Take $n_j$ to be the squared length of the $j$th prime of a
+nonempty ordered list $P$. At $z=\sqrt{10}-1$, in every even
+length $m$, the minimum of $\tau_P(z)/\sqrt{\det M_P(z)}$ is
+attained precisely when the norms alternate between two and five.
+Repeating either $1+i$ or $2+i$ gives the same normalized
+trace there. Alternating the same two primes gives a strictly
+smaller value.
+
+\subsection{Alternating couplings}
+For the general result set $n_j=a_j^2$, where $a_1,\ldots,a_m$
+are arbitrary positive numbers. Write $R=\prod_j a_j$ and
+$\Delta=R^2=\det M_P$. The underlying first-order Jacobi equation
+has alternating couplings $-a_j,1$ and energy $w$,
+\begin{equation}\label{eq:first}
+ \begin{aligned}
+ w u_j&=v_{j-1}-a_jv_j, &\qquad w v_j&=u_{j+1}-a_ju_j,\\
+ u_{m+1}&=\lambda u_1, & v_m&=\lambda v_0 .
+ \end{aligned}
+\end{equation}
+A single cell maps $(u_j,v_{j-1})^{\mathsf t}$ to
+$(u_{j+1},v_j)^{\mathsf t}$ by
+\begin{equation}\label{eq:T}
+ T(a)=\frac1a\begin{pmatrix}a^2-w^2&w\\-w&1\end{pmatrix},
+ \qquad \det T(a)=1 .
+\end{equation}
+For $w\ne0$ and $D=\operatorname{diag}(1,w)$ one has
+$D T(a) D^{-1}=A_{a^2}(-w^2)/a$. The traces also agree at zero by
+polynomial identity. Thus the two multipliers of the period satisfy
+\begin{equation}\label{eq:lambda}
+       \lambda+\lambda^{-1}=\tau_P(-w^2)/R .
+\end{equation}
+Write $\rho$ for the larger of their absolute values.
+
+One can read the paper over $\R$ and $\C$ throughout. For the
+finite statements we take an ordered field $E$ in which every
+positive element has a square root, and $F=E(i)$, $i^2=-1$.
+Write $N(u)=u\bar u$ and $\abs u=\sqrt{N(u)}$, where a bar denotes
+conjugation. The real and imaginary parts take values in $E$.
+All the $a_j$ are in $E$, and $w$ is in $F$. The multipliers
+belong to $F$ even if the characteristic polynomial of the
+periodic Jacobi matrix does not split there.
+
+\subsection{Growth and stability}
+Let $y=\abs{\im w}$ and $B=y+\sqrt{1+y^2}$. The elementary
+bound $\rho\ge B^m$ is independent of the lengths. Which lengths
+come close to it? The distinguished length at energy $w$ is
+$\nu=\sqrt{1+N(w)}$. To measure the departure from this length,
+put
+\[
+ D_a=(a-\nu^2/a)^2,\qquad \kappa=\frac{y^2}{1+y^2}.
+\]
+For $t\ge0$ define $\Phi(t)$ to be the larger root of
+\[
+        q+q^{-1}=B^2+B^{-2}+t.
+\]
+In particular $\Phi(0)=B^2$ and $\Phi$ is strictly increasing.
+
+\begin{theorem}[Two-sided growth]\label{th:stability}
+For $y>0$ and every nonempty list of positive lengths,
+\begin{equation}\label{eq:stability}
+  \prod_{j=1}^m\Phi(\kappa D_{a_j})
+       \ \le\ \rho^2\ \le\
+  \prod_{j=1}^m\Phi(D_{a_j}).
+\end{equation}
+Write $x=\re w$. The equality cases are as follows.
+\begin{enumerate}
+\item If $x=0$, the lower bound is attained exactly when
+$a_ja_{j+1}=\nu^2$ cyclically. The upper bound is attained
+exactly on constant lists.
+\item If $x\ne0$, both bounds are attained by $a_j=\nu$ throughout.
+The only additional equality case is for the lower bound,
+when $x^2>1+y^2$ and $a_j=\sqrt{x^2-1-y^2}$ throughout.
+\end{enumerate}
+\end{theorem}
+
+For the upper estimate the individual factors are squared operator
+norms. The lower estimate comes from the least expansion of one
+indefinite Hermitian form, common to every coefficient. For imaginary
+energy the direction of least expansion for length $a$ is carried
+to the corresponding direction for length $\nu^2/a$. If $a<b$ are consecutive allowed
+lengths with $ab>1$, the choice $w=i\sqrt{ab-1}$ pairs them in this
+way. The lower estimate then gives the exact minimum in the opening
+example and its generalization (\cref{cor:min}). In this case the
+lower spectral radius is $\sqrt{\Phi(\kappa(b-a)^2)}>B$.
+
+A second consequence concerns arbitrary nonreal $w\in\C$.
+As $m\to\infty$ along any sequence of lists, the quantity
+$m^{-1}\log(\abs{\tau_P(-w^2)}/R)$ tends to $\log B$ precisely when
+\[
+             \frac1m\sum_{j=1}^m\log(1+D_{a_j})\longrightarrow0 .
+\]
+The criterion detects even a single exponentially large or small
+coefficient (\cref{cor:rate}). It concerns the universal rate.
+The optimum under a gap restriction can be strictly larger.
+
+\begin{theorem}[Trace bound]\label{th:length}
+For every $w\in F$ and all positive lengths,
+\begin{equation}\label{eq:length}
+ \abs{\tau_P(-w^2)}\ge R(B^m-B^{-m}).
+\end{equation}
+For $y>0$ equality holds precisely when all $n_j=1+N(w)$ and
+$\re\tau_P(-w^2)=0$. For every $m\ge2$ there is equality at
+some nonreal energy over $\C$ using $p_j=2+i$ throughout.
+\end{theorem}
+
+The phase condition matters. At $w=iy$ with $y>0$ the trace
+is positive, even for a product minimizing its value. At fixed
+height $y$ with the real part allowed to vary, the infimum in
+\eqref{eq:length} for Gaussian primes depends on the parity of
+$m$ (\cref{prop:height}).
+
+\subsection{The critical line and the detected spectrum}
+The arithmetic application begins with two readings of a
+Hermitian pairing from a return datum (\cref{sec:incidence}).
+A step of multiplication by a prime transports a column by its
+adjoint. We compare a displacement with this transported column
+and test two complementary parameters in opposite slots.
+The resulting path equation gives \eqref{eq:transfer} with
+\begin{equation}\label{eq:parameters}
+ d=2s-1,\qquad z=d^2,\qquad w=-id,\qquad z=-w^2.
+\end{equation}
+We call $\tau_P$ for this arithmetic family a \emph{finite prime
+trace}. Its critical line $s+\bar s=1$ is the real $w$-axis.
+No identification with zeros of the Riemann zeta function is made.
+
+The comparison yields a direct test for a zero. Repeat the list
+once and impose zero exterior values. The shifted equation admits
+a solution nonzero at the join if and only if the trace vanishes
+(\cref{th:visible}). Testing a solution against itself already
+forces the line. Two choices of boundary values also give the sharp
+estimate
+\begin{equation}\label{eq:uniform}
+       \frac{N(\tau_P(d^2))}{1+\Delta}\ \ge\ 4y^2 .
+\end{equation}
+Equality can occur away from the line for a single step.
+For $m\ge2$ and $n_j\ge1$, \eqref{eq:length} is stronger there,
+since $B^m-B^{-m}\ge m(B-B^{-1})=2my$ by pairing opposite powers
+in a geometric sum and $m^2\Delta>1+\Delta$.
+
+For $a>1$ put
+\[
+ I_a=\{t\in E:a-1\le\abs t\le a+1\}.
+\]
+These are two closed intervals, one on either side of zero.
+For a nonempty set $\mcP$ of Gaussian primes let $\mcZ(\mcP)$ consist of
+the $w\in F$ for which some finite nonempty list from $\mcP$ has
+$\tau_P(-w^2)=0$. Write $\mcZ_2(\mcP)$ for the subset obtained with
+one prime repeated $2^k$ times, $k\ge0$.
+
+\begin{theorem}[Location and approximation]\label{th:bands}
+Every zero $w$ of $\tau_P(-w^2)$ for a prime list $P$ is real and satisfies
+\begin{equation}\label{eq:open}
+              a_j-1<\abs w<a_j+1
+              \quad\text{for some }j.
+\end{equation}
+If $E$ is Archimedean, then, in $F$,
+\begin{equation}\label{eq:closure}
+ \overline{\mcZ_2(\mcP)}
+   =\overline{\mcZ(\mcP)}
+   =\bigcup_{p\in\mcP} I_{\abs p}.
+\end{equation}
+Here the closures use the order topology in each coordinate.
+This union also consists exactly of those $w$ for which, for every
+$\varepsilon>0$, some list $P$ from $\mcP$ and $w'\in F$ satisfy
+$N(w-w')<\varepsilon$ and $N(\tau_P(-{w'}^2))/(1+\Delta)<\varepsilon$.
+\end{theorem}
+
+The bands for $1+i$ and $2+i$ overlap. Their union on the positive
+axis runs from $\sqrt2-1$ to $\sqrt5+1$. In particular the first
+endpoint is a limit of zeros in the Archimedean case. No finite
+list attains it. No estimate
+on spacings of prime norms is needed for \eqref{eq:closure}.
+
+\subsection{Relation to periodic operators}
+For real positive coefficients over $\C$, $\tau_P/(2R)$ is a
+Floquet discriminant in the convention of Teschl
+\cite[\S7.2, (7.40)]{Teschl}, after the spectral parameter is changed
+as in \eqref{eq:parameters}. Indeed, eliminating the second component
+of \eqref{eq:first} gives, with $x_j=u_{j+1}$,
+\[
+  -a_jx_{j-1}+(1+a_{j+1}^2)x_j-a_{j+1}x_{j+1}=w^2 x_j .
+\]
+Here the indices are extended by the multiplier, and the identity
+of the discriminants extends to $w=0$ by polynomiality.
+Thus a zero corresponds to boundary
+multiplier $i$ or $-i$. We give this comparison in \cref{sec:period}
+and identify the states lost by observing a single site. Width and
+gap estimates for periodic Jacobi matrices are studied, for example,
+by Korotyaev and Krasovsky \cite[Theorems 1.1--1.2]{KK}.
+
+The link between a nonunit multiplier and a nonreal energy is
+central in transfer matrix estimates. Molinari \cite[(22)--(25)]{M03}
+expresses the discriminant in terms of the two reciprocal multipliers.
+His estimate for balanced boundary weights
+\cite[Remark 1]{M09} has a direct analogue here. The first-order system
+has alternating couplings $-a_j$ and $1$. Placing the boundary weight on
+the unit bonds gives the growth factor in \eqref{eq:length}. We prove it
+over $E$ without taking an $m$th root, track all the equality
+conditions, and use a second current to localize the zeros in bands
+of individual factors.
+
+The lower estimate in \eqref{eq:stability} is related to the least
+coefficient of expansion of a quadratic form on its positive cone.
+Liverani and Wojtkowski \cite[\S3, Proposition 4]{LW} compute
+that coefficient for monotone real symplectic maps. Here a current
+identity supplies a single Hermitian form for all complex transfers
+at the specified energy. The associated two by two pencil gives the
+local factor explicitly. The equality directions can be followed
+around a whole period, which leads to \cref{cor:min}.
+
+For context, Damanik, Killip and Simon \cite[Theorem 1.4]{DKS}
+relate square-summable deviations from an isospectral torus to
+spectral data for perturbations of periodic Jacobi matrices.
+Our comparison in \eqref{eq:rate} concerns one nonreal
+energy and finite lists of arbitrary period. The reference length
+$\nu$ is determined by that energy.
+
+\section{The trace bound and its equality cases}\label{sec:current}
+
+Every element of $F$ has a square root in $F$. For $b+ic$ with
+$c\ne0$ take real part $\sqrt{(\abs{b+ic}+b)/2}$ and imaginary
+part $c$ divided by twice that quantity. The real case is immediate.
+Thus we may choose a multiplier $\lambda$ of modulus $\rho\ge1$
+in \eqref{eq:lambda} and a nonzero trajectory in \eqref{eq:first}.
+No pair $(u_j,v_j)$ can vanish, since then $v_{j-1}=0$ and
+the transfer is invertible.
+
+\subsection{A short complex argument}
+The relation $\lambda+\lambda^{-1}=\tau_P/R$ is the usual
+transfer discriminant formula \cite[(22)]{M03}. In the complex
+setting one can distribute the modulus of $\lambda$ uniformly
+over the $m$ unit bonds and apply the imaginary-part estimate
+of the type used in \cite[Remark 1]{M09}. Here are the details
+for the alternating couplings.
+
+Put $q=\rho^{1/m}$ and write
+$u_j=q^{j-1}U_j$, $v_j=q^{j-1}V_j$ in \eqref{eq:first}.
+The new boundary multiplier has modulus one. With $S$ the forward
+shift using that multiplier, the matrix on $(U,V)$ has blocks
+\begin{equation}\label{eq:weighted}
+ \begin{pmatrix}
+ 0&q^{-1}S^*-\operatorname{diag}(a_j)\\
+ qS-\operatorname{diag}(a_j)&0
+ \end{pmatrix}.
+\end{equation}
+The norm of its imaginary part is $(q-q^{-1})/2$, since $S$ is
+unitary. Evaluating on an eigenvector gives
+$y\le(q-q^{-1})/2$ and hence $q\ge B$. Since $\abs{\lambda+\lambda^{-1}}\ge
+\rho-\rho^{-1}$, this gives the inequality in \cref{th:length}
+directly over $\C$. We next keep the contribution of each
+bond, avoiding fractional powers of $\rho$. This will also give
+the form needed for \cref{th:stability}.
+
+\subsection{Growth of the current}
+\begin{proof}[Proof of \cref{th:length}]
+For $y=0$ the bound is immediate. By conjugating the system we may
+suppose $w=x+iy$ with $y>0$. Across the unit bonds of
+\eqref{eq:first} set
+\[
+             J_j=\im(u_{j+1}\bar v_j),\qquad 0\le j\le m .
+\]
+Multiply the first equation by $\bar u_j$ and the second by
+$\bar v_j$. In the sum the terms with $a_j$ are real. Thus
+\begin{equation}\label{eq:current}
+ J_j-J_{j-1}=y\big(N(u_j)+N(v_j)\big)>0,\qquad
+ J_m=\rho^2J_0 .
+\end{equation}
+It follows that $\rho>1$ and $J_0>0$. The current is positive at
+every bond. To compare one bond with the next, add a multiple of
+the squared position. We seek a quantity whose growth
+over each cell has the same lower bound, regardless of $a_j$.
+Put
+\[
+       G_j=J_j+yN(u_{j+1}),\qquad \delta_j=u_{j+1}-iBv_j .
+\]
+The choice of the multiple is dictated by completing a square.
+Since $B^2-1=2By$, \eqref{eq:current} gives
+\begin{align}
+ G_j-B^2G_{j-1}
+ &= B^2(J_j-J_{j-1})-2ByJ_j+yN(u_{j+1})-B^2yN(u_j)\notag\\
+ &= y\big(N(u_{j+1})+B^2N(v_j)-2B J_j\big)
+  =yN(\delta_j). \label{eq:gain}
+\end{align}
+Iterating, with $G_m=\rho^2G_0$, yields the exact identity
+\begin{equation}\label{eq:exactgain}
+ (\rho^2-B^{2m})G_0
+       =y\sum_{j=1}^m B^{2(m-j)}N(\delta_j).
+\end{equation}
+Hence $\rho\ge B^m$ and
+\begin{equation}\label{eq:reverse}
+ \abs{\tau_P}/R=\abs{\lambda+\lambda^{-1}}
+       \ge \rho-\rho^{-1}\ge B^m-B^{-m}.
+\end{equation}
+
+If the extremes agree, every $\delta_j$ vanishes, including $\delta_0$
+since $\delta_m=\lambda \delta_0$. The two equations in \eqref{eq:first} give
+\[
+ a_j u_j=(iB-w)v_j,\qquad
+ a_j v_j=(-i/B-w)u_j.
+\]
+The pair is nonzero. Multiplication of the two factors yields
+$n_j=(iB-w)(-i/B-w)=1+x^2+y^2$. Equality in the first inequality
+of \eqref{eq:reverse} requires $\lambda$ purely imaginary,
+equivalently $\re\tau_P=0$.
+
+Conversely, let all $a_j=a=\sqrt{1+x^2+y^2}$. Put
+\[
+        \eta=\frac{\sqrt{1+y^2}-ix}{a},\qquad \abs\eta=1 .
+\]
+Then $B\eta+(B\eta)^{-1}=(a^2+1-w^2)/a$, the normalized
+one-step trace. The larger multiplier for $m$ steps is
+$(B\eta)^m$. If $\re\tau_P=0$ this multiplier is purely
+imaginary, which proves equality.
+
+Finally take $a=\sqrt5$ and $m\ge2$ over $\C$. Choose a unit
+$\eta$ with $\eta^m=\pm i$ and $c=\re\eta\ge 1/\sqrt2$.
+Indeed, over the $m$ roots of $i$ the mean of the squared real
+parts is $1/2$ for $m>2$, by summing the squares of the roots.
+For $m=2$ each squared real part is $1/2$. Negating a root
+if necessary gives the claimed sign of $c$. Set
+\[
+             x=-\sqrt5\,\im\eta,\qquad y=\sqrt{5c^2-1}.
+\]
+Then $y>0$ and $1+x^2+y^2=5$. The resulting multiplier is
+purely imaginary. This realizes equality using $2+i$ alone.
+\end{proof}
+
+In particular the factor $B^m-B^{-m}$ is attained for every
+length $m\ge2$ at some nonreal energy. This is a statement about
+a uniform bound over lists and parameters. For a prescribed $y$
+the equality conditions need not be soluble in the allowed norms.
+
+\section{Sharp bounds in terms of the individual coefficients}\label{sec:stability}
+
+The sum in \eqref{eq:exactgain} depends on a returning state.
+We now eliminate that state. The upper estimate uses the ordinary
+squared norm. For the lower estimate the appropriate quadratic form
+has one positive and one negative direction.
+
+\subsection{The two forms}
+Write $b_j=(u_{j+1},v_j)^{\mathsf t}$. Thus $b_j=T(a_j)b_{j-1}$
+with $T$ as in \eqref{eq:T}. By conjugation take $\im w=y>0$.
+Set
+\[
+ H=\frac12\begin{pmatrix}y&i\\-i&-y\end{pmatrix},
+ \qquad h_j=b_j^*H b_j
+        =J_j+\frac y2\big(N(u_{j+1})-N(v_j)\big).
+\]
+On the expanding trajectory $h_j>0$. Indeed
+$J_j>yN(v_j)$ for $1\le j\le m$ by \eqref{eq:current}, and
+$h_m=\rho^2 h_0$. The next calculation applies to every initial
+vector.
+
+\begin{lemma}\label{lem:cone}
+With the notation of \cref{th:stability}, for every $a>0$,
+\[
+       T(a)^*H T(a)\ \ge\ \Phi(\kappa D_a)H,\qquad
+       T(a)^*T(a)\ \le\ \Phi(D_a)I .
+\]
+In each inequality the difference is positive semidefinite and
+singular.
+\end{lemma}
+\begin{proof}
+The first identity in \eqref{eq:current} gives a second version
+of the square in \eqref{eq:gain},
+\[
+ J_j-yN(v_j)-B^2\big(J_{j-1}-yN(v_{j-1})\big)
+       = yN(\delta_{j-1}).
+\]
+Average it with \eqref{eq:gain} to obtain
+\begin{equation}\label{eq:balanced}
+ h_j-B^2h_{j-1}
+       =\frac y2\big(N(\delta_j)+N(\delta_{j-1})\big).
+\end{equation}
+Write $T=T(a)$ and $C=T^*HT$. The linear forms in the last
+display have rows $rT,r$ on the initial column, where $r=(1,-iB)$.
+Their two by two determinant is $-iB(a-\nu^2/a)$.
+Consequently
+\[
+ \det(C-B^2H)=\frac{y^2B^2}{4}D_a,\qquad
+ \det C=\det H=-\frac{1+y^2}{4}.
+\]
+These three coefficients determine the quadratic
+\begin{equation}\label{eq:pencil}
+ \det(C-qH)=\frac{1+y^2}{4}
+     \big[-(q-B^2)(q-B^{-2})+q\kappa D_a\big].
+\end{equation}
+Its larger root is $q=\Phi(\kappa D_a)\ge B^2$.
+At $q=B^2$ the matrix is positive semidefinite by
+\eqref{eq:balanced}. As $q$ increases its bottom right entry
+increases strictly. At the larger root the determinant is zero,
+so $C-qH$ is still positive semidefinite.
+
+For the other inequality, expansion gives
+\begin{equation}\label{eq:singular}
+ \det(T^*T)=1,\qquad
+ \tr(T^*T)=B^2+B^{-2}+D_a .
+\end{equation}
+The larger eigenvalue is $\Phi(D_a)$. The diagonalization is
+available over $F$, since a two by two Hermitian matrix has
+characteristic discriminant equal to a sum of squares and the
+perpendicular to a unit eigenvector is invariant.
+\end{proof}
+
+In the notation of the proof, $q=\Phi(\kappa D_a)$ is the least ratio of the
+outgoing to the incoming $H$-value on $b^*Hb>0$. Indeed, for
+$D_a>0$ we have $C-B^2 H>0$ by \eqref{eq:balanced} and the
+determinant calculation. A nonzero vector in the kernel of
+$C-qH$ therefore has $(q-B^2)b^*Hb>0$. For $D_a=0$ take
+$b=(iB,1)^{\mathsf t}$, which kills both rows in \eqref{eq:balanced}
+and has positive $H$-value.
+
+\begin{proof}[Proof of the bounds in \cref{th:stability}]
+Apply the first inequality to $b_{j-1}$ along the expanding
+trajectory. Since $h_m=\rho^2 h_0$ and $h_0>0$, multiplication
+gives the lower bound. The same argument for the squared norm
+gives the upper bound.
+\end{proof}
+
+\subsection{Equality and the order of the factors}\label{sec:order}
+Each bound in \eqref{eq:stability} is obtained from a different
+quadratic form. Equality for the whole period means that the
+outgoing direction for one cell must be the incoming equality
+direction for the next. To follow these directions around the
+period, diagonalize the common form $H$ once.
+
+\begin{proof}[Proof of the equality statements in \cref{th:stability}]
+Take $w=x+iy$, $y>0$, and put $r=\sqrt{1+y^2}$. In the orthonormal
+basis with columns
+\[
+ V=\frac{\operatorname{diag}(i,1)}{\sqrt{2rB}}
+       \begin{pmatrix}B&-1\\1&B\end{pmatrix}
+\]
+direct multiplication yields
+\begin{equation}\label{eq:normal}
+  V^*HV=\tfrac r2 J,\quad J=\operatorname{diag}(1,-1),\qquad
+  V^*T(a)V=
+  \begin{pmatrix} B A&\beta\\ \beta&B^{-1}\bar A\end{pmatrix},
+\end{equation}
+where
+\[
+     A=\frac{a^2+(r-ix)^2}{2ra},\qquad
+     \beta=\frac{\nu^2-a^2}{2ra},\qquad
+     u=\abs A=\sqrt{1+\beta^2}.
+\]
+Let $p=A/u$ and choose $\zeta^2=p$. The last matrix in
+\eqref{eq:normal} is $U C_\beta U$ with
+\[
+ U=\operatorname{diag}(\zeta,\bar\zeta),\qquad
+ C_\beta=\begin{pmatrix}Bu&\beta\\ \beta&B^{-1}u\end{pmatrix}.
+\]
+Both forms are preserved by $U$.
+
+For the upper estimate, equality for $C_\beta$ holds on the
+top eigenline of $C_\beta$, since it is positive definite.
+For the lower estimate it holds on the expanding eigenline of
+$JC_\beta$. Indeed $C_\beta J C_\beta b=qJb$ is equivalent to
+$(JC_\beta)^2b=qb$. The determinant of $JC_\beta$ is $-1$ and
+its trace is $2yu>0$, so the eigenvalue of larger modulus is
+positive and simple. The relevant squared eigenvalue is the
+larger root in \eqref{eq:pencil}.
+
+Denote the respective slopes (second coordinate over first) by
+$t_+$ and $t_-$. They are the unique real solutions in $(-1,1)$ of
+\begin{equation}\label{eq:slopes}
+ \frac{\beta}{u}=\frac{2y\,t_+}{1-t_+^2},
+ \qquad
+ \frac{\beta}{u}=\frac{-2r\,t_-}{1+t_-^2}.
+\end{equation}
+Indeed these are the eigenvector equations. For the first,
+$Bu>u/B$ puts the top eigenline closer to the first axis.
+For the second, the expanding line is positive for $J$ by
+\cref{lem:cone} and the attainment argument above. Both functions
+of the slope are strictly monotone on this interval. In particular
+each slope is odd and injective in $\beta$.
+
+For either bound write $\epsilon=+1$ for the upper and $-1$ for
+the lower, and let $t$ be the corresponding slope. The input
+and output slopes of $U C_\beta U$ at equality are
+\[
+                    p\,t,\qquad \epsilon\bar p\,t.
+\]
+Thus successive cells must satisfy
+$p_{j+1}t_{j+1}=\epsilon\bar p_j t_j$, cyclically.
+Conversely this matching gives an eigenline of the product
+attaining equality. Its multiplier has modulus greater than one
+by the product formula on this line, since both forms are
+positive there and each factor is at least $B^2$.
+
+Taking absolute values shows that consecutive $\beta$'s are
+equal or opposite. The function $\beta(a)$ is strictly decreasing,
+and $\beta(\nu^2/a)=-\beta(a)$. If one slope vanishes then all
+lengths are $\nu$ and both bounds are attained. Otherwise the
+possibilities at a step from $a$ to $c$ reduce to
+\begin{equation}\label{eq:matching}
+ \begin{array}{ll}
+ c=a:        &p(a)^2=\epsilon,\\
+ c=\nu^2/a:  &p(a)p(c)=-\epsilon .
+ \end{array}
+\end{equation}
+For $x=0$ all the phases $p$ equal one, giving exactly the claimed
+constant and cyclically alternating lists.
+
+For $x\ne0$, the identity
+$A(\nu^2/a)=(r-ix)\overline{A(a)}/(r+ix)$ makes the second
+phase product $(r-ix)/(r+ix)$, which is nonreal.
+The lengths must therefore be constant. Since $\im A=-x/a\ne0$,
+the first phase test can hold only for the lower bound and
+requires $\re A=0$, equivalently $a^2=x^2-r^2$.
+These conditions also suffice by the matching argument.
+\end{proof}
+
+For example $w=2+i$ and $a_j=\sqrt2$ throughout give equality
+in the lower product estimate, although $\nu=\sqrt6$.
+At a purely imaginary energy every gap with suitable endpoints
+gives a different type of equality.
+
+\begin{corollary}[Alternating minimizers]\label{cor:min}
+Let $\mathcal A\subset E_{>0}$ contain $a<b$ and no length strictly
+between them. Suppose $ab>1$. At $w=i\sqrt{ab-1}$, among all
+lists of a fixed even length $m$ from $\mathcal A$, precisely the
+alternating lists of $a,b$ minimize $\tau_P(-w^2)/R$. The minimum is
+\[
+             q^{m/2}+q^{-m/2},
+        \qquad q=\Phi\big(\kappa(b-a)^2\big).
+\]
+\end{corollary}
+\begin{proof}
+Here $\nu^2=ab$. The function $c-ab/c$ is strictly increasing,
+with values $a-b$ and $b-a$ at the two allowed neighbors. Thus
+$D_c\ge(b-a)^2$, with equality exactly at $a,b$.
+Apply \cref{th:stability} and use the strict increase of
+$\rho+\rho^{-1}$ for $\rho>1$.
+The normalized trace is positive by \eqref{eq:transfer} since
+$z=ab-1>0$, and the two multipliers are real and positive since
+$\rho>1$ and their sum is real and positive. Equality requires $a_j a_{j+1}=ab$ cyclically,
+and the alternating lists attain the bound.
+\end{proof}
+
+For Gaussian primes take $a=\sqrt2$ and $b=\sqrt5$. Norm three
+is impossible modulo four, and the elements of norm four are
+associates of $2$, which factors. At $z=\sqrt{10}-1$ a product
+alternating $1+i$ and $2+i$ therefore beats every constant list
+of the same even length. More generally any two consecutive
+distinct prime lengths give such a parameter. Primes of the same
+length are interchangeable.
+
+Over $\R$ this also evaluates the lower spectral radius
+\cite[\S1.1]{BM} of the real family $\{A_{c^2}(ab-1)/c:c\in\mathcal A\}$. The infimum of the $m$th roots of product norms,
+over every positive $m$, is $\sqrt q$. Indeed each norm is at
+least the spectral radius, bounded below by $q^{m/2}$. The powers
+of the alternating pair attain the stated rate by diagonalization.
+
+For comparison with the antinorm method for finite families
+\cite[\S5]{GZ}, in the basis \eqref{eq:normal} these real transfers
+are $C_\beta$ up to a common similarity. The matrices $C_\beta$ preserve the cone
+$u_1\ge\abs{u_2}$ in $\R^2$. Indeed the lower form inequality preserves
+nonnegative $J$-value and $Bu>\abs{\beta}$ preserves the sign of the
+first coordinate. The square root of $u_1^2-u_2^2$ is the corresponding
+antinorm, a nonnegative, homogeneous, concave function on this cone.
+
+\subsection{The cost of departing from the optimal length}
+\begin{corollary}\label{cor:rate}
+Fix a nonreal $w\in\C$. For any sequence of positive lists of
+lengths $m\to\infty$,
+\begin{equation}\label{eq:rate}
+ \frac1m\log\frac{\abs{\tau_P(-w^2)}}{R}\longrightarrow\log B
+ \quad\Longleftrightarrow\quad
+ \frac1m\sum_{j=1}^m \log(1+D_{a_j})\longrightarrow0.
+\end{equation}
+The equivalence holds uniformly for $w$ in compact subsets of
+$\C\setminus\R$, with $\log B$ subtracted on the left.
+\end{corollary}
+\begin{proof}
+For $q=\Phi(t)$,
+\[
+        t=(q-B^2)(1-B^{-2}q^{-1}),\qquad q\ge B^2.
+\]
+Thus $t\le q-B^2\le t/(1-B^{-4})$. For $t\ge0$ and $b>0$,
+$\log(1+bt)$ lies between $\min(1,b)\log(1+t)$ and
+$\max(1,b)\log(1+t)$ by concavity. Taking logarithms in
+\eqref{eq:stability} bounds $m^{-1}\log(\rho/B^m)$ above and
+below by positive multiples of the average in \eqref{eq:rate}.
+The ratio $\abs{\tau_P(-w^2)}/(R\rho)$ lies between
+$1-\rho^{-2}$ and $1+\rho^{-2}$. Since $\rho\ge B^m$ the
+result follows. All comparisons are uniform on the stated compact
+sets, where $B$ is bounded and bounded away from one, and
+$\kappa$ is bounded away from zero.
+\end{proof}
+
+For $a\ge1$, $\sqrt{D_a}=\abs{a-\nu}(1+\nu/a)$ lies between
+$\abs{a-\nu}$ and $(1+\nu)\abs{a-\nu}$. For a fixed finite set
+of prime norms the criterion therefore says that the proportion
+of steps with norm different from $1+N(w)$ tends to zero.
+For all Gaussian primes, if $\nu$ is missing from their lengths,
+the discreteness of their squared lengths gives a positive lower
+bound on $D_a$. The rate $\log B$ is then unattainable.
+Even when $\nu$ occurs, a single length of order $\exp(m)$
+among $m-1$ optimal lengths prevents equality of the rates.
+
+\subsection{Sharpness at a prescribed height}
+\begin{proposition}\label{prop:height}
+Over $\C$ fix $y>0$ and a positive integer $m$. Let $w=x+iy$
+with $x$ free to vary in $\R$. Among lists of $m$ Gaussian primes
+the infimum of $\abs{\tau_P(-w^2)}/R$ equals $B^m-B^{-m}$
+for odd $m$. For even $m$ this infimum equals $B^m-B^{-m}$ if
+and only if equality occurs. The heights of equality are precisely
+\begin{equation}\label{eq:heights}
+       y=\sqrt{N(p)(\re\eta)^2-1}>0,\qquad
+       \eta^m=\pm i,\quad \re\eta>0 ,
+\end{equation}
+where $p$ is a Gaussian prime.
+\end{proposition}
+\begin{proof}
+The equality formula follows from \cref{th:length} and its proof
+by taking $a=\abs p$ and $x=-a\im\eta$. For odd $m$ let prime
+lengths $a$ tend to infinity and take $x=\sqrt{a^2-1-y^2}$.
+Such lengths exist because $\Z[i]$ has infinitely many primes up
+to associates by the Euclidean product-plus-one argument, and
+only finitely many elements of bounded norm. Taking length $a$ in every cell gives $\eta\to-i$ and
+$\lambda=(B\eta)^m$. Thus its normalized trace tends in modulus
+to $B^m-B^{-m}$.
+
+Conversely suppose $m$ is even and a sequence approaches the
+bound. By \eqref{eq:reverse} we have $\rho\to B^m$ and by
+\eqref{eq:stability} each $D_{a_j}\to0$, as $\kappa$ and $B$ are
+fixed. In particular $a_j-\nu\to0$. If $x$ has a bounded
+subsequence we may pass to a limit with the norms fixed, giving
+equality by continuity.
+
+Otherwise $\abs x\to\infty$. Pass to a subsequence with fixed
+sign of $x$. The matrices $T(\nu)$ are bounded since
+$\nu^2-w^2=1+2y^2-2ixy$. Each $T(a_j)-T(\nu)$ tends to zero,
+using $a_j-\nu\to0$ and $\abs{w^2}/(a_j\nu)\to1$ in
+\eqref{eq:T}. With $m$ fixed the normalized trace therefore differs by
+$o(1)$ from the normalized trace at constant length $\nu$. For the latter,
+$\eta\to i$ or $-i$ and $m$ is even, giving limiting modulus
+$B^m+B^{-m}$, a contradiction.
+\end{proof}
+
+Thus for even $m$ the bound is strict at the level of the infimum
+except at the locally finite set \eqref{eq:heights}. For $m=1$
+the infimum is never attained. With unrestricted positive lengths
+and $m\ge2$, one can instead attain the bound at any prescribed
+height. Choose a unit $\eta$ with $\eta^m=\pm i$ and $\re\eta>0$,
+and take $a=\sqrt{1+y^2}/\re\eta$ throughout.
+
+\section{A path comparison from the return datum}\label{sec:comparison}
+
+We derive the prime traces by comparing positions and columns in
+a Hermitian plane. The return laws in \cref{sec:incidence} supply
+this plane by the reconstruction theorem of \cite{HG}. To use
+the comparison directly, take $F^2$ with
+$h(x,y)=x_1\bar y_1+x_2\bar y_2$, linear in $x$. The two cubic
+tables recover $h$ by the formula in \cref{sec:incidence}.
+Fix a unit vector $e$ and identify $ce$ with $c$ on its axis.
+The choice of tests below specifies which property of the plane
+the trace measures. We do not assert that the return laws
+single out this comparison among all possible observations.
+
+\subsection{Transport}
+\begin{lemma}[Transport]\label{lem:transport}
+For $p\in F$, transporting a column at $x$ by the requirement
+\[
+ h(y,u)=h(py,x)\qquad\text{for every }y
+\]
+has the unique answer $u=\bar p x$.
+\end{lemma}
+\begin{proof}
+The formula gives a solution by sesquilinearity. Two solutions
+have difference orthogonal to every vector, hence to itself.
+\end{proof}
+
+\subsection{Prime steps}
+On the scalar axis take the subring generated by the unit and a
+quarter turn $i$. For nonzero $\alpha,\beta\in\Z[i]$ consider the
+strict inclusion $(\beta)\subsetneq(\alpha)$. There is no intermediate
+principal ideal precisely when $\beta=\alpha p$ for an irreducible $p$.
+A factorization into two nonunits gives such an ideal, and an
+intermediate ideal gives the factorization by cancellation.
+The ring is Euclidean for $N$, since rounding the two coordinates
+of a quotient in $\Q(i)$ leaves squared error at most $1/2$. Thus the irreducibles
+are primes. Their norms are integers at least two.
+
+A finite saturated chain of nonzero ideals starting at the unit ideal gives an ordered list of these
+steps. A change of generators multiplies the labels by units. The
+transfer depends only on their norms. An order is retained, since
+different chains with a common last ideal need not have equal traces.
+For example, at $z=1$ the lists of norms $(2,2,5,5)$ and $(2,5,2,5)$
+give traces $430$ and $421$, respectively. The prime steps determine
+the path on which we make a comparison. We specify the placements
+of the scalar tests next and derive the update they impose.
+
+\subsection{The line before the recurrence}\label{sec:stationary}
+
+The complementary parameters $s$ and $1-s$ differ by $d$. The
+condition that the first be the conjugate of the second is precisely
+$d+\bar d=0$. We ask when a vanishing comparison forces this condition.
+
+To isolate the role of the comparison, temporarily set aside
+the prime labels. Take finite tuples $x,r$ in a positive definite
+Hermitian space over $F$. Their lengths may differ. Write $\ip{\cdot}{\cdot}$
+for its pairing, linear in the first variable, and use the sum
+pairing on tuples. Within each slot we fix the tuple length, padding
+with zeros if necessary. For any relation $\mathcal R$ between such tuples consider
+\begin{equation}\label{eq:cross}
+ \mathcal B_d((x,r),(\xi,t))
+  =\sum_j\ip{r_j}{t_j}
+       +\sum_j\ip{d x_j}{\bar d\,\xi_j}.
+\end{equation}
+In the second term we multiply the first input and transport the
+column at the second input. By \cref{lem:transport} this places
+$d$ and $\bar d$ in the indicated slots. The coefficient of
+$\ip{x_j}{\xi_j}$ is $d^2$. The resulting form is sesquilinear,
+and generally fails Hermitian symmetry when $d^2$ is nonreal.
+Multiplication in both slots instead
+would yield $N(d)$ and a different zero problem.
+
+\begin{proposition}\label{prop:line}
+If $(x,r)\in\mathcal R$ with $x\ne0$ pairs to zero in
+\eqref{eq:cross} against every member of $\mathcal R$, then
+$s+\bar s=1$. If $r\ne0$ as well, then $d^2<0$.
+\end{proposition}
+\begin{proof}
+The test $(\xi,t)=(x,r)$ yields
+\[
+ 0=A+d^2 U,\qquad
+ A=\sum_j\norm{r_j}^2\ge0,\qquad U=\sum_j\norm{x_j}^2>0 .
+\]
+Thus $d^2$ belongs to $E$ and is nonpositive. For $d=b+ic$
+the imaginary part gives $2bc=0$. If $c=0$ then $b^2\le0$, so
+in either case $b=0$. This says $s+\bar s=1$. When $A>0$ the
+inequality is strict.
+\end{proof}
+
+Conversely, at any point of the line the relation $r=dx$ in one
+coordinate gives such a null observation, since $N(d)+d^2=0$.
+That relation varies with $s$. Our next relation is fixed before
+the parameter is known.
+
+\subsection{Paths and exterior conditions}
+For a list $p_1,\ldots,p_\ell$ of nonzero elements of $F$ let
+$x_0=x_\ell=0$. On the interior values define
+\begin{equation}\label{eq:D}
+ (Dx)_j=x_j-\bar p_jx_{j-1}\qquad(1\le j\le\ell).
+\end{equation}
+The discrepancy is between the next column and the transported
+present one. Taking the graph of $D$ in \eqref{eq:cross} calls
+$x$ stationary when
+\begin{equation}\label{eq:weak}
+ \ip{Dx}{D\xi}+z\ip{x}{\xi}=0
+      \qquad\text{for all }\xi\text{ with }\xi_0=\xi_\ell=0 .
+\end{equation}
+All positions can be taken on the scalar axis. If vector positions
+are used, the equations hold separately in each coordinate, and a
+nonzero value at a specified vertex has a nonzero component there.
+
+At this stage the parameter enters only in the second term of
+\eqref{eq:weak}. The map $D$ is independent of it.
+The equations $Dx=0$ propagate zero from $x_0$ to every vertex.
+Consequently $\norm{Dx}^2>0$ for any nonzero trial. In particular
+a stationary trial with a nonzero value at the common vertex of any
+two successive lists forces $s+\bar s=1$ and $d\ne0$. Neither the
+lengths nor the labels need agree. We now determine the extra
+information obtained when the second list repeats the first.
+
+\section{The doubled path and the visible modes}\label{sec:doubled}
+
+\subsection{Boundary readings}
+To join two paths, we first leave the boundary tests free.
+For an edge with position values $x,X$ and label $p$, seek
+two scalar readings $f,F_1$ satisfying
+\[
+ f\bar\xi+(X-\bar p x)\overline{(\eta-\bar p\xi)}
+                       +zx\bar\xi=F_1\bar\eta
+ \qquad(\xi,\eta\in F).
+\]
+Equating the two coefficients gives
+\begin{equation}\label{eq:boundary}
+ F_1=X-\bar p x,\qquad p F_1=f+zx .
+\end{equation}
+In the sum over consecutive edges, each interior test value is free.
+Its coefficient vanishes precisely when the incoming and outgoing
+readings there agree. Thus one can solve the interior equations from
+any initial pair of values. The exterior conditions remain to be imposed.
+
+Let $b$ be the product of the preceding labels. In the scaled variables
+$U=bx$, $H=bf$, $Y=bpX$ and $J=bpF_1$, \eqref{eq:boundary} becomes
+\begin{equation}\label{eq:update}
+              J=H+zU,\qquad Y=N(p)U+J .
+\end{equation}
+This gives $A_{N(p)}(z)$ in \eqref{eq:transfer}. Each scaling is
+invertible and the output scale of one edge is the input scale of
+the next.
+
+There is a second way to read the same update in the plane. In any
+orthonormal frame put $t_p=h((\bar d,p),(d,p))=\bar d^2+N(p)$.
+Then $h((U,H),(t_p,1))=Y$. Replacing $p$ by zero gives $J$.
+Thus propagation and evaluation of the two columns agree, including
+at $d=0$.
+
+\subsection{When the trace vanishes}
+Take the prime $1+i$. One step gives the trace $z+3$ and two
+steps give $(z+3)^2-4$. The zero at $-3$ has disappeared.
+We will see that the corresponding mode of the longer doubled
+path is still present but vanishes at the observed vertex.
+
+Repeat $P$ once, in the same order. Let $D$ be \eqref{eq:D} on this
+path of $2m$ edges and denote its interior operator by $L=D^*D$.
+Here $D^*$ is the conjugate transpose in the coordinate bases.
+Write $v(z)=(M_P(z))_{12}$ throughout. A state is \emph{visible} if $x_m\ne0$. By nondegeneracy,
+\eqref{eq:weak} is exactly $(L+zI)x=0$.
+
+\begin{theorem}[Midpoint test]\label{th:visible}
+For every $z\in F$ and all nonzero labels,
+\[
+ \tau_P(z)=0\quad\Longleftrightarrow\quad
+ \exists x\quad (L+zI)x=0,\quad x_m\ne0 .
+\]
+At a zero, $z$ belongs to $E$ and is strictly negative.
+\end{theorem}
+\begin{proof}
+Suppress $P$ and write
+\[
+ M=\begin{pmatrix}u&v\\ h_0&g\end{pmatrix},
+ \qquad\tau=u+g,\qquad b=\prod_{j=1}^m p_j.
+\]
+Propagate from $x_0=0$ with boundary reading $c$. The scaled midpoint
+and final positions are
+\[
+ b x_m=vc,\qquad b^2x_{2m}=(M^2)_{12}c=\tau vc.
+\]
+A visible solution with both endpoints zero therefore gives
+$\tau=0$.
+
+Conversely let $\tau=0$ and take $c=1$. The final value is zero.
+The identity for the final position alone says nothing about
+the midpoint. To exclude a second zero there, use the first half
+as a separate boundary problem.
+If $v=0$, the first half has two zero endpoints. Its first position
+is $1/p_1$, which already excludes $m=1$. For $m>1$ this is a
+nonzero stationary trial on the first half, so testing it against
+itself gives $z\in E$ and $z<0$. Then $M$ has entries in $E$.
+Since $g=-u$ and $v=0$,
+\[
+             0<\Delta=\det M=-u^2\le0 .
+\]
+This contradiction proves visibility. The same self-test on the
+whole path now gives $z<0$.
+\end{proof}
+
+For one prime the trace is $z+n+1$. Its two parameters
+$s=(1\pm i\sqrt{n+1})/2$ already belong to $F$. Thus the line
+contains actual trace zeros in every field under consideration.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.9cm,y=0.80cm,>=Stealth]
+ \draw[line width=1pt,ink] (0,0)--(2,0);
+ \draw[line width=1pt,accent,dashed] (2,0)--(4,0);
+ \foreach \k in {0,1,2,3,4}{
+   \draw[draw=ink,fill=white,line width=0.8pt] (\k,0) circle (2.6pt);
+   \node[below=5pt] at (\k,0) {\small $x_{\k}$};
+ }
+ \foreach \k in {0,1,2,3} \node[above=1pt] at (\k+0.5,0) {\small $1+i$};
+ \foreach \k/\x in {0/0,1/1,2/0,3/i,4/0}
+    \node[above=5pt] at (\k,0) {$\x$};
+ \draw[->,accent] (2,-1.12)--(2,-0.64);
+ \node[below,accent] at (2,-1.05) {\small observed vertex};
+\end{tikzpicture}
+\caption{Two copies of the two-step list. At $z=-3$ the displayed
+stationary state has zero value at the join. Above the vertices are its values, and between them are the
+edge labels.}\label{fig:join}
+\end{figure}
+
+\begin{example}\label{ex:invisible}
+For $P=(1+i,1+i)$ direct multiplication gives
+$\tau_P(z)=(z+3)^2-4$ and $v(z)=z+3$. The trial in
+\cref{fig:join} satisfies all three interior equations at $-3$.
+For example, the middle equation is $-(1-i)-(1+i)i=0$.
+Both other interior equations have zero diagonal at this shift.
+Its midpoint is zero and $\tau_P(-3)=-4$. The visible values of
+$z$ are $-1$ and $-5$.
+\end{example}
+
+\subsection{Two polynomials at the join}
+Write $e_m$ for the coordinate vector of the observed vertex.
+The following identities do not require a splitting field.
+
+\begin{proposition}\label{prop:resolvent}
+In $F[z]$ and $F(z)$, respectively,
+\begin{equation}\label{eq:resolvent}
+ \det(L+zI)=v(z)\tau_P(z),\qquad
+ \ip{(L+zI)^{-1}e_m}{e_m}=\frac{v(z)}{\tau_P(z)}.
+\end{equation}
+The polynomials $v$ and $\tau_P$ are monic of degrees $m-1$ and $m$.
+The rational expression denotes the indicated entry wherever the
+inverse exists.
+\end{proposition}
+\begin{proof}
+For the product of the first $j$ factors let $v_j$ denote its
+upper right entry. Continue the factors periodically. Eliminating
+the second variable in \eqref{eq:update} gives
+\[
+ v_0=0,\quad v_1=1,\quad
+ v_{j+1}=(1+n_{j+1}+z)v_j-n_jv_{j-1}.
+\]
+At vertex $j$ the diagonal of $L+zI$ is $1+n_{j+1}+z$. The two
+entries joining $j-1$ and $j$ have product $n_j$. Expansion along
+the last row shows that the leading minor of size $j$ is $v_{j+1}$.
+Thus the determinant is $v_{2m}=v_m\tau_P$. Monicity and degrees
+follow at once. Deleting vertex $m$ gives two identical blocks with
+determinant $v_m$ each, also when $m=1$ by the empty determinant
+convention. The cofactor formula gives the second identity.
+\end{proof}
+
+There is an algebraic way to see simplicity at every root present
+in $F$. In \eqref{eq:boundary} replace the labels by their positive
+lengths $a_j$, leaving the transfer unchanged. Start the doubled
+path at $(0,1)$ and denote its first $2m-1$ positions by $X(z)$.
+The last boundary value of the position is $v\tau_P/\Delta$, so
+\[
+ (L+zI)X(z)=a_{2m}\frac{v(z)\tau_P(z)}{\Delta}\,e_{2m-1}.
+\]
+Here $L$ is formed with the positive labels. At a root $r$ of the
+trace, $M(r)^2=-\Delta I$. The final reading is $-1$, whence
+$a_{2m}X_{2m-1}(r)=1$. Differentiate the polynomial identity and
+pair with $X(r)$. Since $r$ is real,
+\begin{equation}\label{eq:variation}
+          v(r)\tau_P'(r)=\Delta\,\norm{X(r)}^2>0 .
+\end{equation}
+In particular a zero of the trace is simple even when the remaining
+roots are unavailable in the field.
+
+\section{Sharp separation from the line}\label{sec:separation}
+
+The inequality \eqref{eq:uniform} follows from the trace bound
+for $m\ge2$ and from a square for $m=1$. We give an independent
+identity that explains the normalization $1+\Delta$ and measures
+the remainder by the two boundary readings on one period.
+
+Here $p_j$ may be replaced by $a_j$ because the trace uses only
+their norms. Put $R_j=\prod_{k=1}^j a_k$, $R_0=1$.
+In unscaled coordinates write $x_j,f_j$ for the position and the
+boundary reading. Equations \eqref{eq:boundary} say
+\begin{equation}\label{eq:unscaled}
+ x_j=a_jx_{j-1}+f_j,\qquad
+ a_j f_j=f_{j-1}+z x_{j-1}.
+\end{equation}
+The columns $(R_jx_j,R_jf_j)^{\mathsf t}$ follow
+\eqref{eq:transfer}. Multiplying the first equation by $\bar f_j$
+and conjugating gives
+\begin{equation}\label{eq:work}
+ f_j\bar x_j-f_{j-1}\bar x_{j-1}
+                  =N(f_j)+zN(x_{j-1}).
+\end{equation}
+
+\begin{lemma}[Boundary identity]\label{lem:work}
+For every nonempty list there are $W,U\in E$ with
+\begin{equation}\label{eq:w}
+ \tau_P\bar v=W+zU,\qquad
+ W\ge\Delta+\Delta/n_1,\qquad U\ge N(v).
+\end{equation}
+If $m>1$ then $U>N(v)$.
+\end{lemma}
+\begin{proof}
+Use the matrix entries in the proof of \cref{th:visible}. The two
+experiments on one period have boundary data
+\[
+\begin{array}{c|cc|cc}
+ &x_0&f_0&x_m&f_m\\ \hline
+ 1&0&1&v/R&g/R\\
+ 2&v&-u&0&-R
+\end{array}
+\]
+by $\det M=\Delta$. Multiply the sum of \eqref{eq:work} for
+experiment 1 by $\Delta$ and add the sum for experiment 2.
+The two boundary contributions are $g\bar v$ and $u\bar v$.
+More explicitly, if $x^{(k)},f^{(k)}$ denote the two trajectories,
+then the weights in \eqref{eq:w} are
+\begin{align*}
+ W&=\sum_{j=1}^m\big(\Delta N(f_j^{(1)})+N(f_j^{(2)})\big),\\
+ U&=\sum_{j=1}^m\big(\Delta N(x_{j-1}^{(1)})+N(x_{j-1}^{(2)})\big).
+\end{align*}
+The first reading of experiment 1 is $1/a_1$ and the last of
+experiment 2 is $-R$. These give the two terms retained in $W$.
+The initial position of experiment 2 supplies $N(v)$ in $U$.
+If $m>1$, the next position in experiment 1 is $1/a_1\ne0$ and
+also contributes to $U$.
+\end{proof}
+
+\begin{theorem}[Uniform separation]\label{th:uniform}
+For every nonempty list with $n_j\ge1$,
+\[
+ N(\tau_P(d^2))\ge (1+\Delta)(d+\bar d)^2.
+\]
+Off the critical line equality holds precisely for a single step
+with $N(d)=1+n_1$.
+\end{theorem}
+\begin{proof}
+Since $d^2+\bar d^2=(d+\bar d)^2-2N(d)$, taking norms in
+\eqref{eq:w} yields the identity
+\begin{equation}\label{eq:squares}
+ N(\tau_P)N(v)=(W-N(d)U)^2+WU(d+\bar d)^2 .
+\end{equation}
+If $v=0$, then $W>0$ and \eqref{eq:w} force $U>0$ and $z<0$.
+This puts $s$ on the line. Otherwise use
+$W\ge\Delta+1$ and $U\ge N(v)$ and cancel $N(v)$. For
+$m>1$ the second inequality is strict. For $m=1$ the difference
+between the two sides of the assertion is $(1+n_1-N(d))^2$.
+\end{proof}
+
+For example, the prime $1+i$ gives equality at $d=\sqrt3$,
+where $\tau_P=6$, and gives a trace zero at $d=i\sqrt3$.
+The estimate is therefore sharp even if the list is restricted
+to repetitions of this prime.
+
+\section{Which parts of the line can be reached?}\label{sec:bands}
+
+We prove \cref{th:bands} in two directions. For the exclusion, a
+mixed list with a zero must contain a factor whose open band
+contains that zero. For the approximation, only repetitions
+of that constituent are needed.
+
+\subsection{A second current}
+The distance from $w$ to the signed lengths of the factors is
+\[
+             \ell=\min_{1\le j\le m}\min\{\abs{w-a_j},\abs{w+a_j}\}.
+\]
+On the real axis, $\ell$ is at most one precisely on the union
+of the closed bands. We also need control of nearby nonreal points.
+
+\begin{proposition}\label{prop:escape}
+If $\ell>1$, then
+\begin{equation}\label{eq:escape}
+                 \abs{\tau_P(-w^2)}/R\ge \ell^m-\ell^{-m}.
+\end{equation}
+For $a_j>1$ every trace zero has $\ell<1$.
+\end{proposition}
+\begin{proof}
+At $w=0$ the transfer is triangular, $\tau_P(0)=1+\Delta$,
+and $R\ge\ell^m$. Otherwise use \eqref{eq:first} to write
+\[
+ \vect{u_{j+1}}{v_{j-1}}
+ =\begin{pmatrix}a_j&w\\ w&a_j\end{pmatrix}
+   \vect{u_j}{v_j}.
+\]
+The sum and difference of the coordinates give eigenvectors in the orthogonal
+directions $(1,1)$ and $(1,-1)$. After normalization the two squared
+stretch factors are $N(a_j+w)$ and $N(a_j-w)$. Thus, for $K_j=N(u_{j+1})-N(v_j)$,
+\begin{equation}\label{eq:current2}
+ K_j-K_{j-1}\ \ge\
+       (\ell^2-1)\big(N(u_j)+N(v_j)\big),\qquad K_m=\rho^2 K_0 .
+\end{equation}
+If $\ell>1$, then $K_m>K_0$ forces $\rho>1$ and $K_0>0$.
+Since $N(u_j)+N(v_j)\ge K_{j-1}$, we have
+$K_j\ge\ell^2 K_{j-1}$. Therefore $\rho\ge\ell^m$.
+The reverse triangle inequality in \eqref{eq:lambda} gives
+\eqref{eq:escape}, including when $\im w=0$.
+
+At a zero, \cref{th:visible} gives $w$ real and nonzero, and
+$\lambda=\pm i$ by \eqref{eq:lambda}. Replace $w$ by $-w$ if
+necessary to take $w>0$. Suppose $\ell=1$. All inequalities
+in \eqref{eq:current2} must be equalities because $K_m=K_0$.
+At each step $a_j+w>1$. Only the difference direction can attain
+equality. Hence $v_j=-u_j$ and $\abs{a_j-w}=1$ at every step.
+This gives $u_{j+1}=(a_j-w)u_j=\pm u_j$, with $u_j\ne0$.
+The resulting multiplier is real, a contradiction.
+\end{proof}
+
+For real $w$ the inequality $\ell<1$ says exactly
+\eqref{eq:open}. In particular no mixed list has an exact zero
+at the smallest possible endpoint. This argument also rules out
+all the other boundary points that belong to no open band of a
+constituent.
+
+\subsection{One repeated prime}
+Fix $a=\sqrt n>1$. The characteristic equation for a single step
+at $w=t\in E$ is
+\begin{equation}\label{eq:split}
+       \alpha+\beta=a^2+1-t^2,\qquad \alpha\beta=a^2.
+\end{equation}
+The roots are conjugate to each other exactly when
+$\abs{a^2+1-t^2}\le2a$, equivalently $t\in I_a$.
+Indeed the discriminant is then nonpositive, and every positive
+element of $E$ is a square. This includes a double root.
+Write $\alpha=a u$ and $\beta=a\bar u$. Then
+\begin{equation}\label{eq:phase}
+               N(u)=1,\qquad \abs t=\abs{a-u}.
+\end{equation}
+The trace after $k$ repetitions is $\alpha^k+\beta^k$. This follows
+from the second-order recurrence given by Cayley--Hamilton with
+initial values $2,\alpha+\beta$, even at a double root.
+
+\begin{lemma}[Dyadic approximation]\label{lem:dyadic}
+For every scalar $u$ with $N(u)=1$ and $k=2^b$, $b\ge0$ an integer,
+there is a scalar $v$ of norm one such that
+\[
+                  v^k=\pm i,\qquad kN(u-v)\le2.
+\]
+For each $t\in I_a$ there is an exact zero $t'$ in the $w$ coordinate
+for $k$ repetitions of the same prime with
+\begin{equation}\label{eq:near}
+                     kN(t-t')\le2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $k=1$ choose the nearer of $i$ and $-i$, using
+$N(u-i)+N(u+i)=4$. Given the assertion for $k$, apply it to
+$u^2$ and denote the answer by $v_0$. Of the two square roots
+$v$ of $v_0$ choose one with $N(u+v)\ge2$. Both roots have norm
+one and the parallelogram identity supplies the sign. Then
+\[
+       2kN(u-v)\le kN(u-v)N(u+v)=kN(u^2-v_0)\le2 .
+\]
+This gives the assertion for $2k$. Choose $u$ by
+\eqref{eq:phase} and set $t'=\operatorname{sgn}(t)\abs{a-v}$.
+The new roots in \eqref{eq:split} are $av,a\bar v$. Their $k$th
+powers sum to zero. The reverse triangle inequality gives
+$\abs{t-t'}\le\abs{u-v}$.
+\end{proof}
+
+In particular every zero of a mixed list can be approximated
+to the precision in \eqref{eq:near} using just one of its prime
+factors. The same factor works for every $k$. Nothing in this
+finite assertion requires $E$ to be Archimedean.
+
+\subsection{Moving lists and moving parameters}
+For $P$ write
+\[
+ G_P(w)=\frac{N(\tau_P(-w^2))}{1+\Delta}.
+\]
+The boundary factor and the determinant give the same asymptotic
+rate. Indeed let $Q_-,Q_+$ denote the two products in
+\eqref{eq:stability}. For $y>0$, \eqref{eq:lambda} gives
+\[
+ (\sqrt{Q_-}-1/\sqrt{Q_-})^2
+ \ \le\ \frac{1+\Delta}{\Delta}G_P(w)\
+ \le\ (\sqrt{Q_+}+1/\sqrt{Q_+})^2 .
+\]
+Since $\Delta/(1+\Delta)$ lies between $1/2$ and $1$,
+\cref{cor:rate} applies to $(2m)^{-1}\log G_P(w)$ as well.
+The order of the values for finite lists can change. In the opening
+example put $t=\sqrt{10}$ and $z=t-1$. The norm lists $(2,2)$
+and $(2,5)$ give traces $10+4t$ and $13+7t$, respectively. Thus
+$G_{(2,5)}-G_{(2,2)}=(87+6t)/11>0$, although the alternating
+list minimizes $\tau_P/R$.
+
+On the real axis the formula for the lower product becomes one and loses its
+dependence on the lengths. We use the second current instead.
+Say that $G$ \emph{approaches zero at $w$} if for every positive
+$\varepsilon\in E$ there are a list $P$ from $\mcP$ and $w'\in F$
+with $N(w-w')<\varepsilon$ and $G_P(w')<\varepsilon$.
+The topology throughout uses the positive tolerances of the field.
+Since $N(w-w')=4N(s-s')$, this gives the same test in either
+coordinate.
+
+\begin{proof}[Completion of the proof of \cref{th:bands}]
+Suppose $E$ is Archimedean. By \cref{lem:dyadic} each point of any
+$I_{\abs p}$ is in the closure of $\mcZ_2(\mcP)$. Every point in
+the closure of $\mcZ(\mcP)$ passes the test for $G$. It remains
+to locate every point passing this test. For each tolerance one pair $(P,w')$ must
+satisfy both inequalities. The pair can change with the tolerance.
+
+By \eqref{eq:uniform}, $G_P(w')\ge4(\im w')^2$, so necessarily
+$\im w=0$. The lengths $\abs p$ in a bounded interval take only
+finitely many values, since their squares are positive integers
+and $E$ is Archimedean. If $w$ lies outside every $I_{\abs p}$,
+its distance from all the points $\pm\abs p$ is at least $1+2\delta$
+for some $\delta>0$. Indeed, it suffices to check lengths at most
+$\abs w+2$ and to take $\delta\le1/2$.
+For $\abs{w-w'}<\delta$, \cref{prop:escape} now gives, for all $P$,
+\[
+ G_P(w')\ \ge\
+ \frac{\Delta}{1+\Delta}
+ \big((1+\delta)-(1+\delta)^{-1}\big)^2
+ \ \ge\ \tfrac12\big((1+\delta)-(1+\delta)^{-1}\big)^2.
+\]
+The right side is independent of $P$ and positive. This contradicts
+the two requirements on $w'$ for sufficiently small $\varepsilon$.
+\end{proof}
+
+\subsection{The first two bands}
+For Gaussian primes the smallest possible norm is two, attained
+by $1+i$. The prime $2+i$ has norm five. Their two positive
+intervals overlap, since $\sqrt5-1<\sqrt2+1$.
+
+\begin{corollary}\label{cor:window}
+Put $\gamma=(\sqrt2-1)^2$ and $H=(\sqrt5+1)^2$.
+Every finite prime trace zero satisfies $N(2s-1)>\gamma$.
+For $E$ Archimedean and $N(2s-1)\le H$ the following are equivalent.
+\begin{enumerate}
+\item $s+\bar s=1$ and $N(2s-1)\ge\gamma$.
+\item Every neighborhood of $s$ contains a zero obtained by a
+dyadic number of repetitions of $1+i$ or $2+i$.
+\item $G$ approaches zero at $w=-i(2s-1)$ for lists of arbitrary
+Gaussian primes.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:open} and apply \cref{th:bands} first to the two
+displayed primes and then to all Gaussian primes. Both unions
+coincide within the indicated window.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=3.32cm,y=0.80cm]
+ \draw[-{Stealth[length=5pt]},thin] (0,0)--(3.61,0) node[right] {$w$};
+ \draw (0,-.07)--(0,.07) node[below=5pt] {\small $0$};
+ \foreach \x/\lab in {0.41421356/{\sqrt2-1},1.23606798/{\sqrt5-1},2.41421356/{\sqrt2+1},3.23606798/{\sqrt5+1}}{
+   \draw[gray,densely dotted] (\x,.1)--(\x,1.85);
+   \draw (\x,0.06)--(\x,-.06) node[below=2pt] {\small $\lab$};}
+ \draw[ink,line width=1.5pt] (.41421356,1.5)--(2.41421356,1.5);
+ \draw[accent,dashed,line width=1.5pt] (1.23606798,.68)--(3.23606798,.68);
+ \node[anchor=east,ink] at (.36,1.5) {\small $1+i$};
+ \node[anchor=east,accent] at (1.18,.68) {\small $2+i$};
+ \foreach \a/\h/\colorname in {2/1.5/ink,5/.68/accent}{
+   \foreach \u in {-1,1}\foreach \v in {-1,1}\foreach \t in {-1,1}{
+     \pgfmathsetmacro{\rr}{\u*sqrt(2+\v*sqrt(2+\t*sqrt(2)))/2}
+     \pgfmathsetmacro{\xx}{sqrt(\a+1-2*sqrt(\a)*\rr)}
+     \fill[\colorname] (\xx,\h) circle (2.25pt);
+   }}
+\end{tikzpicture}
+\caption{The positive halves of the first two bands. Each line
+segment shows the closure under dyadic repetition of one prime.
+The dots show the eight positive roots for eight repetitions.
+The leftmost endpoint is excluded for every finite list.}
+\label{fig:bands}
+\end{figure}
+
+At $s_0=(1+i(\sqrt2-1))/2$ the one-step characteristic roots
+are both $\sqrt2$. A repeated norm-two step gives the nonzero
+trace $2(\sqrt2)^k$. Even allowing every other prime cannot
+produce a finite zero there. Nevertheless \cref{lem:dyadic}
+produces exact zeros approaching $s_0$ in the field of real
+constructible numbers with $i$ adjoined. This field is obtained
+by successive real square roots and is Archimedean. It illustrates
+why no completeness assumption is needed.
+
+The Archimedean qualification cannot simply be dropped. If
+$E$ contains a positive infinitesimal, every finite trace at the
+displayed endpoint is a nonzero real algebraic number, as is its
+normalized squared modulus. Such a positive modulus exceeds some
+positive rational number, by a polynomial root bound applied to its
+inverse. The trace polynomial of a fixed finite list has ordinary
+integer coefficients. Changing
+$w$ infinitesimally changes its normalized squared modulus only
+infinitesimally, by polynomial expansion at the finite point
+$\sqrt2-1$. Thus a single positive infinitesimal as tolerance
+precludes the two simultaneous inequalities for every finite
+list. The estimates at each prescribed finite precision still hold.
+
+\section{Comparison with periodic Jacobi theory}\label{sec:period}
+
+We now take $E=\R$. This specialization allows us to count all
+spectral points and compare the two boundary problems by a unitary
+map. The earlier arguments required only two by two diagonalizations.
+
+\subsection{One period and two copies}
+First remove the phases of the primes. Put $c_0=1$,
+$c_j=\prod_{k=1}^j(p_k/a_k)$ and $Y_j=c_jx_j$. With subscripts
+denoting the labels used in \eqref{eq:D},
+\[
+                 (D_aY)_j=c_j(D_px)_j.
+\]
+This unitary change preserves zero exterior values and the weights
+at the midpoint. A twist $Y_m=iY_0$ in the new coordinates
+corresponds to $x_m=i\bar c_m x_0$ in the original ones. For
+$p=1+i$, imposing $x_1=ix_0$ directly would give
+$\abs{i-\bar p}^2=5$, whereas the one-step trace is $z+3$.
+
+Use positive lengths henceforth. Denote by $D_i$ the
+difference on $m$ edges with $x_m=i x_0$, acting on the coordinates
+$x_0,\ldots,x_{m-1}$. Put $L_i=D_i^*D_i$. Let $e_0$ denote the
+first coordinate vector of this space. As before, $L$ has size
+$2m-1$ and $e_m$ is at the join.
+
+\begin{proposition}\label{prop:unitary}
+One has
+\[
+ \det(L_i+zI)=\tau_P(z),\qquad
+ \ip{(L_i+zI)^{-1}e_0}{e_0}=\frac{v(z)}{\tau_P(z)} .
+\]
+The restriction of $L$ to the span of $e_m,Le_m,L^2e_m,\ldots$
+is unitarily equivalent to $L_i$, with $e_m$ corresponding to $e_0$.
+Its orthogonal complement has dimension $m-1$.
+\end{proposition}
+\begin{proof}
+The matrix $L$ is positive definite. It is tridiagonal with all
+consecutive off-diagonal entries nonzero. An eigenvector is
+determined by its first entry, by solving one row after another.
+Thus the spectral theorem gives $2m-1$ simple positive eigenvalues.
+By \cref{prop:resolvent} the polynomials $v$ and $\tau_P$ have
+disjoint simple negative roots, numbering $m-1$ and $m$.
+
+For the single period the boundary test with $\xi_m=i\xi_0$ leaves
+$(-if_m-f_0)\bar\xi_0$ after matching interior readings in
+\eqref{eq:boundary}. Thus $f_m=i f_0$. The boundary pair returns
+with multiplier $i$ precisely when
+\[
+          \det(M_P(z)-iR I)=-iR\tau_P(z)=0 .
+\]
+A nonzero initial pair gives a nonzero position vector by
+\eqref{eq:unscaled}. This proves equality of the two monic
+polynomials of degree $m$. Deleting vertex zero leaves the
+one-period Dirichlet minor $v$, proving the resolvent formula.
+
+Expanding the two equal scalar resolvents at infinity identifies
+all moments of the indicated coordinate vectors. Hence the map
+$q(L)e_m\mapsto q(L_i)e_0$ preserves inner products and is
+well-defined. The $m$ poles of the common resolvent show that
+$e_0$ has nonzero projection onto every eigenspace of $L_i$.
+Polynomial interpolation then gives the entire $m$-dimensional
+target. The assertion follows.
+\end{proof}
+
+For a root $r$ of $\tau_P$ the squared length of the midpoint
+projection at eigenvalue $-r$ is the residue $v(r)/\tau_P'(r)$.
+One can also read it from \eqref{eq:variation} using
+$X_m(r)=v(r)/R$. To recover the two signs, consider
+\[
+      \mathcal D=\begin{pmatrix}0&D^*\\D&0\end{pmatrix},
+                     \qquad \mathbf e=(e_m,0).
+\]
+For a unit eigenvector $X$ of $L$ with eigenvalue $-r>0$, the
+two unit vectors $2^{-1/2}(X,\pm DX/\sqrt{-r})$ have eigenvalues
+$\pm\sqrt{-r}$. Each has spectral weight
+$v(r)/(2\tau_P'(r))$ at $\mathbf e$ when $r$ is a trace zero.
+The extra zero direction in the second slot is perpendicular to
+$\mathbf e$. Thus the signed observation recovers both parameters
+$s=(1\pm i\sqrt{-r})/2$ with equal weight.
+
+\subsection{A comparison of estimates}
+The constant-coefficient calculation has a counterpart in
+Xue, Hu, Song and Wang \cite[Supplement, model I, (1), (10)--(11)]{Xue}.
+In their notation put $t_1=\sqrt{1+y^2}$, $t_2=a$ and
+$\gamma/2=y$. If $\mathcal E$ is the energy in that model,
+its two by two determinant gives
+\[
+ (\mathcal E+iy)^2
+   =1+a^2+a\big(B e^{ik}+B^{-1}e^{-ik}\big).
+\]
+This is the one-cell equation \eqref{eq:lambda} at
+$w=\mathcal E+iy$, $\lambda=-Be^{ik}$. For $y>0$ and $\mathcal E=x$ real,
+the imaginary part gives $x=a\sin k$. The real part then gives
+$(a\cos k+\sqrt{1+y^2})^2=0$. Hence $x^2=a^2-1-y^2$,
+precisely $a^2=1+N(w)$
+for $w=x+iy$. For an arbitrary finite list, equality of the
+trace bound additionally forces all the cells to agree in length
+and the multiplier of the whole period to be purely imaginary.
+
+Finally, at $q=1$ the matrix in \eqref{eq:weighted} is the
+sum of disjoint two-site blocks with eigenvalues $\pm a_j$ and
+a unitary involution of norm one. The elementary spectral inclusion
+for a norm-one perturbation gives the closed bands. A related
+use of the decomposition into two operators occurs in
+Han \cite[proof of Theorem 1.5]{Han} for random Jacobi matrices.
+The second current in \cref{prop:escape} resolves the equality
+case for our boundary condition and controls a small trace even
+when the energy is nonreal.
+
+\subsection{What the two readings determine}
+A single period with multiplier $i$ detects precisely the spectrum
+seen at the middle of two copies. For a fixed list the scalar
+resolvent records the weight of each such mode. For varying lists
+the identity \eqref{eq:exactgain} instead records how much is lost
+on each bond away from the real $w$-axis. At a zero the current argument gives way
+to \eqref{eq:current2}. For prime lists each detected zero belongs to
+an open band of at least one step of its own list. Repeating that
+step alone suffices to approach the same zero. Thus the order of
+the steps can change the exact polynomial while the closure in
+\eqref{eq:closure} depends only on the available lengths.
+
+\appendix
+\section{From incidence to adjoint transport}\label{sec:incidence}
+
+\subsection{The two return laws}
+This section explains where the coefficients of the transfer
+come from. In the incidence formulation the starting data are
+a set and a relation. In the scalar formulation one can start
+directly with $F^2$ and its Hermitian pairing. Only the passage
+from the former to the latter uses the reconstruction theorem
+of \cite{HG}.
+
+Let $Q$ be a relation on $X$ with at least one marked pair.
+Write $Q_x=\{t:Q(x,t)\}$ and $x\sim y$ if $Q_x=Q_y$.
+A row is live if it is nonempty. A unit is an $e$ with $Q(e,e)$.
+Set
+\begin{align*}
+ A_k&=\{x:x\sim k\text{ or }Q_x\cap Q_k=\varnothing\},\\
+ x\equiv_k y&\quad\Longleftrightarrow\quad Q_x\cap A_k=Q_y\cap A_k .
+\end{align*}
+For every unit $e$, live $f$ with $Q_f\cap A_e=\varnothing$, and
+$k$ with $Q_k\cap A_e\ne\varnothing$, allow the projection
+$(r,t)\to(a,b)$ if
+\[
+ r\equiv_f t,\qquad a,b\in A_e,\qquad r\equiv_k a,\qquad t\equiv_k b.
+\]
+Let $\simeq$ be the equivalence on pairs generated by these projections.
+The first law tests the same mark from every starting position $x$.
+For all $x,k,t$ it requires
+\begin{equation*}\tag{P}
+ Q(k,t)\ \Longleftrightarrow\
+ \exists o,b,c\ \big[Q_o=\varnothing\ \land\
+ (x,k)\simeq(b,o)\simeq(x,c)\ \land\ Q(t,c)\big].
+\end{equation*}
+
+For a table $T$ let its view at $k$ be
+$\{T_x:x\in A_k(T)\}$, computing the axis from $T$ itself.
+Write $\mcV$ for the tables with the same views as $Q$ at every $k$
+for both rows and columns, the latter computed by transposition.
+Define
+\[
+ (T\star S)(x,a)\quad\Longleftrightarrow\quad
+ \exists j\quad T_x=Q_j\ \text{and}\ S(j,a).
+\]
+The second law requires, for every unit $e$ and every $x\in A_e$,
+\begin{equation*}\tag{S}
+ \exists T\in\mcV\cup\{\varnothing\}\quad
+ \forall S\in\mcV\quad\forall a\in A_e\quad
+ \big[S(x,a)\Longleftrightarrow (T\star(S\star T))(e,a)\big].
+\end{equation*}
+Here a single $T$ serves every $S$ and every column in the axis.
+
+The reconstruction theorem \cite[Theorem 6.1]{HG} identifies the
+distinct rows with $F^2$ for a field as in \cref{sec:intro}, with
+\[
+ Q(x,y)\quad\Longleftrightarrow\quad h(x,y)=1,\qquad
+ h(x,y)=x_1\bar y_1+x_2\bar y_2.
+\]
+Here and henceforth we use the same letter for a point and its row.
+The empty row is the origin. At any unit $e$ a scalar $c$ is
+represented by $ce$. We use the convention that the pairing is
+linear in its first variable.
+
+\subsection{Reading the pairing}
+The calibrated area comparison in \cite[Theorem 7.3]{HG} gives
+the two readings of $a=b(1+h(x,y))^3$. In scalar notation they are
+\[
+ K_+(x,y)=(1+h(x,y))^3,\qquad
+ K_-(x,y)=\inv\big((1-h(x,y))^3\big),
+\]
+where $\inv$ denotes inversion with $\inv(0)=0$.
+The exponent counts one determinant and two column factors in the
+oriented area. Indeed $\det(I+x\bar y^{\mathsf t})=1+h(x,y)$, and
+multiplying both columns by this determinant cubes it.
+
+Both readings belong to the same plane. They suffice to test
+equality of pairings without taking cube roots. Write
+$H=K_+-\inv(K_-)$, with inversion entry by entry. For $a=h(x,y)$,
+\[
+ H(x,y)=6a+2a^3,\qquad
+ h(x,y)=\frac{8H(x,y)-H(2x,y)}{36}.
+\]
+Doubling one argument cancels the cubic term. The distinct pairings
+$a=\pm i\sqrt3$ give the same pair of values $(-8,-1/8)$ at a single
+cell, which explains the extra comparison. By contrast, either
+diagonal alone tests whether $se$ and $(1-\bar s)e$ have equal
+norms. The functions $r\mapsto(1+r)^3$ and
+$r\mapsto\inv((1-r)^3)$ are injective for $r\in E$, and
+\[
+ N(s)-N(1-\bar s)=s+\bar s-1.
+\]
+The stationary state in \cref{prop:line} therefore forces this
+diagonal agreement.
+
+\section{Scope of formal verification}\label{sec:formal}
+
+The formal development uses a relation on a type, one positive
+entry and the two return laws. Formulas on points are read modulo
+equality of rows. The general results quantify over recovered
+units. A separate existence argument constructs a relation
+satisfying the input. The mathematical proofs above are independent
+of the verification software.
+
+\subsection{Correspondence}
+The following names refer to the Lean sources under
+\lean{concise-ch2-cp2-rh}. They distinguish results about every
+admissible datum from a statement about the constructed example.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}p{.40\linewidth}p{.55\linewidth}@{}}
+\toprule
+Mathematical assertion & Declaration and scope\\
+\midrule
+Input and two tables &
+\lean{polar_select} supplies the two graphs at each unit.\\
+Transport and stationarity &
+\lean{whole_edge_iff} and \lean{incidence_line} give the column
+test and the line implication without the trace recurrence.\\
+The repeated list &
+\lean{joined_mode_iff} compares one represented order with its
+repeat. \lean{incidence_trace_return} gives the equivalence when
+quantifying over orders at a fixed endpoint.\\
+Two trace conventions &
+\lean{probe_trace_iff} identifies the two traces at $z=d^2$.
+\lean{incidence_model} gives a closed example.\\
+Inequality \eqref{eq:uniform} &
+\lean{gap_return} gives the prime-list bound with an initial
+exception, and a one-step equality example.\\
+The first endpoint &
+\lean{window_strict} excludes the endpoint for finite roots.
+\lean{powers_model} proves approach in the example.\\
+The first two bands &
+\lean{window_return} gives finite dyadic approximants at prime
+powers. In the constructed example \lean{window_model} identifies
+band membership with approach by arbitrary exact zeros and with
+measured decay in the window.\\
+Signed measurement &
+\lean{hn_return}, \lean{hv_return} and \lean{hw_return} give the
+observed eigenpair comparison, the first coefficient and the
+equal signed weights in the internal representation.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In classical terms the projection equivalence in \cref{sec:incidence}
+is invariance under all predicates respecting the moves. For the
+converse take the equivalence class of the initial pair as predicate.
+Likewise negated silence becomes the existence of a marked entry.
+These are translations of the formal relations. The prime-cover
+argument is represented in \lean{RHResidualCover.lean}.
+
+For \lean{probe_trace_iff}, one convention starts the columns at
+$(1,0),(0,1)$ and the other at $(1,1),(0,1)$. In the notation
+of \cref{th:visible} the second reads $(u+v)+g-v=u+g$.
+The exceptional branch in \lean{gap_return} has $\tau=2$ and
+$N(\tau)=(1+\Delta)\tau$, hence $\Delta=1$. It cannot occur on a
+nonempty prime list. For \cref{cor:window} the restriction to
+dyadic repetitions uses the finite witnesses in
+\lean{WindowConclusions} together with the cofinality argument
+in \lean{RHPowersCounts.lean}. At a prime-power endpoint each
+step has that prime's norm by unique factorization.
+
+The length-dependent trace bound, the two-sided product bounds,
+their extremizers, the fixed-height result, the second current and the union over arbitrary sets are
+mathematical proofs in this paper. The same applies to the full
+equality classification in \cref{th:uniform} and the complex
+operator interpretation. The formal results concern the specified
+comparisons and internal prime paths.
+
+\subsection{Archived evidence}
+The source snapshots in the \emph{Distinguished Reproducing Kernel}
+repository are \lean{4fe8bb34e} for the finite comparison and
+\lean{1ee4bcd5b} for the later signed measurements. The archived
+incidence report \path{verification/incidence-line/replay.txt}
+records $6{,}713$ declarations checked from an empty kernel
+environment, empty axiom lists for the line theorem, the trace
+equivalence and the closed example, and rejection of a damaged
+proof. The incidence run stages 95 files and applies
+\path{audit/direct-cycle.patch} to two shear proofs.
+The other packages have separate records with overlapping
+dependencies.
+
+The command \lean{python3 -B incidence-line/check_incidence.py}
+checks source hashes and the saved inventory. This account relies
+on archived evidence. A fresh kernel replay requires the prepared
+Lean 4.29.1 base and proof data. The historical base checker expects
+837 root modules, whereas both snapshots contain 839. Thus the
+snapshots alone do not give a clean replay by the historical build
+instructions. The axiom reports describe the checked terms under
+Lean's rules and make no assertion about eliminating type theory.
+
+\begin{thebibliography}{10}
+\bibitem{BM}
+J.~Bochi and I.~D. Morris, \emph{Continuity properties of the lower
+spectral radius}, \href{https://doi.org/10.1112/plms/pdu058}{Proc.
+Lond. Math. Soc. (3) \textbf{110} (2015), 477--509}.
+\href{https://arxiv.org/abs/1309.0319}{Preprint}.
+
+\bibitem{DKS}
+D.~Damanik, R.~Killip and B.~Simon, \emph{Perturbations of orthogonal
+polynomials with periodic recursion coefficients},
+\href{https://annals.math.princeton.edu/2010/171-3/p11}{Ann. of Math. (2)
+\textbf{171} (2010), 1931--2010}.
+
+\bibitem{GZ}
+N.~Guglielmi and M.~Zennaro, \emph{An antinorm theory for sets of
+matrices: Bounds and approximations to the lower spectral radius},
+\href{https://doi.org/10.1016/j.laa.2020.07.037}{Linear Algebra
+Appl. \textbf{607} (2020), 89--117}.
+
+\bibitem{Han}
+R.~Han, \emph{Shnol's theorem and the spectrum of long range
+operators}, \href{https://arxiv.org/abs/1704.04603}{arXiv:1704.04603}.
+
+\bibitem{KK}
+E.~Korotyaev and I.~V.~Krasovsky, \emph{Spectral estimates for
+periodic Jacobi matrices}, \href{https://doi.org/10.1007/s00220-002-0768-2}{Comm. Math. Phys.
+\textbf{234} (2003), 517--532}.
+
+\bibitem{HG}
+K.~J. Kreder III, \emph{Hermitian Geometry from Incidence},
+companion manuscript (SHA-256 prefix \lean{41d218bf0203}),
+Definition 2.1 and Theorems 6.1 and 7.3.
+
+\bibitem{LW}
+C.~Liverani and M.~P. Wojtkowski, \emph{Generalization of the
+Hilbert metric to the space of positive definite matrices},
+\href{https://msp.org/pjm/1994/166-2/pjm-v166-n2-p07-p.pdf#page=7}{Pacific
+J. Math. \textbf{166} (1994), 339--355}.
+
+\bibitem{M03}
+L.~Molinari, \emph{Spectral duality and distribution of exponents
+for transfer matrices of block-tridiagonal Hamiltonians},
+\href{https://doi.org/10.1088/0305-4470/36/14/311}{J. Phys. A
+\textbf{36} (2003), 4081--4090}.
+
+\bibitem{M09}
+L.~G. Molinari, \emph{Non-Hermitian spectra and Anderson localization},
+\href{https://doi.org/10.1088/1751-8113/42/26/265204}{J. Phys. A
+\textbf{42} (2009), 265204}.
+
+\bibitem{Teschl}
+G.~Teschl, \emph{Jacobi Operators and Completely Integrable Nonlinear
+Lattices}, Mathematical Surveys and Monographs \textbf{72},
+American Mathematical Society, Providence, RI, 2000.
+\href{https://www.mat.univie.ac.at/~gerald/ftp/book-jac/jacop.pdf#page=134}{Author's edition, \S7.2}.
+
+\bibitem{Xue}
+W.-T. Xue, Y.-M. Hu, F. Song and Z. Wang,
+\emph{Non-Hermitian edge burst}, Phys. Rev. Lett. \textbf{128}
+(2022), 120401.
+\href{https://arxiv.org/pdf/2109.14628#page=7}{Supplemental material}.
+\end{thebibliography}
+\end{document}

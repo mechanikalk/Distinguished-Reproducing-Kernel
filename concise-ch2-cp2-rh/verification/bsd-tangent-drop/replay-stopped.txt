@@ -1,0 +1,78 @@
+Waiting for shared guard, 9536 MiB maximum
+Verified all 3007 compiled modules. Starting new kernel driver.
+Independent kernel without Nat or the field model: 9904 declarations, 7958 theorems
+Checked the three binder domains against polar_select
+Replayed 13156 declarations in an empty kernel with 58 generated recursors
+Corrupted bys_return proof rejected
+Recorded and checked 10399 entire theorem statements
+bys_carry: 552 declarations, 429 theorems, 8 extra recursors
+bys_pass: 553 declarations, 430 theorems, 8 extra recursors
+bys_action: 560 declarations, 434 theorems, 8 extra recursors
+bys_twice: 555 declarations, 432 theorems, 8 extra recursors
+BYsNear: 33 declarations, 0 theorems, 7 extra recursors
+bys_near_rev: 333 declarations, 220 theorems, 8 extra recursors
+bys_near_out: 353 declarations, 236 theorems, 8 extra recursors
+bys_transport: 561 declarations, 435 theorems, 8 extra recursors
+bys_old: 561 declarations, 435 theorems, 8 extra recursors
+bys_near_trans: 562 declarations, 436 theorems, 8 extra recursors
+BYsArm: 34 declarations, 0 theorems, 7 extra recursors
+BYsSmall: 37 declarations, 0 theorems, 7 extra recursors
+bys_include: 353 declarations, 236 theorems, 8 extra recursors
+bys_slice: 567 declarations, 440 theorems, 8 extra recursors
+bys_union: 41 declarations, 4 theorems, 6 extra recursors
+bys_small: 365 declarations, 244 theorems, 8 extra recursors
+bys_other: 546 declarations, 423 theorems, 8 extra recursors
+BYsStep: 33 declarations, 0 theorems, 7 extra recursors
+BYsCross: 34 declarations, 0 theorems, 7 extra recursors
+bys_full: 566 declarations, 435 theorems, 8 extra recursors
+bys_next: 569 declarations, 440 theorems, 8 extra recursors
+BYsPair: 42 declarations, 0 theorems, 7 extra recursors
+bys_extend: 589 declarations, 456 theorems, 8 extra recursors
+bys_start: 650 declarations, 510 theorems, 8 extra recursors
+bys_base: 673 declarations, 528 theorems, 8 extra recursors
+BYsEven: 43 declarations, 0 theorems, 7 extra recursors
+bys_even: 591 declarations, 457 theorems, 8 extra recursors
+bys_drop: 681 declarations, 535 theorems, 8 extra recursors
+BYsCut: 39 declarations, 0 theorems, 7 extra recursors
+bys_split: 683 declarations, 536 theorems, 8 extra recursors
+bys_all: 685 declarations, 538 theorems, 8 extra recursors
+BYsCore: 42 declarations, 0 theorems, 7 extra recursors
+bys_core: 687 declarations, 539 theorems, 8 extra recursors
+bys_direct: 3414 declarations, 2832 theorems, 13 extra recursors
+bys_marks: 542 declarations, 404 theorems, 8 extra recursors
+BYsJoint: 99 declarations, 0 theorems, 7 extra recursors
+bys_joint: 1266 declarations, 998 theorems, 9 extra recursors
+BYsCommon: 63 declarations, 0 theorems, 7 extra recursors
+bys_common: 594 declarations, 436 theorems, 8 extra recursors
+BYsTogether: 86 declarations, 0 theorems, 7 extra recursors
+bys_together: 929 declarations, 704 theorems, 8 extra recursors
+BYsResult: 1151 declarations, 0 theorems, 9 extra recursors
+bys_return: 9904 declarations, 7958 theorems, 13 extra recursors
+bys_model: 13156 declarations, 10399 theorems, 58 extra recursors
+Traceback (most recent call last):
+  File "/Users/socrates/projects/physics/fpl/concise-ch2-cp2-rh/.build/base/tools/lean_guard.py", line 64, in supervise
+    return child.wait(timeout=0.25)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 1262, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 1989, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['/Users/socrates/.elan/manual-toolchains/lean-4.29.1-direct/bin/lean', '-j1', '-M9536', '-DElab.async=false', '-DwarningAsError=true', '-DmaxErrors=60', '-DmaxHeartbeats=10000000', '-DmaxRecDepth=8192', '-R', '.', '-o', 'CheckBYs.olean', 'CheckBYs.lean']' timed out after 0.25 seconds
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/socrates/projects/physics/fpl/concise-ch2-cp2-rh/bsd-tangent-drop/replay_checked.py", line 78, in <module>
+    save()
+  File "/Users/socrates/projects/physics/fpl/concise-ch2-cp2-rh/bsd-tangent-drop/replay_checked.py", line 60, in save
+    raw = replay()
+          ^^^^^^^^
+  File "/Users/socrates/projects/physics/fpl/concise-ch2-cp2-rh/bsd-tangent-drop/replay_checked.py", line 54, in replay
+    require(base.guard.supervise(cmd, fd) == 0, "Failed kernel replay")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/socrates/projects/physics/fpl/concise-ch2-cp2-rh/.build/base/tools/lean_guard.py", line 67, in supervise
+    check(child.pid)
+  File "/Users/socrates/projects/physics/fpl/concise-ch2-cp2-rh/.build/base/tools/lean_guard.py", line 47, in check
+    raise Stopped('Resident memory is unavailable or above the guard threshold.')
+tools.lean_guard.Stopped: Resident memory is unavailable or above the guard threshold.

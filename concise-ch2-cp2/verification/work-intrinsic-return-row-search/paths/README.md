@@ -4,11 +4,53 @@
 
 The [selection and assumption report](SELECTION.md) covers uniqueness of the actual kernel equation, the power calculation and the role of the observation rule.
 
-## Combined premise inventory
+## How does the admission proof use its inputs?
+
+The [criterion on the original points](../fold/FoldAdmission.lean#L106), [recorded equivalence](../fold/FoldClosure.lean#L74) and [iteration criterion](../fold/FoldHistory.lean#L71) each quantify only a type and a relation outside the equivalence. The [transition proof](../fold/FoldAdmitted.lean#L76) takes exactly admission and a full reply as proposition inputs. It derives the named datum, then proves that agreement of contacts and exact agreement of entries are equivalent in this setting. The [closed instance](../fold/FoldClosure.lean#L108) constructs a table and an actual reply with no outer parameters.
+
+The [audit](reflection.py) checks the argument types, proof dependencies and independence from the arithmetic search proofs. It also rejects a dependency on the existence construction in the general equivalences. [Regression tests](test_audit.py) substitute the datum for admission and insert a model dependency to check that these changes are detected.
+
+## What has to be assumed before geometry?
+
+The [column reduction](../fold/FoldColumn.lean#L111) has only a type, three points and a table as parameters. It is an equivalence about the equation. The contact and label conditions on the right still need to be proved for a proposed table. The audit excludes the geometric frame, whole comparison, a prior return and the named datum from this proof.
+
+The [matching example](../fold/FoldMatching.lean#L31) is a closed theorem. It proves exact preservation under a nonidentity symmetry defined by readings of the table, a fixed unit, and expansion of every nonempty finite record. It disproves whole comparison and the named datum for that table. It tests specific consequences of the [short proposal](../DATUM-IN-ENGLISH.md#the-short-version). The example supplies the comparison function directly. [It fails admission](../fold/FoldHistory.lean#L96) and has no predecessor under reconstruction.
+
+## How much symmetry does reproduction require?
+
+The [unmarked criterion](../fold/FoldRecorded.lean#L31) and [two-face criterion](../fold/FoldReproduce.lean#L32) each have just one proposition input, whole comparison. Each concludes an equivalence with the datum on the contact relation. The [column criterion](../fold/FoldEcho.lean#L75) takes a return at specified marks. The [closed model](../fold/FoldReproduce.lean#L108) has no binders. The [arbitrary-relation criterion](../fold/FoldReproduce.lean#L57) uses a contact correspondence and explicitly retains the distinction of scalar names.
+
+The [change of center and composition test](../fold/FoldTwice.lean#L124) takes the carrier, relation, reference and blank as parameters. Its 186 declarations use no marked chart. The [two-entry implication](../fold/FoldSparse.lean#L25) uses 102 declarations, and [exchange from two entries and the remaining motion tests](../fold/FoldSparse.lean#L76) uses 240. Neither requires a full table return, a trial or a spine. The [inventory](reflection.tsv) lists the binder types and proof dependencies.
+
+## Does keeping earlier relationships force a second direction?
+
+The [finite extension criterion](../fold/FoldBatch.lean#L117) is a theorem with only the carrier and relation as parameters. Its [construction](../fold/FoldBatch.lean#L77) has one proof argument, the named datum. The [closed instance](../fold/FoldBatch.lean#L143) and [decision equivalence](../fold/FoldGrowth.lean#L163) have no outer binders. The [report](reflection.tsv) records both this input difference and the suppliers used by each argument. The [guide](../fold/README.md#what-a-growing-record-has-to-reproduce) distinguishes adding scalar answers from adding rows that reproduce earlier comparisons while giving new readings.
+
+## What selects the two contact values?
+
+The [local pairing](../fold/FoldPairing.lean#L120) and [length theorem](../fold/FoldAdjoint.lean#L87) each have one proposition argument, the local test. The [two-row criterion](../fold/FoldLevels.lean#L20) quantifies over the carrier and relation and takes no proposition arguments. The [contact values theorem](../fold/FoldLevels.lean#L34) takes the named datum alone. The [existence theorem](../fold/FoldLevels.lean#L87) has no parameters and uses the constructed model. See the [proof guide](../fold/README.md#one-pairing-and-two-contact-values).
+
+## Which unit comparison suffices?
+
+The [one-entry criterion](../fold/FoldUnit.lean#L51) has two parameters, the carrier and the contact relation. It has zero proposition arguments. Its proof uses 3,211 declarations, including itself. The [one-entry proof](../fold/FoldUnit.lean#L21) identifies the reconstructed table as a member of the unique ordered pair at the recovered unit. It uses the geometric tests built into reconstruction.
+
+The [current replay](reflection-totals.tsv) checked 17,000 input declarations and generated another 122 recursors. Of the 13,312 theorems, 224 have no outer binders, 1,584 have no proposition arguments and 11,728 have one or more. The 37,357 proposition arguments count repeated occurrences. The [additional inventory](reflection.tsv) lists all 196 additions to the previous replay. It includes 162 more theorems, 115 of them in the 29 [new modules](../fold/README.md). The comparison excerpt is [available separately](../logic/ComparisonCore.txt). The line numbers for ComparisonCore refer to that assembled source. The [status by source line](logic-status.tsv) matches the original 26 local logic declarations against this replay and identifies the two exclusions.
+
+Run `python3 -B paths/reflection.py` to check the current and preceding receipts, compare all previously reported edges and classified binders, and verify the input boundaries. The [constructed model](../fold/FoldUnitSearch.lean#L67) has zero parameters and hypotheses. It records a criterion for arithmetic completeness. The unrestricted implication remains open.
+
+## Is the sentence itself recovered?
+
+[The proof for the datum](DATUM.md) separates existence, recovery from geometry and verification of a recorded theorem. The [dependency table](datum.tsv) checks all three paths. The saved kernel replay applied the recording and two-face verification rules to every theorem in this table. The definitions and proofs listed here use zero declarations from the arithmetic search and probe inputs. Run `python3 -B paths/combined.py` to check the table against the receipt.
+
+[Returning from either face](DATUM.md#returning-from-either-face) explains the two entry proofs and the scale equation. The [expanded replay](expanded-totals.tsv) checked 16,804 input declarations. Of 13,150 theorems, 212 have no outer binders, 1,550 have no proposition arguments and 11,600 have at least one. Counting repeated occurrences gives 36,897 proposition arguments. This count measures the inputs of individual proofs, including intermediate lemmas.
+
+The [new inventory](sentence.tsv) covers 22 return and scale theorems. The [complete list of additions](extensions.tsv) also includes 50 arithmetic declarations and 24 generated declarations. Run `python3 -B paths/sentence.py` to compare both receipts, check every prior dependency and classified binder, and verify that the 22 theorems use none of the arithmetic search or probe declarations.
+
+## Original combined premise inventory
 
 The [combined counts](combined.tsv) add 1,464 signed theorems, 248 probe and arithmetic theorems and 98 helpers to the earlier archive, with no duplication. The [source crosswalk](signed-coverage.tsv) maps each of the 1,464 signed theorems and 126 definitions to its module and line. The [second crosswalk](search-coverage.tsv) gives the source and replay names of the 355 declarations from the nine probe and twelve core modules. All these declarations passed the standalone check. Verification in each original module context is still pending. The [geometry index](geometry.tsv) lists all 125 outer clauses of the recorded geometry, each with its statement and proof lines. The [readback audit](SELECTION.md) describes the separate kernel tests.
 
-For all 13,088 checked theorems together, 207 have no outer binders, 1,542 have no proposition arguments and 11,546 have at least one. There are 36,743 proposition arguments counted with repetition. This number includes routine local conditions such as the inputs of a multiplication. It does not count independent mathematical assumptions. The [selection](../signed/SignedExactPowers.lean#L156), [arithmetic](../signed/SignedExactBits.lean#L204) and [geometry](../signed/SignedExactGeometry.lean#L158) results each take one proposition argument, the same named datum. All three proofs are independent of the existence model. The [geometry model](../signed/SignedExactGeometry.lean#L218) then instantiates the theorem on a constructed relation with no hypotheses.
+For the original 13,088 checked theorems together, 207 have no outer binders, 1,542 have no proposition arguments and 11,546 have at least one. There are 36,743 proposition arguments counted with repetition. This number includes routine local conditions such as the inputs of a multiplication. It does not count independent mathematical assumptions. The [selection](../signed/SignedExactPowers.lean#L156), [arithmetic](../signed/SignedExactBits.lean#L204) and [geometry](../signed/SignedExactGeometry.lean#L158) results each take one proposition argument, the same named datum. All three proofs are independent of the existence model. The [geometry model](../signed/SignedExactGeometry.lean#L218) then instantiates the theorem on a constructed relation with no hypotheses.
 
 The [common model](../signed/SignedExactCommon.lean#L33) has zero outer binders. It uses one pair throughout equation selection, arithmetic, measurement and recording. Its dependency graph contains 11,450 declarations including the theorem itself. The audit checks the presence of the recovery proofs in this graph and rejects a proposed extra input even if it is a data parameter.
 
@@ -69,7 +111,7 @@ The [single table conditions](SELECTION.md#recovery-from-a-single-table) are eac
 
 ## Audit method and limits
 
-The [source census](coverage.tsv) covers 24,670 Lean paths in this copy, with 8,982 distinct bodies by SHA-256, plus 26 fragments. It excludes dependency and build caches, Git data, external symlinks and compressed snapshots. Of the distinct Lean bodies, 3,551 lie outside the 5,431 signed imports. The [source counts](source-counts.tsv) and [mixed occurrences](mixed.tsv) include text in proofs and comments. A location is a lead for inspection. Some paths represent historical versions of the same proof.
+The [source census](coverage.tsv) covers 24,707 Lean paths in this copy, with 9,019 distinct bodies by SHA-256, plus 26 fragments. It excludes dependency and build caches, Git data, external symlinks and compressed snapshots. Of the distinct Lean bodies, 3,588 lie outside the 5,431 signed imports. The [source counts](source-counts.tsv) and [mixed occurrences](mixed.tsv) include text in proofs and comments. A location is a lead for inspection. Some paths represent historical versions of the same proof.
 
 The audit verifies the saved manifest hashes for the predecessor's dependency graph, binder data, proof index and replay log. It checks references for 14,313 declarations and inspects all 31,361 outer proposition arguments in 11,278 theorem types. Of these theorems, 9,974 have such an argument. A data argument can also carry mathematical structure. There are 77 earlier project modules outside the signed imports. The [symbol index](symbols.tsv) separates proposition arguments from result occurrences, including occurrences under negations and implications. The [selected dependency closures](proofs.tsv) include both type and proof dependencies. The [earlier replay](../../work-intrinsic-return-row-orbit/independent.log) was run previously. This audit reads the saved data without launching a new Lean process.
 

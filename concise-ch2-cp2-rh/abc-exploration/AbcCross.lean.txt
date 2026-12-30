@@ -1,0 +1,59 @@
+import AbcGroupBound
+
+set_option autoImplicit false
+set_option genInjectivity false
+
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane Generation
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Concise.NativeIncidencePlane (Origin Radial Same)
+
+variable {X : Type} {Q M D P : X → X → Prop}
+variable {e o f a b c d i j k n p q s t u x y z : X}
+
+/-- Write i = sp, j = sq and k = st. The same scaled difference z
+    satisfies aj + z = bi and ak + z = ci. The first identity gives
+    divisibility by a and b, the second by c. -/
+theorem abc_cross_dvd (w : rw_marked Q e o f M D P)
+    (ha : rc_count Q e o a) (hb : rc_count Q e o b) (hc : rc_count Q e o c)
+    (nc : ¬ SameRow Q c o) (cop : CountCoprime Q e o a b) (sum : IntrinsicSum Q a b c)
+    (ab : am_mul Q e o a b u) (uc : am_mul Q e o u c n)
+    (sp : am_mul Q e o s p i) (sq : am_mul Q e o s q j) (st : am_mul Q e o s t k)
+    (pq : IntrinsicSum Q p q t) (ai : CountDvd Q e o a i) (bj : CountDvd Q e o b j)
+    (ck : CountDvd Q e o c k) (aq : am_mul Q e o a q x) (bp : am_mul Q e o b p y)
+    (xd : IntrinsicSum Q x d y) (hs : rc_count Q e o s) (hd : rc_count Q e o d)
+    (sz : am_mul Q e o s d z) : CountDvd Q e o n z := by
+  have counted {r v : X} (hr : rc_count Q e o r) (rv : CountDvd Q e o r v) :
+      rc_count Q e o v := by
+    obtain ⟨_,hm,rm⟩ := rv
+    exact count_mul w hr hm rm
+  have hi := counted ha ai
+  have hj := counted hb bj
+  have hk := counted hc ck
+  have hz := count_mul w hs hd sz
+  obtain ⟨_,_,sa⟩ := cd_mul w hs ha
+  obtain ⟨_,_,sb⟩ := cd_mul w hs hb
+  obtain ⟨r,sx,_⟩ := am_total w (cd_axis w hs) x
+  obtain ⟨v,sy,_⟩ := am_total w (cd_axis w hs) y
+  have aj := az_exchange w sa (aq_comm w sa (cd_axis w ha)) aq sq sx
+  have bi := az_exchange w sb (aq_comm w sb (cd_axis w hb)) bp sp sy
+  have rz := ag_distrib w xd sx sz sy
+  have av : CountDvd Q e o a v := cd_trans w ai ⟨b,hb,aq_comm w bi (cd_axis w hi)⟩
+  have br : CountDvd Q e o b r := cd_trans w bj ⟨a,ha,aq_comm w aj (cd_axis w hj)⟩
+  have az := cd_diff w ha hz ⟨j,hj,aj⟩ av rz
+  have bz := cd_diff w hb hz br ⟨i,hi,bi⟩ rz
+  obtain ⟨g,_,ag⟩ := cd_mul w ha hi
+  obtain ⟨l,_,ak⟩ := cd_mul w ha hk
+  obtain ⟨m,_,ci⟩ := cd_mul w hc hi
+  have gr := ag_distrib w (ag_distrib w pq sp sq st) ag aj ak
+  have gv := ad_right w (an_group w) sum ag bi ci
+  have lz := an_swap w (az_rotate w (an_swap w rz) (an_swap w gr) (an_swap w gv))
+  have cl : CountDvd Q e o c l := cd_trans w ck ⟨a,ha,aq_comm w ak (cd_axis w hk)⟩
+  have cz := cd_diff w hc hz cl ⟨i,hi,ci⟩ lz
+  exact crt_product_dvd w (count_mul w ha hb ab) hc uc (abc_split_coprime w ha hb nc cop sum ab)
+    (crt_product_dvd w ha hb ab cop az bz) cz
+
+#print axioms abc_cross_dvd
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH

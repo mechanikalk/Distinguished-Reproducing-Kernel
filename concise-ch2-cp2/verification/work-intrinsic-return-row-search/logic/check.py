@@ -67,7 +67,7 @@ def historical():
     print('153 open literal equalities in 33 forms. Indexed biconditionals: 151 proved, 2 pending.')
     return '\n'.join(report[:1]+sorted(report[1:]))+'\n'
 
-def sources():
+def sources(verbose=True):
     small = (HERE/'MixedRows.lean').read_text()
     bridge = (HERE/'Comparison.lean').read_text()
     prior = (LAB/'ReturnFiniteRules.lean').read_text()
@@ -107,7 +107,8 @@ def sources():
                 starts.append(f'{mod}\t{line}\t{kind}\t{ns}.{name}\tpending')
         need(len(set(names)) == len(names),mod)
         need(names == re.findall(r'^#print axioms (\w+)$',code,re.M),mod+' audit coverage')
-    print(f"{kinds['theorem']} draft theorems, {kinds['def']} definitions. No Lean checks.")
+    if verbose:
+        print(f"Source scan: {kinds['theorem']} theorems, {kinds['def']} definitions. See paths/reflection.py for replay status.")
     return '\n'.join(starts)+'\n'
 
 # An abstract calculation on rows, with two distinct codes per truth value.
@@ -156,4 +157,3 @@ if __name__ == '__main__':
         if sys.argv[1:]:
             file.write_text(data)
         need(file.read_text() == data, name)
-

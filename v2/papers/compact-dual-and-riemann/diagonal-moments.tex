@@ -1,0 +1,654 @@
+% Companion to the selection and critical-line articles. Compile twice with pdfLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,allcolors=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Reciprocal weights, diagonal moments and the completed zeta function},
+ pdfauthor={Karl J. Kreder III}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}[proposition]{Theorem}
+\newcommand{\C}{\mathbb C}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\title{Reciprocal weights, diagonal moments\\and the completed zeta function}
+\author{Karl J. Kreder III}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each positive input \(n\), a single comparison carries every parent
+to its first successor in the arithmetic subdivision. We show that it
+is the unique test returning the original contact relation. Its repeated
+action gives the weight \(n^{-2}\). Among the two witnesses of this
+weight, precisely one takes it to a child, even if the children are left
+unordered. The resulting finite sums define rational cuts. We also
+identify the multiplier of complementary rows and show which information
+is lost on taking its cube. The reciprocal weights and the directional comparison are
+formalized in Lean. In a separate classical comparison we obtain a convergent expansion
+for \(\zeta\) and distinguish the gamma factors arising from the theta
+function and from a cubic section.
+\end{abstract}
+
+\part{Internal mathematics}\label{part:inside}
+\section{The test determined by the arithmetic subdivision}\label{sec:action}
+
+\subsection{Comparisons on a unit axis}
+We use the reconstruction theorem of the companion article on compact
+dual selection. Points with the same contact row are identified.
+The scalar field is \(F=E(i)\), where \(E\) is ordered, every positive
+element of \(E\) has a square root and \(i^2=-1\).
+The involution fixes \(E\) and takes \(i\) to \(-i\).
+Write \(|s|^2=s\bar s\) and \(\re s=(s+\bar s)/2\).
+On the recovered plane the positive Hermitian pairing is linear in its
+first argument, and the original relation is
+\[
+ Q(x,y)\quad\Longleftrightarrow\quad\langle x,y\rangle=1.
+\]
+Fix any unit \(e\). We identify \(ae\) with \(a\) on its axis.
+
+We recall two consequences of reconstruction. The admissible nonempty
+comparisons are the relations
+\[
+ T_c(x,y)\quad\Longleftrightarrow\quad Q(cx,y),
+ \qquad c\in F^\times .
+\]
+Reading the row of one relation as a point of \(Q\) and then testing
+that point with a second relation gives \(T_c T_b=T_{cb}\).
+Thus \(T_1=Q\), and two comparisons sharing a positive entry agree
+everywhere, since \(c\langle x,y\rangle=1\) determines \(c\).
+
+The second return identity supplies, for each nonzero scalar \(z\),
+a witness \(U\) such that
+\begin{equation}\label{eq:return}
+ S(z,a)\ \Longleftrightarrow\ (USU)(1,a)
+ \qquad\text{for every comparison \(S\) and every \(a\in F\).}
+\end{equation}
+Taking \(S=Q,\ a=1/\bar z\) excludes the empty witness and forces
+\(c^2=z\) for \(U=T_c\). Conversely this suffices for all tests,
+so \(U^2=T_z\) independently of the witness. No \(T_c\) with
+\(c\ne0\) reproduces zero, by taking \(S=Q,\ a=1/\bar c^{\,2}\).
+
+\subsection{The two children}
+Fix \(n>0\) in \(E\), and put \(u=1/n\), \(b=1-u\).
+The complementary rows \(ue,be\) read against a common column \(p\)
+give \(x=\langle ue,p\rangle\), \(y=\langle be,p\rangle\).
+Their sum is \(t=\langle e,p\rangle\). Equivalently, the ordered
+children \(x,y\) of a parent \(t\) are specified by
+\begin{equation}\label{eq:children}
+ x+y=t,\qquad (n-1)x=y.
+\end{equation}
+Indeed the common column gives \(x=ut,\ y=bt\). Conversely, adding
+\(x\) to the second equation gives \(nx=t\), and \(p=\bar t e\)
+realizes both entries. Thus the comparison by the predecessor and
+conservation recover precisely the common-column readings.
+
+\begin{theorem}\label{th:transfer}
+Let \(U\) reproduce \(n\) as in \eqref{eq:return}. For a nonzero
+parent \(t\) and its first child \(x\), the following conditions on an
+admissible comparison \(T\) are equivalent.
+\begin{enumerate}
+\item The rows \(T(t,\cdot)\) and \(Q(x,\cdot)\) have a common contact.
+\item \(UTU=Q\).
+\item \(T(t',\cdot)=Q(x',\cdot)\) for every parent \(t'\) and first
+child \(x'\) satisfying \eqref{eq:children}.
+\end{enumerate}
+Exactly one comparison satisfies these conditions, independently of
+\(U\). It also satisfies \(T(n,1)\).
+\end{theorem}
+\begin{proof}
+Since \(nx=t\), commutativity and \(U^2=T_n\) give
+\[
+ T(t,a)\ \Longleftrightarrow\ (UTU)(x,a)
+\]
+for every column \(a\) of the plane. A common contact therefore gives
+a common entry of \(UTU\) and \(Q\). This proves the second assertion,
+which yields the third by the same identity. For the converse \(x\ne0\),
+so its row has a contact. Finally \(UT_cU=T_{nc}\). The unique solution
+is \(T=T_u\), which takes \(n\) to \(1\).
+\end{proof}
+
+At \(t=0\) both children vanish and every comparison takes the parent
+to the first child. This explains the nonzero condition in the test.
+The proof uses neither a starting weight nor a sign convention for \(U\).
+
+\subsection{Which starting weight does the comparison reproduce?}
+From a starting value \(h\in F\), increase the first index for the
+first child and the second index for the second child. The result is
+independent of the order of the steps. Induction on the two counts gives
+\[
+ W_{k,j}=h\,u^k b^j,\qquad k,j\ge0 ,
+\]
+with zeroth powers equal to \(1\), including \(0^0\) in this notation.
+
+\begin{theorem}\label{th:weight}
+There is exactly one such array for which a single nonempty comparison
+both carries every parent to its first child and reproduces the starting
+value in \eqref{eq:return}. Its entries are
+\begin{equation}\label{eq:weights}
+ w_{k,j}(n)=n^{-2-k}(1-1/n)^j .
+\end{equation}
+For this array, among all witnesses of the starting value, exactly one
+takes it to either of its two children. It is the comparison of
+Theorem~\ref{th:transfer}.
+\end{theorem}
+\begin{proof}
+A nonempty witness \(T_c\) of \(h\) requires \(h=c^2\ne0\).
+Applying Theorem~\ref{th:transfer} at \(t=h\) gives \(c=u\).
+Conversely \(T_u\) reproduces \(u^2\) and carries every parent to
+its first child. For \(h=u^2\), the two possible witnesses are
+\(T_u,T_{-u}\). The latter takes \(h\) to \(-x\), where \(x=uh\ne0\).
+This differs from \(x\). If it were the other child \(y\), conservation
+would give \(h=x+y=0\). Thus even the unordered pair suffices.
+\end{proof}
+
+\paragraph{A second calculation of the starting value.}
+Let \(v=1/(n+1)\). The successor equation gives \(u-v=uv\).
+In particular the mixed pairing \(\langle ve,ue\rangle\) is precisely
+the reciprocal gap. The unique \(h\) satisfying
+\begin{equation}\label{eq:gap}
+ h\langle ve,p\rangle=\langle ve,ue\rangle\langle ue,p\rangle
+ \qquad\text{for every }p
+\end{equation}
+is \(u^2\). Taking \(p=e\) gives \(hv=(u-v)u=u^2v\), and the
+converse follows by linearity. The three pairings obtained by
+advancing one argument at a time are \(u^2,uv,v^2\). Each step has
+multiplier \(v/u=1-v\). In particular the starting values satisfy
+\(h_1=1\), \(h_{n+1}=(1-v)^2h_n\) on the positive counts.
+
+\paragraph{Scope of the selection.}
+Reproduction alone allows both signs. The split alone allows every
+scale. For example, \(h=u^3\) has a reproduction witness, gives the
+same first-child action and agrees with \(u^2\) at \(n=1\).
+Only there does it satisfy \eqref{eq:gap} or admit the same comparison
+in the two roles of Theorem~\ref{th:weight}.
+
+At \(n=3\) the children of \(1/9\) are \(1/27\) and \(2/27\).
+The second child has its own comparison \(T_{2/3}\), for which
+\(UT_{2/3}U=T_2\). The other witness of \(1/9\), namely \(T_{-1/3}\),
+reaches neither child. Keeping the same split but starting at
+\(4/9\) would let \(T_{2/3}\) reproduce that value and reach its
+second child \(8/27\). Hence the unordered test distinguishes the
+two witnesses \emph{after} the base has been determined.
+
+\section{The diagonal and its rational cuts}\label{sec:cuts}
+The prescribed observation in the selection theorem gives the two tables
+\[
+ K(x,y)=(1+\langle x,y\rangle)^3,\qquad
+ L(x,y)=\operatorname{inv}_0((1-\langle x,y\rangle)^3),
+\]
+where \(\operatorname{inv}_0\) is reciprocal away from zero and fixes
+zero. On the positive axis the compact diagonal
+\(K(ne,ne)=(1+n^2)^3\) determines \(n\) by strict increase.
+Thus the value in \eqref{eq:weights} can be recovered from that
+diagonal entry and the two counts.
+
+Start at zero and add the unit before each observation. For a positive
+count \(N\), put
+\[
+ S_{k,j}(N)=\sum_{n=1}^N w_{k,j}(n).
+\]
+Conservation gives \(S_{k,j}=S_{k+1,j}+S_{k,j+1}\) at every endpoint.
+For fixed \(k,j\), write \(S_N=S_{k,j}(N)\). The rational intervals
+\[
+ \left[S_N,\ S_N+\frac1N\right]
+\]
+nest strictly, since \(0<w_{k,j}(N+1)\le (N+1)^{-2}
+<1/N-1/(N+1)\). They specify a unique located cut \(M_{k,j}\)
+in the recovered rationals. Its lower class consists of the rationals
+below some \(S_N\), and its upper class of those above some
+\(S_N+1/N\). Nesting separates the classes. Every lower member
+admits a larger lower member, and dually for the upper class.
+For rational \(a<b\), choose \(N\) with \(1/N<b-a\). Either
+\(a<S_N\) or \(b>S_N+1/N\), proving locatedness. Strict nesting puts
+each endpoint in its respective class. Any cut enclosing the endpoints
+contains these classes. An extra lower member would have a larger lower
+member, forcing the latter into the original upper class by locatedness.
+The other case is symmetric. All comparisons here are rational and
+require no completeness assumption on \(E\).
+
+\section{The unit partitions and their moments}\label{sec:moments}
+For a squared radius \(m\) set \(h=1+m\), \(t=1/h\), \(q=1-t\).
+On the matched sphere of squared radius \(q\), resolve a vector
+into perpendicular components of squared lengths \(a,b\).
+Keep the second component and complete it to the unit sphere, so
+\[
+ a+b=q,\qquad c+b=1,\qquad c=a+t .
+\]
+Every \(0\le a\le q\) occurs, by taking the components of lengths
+\(\sqrt a,\sqrt{q-a}\) in an orthonormal frame. Thus the measured intervals \([a,c)\)
+have width \(t\). When \(m=N-1\) for a positive count \(N\),
+the unique disjoint cover of \([0,1)\) by these intervals is
+\[
+ \left[\frac{i}{N},\frac{i+1}{N}\right),\qquad 0\le i<N .
+\]
+Indeed the first interval starts at zero and each uncovered right
+endpoint forces the next start. The \(kN\) division retains every
+endpoint of the \(N\) division for each positive count \(k\).
+
+\begin{proposition}\label{prop:poly}
+On these divisions the lower and upper sums for \(v^j\) determine
+the rational moment \(1/(j+1)\). Consequently the value for
+\(P(v)=\sum_{j=0}^d p_jv^j\) with rational coefficients is
+\(\sum_{j=0}^d p_j/(j+1)\).
+\end{proposition}
+\begin{proof}
+The two sums for \(1\) are both one. For \(j\ge1\) and consecutive
+endpoints \(a,b\), factor the difference of powers to obtain
+\[
+ (j+1)(b-a)a^j\le b^{j+1}-a^{j+1}
+                 \le(j+1)(b-a)b^j .
+\]
+Summing gives \(L_N\le1/(j+1)\le U_N\), where \(L_N,U_N\) use
+the left and right endpoints with weight \(1/N\). Their difference is
+\(\sum(b^j-a^j)/N=1/N\). Every rational strictly on either side of
+\(1/(j+1)\) is therefore separated from it by a bound for some \(N\).
+For \(P\) add the bounds term by term, reversing them for negative
+coefficients. Their width is at most \(\sum_{j=1}^d|p_j|/N\).
+This proves uniqueness as a rational cut.
+\end{proof}
+
+\paragraph{An alternative weight.}
+The unit grid uses lengths in the variable \(q=1-1/h\). A different
+additive comparison is available from the same tables. Put
+\(A(h)=(h-1)^2(2h+1)/6\), \(F_0(h)=(h^2-1)/2\).
+Transporting the two increments from the quotient \(v=H/h\), where
+\(1\le h<H\), gives
+\[
+ h^3 A(v)+(h^3-h^2)F_0(v)=A(H)-A(h).
+\]
+The equality follows by expansion. This weight adds under subdivision,
+but on \(1\le h\le2\) the total is \(5/6\), whereas the change in
+\(q\) is \(1/2\). The moment \(1/(j+1)\) uses precisely the latter
+choice of interval length.
+
+\subsection{The finite coefficient calculation}\label{sec:finite}
+For every count \(k\) and every endpoint \(N\) the binomial theorem
+gives
+\[
+ S_{k,0}(N)=\sum_{j=0}^k(-1)^j\binom{k}{j}S_{0,j}(N).
+\]
+For a scalar \(s\) set
+\begin{equation}\label{eq:coeff}
+ c_0(s)=1,\qquad c_{j+1}(s)=\frac{j+2-s}{j+1}c_j(s).
+\end{equation}
+Then \(c_j(k+2)=(-1)^j\binom{k}{j}\), with value zero for \(j>k\).
+For each fixed \(j\) this is the unique polynomial in \(s\) with these
+values, since the counts give infinitely many distinct scalars.
+The restriction to polynomial interpolation is explicit. At this point
+we have evaluated finite sums only.
+
+\section{What the two directions measure}\label{sec:graph}
+\subsection{A multiplier visible on the transverse axis}
+Replace \(u,b\) by \(s,1-s\) for arbitrary \(s\in F\).
+A multiplier \(r\) respects every common column if
+\[
+ r\langle se,p\rangle=\langle(1-s)e,p\rangle
+ \qquad\text{for every }p.
+\]
+Testing \(p=e\) gives \(rs=1-s\), and linearity gives the converse.
+There is no solution at \(s=0\). For \(s\ne0\) put \(d=2s-1\).
+The unique multiplier is
+\begin{equation}\label{eq:ratio}
+ R(s)=\frac{1-s}{s}=\frac{1-d}{1+d}.
+\end{equation}
+In particular \(R(1/n)=n-1\), the comparison in \eqref{eq:children}.
+
+For the signed changes at \((de,e)\), the two linear maps whose
+determinants are read by the tables are
+\[
+ A_\pm z=(1\pm d)\bigl(z\pm d\langle z,e\rangle e\bigr).
+\]
+Their determinants are \(K(de,e)\) and \(\operatorname{inv}_0(L(de,e))\),
+respectively. Indeed, writing \(a_\pm=1\pm d\), the multipliers on
+\(Fe\) and \(e^\perp\) are \(a_\pm^2\) and \(a_\pm\). Consequently
+the ratio from \(+\) to \(-\) is \(R(s)\) on the transverse axis,
+\(R(s)^2\) on the unit axis and \(R(s)^3\) on area.
+
+For an orthonormal frame \(e,f\), the perpendicular turn
+\(J(z_1,z_2)=(-\bar z_2,\bar z_1)\) gives the cycle
+\(e,f,-e,-f,e\). Consecutive stages exchange the two axes and
+\(J^2=-I\). Replacing \(J\) by \(cJ\) with \(c\bar c=1\) retains
+these properties and the identity
+\(\langle Jx,Jy\rangle=\langle y,x\rangle\).
+Thus the alternation specifies no phase. Every independent pair
+measures the same area multiplier, by the determinant identity
+\(\det[A_\pm x,A_\pm y]=a_\pm^3\det[x,y]\).
+
+\paragraph{Loss of information under cubing.}
+Over \(E\) cubing is injective. Over \(F\) the area ratio need not
+determine the common-column multiplier. If \(s\ne1-s\), factoring
+\(s^3-(1-s)^3\) shows that equality of the cubes is equivalent to
+\(s(1-s)=1\). Take \(s=(1+i\sqrt3)/2\). Then \(R(s)^3=1\) but
+\(R(s)\ne1\). At \(s=1/2\) the ratio and its cube both equal \(1\).
+Only at the latter point can one column give unit readings on both
+rows, since this would require \(s\langle e,p\rangle=(1-s)\langle
+e,p\rangle=1\). Thus the directional comparison in \eqref{eq:ratio}
+retains a distinction the ratio of determinants can lose.
+
+\subsection{Reflection and the null test}
+Set \(s^\sharp=1-\bar s\). Reflection \(s\mapsto1-s\) exchanges the
+labels \(s-1,-s\) and also the two factors \(2(1-s),2s\).
+The difference of squared lengths read from \(se,s^\sharp e\) is
+\[
+ \Delta=|s|^2-|s^\sharp|^2=s+\bar s-1=2\re s-1 .
+\]
+Each table distinguishes unequal squared lengths by injectivity of
+cubing on \(E\) and of \(\operatorname{inv}_0\).
+When \(s\ne0\), \(\Delta=|s|^2(1-|R(s)|^2)\).
+
+\paragraph{Testing against every member.}
+For a relation on pairs of finite tuples, put
+\[
+ \mathcal B_d((u,r),(v,p))
+   =\sum_j\bigl(\langle r_j,p_j\rangle+
+                     \langle d u_j,\bar d v_j\rangle\bigr).
+\]
+A null witness belongs to the relation, has \(u\ne0\), and gives
+zero against every member. Testing against itself yields
+\[
+ A+d^2 M=0,\qquad A=\sum_j\|r_j\|^2\ge0,\qquad
+ M=\sum_j\|u_j\|^2>0 .
+\]
+Thus \(d^2\in E\), so \(d=\bar d\) or \(d=-\bar d\).
+In the first case positivity forces \(d=0\). In either case
+\(\Delta=0\). The self-test suffices on a singleton relation.
+For a prescribed graph it can fail to suffice. Take \(d=i\),
+\(D=\operatorname{diag}(0,2)\), \(u=(\sqrt3,1)\). On the graph of
+\(D\) the self-test is \(4-4=0\), while testing against
+\((e_2,De_2)\) gives \(4-1=3\).
+
+On the scalar graph of multiplication by \(d\) one has
+\[
+ \mathcal B_d((1,d),(v,dv))=(|d|^2+d^2)\bar v
+                           =2d\,\Delta\,\bar v .
+\]
+Thus \(\Delta=0\) supplies a witness against every test on this
+graph. Conversely vanishing at \(v=1\) forces \(\Delta=0\), since
+\(d=0\) also implies \(\Delta=0\). The graph can vary with \(s\).
+
+\section*{Appendix A. Formal sources for Part I}
+The Lean development in \code{concise-ch2-cp2-rh} starts with the
+contact relation, its nonemptiness and the two return laws. The entry
+points \code{rr\_direct} and \code{rr\_return} in
+\code{reciprocal-return} retain the input of \code{polar\_select}.
+The first derives the arithmetic array without the earlier definition
+of its weights. The second compares the result with the existing
+compact diagonal and its cuts.
+
+\begin{itemize}
+\raggedright
+\item Theorem~\ref{th:transfer} uses \code{rr\_index\_product},
+\code{rr\_transport}, \code{rr\_one\_entry} and \code{rr\_step\_view\_iff}.
+The original contact criterion is \code{rr\_neutral\_iff}.
+\item Theorem~\ref{th:weight} corresponds to \code{rr\_same\_iff}
+and \code{rr\_either}. See \code{rr\_through\_iff} for \eqref{eq:gap},
+\code{rr\_weight\_read} for agreement with the diagonal,
+\code{rr\_scale} for the shifted array and \code{rr\_second} for the
+second comparison at three. The calculation at \(4/9\) is an
+illustration in this article.
+\item The cut exists by \code{joined\_cuts}.
+For the grids see \code{thermal\_span\_return} and
+\code{thermal\_refinement\_iff}. The shell identity follows from
+\code{thermal\_subdivision}. The proof of
+Proposition~\ref{prop:poly} and the polynomial interpolation in
+Section~\ref{sec:finite} are further elementary arguments here.
+\item See \code{rr\_turn\_phase}, \code{rr\_probe\_chart} and
+\code{rr\_probe\_area\_loss} for the directional and determinant
+comparisons. The reflection and graph statements use
+\code{exponent\_pair}, \code{exact\_line}, \code{graph\_skew} and
+\code{graph\_line\_witness}.
+\end{itemize}
+
+\clearpage
+\part{External mathematics and identification}
+We now take \(E=\mathbb R,\ F=\C\). Completeness realizes each rational
+cut as a real number. All integrals, complex powers and analytic
+continuations below use the classical theory. The identification of
+the series and the choice of transforms belong to this part.
+
+\section{An expansion using the diagonal moments}
+Let \(M_j\) be the value of \(M_{0,j}\) from Section~\ref{sec:cuts}.
+Using the moment of Proposition~\ref{prop:poly}, put
+\[
+ M_j=\sum_{n=1}^{\infty}\frac{(1-1/n)^j}{n^2},
+ \qquad D_j=M_j-\frac1{j+1}.
+\]
+We now evaluate the polynomials \(c_j\) of \eqref{eq:coeff}
+at complex arguments and sum over \(j\).
+
+\begin{proposition}
+The following identity holds for \(\re s>0\), \(s\ne1\), with
+absolute and locally uniform convergence of the series.
+\begin{equation}\label{eq:series}
+ \boxed{\displaystyle \zeta(s)=\frac{1}{s-1}
+             +\sum_{j=0}^{\infty}c_j(s)D_j .}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let \(f_j(x)=x^{-2}(1-1/x)^j\) for \(x\ge1\).
+Substitution \(v=1-1/x\) gives \(\int_1^\infty f_j(x)\dd x=1/(j+1)\).
+On each unit interval the error from taking its left endpoint
+is bounded by the variation there. Each \(f_j\) increases then decreases
+with maximum at \(x=(j+2)/2\), allowing the endpoint for \(j=0\).
+Consequently \(|D_j|\le 2\max f_j\le8/(j+2)^2\).
+
+On a compact set with \(\re s\ge\sigma_0>0\) we have
+\[
+ |c_j(s)|=\prod_{\ell=1}^j\left|1+\frac{1-s}{\ell}\right|
+      \le C(j+1)^{1-\sigma_0}.
+\]
+Indeed the squared modulus of each factor is at most
+\(\exp(2(1-\sigma_0)/\ell+|1-s|^2/\ell^2)\).
+Summing these exponents, the harmonic sum differs from
+\(\log(j+1)\) by a bounded amount. This proves the polynomial bound,
+so the corrected terms are \(O((j+1)^{-1-\sigma_0})\) uniformly
+on the compact set.
+For \(\re s>1\) even \(\sum_j |c_j(s)|M_j\) converges since
+\(M_j=O((j+1)^{-1})\).
+
+For \(|v|<1\) the series \(H(v)=\sum_j c_j(s)v^j\) satisfies
+\((1-v)H'=(2-s)H\), \(H(0)=1\), by the recursion. Hence on
+\(0\le v<1\) it is \((1-v)^{s-2}\). When \(\re s>1\),
+absolute convergence permits summation first in \(j\), giving
+\[
+ \sum_j c_j(s) M_j=\sum_{n\ge1} n^{-2}H(1-1/n)=\zeta(s),
+ \qquad \sum_j\frac{c_j(s)}{j+1}=\int_0^1 H(v)\dd v=\frac1{s-1}.
+\]
+Subtraction and analytic continuation prove \eqref{eq:series}.
+\end{proof}
+
+For example, \(\zeta(2)=M_0\) and \(\zeta(3)=M_0-M_1\).
+In the open strip the exact zero test furnished by \eqref{eq:series} is
+\[
+ (1-s)\sum_{j\ge0}c_j(s)D_j=1 .
+\]
+Every coefficient uses only field arithmetic. Taking the infinite
+sum requires a space of limits. The selection theorem allows the
+field of complex algebraic numbers, in which even \(2^{-\sqrt2}\)
+is absent by the
+\href{https://mathworld.wolfram.com/GelfondsTheorem.html}{Gelfond--Schneider theorem}.
+A cut or a sequence can represent a value outside the original field.
+
+
+\paragraph{The null test at a zero.}
+The graph calculation in Section~\ref{sec:graph} shows exactly what
+an independent proof from the series would need to supply. It would suffice to deduce the cancellation \(A+d^2M=0\), with \(A\ge0\) and \(M>0\),
+from the displayed zero test without first using the line to choose
+the pair. Equivalently one must show \(|R(s)|=1\) there.
+
+\section{Which symmetry gives the Riemann gamma factor?}
+The same squared indices give a precise analytic comparison. Set
+\(\Theta(t)=1+2\sum_{n\ge1}e^{-\pi n^2t}\) for \(t>0\).
+With this Gaussian evaluation, for \(\re s>1\),
+\[
+ \frac12\int_0^\infty(\Theta(t)-1)t^{s/2-1}\dd t
+     =\pi^{-s/2}\Gamma(s/2)\zeta(s)=:\Lambda(s).
+\]
+The substitution \(u=\pi n^2t\) proves the identity termwise.
+Absolute convergence follows from the same calculation at \(\re s\).
+The \href{https://dlmf.nist.gov/20.7.E32}{theta transformation}
+\(\Theta(t)=t^{-1/2}\Theta(1/t)\) then gives, by splitting at one,
+\[
+ \Lambda(s)=\frac1{s(s-1)}+
+ \frac12\int_1^\infty(\Theta(t)-1)
+        \bigl(t^{s/2-1}+t^{(1-s)/2-1}\bigr)\dd t .
+\]
+The integral is entire by exponential decay. Thus \(\Lambda(s)=\Lambda(1-s)\)
+and \(\xi(s)=s(s-1)\Lambda(s)/2\) is entire
+(\href{https://dlmf.nist.gov/25.4}{DLMF, \S25.4}).
+The gamma factor is finite and nonzero in the strip.
+Symmetry alone allows multiplication by \(e^{a s(1-s)}\) for
+any \(a\in\C\), even with the residues unchanged. To identify the
+face exchange with this construction one must account for the
+Gaussian evaluation and inversion law in the original geometry.
+
+
+\paragraph{The section moments in real coordinates.}
+On \([0,1]\), Proposition~\ref{prop:poly} evaluates the angular
+moment \(\int_0^1 v^j\dd v=1/(j+1)\) and the ball moment
+\(\int_0^1 2v^{j+1}\dd v=2/(j+2)\). For \(j=0,1,2,3\),
+putting \(v=x/(1+x)\) gives
+\[
+ 20\int_0^\infty\frac{x^{j+1}}{(1+x)^6}\dd x
+   =20\int_0^1 v^{j+1}(1-v)^{3-j}\dd v .
+\]
+Expansion yields \(1,2/3,1,4\), respectively. These one-dimensional
+polynomial evaluations enter the section calculation after the
+classical angular and radial reduction.
+
+\section{What changes when the order is reversed?}
+Consider the reflection \(W_p f(\eta)=\eta^{-p}f(1/\eta)\) on
+the right half-plane and \(\mathfrak D=-\partial_\eta/\sqrt2\).
+The change from degree one to degree three comes from
+\(\tfrac12\partial_\eta\partial_{\bar w}(\eta+\bar w)^{-1}
+=(\eta+\bar w)^{-3}\). For \(f_s(\eta)=\eta^{-s}\), using the
+branch real on the positive axis for the logarithm, one obtains
+\[
+ \begin{array}{rclcl}
+ \mathfrak D W_1 f_s & = &\mathfrak D(\eta^{s-1})
+    &=&(1-s)\eta^{s-2}/\sqrt2,\\[2pt]
+ W_3\mathfrak D f_s&=& W_3(s\eta^{-s-1}/\sqrt2)
+    &=&s\eta^{s-2}/\sqrt2 .
+ \end{array}
+\]
+These are identities on functions. No claim that a power is a
+normalizable eigenvector is needed. Both orders give the same power.
+For \(s\ne0\) their coefficient ratio is exactly \(R(s)\) in
+\eqref{eq:ratio}. This derives the correction before gamma enters.
+
+\paragraph{Where gamma enters.}
+Write \(\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)\) for the
+Riemann completion factor. For the odd character of conductor four use the factor
+\(4^{s/2}\Gamma_{\mathbb R}(s+1)\), one half of the convention
+\((4/\pi)^{(s+1)/2}\Gamma((s+1)/2)\). The constant cancels in
+the reflection ratio. The duplication formula gives
+\[
+ G(s)=\Gamma_{\mathbb R}(s)\,4^{s/2}\Gamma_{\mathbb R}(s+1)
+     =2\pi^{-s}\Gamma(s).
+\]
+Thus \(G\) combines the completion factors of the Riemann zeta
+and Dirichlet beta functions. The additional factor arises from
+the odd character. It depends on \(s\), since replacing \(s\) by
+\(s+2\) multiplies it by \(2(s+1)/\pi\).
+For real frequency \(\omega\) define the degree-three phase by
+\[
+ P_3(\omega)
+ =\frac{\Gamma(3/2-i\omega/2)}{\Gamma(3/2+i\omega/2)} .
+\]
+At \(s=1/2+it\) the
+\href{https://dlmf.nist.gov/5.5.E1}{gamma recurrence} gives
+\[
+ P_3(2t)=\frac{\Gamma(2-s)}{\Gamma(1+s)}
+ = R(s)\frac{\Gamma(1-s)}{\Gamma(s)}
+ = \underbrace{R(s)\pi^{1-2s}}_{C(t)}
+   \frac{G(1-s)}{G(s)} .
+\]
+The continuous angle starting at zero is
+\(\arg C(t)=-2\arctan(2t)-2t\log\pi\).
+A fixed shift of the logarithmic scale can absorb the linear term.
+The other term has derivative \(-4/(1+4t^2)\), so no fixed shift
+removes it. At \(t=1/2\), reflection and differentiation differ by
+a clockwise quarter turn before the scale adjustment.
+
+\section{Recovering gamma from the cubic section}
+A reflection ratio alone cannot recover an amplitude. In the classical
+half-plane model there is more information available. On the axial disk
+take \(z=(\eta-1)/(\eta+1)\), \(w=(\omega-1)/(\omega+1)\). Then
+\[
+ 1-z\bar w=\frac{2(\eta+\bar\omega)}{(\eta+1)(\bar\omega+1)} .
+\]
+Thus the section multiplier \(2^{3/2}/(\eta+1)^3\) carries the ball
+kernel restricted to the axis to \((\eta+\bar\omega)^{-3}\).
+Fix \(\omega=1\), the image of the disk origin, and take \(\eta=x>0\).
+
+\begin{proposition}
+There is exactly one finite positive measure \(\mu\) on \([0,\infty)\)
+whose Laplace transform is \((1+x)^{-3}\) for \(x>0\).
+It gives the normalized amplitude
+\[
+ A(s)=2\int_0^\infty u^{s-3}\dd\mu(u)=\Gamma(s)
+       \qquad(\re s>0).
+\]
+\end{proposition}
+\begin{proof}
+Multiplying three elementary integrals yields
+\[
+ (1+x)^{-3}=
+ \int_{[0,\infty)^3}e^{-(1+x)(a+b+c)}\dd a\,\dd b\,\dd c
+ =\int_0^\infty e^{-xu}\,\frac{u^2}{2}e^{-u}\dd u .
+\]
+The change from \((a,b,c)\) to \((a,b,u=a+b+c)\) has Jacobian
+one. At fixed \(u\) the triangle \(a,b\ge0,\ a+b\le u\) in
+the \((a,b)\)-plane has area \(u^2/2\).
+For uniqueness push forward under \(v=e^{-u}\) to \([0,1]\).
+The transform at every positive integer supplies the corresponding
+moment. The mass is its limit as \(x\downarrow0\).
+Polynomials are uniformly dense in \(C[0,1]\), so all integrals
+of continuous functions agree, which determines the measure.
+
+It follows that \(A(s)=\int_0^\infty e^{-u}u^{s-1}\dd u\), absolutely
+convergent for \(\re s>0\). This is
+\href{https://dlmf.nist.gov/5.2.E1}{Euler's integral}.
+\end{proof}
+
+One can also recognize the answer without naming the integral.
+Direct evaluation gives \(A(1)=1\), and integration by parts gives
+\(A(s+1)=sA(s)\). H\"older's inequality applied to the positive
+measure gives, for \(x,y>0\) and \(0<\theta<1\),
+\[
+ A(\theta x+(1-\theta)y)\le A(x)^\theta A(y)^{1-\theta}.
+\]
+These three properties identify \(A\) uniquely on the positive axis
+by the \href{https://dlmf.nist.gov/5.5\#iv}{Bohr--Mollerup theorem}.
+Holomorphy by local domination extends the identification to the
+right half-plane. In particular, \(\Gamma(1)=\Gamma(2)=1\) and
+\(\Gamma(3)=2\) follow directly from this normalization.
+
+\paragraph{Scope.}
+Three operations have different outputs. The common-column comparison
+gives the rational factor \(R(s)\). The Laplace representation of
+the cubic section followed by the indicated Mellin moment gives
+\(\Gamma(s)\). The Gaussian evaluation of the squared indices gives
+\(\pi^{-s/2}\Gamma(s/2)\). The latter two calculations use distinct
+transforms and normalizations. Neither the choice of a transform nor
+the theta inversion law has been deduced here from the contact laws.
+
+\section*{Appendix B. Formal comparison in classical analysis}
+\raggedright
+The identity for \(P_3(2t)\) is \code{degree\_three\_eq\_corrected\_gaussian}.
+It appears in \code{ArithmeticGammaFactorization.lean} alongside the
+factorization of \(G\), named \code{archimedean\_factorization}.
+The uniqueness theorem for log-convex functions is also available as
+\code{Real.eq\_Gamma\_of\_log\_convex} in Mathlib.
+These references concern the analytic identifications of Part~II.
+The series estimate and the Laplace argument above are proofs given
+in this article.
+
+\end{document}
+

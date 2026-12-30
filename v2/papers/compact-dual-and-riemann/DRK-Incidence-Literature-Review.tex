@@ -1,0 +1,321 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,array,fancyhdr,xcolor,tabularx}
+\usepackage[margin=1in,top=1.02in,bottom=.98in,headheight=16pt,headsep=20pt]{geometry}
+\definecolor{navy}{RGB}{25,48,64}
+\definecolor{sea}{RGB}{0,91,112}
+\definecolor{muted}{RGB}{77,91,102}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={From incidence to the cubic law -- a comparison with earlier work},pdfsubject={Literature review for The Distinguished Reproducing Kernel}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{muted}\small\scshape The Distinguished Reproducing Kernel}
+\fancyhead[R]{\small\sffamily\color{sea}Literature review}
+\fancyfoot[L]{\small\sffamily\color{muted}Research note\enspace /\enspace From incidence to a common law for \(\ch\) and \(\cp\)}
+\fancyfoot[R]{\sffamily\bfseries\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\newcommand{\ch}{\mathbb{CH}^2}
+\newcommand{\cp}{\mathbb{CP}^2}
+\newcommand{\F}{\mathcal F}
+\newcommand{\XX}{\mathcal X_Q}
+\newcommand{\head}[2]{\pdfbookmark[1]{#1}{#1}\noindent{\small\sffamily\bfseries\color{sea}\MakeUppercase{#1}\par}\vspace{1pt}{\color{navy}\huge\bfseries #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\addvspace{9pt}\noindent{\large\bfseries\color{navy}#1\par}\nobreak}
+\newcommand{\note}[1]{\par\addvspace{5pt}\noindent{\color{sea}\rule{.11\linewidth}{1pt}}\par{\small\color{muted}#1\par}}
+\newcommand{\pamb}{\href{https://www.impan.pl/shop/publication/transaction/download/product/85553}{Pambuccian (2004)}}
+\newcommand{\loi}{\href{https://arxiv.org/pdf/0904.1109\#page=5}{Loi and Mossa}}
+\begin{document}
+\color{navy}
+\head{Assessment}{What is already known?}
+
+The two complex geometries, their kernels, the cubic determinant and the
+correspondence of their diagonal values all have explicit precedents.
+The manuscript's strongest claims concern \emph{what information suffices to recover them}.
+Two results deserve separate consideration.
+
+\sub{1. Recognizing the geometry}
+Theorem 1.1 starts with a nonempty relation on a set. It characterizes the
+models of two return laws as level-one relations of Hermitian planes over \(E(i)\), allowing
+repeated names for a point. Here \(E\) is an ordered field in which every
+positive element has a square root. Earlier work recovers geometries from a
+single relation. I found no source establishing this particular equivalence.
+
+\sub{2. Recovering the original relation}
+Theorem A.1 starts again after discarding the marks. All original input pairs
+are available. Only the outputs are restricted to the points reached in the
+first two rounds. A single suitable output then recovers the marks through
+the pairs producing it. The first round cannot do this. This sharp distinction
+is the clearest candidate for a separate result.
+
+\sub{Where the claims stand}
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.30\linewidth} X@{}}
+\toprule
+\textbf{Part of the manuscript}&\textbf{Assessment against the sources checked}\\
+\midrule
+Incidence and the plane & The model is familiar. The derivation from (P) and (S) is the question of priority. See pp.~2--3.\\
+Arithmetic and the unit & Transformations as scalars, square roots and normalization have precedents. Their precise joint use here merits attention.\\
+Cubic and compact duality & Explicit formula matches, including the area operator and the signed reciprocal. See p.~4.\\
+Growth and reconstruction & The specific iteration, the first blank at step three and the two-step recovery threshold appear distinctive. See p.~5.\\
+\bottomrule
+\end{tabularx}\par}
+
+\sub{Where to start reading}
+For the single-relation question, read \pamb, pp.~297--298 and 301--302.
+For the two kernel faces, read \loi, pp.~5--6. The first paper is close
+in aim. The second gives the actual signed powers and diagonal identity.
+
+\note{This review compares public papers and preprints with the 34-page
+manuscript. It cannot establish priority or certify the proofs. Teal links open the sources.
+Page 6 gives a proposed introduction.}
+
+\newpage
+\head{Incidence geometry}{What the table already contains}
+In the model of Theorem 1.1, write \(Q_x=\{y:h(x,y)=1\}\), with identical
+rows identified. One can see the entire affine incidence structure directly.
+
+\sub{The lines that avoid the origin}
+For \(x\ne 0\), the row \(Q_x\) is an affine line. Conversely, every affine
+line avoiding the origin has an equation \(\lambda(y)=1\) for a nonzero
+linear functional \(\lambda\). Nondegeneracy gives \(\lambda(y)=h(y,x)\)
+for a unique \(x\). Conjugating the equation leaves the value one unchanged,
+so the line is \(Q_x\).
+
+\sub{The missing lines}
+If \(x,k\) are independent, their two equations have a common solution.
+If \(x=dk\) with \(d\ne1\), the equations are incompatible. Hence for
+\(k\ne0\) the manuscript's axis has the particularly simple description
+\[
+ A_k=\{x: Q_x=Q_k\ \text{or}\ Q_x\cap Q_k=\varnothing\}=Fk.
+\]
+The rows and axes together give all affine lines. This calculation assumes the
+coordinate model. The work of \S\S2--4 is to establish that such a model exists.
+
+\sub{The polarity and the boundary}
+In projective coordinates the mark means that \([1:y]\) lies on the polar
+line of \([1:x]\) for the form \(s\bar t-h(x,y)\). The origin is the pole
+of the line at infinity. Discard the blank row and column. The remaining
+incidence structure retains precisely the affine points other than the
+origin and the affine lines avoiding the origin. In finite geometry this is the
+\emph{anti-flag example} of a type L elliptic semiplane
+(\href{https://msp.org/iig/2010/11-1/iig-v11-n1-p07-p.pdf\#page=2}{Abreu, Funk, Labbate and Napolitano, pp.~139--140}).
+The field in Theorem 1.1 is infinite.
+
+The self-contact points are the absolute points of the polarity. Together
+with their secant sections they form a Hermitian unital. For quadratic
+extensions over a base with more than two elements,
+\href{https://cage.ugent.be/~hvm/artikels/242.pdf}{Grundh\"ofer, Stroppel and Van Maldeghem (Theorem 5.1)}
+prove rigidity of its embeddings in projective planes over fields.
+They begin with a Hermitian unital. A list of diagonal marks alone does
+not supply its secant sections.
+
+\note{The graph convention also has precedent.
+\href{https://arxiv.org/pdf/1710.09131\#page=2}{Mattheus and Pavese, \S\S1--2},
+describe finite unitary polarity graphs with loops at absolute points.
+Keeping these loops is essential here since they specify potential units.}
+
+\newpage
+\head{Recognition and scalar arithmetic}{Which hypotheses do the work?}
+\sub{A close precedent for a single relation}
+\pamb, \emph{An Axiomatics for Hyperbolic Projective-Metric Planes in
+Terms of Lines and Orthogonality}, pp.~297--302, takes non-self-polar
+lines as the objects. From line orthogonality he defines concurrence and
+reflection. One step detects an end by the absence of a common perpendicular.
+His theorem gives coordinates over fields of characteristic different from
+two, with a version for quadratically closed fields.
+
+The DRK table includes diagonal contacts and an empty row. It has to
+supply an involution, its ordered fixed field and affine positions.
+Another useful comparison is
+\href{https://link.springer.com/article/10.1007/s10773-023-05282-3}{Paseka and Vetterlein, Theorem 4.5}.
+Their characterization by orthogonality on rays requires rank at least
+four. Here the plane has rank two and contact distinguishes points
+even on one ray.
+
+\sub{Four precise comparisons}
+\textbf{Rows and adjoints.} The equation \(Q(gx,y)\iff Q(x,g^*y)\)
+is the morphism condition for a Boolean Chu space. Deleting duplicate
+rows and columns is its biextensional collapse
+(\href{https://arxiv.org/pdf/0910.2393\#page=4}{Abramsky, \S2}).
+The manuscript derives its particular axis-preserving group from equal views.
+
+\textbf{Arithmetic.} In the Hilbert--Artin tradition, translations and
+dilatations produce coordinates.
+\href{https://arxiv.org/pdf/2402.07382\#page=26}{Mandelkern (Theorems 6.1--6.5)}
+works in an affine plane and relates radial dilatations to unique scalars
+between parallel translations. Here the plane and translations first have
+to be recovered. The ordered field class itself is standard
+(\href{https://arxiv.org/pdf/2012.03250\#page=25}{Beklemishev, Dmitrieva and Makowsky, Theorem 7},
+and \href{https://arxiv.org/pdf/1410.1397\#page=68}{Zemel, Proposition 12.1}).
+
+\textbf{One nonzero level.}
+\href{https://cklixx.people.wm.edu/Plevnik.pdf\#page=4}{Li, Plevnik and \v Semrl (Lemma 2.1)}
+recover the full pairing from bijections preserving \(f(x)=c\ne0\) in
+both directions on a given finite-dimensional real space of dimension
+at least two and its dual. DRK has to construct the space and field.
+
+\textbf{Square roots.}
+\href{https://arxiv.org/pdf/2510.24513\#page=14}{Paseka and Vetterlein (Lemma 4.5)}
+distinguish complex Hilbert spaces of dimension at least two among the
+real, complex and quaternionic cases by a unitary square root of
+\(-I\) preserving every closed subspace.
+In \S3 one witness \(t\) for a point must work against every comparison \(s\).
+Freeness turns this into \(st^2=tst\), so \(t\) is central. This yields
+square roots of all nonzero scalars and eventually \(E(i)\), allowing
+\(E\) other than \(\mathbb R\).
+
+\newpage
+\head{Compact duality}{The cubic has an exact precedent}
+
+\sub{The operator is the Bergman operator}
+For the complex \(d\)-ball,
+\href{https://arxiv.org/pdf/1603.03639\#page=3}{Upmeier, Wang and Zhang, equation (1.3) and Example 1.2},
+give the operator \(B\), the genus \(d+1\), and the normalized kernel
+\((\det B)^{-1}\). In the notation of the manuscript, substitution of
+\(-y\) gives
+\[
+ B(x,-y)v=(1+h(x,y))\bigl(v+h(v,y)x\bigr)=B_{xy}v .
+\]
+For \(d=2\) the determinant is \((1+h(x,y))^3\).
+The inverse differential in \S6.4 also occurs as the differential
+of the Jordan quasi-inverse
+(\href{https://arxiv.org/pdf/math/0501223\#page=5}{Wang, Yin, Zhang and Roos, proof of Lemma 2}).
+
+The comparison to make in \S6 is therefore at an earlier step.
+The manuscript derives \(Z_{xy}(v)=v+h(v,y)x\) from neutrality,
+transport, exchange and calibration. It then gives \(B_{xy}\) an
+incidence interpretation by comparing ordered pairs twice. I found
+no corresponding derivation of \(Z\) from these four tests.
+
+\sub{The two kernels and the matching rule}
+\loi, \emph{The Diastatic Exponential of a Symmetric Space},
+equation (6) and the paragraph following it, give the reciprocal
+sign change and both powers for the compact dual of the complex ball.
+The off-diagonal kernels occur in
+\href{https://users.math.cas.cz/~englis/76.pdf\#page=3}{Engli\v s and Upmeier, pp.~3--4}.
+Specializing their weighted formulas to dimension two and weight three gives
+\[
+             K(x,y)=(1+h(x,y))^3,\qquad L(u,v)=(1-h(u,v))^{-3}.
+\]
+\href{https://arxiv.org/pdf/0904.1109\#page=6}{Loi and Mossa, Theorem 5},
+identify the diagonal values under symplectic duality.
+\href{https://arxiv.org/pdf/0707.2125\#page=12}{Di Scala, Loi and Roos, Example 2},
+give its ball map \(\Psi(u)=u/\sqrt{1-\|u\|^2}\). Consequently
+\[
+ L(u,u)=K(x,x)\quad\Longleftrightarrow\quad
+ \|u\|^2=\frac{\|x\|^2}{1+\|x\|^2}.
+\]
+Section 8 uses the entire sphere of matches, the unitary orbit of
+\(\Psi^{-1}(x)\). It evaluates pairs across those matches and feeds
+the results back as points. The duality theorem supplies the radius.
+It leaves this iteration and its information content to be established.
+
+\sub{Implication for the manuscript}
+The general ball formula already gives a cube once the complex dimension
+is two. The informative direction of Theorem 1.2 runs from the tests on
+contact to the operator. Giving the identification \(B_{xy}=B(x,-y)\)
+immediately after that proof would make this distinction explicit.
+
+\note{The ordinary analytic formulas concern the ball and the projective chart.
+The convention of assigning zero at a singular return cell belongs to the
+manuscript's algebraic extension.}
+
+\newpage
+\head{Recovery}{What two rounds determine}
+
+\sub{The unit survives for a simple reason}
+Every matched sphere of positive radius contains a perpendicular pair,
+so its return reading is one. At the origin the only output is one.
+Writing \(c\) as \(ce\) gives \(\bigcap_x\F(\{x\})=\{e\}\).
+This identifies the unit used to encode values. The original relation
+allows every self-contact point to serve as that unit.
+
+The same reasoning works for the pair of powers \(m,-m\) for any positive
+integer \(m\). Equal diagonals give the same radius, and the perpendicular
+pair still yields one. Unit recovery alone cannot distinguish the cubic.
+Theorem B.2 asks for the much stronger condition that a competing pair
+with independent positive scales and positive integer exponents reproduce
+the \emph{same second record} under the same matching rule.
+
+\sub{Why the threshold deserves attention}
+For an input set \(U\), let \(\F(U)\) consist of all compact outputs on
+pairs from \(U\) and all return outputs on pairs of their diagonal
+matches. Put \(U_0=\{e\}\), \(U_{n+1}=\F(U_n)\). For every original pair keep
+\[
+                   T^{(n)}_{xy}=U_n\cap\F(\{x,y\}).
+\]
+\textbf{One round.} The first record cannot separate some distinct points
+outside the scalar line. Swapping \(f+e\) with \(f-e\) for a perpendicular
+unit \(f\) changes contact with \(e\) while preserving the entire record.
+
+\textbf{Two rounds.} An output \(ce\) first occurs which no singleton can
+produce. The input pairs producing it give the relation \(h(x,y)\in W\),
+where \(W=\{w:(1+w)^3\in\{c,\bar c\}\}\). Each complete translated triple
+of roots has mean \(-1\). This fixes the scale. Once the axes and addition
+are recovered, the mean of the contacts of \(x\) on \(Fy\) for
+\(h(x,y)\ne0\) is \(-y/\overline{h(x,y)}\). Equality with \(-y\) detects
+exactly the original mark. This is the key calculation of Appendix A.
+
+\textbf{Three rounds.} The blank first occurs. Now the vanishing compact
+entry directly detects the level \(h=-1\). The classical background for
+this zero set is the polar divisor
+(\href{https://arxiv.org/pdf/math/9903105\#page=11}{Berceanu and Schlichenmaier, \S3}).
+The earlier two-round argument works before that detector is available.
+
+\note{The inputs range over the entire original plane. A list of generated
+points loses this information. Transposing both tables also preserves
+every unordered record. The specified oriented-area observation restores
+the argument order after \(Q\) and the unit have been recovered.}
+
+\newpage
+\head{Editorial comparison}{A more direct introduction}
+\pamb, pp.~297--298, identifies the old description, names the primitive
+notions he can eliminate, and states what is left. Our nearest parallel is
+the passage from an affine Hermitian model to a relation on an unstructured
+set. The proposed opening below keeps the datum first. It can follow the
+existing question in the abstract.
+
+\sub{Proposed opening}
+Let \(Q\) be a nonempty binary relation on a set \(X\). Call a pair
+\((x,y)\) with \(Q(x,y)\) a mark. We characterize the relations which,
+after identification of equal rows, have the form
+\[
+                 Q(x,y)\quad\Longleftrightarrow\quad h(x,y)=1
+\]
+on a two-dimensional Hermitian space with its standard form over
+\(E(i)\), where \(E\) is an ordered field in which every positive
+element is a square.
+
+In coordinates the marks have a familiar interpretation. They express
+incidence with a polar line in an affine chart of a projective plane.
+In particular, a diagonal mark is an absolute point of the polarity.
+The problem is to recognize this geometry when only the relation is
+given. We must recover the field, the involution and the dimension,
+as well as the form.
+
+In his axiomatization of hyperbolic projective-metric planes,
+\pamb\ takes orthogonality on non-self-polar lines as the sole primitive
+relation. Here the absolute points remain in the table. Each can serve
+as a unit. Our characterization uses two laws on the marks. The first
+governs simultaneous projection of a pair. The second requires a single
+change to reproduce a prescribed reading across a family of comparisons.
+
+Comparing oriented areas in the recovered plane gives one scalar law,
+\(a=b(1+p)^3\). Write \(\XX\) for the plane equipped with this law.
+In the complex realization its two readings give the familiar reproducing
+kernels on \(\ch\) and its compact dual \(\cp\) (\loi, equation~(6)).
+We match equal diagonal values and represent each output \(c\) by \(ce\).
+
+Our second problem is to recover the marks after the values have been
+erased. Starting with \(e\), we replace each set of inputs by the outputs
+of both readings. For every original pair, including repeated points, we
+record which of the points reached by round \(n\) it produces in a single
+step. The common output of all singletons identifies \(e\). This record
+determines \(Q\) if and only if \(n\ge2\).
+
+\note{Scope of the comparison. The DRK language has one primitive relation.
+The first law uses a generated equivalence and the second quantifies over
+comparison tables. Counting two displayed laws does not establish a shorter
+first-order axiom system or imply equivalence to Pambuccian's system.}
+\end{document}

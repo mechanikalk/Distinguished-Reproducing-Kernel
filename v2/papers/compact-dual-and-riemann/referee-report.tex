@@ -1,0 +1,367 @@
+% Standalone referee report. Compile twice with pdfLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=1.02in,headheight=14pt,headsep=14pt,footskip=26pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{173B52}
+\definecolor{accent}{HTML}{14615E}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Referee reports on compact dual selection and finite prime traces}}
+\pagestyle{fancy}
+\fancyhf{}
+\newcommand{\running}{}
+\fancyhead[L]{\small\color{ink}\textsc{Referee reports}}
+\fancyhead[R]{\small\color{ink}\running}
+\fancyfoot[L]{\footnotesize\color{ink}Mathematical review \enspace/\enspace \running}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.38em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\raggedbottom
+\newcommand{\topic}[2]{\par\smallskip{\large\bfseries\color{ink}#1}\hfill{\footnotesize\color{accent}#2}\par\nobreak}
+\newcommand{\head}[3]{\renewcommand{\running}{#1}\pdfbookmark[1]{#2}{#3}{\LARGE\bfseries\color{ink}#2\par}\smallskip}
+\newcommand{\verdict}[1]{{\bfseries\color{accent}#1}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\inv}{\operatorname{inv}_0}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\begin{document}
+\head{I \enspace Compact dual selection}{Reconstructing the Hermitian plane}{plane}
+\verdict{Paper I\quad Minor editorial revision.}
+The strongest result is Theorem~1.1. The paper reconstructs the scalar
+field, involution and two-dimensional plane from a relation with a positive
+entry and two return laws. I found no counterexample or missing hypothesis
+in that equivalence. Theorem~1.2 also works with its specified observation.
+The title should give the reconstruction equal prominence, since the
+classical complex realization requires a separate choice.
+
+\topic{What the two laws determine}{\S\S1--2 \enspace lines 50--191}
+Keep the order of quantifiers in (S) visible in the introduction. A single
+table \(T\) must work for every \(S\) and every column on the chosen axis.
+This is used twice in Lemma~3.3. The choice \(S=Q\) gives \(x=t^2e\).
+Varying \(S\) with that same \(t\) gives \(st^2e=tste\). Freeness then
+gives \(st=ts\). This explains the role of simultaneous reproduction more
+clearly than a general appeal to symmetry.
+
+The ordered field is a genuine part of the conclusion. The real algebraic
+numbers and \(\R\) both satisfy the square-root requirement. The resulting
+sets of rows have different cardinalities. The specialization to \(\R\)
+is explicit in \S7. I would state it in the title or subtitle as well.
+
+\topic{Make the passage to rows explicit}{\S3 \enspace lines 193--337}
+The cancellation and symmetry arguments use (P) in the correct order.
+The quotient argument correctly uses that every row and column
+of \(R\in\mathcal V\) occurs in \(Q\) and conversely, by taking the union of
+the views over all indices. For example, two indices have a common
+contact precisely when some column contains them both. Hence the
+axes and the classes of equal rows agree in the two relations.
+I would add one sentence before the assertion about permutations.
+Every \(R\)-column omits the blank of \(Q\), and every \(R\)-row does
+likewise. This proves that both permutations fix the blank.
+
+The proof of freeness can be shortened. If \(gp=p\ne0\), then
+\(g^*\) fixes every contact of \(p\) by uniqueness on its axis.
+Every \(x\notin A_p\) shares a contact with \(p\), so \(gx=x\).
+Choose \(0\ne f\) silent on \(A_p\). It is already fixed, and repeating
+the argument at \(f\) fixes the remaining nonzero points of \(A_p\).
+This avoids a possible impression that \(p\) must be a unit.
+
+\topic{Arithmetic and converse}{\S\S4--5 \enspace lines 339--585}
+The construction of addition avoids presupposing an additive group.
+A translation is determined by its value at zero, so composition gives
+associativity. A right inverse for every element then suffices. The
+calculation with \(w^2=a+ib\) proves closure of the positive cone
+under addition. In the converse, the auxiliary displacement for
+parallel pairs and the separate diagonal case cover the exceptional
+configurations. I would retain the three-dimensional counterexample
+and explicitly remind readers that a nonzero direction can be
+normalized before using it as a projection axis.
+
+\newpage
+\head{I \enspace Compact dual selection}{What selects the exponent three?}{cubic}
+\verdict{Correction to the original review.}
+I withdraw my recommendation to treat the alternative powers as a
+substantive revision. I varied the reconstruction rule, then used the
+altered rule to test its own output. The earlier formal proof already
+examined this distinction. The proposed alternatives recover the same
+contact sets and fail the original observation. Appendix~B of Paper~I
+gives the argument.
+
+\topic{Why the proposed family fails}{\S6 \enspace lines 656--664, 744--775}
+Write \(q=1+h(x,y)\) and \(Z=Z_{xy}\). My proposed alternatives were
+\(T_j=q^j Z\), whose determinants are \(q^{2j+1}\). At \(x=y=e\)
+take a perpendicular unit \(f\). The linear term of the recovered
+point equation \(Z_{xy}p=x\) forces the inverse variation to send
+\(f\) to \(2f\). The alternatives give \(2^j f\). Only \(j=1\)
+agrees. In particular the two columns are \(4e,2f\), of area eight.
+Inserting the degree one or five instead gives area two or thirty-two.
+Neither changing the names nor rescaling the tables can repair this.
+Both scales are fixed at the blank pair.
+
+\topic{The independent count}{Appendix B.1 and B.3}
+The earlier review missed a combinatorial test already present in the
+proofs. Intersect successively with contact rows. A strict chain
+\[
+ X\supsetneq Q_e\supsetneq Q_e\cap Q_f\supsetneq\varnothing
+\]
+exists. Two different affine contact lines meet in at most one point
+on the quotient, so a fourth strict cut is impossible. The two proposed
+degrees pass the observation exactly when each is a possible length
+with no greater length possible. This excludes one and five for
+different reasons. The earlier formal development even treats the
+linear example explicitly. It recovers the same links and reproduces
+itself if supplied with degree one again. It fails the observation.
+
+\topic{What remains of the recommendations}{\S\S6--7}
+The calibration, transport and exchange arguments are sound. The
+formulation of cycles on names already uses row agreement. The
+distinction between an arbitrary recovered ordered field and the
+specialization to \(\R\) is also explicit in the paper.
+
+The analytic check \(\|z_1\|^2=1/3\) for the normalized unweighted
+ball is a useful consequence. It is unnecessary for selection.
+The power is determined over \(E(i)\) before a measure is introduced.
+I would retain the reconstruction theorem and the cubic selection
+theorem together. My remaining recommendations for Paper~I concern
+exposition.
+
+\newpage
+\head{II \enspace Finite prime traces}{The finite spectral theorem}{finite}
+\verdict{Paper II\quad Revised assessment.}
+Appendix~B gives the original adjoint return at all classical zeros
+and identifies the arithmetic theorem used in its proof. I withdraw
+the objection that this return lacks a proof. The finite contribution
+is clearest in the reconstruction of the observable and of the two
+signed vectors. Its relation to the periodic matrix is now explicit.
+
+\topic{The finite proof}{\S\S1--3}
+The placements of \(d\) and \(\bar d\) in the comparison give \(d^2\).
+In the converse of Theorem~2.2, the first half forces \(z\in E\) if its
+midpoint vanishes. This justifies the determinant sign contradiction.
+For \(m=1\) the explicit first value already suffices. In the complex
+calculation the off-diagonal phases, the recurrence for the leading
+minors and the midpoint cofactor \(v^2\) agree. Simplicity of the
+tridiagonal spectrum excludes a common root of \(v,\tau\). The signed
+masses \(v(r)/(2\tau'(r))\) have the correct factor of two. Keep the
+example at \(z=-3\), which explains why a determinant zero can be
+invisible at the join.
+
+\topic{Comparison with a single period}{\S\S3--4}
+Appendix~B.5 now gives the comparison with the Floquet condition in
+\href{https://www.mat.univie.ac.at/~gerald/ftp/book-jac/jacop.pdf\#page=134}{Teschl, \S7.2, equation (7.40)}.
+Here is the comparison directly in the paper's notation. Replace
+\(p_j\) by \(a_j=|p_j|\) since the transfer uses only \(n_j\).
+Set \(A=\prod a_j\) and on \(m\) vertices define
+\[
+ (D_i x)_j=x_j-a_jx_{j-1}\quad(1\le j\le m),\qquad x_m=i x_0 .
+\]
+Summing the edge tests with the same condition on the test vector
+leaves \((-ih_m-h_0)\bar\xi_0\) after the interior matches.
+Thus \(h_m=i h_0\). In the scaled coordinates the boundary condition is
+\[
+ M(z)\binom{x_0}{h_0}=iA\binom{x_0}{h_0},\qquad
+ \det(M(z)-iAI)=-iA\,\tau(z).
+\]
+A nonzero initial pair gives a nonzero position vector by the flux
+equations. Thus the normalized half-trace is \(\tau/(2A)\), and its
+zero is the phase \(\pi/2\) condition. By the \(m\) distinct roots
+already proved and monicity, \(\det(D_i^*D_i+zI)=\tau(z)\).
+Deleting vertex zero gives \(v(z)\). The scalar resolvent
+is the same in the two models. As Appendix~B.5 proves, the twisted
+space is unitarily equivalent to the join-cyclic subspace for \(L\).
+The doubled path also identifies the \(m-1\) invisible modes.
+
+\topic{Averaging and limits}{\S\S4--5}
+The cyclic derivative counts starting positions with multiplicity.
+The repeated-prime limit follows by a midpoint sum, including the
+endpoints in the support. The revised \S5 states the full range \(q>0\) before the
+specialization to Euler deletion. The Chebyshev parametrization is familiar. The equality
+of the spectral weights here follows neatly from cyclic averaging.
+
+\newpage
+\head{II \enspace Finite prime traces}{Return at the original zero}{zeros}
+\verdict{Correction of the earlier report.}
+I stopped at the equivalence in Corollary~8.4. In doing so I missed
+the arithmetic theorem cited by the Hilbert--P\'olya development. My
+claim that the only available return was at the reflected label was
+too strong. Appendix~B now proves the return at the original label
+for every nontrivial zero.
+
+\topic{Which theorem settles the question?}{Appendix B.1 and B.6}
+The \href{https://github.com/leanprover-community/riemann-hypothesis/blob/original/src/Main.lean}{published proof}
+exports \code{riemannHypothesis} with exactly Mathlib's statement.
+The \href{https://math.mit.edu/~drew/grh/}{independent verification}
+includes the comparison of that statement with the challenge and the
+axiom check. In the paper's development, arithmetic coverage already
+places each nontrivial zero in the strip, excluding the pole.
+Consequently the cited result gives \(\rho=1-\bar\rho\). Substitution
+in the reflected formula of Theorem~8.3 gives
+\[
+ U_\rho^*\mathcal P^n U_\rho F
+   =U_{1-\bar\rho}^*\mathcal P^n U_\rho F=F
+ \qquad(t\in\R,\ n\ge0).
+\]
+This works on every formal series. On both representatives of
+\(F_\rho=F_{1-\rho}\) the returned constant is one.
+The example \(3/4+i\) is excluded by Corollary~6.2.
+It tests reproduction away from the zero set.
+
+\topic{What follows from the local calculation?}{\S8 and Appendix B.2--B.3}
+The implication in \code{arithmeticRH\_twoSided\_return} takes the
+arithmetic theorem as an argument. The local calculation alone gives
+the factor \(e^{(2\operatorname{Re}\rho-1)t}\). Exact reproduction
+does not change this factor. On the logarithmic scale space the
+positive translation adjoint does return the input before evaluation.
+The proof in Appendix~B.3 explains why one cannot simply commute
+evaluation with that adjoint. Theorem~B.1 settles the equality after
+evaluation by applying the arithmetic theorem. No extra
+norm-preservation condition is imposed on the datum.
+
+\topic{The signed remainder}{\S6 and Theorem 8.1}
+At \(M=1\), \(C_1=-(1+s)/(2(1-s))\) and hence
+\[
+ \zeta(s)=\frac{1+s}{2(1-s)}\bigl(2s(1-s)I(s)-1\bigr).
+\]
+The phase in the integral precludes an immediate positivity argument.
+Corollary~B.2 now gives \(I(\rho)=2/(1+4(\operatorname{Im}\rho)^2)>0\)
+by combining the zero equation with the arithmetic theorem.
+
+\topic{What cancels in the one-prime test?}{\S7 and Appendix B.5}
+Multiplication by \(D_q(s)=(1-q^{-s})(1-q^{s-1})\) multiplies the
+leading coefficient of any holomorphic germ of finite vanishing
+order by \(D_q(\rho)\) in the strip. Thus the quotient alone does
+not detect a zero. At the actual zeros the new corollary identifies
+\(-qD_q(\rho)\) with a point of the limiting interval. This settles
+inclusion without having to represent each classical zero by a finite
+word.
+\newpage
+\head{II \enspace Finite prime traces}{Three meanings of reproduction}{radial}
+\verdict{Clarification supplied.}
+Appendix~B.4 now derives the radial coordinate and evaluates both
+section projections. My calculation that these projections are
+constant is consistent with the formal identity (8.4). The latter
+acts on the coefficients of the series.
+
+\topic{Identify the radial variable}{Paper I \enspace Paper II}
+Set \(x=\|z\|^2\), \(\epsilon=+1\) on the compact chart and \(-1\) on
+the ball. At \(z=(\sqrt x,0)\) the inverse metric has diagonal entries
+\((1+\epsilon x)^2,1+\epsilon x\). The complex Hessian of \(f(x)\)
+has diagonal entries \(xf''+f', f'\). Contraction thus gives
+\[
+ \Delta_\epsilon f=x(1+\epsilon x)^2 f''+
+             (1+\epsilon x)(2+\epsilon x)f'.
+\]
+For \(y=\epsilon x/(1+\epsilon x)\) the chain rule yields
+\[
+ -\epsilon\Delta_\epsilon(F\circ y)
+ =\bigl[-y(1-y)F''-(2-3y)F'\bigr]\circ y .
+\]
+This verifies the normalization for the term \emph{radial
+Casimir}. On the ball the disk \(|y|<1\) covers only \(x<1/2\).
+Also, in (8.3) the two input vectors have norm at least \(\sqrt{23}\)
+by Corollary~6.2. The value of \(B\) there is an evaluation of the
+algebraic table outside the domain of the analytic ball kernel.
+
+\topic{The actual radial function}{Paper II}
+Let \(a=2s,\ b=2-2s\) in the open strip. The recurrence identifies
+\(F_s(y)={}_2F_1(a,b;2;y)\) by the
+\href{https://dlmf.nist.gov/15.2\#E1}{Gauss series}. For real \(y\le0\)
+the \href{https://dlmf.nist.gov/15.6\#E1}{Euler integral} gives
+\[
+ F_s(y)=\frac{1}{\mathrm B(b,a)}
+     \int_0^1 v^{b-1}(1-v)^{a-1}(1-yv)^{-a}\dd v .
+\]
+Here \(\mathrm B\) is the beta function. Since \(\re a,\re b>0\)
+and \(|(1-yv)^{-a}|\le1\), this continuation is bounded on the
+negative real axis for fixed \(s\). Hence \(F_s(-x/(1-x))\) is a
+square-integrable radial function for the normalized Euclidean ball
+measure. It is nonconstant since \(F_s'(0)=2s(1-s)\ne0\).
+Rotating either coordinate kills every inner product with a holomorphic
+monomial of positive degree. Its Bergman projection is therefore
+constant, even at a classical zero.
+
+\topic{A valid holomorphic realization}{Appendix B.4}
+Place the series on one holomorphic coordinate as \(F_s(z_1)\).
+Writing \(F_s(y)=\sum a_n y^n\), for \(n\ge1\) the recurrence gives
+\[
+ (n+1)a_{n+1}=\left(1-\frac{\lambda(s)}{n(n+2)}\right)n a_n .
+\]
+The product of the bounds \(1+|\lambda(s)|/(n(n+2))\) converges, so
+\(a_n=O_s(1/n)\). Paper~I now gives
+\(\|F_s(z_1)\|^2=\sum_{n\ge0}2|a_n|^2/((n+1)(n+2))<\infty\).
+This function really is reproduced. The construction works for every
+\(s\) and uses a holomorphic coordinate in place of the radial one.
+
+\newpage
+\head{Both papers \enspace Verification}{Operator domains and proof coverage}{verification}
+\verdict{A test for any proposed strengthening.}
+The finite matrix \(T\) of Paper~II is self-adjoint. Appendix~B.2 also gives a self-adjoint diagonal operator on the
+zeta root coordinates with its full domain. The radial map has a
+kernel, so this does not settle symmetry of the differential expression
+on either of the following spaces.
+
+\topic{An obstruction in each of two natural spaces}{Paper II, \S8}
+In the holomorphic realization just described, the constant and
+linear monomials are orthogonal. Since \(\calC y=3y-2\) and
+\(\calC 1=0\), one has
+\[
+ \langle\calC y,1\rangle=-2\ne0=\langle y,\calC 1\rangle .
+\]
+Thus this expression fails symmetry even on polynomials with the
+normalized ball inner product.
+
+In the compact radial coordinate \(0<y<1\), the volume density is
+proportional to \(y\dd y\), by substituting \(y=x/(1+x)\) into
+\(x(1+x)^{-3}\dd x\). Here
+\[
+ \calC F=-\frac1y\frac{d}{dy}\bigl(y^2(1-y)F'\bigr).
+\]
+For every \(s\) in the open strip the preceding product gives
+\(n a_n\to A_s\ne0\). Indeed \(a_1=2s(1-s)\ne0\), no factor
+vanishes since \(n(n+2)-\lambda=(n+2s)(n+2-2s)\), and the deviations
+from one are absolutely summable. Hence
+\((1-y)F_s'(y)\to A_s\) as \(y\uparrow1\), by splitting the geometric
+average of \(n a_n\) into a fixed prefix and its tail.
+The bound on \(a_n\) gives at most logarithmic growth of \(F_s\).
+It follows that \(F_s\in L^2(y\dd y)\), but
+\[
+ \int_0^1 y^2(1-y)|F_s'(y)|^2\dd y=\infty,\qquad
+ \int_0^1 y\calC F_s(y)\dd y=-A_s\ne0 .
+\]
+The second identity follows by integration up to \(y<1\) and passage
+to the limit. Symmetry with \(1\) would force zero. Thus a symmetric
+domain in this compact radial space cannot contain both \(1\) and
+\(F_s\). This limits a possible extension of the paper. Its formal
+theorems require no such domain.
+
+\topic{Formal appendices and reproducibility}{Appendices A and B}
+The verification notes distinguish the native replay, the
+classical comparison and the external arithmetic release. Keep the
+qualification on represented orders next to the midpoint verification.
+The new local check covers the equivalences for the full series and
+for the arithmetic readout. It does not rebuild the external archive.
+
+{\small\raggedright
+\textbf{Review record.} I read both TeX sources and inspected the Lean
+definitions and proofs for the contact observation, midpoint, radial
+substitution and return on germs. In particular, I checked the statements of
+\code{ContactInput.observe} and \code{constant\_on\_zeta\_germs\_iff\_RH}. The saved checks for exact
+return, incidence, mixed actions, and the four finite weight and action
+packages passed, as did the seven datum regression tests. The new appendices have local
+verification sources. I checked the published statement and read
+the independent verification report. The external proof and the
+local return were not compiled together. The analytic domain tests
+on this page are referee arguments. I also checked the twisted determinant and cofactor by exact
+arithmetic for all 120 words of lengths 1--4 on \(\{3,7,11\}\), at
+\(z=0,\ldots,m\) for length \(m\), enough by degree for those words.
+The literature comparison is targeted and does not establish priority.\par}
+\end{document}

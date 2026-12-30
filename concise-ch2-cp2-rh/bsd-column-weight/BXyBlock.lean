@@ -1,0 +1,56 @@
+import BXyChoice
+import BWsTail
+
+set_option autoImplicit false
+set_option genInjectivity false
+
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane Generation
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Concise.NativeIncidencePlane (Origin Radial Same)
+
+variable {X : Type} {Q M D P : X → X → Prop}
+variable {e o f a b c d i j k l m n p q r s t u v x y z : X}
+variable {K L : X → X → X → Prop}
+variable {F G H I : X → X → Prop} {A B E J N : X} {C H' I' : X → Prop} {h g : X} {R' S' T' : X → X → X → Prop} {a₁ b₁ c₁ d₁ k₁ m₁ n₁ r₁ x₁ y₁ z₁ : X}
+variable {R S T U V W Y Z : X → X → Prop}
+variable {α β γ δ η θ ι κ μ ν ξ ρ σ τ υ φ χ ψ ω : X}
+
+/-- Exclude the primes through b to locate a half unit
+    strictly past b. The same possible violation is retained. -/
+theorem bxy_block (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o)
+    (two : IntrinsicSum Q e e p) (hN : rc_count Q e o N) (hJ : rc_count Q e o J)
+    (ht : rc_count Q e o t) (nt : ¬ SameRow Q t o)
+    (hb : rc_count Q e o b) (nb : ¬ SameRow Q b o) :
+    (∃ n, BAInterval Q e o (BNpOnly Q e o (BSpRough Q e o t (BUCoeff Q e o A B h))) p b n) ∨
+      BXqSpike Q e o (BUCoeff Q e o A B h) N J := by
+  have data := (bu_reading w hA hB mask).1
+  have ha := rc_succ (count_one w) two
+  have src := bnp_only w (bsp_rough_data w data ht nt)
+  obtain ⟨d,hd,nd,early⟩ := count_common_multiple w hb
+  obtain ⟨u,hu,td⟩ := cd_mul w ht hd
+  have nu := aq_live w td nt nd
+  have out := bnp_only w (bsp_rough_data w data hu nu)
+  rcases bxy_choice w hA hB mask nh hu nu two hN hJ with
+    ⟨n,l,v,y,hn,hl,nl,cover,charge,av,ly⟩|bad
+  case inr => exact .inr bad
+  refine .inl ⟨n,bnp_interval w src out ?_ ?_ hb nb hn hl nl cover charge ha av ly⟩
+  · rintro m x y hm nm orig (⟨power,⟨_,yo⟩|⟨avoid,my⟩⟩|⟨_,yo⟩)
+    · exact .inl yo
+    · have keep : BSpAvoid Q e o t m :=
+        fun p hp pm pt => avoid p hp pm (cd_trans w pt ⟨d,hd,td⟩)
+      exact .inr (src.2.2 m m y x hm nm am_refl (.inl ⟨power,.inr ⟨keep,my⟩⟩) orig)
+    exact .inl yo
+  rintro m y hm nm mb (⟨⟨p,k,hp,pow,nk⟩,⟨_,yo⟩|⟨avoid,_⟩⟩|⟨_,yo⟩)
+  · exact yo
+  · have pm := (multiplicity_support w hp ((multiplicity_power w hp pow p).1 am_refl)).mpr nk
+    have pd := cd_trans w pm (early m hm nm mb)
+    exact (avoid p hp pm (cd_trans w pd ⟨t,ht,aq_comm w td (cd_axis w hd)⟩)).elim
+  exact yo
+
+#print axioms bxy_block
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH

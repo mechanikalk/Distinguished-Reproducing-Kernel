@@ -1,0 +1,2593 @@
+% The Reproduction of Geometry and Its Unit. Self-contained article.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.12in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,microtype,fancyhdr}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{26,60,82}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  bookmarksnumbered=true,pdfauthor={Karl J. Kreder III},
+  pdftitle={The Reproduction of Geometry and Its Unit},
+  pdfsubject={From Incidence to a Reproducing Kernel and Back}]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape The Reproduction of Geometry and Its Unit}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\CP}{\mathbb{CP}^{2}}
+\newcommand{\CH}{\mathbb{CH}^{2}}
+\newcommand{\B}{\mathbb B^{2}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Read}{\mathcal D}
+\newcommand{\inv}{\operatorname{inv}_{0}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\SU}{SU}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\title{\vspace{-1.5em}\textbf{The Reproduction of Geometry and Its Unit}\\[5pt]
+  \large From Incidence to a Reproducing Kernel and Back}
+\author{Karl J. Kreder III}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+\begin{abstract}
+The incidence relation \(h(x,y)=1\) fixes the scale of a Hermitian form
+but leaves open which point should represent the number \(1\).
+Under the evaluation rule we derive, the chosen unit is the only point
+produced by every nonempty set of inputs.
+
+We begin with a nonempty binary relation \(Q\) satisfying two return
+laws. From \(Q\) we recover a scalar field and a Hermitian plane whose
+points are the distinct rows of \(Q\). In this plane \(Q(x,y)\) holds
+precisely when \(h(x,y)=1\). A measurement of oriented area gives a
+single cubic law, \(a=b(1+h(x,y))^3\). Over the complex numbers its
+two readings yield reproducing kernels on the complex hyperbolic ball
+and an affine chart of its compact dual, the complex projective plane.
+
+Choose a unit vector \(e\) and represent each scalar answer \(c\) by
+the point \(ce\). We combine the two readings by matching inputs with
+equal diagonal values. Starting from \(\{e\}\), we repeatedly replace
+the current set by its outputs. For every original unordered pair,
+including repetitions, we record which points in the resulting set
+that pair produces.
+
+With all numerical values erased, two replacements are necessary and
+sufficient to recover \(Q\) and both kernels at their original scale.
+In fact, at the second step some output occurs for a pair but for no
+singleton. The pairs producing any one such output determine the
+entire incidence relation.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let \(h\) be the standard Hermitian form on \(E(i)^2\), where
+\(i^2=-1\) and \(E\) is an ordered field in which every positive
+element is a square. Mark \((x,y)\) if \(h(x,y)=1\). This level
+fixes the scale. The forms \(h\) and \(2h\) agree on orthogonality
+but give different marks. Which point shall represent \(1\)?
+Every diagonal mark supplies a candidate. The map \(x\mapsto -x\)
+preserves all marks and exchanges each unit \(e\) with \(-e\).
+
+In an affine chart a mark places one point on the polar line of
+the other. Pambuccian~\cite{pambuccian} axiomatized hyperbolic
+projective-metric planes using orthogonality of non-self-polar
+lines. Here the points on their own polars are precisely the
+possible units.
+
+Which tables arise in this way? The two laws of \cref{def:datum}
+characterize them up to repeated names for a point
+(\cref{sec:converse}). Artin~\cite[Ch.~II]{artin} obtains
+coordinates from transformations of an affine plane. Here we
+must first recover the axes and translations from the marks.
+
+We then characterize a change of columns by four tests, including
+calibration at a chosen unit \(e\). For \(q=1+h(x,y)\ne0\) we measure
+how oriented area changes in passing from \(x/q\) back to \(x\) with
+\(y\) fixed (\cref{sec:observation}). Write \(\mathcal X_Q\) for the
+plane equipped with the resulting cubic law.
+
+Can we recover the unit and the marks from the outputs? At the
+second replacement some output occurs over a pair and over no
+singleton. The set of all original pairs producing that one output
+determines every mark. Under the same matching rule the second
+record even fixes both positive integer powers and both positive
+scales when these are varied independently (\cref{sec:finite-trace}).
+
+\clearpage
+\section{The formal return datum}\label{sec:datum}
+
+Let \(X\) be a set. The only primitive relation is \(Q\subseteq X\times X\).
+We call \(Q(x,y)\) a \emph{mark} and say that \(x\) contacts \(y\).
+We first describe two tests on the table of marks.
+
+Let \(Q_x=\{t\in X:Q(x,t)\}\). Write \(x\sim y\) when \(Q_x=Q_y\).
+A point with empty row is a \emph{blank}. A point with a nonempty
+row is \emph{live}. A \emph{unit} is a point \(e\) with \(Q(e,e)\).
+These are descriptions of rows. The existence of a blank and of
+a unit will be proved in \cref{sec:geometry}.
+
+\subsection{Directions and simultaneous projection}
+
+Consider all the rows that have no affirmative entry in common with
+the row at \(k\). Adjoin the row at \(k\) itself, including every
+name for that row. This gives a set of positions \(A_k\). Restricting
+a comparison to those positions gives a second relation, agreement
+in the direction \(k\). In symbols,
+\begin{align}
+ x\in A_k &\quad\Longleftrightarrow\quad
+ x\sim k\ \ \text{or}\ \ Q_x\cap Q_k=\varnothing,
+ \label{eq:axis}\\
+ x\equiv_k y &\quad\Longleftrightarrow\quad
+ Q_x\cap A_k=Q_y\cap A_k .\label{eq:agree}
+\end{align}
+We call \(A_k\) an axis. At a blank \(o\) it is all of \(X\).
+A point is silent on an axis if its row misses that axis, and active
+there if its row meets it. Notice that \(x\in A_k\) if and only if
+\(k\in A_x\), even before symmetry of the contact relation is known.
+
+A projection uses a unit \(e\), a live point \(f\) silent on \(A_e\),
+and a point \(k\) active on \(A_e\). Its source and target are
+ordered pairs. We allow
+\begin{equation}\label{eq:projection}
+ (r,s)\longrightarrow(a,b)
+ \quad\text{when}\quad
+ r\equiv_f s,\quad a,b\in A_e,\quad
+ r\equiv_k a,\quad s\equiv_k b .
+\end{equation}
+The same test \(k\) is used for both components. The equivalence
+relation generated by these arrows, allowing every such \(e,f,k\),
+is denoted by \(\simeq\). Two pairs are related by \(\simeq\)
+if and only if every binary predicate invariant under the arrows
+takes the same truth value on them. Indeed the equivalence class
+of the first pair is one such predicate.
+
+\subsection{Comparison tables and their views}
+
+For a relation \(R\subseteq X\times X\), form its axes from its own rows.
+Its view in direction \(k\) is the collection of complete rows
+\[
+       \V_k(R)=\{R_x:x\in A_k(R)\}.
+\]
+Let \(\V\) consist of all tables \(R\) with the same views as \(Q\)
+in every direction, both for rows and for columns. Writing \(R^{\mathsf t}\) for
+the transpose, the defining equalities are
+\[
+ \V_k(R)=\V_k(Q),\qquad
+ \V_k(R^{\mathsf t})=\V_k(Q^{\mathsf t})\qquad(k\in X).
+\]
+To form row \(x\) of \(R\star S\), find every position \(j\) at
+which the row of \(Q\) equals \(R_x\). Take the union of the rows
+of \(S\) at those positions. Thus
+\begin{equation}\label{eq:star}
+ (R\star S)(x,y)\ \Longleftrightarrow\
+ \exists j\in X\quad R_x=Q_j\ \text{and}\ S(j,y).
+\end{equation}
+
+For example, \(Q\star Q=Q\). Every row matches at least itself,
+and any further matches contribute exactly the same entries.
+The definition of \(\star\) requires no choice of a name for a row.
+
+\newpage
+\subsection{The return laws}
+
+\begin{definition}[Return datum]\label{def:datum}
+A \emph{return datum} consists of a set \(X\) and a binary
+relation \(Q\subseteq X\times X\) satisfying the following conditions.
+
+\smallskip
+\noindent\emph{Nonemptiness.} There is at least one mark.
+\begin{equation*}\tag{N}\label{eq:N}
+                     \exists\,x,y\in X\quad Q(x,y).
+\end{equation*}
+
+\noindent\emph{Return by projection.} For every \(x,k,t\in X\),
+\begin{equation*}\tag{P}\label{eq:P}
+ Q(k,t)\ \Longleftrightarrow\
+ \exists\,o,d,z\in X\ \Big[
+ Q_o=\varnothing\ \land\
+ (x,k)\simeq(d,o)\simeq(x,z)\ \land\ Q(t,z)\Big].
+\end{equation*}
+
+\noindent\emph{Simultaneous return.} For every unit \(e\) and every \(x\in A_e\),
+\begin{equation*}\tag{S}\label{eq:S}
+ \exists T\in\V\cup\{\varnothing\}\quad
+ \forall S\in\V\quad \forall a\in A_e\quad
+ \Big[S(x,a)\Longleftrightarrow
+ \big(T\star(S\star T)\big)(e,a)\Big].
+\end{equation*}
+\end{definition}
+
+In \eqref{eq:P} the first position \(x\) is arbitrary. Starting
+at \((x,k)\), we pass through a pair whose second row is blank
+and return to a pair with first position \(x\). The final test
+asks whether \(t\) contacts the returned position \(z\).
+
+In \eqref{eq:S} the witness \(T\) may depend on \(e\) and \(x\).
+It must work for every \(S\) and every position \(a\) on the axis,
+with the same \(T\) on either side of \(S\). The empty table
+supplies the reading of a blank.
+
+An empty relation would satisfy both return laws. Neither side
+of \eqref{eq:P} would ever hold, and there would be no unit at
+which to apply \eqref{eq:S}. This explains \eqref{eq:N}.
+
+\section{Symmetry, cancellation and the first unit}\label{sec:geometry}
+
+We begin with \eqref{eq:N} and \eqref{eq:P} alone. The first
+task is to determine what a projection can forget.
+
+\begin{lemma}\label{lem:cancel}
+There is a blank. The relation \(Q\) is symmetric. Two equivalent
+pairs with a common first component have equal second rows, and the
+same assertion holds with the components exchanged.
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:P} to an entry to get a blank.
+If \((x,y)\simeq(x,z)\), the witnesses supplied by \eqref{eq:P}
+for \(Q(y,t)\) serve for \(Q(z,t)\) by prepending a link. The
+reverse implication follows by reversing that link. Every projection
+can be made with the two components interchanged, so either component
+can be cancelled.
+
+Let \(Q(a,b)\) hold. Apply \eqref{eq:P} with \(x=a\) to find
+\((a,a)\simeq(d,o)\simeq(a,c)\) and \(Q(b,c)\).
+Cancellation gives \(a\sim c\). A second application to \(Q(b,c)\)
+with \(x=b\) gives \((b,b)\simeq(d',o')\simeq(b,u)\) and \(Q(c,u)\).
+Replace the last entry by \(Q(a,u)\) using row equality. The reverse
+implication of \eqref{eq:P} now gives \(Q(b,a)\).
+\end{proof}
+
+\begin{corollary}\label{cor:first-unit}
+There is a unit.
+\end{corollary}
+\begin{proof}
+Take a mark \(Q(y,t)\) and a blank \(o\). By \eqref{eq:P} with
+\(x=o\) we have \((o,y)\simeq(d,o')\) for some blank \(o'\).
+The pairs differ since \(y\) is live. Any path between them must
+therefore traverse at least one arrow of \eqref{eq:projection},
+in one direction or the other. Its target axis requires a unit.
+\end{proof}
+
+Thus the quantifier over units in \eqref{eq:S} has content.
+No particular unit has yet been distinguished.
+
+\paragraph{Identifying equal rows.}
+
+Pass to the set \(P=X/{\sim}\) of rows. Symmetry makes the relation
+on \(P\) well defined. Inverse image under \(X\to P\) preserves and
+reflects equality and disjointness of sets. Consequently it preserves
+axes, agreement and elementary projections. A path of positive
+length between pairs of rows lifts with any prescribed names at its
+ends. A path of length zero already asserts equality on \(P\).
+Cancellation therefore holds on \(P\), and the forward witnesses
+of \eqref{eq:P} descend.
+
+Every index belongs to its own axis. Taking the union of the views
+shows that the whole rows of \(R\in\V\) run through those of \(Q\),
+and the whole columns do likewise. Two positions give the same row
+in \(R\) precisely when they are indistinguishable by its columns,
+hence precisely when their \(Q\)-rows agree. The corresponding
+statement holds for columns. Thus \(R\) descends in both variables.
+Conversely, pulling a comparison on \(P\) back to \(X\) gives a
+comparison there. Matching complete rows in \eqref{eq:star}
+commutes with this passage, including when one table is empty.
+In particular \eqref{eq:S} holds on \(P\).
+
+We work on \(P\) from now on. Its blank is denoted by \(0\).
+The word \emph{nonzero} for the moment simply means live.
+
+\section{Directions, perpendicularity and dimension}\label{sec:directions}
+
+The proof of \cref{cor:first-unit} found an axis by following
+one arrow. Following the first arrow from each pair \((0,y)\)
+will place every live point on such an axis.
+
+\subsection{Where the projections land}
+
+Call \(A_e\) a covering axis when \(e\) is a unit and a live point
+is silent on \(A_e\). These are the possible target axes in
+\eqref{eq:projection}.
+
+\begin{lemma}\label{lem:cover}
+Every nonzero point belongs to a covering axis. On a covering
+axis \(A_e\), the readings in any direction \(k\) active there
+separate the points. Two distinct points of \(A_e\) have no common
+contact.
+\end{lemma}
+\begin{proof}
+Take \(y\ne0\) and an entry in its row. By \eqref{eq:P} there is a path
+from \((0,y)\) to \((d,0)\). The path must have an edge. If
+\((0,y)\) is the target of the first projection, the assertion
+follows. If it is the source with target \((a,b)\), then \((0,b)\)
+is another allowed target. Cancelling \(0\) gives \(y=b\).
+
+If \(a,b\in A_e\) and \(a\equiv_k b\), the projection
+\((a,a)\to(a,b)\) gives \(a=b\). Finally, suppose that \(a,b\)
+both contact \(t\). Each contacts only \(t\) on \(A_t\), since a
+second contact there would share a neighbour with \(t\). Thus
+\(a\equiv_t b\). Symmetry makes \(t\) active on \(A_e\), and
+separation gives the assertion.
+\end{proof}
+
+\subsection{The group of comparisons}
+
+A table \(R\in\V\) gives two permutations \(g,g^*\) of \(P\) by
+\begin{equation}\label{eq:adjoint}
+ R(x,y)\ \Longleftrightarrow\ Q(gx,y)\
+          \Longleftrightarrow\ Q(x,g^*y).
+\end{equation}
+The argument with complete rows and columns gives bijectivity.
+Both permutations fix the blank, as is seen by inserting \(0\)
+in the opposite expression in \eqref{eq:adjoint}. The existence
+of a common contact for two rows depends only on the collection
+of columns. Hence \(A_k(R)=A_k(Q)\), and equality of views says
+that \(g\) preserves each axis setwise. The same holds for \(g^*\).
+Conversely these properties of a pair of permutations in
+\eqref{eq:adjoint} give precisely a member of \(\V\).
+
+The permutations \(g\) form a group \(G\). Substitution gives
+\((gs)^*=s^*g^*\), \((g^{-1})^*=(g^*)^{-1}\) and \(g^{**}=g\).
+If \(R,S\) correspond to \(g,s\), the table \(R\star S\)
+corresponds to \(sg\). Its first row match takes \(x\) to \(gx\).
+
+\begin{proposition}\label{prop:group}
+The covering axes partition \(P\setminus\{0\}\) after removal of
+the blank. On each part, \(G\) acts freely and transitively.
+The group is abelian and every element has a square root in \(G\).
+\end{proposition}
+\begin{proof}
+Let \(0\ne x\in A_e\) on a covering axis. Since \(e\) is active on
+its own axis, \cref{lem:cover} separates \(x\) from \(0\) there.
+In \eqref{eq:S} take \(S=Q\). The witness cannot be empty. If its
+permutation is \(t\), we have \(x\equiv_e t^2e\), hence \(x=t^2e\).
+This proves transitivity. For any \(y\),
+\[
+ y\in A_x\ \Longleftrightarrow\ t^2e\in A_y\
+ \Longleftrightarrow\ e\in A_y\ \Longleftrightarrow\ y\in A_e .
+\]
+Thus \(A_x=A_e\). In particular every live direction has a covering
+axis and contains a unit.
+
+Suppose \(gp=p\ne0\). For each contact \(y\) of \(p\), the points
+\(y,g^*y\) lie on one axis and both contact \(p\). They coincide.
+Every \(x\notin A_p\) shares a contact with \(p\), so \(gx\) and
+\(x\) must likewise coincide. There is a live point silent on
+\(A_p\). It lies outside \(A_p\), because every live point on that
+axis is active there by separation. Starting again at this fixed
+point proves that \(g\) fixes the rest of \(P\).
+
+Now keep the witness \(t\) for \(x\) fixed. Varying \(S\) in
+\eqref{eq:S} gives \(st^2e\equiv_e tste\) for every \(s\in G\).
+Separation followed by freeness gives \(st^2=tst\), so that
+\(st=ts\). Every \(g\) agrees at \(e\) with some such \(t^2\).
+It is therefore a square and central.
+\end{proof}
+
+The simultaneous requirement has a second consequence. For this
+fixed \(T\), the map \(S\mapsto T\star(S\star T)\) permutes the
+comparison tables by \(s\mapsto st^2\). Its unique preimage of
+\(Q\) is detected by just one affirmative entry, \(S(x,e)\).
+Indeed this means \(Q(sx,e)\), so \(sx=e\) by uniqueness on the
+axis, and freeness gives \(st^2=1\).
+
+\subsection{Perpendicularity}
+
+For the rest of the proof an axis has a live defining point.
+If one live point of an axis contacts another axis, every live point
+of the first does so, by transitivity and \eqref{eq:adjoint}.
+We call two axes perpendicular if no contact joins them.
+
+\begin{lemma}\label{lem:perp}
+Each axis has exactly one perpendicular axis.
+\end{lemma}
+\begin{proof}
+Existence follows from the silent witness of a covering axis.
+Suppose live points \(x,y\) on distinct axes are both silent on
+\(A_f\). They have a common contact \(t\). Let \(e\) be a unit on
+\(A_x\). By transitivity and symmetry, \(f\) is silent on \(A_e\).
+This direction and the active direction \(t\) permit the
+projection \((x,y)\to(x,x)\) onto \(A_e\). This contradicts
+cancellation.
+\end{proof}
+
+\subsection{Two readings locate a point}
+
+Choose a unit \(e\) and a unit \(f\) on the perpendicular to \(A_e\).
+For each \(x\) there is exactly one \(p\in A_e\) with
+\(x\equiv_e p\). Indeed, if \(x\) is silent, take \(p=0\).
+Otherwise \(x\) contacts just one \(t\in A_e\) by \cref{lem:cover}.
+This \(t\) is live, so its reading on \(A_e\) differs from that of
+\(0\). Its unique contact there is the required \(p\), by symmetry.
+Uniqueness also follows from separation on \(A_e\). Write
+\(p_e(x)=p\), and define \(p_f(x)\) in the same way.
+
+\begin{proposition}\label{prop:two-readings}
+The map
+\[
+             P\longrightarrow A_e\times A_f,\qquad
+             x\longmapsto\big(p_e(x),p_f(x)\big)
+\]
+is a bijection.
+\end{proposition}
+\begin{proof}
+If \(x,y\) have the same two readings and \(p=p_e(x)\), the
+pairs \((x,y)\) and \((x,x)\) both project to \((p,p)\) using
+the silent direction \(f\) and test \(e\). Cancellation gives \(x=y\).
+
+Conversely, let \(p\in A_e\) and \(q\in A_f\) be live.
+Take the contacts of \(p\) and \(q\) on their respective axes.
+These contacts lie on distinct axes, so they have a common
+contact \(x\). Its readings are \(p,q\). The points \(p,q,0\)
+themselves realize \((p,0),(0,q),(0,0)\) by perpendicularity.
+\end{proof}
+
+Thus two axes suffice before we have attached a number to
+any point. We next identify the two axes with copies of the same
+field.
+
+\section{Arithmetic and the Hermitian plane}\label{sec:arithmetic}
+
+As in Artin's coordinatization of affine planes~\cite[Ch.~II]{artin},
+transformations supply the arithmetic. We already have a product
+by composition in \(G\). To obtain addition we shall compare two
+projections of a pair.
+
+Adjoin a zero to \(G\) and put \(F=G\cup\{0\}\), with \(0x=0\) and
+\(0^*=0\). At this point \(F\) has a product and an involution.
+For \(y\ne0\), let \(h(x,y)\) be zero if \(x\) is silent on \(A_y\).
+Otherwise let it be the unique \(c\in G\) with
+\[
+                         Q(c^{-1}x,y).
+\]
+Indeed \((c^{-1})^*y\) runs once through the live points of \(A_y\),
+and at most one of these contacts \(x\). Set \(h(x,0)=0\).
+The name \(h\) anticipates the form we shall recover.
+Multiplying \(x\) and its returning scalar \(c\) by the same
+group element preserves the defining contact. Moreover
+\(Q(c^{-1}x,y)\) is equivalent to \(Q((c^*)^{-1}y,x)\) by
+\eqref{eq:adjoint} and symmetry. Including the silent cases gives
+\begin{align}
+ h(cx,y)&=c\,h(x,y),&
+ h(y,x)&=h(x,y)^*,\label{eq:scaling}\\
+ Q(x,y)&\ \Longleftrightarrow\ h(x,y)=1,&
+ x\equiv_k y&\ \Longleftrightarrow\ h(x,k)=h(y,k)\quad(k\ne0).
+ \label{eq:hreading}
+\end{align}
+For the last equivalence, the reading on \(A_k\) is either empty
+or the singleton \(\{(c^*)^{-1}k\}\) with \(c=h(x,k)\ne0\).
+A nonzero \(x\) is \(ce\) for a unit \(e\) and \(c\ne0\).
+Consequently \(h(x,x)=cc^*\ne0\).
+
+\subsection{How translations arise}
+
+Keep the perpendicular units \(e,f\) of \cref{prop:two-readings}.
+By \cref{prop:group} the maps \(a\mapsto ae\) and \(b\mapsto bf\)
+identify \(F\) with \(A_e\) and \(A_f\), respectively. Since
+\(h(ae,e)=a\), \eqref{eq:hreading} gives \(p_e(x)=h(x,e)e\),
+and similarly for \(f\). The bijection now reads
+\[
+               P\longrightarrow F^2,\qquad
+               x\longmapsto \big(h(x,e),h(x,f)\big).
+\]
+
+Denote the point with coordinates \((a,b)\) by \(X(a,b)\). Then
+\(cX(a,b)=X(ca,cb)\). Let \(k=X(1,1)\), the common contact of
+\(e\) and \(f\). Define
+\begin{equation}\label{eq:add}
+                       a+b=h(X(a,b),k).
+\end{equation}
+The coordinate axes give \(a+0=0+a=a\).
+
+\begin{lemma}\label{lem:translation}
+For each \(b\), the map \(p_b(a)=a+b\) is the unique map \(p:F\to F\)
+with \(p(0)=b\) and
+\[
+                 (ae,ce)\simeq\big(p(a)e,p(c)e\big)
+                 \qquad(a,c\in F).
+\]
+\end{lemma}
+\begin{proof}
+The two points \(X(a,b),X(c,b)\) agree along \(f\). Project the
+pair onto \(A_e\) using first \(e\), then \(k\), as active test.
+The two targets are the displayed pairs for \(p_b\). If two maps
+have this property and agree at \(0\), set \(c=0\) and cancel the
+common second component of their targets.
+\end{proof}
+
+Composing two such maps gives the same property. As
+\(p_d(p_b(0))=b+d\), uniqueness gives \(p_d p_b=p_{b+d}\).
+This is associativity. The perpendicular to \(A_k\) differs from
+both coordinate axes. A live point on it has both coordinates
+nonzero. Its multiples therefore give, for each \(a\), a point
+\(X(a,b)\) with \(a+b=0\). Right inverses are two-sided, since
+\(a+b=b+c=0\) gives \(a=a+(b+c)=(a+b)+c=c\).
+
+Scaling \eqref{eq:add} proves \(c(a+b)=ca+cb\).
+Multiplication is commutative, so distributing \((1+1)(a+b)\)
+in the two possible orders gives
+\[
+                         a+b+a+b=a+a+b+b.
+\]
+Cancelling the outer terms proves \(b+a=a+b\). We have constructed
+a field.
+
+\subsection{Linearity and the order on the fixed field}
+
+For a live \(y\) put \(r=h(e,y)\), \(s=h(f,y)\).
+If \(r\ne0\), use \(y\) in place of the active test \(k\) in
+\cref{lem:translation}. The map
+\(a\mapsto r^{-1}h(X(a,b),y)\) has the translation property and
+takes \(0\) to \(r^{-1}bs\). Hence
+\[
+                     h(X(a,b),y)=ar+bs.
+\]
+If \(r=0\), then \(y\) lies on \(A_f\), so the same formula follows
+by comparing with \(bf\). It holds also for \(y=0\).
+By \eqref{eq:scaling} we obtain
+\begin{equation}\label{eq:coordinates}
+          h(X(a,b),X(c,d))=ac^*+bd^* .
+\end{equation}
+Conjugate symmetry applied with \(X(1,1)\) gives
+\((a+b)^*=a^*+b^*\). Thus the involution is a field automorphism.
+
+Anisotropy at \(X(1,1)\) gives \(2\ne0\). By
+\cref{prop:group} there is an \(i\in F\) with \(i^2=-1\).
+If \(i^*=i\), the point \(X(i,1)\) would be isotropic.
+It follows that \(i^*=-i\). For the fixed field \(E\) of the
+involution the identity
+\[
+             u=\frac{u+u^*}{2}+i\,\frac{u-u^*}{2i}
+\]
+shows that \(F=E(i)\). We now write \(\bar u=u^*\).
+
+Every \(a\in E^\times\) has a square root \(v\) in \(F\).
+Since \(\bar v=\pm v\), either \(v\) or \(v/i\) belongs to \(E\).
+Thus either \(a\) or \(-a\) is a square in \(E\). Both cannot be
+squares by anisotropy. To see closure of the nonzero squares under
+addition, choose \(w\in F\) with \(w^2=a+ib\) for \(a,b\in E\).
+Then
+\[
+                     a^2+b^2=(w\bar w)^2 .
+\]
+For \((a,b)\ne(0,0)\) the right hand side is a nonzero square in
+\(E\). These squares form the positive cone of an order on \(E\).
+In particular \(u\bar u>0\) for \(u\ne0\), so \eqref{eq:coordinates}
+is positive definite. The two readings of \cref{prop:two-readings}
+have become coordinates in a Hermitian plane.
+
+\begin{remark}[A quarter-turn and a projection]\label{rem:quarter}
+In the recovered plane the operator \(Jv=iv\) has \(J^2=-I\)
+and \(J^*=-J\). For a unit \(e\), the projection
+\(P_e v=h(v,e)e\) satisfies \(P_e^*=P_e\), while \(JP_e\) is
+skew-adjoint. On \(Fe\) they act by \(1\) and \(i\), respectively,
+and on the perpendicular both vanish. Replacing \(i\) by \(-i\)
+reverses the sense of the quarter-turn and leaves the two return
+laws unchanged.
+\end{remark}
+
+\section{Reconstruction and the converse}\label{sec:converse}
+
+We can now characterize the tables of \cref{def:datum}. The
+description allows a point to have more than one name.
+
+\begin{theorem}[Reconstruction]\label{th:reconstruction}
+A nonempty relation \(Q\) satisfies the two return laws if and only
+if there are an ordered field \(E\) in which every positive element
+is a square, its quadratic extension \(F=E(i)\) with \(i^2=-1\),
+and a surjection \(\pi:X\to F^2\) such that
+\begin{equation}\label{eq:plane}
+ Q(x,y)\quad\Longleftrightarrow\quad h(\pi x,\pi y)=1,\qquad
+ h(v,w)=v_1\overline{w_1}+v_2\overline{w_2}.
+\end{equation}
+We call such an \(E\) a \emph{Euclidean ordered field}.
+Conjugation fixes \(E\) and sends \(i\) to \(-i\).
+The fibres of \(\pi\) are exactly the classes of identical rows.
+Every point in contact with itself may serve as the first unit vector.
+\end{theorem}
+
+For the forward implication compose \(X\to P\) with the
+coordinate bijection of \cref{sec:arithmetic}. Equations
+\eqref{eq:hreading} and \eqref{eq:coordinates} give
+\eqref{eq:plane}. The first unit \(e\) could be any point
+in contact with itself, since \cref{prop:group,lem:perp}
+give a unit on its perpendicular.
+
+\subsection{Verification of the return laws}
+
+Take any ordered field \(E\) as in \cref{th:reconstruction} and
+work first on \(P=F^2\) with one position per vector. Put
+\(Q(x,y)\) if \(h(x,y)=1\). Write
+\(\rho(x)=h(x,x)\) and \(\abs{c}^2=c\bar c\).
+Every live vector can be normalized. Every \(a+ib\) has a square
+root in \(F\). For \(b\ne0\) put
+\(r=\sqrt{a^2+b^2}\) and \(u=\sqrt{(r+a)/2}\).
+Then \(u+i\,b/(2u)\) is the desired root. For \(b=0\) use a real
+or purely imaginary root according to the sign of \(a\).
+
+Two independent vectors have a common contact, since their two
+pairings with a third vector can be prescribed independently.
+They also have distinct rows by prescribing the values \(1,0\).
+Distinct nonzero multiples have disjoint nonempty rows. It follows
+that for \(k\ne0\),
+\[
+          A_k=Fk,\qquad x\equiv_k y\ \Longleftrightarrow\
+                              h(x-y,k)=0 .
+\]
+In particular silence on an axis means orthogonality to it.
+
+\begin{lemma}\label{lem:difference}
+The equivalence of pairs defined by \eqref{eq:projection} is
+precisely equality of differences,
+\[
+              (r,s)\simeq(a,b)\quad\Longleftrightarrow\quad
+                               r-s=a-b .
+\]
+\end{lemma}
+\begin{proof}
+For a projection onto \(Fe\), the difference \(r-s\) belongs to
+\(f^\perp=Fe\). Its pairing with the active test \(k\) equals that
+of \(a-b\). This functional separates the line \(Fe\).
+
+For the converse put \(d=r-s\). If \(d\ne0\), normalize \(d\) to
+a unit \(e\). When \(s\notin Fd\), choose \(0\ne f\perp d\) and
+\(0\ne k\perp s\). Then \(k\) is active on \(Fe\) and the pair
+projects to \((d,0)\). When \(s\in Fd\), take \(0\ne w\perp d\).
+The displaced pair \((r+w,s+w)\) projects to \((r,s)\) using
+\(f=w,k=e\), and reduces to the previous case. Finally, a diagonal
+pair \((s,s)\) projects to \((0,0)\) using a unit \(e\perp s\),
+a live \(f\perp e\), and \(k=e\).
+\end{proof}
+
+For \eqref{eq:P} the witnesses are \(o=0,d=x-k,z=k\). Conversely,
+the lemma gives \(x-k=d=x-z\), so \(z=k\) and symmetry gives the
+required contact.
+
+For \eqref{eq:S}, use the permutations in \eqref{eq:adjoint}.
+They preserve each line, so \(gx=\lambda_x x\) and
+\(g^*y=\mu_y y\) for nonzero arguments. For independent \(x,u\)
+choose \(y\) with \(h(x,y)=\lambda_x^{-1}\) and
+\(h(u,y)=\lambda_u^{-1}\). Equation \eqref{eq:adjoint} gives
+\(\lambda_x=\bar\mu_y=\lambda_u\). A third direction deals with
+parallel vectors. Thus the comparison tables are exactly
+\[
+          R_c(x,y)\ \Longleftrightarrow\ c\,h(x,y)=1,
+          \qquad c\in F^\times.
+\]
+Each occurs by taking multiplication by \(c\) and by \(\bar c\)
+as the two permutations. Their product \(\star\) multiplies the
+parameters. For \(x=ae\ne0\), any \(T=R_t\) with \(t^2=a\) works
+for every \(S\). For \(x=0\) the empty table works.
+
+With several names for a point, pull the comparisons back as in
+\cref{sec:geometry}. Each pair in \cref{lem:difference} has an
+incident projection. Inserting an edge and its reverse permits
+independent choices of representatives even at the ends of a
+path of length zero. This proves the converse on \(X\) and completes
+\cref{th:reconstruction}.
+
+\subsection{What the relation remembers}
+
+Write \(p=h(x,y)\). If \(p\ne0\), exactly one multiple of \(x\)
+contacts \(y\), namely \(p^{-1}x\). If \(p=0\), no multiple does.
+Thus the marks determine \(p\) once we can multiply by scalars.
+\Cref{th:reconstruction} recovers scalar multiplication as well.
+
+The field product is composition on \(G\). Its sum, although first
+constructed with an auxiliary grid, satisfies at any unit \(e\)
+\[
+                (0,ae)\simeq(be,(a+b)e).
+\]
+By cancellation the last position is unique. Since \(c\mapsto ce\)
+is injective, this characterizes addition independently of the grid.
+For \(z\in A_e\) the pairing is recovered by the rule
+\begin{equation}\label{eq:value}
+ z=h(x,y)e
+ \quad\Longleftrightarrow\quad
+ \forall R\in\V\quad \big(R(y,x)\Longleftrightarrow R(e,z)\big),
+\end{equation}
+where the right hand side means agreement for each \(R\).
+Indeed the two entries for \(R_c\) test \(c\,h(y,x)=1\) and
+\(c\,h(e,z)=1\). As \(c\) varies, a live value is detected by its
+unique inverse and zero by the absence of such an inverse.
+
+The dimension is also visible directly. In dimension at least three
+take orthonormal \(e_1,e_2,e_3\). With \(e=e_1,\ f=e_2,\ k=e_1\)
+the distinct pairs \((0,e_3)\) and \((0,0)\) become equivalent
+by a single projection. This violates cancellation. In dimension
+one there is no live silent direction at a unit. The two-coordinate
+construction accounts for the dimension without a classification
+of ambient spaces.
+
+The level \(1\) matters. In complex dimension at least three,
+Uhlhorn's theorem~\cite{uhlhorn} identifies bijections of rays
+preserving orthogonality in both directions as those induced
+by unitary or antiunitary operators. In dimension two each ray
+has just one orthogonal ray. Contact distinguishes even points
+on the same ray.
+
+For later use we record what can be recovered even if the sign of
+the contact level has changed.
+\begin{lemma}\label{lem:negative}
+Either signed level set \(C_\delta(x,y)\iff h(x,y)=\delta\),
+\(\delta\in\{1,-1\}\), determines addition of points and the
+positive level \(Q\) using incidence alone.
+\end{lemma}
+\begin{proof}
+For either level the blank, the axes and directional agreement
+are the same, by the linear equations used at the beginning of
+this section. For the moment allow every live \(e\) as the target
+direction in \eqref{eq:projection}. Each such line contains a
+unit for \(h\), and the arrow depends only on the line. Thus the
+resulting equivalence is exactly that of \cref{lem:difference}.
+This procedure needs no self-contact in \(C_\delta\).
+The equation \(x+y=z\) is now \((z,x)\simeq(y,0)\). If the level
+has a self-contact it is positive. Otherwise
+\(Q(x,y)\iff C_\delta(x,-y)\).
+\end{proof}
+
+\section{Oriented area and selection of the cubic}\label{sec:observation}
+
+Every positive integer power of \(1-h(x,y)\) vanishes at
+exactly the marks. How can we distinguish a power and a scale?
+Fix a unit \(e\), hold \(y\) fixed and put \(q=1+h(x,y)\).
+Where \(q\ne0\), consider the point \(\xi=x/q\). How does the
+oriented area of a pair of displacements at \(\xi\) change
+when we carry them back to \(x\)?
+
+We answer this question by two comparisons of columns. The first
+measures the change of a pair under a map \(Z_{xy}\) determined by
+four tests, including calibration at \(e\). We use this measurement
+to scale each changed column, then measure the area of the resulting
+pair. This procedure makes sense even at \(q=0\). For \(q\ne0\),
+\cref{sec:variation} verifies that the resulting column map is
+the inverse differential of \(x\mapsto \xi\).
+
+\subsection{A comparison of ordered pairs}
+
+Allow \(v\) to be replaced by \(v'\) in \((v,w)\) when
+\[
+ v\equiv_k v'\quad\text{for every \(k\) on whose axis \(w\) is silent}.
+\]
+Allow the corresponding replacement in the second position.
+Identify all diagonal pairs with one another. Denote the resulting
+equivalence by \(\asymp\). The earlier equivalence \(\simeq\)
+compares displacements. This new one compares oriented areas.
+
+For a change \(D\) with a nonempty set of possible values \(D(v)\)
+at each \(v\), define a reading by
+\begin{equation}\label{eq:read}
+ z\in\Read_D(v)\quad\Longleftrightarrow\quad
+ (z,k)\asymp(u,t)\quad
+ \text{for every \(k\), \(u\in D(v)\), \(t\in D(k)\)} .
+\end{equation}
+Thus one column is held at \(k\) on the left, while both columns
+are changed on the right. For single-valued maps we suppress braces
+around their values.
+
+\begin{lemma}\label{lem:area}
+In any coordinates of \cref{th:reconstruction},
+\[
+      (v,w)\asymp(u,t)\quad\Longleftrightarrow\quad [v,w]=[u,t],
+\]
+where brackets mean the determinant of the two columns. For every
+linear \(D\), including a singular one, the unique reading is
+\(\Read_D(v)=(\det D)v\).
+\end{lemma}
+\begin{proof}
+For \(w\ne0\), the allowed displacement of \(v\) is perpendicular
+to \(w^\perp\), hence a multiple of \(w\). For \(w=0\) the test at
+the blank forces equality of rows. Thus the changes are column
+shears. They preserve determinant and generate the matrices of
+determinant one. For completeness, elimination by shears, adding
+a row first if necessary to obtain a nonzero pivot, reduces such a
+matrix to \(\diag(a,a^{-1})\). For the upper and lower unit
+shears \(U(t),V(t)\) with off-diagonal entry \(t\), put
+\[
+ W(a)=U(a)V(-a^{-1})U(a)=
+ \begin{pmatrix}0&a\\-a^{-1}&0\end{pmatrix}.
+\]
+Then \(W(a)W(-1)=\diag(a,a^{-1})\). Right multiplication by
+shears therefore connects any two nonsingular pairs with the same
+determinant. Each dependent pair can be sheared to a diagonal
+pair, including \((v,0)\), which becomes \((v,v)\).
+Finally \eqref{eq:read} says
+\([z,k]=[Dv,Dk]=(\det D)[v,k]\) for every \(k\).
+Nondegeneracy of the alternating form determines \(z\).
+\end{proof}
+
+\subsection{Exchange and calibration}
+
+We seek one family of changes \(Z_{xy}\) for all ordered pairs.
+All tests below take place on \(P\). In particular a singleton
+specifies a single row, and a cycle returns to the initial row.
+Initially allow nonempty sets of outputs. We require that a blank
+first input act trivially, that agreement in a direction be
+transported, and that interchanging the labels transfer the change
+to the other argument of a contact. Explicitly,
+\begin{align}
+                  Z_{0y}(v)&=\{v\},\label{eq:neutral}\\
+ \left.
+ \begin{array}{c}
+ k\ne0,\ x\equiv_k a\\
+ u\in Z_{xy}(v),\ b\in Z_{ay}(v)
+ \end{array}\right\}
+ &\ \Longrightarrow\ u\equiv_k b,\label{eq:transport}\\
+ u\in Z_{xy}(v),\ t\in Z_{yx}(k)
+ &\ \Longrightarrow\ \big(Q(u,k)\Longleftrightarrow Q(v,t)\big).
+ \label{eq:exchange}
+\end{align}
+We say that \(x,t\) form a cycle if for some \(j,k,u\)
+\[
+ Q(j,k),\qquad u\in Z_{xk}(j),\qquad Q(u,k),\qquad j\in Z_{tk}(u).
+\]
+The change and its return preserve contact with the same \(k\).
+At our evaluating unit \(e\) we calibrate the family by
+\begin{equation}\label{eq:calibration}
+     e,t\text{ form a cycle}\quad\Longrightarrow\quad
+                         Z_{te}(e)=\{0\}.
+\end{equation}
+These are tests of a candidate family. They place no further
+condition on the input \(Q\). In particular we must construct a
+family passing all four tests.
+
+\begin{proposition}\label{prop:change}
+At every unit the tests \eqref{eq:neutral}--\eqref{eq:calibration}
+admit exactly one family of changes. Its values and cycles are
+\[
+              Z_{xy}(v)=v+h(v,y)x,\qquad t=-x.
+\]
+\end{proposition}
+\begin{proof}
+With \(a=x\), \eqref{eq:transport} makes all outputs agree along
+every live direction, so they give one point. For fixed \(v,y\)
+put \(\Delta(x)=Z_{xy}(v)-v\). Then \(\Delta(0)=0\) and
+\[
+                      \Delta(x)-\Delta(a)\in F(x-a)
+\]
+by testing all live directions perpendicular to \(x-a\).
+In particular \(\Delta(x)\) is a multiple of \(x\). Comparing independent
+\(x,a\) shows that their multipliers coincide. A third vector handles
+the dependent case. Thus \(Z_{xy}(v)=v+c(v,y)x\).
+
+Write \(a=h(v,y)\), \(b=h(x,k)\), \(m=h(v,k)\). Exchange gives
+\begin{equation}\label{eq:exchange-level}
+ m+b\,c(v,y)=1\quad\Longleftrightarrow\quad
+ m+a\,\overline{c(k,x)}=1 .
+\end{equation}
+Although this is only an assertion at level one, we can vary the
+arguments. Suppose \(h(v',y')=a\) also. Choose \(0\ne k\perp(v-v')\)
+and scale it so that \(m\ne1\). If \(c(v,y)\ne0\), choose \(x\)
+with \(b=(1-m)/c(v,y)\). The right side is unchanged on passing
+from \(v,y\) to \(v',y'\). The left side then forces equality of
+the two coefficients. Interchanging the pairs covers the case
+where only the second coefficient was known to be nonzero.
+
+Write \(c(v,y)=C(a)\). The three scalars \(a,b,m\) can be varied
+independently. In an orthonormal basis take
+\(k=e,\ v=me+f,\ y=\bar a f,\ x=be\).
+Setting \(m=1-bC(a)\) in \eqref{eq:exchange-level} gives
+\[
+                         bC(a)=a\overline{C(\bar b)}.
+\]
+Taking \(b=1\), then \(a=1\), shows that \(C(a)=\alpha a\)
+for some \(\alpha\in E\).
+
+To determine \(\alpha\), choose a unit \(k\perp x\) and start at
+\(j=k\). The first change gives \(u=k+\alpha x\), which still
+contacts \(k\). The change labelled \(-x,k\) returns \(k\). Hence
+\(x,-x\) form a cycle for every provisional \(\alpha\), including
+zero. At \(x=e\), calibration gives \((1-\alpha)e=0\).
+Thus \(\alpha=1\). With this value any cycle satisfies
+\(u=j+x,\ j=u+t\), forcing \(t=-x\). The displayed formula
+satisfies transport, and the identity
+\(h(Z_{xy}v,k)=h(v,Z_{yx}k)\) verifies exchange.
+Neutrality and calibration follow directly.
+\end{proof}
+
+\subsection{A change and its action on columns}
+
+The point \(\xi\) at the start of this section can now be read
+from the change of columns. Indeed \(Z_{xy}x=qx\), so for
+\(q\ne0\) we have \(Z_{xy}\xi=x\). To carry displacements back
+from \(\xi\) to \(x\) we apply the area reading \eqref{eq:read}
+to each changed column. The resulting map is defined even in the
+singular case.
+\begin{equation}\label{eq:B}
+              B_{xy}(v)=\Read_{Z_{xy}}\big(Z_{xy}(v)\big).
+\end{equation}
+The first output is the reading \(\Read_{B_{xy}}(e)\). To obtain
+the return output, use the cycle partner \(t\) of \(x\) and solve
+\(\Read_{B_{ty}}(b)=e\). When \(\Read_{B_{ty}}(e)=0\), record
+the blank. These prescriptions complete the observation.
+
+\begin{theorem}[Selection]\label{th:selection}
+At each unit \(e\) this observation
+selects exactly one pair of tables. Both read the same law
+\begin{equation}\label{eq:common}
+                         a=b(1+p)^3 .
+\end{equation}
+Read \(a\) at \(b=1,\ p=h(x,y)\). For the return read \(b\) at
+\(a=1,\ p=h(-x,y)\), recording zero if there is no solution.
+This gives the scalar readings
+\begin{equation}\label{eq:kernel}
+ K(x,y)=(1+h(x,y))^3,\qquad
+ L(x,y)=\inv\big((1-h(x,y))^3\big),
+\end{equation}
+where \(\inv(s)=s^{-1}\) for \(s\ne0\) and \(\inv(0)=0\).
+With \(c\) represented by \(ce\), either table determines the other,
+\(e\) and \(Q\). Repeating the observation restores both tables.
+\end{theorem}
+
+\begin{proof}
+For \(q=1+h(x,y)\), expansion in two columns gives
+\(\det Z_{xy}=q\). In fact \(Z_{xy}=I+x\,\bar y^{\mathsf t}\).
+The two uses of \cref{lem:area} yield
+\begin{equation}\label{eq:cube}
+            B_{xy}=q Z_{xy},\qquad
+            \det B_{xy}=q^2\det Z_{xy}=q^3 .
+\end{equation}
+The two scaled columns supply two factors of \(q\). The original
+change supplies the third. With \(t=-x\) the equation in the
+return direction is \((1-h(x,y))^3b=e\). This has a unique
+solution for \(h(x,y)\ne1\), and otherwise the rule gives \(0\).
+This proves \eqref{eq:kernel} with the stated convention.
+
+In either table the row at the blank is constant, with value \(e\).
+Every live row assumes both \(0\) and \(e\), since \(h(x,\cdot)\)
+is then onto \(F\). The constant row therefore identifies both its
+index \(0\) and the unit \(e\). The zero entries in \(K,L\) give
+respectively the levels \(-1,1\) of \(h\). Either determines \(Q\)
+by \cref{lem:negative}. Now \eqref{eq:value} and the same observation
+restore both tables at the recovered unit. Equivalently, in scalar
+notation,
+\[
+      L(x,y)=\inv(K(-x,y)),\qquad K(x,y)=\inv(L(-x,y)).
+\]
+The two identities hold even at the singular cells.
+\end{proof}
+
+Everything just measured is unchanged under renaming a row.
+Indeed the replacement tests allow a change of representative in
+either position. Transport first makes the output row independent
+of the representative of \(x\). Exchange then gives independence
+in \(y,v\) by testing every column. On \(X\) we take the full
+inverse image of the graph on \(P\) in all its arguments. A cycle
+may use the particular name obtained at the first change as the
+input of the next. Its final output must agree with the starting
+row. Thus each output row admits every one of its names, even if
+\(X\to P\) is many-to-one.
+
+\subsection{Why the second reading has this scale}\label{sec:variation}
+
+The column map in \eqref{eq:B} can also be found by varying the
+equation of a point. Fix \(y\), write \(\phi(w)=h(w,y)\), and put
+\(Z_x=I+x\phi\), \(q=1+\phi(x)\). For \(q\ne0\) the solution of
+\(Z_x\xi=x\) is \(\xi=x/q\). Introduce a formal variable \(\tau\).
+Comparing the coefficients of \(\tau\) in
+\[
+             Z_{x+\tau u}(\xi+\tau v)=x+\tau u\pmod{\tau^2}
+\]
+gives \(Z_xv+\phi(\xi)u=u\). Since \(1-\phi(\xi)=1/q\), the
+map taking the displacement of \(\xi\) back to that of \(x\) is
+\[
+                         u=q Z_xv=B_{xy}v .
+\]
+Thus the cubic measures the change in oriented area when
+displacements of \(\xi\) are carried back to \(x\). The computation
+is algebraic and requires no limit. In \cref{sec:metric} the same
+map will give the inverse metric on each complex domain.
+
+There is a useful numerical check on both the scale and the degree.
+Suppose independently rescaled powers
+\(\alpha(1+h)^m,\ \beta\inv((1-h)^n)\), with \(m,n\) positive
+integers, pass the observation. The blank pair forces
+\(\alpha=\beta=1\). At \(x=y=e\) the original change has columns
+\(2e,f\), and the induced change has columns \(4e,2f\). Their
+oriented area relative to \(e,f\) is eight. The reverse test at
+\((-e,e)\) uses the same columns. Hence \(2^m=8\) and
+\(2^{-n}=1/8\), giving \(m=n=3\).
+
+The uniqueness proved here concerns the stated observation. For
+example, retaining only the positions of the blanks would accept
+every one of the positive powers just tested. The difference between
+these questions matters even when the relation can be recovered
+perfectly in either experiment.
+
+\section{The distinguished reproducing kernel}\label{sec:kernel}
+
+\begin{definition}[Distinguished reproducing kernel]\label{def:drk}
+Let \(P\) be the set of distinct rows of \(Q\). Write
+\(\mathcal X_Q\) for the Hermitian plane \((P,h)\) of
+\cref{th:reconstruction} equipped with the law \eqref{eq:common}
+at \(p=h(x,y)\). At a unit \(e\), the \emph{distinguished
+reproducing kernel} (DRK) is the point-valued comparison on
+\(\mathcal X_Q\) given by
+\[
+ \mathcal K_{Q,e}(+;x,y)=K(x,y)e,\qquad
+ \mathcal K_{Q,e}(-;x,y)=L(x,y)e .
+\]
+\end{definition}
+
+The unit \(e\) specifies how to represent answers as points.
+The scalar law is the same at every unit. We shall use \(K,L\)
+also for the point-valued tables when the unit is understood.
+In scalar coordinates \(L(x,y)=\inv(K(-x,y))\), with the same
+identity on exchanging \(K\) and \(L\).
+
+The tables are defined algebraically on the entire plane.
+The analytic domains matter even over \(\C\). On the two points
+\(0,e\), the scalar table \(L\) has matrix
+\(\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)\),
+whose determinant is \(-1\). Thus \(L\) cannot be a positive
+semidefinite kernel on the entire plane. In \cref{sec:complex}
+we use \(L\) on the open ball and \(K\) in an affine chart of its
+compact dual, where the two analytic reproducing identities hold.
+
+\subsection{What a single pair reveals}\label{sec:loss}
+
+Either complete table recovers the original pattern of marks.
+How much of that table must we retain? Even knowing both readings
+at one pair need not identify the inner product there. For \(p=i\sqrt3\),
+\begin{equation}\label{eq:opening}
+  \big((1+p)^3,(1-p)^{-3}\big)
+  =\big(-8,-\tfrac18\big)
+  =\big((1-p)^3,(1+p)^{-3}\big).
+\end{equation}
+To distinguish \(p\) from \(-p\) we need a further comparison.
+We shall see that the kernel supplies it.
+
+From here on we use \(c\) and \(ce\) interchangeably on the scalar
+line \(Fe\). Write
+\[
+ C(p)=\big((1+p)^3,\inv((1-p)^3)\big),\qquad
+ C(x,y)=C(h(x,y)).
+\]
+The number of arguments distinguishes a scalar reading from a
+cell of the two tables. If two cells agree, we ask whether the
+underlying pairing values must agree.
+
+\begin{proposition}[The exceptional pair]\label{prop:collision}
+For \(p,q\in F\) one has \(C(p)=C(q)\) precisely when
+\[
+             p=q\qquad\text{or}\qquad
+             \{p,q\}=\{i\sqrt3,-i\sqrt3\}.
+\]
+The common reading in the exceptional case is \((-8,-1/8)\).
+\end{proposition}
+\begin{proof}
+The map \(\inv\) is an involution of \(F\). We can therefore compare
+the two cubes before taking the reciprocal. Their sum and difference
+are
+\[
+    (1+p)^3+(1-p)^3=2+6p^2,\qquad
+    (1+p)^3-(1-p)^3=2p(3+p^2).
+\]
+Equal sums give \(p^2=q^2\). For distinct values this means \(q=-p\)
+with \(p\ne0\). Equal differences now force \(p^2=-3\).
+Since \(3>0\) in \(E\), its positive square root belongs to \(E\)
+by \cref{th:reconstruction}. Thus \(p=\pm i\sqrt3\) in every
+realization. Both cubes are then \(-8\), proving the converse.
+\end{proof}
+
+This calculation describes the loss for every proposition concerning
+a scalar. Let \(\Phi\) be such a proposition, independent of the name
+of the row. We ask whether there is one predicate \(D\) of the
+two output labels with
+\[
+                D(K(x,y),L(x,y))\quad\Longleftrightarrow\quad
+                \Phi(h(x,y))
+\]
+for all \(x,y\) in this solution. The necessary and sufficient
+condition is
+\begin{equation}\label{eq:fact}
+                 \Phi(i\sqrt3)\quad\Longleftrightarrow\quad \Phi(-i\sqrt3).
+\end{equation}
+Necessity follows by testing the two scalars at \(e\). For
+sufficiency take \(D(k,l)\) to mean that some \(p\) with
+\(C(p)=(k,l)\) satisfies \(\Phi\). The proposition makes this answer
+independent of the choice.
+
+\begin{corollary}\label{cor:probes}
+For \(c\ne0\) with \(c^2\ne1\), the readings \(C(p)\) and \(C(cp)\)
+determine \(p\). In particular the two probes at \(e\) and \(8e\)
+separate all scalar rows.
+\end{corollary}
+\begin{proof}
+If distinct \(p,q\) survive both comparisons, then \(pq=3\) and
+\(c^2pq=3\), a contradiction. In the second column
+\(h(pe,8e)=8p\).
+\end{proof}
+
+There is an important distinction between changing an input and
+predicting the result from its old report. Doubling is reversible
+on points. Yet applying it to the first argument of two cells
+with the exceptional pairing values gives different reports from
+identical initial ones. Halving does the same. The two original
+labels alone therefore predict neither change. The question now
+is whether a second probe is supplied by the tables themselves.
+
+\section{Reproducing the unit and generating new points}\label{sec:iteration}
+
+Both readings take their values on the line \(Fe\). We can
+therefore submit an answer to the same comparison that produced
+it. To pass from one reading to the other we match their values
+on the diagonal.
+
+\subsection{The replacement rule}
+
+Let \(U\) be a collection of rows and let
+\(\mathbb D=\{u\in P:\rho(u)<1\}\). Match a compact input \(x\)
+to every \(u\in\mathbb D\) with \(L(u,u)=K(x,x)\). The matching
+inputs and the next collection are
+\begin{align}
+ M(U)&=\{u\in\mathbb D:\exists x\in U,\ L(u,u)=K(x,x)\},
+ \label{eq:match}\\
+ \F(U)&=\{K(x,y):x,y\in U\}\ \cup\
+           \{L(u,v):u,v\in M(U)\}.\label{eq:F}
+\end{align}
+As always, outputs denote points on \(Fe\). The match is equality
+in the same unit. It uses the whole sphere, so there is no choice of
+a point on that sphere. Indeed, writing \(r=\rho(x)\), positivity
+gives
+\begin{equation}\label{eq:sphere}
+        (1-\rho(u))^{-3}=(1+r)^3
+        \quad\Longleftrightarrow\quad
+        \rho(u)=\frac{r}{1+r}\qquad (u\in\mathbb D).
+\end{equation}
+This rational change of squared radius identifies the two
+diagonals throughout the construction.
+
+Starting from the chosen unit, form the stages and their union
+\begin{equation}\label{eq:stages}
+     U_0=\{e\},\qquad U_{n+1}=\F(U_n),\qquad H=\bigcup_{n\ge0}U_n .
+\end{equation}
+The indices record successive applications of the rule. Below we
+recover their order by comparing collections with the indices hidden.
+
+For example, \(K(e,e)=8\). The matches of \(e\) form the sphere
+of squared radius \(1/2\). It contains a perpendicular pair
+\(u,v\), so \(L(u,v)=1\). The same step thus produces the new
+point \(8e\) and returns the unit \(e\).
+
+\begin{lemma}\label{lem:retention}
+Every nonempty \(U\) produces \(e\). The map \(\F\) is monotone
+under inclusion, and \(U_n\subseteq U_{n+1}\) for every \(n\).
+\end{lemma}
+\begin{proof}
+On any matched sphere choose two perpendicular vectors of its
+prescribed squared radius, using the zero pair for radius zero.
+Their partner value is \(1\). Both sets in \eqref{eq:F} grow
+under inclusion. Since \(U_0\subseteq\F(U_0)\), monotonicity gives
+the result by induction.
+\end{proof}
+
+\begin{corollary}[The reproduced unit]\label{cor:common-unit}
+The unit is the unique point produced by every nonempty collection.
+In particular
+\[
+                    \bigcap_{x\in P}\F(\{x\})=\{e\}.
+\]
+\end{corollary}
+\begin{proof}
+By \cref{lem:retention} the unit belongs to every such output.
+The blank matches only itself and \(\F(\{0\})=\{e\}\).
+\end{proof}
+
+This identifies the unit from the outputs. The argument works
+with any common positive integer in place of \(3\) in the two
+readings. The area comparison of \cref{sec:observation} selects
+the cubic. No term in \eqref{eq:F} inserts the input set into
+its successor. The inclusion in \cref{lem:retention} depends on
+the initial row and the measured outputs.
+
+\subsection{A new row at every stage}
+
+\begin{proposition}[The largest diagonal]\label{prop:peak}
+Each \(U_n\) has a unique point of largest squared radius.
+If that radius is \(r_n\), the largest point of \(U_{n+1}\) is
+\(d_ne\), where
+\begin{equation}\label{eq:peak}
+             r_0=1,\qquad d_n=(1+r_n)^3,\qquad
+             r_{n+1}=d_n^2>r_n .
+\end{equation}
+Both faces attain the point \(d_ne\).
+\end{proposition}
+\begin{proof}
+For \(a=\rho(x), b=\rho(y), p=h(x,y)\), expansion gives
+\begin{align}
+ (1+a)(1+b)-\abs{1+p}^2
+       &=\rho(x-y)+ab-\abs{p}^2,\label{eq:compact-defect}\\
+ \abs{1-p}^2-(1-a)(1-b)
+       &=(1-a)\rho(x-y)+\abs{a-p}^2 .\label{eq:ball-defect}
+\end{align}
+In the first line \(ab-\abs p^2=\abs{[x,y]}^2\). The first
+difference is nonnegative on the plane, the second on \(\mathbb D\),
+and equality in either domain requires \(x=y\).
+In particular \(1-p\ne0\) on \(\mathbb D\times\mathbb D\).
+
+Cubing the first comparison and taking the reciprocal cube in the
+second gives, for the appropriate inputs of each face,
+\[
+     \abs{K(x,y)}^2\le K(x,x)K(y,y),\qquad
+     \abs{L(u,v)}^2\le L(u,u)L(v,v).
+\]
+If a collection has largest squared radius \(r\), its largest
+compact diagonal is \(d=(1+r)^3\). Its matched inputs have the
+same largest partner diagonal by \eqref{eq:sphere}. Thus every
+new squared radius is at most \(d^2\). Equality forces equal inputs
+on the relevant face and then the output is \(d\) itself.
+Both faces realize it. Starting from the unit proves existence and
+uniqueness at each step. Finally \((1+r)^6>r\) for \(r\ge0\).
+\end{proof}
+
+The first maximum is \(8\). The next evaluation at that point
+distinguishes a reading in the unit column from a diagonal reading,
+\[
+           K(8e,e)=9^3=729,\qquad K(8e,8e)=65^3=274625 .
+\]
+Both belong to \(U_2\), but only the latter is its maximum.
+Repeated evaluation does not require a choice between these two
+ways of using an output.
+
+\subsection{The first three replacements}\label{sec:first-three}
+
+We now locate three events in the generated chain. The outputs
+\(-8\) and \(-1/8\) in \eqref{eq:opening} play different roles. One becomes a
+reached point. The other is a position at which the collection
+can be tested.
+
+\begin{lemma}[Prescribing a pairing]\label{lem:interpolate}
+Fix \(u\) with \(\rho(u)=s>0\). A vector \(v\) with
+\(\rho(v)=t\ge0\) and \(h(u,v)=c\) exists if and only if
+\(\abs c^2\le st\).
+\end{lemma}
+\begin{proof}
+Necessity follows from the determinant identity in
+\cref{prop:peak}. Take a unit \(f\perp u\). The vector
+\[
+       v=\frac{\bar c}{s}u+
+                    \sqrt{t-\frac{\abs c^2}{s}}\,f
+\]
+has the two prescribed values.
+\end{proof}
+
+For \(c\in F\) let \(M_c\) be multiplication by \(c\) on \(P\).
+Since \(M_c^*=M_{\bar c}\), this operator is skew-adjoint exactly
+when \(\bar c=-c\). For a collection \(U\), write
+\begin{equation}\label{eq:skew-pair}
+ \mathsf{Sk}(U)\iff
+ \exists\,a,b\in F\quad
+ ae,be\in U,\quad ab=1,\quad \bar a=-a,\quad \bar b=-b .
+\end{equation}
+
+\begin{theorem}[The first three replacements]\label{th:three}
+Each event first occurs at the indicated step and persists thereafter.
+\begin{center}
+\normalfont
+\begin{tabular}{@{}cl@{}}
+\toprule
+Step & Event\\
+\midrule
+\(1\) & The available columns distinguish every scalar row.\\
+\(2\) & The point \(-8e\) occurs and a reached row contacts \(-e/8\).\\
+\(3\) & The blank occurs.\\
+\bottomrule
+\end{tabular}
+\end{center}
+For every generated stage \(U\) we have
+\begin{equation}\label{eq:skew-cut}
+ U_2\subseteq U
+ \quad\Longleftrightarrow\quad -8e\in U
+ \quad\Longleftrightarrow\quad \mathsf{Sk}(U)
+ \quad\Longleftrightarrow\quad 0\in\F(U).
+\end{equation}
+For any witnesses in \eqref{eq:skew-pair}, both orders of the
+Hermitian pairing give \(-1\), and both compact readings are blank.
+The first stage containing such a pair is \(U_2\). The first
+stage containing its blank output is \(U_3\).
+\end{theorem}
+\begin{proof}
+At the initial stage the two scalar rows of \eqref{eq:opening}
+agree at every available column. The first replacement supplies
+\(8e\) and retains \(e\), so \cref{cor:probes} applies. The point
+\(-8e\) is absent from \(U_1\), since it would tie the unique
+maximum \(8e\).
+
+For the second replacement the two already available rows \(e,8e\)
+supply matched spheres of squared radii
+\[
+                        s=\tfrac12,\qquad m=\tfrac{64}{65}.
+\]
+Put
+\[
+ \zeta=\frac{1+i\sqrt3}{2},\qquad p=\frac{\zeta}{2},\qquad A=1-p.
+\]
+Then \(\zeta^3=-1\), \(\bar A=\zeta A\), \(\abs A^2=3/4\).
+Since \(3/4<m^2\), \cref{lem:interpolate} realizes the pairing
+\(A\) on the second sphere. Its partner value is
+\[
+                      (1-A)^{-3}=p^{-3}=-8 .
+\]
+Every generated row is scalar, and the unique scalar contacting
+\(-e/8\) is \(-8e\). This proves the assertion about the test as
+well. No membership of the test position in \(U_2\) is required.
+
+The same \(A\) provides two inputs for the third replacement.
+Fix \(u\) of squared radius \(s\). We can pair it with two vectors
+on the sphere of squared radius \(m\) to give respectively
+\(p\) and \(q=1-A^{-1}=-p/A\), since
+\[
+          \abs p^2=\tfrac14,\qquad \abs q^2=\frac{\abs p^2}{\abs A^2}=\tfrac13,\qquad
+                            sm=\tfrac{32}{65}>\tfrac13.
+\]
+The partner outputs are \(ae,be\in U_2\) with \(a=A^{-3}\)
+and \(b=A^3\). The same pair satisfies two identities,
+\begin{equation}\label{eq:two-products}
+       ab=1,\qquad h(ae,be)=a\bar b=(\bar A/A)^3=-1.
+\end{equation}
+Dividing the second identity by the first gives \(\bar b/b=-1\).
+Taking reciprocals gives \(\bar a=-a\) as well. Thus
+\(\mathsf{Sk}(U_2)\) holds.
+
+Conversely, for any pair in \eqref{eq:skew-pair}, the operator
+identities on the whole plane are
+\[
+  M_a^*=-M_a,\qquad M_b^*=-M_b,\qquad
+  M_a M_b=I,\qquad M_a M_b^*=M_b M_a^*=-I .
+\]
+The last product is self-adjoint. In particular \(a\bar b=b\bar a=-1\).
+The compact reading in either order is \((1-1)^3e=0\).
+Hence \(\mathsf{Sk}(U)\) implies \(0\in\F(U)\), and the pair just
+constructed gives \(0\in U_3\).
+
+It remains to exclude an earlier blank. The partner face cannot
+produce one on the matched open ball. Every first-stage value is
+\(B^{-3}\) with \(\abs{B-1}^2\le1/4\), by the first matched
+sphere and \cref{lem:interpolate}. This includes the compact value
+\(8\) by taking \(B=1/2\). In particular \(0\notin U_1\).
+A compact blank in \(U_2\) would give \(B,D\) in this disk with
+\(w=B\bar D\) satisfying \(w^3=-1\). Hence \(\abs w^2=1\) and
+\(w+\bar w\le1\), since either \(w=-1\) or \(w^2-w+1=0\).
+Writing \(r=\abs B^2>0\), we have \(\abs D^2=r^{-1}\) and
+\(r+r^{-1}-2=(r-1)^2/r\ge0\). Hence
+\(\abs{B-D}^2=r+r^{-1}-(w+\bar w)\ge1\).
+The parallelogram identity now gives
+\[
+ 1\le\abs{B-D}^2
+   =2\abs{B-1}^2+2\abs{D-1}^2-\abs{B+D-2}^2\le1 .
+\]
+Equality forces \(B+D=2\) and \(\abs{B-D}^2=1\). This is
+impossible, since
+\[
+     4=\abs{B+D}^2=\abs{B-D}^2+2(w+\bar w)\le3.
+\]
+By \cref{lem:retention}, a generated stage either lies in \(U_1\)
+or contains \(U_2\). In the first case its successor lies in \(U_2\)
+and so excludes the blank. In the second it contains \(-8e\) and
+the pair in \eqref{eq:two-products}. This proves
+\eqref{eq:skew-cut} and persistence of all three events.
+\end{proof}
+
+For the witnesses in \eqref{eq:two-products}, the first matched
+sphere already supplies \(ae\), since \(\abs p^2=1/4=s^2\).
+If \(be\) were also present in \(U_1\), their comparison would
+give a blank in \(U_2\).
+Thus \(be\) first appears in \(U_2\). The two multipliers need
+not themselves be quarter-turns. Here \(\abs b^2=27/64\), whereas
+the quarter-turn of \cref{rem:quarter} preserves squared radius.
+Its fourth power is the identity on vectors. The steps in
+\cref{th:three} count applications of \(\F\) to collections of rows.
+
+The last condition in \eqref{eq:skew-cut} is \(0\in\F(U)\).
+Replacing it by \(0\in U\) would shift the threshold by one
+step. Section~\ref{sec:finite-trace} gives a test for the earlier
+threshold using only incidences between inputs and outputs.
+
+\section{Order and recovery of the original datum}\label{sec:order}
+
+What remains of the sequence if the stage numbers are erased?
+There are two natural comparisons. One can ask which positions
+receive an affirmative answer. One can also replace both collections
+and compare what they produce. On the generated stages these
+comparisons recover exactly the same order.
+
+\subsection{Comparing answers}
+
+For a collection \(U\), write
+\[
+ \A(U)=\{t\in P:\exists x\in U,\quad Q(x,t)
+                            \ \text{or}\ (x=t=0)\}.
+\]
+The convention for two blanks permits the blank itself to be
+detected. This test can be expressed entirely in the tables.
+The condition \(x=0\) says \(K(x,x)=1\), and \(Q(x,t)\) says
+\(K(L(x,t),L(x,t))=1\). The position \(t\) where we test for
+an answer need not belong to \(U\). By contrast, a probe for
+separating scalar rows in \cref{th:three} had to be a column
+already available in \(U\).
+
+\begin{proposition}\label{prop:order}
+For any two generated stages \(U,V\),
+\begin{align}
+ U\subseteq V
+ &\quad\Longleftrightarrow\quad \A(U)\subseteq\A(V)
+ \quad\Longleftrightarrow\quad \F(U)\subseteq\F(V),
+ \label{eq:weak}\\
+ V\setminus U\ne\varnothing
+ &\quad\Longleftrightarrow\quad \F(U)\subseteq V
+ \quad\Longleftrightarrow\quad \A(V)\setminus\A(U)\ne\varnothing.
+ \label{eq:strict}
+\end{align}
+In both comparisons of answers it suffices to test positions
+which occur as outputs somewhere in the full tables.
+\end{proposition}
+\begin{proof}
+All reached rows lie on \(Fe\). For \(c\ne0\) the position
+\(t_c=\bar c^{-1}e\) contacts exactly one scalar row, namely \(ce\).
+For \(c=0\) take \(t_0=0\). Thus \(ce\in U\) if and only if
+\(t_c\in\A(U)\).
+
+If \(ce\) is an output, its scalar coefficient is a cube, including
+when \(c=0\). The initial unit is also a cube. For \(c=b^3\ne0\)
+the test coefficient is \((1/\bar b)^3\), which occurs in the
+compact column at \(e\) by taking first argument
+\((1/\bar b-1)e\). The blank occurs at \((-e,e)\).
+Hence tests at output positions already reflect inclusion.
+
+By \cref{lem:retention,prop:peak} the stages form a strict chain,
+and their successors form the same chain with its first member
+removed. In particular two distinct stages have distinct successors.
+A stage \(V\) either lies in \(U\) or contains its whole successor.
+In the latter case the fresh maximum of \(\F(U)\) belongs to
+\(V\setminus U\) and its test succeeds only on the later side.
+This proves both equivalences.
+\end{proof}
+
+It follows that \(\F(U)\) is the least generated collection giving
+a new answer beyond \(U\). More generally, let \(x\) occur in
+\(\F(V)\setminus V\) and let \(t\) be a test whose unique scalar
+mate is \(x\). The same argument gives the threshold
+\begin{equation}\label{eq:threshold}
+           t\in\A(U)\quad\Longleftrightarrow\quad x\in U
+                      \quad\Longleftrightarrow\quad \F(V)\subseteq U .
+\end{equation}
+In particular the exceptional partner value of \eqref{eq:opening}
+gives the exact comparison
+\[
+          -e/8\in\A(U)\quad\Longleftrightarrow\quad
+          -8e\in U\quad\Longleftrightarrow\quad U_2\subseteq U .
+\]
+A positive answer places \(U\) at or beyond the second replacement.
+It leaves open how far beyond it the collection lies.
+
+\subsection{Which symmetries survive?}
+
+A global symmetry of the compact table is a bijection \(g\) of
+the row space satisfying
+\begin{equation}\label{eq:isometry}
+                  K(gx,gy)=K(x,y)\qquad(x,y\in P).
+\end{equation}
+The output label is held fixed. Define a symmetry of \(L\) in
+the same way. With multiple names the corresponding action may be
+a relation which is total, onto and insensitive to the choice of
+representatives. On rows it gives a bijection. Indeed two possible
+images of a point have the same entries against every target by
+surjectivity. In particular they have the same signed contact row,
+which separates points. The same argument applies to preimages.
+
+\begin{proposition}\label{prop:symmetry}
+The global symmetry groups of \(K\) and \(L\) coincide with the
+unitary group of \(h\). For \(g\) in this group and any generated
+stage \(U\), the following conditions are equivalent.
+\begin{equation}\label{eq:stabilizer}
+     gU\subseteq U
+     \quad\Longleftrightarrow\quad ge=e
+     \quad\Longleftrightarrow\quad
+                      gx=x\quad\text{for all }x\in H .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Preserving either table preserves its zero level, since \eqref{eq:isometry}
+and its partner version keep all output values fixed. By
+\cref{lem:negative}, the corresponding signed contact relation
+determines addition. Hence \(g\) is additive. For fixed \(x,y\)
+and every positive integer \(n\), use the table at \(nx,y\).
+After undoing \(\inv\) on the partner side, we obtain
+\[
+       (1+\delta n h(gx,gy))^3=(1+\delta n h(x,y))^3,
+\]
+where \(\delta=1\) for \(K\) and \(-1\) for \(L\).
+The field has characteristic zero. Equality of the linear
+coefficients gives \(h(gx,gy)=h(x,y)\). Testing against every
+\(gy\) now gives \(g(cx)=c\,gx\). Conversely a unitary map
+preserves both readings.
+
+If \(gU\subseteq U\), preservation of squared radius fixes the
+unique maximum of \(U\). It is a nonzero multiple of \(e\), so
+linearity gives \(ge=e\). Fixing \(e\) fixes all of \(Fe\), which
+contains \(H\). The last condition implies the first.
+\end{proof}
+
+The stabilizer is therefore the same at every stage. It acts
+trivially on the scalar line and may act on its perpendicular.
+The qualification \emph{global} matters. An arbitrary permutation
+of a fragment of a table has no prescribed extension to its other
+entries.
+
+\subsection{The union of the stages}
+
+Every output of \(\F(U)\) uses at most two source rows in \(U\).
+For a matched comparison choose one compact source for each of
+its two inputs. Thus
+\begin{equation}\label{eq:locality}
+                \F(U)=\bigcup_{x,y\in U}\F(\{x,y\}).
+\end{equation}
+In particular \(\F(H)=H\). Indeed any two reached inputs occur
+together in some stage, and the unit itself is reproduced.
+If \(B\ne\varnothing\) and \(\F(B)\subseteq B\), then \(e\in B\)
+by \cref{lem:retention}. Induction now gives \(H\subseteq B\).
+Thus \(H\) is the least nonempty collection closed under replacement.
+
+One can also begin at the blank and explicitly retain the old rows.
+Put \(R_0=\{0\}\), \(R_{n+1}=R_n\cup\F(R_n)\).
+For nonempty \(U\) we have \(\F(U\cup\{0\})=\F(U)\), because the
+additional matched input is zero and all comparisons involving
+zero yield the unit. Since \(\F(\{0\})=\{e\}\), induction gives
+\(R_{n+1}=U_n\cup\{0\}\). The blank occurs in \(U_3\), so the
+two procedures have the same union.
+
+\subsection{Recovering the marks from the outputs}\label{sec:trace}
+
+For every original unordered pair keep only its reached outputs.
+Erase the face labels, retaining the identity of each position
+across its uses as input and output.
+
+\begin{theorem}[Order and recovery]\label{th:history}
+The stages \(U_n\) increase strictly in the order given by inclusion
+of their answer sets \(\A(U_n)\). A global symmetry of either table
+carries a stage into itself exactly when it fixes every reached row.
+With \(x,y\) ranging over all original positions, the trace
+\begin{equation}\label{eq:trace-intro}
+        T(x,y,z)\quad\Longleftrightarrow\quad
+            z\in H\cap\F(\{x,y\})
+\end{equation}
+determines \(Q,K,L\) up to equality of rows.
+\end{theorem}
+
+Write \(T_{xy}=\{z:T(x,y,z)\}\) for the set of retained outputs.
+Equivalently \(z\in T_{xy}\) means \(z\in H\) and \(z\in\F(U)\)
+for every \(U\) containing \(x,y\). This follows by taking the
+smallest such \(U\) and using monotonicity. By \eqref{eq:locality},
+\begin{equation}\label{eq:support}
+      H=\bigcup_{x,y\in P}T_{xy},\qquad
+      H\cap\F(U)=\bigcup_{x,y\in U}T_{xy}.
+\end{equation}
+For a generated stage the latter union is its entire successor.
+
+\begin{proof}[Proof of \cref{th:history}]
+The order and symmetry assertions were proved in
+\cref{prop:peak,prop:order,prop:symmetry}. It remains to reconstruct
+the original relation and the two tables from \(T\) alone.
+
+\smallskip
+\noindent\emph{The unit.}
+By \cref{lem:retention} the unit occurs over every singleton.
+The singleton at the blank produces only the unit, so
+\[
+                       \bigcap_{a\in P}T_{aa}=\{e\}.
+\]
+This formula recognizes \(e\) before we have located the blank.
+
+\smallskip
+\noindent\emph{The blank.}
+Recover \(H\) as the output support in \eqref{eq:support}. Then
+\[
+                   \{b\in H:T_{bb}\subseteq\{e\}\}=\{0\}.
+\]
+Indeed the blank is reached. If \(b\) is reached, then \(K(b,b)\)
+is also reached and belongs to \(T_{bb}\). The only solution of
+\((1+\rho(b))^3=1\) is \(b=0\). The support restriction on \(b\)
+is used in this argument. Section~\ref{sec:finite-trace} gives a
+test that recognizes the blank among all inputs even before it
+occurs as an output.
+
+\smallskip
+\noindent\emph{Contact.}
+Having found the blank, ask which pairs produce it. The compact
+diagonal is positive. By \eqref{eq:ball-defect} no two matched
+inputs on the partner face give a blank. The only remaining
+possibility is a compact cross entry, and therefore
+\begin{equation}\label{eq:blank-contact}
+                 0\in T_{xy}\quad\Longleftrightarrow\quad
+                                 h(x,y)=-1 .
+\end{equation}
+Reversing \(x,y\) does not change this condition.
+By \cref{lem:negative} the negative level determines the opposite
+of each row and hence the positive level \(Q\).
+
+\smallskip
+\noindent\emph{The two tables.}
+Use the recovered \(Q\) and \(e\) in \eqref{eq:value} and
+\cref{th:selection}. This gives both original graphs, with the
+original scale, at every pair of inputs. The recovered relation
+satisfies the same two return laws since it agrees entry by entry
+with \(Q\).
+
+For repeated names the singleton intersections identify whole
+classes. In fact \(x\sim y\) if and only if \(T_{xu}=T_{yu}\)
+for every \(u\). One implication follows from the construction,
+and the other from \eqref{eq:blank-contact} because the negative
+level separates the rows. All the preceding operations therefore
+descend to the classes identifiable from \(T\) itself.
+\end{proof}
+
+\subsection{The difference between one row and a stage}
+
+The two reached rows \(8e\) and \(-8e\) have different first
+occurrences. Yet
+\begin{equation}\label{eq:singleton}
+                   \F(\{8e\})=\F(\{-8e\}).
+\end{equation}
+Their squared radii agree, so they have the same compact diagonal
+and the same matched sphere. Even the two singleton traces agree.
+Now put \(\ell=-e/8\). At the pair \((8e,\ell)\) the compact face
+gives the blank. At \((-8e,\ell)\) the two raw readings are
+\((8,0)\), but the blank is on the partner face. The matched rule
+takes partner comparisons inside the ball, where this blank cannot
+occur. Consequently
+\[
+                    0\in T_{8e,\ell},\qquad 0\notin T_{-8e,\ell}.
+\]
+A second input distinguishes two positions whose separate outputs
+agree. And by \eqref{eq:weak} two different whole stages cannot
+have the same successor. These are three precise senses in which
+the retention of information depends on what one observes.
+
+The range of the inputs in \eqref{eq:trace-intro} is essential to
+the scope of the reconstruction. With \(x,y\) confined to \(H\)
+the same argument still recognizes the blank and the compact
+contact relation on \(H\). A list of stages by itself omits the
+incidences with arbitrary positions used above.
+
+\section{Two-step reconstruction and uniqueness}\label{sec:finite-trace}
+
+The blank first occurs at step three. Could the other outputs
+already determine contact at step two? Keep the input domain of
+\eqref{eq:trace-intro} fixed and restrict the outputs to \(U_n\).
+Write
+\begin{equation}\label{eq:finite-trace}
+          T^{(n)}_{xy}=U_n\cap\F(\{x,y\})\qquad(x,y\in P).
+\end{equation}
+Thus one may ask whether a reached point would be produced by
+any given pair, even a pair never used to produce \(U_n\).
+The number \(n\) counts replacements. The record still ranges over
+all original input pairs, an infinite set. We recognize a position
+across its uses as input and output, without knowing its coordinates
+or the numerical value of a reading. By recovery we mean reconstruction
+on the given positions, up to identification of equal rows.
+In particular every permutation preserving the record must preserve
+the recovered relation.
+
+\begin{theorem}[Two thresholds for recovery]\label{th:finite-trace}
+With all original inputs available, the record \eqref{eq:finite-trace}
+determines \(Q\), the unit row and the two tables of
+\cref{th:selection} precisely for \(n\ge2\). The test for contact
+through the blank in \cref{sec:trace} succeeds precisely for
+\(n\ge3\).
+
+For \(U=U_n\) the following condition is equivalent to each of
+the conditions in \eqref{eq:skew-cut}.
+\begin{equation}\label{eq:pair-only}
+  \exists\,k,x,y\qquad k\in T^{(n)}_{xy}
+           \quad\text{and}\quad k\notin T^{(n)}_{aa}
+                          \ \text{for every }a .
+\end{equation}
+For any such \(k\), the binary relation \(k\in T^{(n)}_{xy}\)
+alone determines \(Q\) up to equality of rows.
+\end{theorem}
+
+\subsection{What a singleton records}
+
+Write \(D_x=\F(\{x\})\) and \(s_x=\rho(x)/(1+\rho(x))\).
+The matched sphere at \(x\) gives the entire set
+\begin{equation}\label{eq:singleton-disk}
+              D_x=\{(1-p)^{-3}e:\abs p^2\le s_x^2\}.
+\end{equation}
+Indeed \cref{lem:interpolate} gives every pairing in this disk
+when \(s_x>0\). For \(s_x=0\) the only pairing is zero.
+The compact diagonal is already present at \(p=s_x\).
+In particular the sets \(D_x\) are nested in order of squared radius.
+
+A pairing between the two matched spheres at \(x,y\) satisfies
+\(\abs p^2\le s_xs_y\le\max(s_x^2,s_y^2)\). It therefore occurs
+on the larger sphere alone. This proves the identity
+\begin{equation}\label{eq:two-singletons}
+       \F(\{x,y\})=D_x\cup D_y\cup\{K(x,y),K(y,x)\}.
+\end{equation}
+It explains how to isolate a compact comparison even though the
+record does not tell us which face produced an output.
+
+\paragraph{The unit and the blank.}
+Let \(C_n=\bigcap_a T^{(n)}_{aa}\). For every \(n\) we have
+\(C_n=\{e\}\), since all singletons produce \(e\) and \(D_0=\{e\}\).
+At \(n=0\) every pair has just this one retained output because
+\(U_0=\{e\}\). At \(n=1\) the first replacement has reproduced \(e\)
+alongside new outputs, including \(8e\). For \(n\ge1\) we also have
+\[
+                     T^{(n)}_{bb}=C_n\quad\Longleftrightarrow\quad b=0 .
+\]
+In fact, if \(b\ne0\), the smaller of \(D_b,D_e\) contains its
+own nonunit diagonal. That point lies in \(D_b\cap U_1\) since
+\(D_e=U_1\). This detects the blank among the inputs as early
+as step one.
+
+The test in \cref{sec:trace} also requires the blank to occur
+over the pair under examination. In terms of the record alone, put
+\[
+    B_n(x,y)\quad\Longleftrightarrow\quad
+    \exists b\in T^{(n)}_{xy}\quad T^{(n)}_{bb}=C_n .
+\]
+At step zero all fibres consist of the unit. At the next two steps
+the blank can be recognized but cannot be returned. Thereafter it
+occurs exactly when one of the two compact cross entries vanishes.
+Combining \cref{th:three} with \eqref{eq:two-singletons} gives
+\begin{equation}\label{eq:blank-cut}
+   \{(x,y):B_n(x,y)\}=
+   \begin{cases}
+       P\times P, & n=0,\\
+       \varnothing, & n=1,2,\\
+       \{(x,y):h(x,y)=-1\}, & n\ge3 .
+   \end{cases}
+\end{equation}
+The last relation determines \(Q\) by \cref{lem:negative}.
+In the first two cases \(B_n\) is constant, whereas \(Q(e,e)\)
+holds and \(Q(0,e)\) fails.
+
+\paragraph{Why one replacement is insufficient.}
+Take a unit \(f\perp e\) and set \(x=f+e,\ y=f-e\).
+Both have squared radius two. For any \(a\) with \(\rho(a)\ge1\),
+\eqref{eq:singleton-disk} gives \(D_a\supseteq D_e=U_1\), whence
+\(T^{(1)}_{at}=U_1\) for every \(t\). Interchanging \(x\) and \(y\)
+therefore preserves all the first-stage incidences. It fixes
+every output, since \(x,y\notin Fe\). Yet \(Q(x,e)\) holds and
+\(Q(y,e)\) fails. If \(\sigma\) denotes the interchange on \(P\),
+the two maps \(\pi\) and \(\sigma\circ\pi\) in \cref{th:reconstruction}
+therefore give the same record on the original positions and
+different marks. This argument works even when the two rows
+have different numbers of names. The same interchange works
+at step zero.
+
+The separating columns in \cref{th:three} compare both full readings on scalar
+rows. Here we are asking for contact on the whole plane from a
+restricted set of outputs.
+
+This also settles the question about the input domain. The
+permutation fixes \(H\) pointwise since \(H\subseteq Fe\).
+If only triples with all three positions in \(H\) are kept, it
+preserves even the entire history on those positions. Thus
+contact on the original positions outside \(H\) cannot in general
+be recovered from such triples. The compact level \(h=-1\)
+on \(H\times H\) remains visible by \eqref{eq:blank-contact}.
+
+\subsection{An output that requires two inputs}\label{sec:pair-only}
+
+Every label retained at step zero or one already occurs over the
+singleton \(e\). To prove \eqref{eq:pair-only} at step two, put
+\[
+ B=\frac{7+i\sqrt{15}}8,\qquad
+ u=B^3,\qquad v=\bar B^3 .
+\]
+We have \(B\bar B=1\) and \(\abs{1-B}^2=1/4\).
+Since \(u=\bar B^{-3}\) and \(v=B^{-3}\),
+\eqref{eq:singleton-disk} puts \(ue,ve\) in \(U_1\).
+The compact value at this pair is \(\kappa e\in U_2\), where
+\[
+ \kappa=(1+u\bar v)^3,\qquad 1+u\bar v=u(u+v),\qquad
+ u+v=\left(\frac74\right)^3-3\left(\frac74\right)=\frac7{64}.
+\]
+It follows that \(\abs\kappa=(7/64)^3<1/8\). Every point of
+\(D_a\) has coefficient of modulus greater than \(1/8\), since
+\(\abs p\le s_a<1\) implies \(\abs{1-p}<2\).
+Thus \(\kappa e\) occurs over a pair and over no singleton.
+It retains this property at every later step. This proves the
+equivalence of \eqref{eq:pair-only} with \eqref{eq:skew-cut}.
+Here \(ue,ve\) belong to \(U_1\) and give a nonzero output in
+\(U_2\). The reciprocal pair in \eqref{eq:two-products} first
+occurs together in \(U_2\) and gives zero in \(U_3\).
+
+\subsection{Recovering contact from a single output}\label{sec:one-output}
+
+Suppose that a pair \((x,y)\) can be tested only for membership
+of its pairing in a finite set of levels. What information about
+the individual levels survives? A related question for a single
+level was studied by Li, Plevnik and \v Semrl~\cite[Lemma~2.1]{lps}.
+For a finite-dimensional real vector space of dimension at least
+two and its dual, they show that bijections preserving
+\(f(x)=c\ne0\) in both directions preserve the whole pairing.
+Here we are given a relation on positions. Even the set of
+levels used to form it may be unknown.
+
+\begin{lemma}[Recovery from finitely many levels]\label{lem:finite-levels}
+Let \(\pi:X\to F^2\) be a surjection as in \cref{th:reconstruction}.
+For a finite nonempty set \(W\subset F^\times\), put \(N=\#W\) and
+\[
+                R(x,y)\quad\Longleftrightarrow\quad
+                h(\pi x,\pi y)\in W .
+\]
+\begin{enumerate}
+\item For each \(b\) with nonempty row the relation \(R\) determines
+\(\ell_b=\pi^{-1}(F\pi b)\). The positions in \(R_x\cap\ell_b\)
+have at most \(N\) distinct \(R\)-rows.
+\item If \(\sum_{w\in W}w=-N\), the distinct \(R\)-rows are in
+bijection with the points of the plane via \(\pi\). Every nonempty
+intersection in the first part has exactly \(N\) distinct rows,
+and \(R\) alone determines the relation \(Q(x,y)\) of
+\eqref{eq:plane}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Lines before identifying points.}
+A row is empty exactly when its position represents zero.
+For \(R_b\ne\varnothing\), apply the test
+\begin{equation}\label{eq:double-disjoint}
+ x\in\ell_b\quad\Longleftrightarrow\quad
+ \exists t\ \bigl(R_t\ne\varnothing\ \land\
+ R_t\cap(R_b\cup R_x)=\varnothing\bigr).
+\end{equation}
+Independent vectors have a common \(R\)-neighbour since we can
+prescribe a member of \(W\) as both pairings. Thus the vector
+\(\pi t\) of a witness is nonzero and parallel to \(\pi b\), and
+also to \(\pi x\) if \(\pi x\ne0\). Conversely, if
+\(\pi x=d\pi b\), choose \(t\) with \(\pi t=r\pi b\) for some
+nonzero \(r\) outside the finite set
+\[
+         (W/W)\cup d(W/W),\qquad W/W=\{u/v:u,v\in W\}.
+\]
+Such an \(r\) exists since \(F\) is infinite. A common neighbour
+with \(b\) would put \(r\) in \(W/W\), and one with \(x\) would put
+\(r\) in \(d(W/W)\). This proves the line test.
+
+For \(a=h(\pi x,\pi b)\) we now have
+\begin{equation}\label{eq:axis-fibre}
+ \pi(R_x\cap\ell_b)=
+ \begin{cases}
+    \varnothing,&a=0,\\
+    \{\overline{w/a}\,\pi b:w\in W\},&a\ne0 .
+ \end{cases}
+\end{equation}
+Indeed \(h(\pi x,\lambda\pi b)=\bar\lambda a\).
+Names of the same point give the same \(R\)-row, which proves
+the upper bound without any assumption on the mean of \(W\).
+
+\smallskip
+\noindent\emph{Identifying points.}
+Now suppose the mean of \(W\) is \(-1\). Summing over a
+permutation of \(W\) gives
+\begin{equation}\label{eq:trivial-stabilizer}
+ dW=W\quad\Longrightarrow\quad -dN=-N\quad\Longrightarrow\quad d=1 .
+\end{equation}
+For independent \(\pi x,\pi y\), prescribing a member of \(W\)
+and zero as the two pairings distinguishes their rows.
+If \(\pi y=d\pi x\) with both vectors nonzero, equality of rows
+implies \(dW=W\) by surjectivity of \(h(\pi x,\cdot)\).
+Thus equality of \(R\)-rows is precisely equality under \(\pi\).
+The \(N\) distinct vectors in the second line of \eqref{eq:axis-fibre}
+now give \(N\) distinct rows.
+
+\smallskip
+\noindent\emph{Agreement and addition.}
+Pass to the row classes and write \(x\) for the point \(\pi x\).
+For \(b\ne0\), two restrictions to \(\ell_b\) agree exactly when
+the pairings against \(b\) agree. Indeed two nonempty restrictions
+in \eqref{eq:axis-fibre} can coincide only if the ratio of the two
+pairings preserves \(W\), hence equals one by \eqref{eq:trivial-stabilizer}. Thus from \(R\) we have
+recovered the axes, silence and directional agreement of
+\cref{sec:datum}. In \eqref{eq:projection} allow every live point
+as target direction. This gives the same arrows as using units,
+since the target enters only through its line and each line
+contains a unit. By \cref{lem:difference} the generated equivalence
+is equality of differences. We can therefore add points by
+\[
+                       x+y=z\quad\Longleftrightarrow\quad
+                            (z,x)\simeq(y,0).
+\]
+
+\smallskip
+\noindent\emph{The contact level.}
+For \(y\ne0\) form \(S=R_x\cap\ell_y\) on the quotient, counting
+each point once. The test uses only the addition just recovered.
+\begin{equation}\label{eq:sum-contact}
+ Q(x,y)\quad\Longleftrightarrow\quad
+ S\ne\varnothing\quad\text{and}\quad
+             \sum_{z\in S}z=-(\#S)y .
+\end{equation}
+For \(a=h(x,y)\ne0\), \eqref{eq:axis-fibre} and the mean of \(W\)
+give
+\[
+                \#S=N,\qquad \sum_{z\in S}z=-\frac{N}{\bar a}\,y .
+\]
+Since \(N\ne0\) in \(F\) and \(y\ne0\), the proposed equality
+holds precisely for \(a=1\). If \(a=0\) the set is empty, and
+if \(y=0\) there is no contact.
+\end{proof}
+
+\begin{proof}[Completion of the proof of \cref{th:finite-trace}]
+Fix any output \(k\) satisfying \eqref{eq:pair-only} and put
+\(R(x,y)\) if \(k\in T^{(n)}_{xy}\). To verify the hypotheses
+of \cref{lem:finite-levels}, work first on the plane and write \(k=ce\).
+By \eqref{eq:two-singletons} only the compact cross entries can
+produce \(k\). Thus
+\begin{equation}\label{eq:pairing-set}
+ R(x,y)\quad\Longleftrightarrow\quad h(x,y)\in W,\qquad
+ W=\{w\in F:(1+w)^3\in\{c,\bar c\}\}.
+\end{equation}
+We have \(c\ne1\), so \(0\notin W\). With \(N=\#W\) one has
+\begin{equation}\label{eq:root-sum}
+             N\in\{1,3,6\},\qquad \sum_{w\in W}w=-N .
+\end{equation}
+For \(c=0\) the set is \(\{-1\}\). Otherwise an actual occurrence
+of \(k\) supplies a cube root \(t\) of \(c\). If \(\omega\) is a
+primitive cube root of unity, the three values
+\(\omega^jt-1\), \(j=0,1,2\), have sum \(-3\). Such an \(\omega\)
+exists since \(\sqrt3\in E\). Conjugation supplies the other
+triple, which is identical or disjoint according as \(c=\bar c\)
+or \(c\ne\bar c\). In particular no general extraction of cube
+roots is needed.
+
+By \cref{lem:finite-levels}, the positions of this one output
+recover the point classes and \(Q\), even when a row has several
+names. The test \eqref{eq:sum-contact} uses neither \(c\) nor \(W\).
+Every qualifying \(k\) gives the same test for \(Q\). Thus we
+may quantify over such outputs without choosing one by its
+coordinates. The common singleton output gives \(e\).
+Applying \cref{th:selection} at that unit recovers the prescribed
+ordered tables.
+\end{proof}
+
+The order of the arguments in the last step comes from
+\cref{sec:observation}. Transposing both tables leaves the
+diagonals unchanged and permutes the ordered pairs within each
+of the two sets in \eqref{eq:F}. It therefore preserves every record
+\eqref{eq:finite-trace}. For example the two orders at \(ie,e\)
+give the distinct compact coefficients \(-2+2i\) and \(-2-2i\).
+This is why the reconstruction first identifies the symmetric
+contact relation and then applies the specified observation.
+
+\subsection{Uniqueness on the original positions}\label{sec:uniqueness}
+
+We compare records on the same set \(X\) of names, even if the
+two presentations initially identify different names. Pull the
+record on the plane back along \(\pi\) in all three positions.
+\begin{equation}\label{eq:pullback-record}
+ T_X^{(n)}(x,y,z)\quad\Longleftrightarrow\quad
+       \pi z\in T^{(n)}_{\pi x,\pi y}\qquad(x,y,z\in X).
+\end{equation}
+Use \(\pi'\) for the second presentation and the same convention
+for \(T\). Thus equality of records means equality on \(X^3\).
+When writing \(T^{(n)}_{xy}\) for names \(x,y\), we mean the set
+of names \(z\) satisfying \eqref{eq:pullback-record}.
+
+\begin{theorem}[Uniqueness on the given positions]\label{th:same-record}
+For two return data on the same set \(X\), use the observation of
+\cref{sec:observation} and the replacement of \cref{sec:iteration}
+in both constructions. The following are equivalent.
+\begin{enumerate}
+\item The contact relations agree and the units have the same row.
+\item The ordered kernel graphs agree entry by entry.
+\item The records \(T^{(2)}\) agree.
+\item The records \(T\) agree.
+\end{enumerate}
+In any of these cases the matches \(M(U)\) and the replacements
+\(\F(U)\) agree for every collection of rows \(U\).
+\end{theorem}
+\begin{proof}
+Fix \(Q\) and the unit row. By \cref{prop:change} just one family
+\(Z\) passes transport, exchange, neutrality and calibration
+together. The cycle partner of \(x\) is \(-x\).
+By \cref{lem:area} the column action
+and its reading are then fixed, including at singular cells.
+This proves the second assertion from the first.
+Conversely either graph recovers \(Q\) and the unit row by
+\cref{th:selection}. Thus the ball and both diagonals agree.
+Taking the inverse image of the compact diagonal values under
+the partner diagonal gives
+\[
+ M(U)=\{u\in\mathbb D:L(u,u)\in\{K(x,x):x\in U\}\}.
+\]
+Now \eqref{eq:F} fixes every replacement, hence both records.
+Finally \cref{th:finite-trace} recovers the first assertion from
+the third, and \cref{sec:trace} recovers it from the fourth.
+All these identifications respect repeated names.
+\end{proof}
+
+For example, the powers \(9,-9\) preserve the two zero sets and
+give the same change of radius in \eqref{eq:sphere}. At \(e,e\),
+however, the columns of \(B_{ee}\) in the basis \(e,f\) are
+\(4e,2f\). Their area gives \(8e\), whereas the ninth power gives
+\(512e\). At \(-e,e\) the return coefficients are respectively
+\(1/8\) and \(1/512\). Even the unordered record distinguishes
+the first maxima. Transposition presents the opposite difficulty.
+It preserves the unordered record but fails the directed reading
+at \(ie,e\) computed at the end of \cref{sec:one-output}.
+
+In particular, showing that another procedure can reconstruct
+its own tables from its own record leaves a comparison to be
+made. Does it pass the same ordered observation, or does it
+account for the same incidences? We next test the latter
+possibility with both exponents and both scales free.
+
+\subsection{Determining both powers and scales from the record}
+
+We dispense with the area test for the competing pair. The
+occurrences of a single output first identify the common geometry.
+The singleton records then determine the normalizations and the
+two exponents.
+
+\begin{theorem}[Powers and scales]\label{th:power-record}
+Allow a second return datum on \(X\), with its own form \(h'\)
+and unit \(e'\). Use the two scalar readings
+\[
+ K'=\alpha(1+h')^m,\qquad
+ L'=\beta\inv\big((1-h')^n\big),
+ \qquad \alpha,\beta>0,\quad m,n\in\mathbb Z_{>0},
+\]
+with scales in its ordered field and outputs represented on
+\(F'e'\). Use all equal diagonals in the open ball as in
+\eqref{eq:match}, and form the second record by \eqref{eq:finite-trace}.
+If this record equals \(T^{(2)}\), then \(Q'=Q\), the unit rows
+agree, and
+\[
+                    \alpha=\beta=1,\qquad m=n=3 .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Recovering the marks.}
+Let \(\pi,\pi'\) be the maps from \(X\) to the two planes.
+Take any name \(k\in X\) with \(\pi(k)=\kappa e\) for the
+nonzero output constructed in \cref{sec:pair-only}.
+The relation \(R(x,y)\iff k\in T^{(2)}_{xy}\) is the same
+in both records. The label \(k\) occurs over no singleton.
+In the second construction each set of matches is empty or a
+whole sphere, since the partner diagonal is strictly increasing
+in squared radius. A pairing between two such spheres already
+occurs on the larger sphere by \cref{lem:interpolate}, with the
+zero case immediate. Thus \(k\) must again come from a compact
+cross entry. Writing \(\pi'(k)=c'e'\) in the second plane gives
+\[
+ R(x,y)\ \Longleftrightarrow\ h'(\pi'x,\pi'y)\in W',\qquad
+ W'=\{w\in F':\alpha(1+w)^m\in\{c',\overline{c'}\}\}.
+\]
+This set is finite and nonempty. It omits zero, since otherwise
+the compact diagonal at the second blank would produce \(k\).
+
+Choose \(x,b\) with \(R(x,b)\). By part~1 of
+\cref{lem:finite-levels}, the test \eqref{eq:double-disjoint}
+gives the same set \(\ell_b\) of names in both presentations.
+Count distinct \(R\)-rows among the names in \(R_x\cap\ell_b\).
+In the first presentation, \(\kappa\ne0\), so \eqref{eq:root-sum}
+and part~2 of the lemma give three or six rows. In the second,
+part~1 gives at most \(\#W'\) rows. Hence \(\#W'\ge3\), without
+having identified the point classes of the two planes.
+
+The elements of \(1+W'\) have at most two distinct \(m\)-th powers,
+so two different elements have the same power. Both are nonzero.
+Multiplication by their ratio
+\(\zeta\ne1\) permutes \(1+W'\), so the sum of that set is zero.
+Consequently
+\[
+                      \sum_{w\in W'}w=-\#W'.
+\]
+Part~2 of \cref{lem:finite-levels} now applies to \(W'\).
+Both presentations identify points by equality of \(R\)-rows,
+and the same test \eqref{eq:sum-contact} recovers the contacts
+in both. Thus \(Q'=Q\). We identify scalars by their action on
+the common rows as in \cref{sec:converse}. This identifies
+conjugation and the order, since the positive elements of the
+fixed field are precisely its nonzero squares.
+
+\smallskip
+\noindent\emph{The unit and the compact scale.}
+Write \(D'_x=\F'(\{x\})\). For an input with matched squared
+radius \(s\), interpolation gives
+\begin{equation}\label{eq:other-disk}
+ D'_x=\{\beta(1-p)^{-n}e':\abs p\le s\}.
+\end{equation}
+The compact diagonal occurs at \(p=s\). Without a match only
+the compact diagonal occurs. In either case \(D'_x\) depends
+only on \(\rho(x)\), and its unique point of largest modulus
+is \(\alpha(1+\rho(x))^m e'\), since \(\abs{1-p}\ge1-s\)
+with equality only at \(p=s\).
+
+Both \(e\) and \(e'\) are units for the recovered form. Thus
+\(D'_e=D'_{e'}=U'_1\). The common record over \(e,e\) contains
+\(e\), so \(e\in U'_1\). Consequently \(U'_2\) contains
+\(D'_e=U'_1\), and the record over this singleton gives
+\[
+              U'_1=T'^{(2)}_{ee}=T^{(2)}_{ee}=U_1 .
+\]
+Comparison of the unique largest points gives
+\(\alpha 2^m e'=8e\). Positivity and unit length give
+\(e'=e\) and \(\alpha 2^m=8\).
+The record at the blank is \(\{e\}\). If the blank has no match,
+this forces \(\alpha=1\) directly. Otherwise its matched sphere
+has smaller radius than the one at \(e\), which exists since
+\(U'_1\) has more than one point. Thus \(D'_0\subseteq U'_1\)
+by \eqref{eq:other-disk}. In particular \(\alpha e\) occurs in
+the blank singleton record, giving \(\alpha=1\) again. Hence \(m=3\).
+
+\smallskip
+\noindent\emph{The partner scale.}
+Every nonzero \(x\) must have a match. Its singleton record
+contains \(e\), whereas its compact diagonal exceeds one.
+Perpendicular points of the matched sphere give \(\beta e\)
+(use the zero pair at radius zero). In particular
+\(\beta e\in D'_e\subseteq U'_2\), so
+\[
+              \beta e\in T^{(2)}_{xx}\subseteq D_x
+                       \qquad(x\ne0).
+\]
+By \eqref{eq:singleton-disk} the finite set of roots of
+\((1-p)^3=\beta^{-1}\) thus meets every disk
+\(\abs p\le\rho(x)/(1+\rho(x))\) for \(x\ne0\).
+Every positive squared radius occurs. If all these roots were
+nonzero, a radius below their least modulus would give a
+contradiction. Thus \(p=0\) is a root and \(\beta=1\).
+
+\smallskip
+\noindent\emph{The partner power.}
+Let \(s\) be the second construction's matched squared radius
+at \(e\). The largest and smallest moduli in \eqref{eq:other-disk}
+occur at \(p=s,-s\). In \(U_1\) they are \(8\) and \(8/27\).
+Writing \(a=1-s,\ b=1+s\) gives
+\[
+       a+b=2,\qquad a^n=(1/2)^3,\qquad b^n=(3/2)^3 .
+\]
+If \(n>3\), apply the strict arithmetic--geometric mean inequality
+to three copies of \(1/2\) and \(n-3\) copies of \(1\), then
+repeat with \(3/2\). Adding gives \(n(a+b)<2n\).
+If \(n<3\), take \(n\) copies of \(a\) and \(3-n\) copies of
+\(1\), then repeat with \(b\). This gives \(3(1/2+3/2)<6\).
+Both are impossible. The inequality here needs only the indicated
+roots. After division by the geometric mean, the product is one.
+Replacing two entries \(u<1<v\) by \(1,uv\) strictly decreases
+the sum and reduces the number of entries different from one.
+Iteration proves the inequality over the recovered ordered field.
+Thus \(n=3\).
+\end{proof}
+
+\subsection{Does restricting the matches give a second solution?}\label{sec:restrict}
+
+Write \(S_x=M(\{x\})\) for the sphere in \eqref{eq:sphere}.
+Let \(\mathcal U\) be the common symmetry group of \cref{prop:symmetry}.
+
+\begin{proposition}\label{prop:match-orbit}
+Let the full unitary group \(\mathcal U\) act on the partner
+argument alone, by \((x,u)\mapsto(x,gu)\) for \(g\in\mathcal U\).
+For any \(u\in S_x\), one has \(S_x=\mathcal U u\).
+Thus \(S_x\) is the unique nonempty subset of the exact matches
+at \(x\) invariant under this action.
+\end{proposition}
+\begin{proof}
+The vector \(x/\sqrt{1+\rho(x)}\) is a match. All its images
+under \(\mathcal U\) have the same diagonal. Conversely any two nonzero
+matches have the same length. Normalize them and complete each
+to an orthonormal basis. The unitary map carrying the first basis
+to the second carries the first match to the second. For the
+blank the sphere consists of zero alone.
+\end{proof}
+
+The distinction between the two arguments matters. If we allowed
+only \(g\) satisfying \(gx=x\), the single match
+\(x/\sqrt{1+\rho(x)}\) would already be invariant. For \(x\ne0\)
+this gives a proper subset of \(S_x\). When does using fewer
+witnesses change the outputs?
+
+\begin{proposition}[A test on singletons]\label{prop:singleton-match}
+Keep \(K,L\) fixed and allow arbitrary subsets \(A_x\subseteq S_x\).
+Write \(\F_A\) for \eqref{eq:F} with \(M(U)\) replaced by
+\(\bigcup_{x\in U}A_x\). Then
+\[
+ \F_A(U)=\F(U)\ \text{for every }U
+ \quad\Longleftrightarrow\quad
+ \F_A(\{x\})=D_x\ \text{for every }x .
+\]
+\end{proposition}
+\begin{proof}
+Necessity follows by taking \(U=\{x\}\). For sufficiency,
+\(\F_A(U)\subseteq\F(U)\) by inclusion of the matches. Every
+compact entry survives. As in the proof of \eqref{eq:two-singletons},
+each partner pairing occurs on the larger sphere alone. Its
+output therefore belongs to \(D_x\) for some \(x\in U\).
+It therefore belongs to \(\F_A(\{x\})\subseteq\F_A(U)\).
+\end{proof}
+
+\paragraph{Same stages, different incidences.}
+When \(0<\rho(x)<1\) keep only
+\[
+                      A_x=S_x\cap(Fx\cup x^\perp)
+\]
+and elsewhere take \(A_x=S_x\). On any collection containing \(e\)
+the outputs are unchanged. Indeed each partner pairing already
+occurs on the larger of its two spheres. If that sphere was
+restricted, the intact sphere at \(e\) realizes the pairing
+by \cref{lem:interpolate}. Thus the whole generated chain agrees.
+
+At \(x=e/2\) the matched squared radius is \(s_x=1/5\).
+The full sphere realizes \(p=1/10\), hence
+\[
+             \frac{1000}{729}e\in T^{(1)}_{xx},
+\]
+since the sphere at \(e\) also realizes this pairing.
+On the two retained lines the modulus of a pairing is either
+\(0\) or \(1/5\). Neither works. For \(\abs p\le1/5\),
+the only solution of \((1-p)^3=(9/10)^3\) is \(p=1/10\),
+since the other two values of \(1-p\) have negative real part.
+The compact diagonal is \((125/64)e\). The restriction therefore
+loses an incidence already at the first step.
+
+\paragraph{Same incidences, different witnesses.}
+Delete just \(x/\sqrt{1+\rho(x)}\) from
+each \(S_x\) with \(x\ne0\). For any two witnesses \(u,v\)
+with specified sources, replace them by \(\lambda u,\lambda v\)
+with \(\lambda\in\{1,-1,i,-i\}\). Each deletion excludes at
+most one choice, and \(h(\lambda u,\lambda v)=h(u,v)\).
+Every output survives for the same two sources. This changes
+the list of witnesses while leaving both kernel graphs and
+the operator \(\F\) on every collection unchanged. The uniqueness
+in \cref{th:same-record} concerns these graphs and the full
+diagonal relation that they determine.
+
+\section{The two faces in the complex realization}\label{sec:complex}
+
+\subsection{The field and the domains}
+
+The return laws determine the kind of scalar arithmetic that can
+occur. They admit both the real algebraic numbers and \(\R\) as
+fixed fields. The former field has square roots of positive elements
+because a root of a polynomial with algebraic coefficients is
+algebraic. Its plane is countable, whereas the plane over \(\C\)
+is uncountable. Thus the same return identities hold in genuinely
+different realizations.
+
+We now examine \(\mathcal X_Q\) when \(E=\R\), so \(F=\C\).
+In this case the polarity of the introduction takes the following form.
+For the form \(H_-((s,x),(t,y))=s\bar t-h(x,y)\) on
+\(\C\oplus\C^2\), the polar line of \([1:x]\) satisfies
+\[
+ [1:y]\in[1:x]^\perp \quad\Longleftrightarrow\quad
+ 1-h(x,y)=0 \quad\Longleftrightarrow\quad Q(x,y).
+\]
+The polar of \([1:0]\) is the line at infinity, which explains
+the empty row. The diagonal marks form the boundary of the ball.
+
+The forward reading uses the full plane, identified with the
+chart \([1:z_1:z_2]\) in \(\CP\). For the return reading take
+the ball \(\B=\{z\in\C^2:\norm z^2<1\}\) in the same plane,
+where \(\norm z^2=h(z,z)\). The common law \eqref{eq:common}
+gives both kernels in the form
+\begin{equation}\label{eq:drk}
+             K_\epsilon(z,w)=
+             \big(1+\epsilon h(z,w)\big)^{3\epsilon},
+             \qquad \epsilon\in\{1,-1\}.
+\end{equation}
+Here \(K_+\) is the forward reading \(K\) on the affine chart,
+and \(K_-\) is the return reading \(L\) on the ball.
+By Cauchy--Schwarz the ball has \(\abs{h(z,w)}<1\).
+The zero convention at a vanishing denominator belongs to the
+algebraic extension used for recovery. It plays no role in the
+analytic reproducing identity.
+
+The sign change and reciprocal on the diagonal are familiar
+from compact duality. See Loi and Mossa~\cite[eq.~(6) and
+Theorem~5]{loimossa} for the dual kernels and their diagonal
+values under symplectic duality. The rule \eqref{eq:match}
+retains every point with the prescribed diagonal value.
+
+\subsection{The metric and the change of a point}\label{sec:metric}
+
+Take one third of the logarithm of each diagonal. The potentials and
+their complex Hessians are
+\begin{align}
+ \Phi_\epsilon(z)&=\epsilon\log(1+\epsilon\norm z^2),\\
+ (g_\epsilon)_{j\bar k}(z)
+ &=\frac{\delta_{jk}}{1+\epsilon\norm z^2}
+   -\frac{\epsilon\bar z_j z_k}{(1+\epsilon\norm z^2)^2}.
+ \label{eq:metrics}
+\end{align}
+In particular the two metrics have the same unit at the origin.
+There is a direct link to the column map of \eqref{eq:B}. Put
+\(q=1+\epsilon\norm z^2\) and \(Z=Z_{\epsilon z,z}\).
+Expansion shows that
+\[
+     G_\epsilon(z)u=(qZ)^{-1}u
+        =\frac{u}{q}-\frac{\epsilon h(u,z)z}{q^2}.
+\]
+Then \(g_\epsilon(u,\bar v)=h(G_\epsilon(z)u,v)\), and
+\[
+       G_\epsilon(z)^{-1}=B_{\epsilon z,z},\qquad
+       \det G_\epsilon(z)=q^{-3}.
+\]
+The projective chart uses \(B_{z,z}\) and the ball uses \(B_{-z,z}\).
+Off the origin \(G_\epsilon(z)\) has eigenvalue \(q^{-2}\) on the
+radial complex line and \(q^{-1}\) on its perpendicular.
+Their product explains the exponent geometrically. In the
+terminology of bounded symmetric domains, the genus of the complex
+\(n\)-ball is \(n+1\), here \(3\)~\cite[\S4]{bhv}. For the general
+kernel theory see Faraut and Kor\'anyi~\cite{faraut}.
+
+The operator of \eqref{eq:cube} also has a familiar description.
+For the Bergman operator \(B\) of the ball, the formula of
+Upmeier, Wang and Zhang~\cite[eq.~(1.3) and Example~1.2]{uwz} gives
+\[
+        B(x,-y)v=(1+h(x,y))\big(v+h(v,y)x\big)=B_{xy}v .
+\]
+In \cref{sec:observation} the two factors arose from the change
+of a column and the area of the changed pair.
+
+For the positive sign these are the Fubini--Study coordinates on
+the lines of \(\C^3\). For the negative sign they describe the
+positive lines of the form with matrix \(\diag(1,-1,-1)\).
+Changing the local lift adds a pluriharmonic term to the potential.
+The determinant-one groups preserving the respective forms act
+transitively, by completion of a unit lift to an orthonormal frame
+and a phase adjustment on the complement. The stabilizer of the
+first line in both descriptions is
+\(D=\mathrm S(\mathrm U(1)\times\mathrm U(2))\). Hence
+\[
+                 \CP=\SU(3)/D,\qquad \CH=\SU(1,2)/D .
+\]
+If \(\mathfrak d\) is the Lie algebra of \(D\), the off-diagonal
+part of \(\mathfrak{su}(1,2)\) consists of the self-adjoint matrices
+\[
+ \mathfrak p=
+ \left\{\begin{pmatrix}0&w^*\\ w&0_{2\times2}\end{pmatrix}
+                                   :w\in\C^2\right\}.
+\]
+The defining form equations give
+\(\mathfrak{su}(1,2)=\mathfrak d\oplus\mathfrak p\) and
+\(\mathfrak{su}(3)=\mathfrak d\oplus i\mathfrak p\).
+The latter off-diagonal matrices are skew-adjoint for the same
+ordinary conjugate transpose. This is the compact duality of the
+two symmetric spaces. For related geometric constructions see
+Di Scala and Loi~\cite{discalaloi}. The projective isometries here
+act on lines and local lifts. The exact symmetries in
+\cref{prop:symmetry} preserve the entries of the affine tables
+with their output labels fixed.
+
+\subsection{Reproduction with a fixed normalization}
+
+\begin{theorem}\label{th:hilbert}
+Normalize the two inner products so that the constant coefficient
+function \(1\) has norm one. In the affine chart \(K_+\) reproduces
+the holomorphic sections of \(\mathcal O_{\CP}(3)\) with the
+Fubini--Study metric and volume. On the ball \(K_-\) reproduces
+square-integrable holomorphic functions for Euclidean volume.
+In either case
+\begin{equation}\label{eq:reproducing}
+               f(w)=\ip{f}{K_\epsilon(\,\cdot\,,w)}_\epsilon .
+\end{equation}
+\end{theorem}
+\begin{proof}
+A section of \(\mathcal O(3)\) lifts to a holomorphic homogeneous
+function of degree three on \(\C^3\setminus\{0\}\). Boundedness on
+the unit sphere and homogeneity give a removable singularity at
+the origin. Its Taylor expansion consists of a homogeneous cubic.
+Thus the coefficient functions in our chart are exactly the
+polynomials of degree at most three. The fibre norm squared
+contributes the factor \((1+\norm z^2)^{-3}\), and the metric
+volume contributes the same factor by \eqref{eq:metrics}.
+Writing \(\dd V\) for Lebesgue measure, the two normalized measures
+on coefficient functions are
+\[
+ \dd\mu_+(z)=\frac{20}{\pi^2}\frac{\dd V(z)}{(1+\norm z^2)^6}
+       \quad(z\in\C^2),\qquad
+ \dd\mu_-(z)=\frac{2}{\pi^2}\dd V(z)\quad(z\in\B).
+\]
+We check the constants at the same time as the reproducing identity.
+
+Independent phase rotations in the two coordinates make distinct
+monomials orthogonal. Let \(\alpha=(a,b)\), \(m=a+b\) and
+\(\alpha!=a!b!\). With \(t_j=\abs{z_j}^2\), the squared norms are
+\begin{align*}
+ \norm{z^\alpha}_+^2
+ &=20\int_{[0,\infty)^2}
+       \frac{t_1^a t_2^b}{(1+t_1+t_2)^6}\dd t_1\dd t_2
+   =\frac{\alpha!(3-m)!}{3!}\qquad (m\le3),\\
+ \norm{z^\alpha}_-^2
+ &=2\int_{\substack{t_1,t_2\ge0\\ t_1+t_2<1}}
+        t_1^a t_2^b\dd t_1\dd t_2
+   =\frac{2\alpha!}{(m+2)!}.
+\end{align*}
+For instance the substitution \(t_1=ru,\ t_2=r(1-u)\) gives the
+same angular integral \(a!b!/(m+1)!\) in both lines. On the
+projective chart, \(s=r/(1+r)\) gives the radial integral
+\[
+ \int_0^\infty\frac{r^{m+1}}{(1+r)^6}\dd r
+ =\int_0^1 s^{m+1}(1-s)^{3-m}\dd s
+ =\frac{(m+1)!(3-m)!}{5!}.
+\]
+On the ball the radial integral is \(\int_0^1r^{m+1}\dd r=1/(m+2)\).
+In particular the constant function has norm one on each domain.
+
+On the ball, holomorphic \(L^2\) functions form a closed subspace
+by the mean value inequality on compact subsets. Their monomials
+are complete. To see this, expand a function in its Taylor series
+on each smaller concentric ball. Integrating against
+\(\overline{z^\alpha}\) extracts its coefficient times the
+corresponding squared norm. Let the radius tend to one, using
+Cauchy--Schwarz. Orthogonality to every monomial forces every
+coefficient to vanish.
+
+Summing \(z^\alpha\bar w^\alpha/\norm{z^\alpha}_\epsilon^2\)
+by total degree gives
+\[
+   \sum_{m=0}^{3}\binom{3}{m}h(z,w)^m,\qquad
+   \sum_{m=0}^{\infty}\binom{m+2}{2}h(z,w)^m.
+\]
+These are precisely the functions in \eqref{eq:drk}. For fixed
+\(w\in\B\) the squared norms of the terms in the orthogonal
+monomial expansion sum to \((1-\norm w^2)^{-3}\). Hence the
+expansion converges in the Hilbert space and pairing it with \(f\)
+gives \(f(w)\). The compact expansion is finite. This proves
+\eqref{eq:reproducing} on both domains.
+\end{proof}
+
+For the usual ball kernel with unnormalized volume see
+Lebl~\cite[\S5.2]{lebl}. With the measures above, taking \(f\)
+itself to be a kernel column gives the coefficient-one identity
+\[
+       \int K_\epsilon(z,u)K_\epsilon(u,w)\dd\mu_\epsilon(u)
+                         =K_\epsilon(z,w).
+\]
+In particular the integral operator is the orthogonal projection
+onto the indicated holomorphic subspace. Multiplying its kernel by
+a nonzero constant \(c\) while keeping the measure fixed would
+require \(c^2=c\). Thus the normalization distinguishes the value
+of the kernel even when its group of symmetries is unchanged.
+
+\clearpage
+\section{What returns under evaluation?}\label{sec:conclusion}
+
+The marks specify which points can represent one. Once a unit \(e\)
+is used to turn values into points, the outputs identify that very
+unit. In the initial record \(e\) is the only output retained.
+What matters is that after each replacement it remains the only
+output common to all singletons, even as the set of reached points
+grows strictly.
+
+For each original pair, including repetitions, keep exactly those
+one-step outputs that belong to \(U_n\). At the first replacement the
+blank can be recognized as the unique input producing only \(e\)
+when used alone. At the second, some output occurs over a pair and
+over no singleton. The pairs producing any one such output determine
+every mark by \cref{th:finite-trace}. One replacement cannot suffice.
+
+The third replacement makes the blank available as an output
+and gives another way to recover the marks. In the full trace
+\eqref{eq:trace-intro} the blank detects \(h(x,y)=-1\) by
+\eqref{eq:blank-contact}. This relation recovers negation by
+\cref{lem:negative}, giving
+\[
+                 Q(x,y)\quad\Longleftrightarrow\quad 0\in T_{-x,y}.
+\]
+In particular both return laws hold again, entry for entry.
+
+Let \(\widehat Q,\widehat e\) be the relation and unit recovered
+on the space of rows. Measuring again at \(\widehat e\) and using
+\eqref{eq:support} for the next stage gives
+\begin{equation}\label{eq:joint-return}
+ \boxed{\displaystyle
+ \left(\mathcal K_{\widehat Q,\widehat e},\
+              \bigcup_{x,y\in U_n}T_{xy}\right)
+      =\left(\mathcal K_{Q,e},\,U_{n+1}\right)}
+ \qquad U_n\subsetneq U_{n+1}.
+\end{equation}
+For the first component the record \(T^{(2)}\) suffices. Having
+recovered \(Q\) and \(e\), we reconstruct the plane by
+\cref{th:reconstruction} and apply the directed observation of
+\cref{sec:observation}. This restores \(\mathcal X_Q\) and both
+tables in their original order and unit. We can then compute all
+later stages.
+
+For the second component we may instead read the successor directly
+from the incidences. Only inputs in \(U_n\) are needed, but we
+must admit the new outputs. By \eqref{eq:support} and nesting,
+\[
+ \bigcup_{x,y\in U_n}T^{(n+1)}_{xy}=U_{n+1},\qquad
+ \bigcup_{x,y\in U_n}T^{(n)}_{xy}=U_n .
+\]
+For instance, the reciprocal pair in \(U_2\) produces the blank,
+which first appears in the record restricted to \(U_3\).
+
+Equality of the generated stages alone is a weaker test.
+\Cref{sec:restrict} exhibits a restriction of the matches
+that preserves every stage and changes a singleton record.
+By \cref{th:same-record}, equality of the second records under
+the specified observation and replacement rule is equivalent to
+entrywise equality of the ordered kernel graphs. Even among
+independently rescaled positive integer powers with the same
+diagonal matching rule, \cref{th:power-record} forces both
+scales to be one and both powers to be three.
+
+In the complex realization, \eqref{eq:reproducing} recovers a
+function value from a kernel column. The return in
+\eqref{eq:joint-return} holds over every field in
+\cref{th:reconstruction}. Here the comparisons recover the kernel
+itself, in the same unit, while producing new points to compare.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{10}
+\bibitem{artin}
+E.~Artin, \emph{Geometric Algebra}, Interscience, New York, 1957.
+\href{https://doi.org/10.1002/9781118164518.ch2}{Chapter II, Affine and
+Projective Geometry}.
+\bibitem{bhv}
+W.~Bauer, R.~Hagger and N.~Vasilevski,
+\href{https://doi.org/10.1112/jlms.12069}{\emph{Uniform continuity and
+quantization on bounded symmetric domains}},
+J. London Math. Soc. (2) \textbf{96} (2017), 345--366.
+\bibitem{discalaloi}
+A.~J. Di Scala and A.~Loi, \emph{Symplectic duality of symmetric
+spaces}, \href{https://arxiv.org/abs/math/0603141}{arXiv:math/0603141},
+2006.
+\bibitem{faraut}
+J.~Faraut and A.~Kor\'anyi,
+\href{https://doi.org/10.1016/0022-1236(90)90119-6}{\emph{Function spaces
+and reproducing kernels on bounded symmetric domains}},
+J. Funct. Anal. \textbf{88} (1990), 64--89.
+\bibitem{lebl}
+J.~Lebl, \emph{Tasty Bits of Several Complex Variables},
+\href{https://math.libretexts.org/Bookshelves/Analysis/Tasty_Bits_of_Several_Complex_Variables_(Lebl)/05:_Integral_Kernels/5.02:_The_Bergman_Kernel}{\S5.2, The Bergman Kernel}.
+\bibitem{lps}
+C.-K.~Li, L.~Plevnik and P.~\v Semrl,
+\href{https://doi.org/10.7153/oam-06-29}{\emph{Preservers of matrix pairs
+with a fixed inner product value}}, Oper. Matrices \textbf{6} (2012),
+433--464.
+\bibitem{loimossa}
+A.~Loi and R.~Mossa,
+\href{https://arxiv.org/abs/0904.1109}{\emph{The diastatic exponential
+of a symmetric space}}, Math. Z. \textbf{268} (2011), 1057--1068.
+\bibitem{pambuccian}
+V.~Pambuccian,
+\href{https://www.impan.pl/shop/publication/transaction/download/product/85553}{\emph{An
+axiomatics for hyperbolic projective-metric planes in terms of lines
+and orthogonality}}, Bull. Polish Acad. Sci. Math. \textbf{52}
+(2004), 297--302.
+\bibitem{uhlhorn}
+U.~Uhlhorn, \emph{Representation of symmetry transformations in
+quantum mechanics}, Ark. Fys. \textbf{23} (1963), 307--340.
+\bibitem{uwz}
+H.~Upmeier, K.~Wang and G.~Zhang,
+\href{https://arxiv.org/abs/1603.03639}{\emph{Holomorphic isometries
+from the unit ball into symmetric domains}}, arXiv:1603.03639, 2017.
+\end{thebibliography}
+\end{document}

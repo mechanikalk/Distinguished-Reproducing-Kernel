@@ -2,8 +2,10 @@
 import unittest
 import json
 from copy import deepcopy
-from combined import SIGNED, NS, reconcile, coverage, search_coverage, geometry, declaration_rows, verify_bridge
+from combined import SIGNED, NS, reconcile, coverage, search_coverage, geometry, declaration_rows, verify_bridge, datum_rows
 from audit import atom, ledger, routes, PREFIX
+import sentence
+import reflection
 
 class PathChecks(unittest.TestCase):
     @classmethod
@@ -309,6 +311,213 @@ class CombinedChecks(unittest.TestCase):
             args=next(a for n,_,a in r[-1] if n==NS+'sr_solution')
             args.append(['extra',True,'True',[]])
         self.reject(change,'counting rows require more')
+
+    def test_datum_dependency_boundaries(self):
+        _,args,_ = reconcile(self.db,self.args,self.report)
+        rows = {r[0]:r for r in datum_rows(self.db,args,self.report)[1:]}
+        self.assertEqual(rows['sgl_exists'][2:4], (0,'-'))
+        self.assertEqual(rows['hs_exact_common_model'][2:4], (0,'-'))
+        self.assertEqual(rows['hs_constructed_record'][2:7], (0,'-',3022,0,0))
+        self.assertEqual(rows['hs_exact_units'][3], 'rax_solution,DistinctAxis')
+        self.assertEqual(rows['hs_exact_equations'][3], 'rax_solution')
+        for extra in ('Concise.ContactInput.datum',NS+'sgl_exists'):
+            bad = deepcopy(self.report)
+            deps = next(d for n,_,d in bad[-2] if n==NS+'hs_constructed_closure')
+            deps.append(extra)
+            with self.assertRaisesRegex(ValueError,'named datum dependency changed'):
+                datum_rows(self.db,args,bad)
+        self.assertEqual(rows['hs_exact_readback'][3], 'rax_solution,pure_chain')
+        self.assertTrue(all(r[-2]==0 for r in rows.values()))
+        self.assertTrue(all(r[-1]=='yes' for r in rows.values() if r[1]=='theorem'))
+        for extra in ('scOne_complete','scOne_derivation'):
+            bad = deepcopy(self.report)
+            deps = next(d for n,_,d in bad[-2] if n==NS+'hs_exact_readback')
+            deps.append('Concise.ConstructiveScope.'+extra)
+            with self.assertRaisesRegex(ValueError,'proof search entered datum path'):
+                datum_rows(self.db,args,bad)
+        bad = deepcopy(self.report)
+        deps = next(d for n,_,d in bad[-2] if n==NS+'hs_geometry')
+        deps.append('Concise.ContactInput.datum')
+        with self.assertRaisesRegex(ValueError,'named datum dependency changed'):
+            datum_rows(self.db,args,bad)
+        bad = deepcopy(self.report)
+        bad[3] -= 1
+        with self.assertRaisesRegex(ValueError,'incomplete datum recording'):
+            datum_rows(self.db,args,bad)
+
+    def test_sentence_proofs_are_separate(self):
+        base,roots,_,_ = verify_bridge.assemble()
+        extra,more,providers,_ = verify_bridge.assemble(sentence=True)
+        name = verify_bridge.SENTENCE
+        marker = '-- begin '+name+'\n'
+        self.assertNotIn(marker,base)
+        _,steps = verify_bridge.split_stream(extra,sentence=True)
+        self.assertEqual(steps.count(marker),1)
+        with self.assertRaisesRegex(ValueError,'incomplete streamed proof body'):
+            verify_bridge.split_stream(extra)
+        with self.assertRaisesRegex(ValueError,'sentence needs the full geometry'):
+            verify_bridge.modules(True,True)
+        parts = set(verify_bridge.NEXT) | set(verify_bridge.replay_inputs.EXTENSIONS)
+        self.assertEqual([n for n in more if providers.get(n) not in parts],roots)
+        self.assertEqual(len(more)-len(roots),72)
+        src = sentence.sources()
+        indexed = sentence.index(src,more,providers)
+        self.assertEqual(len(indexed),22)
+        self.assertEqual([r['module'] for r in indexed], [name]*12+['SignedExactScale']*10)
+        self.assertTrue(all(row['status']=='pending' for row in indexed))
+        with self.assertRaisesRegex(ValueError,'missing source reference'):
+            sentence.index({**src,name:src[name].replace('hs_exact_units s pin','guess s pin')},more,providers)
+        with self.assertRaisesRegex(ValueError,'missing source reference'):
+            scale='SignedExactScale'
+            sentence.index({**src,scale:src[scale].replace('am_cancel w','guess w')},more,providers)
+        with self.assertRaisesRegex(ValueError,'unmapped sentence proof'):
+            sentence.index(src,[n for n in more if n!=NS+'hs_exact_geometry_entry'],providers)
+
+    def test_extended_receipt_preserves_proofs_and_binders(self):
+        result = json.loads((SIGNED/'standalone/sentence-receipt.json').read_text())['result']
+        _,roots,providers,_ = verify_bridge.assemble(sentence=True)
+        entries = sentence.index(sentence.sources(),roots,providers)
+        groups,args,_ = reconcile(self.db,self.args,result,sentence=True)
+        def additions(current):
+            return sentence.additions(self.report,current,entries,groups,args)
+        self.assertEqual(len(additions(result))-1,96)
+        name = NS+'hs_exact_criterion'
+        for pos,field,value,error in (
+            (-2,2,[],'changed prior proof dependency'),
+            (-1,2,args[name]+[['unproved',True,'False',[]]],'changed prior binder')):
+            changed = list(result)
+            changed[pos] = [row if row[0]!=name else row[:field]+[value] for row in result[pos]]
+            with self.assertRaisesRegex(ValueError,error):
+                additions(changed)
+        changed = list(result)
+        changed[-2] = [row for row in result[-2] if row[0]!=NS+'hs_exact_scale_datum']
+        with self.assertRaisesRegex(ValueError,'missing or unexpected additions'):
+            additions(changed)
+
+    def test_fold_scope_and_comparison(self):
+        with self.assertRaisesRegex(ValueError,'fold needs'):
+            verify_bridge.assemble(fold=True)
+        source,all_roots,_,_ = verify_bridge.assemble(sentence=True,fold=True)
+        _,old_roots,_,_ = verify_bridge.assemble(sentence=True)
+        _,extra = verify_bridge.fold_inputs.material()
+        self.assertEqual(all_roots,old_roots+list(extra))
+        self.assertEqual(len(extra),174)
+        with self.assertRaisesRegex(ValueError,'incomplete fold input'):
+            verify_bridge.split_stream(source,sentence=True)
+        _,steps=verify_bridge.split_stream(source,sentence=True,fold=True)
+        self.assertIn('theorem mixedTailReduced',steps)
+        self.assertNotIn('theorem tailCalibration',steps)
+        self.assertNotIn('def tailRemainder',steps)
+        self.assertNotIn('oldType%',steps)
+        self.assertNotIn('import Mathlib',steps)
+
+    def test_fold_provenance(self):
+        latest = json.loads((SIGNED/'standalone/fold-receipt.json').read_text())['result']
+        previous = json.loads((SIGNED/'standalone/sentence-receipt.json').read_text())['result']
+        groups,args,_ = reconcile(self.db,self.args,latest,sentence=True,fold=True)
+        _,names = verify_bridge.fold_inputs.material()
+        def compare():
+            return reflection.compare(previous,latest,groups,args,names)
+        self.assertGreaterEqual(len(compare()),119)
+        n = NS+'hs_local_pairing'
+        old = args[n]
+        args[n] = [list(b) for b in old]
+        next(b for b in args[n] if b[1])[2]=NS+'hs_exact_exchange'
+        with self.assertRaisesRegex(ValueError,'unexpected local premise'):
+            compare()
+        args[n] = old
+        groups[n].add(NS+'rax_solution')
+        with self.assertRaisesRegex(ValueError,'local proof relies on full solution'):
+            compare()
+        groups[n].remove(NS+'rax_solution')
+        n = NS+'hs_store_outside'
+        groups[n].add(NS+'rw_marked')
+        with self.assertRaisesRegex(ValueError,'chart or solution in geometric test'):
+            compare()
+        groups[n].remove(NS+'rw_marked')
+        n = NS+'hs_repeat_batch'
+        old = args[n]
+        args[n] = [list(b) for b in old]
+        next(b for b in args[n] if b[1])[2]=NS+'hs_exact_local'
+        with self.assertRaisesRegex(ValueError,'expected datum only'):
+            compare()
+        args[n] = old
+        n = NS+'hs_echo_recovery'
+        ret = next(d for d in groups[NS+'hs_echo_record'] if d.endswith('.ReturnsAt'))
+        groups[n].add(ret)
+        with self.assertRaisesRegex(ValueError,'full return in sparse comparison'):
+            compare()
+        groups[n].remove(ret)
+        n = NS+'hs_column_orbit'
+        groups[n].add(ret)
+        with self.assertRaisesRegex(ValueError,'geometric return in preliminary table proof'):
+            compare()
+        groups[n].remove(ret)
+        n = NS+'hs_retention_example'
+        self.assertEqual(args[n],[])
+        args[n] = [['whole',True,ret,[]]]
+        with self.assertRaisesRegex(ValueError,'unexpected hypotheses'):
+            compare()
+        args[n] = []
+        n = NS+'hs_admitted_transition'
+        old = args[n]
+        args[n] = [list(b) for b in old]
+        next(b for b in args[n] if b[1])[2] = 'Concise.ContactInput.datum'
+        with self.assertRaisesRegex(ValueError,'unexpected admission premises'):
+            compare()
+        args[n] = old
+        n = NS+'hs_admitted_datum'
+        groups[n].add(NS+'sgl_exists')
+        with self.assertRaisesRegex(ValueError,'unexpected dependence on the existence model'):
+            compare()
+        groups[n].remove(NS+'sgl_exists')
+        n = NS+'hs_echo_all'
+        old = args[n]
+        args[n] = [list(b) for b in old]
+        next(b for b in args[n] if b[1])[2] = 'Concise.ContactInput.datum'
+        with self.assertRaisesRegex(ValueError,'expected only whole comparison'):
+            compare()
+        args[n] = old
+        n = NS+'hs_twice_criterion'
+        groups[n].add(NS+'rw_marked')
+        with self.assertRaisesRegex(ValueError,'chart or solution in geometric test'):
+            compare()
+        groups[n].remove(NS+'rw_marked')
+        n = NS+'sr_fold_model'
+        old = args[n]
+        args[n] = [['solve',True,reflection.SC+'scOne_complete',[]]]
+        with self.assertRaisesRegex(ValueError,'unexpected hypotheses'):
+            compare()
+        args[n] = old
+        groups[n].add(reflection.HIST+'eliminate')
+        with self.assertRaisesRegex(ValueError,'logical assumption in search proof'):
+            compare()
+        groups[n].remove(reflection.HIST+'eliminate')
+        groups[reflection.MIX+'recover'].add('Concise.FiniteRules.emptyRow')
+        with self.assertRaisesRegex(ValueError,'empty-list hypothesis'):
+            compare()
+
+    def test_bridge_uses_ten_gb_with_one_worker(self):
+        from unittest.mock import patch
+        unit = 1024 ** 2
+        self.assertLessEqual(verify_bridge.RSS*unit,10_000_000_000)
+        self.assertGreater((verify_bridge.ALLOC+1)*unit,10_000_000_000)
+        self.assertEqual(verify_bridge.ALLOC,verify_bridge.RSS)
+        guard = verify_bridge.guard
+        with patch.object(guard,'LEAN_MB',verify_bridge.ALLOC), patch.object(guard,'RSS_MB',verify_bridge.RSS):
+            self.assertEqual(guard.command('lean',['test.lean']),['lean','-j1','-M9536','test.lean'])
+            with patch.object(guard,'rss_kib',return_value=9536*1024):
+                with self.assertRaises(guard.Stopped):
+                    guard.check(42)
+
+    def test_extended_diagnostic_keeps_the_replay_unchanged(self):
+        source = verify_bridge.replay_inputs
+        plain,base = source.material()
+        extended,all_names = source.material(extended=True)
+        self.assertEqual(extended[:len(plain)],plain)
+        self.assertEqual({n:all_names[n] for n in base},base)
+        self.assertEqual(len(all_names)-len(base),50)
+        self.assertEqual({v[0] for k,v in all_names.items() if k not in base},set(source.EXTENSIONS))
 
     def test_geometry_index(self):
         groups,_,_ = reconcile(self.db,self.args,self.report)

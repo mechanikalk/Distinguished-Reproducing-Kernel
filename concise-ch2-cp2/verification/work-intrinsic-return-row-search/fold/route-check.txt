@@ -1,0 +1,50 @@
+  -- Apply the mixed history rule to the very same original theorem
+  -- statements. Path and endpoint must mention those statements and
+  -- the final table, with no additional premise or hidden witness.
+  let routeRule := `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.hs_route_register
+  let pathRule := `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.hs_route
+  let dual := `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.hs_dual
+  let whole := `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.WholeComparison
+  let links := `Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Links
+  let mut routeEnv := checked.toKernelEnv
+  let some (.thmInfo mixed) := routeEnv.find? routeRule | throwError "Missing mixed history rule"
+  unless mixed.levelParams.isEmpty do throwError "Unexpected universes on history rule"
+  let mut routeCount := 0
+  for n in input.keys.toArray.qsort Name.lt do
+    let some (.thmInfo v) := routeEnv.find? n | continue
+    let arg := mkConst n (v.levelParams.map Level.param)
+    let ty := (mixed.type.bindingBody!.instantiate1 v.type).bindingBody!.instantiate1 arg
+    let mut body := ty
+    let mut args := #[]
+    for _ in [:7] do
+      unless body.isForall do throwError s!"Missing mixed history binder for {n}"
+      args := args.push body.bindingDomain!
+      body := body.bindingBody!
+    let table := mkForall `x .default (mkBVar 0)
+      (mkForall `y .default (mkBVar 1) (mkForall `z .default (mkBVar 2) (mkSort .zero)))
+    let start := mkApp2 (mkConst whole) (mkBVar 1) (mkBVar 0)
+    let initial := mkApp2 (mkConst `Concise.ContactInput.datum) (mkBVar 2)
+      (mkApp2 (mkConst links) (mkBVar 2) (mkBVar 1))
+    let path := mkApp5 (mkConst pathRule) (mkBVar 5) (mkBVar 4) v.type (mkBVar 1) (mkBVar 0)
+    unless args[0]! == mkSort (.succ .zero) && args[1]! == table &&
+        args[2]! == start && args[3]! == initial && args[4]! == table.liftLooseBVars 0 3 &&
+        args[5]! == mkSort .zero && args[6]! == path do
+      throwError s!"Changed input or mixed path at {n}"
+    let left := mkApp3 (mkConst bit) (mkBVar 6) (mkBVar 2) (mkBVar 1)
+    let mate := mkApp2 (mkConst dual) (mkBVar 6) (mkBVar 2)
+    let right := mkApp3 (mkConst bit) (mkBVar 6) mate (mkBVar 1)
+    unless body == mkApp2 (mkConst `And) left right do
+      throwError s!"Changed table or endpoint at {n}"
+    let decl : Declaration := .thmDecl {
+      name := Name.num `RouteChecked.step routeCount
+      levelParams := v.levelParams
+      type := ty
+      value := mkApp2 (mkConst routeRule) v.type arg }
+    match routeEnv.addDeclCore 0 decl none with
+    | .ok after => routeEnv := after
+    | .error ex => throwError s!"Mixed path proof rejected at {n}: {← ex.toMessageData {} |>.toString}"
+    routeCount := routeCount + 1
+  unless routeCount == bitCount && routeEnv.constants.toList.length == checked.constants.toList.length + routeCount do
+    throwError "Incomplete mixed history readback"
+  IO.FS.writeFile "route-count.txt" (toString routeCount)
+  IO.println s!"Verified mixed evaluation and recording paths for {routeCount} theorems"

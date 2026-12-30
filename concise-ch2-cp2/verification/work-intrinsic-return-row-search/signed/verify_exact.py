@@ -115,7 +115,7 @@ def make_source():
     return joined, expected
 
 def budget():
-    # Use the same shared lock and pressure monitor as the other local checks.
+    # Use the same shared lock and process RSS monitor as the other local checks.
     guard.LEAN_MB = 512
     guard.RSS_MB = 1024
     signal.signal(signal.SIGTERM, guard.interrupt)

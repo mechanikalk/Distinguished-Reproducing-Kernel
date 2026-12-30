@@ -1,0 +1,69 @@
+import AbcResponse
+
+set_option autoImplicit false
+set_option genInjectivity false
+
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane Generation
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Concise.NativeIncidencePlane (Origin Radial Same)
+
+variable {X : Type} {Q M D P : X → X → Prop}
+variable {e o f a b c d g h i j k l m n p q r s t u v x y z : X}
+
+variable {A B C E F G H I J K L N R S T U V W Y Z : X}
+
+/-- Iterate the product rule along the steps of the power.
+    No size or divisibility condition enters the construction. -/
+def AbcPowerJet (Q : X → X → Prop) (e o g p k n r : X) : Prop :=
+  ∀ F : X → X → X → Prop,
+    (∀ j a, SameRow Q j o → SameRow Q a e → F j a o) →
+    (∀ i j a b x y, F i a x → IntrinsicSum Q i e j → am_mul Q e o g a b →
+      AbcProductRule Q e o g a p x y → F j b y) → F k n r
+
+theorem abc_power_jet_exists (w : rw_marked Q e o f M D P)
+    (hg : rc_count Q e o g) (hp : rc_count Q e o p)
+    (gn : rpow_at Q e o g k n) : ∃ r, AbcPowerJet Q e o g p k n r := by
+  refine gn.2 (fun j a => ∃ x, AbcPowerJet Q e o g p j a x) ?_ ?_
+  · exact fun j a jo ae => ⟨o,fun _ start _ => start j a jo ae⟩
+  rintro i j a b ⟨x,old⟩ ij ga
+  obtain ⟨y,rule⟩ := abc_rule_total w hg hp a x
+  exact ⟨y,fun F start step => step i j a b x y (old F start step) ij ga rule⟩
+
+theorem abc_bound_zero (w : rw_marked Q e o f M D P)
+    (to' : SameRow Q t o) : AbcJetBound Q e o B n t o := by
+  refine ⟨rc_null am_refl,⟨fun _ => to',fun _ => am_refl⟩,?_⟩
+  intro x y bx ty
+  have xo := (am_zero w bx).mpr (.inr am_refl)
+  have yo := (am_zero w ty).mpr (.inl to')
+  exact ⟨o,rc_null am_refl,(rc_add_zero w am_refl).mpr (am_trans xo (am_rev yo))⟩
+
+theorem abc_power_jet_bound (w : rw_marked Q e o f M D P)
+    (hB : rc_count Q e o B) (hg : rc_count Q e o g) (ng : ¬ SameRow Q g o)
+    (hh : rc_count Q e o h) (pg : AbcJetBound Q e o B g h p)
+    (jet : AbcPowerJet Q e o g p k n r) (hk : am_mul Q e o h k t) :
+    rpow_at Q e o g k n ∧ AbcJetBound Q e o B n t r ∧ AbcResponse Q e o g n r := by
+  refine jet (fun j a x => ∀ v, am_mul Q e o h j v → rpow_at Q e o g j a ∧
+    AbcJetBound Q e o B a v x ∧ AbcResponse Q e o g a x) ?_ ?_ t hk
+  · intro j a jo ae v hv
+    exact ⟨rpow_null (cd_axis w hg) jo ae,abc_bound_zero w ((am_zero w hv).mpr (.inr jo)),
+      o,am_zero_right w (cd_axis w hg),cd_zero w (count_move w (count_one w) (am_rev ae)) am_refl⟩
+  intro i j a b x y prev ij ga rule v hj
+  obtain ⟨u,hi,_⟩ := am_total w (cd_axis w hh) i
+  obtain ⟨gi,ax,resp⟩ := prev u hi
+  have ha := abc_power_count w hg gi
+  have na := abc_power_live w hg ng gi
+  have hu := count_mul w hh (rpow_count gi) hi
+  have hu' := an_swap w (ag_distrib w ij hi (am_one_right w (cd_axis w hh)) hj)
+  obtain ⟨z,_,gz⟩ := cd_mul w hg pg.1
+  have base : AbcResponse Q e o g g p := ⟨z,gz,p,pg.1,gz⟩
+  exact ⟨rpow_succ gi ij ga,abc_jet_product w hB hg ng ha na hh hu ga hu' pg ax rule,
+    abc_response_product w hg ha hg pg.1 ax.1 ga base resp rule⟩
+
+#print axioms AbcPowerJet
+#print axioms abc_power_jet_exists
+#print axioms abc_bound_zero
+#print axioms abc_power_jet_bound
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH

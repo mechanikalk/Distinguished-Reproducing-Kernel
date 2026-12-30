@@ -1,0 +1,54 @@
+import AbcJetProduct
+
+set_option autoImplicit false
+set_option genInjectivity false
+
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane Generation
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Concise.NativeIncidencePlane (Origin Radial Same)
+
+variable {X : Type} {Q M D P : X → X → Prop}
+variable {e o f a b c d g h i j k l m n p q r s t u v x y z : X}
+
+variable {A B C E F G H I J K L N R S T U V W Y Z : X}
+
+/-- A possible first-order increment p of a product a. The product
+    of its distinct slots s clears the denominator in p/a. -/
+def AbcResponse (Q : X → X → Prop) (e o s a p : X) : Prop :=
+  ∃ x, am_mul Q e o s p x ∧ CountDvd Q e o a x
+
+theorem abc_response_raise (w : rw_marked Q e o f M D P)
+    (hs : rc_count Q e o s) (hp : rc_count Q e o p)
+    (st : CountDvd Q e o s t) (resp : AbcResponse Q e o s a p) :
+    AbcResponse Q e o t a p := by
+  obtain ⟨x,sx,ax⟩ := resp
+  obtain ⟨r,hr,sr⟩ := st
+  obtain ⟨u,_,ru⟩ := cd_mul w hr (count_mul w hs hp sx)
+  have tu := am_compose w (aq_comm w sr (cd_axis w hr)) sx ru
+  exact ⟨u,tu,cd_trans w ax ⟨r,hr,aq_comm w ru (cd_axis w (count_mul w hs hp sx))⟩⟩
+
+theorem abc_response_product (w : rw_marked Q e o f M D P)
+    (ha : rc_count Q e o a) (hb : rc_count Q e o b) (hs : rc_count Q e o s)
+    (hp : rc_count Q e o p) (hq : rc_count Q e o q)
+    (ab : am_mul Q e o a b c) (left : AbcResponse Q e o s a p)
+    (right : AbcResponse Q e o s b q) (rule : AbcProductRule Q e o a b p q r) :
+    AbcResponse Q e o s c r := by
+  obtain ⟨x,sx,ax⟩ := left
+  obtain ⟨y,sy,by'⟩ := right
+  obtain ⟨u,v,pb,aq,uv⟩ := rule
+  obtain ⟨m,_,su⟩ := cd_mul w hs (count_mul w hp hb pb)
+  obtain ⟨n,_,sv⟩ := cd_mul w hs (count_mul w ha hq aq)
+  obtain ⟨z,sz,_⟩ := am_total w (cd_axis w hs) r
+  have xb := am_compose w sx pb su
+  have ya := am_compose w sy (aq_comm w aq (cd_axis w hq)) sv
+  have cm := abc_dvd_product w ax (cd_self w hb) ab xb
+  have cn := abc_dvd_product w (cd_self w ha) by' ab (aq_comm w ya (cd_axis w ha))
+  exact ⟨z,sz,cd_add w cm cn (ag_distrib w uv su sv sz)⟩
+
+#print axioms AbcResponse
+#print axioms abc_response_raise
+#print axioms abc_response_product
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH

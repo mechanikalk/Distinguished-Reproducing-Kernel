@@ -1,0 +1,200 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=1in,top=0.92in,bottom=0.92in,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{244D62}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{Cubic observations}}
+\fancyhead[R]{\small\textsc{The binary relation}}
+\fancyfoot[C]{\thepage}
+\newtheorem*{criterion}{Recovery theorem}
+\newtheorem*{examplethm}{Counterexample}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\labeltext}[1]{\noindent{\color{ink}\small\textsc{#1}}\par\smallskip}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\Views}{\mathcal V}
+\newcommand{\Rec}{\mathcal R}
+\begin{document}
+\labeltext{I. The object}
+\noindent{\LARGE\bfseries One bit per pair determines contact\par}
+\medskip
+\noindent
+The scalar rule \(a=b(1+z)^3\) tells us how a parameter acts. A paired
+reading also tells us \emph{which two points} produced the parameter.
+How much of that information is needed to recover contact?
+
+\paragraph{The binary observation.}
+Let \(X\) be the set of names and \(K(x,y,z)\) the compact face of a
+selected solution, with \(z\) an output name. Retain only
+\[
+ \boxed{\quad D(x,y)\ \Longleftrightarrow\
+    \exists z,w\ \bigl(K(x,y,z)\ \land\ \forall t\ K(z,t,w)\bigr).\quad}
+\]
+The test asks whether the output itself has a constant row. It neither
+names a zero nor uses arithmetic. In the coordinates recovered from a
+valid table the test means
+\[
+          (1+\langle x,y\rangle)^3=0 .
+\]
+The data retained are \(X\) and \(D\). No output name or unit is stored.
+
+\begin{criterion}
+The compact traces are exactly the binary relations passing the frame
+test on page 2. Each trace determines a unique original contact table
+on the same names, and each original table determines a unique trace
+independent of the choice of unit. At every recovered unit the trace
+determines the full pairing and the scalar adjoint.
+\end{criterion}
+
+\paragraph{Direct readout.}
+Write \(\Fr_D(e)\) for the frame test at \(e\), \(A_e\) for its axis,
+and \(\Views(D)\) for the tables with the same directional views.
+The following tests use just the binary relation. Recover contact by
+\[
+ \Rec_D(x,y)\ \Longleftrightarrow\
+ \exists e\ \bigl(\Fr_D(e)\ \land\
+ \forall R\in\Views(D)\ [R(y,x)\iff R(e,e)]\bigr).
+\]
+All eligible \(e\) give the same answer. They are exactly the names
+satisfying \(\Rec_D(e,e)\). For any such \(e\), the full paired reading is
+\[
+ P_e(x,y,a)\ \Longleftrightarrow\ a\in A_e\ \land\
+ \forall R\in\Views(D)\ [R(y,x)\iff R(e,a)] .
+\]
+The adjoint is the reversal of a reading. More explicitly,
+\begin{align*}
+ b=a^* &\iff \exists x,y\ \bigl(P_e(x,y,a)\land P_e(y,x,b)\bigr)\\
+       &\iff a,b\in A_e\ \land\
+             \forall R\in\Views(D)\ [R(a,e)\iff R(e,b)] .
+\end{align*}
+All scalar equalities are equalities of rows. A choice of representatives
+is unnecessary. The recovery theorem and the arity bound on page 3
+have been verified in Lean.
+\newpage
+\labeltext{II. Exact recognition}
+\noindent{\Large\bfseries Which binary relations arise?\par}
+\medskip
+\noindent
+Everything on this page is a test on \(D\). Let \(D_x=\{z:D(x,z)\}\)
+and \(x\sim y\) mean \(D_x=D_y\). Define
+\[
+ L_k=\{k\}\cup\{x:D_k\cap D_x=\varnothing\},\qquad
+ A_k=\{x:\exists z\in L_k,\ z\sim x\}.
+\]
+Thus \(A_k\) contains all names of the rows represented in \(L_k\).
+Write \(x\equiv_k y\) when \(D_x\cap L_k=D_y\cap L_k\).
+The directional view at \(k\) is the collection of whole rows
+\(\{D_x:x\in A_k\}\). Membership in \(\Views(D)\) requires equality
+of these collections for every \(k\), both for the tables and for their
+transposes. Each table computes its own axes.
+
+\paragraph{Relations between names.}
+A correspondence covers both sides. A symmetry \(V\) is a correspondence
+such that \(xVu,\ yVv\) imply \(D(x,y)\iff D(u,v)\).
+An axis motion \(H\) is a correspondence such that \(xHu\) implies
+\(x\in A_k\iff u\in A_k\) for every \(k\). Two axis motions \(H,J\)
+are paired if
+\[
+           xHu,\ yJv,\ D(x,y)\quad\Longrightarrow\quad D(u,v).
+\]
+The notation \(xH^2y\) means that \(xHz\) and \(zHy\) for some \(z\).
+
+\paragraph{The frame test \(\Fr_D(e)\).}
+Require \(D\) to be symmetric and require the existence of names \(o,f\)
+and relations \(M,V,P\) satisfying all of the following together.
+\begin{enumerate}
+\setlength{\itemsep}{4pt}
+\item \(M\) is a correspondence with \(oMe\). For each \(k\) with
+\(D_k\ne\varnothing\), if \(xMu,\ yMv,\ x\equiv_k y\), then
+\(u\equiv_k v\).
+\item \(D_f\cap L_e=\varnothing\), and \(V\) is a symmetry with \(fVe\).
+\item For each \(xMu\), either \(D_u\cap L_e\ne\varnothing\), or
+\(D(x,e)\) holds together with at least one of the following alternatives.
+The first is \(x\in A_e\). The second is \(D_u\cap L_f\ne\varnothing\)
+and \(xWa\) for some symmetry \(W\) and some \(a\in A_e\).
+\item There are a partner \(T\) for \(P\) and names \(i,j\) with
+\(ePi,\ jTe,\ i\not\sim j\).
+\item For each \(a\in A_e\), require either \(a\sim o\) or paired
+motions \(H,J\) and names \(i,u,v\) satisfying
+\[
+ eHi,\quad iHa,\quad eVu,\quad iVv,\quad uHv,\quad
+ D(a,e)\Rightarrow aH^2e .
+\]
+For these same \(H,J\) require names \(b,c,d,z\) with
+\[
+             bJ^2e,\quad bPc,\quad cH^2z,\quad dJ^2a,\quad dPz .
+\]
+\end{enumerate}
+\noindent
+The precise compact trace test is
+\(\exists e\,(\Fr_D(e)\land\neg D(e,e))\).
+The last clause here selects the compact sign. All witnesses are bound
+inside the test. No algebraic operations are part of the input.
+\newpage
+\labeltext{III. Proof and scope}
+\noindent{\Large\bfseries Reversing the observation\par}
+\medskip
+\noindent
+We use the existing relational selection theorem. In particular a frame at
+\(e\) is equivalent to the existence of a selected pair of faces at \(e\).
+Such a pair admits both its compact and partner zero levels as input
+presentations. Only the latter has a self-contact at the mark. A selected
+presentation with that self-contact satisfies the original three clauses
+of the datum.
+
+\paragraph{The observed bit.}
+In a selected pair, the established zero-level test for the compact face
+allows either order of the inputs in the constant-row test. The displayed
+test on page 1 therefore implies zero output. Conversely a blank output
+has constant row equal to the unit, so the displayed order by itself
+suffices. The compact trace is symmetric.
+
+\paragraph{An inverse.}
+The frame supplies a blank \(o\), a sum relation determined by directional
+probes and opposites relative to \(o\). To compare the two levels,
+let \(B^\circ(x,y)\) mean \(B(x,n)\) for some opposite \(n\) of \(y\).
+The arithmetic here is derived within the proof. The operation on tables
+can be expressed by quantifying over all probe sum graphs and all blanks.
+For a framed table this gives the same answer at every blank.
+
+The sign exchange theorem carries the same pair of faces from \(B\) to
+\(B^\circ\) and reverses self-contact at the mark. Thus if \(Q\) is an
+original contact table, its compact trace is \(Q^\circ\) at every mark.
+If \(D\) passes the compact test, \(D^\circ\) has the same selected
+pair and has self-contact at its mark. It satisfies the original return
+laws, and turning twice recovers \(D\). These implications give exact
+recognition and uniqueness in both directions.
+
+\paragraph{Eliminating the sum from the readout.}
+Opposition permutes the rows and columns within their axes, so \(D\)
+and \(D^\circ\) have identical views. The comparison with the reference
+cell \((e,e)\) detects the unit level of \(D^\circ\). This proves
+\(\Rec_D=D^\circ\) entry by entry. The identical views give the same
+paired readings. Reversing the two inputs sends each reading to its
+adjoint. Every scalar occurs by reading it against \(e\).
+
+\paragraph{Minimality.}
+Consider one relation on the same rows, without extra constants, with
+recovery required to respect relabelling. A single unary predicate cannot
+suffice. A blank, a self-contacting row and a live row without self-contact
+have different intrinsic properties. The last row is obtained by adding
+a perpendicular unit to the mark. If the predicate agreed on two of the
+three rows, transposing those rows would preserve it and fail to preserve
+contact. Three pairwise inequivalent truth values are impossible, and
+the formal proof uses no excluded middle.
+
+\paragraph{Limit.}
+Both return identities hold on the decoded table for every \(D\).
+Its nonemptiness is equivalent to the existence of a frame.
+For example a universally true input relation has no blank and decodes
+to the empty table. The minimality result concerns arity only. It makes
+no claim about the shortest possible system of laws.
+\end{document}
+

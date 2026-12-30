@@ -1,5 +1,7 @@
 # Two signed forms from one plane pairing
 
+**Return at the same unit.** The [restart proof](next/SignedExactSentence.lean#L194) reads the unit back from either face through any finite number of evaluations. The [one-table criterion](next/SignedExactScale.lean#L220) uses reversibility of one scale action, together with the contact, unit and reconstruction tests. The [expanded replay](../paths/sentence.tsv) checked all 22 theorems in these two modules. The [proof guide](../paths/DATUM.md#returning-from-either-face) explains which tests are still required.
+
 **Verified standalone comparison.** The [portable Lean file](standalone/Exact.lean) contains 85 theorems, 20 definitions and one structure with [empty axiom lists](exact-check.txt). Start with the [comparison of two tables](standalone/Exact.lean#L723) and the [return of the recovered multiplication](standalone/Exact.lean#L1450).
 
 **Scalar multiplication.** [Actions.lean](standalone/Actions.lean#L133) proves both directions of the test on the scalar line and [derives inverses](standalone/Actions.lean#L193). Its only import is Init. The [verifier](verify_actions.py) compares the shared definitions and lemmas with their source blocks and checks [all 21 axiom lists](standalone/actions-check.txt). The [five new proofs](SignedExactActions.lean#L21) also enter the signed replay, with their source text compared by the verifier.
@@ -24,7 +26,7 @@
 
 **Scope of selection.** [Whole comparison](SignedExactAdmission.lean#L35) identifies the remaining test at the actual returned unit. The [storage criterion](SignedExactAdmission.lean#L100) compares a single productive reply on all finite batches of two names. [Pointwise unit scale and strict finite growth](SignedExactAdmission.lean#L163) still allow failure of the datum. [Two positive models](SignedExactAdmission.lean#L253) admit no contact correspondence between them. The [logic proof](SignedExactLogic.lean#L71) characterizes the exact cost of substitution in unrestricted contexts.
 
-**Verification scope.** The [standalone dual formula](SignedLiteralDual.lean#L10) uses a single ternary relation. The [one-table equivalence](SignedReport.lean#L524), [paired return](SignedReturn.lean#L61) and [geometric conclusions](SignedReport.lean#L32) are the entry points. The [inventory](inventory.tsv) lists 1,464 theorems and 126 definitions in 294 files. Every one passed standalone kernel replay. The pending status refers to verification of the individual modules with their complete original imports.
+**Verification scope.** The [standalone dual formula](SignedLiteralDual.lean#L10) uses a single ternary relation. The [one-table equivalence](SignedReport.lean#L524), [paired return](SignedReturn.lean#L61) and [geometric conclusions](SignedReport.lean#L32) are the entry points. The original [inventory](inventory.tsv) lists 1,464 theorems and 126 definitions in 294 files. Every one passed standalone kernel replay. The pending status refers to verification of the individual modules with their complete original imports.
 
 The [kernel comparison](#comparing-the-kernel-before-and-after-evaluation) asks whether exact return at the same unit forces a dimension bound. It separates selection, validity and growth.
 

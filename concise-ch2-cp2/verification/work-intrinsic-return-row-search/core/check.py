@@ -108,7 +108,25 @@ def check(write=False):
     require(report[0]=='SearchCore.lean SHA256 '+sha(src.encode()),'stale Init check')
     require(report[1:]==["'"+n+"' does not depend on any axioms" for n in declarations(src)],
             'wrong Init axiom report')
-    print(len(report)-1,'empty Init axiom reports and',len(declarations(bridge)),
+    # In the second Init-only check the first 185 lines were identical.
+    # Reassemble the exact input and verify all 206 results in command order.
+    extra=[(HERE/(m+'.lean')).read_text() for m in ('Positive','SearchExtremes')]
+    assembled=src+''.join(re.sub(r'^import [^\n]+\n','',m,flags=re.M) for m in extra)
+    require(re.findall(r'^import .*$',assembled,re.M)==['import Init'],'arithmetic imports')
+    more=(HERE/'positive-check.txt').read_text().splitlines()
+    require(more[0]=='SearchCore + Positive + SearchExtremes SHA256 '+sha(assembled.encode()),
+            'stale positive check')
+    labels=[]
+    for part in extra:
+        labels.extend('Concise.ConstructiveScope.'+name
+                      for name in re.findall(r'^#print axioms ([\w.]+)$',part,re.M))
+    require(len(labels)==21 and set(labels)==set(declarations(''.join(extra))) and
+            more[1:]==["'"+n+"' does not depend on any axioms" for n in labels],
+            'wrong positive axiom report')
+    original=LEGACY.read_text().splitlines()
+    for lo,hi in ((993,1027),(1072,1074),(1147,1150)):
+        require('\n'.join(original[lo-1:hi]) in extra[0],'guarded source at '+str(lo))
+    print(len(report)+len(more)-2,'empty Init axiom reports and',len(declarations(bridge)),
           'comparison declarations. Original module graph pending.')
     table=history(src)
     path=HERE/'history.tsv'

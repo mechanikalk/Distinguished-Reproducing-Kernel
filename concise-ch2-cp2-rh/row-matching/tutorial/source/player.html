@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1120">
+<title>Where do the rules of logic come from?</title>
+<style>
+:root {
+  color-scheme: dark;
+  --night: #0a1120;
+  --mint: #56e1ce;
+  --gold: #ffd071;
+  --muted: #9baec5;
+  --line: #2c3c54;
+  background: var(--night);
+  color: #edf4ff;
+  font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0 }
+main {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+           env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+#stage {
+  flex: 0 1 auto;
+  min-height: 0;
+  width: 100%;
+  height: 56.25vw;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+canvas { display: block; touch-action: pan-y pinch-zoom; cursor: pointer }
+footer { flex: none; width: min(100%, 1220px); padding: 0 clamp(10px, 2vw, 32px) 8px }
+#caption {
+  min-height: 3.3em;
+  max-height: 30dvh;
+  max-width: 90ch;
+  margin: 0 auto;
+  overflow: auto;
+  display: grid;
+  align-items: safe center;
+  text-align: center;
+  font-size: clamp(16px, 1.55vw, 22px);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+#controls, .group, #chapterBox {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#controls { justify-content: space-between; gap: clamp(8px, 2vw, 28px) }
+#chapterBox { flex: 1; min-width: 0; position: relative }
+#chapterBox svg { position: absolute; right: 8px; width: 16px; pointer-events: none }
+select, button, input {
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  border-radius: 6px;
+  touch-action: manipulation;
+}
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  text-overflow: ellipsis;
+  padding: 0 30px 0 8px;
+  font-size: 15px;
+  font-weight: 500;
+}
+option { background: var(--night) }
+output {
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding: 0 6px;
+}
+button {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #c4d2e4;
+}
+svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#autoplay { color: var(--gold) }
+#next, #cc[aria-pressed=true] { color: var(--mint) }
+button:disabled { opacity: .26; cursor: auto }
+@media (hover: hover) {
+  button:enabled:hover, select:hover { background: #1c293e; color: white }
+}
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px }
+#progress {
+  display: block;
+  width: 100%;
+  height: 20px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: linear-gradient(to right, var(--mint) var(--pos), var(--line) var(--pos)) center / 100% 2px no-repeat;
+}
+#progress::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 9px;
+  height: 9px;
+  background: var(--mint);
+  border-radius: 50%;
+}
+#progress::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border: 0;
+  background: var(--mint);
+  border-radius: 50%;
+}
+@media (max-width: 820px) {
+  #caption { min-height: 4.2em }
+}
+@media (max-width: 700px) {
+  #controls { display: grid; grid-template-columns: auto 1fr 68px; gap: 0 }
+  #chapterBox { grid-column: 1 / 3; grid-row: 1 }
+  #count { grid-column: 3; grid-row: 1; text-align: right }
+  #tools { grid-column: 2 / 4; justify-content: end }
+  #caption { min-height: 5.7em; padding: 0 6px }
+  select { font-size: 16px }
+  .group { gap: 0 }
+  button { width: clamp(36px, 12.5vw, 48px); height: 44px }
+}
+@media (max-width: 440px) {
+  #caption { min-height: 7em }
+}
+@media (max-width: 355px) {
+  #caption { min-height: 8.4em }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  footer { padding-bottom: 2px; width: min(100%, 960px) }
+  #controls { display: flex; gap: 4px }
+  #caption { min-height: 2.8em; font-size: 14px }
+  #progress { height: 14px }
+  .group { gap: 0 }
+  button, select { height: 36px }
+  button { width: 36px }
+  select { font-size: 13px }
+  output { font-size: 12px; padding: 0 }
+}
+</style>
+</head>
+<body>
+<main aria-label="Interactive lesson">
+  <div id="stage">
+    <canvas width="1280" height="720" role="img" aria-label="Lesson animation"></canvas>
+  </div>
+  <footer>
+    <div id="caption" aria-live="polite" aria-atomic="true"></div>
+    <input type="range" id="progress" min="0" step="1" value="0" aria-label="Go to a cue">
+    <div id="controls">
+      <div class="group">
+        <button id="prev" aria-label="Previous cue" title="Previous cue (←)">
+          <svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <button id="autoplay" aria-label="Start silent autoplay" title="Start silent autoplay (P)" aria-pressed="false">
+          <svg id="playIcon" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></svg>
+          <svg id="pauseIcon" viewBox="0 0 24 24" hidden><path stroke-width="4" d="M8 5v14M16 5v14"/></svg>
+        </button>
+        <button id="next" aria-label="Next cue" title="Next cue (→ or Space)">
+          <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+        <button id="replay" aria-label="Replay cue" title="Replay cue (R)">
+          <svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.7 7M4 4v6h6"/></svg>
+        </button>
+      </div>
+      <div id="chapterBox">
+        <select id="chapter" aria-label="Choose a chapter" title="Choose a chapter"></select>
+        <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+      <output id="count"></output>
+      <div class="group" id="tools">
+        <button id="cc" aria-label="Captions" title="Show or hide captions (C)" aria-pressed="true">
+          <svg viewBox="0 0 24 24"><rect x="1.5" y="4" width="21" height="16" rx="3"/><path d="M10 9H8a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2m8-6h-2a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2"/></svg>
+        </button>
+        <button id="hide" aria-label="Hide controls" title="Hide controls (H). Tap the picture to restore them.">
+          <svg viewBox="0 0 24 24"><path d="M3 5h18M5 11l7 7 7-7"/></svg>
+        </button>
+        <button id="full" aria-label="Full screen" title="Full screen (F)">
+          <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+</main>
+<script>
+/*__ENGINE__*/
+</script>
+<script>
+const beats=/*__BEATS__*/[];
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const stage = el('stage'), footer = document.querySelector('footer');
+  const canvas = document.querySelector('canvas'), ctx = canvas.getContext('2d');
+  const chapter = el('chapter'), slider = el('progress'), caption = el('caption');
+  const last = beats.length - 1, starts = new Map();
+  if (!beats.length) { footer.hidden = true; return; }
+  beats.forEach(({scene, title}, i) => {
+    if (starts.has(scene)) return;
+    starts.set(scene, i);
+    chapter.add(new Option((scene+1) + '  ·  ' + title, i));
+  });
+  slider.max = last;
+  let index = 0, elapsed = 0, auto = false, frame = 0, previousTime;
+  const duration = () => beats[index].duration;
+
+  function paint() {
+    ctx.save();
+    ctx.setTransform(canvas.width / 1280, 0, 0, canvas.height / 720, 0, 0);
+    ctx.fillStyle = '#0a1120';
+    ctx.fillRect(0, 0, 1280, 720);
+    draw(ctx, beats[index], Math.min(elapsed, duration()), index);
+    ctx.restore();
+  }
+  function resize() {
+    const unit = Math.min(stage.clientWidth / 16, stage.clientHeight / 9);
+    const pixels = Math.max(80, Math.min(160, Math.ceil(unit * window.devicePixelRatio)));
+    canvas.style.width = 16 * unit + 'px';
+    canvas.style.height = 9 * unit + 'px';
+    if (canvas.width !== 16 * pixels || canvas.height !== 9 * pixels) {
+      canvas.width = 16 * pixels;
+      canvas.height = 9 * pixels;
+      paint();
+    }
+  }
+  function schedule() {
+    if (!frame && !document.hidden && (auto || elapsed < duration())) {
+      frame = requestAnimationFrame(tick);
+    }
+  }
+  function tick(now) {
+    frame = 0;
+    if (previousTime !== undefined) elapsed += Math.max(0, now - previousTime) / 1000;
+    previousTime = now;
+    elapsed = Math.min(elapsed, duration());
+    paint();
+    if (auto && elapsed >= duration()) {
+      if (index < last) { jump(index + 1); return; }
+      setAuto(false);
+    }
+    schedule();
+  }
+  function jump(target) {
+    if (target < 0 || target > last) return;
+    index = target;
+    elapsed = 0;
+    previousTime = undefined;
+    const beat = beats[index];
+    chapter.value = starts.get(beat.scene);
+    slider.value = index;
+    slider.style.setProperty('--pos', 100 * index / (last || 1) + '%');
+    slider.setAttribute('aria-valuetext', 'Cue ' + (index + 1) + ' of ' + beats.length);
+    el('count').textContent = (index + 1) + ' / ' + beats.length;
+    el('prev').disabled = index === 0;
+    el('next').disabled = index === last;
+    caption.textContent = beat.text;
+    caption.scrollTop = 0;
+    canvas.setAttribute('aria-label', beat.title + '. ' + beat.text);
+    paint();
+    schedule();
+  }
+  function setAuto(value) {
+    auto = value;
+    el('playIcon').toggleAttribute('hidden', auto);
+    el('pauseIcon').toggleAttribute('hidden', !auto);
+    const label = auto ? 'Stop after this cue' : 'Start silent autoplay';
+    el('autoplay').setAttribute('aria-label', label);
+    el('autoplay').setAttribute('aria-pressed', String(auto));
+    el('autoplay').title = label + ' (P)';
+    if (auto && elapsed >= duration()) jump(index === last ? 0 : index + 1);
+    else schedule();
+  }
+  function toggleCaptions() {
+    caption.hidden = !caption.hidden;
+    el('cc').setAttribute('aria-pressed', String(!caption.hidden));
+  }
+  function toggleControls() { footer.hidden = !footer.hidden; }
+  const root = document.documentElement;
+  const enter = root.requestFullscreen || root.webkitRequestFullscreen;
+  const leave = document.exitFullscreen || document.webkitExitFullscreen;
+  el('full').hidden = !(enter && leave);
+  async function fullscreen() {
+    if (el('full').hidden) return;
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) await leave.call(document);
+      else await enter.call(root);
+    } catch { el('full').title = 'Full screen is unavailable in this browser'; }
+  }
+  const commands = {
+    prev: () => jump(index - 1), next: () => jump(index + 1),
+    replay: () => jump(index), autoplay: () => setAuto(!auto),
+    cc: toggleCaptions, hide: toggleControls, full: fullscreen
+  };
+  for (const [id, command] of Object.entries(commands)) {
+    el(id).addEventListener('click', event => {
+      if (event.detail) event.currentTarget.blur();
+      command();
+    });
+  }
+  chapter.addEventListener('change', () => { jump(Number(chapter.value)); chapter.blur(); });
+  slider.addEventListener('input', () => jump(Number(slider.value)));
+  slider.addEventListener('pointerup', () => slider.blur());
+  const keys = {
+    ArrowLeft: commands.prev, ArrowRight: commands.next, ' ': commands.next,
+    Home: () => jump(0), End: () => jump(last), p: commands.autoplay,
+    c: toggleCaptions, r: commands.replay, h: toggleControls, f: fullscreen
+  };
+  document.addEventListener('keydown', event => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.isComposing) return;
+    if (event.key === 'Escape' && footer.hidden) { toggleControls(); return; }
+    if (event.target.matches('select, input') ||
+        (event.key === ' ' && event.target.matches('button'))) return;
+    const action = keys[event.key.length === 1 ? event.key.toLowerCase() : event.key];
+    if (!action) return;
+    event.preventDefault();
+    if (!event.repeat) action();
+  });
+  let touch;
+  stage.addEventListener('pointerdown', event => {
+    if (event.isPrimary) touch = { x: event.clientX, y: event.clientY };
+    else touch = null;
+  });
+  stage.addEventListener('pointercancel', () => { touch = null; });
+  stage.addEventListener('pointerup', event => {
+    if (!touch || event.button !== 0) return;
+    const dx = event.clientX - touch.x, dy = event.clientY - touch.y;
+    touch = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) jump(index + (dx < 0 ? 1 : -1));
+    else if (footer.hidden) toggleControls();
+    else {
+      const rect = canvas.getBoundingClientRect();
+      jump(index + (event.clientX < rect.left + rect.width / 3 ? -1 : 1));
+    }
+  });
+  document.addEventListener('visibilitychange', () => {
+    previousTime = undefined;
+    if (document.hidden) { cancelAnimationFrame(frame); frame = 0; }
+    else schedule();
+  });
+  new ResizeObserver(resize).observe(stage);
+  window.addEventListener('resize', resize);
+  jump(0);
+  resize();
+})();
+</script>
+</body>
+</html>

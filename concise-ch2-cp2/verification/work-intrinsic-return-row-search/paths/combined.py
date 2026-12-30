@@ -10,7 +10,94 @@ import verify_bridge
 
 SIGNED = SEARCH / 'signed'
 
-def reconcile(db, types, result):
+def datum_rows(prior, args, result):
+    """Trace the return sentence inside the two checks over every replayed theorem."""
+    total,_,recorded,both,_,_,delta,_ = result
+    db = {**prior, **{n:('standalone',k,'',d) for n,k,d in delta}}
+    require(len(db)==total and recorded==both==len(args)
+            and set(args)=={n for n,v in db.items() if v[1]=='theorem'},
+            'incomplete datum recording inventory')
+    search = set(verify_bridge.replay_inputs.material()[1])
+    datum = INPUT+'datum'
+    model = NS+'sgl_exists'
+    state = NS.removesuffix('Joint.')
+    specs = [
+        (datum, None),
+        (model, []),
+        (NS+'hs_constructed_record', []),
+        ('Concise.ClaudeModel.row_inj',['Concise.NativeIncidenceDiagram.LocalBook.SameRow']),
+        (NS+'hs_input_faces',[NS+'rax_solution']),
+        (NS+'au_links',['forall']),
+        (NS+'pure_chain_read',[NS+'pure_chain','other']),
+        (state+'DistinctAxis', None),
+        (NS+'rax_solution', None),
+        (NS+'hs_geometry', None),
+        (state+'WholeComparison', None),
+        (NS+'hs_point_return', None),
+        (NS+'hs_rebuild', None),
+        (NS+'pure_record', None),
+        (NS+'pure_record_read', [NS+'pure_record']),
+        (NS+'hs_exact_criterion', []),
+        (NS+'hs_exact_fixed_table', []),
+        (NS+'hs_exact_admission_point', [state+'WholeComparison']),
+        (NS+'hs_exact_joint_selection', [datum]),
+        (NS+'hs_exact_geometry', [datum]),
+        (NS+'hs_exact_decode', [NS+'rax_solution',state+'DistinctAxis','Or']),
+        (NS+'hs_exact_repeat', [NS+'rax_solution','Or']),
+        (NS+'hs_exact_units', [NS+'rax_solution',state+'DistinctAxis']),
+        (NS+'hs_exact_presentations', [NS+'rax_solution',state+'DistinctAxis']),
+        (NS+'hs_exact_equations', [NS+'rax_solution']),
+        (NS+'hs_exact_slice_iff', [NS+'hs_exact_exchange','Not']),
+        (NS+'sgl_solution', []),
+        (NS+'au_alias', []),
+        (NS+'hs_exact_readback', [NS+'rax_solution',NS+'pure_chain']),
+        (NS+'hs_exact_register', ['other',NS+'rax_solution',NS+'pure_chain']),
+        (NS+'hs_exact_profile', [NS+'rax_solution']),
+        (NS+'hs_exact_record_strength', []),
+        (NS+'hs_exact_recorded_model', []),
+        (NS+'hs_exact_common_model', []),
+    ]
+    uses_model = {model,NS+'au_alias',NS+'hs_exact_recorded_model',NS+'hs_exact_common_model'}
+    mentions_datum = uses_model | {datum} | {NS+'hs_exact_'+s for s in
+        ('criterion','fixed_table','admission_point','joint_selection','geometry','decode','record_strength','slice_iff')} | {NS+'sgl_solution'}
+    rows = [('name','kind','outer_binders','proposition_inputs','closure','mentions_named_datum',
+             'uses_existence_proof','search_or_probe_dependencies','recorded_and_read_on_both')]
+    for n, heads in specs:
+        nodes = closure(db,n)
+        require(not (nodes & search), 'proof search entered datum path '+n)
+        require((datum in nodes)==(n in mentions_datum), 'named datum dependency changed '+n)
+        require((model in nodes)==(n in uses_model), 'existence dependency changed '+n)
+        if n in uses_model:
+            require(not args[n], 'parameter in closed datum proof '+n)
+        if n==model:
+            require(not (nodes & {NS+'rax_solution',NS+'pure_record',NS+'hs_geometry',
+                                  NS+'hs_constructed_record'}),
+                    'existence uses the later recording or paired solution')
+        if n==NS+'hs_constructed_record':
+            require(not args[n] and not (nodes & {NS+'hs_exact_criterion','Concise.ReturnInput.datum'})
+                    and {NS+'hs_geometry',NS+'rax_solution',NS+'hs_constructed_closure',
+                         'Concise.ClaudeModel.row_inj'} <= nodes, 'geometry entry changed')
+        if heads is None:
+            require(db[n][1]=='definition' and n not in args, 'expected definition '+n)
+        else:
+            require(db[n][1]=='theorem' and [a[2] for a in args[n] if a[1]]==heads,
+                    'unexpected datum path input '+n)
+        rows.append((n.split('.')[-1] if n!=datum else 'ContactInput.datum', db[n][1],
+                     len(args[n]) if heads is not None else '-',
+                     ','.join(h.split('.')[-1] for h in heads) if heads else '-',
+                     len(nodes),int(datum in nodes),int(model in nodes),len(nodes & search),
+                     'yes' if heads is not None else '-'))
+    require({NS+'pure_record_read',NS+'hs_exact_criterion'} <= set(db[NS+'hs_exact_record_strength'][3]),
+            'missing direct recovery from the record')
+    shared = closure(db,model) & closure(db,NS+'hs_constructed_record')
+    require(len(shared)==1354 and {'Concise.FieldModel.Euclid.Complex','Concise.ClaudeModel.row_inj'} <= shared,
+            'shared witness dependencies changed')
+    require({NS+'ac_compact',NS+'ac_partner',NS+'ac_shift',NS+'ac_recip',NS+'am_mul'} <=
+            closure(db,NS+'hs_exact_equations'), 'missing scale equation ingredients')
+    return rows
+
+
+def reconcile(db, types, result, sentence=False, fold=False):
     total, extra, registered, both, reached, used_proofs, delta, records = result
     db = dict(db)
     old = set(db)
@@ -25,7 +112,7 @@ def reconcile(db, types, result):
         fresh.add(n)
     require(len(db)==total and all(set(entry[3])<=db.keys() for entry in db.values()),
             'wrong total or unresolved dependency')
-    roots = set(verify_bridge.assemble()[1])
+    roots = set(verify_bridge.assemble(sentence=sentence,fold=fold)[1])
     classified = set()
     for n,kind,a in records:
         require(n in db and db[n][1]==kind and n not in classified, n)
@@ -241,7 +328,7 @@ def reconcile(db, types, result):
                    'table_iff','table_whole','table_restrict','table_example','table_rule'):
         summary.append(stats(suffix,groups[NS+'hs_exact_'+suffix]))
     search = verify_bridge.replay_inputs
-    names = search.material()[1]
+    names = search.material(extended=sentence)[1]
     probes = {n for n,v in names.items() if v[0] in search.PROBES}
     summary.extend([stats('probes',probes),stats('arithmetic_search',names.keys()-probes),
                     stats('search_roots',set(names)),stats('counting_model',groups[NS+'sr_example']),
@@ -374,7 +461,8 @@ def main():
     result=verify_bridge.main([])
     groups,args,summary = reconcile(db,types,result)
     signed=coverage(groups,args)
-    for name,rows in [('combined.tsv',summary),('signed-coverage.tsv',signed),
+    datum = datum_rows(db,args,result)
+    for name,rows in [('combined.tsv',summary),('datum.tsv',datum),('signed-coverage.tsv',signed),
                       ('search-coverage.tsv',search_coverage(groups,args)),('geometry.tsv',geometry(groups)),
                       ('declarations.tsv',declaration_rows(db,result,groups,args))]:
         path=HERE/name

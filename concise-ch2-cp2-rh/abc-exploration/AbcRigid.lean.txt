@@ -1,0 +1,83 @@
+import AbcCross
+import AbcResponse
+
+set_option autoImplicit false
+set_option genInjectivity false
+
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane Generation
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Concise.NativeIncidencePlane (Origin Radial Same)
+
+variable {X : Type} {Q M D P : X → X → Prop}
+variable {e o f a b c s p q t u x y : X}
+
+/-- If aq + d = bp with d positive and bp below ab, then sd is a
+    positive multiple of abc. But sd < cd ≤ abc when s is below c. -/
+theorem abc_rigid_order (w : rw_marked Q e o f M D P)
+    (ha : rc_count Q e o a) (hb : rc_count Q e o b)
+    (hc : rc_count Q e o c) (nc : ¬ SameRow Q c o)
+    (cop : CountCoprime Q e o a b) (sum : IntrinsicSum Q a b c)
+    (hs : rc_count Q e o s) (ns : ¬ SameRow Q s o) (sc : Smaller Q e o s c)
+    (pq : IntrinsicSum Q p q t) (ap : AbcResponse Q e o s a p)
+    (bq : AbcResponse Q e o s b q) (ct : AbcResponse Q e o s c t)
+    (ab : am_mul Q e o a b u) (aq : am_mul Q e o a q x) (bp : am_mul Q e o b p y)
+    (hx : rc_count Q e o x) (hy : rc_count Q e o y) (yu : Smaller Q e o y u) :
+    Within Q e o y x := by
+  refine (abc_order w hy hx).resolve_right ?_
+  rintro ⟨d,hd,nd,xd⟩
+  obtain ⟨i,sp,ai⟩ := ap
+  obtain ⟨j,sq,bj⟩ := bq
+  obtain ⟨k,st,ck⟩ := ct
+  have hu := count_mul w ha hb ab
+  obtain ⟨n,hn,uc⟩ := cd_mul w hu hc
+  obtain ⟨z,_,sz⟩ := cd_mul w hs hd
+  have div := abc_cross_dvd w ha hb hc nc cop sum ab uc sp sq st pq ai bj ck aq bp xd hs hd sz
+  have nz := divisor_within w hn (aq_live w sz ns nd) div
+  obtain ⟨g,hg,_,yg⟩ := yu
+  have du := within_trans w (show Within Q e o d y from ⟨x,hx,an_swap w xd⟩)
+    (show Within Q e o y u from ⟨g,hg,yg⟩)
+  obtain ⟨v,_,dc⟩ := cd_mul w hd hc
+  have zv := (abc_dilate w hs hc hd nd (aq_comm w sz (cd_axis w hd)) dc).mp sc
+  have vn := abc_mul_mono w hd hc du (abc_within_self w c) dc uc
+  exact read_no_back w zv (within_trans w vn nz)
+
+/-- Reversing the summands forces the cross products to agree.
+    Both coprime summands divide that common product, which lies
+    strictly below ab. It must vanish, as must both increments. -/
+theorem abc_rigid (w : rw_marked Q e o f M D P)
+    (ha : rc_count Q e o a) (hb : rc_count Q e o b)
+    (na : ¬ SameRow Q a o) (nb : ¬ SameRow Q b o)
+    (cop : CountCoprime Q e o a b) (sum : IntrinsicSum Q a b c)
+    (hs : rc_count Q e o s) (ns : ¬ SameRow Q s o) (sc : Smaller Q e o s c)
+    (hp : rc_count Q e o p) (hq : rc_count Q e o q)
+    (pa : Smaller Q e o p a) (qb : Smaller Q e o q b)
+    (pq : IntrinsicSum Q p q t) (ap : AbcResponse Q e o s a p)
+    (bq : AbcResponse Q e o s b q) (ct : AbcResponse Q e o s c t) :
+    SameRow Q p o ∧ SameRow Q q o := by
+  have hc := count_add w ha hb sum
+  have nc : ¬ SameRow Q c o := fun co => na (ro_proper w
+    (roc_nonnegative w ha) (roc_nonnegative w hb) ((ag_rows w am_refl am_refl co).mp sum)).1
+  obtain ⟨u,hu,ab⟩ := cd_mul w ha hb
+  obtain ⟨x,hx,aq⟩ := cd_mul w ha hq
+  obtain ⟨y,hy,bp⟩ := cd_mul w hb hp
+  have ba := aq_comm w ab (cd_axis w hb)
+  have xu := (abc_dilate w hq hb ha na aq ab).mp qb
+  have yu := (abc_dilate w hp ha hb nb bp ba).mp pa
+  have yx := abc_rigid_order w ha hb hc nc cop sum hs ns sc pq ap bq ct ab aq bp hx hy yu
+  have rev : CountCoprime Q e o b a := fun d h db da => cop d h da db
+  have xy := abc_rigid_order w hb ha hc nc rev (an_swap w sum) hs ns sc
+    (an_swap w pq) bq ap ct ba bp aq hy hx xu
+  have eq := count_bound_antisymm w xy yx
+  have ay : CountDvd Q e o a y := ⟨q,hq,am_move w aq am_refl am_refl eq⟩
+  have uy := crt_product_dvd w ha hb ab cop ay ⟨p,hp,bp⟩
+  have yo := (hs_row_cases w y o).resolve_right
+    (fun ny => read_no_back w yu (divisor_within w hu ny uy))
+  exact ⟨((am_zero w bp).mp yo).resolve_left nb,
+    ((am_zero w aq).mp (am_trans eq yo)).resolve_left na⟩
+
+#print axioms abc_rigid_order
+#print axioms abc_rigid
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH

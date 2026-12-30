@@ -1,0 +1,212 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=1in,top=0.92in,bottom=0.92in,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{244D62}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{Cubic observations}}
+\fancyhead[R]{\small\textsc{Change of coordinates}}
+\fancyfoot[C]{\thepage}
+\newtheorem*{criterion}{Coordinate criterion}
+\newtheorem*{examplethm}{Counterexample}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\labeltext}[1]{\noindent{\color{ink}\small\textsc{#1}}\par\smallskip}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\begin{document}
+\labeltext{I. Internal result verified in Lean}
+\noindent{\LARGE\bfseries What the cubic forgets\par}
+\medskip
+\noindent
+Can the graph of \(a=b(1+z)^3\) determine contact up to a change of
+coordinates? The first issue is what an equivalence of two presentations
+must preserve. Here the arithmetic symbols abbreviate relations recovered
+from the contact table.
+
+\paragraph{The observation.}
+Let \(Q\) satisfy the positive-entry condition and the two return laws.
+A mark satisfies \(Q(e,e)\). Write \(A_e\) for its scalar axis, and identify
+names that give the same row. For \(z\in A_e\), the graph \(S(z,b,a)\)
+asserts that \(a\) is the result of scaling \(b\) by \((e+z)^3\).
+The row \(b\) may be anywhere in the plane. For instance, if
+\(S(z,e,r)\) holds, then \(S(z,b,a)\) tests the entire action \(rb=a\).
+A presentation of \(S\) is a valid table and mark giving precisely \(S\).
+
+A contact correspondence \(H\) covers the names on both sides and
+preserves and reflects every contact. Explicitly, for \(xHu\) and \(yHv\)
+one requires \(Q(x,y)\iff R(u,v)\). Equivalently it is an isomorphism on the
+classes of equal rows. A change of coordinates must also match the marks
+and preserve and reflect the observed graph in all three slots.
+
+\begin{criterion}
+For two presentations of one graph the following conditions are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item There is a contact correspondence.
+\item There is a change of coordinates.
+\item The scalar axes admit a single correspondence respecting row equality,
+zero, the unit, addition, multiplication and the scalar adjoint.
+\end{enumerate}
+\end{criterion}
+
+\begin{proof}
+The unit orbit lets us adjust the image of the first mark to the
+second mark. Every recovered sum and scalar action is carried along,
+so the graph is carried along too. Restricting to the scalar axes also
+preserves the adjoint, since the two motions defining it transport together. The construction
+works for any representatives of the two blank rows.
+
+Conversely choose a transverse unit in each of the two derived frames.
+Use the same scalar correspondence on both coordinates. Every pair of
+scalar rows is realized. In either frame the reading of two vectors is
+\(ac^*+bd^*\) for coordinates \((a,b)\) and \((c,d)\). Since the
+correspondence respects each operation, it preserves and reflects the
+test that this expression equals the unit. This is precisely contact.
+\end{proof}
+
+\paragraph{A test preserved by every change.}
+Write \(D(u)\) for the reading of \(u\) against itself. A count starts
+at the blank row and advances by adding the mark. More precisely, the
+counts belong to every set that contains the blank row and is closed
+under this step. Consider
+\[
+  \mathcal B\qquad
+  \forall u\ \exists v\ \exists\text{ a count }n
+  \quad D(u)+D(v)=n .
+\]
+A change carries the two diagonal readings, their sum and each successor
+step in both directions. Thus a discrepancy in \(\mathcal B\) excludes
+even an unmarked contact correspondence.
+\newpage
+\labeltext{II. External model construction and identification}
+\noindent{\Large\bfseries Two planes with exactly the same cubic\par}
+\medskip
+\noindent
+The remaining argument is in ordinary mathematics. It supplies models
+for the obstruction on page 1. Their construction is outside the Lean proof.
+
+\begin{examplethm}
+There are two contact tables satisfying the original return laws on
+the same set, with the same unit and the same ternary cubic graph, for
+which no contact correspondence exists.
+\end{examplethm}
+
+\paragraph{Two orders on one field.}
+Let \(k=\Q(t)\). Give \(k\) its first order by evaluating \(t\) at a fixed
+positive transcendental real number. For the second order use eventual sign
+as \(t\) tends to \(+\infty\). Each nonzero rational function has constant
+nonzero sign sufficiently far to the right, and the second order gives
+\(t>n\) for every positive integer \(n\).
+
+For each order take a real closure, denoted by \(E_1,E_2\).
+Take \(E_1\) inside \(\R\), using the reals algebraic over the first
+copy of \(k\). This is real closed by the polynomial intermediate value criterion. Any
+real root of a nonzero polynomial over it is algebraic over that copy,
+so each sign change already has a root there.
+Both \(E_j(i)\), where \(i^2=-1\), are algebraic closures of \(k\).
+Identify them over \(k\) with one field \(F\), and let \(\sigma_j\)
+be the involution fixing \(E_j\) and sending \(i\) to \(-i\).
+Existence and the two identifications use the ordinary
+\href{https://academicweb.nd.edu/~apillay/pdf/lecturenotes_modeltheory.pdf\#page=33}{real-closure theorems}
+and \href{https://stacks.math.columbia.edu/tag/09GP}{uniqueness of algebraic closure}.
+The two orders on \(k\) are different, so uniqueness of the real closure
+of an \emph{ordered} field does not identify the two orders.
+
+\paragraph{The tables.}
+On \(X=F^2\) take \(e=(1,0)\) and put
+\[
+ h_j(x,y)=x_1\sigma_j(y_1)+x_2\sigma_j(y_2),
+ \qquad Q_j(x,y)\ \Longleftrightarrow\ h_j(x,y)=1 .
+\]
+Each \(h_j\) is positive definite over its own fixed field. In particular
+the mark is a self-contact. The next page verifies the two returns and
+the induced operations. For each \(j\) the full graph is
+\[
+ S_j(z,b,a)\quad\Longleftrightarrow\quad
+ \exists s\in F\quad \bigl(z=se\ \land\ a=(1+s)^3 b\bigr).
+\]
+The right hand side is independent of \(j\), including for transverse \(b\).
+
+\paragraph{The distinguishing test.}
+Here \(D_j(u)=h_j(u,u)\), and the counts are \(0,1,2,\ldots\) on the
+marked axis. In \(E_1\subset\R\) choose \(n>D_1(u)\) and take
+\(v=(\sqrt{n-D_1(u)},0)\). This proves \(\mathcal B\).
+In \(E_2\) take \(u=(t,0)\). Then \(D_2(u)=t^2\) exceeds every count
+and \(D_2(v)\geq 0\) for all \(v\). This refutes \(\mathcal B\).
+Consequently no change of coordinates can identify the tables.
+The argument does not require such a change to fix the name \(t\).
+
+\paragraph{Why the graph cannot see this.}
+The field \(F\) and both vector coordinates remain fixed throughout.
+Only the involution in the second argument of the pairing changes.
+Addition and scalar action on every vector agree already before taking
+a cube. The counterexample thus persists even if those two operations
+are included among the observations.
+
+\newpage
+\labeltext{III. External verification of the two presentations}
+\noindent{\Large\bfseries Checking the return laws and the readout\par}
+\medskip
+\noindent
+Fix either involution and suppress the subscript. We verify the return
+laws for the unit level of \(h\), following the algebraic converse in the
+selection manuscript.
+
+\paragraph{Axes and simultaneous projections.}
+The only blank is \(0\). Rows separate points. Indeed two independent
+vectors admit any prescribed pair of readings against a common probe,
+while distinct nonzero proportional vectors have disjoint contact sets.
+Thus the axis of \(k\ne0\) is \(Fk\). Agreement on this axis means equality
+of \(h(\,\cdot\,,k)\), since testing against \(sk\) detects
+\(h(\,\cdot\,,k)\sigma(s)=1\). Each line admits a unit by normalization.
+
+A permitted projection onto a unit line \(L\) requires \(r,s\) to agree
+against a live perpendicular \(f\). Its images \(a,b\in L\) must agree
+with \(r,s\), respectively, against a probe \(k\) active on \(L\).
+Then \(r-s\in L\), and the probe separates \(L\), so \(r-s=a-b\).
+Conversely, put \(d=r-s\). If \(d\ne0\) and \(s\notin Fd\), project
+onto \(Fd\) with a nonzero probe perpendicular to \(s\), which must be active on \(Fd\). The image is
+\((d,0)\). If \(s\in Fd\) and \(d\ne0\), take \(0\ne w\perp d\).
+The pair \((r+w,s+w)\) projects onto \((r,s)\) with probe \(d\), and
+the preceding case applies to the translated pair. For \(d=0\) choose
+a unit perpendicular to \(s\) and use it as probe to obtain \((0,0)\).
+
+The resulting equivalence of pairs is exactly equality of differences.
+It is also agreement under every projection-invariant predicate, by testing
+membership in each equivalence class. The first return compares
+\((x,k),(d,0),(x,z)\). It forces \(d=x-k\) and \(z=k\), and these
+choices always work since contact is symmetric. The addition test
+\((0,a)\sim(x,y)\) therefore gives \(y=a+x\).
+
+\paragraph{All comparison tables.}
+Equality of the directional sets of whole rows and columns implies
+equality of their unrestricted sets, since each name belongs to its
+own axis. Hence a comparison table has the form
+\[
+  U(x,y)\ \Longleftrightarrow\ Q(gx,y)\ \Longleftrightarrow\ Q(x,py)
+\]
+for permutations \(g,p\). Indeed the opposite sets of tests separate
+the names. Row intersections and column intersections are unchanged
+because the opposite tests are permuted. Thus the axes are unchanged too,
+and equality of directional views forces each permutation to preserve
+each axis. Both fix zero, the intersection of all nonzero axes. Write \(gx=c_xx\) and \(py=d_yy\) off zero.
+For independent \(x,u\) choose \(y\) with \(h(x,y)=1/c_x\) and \(h(u,y)=1/c_u\). Then \(c_x=\sigma(d_y)=c_u\).
+A third independent direction handles proportional vectors.
+
+The tables are therefore exactly \(U_c(x,y)\iff c\,h(x,y)=1\)
+for \(c\ne0\). Conversely these tables preserve the views by the two
+scalar permutations. Matching whole rows multiplies their parameters.
+At \(x=se\) the second return uses \(U_{\sqrt s}\) for \(s\ne0\)
+and the empty table at zero. Indeed for any test \(U_c\) the iterated product gives \(U_{sc}\) when \(s\ne0\), and for zero both readings are empty. This works at every unit.
+The multiplication test sends \(b\) to \(sb\), including its blank
+branch. Finally the reading of \(x,y\) is \(h(x,y)e\), since the tests
+\(Q(x,sy)\) and \(Q(h(x,y)e,se)\) agree for every \(s\) and separate scalar outputs.
+This verifies both the common graph and the distinguishing diagonals.
+\hfill\(\square\)
+\end{document}
+

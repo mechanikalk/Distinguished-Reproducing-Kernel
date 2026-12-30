@@ -1,0 +1,89 @@
+import AbcDigitLaw
+
+set_option autoImplicit false
+set_option genInjectivity false
+
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane Generation
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Concise.NativeIncidencePlane (Origin Radial Same)
+
+variable {X : Type} {Q M D P : X → X → Prop}
+variable {e o f B g h p : X}
+
+def AbcJetBound (Q : X → X → Prop) (e o B n u p : X) : Prop :=
+  rc_count Q e o p ∧ (SameRow Q p o ↔ SameRow Q u o) ∧
+    ∀ x y, am_mul Q e o B p x → am_mul Q e o u n y → Within Q e o x y
+
+/-- Keep each digit fixed as the base varies. A leading digit has
+    derivative zero. Appending r to q replaces the value by Bq+r
+    and its derivative a by q+Ba. -/
+def AbcDigitJet (Q : X → X → Prop) (e o B g h p : X) : Prop :=
+  ∀ S : X → X → X → Prop,
+    (∀ x j a, rc_count Q e o x → (¬ SameRow Q x o) → Smaller Q e o x B →
+      SameRow Q j o → SameRow Q a o → S x j a) →
+    (∀ q x j k r a b t, S q j a → IntrinsicSum Q j e k → CountDivision Q e o B x q r →
+      am_mul Q e o B a b → IntrinsicSum Q q b t → S x k t) →
+    S g h p
+
+/-- If Ba ≤ jq then q+Ba ≤ (j+1)q. Multiplying by B and restoring
+    the remainder gives the derivative bound for the extended expansion. -/
+theorem abc_digit_jet_bound (w : rw_marked Q e o f M D P)
+    (hB : rc_count Q e o B) (eB : Smaller Q e o e B)
+    (jet : AbcDigitJet Q e o B g h p) :
+    AbcDigits Q e o B g h ∧ AbcJetBound Q e o B g h p := by
+  refine jet (fun x j a => AbcDigits Q e o B x j ∧ AbcJetBound Q e o B x j a) ?_ ?_
+  · intro x j a hx nx xB jo ao
+    refine ⟨fun _ start _ => start x j hx nx xB jo,rc_null ao,⟨fun _ => jo,fun _ => ao⟩,?_⟩
+    intro m n Ba jx
+    have mo := (am_zero w Ba).mpr (.inr ao)
+    have no := (am_zero w jx).mpr (.inl jo)
+    exact ⟨o,rc_null am_refl,(rc_add_zero w am_refl).mpr (am_trans mo (am_rev no))⟩
+  rintro q x j k r a b t ⟨prev,ha,_,bound⟩ jk div Ba qb
+  have next : AbcDigits Q e o B x k :=
+    fun S start step => step q x j k r (prev S start step) jk div
+  obtain ⟨hj,u,_,bu,_,⟨i,hi,ui⟩,_⟩ := abc_digits_range w hB eB prev
+  have nq : ¬ SameRow Q q o := fun qo =>
+    abc_power_live w hB (abc_digits_base_live w eB) bu
+      (ro_proper w (roc_nonnegative w (abc_power_count w hB bu)) (roc_nonnegative w hi)
+        ((ag_rows w am_refl am_refl qo).mp ui)).1
+  obtain ⟨hq,hr,_,d,Bq,dr⟩ := div
+  have hb := count_mul w hB ha Ba
+  have nt : ¬ SameRow Q t o := fun ht =>
+    nq (ro_proper w (roc_nonnegative w hq) (roc_nonnegative w hb)
+      ((ag_rows w am_refl am_refl ht).mp qb)).1
+  refine ⟨next,count_add w hq hb qb,⟨fun ht => (nt ht).elim,
+    fun ko => (roc_live w hj jk ko).elim⟩,?_⟩
+  intro m n Bt kx
+  have hk := rc_succ hj jk
+  have hd := count_mul w hB hq Bq
+  have hx := count_add w hd hr dr
+  obtain ⟨l,_,jq⟩ := cd_mul w hj hq
+  obtain ⟨s,hs,kq⟩ := cd_mul w hk hq
+  have lq := ad_right w (an_group w) jk jq am_one_left kq
+  obtain ⟨z,hz,bz⟩ := bound b l Ba jq
+  have ts : Within Q e o t s :=
+    ⟨z,hz,an_swap w (az_rotate w (an_swap w bz) (an_swap w qb) lq)⟩
+  obtain ⟨v,_,kd⟩ := cd_mul w hk hd
+  have Bs := aq_quad w Bq am_one_left (am_one_right w (cd_axis w hB))
+    (aq_comm w kq (cd_axis w hq)) (aq_comm w kd (cd_axis w hd))
+  exact within_trans w (abc_mul_mono w hB hs (abc_within_self w B) ts Bt Bs)
+    (abc_mul_mono w hk hx (abc_within_self w k) ⟨r,hr,dr⟩ kd kx)
+
+theorem abc_digit_jet_exists (w : rw_marked Q e o f M D P)
+    (hB : rc_count Q e o B) (eB : Smaller Q e o e B)
+    (digits : AbcDigits Q e o B g h) : ∃ p, AbcDigitJet Q e o B g h p := by
+  refine digits (fun x j => ∃ a, AbcDigitJet Q e o B x j a) ?_ ?_
+  · exact fun x j hx nx xB jo => ⟨o,fun _ start _ => start x j o hx nx xB jo am_refl⟩
+  rintro q x j k r ⟨a,prev⟩ jk div
+  obtain ⟨b,_,Ba⟩ := cd_mul w hB (abc_digit_jet_bound w hB eB prev).2.1
+  obtain ⟨t,qb⟩ := (an_group w).reversible.toProbeSum.total q b
+  exact ⟨t,fun S start step => step q x j k r a b t (prev S start step) jk div Ba qb⟩
+
+#print axioms AbcJetBound
+#print axioms AbcDigitJet
+#print axioms abc_digit_jet_bound
+#print axioms abc_digit_jet_exists
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH

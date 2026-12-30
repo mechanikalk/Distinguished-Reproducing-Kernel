@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much can one yes tell us?</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1121;--light:#fbf6ec;--mint:#57edd0;--gold:#ffca73;--blue:#8bcbff;--sub:#bccce1;--line:#324259}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--light);font:17px/1.48 "Avenir Next",system-ui,sans-serif}
+main{width:min(100% - 64px,1350px);margin:0 auto;display:grid;grid-template-columns:minmax(330px,390px) minmax(0,1fr);align-items:center;gap:4vw;min-height:100svh;padding:28px 0}
+h1{font:normal clamp(36px,3.3vw,50px)/1.07 Georgia,serif;letter-spacing:-.02em;margin:0 0 23px;text-wrap:balance}
+h2{font:normal 28px/1.25 Georgia,serif;margin:22px 0 8px;color:var(--mint)}
+p{margin:0 0 13px;color:var(--sub)}
+button{font:inherit;font-weight:600;background:transparent;color:var(--light);border:1px solid #50637c;border-radius:7px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--mint)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button[aria-pressed=true]{background:var(--mint);color:#09212a;border-color:var(--mint)}
+#stops{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0 14px}
+nav{display:flex;align-items:center;gap:13px}
+nav button{width:42px;font-size:23px;line-height:1}
+button:disabled{opacity:.35;cursor:default}
+input{width:100%;flex:1;accent-color:var(--mint);cursor:pointer}
+label{font-size:15px;color:var(--sub)}
+#caption{min-height:163px}
+#inspect{border-top:1px solid var(--line);padding:13px 0 4px}
+#inspect p{margin:3px 0;font-variant-numeric:tabular-nums}
+#answer{font-size:21px;display:block;margin-bottom:4px}
+small{display:block;font-size:14px;color:var(--sub)}
+figure{margin:0;width:min(100%,calc(100svh - 120px));max-width:850px;min-width:min(100%,450px);justify-self:center}
+header,figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:11px}
+header strong{font:normal 27px Georgia,serif}
+header span,figcaption{font-size:15px;color:var(--sub)}
+figcaption{padding-top:8px}
+#grid{display:block;width:100%;height:auto;aspect-ratio:1;cursor:crosshair}
+#stats{font-variant-numeric:tabular-nums}
+details{margin:16px 0;color:var(--sub);font-size:15px}
+summary{cursor:pointer;color:var(--light)}
+details p{margin:9px 0}
+a{color:var(--blue)}
+@media(max-width:850px){main{width:min(100% - 32px,680px);display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:22px 0}figure{width:100%;min-width:0}h1{font-size:34px;margin-bottom:17px}#caption{min-height:0}h2{font-size:24px;margin-top:16px}#inspect{font-size:15px}#answer{font-size:18px}header strong{font-size:22px}details{margin:9px 0}body{font-size:16px}}
+</style></head>
+<body><main>
+<section>
+<h1>How much can one yes tell us?</h1>
+<label for="size">Choose how many names to show on both sides.</label>
+<div id="stops"></div>
+<nav aria-label="Change the number of names"><button id="prev" aria-label="Hide a name">−</button><input type="range" min="1" max="51" value="1" id="size"><button id="next" aria-label="Reveal a name">+</button></nav>
+<div id="caption" aria-live="polite"><h2 id="title"></h2><p id="story"></p></div>
+<div id="inspect"><strong id="answer"></strong><p id="row"></p><p id="column"></p><small>Choose any cell or focus the table and use the arrow keys.</small></div>
+<details><summary>How the example works</summary>
+<p>Each step uncovers more of the same table. We chose the order. Two names count as being in the same direction when their complete rows agree or when no column gives both a yes. Reading a table through itself leaves every cell unchanged.</p>
+<p>A row (a, b) answers yes to a column (c, d) exactly when a c̅ + b d̅ = 1. The bars mean complex conjugation. The blank O has coordinates (0, 0).</p>
+<p>Turning both names by i keeps their answer unchanged. We selected 12 real pairs with nonnegative coordinates and took all four turns of each. They give the repeated blocks. The last two points show what happens when only part of a group is visible.</p>
+<p>For the rank, replace yes by 1 and no by 0. Count independent rows over the rational numbers. Distinct rows can still depend on each other.</p>
+</details>
+</section>
+<figure>
+<header><strong id="dimensions"></strong><span id="stats"></span></header>
+<svg id="grid" viewBox="0 0 800 800" tabindex="0" role="img" aria-label="Incidence table"></svg>
+<figcaption><span><span style="color:var(--mint)">●</span> Yes　○ No</span><span id="visible"></span></figcaption>
+</figure></main>
+<script>
+const {key,ranks,q}={"key": [[1, "E", "1", "0"], [2, "O", "0", "0"], [3, "G", "0", "1"], [4, "J", "1", "1"], [5, "A", "1/2", "0"], [6, "B", "2", "0"], [7, "C", "1/2", "1/2"], [8, "D", "0", "2"], [9, "N", "0", "1/2"], [10, "K", "1/2", "1"], [11, "H", "1", "1/2"], [12, "L", "2", "1"], [13, "M", "1", "2"], [14, "iE", "i", "0"], [15, "iG", "0", "i"], [16, "iJ", "i", "i"], [17, "iA", "i/2", "0"], [18, "iB", "2i", "0"], [19, "iC", "i/2", "i/2"], [20, "iD", "0", "2i"], [21, "iN", "0", "i/2"], [22, "iK", "i/2", "i"], [23, "iH", "i", "i/2"], [24, "iL", "2i", "i"], [25, "iM", "i", "2i"], [26, "−E", "-1", "0"], [27, "−G", "0", "-1"], [28, "−J", "-1", "-1"], [29, "−A", "-1/2", "0"], [30, "−B", "-2", "0"], [31, "−C", "-1/2", "-1/2"], [32, "−D", "0", "-2"], [33, "−N", "0", "-1/2"], [34, "−K", "-1/2", "-1"], [35, "−H", "-1", "-1/2"], [36, "−L", "-2", "-1"], [37, "−M", "-1", "-2"], [38, "−iE", "-i", "0"], [39, "−iG", "0", "-i"], [40, "−iJ", "-i", "-i"], [41, "−iA", "-i/2", "0"], [42, "−iB", "-2i", "0"], [43, "−iC", "-i/2", "-i/2"], [44, "−iD", "0", "-2i"], [45, "−iN", "0", "-i/2"], [46, "−iK", "-i/2", "-i"], [47, "−iH", "-i", "-i/2"], [48, "−iL", "-2i", "-i"], [49, "−iM", "-i", "-2i"], [50, "P", "1/4", "0"], [51, "R", "4", "0"]], "ranks": [0, 1, 1, 2, 3, 3, 5, 6, 7, 8, 9, 9, 11, 12, 13, 14, 15, 15, 17, 18, 19, 20, 21, 21, 23, 24, 25, 26, 27, 27, 29, 30, 31, 32, 33, 33, 35, 36, 37, 38, 39, 39, 41, 42, 43, 44, 45, 45, 47, 48, 48, 50], "q": [[1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]]};
+const $=id=>document.getElementById(id);
+const stages={
+1:['One yes','E says yes to E. If we read this row through itself, we get the same yes. The first return asks for a blank row somewhere. Where could it be?',1,1],
+2:['Give the blank a name','The first return needs a row that says yes somewhere but no to every question in E’s direction. Try O. It never says yes. Try E. It says yes to E. Neither row works.',2,1],
+3:['A second direction','G says yes to itself. It must say no to every question in E’s direction. If E and G never shared a yes, the direction rule would put G in E’s direction. Then G would have to say no to itself.',3,3],
+4:['A shared question','Look down column J. Both E and G say yes. Their rows are different, and now we can see a yes they share. That is exactly what the direction rule needs to tell their directions apart.',3,4],
+5:['A second blank?','A looks just like O. Yet A is halfway to E. Try the next question before you conclude that the two rows agree.',5,1],
+6:['A first yes for A','B is twice as far from O as E. Half times two equals one. A and B say yes to each other. O is still blank.',5,6],
+49:['Four turns of twelve points','Keep O and turn each of twelve points through four positions. Each group of twelve has the same pattern of answers. Turning both sides by a quarter turn preserves every answer.',1,4],
+50:['Two rows look blank','Compare rows 2 and 50. The new point P needs a question whose first coordinate is 4. None is visible yet. The number of names rose by one and the rank stayed at 48.',50,50],
+51:['The missing question','R has first coordinate 4. Now P and R say yes to each other. The two new marks give two independent rows, raising the rank to 50. Every previous answer stayed the same.',50,51]
+};
+let n=1,a=1,b=1,left,step;
+const ink='#fbf6ec',mint='#57edd0',gold='#ffca73',blue='#8bcbff';
+const stopList=[1,2,3,4,49,50,51];
+for (const j of stopList){
+ const button=document.createElement('button');button.textContent=j;
+ button.onclick=()=>show(j);$('stops').appendChild(button);
+}
+function describe(j){
+ const [i,label,x,y]=key[j-1];
+ return i+'　'+label+' = ('+x+', '+y+')';
+}
+function inspect(i,j){
+ a=i;b=j;
+ $('row').textContent='Row '+describe(i);$('column').textContent='Column '+describe(j);
+ const hit=q[i-1][j-1];
+ $('answer').textContent='Q('+key[i-1][1]+', '+key[j-1][1]+') = '+(hit?'yes':'no');
+ $('answer').style.color=hit?mint:ink;
+ $('cursor').setAttribute('cx',left+(j-.5)*step);
+ $('cursor').setAttribute('cy',left+(i-.5)*step);
+}
+function show(k){
+ n=Math.min(51,Math.max(1,k));
+ $('size').value=n;$('prev').disabled=n===1;$('next').disabled=n===51;
+ for(const btn of $('stops').children)btn.setAttribute('aria-pressed',Number(btn.textContent)===n);
+ const mat=q.slice(0,n).map(row=>row.slice(0,n));
+ const count=mat.flat().reduce((x,y)=>x+y,0);
+ const distinct=new Set(mat.map(row=>row.join(''))).size;
+ const [headline,story,r,c]=stages[n]||['Reveal '+key[n-1][1],'Read across the new row. The new column asks every earlier point a question too. Compare the new answers with the previous step.',n,Math.max(1,mat[n-1].indexOf(1)+1)];
+ $('title').textContent=headline;$('story').textContent=story;
+ $('dimensions').textContent=n+' × '+n;
+ $('stats').textContent=count+(count===1?' yes':' yeses')+'   ·   Rank '+ranks[n]+' over the rationals';
+ $('visible').textContent=distinct+(distinct===1?' distinct row':' distinct rows')+' in view';
+ $('grid').setAttribute('aria-label',n+' by '+n+' table with '+count+' yes entries. Use arrows to inspect.');
+ step=Math.min(n===1?286:n===2?228:166,728/n);left=(800-step*n)/2+17;
+ const center=j=>left+(j-.5)*step;
+ const labelSize=Math.min(34,step*.61);
+ const label=(x,y,s,color)=>'<text x="'+x+'" y="'+(y+labelSize*.34)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-size="'+labelSize+'" fill="'+color+'">'+s+'</text>';
+ let out='';
+ for(let i=1;i<=n;i++){
+  let color=i===2?blue:i===50||i===51?gold:'#c4d1e3';
+  const name=n<=13?key[i-1][1]:i;
+  const offset=Math.min(38,step*.92);
+  out+=label(center(i),left-offset,name,color)+label(left-offset,center(i),name,color);
+  if(i===2||i===50||i===51)out+='<rect x="'+left+'" y="'+(center(i)-step/2)+'" width="'+(n*step)+'" height="'+step+'" fill="'+color+'" opacity=".11"/>';
+ }
+ for(const m of (n<=13?[0,n]:[0,13,25,37,49,n])){
+  if(m>n)continue;
+  const s=left+m*step;
+  out+='<path d="M'+left+' '+s+'h'+n*step+' M'+s+' '+left+'v'+n*step+'" fill="none" stroke="#3a4b66" stroke-width="1.5"/>';
+ }
+ for(let i=1;i<=n;i++)for(let j=1;j<=n;j++){
+  const hit=mat[i-1][j-1];
+  const radius=Math.min(n<=2?54:32,step*(hit ? .34 : n<=13 ? .20 : .158));
+  out+='<circle cx="'+center(j)+'" cy="'+center(i)+'" r="'+radius+'" fill="'+(hit?mint:'none')+'" stroke="'+(hit?'none':i===2?blue:i===50?gold:n<=13?'#8b9db7':'#4b607d')+'" stroke-width="'+Math.max(1,Math.min(3,step*.05))+'"/>';
+ }
+ $('grid').innerHTML=out+'<circle id="cursor" fill="none" stroke="'+gold+'" stroke-width="'+(n<=13?3:1.7)+'" r="'+Math.min(n<=2?71:46,step*.469)+'"/>';
+ inspect(r,c);
+}
+function point(e){
+ const pos=new DOMPoint(e.clientX,e.clientY).matrixTransform($('grid').getScreenCTM().inverse());
+ const row=Math.floor((pos.y-left)/step)+1,col=Math.floor((pos.x-left)/step)+1;
+ if(row>=1&&row<=n&&col>=1&&col<=n)inspect(row,col);
+}
+$('grid').addEventListener('pointerdown',point);
+$('grid').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')point(e)});
+$('grid').addEventListener('keydown',e=>{
+ const change={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]}[e.key];
+ if(change){e.preventDefault();const clamp=x=>Math.max(1,Math.min(n,x));inspect(clamp(a+change[0]),clamp(b+change[1]));}
+});
+$('size').oninput=e=>show(+e.target.value);$('prev').onclick=()=>show(n-1);$('next').onclick=()=>show(n+1);
+show(1);
+</script></body></html>

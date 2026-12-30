@@ -1,0 +1,108 @@
+import RHTransitMotion
+
+
+set_option autoImplicit false
+set_option genInjectivity false
+
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane Generation
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Concise.NativeIncidencePlane (Origin Radial Same)
+
+variable {X : Type} {Q M D P : X → X → Prop}
+variable {e o f a b c d i j k l m n p q r s t u v w x y z : X}
+variable {K L : X → X → X → Prop} {g h : X} {sign : Bool}
+variable {A B C R S T U V W H G : X → X → Prop}
+
+/-- Re-evaluate the projection test and the motion theorem inside
+    the partner presentation of any selected solution. -/
+theorem transit_fold (s : rax_solution Q e K L) :
+    hs_member K L (let T := Links L
+    (((∀ k x y, (k = e ∨ ∃ t, T k t) →
+      ∃ u v, RawRead T k k u u ∧ RawRead T k u k v ∧
+      (T y x ↔ RawRead T e v u e) ∧
+      ∀ H G, Contact.Paired T H G → ∀ i j a, H x i → G y j →
+        ((Contact.A T k a ∧ Contact.Match T i j k a) ↔ RawRead T k v u a)) ∧
+    (∀ x y, ∃ k i j, T k i ∧ ¬ T k j ∧ Contact.Agree T k x y) ∧
+    ∀ a b, Contact.A T e a → Contact.A T e b →
+      (T e b ↔ ProjectionLink T e a e a b)) ∧
+    (∃ o f, Origin T o ∧ T f f ∧
+    (∀ x, ∃ u v, LocalStep T e f x u ∧ PathTurn T f e x v) ∧
+    (∀ k x y u v, LocalStep T e f x u → LocalStep T e f y v →
+      (Contact.Agree T k x y ↔ Contact.Agree T k u v)) ∧
+    (∀ x y, LocalStep T e f x y ↔ ProjectionLink T e o e x y) ∧
+    (∀ x y, ProjectionLink T e o e x y ↔ IntrinsicSum T e x y) ∧
+    hs_perp_motion T (PathTurn T f e) ∧ PathTurn T f e f e ∧
+    ∀ x y, PathTurn T f e x y ↔
+      ∃ z u, PathTurn T f e y z ∧ PathTurn T f e z u ∧ PathTurn T f e u x) ∧
+    (∀ Z, Z ↔ hs_member K L Z))) := by
+  have h := (transit_criterion (Q:=Links L) (e:=e)).mp
+    ⟨(hs_face_order s).2,K,L,(hs_both_inputs s).2⟩
+  exact (hs_member_rule s _).mp ⟨h,transit_motion h,hs_member_rule s⟩
+
+theorem transit_select (h : let T := PathLevel Q e
+    (Q e e ∨ ∀ x y, Q x y ↔ PathOpposite T e x y) ∧
+    (∀ x y, Contact.A T e x → Contact.Row T y x → y=x) ∧
+    (∀ k x y, (k = e ∨ ∃ t, T k t) →
+      ∃ u v, RawRead T k k u u ∧ RawRead T k u k v ∧
+      (T y x ↔ RawRead T e v u e) ∧
+      ∀ H G, Contact.Paired T H G → ∀ i j a, H x i → G y j →
+        ((Contact.A T k a ∧ Contact.Match T i j k a) ↔ RawRead T k v u a)) ∧
+    (∀ x y, ∃ k i j, T k i ∧ ¬ T k j ∧ Contact.Agree T k x y) ∧
+    ∀ a b, Contact.A T e a → Contact.A T e b →
+      (T e b ↔ ProjectionLink T e a e a b)) :
+    let C := PathCompact Q e
+    let B := PathPartner Q e
+    rax_solution Q e C B ∧
+    (∀ U V, Concise.ContactInput.observe Q e U V ↔
+      (∀ x y z, U x y z ↔ C x y z) ∧ (∀ x y z, V x y z ↔ B x y z)) ∧
+    (∀ x y z, B x y z ↔ hs_dual C x y z) ∧
+    hs_member C B (let T := Links B
+    (((∀ k x y, (k = e ∨ ∃ t, T k t) →
+      ∃ u v, RawRead T k k u u ∧ RawRead T k u k v ∧
+      (T y x ↔ RawRead T e v u e) ∧
+      ∀ H G, Contact.Paired T H G → ∀ i j a, H x i → G y j →
+        ((Contact.A T k a ∧ Contact.Match T i j k a) ↔ RawRead T k v u a)) ∧
+    (∀ x y, ∃ k i j, T k i ∧ ¬ T k j ∧ Contact.Agree T k x y) ∧
+    ∀ a b, Contact.A T e a → Contact.A T e b →
+      (T e b ↔ ProjectionLink T e a e a b)) ∧
+    (∃ o f, Origin T o ∧ T f f ∧
+    (∀ x, ∃ u v, LocalStep T e f x u ∧ PathTurn T f e x v) ∧
+    (∀ k x y u v, LocalStep T e f x u → LocalStep T e f y v →
+      (Contact.Agree T k x y ↔ Contact.Agree T k u v)) ∧
+    (∀ x y, LocalStep T e f x y ↔ ProjectionLink T e o e x y) ∧
+    (∀ x y, ProjectionLink T e o e x y ↔ IntrinsicSum T e x y) ∧
+    hs_perp_motion T (PathTurn T f e) ∧ PathTurn T f e f e ∧
+    ∀ x y, PathTurn T f e x y ↔
+      ∃ z u, PathTurn T f e y z ∧ PathTurn T f e z u ∧ PathTurn T f e u x) ∧
+    (∀ Z, Z ↔ hs_member C B Z))) := by
+  intro C B
+  obtain ⟨sign,names,test⟩ := h
+  obtain ⟨sol,graphs,_,_,_,_,dual,_⟩ :=
+    table_select (Q:=Q) (e:=e) ⟨sign,names,transit_supply test⟩
+  exact ⟨sol,graphs,dual,transit_fold sol⟩
+
+theorem transit_exists :
+    ∃ (X : Type) (Q : X → X → Prop) (e : X),
+      rax_solution Q e (PathCompact Q e) (PathPartner Q e) ∧
+      (let T := PathLevel Q e
+    (Q e e ∨ ∀ x y, Q x y ↔ PathOpposite T e x y) ∧
+    (∀ x y, Contact.A T e x → Contact.Row T y x → y=x) ∧
+    (∀ k x y, (k = e ∨ ∃ t, T k t) →
+      ∃ u v, RawRead T k k u u ∧ RawRead T k u k v ∧
+      (T y x ↔ RawRead T e v u e) ∧
+      ∀ H G, Contact.Paired T H G → ∀ i j a, H x i → G y j →
+        ((Contact.A T k a ∧ Contact.Match T i j k a) ↔ RawRead T k v u a)) ∧
+    (∀ x y, ∃ k i j, T k i ∧ ¬ T k j ∧ Contact.Agree T k x y) ∧
+    ∀ a b, Contact.A T e a → Contact.A T e b →
+      (T e b ↔ ProjectionLink T e a e a b)) := by
+  obtain ⟨X,Q,d⟩ := hs_direct_datum
+  obtain ⟨e,h⟩ := transit_datum.mp d
+  exact ⟨X,Q,e,(transit_select h).1,h⟩
+
+#print axioms transit_fold
+#print axioms transit_select
+#print axioms transit_exists
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH

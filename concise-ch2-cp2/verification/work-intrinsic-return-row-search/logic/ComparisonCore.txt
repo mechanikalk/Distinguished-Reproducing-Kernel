@@ -1,0 +1,92 @@
+namespace Concise.Front
+
+universe u_1
+
+def dependentExt : Prop :=
+  ∀ {α : Type u_1} {β : α → Type u_1} {f g : ∀ x, β x}, (∀ x, f x = g x) → f = g
+
+#print axioms dependentExt
+
+end Concise.Front
+
+namespace Concise.Front.Filter
+
+universe u_1
+
+def t036 : Prop := ∀ {b : Prop} (α : Sort u_1) [_i : Nonempty.{u_1} α], Eq.{1} (∀ (_a : α), b) b
+
+def t050 : Prop := ∀ {α : Sort u_1} {p q : α → Prop} {a' : α}, Eq.{1} (∀ (a : α), Or (Eq.{u_1} a a') (q a) → p a) (And (p a') (∀ (a : α), q a → p a))
+
+def eliminate : Prop := ∀ P : Prop, ¬¬P → P
+
+theorem splitTruth (d : eliminate) (P : Prop) : P ∨ ¬P :=
+  d _ (fun n => n (.inr (fun p => n (.inl p))))
+
+def diagEq {A : Type} (x : A) : Prop := x = x
+
+def labelled {A : Type} (P : A → Prop) : Prop :=
+  ∃ (B : A → Type) (s : ∀ a, B a), ∀ a, P a = diagEq (s a) ∨ P a = False
+
+def mixedLabels : Prop :=
+  ∀ (A : Type) (P : A → Prop), labelled P → (∃ a, P a) → (∃ b, P b = False) →
+    (∀ a, P a) = False
+
+def mapDiagonals : Prop :=
+  ∀ {A : Type} {B : A → Type} (f : ∀ a, B a), diagEq f = (∀ a, diagEq (f a))
+
+/-- Two additional universe instances already in the original schemes.
+Only the empty list instance of test 48 is needed. -/
+def nilAll : Prop :=
+  ∀ (A : Type) (f : A → Bool), (true=true) = (∀ x : A, x ∈ ([] : List A) → f x=true)
+
+def finiteInputs : Prop :=
+  t036.{0} ∧ t036.{1} ∧ t050.{1} ∧ nilAll
+
+
+
+/- Insert after the pinned Boundary.lean in Concise.Front.Filter. -/
+
+theorem mixedTailReduced (e : dependentExt.{0}) (d : eliminate)
+    (b : t036.{0}) (k : t036.{1}) (i : t050.{1}) (f : mapDiagonals) :
+    mixedLabels ↔ MixedRows.tailTest := by
+  have x : ∀ {A : Type} {p q : A → Prop}, (∀ a, p a=q a) → p=q :=
+    fun {_ _ _} w => e w
+  constructor
+  · intro m
+    apply MixedRows.restrictTest b x
+    intro A B s p lab yes no
+    exact m A p ⟨B,s,lab⟩ yes no
+  rintro test A p ⟨B,s,lab⟩ _ ⟨a,bad⟩
+  exact MixedRows.recover b k x i (splitTruth d) f test s p lab a bad
+
+theorem mixedTailExact (e : dependentExt.{0}) (d : eliminate) (h : finiteInputs)
+    (f : mapDiagonals) : mixedLabels ↔ MixedRows.tailTest :=
+  mixedTailReduced e d h.1 h.2.1 h.2.2.1 f
+
+/-- All the untouched historical clauses are parameters here. -/
+theorem mixedTailTransport {N A B C R : Prop} (names : N → eliminate ∧ dependentExt.{0}) :
+    (N ∧ finiteInputs ∧ A ∧ B ∧ C ∧ mapDiagonals ∧ mixedLabels ∧ R) ↔
+    (N ∧ finiteInputs ∧ A ∧ B ∧ C ∧ mapDiagonals ∧ MixedRows.tailTest ∧ R) := by
+  constructor
+  · rintro ⟨m,inp,nil,step,z,f,mixed,r⟩
+    obtain ⟨d,g⟩ := names m
+    exact ⟨m,inp,nil,step,z,f,(mixedTailExact g d inp f).mp mixed,r⟩
+  rintro ⟨m,inp,nil,step,z,f,test,r⟩
+  obtain ⟨d,g⟩ := names m
+  exact ⟨m,inp,nil,step,z,f,(mixedTailExact g d inp f).mpr test,r⟩
+
+
+#print axioms t036
+#print axioms t050
+#print axioms eliminate
+#print axioms splitTruth
+#print axioms diagEq
+#print axioms labelled
+#print axioms mixedLabels
+#print axioms mapDiagonals
+#print axioms nilAll
+#print axioms finiteInputs
+#print axioms mixedTailReduced
+#print axioms mixedTailExact
+#print axioms mixedTailTransport
+end Concise.Front.Filter

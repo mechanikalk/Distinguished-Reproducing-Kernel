@@ -1,0 +1,1149 @@
+% Self-contained source. Compile with pdfLaTeX until references stabilize.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype}
+\usepackage{fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{21,59,85}
+\definecolor{accent}{RGB}{143,68,24}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  bookmarksnumbered=true,pdfauthor={Karl J. Kreder III},
+  pdftitle={A Critical Line from Paired Comparisons}]{hyperref}
+\usepackage[nameinlink,noabbrev,capitalise]{cleveref}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape A Critical Line from Paired Comparisons}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\inv}{\operatorname{inv}_0}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\mcV}{\mathcal V}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\title{\vspace{-1.7em}\textbf{A Critical Line from Paired Comparisons}}
+\author{Karl J. Kreder III}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.7em}
+\begin{abstract}
+When must two positions that add to the unit have equal diagonal
+readings? Two return laws on an incidence table supply a unit
+and determine a pairing at every such unit. We let the difference
+of the positions act on a point and on a whole column. A trial with a live position
+that cancels against every allowed test forces the positions to
+be adjoints, giving the line $s+s^*=1$. For a finite path of prime
+steps, exactly one correction at the join of two copies gives
+both prescribed boundary readings. We prove that this correction
+equals the trace obtained from two unit trials. Its zeros satisfy
+$N(2s-1)>(\sqrt2-1)^2$. In a constructed realization, repetitions
+of $1+i$ give exact zeros approaching the excluded endpoint.
+\end{abstract}
+
+\section{Introduction}
+
+If two positions add to the unit, what can force them to be equally
+far from the origin? On a measured axis the answer is easy to
+recognize. Write $s+a=1$ and let $N$ denote the diagonal reading.
+Then
+\[
+                      N(s)-N(a)=s+s^*-1 .
+\]
+What needs explaining is how equality of the two diagonals can
+follow from a comparison in which neither diagonal is tested.
+
+The question arises from a table of marks. A row can have several
+names. We require two kinds of return, one for entries and one for
+local readings of the table. The reconstruction in \cite{HG}
+recovers a plane with a pairing, a unit axis and two tables on
+that plane. We use the same data to ask what happens when a scalar
+acts on a point and also on a column. A column is specified by its
+readings against \emph{every} point. Transporting all those readings
+at once determines the adjoint action.
+
+Write $d=s-a$. Multiplying a point by $d$ and transporting a test
+column by $d$ contribute a factor $d^2$ to their pairing. A trial
+which cancels against every test must in particular cancel against
+itself. Two diagonal sums $A,M$ of that one trial then satisfy
+\[
+                 A+d^2M=0,\qquad A\ge0,\quad M>0 .
+\]
+This forces $d^*=-d$. The argument works before a path is chosen.
+It gives the same restriction even if the allowed trials have no
+addition law.
+
+A path has two readings at each end. We pass through it twice,
+retaining the position at the join. How much must the other
+reading change there to restore the blank position and return the
+negative adjoint of the input? The answer is a scalar measured by
+two independent uses of the unit. We call it the trace.
+
+At one and the same parameter, the step $1+i$ requires no
+correction and its square requires $-4$. For the square, the
+final position is blank for \emph{every} correction. The second
+boundary reading resolves the ambiguity. We will see which
+trace zeros the join detects and how closely they can approach
+the middle of the line. All zeros considered here are finite
+trace zeros.
+
+\section{The return datum}\label{sec:datum}
+
+\subsection{Rows and directions}
+Let $Q(x,t)$ mark some entries of a table with both indices in $X$.
+Write $Q_x$ for the row at $x$. We use $x\sim y$ to mean that
+$Q(x,t)\leftrightarrow Q(y,t)$ for all $t$. A blank has no marks
+in its row. A live row has a mark. A unit is a name $e$ with $Q(e,e)$.
+Define
+\begin{align}
+ x\in A_k &\iff x\sim k\quad\text{or}\quad
+                  \neg\exists t\ (Q(k,t)\land Q(x,t)),\label{eq:axis}\\
+ x\equiv_k y&\iff
+      \forall t\in A_k\quad (Q(x,t)\leftrightarrow Q(y,t)).\label{eq:agree}
+\end{align}
+Agreement in every direction is row agreement. To test a particular
+column $t$ use $k=t$, since $t\in A_t$.
+
+A row is silent on $A_e$ if it has no mark there. For a unit $e$,
+a live $f$ silent on $A_e$, and a $k$ not silent on $A_e$, admit
+the simultaneous projection
+\[
+       (r,t)\longmapsto(u,v)
+       \quad\text{when}\quad
+       r\equiv_f t,\quad u,v\in A_e,\quad
+       r\equiv_k u,\quad t\equiv_k v .
+\]
+Write $(r,t)\simeq(u,v)$ if every predicate on pairs invariant
+under all these projections takes equivalent truth values on the
+two pairs. In particular a projection uses the same $k$ for both
+entries.
+
+The row view of $T$ in direction $k$ is the collection
+$\{T_x:x\in A_k(T)\}$ of whole rows, with their names forgotten.
+Here \eqref{eq:axis} is computed in $T$. The column view is the row view of its transpose.
+Let $\mcV$ consist of the tables with the same row and column
+views as $Q$ in every direction. To read one table through another,
+put
+\[
+ (T\star S)(x,a)\iff
+ \exists j\ \big[(\forall t\ (T(x,t)\leftrightarrow Q(j,t)))
+                       \ \land\ S(j,a)\big].
+\]
+The intermediate name must match the entire row.
+
+\begin{definition}[Return datum]\label{def:datum}
+There is at least one mark. The following two equalities hold.
+For every $x,k,t$,
+\begin{equation*}\tag{P}\label{eq:P}
+ Q(k,t)\iff
+ \exists o,b,c\ \big[o\text{ blank},\
+ (x,k)\simeq(b,o)\simeq(x,c),\ Q(t,c)\big].
+\end{equation*}
+For every unit $e$ and every $x\in A_e$ there is a table
+$T\in\mcV\cup\{\varnothing\}$ such that
+\begin{equation*}\tag{S}\label{eq:S}
+ S(x,a)\iff (T\star(S\star T))(e,a)
+             \qquad (S\in\mcV,\ a\in A_e).
+\end{equation*}
+Here $\varnothing$ denotes the blank table. One $T$ serves all
+the tests in \eqref{eq:S} simultaneously.
+\end{definition}
+
+The blank is already forced by \eqref{eq:P} applied to the given
+mark. For a simple consequence of \eqref{eq:S}, take $x=e$.
+The original table $Q$ is an admissible test, and $a=e$ belongs
+to $A_e$. Since $Q(e,e)$, the witness at this $x$ cannot be
+the blank table. In general the witness can vary with $x$, while
+all the columns in $A_e$ are tested at once.
+
+\subsection{The readings available from the datum}
+We recall the reconstruction and selection results for
+\cref{def:datum} from \cite[Theorems 6.1 and 7.3]{HG}.
+All subsequent equalities of points mean equality of rows.
+The following description specifies the input to each calculation
+below.
+
+There is a blank $o$ and there is a unit. At \emph{every} unit $e$,
+the axis $A_e$ carries scalars with $0=o$ and $1=e$. Here are
+three of the tests defining the notation. The sum $a+x=y$ is
+read by $(o,a)\simeq(x,y)$. For a nonblank scalar $a$, the value
+$ax=y$ is read by a table $T\in\mcV$ with $T_e=Q_a$ and $T_x=Q_y$.
+The blank scalar sends each input to the blank. The pairing is
+specified by
+\begin{equation}\label{eq:value}
+ \ip{x}{y}=b
+    \iff b\in A_e\ \ \text{and}\ \
+       \forall T\in\mcV\quad (T(y,x)\leftrightarrow T(e,b)).
+\end{equation}
+The reconstruction proves existence, uniqueness by rows and the
+arithmetic laws for these tests. In particular multiplication on
+the axis is commutative and every nonzero scalar has an inverse.
+
+The adjoint $p^*$ is the scalar action obtained by transposing
+the table for $p$, with $0^*=0$. The pairing is additive in both
+places and satisfies
+\[
+ \ip{p x}{y}=p\ip{x}{y},\qquad
+ \ip{y}{x}=\ip{x}{y}^*,\qquad
+ N(x):=\ip{x}{x}\ge0,\qquad N(x)=0\iff x=o .
+\]
+On the axis $\ip{x}{y}=xy^*$. The self-adjoint scalars carry the
+recovered order. Every positive one has a unique positive square
+root. A turn $i$ exists, satisfying $i^2=-1$ and $i^*=-i$.
+Every scalar has the form $u+iv$ with $u,v$ self-adjoint. A unit
+perpendicular to $e$ exists. Our calculations hold for every unit
+and every turn. Counts are generated from $0$ by adding $1$.
+Finite sums start at the blank and append one reading at a time.
+The subscripts and powers below abbreviate these iterations.
+
+The mark itself is recovered as $\ip{x}{y}=1$. The calibrated
+area reading of \cite[\S7]{HG} gives one law $a=b(1+h)^3$,
+where $h=\ip{x}{y}$. Its two readings are
+\begin{equation}\label{eq:faces}
+ K(x,y)=(1+h)^3,\qquad L(x,y)=\inv((1-h)^3).
+\end{equation}
+Here $\inv$ inverts a nonzero scalar and returns $0$ at the blank.
+In particular $L(x,y)=0$ recovers the original mark. Either
+output table determines the other and the unit by the selection
+result. This permits the calculations to be read from either
+presentation of the same solution.
+
+\begin{lemma}[Decoding]\label{lem:decode}
+Two evaluations of the paired tables recover the mixed reading.
+Put $H(x,y)=K(x,y)-\inv(L(x,y))$. Then
+\[
+              36\ip{x}{y}=8H(x,y)-H(x+x,y).
+\]
+\end{lemma}
+\begin{proof}
+Inversion with the blank convention is its own inverse.
+Consequently $H(x,y)=6h+2h^3$. Replacing $x$ by $x+x$ doubles
+$h$ and eliminates the cubic in the stated difference. The
+positive count $36$ can be cancelled.
+\end{proof}
+One evaluation can lose information. For $h=i\sqrt3$ and
+$h=-i\sqrt3$ the two outputs are the same pair $(-8,-1/8)$.
+The second evaluation uses the original addition and the original
+unit.
+
+\section{The line before a path is chosen}\label{sec:line}
+
+\subsection{The reflection at the unit}
+Given an axis point $s$, solve
+\begin{equation}\label{eq:center}
+                  s+a=1,\qquad a+d=s.
+\end{equation}
+Thus $d=2s-1$. Write $s^\sharp=a^*=1-s^*$. This operation is an
+involution. We call its fixed rows the \emph{critical line}.
+The line can be recognized using just one diagonal.
+
+\begin{proposition}\label{prop:reflection}
+For either $F=K$ or $F=L$ the following tests are equivalent.
+\[
+ F(s,s)=F(s^\sharp,s^\sharp),\quad
+ N(s)=N(a),\quad s=s^\sharp,\quad s+s^*=1,\quad d+d^*=0 .
+\]
+They are also equivalent to the existence of a symmetry preserving
+both tables and carrying $s$ to $s^\sharp$.
+\end{proposition}
+\begin{proof}
+Cubing is injective on the ordered self-adjoint scalars.
+Indeed $4(u^2+uv+v^2)=(u-v)^2+3(u+v)^2$, so the second
+factor of $u^3-v^3$ is positive if $u\ne v$.
+Thus either diagonal in \eqref{eq:faces} detects equality of norms,
+including the blank case on $L$. Now $N(a)=N(s^\sharp)$ and
+\[
+               N(s)+ss^\sharp=s,\qquad
+               N(s^\sharp)+ss^\sharp=s^\sharp .
+\]
+The common summand gives the fixed-row test. Finally
+$d+d^*=2(s+s^*-1)$. A symmetry of both tables preserves
+the diagonal. Conversely at a fixed row the identity suffices.
+\end{proof}
+
+\subsection{Acting on a column}
+A scalar $p$ acts on arguments by multiplication. To transport
+the column at $x$, require the new column at $u$ to satisfy
+\begin{equation}\label{eq:column}
+             \ip{y}{u}=\ip{py}{x}\qquad\text{for every }y.
+\end{equation}
+Existence follows by inserting $u=p^*x$. If two answers give
+the same readings, their difference pairs to zero with every
+point and hence with itself. Thus \eqref{eq:column} forces $p^*x$.
+The same conclusion holds if the readings are obtained by
+\cref{lem:decode}.
+
+We now specify a comparison. In the first slot multiply by the
+difference in \eqref{eq:center}. In the second slot transport the
+column by that same difference. For any relation $\mathcal R$
+between finite families of points, compare two of its members by
+\begin{align}
+ B_d\big((x,r),(\xi,t)\big)
+ &=\sum_j\big(\ip{r_j}{t_j}+\ip{d x_j}{d^*\xi_j}\big)\notag\\
+ &=\sum_j\ip{r_j}{t_j}+d^2\sum_j\ip{x_j}{\xi_j}.\label{eq:cross}
+\end{align}
+The column condition applied with $y=d x_j$ makes the second
+term $\ip{d(d x_j)}{\xi_j}$. This explains the square.
+Multiplying both inputs would give $N(d)$ and a different test.
+
+Call $(x,r)$ a \emph{null trial} if it belongs to $\mathcal R$,
+some $x_j$ is live, and its comparison with every member of
+$\mathcal R$ vanishes.
+
+\begin{theorem}[The line test]\label{th:line}
+A null trial forces $s+s^*=1$. Conversely, for every $s$ on this
+line there is a relation admitting a null trial at $s$.
+\end{theorem}
+\begin{proof}
+The trial is itself a permitted test. Put $A=\sum_j N(r_j)$
+and $M=\sum_j N(x_j)$. Thus $A\ge0$, $M>0$, and
+\begin{equation}\label{eq:self}
+                        A+d^2M=0 .
+\end{equation}
+In particular $d^2$ is self-adjoint. So is
+$d(d+d^*)=d^2+N(d)$. If $d+d^*$ were live, division by this
+self-adjoint scalar would make $d$ self-adjoint. Then $d^2=N(d)$,
+and \eqref{eq:self} would force $d=0$, a contradiction. Hence
+$d+d^*=0$. Apply \cref{prop:reflection}.
+
+Conversely use one coordinate and the relation $r=dx$.
+The comparison with any other member is
+$(N(d)+d^2)\ip{x}{\xi}=0$. Take $x=e$.
+\end{proof}
+
+The relation in the converse varies with $s$. We next fix
+the relation by specifying a path, then vary $s$. Even the
+union over the prime paths below will miss an entire interval
+of the line.
+
+\section{A path of immediate inclusions}\label{sec:path}
+
+\subsection{What is a single step?}
+Fix any recovered turn $i$. Let $G$ consist of $u+iv$ with $u,v$
+counts or their negatives. These are the Gaussian rows. They
+are closed under addition, multiplication and adjunction by the
+recovered arithmetic. A nonzero scalar $q$ gives the image
+$qG$ under multiplication. This is the image of $G$ by the
+paired action carrying $1$ to $q$, since the action is
+multiplication on the axis and its column action is determined
+by \eqref{eq:column}.
+
+Start at $G$. For nonzero marks $q,b$, a step from $q$ to $b$ is a strict inclusion
+$bG\subsetneq qG$ with no strictly intermediate image. Call
+$p\in G$ a \emph{prime step} if it is nonzero, has no inverse
+in $G$, and every decomposition $p=uv$ in $G$ has an invertible
+factor.
+
+\begin{lemma}\label{lem:cover}
+A step is equivalent to $b=pq$ for a prime step $p$.
+For the given marks $q,b$ the row of $p$ is unique. Its norm
+$n=N(p)$ is a count at least two. The quantity $n$ is also
+determined by the two diagonal readings at $x=q^{-1}$ and
+$y=b^{-1}$ through $nN(y)=N(x)$.
+\end{lemma}
+\begin{proof}
+Since $b\in bG$, inclusion gives $b=pq$ and $q\ne0$ gives
+uniqueness. Strictness excludes an inverse for $p$ in $G$.
+If $p=uv$ with both factors noninvertible in $G$, then $uqG$
+is strictly intermediate. Conversely an intermediate image
+$cG$ gives $c=uq$ and $b=vc$ by testing the two generating
+marks. Strictness at both inclusions makes both factors
+noninvertible. This also treats intermediate images whose
+generators were initially arbitrary scalars.
+
+For $p=u+iv$, $N(p)=u^2+v^2$ is a positive count. Norm one
+would give the inverse $p^*$ in $G$. Finally $py=x$, so
+$N(p)N(y)=N(x)$. Since $y$ is live the equation fixes $n$,
+and the diagonal calculation in \cref{prop:reflection} recovers
+both norms from either face.
+\end{proof}
+
+For later use, $1+i$ and $2+i$ have norms $2$ and $5$.
+Each is a prime step. A product of two noninvertible nonzero
+rows has norm the product of two counts at least two.
+The smallest such product is four, and if either count exceeds
+two the product is at least six. This excludes both two and
+five.
+
+\subsection{A comparison on a path}
+Take a nonempty finite path $P$ with successive marks
+$q_0=1,q_1,\ldots,q_m=q$ and steps $p_jq_{j-1}=q_j$.
+Let $n_j=N(p_j)$ and $\Delta=N(q)$. For trial positions
+$x_0,\ldots,x_m$ on the axis, compare each new column with
+the previous column transported to the next mark. Their difference
+is
+\[
+                    r_j=x_j-p_j^*x_{j-1}.
+\]
+The relation between $(x_{j-1})_j$ and $(r_j)_j$ is fixed by
+the path. Only the comparison varies with $s$. With $z=d^2$ it is
+\begin{equation}\label{eq:edge}
+ B_{P,d}(x,\xi)=\sum_{j=1}^{m}
+   \big[(x_j-p_j^*x_{j-1})(\xi_j-p_j^*\xi_{j-1})^*
+                              +z x_{j-1}\xi_{j-1}^*\big].
+\end{equation}
+This is \eqref{eq:cross} on the indicated relation, with the
+same $d$ on every edge. Each internal position is shared by its
+two incident edges. The test value there is shared as well.
+
+A trial is \emph{stationary} when \eqref{eq:edge} vanishes
+for all tests with blank exterior values. If two paths are joined,
+restrict the trial relation to blank outer positions. A stationary
+trial with those positions is now one of its own tests. At a live
+join it is a null trial, since the join is the initial position
+of the second path. Hence $M>0$ and \cref{th:line} applies. Also $A>0$ since vanishing
+of every discrepancy propagates the initial blank along the whole
+path. Consequently $d^2<0$. This argument allows different paths
+on the two sides.
+
+\subsection{What the shared test forces}
+Leave the two exterior tests free. On one edge let $x,X$ be the
+positions, $\xi,\eta$ the tests and $p$ the quotient. We seek
+boundary readings $h,j$ accounting for the comparison by
+\begin{equation}\label{eq:boundary}
+ h\xi^*+(X-p^*x)(\eta-p^*\xi)^*+zx\xi^*=j\eta^*
+                    \qquad(\xi,\eta\text{ arbitrary}).
+\end{equation}
+Testing the unit at each end separately gives, necessarily,
+\begin{equation}\label{eq:response}
+                    j=X-p^*x,\qquad pj=h+zx .
+\end{equation}
+These equalities also suffice by substitution. As $p\ne0$,
+every initial pair $(x,h)$ determines a unique $(X,j)$.
+
+When two edges meet, the shared test contributes the difference
+of the two boundary readings multiplied by its adjoint.
+Taking this test to be the unit forces the two readings to agree.
+Conversely, when they agree, addition cancels the shared term.
+Thus matching is equivalent to stationarity at the internal
+vertices. Concatenation gives a unique response to each initial
+pair and accounts for all stationary trials.
+
+For the step $b=pq'$ put
+\[
+ U=q'x,\quad H=q'h,\qquad Y=bX,\quad J=bj.
+\]
+Then \eqref{eq:response} gives
+\begin{equation}\label{eq:update}
+                     J=H+zU,\qquad Y=nU+J ,
+                     \qquad n=N(p).
+\end{equation}
+The scale $b$ at the output is the next input mark. Every scale
+used here is live. The update has thus been derived from the
+boundary tests.
+
+\begin{proposition}[Two readings of the update]\label{prop:same}
+In any recovered perpendicular unit frame put
+$t_p=\ip{(d^*,p)}{(d,p)}$. Then
+\[
+        Y=\ip{(U,H)}{(t_p,1)},\qquad
+        J=\ip{(U,H)}{(t_0,1)} .
+\]
+These two readings and the boundary equations determine the same
+output, independently of the frame.
+\end{proposition}
+\begin{proof}
+The unit lengths and perpendicularity give $t_p=(d^*)^2+n$
+and $t_0=(d^*)^2$. The two readings are therefore
+$(z+n)U+H$ and $zU+H$. They satisfy \eqref{eq:update}, which
+is reversible to \eqref{eq:response} at the fixed marks.
+\end{proof}
+
+\section{What must be supplied at the join?}\label{sec:trace}
+
+Write $(x,h)\longrightarrow_P(X,j)$ for a stationary passage
+with the indicated boundary positions and readings. Use the same
+path twice, with the same scalar difference $d$. At the join keep
+the position and allow a change $c$ in the reading. We ask which
+$c$ passes the two final tests
+\begin{equation}\label{eq:experiment}
+ (0,q)\longrightarrow_P(x,h),\qquad
+ (x,h-c)\longrightarrow_P(y,j),\qquad
+                         y=0,\quad j=-q^* .
+\end{equation}
+These are positions and readings in the original unit. The input
+uses the endpoint $q$ of one traversal. Its adjoint is taken with
+respect to the same pairing that transported the columns.
+
+There is a second measurement. Use the unit once in each slot,
+\[
+   (1,0)\longrightarrow_P(y_1,j_1),\qquad
+   (0,1)\longrightarrow_P(y_2,j_2).
+\]
+In the endpoint scale write the two outputs as
+\[
+             (u,f)=(qy_1,qj_1),\qquad(v,g)=(qy_2,qj_2).
+\]
+Call their diagonal sum $\tau_P(z)=u+g$ the \emph{trace}.
+Both measurements use the very same ordered inclusions.
+
+\begin{theorem}[The correction]\label{th:correction}
+For every nonempty path and every $s$, exactly one row of $c$
+passes \eqref{eq:experiment}. It is the trace $\tau_P(d^2)$.
+\end{theorem}
+\begin{proof}
+Each step \eqref{eq:update} preserves sums and scalar multiples
+of inputs. On any two input columns $(U,H),(V,G)$ the alternating
+product $UG-VH$ is multiplied by $n$. Indeed, with second outputs
+$J=H+zU$ and $J'=G+zV$ the new product is
+\[
+             (nU+J)J'-(nV+J')J=n(UG-VH).
+\]
+Consequently
+\begin{equation}\label{eq:area}
+                  ug-vf=\prod_{j=1}^{m}n_j=\Delta=qq^*>0 .
+\end{equation}
+For an arbitrary initial pair $(x,h)$ the scaled response is
+$(ux+vh,fx+gh)$. The first passage of \eqref{eq:experiment}
+therefore gives $(x,h)=(v,g)$. Substitution in the second gives
+\begin{equation}\label{eq:joint}
+             qy=v(\tau_P-c),\qquad
+             qj+\Delta=g(\tau_P-c).
+\end{equation}
+The second equality uses \eqref{eq:area}. Both left sides vanish
+for $c=\tau_P$. Conversely multiply the second equality by $u$
+and subtract $f$ times the first. If the final tests hold, the
+result is $\Delta(\tau_P-c)=0$. Cancel $\Delta$.
+\end{proof}
+
+The two tests in \eqref{eq:experiment} fix a single correction
+even when the midpoint position vanishes. We have used no
+division by that position.
+
+\begin{theorem}[Zero correction]\label{th:zero}
+The following conditions on $P,s$ are equivalent.
+\begin{enumerate}
+ \item Both boundary tests in \eqref{eq:experiment} hold with
+       $c=0$.
+ \item The trace $\tau_P(d^2)$ vanishes.
+ \item The two copies joined with no change admit a stationary
+       trial with blank outer positions and a live join.
+\end{enumerate}
+In each case $s+s^*=1$ and $s\ne s^*$.
+\end{theorem}
+\begin{proof}
+The first equivalence is \cref{th:correction}. Every trial starting
+at a blank has initial reading $q\lambda$ for some scalar $\lambda$.
+With no change its midpoint and final position are $\lambda v$
+and $\lambda v\tau_P/q$ by \eqref{eq:joint}. A live midpoint and
+blank final position imply $\tau_P=0$.
+
+Suppose conversely that $\tau_P=0$. Start with reading $q$.
+The final position is blank. If $v=0$, the first passage alone
+has blank endpoints. Its first new position is $q/p_1$, which
+is live. For one step this already contradicts $v=0$. For a
+longer path it supplies a live interior position. Testing that
+passage against itself gives $z=-A/M$ self-adjoint. Both unit
+columns then have self-adjoint entries by \eqref{eq:update}.
+But $g=-u$ and $v=0$ would give $\Delta=-u^2\le0$ in
+\eqref{eq:area}. Hence $v$ is live. Matching the boundary
+readings gives the asserted stationary trial.
+
+The self-test on the joined paths forces the line and $d^2<0$
+as in \cref{sec:path}. On the line $d=s-s^*$, so $s\ne s^*$.
+\end{proof}
+
+For a fixed endpoint one may ask whether \emph{some} path
+has a zero. The equivalence survives this quantifier because the
+three tests agree on each individual path. No step in the proof
+identifies the traces of different orders.
+
+\subsection{A prime and its square}
+For one step of norm $n$ the trace is $1+n+d^2$. Choose a positive
+$h$ with $h^2=1+n$, and put $s=(1+ih)/2$. Then $d=ih$ and the
+trace vanishes. On the doubled edge the positions $(0,1,0)$
+pair to zero against every test $(0,\xi,0)$, since the coefficient
+of $\xi^*$ is $1+n+d^2$. This gives an actual trial at every
+prime, at every unit and turn.
+
+Now take $p=1+i$ and $d=i\sqrt3$. Compare the paths $p$ and
+$p,p$ at this one parameter. At $z=-3$, one step is
+$(U,H)\mapsto(H-U,H-3U)$. A second step gives $(-2U,-2H)$.
+Hence for the two-step path $q=p^2=2i$, $v=0$, $g=-2$ and
+$\tau_P=-4$. By \eqref{eq:joint},
+\[
+                  qy=0,\qquad qj=4+2c .
+\]
+The required final reading satisfies $qj=-4$. Thus every $c$
+passes the position test, and exactly $c=-4$ passes both.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.8cm,y=0.93cm,>=Stealth]
+ \draw[line width=1.15pt,ink] (0,0)--(2,0);
+ \draw[line width=1.15pt,accent,dashed] (2,0)--(4,0);
+ \foreach \k/\x in {0/0,1/1,2/0,3/i,4/0}{
+  \draw[draw=ink,fill=white,line width=0.85pt] (\k,0) circle (2.7pt);
+  \node[above=4pt] at (\k,0) {$\x$};
+ }
+ \foreach \k in {0,1,2,3} \node[below=1pt] at (\k+0.5,0) {\small $1+i$};
+ \draw[->,accent] (2,-.72)--(2,-.14);
+ \node[below,accent] at (2,-.69) {\small blank join};
+\end{tikzpicture}
+\caption{Two copies of the two-step path at $d^2=-3$.
+The trial shown above the edges is stationary, since the diagonal
+coefficient at each internal vertex vanishes and
+$(1-i)+(1+i)i=0$ at the join. The trial vanishes there, so it
+does not witness a trace zero.}\label{fig:blank}
+\end{figure}
+
+\section{What two boundary readings retain}\label{sec:balance}
+
+Can traces on different paths become arbitrarily small away from
+the line? Their endpoint scales vary. To see what has to be measured,
+keep the two unit trials from \cref{sec:trace} and follow their
+readings through the same steps.
+
+\subsection{An identity with two retained terms}
+At a step write $(U,H)\mapsto(Y,J)$ as in \eqref{eq:update}.
+A direct product gives
+\begin{equation}\label{eq:work}
+      JY^*=n\big(HU^*+zN(U)\big)+N(J).
+\end{equation}
+We will also need a second identity at the smallest available
+prime norm. Put
+\[
+       b=\sqrt2,\qquad a=b-1,\qquad \gamma=a^2,\qquad
+       Z=b(z+\gamma).
+\]
+Every prime step has $n=2+r$ with $r\ge0$. Replace the readings
+by $\widehat H=H+aU$ and $\widehat J=J+aY$. Then
+\[
+        bY=nU+\widehat J,\qquad
+        \widehat J=b\widehat H+ZU+arU .
+\]
+The second formula follows by expanding both sides and using
+$b^2=2$. Accordingly
+\begin{equation}\label{eq:radial}
+ \widehat J(bY)^*
+ =n\big(\widehat H(bU)^*+Z N(U)+arN(U)\big)+N(\widehat J).
+\end{equation}
+The least step norm gives $r\ge0$. Thus the additional terms
+$n arN(U)$ and $N(\widehat J)$ are nonnegative throughout the path.
+
+\begin{lemma}\label{lem:weights}
+For each of the two pairs $(l,\zeta)=(1,z),(b,Z)$ there are
+self-adjoint readings $W,M$ such that
+\begin{equation}\label{eq:weights}
+         l\tau_P v^*=W+\zeta M,\qquad
+           W\ge1+\Delta,\quad M\ge N(v).
+\end{equation}
+The weights can differ between the two identities.
+\end{lemma}
+\begin{proof}
+Use the following two trials, in the scale of the mark at each
+end. Trial I is the second unit column. Trial II is $v$ times the
+first unit column minus $u$ times the second.
+\[
+\begin{array}{c@{\qquad}cc@{\qquad}cc}
+  &\multicolumn{2}{c}{\text{input}}&\multicolumn{2}{c}{\text{output}}\\
+ & U&H&Y&J\\ \hline
+ \mathrm{I}  &0&1&v&g\\
+ \mathrm{II} &v&-u&0&-\Delta
+\end{array}
+\]
+Use \eqref{eq:work} for $l=1$ and \eqref{eq:radial} for $l=b$.
+The reading in either calculation is $H+(l-1)U$ at input and
+$J+(l-1)Y$ at output. Each successive step multiplies the
+preceding product by $n$ and adds a nonnegative term and
+$\zeta$ times a nonnegative term.
+
+In trial I the incoming product vanishes. The first new position
+and unmodified reading are both $1$. Its retained squared reading
+is therefore $l^2$ and contributes $l^2\Delta/n_1\ge1$ at the end.
+The output product is $l(g+(l-1)v)v^*$.
+
+In trial II the outgoing product vanishes. Move the initial
+product to the other side and divide by the positive $\Delta$.
+The resulting left side is $l(u-(l-1)v)v^*$. The last squared
+reading contributes $\Delta^2/\Delta=\Delta$, since the final
+position is blank. The first term involving $\zeta$ contributes
+$\zeta N(v)$, since its multiplier over the path is $\Delta$.
+Adding the two equations cancels the terms in $(l-1)v$ and
+gives \eqref{eq:weights}.
+\end{proof}
+
+\begin{theorem}[Separation and the first exclusion]\label{th:gap}
+Let $m_s=N(d)$ and $R_s=(d+d^*)^2$. For each nonempty prime path
+\begin{equation}\label{eq:bound}
+                    N(\tau_P)\ge(1+\Delta)R_s .
+\end{equation}
+The coefficient is sharp. If $m_s<\gamma$ then
+\begin{equation}\label{eq:radius}
+             N(\tau_P)\ge(1+\Delta)(\gamma-m_s).
+\end{equation}
+Every exact trace zero satisfies $m_s>\gamma$.
+\end{theorem}
+\begin{proof}
+For $l=1$, taking the norm in \eqref{eq:weights} gives
+\begin{equation}\label{eq:square}
+ N(\tau_P)N(v)=(W-Mm_s)^2+WM R_s,
+\end{equation}
+since $z+z^*=R_s-2m_s$. If $v$ is live, cancel $N(v)$
+after using the two lower estimates. If $v=0$, then
+$W+zM=0$ with $W>0$ forces $M>0$ and $z$ negative
+self-adjoint. The argument of \cref{th:line} yields $R_s=0$.
+For $1+i$ at $d=\sqrt3$, the trace is $6$, so that
+$36=(1+2)\cdot12$ with $R_s>0$.
+
+For $l=b$ and $m_s<\gamma$ put $\delta=\gamma-m_s$.
+Then $Z+Z^*=b(R_s+2\delta)\ge2\delta$. Consequently
+\[
+ 2N(\tau_P)N(v)=W^2+N(ZM)+WM(Z+Z^*)\ge W^2+2WM\delta .
+\]
+This forces $v$ live and gives \eqref{eq:radius} by cancellation.
+Finally, at an exact zero \cref{th:zero} gives $d^*=-d$, so
+$z=-m_s$. If $m_s=\gamma$, then $Z=0$ and \eqref{eq:weights}
+would give $0=W\ge1+\Delta$. This excludes equality.
+\end{proof}
+
+\section{The first two bands of the line}\label{sec:bands}
+
+The interval excluded by \cref{th:gap} came from a calculation
+valid for every path. To decide whether its edge can be approached
+we now repeat a single step. We use only the two scalar readings
+of \eqref{eq:update}.
+
+\subsection{A repeated step}
+Let $p$ have norm $n$ and write $t=1+n+z$. Consider a pair of
+scalars with
+\begin{equation}\label{eq:split}
+                   \alpha+\beta=t,\qquad \alpha\beta=n .
+\end{equation}
+These equations can be found by asking for a reading $H+cU$ that
+is multiplied by the same scalar $\alpha$ at every step.
+Indeed $J+cY=(1+c)H+((1+c)z+cn)U$. Agreement for every $U,H$
+forces $1+c=\alpha$ and $\alpha z+cn=\alpha c$.
+Since $n$ is live, the latter equation excludes $\alpha=0$.
+Putting $\beta=n/\alpha$ gives \eqref{eq:split}.
+
+\begin{lemma}\label{lem:powers}
+For any split \eqref{eq:split} and every positive count $k$,
+the trace for $k$ repetitions of $p$ equals
+$\alpha^k+\beta^k$, including when $\alpha=\beta$.
+\end{lemma}
+\begin{proof}
+Put $c=\alpha-1$ and $V=H+cU$. Under \eqref{eq:update},
+\[
+                      Y=\beta U+V,\qquad J+cY=\alpha V .
+\]
+The second unit column gives $g+cv=\alpha^k$. Subtract $c$
+times the second unit column from the first. The resulting
+input $(1,-c)$ has $V=0$ and gives $u-cv=\beta^k$.
+Add these equalities.
+\end{proof}
+
+Call $s$ a point of the \emph{band of $p$} if the two readings in
+\eqref{eq:split} can be adjoints, with $z=(2s-1)^2$.
+This definition makes no reference to zeros.
+
+\begin{proposition}\label{prop:band}
+Write $b=\sqrt n$. The band of $p$ is given exactly by
+\begin{equation}\label{eq:band}
+                  s+s^*=1,\qquad (b-1)^2\le m_s\le(b+1)^2 .
+\end{equation}
+There every split is an adjoint pair.
+\end{proposition}
+\begin{proof}
+If $\beta=\alpha^*$, then $N(\alpha)=n$ and $t=t^*$.
+The two nonnegative readings $N(\alpha-b)$ and $N(\alpha+b)$
+give $-2b\le t\le2b$. Hence $z=t-1-n\le-(b-1)^2<0$,
+which forces the line as in \cref{th:line}. There $z=-m_s$,
+so the bounds on $t$ give \eqref{eq:band}.
+
+Conversely \eqref{eq:band} gives $t=1+n-m_s$ and
+$(2b-t)(2b+t)\ge0$. Put $l=\sqrt{4n-t^2}$, taking
+$\sqrt0=0$. The values $(t+il)/2,(t-il)/2$ form an adjoint
+split. For any split, $(\alpha-\beta)^2=-l^2$. Factoring this
+difference of squares gives $\alpha-\beta=\pm il$. The two orders
+coincide at the endpoints.
+\end{proof}
+
+For $p=1+i$ the interval for $m_s$ runs from $\gamma$ to
+$(\sqrt2+1)^2$. For $p=2+i$ it runs from $(\sqrt5-1)^2$ to
+$H_0=(\sqrt5+1)^2$. Both contain $2$. Since every prime norm
+is at least two, in $m_s\le H_0$ membership in some prime band
+is equivalent to membership in one of these two, and hence to
+the line condition together with $m_s\ge\gamma$.
+
+For one step the zero has $m_s=n+1$. For two
+repetitions \cref{lem:powers} gives
+$\alpha^2+\beta^2=t^2-2n$, so the two values are
+$m_s=n+1\pm\sqrt{2n}$. Both are in the band and are realized
+by taking $2s-1=i\sqrt{m_s}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.90cm,y=0.84cm,>=Stealth]
+  \draw[->] (0,0) -- (11.45,0) node[right] {$m_s$};
+  \draw[thin] (0,-.05) -- (0,.05) node[below left=3pt] {\small $0$};
+  \foreach \k/\lab/\height in {0.171573/{\gamma}/1.9,1.527864/{(\sqrt5-1)^2}/.88,5.828427/{(\sqrt2+1)^2}/1.9,10.472136/{H_0}/.88}{
+    \draw[gray,densely dotted] (\k,0)--(\k,\height);
+    \draw (\k,.05)--(\k,-.05) node[below=3pt] {\small $\lab$};}
+  \draw[ink,line width=1.4pt] (.171573,1.9)--(5.828427,1.9);
+  \draw[accent,line width=1.4pt] (1.527864,.88)--(10.472136,.88);
+  \node[anchor=east,ink] at (0,1.9) {\small $1+i$};
+  \node[anchor=east,accent] at (1.34,.88) {\small $2+i$};
+  \foreach \u/\v/\col/\lab in {1/1.9/ink/1,5/1.9/ink/5,2.837722/.88/accent/{6-\sqrt{10}},9.162278/.88/accent/{6+\sqrt{10}}}{
+     \draw[\col,fill=white,line width=1pt] (\u,\v) circle (2.55pt)
+          node[above=3pt] {\small $\lab$};}
+  \foreach \u/\v/\col in {3/1.9/ink,6/.88/accent}{
+     \fill[\col] (\u,\v) circle (2.65pt) node[above=3pt] {\small $\u$};}
+\end{tikzpicture}
+\caption{The first two bands in the squared displacement $m_s$.
+A solid dot gives the zero for one step, and open circles give
+the zeros for two steps. The left endpoint $\gamma$ belongs to
+the first band and is missed by every finite path.}\label{fig:bands}
+\end{figure}
+
+\subsection{Exact zeros at finite precision}
+We spell out how proximity is measured. In the compact reading
+of the recovered plane the spread of two scalar positions is
+\[
+       S(s,r)=\frac{N(1+sr^*)}{(1+N(s))(1+N(r))}.
+\]
+Indeed the numerator is the product of the two mixed readings
+$1+sr^*$ and $1+rs^*$, and the denominator is the product of
+the diagonal readings of $(1,s)$ and $(1,r)$ in a perpendicular
+unit frame. The quadrance is
+$1-S(s,r)$. Removing the two radial spread factors gives
+\begin{equation}\label{eq:distance}
+ D(s,r)=\frac{1-S(s,r)}{S(s,0)S(r,0)}
+        =(1+N(s))(1+N(r))-N(1+sr^*)=N(s-r).
+\end{equation}
+The radial factors are positive. Thus the scale in the following
+test comes from the same unit as the trace.
+
+\begin{theorem}\label{th:finite}
+For every count $j$ put $k=2^j$. For every prime step $p$ and
+every $s$ in its band there exists $r$ such that
+\[
+              \tau_{p^k}((2r-1)^2)=0,\qquad 2kD(s,r)\le1 .
+\]
+Here $p^k$ denotes the path of $k$ successive repetitions.
+\end{theorem}
+\begin{proof}
+Write $|x|=\sqrt{N(x)}$. We first show that for each $u$ with
+$N(u)=1$ there is a $v$ with
+\begin{equation}\label{eq:dyad}
+                 N(v)=1,\qquad v^k=\pm i,\qquad kN(u-v)\le2 .
+\end{equation}
+For $k=1$ use $N(u-i)+N(u+i)=4$. For the doubling step apply
+the result at $k$ to $u^2$, obtaining $v_0$. Take a square root
+$v$ of $v_0$. To see directly that one exists, write $v_0=A+iB$
+with $A^2+B^2=1$. If $A=-1$ take $i$. Otherwise
+$C=\sqrt{(1+A)/2}>0$ and $C+iB/(2C)$ works. Both signs
+have norm one. Choose the sign so that $N(u+v)\ge2$, using
+the sum of the two squared norms again. Then
+\[
+             2kN(u-v)\le kN(u-v)N(u+v)=kN(u^2-v_0)\le2 .
+\]
+Also $v^{2k}=v_0^k$, completing the induction.
+
+Now take an adjoint split for $s$. With $b=\sqrt n$ put
+$u=\alpha/b$ and $A=|b-u|$. Then $N(u)=1$ and
+$A^2=n+1-t=m_s>0$. The scalar $\iota=d/A$ already satisfies
+$\iota^*=-\iota$ and $\iota^2=-1$. For $v$ from
+\eqref{eq:dyad} set $B=|b-v|$ and $2r-1=\iota B$.
+At $r$ the pair $bv,bv^*$ has sum $n+1-B^2$ and product $n$.
+Its $k$th powers cancel, giving the asserted zero by
+\cref{lem:powers}.
+
+Finally $A,B>0$ because $b>1$. Put $P=(b-v)(b-u)^*$ and
+$M=AB$. Then $N(P)=M^2$, so
+\[
+      M\big(N(u-v)-(B-A)^2\big)
+         =M(2M-P-P^*)=N(P-M)\ge0 .
+\]
+Cancel $M$ and use $4D(s,r)=(B-A)^2$. This proves the claim.
+\end{proof}
+
+\subsection{Approach and measured decay}
+We distinguish two questions involving an arbitrary positive
+tolerance $\varepsilon$ of the recovered axis.
+\begin{itemize}
+\item \emph{Approach.} For every $\varepsilon>0$, is there a
+parameter $r$ with $4D(s,r)<\varepsilon$ at which some prime
+path has trace zero?
+\item \emph{Measured decay.} For every $\varepsilon>0$, are
+there a parameter $r$ and a path $P$ satisfying together
+\[
+  D(s,r)<\varepsilon,\qquad
+  N(\tau_P((2r-1)^2))<(1+\Delta)\varepsilon ?
+\]
+\end{itemize}
+The path and parameter can vary together. The empty path, if
+included, has unchanged unit columns, $\tau=2$ and $\Delta=1$,
+so cannot help with a tolerance at most two.
+
+\begin{theorem}[The first two bands]\label{th:window}
+Approach implies measured decay, and in every solution measured
+decay implies $s+s^*=1$ and $m_s\ge\gamma$.
+In the constructed solution, for $m_s\le H_0$, approach and measured
+decay are each equivalent to the joint condition
+$s+s^*=1$ and $m_s\ge\gamma$. In particular
+\[
+                    s_0=\frac{1+i(\sqrt2-1)}2
+\]
+is approached by exact zeros there, although no finite path has
+zero trace at $s_0$ in any solution.
+\end{theorem}
+\begin{proof}
+An exact zero meets the trace test at every positive tolerance.
+Suppose measured decay holds. Write $d_r=2r-1$. At any
+tolerance at most two, \cref{th:gap} gives $R_r<\varepsilon$.
+If $R_s>0$ take $\varepsilon=\min(2,R_s/64)$. Put $x=2(s-r)$.
+Since $N(x)<4\varepsilon$ and
+$N(u+v)\le2N(u)+2N(v)$ by $N(u-v)\ge0$, we have
+\[
+ R_s=N(d_r+d_r^*+x+x^*)
+ \le 2R_r+2N(x+x^*)<34\varepsilon\le34R_s/64 .
+\]
+This contradiction proves the line.
+
+If $m_s<\gamma$, put $j=(\gamma-m_s)/4$ and
+$k=\min(j,j^2/(4(1+m_s)))$. At tolerance $k/4$ take
+$x=2(r-s)$, so $N(x)<k$. For $t=dx^*+xd^*$ we have
+$t^2\le4m_sN(x)<j^2$. Thus
+$m_r=m_s+t+N(x)<m_s+2j$ and $\gamma-m_r>2j$.
+This contradicts \eqref{eq:radius} at the same $r,P$.
+
+To prove the converse we separate the finite argument from the
+one fact about the realization. Given a positive count $j$,
+take $k=2^{2j}$. Doubling gives $2^l>l$ by induction on positive
+counts $l$, hence $k>2j$. For $s$ on the indicated part of the
+line one of the two prime bands applies. \Cref{th:finite} gives
+an exact zero with $4jD(s,r)<1$. This proves approach at every
+tolerance for which some count $j$ satisfies $j\varepsilon\ge1$.
+
+The constructed realization of the return laws has such a count
+for every positive tolerance. In that construction each scalar
+on the ordered axis occurs at a finite stage with a count bounding
+it from above. Apply the stage bound to $\varepsilon^{-1}$ and
+multiply by $\varepsilon$. The construction and the passage of
+this bound to the axis are specified in \cref{app:verification}.
+This is the only use of the realization in this direction.
+For $s_0$ one has $m_{s_0}=\gamma$, so \cref{th:gap} excludes
+an exact zero. The repeated step of norm two already gives
+the finite approximations at this endpoint.
+\end{proof}
+
+\clearpage
+\section{Returning to the original table}\label{sec:close}
+
+Suppose we retain just one of the two tables used in the
+comparisons. Can we still tell which entries of the original
+incidence table were marked? This matters for the interpretation
+of the unit in the equation $s+s^*=1$.
+
+\begin{proposition}[Starting from either face]\label{prop:back}
+From either actual output table one recovers the blank, the
+unit of its evaluation and the original marks. The resulting
+pair gives the same line and the same finite prime comparisons
+at that unit.
+\end{proposition}
+\begin{proof}
+Write $F$ for the retained table. Its row at the blank is
+constant, with value $1$. Every live $x$ gives this value at the
+blank column and also gives a zero somewhere. Indeed
+$\ip{x}{x/N(x)}=1$ and $\ip{x}{-x/N(x)}=-1$.
+Thus the constant rows identify the blank, and their common
+output identifies the unit. This argument uses the recovered
+pairing to verify a test on $F$ alone.
+
+Mark a cell of $C$ when its output in $F$ is the blank. From
+\eqref{eq:faces} we know that $C$ is one of the two levels
+\[
+                  \ip{x}{y}=1 \qquad\text{or}\qquad
+                  \ip{x}{y}=-1 .
+\]
+To distinguish them, look for a diagonal mark. The positive
+level has one at the unit. The negative level has none, by
+positivity of $N$.
+
+There is a small issue in using the negative level. To read
+the opposite column one must first recover negation. We recall
+the incidence argument of \cite[\S6]{HG}. Switching the level
+replaces every test column $t$ by $-t$. It leaves axes and
+directional agreements unchanged, since each axis contains
+the opposite of each of its points. Form the projections of
+\cref{sec:datum} allowing \emph{any live} target direction
+in place of a unit direction. They depend only on the target
+axis. Every live direction contains a unit of the recovered
+plane, as is seen by dividing a live point by $\sqrt{N(x)}$.
+The resulting relation on pairs is therefore the same on
+both levels. The addition test becomes
+\[
+                   x+y=z\quad\Longleftrightarrow\quad
+                   (z,x)\simeq(y,0).
+\]
+It determines $-y$ without a diagonal mark in $C$.
+
+Use $C(x,y)$ itself if $C$ has a diagonal mark and $C(x,-y)$
+otherwise. The resulting entry is $Q(x,y)$ in both cases.
+Thus the two laws \eqref{eq:P} and \eqref{eq:S} hold for the
+restored relation. At the recovered unit, \eqref{eq:value}
+and \eqref{eq:faces} return the same two tables. Each subsequent
+test on a given turn, path and parameter consequently has the
+same answer.
+\end{proof}
+
+The original diagonal question has two different answers depending
+on what is held fixed. Allowing the relation to vary, a null trial
+is possible exactly when the two complementary positions have the
+same diagonal. For a fixed path, a stationary
+trial on two copies with blank ends and a live join exists exactly
+when the unique correction vanishes. Even allowing all finite
+paths leaves the first endpoint unattained.
+
+The comparison \eqref{eq:cross} and the experiment
+\eqref{eq:experiment} specify what we measure. Whole-column
+agreement forces the adjoint, a shared vertex forces matching,
+and the joint final test forces a single correction. Whether the
+two return laws single out the experiment itself remains open.
+Whenever the correction vanishes, the two positions $s$ and
+$1-s$ have the same diagonal on each face, in the unit recovered
+from that face.
+
+\clearpage
+\appendix
+\section{Correspondence with the internal proofs}\label{app:verification}
+
+The names below refer to the Lean development in
+\path{concise-ch2-cp2-rh}. The reference input is
+\lean{polar_select} in \path{polarization/RHPolarSelection.lean}
+at revision \lean{4fe8bb34e}. It quantifies over $Q$ on a type
+of names, with one positive entry, \eqref{eq:P} and \eqref{eq:S}.
+The definitions in \path{Directions.lean} and
+\path{profiles/RHViews.lean} supply the direction, restricted
+agreement, invariant predicates, views and composition.
+The main text uses arithmetic notation for relations with
+outputs unique up to agreement of rows.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.21}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.28\linewidth}>{\raggedright\arraybackslash}p{.68\linewidth}@{}}
+\toprule
+Reading & Proof in the development\\
+\midrule
+Unit and two faces &
+\lean{polar_select} obtains both graphs at every unit.
+\lean{powers_face} recovers the datum from either face.
+\lean{window_return} gives the band conclusions on the
+restored pair as well.\\
+Reflected diagonals &
+\lean{exact_line} compares the two diagonals, a common symmetry
+and the fixed row.\\
+Column and line &
+\lean{pulls_column_select}, \lean{whole_edge_iff} and
+\lean{incidence_line} derive transport and the line implication.
+The converse allows the relation to vary.\\
+Covers and update &
+\lean{residual_prime_iff}, \lean{weak_quotient} and
+\lean{residual_edge} supply the quotient and its norm.
+\lean{probe_selection} identifies the update by the paired readings.\\
+Two copies &
+\lean{joined_mode_iff} treats one represented order.
+\lean{incidence_trace_return} takes the existence of an order
+at a fixed endpoint on both sides.\\
+Full correction &
+\lean{hq_return} in \path{hp-source/HQReturn.lean} gives
+the open graph, the unique accepted change and agreement
+with the two unit trials. \lean{hq_model} realizes the blind
+position test in \cref{fig:blank}.\\
+Two identities &
+\lean{gap_return} and \lean{radius_inequality} use the two
+products in \cref{sec:balance}. \lean{window_strict} excludes
+the endpoint for every finite path.\\
+Repetition and bands &
+\lean{powers_return} and \lean{window_return} give finite
+approximations. \lean{powers_model} and \lean{window_model}
+give the assertions about all tolerances in one realization.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Conventions.}
+One formal presentation starts the columns at $(1,1)$ and $(0,1)$.
+The final first column then reads $(u+v,f+g)$ in the notation of
+\cref{sec:trace}. Its corrected sum is $(u+v)+g-v=u+g$.
+The theorem \lean{probe_trace_iff} compares the two conventions.
+The alternative expression for the shift uses
+$1-4s(1-s)=(2s-1)^2$.
+The compact distance in \eqref{eq:distance} is
+\lean{RadialGram} with the positive sign, calculated in
+\path{trace-powers/RHPowersDistance.lean}.
+
+\newpage
+\paragraph{The realization.}
+The closed construction \lean{polar_closed} supplies an actual
+table. Applying \lean{polar_recover} gives the original input for
+the general theorems. For the count bound the files
+\path{trace-powers/RHApproachBound.lean} and
+\path{trace-powers/RHApproachCount.lean} use the bounds carried
+by the finite quadratic stages of the constructed ordered line.
+The first turns a stage bound into a numeral bound. The second
+transports this comparison to the unit axis and proves
+\lean{approach_cofinal} by applying it to the inverse of the
+tolerance. The theorem \lean{approach_witness} supplies this
+realization to the last step of \cref{th:window}.
+The predicate \lean{TraceApproach} allows any exact finite zero.
+The particular repetitions in \cref{th:finite} furnish witnesses
+before the order is forgotten.
+
+\paragraph{Proof and recording.}
+The public proofs establish their conclusions before using the
+rule for membership in the selected solution. Recording an
+implication keeps its hypotheses. The source and saved theorem
+inventories were checked for this edition. The archived
+\path{incidence-line} and \path{hp-source} replays report empty
+axiom lists for the main results. These reports concern the
+recorded terms. No fresh kernel replay was performed for this
+edition. The original prelude and the host rules for types,
+propositions and inference remain in use. The closed construction
+also uses the host natural numbers to follow the stages.
+The general path arguments use the recovered counts.
+
+\paragraph{Where the proof branches.}
+For \cref{th:line} the development uses
+\path{incidence-line/RHGraphLine.lean} and
+\path{incidence-line/RHWeakLine.lean}. The graph proof has no
+prime recurrence. The identification with a trace uses the two
+directions of the representation in
+\path{incidence-line/RHWeakColumns.lean}. The later proof of the
+whole correction, \path{hp-source/HQLaw.lean}, constructs an open
+graph for the given order before specifying $d$. Its two boundary
+tests and its unit trials quantify over that same graph.
+Neither the correction nor its vanishing is assumed when the
+graph is supplied.
+
+The endpoint argument uses \path{trace-radius/RHRadiusPair.lean}
+and \path{trace-powers/RHPowersBoundary.lean}. The finite statement
+in \path{trace-window/RHWindowSolution.lean} applies independently
+of the cofinality result for the constructed axis. The order of
+quantifiers is important. In \lean{powers_family}, the depth fixes
+the count $k$ before the prime or target point is supplied. The
+nearby zero can then depend on all three.
+
+\begin{thebibliography}{1}
+\bibitem{HG} K.~J. Kreder III, \emph{Hermitian Geometry from Incidence},
+companion manuscript, Definition 2.1, \S\S3--7 and Theorems 6.1
+and 7.3. Source SHA-256 prefix \lean{41d218bf0203}.
+\end{thebibliography}
+\end{document}
+

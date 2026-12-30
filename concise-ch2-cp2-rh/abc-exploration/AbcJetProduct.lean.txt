@@ -1,0 +1,82 @@
+import AbcDigitJet
+
+set_option autoImplicit false
+set_option genInjectivity false
+
+namespace Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH
+open Concise.NativeIncidenceDiagram.LocalBook
+open Concise.NativeIncidenceDiagram.LocalBook.Profile
+open Seed OrbitPlane Generation
+open Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State
+open Concise.NativeIncidencePlane (Origin Radial Same)
+
+variable {X : Type} {Q M D P : X → X → Prop}
+variable {e o f B a b c i j k p q r x u v : X}
+
+/-- Apply the two changes separately and add their contributions. -/
+def AbcProductRule (Q : X → X → Prop) (e o a b p q r : X) : Prop :=
+  ∃ x y, am_mul Q e o p b x ∧ am_mul Q e o a q y ∧ IntrinsicSum Q x y r
+
+theorem abc_rule_total (w : rw_marked Q e o f M D P)
+    (ha : rc_count Q e o a) (hp : rc_count Q e o p) (b q : X) :
+    ∃ r, AbcProductRule Q e o a b p q r := by
+  obtain ⟨x,pb,_⟩ := am_total w (cd_axis w hp) b
+  obtain ⟨y,aq,_⟩ := am_total w (cd_axis w ha) q
+  obtain ⟨r,xy⟩ := (an_group w).reversible.toProbeSum.total x y
+  exact ⟨r,x,y,pb,aq,xy⟩
+
+/-- Multiplying the bound Bp ≤ ia by b gives B(pb) ≤ i(ab). -/
+theorem abc_jet_term (w : rw_marked Q e o f M D P)
+    (hB : rc_count Q e o B) (ha : rc_count Q e o a) (hb : rc_count Q e o b)
+    (hi : rc_count Q e o i) (ab : am_mul Q e o a b c)
+    (jet : AbcJetBound Q e o B a i p) (pb : am_mul Q e o p b x)
+    (Bx : am_mul Q e o B x u) (ic : am_mul Q e o i c v) : Within Q e o u v := by
+  obtain ⟨s,hs,Bp⟩ := cd_mul w hB jet.1
+  obtain ⟨t,_,ia⟩ := cd_mul w hi ha
+  exact abc_mul_mono w hs hb (jet.2.2 s t Bp ia) (abc_within_self w b)
+    (am_compose w Bp pb Bx) (am_compose w ia ab ic)
+
+/-- Both contributions are nonnegative. Since both factors are
+    positive, their sum vanishes exactly when both degrees vanish. -/
+theorem abc_jet_product (w : rw_marked Q e o f M D P)
+    (hB : rc_count Q e o B)
+    (ha : rc_count Q e o a) (na : ¬ SameRow Q a o)
+    (hb : rc_count Q e o b) (nb : ¬ SameRow Q b o)
+    (hi : rc_count Q e o i) (hj : rc_count Q e o j)
+    (ab : am_mul Q e o a b c) (ij : IntrinsicSum Q i j k)
+    (left : AbcJetBound Q e o B a i p) (right : AbcJetBound Q e o B b j q)
+    (rule : AbcProductRule Q e o a b p q r) : AbcJetBound Q e o B c k r := by
+  obtain ⟨x,y,pb,aq,xy⟩ := rule
+  have hx := count_mul w left.1 hb pb
+  have hy := count_mul w ha right.1 aq
+  refine ⟨count_add w hx hy xy,⟨?_,?_⟩,?_⟩
+  · intro ro
+    obtain ⟨xo,yo⟩ := ro_proper w (roc_nonnegative w hx) (roc_nonnegative w hy)
+      ((ag_rows w am_refl am_refl ro).mp xy)
+    have io := left.2.1.mp (((am_zero w pb).mp xo).resolve_right nb)
+    have jo := right.2.1.mp (((am_zero w aq).mp yo).resolve_left na)
+    exact am_trans (am_rev ((rc_add_zero w jo).mp ij)) io
+  · intro ko
+    obtain ⟨io,jo⟩ := ro_proper w (roc_nonnegative w hi) (roc_nonnegative w hj)
+      ((ag_rows w am_refl am_refl ko).mp ij)
+    have xo := (am_zero w pb).mpr (.inl (left.2.1.mpr io))
+    have yo := (am_zero w aq).mpr (.inr (right.2.1.mpr jo))
+    exact am_trans (am_rev ((rc_add_zero w yo).mp xy)) xo
+  intro u v Br kc
+  have hc := count_mul w ha hb ab
+  obtain ⟨s,_,Bx⟩ := cd_mul w hB hx
+  obtain ⟨t,_,By⟩ := cd_mul w hB hy
+  obtain ⟨d,_,ic⟩ := cd_mul w hi hc
+  obtain ⟨l,_,jc⟩ := cd_mul w hj hc
+  obtain ⟨m,hm,sm⟩ := abc_jet_term w hB ha hb hi ab left pb Bx ic
+  obtain ⟨n,hn,tn⟩ := abc_jet_term w hB hb ha hj (aq_comm w ab (cd_axis w hb)) right
+    (aq_comm w aq (cd_axis w right.1)) By jc
+  obtain ⟨z,mn⟩ := (an_group w).reversible.toProbeSum.total m n
+  exact ⟨z,count_add w hm hn mn,raq_medial w sm tn (ag_distrib w xy Bx By Br) mn
+    (ad_right w (an_group w) ij ic jc kc)⟩
+
+#print axioms AbcProductRule
+#print axioms abc_rule_total
+#print axioms abc_jet_term
+#print axioms abc_jet_product
+end Concise.NativeIncidenceDiagram.LocalBook.Profile.OrbitPlane.Polar.Reproduction.Paired.ProjectiveBalance.Relational.Selection.State.Joint.RH

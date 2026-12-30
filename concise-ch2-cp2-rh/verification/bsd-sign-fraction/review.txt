@@ -1,0 +1,1587 @@
+Direct mentions of BUBSD in statements and definitions 23 BCrResult BEResult BExResult BGdResult BKResult BLResult BMoResult BRvResult BSgResult BSzResult BUResult BVResult BViResult bcr_bridge be_universal bk_universal bl_universal bmo_bridge brv_bridge bsg_bridge bsz_bridge bu_universal bv_universal
+BUIndependent BOFades innermost occurrences 28 BBLayer BClPair BGdSame BInSeed BIvJoint BLCompare BPoEight BSpTest BUClaim bam_joint bcn_pick bcn_sample bex_checks bgb_joint bgb_rank bgb_zero bhw_peaks bjt_pair bmd_rank bmv_meet bsp_pick bsq_joint bsq_rank bsr_fixed bsr_match bsx_joint bws_rank bzk_rank
+BUIndependent BOThin innermost occurrences 31 BBLayer BClPair BGdSame BInSeed BIvJoint BLCompare BPoEight BSpTest BUClaim bam_joint bcn_pick bcn_sample bex_checks bgb_joint bgb_rank bgb_zero bge_rank bhw_high bhw_peaks bjt_pair bmd_rank bmv_meet bpf_independent bsp_pick bsq_joint bsq_rank bsr_fixed bsr_match bsx_joint bws_rank bzk_rank
+BUAdvance BOThin innermost occurrences 5 BUStep bcn_marks bcn_sample bop_slice bsp_span
+BClOften BOFades innermost occurrences 1 BClPair
+BClOften BOThin innermost occurrences 3 BClPair bmd_common bmd_thin
+BClOften BUIndependent innermost occurrences 1 BClPair
+BClOften BUChain innermost occurrences 1 BClPair
+BClOften BPySteps innermost occurrences 1 BPyResult
+BClOften BUCount innermost occurrences 12 BClPair bcl_at bcl_often bcl_select bfr_earlier bfr_fraction bfr_grid bfr_loss bmd_band bmd_common bng_fraction bng_zero
+BClLoss BOFades innermost occurrences 2 BClPair BUlCommon
+BClLoss BOThin innermost occurrences 5 BClPair BUlCommon bmd_common bmd_thin bul_thin
+BClLoss BUIndependent innermost occurrences 3 BClPair bmc_pick bng_joint
+BClLoss BUChain innermost occurrences 3 BClPair bmc_pick bng_joint
+BClLoss BPySteps innermost occurrences 3 BPyResult bng_joint bpy_joint
+BClLoss BUCount innermost occurrences 35 BClPair BMcMark BUlBand bcl_at bcl_forced bcl_fraction bcl_often bcl_select bfr_earlier bfr_fraction bfr_grid bfr_loss bmc_cancel bmc_pair bmc_save bmd_band bmd_common bmd_extract_bound bng_base bng_fraction bng_growth bng_joint bng_lesser bng_linear bng_peak bng_rate bng_rough bng_save bng_zero bpy_band bpy_every bpy_joint bpy_select bul_bound bul_rate
+
+ BBLayer bsd-block/BBLayer.lean#L33
+def BBLayer (Q : X → X → Prop) (e o A B h j : X) (G : X → X → Prop) : Prop :=
+  BBFactors Q e o (BLWeight Q e o G) ∧
+  (∃ k, rc_count Q e o k ∧ ∀ n x, rc_count Q e o n → ¬ SameRow Q n o →
+    BLWeight Q e o G n x → BBCube Q e o k n x) ∧
+  BBNegligible Q e o G ∧
+  (BOFades Q e o (BUCoeff Q e o A B h) j ↔ BBMiddle Q e o G) ∧
+  (∀ l, rc_count Q e o l → ¬ SameRow Q l o → BUIndependent Q e o A B l → BBGrowth Q e o G)
+
+ BClCheck bsd-cancellation/BClPair.lean#L21
+def BClCheck (Q : X → X → Prop) (e o A B h : X) (G : X → X → Prop) (x y p : X) : Prop :=
+  BLongAt Q e o A B (BVInsert Q (fun _ _ => False) x y) G p ∧
+    BCnMark Q e o A B h e (BVInsert Q (fun _ _ => False) x y) G p
+
+ BClLoss bsd-cancellation/BClLate.lean#L21
+def BClLoss (Q : X → X → Prop) (e o : X) (F : X → X → Prop) (m a x c : X) : Prop :=
+  BOTotal Q e o (BSmSize Q e o F) m a ∧ BSmSize Q e o (BOTotal Q e o F) m x ∧
+    rc_count Q e o c ∧ IntrinsicSum Q x c a
+
+ BClOften bsd-cancellation/BClLate.lean#L26
+def BClOften (Q : X → X → Prop) (e o : X) (F : X → X → Prop) (K' L' : X) : Prop :=
+  ∀ b, rc_count Q e o b →
+    ∃ m a x c r u v, rc_count Q e o m ∧ ¬ SameRow Q m o ∧ Within Q e o b m ∧
+      BClLoss Q e o F m a x c ∧ am_mul Q e o m m r ∧ am_mul Q e o K' c u ∧
+      am_mul Q e o L' c v ∧ Within Q e o r u ∧ Within Q e o a v
+
+ BClPair bsd-cancellation/BClPair.lean#L38
+def BClPair (Q : X → X → Prop) (e o : X) : Prop :=
+  ∃ n B h x y a, IntrinsicSum Q e e n ∧ hs_cube Q e o n B ∧
+    Whole Q e o B ∧ BUMask Q e o o B h ∧ ¬ SameRow Q h o ∧
+    BUPoint Q e o o B x y ∧ BUFree Q e o o B (fun _ => False) x ∧
+    BUPoint Q e o o B a o ∧ ¬ BUFree Q e o o B (fun _ => False) a ∧
+    BUIndependent Q e o o B e ∧ (∃ G, BORepeat Q e o (BUCoeff Q e o o B h) e G) ∧
+    ∀ G, BORepeat Q e o (BUCoeff Q e o o B h) e G →
+      BCnSample Q e o (BUCoeff Q e o o B h) G e ∧
+      ∀ t, rc_count Q e o t → ¬ SameRow Q t o →
+        ∃ p, CountPrime Q e o p ∧ ¬ CountDvd Q e o p t ∧ ¬ CountDvd Q e o p h ∧
+          BUCoeff Q e o o B h p o ∧ BClAt Q e o (BUCoeff Q e o o B h) p ∧
+          BClCheck Q e o o B h G x y p ∧ BClCheck Q e o o B h G a o p ∧
+          ∃ b c u v, BARead Q e o o B p (BVInsert Q (fun _ _ => False) x y) b u ∧
+            BARead Q e o o B p (BVInsert Q (fun _ _ => False) a o) c v ∧
+            SameRow Q b c ∧ ¬ SameRow Q u v
+
+ BCnSample bsd-center/BCnSample.lean#L37
+def BCnSample (Q : X → X → Prop) (e o : X) (F G : X → X → Prop) (i : X) : Prop :=
+  ∀ d t a p, rc_count Q e o d → ¬ SameRow Q d o → rc_count Q e o t →
+    ¬ SameRow Q t o → CountDvd Q e o d t → G d a → ¬ SameRow Q a o →
+    rc_count Q e o p → ¬ SameRow Q p o → ¬ SameRow Q p e →
+    (BOFades Q e o F i ↔ BGrMesh Q e o p (BSlSlice Q e o d t G))
+
+ BCrResult bsd-crossing/BCrReturn.lean#L24
+def BCrResult (Q : X → X → Prop) (e o : X) (K L : X → X → X → Prop) : Prop :=
+  BExResult Q e o K L ∧
+  (∀ F, BOData Q e o F → ∀ i G, BORepeat Q e o F i G →
+    (BCrSmall Q e o F ↔ BCrSmall Q e o G) ∧
+    (∀ k, BOFades Q e o F k → BCrSmall Q e o G) ∧
+    ∀ j k, rc_count Q e o j → IntrinsicSum Q i j k → BOFades Q e o F k →
+      ∀ m c l, rc_count Q e o m → ¬ SameRow Q m o → rc_count Q e o c → rc_count Q e o l →
+        ∃ n b, rc_count Q e o n ∧ Smaller Q e o c n ∧ IntrinsicSum Q n l b ∧
+          ∀ x u y z, rc_count Q e o x → Within Q e o n x → Within Q e o x b →
+            BOTotal Q e o G x u → am_mul Q e o m u y → am_mul Q e o x x z → Box Q e o y z) ∧
+  ∀ t, rc_count Q e o t → ¬ SameRow Q t o →
+    (BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+      ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o →
+      ∀ i G, BORepeat Q e o (BUCoeff Q e o A B h) i G →
+        (BUIndependent Q e o A B i ↔ BCrFixed Q e o t G)) ∧
+    ∀ A B, Whole Q e o A → Whole Q e o B →
+      ∀ h, BUMask Q e o A B h →
+      ∀ i G, BORepeat Q e o (BUCoeff Q e o A B h) i G →
+        (BOFades Q e o (BUCoeff Q e o A B h) i ↔ BCrFixed Q e o t G) ∧
+        ∀ j k, rc_count Q e o j → IntrinsicSum Q i j k →
+          BOFades Q e o (BUCoeff Q e o A B h) k → BCrCube Q e o t G
+
+ BEResult bsd-omission/BEReturn.lean#L20
+def BEResult (Q : X → X → Prop) (e o : X) (K L : X → X → X → Prop) : Prop :=
+  BLResult Q e o K L ∧
+  BETheory Q e o ∧
+  (∀ A B, Whole Q e o A → Whole Q e o B →
+    ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o → BECurve Q e o A B h) ∧
+  (BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+    ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o → BEQuestion Q e o A B h)
+
+ BExResult bsd-excursion/BExReturn.lean#L22
+def BExResult (Q : X → X → Prop) (e o : X) (K L : X → X → X → Prop) : Prop :=
+  BSgResult Q e o K L ∧
+  (∀ k c, rc_count Q e o k → ¬ SameRow Q k o → rc_count Q e o c →
+    ∃ b s, rc_count Q e o b ∧ rc_count Q e o s ∧
+      ∀ r, Within Q e o s r → BExRoom Q e o k b c r) ∧
+  (∀ G, BOData Q e o G → ∀ i, BOFades Q e o G i → BExRecur Q e o G) ∧
+  (∀ G, BOData Q e o G → ∀ r m v j x p q y z,
+    rc_count Q e o r → rc_count Q e o m → ¬ SameRow Q m o →
+    BOScan Q e o (BCnPart Q e o G m) o r v → Whole Q e o j → am_mul Q e o j v x →
+    IntrinsicSum Q e e p → IntrinsicSum Q p p q → am_mul Q e o q m y →
+    IntrinsicSum Q x y z → Within Q e o z o →
+    ∃ B, rc_count Q e o B ∧ ∀ n u t s h, rc_count Q e o n → ¬ SameRow Q n o →
+      Within Q e o B n → BOTotal Q e o (BODiv Q e o G) n u →
+      am_mul Q e o j u t → am_mul Q e o n n s → IntrinsicSum Q t s h → Within Q e o o h →
+      ∀ l k b g c a, rc_count Q e o l → IntrinsicSum Q l e k → IntrinsicSum Q l k b →
+        rpow_at Q e o k k g → rc_count Q e o c → am_mul Q e o g c a → Within Q e o a r →
+        BExHit Q e o G r j c k b) ∧
+  ∀ n, IntrinsicSum Q e e n → CountPrime Q e o n →
+    ∀ s d t, rpow_at Q e o n s d → am_mul Q e o n d t →
+      (BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+        ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o → BSgClaim Q e o n t A B h) ∧
+      ∀ A B, Whole Q e o A → Whole Q e o B →
+        ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o →
+        (BUIndependent Q e o A B e ↔ BExChecks Q e o n t A B h) ∧
+        ∀ i G, BORepeat Q e o (BUCoeff Q e o A B h) i G →
+          (BUIndependent Q e o A B i ↔ BSgRealize Q e o A B n t G) ∧
+          (BOFades Q e o (BUCoeff Q e o A B h) i ↔ BOThin Q e o G) ∧
+          BExCube Q e o n t A B h i G ∧
+          (¬ SameRow Q i o → ∀ j C x, BUChain Q e o A B j C →
+            BULive Q e o A B x → BUFree Q e o A B C x → BExControl Q e o n t A B h i G C x) ∧
+          ∀ V k H, BCuList Q e o A B i V → BCuList Q e o A B k H →
+            ∀ r, rc_count Q e o r → BVOutside Q e o (BExJoint Q e o A B h i k V H G r)
+
+ BFrResult bsd-sign-fraction/BFrReturn.lean#L22
+def BFrResult (Q : X → X → Prop) (e o : X) (K L : X → X → X → Prop) : Prop :=
+  BPfResult Q e o K L ∧
+  ∀ A B, Whole Q e o A → Whole Q e o B →
+    ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o →
+      ∀ i G, BORepeat Q e o (BUCoeff Q e o A B h) i G →
+      ((∃ d x, rc_count Q e o d ∧ ¬ SameRow Q d o ∧ G d x ∧ Smaller Q e o x o) ↔
+        ∃ u v, rc_count Q e o u ∧ ¬ SameRow Q u o ∧ rc_count Q e o v ∧
+          ¬ SameRow Q v o ∧ BClOften Q e o G u v) ∧
+      (∀ m a x c, rc_count Q e o m → ¬ SameRow Q m o →
+        BClLoss Q e o G m a x c → ¬ SameRow Q c o →
+        ∀ j H, BORepeat Q e o (BUCoeff Q e o A B h) j H → Within Q e o j i →
+        (∀ a x c, BClLoss Q e o H m a x c → ¬ SameRow Q c o) ∧
+        ∃ u v, rc_count Q e o u ∧ ¬ SameRow Q u o ∧ rc_count Q e o v ∧
+          ¬ SameRow Q v o ∧ BClOften Q e o H u v) ∧
+      ∀ p N a s b t J E l q, CountPrime Q e o p → ¬ CountDvd Q e o p h →
+        BUCount Q e o A B p N → IntrinsicSum Q e p a → IntrinsicSum Q a i s →
+        rc_count Q e o b → IntrinsicSum Q N b t → Within Q e o s t →
+        am_mul Q e o i i J → am_mul Q e o b b E → IntrinsicSum Q J E l →
+        Smaller Q e o l p → am_mul Q e o p p q →
+        ∀ j H, BORepeat Q e o (BUCoeff Q e o A B h) j H → Within Q e o j i →
+        (∀ a x c, BClLoss Q e o H q a x c → ¬ SameRow Q c o) ∧
+        ∃ u v, rc_count Q e o u ∧ ¬ SameRow Q u o ∧ rc_count Q e o v ∧
+          ¬ SameRow Q v o ∧ BClOften Q e o H u v
+
+ BGdResult bsd-grids/BGdReturn.lean#L24
+def BGdResult (Q : X → X → Prop) (e o : X) (K L : X → X → X → Prop) : Prop :=
+  BViResult Q e o K L ∧ ∃ f,
+  (∀ A B, Whole Q e o A → Whole Q e o B →
+    ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o →
+    BVOutside Q e o (fun p => ¬ CountDvd Q e o p h ∧
+      ∃ t s, BGdPins Q e o f K L A B p t s ∧ BGdSame Q e o f K L A B h p t s) ∧
+    (∃ n, IntrinsicSum Q e e n ∧ CountPrime Q e o n ∧
+      (BUIndependent Q e o A B e ↔
+        ∃ p m x y, CountPrime Q e o p ∧ ¬ CountDvd Q e o p h ∧ am_mul Q e o p p m ∧
+          BGdCell Q e o f K L A B p m x y ∧ BPoAt Q e o n n x)) ∧
+    ∀ i G, BORepeat Q e o (BUCoeff Q e o A B h) i G →
+      (BUIndependent Q e o A B i ↔ BGdRank Q e o f K L A B h (BOTotal Q e o G)) ∧
+      (BOFades Q e o (BUCoeff Q e o A B h) i ↔ BViRead Q e o G) ∧
+      ∀ C F,
+        (BVPick Q e o A B i C F ↔
+          BVOutside Q e o (fun p => ¬ CountDvd Q e o p h ∧
+            (∃ t s, BGdPins Q e o f K L A B p t s) ∧
+            BGdTest Q e o f K L A B p (BOTotal Q e o G) C F)) ∧
+        (BVPick Q e o A B i C F ↔ ∃ p, CountPrime Q e o p ∧ ¬ CountDvd Q e o p h ∧
+            BGdTest Q e o f K L A B p (BOTotal Q e o G) C F)) ∧
+  (BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+    ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o →
+    ∀ i G, BORepeat Q e o (BUCoeff Q e o A B h) i G →
+      (BGdRank Q e o f K L A B h (BOTotal Q e o G) ↔ BViRead Q e o G))
+
+ BGdSame bsd-grids/BGdSame.lean#L25
+def BGdSame (Q : X → X → Prop) (e o f : X) (K L : X → X → X → Prop)
+    (A B h p t s : X) : Prop :=
+  ∀ E J, BGdRange Q e o p E → BGdRange Q e o p J →
+    BBHit Q e o f K L E J p t → BBHit Q e o f K L E J p s →
+    ∀ g, BUMask Q e o E J g →
+      SameRow Q h g ∧ (∀ n x, BUCoeff Q e o A B h n x ↔ BUCoeff Q e o E J g n x) ∧
+      ∀ i j G I, BORepeat Q e o (BUCoeff Q e o A B h) i G →
+        BORepeat Q e o (BUCoeff Q e o E J g) j I →
+        ((∃ v, BGdJump Q e o (BOTotal Q e o G) p v ∧
+               BGdJump Q e o (BOTotal Q e o I) p v) ↔ SameRow Q i j) ∧
+        (SameRow Q i j →
+          (∀ C, BUChain Q e o A B i C → ∃ H, BUChain Q e o E J j H ∧ ∀ x, C x ↔ H x) ∧
+          (BUIndependent Q e o A B i ↔ BUIndependent Q e o E J j) ∧
+          BOAgree Q e o G I ∧
+          (∀ n x, BOTotal Q e o G n x ↔ BOTotal Q e o I n x) ∧
+          (BOFades Q e o (BUCoeff Q e o A B h) i ↔ BOFades Q e o (BUCoeff Q e o E J g) j))
+
+ BInSeed bsd-intersections/BInSeed.lean#L20
+def BInSeed (Q : X → X → Prop) (e o : X) (K L : X → X → X → Prop) (i : X) : Prop :=
+  ∃ n p c j z t y h, IntrinsicSum Q e e n ∧ CountPrime Q e o n ∧
+    IntrinsicSum Q e i p ∧ PrimeEquation Q e o i p ∧ NormAt Q e o p n ∧
+    hs_cube Q e o n c ∧ BSDCubic Q e o K L i p n c ∧
+    am_mul Q e o n n j ∧ IntrinsicSum Q z n t ∧ am_mul Q e o j t e ∧
+    BUPoint Q e o o c z y ∧ BPoAt Q e o n n z ∧
+    BUFree Q e o o c (fun _ => False) z ∧ BUIndependent Q e o o c e ∧
+    BUMask Q e o o c h ∧ ¬ SameRow Q h o ∧
+    ∀ l, rc_count Q e o l → BInControl Q e o n o c h n l (fun _ => False) z
+
+ BIvJoint bsd-inversion/BIvJoint.lean#L24
+def BIvJoint (Q : X → X → Prop) (e o f : X) (K L : X → X → X → Prop)
+    (A B h : X) : Prop :=
+  BUReading Q e o A B h ∧ BBProjection Q e o f K L A B h ∧ BUCoeff Q e o A B h e e ∧
+  ∀ g, BUMask Q e o A B g → ∀ F, BOData Q e o F → F e e →
+    BBEdges Q e o g (BBLabel Q e o f K L A B) F →
+    BOAgree Q e o (BUCoeff Q e o A B h) F ∧
+    ∀ i G, BORepeat Q e o (BUCoeff Q e o A B h) i G →
+    ∀ j H, BORepeat Q e o F j H →
+    (∀ p x y, CountPrime Q e o p → G p x → H p y → (SameRow Q x y ↔ SameRow Q i j)) ∧
+    (SameRow Q i j →
+      BOAgree Q e o G H ∧
+      (∀ n x, BOTotal Q e o G n x ↔ BOTotal Q e o H n x) ∧
+      (∀ l n x, BOTotal Q e o (BSpSlice Q e o G l) n x ↔
+        BOTotal Q e o (BSpSlice Q e o H l) n x) ∧
+      (∀ n t C U, (BSgBuild Q e o A B n t G C U ↔ BSgBuild Q e o A B n t H C U) ∧
+        (BSgFit Q e o A B U G ↔ BSgFit Q e o A B U H)) ∧
+      (∀ n, IntrinsicSum Q e e n → CountPrime Q e o n →
+        ∀ s d t, rpow_at Q e o n s d → am_mul Q e o n d t →
+          (BUIndependent Q e o A B i ↔ BSgRealize Q e o A B n t H)) ∧
+      (BOFades Q e o (BUCoeff Q e o A B h) i ↔ BOThin Q e o H) ∧
+      ∀ a b, rc_count Q e o a → ¬ SameRow Q a o → IntrinsicSum Q i a b →
+        BOFades Q e o (BUCoeff Q e o A B h) b → BIvAll Q e o H a ∧ BIvRate Q e o H a)
+
+ BKResult bsd-growth/BKReturn.lean#L20
+def BKResult (Q : X → X → Prop) (e o : X) (K L : X → X → X → Prop) : Prop :=
+  BVResult Q e o K L ∧
+  (∀ F, BOData Q e o F → F e e → BKGrowth Q e o F) ∧
+  (∀ A B, Whole Q e o A → Whole Q e o B →
+    ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o → BKJoint Q e o A B h) ∧
+  (BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+    ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o → BKQuestion Q e o A B h)
+
+ BLCompare bsd-affine/BLCompare.lean#L22
+def BLCompare (Q : X → X → Prop) (e o A B h j : X) : Prop :=
+  (∃ G, BLLayer Q e o (BUCoeff Q e o A B h) j G) ∧
+  ∀ G, BLLayer Q e o (BUCoeff Q e o A B h) j G →
+    (BUIndependent Q e o A B j ↔ BLRealize Q e o A B G) ∧
+    (BOFades Q e o (BUCoeff Q e o A B h) j ↔ BLClose Q e o G) ∧
+    ∀ s H, BVList Q e o A B s H → (BLAffine Q e o A B H G ↔ SameRow Q s j)
+
+ BLResult bsd-affine/BLReturn.lean#L20
+def BLResult (Q : X → X → Prop) (e o : X) (K L : X → X → X → Prop) : Prop :=
+  BKResult Q e o K L ∧
+  (∀ F, BOData Q e o F → F e e → BLTheory Q e o F) ∧
+  (∀ A B, Whole Q e o A → Whole Q e o B →
+    ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o → BLCurve Q e o A B h) ∧
+  (BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+    ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o → BLQuestion Q e o A B h)
+
+ BMcMark bsd-depth-excess/BMcMark.lean#L23
+def BMcMark (Q : X → X → Prop) (e o A B h j : X) (F H : X → X → Prop) (p : X) : Prop :=
+  BSpColumn Q e o A B h j F H p ∧
+  ∃ c r x, BARead Q e o A B p F c r ∧ H p x ∧ IntrinsicSum Q c x p ∧
+    ((Smaller Q e o c p ∧ ∃ J E N, am_mul Q e o j j J ∧ am_mul Q e o x x E ∧
+      IntrinsicSum Q J E N ∧ Within Q e o p N) ∨
+    ((∃ d y, (SameRow Q d p ∨ am_mul Q e o p p d) ∧ H d y ∧ Smaller Q e o y o) ∧
+     ∀ i G, BORepeat Q e o (BUCoeff Q e o A B h) i G → Smaller Q e o i j →
+      ∀ k, rc_count Q e o k → BMcCancel Q e o G k ∨ BMcCancel Q e o H k))
+
+ BMoResult bsd-moments/BMoReturn.lean#L22
+def BMoResult (Q : X → X → Prop) (e o : X) (K L : X → X → X → Prop) : Prop :=
+  BSzResult Q e o K L ∧
+  (∀ A B, Whole Q e o A → Whole Q e o B →
+    ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o →
+    ∀ i G, BORepeat Q e o (BUCoeff Q e o A B h) i G →
+      BMoLaw Q e o G ∧
+      ∀ d a, rc_count Q e o d → ¬ SameRow Q d o → G d a → ¬ SameRow Q a o →
+        ∀ t, rc_count Q e o t → ¬ SameRow Q t o → CountDvd Q e o d t →
+          BMoLaw Q e o (BSlSlice Q e o d t G) ∧
+          ∀ l, IntrinsicSum Q i e l → BOFades Q e o (BUCoeff Q e o A B h) l →
+            BMoFar Q e o (BSlSlice Q e o d t G) ∧
+            (BMoSide Q e o (BSlSlice Q e o d t G) → BOFades Q e o (BUCoeff Q e o A B h) i)) ∧
+  ∀ n, IntrinsicSum Q e e n → CountPrime Q e o n →
+    ∀ s d t, rpow_at Q e o n s d → am_mul Q e o n d t →
+      (BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+        ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o → BMoTest Q e o n d t A B h) ∧
+      ∀ A B, Whole Q e o A → Whole Q e o B →
+        ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o →
+        (∀ i l, rc_count Q e o i → IntrinsicSum Q i e l →
+          (BUIndependent Q e o A B l ↔ ∃ C x, BUChain Q e o A B i C ∧ BULive Q e o A B x ∧
+            BMoMeet Q e o A B n t C (BUSpan Q e o A B C x))) ∧
+        (∀ i H l, BORepeat Q e o (BUCoeff Q e o A B h) i H → IntrinsicSum Q i e l →
+          BMoRead Q e o n d t i l (BUCoeff Q e o A B h) H (BODiv Q e o H)) ∧
+        (∀ r q, rc_count Q e o r → ¬ SameRow Q r o → am_mul Q e o r r q → am_mul Q e o n q d →
+          ∀ i H l, BORepeat Q e o (BUCoeff Q e o A B h) i H → IntrinsicSum Q i e l →
+            ¬ SameRow Q i o →
+            (∀ C x, BMoPart Q e o A B n d C x ↔ BMoPart Q e o A B n t C x) ∧
+            ∃ y, BMoGap Q e o n d t (BODiv Q e o H) t y ∧ rc_count Q e o y ∧ ¬ SameRow Q y o) ∧
+        ∀ H I u, BPEven Q e o n d → BUClosed Q e o A B H → BUClosed Q e o A B I →
+          H u → I u → BPoFamily Q e o A B n d u → ¬ BPoFamily Q e o A B n t u →
+          ((∀ x, BMoPart Q e o A B n d H x → BMoPart Q e o A B n d I x) ↔
+           (∀ x, BMoPart Q e o A B n t H x → BMoPart Q e o A B n t I x)) ∧
+          (BUProper (BMoPart Q e o A B n d H) (BMoPart Q e o A B n d I) ↔
+           BUProper (BMoPart Q e o A B n t H) (BMoPart Q e o A B n t I))
+
+ BOFades bsd-order/BOThin.lean#L27
+def BOFades (Q : X → X → Prop) (e o : X) (F : X → X → Prop) (k : X) : Prop :=
+  ∃ G, BORepeat Q e o F k G ∧ BOThin Q e o G
+
+ BOThin bsd-order/BOThin.lean#L20
+def BOThin (Q : X → X → Prop) (e o : X) (G : X → X → Prop) : Prop :=
+  ∀ m, rc_count Q e o m → ¬ SameRow Q m o →
+    ∃ b, rc_count Q e o b ∧
+      ∀ x u y z, rc_count Q e o x → ¬ SameRow Q x o → Within Q e o b x →
+        BOTotal Q e o G x u → am_mul Q e o m u y → am_mul Q e o x x z → Box Q e o y z
+
+ BPfFew bsd-prime-frequency/BPfFew.lean#L25
+def BPfFew (Q : X → X → Prop) (e o : X) (C : X → Prop) (r a y : X) : Prop :=
+  SameRow Q y o ∨ (SameRow Q y e ∧
+    ∀ t x, rc_count Q e o t → ¬ SameRow Q t o →
+      (∀ p, BPgPrime Q e o t p → CountDvd Q e o p a → C p) →
+      BODiv Q e o (BPgUnit Q e o t) a x → Within Q e o x r)
+
+ BPoEight bsd-poles/BPoEight.lean#L32
+def BPoEight (Q : X → X → Prop) (e o : X) (K L : X → X → X → Prop) (i : X) : Prop :=
+  ∃ n p c j z t y h, IntrinsicSum Q e e n ∧ CountPrime Q e o n ∧
+    IntrinsicSum Q e i p ∧ PrimeEquation Q e o i p ∧ NormAt Q e o p n ∧
+    hs_cube Q e o n c ∧ BSDCubic Q e o K L i p n c ∧
+    am_mul Q e o n n j ∧ IntrinsicSum Q z n t ∧ am_mul Q e o j t e ∧
+    BUPoint Q e o o c z y ∧ BPoAt Q e o n n z ∧
+    BUFree Q e o o c (fun _ => False) z ∧ BUIndependent Q e o o c e ∧
+    BUMask Q e o o c h ∧ ¬ SameRow Q h o ∧
+    (∀ i d, rpow_at Q e o j i d → BPoRatio Q e o o c n z d) ∧
+    ∀ s G, BORepeat Q e o (BUCoeff Q e o o c h) s G →
+      BCnSample Q e o (BUCoeff Q e o o c h) G s ∧
+      (¬ SameRow Q s o → (BOFades Q e o (BUCoeff Q e o o c h) s ↔
+        BPoMoving Q e o o c n z G))
+
+ BPyResult bsd-paired-powers/BPyReturn.lean#L40
+def BPyResult (Q : X → X → Prop) (e o : X) (K L : X → X → X → Prop) : Prop :=
+  BClResult Q e o K L ∧ ∃ f,
+  ∀ A B, Whole Q e o A → Whole Q e o B →
+    ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o →
+    (∀ i G, BORepeat Q e o (BUCoeff Q e o A B h) i G →
+      BVOutside Q e o (fun p =>
+        (∀ k a x, rpow_at Q e o p k a → G a x → rc_count Q e o x) →
+        ∀ k a x, rpow_at Q e o p k a → G a x → rc_count Q e o x ∧ ¬ SameRow Q x o) ∧
+      (BOThin Q e o G →
+        ¬ BVOutside Q e o (fun p => ∀ k a x, rpow_at Q e o p k a → G a x → rc_count Q e o x))) ∧
+    (∀ p, CountPrime Q e o p → ¬ CountDvd Q e o p h →
+      ∀ d, am_mul Q e o p p d →
+      ∀ i G, BORepeat Q e o (BUCoeff Q e o A B h) i G →
+      (∀ v, BUCoeff Q e o A B h p v →
+        ∀ r l, CountPrime Q e o r → CountDvd Q e o r h → am_mul Q e o r r l →
+        ∀ k a b c t m x u y z, rpow_at Q e o p k a → rpow_at Q e o r k b →
+          am_mul Q e o d a c → am_mul Q e o l b t → am_mul Q e o p a m →
+          G a x → G m u → G c y → G t z → BEEq Q e o p v y u x z) ∧
+      ∀ g, am_mul Q e o p h g →
+        ∃ I, BORepeat Q e o (BUCoeff Q e o A B g) i I ∧
+          (BOFades Q e o (BUCoeff Q e o A B h) i ↔ BOThin Q e o I) ∧ ¬ BClFlip Q e o I d) ∧
+    (∀ p, CountPrime Q e o p → ¬ CountDvd Q e o p h → BUCoeff Q e o A B h p o →
+      ∀ r, IntrinsicSum Q e e r → CountPrime Q e o r → CountDvd Q e o r h →
+      ∀ J q, rc_count Q e o J → Within Q e o r J → am_mul Q e o J J q →
+        (∃ t, rc_count Q e o t ∧ IntrinsicSum Q q q t ∧ Within Q e o t p) →
+        BPyBand Q e o (BUCoeff Q e o A B h) J p) ∧
+    ((SameRow Q A o ∨ SameRow Q B o) → ∀ r J, IntrinsicSum Q e e r →
+      rc_count Q e o J → Within Q e o r J → ∀ U, BVOutside Q e o U →
+      ∀ t, rc_count Q e o t → ¬ SameRow Q t o →
+        ∃ p, CountPrime Q e o p ∧ ¬ CountDvd Q e o p t ∧ ¬ CountDvd Q e o p h ∧
+          BUCoeff Q e o A B h p o ∧ U p ∧ BPyBand Q e o (BUCoeff Q e o A B h) J p) ∧
+    ∀ i, (BUIndependent Q e o A B i ↔
+      ∃ p C F G, CountPrime Q e o p ∧ ¬ CountDvd Q e o p h ∧ BPySteps Q e o A B h p i C F G) ∧
+    ∀ C F, BVPick Q e o A B i C F ↔
+    ∃ G, BORepeat Q e o (BUCoeff Q e o A B h) i G ∧
+      BVOutside Q e o (fun p => ¬ CountDvd Q e o p h ∧
+        (∃ t s, BGdPins Q e o f K L A B p t s) ∧
+        BGdTest Q e o f K L A B p (BOTotal Q e o G) C F ∧ BPySteps Q e o A B h p i C F G) ∧
+      ((SameRow Q A o ∨ SameRow Q B o) →
+        ∃ J r, IntrinsicSum Q e e r ∧ IntrinsicSum Q i r J ∧ rc_count Q e o J ∧
+          ∀ t, rc_count Q e o t → ¬ SameRow Q t o →
+          ∃ p, CountPrime Q e o p ∧ ¬ CountDvd Q e o p t ∧ ¬ CountDvd Q e o p h ∧
+            BUCoeff Q e o A B h p o ∧ (∃ u v, BGdPins Q e o f K L A B p u v) ∧
+            BGdTest Q e o f K L A B p (BOTotal Q e o G) C F ∧
+            BPySteps Q e o A B h p i C F G ∧ BPyBand Q e o (BUCoeff Q e o A B h) J p)
+
+ BPyStep bsd-paired-powers/BPyStep.lean#L22
+def BPyStep (Q : X → X → Prop) (e o A B p : X) (F G : X → X → Prop) (x y : X) : Prop :=
+  ∃ a s b u t v z, BARead Q e o A B p F a s ∧ BARead Q e o A B p (BVInsert Q F x y) b u ∧
+    BVCell Q e o p x y t ∧ IntrinsicSum Q b e a ∧ IntrinsicSum Q u t s ∧
+    BGdJump Q e o (BOTotal Q e o G) p v ∧
+    BGdJump Q e o (BOTotal Q e o (BODiv Q e o G)) p z ∧
+    IntrinsicSum Q a v p ∧ IntrinsicSum Q b z p ∧ IntrinsicSum Q v e z
+
+ BPySteps bsd-paired-powers/BPySteps.lean#L43
+def BPySteps (Q : X → X → Prop) (e o A B h p i : X) (C : X → Prop) (F G : X → X → Prop) : Prop :=
+  ∀ R : X → (X → Prop) → (X → X → Prop) → (X → X → Prop) → Prop,
+    (∀ j, SameRow Q j o → R j (fun _ => False) (fun _ _ => False) (BUCoeff Q e o A B h)) →
+    (∀ j k I U H x y, R j I U H → IntrinsicSum Q j e k → BUPoint Q e o A B x y →
+      (∀ t, BVCell Q e o p x y t → ¬ BVMarked Q e o p U t) →
+      BPyStep Q e o A B p U H x y →
+      (∀ n a b t, IntrinsicSum Q e e n → rpow_at Q e o n a b → am_mul Q e o n b t →
+        BSgMeet Q e o A B n t I (BODiv Q e o H) x y) →
+      R k (BUSpan Q e o A B I x) (BVInsert Q U x y) (BODiv Q e o H)) → R i C F G
+
+ BRvResult bsd-recovery/BRvReturn.lean#L23
+def BRvResult (Q : X → X → Prop) (e o : X) (K L : X → X → X → Prop) : Prop :=
+  BMoResult Q e o K L ∧
+  (∀ F G, BOData Q e o F → BOData Q e o G → BCnZero Q e o F → BCnZero Q e o G →
+    (∀ n a b, rc_count Q e o n → ¬ SameRow Q n o →
+      BOTotal Q e o F n a → BOTotal Q e o G n b → Within Q e o a b) →
+    BOAgree Q e o F G) ∧
+  (∀ G, BOData Q e o G →
+    (BCnAverage Q e o G ↔ BOThin Q e o G ∧ BCnZero Q e o G) ∧
+    (BCnZero Q e o G → (BOThin Q e o (BODiv Q e o G) ↔ BRvStable Q e o G)) ∧
+    (BRvSaving Q e o G → BRvUniform Q e o G) ∧
+    (BRvUniform Q e o G → BOThin Q e o G ∧ BRvStable Q e o G)) ∧
+  (∀ A B, Whole Q e o A → Whole Q e o B →
+    ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o →
+    ∀ i G, BORepeat Q e o (BUCoeff Q e o A B h) i G →
+      BRvRead Q e o i (BUCoeff Q e o A B h) G ∧
+      ∀ d a, rc_count Q e o d → ¬ SameRow Q d o → G d a → ¬ SameRow Q a o →
+        ∀ t, rc_count Q e o t → ¬ SameRow Q t o → CountDvd Q e o d t →
+          BRvRead Q e o i (BUCoeff Q e o A B h) (BSlSlice Q e o d t G) ∧
+          (¬ SameRow Q d e → ∀ l, IntrinsicSum Q i e l →
+            BOFades Q e o (BUCoeff Q e o A B h) i → BOFades Q e o (BUCoeff Q e o A B h) l →
+              BRvCross Q e o (BSlSlice Q e o d t G) (BSlSlice Q e o e t G))) ∧
+  (∀ p, IntrinsicSum Q e e p → CountPrime Q e o p →
+    ∀ A B, Whole Q e o A → Whole Q e o B →
+    ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o →
+    ∀ i G r j, BInStack Q e o (BUCoeff Q e o A B h) i G →
+      rpow_at Q e o p i r → IntrinsicSum Q i e j →
+      (∀ l, rc_count Q e o l → Within Q e o l j → BOFades Q e o (BUCoeff Q e o A B h) l) →
+        ∃ n v, rc_count Q e o n ∧ Smaller Q e o r n ∧ BOTotal Q e o G n v ∧
+          Smaller Q e o v o ∧ ∀ W, BInStack Q e o (BAOnes Q e) i W →
+            ∃ x y, BOTotal Q e o (BSzKeep Q e o W W) n x ∧
+              BOTotal Q e o (BSzRest Q e o W G) n y ∧ IntrinsicSum Q x y v) ∧
+  ∀ n, IntrinsicSum Q e e n → CountPrime Q e o n →
+    ∀ s d t, rpow_at Q e o n s d → am_mul Q e o n d t →
+      (BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+        ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o → BRvTest Q e o n t A B h) ∧
+      ∀ A B, Whole Q e o A → Whole Q e o B →
+        ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o →
+        ∀ i H l, BORepeat Q e o (BUCoeff Q e o A B h) i H → IntrinsicSum Q i e l →
+          ¬ SameRow Q i o →
+          BRvRead Q e o l (BUCoeff Q e o A B h) (BMoGap Q e o n d t (BODiv Q e o H)) ∧
+          ∀ j, IntrinsicSum Q l e j → BOFades Q e o (BUCoeff Q e o A B h) l →
+            BOFades Q e o (BUCoeff Q e o A B h) j →
+            BRvCross Q e o (BMoGap Q e o n d t (BODiv Q e o H))
+              (BSlSlice Q e o e t (BODiv Q e o H))
+
+ BSgResult bsd-signal/BSgReturn.lean#L22
+def BSgResult (Q : X → X → Prop) (e o : X) (K L : X → X → X → Prop) : Prop :=
+  BRvResult Q e o K L ∧
+  (∀ i, Turn Q e o i → BSgSeed Q e o K L i) ∧
+  (∀ A B, Whole Q e o A → Whole Q e o B →
+    ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o →
+    ∀ i G, BORepeat Q e o (BUCoeff Q e o A B h) i G →
+      (∀ s H, BCuList Q e o A B s H →
+        (BSgFit Q e o A B H G ↔ SameRow Q s i) ∧
+        ∀ d, IntrinsicSum Q s d i →
+          BVOutside Q e o (fun p => BSgAt Q e o A B H G p ↔ BPEven Q e o p d)) ∧
+      (∀ r, rc_count Q e o r →
+        BVOutside Q e o (BSgMoving Q e o (BUCoeff Q e o A B h) G i r)) ∧
+      ∀ d a, rc_count Q e o d → ¬ SameRow Q d o → G d a → ¬ SameRow Q a o →
+        ∀ t, rc_count Q e o t → ¬ SameRow Q t o → CountDvd Q e o d t →
+          ¬ SameRow Q d e → ∀ j k, rc_count Q e o j → ¬ SameRow Q j o →
+          IntrinsicSum Q i j k → BOFades Q e o (BUCoeff Q e o A B h) k →
+          BRvCross Q e o (BSlSlice Q e o d t G) (BSlSlice Q e o e t G)) ∧
+  ∀ n, IntrinsicSum Q e e n → CountPrime Q e o n →
+    ∀ s d t, rpow_at Q e o n s d → am_mul Q e o n d t →
+      (BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+        ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o → BSgClaim Q e o n t A B h) ∧
+      ∀ A B, Whole Q e o A → Whole Q e o B →
+        ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o →
+        BSgCube Q e o n t A B h ∧
+        ∀ i G, BORepeat Q e o (BUCoeff Q e o A B h) i G →
+          (BUIndependent Q e o A B i ↔ BSgRealize Q e o A B n t G) ∧
+          (¬ SameRow Q i o → ∀ C F, BSgBuild Q e o A B n t G C F ↔
+            ∃ l, BVPick Q e o A B l C F) ∧
+          ∀ l, IntrinsicSum Q i e l → ¬ SameRow Q i o →
+            ∀ j k, rc_count Q e o j → ¬ SameRow Q j o → IntrinsicSum Q l j k →
+            BOFades Q e o (BUCoeff Q e o A B h) k →
+            BRvCross Q e o (BMoGap Q e o n d t (BODiv Q e o G))
+              (BSlSlice Q e o e t (BODiv Q e o G))
+
+ BSpTest bsd-spacing/BSpTest.lean#L22
+def BSpTest (Q : X → X → Prop) (e o A B h i : X) (G : X → X → Prop) : Prop :=
+  BBFactors Q e o G ∧
+  (∀ n l t v z, rc_count Q e o n → rc_count Q e o l → BACovers Q e o n l →
+    BKAt Q e o (BAOnes Q e) n e t → BOTotal Q e o (BODiv Q e o G) n v →
+    am_mul Q e o l v z → BSpMix Q e o G n l n t z) ∧
+  (BSpSmall Q e o G → ∀ k, IntrinsicSum Q i e k → BOFades Q e o (BUCoeff Q e o A B h) k) ∧
+  (BUIndependent Q e o A B i →
+    ∃ C H, BVPick Q e o A B i C H ∧ BSpMarked Q e o A B h i H G) ∧
+  ∀ j k, rc_count Q e o j → ¬ SameRow Q j o → IntrinsicSum Q i j k →
+    BOFades Q e o (BUCoeff Q e o A B h) k → ∀ t, rc_count Q e o t → ¬ SameRow Q t o →
+      BOFades Q e o (BSpRough Q e o t G) j ∧ BATail Q e o (BSpRough Q e o t G) ∧
+      (∀ m, rc_count Q e o m → ¬ SameRow Q m o → BSpLow Q e o (BSpRough Q e o t G) m) ∧
+      (¬ SameRow Q j e → BSpNegative Q e o (BSpRough Q e o t G)) ∧
+      ∃ p, CountPrime Q e o p ∧ ¬ CountDvd Q e o p t ∧
+        BSpSame Q e o (BUCoeff Q e o A B h) i p
+
+ BSzResult bsd-saturation/BSzReturn.lean#L23
+def BSzResult (Q : X → X → Prop) (e o : X) (K L : X → X → X → Prop) : Prop :=
+  BInResult Q e o K L ∧
+  (BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+      ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o →
+      ∀ s W H, BInStack Q e o (BAOnes Q e) s W → BORepeat Q e o (BUCoeff Q e o A B h) s H →
+        (BUIndependent Q e o A B s ↔ BOThin Q e o (BSzRest Q e o W H))) ∧
+  ∀ n, IntrinsicSum Q e e n → CountPrime Q e o n →
+    ∀ A B, Whole Q e o A → Whole Q e o B →
+    ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o →
+      (∀ i d, rpow_at Q e o n i d → ∃ t, am_mul Q e o n d t ∧
+        (∀ s j, rc_count Q e o s → IntrinsicSum Q s e j →
+          (BUIndependent Q e o A B j ↔ ∃ C z, BUChain Q e o A B s C ∧
+            BSzMeet Q e o A B n t C z ∧ BSzDrop Q e o A B n t C z)) ∧
+        ∀ l C u, am_mul Q e o n t l → BUClosed Q e o A B C → C u →
+          BPoFamily Q e o A B n t u → ¬ BPoFamily Q e o A B n l u →
+            BSzPivot Q e o A B n t l C u) ∧
+      (∀ j H, BORepeat Q e o (BUCoeff Q e o A B h) j H →
+        ∀ s G, BInStack Q e o H s G → ∃ W, BSzLaw Q e o s H G W) ∧
+      ∀ s G, BInStack Q e o (BUCoeff Q e o A B h) s G →
+        ∃ W, BSzLaw Q e o s (BUCoeff Q e o A B h) G W ∧
+          ∀ i t V, BCuList Q e o A B i V → IntrinsicSum Q i e t → rpow_at Q e o n s t →
+            BVOutside Q e o (BSzGrid Q e o A B h s t V W G)
+
+ BUBSD bsd-general/BUClaim.lean#L26
+def BUBSD (Q : X → X → Prop) (e o : X) : Prop :=
+  ∀ A B, Whole Q e o A → Whole Q e o B →
+    ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o → BUClaim Q e o A B h
+
+ BUChain bsd-general/BUChain.lean#L20
+def BUChain (Q : X → X → Prop) (e o A B s : X) (C : X → Prop) : Prop :=
+  ∀ R : X → (X → Prop) → Prop,
+    (∀ i, SameRow Q i o → R i (fun _ => False)) →
+    (∀ i j H x, R i H → IntrinsicSum Q i e j → BULive Q e o A B x →
+      BUFree Q e o A B H x → R j (BUSpan Q e o A B H x)) → R s C
+
+ BUClaim bsd-general/BUClaim.lean#L20
+def BUClaim (Q : X → X → Prop) (e o A B h : X) : Prop :=
+  ∀ s, rc_count Q e o s →
+    (BUIndependent Q e o A B s ↔ BOFades Q e o (BUCoeff Q e o A B h) s)
+
+ BUFree bsd-general/BUSpan.lean#L41
+def BUFree (Q : X → X → Prop) (e o A B : X) (C : X → Prop) (x : X) : Prop :=
+  ¬ C x ∧ ∀ y, BUSpan Q e o A B C x y → ¬ C y →
+    ∃ z, BUSpan Q e o A B C y z ∧ ¬ C z ∧ ¬ BUSpan Q e o A B C z y
+
+ BUIndependent bsd-general/BUChain.lean#L26
+def BUIndependent (Q : X → X → Prop) (e o A B s : X) : Prop :=
+  ∃ C, BUChain Q e o A B s C
+
+ BUMask bsd-general/BUMask.lean#L18
+def BUMask (Q : X → X → Prop) (e o A B h : X) : Prop :=
+  ∃ n q j k c b g y u l r, IntrinsicSum Q e e n ∧ IntrinsicSum Q e n q ∧
+    am_mul Q e o n n j ∧ hs_cube Q e o q k ∧ hs_cube Q e o A c ∧
+    am_mul Q e o B B b ∧ am_mul Q e o j c g ∧ am_mul Q e o k b y ∧
+    IntrinsicSum Q g y u ∧ am_mul Q e o u u l ∧ am_mul Q e o q l r ∧
+    am_mul Q e o n r h
+
+ BUReading bsd-general/BUReading.lean#L20
+def BUReading (Q : X → X → Prop) (e o A B h : X) : Prop :=
+  BOData Q e o (BUCoeff Q e o A B h) ∧
+  (∀ p, CountPrime Q e o p →
+    (∃ N, BUCount Q e o A B p N ∧ rc_count Q e o N ∧
+      ∀ q R, SameRow Q p q → BUCount Q e o A B q R → SameRow Q N R) ∧
+    (CountDvd Q e o p h → ∀ x y, CountDvd Q e o p x →
+      BUCoeff Q e o A B h x y → SameRow Q y o)) ∧
+  (∀ s, rc_count Q e o s → ∃ G, BORepeat Q e o (BUCoeff Q e o A B h) s G) ∧
+  (∀ s G, BORepeat Q e o (BUCoeff Q e o A B h) s G →
+    BOData Q e o G ∧ BOData Q e o (BOTotal Q e o G) ∧
+    (∀ p N R S v, CountPrime Q e o p → ¬ CountDvd Q e o p h → BUCount Q e o A B p N →
+      IntrinsicSum Q e p R → IntrinsicSum Q R s S → G p v → IntrinsicSum Q N v S) ∧
+    ∀ t H, BORepeat Q e o (BUCoeff Q e o A B h) t H →
+      (BOAgree Q e o (BOTotal Q e o G) (BOTotal Q e o H) ↔ SameRow Q s t))
+
+ BUResult bsd-general/BUReturn.lean#L21
+def BUResult (Q : X → X → Prop) (e o : X) (K L : X → X → X → Prop) : Prop :=
+  BOResult Q e o K L ∧
+  (∀ A B, Whole Q e o A → Whole Q e o B →
+    BUComparison Q e o A B ∧ BUGeneral Q e o A B) ∧
+  BUExample Q e o e ∧
+  (∀ A, Whole Q e o A → ¬ SameRow Q A o → BUExample Q e o A) ∧
+  (BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+    ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o → BUStep Q e o A B h)
+
+ BUStep bsd-general/BUClaim.lean#L32
+def BUStep (Q : X → X → Prop) (e o A B h : X) : Prop :=
+  BOThin Q e o (BUCoeff Q e o A B h) ∧
+    ∀ s G, BORepeat Q e o (BUCoeff Q e o A B h) s G →
+      (BOThin Q e o (BODiv Q e o G) ↔ BUAdvance Q e o A B s)
+
+ BUlBand bsd-uniform-loss/BUlBand.lean#L21
+def BUlBand (Q : X → X → Prop) (e o A B h i d : X) : Prop :=
+  ∀ j H, BORepeat Q e o (BUCoeff Q e o A B h) j H → Within Q e o j i →
+    (∃ a y, rc_count Q e o a ∧ ¬ SameRow Q a o ∧ CountDvd Q e o a d ∧
+      H a y ∧ Smaller Q e o y o) ∧
+    ∀ q l, BUlWidth Q e o j q → rc_count Q e o l → ¬ SameRow Q l o →
+      (∃ t, BUlAt Q e o h d q l t) ∧
+      ∀ t m, BUlAt Q e o h d q l t → rc_count Q e o m → ¬ SameRow Q m o →
+        Within Q e o t m →
+        (∃ u v c, BClLoss Q e o H m u v c) ∧
+        ∀ u v c k, BClLoss Q e o H m u v c → am_mul Q e o l m k → Within Q e o k c
+
+ BUlCommon bsd-uniform-loss/BUlCommon.lean#L21
+def BUlCommon (Q : X → X → Prop) (e o A B h : X) (U' : X → Prop) : Prop :=
+  ∀ t, rc_count Q e o t → ¬ SameRow Q t o →
+    (∀ i G, BORepeat Q e o (BUCoeff Q e o A B h) i G →
+      BOFades Q e o (BUCoeff Q e o A B h) i →
+      ∃ p k d y, CountPrime Q e o p ∧ ¬ CountDvd Q e o p t ∧ ¬ CountDvd Q e o p h ∧
+        rpow_at Q e o p k d ∧ ¬ SameRow Q k o ∧ G d y ∧ Smaller Q e o y o ∧
+        U' p ∧ BUlBand Q e o A B h i d) ∧
+    (SameRow Q A o ∨ SameRow Q B o →
+      ∀ r J, IntrinsicSum Q e e r → rc_count Q e o J → Within Q e o r J →
+        ∃ p d, CountPrime Q e o p ∧ ¬ CountDvd Q e o p t ∧ ¬ CountDvd Q e o p h ∧
+          U' p ∧ am_mul Q e o p p d ∧ BUlBand Q e o A B h J d ∧
+          ∀ i G, BORepeat Q e o (BUCoeff Q e o A B h) i G → Within Q e o i J →
+            ∃ y, G d y ∧ Smaller Q e o y o)
+
+ BVResult bsd-removal/BVReturn.lean#L20
+def BVResult (Q : X → X → Prop) (e o : X) (K L : X → X → X → Prop) : Prop :=
+  BUResult Q e o K L ∧
+  (∀ A B, Whole Q e o A → Whole Q e o B → BVRemoval Q e o A B) ∧
+  BVExample Q e o e ∧
+  (∀ A, Whole Q e o A → ¬ SameRow Q A o → BVExample Q e o A) ∧
+  (BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+    ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o → BVClaim Q e o A B h)
+
+ BViResult bsd-views/BViReturn.lean#L22
+def BViResult (Q : X → X → Prop) (e o : X) (K L : X → X → X → Prop) : Prop :=
+  BWnResult Q e o K L ∧
+  (∀ r, rc_count Q e o r → ¬ SameRow Q r o →
+    ∃ T n z, SameViews Q T ∧ (∀ a, T e a ↔ Q r a) ∧
+      (∀ U, SameViews Q U → (∀ a, U e a ↔ Q r a) → ∀ x y, T x y ↔ U x y) ∧
+      RRReads Q e n T ∧ RRReads Q e z (ReadThrough Q T T) ∧
+      rc_count Q e o n ∧ rc_count Q e o z) ∧
+  (∀ r T, SameViews Q T → (∀ a, T e a ↔ Q r a) →
+    (∀ x y, (∀ a, T x a ↔ Q y a) ↔ am_mul Q e o r x y) ∧
+    ∀ n z, (RRReads Q e n T ∧ RRReads Q e z (ReadThrough Q T T)) ↔
+      (am_mul Q e o r r n ∧ am_mul Q e o n n z)) ∧
+  (∀ A B, Whole Q e o A → Whole Q e o B →
+    ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o →
+    ∀ i G, BORepeat Q e o (BUCoeff Q e o A B h) i G →
+      (BOFades Q e o (BUCoeff Q e o A B h) i ↔ BViRead Q e o G)) ∧
+  (BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+    ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o →
+    ∀ i G, BORepeat Q e o (BUCoeff Q e o A B h) i G →
+      (BUIndependent Q e o A B i ↔ BViRead Q e o G))
+
+ bam_joint bsd-amplification/BAmJoint.lean#L25
+theorem bam_joint (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (ij : IntrinsicSum Q i e j)
+    (hd : CountPrime Q e o d) (cut : CountDvd Q e o d h)
+    (tri : BOTotal Q e o (BAOnes Q e) j r) :
+    BUIndependent Q e o A B j ↔
+    ∃ C F x y z k, BVPick Q e o A B i C F ∧ BUFree Q e o A B C x ∧
+      BUPoint Q e o A B x y ∧ ¬ Whole Q e o y ∧ IntrinsicSum Q y z o ∧
+      rc_count Q e o k ∧
+      (∀ t, rc_count Q e o t → BVOutside Q e o (fun p =>
+        ∃ b r a l m i₁ j₁, Within Q e o t b ∧ Within Q e o t r ∧ IntrinsicSum Q b r p ∧
+          IntrinsicSum Q l e i₁ ∧ IntrinsicSum Q m e j₁ ∧
+          BVCell Q e o p x y i₁ ∧ BVCell Q e o p x z j₁ ∧ ¬ SameRow Q i₁ j₁ ∧
+          BOrLoss Q e o A B h F G b p a l ∧ BOrLoss Q e o A B h F G r p a m ∧
+          (∀ u v, rc_count Q e o u → am_mul Q e o u b v → Within Q e o v p → Within Q e o u k) ∧
+          (∀ u v, rc_count Q e o u → am_mul Q e o u r v → Within Q e o v p → Within Q e o u k))) ∧
+      ∃ a₁ m₁ b₁, rc_count Q e o a₁ ∧ rc_count Q e o m₁ ∧ ¬ SameRow Q m₁ o ∧
+        rc_count Q e o b₁ ∧
+        CountDvd Q e o h m₁ ∧
+        (∀ X₀ Y₀, BVInsert Q F x y X₀ Y₀ →
+          ∃ q₁ q₂ l₁ l₂, CountPrime Q e o q₁ ∧ CountPrime Q e o q₂ ∧ ¬ SameRow Q q₁ q₂ ∧
+            ¬ CountDvd Q e o q₁ h ∧ ¬ CountDvd Q e o q₂ h ∧
+            CountDvd Q e o q₁ m₁ ∧ CountDvd Q e o q₂ m₁ ∧
+            am_mul Q e o q₁ q₁ l₁ ∧ am_mul Q e o q₂ q₂ l₂ ∧
+            ∀ c, rc_count Q e o c → ¬ SameRow Q c o →
+              Within Q e o b₁ c → CongruentCount Q e o m₁ c a₁ →
+              Within Q e o l₁ c ∧ Within Q e o l₂ c ∧ BVAt Q e o q₁ Y₀ c ∧
+              (∀ Z₀, IntrinsicSum Q Y₀ Z₀ o → BVAt Q e o q₂ Z₀ c) ∧
+              ∀ p, CountPrime Q e o p → Smaller Q e o c p →
+                ¬ BVAt Q e o p Y₀ c ∧ ∀ Z₀, IntrinsicSum Q Y₀ Z₀ o → ¬ BVAt Q e o p Z₀ c) ∧
+        (BOFades Q e o (BUCoeff Q e o A B h) j ↔
+          ∀ k, rc_count Q e o k → ¬ SameRow Q k o →
+          ∃ b, rc_count Q e o b ∧ ∀ c, rc_count Q e o c → ¬ SameRow Q c o →
+            Within Q e o b c → CongruentCount Q e o m₁ c a₁ → ∃ p a n v g x t s,
+              BOrLoss Q e o A B h F G c p a n ∧ BKAt Q e o (BODiv Q e o G) n p v ∧
+              BAmReading Q e o (BODiv Q e o G) d p r g ∧ am_mul Q e o g v x ∧
+              am_mul Q e o k x t ∧ am_mul Q e o n n s ∧ Box Q e o t s)
+
+ bcl_at bsd-cancellation/BClAt.lean#L34
+theorem bcl_at (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o)
+    (hp : CountPrime Q e o p) (keep : ¬ CountDvd Q e o p h)
+    (blank : BUCoeff Q e o A B h p o) :
+    BClAt Q e o (BUCoeff Q e o A B h) p
+
+ bcl_both bsd-cancellation/BClPair.lean#L54
+theorem bcl_both (w : rw_marked Q e o f M D P)
+    (root : BRootResult Q e o K L) : BClPair Q e o
+
+ bcl_forced bsd-cancellation/BClForced.lean#L60
+theorem bcl_forced (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G) :
+    ∀ m, rc_count Q e o m → ¬ SameRow Q m o →
+        ∃ a x c, BClLoss Q e o G m a x c ∧
+          (∀ u v, BOTotal Q e o (fun i z => BNpPart Q e o G i i z) m u →
+            BOTotal Q e o (fun i z => BNpPart Q e o (BNpFlip Q o G) i i z) m v →
+            (Within Q e o u v ∧ IntrinsicSum Q u u c) ∨
+              (Within Q e o v u ∧ IntrinsicSum Q v v c)) ∧
+          ∀ g j H b y d, BUMask Q e o A B g → SameRow Q i j →
+            BORepeat Q e o (BUCoeff Q e o A B g) j H → BClLoss Q e o H m b y d →
+            SameRow Q a b ∧ SameRow Q x y ∧ SameRow Q c d
+
+ bcl_fraction bsd-cancellation/BClOften.lean#L57
+theorem bcl_fraction (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o) {L' : X}
+    (hd : rc_count Q e o d) (nd : ¬ SameRow Q d o)
+    (two : IntrinsicSum Q e e p) (td : am_mul Q e o p d l)
+    (dd : am_mul Q e o l l q) (dq : am_mul Q e o l q L')
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (flip : BClFlip Q e o G d) : BClFraction Q e o G L'
+
+ bcl_often bsd-cancellation/BClOften.lean#L22
+theorem bcl_often (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o) {L' : X}
+    (hd : rc_count Q e o d) (nd : ¬ SameRow Q d o)
+    (two : IntrinsicSum Q e e p) (td : am_mul Q e o p d l)
+    (dd : am_mul Q e o l l q) (dq : am_mul Q e o l q L')
+    (flip : BClFlip Q e o (BUCoeff Q e o A B h) d) :
+    ∃ K', rc_count Q e o K' ∧ ¬ SameRow Q K' o ∧
+      BClOften Q e o (BUCoeff Q e o A B h) K' L'
+
+ bcl_select bsd-cancellation/BClAt.lean#L57
+theorem bcl_select (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o) :
+    (SameRow Q A o ∨ SameRow Q B o) →
+      ∀ U, BVOutside Q e o U → ∀ t, rc_count Q e o t → ¬ SameRow Q t o →
+        ∃ p, CountPrime Q e o p ∧ ¬ CountDvd Q e o p t ∧ ¬ CountDvd Q e o p h ∧
+          BUCoeff Q e o A B h p o ∧ U p ∧ BClAt Q e o (BUCoeff Q e o A B h) p
+
+ bcn_marks bsd-center/BCnMark.lean#L34
+theorem bcn_marks (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o) (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (ni : ¬ SameRow Q i o) (more : BUAdvance Q e o A B j)
+    (list : BVList Q e o A B i H) : BVOutside Q e o (BCnMark Q e o A B h i H G)
+
+ bcn_pick bsd-center/BCnMark.lean#L57
+theorem bcn_pick (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o) (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (ni : ¬ SameRow Q i o) (free : BUIndependent Q e o A B i) :
+    ∃ C H, BVPick Q e o A B i C H ∧ BVOutside Q e o (BCnMark Q e o A B h i H G)
+
+ bcn_sample bsd-center/BCnSample.lean#L43
+theorem bcn_sample (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o) (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (choice : BUIndependent Q e o A B i ∨ ∃ l, BUAdvance Q e o A B l) :
+    BCnSample Q e o (BUCoeff Q e o A B h) G i
+
+ bcr_bridge bsd-crossing/BCrFixed.lean#L66
+theorem bcr_bridge (w : rw_marked Q e o f M D P)
+    (ht : rc_count Q e o t) (nt : ¬ SameRow Q t o) :
+    BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+      ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o →
+      ∀ i G, BORepeat Q e o (BUCoeff Q e o A B h) i G →
+        (BUIndependent Q e o A B i ↔ BCrFixed Q e o t G)
+
+ be_universal bsd-omission/BECompare.lean#L70
+theorem be_universal (w : rw_marked Q e o f M D P) :
+    BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+      ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o → BEQuestion Q e o A B h
+
+ bex_checks bsd-excursion/BExChecks.lean#L40
+theorem bex_checks (w : rw_marked Q e o f M D P)
+    (two : IntrinsicSum Q e e n) (prime : CountPrime Q e o n)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o) (pow : rpow_at Q e o n s d) (nt : am_mul Q e o n d t)
+    (reach : BInReach Q e o A B n t) :
+    BUIndependent Q e o A B e ↔ BExChecks Q e o n t A B h
+
+ bfr_earlier bsd-sign-fraction/BFrFraction.lean#L45
+theorem bfr_earlier (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o) (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (hm : rc_count Q e o m) (nm : ¬ SameRow Q m o)
+    (loss : BClLoss Q e o G m a x c) (nc : ¬ SameRow Q c o)
+    (earlier : BORepeat Q e o (BUCoeff Q e o A B h) j H) (ji : Within Q e o j i) :
+(∀ a x c, BClLoss Q e o H m a x c → ¬ SameRow Q c o) ∧
+    ∃ u v, rc_count Q e o u ∧ ¬ SameRow Q u o ∧ rc_count Q e o v ∧
+      ¬ SameRow Q v o ∧ BClOften Q e o H u v
+
+ bfr_fraction bsd-sign-fraction/BFrFraction.lean#L22
+theorem bfr_fraction (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o) (path : BORepeat Q e o (BUCoeff Q e o A B h) i G) :
+    (∃ d x, rc_count Q e o d ∧ ¬ SameRow Q d o ∧ G d x ∧ Smaller Q e o x o) ↔
+    ∃ u v, rc_count Q e o u ∧ ¬ SameRow Q u o ∧ rc_count Q e o v ∧
+      ¬ SameRow Q v o ∧ BClOften Q e o G u v
+
+ bfr_grid bsd-sign-fraction/BFrGrid.lean#L23
+theorem bfr_grid (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o) (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (hp : CountPrime Q e o p) (keep : ¬ CountDvd Q e o p h) (grid : BUCount Q e o A B p N)
+    (ep : IntrinsicSum Q e p a) (ai : IntrinsicSum Q a i s)
+    (hb : rc_count Q e o b) (Nb : IntrinsicSum Q N b t) (st : Within Q e o s t)
+    (ii : am_mul Q e o i i J) (bb : am_mul Q e o b b E)
+    (JE : IntrinsicSum Q J E l) (small : Smaller Q e o l p) (pp : am_mul Q e o p p q) :
+    ∀ j H, BORepeat Q e o (BUCoeff Q e o A B h) j H → Within Q e o j i →
+    (∀ a x c, BClLoss Q e o H q a x c → ¬ SameRow Q c o) ∧
+    ∃ u v, rc_count Q e o u ∧ ¬ SameRow Q u o ∧ rc_count Q e o v ∧
+      ¬ SameRow Q v o ∧ BClOften Q e o H u v
+
+ bfr_loss bsd-sign-fraction/BFrLoss.lean#L23
+theorem bfr_loss (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o) (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (hp : CountPrime Q e o p) (pow : rpow_at Q e o p j d) (pd : CountDvd Q e o p d)
+    (dx : G d x) (neg : Smaller Q e o x o) :
+    ∃ u v, rc_count Q e o u ∧ ¬ SameRow Q u o ∧ rc_count Q e o v ∧
+      ¬ SameRow Q v o ∧ BClOften Q e o G u v
+
+ bfr_pair bsd-sign-fraction/BFrPair.lean#L22
+theorem bfr_pair (w : rw_marked Q e o f M D P)
+    (src : BOData Q e o R) (dst : BOData Q e o G)
+    (small : BCrSmall Q e o (BSmSize Q e o R))
+    (ctrl : BFrControl Q e o R G) (late : BFrTail Q e o R G)
+    (hd : rc_count Q e o d) (nd : ¬ SameRow Q d o)
+    (two : IntrinsicSum Q e e p) (pd : Within Q e o p d)
+    (hk : rc_count Q e o k) (nk : ¬ SameRow Q k o) (peaks : BMdPeaks Q e o R k) :
+    ∃ l, rc_count Q e o l ∧ ¬ SameRow Q l o ∧
+      ∀ b, rc_count Q e o b → BFrStop Q e o R G b d k l
+
+ bfr_prime bsd-sign-fraction/BFrPrime.lean#L24
+theorem bfr_prime (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G) (hp : CountPrime Q e o p) :
+    BFrControl Q e o (BSpCut Q e o p G) G ∧ BFrTail Q e o (BSpCut Q e o p G) G
+
+ bfr_return bsd-sign-fraction/BFrReturn.lean#L60
+theorem bfr_return (given : (∃ x y, Q x y) ∧
+    (∀ x k t, Q k t ↔ ∃ o d z, Origin Q o ∧
+      ActiveLink Q x k d o ∧ ActiveLink Q d o x z ∧ Q t z) ∧
+    (∀ e x, Q e e → Contact.A Q e x → ∃ T, (SameViews Q T ∨ ∀ i j, ¬ T i j) ∧
+      ∀ S, SameViews Q S → ∀ a, Contact.A Q e a →
+        (S x a ↔ ReadThrough Q T (ReadThrough Q S T) e a))) :
+    (∃ e, Q e e) ∧ ∀ e, Q e e → ∃ o K L, Origin Q o ∧ rax_solution Q e K L ∧
+      BFrResult Q e o K L ∧ hs_member K L (BFrResult Q e o K L)
+
+ bgb_joint bsd-gate-balance/BGbJoint.lean#L41
+theorem bgb_joint (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G) (ij : IntrinsicSum Q i e j)
+    (eight : BGbEight Q e m) (hk : rc_count Q e o k) :
+    (∀ t, rc_count Q e o t → ∃ p r C F, CountPrime Q e o p ∧ Smaller Q e o t p ∧
+      ¬ CountDvd Q e o p h ∧ rc_count Q e o r ∧ Box Q e o A r ∧ Box Q e o B r ∧
+      BCeWide Q e o r p ∧ BCeTrial Q e o A B k C F ∧ (∀ x y, F x y → BCeIn Q e o r x y) ∧
+      BGbAt Q e o A B i j m k p F G) ↔
+      BUIndependent Q e o A B k ∧ BOFades Q e o (BUCoeff Q e o A B h) j
+
+ bgb_rank bsd-gate-balance/BGbRank.lean#L33
+theorem bgb_rank (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o) (two : IntrinsicSum Q e e n) (prime : CountPrime Q e o n)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G) (ij : IntrinsicSum Q i e j)
+    (eight : BGbEight Q e m) :
+    (∃ r b, rc_count Q e o r ∧ Box Q e o A r ∧ Box Q e o B r ∧ rc_count Q e o b ∧
+      BGbRange Q e o A B h n r i j m e b G) ↔
+      BOFades Q e o (BUCoeff Q e o A B h) j ∧ BUIndependent Q e o A B e
+
+ bgb_zero bsd-gate-balance/BGbRank.lean#L59
+theorem bgb_zero (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o) (two : IntrinsicSum Q e e n) (prime : CountPrime Q e o n)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G) (ij : IntrinsicSum Q i e j)
+    (eight : BGbEight Q e m) :
+    (∀ r, rc_count Q e o r → Box Q e o A r → Box Q e o B r →
+      BGbTail Q e o A B h n r i j m o G) ↔
+      BOFades Q e o (BUCoeff Q e o A B h) j ∧ ¬ BUIndependent Q e o A B e
+
+ bge_rank bsd-grid-rate/BGeRank.lean#L21
+theorem bge_rank (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (nh : ¬ SameRow Q h o) (ij : IntrinsicSum Q i e j) :
+    BUIndependent Q e o A B j ↔
+      ∃ C F r p v u c, BCeTrial Q e o A B j C F ∧ rc_count Q e o r ∧
+        Box Q e o A r ∧ Box Q e o B r ∧ (∀ x y, F x y → BCeIn Q e o r x y) ∧
+        CountPrime Q e o p ∧ ¬ CountDvd Q e o p h ∧ BCeWide Q e o r p ∧
+        BGeTerms Q e o A B p i j F v u c ∧ BGeRead Q e o (BFsInside Q e o p) G v u
+
+ bhw_high bsd-pole-growth/BHwHigh.lean#L58
+theorem bhw_high (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o) (two : IntrinsicSum Q e e d) (prime : CountPrime Q e o d)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (thin : BOThin Q e o (BODiv Q e o G)) (ind : BUIndependent Q e o A B e) :
+    BHwHigh Q e o h (BHwCut Q e o A B h d i G)
+
+ bhw_peaks bsd-pole-growth/BHwPeaks.lean#L23
+theorem bhw_peaks (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o) (two : IntrinsicSum Q e e d) (prime : CountPrime Q e o d)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G) (ij : IntrinsicSum Q i e j)
+    (jl : Within Q e o j l) (fade : BOFades Q e o (BUCoeff Q e o A B h) l) :
+    (BUIndependent Q e o A B e ↔ BHwPeaks Q e o h G (BHwCut Q e o A B h d i G)) ∧
+    (BHwHigh Q e o h (BHwCut Q e o A B h d i G) → BUIndependent Q e o A B e)
+
+ bjt_pair bsd-prime-recovery/BJtPair.lean#L34
+theorem bjt_pair (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o)
+    (hd : rc_count Q e o d) (ds : IntrinsicSum Q d e s)
+    (ht : rc_count Q e o t) (nt : ¬ SameRow Q t o)
+    (gap : BMvGap Q e o A B h d s t) (two : IntrinsicSum Q e e q)
+    (hi : rc_count Q e o i) (ij : IntrinsicSum Q i e j)
+    (next : BUIndependent Q e o A B j) :
+    ∃ C F x y R S l k z, BVPick Q e o A B i C F ∧ BUPoint Q e o A B x y ∧
+      BUFree Q e o A B C x ∧ BVPick Q e o A B j (BUSpan Q e o A B C x) (BVInsert Q F x y) ∧
+      IntrinsicSum Q z y o ∧ BCuDouble Q e o A B x z y R S ∧
+      BCuCorners Q e o A B i C F R ∧
+      BCuCorners Q e o A B j (BUSpan Q e o A B C x) (BVInsert Q F x y) S ∧
+      rpow_at Q e o q i l ∧ rpow_at Q e o q j k ∧
+      ∀ G, BORepeat Q e o (BUCoeff Q e o A B h) i G →
+        BORepeat Q e o (BUCoeff Q e o A B h) j (BODiv Q e o G) ∧
+        (∀ b n t, rpow_at Q e o q b n → am_mul Q e o q n t →
+          BSgMeet Q e o A B q t C (BODiv Q e o G) x y) ∧
+        ∃ r, rc_count Q e o r ∧ ¬ SameRow Q r o ∧ BMvGap Q e o A B h d s r ∧
+          (∀ p, CountPrime Q e o p → ¬ CountDvd Q e o p r →
+            BPyStep Q e o A B p F G x y ∧
+            (∃ m n c d r s, am_mul Q e o p p m ∧ am_mul Q e o p p n ∧
+              CountRead Q e o (BVLeft Q e o A B p R) m c r ∧
+              CountRead Q e o (BVLeft Q e o A B p S) n d s ∧ IntrinsicSum Q d l c) ∧
+            ∀ a, (BCuTrace Q e o A B l R p a ↔ BCuTrace Q e o A B k S p a) ∧
+              (BCuTrace Q e o A B k S p a ↔ BUCoeff Q e o A B h p a)) ∧
+          (∀ a, rc_count Q e o a → ∃ u, BIcProduct Q e o r a u) ∧
+          ∀ a u, BIcProduct Q e o r a u →
+            ∃ v, BJtMeet Q e o (BCuTrace Q e o A B l R) u v ∧
+              BJtMeet Q e o (BCuTrace Q e o A B k S) u v ∧
+              BJtMeet Q e o (BUCoeff Q e o A B h) u v ∧
+              (∀ b, rc_count Q e o b →
+                (BOFades Q e o (BFsKeep Q o (CountDvd Q e o v) (BUCoeff Q e o A B h)) b ↔
+                  BOFades Q e o (BUCoeff Q e o A B h) b)) ∧
+              BJtEstimate Q e o d s a v (BUCoeff Q e o A B h)
+
+ bk_universal bsd-growth/BKJoint.lean#L57
+theorem bk_universal (w : rw_marked Q e o f M D P) :
+    BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+      ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o → BKQuestion Q e o A B h
+
+ bl_universal bsd-affine/BLCompare.lean#L69
+theorem bl_universal (w : rw_marked Q e o f M D P) :
+    BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+      ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o → BLQuestion Q e o A B h
+
+ bmc_cancel bsd-depth-excess/BMcCancel.lean#L57
+theorem bmc_cancel (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (other : BORepeat Q e o (BUCoeff Q e o A B h) j H)
+    (ij : Smaller Q e o i j)
+    (hd : rc_count Q e o d) (nd : ¬ SameRow Q d o)
+    (dx : H d x) (neg : Smaller Q e o x o)
+    (hk : rc_count Q e o k) : BMcCancel Q e o G k ∨ BMcCancel Q e o H k
+
+ bmc_pair bsd-depth-excess/BMcPair.lean#L28
+theorem bmc_pair (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (other : BORepeat Q e o (BUCoeff Q e o A B h) j H)
+    (diff : ¬ SameRow Q i j) (hb : rc_count Q e o b) (nb : ¬ SameRow Q b o)
+    (hk : rc_count Q e o k) : BMcJoint Q e o G b k ∨ BMcJoint Q e o H b k
+
+ bmc_pick bsd-depth-excess/BMcMark.lean#L63
+theorem bmc_pick (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o)
+    (other : BORepeat Q e o (BUCoeff Q e o A B h) j H)
+    (free : BUIndependent Q e o A B j) :
+    ∃ C F, BVPick Q e o A B j C F ∧ BVOutside Q e o (BMcMark Q e o A B h j F H)
+
+ bmc_save bsd-depth-excess/BMcCancel.lean#L28
+theorem bmc_save (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (ha : rc_count Q e o a) (na : ¬ SameRow Q a o) (ad : CountDvd Q e o a d)
+    (ax : G a x) (neg : Smaller Q e o x o)
+    (hd : rc_count Q e o d) (nd : ¬ SameRow Q d o) (dd : am_mul Q e o d d q)
+    (hk : rc_count Q e o k) (kq : am_mul Q e o k q l)
+    (peaks : BMcJoint Q e o G d l) : BMcCancel Q e o G k
+
+ bmd_band bsd-depth-mass/BMdBand.lean#L22
+theorem bmd_band (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o)
+    (hE : rc_count Q e o E) (hp : CountPrime Q e o p)
+    (band : BPyBand Q e o (BUCoeff Q e o A B h) E p) :
+    ∃ u v, rc_count Q e o u ∧ ¬ SameRow Q u o ∧ rc_count Q e o v ∧ ¬ SameRow Q v o ∧
+      ∀ i G, BORepeat Q e o (BUCoeff Q e o A B h) i G → Within Q e o i E →
+        BClOften Q e o G u v
+
+ bmd_common bsd-depth-mass/BMdUniform.lean#L50
+theorem bmd_common (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o)
+    (hb : rc_count Q e o b) (nb : ¬ SameRow Q b o) (hE : rc_count Q e o E) :
+    ∃ k t p, rc_count Q e o k ∧ ¬ SameRow Q k o ∧
+      rc_count Q e o t ∧ ¬ SameRow Q t o ∧ IntrinsicSum Q e e p ∧
+      ∀ i G, BORepeat Q e o (BUCoeff Q e o A B h) i G → Within Q e o i E →
+        BMdGrowth Q e o G k ∧ BMdGrowth Q e o (BSpRough Q e o b G) k ∧
+        (BOThin Q e o G → BClOften Q e o G t p ∧
+          BClOften Q e o (BSpRough Q e o b G) t p)
+
+ bmd_extract_bound bsd-depth-mass/BMdExtract.lean#L72
+theorem bmd_extract_bound (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (ht : rc_count Q e o t) (nt : ¬ SameRow Q t o)
+    (hm : rc_count Q e o m) (nm : ¬ SameRow Q m o)
+    (loss : BClLoss Q e o (BSpRough Q e o t G) m a x c) (nc : ¬ SameRow Q c o) :
+    ∃ p k d y, CountPrime Q e o p ∧ ¬ CountDvd Q e o p t ∧ rpow_at Q e o p k d ∧
+      ¬ SameRow Q k o ∧ Within Q e o d m ∧ G d y ∧ Smaller Q e o y o
+
+ bmd_rank bsd-depth-mass/BMdRank.lean#L40
+theorem bmd_rank (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o)
+    (fades : BOFades Q e o (BUCoeff Q e o A B h) i) :
+    BUIndependent Q e o A B i ↔ BMdRun Q e o A B h i
+
+ bmd_thin bsd-depth-mass/BMdPay.lean#L50
+theorem bmd_thin (w : rw_marked Q e o f M D P)
+    (data : BOData Q e o G) (hk : rc_count Q e o k) (nk : ¬ SameRow Q k o)
+    (two : IntrinsicSum Q e e p) (four : am_mul Q e o p p q)
+    (qk : am_mul Q e o q k g) (gp : am_mul Q e o g p t)
+    (peaks : BMdPeaks Q e o G k) (thin : BOThin Q e o G) :
+    BClOften Q e o G t p
+
+ bmo_bridge bsd-moments/BMoBridge.lean#L94
+theorem bmo_bridge (w : rw_marked Q e o f M D P)
+    (two : IntrinsicSum Q e e n) (prime : CountPrime Q e o n)
+    (pow : rpow_at Q e o n s d) (nt : am_mul Q e o n d t) :
+    BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+      ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o → BMoTest Q e o n d t A B h
+
+ bmv_meet bsd-moving-prime/BMvMeet.lean#L33
+theorem bmv_meet (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o)
+    (hi : rc_count Q e o i) (hd : rc_count Q e o d) (de : IntrinsicSum Q d e s)
+    (gap : BMvGap Q e o A B h d s t) (ht : rc_count Q e o t) (nt : ¬ SameRow Q t o) :
+    BMvMeet Q e o A B h i t ↔
+    BUIndependent Q e o A B i ∧ BOFades Q e o (BUCoeff Q e o A B h) i
+
+ bng_base bsd-negative/BNgBase.lean#L24
+theorem bng_base (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (hp : CountPrime Q e o p) (keep : ¬ CountDvd Q e o p h)
+    (pow : rpow_at Q e o p j d) (pr : am_mul Q e o p d r)
+    (du : BUCoeff Q e o A B h d u) (rv : BUCoeff Q e o A B h r v)
+    (hu : rc_count Q e o u) (nu : ¬ SameRow Q u o)
+    (hb : rc_count Q e o b) (vb : IntrinsicSum Q v b o)
+    (ps : am_mul Q e o p r s) (pu : am_mul Q e o p u l)
+    (lb : IntrinsicSum Q l b q) (qt : IntrinsicSum Q q e t) :
+    ∀ n m a z x c y, rc_count Q e o n → ¬ SameRow Q n o →
+      am_mul Q e o s n m → BOTotal Q e o (BSmSize Q e o (BUCoeff Q e o A B h)) n a →
+      BClLoss Q e o (BUCoeff Q e o A B h) m z x c → am_mul Q e o t c y → Within Q e o a y
+
+ bng_cut bsd-negative/BNgCut.lean#L21
+theorem bng_cut (w : rw_marked Q e o f M D P)
+    (data : BOData Q e o G) (unit : G e e)
+    (hm : rc_count Q e o m) (nm : ¬ SameRow Q m o)
+    (loss : BClLoss Q e o G m a x c) :
+    ¬ SameRow Q c o ↔ ∃ d y, rc_count Q e o d ∧ ¬ SameRow Q d o ∧
+      Within Q e o d m ∧ G d y ∧ Smaller Q e o y o
+
+ bng_fraction bsd-negative/BNgBase.lean#L57
+theorem bng_fraction (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o)
+    (hn : rc_count Q e o n) (nn : ¬ SameRow Q n o)
+    (nx : BUCoeff Q e o A B h n x) (neg : Smaller Q e o x o) :
+    ∃ u v, rc_count Q e o u ∧ ¬ SameRow Q u o ∧ rc_count Q e o v ∧ ¬ SameRow Q v o ∧
+      BClOften Q e o (BUCoeff Q e o A B h) u v
+
+ bng_growth bsd-negative/BNgGrowth.lean#L24
+theorem bng_growth (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G) :
+    ((∃ d x, rc_count Q e o d ∧ ¬ SameRow Q d o ∧ G d x ∧ Smaller Q e o x o) ↔
+     ∃ k, rc_count Q e o k ∧ ¬ SameRow Q k o ∧
+      ∀ b, rc_count Q e o b → ∃ m c a v r s, rc_count Q e o m ∧ ¬ SameRow Q m o ∧
+        Within Q e o b m ∧ BClLoss Q e o G m r s c ∧ am_mul Q e o m m a ∧
+        am_mul Q e o k c v ∧ Within Q e o a v) ∧
+    ((∃ d x, rc_count Q e o d ∧ ¬ SameRow Q d o ∧ G d x ∧ Smaller Q e o x o) ↔
+     ∀ l, rc_count Q e o l → ∃ b, rc_count Q e o b ∧
+      ∀ m r s c y, rc_count Q e o m → ¬ SameRow Q m o → Within Q e o b m →
+        BClLoss Q e o G m r s c → am_mul Q e o l m y → Within Q e o y c)
+
+ bng_joint bsd-negative/BNgJoint.lean#L21
+theorem bng_joint (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o)
+    (hp : CountPrime Q e o p) (keep : ¬ CountDvd Q e o p h)
+    (steps : BPySteps Q e o A B h p i C F G)
+    (read : BARead Q e o A B p F c r)
+    (hb : rc_count Q e o b) (cb : IntrinsicSum Q c b s) (cover : Within Q e o p s)
+    (ii : am_mul Q e o i i l) (bb : am_mul Q e o b b k)
+    (lk : IntrinsicSum Q l k t) (small : Smaller Q e o t p)
+    (pp : am_mul Q e o p p q) (ji : Within Q e o j i)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) j H) :
+    BUIndependent Q e o A B i ∧
+    (∀ a x u, BClLoss Q e o H q a x u → ¬ SameRow Q u o) ∧
+    (∃ k, rc_count Q e o k ∧ ¬ SameRow Q k o ∧
+      ∀ b, rc_count Q e o b → ∃ m c a v r s, rc_count Q e o m ∧ ¬ SameRow Q m o ∧
+        Within Q e o b m ∧ BClLoss Q e o H m r s c ∧ am_mul Q e o m m a ∧
+        am_mul Q e o k c v ∧ Within Q e o a v) ∧
+    (∀ l, rc_count Q e o l → ∃ b, rc_count Q e o b ∧
+      ∀ m r s c y, rc_count Q e o m → ¬ SameRow Q m o → Within Q e o b m →
+        BClLoss Q e o H m r s c → am_mul Q e o l m y → Within Q e o y c)
+
+ bng_lesser bsd-negative/BNgLinear.lean#L60
+theorem bng_lesser (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (hm : rc_count Q e o m) (nm : ¬ SameRow Q m o)
+    (loss : BClLoss Q e o G m a x c) :
+    ∃ u v, BOTotal Q e o (fun j z => BNpPart Q e o G j j z) m u ∧
+      BOTotal Q e o (fun j z => BNpPart Q e o (BNpFlip Q o G) j j z) m v ∧
+      ((Within Q e o u v ∧ IntrinsicSum Q u u c) ∨
+       (Within Q e o v u ∧ IntrinsicSum Q v v c))
+
+ bng_linear bsd-negative/BNgLinear.lean#L106
+theorem bng_linear (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (hk : rc_count Q e o k) (nk : ¬ SameRow Q k o)
+    (peaks : ∀ b, rc_count Q e o b → ∃ m c a v r s, rc_count Q e o m ∧ ¬ SameRow Q m o ∧
+      Within Q e o b m ∧ BClLoss Q e o G m r s c ∧ am_mul Q e o m m a ∧
+      am_mul Q e o k c v ∧ Within Q e o a v) :
+    ∀ l, rc_count Q e o l → ∃ b, rc_count Q e o b ∧
+      ∀ m r s c y, rc_count Q e o m → ¬ SameRow Q m o → Within Q e o b m →
+        BClLoss Q e o G m r s c → am_mul Q e o l m y → Within Q e o y c
+
+ bng_peak bsd-negative/BNgPeak.lean#L22
+theorem bng_peak (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (hd : rc_count Q e o d) (nd : ¬ SameRow Q d o)
+    (dx : G d x) (negative : Smaller Q e o x o) :
+    ∃ k, rc_count Q e o k ∧ ¬ SameRow Q k o ∧
+      ∀ b, rc_count Q e o b → ∃ m c a v r s, rc_count Q e o m ∧ ¬ SameRow Q m o ∧
+        Within Q e o b m ∧ BClLoss Q e o G m r s c ∧ am_mul Q e o m m a ∧
+        am_mul Q e o k c v ∧ Within Q e o a v
+
+ bng_rate bsd-negative/BNgLinear.lean#L82
+theorem bng_rate (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (hl : rc_count Q e o l) (hn : rc_count Q e o n) (nn : ¬ SameRow Q n o)
+    (hm : rc_count Q e o m) (nm : ¬ SameRow Q m o) (le : Within Q e o n m)
+    (old : BClLoss Q e o G n a p t) (loss : BClLoss Q e o G m b q c)
+    (ln : am_mul Q e o l n x) (lm : am_mul Q e o l m y)
+    (xt : Within Q e o x t) : Within Q e o y c
+
+ bng_rough bsd-negative/BNgRough.lean#L97
+theorem bng_rough (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (hd : rc_count Q e o d) (nd : ¬ SameRow Q d o)
+    (dx : G d x) (negative : Smaller Q e o x o)
+    (hn : rc_count Q e o n) (nn : ¬ SameRow Q n o) (dn : am_mul Q e o d n m)
+    (cost : BOTotal Q e o (BSmSize Q e o (BSpRough Q e o d G)) n a)
+    (loss : BClLoss Q e o G m b y c) :
+    Within Q e o a c
+
+ bng_save bsd-negative/BNgBalance.lean#L53
+theorem bng_save (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (hp : rc_count Q e o p) (np : ¬ SameRow Q p o)
+    (hd : rc_count Q e o d) (nd : ¬ SameRow Q d o)
+    (pd : Within Q e o p d) (hl : rc_count Q e o l) (nl : ¬ SameRow Q l o)
+    (hb : rc_count Q e o b) (lb : IntrinsicSum Q l b r) (rs : IntrinsicSum Q r e s)
+    (bal : ∀ i j k, rc_count Q e o i → ¬ SameRow Q i o → am_mul Q e o p i j →
+      am_mul Q e o d i k → ∀ x y z u v r, G i x → G j y → G k z →
+        am_mul Q e o l x u → am_mul Q e o b y v → IntrinsicSum Q u v r → IntrinsicSum Q r z o)
+    (hn : rc_count Q e o n) (nn : ¬ SameRow Q n o) (dn : am_mul Q e o d n m)
+    (cost : BOTotal Q e o (BSmSize Q e o G) n x) (loss : BClLoss Q e o G m a y c)
+    (sc : am_mul Q e o s c t) : Within Q e o x t
+
+ bng_zero bsd-negative/BNgGrowth.lean#L70
+theorem bng_zero (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o) :
+    (∃ d x, rc_count Q e o d ∧ ¬ SameRow Q d o ∧
+      BUCoeff Q e o A B h d x ∧ Smaller Q e o x o) ↔ ∃ u v, rc_count Q e o u ∧ ¬ SameRow Q u o ∧ rc_count Q e o v ∧ ¬ SameRow Q v o ∧
+      BClOften Q e o (BUCoeff Q e o A B h) u v
+
+ bop_slice bsd-opposite/BOpSlice.lean#L32
+theorem bop_slice (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o) (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (ni : ¬ SameRow Q i o) (more : BUAdvance Q e o A B s) :
+    BOpSlice Q e o (BUCoeff Q e o A B h) G i
+
+ bpf_independent bsd-prime-frequency/BPfReturn.lean#L24
+theorem bpf_independent (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o)
+    (two : IntrinsicSum Q e e q) (prime : CountPrime Q e o q)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G) (hr : rc_count Q e o r) :
+    BUIndependent Q e o A B i ↔ ∃ C j F R, BCuCorners Q e o A B j C F R ∧
+      BOThin Q e o (BPfFew Q e o (BEnMatch Q e o A B q R (BOTotal Q e o G)) r)
+
+ bpy_band bsd-paired-powers/BPyBand.lean#L37
+theorem bpy_band (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o)
+    (hp : CountPrime Q e o p) (keep : ¬ CountDvd Q e o p h)
+    (blank : BUCoeff Q e o A B h p o)
+    (two : IntrinsicSum Q e e r) (hr : CountPrime Q e o r) (cut : CountDvd Q e o r h)
+    (hJ : rc_count Q e o J) (rJ : Within Q e o r J)
+    (ii : am_mul Q e o J J q)
+    (gap : ∃ t, rc_count Q e o t ∧ IntrinsicSum Q q q t ∧ Within Q e o t p) :
+    BPyBand Q e o (BUCoeff Q e o A B h) J p
+
+ bpy_chain bsd-paired-powers/BPySteps.lean#L79
+theorem bpy_chain (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o)
+    (steps : BPySteps Q e o A B h p i C F G) :
+    BVPick Q e o A B i C F ∧ BORepeat Q e o (BUCoeff Q e o A B h) i G
+
+ bpy_every bsd-paired-powers/BPyEvery.lean#L38
+theorem bpy_every (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h)
+    (hp : CountPrime Q e o p) (keep : ¬ CountDvd Q e o p h)
+    (blank : BUCoeff Q e o A B h p o) (hr : CountPrime Q e o r) (cut : CountDvd Q e o r h)
+    (pp : am_mul Q e o p p d) (rr : am_mul Q e o r r l)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (hJ : rc_count Q e o J) (nJ : ¬ SameRow Q J o) (ij : Within Q e o i J)
+    (ii : am_mul Q e o J J q)
+    (gap : ∃ t, rc_count Q e o t ∧ IntrinsicSum Q q q t ∧ Within Q e o t p)
+    (dk : rpow_at Q e o d k a) (qk : rpow_at Q e o q k b)
+    (da : am_mul Q e o d a n) (nn : IntrinsicSum Q n n t)
+    (hm : rc_count Q e o m) (tm : Within Q e o t m)
+    (loss : BClLoss Q e o G m y z c) (mb : am_mul Q e o m b u) :
+    Within Q e o u c
+
+ bpy_joint bsd-paired-powers/BPyJoint.lean#L23
+theorem bpy_joint (w : rw_marked Q e o f M D P)
+    (sol : rax_solution Q e K L) (ee : Q e e)
+    (kc : ∀ x y z, K x y z ↔ ac_compact Q e o x y z)
+    (lc : ∀ x y z, L x y z ↔ ac_partner Q e o x y z)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o) :
+    BVPick Q e o A B i C F ↔
+    ∃ G, BORepeat Q e o (BUCoeff Q e o A B h) i G ∧
+      BVOutside Q e o (fun p => ¬ CountDvd Q e o p h ∧
+        (∃ t s, BGdPins Q e o f K L A B p t s) ∧
+        BGdTest Q e o f K L A B p (BOTotal Q e o G) C F ∧ BPySteps Q e o A B h p i C F G) ∧
+      ((SameRow Q A o ∨ SameRow Q B o) →
+        ∃ J r, IntrinsicSum Q e e r ∧ IntrinsicSum Q i r J ∧ rc_count Q e o J ∧
+          ∀ t, rc_count Q e o t → ¬ SameRow Q t o →
+          ∃ p, CountPrime Q e o p ∧ ¬ CountDvd Q e o p t ∧ ¬ CountDvd Q e o p h ∧
+            BUCoeff Q e o A B h p o ∧ (∃ u v, BGdPins Q e o f K L A B p u v) ∧
+            BGdTest Q e o f K L A B p (BOTotal Q e o G) C F ∧
+            BPySteps Q e o A B h p i C F G ∧ BPyBand Q e o (BUCoeff Q e o A B h) J p)
+
+ bpy_select bsd-paired-powers/BPySelect.lean#L21
+theorem bpy_select (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o)
+    (axis : SameRow Q A o ∨ SameRow Q B o) (two : IntrinsicSum Q e e r)
+    (hJ : rc_count Q e o J) (rJ : Within Q e o r J)
+    {U' : X → Prop} (good : BVOutside Q e o U')
+    (ht : rc_count Q e o t) (nt : ¬ SameRow Q t o) :
+    ∃ p, CountPrime Q e o p ∧ ¬ CountDvd Q e o p t ∧ ¬ CountDvd Q e o p h ∧
+      BUCoeff Q e o A B h p o ∧ U' p ∧ BPyBand Q e o (BUCoeff Q e o A B h) J p
+
+ brv_bridge bsd-recovery/BRvBridge.lean#L75
+theorem brv_bridge (w : rw_marked Q e o f M D P)
+    (two : IntrinsicSum Q e e n) (prime : CountPrime Q e o n)
+    (pow : rpow_at Q e o n s d) (nt : am_mul Q e o n d t) :
+    BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+      ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o → BRvTest Q e o n t A B h
+
+ bsg_bridge bsd-signal/BSgBridge.lean#L41
+theorem bsg_bridge (w : rw_marked Q e o f M D P)
+    (two : IntrinsicSum Q e e n) (prime : CountPrime Q e o n)
+    (pow : rpow_at Q e o n s d) (nt : am_mul Q e o n d t) :
+    BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+      ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o → BSgClaim Q e o n t A B h
+
+ bsp_pick bsd-spacing/BSpSame.lean#L80
+theorem bsp_pick (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o) (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (indep : BUIndependent Q e o A B i) :
+    ∃ C H, BVPick Q e o A B i C H ∧ BSpMarked Q e o A B h i H G
+
+ bsp_span bsd-spacing/BSpSame.lean#L91
+theorem bsp_span (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o) (more : BUAdvance Q e o A B s) :
+    ∃ C x, BUChain Q e o A B s C ∧ BULive Q e o A B x ∧ BUFree Q e o A B C x ∧
+      ∀ i, rc_count Q e o i → ∃ H, BVList Q e o A B i H ∧
+        (∀ a b, H a b → BUSpan Q e o A B C x a ∧ ¬ C a) ∧
+        ∀ G, BORepeat Q e o (BUCoeff Q e o A B h) i G → BSpMarked Q e o A B h i H G
+
+ bsq_joint bsd-square-return/BSqJoint.lean#L23
+theorem bsq_joint (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G) (ij : IntrinsicSum Q i e j)
+    (eight : BGbEight Q e m) (hk : rc_count Q e o k) :
+    (∀ t, rc_count Q e o t → ∃ p, CountPrime Q e o p ∧ Smaller Q e o t p ∧
+      ¬ CountDvd Q e o p h ∧ BSqTrials Q e o A B i j m k p G) ↔
+      BUIndependent Q e o A B k ∧ BOFades Q e o (BUCoeff Q e o A B h) j
+
+ bsq_rank bsd-square-return/BSqRank.lean#L32
+theorem bsq_rank (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G) (ij : IntrinsicSum Q i e j)
+    (eight : BGbEight Q e m) (hk : rc_count Q e o k)
+    (jl : Within Q e o j l) (fade : BOFades Q e o (BUCoeff Q e o A B h) l)
+    (hp : CountPrime Q e o p) (ph : ¬ CountDvd Q e o p h)
+    (tail : BSqTrials Q e o A B i j m k p G) :
+    BUIndependent Q e o A B k
+
+ bsr_fixed bsd-span-growth/BSrThree.lean#L67
+theorem bsr_fixed (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o)
+    (two : IntrinsicSum Q e e m) (prime : CountPrime Q e o m) (mt : IntrinsicSum Q m e t)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) l G) (lj : IntrinsicSum Q l e j) :
+    ((∃ i C p q c, BSrMeasure Q e o A B t m e e i C p q c ∧
+      BGeRead Q e o (BFsInside Q e o t) G p q) ↔ BUIndependent Q e o A B j) ∧
+    ∃ v u c, rpow_at Q e o t l v ∧ rpow_at Q e o m l u ∧ IntrinsicSum Q v c o ∧
+      BGeRead Q e o (BFsInside Q e o t) G v u ∧
+      (BOFades Q e o (BUCoeff Q e o A B h) j ↔
+        BGeRead Q e o (fun n => ¬ BFsInside Q e o t n) G c u)
+
+ bsr_match bsd-span-growth/BSrMatch.lean#L74
+theorem bsr_match (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o)
+    (hk : rc_count Q e o k) (nk : ¬ SameRow Q k o) (ke : ¬ SameRow Q k e)
+    (kt : IntrinsicSum Q k e t)
+    (scan : BOScan Q e o (BSpRough Q e o t (BAOnes Q e)) o t m)
+    (lt : Smaller Q e o m t)
+    (ha : rc_count Q e o a) (na : ¬ SameRow Q a o)
+    (hb : rc_count Q e o b) (nb : ¬ SameRow Q b o)
+    (rate : BGeRead Q e o (BFsInside Q e o t) (BUCoeff Q e o A B h) a b)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) l G) (lj : IntrinsicSum Q l e j) :
+    ((∃ i C p q c, BSrMeasure Q e o A B t m a b i C p q c ∧
+      BGeRead Q e o (BFsInside Q e o t) G p q) ↔ BUIndependent Q e o A B j) ∧
+    ((∃ i C p q c, BSrMeasure Q e o A B t m a b i C p q c ∧
+      BGeRead Q e o (BFsInside Q e o t) G p q ∧
+      BGeRead Q e o (fun n => ¬ BFsInside Q e o t n) G c q) ↔
+        BUIndependent Q e o A B j ∧ BOFades Q e o (BUCoeff Q e o A B h) j)
+
+ bsx_joint bsd-span-tests/BSxJoint.lean#L23
+theorem bsx_joint (w : rw_marked Q e o f M D P)
+    (two : IntrinsicSum Q e e j) (prime : CountPrime Q e o j)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (il : IntrinsicSum Q i e l)
+    (next : BORepeat Q e o (BUCoeff Q e o A B h) l H) :
+    (BUIndependent Q e o A B l ∧ BOFades Q e o (BUCoeff Q e o A B h) l) ↔
+      ∃ C F u y, BVPick Q e o A B i C F ∧ BSxSmall Q e o A B h j C F G H u y ∧
+        ∀ t, BUSpan Q e o A B C u t → ¬ C t →
+          ∃ v b, BUSpan Q e o A B C t v ∧ BSxSmall Q e o A B h j C F G H v b
+
+ bsz_bridge bsd-saturation/BSzLaw.lean#L62
+theorem bsz_bridge (w : rw_marked Q e o f M D P) :
+    BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+      ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o →
+      ∀ s W H, BInStack Q e o (BAOnes Q e) s W → BORepeat Q e o (BUCoeff Q e o A B h) s H →
+        (BUIndependent Q e o A B s ↔ BOThin Q e o (BSzRest Q e o W H))
+
+ bu_mask bsd-general/BUMask.lean#L25
+theorem bu_mask (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) :
+    (∃ h, BUMask Q e o A B h) ∧ ∀ h, BUMask Q e o A B h →
+      rc_count Q e o h ∧ (∃ n, IntrinsicSum Q e e n ∧ CountPrime Q e o n ∧
+        CountDvd Q e o n h) ∧ ∀ t, BUMask Q e o A B t → SameRow Q h t
+
+ bu_universal bsd-general/BUGeneral.lean#L51
+theorem bu_universal (w : rw_marked Q e o f M D P) :
+    BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+      ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o → BUStep Q e o A B h
+
+ bul_bound bsd-uniform-loss/BUlApply.lean#L20
+theorem bul_bound (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o) (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (width : BUlWidth Q e o i q)
+    (hd : rc_count Q e o d) (nd : ¬ SameRow Q d o)
+    (dy : G d y) (neg : Smaller Q e o y o)
+    (hl : rc_count Q e o l) (nl : ¬ SameRow Q l o)
+    (cut : BUlAt Q e o h d q l t)
+    (hm : rc_count Q e o m) (nm : ¬ SameRow Q m o) (tm : Within Q e o t m)
+    (loss : BClLoss Q e o G m u v c) (lm : am_mul Q e o l m k) :
+    Within Q e o k c
+
+ bul_rate bsd-uniform-loss/BUlRate.lean#L47
+theorem bul_rate (w : rw_marked Q e o f M D P) {f₁ : X}
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (hd : rc_count Q e o d) (nd : ¬ SameRow Q d o)
+    (dx : G d x) (neg : Smaller Q e o x o)
+    (hl : rc_count Q e o l) (hn : rc_count Q e o n) (nn : ¬ SameRow Q n o)
+    (dl : am_mul Q e o d l a) (aa : IntrinsicSum Q a a b)
+    (large : ∀ u, BOScan Q e o (BSmSize Q e o (BSpRough Q e o d G)) o n u →
+      Within Q e o b u) (nn' : IntrinsicSum Q n n r) (dr : am_mul Q e o d r t)
+    (hm : rc_count Q e o m) (nm : ¬ SameRow Q m o) (tm : Within Q e o t m)
+    (loss : BClLoss Q e o G m f₁ g c) (lm : am_mul Q e o l m y) :
+    Within Q e o y c
+
+ bul_thin bsd-uniform-loss/BUlBand.lean#L55
+theorem bul_thin (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o) (path : BORepeat Q e o (BUCoeff Q e o A B h) i G)
+    (thin : BOThin Q e o G) {U' : X → Prop} (good : BVOutside Q e o U')
+    (ht : rc_count Q e o t) (nt : ¬ SameRow Q t o) :
+    ∃ p k d y, CountPrime Q e o p ∧ ¬ CountDvd Q e o p t ∧ ¬ CountDvd Q e o p h ∧
+      rpow_at Q e o p k d ∧ ¬ SameRow Q k o ∧ G d y ∧ Smaller Q e o y o ∧
+      U' p ∧ BUlBand Q e o A B h i d
+
+ bv_universal bsd-removal/BVRemoval.lean#L53
+theorem bv_universal (w : rw_marked Q e o f M D P) :
+    BUBSD Q e o ↔ ∀ A B, Whole Q e o A → Whole Q e o B →
+      ∀ h, BUMask Q e o A B h → ¬ SameRow Q h o → BVClaim Q e o A B h
+
+ bws_rank bsd-depth-signs/BWsRank.lean#L47
+theorem bws_rank (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B)
+    (mask : BUMask Q e o A B h) (nh : ¬ SameRow Q h o)
+    (fades : BOFades Q e o (BUCoeff Q e o A B h) i) :
+    BUIndependent Q e o A B i ↔ BWsRun Q e o A B h i
+
+ bzk_rank bsd-finite-span/BZkRank.lean#L57
+theorem bzk_rank (w : rw_marked Q e o f M D P)
+    (hA : Whole Q e o A) (hB : Whole Q e o B) (mask : BUMask Q e o A B h)
+    (nh : ¬ SameRow Q h o)
+    (path : BORepeat Q e o (BUCoeff Q e o A B h) i G) (ij : IntrinsicSum Q i e j)
+    (eight : BGbEight Q e m) :
+    ((∃ C, BZkChain Q e o (BZkNow Q e o A B h i G) k C) ↔ BUIndependent Q e o A B k) ∧
+    (¬ SameRow Q k o →
+      ((∃ C, BZkChain Q e o (BZkTail Q e o A B h i j m G) k C) ↔
+        BUIndependent Q e o A B k ∧ BOFades Q e o (BUCoeff Q e o A B h) j))
+
+Reading the type versus following proof dependencies
+BFrBand type
+BFrBand proof closure
+BFrCap type
+BFrCap proof closure
+BFrControl type
+BFrControl proof closure
+BFrResult type BClLoss BClOften BOFades BORepeat BOThin BPfFew BPySteps BUBSD BUChain BUCoeff BUCount BUIndependent
+BFrResult proof closure BClLoss BClOften BOFades BORepeat BOThin BPfFew BPySteps BUBSD BUChain BUCoeff BUCount BUIndependent
+BFrStage type
+BFrStage proof closure
+BFrStop type
+BFrStop proof closure
+BFrTail type
+BFrTail proof closure
+bfr_agree type
+bfr_agree proof closure
+bfr_band_cases type
+bfr_band_cases proof closure
+bfr_band_more type
+bfr_band_more proof closure
+bfr_cut type BORepeat
+bfr_cut proof closure BORepeat
+bfr_cut_tail type BORepeat
+bfr_cut_tail proof closure BORepeat
+bfr_diff type
+bfr_diff proof closure
+bfr_diff_contract type
+bfr_diff_contract proof closure
+bfr_diff_half type
+bfr_diff_half proof closure
+bfr_diff_scan type
+bfr_diff_scan proof closure
+bfr_diff_tail type
+bfr_diff_tail proof closure
+bfr_earlier type BClLoss BClOften BORepeat BUCoeff BUCount
+bfr_earlier proof closure BClLoss BClOften BORepeat BOThin BUCoeff BUCount
+bfr_filter type
+bfr_filter proof closure
+bfr_filter_contract type
+bfr_filter_contract proof closure
+bfr_filter_forward type
+bfr_filter_forward proof closure
+bfr_filter_reverse type
+bfr_filter_reverse proof closure
+bfr_filter_scan type
+bfr_filter_scan proof closure
+bfr_filter_step type
+bfr_filter_step proof closure
+bfr_filter_tail type
+bfr_filter_tail proof closure
+bfr_filter_tail_forward type
+bfr_filter_tail_forward proof closure
+bfr_filter_tail_reverse type
+bfr_filter_tail_reverse proof closure
+bfr_filter_tail_step type
+bfr_filter_tail_step proof closure
+bfr_filter_take type
+bfr_filter_take proof closure
+bfr_floor type
+bfr_floor proof closure
+bfr_fraction type BClLoss BClOften BORepeat BUCoeff BUCount
+bfr_fraction proof closure BClLoss BClOften BORepeat BOThin BUCoeff BUCount
+bfr_grid type BClLoss BClOften BORepeat BUCoeff BUCount
+bfr_grid proof closure BClLoss BClOften BORepeat BOThin BUCoeff BUCount
+bfr_hit type
+bfr_hit proof closure
+bfr_last type
+bfr_last proof closure
+bfr_late_pair type
+bfr_late_pair proof closure
+bfr_loss type BClLoss BClOften BORepeat BUCoeff BUCount
+bfr_loss proof closure BClLoss BClOften BORepeat BOThin BUCoeff BUCount
+bfr_lower type
+bfr_lower proof closure
+bfr_model type BClLoss BClOften BOFades BORepeat BOThin BPfFew BPySteps BUBSD BUChain BUCoeff BUCount BUIndependent
+bfr_model proof closure BClLoss BClOften BOFades BORepeat BOThin BPfFew BPySteps BUBSD BUChain BUCoeff BUCount BUIndependent
+bfr_pair type
+bfr_pair proof closure
+bfr_power type
+bfr_power proof closure
+bfr_prime type BORepeat BUCoeff BUCount
+bfr_prime proof closure BORepeat BUCoeff BUCount
+bfr_result type BClLoss BClOften BOFades BORepeat BOThin BPfFew BPySteps BUBSD BUChain BUCoeff BUCount BUIndependent
+bfr_result proof closure BClLoss BClOften BOFades BORepeat BOThin BPfFew BPySteps BUBSD BUChain BUCoeff BUCount BUIndependent
+bfr_return type BClLoss BClOften BOFades BORepeat BOThin BPfFew BPySteps BUBSD BUChain BUCoeff BUCount BUIndependent
+bfr_return proof closure BClLoss BClOften BOFades BORepeat BOThin BPfFew BPySteps BUBSD BUChain BUCoeff BUCount BUIndependent
+bfr_small type
+bfr_small proof closure
+bfr_stage type
+bfr_stage proof closure
+bfr_stop type
+bfr_stop proof closure
+bfr_stop_cases type
+bfr_stop_cases proof closure
+bfr_stop_early type
+bfr_stop_early proof closure
+bfr_stop_end type
+bfr_stop_end proof closure
+bfr_stop_hit type
+bfr_stop_hit proof closure
+bfr_stride type
+bfr_stride proof closure
+bfr_tail_agree type
+bfr_tail_agree proof closure
+bfr_tail_trans type
+bfr_tail_trans proof closure
+bfr_tail_upgrade type
+bfr_tail_upgrade proof closure
+bfr_trans type
+bfr_trans proof closure

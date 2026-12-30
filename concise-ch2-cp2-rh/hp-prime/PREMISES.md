@@ -1,0 +1,33 @@
+# Prime walks and the observable action
+
+[The public theorem](HJReturn.lean#L21) starts at the same three binders as [polar_select](../polarization/RHPolarSelection.lean#L46) at `4fe8bb34e237fd70fa1e1bedb40c763a40bf5e69`. It takes a type, a binary relation and the conjunction of one positive entry with the two returns. At each unit, selection and the earlier characterization give the marked plane, origin, two tables and their evaluation laws. The proof constructs the result before recording it with `hs_member_rule`.
+
+## Where the questions come from
+
+The [original walk](../prime-selection/RHProbeWalk.lean#L25) transports two columns, starting at the identity. The earlier [observable action](../hp-observable/HOReturn.lean#L27) tests the same two faces on a repeated edge with a blank outer boundary. That edge and the choice to study repetitions of a single prime specify the comparison. Neither a preferred prime nor a global boundary condition follows from these results. No assumption about a zeta function, a zero set or a Hilbert space is supplied.
+
+| Required fact | How it is supplied |
+| --- | --- |
+| Frame, turn and prime | Frame completion applies to the live unit. The recovered turn exists. For every turn the first atom supplies $1+i$ of norm two. The conclusions then range over every prime and norm satisfying the existing tests. |
+| Trace at a prime | [Peel the walk](HJWalk.lean#L48), apply the probe law to both columns and [rebuild a walk](HJTrace.lean#L41) from every allowed set of rows. This argument uses the original seed and no eigenvalue hypothesis. |
+| Prime factors of a power | [Four local lemmas](HJDivision.lean#L18) reproduce the row arguments from the sibling `number-theory/CountGaussian.lean` under local names. Descent uses the recovered count and [Gaussian division](../RHDivision.lean#L52). A generator for a linear set gives divisibility of one factor. The sibling package is outside the import path. |
+| Common step and predecessor | [Move the unit into the cofactor](HJFactors.lean#L20), apply divisibility and then [cofactor cancellation](../RHCofactor.lean#L18). Equal prime classes have the same norm. [Strip or extend](HJStep.lean#L39) using the earlier [probe equivalence](../prime-selection/RHProbeStep.lean#L25) at that norm. |
+| Existence and agreement | [Induction](HJUnique.lean#L32) compares all four rows on any two walks to associates. Construction starts at the literal seed. Every representative of a positive power is attained. A trace is unique up to `SameRow`. |
+| Trace recurrence | The first column uses the [existing continuant](../RHContinuant.lean#L34). [Eliminate the other coordinate](HJEliminate.lean#L23) on the second column. [Combine both](HJRecurrence.lean#L37) and use uniqueness for the converse. The coefficient is measured by the prime walk. |
+| Zero pattern | The [two-step return](HJCycle.lean#L20) assumes a first trace zero for this implication. The norm is live. [Count induction](HJParity.lean#L19) separates the doubles from their successors. The actual zero hypothesis is discharged for each signed state in [hj_pattern](HJCompare.lean#L46). |
+| Independent spectral condition | The previously proved [ho_live](../hp-observable/HOEigen.lean#L90) applies to the scalar $p$ independently of primality. [hj_compare](HJCompare.lean#L22) compares the two equations at $d=ih$. It makes no choice of trace representative. |
+| Centered states and exclusion | [Halving](HJCenter.lean#L19) inverts the live double of the unit. Reality comes from the paired state. [hj_hit](HJWitness.lean#L34) constructs actual walks at $p$ and $p^2$ using [both columns](HJDouble.lean#L53). Agreement excludes any zero at that square. |
+| Visibility at the midpoint | [hj_sight](HJSight.lean#L21) applies [incidence_probe_iff](../incidence-line/RHIncidenceReturn.lean#L48) to the same $d$ and endpoint after the parity comparison. It transports the blank row to the literal origin in both directions. |
+| Closed realization | [hj_model](HJReturn.lean#L100) uses [polar_closed](../polarization/RHPolarSelection.lean#L111) and [polar_recover](../polarization/RHPolarSelection.lean#L34) to instantiate the general theorem. It exhibits the prime, both distinct states and the centering and walk witnesses. |
+
+## What the checks cover
+
+The [increment test](test_prime.py) accounts for every declaration in the general theorem. Of 3,587 declarations, 3,372 already occur in the observable ledger and 146 more in the incidence ledger. Another 28 are local results or definitions already accessible through the same imports, covering divisibility, rounding, descent, the continuant, the second column and reality under doubling. The test lists all 28 by name. The remaining 41 declarations belong to this package. The closed example is separate.
+
+The inherited rules total 82 host declarations, 14 project primitives and 13 additional generated recursors. The checker rejects any increase in the general proof.
+
+The new proof files have three imports from outside this package. [HJWalk](HJWalk.lean#L1) imports `RHProbeWalk`. [HJCompare](HJCompare.lean#L3) imports `HOReturn`. Only [HJSight](HJSight.lean#L2) imports `RHIncidenceReturn` for the final comparison. The [checker](check_prime.py) pins the 130 predecessor sources and reuses the checks for the 24 prepared local modules and the existing direct-cycle patch. Each fresh run recompiles the 130 sources and 16 new files. An independent kernel checks the transitive proof dependencies, the public input and a corrupted proof. The general proof is replayed separately from the example.
+
+The [recordings](../verification/hp-prime/kernel.json.gz) preserve the statements and dependencies shared with the incidence and observable ledgers. The [inventory](../verification/hp-prime/summary.json) identifies the inherited rules, direct users and affected groups. The [controls](test_prime.py) change inputs, witnesses, imports, dependencies and counts in memory. They check that the prime calculation, recurrence and parity proofs use no spectral classification or graph result and that the old action proof does not rely on the new arithmetic comparison. The numerical column checks supply no Lean premise.
+
+The [original prelude](../Directions.lean#L1) supplies the logical connectives, equality, quantification and witness elimination. Binding, reduction and kernel checking still rely on Lean. Native natural numbers occur in the closed field realization through `polar_closed`. Removing any inherited rule still requires an internal replacement and a replay with that supplier disabled.

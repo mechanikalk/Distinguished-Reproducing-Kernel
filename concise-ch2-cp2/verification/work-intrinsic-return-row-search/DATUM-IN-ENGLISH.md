@@ -1,5 +1,29 @@
 # The return datum in English
 
+## The short version
+
+> A state's relationships determine its rule of comparison. Applying that rule must return the same rule and a state that expresses it again, preserving the unit and every earlier answer.
+
+The target is to derive the geometry from this requirement. Two claims need separate proofs.
+
+* **Preservation.** If we know the rule and apply it, do all old answers survive exactly?
+* **Recovery.** Can we reconstruct the rule from the resulting relationships themselves? In particular, what makes the reconstruction unique?
+
+Merely carrying a copy of the old table forward would make the first claim easy. The second is the reason to study the reconstruction. The [original Lean condition](prior/ReturnSingleInput.lean#L8) remains fixed. It gives a precise mathematical target for the proposed wording. A new test for that condition only counts as a reformulation when both implications are proved, with any common hypotheses stated. It cannot supply a missing implication from the English principle.
+
+## What is closed for the formal datum?
+
+Start at either end.
+
+* **Start with the relation.** The solution produces two faces of one comparison rule. Both reconstruct themselves. A trial on the original points recovers the blank and the shared unit. Starting from the contacts of either face and using that unit selects exactly the same ordered pair, entry by entry.
+* **Start with the recorded solution.** Read just one fixed table, a trial on it and which contacts represent the original relation. [The reverse proof](fold/FoldClosure.lean#L74) recovers the formal datum without appealing to the assertion of recovery in the record. [A closed instance](fold/FoldClosure.lean#L108) proves that an admitted table and an actual output exist together.
+
+Here a *trial* checks the constant row, the blank, paired symmetries on a reference line, the ability to move points onto that line and a compatible interchange of directions. It makes no prediction about the answer. [Reconstruction](signed/SignedRebuild.lean#L24) checks the geometric relationships of the table and computes its entries. These checks give the words “the state's relationships determine the rule” precise mathematical content.
+
+There is one distinction about names. Giving a row two names away from the reference line can prevent the raw comparison procedure from returning any answer. [Lean verifies such an example](fold/FoldClosure.lean#L128). Using the distinct rows as points [preserves every input and output comparison on both faces](fold/FoldClosure.lean#L54). On that representation, [every finite sequence of full evaluations](fold/FoldHistory.lean#L71) preserves the answers and unit, and always allows a next evaluation. The theorem concerns the comparison rule. It does not require the realized history to grow at every step.
+
+The uniqueness here is the [equation and its two tables at the recovered unit](signed/SignedExactSelection.lean#L55). [Different underlying relations](signed/SignedPointReport.lean#L105) can realize that equation.
+
 ## Proposed wording
 
 > The relationships of a whole state express a rule of comparison. When applied to that state, the rule must return itself together with a state that expresses the same rule and permits it to be applied again. The original rule, the returned rule and the rule read from the successor must agree at every corresponding input, in the same unit. Each earlier comparison must keep its answer.
@@ -11,6 +35,41 @@ Exact agreement excludes a change of scale. Whether each usable state has a usab
 The [named Lean datum](prior/ReturnSingleInput.lean#L8) expresses specific conditions on a relation. It already implies the [row sentence](prior/ReturnRowInput.lean#L8). From that sentence the [earlier proof](../work-intrinsic-return-row-arithmetic/ReturnArithmeticNegation.lean#L412) recovers a simultaneous four-step motion on every nonblank row. At the unit its path is \(e\to i\to d\to j\to e\), where \(e+d=0\), \(d^2=e\) and \(i^2=d\). The half turn changes the points while preserving comparisons when applied to both inputs. Rescaling all answers by \(d\) would instead change the unit reading.
 
 The [audit of the earlier proofs](paths/README.md) traces both the half turn and the joint placements to the same row geometry. The paragraph at the top of this page is a proposed shorter principle. Deriving the relevant relational clauses from that wording is a separate question. A local premise in a proof about arbitrary tables can already be a theorem of the named datum.
+
+## What would it mean for the rule to reproduce its own relationships?
+
+Take any two answers \(x,y\) produced by the table, even if the original questions had nothing to do with one another. Can a **single** comparison, evaluated in its two orders, produce answers \(u,v\) that stand in the same relationship?
+
+There is now a [test stated entirely in terms of the one table](fold/FoldRecorded.lean#L31). Take any two live answers, or two blank answers. Require a paired symmetry of the table carrying \(x\) to \(u\) and \(y\) to \(v\). Such a symmetry must preserve every output exactly in both orders, throughout the table. The two movements can differ. They must act consistently on all comparisons.
+
+On a table passing the earlier whole comparison, this test is equivalent to the named datum on its contacts. The [shortest version proved here](fold/FoldEcho.lean#L75) only checks each live answer from the unit column paired with the unit. Passing the test recovers the two faces and [allows every inhabited finite record to grow](fold/FoldReproduce.lean#L79). The record includes the justification for reading the proof back.
+
+**What happens if exactly one answer is blank?** Reversing the inputs gives adjoint answers, so the two new answers are blank together or live together. A paired symmetry preserves blankness in each position. It cannot send a mixed pair to the two new answers. Yet [the same four comparisons still agree](fold/FoldReproduce.lean#L32). Evaluating \(x,y\) and \(u,v\) gives identical readings on either face, in either order. This holds for every output name and preserves the unit exactly.
+
+The pairwise statement allows reuse of inputs. The [finite storage theorem](fold/FoldRecorded.lean#L66) applies the same symmetry test to the fresh rows in an ordered store. The [record theorem](fold/FoldReproduce.lean#L79) gives such a store for any nonempty finite input. Whether a history must build it is a separate question.
+
+The distinction affects the English proposal. Reproducing comparisons can cover every answer pair. Demanding an actual symmetry between the two pairs in the mixed case would exclude the constructed solution. The [closed example](fold/FoldReproduce.lean#L108) verifies both statements together. The [iteration theorem](fold/FoldHistory.lean#L71) makes the recovery test precise for the formal datum. Reading the English wording more weakly, as preservation alone, omits the reconstruction test.
+
+## What preservation and growth can tell us
+
+Here is a [table with a fixed unit and strict growth](fold/FoldMatching.lean#L31). It illustrates why the word *determine* matters. Take one blank and pairs of points numbered \(0,1,2,\ldots\). The first point of pair 1 is the unit.
+
+| Question | Answer |
+| --- | --- |
+| One input is blank | The unit |
+| The inputs are the two different members of one pair | The blank |
+| Both inputs are the same member of pair \(n\) | The first point of pair \(n+1\) |
+| The inputs belong to different pairs | The unit |
+
+The blank is the only constant row. Every point has a distinct contact row. The table itself tells us to exchange the two members of pair 0. They are the only nonblank inputs that return the unit when compared with themselves. This motion fixes every possible answer, and moving both inputs leaves every comparison unchanged.
+
+From any nonempty finite record, add the answers to all questions about its points. A highest numbered pair present gives a new answer by self-comparison. If the record contains just the blank it gains the unit. Every earlier answer survives verbatim. This is the project's existing [finite expansion test](../work-intrinsic-return-energy/ReleaseReturn.lean#L23).
+
+Yet each nonblank point has exactly one contact, its partner. Two distinct rows can never share a positive contact. [Both the named Lean condition and whole comparison require such a shared contact](fold/FoldRetention.lean#L81). **This table is inadmissible.** [The proof rules out every candidate predecessor](fold/FoldHistory.lean#L96) under the existing reconstruction rule. The example shows how weaker tests can pass while admission fails. It gives no counterexample to closure for the formal datum.
+
+## What one column can check
+
+For the specific return procedure in Lean, [one column suffices for the evaluation step](fold/FoldColumn.lean#L111). There are still two global checks. An allowed substitution must preserve positive contacts, and the old table must be recoverable from that column using the paired movements. The proof establishes an equivalence for the return equation on arbitrary tables, including partial ones. It neither assumes nor derives the full geometric tests in this step.
 
 ## Where does the null case enter?
 
@@ -28,13 +87,27 @@ Yes, from [a different test on the same binary relation](signed/SignedExactExcha
 
 On the scalar line, [multiplication and its inverse](signed/standalone/Actions.lean#L193) need only a blank, a single placement for each live scalar and agreement in both orders. Contact may even be directed. To see why the blank is special, allow the identity to send it to a second point with the same directions. A blank has no outgoing contact to violate. Comparing with the identity forces the two points to coincide. [The proof for all points](signed/SignedExactMultiplication.lean#L24) also uses symmetry and exclusion of universal alignment. This proves multiplication before choosing either kernel. The [field extension](signed/SignedExactSquareGap.lean#L20) shows why the extra repeated movement still matters for the full solution.
 
+## Can one observable change supply several geometric conditions?
+
+Yes. Begin with a symmetry of collinearity. Suppose one pair of points touches on a common ray. The images still touch, but now lie on different rays. This single observation gives a contact on a ray, provides a second direction and, with the other movement tests, [recovers a motion taking the blank to the reference](fold/FoldCenter.lean#L78). It is important that the motion preserve collinearity everywhere. If it preserved every contact, alignment would remain unchanged too.
+
+The [equivalent test](fold/FoldTwice.lean#L124) also changes how we check the order of paired movements. Start at the reference or the blank. Applying \(H,A,H,A\) must give exactly the same final point as applying \(H,H,A,A\). This says that repeating a composition agrees with composing the repetitions. Lean derives agreement of the two orders from this test and the other conditions. The blank, symmetry of contact, turning onto the reference line and repeated access along it remain explicit.
+
 ## What if there is no supplied point outside the reference line?
 
 Keep all other [exchange requirements](signed/SignedExactLocal.lean#L22). The reference line cannot contain every point, and for any given point we can [settle whether it lies on that line](signed/SignedExactLocal.lean#L66). We can also [construct a candidate unit](signed/SignedExactMiddle.lean#L24). At every candidate obtained this way, [existence of the two tables](signed/SignedExactMiddle.lean#L73) is equivalent to producing an actual point outside the line.
 
+These local laws already [determine a scalar comparison](fold/FoldPairing.lean#L120) for every two points. Reversing the points takes its [adjoint](fold/FoldAdjoint.lean#L55). Comparing a point with itself gives a [squared length](fold/FoldAdjoint.lean#L87), which vanishes exactly at the blank.
+
+There is a [test for the second direction](fold/FoldOrthogonal.lean#L47) that only mentions entries in the original relation. Find two rows that both answer yes at one probe and give different answers at a second probe. Under the local laws this is equivalent to finding two nonzero points whose scalar comparison is zero. It describes relationships within a state. It leaves the question of growth from one state to the next open.
+
+At the [recovered unit](fold/FoldLevels.lean#L34), the compact face reports contact when the comparison equals minus one. The reciprocal face reports contact when it equals plus one. Both return the same scalar comparison for every pair of points, including the same [nonzero orthogonal pair](fold/FoldLevels.lean#L87).
+
 For all possible states together, a rule always producing such a point would [give excluded middle](signed/SignedExactDecision.lean#L55). Conversely, excluded middle would justify this rule. The proof [varies the carrier inside one model](paths/SELECTION.md#what-an-outside-point-supplies). It proves the equivalence without assuming either side. This result concerns the shorter exchange test. We still have a verified model and selection theorem for the named datum.
 
 There is also a [way to combine two requirements](signed/SignedExactQuiet.lean#L75). Exhibit a direction outside the reference line along which no point touches the reference. Together with the other movement conditions, this forces the existence of a contact between aligned points. The original exchange test produces just such a direction.
+
+An [equivalent way to combine them](fold/FoldZero.lean#L20) uses the reference comparison itself. Find a point other than the blank for which the comparison with the reference accepts zero and rejects the unit. The remaining movement and symmetry tests then give both the contact on the reference line and a point off it. The zero and unit tests here are statements about the original relation.
 
 ## Can a return supply the missing direction?
 
@@ -42,13 +115,46 @@ Yes, when it reproduces a particular comparison. Let the blank row of a table al
 
 The distinction matters even when each retained pair has exactly the original reading and the unit stays fixed. In a [restriction of one actual model](signed/SignedExactTableSlice.lean#L153), the rule that always supplies the missing direction from these weaker conditions would decide every proposition. The restriction can change which points are available. The result leaves open what more can follow from preserving all old points through a specified change of state.
 
+There is also a direct argument from [two entries of the reconstructed table](fold/FoldSparse.lean#L25). Fix a column and an answer. If the blank row gives that answer and the reference row does not, the direction used in reconstruction must be outside the reference line, with no contact to the reference along it. Otherwise the reconstruction would permit exchanging the two rows. The proof uses blankness and a placement test at that direction. At an actual return, [the unit column and the unit answer](fold/FoldSparse.lean#L48) already give this distinction.
+
 ## Can one table describe the datum?
 
 Yes, with precise tests. [One formulation](signed/SignedExactSingle.lean#L41) asks for a table whose contacts are the given relation and which has a constant unit row. Reconstruct the table from the contacts and the unit using the geometric test and lengths. Every answer must agree with its reconstruction. A name on the scalar axis must be distinguishable from every other name by its full row of answers. Together these conditions are equivalent to the named Lean datum.
 
+There is an [equivalent way to check the scalar names](signed/next/SignedExactScale.lean#L220). Keep the contact, constant row and reconstruction tests. Take one value from the unit column and use it to scale every scalar. Can each output come from only one input? If so, the [zero-displacement test](signed/next/SignedExactScale.lean#L189) returns every input with its original name. The converse also holds. This checks the action on all scalars at one position. The [record](signed/next/SignedExactScale.lean#L241) recovers the test and the datum together, and the [constructed example](signed/next/SignedExactScale.lean#L283) requires no outside hypothesis.
+
 [A second formulation](signed/SignedExactSingle.lean#L93) computes the other face from one table and tests whole comparisons and reflected columns. It permits a change of names. The [proof guide](paths/SELECTION.md#recovery-from-a-single-table) states what must survive that change. In both formulations the return test does more than compare two copies of an arbitrary table for equality.
 
+## How much of the unit must return?
+
+The [one-entry criterion](fold/FoldUnit.lean#L51) starts with a table whose contacts give the relation and whose constant row returns the unit. Multiplying by that unit must return each scalar under its own name. The last check asks the geometric reconstruction for the unit at the blank compared with itself.
+
+If that single answer is produced, the [reconstructed table](fold/FoldUnit.lean#L21) is a face of the selected pair. Repeating the reconstruction preserves the entire reconstructed table. The test still uses the chart inside the reconstruction. The original candidate could have errors elsewhere.
+
+For the [arithmetic restrictions](fold/README.md), the old unit is present and multiplying by it preserves the input. Reconstructing that same unit from the restricted geometry is equivalent to producing a proof accepted by the arithmetic checker. It remains open whether the truth of every closed supported sentence suffices to reconstruct the unit.
+
 ## Which equation is selected?
+
+The [earlier scale relation](../work-intrinsic-return-complex-states/ReturnComplexStep.lean#L53) can be written as
+
+\[
+\boxed{a=b(1+x)^3.}
+\]
+
+Here \(x\) is a scalar comparison. The source calls the input \(a\) and the output \(b\). In this display the input is \(b\) and the output is \(a\). Put \(h=h(u,v)\), the recovered pairing of the two points. In coordinates \(h=u_1\overline{v_1}+u_2\overline{v_2}\).
+
+| Reading | Set | Solve for | Result |
+|---|---|---|---|
+| Compact | \(x=h,\ b=1\) | \(a\) | \(K(u,v)=(1+h)^3\) |
+| Hyperbolic | \(x=-h,\ a=1\) | \(b\) | \(L(u,v)=1/(1-h)^3\) when \(h\ne 1\) |
+
+The [two readings](../work-intrinsic-return-complex-states/ReturnComplexRead.lean#L109) reverse the direction and the sign of the pairing together. For \(h=1/2\), the compact reading is \(27/8\). The reverse equation is \(1=b/8\), giving \(8\). Both readings give \(1\) at \(h=0\). At \(h=1\) the [reverse equation has no solution](../work-intrinsic-return-complex-states/ReturnComplexOrient.lean#L48). The [full algebraic table](../work-intrinsic-return-row-arithmetic/ReturnArithmeticCubic.lean#L47) uses the blank row there. The open ball avoids this case.
+
+The factor \(b\) is an input. Once the value for \(b=1\) is known, multiplying it by \(b\) determines the action for that input. Multiplying the entire kernel by a free constant would change its unit reading. The [simultaneous test](signed/SignedExactPowers.lean#L156) fixes the two scales and two exponents together.
+
+On the original rows, the [same equation](signed/next/SignedExactSentence.lean#L143) gives both readings. At zero displacement it [preserves the entire contact row](signed/next/SignedExactScale.lean#L21). Once one nonempty scale action distinguishes all scalar inputs, [every displacement away from the pole](signed/next/SignedExactScale.lean#L118) gives a unique input for each scalar output.
+
+The [restart argument](paths/DATUM.md#returning-from-either-face) explains how either face recovers the same unit and ordered readings.
 
 At a fixed admissible unit the [earlier uniqueness theorem](../work-intrinsic-return-row-area/RowAreaResults.lean#L42) supplies one ordered pair of readings satisfying the observation rule. The [calculation](../work-intrinsic-return-row-area/RowAreaResults.lean#L64) identifies the two faces as \((1+h(x,y))^3\) and the reciprocal of \((1-h(x,y))^3\) with the blank convention at zero. The [audit](paths/SELECTION.md) separates this result from the open question of whether the shorter principle above determines the observation rule. The identification of either face with an external realization is unnecessary for equation selection.
 
@@ -67,6 +173,10 @@ The [joint test](signed/SignedExactPowers.lean#L156) lets the two scale factors 
 The [geometry theorem](signed/SignedExactGeometry.lean#L158) uses the named Lean datum alone. Two points give a quadrance and a complementary spread precisely when both diagonal comparisons are nonzero. Two spanning pairs give a line spread when their two diagonal determinants are nonzero. Each answer has one name on the recovered scalar axis. The [same two tables](signed/SignedExactGeometry.lean#L93) force the same unit, the same origin and the same answers wherever they are defined.
 
 For example, the [constructed model](signed/SignedExactGeometry.lean#L218) has a point at the unit boundary where the compact comparison can be normalized and the other comparison cannot. The [open ball](signed/SignedExactGeometry.lean#L139) is the largest region closed under the specified contractions where the reciprocal table avoids poles on every pair. Inside it the reciprocal works in both multiplication orders.
+
+## When the sentence is the datum itself
+
+The [existence proof](../work-intrinsic-return-one-contact/ReturnSingleLiteral.lean#L62) gives a relation satisfying the formal datum. On a particular solution we can also [recover the condition on that very relation](paths/DATUM.md). The geometry gives a solution at a unit. The recorded distinction between scalar names says that no other name has the same contact row as a point on that axis. [Together these facts imply the original datum](signed/SignedExactSelection.lean#L23). Neither requires a general theorem about searching for arithmetic proofs.
 
 ## Recording the recovery rule
 
@@ -149,6 +259,14 @@ For ordinary nondegenerate coordinate charts with contact \(h(x,y)=1\), dimensio
 For the proposed shorter principle, it remains to justify the two-sided unit row and column, the scope of multiplication as a relation on answers, and the joint geometric conditions. The [test of multiplication](signed/standalone/Exact.lean#L390) makes the consistency issue precise. Even though the identity movement always retains each answer, multiplying by the unit must also produce no conflicting answers. Ordinary equality under a single chosen map alone supplies no such guarantee. The [stronger constructive test](signed/SignedUnitTrial.lean#L24) asks for an actual failed directional comparison. Excluding universal alignment does not in general provide such a witness constructively.
 
 ## When consistency forces growth
+
+There is a precise sense in which adding relationships can supply the missing direction. Keep the local laws above. For any finite record, retain every old point and all its old relationships. For each old point \(x\), include a point \(y\) with exactly the same answers as \(x\) at **every probe on the reference line**. Also include a probe \(u\) that touches \(y\) and touches no old point.
+
+Lean proves that the [possibility of this extension together with the local laws](fold/FoldBatch.lean#L117) is equivalent to the named datum. To see why the extension recovers a second direction, start with just the reference point. A probe on its line already touches it, so the new point shares that contact. The new probe distinguishes the two. This gives the two-row test above.
+
+Going the other way, the [two recovered tables](fold/FoldBatch.lean#L77) allow one finite record to contain every answer from both tables on the old pairs, together with the new points and probes. The new probes miss even those answers. Each new point reproduces the corresponding old point’s scalar comparisons exactly on both faces, in either order. Agreement at every possible probe would contradict the new contact.
+
+This distinction matters for evolution. [Repeatedly adding all compact answers](fold/FoldGrowth.lean#L107) to a particular initial record gives strict growth at every step, yet every stage stays on the reference line. Storing the [ordered comparisons](fold/FoldStore.lean#L103) of even two pairs requires leaving that line. It remains open why an actual history must perform the stronger operation.
 
 The [joint result](signed/SignedExactSingle.lean#L127) derives the four-step motion, the six placements, the temperature responses and the possibility of enlarging every nonempty finite batch on one presentation of the named datum. It requires no previously given history.
 

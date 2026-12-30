@@ -1,0 +1,1508 @@
+% Standalone source. Compile twice with pdfLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,allcolors=MidnightBlue,bookmarksnumbered=true]{hyperref}
+\urlstyle{same}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\author{Karl J. Kreder III}
+\date{}
+\newcommand{\CH}{\mathbb C\mathrm H^2}
+\newcommand{\CP}{\mathbb C\mathrm P^2}
+\newcommand{\V}{\mathcal V}
+\newcommand{\inv}{\operatorname{inv}_0}
+\newcommand{\Read}{\mathcal R}
+\DeclareMathOperator{\SL}{SL}
+% Appendices A and B close Part I. Resume the main numbering in Part II.
+\newcounter{lastmainsection}
+\newenvironment{internalappendices}{%
+  \setcounter{lastmainsection}{\value{section}}%
+  \setcounter{section}{0}%
+  \renewcommand{\thesection}{\Alph{section}}%
+  \renewcommand{\theHsection}{internal.\Alph{section}}%
+  \crefalias{section}{appendix}%
+  \crefalias{subsection}{subappendix}%
+}{%
+  \setcounter{section}{\value{lastmainsection}}%
+}
+\title{Selection of the compact dual pair
+\texorpdfstring{$\CH$ and $\CP$}{CH2 and CP2}\\[3pt]
+\large From a contact relation to two cubic kernels}
+\hypersetup{pdftitle={Selection of the compact dual pair CH2 and CP2},
+ pdfauthor={Karl J. Kreder III}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We ask how much of a Hermitian plane can be recovered from the single
+level set \(h(x,y)=1\). We give two return identities for a binary relation
+with at least one contact. After identification of equal rows, the
+relations satisfying them are precisely the unit-contact relations
+of positive-definite Hermitian planes over \(E(i)\), where \(E\) is
+an ordered field in which every positive element has a square root.
+Before choosing coordinates we identify, for each live point on a
+unit axis, the unique comparison that returns the original relation.
+A further observation of ordered pairs determines a unique normalized
+response. Its two readings are \((1+h)^3\) and \((1-h)^{-3}\), with a
+specified value at the singular locus. The exponent comes from reading
+a rank-one perturbation twice by oriented area. We determine which
+distinctions between complementary rows survive passage from the
+action on one direction to its determinant. The relational
+selection and recovery theorems have been proved in Lean. The final
+part compares classical models and gives the complex geometric and
+analytic interpretation.
+\end{abstract}
+
+\part{Reconstruction and selection}\label{part:internal}
+\section{Introduction}
+A unit contact with \(y\) is a particularly sparse measurement of a
+vector \(x\). It answers a single question, whether \(h(x,y)=1\).
+Suppose we know only the list of affirmative answers for each \(x\).
+When can we recover the axes, the scalar arithmetic and the pairing
+that explain these lists? A second problem arises even when the pairing is
+known. For every positive integer \(m\) the zero set of
+\((1+h)^m\) is the same. Reading back a zero set cannot distinguish
+the cubic from the linear kernel. We shall specify a comparison of
+ordered pairs that does distinguish them.
+
+We start with a relation on a set, without lines or transformations.
+One return identity transports an ordered pair to a pair ending at a
+blank. The other reproduces the readings on an axis simultaneously for
+an entire family of comparison tables. Simultaneity will be essential
+to the proof of commutativity.
+
+\begin{theorem}[Reconstruction]\label{th:plane}
+Let \(Q\subseteq X\times X\) satisfy \(Q(a,b)\) for some \(a,b\).
+Then \(Q\) satisfies
+\eqref{eq:P} and \eqref{eq:S} if and only if there are an ordered
+field \(E\) in which every positive element is a square, a field
+\(F=E(i)\), \(i^2=-1\), and a surjection \(\pi:X\to F^2\) such that
+\[
+ Q(x,y)\quad\Longleftrightarrow\quad
+ h(\pi x,\pi y)=1,\qquad h(u,v)=u_1\bar v_1+u_2\bar v_2 .
+\]
+Here \(\overline{a+ib}=a-ib\) for \(a,b\in E\).
+The fibres of \(\pi\) are exactly the classes of equal rows.
+Every self-contact can be used as the first unit vector.
+\end{theorem}
+
+The second theorem concerns a specified observation defined entirely
+in terms of \(Q\) in \cref{sec:observation}. Write \(\inv(a)=1/a\)
+for \(a\ne0\) and \(\inv(0)=0\). We identify a scalar \(a\) with
+the point \(ae\) on the chosen unit axis.
+
+\begin{theorem}[Selection]\label{th:cubic}
+Under the return identities and the nonemptiness hypothesis, the
+observation at each unit \(e\) admits exactly one ordered pair of
+output tables, up to equality of rows. In the coordinates of
+\cref{th:plane} it is
+\begin{equation}\label{eq:pair}
+ K(x,y)=(1+h(x,y))^3,\qquad L(x,y)=\inv\big((1-h(x,y))^3\big).
+\end{equation}
+In particular \(Q(x,y)\) is equivalent to \(L(x,y)=0\). Repeating the
+observation at \(e\) on this recovered relation gives the same tables.
+\end{theorem}
+
+Part~\ref{part:internal} works with the relation and its rows.
+The proof of \cref{th:plane} constructs coordinates from the two
+identities, then verifies both identities in every such plane.
+The comparison that returns \(Q\) is already unique before addition
+has been constructed (\cref{prop:return}). In coordinates it acts
+by the reciprocal of the input. A different comparison arises when
+two complementary rows are read at a common column. In
+\cref{sec:directions} we show that its multiplier is the ratio of
+the transverse responses of the two signed changes. The ratio of
+their determinants is its cube and can lose information.
+\Cref{sec:formal,sec:rigidity} give the verification details and
+two further tests of the exponent.
+Part~\ref{part:external} compares the resulting planes with classical
+models and identifies the kernels in complex coordinates.
+
+\section{The two return identities}\label{sec:datum}
+A row of a relation \(Q\subset X\times X\) is the set
+\(Q_x=\{t:Q(x,t)\}\). Write \(x\sim y\) for \(Q_x=Q_y\).
+A \emph{blank} has empty row, a \emph{live} point has nonempty row,
+and a \emph{unit} is a point \(e\) with \(Q(e,e)\). Define
+\begin{equation}\label{eq:axis}
+ A_k=\{x:x\sim k\ \text{or}\ Q_x\cap Q_k=\varnothing\},
+ \qquad x\equiv_k y\ \Longleftrightarrow\
+ Q_x\cap A_k=Q_y\cap A_k .
+\end{equation}
+We say \(x\) is silent on \(A_k\) if \(Q_x\cap A_k=\varnothing\),
+and active there otherwise. A blank \(o\) satisfies \(A_o=X\).
+For now the term axis denotes just the set in \eqref{eq:axis}.
+
+\subsection{Simultaneous projection}
+Choose a unit \(e\), a live \(f\) silent on \(A_e\), and a point \(k\)
+active on \(A_e\). The following data permit a single projection
+\[
+ (r,s)\longrightarrow(a,b)\qquad\text{if}\qquad
+ r\equiv_f s,\quad a,b\in A_e,\quad r\equiv_k a,\quad s\equiv_k b .
+\]
+Let \(\simeq\) be the equivalence relation on ordered pairs generated by
+these projections as \(e,f,k\) vary over all admissible triples.
+Two pairs are equivalent exactly when every predicate invariant
+under every projection takes the same truth value on them. For the
+reverse direction, use the predicate of being reachable from the
+first pair by a finite zigzag.
+
+The first identity is required for every \(x,k,t\).
+\begin{equation*}\tag{P}\label{eq:P}
+ Q(k,t)\quad\Longleftrightarrow\quad
+ \exists\,o,d,z\quad Q_o=\varnothing,\quad
+ (x,k)\simeq(d,o)\simeq(x,z),\quad Q(t,z).
+\end{equation*}
+In particular the last entry has its arguments in reverse order.
+
+\subsection{Returning a family of rows}
+For any relation \(R\), compute \(A_k(R)\) from \(R\) itself and put
+\[
+ \mathcal V_k(R)=\{R_x:x\in A_k(R)\}.
+\]
+Let \(\V=\V(Q)\) consist of the relations \(R\) for which, for every
+\(k\), both \(\V_k(R)=\V_k(Q)\) and
+\(\V_k(R^{\mathsf t})=\V_k(Q^{\mathsf t})\). These are collections of
+\emph{whole} rows. Define the product relative to \(Q\) by
+\[
+ (R\star S)(x,y)\quad\Longleftrightarrow\quad
+ \exists j\quad R_x=Q_j,\quad S(j,y).
+\]
+For each unit \(e\) and each \(x\in A_e\) require
+\begin{equation*}\tag{S}\label{eq:S}
+ \exists T\in\V\cup\{\varnothing\}\quad
+ \forall S\in\V\quad\forall a\in A_e\qquad
+ S(x,a)\ \Longleftrightarrow\ (T\star(S\star T))(e,a).
+\end{equation*}
+The same \(T\) works for every \(S\) and every column on this axis.
+These two identities and \(Q\ne\varnothing\) are the full hypotheses
+on the relation. Nonemptiness is essential. If \(Q=\varnothing\),
+the two sides of \eqref{eq:P} are always false and \eqref{eq:S}
+has no units to test.
+
+\section{From contacts to axes}\label{sec:axes}
+\begin{lemma}\label{lem:cancel}
+There is a blank. The relation \(Q\) is symmetric, and
+\((x,y)\simeq(x,z)\) implies \(y\sim z\). The analogous cancellation
+holds in the other slot.
+\end{lemma}
+\begin{proof}
+Any contact supplies a blank by \eqref{eq:P}. If
+\((x,y)\simeq(x,z)\), a witness to \eqref{eq:P} for \(Q(y,t)\)
+also serves for \(Q(z,t)\), by adjoining one link at the start.
+Interchange \(y,z\) for the converse. Projections allow the two
+slots to be interchanged throughout.
+
+Suppose \(Q(a,b)\). Using \(x=a\) gives
+\((a,a)\simeq(d,o)\simeq(a,c)\) and \(Q(b,c)\), whence
+\(a\sim c\). Apply \eqref{eq:P} again, this time to \(Q(b,c)\)
+with \(x=b\). We obtain \((b,b)\simeq(d',o')\simeq(b,u)\)
+and \(Q(c,u)\). Thus \(Q(a,u)\), and the last zigzag proves
+\(Q(b,a)\) by the reverse implication in \eqref{eq:P}.
+\end{proof}
+
+\paragraph{Passage to rows.}
+Write \(\pi_0:X\to X/{\sim}\) for the quotient. Symmetry makes
+\(Q\) independent of representatives in both slots. Its rows on
+\(X\) are inverse images of rows on the quotient. Inverse image
+under a surjection preserves and reflects equality, inclusion and
+disjointness. Thus axes, directional agreement and each elementary
+projection depend only on the classes of their arguments. Every
+positive-length zigzag on the quotient lifts with prescribed names
+at the two ends, by choosing representatives at the intermediate
+vertices. A length-zero zigzag already identifies the two pairs of
+classes. This proves cancellation on the quotient. The witnesses
+provided by the forward implication of \eqref{eq:P} descend simply
+by applying \(\pi_0\).
+
+Every column of \(R\in\V\) occurs in \(Q\), and conversely, since
+each index lies on its own axis. Two row indices therefore agree on
+all \(R\)-columns exactly when they agree on all \(Q\)-columns.
+The same argument with rows gives equality of column classes.
+Thus \(R\) descends in both arguments. Conversely every comparison
+table on the quotient lifts by inverse image to one on \(X\).
+For the product, equality of whole rows can be tested after
+passing to classes, and a matching index on the quotient has a
+representative. This proves the same assertion for the iterated
+product in \eqref{eq:S}, including the empty choice of \(T\).
+We may therefore use \eqref{eq:S} on the quotient. From now on
+the points are rows and the blank is \(0\).
+
+Call \(A_e\) a \emph{covering axis} if \(e\) is a unit and some live
+\(f\) is silent on \(A_e\).
+\begin{lemma}\label{lem:cover}
+Every nonzero point belongs to a covering axis. If \(k\) is active on
+a covering axis \(A_e\), then \(\equiv_k\) separates its points.
+No two distinct points of \(A_e\) have a common contact.
+\end{lemma}
+\begin{proof}
+For \(y\ne0\), \eqref{eq:P} gives a zigzag from \((0,y)\) to
+\((d,0)\). At the first edge, if \((0,y)\) is the target then \(y\)
+already belongs to the covering axis of that projection. If it is
+the source and \((a,b)\) the target, \((0,b)\) is also a permissible
+target. Cancellation gives \(y=b\).
+
+For \(a,b\in A_e\) with \(a\equiv_k b\), the projection
+\((a,a)\to(a,b)\) gives \(a=b\). Finally, if \(a,b\) contact \(t\),
+then \(a\equiv_t b\). Indeed the only point of \(A_t\) contacted by
+either is \(t\), by symmetry and \eqref{eq:axis}. The point \(t\)
+is active on \(A_e\), so separation applies.
+\end{proof}
+
+\subsection{The group of comparisons}
+Each \(R\in\V\) determines permutations \(g,g^*\) of the rows by
+\begin{equation}\label{eq:adj}
+ R(x,y)\ \Longleftrightarrow\ Q(gx,y)\
+ \Longleftrightarrow\ Q(x,g^*y).
+\end{equation}
+Indeed the whole rows and columns each run through those of \(Q\)
+and distinguish the same points. Both permutations fix \(0\), since the unique blank row and
+column of \(Q\) are indexed by \(0\) and the permutations are onto.
+Since \(R\) and \(Q\) have the same collections of columns,
+the existence of a common contact for two rows is the same in both
+relations. Hence \(A_k(R)=A_k(Q)\), and equality of the views
+gives \(g(A_k)=A_k\) for every \(k\). Likewise \(g^*\) preserves
+each axis. Conversely any such pair of permutations in
+\eqref{eq:adj} defines a member of \(\V\), by the same argument.
+The identity corresponds to \(Q\). Applying \eqref{eq:adj} twice
+gives \((g_1g_2)^*=g_2^*g_1^*\), and substitution gives
+\((g^{-1})^*=(g^*)^{-1}\). Symmetry of \(Q\) gives \(g^{**}=g\).
+Thus the permutations form a group \(G\) under composition. If
+\(R,S\) correspond to \(g,s\), then \(R\star S\) corresponds
+to \(sg\), since row \(x\) of \(R\) names \(gx\) in \(Q\).
+
+\begin{lemma}\label{lem:group}
+The nonzero parts of the covering axes partition the nonzero points.
+On each such part \(G\) acts freely and transitively. The group is
+abelian and each element has a square root in \(G\).
+\end{lemma}
+\begin{proof}
+Take \(0\ne x\in A_e\) on a covering axis. Since \(e\) is active
+there, \(x\) cannot agree with \(0\) on that axis. In \eqref{eq:S}
+take \(S=Q\). The empty choice is impossible, and the permutation
+\(t\) for \(T\) satisfies \(x=t^2e\) by separation. Thus the action
+is transitive. Since every axis is preserved and \(x\in A_y\)
+is symmetric in \(x,y\), we have
+\[
+ y\in A_x\ \Longleftrightarrow\ t^2e\in A_y\
+ \Longleftrightarrow\ e\in A_y\ \Longleftrightarrow\ y\in A_e.
+\]
+This proves the partition.
+
+Suppose \(ge=e\). If \(Q(e,y)\), then \(y,g^*y\) are on the same
+axis and both contact \(e\), so \(g^*y=y\). Every \(x\notin A_e\)
+has a common contact \(y\) with \(e\) by \eqref{eq:axis}. Then
+\(Q(gx,y)\), and \(gx,x\in A_x\) force \(gx=x\). In particular
+\(g\) fixes the live silent witness, since every nonzero point on
+\(A_e\) is active there. The same argument starts from any fixed
+nonzero point. Starting from the witness therefore fixes the
+remaining nonzero points on \(A_e\).
+
+Keep the same \(t\) supplied for \(x\). For every \(s\in G\),
+\eqref{eq:S} gives \(st^2e\equiv_e tste\). Both points belong to
+\(A_e\), so separation gives \(st^2e=tste\). Freeness yields \(st=ts\). Every \(g\in G\)
+satisfies \(ge=t^2e\) for some such \(t\), so \(g=t^2\) is central.
+\end{proof}
+
+\subsection{A single contact determines a comparison}
+Fix a unit \(e\) and a nonzero \(x\in A_e\). By \cref{lem:group}
+every such \(A_e\) is a covering axis. Write \(U\) for any witness
+to \eqref{eq:S} at \(x\), and \(u\in G\) for its permutation.
+The proof of \cref{lem:group} gives \(u^2e=x\). We now let the middle
+test vary, keeping the witness fixed.
+
+\begin{proposition}[The test returning the original relation]\label{prop:return}
+The map \(\mathcal P_U:S\mapsto U\star(S\star U)\) permutes \(\V\).
+Its unique preimage \(T\) of \(Q\) is independent of \(U\). For each
+\(S\in\V\) one has
+\begin{equation}\label{eq:return}
+ \mathcal P_U(S)=Q\quad\Longleftrightarrow\quad S(x,e).
+\end{equation}
+More generally, let \(v\ne0\) and put \(w=u^2v\). The comparison
+\(T\) is the unique one whose row at \(w\) agrees with \(Q_v\).
+Even a single common entry of these two rows suffices.
+\end{proposition}
+\begin{proof}
+First, if \(R\in\V\) and \(R(v,a),Q(v,a)\) both hold, the
+permutation \(r\) of \(R\) sends \(v\) to a point on the same
+axis contacting \(a\). Thus \(rv=v\) by \cref{lem:cover}, and
+freeness gives \(R=Q\).
+
+By commutativity the permutation of \(\mathcal P_U(S)\) is
+\(s u^2\), where \(s\) is that of \(S\). Multiplication by \(u^2\)
+is a bijection of \(G\), and for every column \(a\)
+\begin{equation}\label{eq:transportall}
+ \mathcal P_U(S)(v,a)\quad\Longleftrightarrow\quad S(u^2v,a).
+\end{equation}
+Hence any common entry of \(S_w\) and \(Q_v\) gives
+\(\mathcal P_U(S)=Q\). Conversely this identity gives equality of
+the whole rows, which are nonempty. Taking \(v=a=e\) proves
+\eqref{eq:return}. Its right side is independent of the witness.
+\end{proof}
+
+The nonzero restriction is sharp. At \(v=0\) every comparison has
+the same empty row. The quantifier over all \(S\) in \eqref{eq:S}
+ensures that the unique test in \cref{prop:return} is included.
+It also includes the tests returning every other member of \(\V\).
+
+\subsection{Perpendicular axes}
+Henceforth an axis means \(A_k\) for \(k\ne0\). On any axis a row
+has at most one contact by \cref{lem:cover}. If one nonzero point of
+an axis is active on another, all its nonzero points are active there
+by \eqref{eq:adj} and transitivity. Thus silence between axes is mutual.
+
+\begin{lemma}\label{lem:polar}
+For each axis there is precisely one axis perpendicular to it, in the
+sense that no contact joins the two. For \(k\ne0\) and \(k\) active
+on \(A_e\), each \(x\) has a unique \(a\in A_e\) with \(x\equiv_k a\).
+\end{lemma}
+\begin{proof}
+Existence follows from the covering property. If nonzero \(x,y\)
+on different axes are both silent on \(A_f\), they share a contact
+\(t\) by \eqref{eq:axis}. Project \((x,y)\) onto the axis of \(x\)
+using the silent direction \(f\) and the active direction \(t\).
+The target \((x,x)\) is admissible, contradicting cancellation.
+For the last assertion, a silent reading is represented by \(0\).
+Otherwise the unique contact of \(x\) on \(A_k\) is itself active
+on \(A_e\) and so has a contact there. Uniqueness is separation.
+\end{proof}
+
+\section{The field and the pairing}\label{sec:field}
+Adjoin \(0\) to the group \(G\), with \(0x=0\) and \(0^*=0\), and
+write \(F=G\cup\{0\}\). At this stage \(F\) has multiplication only.
+Define \(h(x,0)=0\). For \(y\ne0\) put
+\[
+ h(x,y)=
+ \begin{cases}
+ 0 &\text{if \(x\) is silent on \(A_y\)},\\
+ c &\text{if \(c\in G\) and \(Q(c^{-1}x,y)\)} .
+ \end{cases}
+\]
+This is well defined since \((c^{-1})^*y\) runs once through the
+nonzero points of \(A_y\), of which at most one contacts \(x\).
+For \(h(x,y)=a\ne0\), the test \(Q(a^{-1}x,y)\) is unchanged
+when \(x,a\) are replaced by \(cx,ca\), \(c\ne0\).
+By \eqref{eq:adj} and symmetry it is also equivalent to
+\(Q((a^*)^{-1}y,x)\). The zero cases follow from mutual silence
+and the blank row. Thus
+\begin{align}
+ h(cx,y)&=c\,h(x,y),& h(y,x)&=h(x,y)^*,\label{eq:mult}\\
+ Q(x,y)&\ \Longleftrightarrow\ h(x,y)=1,&
+ x\equiv_k y&\ \Longleftrightarrow\ h(x,k)=h(y,k)\quad(k\ne0).
+ \label{eq:kread}
+\end{align}
+In particular a unit has squared length \(1\), and a nonzero point
+has nonzero squared length, since it is a multiple of a unit.
+For each unit \(e\), \(h(x,y)e\) is the unique \(z\in A_e\) such that
+\(R(y,x)\Longleftrightarrow R(e,z)\) for all \(R\in\V\).
+Indeed the two tests are \(c h(y,x)=1\) and \(c h(e,z)=1\)
+for each \(c\in G\). A nonzero value is detected by precisely its
+inverse, and zero by none. Thus \(h(e,z)=h(y,x)\), as required.
+
+\subsection{A grid on the rows}
+Fix any unit \(e\) and a unit \(f\) on its perpendicular axis.
+The map
+\[
+ x\longmapsto (h(x,e),h(x,f))
+\]
+is a bijection onto \(F^2\). Indeed \(ae\) and \(bf\) realize
+\((a,0)\) and \((0,b)\). If \(a,b\ne0\), the unique contacts of
+\(ae,bf\) on their respective axes are on distinct axes, hence have
+a common contact \(x\). This gives the two desired readings.
+If \(x,y\) have the same readings, project \((x,y)\) onto
+\((ae,ae)\) using the silent direction \(f\) and the active direction
+\(e\). The pair \((x,x)\) has the same projection, so \(y=x\).
+Write \(X(a,b)\) for the resulting point. By \eqref{eq:mult},
+\(cX(a,b)=X(ca,cb)\).
+
+Choose \(k\) contacting both \(e\) and \(f\), and set
+\begin{equation}\label{eq:add}
+ a+b=h(X(a,b),k).
+\end{equation}
+Here \(a+0=0+a=a\). The following argument explains why this
+definition is associative.
+
+\begin{lemma}\label{lem:translation}
+For fixed \(b\) the map \(p_b(a)=a+b\) satisfies
+\begin{equation}\label{eq:parallel}
+ (ae,ce)\simeq(p_b(a)e,p_b(c)e)\qquad(a,c\in F).
+\end{equation}
+A map with this property is determined by its value at \(0\).
+\end{lemma}
+\begin{proof}
+The pair \(X(a,b),X(c,b)\) has a common reading on \(A_f\).
+Project this original pair twice onto \(A_e\), once with test \(e\)
+and once with test \(k\).
+The outputs are the two sides of \eqref{eq:parallel}. For uniqueness,
+put \(c=0\) and cancel the common second output.
+\end{proof}
+
+The composite \(p_d\circ p_b\) also satisfies \eqref{eq:parallel}
+and takes \(0\) to \(b+d\). Hence it is \(p_{b+d}\), proving
+associativity. The axis perpendicular to \(A_k\) differs from both
+coordinate axes. A unit on it therefore has both coordinates nonzero.
+Scaling this unit gives, for each \(a\), a point \(X(a,b)\) with
+\(a+b=0\). Thus every element has a right inverse. Associativity
+gives two-sided inverses, since \(a+b=b+c=0\) implies \(a=c\).
+
+Equation \eqref{eq:mult} implies \(c(a+b)=ca+cb\). Multiplication
+is commutative, so expansion of \((1+1)(a+b)\) in the two orders gives
+\[
+ a+b+a+b=a+a+b+b.
+\]
+Cancellation shows \(b+a=a+b\). We have constructed a field.
+
+\subsection{Linearity in every direction}
+For \(y\ne0\) write \(r=h(e,y)\), \(s=h(f,y)\). If \(r\ne0\),
+projecting the same pair as in \cref{lem:translation} along \(y\)
+shows that
+\[
+ a\longmapsto r^{-1}h(X(a,b),y)
+\]
+satisfies \eqref{eq:parallel}. Its value at \(0\) is \(r^{-1}sb\),
+so it is \(p_{r^{-1}sb}\). If \(r=0\), then \(A_y=A_f\), and the
+reading agrees with that of \(bf\), so it equals \(bs\). In either case
+\[
+ h(X(a,b),y)=ar+bs .
+\]
+Taking \(y=X(c,d)\) yields
+\begin{equation}\label{eq:hermitian}
+ h(X(a,b),X(c,d))=ac^*+bd^* .
+\end{equation}
+In particular \(k=X(1,1)\) is uniquely determined. Applying conjugate symmetry
+to \(X(c,d),X(1,1)\) proves \((c+d)^*=c^*+d^*\).
+Thus the involution is a field automorphism and the form is Hermitian.
+
+\subsection{The ordered real part}
+Anisotropy at \(X(1,1)\) gives \(2\ne0\). By \cref{lem:group} choose
+\(i^2=-1\). If \(i^*=i\), then \(X(i,1)\) is isotropic.
+Thus \(i^*=-i\). For the fixed field \(E\) we have \(F=E(i)\), by
+the decomposition
+\[
+ u=\frac{u+u^*}{2}+i\,\frac{u-u^*}{2i}.
+\]
+Every \(a\in E^\times\) has a square root \(v\in F\).
+Since \(v^*=\pm v\), either \(a\) or \(-a\) is a square in \(E\).
+In the negative case \(v/i\in E\) and \((v/i)^2=-a\).
+Both signs cannot be squares, since their square roots would
+give a nonzero isotropic vector. The nonzero squares are closed under
+addition. Indeed, for \(a,b\in E\) and \(w^2=a+ib\),
+\[
+ a^2+b^2=(ww^*)^2 ,
+\]
+and this vanishes only when \(a=b=0\). These squares therefore form
+the positive cone of an ordering on \(E\). In particular
+\(u u^*=a^2+b^2>0\) for \(u=a+ib\ne0\). Composing the row
+quotient with the grid gives the required surjection and proves
+the forward implication of \cref{th:plane}.
+
+\section{The algebraic converse}\label{sec:converse}
+We verify sufficiency for an arbitrary ordered field \(E\) as in
+\cref{th:plane}. Form \(F=E(i)\) and \(h\) as in that theorem,
+and declare \(Q(x,y)\) to mean \(h(x,y)=1\). We first work with
+one name for each point.
+Every nonzero vector can be normalized since its squared length is
+positive. Every \(a+ib\in F\) has a square root. For \(b\ne0\), put
+\(r=\sqrt{a^2+b^2}\), \(u=\sqrt{(r+a)/2}\) and use
+\(u+ib/(2u)\). For \(b=0\) use a real or a purely imaginary root.
+
+Independent vectors have a common contact by solving two linear
+equations. Distinct nonzero multiples have disjoint contact sets.
+Rows separate points, since for independent vectors one can prescribe
+the two pairings as \(1,0\). Thus for \(k\ne0\)
+\[
+ A_k=Fk,\qquad x\equiv_k y\quad\Longleftrightarrow\quad
+ h(x-y,k)=0 .
+\]
+In particular \(f\) silent on \(A_e\) means \(f\perp e\).
+
+\begin{lemma}\label{lem:diff}
+For the plane just constructed,
+\((r,s)\simeq(a,b)\) if and only if \(r-s=a-b\).
+\end{lemma}
+\begin{proof}
+In a projection onto \(Fe\), the difference \(r-s\) is orthogonal
+to \(f\), hence belongs to \(Fe\). The active test \(k\) takes equal
+values on \(r-s\) and \(a-b\) and separates that line. Thus each
+projection preserves the difference.
+
+Conversely put \(d=r-s\). If \(d\ne0\) and \(s\notin Fd\), project
+onto \(Fd\) using a nonzero \(f\perp d\) and a nonzero \(k\perp s\).
+The latter is active on \(Fd\) and the result is \((d,0)\).
+If \(s\in Fd\) and \(d\ne0\), choose \(0\ne w\perp d\). The pair
+\((r+w,s+w)\) projects onto \((r,s)\) using \(d\) as the active
+test and reduces to the previous case. For \(d=0\) project the
+diagonal pair to \((0,0)\) on an axis orthogonal to \(s\), using
+its unit as the active test. This proves the assertion.
+\end{proof}
+
+A contact \(Q(k,t)\) supplies the witnesses \(o=0,d=x-k,z=k\)
+in \eqref{eq:P}. In reverse, \cref{lem:diff} gives \(x-k=d=x-z\),
+so \(z=k\) and \(Q(t,z)\) gives \(Q(k,t)\).
+For \eqref{eq:S} use \eqref{eq:adj}, whose proof required only the
+views and symmetry. For \(x,y\ne0\) write
+\(gx=\lambda_x x\) and \(g^*y=\mu_y y\). If \(x,u\) are independent,
+choose \(y\) with \(h(x,y)=1/\lambda_x\) and
+\(h(u,y)=1/\lambda_u\). Then \eqref{eq:adj} gives
+\(\lambda_x=\bar\mu_y=\lambda_u\). A third vector deals with parallel
+\(x,u\). Thus the comparison tables are exactly
+\[
+ R_c(x,y)\quad\Longleftrightarrow\quad c\,h(x,y)=1,
+ \qquad c\in F^\times.
+\]
+Conversely multiplication by \(c\) and \(\bar c\) indeed gives the
+two permutations. Their table product multiplies the parameters.
+For \(x=ae\ne0\) take \(T=R_{\sqrt a}\), and for \(x=0\) take the
+empty table. This proves \eqref{eq:S}.
+
+If points have several names, all comparison tables descend by the
+argument after \cref{lem:cancel}. Each projecting pair can be
+renamed independently, and the projections in \cref{lem:diff} give
+zigzags with any prescribed names at their ends. One can always
+insert a projection and its reverse, since the construction in
+\cref{lem:diff} provides an incident edge for every pair.
+Thus both identities hold on \(X\). This
+completes the proof of \cref{th:plane}.
+
+\begin{corollary}[Independence of the coordinate choices]\label{cor:canonical}
+The addition on \(G\cup\{0\}\) does not depend on the grid used
+to construct it.
+\end{corollary}
+\begin{proof}
+For any unit \(e'\), \cref{lem:diff} gives
+\[
+ (0,ae')\simeq(be',(a+b)e').
+\]
+For fixed \(a,b\) the last point is determined by cancellation.
+The map \(c\mapsto ce'\) is injective by freeness and the fact
+that \(0\) alone sends \(e'\) to the blank. Both the action and
+the projection relation were defined before choosing the grid.
+Any other grid therefore gives the same sum. The formula also
+identifies the recovered addition directly on a unit axis.
+\end{proof}
+
+\begin{corollary}[Reciprocal action]\label{cor:reciprocal}
+For \(n\in F^\times\) the unique test in \cref{prop:return} at
+\(x=ne\) is \(R_{1/n}\). For every nonzero \(b\in F\) it is also
+the unique comparison with row \(Q_{be}\) at \(nbe\).
+Used as a witness in \eqref{eq:S}, it reproduces \(n^{-2}e\).
+There are precisely two witnesses for this last point.
+\end{corollary}
+\begin{proof}
+The test \(R_c(ne,e)\) says \(cn=1\). The assertion at \(nbe\)
+follows from \eqref{eq:transportall}, since the permutation of
+\(U\star U\) is multiplication by \(n\). A comparison \(R_c\)
+reproduces \(ae\) exactly when \(c^2=a\), by \eqref{eq:S} and
+separation on the axis. At \(a=n^{-2}\) the solutions are
+\(c=\pm 1/n\). These are distinct because \(F\) has characteristic
+zero. The empty table cannot reproduce a live point.
+\end{proof}
+
+Thus the action carrying \(nbe\) to \(be\) determines a sign that
+is invisible in the repeated reading of \(n^{-2}e\) alone.
+
+\section{Reading a change twice}\label{sec:observation}
+We specify the observation used in \cref{th:cubic}. Everything in its
+definition uses rows, and we work on their quotient. We first describe
+how to compare ordered pairs and then which changes may be measured.
+
+\subsection{Comparing two ordered pairs}
+Allow the replacement of \((v,w)\) by \((v',w)\) whenever
+\[
+ v\equiv_k v'\quad\text{for every \(k\) such that \(w\) is silent on \(A_k\)}.
+\]
+Allow also the corresponding replacement in the second slot, and
+identify all pairs \((v,v)\). Denote the resulting equivalence by
+\(\asymp\), distinct from the projection relation \(\simeq\).
+Each replacement is reversible. Thus \(\asymp\) may equivalently
+be tested by every predicate closed under the replacements and
+under passage between diagonal pairs, by applying the reachability
+argument of \cref{sec:datum}. For a relation \(T\) with possible
+outputs \(T(v)\), define
+\begin{equation}\label{eq:read}
+ z\in\Read_T(v)\quad\Longleftrightarrow\quad
+ (z,k)\asymp(u,t)\quad
+ \text{for all \(k\), \(u\in T(v)\), \(t\in T(k)\)}.
+\end{equation}
+
+\begin{lemma}\label{lem:area}
+In the recovered coordinates, \((v,w)\asymp(u,t)\) holds exactly
+when \([v,w]=[u,t]\), where brackets denote the determinant of the
+two columns. In particular, for any linear endomorphism \(T\),
+\(\Read_T(v)=\{\det(T)v\}\).
+\end{lemma}
+\begin{proof}
+For \(w\ne0\), the permitted first changes are \(v'=v+aw\), since
+\(v'-v\) is orthogonal to \(w^\perp\). For \(w=0\) the test at
+\(k=0\) forces \(v'=v\). Interchanging slots gives the other elementary
+shears. They preserve the determinant and generate \(\SL_2(F)\).
+Indeed row elimination by shears reduces an invertible matrix of
+determinant one to \(\operatorname{diag}(a,a^{-1})\), allowing an
+initial row addition to obtain a nonzero pivot. With \(U,L\) the upper
+and lower unipotent shears, \(U(a)L(-1/a)U(a)\) has rows
+\((0,a),(-1/a,0)\). Multiplying by the analogous product for \(-1\)
+gives the required diagonal. Right multiplication thus connects any
+two nonsingular column pairs of equal determinant. For a dependent pair with \(w\ne0\), write \(v=aw\) and
+add \((1-a)w\) to \(v\). For \(w=0\) add \(v\) to \(w\).
+All diagonal pairs are identified. Finally \eqref{eq:read} asks for
+\([z,k]=[Tv,Tk]=\det(T)[v,k]\) for every \(k\), which determines \(z\)
+even when \(T\) is singular.
+\end{proof}
+
+\subsection{The admissible changes}
+For each \(x,y,v\) let \(Z_{xy}(v)\) be a nonempty set of points.
+Impose the following conditions for every choice of outputs.
+\begin{align}
+ Z_{0y}(v)&=\{v\},\label{eq:identity}\\
+ x\equiv_k a,\ k\ne0,\ u\in Z_{xy}(v),\ b\in Z_{ay}(v)
+ &\quad\Longrightarrow\quad u\equiv_k b,\label{eq:transport}\\
+ u\in Z_{xy}(v),\ t\in Z_{yx}(k)
+ &\quad\Longrightarrow\quad
+ \big(Q(u,k)\Longleftrightarrow Q(v,t)\big).\label{eq:exchange}
+\end{align}
+Say \(x,t\) form a \emph{cycle} if there exist \(j,k,u\) with
+\[
+ Q(j,k),\quad Q(u,k),\quad u\in Z_{xk}(j),\quad j\in Z_{tk}(u).
+\]
+We calibrate the change at the unit by requiring
+\begin{equation}\label{eq:calibrate}
+ e,t\text{ form a cycle}\quad\Longrightarrow\quad Z_{te}(e)=\{0\}.
+\end{equation}
+This removes, in particular, the constant choice of the identity map.
+
+For a family satisfying these conditions, form
+\(B_{xy}(v)=\bigcup_{u\in Z_{xy}(v)}\Read_{Z_{xy}}(u)\).
+The first output is any member of \(\Read_{B_{xy}}(e)\).
+For the second, take \(t\) forming a cycle with \(x\) and seek
+\(b\) with \(e\in\Read_{B_{ty}}(b)\). Also allow the blank as output
+when \(0\in\Read_{B_{ty}}(e)\). A pair of tables satisfies the
+observation if a single admissible family gives precisely their
+output sets for every \(x,y\). This definition involves neither a
+power nor a determinant.
+
+\begin{lemma}[Independence of names]\label{lem:names}
+The observation has the same output rows if performed on the
+original names, with all equalities of points interpreted as row
+agreement. Every name of an output row passes the reading test.
+\end{lemma}
+\begin{proof}
+A replacement can change either member of a pair to any other
+name of its row. Hence \(\asymp\) on names is exactly the pullback
+of the equivalence on rows. In particular, a pair of equal rows
+can first be made literally diagonal.
+
+Consider an admissible family on names. If \(x\sim x'\), then
+\(u\in Z_{xy}(v)\) and \(u'\in Z_{x'y}(v)\) agree in every live
+direction by \eqref{eq:transport}, so \(u\sim u'\). Indeed every
+live column belongs to its own direction and blank columns carry
+no contacts. Now suppose \(y\sim y'\) and \(v\sim v'\).
+For each \(k\) choose \(t\in Z_{yx}(k)\), \(t'\in Z_{y'x}(k)\).
+The first case gives \(t\sim t'\). For outputs \(u\in Z_{xy}(v)\)
+and \(u'\in Z_{xy'}(v')\), \eqref{eq:exchange} gives
+\[
+ Q(u,k)\ \Longleftrightarrow\ Q(v,t)\
+ \Longleftrightarrow\ Q(v',t')\ \Longleftrightarrow\ Q(u',k).
+\]
+Thus each input triple determines a single output row, independently
+of all names. A cycle on rows lifts by taking any first output and
+using that very name as the next input. The final output need only
+agree with the initial row. The universal tests in \eqref{eq:read}
+depend only on rows, so the readings and their iterates descend
+and accept all representatives. Conversely one lifts a family on
+rows by allowing every name of each prescribed output.
+\end{proof}
+
+\begin{proposition}\label{prop:force}
+There is exactly one admissible change, given by
+\[
+ Z_{xy}(v)=v+h(v,y)x
+\]
+in single-valued notation.
+\end{proposition}
+\begin{proof}
+For fixed \(v,y\), \eqref{eq:transport} with \(x=a\) gives uniqueness
+of the output, since the readings for all nonzero \(k\) separate
+points. Put \(P(x)=Z_{xy}(v)-v\). Then \(P(0)=0\), and
+\(P(x)-P(a)\in F(x-a)\), by taking every nonzero \(k\perp(x-a)\)
+when \(x\ne a\). In particular \(P(x)\) is a multiple of \(x\).
+Comparing independent \(x,a\) gives equal multipliers, and a third
+vector handles dependent nonzero arguments. Write \(P(x)=c(v,y)x\).
+
+Put \(m=h(v,k)\), \(a=h(v,y)\), \(b=h(x,k)\). Condition
+\eqref{eq:exchange} becomes
+\begin{equation}\label{eq:one}
+ m+b\,c(v,y)=1\quad\Longleftrightarrow\quad
+ m+a\,\overline{c(k,x)}=1 .
+\end{equation}
+We claim that \(c(v,y)\) depends only on \(a\). Take
+\(h(v',y')=a\) and choose \(0\ne k\perp(v-v')\), scaling it so
+\(m\ne1\). If \(c(v,y)\ne0\), choose \(x\) with
+\(b=(1-m)/c(v,y)\). The right side of \eqref{eq:one} is unchanged
+when \(v,y\) are replaced by \(v',y'\), so the left side gives
+\(c(v',y')=c(v,y)\). Interchanging the two pairs covers the case
+where only the second coefficient was assumed nonzero.
+
+Write \(c(v,y)=C(a)\). We may prescribe \(a,b,m\) independently,
+for example with \(k=e,\ v=me+f,\ y=\bar a f,\ x=be\) in an
+orthonormal basis. Taking \(m=1-bC(a)\) gives
+\(bC(a)=a\overline{C(\bar b)}\). Setting \(b=1\) and then
+\(a=1\) yields \(C(a)=\alpha a\), where \(\alpha=C(1)=\bar\alpha\).
+
+For each \(x\) choose a unit \(k\perp x\). Starting with \(j=k\),
+the change with labels \(x,k\) gives \(u=k+\alpha x\), still in
+contact with \(k\). The change with labels \(-x,k\) returns \(k\).
+Hence \(x,-x\) form a cycle. At \(x=e\), \eqref{eq:calibrate} gives
+\((1-\alpha)e=0\). Conversely, with \(\alpha=1\), every cycle has
+\(u=j+x\) and \(j=u+t\), forcing \(t=-x\). The formula satisfies
+\eqref{eq:identity}--\eqref{eq:exchange} by substitution and now
+also \eqref{eq:calibrate}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:cubic}]
+Set \(q=1+h(x,y)\). The rank-one determinant formula gives
+\(\det Z_{xy}=q\), directly by expansion of its two columns.
+By \cref{lem:area} the first use of the reading on \(Z_{xy}(v)\)
+gives \(B_{xy}(v)=qZ_{xy}(v)\). The second use gives
+\[
+ \Read_{B_{xy}}(e)=\{\det(qZ_{xy})e\}=\{q^2\det(Z_{xy})e\}
+ =\{q^3e\}.
+\]
+The two factors from scaling the columns and the one from the
+original change account for the exponent. For the reverse reading
+the cycle forces \(t=-x\). Thus we solve \((1-h(x,y))^3 b=e\)
+for the output point \(b\), returning \(0\) exactly when the factor
+vanishes. This proves existence, uniqueness and \eqref{eq:pair}.
+One can recognize the blank without an external label. In the
+full table, \(L(0,t)=1\) for all \(t\). For \(z\ne0\) there is
+\(t\) with \(h(z,t)=1\), so \(L(z,t)=0\ne L(z,0)\). Thus the
+unique constant row is indexed by the blank, and its common value
+names \(e\). The entry \(L(x,y)\) indexes this row exactly when
+\(Q(x,y)\) holds. Repeating the rule at the recovered unit gives
+the same pair. This recovery uses the whole algebraic table,
+including the entries at which the reciprocal is assigned zero.
+\end{proof}
+
+At \((e,e)\) the pair is \((8,0)\), and at \((-e,e)\) it is
+\((0,1/8)\). In particular, if the two powers in \eqref{eq:pair}
+are independently varied among positive integers, these two cells
+already force both powers to equal three. On the entire plane
+\[
+ L(x,y)=\inv(K(-x,y)),\qquad K(x,y)=\inv(L(-x,y)).
+\]
+This involution includes the singular cells. \Cref{sec:rigidity}
+gives the contact and first-order tests for the exponent.
+
+\clearpage
+\section{Directional and area comparisons}\label{sec:directions}
+The two tables record the effect of a change on pairs of columns.
+To compare its effect on individual columns, fix an orthonormal
+basis \(e,f\). Use the same determinant \([\,\cdot\,,\,\cdot\,]\)
+as in \cref{lem:area}, normalized by \([e,f]=1\).
+
+\subsection{Two kinds of four-cycle}
+A permutation of the rows is a contact symmetry if
+\(Q(Ax,Ay)\Longleftrightarrow Q(x,y)\) for all \(x,y\). We
+distinguish two kinds of contact symmetry by where they send
+the axes. These permutations are distinct from the two successive
+changes in the calibration condition \eqref{eq:calibrate}.
+
+\begin{proposition}\label{prop:turns}
+The contact symmetries of order four preserving each axis are
+\(H=\pm iI\). The contact symmetries \(J\) for which \(Jx\) is
+silent on \(A_x\) at every nonzero \(x\) are precisely
+\begin{equation}\label{eq:quarter}
+ J(ae+bf)=\lambda(-\bar b e+\bar a f),
+ \qquad \lambda\bar\lambda=1 .
+\end{equation}
+They satisfy
+\[
+ H^2=J^2=-I,\qquad HJ=-JH,\qquad
+ h(Hx,Hy)=h(x,y),\quad h(Jx,Jy)=h(y,x).
+\]
+In particular both tables obey \(K(Jy,Jx)=K(x,y)\) and
+\(L(Jy,Jx)=L(x,y)\) for every such \(J\).
+\end{proposition}
+\begin{proof}
+An axis-preserving contact symmetry belongs to \(G\), since its
+inverse serves as its partner in \eqref{eq:adj}. It acts by a scalar
+of norm one. The only elements of order four in \(F^\times\) are
+\(i,-i\), and both have norm one.
+
+Let \(J_0\) be the map in \eqref{eq:quarter} with \(\lambda=1\).
+Direct substitution gives \(J_0^2=-I\) and
+\(h(J_0x,J_0y)=h(y,x)\). The silent line of a nonzero \(x\) is
+\(FJ_0x\). Thus \(Jx=\lambda_x J_0x\) for \(x\ne0\), with
+\(\lambda_x\ne0\) since the blank is fixed. Whenever \(Q(x,y)\)
+we obtain \(\lambda_x\bar\lambda_y=1\). Two independent points have
+a common contact, so their multipliers are equal. A third point
+independent of both handles nonzero parallel points. The common
+multiplier has norm one by taking \(x=y=e\). Conversely each
+such multiplier gives a symmetry of the required kind. Conjugate
+linearity gives the square and the anticommutation identity, and
+the table identities follow from \eqref{eq:pair}.
+\end{proof}
+
+For \(j=Je\) the successive points are \(e,j,-e,-j,e\).
+All four forward pairs have area \(\lambda\), all four reversed
+pairs have area \(-\lambda\), and opposite points have area zero.
+In the cycle of \(H\) all areas vanish because every point stays
+on \(Fe\). Thus perpendicularity forces alternation between the
+axes. It leaves a phase undetermined. In fact for another such
+motion \(J'\) we have \(J'=h(J'e,Je)J\), and even \(J^{-1}=-J\)
+passes both table tests with the order reversed.
+
+\subsection{The two signed changes}
+For \(d\in F\) put \(q_\pm=1\pm d\) and
+\(C_\pm=B_{\pm de,e}\). The formula for the change in
+\cref{prop:force} gives
+\begin{equation}\label{eq:factors}
+ C_\pm(ae+bf)=q_\pm^2 a e+q_\pm b f,\qquad
+ [C_\pm v,C_\pm w]=q_\pm^3[v,w].
+\end{equation}
+Consequently the response on the unit axis is the square of the
+transverse response. The determinant is their product. The two
+table values are \(K(de,e)=\det C_+\) and
+\(L(de,e)=\inv(\det C_-)\). Equation \eqref{eq:factors} remains
+valid at \(d=\pm1\).
+
+Any pair of independent columns determines the determinant by
+division by its initial area. Successive columns of a perpendicular
+cycle suffice. So do \(e,e+j\), since \([e,e+j]=[e,j]\ne0\)
+and \(e+j\) lies outside this cycle. There is no restriction to
+successive columns in \eqref{eq:read}.
+
+\clearpage
+\subsection{Reading complementary rows at a common column}
+Let \(s,t\in F\) with \(s+t=1\). A column \(p\) gives the pair
+of values \(a=h(se,p)\), \(b=h(te,p)\). These values determine the
+component of \(p\) on the unit axis.
+
+\begin{theorem}\label{th:common}
+A pair \(a,b\in F\) comes from a common column if and only if
+\(ta=sb\). In that case all the columns giving it are
+\[
+ p=\overline{a+b}\,e+z,\qquad h(z,e)=0.
+\]
+If \(s\ne0\), the unique multiplier carrying the first reading to
+the second for every column is \(r=t/s\). At \(d=s-t\) this
+multiplier satisfies
+\begin{equation}\label{eq:directionratio}
+ q_-=r q_+,\qquad \det C_-=r^3\det C_+,\qquad
+ r\bar r=1\ \Longleftrightarrow\ s+\bar s=1 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Writing \(m=h(e,p)\), the two values are \(sm,tm\). They sum to
+\(m\) and obey the stated relation. Conversely \(ta=sb\) implies
+\(s(a+b)=a\) and \(t(a+b)=b\), with no divisions. Decomposing
+\(p\) along \(Fe\) and its perpendicular gives the asserted
+columns. Testing at \(p=e\) forces \(rs=t\), which suffices at
+every \(p\). Now \(q_+=2s,\ q_-=2t\), giving the determinant
+identity by \eqref{eq:factors}. Finally
+\(s\bar s-t\bar t=s+\bar s-1\).
+\end{proof}
+
+At \(s=0\) all pairs \((0,b)\) occur and no multiplier works.
+At \(t=0\) the multiplier is zero. If both are nonzero, exchanging
+the rows inverts the multiplier.
+
+\begin{corollary}\label{cor:areaambiguity}
+The two signed determinants agree precisely when \(s=t\) or
+\(st=1\). A common column giving the value \(1\) on both rows
+exists precisely when \(s=t\).
+\end{corollary}
+\begin{proof}
+Since \(s+t=1\), the determinant difference is
+\[
+ 8(s^3-t^3)=8(s-t)(s^2+st+t^2)=8(s-t)(1-st).
+\]
+The second assertion is \cref{th:common} with \(a=b=1\).
+\end{proof}
+
+Compare \(s=t=1/2\) with
+\[
+ s=\frac{1+i\sqrt3}{2},\qquad t=\frac{1-i\sqrt3}{2}.
+\]
+The determinant ratio is one in both cases. In the second case
+both determinants equal \(-8\), yet \(r\) is a nontrivial cube
+root of unity. Thus the transverse ratio distinguishes the two
+cases even when its cube does not. The full tables still recover \(Q\).
+
+At \(s=1/n\) the multiplier \(r=n-1\) carries the first output
+to the second. The reciprocal \(s\) carries their sum to the first.
+
+\begin{corollary}\label{cor:unordered}
+Take \(n\in F^\times\), \(s=1/n\), \(t=1-s\) and any nonzero sum \(m\).
+Among the witnesses reproducing \(s^2e\), precisely one carries
+\(me\) into the set \(\{sm e,tm e\}\). It is the unique test
+returning \(Q\) at \(ne\).
+\end{corollary}
+\begin{proof}
+By \cref{cor:reciprocal}, the witnesses act by \(s\) and \(-s\).
+The first gives \(sm e\). The second cannot give \(sm e\), since
+\(2sm\ne0\), and cannot give \(tm e\), since the two outputs
+would then sum to zero. This includes \(n=1\), where one output
+is blank, and \(n=2\), where the outputs coincide.
+\end{proof}
+
+\clearpage
+\begin{internalappendices}
+\section{Formal verification}\label{sec:formal}
+The Lean~4 development used here is
+\code{concise-ch2-cp2-rh}. We give the main points of correspondence
+so that the statements can be checked without identifying syntactic
+equality of names with equality of rows.
+
+\paragraph{Input.}
+\code{Directions.lean} defines \eqref{eq:axis}.
+In \code{profiles/RHViews.lean}, \code{ActiveLink} quantifies over
+invariant predicates, \code{SameViews} compares the two families of
+full rows, and \code{ReadThrough} implements \(\star\).
+The hypotheses of \code{polar\_select} in
+\code{polarization/RHPolarSelection.lean} are a positive entry and
+\eqref{eq:P}, \eqref{eq:S}. The observation is defined in
+\code{concise-ch2-cp2-modular/Datum.lean}. The output includes the
+equivalence between \code{ContactInput.observe} and
+entrywise agreement with the two cubic graphs on all names, as in
+\cref{lem:names}. It also gives the
+duality, contact recovery and exponent test. \code{polar\_closed}
+supplies an instance without a field parameter.
+
+\paragraph{Recovery.}
+In \code{ExactReturn.lean}, \code{exact\_return} proves that the
+input is equivalent to the existence of a unit and, at every unit,
+a unique ordered pair satisfying the development's normalized
+solution predicate \code{rax\_solution}. This predicate carries
+the reconstructed frame. The converse uses
+\code{polar\_recover} at one unit. Uniqueness is pointwise
+equivalence of the output predicates for fixed \(Q,e\).
+The saved kernel inventory for this proof contains 5,158 theorem
+statements, including hypotheses. This replay uses
+\code{audit/direct-cycle.patch}, which changes two supporting proofs
+to use the four-cycle argument directly and leaves the statements
+unchanged. The axiom report for \code{exact\_return} is empty.
+
+\paragraph{Tests, turns and common columns.}
+In the \code{reciprocal-return} package, \code{rr\_sweep} and
+\code{rr\_contact} in \code{RRContact.lean} prove the permutation
+and contact criterion in \cref{prop:return} before using scalar
+arithmetic. The two signs of \cref{cor:reciprocal} at a positive
+input are classified in \code{RRSigns.lean} by \code{rr\_sign\_pair}.
+The argument above also treats arbitrary nonzero scalar inputs.
+The results \code{rr\_turns}, \code{rr\_turn\_chart} and
+\code{rr\_turn\_phase} give the two cycles, their actions on the
+pairing, the phase comparison and \eqref{eq:factors}. The common
+column test and its exceptional cases are \code{rr\_probe\_laws},
+\code{rr\_probe\_columns} and \code{rr\_probe\_area\_loss}.
+They appear together in \code{rr\_return}, with the original input
+of \code{polar\_select}. The separate example is \code{rr\_model}.
+
+\paragraph{Comparison of proofs.}
+The formal argument works with relations throughout. In particular
+\code{RHAffineReturn.lean} develops addition and
+\code{RHPolarDifference.lean} recovers mixed values from diagonal
+readings. The proof here uses classical logic and performs the
+coordinatization on a quotient. The ordered-field classification
+in \cref{th:plane}, including the sufficiency proof for an arbitrary
+such field in \cref{sec:converse}, and the shortened coordinate
+arguments in \cref{sec:observation,sec:directions} are proofs in this article.
+The stated kernel verification concerns the relational statements.
+
+\clearpage
+\section{Rigidity of the cubic readings}\label{sec:rigidity}
+
+There is an apparent ambiguity in \cref{sec:observation}. If one
+keeps only the positions of the blank entries, every positive power
+gives the same information. We show how to distinguish the powers
+using the contact rows, and then recover the column change directly
+from the linear term of an equation for points. Both arguments work
+over the field of \cref{th:plane}.
+
+\subsection{The length of a chain of contact rows}\label{sec:cuts}
+
+Starting with the whole set of points, intersect successively with
+rows \(Q_r\). Count a step only if it strictly decreases the set.
+Call a length \(d\) \emph{terminal} if some chain has length \(d\)
+and no chain has length \(d+1\). The second condition ranges over
+all chains. For instance, a first cut by the blank leaves the empty
+set, yet this does not make one a terminal length.
+
+\begin{lemma}\label{lem:height}
+The possible lengths are \(0,1,2,3\). The unique terminal length is
+three, both on the original names and on their rows.
+\end{lemma}
+\begin{proof}
+On the quotient, take orthonormal \(e,f\). The chain
+\[
+ F^2\supsetneq Q_e\supsetneq Q_e\cap Q_f=\{e+f\}
+      \supsetneq Q_e\cap Q_f\cap Q_0=\varnothing
+\]
+loses \(0,e,e+f\) in turn. Conversely every nonempty row is an
+affine line. Two rows giving successive strict cuts must be distinct.
+Their intersection is empty or a single point, leaving at most one
+more strict cut. Inverse image under the surjection in
+\cref{th:plane} preserves and reflects strict inclusion.
+\end{proof}
+
+\begin{proposition}\label{prop:independent}
+Fix the unit \(e\). For independently chosen scalars \(\alpha,\beta\in F\)
+and positive integers \(m,n\), consider the tables
+\[
+ K_{\alpha,m}(x,y)=\alpha(1+h(x,y))^m,\qquad
+ L_{\beta,n}(x,y)=\beta\,\inv\big((1-h(x,y))^n\big).
+\]
+They satisfy the observation if and only if \(\alpha=\beta=1\)
+and both \(m,n\) are terminal lengths.
+\end{proposition}
+\begin{proof}
+At \((0,0)\) the change is the identity, and both readings give the
+unit. Hence \(\alpha=\beta=1\). At \((e,e)\) the change \(Z_{ee}\)
+has matrix \(\operatorname{diag}(2,1)\) in the basis \(e,f\).
+By \cref{lem:area} the two columns used in the final comparison are
+\(4e,2f\), of area eight. For the reverse reading at \((-e,e)\)
+the cycle returns the first label to \(e\), so the same columns
+give \(8b=e\). Thus
+\[
+                 2^m=8,\qquad 2^{-n}=1/8 .
+\]
+Powers of two strictly increase with their exponent in the ordered
+field \(E\). Both indices therefore equal three. Conversely,
+\cref{lem:height} and \cref{th:cubic} give the required tables at
+every cell, including the singular ones.
+\end{proof}
+
+\clearpage
+\subsection{Recovering the column change without counting readings}
+\label{sec:variation}
+
+Fix \(y\) and \(\epsilon\in\{1,-1\}\). Write
+\[
+ \phi(w)=\epsilon h(w,y),\qquad q=1+\phi(x),\qquad
+ Z_x w=w+\phi(w)x .
+\]
+By \cref{prop:force} this is \(Z_{\epsilon x,y}\).
+At a regular pair \(q\ne0\), recover the point \(p\) from
+\(Z_xp=x\). Indeed \(Z_x x=qx\) and \(\det Z_x=q\), so \(p=x/q\).
+We can ask how this very equation changes when the first point varies.
+
+\begin{proposition}\label{prop:first}
+For \(q\ne0\) and any \(u,v\), the congruence
+\[
+       Z_{x+tu}(p+tv)=x+tu\pmod{t^2}
+\]
+holds if and only if
+\(u=qZ_xv\). Thus the map taking a variation of \(p\) back to the
+variation of \(x\) is precisely \(B_{\epsilon x,y}\) of
+\cref{sec:observation}.
+\end{proposition}
+\begin{proof}
+Expanding the left side gives
+\[
+ Z_xp+t\bigl(Z_xv+\phi(p)u\bigr)+t^2\phi(v)u .
+\]
+Since \(1-\phi(p)=1/q\), the linear equation is \(Z_xv=u/q\).
+Equivalently \(qv+\phi(u)p=u\), as one also sees by comparing
+coefficients in \((q+t\phi(u))(p+tv)\). By \cref{lem:area},
+\(\Read_{Z_x}(Z_xv)=\{qZ_xv\}\), as asserted.
+\end{proof}
+
+The inverse of the linear response therefore has determinant
+\(\det(qZ_x)=q^2\det Z_x=q^3\). The forward response has determinant
+\(q^{-3}\). This recovers \(K\) on the positive sign and \(L\) on
+the negative sign. At \(q=0\), applying \(\phi\) to \(Z_xp=x\)
+would give \(0=-1\). The polynomial expression \(qZ_x\) still makes
+sense there, and the reverse reading assigns the blank as in
+\cref{th:cubic}.
+
+\paragraph{Further iterations.}
+Replacing \(qZ_x\) by \(T_j=q^j Z_x\), \(j\ge0\), gives area
+\(q^{2j+1}\). But at \(x=y=e\) with positive sign the prescribed
+variation \(v=f\) requires \(u=2f\) by \cref{prop:first}, whereas
+\(T_j f=2^j f\). Only \(j=1\) passes. This failure occurs on a single
+column, before taking any area.
+
+In fact, \(j=1\) is forced even if we allow an arbitrary formal point
+map with differential \(T_j^{-1}\). Set \(y=e,\ x=se+tf\) with
+positive sign. In these coordinates,
+\[
+ T_j^{-1}=\begin{pmatrix}
+ (1+s)^{-j-1}&0\\
+ -t(1+s)^{-j-1}&(1+s)^{-j}
+ \end{pmatrix}.
+\]
+For a formal primitive with second component \(P(s,t)\), the first
+column would give \([t]\partial_s P=-1\) and the second would give
+\([s]\partial_t P=-j\). Both expressions equal \([st]P\), so
+\(j=1\) in characteristic zero. The map \(x\mapsto x/q\) supplies
+the required primitive for \(j=1\).
+
+\clearpage
+\subsection{Recovery from either table}\label{sec:recovery-choices}
+
+For every \(m,n>0\) the blank entries of the unscaled tables give
+\[
+ K_{1,m}(x,y)=0\ \Longleftrightarrow\ h(x,y)=-1,\qquad
+ L_{1,n}(x,y)=0\ \Longleftrightarrow\ h(x,y)=1 .
+\]
+The blank is recognizable in each table as the index of the unique
+constant row. Indeed, for \(x\ne0\) the map \(y\mapsto h(x,y)\)
+is onto, so its row contains both zero and one. This explains why
+the linear pair, for example, recovers both contact relations.
+
+\begin{corollary}\label{cor:restart}
+At the same unit \(e\), applying the observation of
+\cref{sec:observation} to either recovered relation gives the cubic
+pair, independently of \(m,n\).
+\end{corollary}
+\begin{proof}
+The positive level is \(Q\). For the negative level keep \(e\) as the
+evaluating point of the observation. It is supplied by the common
+value of the constant row, even though the negative level has no
+self-contact. The two relations have the same axes and directional
+agreements, since negation exchanges the two test sets on each axis and
+preserves the existence of a common contact. Thus they give the same
+comparison \(\asymp\).
+
+For the negative level, the proof of \cref{prop:force} applies with
+\(-1\) on both sides of \eqref{eq:one}. In its notation take
+\(m\ne-1,\ b=(-1-m)/c(v,y)\) for the independence argument and
+\(m=-1-bC(a)\) for the scalar identity. Again the coefficient is
+\(\alpha h(v,y)\) with \(\alpha=\bar\alpha\). Choose a unit
+\(k\perp x\) and start the cycle at \(-k\). The next point is
+\(-k-\alpha x\), and the change with label \(-x\) returns \(-k\).
+Calibration at \(e\) gives \(\alpha=1\). Every cycle now has
+\(u=j-x,\ j=u-t\), hence \(t=-x\). The same change satisfies
+exchange since \(h(Z_{xy}v,k)=h(v,Z_{yx}k)\).
+The two area readings are consequently unchanged.
+\end{proof}
+
+If an exponent is supplied again after recovery, the rule using that
+exponent reproduces its own tables. In \cref{cor:restart} the inputs
+to the observation are just the recovered relation and the same
+evaluating point. In particular the linear pair gives \(2\) at
+\((e,e)\) in the first table, whereas this observation returns \(8\).
+This is the distinction between recovery of the contact sets and
+recovery of the observed values.
+
+\paragraph{The mixed coefficient.}
+Write \(G_{x,y}=(qZ_x)^{-1}\). Take \(u,j\in F^2\) and formal
+variables \(s,t\) fixed by the involution. There are no linear terms
+in \(G_{su,tj}\), and
+\[
+ G_{x,y}v=\frac{v}{q}-\frac{\epsilon h(v,y)x}{q^2},\qquad
+ -[st]G_{su,tj}v=\epsilon\big(h(u,j)v+h(v,j)u\big).
+\]
+The operator on the right has trace \(3\epsilon h(u,j)\) over the
+recovered field. Indeed, the identity has trace two and the map
+\(v\mapsto h(v,j)u\) has trace \(h(u,j)\). Thus the coefficient
+three occurs in the contact count, the first variation and the
+trace of a mixed coefficient. All three calculations take place
+over \(E(i)\).
+
+\clearpage
+\subsection{Formal verification of the rigidity statements}
+The accompanying file \code{SelectionRigidity.lean} combines the
+proofs at the same unit in \code{selection\_rigidity}.
+Its input is that of \code{polar\_select}. The latter gives a solution
+at each unit. Applying \code{rax\_solution\_iff} and \code{au\_criterion}
+to it supplies a frame for all the following comparisons. No assumption of distinct names on an axis
+is needed.
+
+\begin{itemize}
+\item \code{rd\_three}, \code{rd\_no\_four} and
+\code{rd\_terminal\_iff} compute the terminal length. The theorem
+\code{rax\_degree} ties the two indices independently to terminality.
+The four-parameter statement is \code{shear\_parameters}. Its indices
+are the internal counts, and all four conclusions are row equalities.
+\item \code{response\_iff} identifies the first coefficient with the
+inverse of \code{ChartBack} off the pole. The results
+\code{determinant\_faces} and \code{response\_det} give the two
+determinants and the blank convention. At the positive unit pair,
+if \(J\) denotes the forward determinant, \code{step\_power} tests a
+trial power \(a\) by \(aJ^2=J\) with \(J>0\). In coordinates
+\(J=1/8\). The signed trace follows from \code{ricci\_tensor}
+and \code{tangent\_origin}.
+\item \code{hs\_exact\_repeat} proves the statement for either
+recovered relation and arbitrary proposed output graphs. The earlier
+proofs \code{rret\_replay} and \code{rax\_counter} treat the distinct
+experiment of supplying a degree again. In particular the second
+proof exhibits the linear pair and proves its rejection by the
+observation. These two comparisons are in the separate row-order and
+row-area archives.
+\end{itemize}
+
+The formal proof uses the original relational operations. The argument
+with the mixed coefficient of a hypothetical primitive in
+\cref{sec:variation} is an additional coordinate proof here.
+The closed instance \code{selection\_rigidity\_model} uses
+\code{polar\_closed} separately from the general theorem.
+The accompanying \code{check\_selection.py} uses Lean~4.29.1, the
+selection sources at revision \code{4fe8bb34e} and the patch in
+\cref{sec:formal}. The empty-kernel replay checked 2,767 theorem
+statements for the general result and 5,213 including the model.
+The three input domains agree with those of \code{polar\_select}.
+The axiom reports are empty.
+
+\end{internalappendices}
+
+\clearpage
+\part{External mathematics and identification}\label{part:external}
+
+\section{Comparison with classical models}\label{sec:models}
+We now compare the algebraic classification with independently
+specified spaces. The following arguments use the results of
+Part~\ref{part:internal} and lie outside the formal verification.
+The construction of a field from transformations in
+\cref{sec:axes,sec:field} is related to Artin's coordinatization
+by affine transformations \cite[Ch.~II]{Artin}. Here the group
+of comparisons was itself recovered from the contact rows.
+
+\subsection{The choice of field}
+Both \(\R\) and the field \(E_{\rm alg}\) of real algebraic numbers
+satisfy the hypotheses of \cref{th:plane}. Indeed, a positive
+algebraic number has a positive real square root algebraic over
+\(\mathbb Q\). In one case \(E(i)=\C\), and in the other \(E(i)\)
+is the field of complex algebraic numbers, since the real and imaginary
+parts of \(z\) are algebraic whenever \(z\) and \(\bar z\) are.
+The two planes have different cardinalities. The latter is countable
+because there are countably many integer polynomials, each nonzero
+one having finitely many roots. The former contains a copy of
+the real line. Thus the contact laws admit both choices of field.
+
+If one additionally requires \(E\) to be Dedekind complete, it is
+isomorphic to \(\R\) as an ordered field. Indeed, the positive
+integers cannot have a supremum, since subtracting one from it
+would give a smaller upper bound. Hence \(E\) is Archimedean and
+its rationals are dense. The lower rational cut of each element
+therefore determines it uniquely, and every real cut is realized
+by taking its supremum in \(E\). Addition and multiplication of
+positive elements agree with the corresponding operations on cuts
+by rational approximation, and negation gives the remaining cases.
+
+\subsection{The choice of dimension}
+In \(\C^2\) with its usual inner product the set of \(y\) in contact
+with a nonzero \(x\) is an affine line. Its direction determines
+the line through \(x\) and the origin, and its position on that
+transverse axis determines the scale of \(x\).
+
+\begin{example}[A failure in three dimensions]\label{ex:dim}
+In a complex inner product space of dimension at least three take
+orthonormal \(e,f,w\). Using \(e\) as axis and active test, and
+\(f\) as silent direction, both \((w,0)\) and \((w,w)\) project
+to \((0,0)\). The right side of \eqref{eq:P} now holds with
+\(x=t=z=w\) and \(k=d=o=0\), although \(Q(0,w)\) fails.
+In dimension one there is no live silent direction at a unit, so no
+positive entry can be returned through a blank. These failures occur
+before any kernel is read.
+\end{example}
+
+\begin{corollary}[Three classical families]\label{cor:families}
+For the standard form \(h(x,y)=\sum_j x_j\bar y_j\) on left
+coordinate spaces over \(\R,\C\) or the quaternions \(\mathbb H\),
+the nonempty unit-contact relation satisfies both return identities
+exactly when the ground division ring is \(\C\) and the dimension
+over \(\C\) is two.
+\end{corollary}
+\begin{proof}
+In each case independent vectors admit arbitrary prescribed pairings
+against a common second vector, by solving a system of two equations
+over the division ring in the unknowns \(\bar y_j\). Consequently
+the axes are the left lines, and the dimension argument of
+\cref{ex:dim} applies verbatim. In the real plane the argument with
+\(\lambda_x,\mu_y\) above gives \(G=\R^\times\), in which \(-1\)
+has no square root. In the quaternionic plane left multiplication
+by each nonzero \(c\) preserves all axes, and
+\[
+ h(cx,y)=1\quad\Longleftrightarrow\quad
+ h(x,y)=c^{-1}\quad\Longleftrightarrow\quad h(x,\bar c y)=1 .
+\]
+Thus \(G\) contains the nonabelian group \(\mathbb H^\times\).
+Both cases contradict \cref{lem:group}. The complex case was proved
+above.
+\end{proof}
+
+\section{The complex compact dual}\label{sec:complex}
+\subsection{The two metrics}
+We choose \(E=\R\) for the rest of the article. In the affine chart
+\([1:z_1:z_2]\) of \(\CP\)
+and in the ball \(\mathbb B^2=\{z:\norm{z}<1\}\) of \(\CH\), the
+logarithms of the respective diagonal readings, divided by three, are
+\begin{equation}\label{eq:potentials}
+ \Phi_+(z)=\log(1+\norm z^2),\qquad
+ \Phi_-(z)=-\log(1-\norm z^2).
+\end{equation}
+Here \(\norm z^2=h(z,z)\). On the ball \(\abs{h(z,w)}<1\), so the
+exceptional definition of the reciprocal never intervenes. The
+complex Hessians of \eqref{eq:potentials} have entries
+\[
+ g^\pm_{j\bar k}=
+ \frac{\delta_{jk}}{1\pm\norm z^2}
+ \mp\frac{\bar z_j z_k}{(1\pm\norm z^2)^2}.
+\]
+These are the Fubini--Study and complex hyperbolic metrics in matching
+units at the origin. Equivalently the homogeneous expressions are
+induced by the Hermitian forms with matrices \(I_3\) and
+\(\operatorname{diag}(1,-1,-1)\), the latter on positive lines.
+A change of local homogeneous lift adds a pluriharmonic function to
+the potential. The respective special unitary groups therefore
+preserve the metrics. Each acts transitively, since a unit lift
+of a line extends to an orthonormal frame of the indicated signature,
+and a phase change in its complement adjusts the determinant to one.
+The stabilizer of the first line preserves its orthogonal complement
+and consists of block diagonal matrices. This gives the spaces
+\[
+ \frac{\mathrm{SU}(3)}{\mathrm S(\mathrm U(1)\times\mathrm U(2))}
+ \quad\text{and}\quad
+ \frac{\mathrm{SU}(1,2)}{\mathrm S(\mathrm U(1)\times\mathrm U(2))}.
+\]
+To see the compact duality, let \(\mathfrak k\) be the Lie algebra
+of the common stabilizer and set
+\[
+ \mathfrak p=\left\{
+ \begin{pmatrix}0&w^*\\ w&0_{2\times2}\end{pmatrix}:w\in\C^2
+ \right\}.
+\]
+Here \(w^*\) is conjugate transpose. The two defining matrix
+equations give
+\(\mathfrak{su}(1,2)=\mathfrak k\oplus\mathfrak p\) and
+\(\mathfrak{su}(3)=\mathfrak k\oplus i\mathfrak p\).
+Conjugation by \(\operatorname{diag}(1,-1,-1)\) fixes the first
+summand and negates the second in both cases. These are dual
+symmetric pairs, with equal tangent norms at the origin under
+\(w\mapsto iw\). For background see Di Scala and Loi \cite{DL}.
+
+\subsection{Curvature at the origin}
+The mixed coefficient of \cref{sec:recovery-choices} now has a
+geometric interpretation. With \(\epsilon=1\) for the projective
+chart and \(\epsilon=-1\) for the ball, put \(G(z)=G_{z,z}\).
+The metric just computed acts on tangent vectors \(u,v\) as
+\[
+ h(G(z)u,v)=\frac{h(u,v)}{1+\epsilon\norm z^2}
+ -\frac{\epsilon h(u,z)h(z,v)}{(1+\epsilon\norm z^2)^2}.
+\]
+In the convention
+\(R(u,\bar j)=-\partial_{\bar j}(G^{-1}\partial_u G)\)
+for constant coordinate vectors \(u,j\), we have \(G(0)=I\) and
+the first derivatives vanish there. The mixed derivative acts on
+the first slot of \(G_{x,y}\) in direction \(u\) and on the
+conjugate second slot in direction \(\bar j\). Hence
+\[
+ R_0(u,\bar j)v=-[st]G_{su,tj}v
+   =\epsilon\big(h(u,j)v+h(v,j)u\big),\qquad
+ \operatorname{tr} R_0(u,\bar j)=3\epsilon h(u,j).
+\]
+This identifies the algebraic trace with a curvature contraction
+for the chosen complex metrics.
+
+\subsection{The reproducing kernels}
+\begin{proposition}\label{prop:bergman}
+In the given chart \(K\) is the reproducing kernel of sections of
+\(\mathcal O_{\CP}(3)\) for the Fubini--Study fibre metric and
+volume. On \(\mathbb B^2\), \(L\) is the reproducing kernel for
+holomorphic functions square-integrable with respect to Euclidean
+volume. Each inner product is scaled to give the constant polynomial
+norm one.
+\end{proposition}
+\begin{proof}
+A section of \(\mathcal O(3)\) pulls back to a homogeneous
+holomorphic function of degree three on \(\C^3\setminus\{0\}\).
+It is bounded on the unit sphere and hence tends to zero at
+the origin. The extension by zero is holomorphic by the removable
+singularity theorem. Comparing homogeneous terms of its Taylor
+expansion leaves exactly a cubic. Conversely any such
+cubic defines a section. In the chart these are the polynomials
+of degree at most three. The section metric
+contributes \((1+\norm z^2)^{-3}\), and the determinant of \(g^+\)
+contributes the same factor. With Lebesgue measure \(dV\) the two
+measures for the coefficient functions are
+\[
+ \frac{20}{\pi^2}(1+\norm z^2)^{-6}\dd V\quad\text{on }\C^2,
+ \qquad \frac{2}{\pi^2}\dd V\quad\text{on }\mathbb B^2.
+\]
+Independent rotations of the two coordinates make distinct monomials
+orthogonal. Put \(\alpha!=\alpha_1!\alpha_2!\), \(m=|\alpha|\).
+Integrating the angles and setting \(t_j=|z_j|^2\) gives
+\begin{align*}
+ \norm{z^\alpha}_+^2
+ &=20\int_{\R_+^2}\frac{t^\alpha}{(1+t_1+t_2)^6}\dd t_1\dd t_2
+   =\frac{\alpha!(3-m)!}{3!}\qquad(m\le3),\\
+ \norm{z^\alpha}_-^2
+ &=2\int_{\substack{t_j\ge0\\t_1+t_2<1}}t^\alpha\dd t_1\dd t_2
+   =\frac{2\alpha!}{(m+2)!}.
+\end{align*}
+The last integrals follow by putting \(t_1=ru,\ t_2=r(1-u)\)
+and integrating beta integrals. For a holomorphic function
+\(f(z)=\sum_\alpha a_\alpha z^\alpha\) in the ball space,
+angular integration on each concentric ball of radius \(r<1\) gives
+\[
+ \int_{\norm z<r} f(z)\bar z^\alpha\dd V
+ =a_\alpha\int_{\norm z<r}|z^\alpha|^2\dd V .
+\]
+The Taylor series converges uniformly on the smaller closed ball.
+Letting \(r\uparrow1\) is justified by Cauchy--Schwarz. Thus a
+function orthogonal to all monomials has every coefficient zero.
+Summing \(z^\alpha\bar w^\alpha/\norm{z^\alpha}^2\) gives respectively
+\[
+ \sum_{m=0}^3\binom3m h(z,w)^m,\qquad
+ \sum_{m\ge0}\binom{m+2}{2} h(z,w)^m,
+\]
+as claimed. At fixed \(w\) in the ball the sum of squared norms of
+the orthogonal summands is \((1-\norm w^2)^{-3}<\infty\).
+The ball space is complete, since the mean value inequality on
+balls bounded away from the boundary controls the supremum on
+each compact set by a constant times the \(L^2\) norm. An \(L^2\)
+Cauchy sequence therefore has a locally uniform holomorphic limit
+agreeing almost everywhere with its \(L^2\) limit. Consequently
+the kernel series converges in this space, and taking
+the inner product against \(f\) gives
+\(\ip{f}{L(\cdot,w)}=\sum_\alpha a_\alpha w^\alpha=f(w)\).
+The compact sum is finite and has the same reproducing property.
+The ball expression agrees with \cite[\S5.2]{Lebl} after volume
+normalization.
+\end{proof}
+
+Thus in this realization the cubic readings are the kernel of the
+third symmetric power in the projective chart and the normalized
+Bergman kernel on the ball. The algebraic contact recovery in
+\cref{th:cubic} uses the full table. The open ball contains no
+pair with \(h(z,w)=1\), so that recovery precedes restriction to
+the domain of the analytic kernel.
+
+\begin{thebibliography}{9}
+\bibitem{Artin}
+E.~Artin, \emph{Geometric Algebra}, Interscience, New York, 1957.
+See also the \href{https://doi.org/10.1002/9781118164518.ch2}{1988 Wiley edition, Chapter II}.
+\bibitem{DL}
+A.~J. Di Scala and A.~Loi,
+\emph{Symplectic duality of symmetric spaces},
+\href{https://arxiv.org/abs/math/0603141}{arXiv:math/0603141}.
+\bibitem{Lebl}
+J.~Lebl, \emph{Tasty Bits of Several Complex Variables},
+\href{https://math.libretexts.org/Bookshelves/Analysis/Tasty_Bits_of_Several_Complex_Variables_(Lebl)/05\%3A_Integral_Kernels/5.02\%3A_The_Bergman_Kernel}{\S5.2, The Bergman kernel}.
+\end{thebibliography}
+\end{document}
