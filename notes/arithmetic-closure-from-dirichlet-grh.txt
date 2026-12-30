@@ -81,8 +81,31 @@ For the mixed affine point [1:1:1], ChartOrbitGeometry.lean computes the
 squared radius of its n-th iterate as m^n + m^(-n). At a nonzero scale
 the closure of this orbit in the affine chart is compact precisely when
 Re(rho) = 1/2. At each actual arithmetic root this compactness is
-equivalent to the two requested bounds. At the strip parameter 3/4+i
-and scale 1 the affine orbit escapes every compact subset.
+equivalent to the two requested bounds. For every off-line parameter the
+radius tends to infinity. Reflection s -> 1-s preserves the radius term by
+term in n, exchanging the two summands.
+
+The affine radius can also be bounded at a different starting point.
+For the arithmetic chart action A and any fixed probe z=(u,v), the
+radius at A^n z is at least min(|u|^2,|v|^2) times the radius at
+A^n(1,1). Thus a bound uniform in n at one probe with uv != 0
+implies compact closure of the mixed orbit. At z=(1/2,1/2) the radius
+is exactly one quarter of the mixed radius. The global Cartan
+radius identity in SpectralCompatibility.lean applies to compactCartan.
+
+For admitted states, the hypothesis is an exact fixed point for the
+arithmetic coordinate pullback of the original compact kernel.
+admitted_pullback_geometry shows that admission at a nonzero scale t forces
+Re(s) = 1/2 and (2 Re(s) - 1)t = 0. The mixed orbit then has compact
+closure in its affine chart and squared radius 2 at every iterate.
+admitted_root_joint_iterate shows that at an admitted arithmetic root
+every iterate returns the full kernel and response pair. The normalized
+response coefficient is 1 and the kernel diagonal at the probe is 8.
+
+The theorem
+riemannHypothesis_iff_zeta_zero_affine_compact_closure quantifies directly
+over mathlib's nontrivial Riemann zeros. A proof of this compactness from
+zeta vanishing at every such zero remains open in the project.
 
 ReciprocalPacketGeometry.lean checks the manuscript's Hermitian form
 J with J01 = J10 = J22 = 1 and all other entries zero. For every
@@ -99,6 +122,39 @@ functional equation gives K_n(rho) = (1 + R_n(1-rho))^3. Consequently an
 estimate for the response alone at every Riemann zero would give both
 bounds, and the same holds for an estimate on all the kernel diagonals.
 Each global estimate is itself equivalent to RH at any fixed nonzero scale.
+
+At a nontrivial zero s and a nonzero scale t, failure of compactness
+forces s or 1-s to be a zeta zero with real part strictly between 1/2
+and 1. For every nontrivial zero, the squared affine radius divided by
+exp(n |t|) tends to zero. This follows from strip membership, which puts
+both exponential growth rates strictly below |t|. The unscaled radius
+can still grow exponentially at any parameter off the line.
+
+Combining the three estimates at the same parameter
+----------------------------------------------------
+Write phi for the modular scattering coefficient, Lambda for completed
+zeta, and Gamma_R for its gamma factor. For 0 < Re(w) < 1,
+
+    phi(w/2) = (Lambda(2-w) / Gamma_R(w)) / zeta(w).
+
+The factor multiplying 1/zeta(w) is regular and nonzero near w. Its
+numerator is evaluated at Re(2-w) > 1. An escaping affine orbit at a
+nontrivial zero s therefore yields w = s or 1-s with 1/2 < Re(w) < 1
+where three divergences occur together. Every arithmetic probe with both
+coordinates nonzero escapes, |1/zeta| tends to infinity on approaching
+w, and |phi| tends to infinity on approaching w/2. Both analytic limits
+use punctured neighborhoods. ScatteringJointFixedPoint.lean checks that
+bounded values arbitrarily far along one such probe, or arbitrarily near
+either analytic argument, suffice to rule out this candidate. The
+observable and its bound may depend on w.
+
+The exterior contour estimate in ZetaEpsilonBound.lean bounds |zeta|
+above and below on Re(w) = 2. Its interior estimate for |1/zeta|
+assumes RH. The compact Cartan radius identity controls the unitary
+Cartan action. The modular scattering divisor identifies the pole of the
+explicit quotient at w/2. Self-adjointness gives reality of the quotient
+Laplacian's eigenvalues on its square-integrable domain. None of these
+estimates supplies bounded values at every candidate in the test above.
 
 The zero-measure realization of the Gaussian Weil form
 -----------------------------------------------------
